@@ -142,6 +142,8 @@ impl App {
             interactive: false,
             following: false,
             parked: None,
+            landing: None,
+            froze: None,
             watch: None,
             bar_shown: false,
             tries: 0,
@@ -201,6 +203,7 @@ impl App {
             if lead == Some(w) {
                 // The dragged window is gone, and its end-of-drag event with it.
                 self.groups[g].interactive = false;
+                self.groups[g].landing = None;
                 self.align(g);
             }
             // Closed by our own button: we may choose what comes next. Otherwise Windows has

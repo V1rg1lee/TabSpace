@@ -240,7 +240,8 @@ impl Registry {
     }
     pub fn presence(&mut self, w: Win) -> Presence {
         let Some(m) = self.members.get_mut(&w).filter(|m| m.id.holds()) else { return Presence::Gone };
-        if w.visible() {
+        // While an application does not respond, Windows hides its window behind a copy of its own.
+        if w.visible() || w.hung() {
             m.hidden = None;
             Presence::Here
         } else if m.hidden.get_or_insert_with(Instant::now).elapsed() < HIDDEN_FOR_REAL {

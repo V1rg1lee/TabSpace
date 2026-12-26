@@ -178,7 +178,7 @@ impl Picker {
         c.fill(button, s(5), s(5), if ready { th.accent } else { th.line });
         let label = format!("Group ({})", self.picked.len());
         c.text(&label, button, Face::Strong, Align::Center, if ready { th.on_accent } else { th.dim });
-        c.present(self.win, whole, s(10), s(10));
+        c.present(self.win, None, whole, s(10), s(10));
     }
 }
 

@@ -40,9 +40,19 @@ pub struct Canvas {
     bitmap: HBITMAP,
     old: HGDIOBJ,
     bits: *mut u32,
+    /// Size of `bitmap`. The image uses its top left part.
+    room: (i32, i32),
     pub w: i32,
     pub h: i32,
+    pub dpi: u32,
     fonts: [HFONT; 3],
+}
+
+/// Room is added by this many pixels, so that a window being stretched rarely needs a new bitmap.
+const STEP: i32 = 256;
+
+const fn roomy(w: i32) -> i32 {
+    (w + STEP - 1) / STEP * STEP
 }
 
 impl Drop for Canvas {
@@ -61,19 +71,6 @@ impl Drop for Canvas {
 
 impl Canvas {
     pub fn new(w: i32, h: i32, dpi: u32) -> Self {
-        let (w, h) = (w.clamp(1, 16_384), h.clamp(1, 16_384));
-        let info = BITMAPINFO {
-            bmiHeader: BITMAPINFOHEADER {
-                biSize: mem::size_of::<BITMAPINFOHEADER>() as u32,
-                biWidth: w,
-                biHeight: -h,
-                biPlanes: 1,
-                biBitCount: 32,
-                biCompression: BI_RGB,
-                ..Default::default()
-            },
-            ..Default::default()
-        };
         let font = |name: &str, px: i32, weight: u32| {
             let name = wide(name);
             // SAFETY: the name is zero-terminated and alive during the call.
@@ -101,39 +98,81 @@ impl Canvas {
             font("Segoe UI Variable Text", 12, FW_SEMIBOLD),
             font("Segoe Fluent Icons", 10, FW_NORMAL),
         ];
-        let mut bits = ptr::null_mut();
-        // SAFETY: complete header; Windows allocates `w * h` pixels and sets `bits`.
-        let (dc, bitmap, old) = unsafe {
+        let (w, h) = (w.clamp(1, 16_384), h.clamp(1, 16_384));
+        let room = (roomy(w), h);
+        // SAFETY: the context and the bitmap are freed by `drop`, the text mode has no pointer.
+        let (dc, (bitmap, bits), old) = unsafe {
             let dc = CreateCompatibleDC(ptr::null_mut());
-            let bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut bits, ptr::null_mut(), 0);
-            let old = SelectObject(dc, bitmap);
+            let image = Self::bitmap(dc, room);
+            let old = SelectObject(dc, image.0);
             SetBkMode(dc, TRANSPARENT as i32);
-            (dc, bitmap, old)
+            (dc, image, old)
         };
-        assert!(!bits.is_null(), "image of {w} x {h} pixels refused by Windows");
-        Self { dc, bitmap, old, bits: bits.cast(), w, h, fonts }
+        Self { dc, bitmap, old, bits, room, w, h, dpi, fonts }
+    }
+
+    /// New bitmap of `room` pixels.
+    fn bitmap(dc: HDC, room: (i32, i32)) -> (HBITMAP, *mut u32) {
+        let info = BITMAPINFO {
+            bmiHeader: BITMAPINFOHEADER {
+                biSize: mem::size_of::<BITMAPINFOHEADER>() as u32,
+                biWidth: room.0,
+                biHeight: -room.1,
+                biPlanes: 1,
+                biBitCount: 32,
+                biCompression: BI_RGB,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let mut bits = ptr::null_mut();
+        // SAFETY: complete header; Windows allocates the pixels and sets `bits`.
+        let bitmap = unsafe { CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut bits, ptr::null_mut(), 0) };
+        assert!(!bits.is_null(), "image of {} x {} pixels refused by Windows", room.0, room.1);
+        (bitmap, bits.cast())
+    }
+
+    /// Changes the size of the image, which must then be drawn again entirely.
+    pub fn resize(&mut self, w: i32, h: i32) {
+        (self.w, self.h) = (w.clamp(1, 16_384), h.clamp(1, 16_384));
+        if self.w <= self.room.0 && self.h <= self.room.1 {
+            return;
+        }
+        self.room = (roomy(self.w), self.h);
+        let (bitmap, bits) = Self::bitmap(self.dc, self.room);
+        // SAFETY: the new bitmap takes the place of the old one in the context before that one is freed.
+        unsafe {
+            SelectObject(self.dc, bitmap);
+            DeleteObject(self.bitmap);
+        }
+        (self.bitmap, self.bits) = (bitmap, bits);
     }
 
     fn pixels(&mut self) -> &mut [u32] {
-        // SAFETY: `bits` points to `w * h` pixels owned by `bitmap`; GdiFlush ends pending drawing,
+        // SAFETY: `bits` points to the pixels of `room`, owned by `bitmap`; GdiFlush ends pending drawing,
         // and `&mut self` forbids any other access.
         unsafe {
             GdiFlush();
-            slice::from_raw_parts_mut(self.bits, (self.w * self.h) as usize)
+            slice::from_raw_parts_mut(self.bits, (self.room.0 * self.room.1) as usize)
         }
     }
 
     /// Fills a rectangle with rounded top and bottom corners and smooth edges.
     pub fn fill(&mut self, r: Rect, top: i32, bottom: i32, color: Color) {
-        let (w, h) = (self.w, self.h);
+        let (w, h, stride) = (self.w, self.h, self.room.0);
+        let (left, right) = (r.l.max(0), r.r.min(w));
+        if left >= right {
+            return;
+        }
         let px = self.pixels();
         for y in r.t.max(0)..r.b.min(h) {
-            for x in r.l.max(0)..r.r.min(w) {
-                let a = coverage(r, top, bottom, x, y);
-                if a > 0 {
-                    let p = &mut px[(y * w + x) as usize];
-                    *p = mix(*p, color, a);
-                }
+            let line = &mut px[(y * stride + left) as usize..(y * stride + right) as usize];
+            if y >= r.t + top && y < r.b - bottom {
+                line.fill(color);
+                continue;
+            }
+            for (x, p) in (left..).zip(line) {
+                *p = mix(*p, color, coverage(r, top, bottom, x, y));
             }
         }
     }
@@ -159,12 +198,21 @@ impl Canvas {
         unsafe { DrawIconEx(self.dc, x, y, icon.handle(), size, size, 0, ptr::null_mut(), DI_NORMAL) };
     }
 
-    /// Shows the image in a layered window, cut out by `shape` with rounded corners.
-    pub fn present(&mut self, to: Win, shape: Rect, top: i32, bottom: i32) {
-        let w = self.w;
-        for (i, p) in self.pixels().iter_mut().enumerate() {
-            let a = coverage(shape, top, bottom, i as i32 % w, i as i32 / w);
-            *p = mix(0, *p & 0xff_ffff, a) | a << 24;
+    /// Shows the image in a layered window, cut out by `shape` with rounded corners. With `at`, the window takes
+    /// that place and the size of the image in the same step: the screen never shows one without the other.
+    pub fn present(&mut self, to: Win, at: Option<(i32, i32)>, shape: Rect, top: i32, bottom: i32) {
+        let (w, h, stride) = (self.w, self.h, self.room.0);
+        let whole = shape == Rect::new(0, 0, w, h);
+        for (y, line) in (0..h).zip(self.pixels().chunks_exact_mut(stride as usize)) {
+            let line = &mut line[..w as usize];
+            if whole && y >= top && y < h - bottom {
+                line.iter_mut().for_each(|p| *p |= 0xff00_0000);
+                continue;
+            }
+            for (x, p) in (0..).zip(line) {
+                let a = coverage(shape, top, bottom, x, y);
+                *p = mix(0, *p & 0xff_ffff, a) | a << 24;
+            }
         }
         let blend = BLENDFUNCTION {
             BlendOp: AC_SRC_OVER as u8,
@@ -173,9 +221,11 @@ impl Canvas {
             AlphaFormat: AC_SRC_ALPHA as u8,
         };
         let (size, zero) = (SIZE { cx: self.w, cy: self.h }, POINT::default());
+        let at = at.map(|(x, y)| POINT { x, y });
+        let place = at.as_ref().map_or(ptr::null(), ptr::from_ref);
         // SAFETY: all the structures live during the call.
         unsafe {
-            UpdateLayeredWindow(to.hwnd(), ptr::null_mut(), ptr::null(), &size, self.dc, &zero, 0, &blend, ULW_ALPHA);
+            UpdateLayeredWindow(to.hwnd(), ptr::null_mut(), place, &size, self.dc, &zero, 0, &blend, ULW_ALPHA);
         }
     }
 }
@@ -213,6 +263,24 @@ pub fn mix(under: u32, over: u32, a: u32) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_resized_image_is_drawn_like_a_new_one() {
+        let draw = |c: &mut Canvas| -> Vec<u32> {
+            let all = Rect::new(0, 0, c.w, c.h);
+            c.fill(all, 0, 0, 0x20_3040);
+            c.fill(Rect::new(20, 5, c.w - 20, c.h), 8, 0, 0xff_ffff);
+            let (w, stride) = (c.w as usize, c.room.0 as usize);
+            c.pixels().chunks(stride).flat_map(|l| l[..w].to_vec()).collect()
+        };
+        let mut c = Canvas::new(300, 40, 96);
+        let first = draw(&mut c);
+        for (w, h) in [(620, 40), (150, 40), (150, 60), (300, 40)] {
+            c.resize(w, h);
+            assert_eq!(draw(&mut c), draw(&mut Canvas::new(w, h, 96)), "{w} x {h}");
+        }
+        assert_eq!(draw(&mut c), first);
+    }
 
     #[test]
     fn corners_are_cut_and_the_middle_is_full() {
