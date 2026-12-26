@@ -1036,13 +1036,20 @@ fn gesture() -> Check {
 /// Remplace le vrai redémarrage de l'Explorateur, à ne plus lancer tant qu'un dock occupe la
 /// fenêtre `Shell_TrayWnd` : Windows ne le relance pas dans ce cas.
 fn helper_fails() -> Check {
-    for fault in ["plantage", "blocage"] {
+    let sp = Spaces::open();
+    let desktops = sp.count();
+    for fault in ["plantage", "blocage", "apres-creation"] {
         // SAFETY: banc à un seul fil actif à cet instant ; lu par le prototype lancé ensuite.
         unsafe { env::set_var("TABSPACE_PANNE", fault) };
         let s = trio()?;
         order(&format!("space {}", s.a.win.0));
         pause(if fault == "blocage" { 2900 } else { 500 });
-        ensure!(dump().contains("spaces_ok=false"), "{fault} : échec non détecté");
+        ensure!(until(|| dump().contains("spaces_ok=false")), "{fault} : échec non détecté");
+        ensure!(
+            until(|| sp.count() == desktops),
+            "{fault} : bureau orphelin, {:?} au lieu de {desktops:?}",
+            sp.count()
+        );
         let g = steady()?;
         let (x, y) = g.tab_point(1);
         click(x, y);

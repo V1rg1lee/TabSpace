@@ -1,0 +1,36 @@
+# Historique
+
+## 0.1.0 (en développement, décembre 2026)
+
+Première base de travail, tirée du prototype. Le prototype d'origine est intact sous l'étiquette `prototype-v0`.
+
+### Fiabilité
+
+- Chaque fenêtre est identifiée par son numéro, son processus et la date de création de celui-ci. Un numéro
+  repris par une autre fenêtre n'est plus confondu avec l'ancienne.
+- Journal de diagnostic : entrées, départs et leur raison, demandes de fermeture et leur origine, relances.
+- La croix d'un onglet agit au relâchement, et seulement si l'appui a commencé dessus. Avant, un simple appui
+  fermait la fenêtre, sans trace.
+- Le gardien est relancé s'il est tué. Il ne rejoue plus que le journal du programme qu'il surveillait.
+- Une réduction incomplète est repérée, consignée et relancée jusqu'à six fois.
+- Une fenêtre détruite n'est plus prise pour une fenêtre cachée par son application.
+- Un seul TabSpace par session, même avec deux lancements simultanés. `restore` arrête proprement un TabSpace en
+  marche au lieu de défaire ses groupes dans son dos.
+- Fermeture de session Windows prise en compte.
+
+### Nouveautés
+
+- Groupes mémorisés, reformés au lancement et complétés au retour d'une fenêtre attendue.
+- Réglages : thème, hauteur de barre, regroupement, raccourcis, applications exclues.
+- Couleurs de Windows : clair, sombre, accentuation, contraste élevé.
+- Onglets déplaçables au clavier ; sélecteur utilisable au clavier.
+- Groupe recalé après un changement d'écran, de résolution ou de densité.
+
+### Organisation
+
+- Un seul fichier devenu des modules séparés (`ARCHITECTURE.md`). Banc de comparaison avec WindowTabs.
+
+## Prototype (25 décembre 2026)
+
+Onglets, déplacement, redimensionnement, agrandissement, réduction, plein écran, détachement, bureaux virtuels,
+gardien. Rapport : `docs/recherche/rapport-tabspace.md`.

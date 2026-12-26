@@ -204,7 +204,8 @@ impl Helper {
     /// Bien au-delà des 50 ms habituelles, sans figer l'interface si l'Explorateur ne répond pas.
     const LIMIT: Duration = Duration::from_millis(2500);
 
-    fn ask(args: &[String]) -> Option<String> {
+    /// Lance l'auxiliaire. Renvoie sa réussite et ce qu'il a eu le temps d'écrire.
+    fn run(args: &[String]) -> Option<(bool, String)> {
         const NO_WINDOW: u32 = 0x0800_0000;
         let mut child = Command::new(env::current_exe().ok()?)
             .arg(Self::ARG)
@@ -219,33 +220,42 @@ impl Helper {
             if began.elapsed() > Self::LIMIT {
                 // Notre propre processus auxiliaire, sans rien à perdre.
                 let _ = child.kill();
-                return None;
+                break;
             }
             thread::sleep(Duration::from_millis(5));
         }
-        let out = child.wait_with_output().ok().filter(|o| o.status.success())?;
-        String::from_utf8(out.stdout).ok()
+        let out = child.wait_with_output().ok()?;
+        Some((out.status.success(), String::from_utf8(out.stdout).ok()?))
+    }
+    fn done(args: &[String]) -> bool {
+        Self::run(args).is_some_and(|r| r.0)
     }
     /// Crée un bureau et relève celui de chaque fenêtre, sans rien déplacer.
     pub fn prepare(wins: &[Win]) -> Option<Prepared> {
         let mut args = vec!["creer".to_owned()];
         args.extend(wins.iter().map(|w| w.0.to_string()));
+        let (ok, text) = Self::run(&args)?;
         let ids: Vec<u128> =
-            Self::ask(&args)?.split_whitespace().map(|s| u128::from_str_radix(s, 16)).collect::<Result<_, _>>().ok()?;
+            text.split_whitespace().map(|s| u128::from_str_radix(s, 16)).collect::<Result<_, _>>().ok()?;
         let (&desktop, origins) = ids.split_first()?;
-        (origins.len() == wins.len()).then(|| Prepared { desktop, origins: origins.to_vec() })
+        if ok && origins.len() == wins.len() {
+            return Some(Prepared { desktop, origins: origins.to_vec() });
+        }
+        // Mort après avoir créé le bureau : sans ce ménage, il resterait vide et sans propriétaire.
+        Self::remove(&[desktop], 0);
+        None
     }
     /// Déplace des fenêtres, chacune vers le bureau indiqué.
     pub fn send(moves: &[(Win, u128)]) -> bool {
         let mut args = vec!["deplacer".to_owned()];
         args.extend(moves.iter().map(|(w, d)| format!("{}:{d:x}", w.0)));
-        Self::ask(&args).is_some()
+        Self::done(&args)
     }
     /// Supprime des bureaux créés par le prototype.
     pub fn remove(desktops: &[u128], fallback: u128) -> bool {
         let mut args = vec!["retirer".to_owned(), format!("{fallback:x}")];
         args.extend(desktops.iter().map(|d| format!("{d:x}")));
-        Self::ask(&args).is_some()
+        Self::done(&args)
     }
 }
 
@@ -265,6 +275,9 @@ pub fn serve(args: &[String]) -> bool {
             let origins: Vec<String> = wins.iter().map(|&w| format!("{:x}", sp.desktop_of(w))).collect();
             let Some(id) = sp.create() else { return false };
             println!("{id:x} {}", origins.join(" "));
+            if env::var("TABSPACE_PANNE").as_deref() == Ok("apres-creation") {
+                std::process::abort();
+            }
             true
         }
         "deplacer" => rest.iter().all(|s| {

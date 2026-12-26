@@ -302,6 +302,11 @@ impl App {
             if !Helper::send(&moves) {
                 self.spaces_failed("déplacement vers le bureau");
             }
+        } else {
+            // Sans journal, rien ne garantirait le retour des fenêtres.
+            self.journal.desktops.retain(|&d| d != p.desktop);
+            Helper::remove(&[p.desktop], 0);
+            self.notify("Impossible d'écrire le journal de récupération : le groupe n'a pas été déplacé.");
         }
     }
 

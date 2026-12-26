@@ -1,4 +1,4 @@
-﻿# Construit le prototype et place tabspace.exe dans ce dossier.
+﻿# Construit TabSpace et place les exécutables dans ce dossier.
 # Le dossier intermédiaire est court exprès : le chemin de ce projet dépasse la limite de link.exe.
 $ErrorActionPreference = 'Stop'
 $sortie = Join-Path $env:TEMP 'tabspace-build'
