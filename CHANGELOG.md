@@ -2,6 +2,7 @@
 
 ## Not released
 
+- TabSpace is open source, under the MIT license.
 - The logo near the clock is as large as its neighbours: no margin around the drawing, and an image of 20 pixels instead
   of 16 at 100 %.
 

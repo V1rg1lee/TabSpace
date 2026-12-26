@@ -2,15 +2,24 @@
 
 # TabSpace
 
-Workspace manager for Windows 11: tabs that gather the windows of any applications. Development version 0.1.1,
-for personal use, not released.
+Workspace manager for Windows 11: tabs that gather the windows of any applications. Free and open source, under
+the [MIT license](LICENSE).
+
+Version 0.1.1 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
 applications stay open and go back to their place.
 
 ## Install
 
-You need Windows 11, Rust 1.88 or later and the C++ tools of Visual Studio. Build, from this folder:
+You need Windows 11, Git, Rust 1.88 or later and the C++ tools of Visual Studio. Get the source:
+
+```powershell
+git clone https://github.com/V1rg1lee/TabSpace.git "$env:USERPROFILE\Documents\TabSpace"
+```
+
+Build, from that folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
@@ -94,3 +103,7 @@ Run it from this folder. Other series: `drag`, `crashes`, `groups`, `desktops`, 
 
 [Status](docs/STATUS.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+[MIT](LICENSE): use, change and share it freely, keep the copyright notice. There is no warranty.
