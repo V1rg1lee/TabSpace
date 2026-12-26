@@ -26,6 +26,11 @@ impl Hold {
     fn title_bar(f: Rect) -> Self {
         Self::on((f.l + 300, f.t + 14))
     }
+    /// Lets the application catch up, as a hand does. Released within a few milliseconds of the last step,
+    /// Windows itself may lose that step, with or without TabSpace.
+    fn rest(self) {
+        pause(200);
+    }
     fn by(&mut self, dx: i32, dy: i32, steps: i32) {
         let from = self.at;
         for i in 1..=steps {
@@ -293,13 +298,13 @@ pub fn drag_by_the_bar() -> Check {
     h.by(90, 70, 14);
     alone(&g, s.a.win)?;
     h.by(-30, 10, 6);
-    drop(h);
+    h.rest();
     let g2 = together()?;
     ensure!(g2.frame == g.frame.offset(60, 80), "from {:?} to {:?}", g.frame, g2.frame);
     let mut h = Hold::on((g2.frame.r - 1, g2.frame.b - 1));
     h.by(120, 80, 14);
     alone(&g2, s.a.win)?;
-    drop(h);
+    h.rest();
     let g3 = together()?;
     ensure!((g3.frame.w() - g2.frame.w() - 120).abs() <= 2, "width {} then {}", g2.frame.w(), g3.frame.w());
     Ok(())
