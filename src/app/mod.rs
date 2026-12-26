@@ -7,18 +7,28 @@
 mod bar;
 mod commands;
 mod groups;
+pub mod guard;
 mod menu;
+mod persist;
 mod picker;
 mod placement;
+mod registry;
 
-use crate::model::geom::{Rect, filled, fit_below_bar, scale, tab_rects};
+use crate::model::geom::{Rect, bring_into, filled, fit_below_bar, scale, tab_rects};
+use crate::model::session::{self, Awaited, SavedGroup, Slot};
+use crate::model::settings::{BarSize, Regroup, Settings, ThemeChoice};
 use crate::model::tabs::{Step, Tabs};
-use crate::platform::gfx::{Align, Canvas, Face, IconId, Theme};
+use crate::platform::gfx::{Align, Canvas, Face};
+use crate::platform::theme::Theme;
 use crate::platform::window::{self as win, Monitor, Win, ZOrder, wide};
 use crate::recovery;
-use crate::recovery::journal::{Journal, journal_path};
+use crate::recovery::diary::Diary;
+use crate::recovery::journal::{Journal, journal_path, state_dir};
 use crate::spaces::Helper;
+use groups::Why;
+use menu::{Choice, Menu};
 use picker::Picker;
+use registry::{Asked, Member, Registry};
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::fmt::Write as _;
@@ -27,35 +37,32 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 use std::{fs, mem, ptr};
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
-use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_NORMAL;
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows_sys::Win32::System::Threading::SetProcessShutdownParameters;
 use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
 use windows_sys::Win32::UI::Controls::WM_MOUSELEAVE;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, MOD_SHIFT, RegisterHotKey, ReleaseCapture, SetCapture, TME_LEAVE,
-    TRACKMOUSEEVENT, TrackMouseEvent, VK_LEFT, VK_RIGHT,
+    TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VK_LEFT, VK_RIGHT,
 };
 use windows_sys::Win32::UI::Shell::{
-    NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW, SHFILEINFOW, SHGFI_ICON, SHGFI_SMALLICON,
-    SHGetFileInfoW, Shell_NotifyIconW,
+    NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW, Shell_NotifyIconW,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CREATESTRUCTW, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow,
     DispatchMessageW, EVENT_OBJECT_CLOAKED, EVENT_OBJECT_DESTROY, EVENT_OBJECT_HIDE, EVENT_OBJECT_LOCATIONCHANGE,
     EVENT_OBJECT_NAMECHANGE, EVENT_OBJECT_UNCLOAKED, EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_MINIMIZEEND,
-    EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MOVESIZEEND, EVENT_SYSTEM_MOVESIZESTART, GA_ROOTOWNER, GWL_STYLE,
-    GetAncestor, GetMessageW, GetWindowLongPtrW, IDC_ARROW, IDI_APPLICATION, KillTimer, LoadCursorW, LoadIconW,
-    MA_NOACTIVATE, MF_GRAYED, MF_SEPARATOR, MF_STRING, MSG, PostMessageW, PostQuitMessage, RegisterClassW,
-    RegisterWindowMessageW, SW_HIDE, SW_SHOWNOACTIVATE, SetTimer, ShowWindow, TPM_NONOTIFY, TPM_RETURNCMD,
-    TrackPopupMenu, TranslateMessage, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP,
-    WM_CAPTURECHANGED, WM_COPYDATA, WM_HOTKEY, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONUP,
-    WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_TIMER, WNDCLASSW, WS_EX_LAYERED,
-    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP, WS_THICKFRAME,
+    EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MOVESIZEEND, EVENT_SYSTEM_MOVESIZESTART, GA_ROOTOWNER, GetAncestor,
+    GetMessageW, IDC_ARROW, IDI_APPLICATION, KillTimer, LoadCursorW, LoadIconW, MA_NOACTIVATE, MSG, PostMessageW,
+    PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SW_HIDE, SW_SHOWNOACTIVATE, SetTimer, ShowWindow,
+    TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, TranslateMessage, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
+    WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_COPYDATA, WM_DISPLAYCHANGE, WM_DWMCOLORIZATIONCOLORCHANGED,
+    WM_ENDSESSION, WM_HOTKEY, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE,
+    WM_MOUSEWHEEL, WM_QUERYENDSESSION, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCOLORCHANGE, WM_TIMER, WNDCLASSW,
+    WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
 };
 
-/// Hauteur visible de la barre, en pixels logiques.
-const BAR: i32 = 36;
 /// Partie de la barre glissée sous la fenêtre, pour remplir ses coins arrondis.
 const TUCK: i32 = 10;
 /// Attente après le dernier mouvement avant de réaligner, en millisecondes.
@@ -64,6 +71,8 @@ const SETTLE_MS: u32 = 120;
 const FOLLOW_MS: u32 = 40;
 /// Durée pendant laquelle une annonce de premier plan peut encore concerner l'onglet précédent.
 const STALE: Duration = Duration::from_millis(400);
+/// Attente après un changement d'écran : Windows déplace encore les fenêtres.
+const DISPLAY_MS: u32 = 700;
 const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
 pub const CONTROL_CLASS: &str = "TabSpaceControle";
@@ -73,6 +82,7 @@ enum Timer {
     Settle = 0,
     Verify = 1,
     Follow = 2,
+    Display = 3,
 }
 
 #[derive(Debug)]
@@ -89,14 +99,11 @@ enum Event {
     TaskbarCreated,
     Theme,
     Picker(u32, usize, i32, i32),
-    Chosen(Menu, usize),
-}
-
-/// Menu à ouvrir une fois le contrôleur libéré, car Windows y fait tourner sa propre boucle.
-#[derive(Debug, Clone, Copy)]
-enum Menu {
-    Tray,
-    Tab(u32, Win),
+    Chosen(Menu, Option<Choice>),
+    Display,
+    Guard(guard::News),
+    /// Fermeture de la session Windows annoncée (vrai) ou annulée (faux).
+    Ending(bool),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -148,14 +155,6 @@ struct Group {
     drop_hint: bool,
 }
 
-#[derive(Debug)]
-struct Look {
-    title: String,
-    icon: IconId,
-}
-
-type Hooks = ([HWINEVENTHOOK; 3], usize);
-
 /// Compteurs exposés au banc d'essai.
 #[derive(Debug, Default)]
 struct Stats {
@@ -169,14 +168,16 @@ struct App {
     control: Win,
     groups: Vec<Group>,
     next_id: u32,
-    looks: HashMap<Win, Look>,
-    hooks: HashMap<(u32, u32), Hooks>,
-    /// Fenêtres au format fixe : seule leur position est suivie.
-    rigid: Vec<Win>,
-    /// Applications (Electron surtout) qui refusent de laisser la place de la barre une fois
-    /// agrandies : elles remplissent l'écran comme des fenêtres normales.
-    stubborn: Vec<Win>,
+    reg: Registry,
     journal: Journal,
+    diary: Diary,
+    settings: Settings,
+    /// Groupes mémorisés dont des fenêtres manquent encore.
+    waiting: Vec<Awaited>,
+    /// Dernier état des groupes écrit sur le disque.
+    written: Vec<SavedGroup>,
+    /// Windows ferme la session, ou nous quittons : les groupes mémorisés ne bougent plus.
+    ending: bool,
     /// Faux après un échec des interfaces internes : la commande est alors grisée.
     spaces_ok: bool,
     drag: Option<Drag>,
@@ -184,6 +185,8 @@ struct App {
     pending: Option<(Win, Instant)>,
     /// Onglet dont la croix vient d'être cliquée.
     closing: Option<Win>,
+    /// Onglet sur la croix duquel le bouton est enfoncé.
+    pressed: Option<Win>,
     trace: Option<PathBuf>,
     born: Instant,
     theme: Theme,
@@ -204,13 +207,13 @@ fn dispatch(ev: Event) {
             let app = app.as_mut()?;
             while let Some(ev) = QUEUE.with(|q| q.borrow_mut().pop_front()) {
                 if let Some(menu) = app.handle(ev) {
-                    return Some((menu, app.control, app.spaces_ok));
+                    return Some((menu, app.menu_items(menu), app.control));
                 }
             }
             None
         });
-        let Some((menu, control, can_move)) = menu else { return };
-        let choice = menu::open_menu(menu, control, can_move);
+        let Some((menu, items, control)) = menu else { return };
+        let choice = menu::open(&items, control);
         QUEUE.with(|q| q.borrow_mut().push_back(Event::Chosen(menu, choice)));
     }
 }
@@ -228,7 +231,7 @@ const fn low(l: LPARAM) -> (i32, i32) {
 unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_MOUSEACTIVATE => return MA_NOACTIVATE as LRESULT,
-        WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_MBUTTONUP | WM_RBUTTONUP | WM_MOUSELEAVE => {
+        WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_MBUTTONUP | WM_RBUTTONUP | WM_MOUSELEAVE => {
             let (x, y) = low(l);
             dispatch(Event::Bar(m, Win::from_hwnd(h), x, y));
             return 0;
@@ -261,7 +264,14 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         WM_MOUSEMOVE | WM_LBUTTONUP | WM_CAPTURECHANGED => dispatch(Event::Captured(m)),
         WM_TIMER => dispatch(Event::Timer(w)),
         WM_HOTKEY => dispatch(Event::Hotkey(w)),
-        WM_SETTINGCHANGE => dispatch(Event::Theme),
+        WM_SETTINGCHANGE | WM_SYSCOLORCHANGE | WM_DWMCOLORIZATIONCOLORCHANGED => dispatch(Event::Theme),
+        WM_DISPLAYCHANGE => dispatch(Event::Display),
+        guard::GUARD => dispatch(Event::Guard(guard::News::from_wparam(w))),
+        WM_QUERYENDSESSION => {
+            dispatch(Event::Ending(true));
+            return 1;
+        }
+        WM_ENDSESSION => dispatch(Event::Ending(w != 0)),
         DRAIN => dispatch(Event::Nothing),
         TRAY => dispatch(Event::Tray(l as u32 & 0xffff)),
         WM_COPYDATA => {
@@ -362,7 +372,9 @@ impl App {
                 1 => self.step(Step::Next),
                 2 => self.step(Step::Previous),
                 3 => self.open_picker(None),
-                _ => self.quit(),
+                4 => self.quit(),
+                5 => self.shift(Step::Next),
+                _ => self.shift(Step::Previous),
             },
             Event::Command(c) => self.command(&c),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
@@ -372,8 +384,15 @@ impl App {
                 self.tray(NIM_ADD);
                 self.spaces_ok = true;
             }
+            Event::Display => self.on_display(),
+            Event::Guard(news) => self.on_guard(news),
+            Event::Ending(on) => {
+                self.save_session();
+                self.ending = on;
+                self.diary.note(if on { "fermeture de la session Windows" } else { "fermeture de session annulée" });
+            }
             Event::Theme => {
-                let theme = Theme::current();
+                let theme = Theme::current(self.settings.theme);
                 if theme != self.theme {
                     self.theme = theme;
                     (0..self.groups.len()).for_each(|g| self.render(g));
@@ -385,6 +404,40 @@ impl App {
             Event::Chosen(menu, choice) => self.on_choice(menu, choice),
         }
         None
+    }
+
+    /// Hauteur visible de la barre sur un écran de densité `dpi`.
+    fn bar_height(&self, dpi: u32) -> i32 {
+        scale(self.settings.bar.height(), dpi)
+    }
+
+    /// Réserve ou rend les raccourcis clavier, selon le réglage.
+    fn bind_keys(&self) {
+        let mods = MOD_CONTROL | MOD_ALT;
+        // Pas de chiffres : sur un clavier français, AltGr vaut Ctrl+Alt et sert à taper # { [ | @ ].
+        let keys = [
+            (1, mods, VK_RIGHT, "Ctrl+Alt+Droite"),
+            (2, mods, VK_LEFT, "Ctrl+Alt+Gauche"),
+            (3, mods | MOD_NOREPEAT, b'G'.into(), "Ctrl+Alt+G"),
+            (4, mods | MOD_SHIFT | MOD_NOREPEAT, b'Q'.into(), "Ctrl+Alt+Maj+Q"),
+            (5, mods | MOD_SHIFT, VK_RIGHT, "Ctrl+Alt+Maj+Droite"),
+            (6, mods | MOD_SHIFT, VK_LEFT, "Ctrl+Alt+Maj+Gauche"),
+        ];
+        let mut taken = Vec::new();
+        for (id, mods, key, name) in keys {
+            // SAFETY: appels sans pointeur sur notre fenêtre.
+            unsafe {
+                UnregisterHotKey(self.control.hwnd(), id);
+                if self.settings.hotkeys && RegisterHotKey(self.control.hwnd(), id, mods, key.into()) == 0 {
+                    taken.push(name);
+                }
+            }
+        }
+        if !taken.is_empty() {
+            let text = format!("Raccourcis déjà pris par un autre programme : {}.", taken.join(", "));
+            self.diary.note(&text);
+            self.notify(&text);
+        }
     }
 
     fn group_of(&self, w: Win) -> Option<usize> {
@@ -404,9 +457,7 @@ impl App {
 
     fn on_window(&mut self, ev: u32, w: Win) {
         if ev == EVENT_SYSTEM_FOREGROUND {
-            if self.groups.iter().any(|g| g.tabs.items().iter().any(|t| !t.exists())) {
-                self.sweep();
-            }
+            self.sweep();
             let w = root_owner(w);
             if let Some((_, t)) = self.pending.take_if(|p| p.0 == w) {
                 self.stats.switches.push(t.elapsed().as_secs_f64() * 1000.0);
@@ -425,6 +476,8 @@ impl App {
                 self.stack_heir(g);
                 // Windows peut annoncer la fenêtre avant de l'avoir remontée : on recontrôle après.
                 self.arm(g, Timer::Verify, SETTLE_MS);
+            } else if self.group_of(w).is_none() {
+                self.welcome(w);
             }
             return;
         }
@@ -439,14 +492,11 @@ impl App {
         };
         let active = self.groups[g].tabs.active() == w;
         match ev {
-            EVENT_OBJECT_DESTROY => self.leave(w),
-            EVENT_OBJECT_HIDE if !w.visible() => self.leave(w),
+            EVENT_OBJECT_DESTROY => self.leave(w, Why::Destroyed),
+            EVENT_OBJECT_HIDE => self.sweep(),
             EVENT_OBJECT_LOCATIONCHANGE if active => self.follow(g),
             EVENT_OBJECT_NAMECHANGE => {
-                let title = w.title();
-                if self.looks.get(&w).is_some_and(|l| l.title != title) {
-                    let look = self.look(w);
-                    self.looks.insert(w, look);
+                if self.reg.reread(w) {
                     self.render(g);
                 }
             }
@@ -470,6 +520,8 @@ impl App {
                 self.groups[g].minimized = true;
                 self.show_bar(g, false);
                 self.groups[g].tabs.items().iter().filter(|&&o| o != w).for_each(|o| o.minimize());
+                self.groups[g].tries = 0;
+                self.arm(g, Timer::Verify, SETTLE_MS * 2);
             }
             EVENT_SYSTEM_MINIMIZEEND if self.groups[g].minimized => {
                 let gr = &mut self.groups[g];
@@ -495,7 +547,7 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
     unsafe { SetWinEventHook(first, last, ptr::null_mut(), Some(on_win_event), pid, tid, flags) }
 }
 
-/// Fait tourner le prototype jusqu'à ce que l'utilisateur quitte.
+/// Fait tourner TabSpace jusqu'à ce que l'utilisateur quitte.
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let classes: [(&str, Proc); 3] =
@@ -515,47 +567,50 @@ pub fn run() {
         }
     }
     let control = create_window(CONTROL_CLASS, WS_EX_TOOLWINDOW);
-    let app = App {
+    let diary = Diary::new(state_dir());
+    diary.note(&format!("démarrage de TabSpace {}", env!("CARGO_PKG_VERSION")));
+    let settings = persist::load_settings(&diary);
+    let me = std::process::id();
+    let mut app = App {
         control,
         groups: Vec::new(),
         next_id: 1,
-        looks: HashMap::new(),
-        hooks: HashMap::new(),
-        rigid: Vec::new(),
-        stubborn: Vec::new(),
-        journal: Journal::default(),
+        reg: Registry::default(),
+        journal: Journal { owner: win::process_birth(me).map(|b| (me, b)), ..Journal::default() },
+        diary,
+        theme: Theme::current(settings.theme),
+        settings,
+        waiting: Vec::new(),
+        written: Vec::new(),
+        ending: false,
         spaces_ok: true,
         drag: None,
         picker: None,
         pending: None,
         closing: None,
+        pressed: None,
         trace: std::env::var_os("TABSPACE_TRACE").map(PathBuf::from),
         born: Instant::now(),
-        theme: Theme::current(),
         stats: Stats::default(),
     };
+    guard::keep(control);
     app.tray(NIM_ADD);
+    app.bind_keys();
+    // SAFETY: appel sans pointeur. Demande à être prévenu avant les autres programmes de la fermeture de
+    // la session : sinon les groupes mémorisés se videraient à mesure que les applications partent.
+    unsafe { SetProcessShutdownParameters(0x3ff, 0) };
+    app.recall();
     APP.with(|a| *a.borrow_mut() = Some(app));
+    // Traite les ordres arrivés pendant la reprise des groupes.
+    dispatch(Event::Nothing);
     let _global = [
         hook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, 0, 0),
         hook(EVENT_SYSTEM_MOVESIZESTART, EVENT_SYSTEM_MOVESIZEEND, 0, 0),
         hook(EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MINIMIZEEND, 0, 0),
     ];
-    let mods = MOD_CONTROL | MOD_ALT;
-    let keys = [
-        (1, mods, VK_RIGHT),
-        (2, mods, VK_LEFT),
-        (3, mods | MOD_NOREPEAT, b'G'.into()),
-        (4, mods | MOD_SHIFT | MOD_NOREPEAT, b'Q'.into()),
-    ];
     let mut m = MSG::default();
     // SAFETY: boucle de messages standard ; `m` est valide en écriture.
     unsafe {
-        for (id, mods, key) in keys {
-            if RegisterHotKey(control.hwnd(), id, mods, key.into()) == 0 {
-                eprintln!("raccourci {id} déjà pris par un autre programme");
-            }
-        }
         while GetMessageW(&mut m, ptr::null_mut(), 0, 0) > 0 {
             TranslateMessage(&m);
             DispatchMessageW(&m);

@@ -14,7 +14,7 @@ impl App {
         }
         if gr.minimized || w.minimized() {
             w.unminimize();
-        } else if !self.rigid.contains(&w) && w.visible_rect() != Some(frame) {
+        } else if !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
             w.place(frame, ZOrder::Keep);
         }
         if !w.activate() && win::foreground() != w {
@@ -54,7 +54,7 @@ impl App {
                 w.unminimize();
                 continue;
             }
-            let target = if self.rigid.contains(&w) {
+            let target = if self.reg.rigid(w) {
                 let Some(v) = w.visible_rect() else { continue };
                 Rect::new(frame.l, frame.t, frame.l + v.w(), frame.t + v.h())
             } else {
@@ -89,7 +89,7 @@ impl App {
         if active.zoomed() != (owner == Some(active)) {
             return self.settle(g);
         }
-        let rigid = self.rigid.contains(&active);
+        let rigid = self.reg.rigid(active);
         let gr = &mut self.groups[g];
         let old = gr.frame;
         // Agrandie, la fenêtre passe par des positions transitoires et peut déborder d'un pixel
@@ -111,7 +111,7 @@ impl App {
                 }
             } else {
                 for &w in self.groups[g].tabs.items() {
-                    if w != active && !w.hung() && !self.rigid.contains(&w) {
+                    if w != active && !w.hung() && !self.reg.rigid(w) {
                         w.place(now, ZOrder::Below(bar));
                     }
                 }
@@ -144,12 +144,12 @@ impl App {
         let gr = &self.groups[g];
         let Some(v) = active.visible_rect() else { return };
         let m = Monitor::at_rect(v);
-        let (bar, zoomed) = (scale(BAR, m.dpi), active.zoomed());
+        let (bar, zoomed) = (self.bar_height(m.dpi), active.zoomed());
         let full = filled(m.work, bar);
         let mut leaving = None;
         let (maximized, frame) = match gr.maximized {
             None if zoomed => {
-                let owner = Some(active).filter(|w| !self.stubborn.contains(w));
+                let owner = Some(active).filter(|w| !self.reg.stubborn(*w));
                 if owner.is_none() {
                     leaving = Some(active);
                     active.unminimize();
@@ -161,7 +161,7 @@ impl App {
             Some(x) if zoomed => (Some(x), full),
             // Seul l'onglet agrandi sait revenir en arrière ; un autre onglet, simplement étiré, reste étiré.
             Some(x) if x.owner != Some(active) && v.close_to(full, 1) => (Some(x), full),
-            _ if self.rigid.contains(&active) => (None, gr.frame),
+            _ if self.reg.rigid(active) => (None, gr.frame),
             _ if gr.settling => (None, gr.frame),
             _ => (None, fit_below_bar(v, m.work, bar)),
         };
@@ -180,7 +180,10 @@ impl App {
         self.sweep();
         let Some(gr) = self.groups.get_mut(g) else { return };
         gr.settling = false;
-        if gr.minimized || gr.interactive || gr.fullscreen {
+        if gr.minimized {
+            return self.finish_minimizing(g);
+        }
+        if gr.interactive || gr.fullscreen {
             return;
         }
         // Le premier plan réel fait foi si une annonce s'est perdue.
@@ -193,13 +196,13 @@ impl App {
             .tabs
             .items()
             .iter()
-            .filter(|w| !self.rigid.contains(w) && !w.hung())
+            .filter(|w| !self.reg.rigid(**w) && !w.hung())
             .filter_map(|&w| w.visible_rect().filter(|v| !v.close_to(frame, 1)).map(|v| (w, v)))
             .collect();
         if let Some(m) = gr.maximized.as_mut()
             && let Some(w) = m.owner.take_if(|o| off.iter().any(|x| x.0 == *o))
         {
-            self.stubborn.push(w);
+            self.reg.set_stubborn(w);
             gr.unzooming = Some(w);
             w.unminimize();
             return self.arm(g, Timer::Verify, SETTLE_MS);
@@ -207,6 +210,7 @@ impl App {
         if off.is_empty() {
             gr.tries = 0;
             self.refresh(g);
+            self.save_session();
             return self.stack_heir(g);
         }
         gr.tries += 1;
@@ -229,7 +233,7 @@ impl App {
             }
             // Taille plafonnée par l'application : on n'insiste plus.
             5.. if gr.maximized.is_none() => {
-                self.rigid.extend(off.iter().map(|o| o.0));
+                off.iter().for_each(|o| self.reg.set_rigid(o.0));
                 return self.refresh(g);
             }
             6.. => {
@@ -242,10 +246,70 @@ impl App {
         self.arm(g, Timer::Verify, SETTLE_MS << if answered { 1 } else { tries.min(3) });
     }
 
+    /// Le groupe est réduit : une application lente ou bousculée a pu rester affichée.
+    fn finish_minimizing(&mut self, g: usize) {
+        let gr = &mut self.groups[g];
+        let left: Vec<Win> = gr.tabs.items().iter().copied().filter(|w| !w.minimized()).collect();
+        if left.is_empty() {
+            gr.tries = 0;
+            return;
+        }
+        gr.tries += 1;
+        let tries = gr.tries;
+        for w in left {
+            let hung = if w.hung() { " (ne répond pas)" } else { "" };
+            let who = self.reg.get(w).map(Member::label).unwrap_or_default();
+            self.diary.note(&format!("réduction incomplète, essai {tries} : {who}{hung}"));
+            w.minimize();
+        }
+        if tries < 6 {
+            self.arm(g, Timer::Verify, SETTLE_MS << tries.min(3));
+        }
+    }
+
+    /// Les écrans ont changé (branchement, veille, résolution, densité).
+    pub(super) fn on_display(&mut self) {
+        self.diary.note("écrans modifiés");
+        for g in 0..self.groups.len() {
+            self.arm(g, Timer::Display, DISPLAY_MS);
+        }
+    }
+
+    /// Windows a fini de replacer les fenêtres : le groupe se cale sur sa fenêtre active.
+    fn adapt_to_display(&mut self, g: usize) {
+        let gr = &self.groups[g];
+        let active = gr.tabs.active();
+        let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen) else { return };
+        let m = Monitor::at_rect(v);
+        let bar = self.bar_height(m.dpi);
+        let gr = &mut self.groups[g];
+        gr.frame = if gr.maximized.is_some() {
+            filled(m.work, bar)
+        } else {
+            fit_below_bar(bring_into(v, m.work), m.work, bar)
+        };
+        gr.interactive = false;
+        gr.tries = 0;
+        self.align(g);
+        self.arm(g, Timer::Verify, SETTLE_MS);
+    }
+
+    /// Déplace l'onglet actif d'un cran dans la barre.
+    pub(super) fn shift(&mut self, s: Step) {
+        let front = root_owner(win::foreground());
+        let Some(g) = self.group_of(front) else { return };
+        let tabs = &mut self.groups[g].tabs;
+        let to = tabs.position(tabs.neighbour(s)).unwrap_or(0);
+        if tabs.reorder(front, to) {
+            self.render(g);
+            self.save_session();
+        }
+    }
+
     /// Une fenêtre choisie par Alt+Tab ou la barre des tâches reprend le cadre du groupe.
     pub(super) fn follow_if_moved(&mut self, g: usize, w: Win) {
         let gr = &self.groups[g];
-        if !gr.fullscreen && !self.rigid.contains(&w) && w.visible_rect() != Some(gr.frame) {
+        if !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.frame) {
             self.align(g);
             self.arm(g, Timer::Verify, SETTLE_MS);
         }
@@ -258,6 +322,7 @@ impl App {
         match id & 3 {
             x if x == Timer::Settle as usize => self.settle(g),
             x if x == Timer::Verify as usize => self.verify(g),
+            x if x == Timer::Display as usize => self.adapt_to_display(g),
             _ => {
                 self.groups[g].following = false;
                 self.align(g);

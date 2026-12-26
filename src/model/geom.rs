@@ -59,6 +59,13 @@ pub fn fit_below_bar(frame: Rect, work: Rect, bar: i32) -> Rect {
     Rect { t: top, b: frame.b.max(top + bar * 2), ..frame }
 }
 
+/// Ramène dans la zone de travail un cadre mémorisé, dont l'écran a pu disparaître.
+pub fn bring_into(frame: Rect, work: Rect) -> Rect {
+    let (w, h) = (frame.w().clamp(1, work.w().max(1)), frame.h().clamp(1, work.h().max(1)));
+    let (l, t) = (frame.l.clamp(work.l, work.r - w), frame.t.clamp(work.t, work.b - h));
+    Rect::new(l, t, l + w, t + h)
+}
+
 /// Cadre d'un groupe agrandi : toute la zone de travail moins la barre.
 pub const fn filled(work: Rect, bar: i32) -> Rect {
     Rect::new(work.l, work.t + bar, work.r, work.b)
@@ -95,6 +102,16 @@ mod tests {
         assert_eq!(got, Rect::new(0, 36, 960, 1032));
         let low = Rect::new(10, 200, 500, 600);
         assert_eq!(fit_below_bar(low, work, 36), low);
+    }
+
+    #[test]
+    fn a_frame_from_a_missing_monitor_comes_back_whole() {
+        let work = Rect::new(0, 0, 1920, 1032);
+        for f in [Rect::new(5000, 40, 5800, 600), Rect::new(-3000, -900, -100, 2000), Rect::default()] {
+            assert!(work.covers(bring_into(f, work)), "{f:?}");
+        }
+        let inside = Rect::new(10, 20, 500, 600);
+        assert_eq!(bring_into(inside, work), inside);
     }
 
     #[test]

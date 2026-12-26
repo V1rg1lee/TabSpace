@@ -7,13 +7,13 @@ impl Group {
         Monitor::at_rect(self.frame)
     }
     /// Zone sensible de la barre dans ses propres coordonnées.
-    pub(super) fn strip(&self) -> (Rect, u32) {
+    pub(super) fn strip(&self, bar: BarSize) -> (Rect, u32) {
         let dpi = self.monitor().dpi;
         let w = self.canvas.as_ref().map_or(0, |c| c.w);
-        (Rect::new(0, 0, w, scale(BAR, dpi)), dpi)
+        (Rect::new(0, 0, w, scale(bar.height(), dpi)), dpi)
     }
-    pub(super) fn hit(&self, x: i32, y: i32) -> Option<Hit> {
-        let (strip, dpi) = self.strip();
+    pub(super) fn hit(&self, bar: BarSize, x: i32, y: i32) -> Option<Hit> {
+        let (strip, dpi) = self.strip(bar);
         if !strip.contains(x, y) {
             return None;
         }
@@ -51,13 +51,13 @@ impl App {
         }
         let active = gr.tabs.active();
         let mut under = gr.frame;
-        if self.rigid.contains(&active)
+        if self.reg.rigid(active)
             && let Some(v) = active.visible_rect()
         {
             under = v;
         }
         let dpi = gr.monitor().dpi;
-        let r = Rect::new(under.l, under.t - scale(BAR, dpi), under.r, under.t + scale(TUCK, dpi));
+        let r = Rect::new(under.l, under.t - self.bar_height(dpi), under.r, under.t + scale(TUCK, dpi));
         let resized = gr.canvas.as_ref().is_none_or(|c| (c.w, c.h) != (r.w(), r.h()));
         gr.bar.place_own(r, ZOrder::Below(active));
         if resized {
@@ -78,8 +78,10 @@ impl App {
     pub(super) fn render(&mut self, g: usize) {
         let th = self.theme;
         let gr = &mut self.groups[g];
-        let (strip, dpi) = gr.strip();
+        let (strip, dpi) = gr.strip(self.settings.bar);
         let s = |v| scale(v, dpi);
+        // En barre compacte, l'espace au-dessus des onglets diminue en premier.
+        let gap = if self.settings.bar == BarSize::Compact { 2 } else { 5 };
         let square = gr.maximized.is_some();
         let Some(c) = gr.canvas.as_mut() else { return };
         self.stats.renders += 1;
@@ -90,19 +92,23 @@ impl App {
         for (i, (r, w)) in rects.iter().zip(gr.tabs.items()).enumerate() {
             let hover = matches!(gr.hover, Some(Hit::Tab(h) | Hit::Close(h)) if h == i);
             if i == active {
-                c.fill(Rect::new(r.l, r.t + s(5), r.r, c.h), s(8), 0, th.tab);
+                c.fill(Rect::new(r.l, r.t + s(gap), r.r, c.h), s(8), 0, th.tab);
             } else if hover {
-                c.fill(Rect::new(r.l + s(2), r.t + s(6), r.r - s(2), r.b - s(3)), s(6), s(6), th.hover);
+                c.fill(Rect::new(r.l + s(2), r.t + s(gap + 1), r.r - s(2), r.b - s(3)), s(6), s(6), th.hover);
             } else if i + 1 != active {
-                c.fill(Rect::new(r.r - 1, r.t + s(12), r.r, r.b - s(9)), 0, 0, th.line);
+                c.fill(Rect::new(r.r - 1, r.t + s(gap + 6), r.r, r.b - s(9)), 0, 0, th.line);
             }
-            let Some(look) = self.looks.get(w) else { continue };
-            let mid = r.t + s(5) + (r.h() - s(5)) / 2;
-            c.icon(look.icon, r.l + s(12), mid - s(8), s(16));
+            let Some(look) = self.reg.get(*w) else { continue };
+            let mid = r.t + s(gap) + (r.h() - s(gap)) / 2;
+            if i == active {
+                // Même repère que dans les listes de Windows 11 : un trait court, couleur d'accentuation.
+                c.fill(Rect::new(r.l + s(4), mid - s(7), r.l + s(7), mid + s(7)), 1, 1, th.accent);
+            }
+            c.icon(look.icon.as_ref(), r.l + s(12), mid - s(8), s(16));
             let cross = r.w() > s(80) && (hover || i == active);
             let end = if cross { r.r - s(28) } else { r.r - s(8) };
             let ink = if i == active { th.text } else { th.dim };
-            c.text(&look.title, Rect::new(r.l + s(36), r.t + s(5), end, r.b), Face::Text, Align::Left, ink);
+            c.text(&look.title, Rect::new(r.l + s(36), r.t + s(gap), end, r.b), Face::Text, Align::Left, ink);
             if cross {
                 let x = Rect::new(r.r - s(26), mid - s(10), r.r - s(6), mid + s(10));
                 if gr.hover == Some(Hit::Close(i)) {
@@ -112,7 +118,7 @@ impl App {
             }
         }
         let end = rects.last().map_or(0, |r| r.r);
-        let plus = Rect::new(end + s(6), s(8), end + s(32), s(33));
+        let plus = Rect::new(end + s(6), strip.h() / 2 - s(10), end + s(32), strip.h() / 2 + s(12));
         if gr.hover == Some(Hit::Plus) {
             c.fill(plus, s(5), s(5), th.hover);
         }
@@ -122,8 +128,11 @@ impl App {
 
     pub(super) fn on_bar(&mut self, m: u32, bar: Win, x: i32, y: i32) -> Option<Menu> {
         let g = self.groups.iter().position(|g| g.bar == bar)?;
-        let hit = self.groups[g].hit(x, y);
+        let hit = self.groups[g].hit(self.settings.bar, x, y);
         let gid = self.groups[g].id;
+        if m == WM_LBUTTONDOWN {
+            self.pressed = None;
+        }
         let tab = |i: usize| self.groups[g].tabs.items()[i];
         match (m, hit) {
             (WM_MOUSEMOVE | WM_MOUSELEAVE, _) => {
@@ -140,10 +149,14 @@ impl App {
                     self.render(g);
                 }
             }
-            (WM_LBUTTONDOWN, Some(Hit::Close(i))) => {
+            // Comme partout dans Windows, la croix agit au relâchement, et seulement si le bouton a été
+            // enfoncé sur elle : un onglet qui glisse sous le pointeur ne doit pas être fermé.
+            (WM_LBUTTONDOWN, Some(Hit::Close(i))) => self.pressed = Some(tab(i)),
+            (WM_LBUTTONUP, Some(Hit::Close(i))) => {
                 let w = tab(i);
-                self.closing = Some(w);
-                w.request_close();
+                if self.pressed.take() == Some(w) && self.reg.close(w, Asked::Cross) {
+                    self.closing = Some(w);
+                }
             }
             (WM_LBUTTONDOWN, Some(Hit::Plus)) => self.open_picker(Some(gid)),
             (WM_LBUTTONDOWN, Some(h)) => {
@@ -160,7 +173,10 @@ impl App {
                 // SAFETY: fenêtre de ce fil ; elle reçoit la souris jusqu'au relâchement.
                 unsafe { SetCapture(self.control.hwnd()) };
             }
-            (WM_MBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => tab(i).request_close(),
+            (WM_MBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => {
+                let w = tab(i);
+                self.reg.close(w, Asked::MiddleClick);
+            }
             (WM_RBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => return Some(Menu::Tab(gid, tab(i))),
             (WM_RBUTTONUP, _) => return Some(Menu::Tab(gid, self.groups[g].tabs.active())),
             _ => {}
@@ -201,18 +217,18 @@ impl App {
                         self.settle(g);
                     }
                 }
-                Drag::Tab { .. } => {}
+                Drag::Tab { .. } => self.save_session(),
             }
             return;
         }
         match drag {
             Drag::Tab { gid, win, x, y } => {
                 let Some(g) = self.index(gid) else { return };
-                let (strip, dpi) = self.groups[g].strip();
-                if (cy - y).abs() > scale(BAR, dpi) {
+                let (strip, dpi) = self.groups[g].strip(self.settings.bar);
+                if (cy - y).abs() > self.bar_height(dpi) {
                     let frame = self.groups[g].frame;
                     let dx = (x - frame.l).clamp(0, frame.w() - 1);
-                    self.leave(win);
+                    self.leave(win, Why::Detached);
                     win.activate();
                     self.drag = Some(Drag::Torn { win, dx, dy: scale(14, dpi) });
                     return self.on_captured(WM_MOUSEMOVE);

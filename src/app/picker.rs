@@ -1,18 +1,19 @@
 //! Sélecteur : liste les fenêtres ouvertes et laisse choisir celles à réunir.
 
 use super::*;
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_RETURN};
+use crate::platform::icon::Icon;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_DOWN, VK_ESCAPE, VK_RETURN, VK_SPACE, VK_UP};
 use windows_sys::Win32::UI::WindowsAndMessaging::{WA_INACTIVE, WS_EX_TOPMOST};
 
 /// Une fenêtre proposée.
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 pub struct Row {
     pub win: Win,
     pub title: String,
     pub app: String,
-    pub icon: IconId,
-    /// Faux pour une application lancée en administrateur, que Windows nous interdit de déplacer.
-    pub allowed: bool,
+    pub icon: Option<Icon>,
+    /// Raison pour laquelle cette fenêtre ne peut pas être groupée.
+    pub refused: Option<&'static str>,
 }
 
 /// Effet d'une action dans le sélecteur.
@@ -35,6 +36,7 @@ pub struct Picker {
     shown: usize,
     canvas: Canvas,
     dpi: u32,
+    theme: Theme,
     hover: Option<usize>,
 }
 
@@ -43,7 +45,7 @@ const ROW: i32 = 44;
 const FOOTER: i32 = 64;
 
 impl Picker {
-    pub fn open(win: Win, rows: Vec<Row>, target: Option<u32>) -> Self {
+    pub fn open(win: Win, rows: Vec<Row>, target: Option<u32>, theme: Theme) -> Self {
         let (x, y) = win::cursor();
         let m = Monitor::at_point(x, y);
         let s = |v| scale(v, m.dpi);
@@ -53,7 +55,8 @@ impl Picker {
         let (l, t) = (m.work.l + (m.work.w() - w) / 2, m.work.t + (m.work.h() - h) / 2);
         win.place_own(Rect::new(l, t, l + w, t + h), ZOrder::Keep);
         let canvas = Canvas::new(w, h, m.dpi);
-        let mut p = Self { win, target, rows, picked: Vec::new(), first: 0, shown, canvas, dpi: m.dpi, hover: None };
+        let mut p =
+            Self { win, target, rows, picked: Vec::new(), first: 0, shown, canvas, dpi: m.dpi, theme, hover: None };
         p.draw();
         p
     }
@@ -93,21 +96,45 @@ impl Picker {
         if self.button().contains(x, y) {
             return self.accept();
         }
-        if let Some(r) = self.row_at(x, y).map(|i| &self.rows[i]).filter(|r| r.allowed) {
+        self.toggle(self.row_at(x, y));
+        Outcome::Stay
+    }
+    /// Clavier : flèches pour parcourir, Espace pour cocher, Entrée pour valider, Échap pour annuler.
+    pub fn key(&mut self, vk: u16) -> Outcome {
+        match vk {
+            VK_ESCAPE => return Outcome::Cancel,
+            VK_RETURN => return self.accept(),
+            VK_SPACE => self.toggle(self.hover),
+            VK_DOWN | VK_UP if !self.rows.is_empty() => {
+                let last = self.rows.len() - 1;
+                let at = match self.hover {
+                    None => 0,
+                    Some(i) if vk == VK_DOWN => (i + 1).min(last),
+                    Some(i) => i.saturating_sub(1),
+                };
+                self.hover = Some(at);
+                self.first = self.first.clamp((at + 1).saturating_sub(self.shown), at);
+                self.draw();
+            }
+            _ => {}
+        }
+        Outcome::Stay
+    }
+    fn toggle(&mut self, row: Option<usize>) {
+        if let Some(r) = row.map(|i| &self.rows[i]).filter(|r| r.refused.is_none()) {
             match self.picked.iter().position(|&w| w == r.win) {
                 Some(i) => drop(self.picked.remove(i)),
                 None => self.picked.push(r.win),
             }
             self.draw();
         }
-        Outcome::Stay
     }
     pub fn accept(&self) -> Outcome {
         if self.picked.len() >= self.needed() { Outcome::Done(self.picked.clone()) } else { Outcome::Stay }
     }
 
     fn draw(&mut self) {
-        let th = Theme::current();
+        let th = self.theme;
         let dpi = self.dpi;
         let s = |v| scale(v, dpi);
         let whole = Rect::new(0, 0, self.canvas.w, self.canvas.h);
@@ -120,7 +147,7 @@ impl Picker {
             if self.target.is_some() { "Ajouter des fenêtres au groupe" } else { "Réunir des fenêtres en onglets" };
         c.text(head, Rect::new(s(20), s(8), whole.r, s(34)), Face::Strong, Align::Left, th.text);
         c.text(
-            "Cliquez dans l'ordre voulu. Échap pour annuler.",
+            "Cliquez, ou flèches et Espace, dans l'ordre voulu. Entrée pour valider.",
             Rect::new(s(20), s(30), whole.r, s(54)),
             Face::Text,
             Align::Left,
@@ -135,10 +162,10 @@ impl Picker {
             let tick = Rect::new(r.l + s(12), r.t + s(12), r.l + s(32), r.t + s(32));
             c.fill(tick, s(4), s(4), if order.is_some() { th.accent } else { th.line });
             if let Some(n) = order {
-                c.text(&(n + 1).to_string(), tick, Face::Strong, Align::Center, th.bar);
+                c.text(&(n + 1).to_string(), tick, Face::Strong, Align::Center, th.on_accent);
             }
-            c.icon(row.icon, r.l + s(44), r.t + s(12), s(20));
-            let ink = if row.allowed { th.text } else { th.dim };
+            c.icon(row.icon.as_ref(), r.l + s(44), r.t + s(12), s(20));
+            let ink = if row.refused.is_none() { th.text } else { th.dim };
             c.text(
                 &row.title,
                 Rect::new(r.l + s(76), r.t + s(4), r.r - s(8), r.t + s(24)),
@@ -146,16 +173,12 @@ impl Picker {
                 Align::Left,
                 ink,
             );
-            let sub = if row.allowed {
-                row.app.clone()
-            } else {
-                format!("{} (administrateur : non pris en charge)", row.app)
-            };
+            let sub = row.refused.map_or_else(|| row.app.clone(), |why| format!("{} ({why})", row.app));
             c.text(&sub, Rect::new(r.l + s(76), r.t + s(22), r.r - s(8), r.t + s(41)), Face::Text, Align::Left, th.dim);
         }
         c.fill(button, s(5), s(5), if ready { th.accent } else { th.line });
         let label = format!("Réunir ({})", self.picked.len());
-        c.text(&label, button, Face::Strong, Align::Center, if ready { th.bar } else { th.dim });
+        c.text(&label, button, Face::Strong, Align::Center, if ready { th.on_accent } else { th.dim });
         c.present(self.win, whole, s(10), s(10));
     }
 }
@@ -168,13 +191,20 @@ impl App {
             .filter(|&w| self.group_of(w).is_none())
             .map(|w| {
                 let pid = w.owner_ids().0;
-                let Look { title, icon } = self.look(w);
-                let app = win::process_path(pid).map_or_else(|| "?".into(), |p| stem(&p).to_owned());
-                Row { win: w, title, app, icon, allowed: !win::is_elevated(pid) }
+                let path = win::process_path(pid);
+                let app = path.as_deref().map_or("?", stem).to_owned();
+                let refused = if win::is_elevated(pid) {
+                    Some("administrateur : non pris en charge")
+                } else if path.is_some_and(|p| self.settings.excludes(&p)) {
+                    Some("application exclue")
+                } else {
+                    None
+                };
+                Row { win: w, title: w.title(), app, icon: Icon::of(w), refused }
             })
             .collect();
         let w = create_window("TabSpaceChoix", WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
-        self.picker = Some(Picker::open(w, rows, target));
+        self.picker = Some(Picker::open(w, rows, target, self.theme));
         // SAFETY: fenêtre de ce fil.
         unsafe { ShowWindow(w.hwnd(), SW_SHOWNOACTIVATE) };
         w.activate();
@@ -199,8 +229,7 @@ impl App {
                 Outcome::Stay
             }
             WM_LBUTTONUP => p.click(x, y),
-            WM_KEYDOWN if w == VK_ESCAPE as usize => Outcome::Cancel,
-            WM_KEYDOWN if w == VK_RETURN as usize => p.accept(),
+            WM_KEYDOWN => p.key(w as u16),
             WM_ACTIVATE if w as u32 & 0xffff == WA_INACTIVE => Outcome::Cancel,
             _ => Outcome::Stay,
         };

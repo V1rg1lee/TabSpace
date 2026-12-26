@@ -2,8 +2,8 @@
 
 use crate::model::geom::{Margins, Rect};
 use crate::recovery::journal::{Entry, Show};
-use std::{ffi::c_void, mem, ptr};
-use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, HWND, LPARAM, POINT, RECT};
+use std::{ffi::c_void, mem, ptr, sync::OnceLock};
+use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, HWND, LPARAM, POINT, RECT, WAIT_OBJECT_0};
 use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
 use windows_sys::Win32::Graphics::Gdi::{
     GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint, MonitorFromRect,
@@ -12,25 +12,57 @@ use windows_sys::Win32::Security::{
     GetSidSubAuthority, GetSidSubAuthorityCount, GetTokenInformation, TOKEN_MANDATORY_LABEL, TOKEN_QUERY,
     TokenIntegrityLevel,
 };
+use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress};
 use windows_sys::Win32::System::Threading::{
     GetCurrentProcess, GetProcessTimes, OpenProcess, OpenProcessToken, PROCESS_NAME_WIN32,
-    PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW,
+    PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE, QueryFullProcessImageNameW, WaitForSingleObject,
 };
 use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GCLP_HICON, GCLP_HICONSM, GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetClassLongPtrW, GetClassNameW,
-    GetCursorPos, GetForegroundWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW,
-    GetWindowThreadProcessId, HICON, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed,
-    PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE,
+    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW,
+    GetClassNameW, GetCursorPos, GetForegroundWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect,
+    GetWindowTextW, GetWindowThreadProcessId, HICON, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible,
+    IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE,
     SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING,
     SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SetForegroundWindow, SetWindowPlacement, SetWindowPos,
     ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW,
-    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_THICKFRAME,
 };
 
 /// Identifiant d'une fenêtre, éventuellement périmé : chaque appel tolère une fenêtre disparue.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Win(pub isize);
+
+/// Ce qui distingue une fenêtre d'une autre qui aurait repris son numéro.
+///
+/// Windows réutilise les numéros de fenêtre et de processus ; la date de création du processus, non.
+/// Reste un cas indécelable et très rare : la même application recrée une fenêtre au même numéro.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Identity {
+    pub win: Win,
+    pub pid: u32,
+    pub tid: u32,
+    pub born: u64,
+}
+
+impl Identity {
+    pub fn of(win: Win) -> Option<Self> {
+        let (pid, tid) = win.owner_ids();
+        Some(Self { win, pid, tid, born: process_birth(pid)? })
+    }
+    /// Vrai si le numéro désigne toujours la même fenêtre. N'ouvre pas le processus : assez léger
+    /// pour chaque contrôle.
+    pub fn holds(&self) -> bool {
+        self.win.owner_ids() == (self.pid, self.tid)
+    }
+    /// Comme [`Self::holds`], en vérifiant aussi que le processus est celui d'origine.
+    pub fn verified(&self) -> bool {
+        self.holds() && self.process_alive()
+    }
+    pub fn process_alive(&self) -> bool {
+        process_birth(self.pid) == Some(self.born) && !process_ended(self.pid)
+    }
+}
 
 /// Écran : zone complète, zone de travail et densité.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -53,8 +85,10 @@ pub struct Handle(pub HANDLE);
 
 impl Drop for Handle {
     fn drop(&mut self) {
-        // SAFETY: la poignée appartient à cette valeur et n'est fermée qu'ici.
-        unsafe { CloseHandle(self.0) };
+        if !self.0.is_null() {
+            // SAFETY: la poignée appartient à cette valeur et n'est fermée qu'ici.
+            unsafe { CloseHandle(self.0) };
+        }
     }
 }
 
@@ -89,6 +123,21 @@ impl Win {
     pub fn zoomed(self) -> bool {
         // SAFETY: une fenêtre invalide donne 0.
         unsafe { IsZoomed(self.hwnd()) != 0 }
+    }
+    /// Vrai si la fenêtre est ancrée (Snap). Fonction documentée mais absente des bibliothèques d'import.
+    pub fn arranged(self) -> bool {
+        type IsArranged = unsafe extern "system" fn(HWND) -> i32;
+        static F: OnceLock<Option<IsArranged>> = OnceLock::new();
+        let f = F.get_or_init(|| {
+            // SAFETY: user32 est chargée dans tout programme à fenêtres ; signature de la documentation.
+            unsafe {
+                let user = GetModuleHandleW(wide("user32.dll").as_ptr());
+                GetProcAddress(user, c"IsWindowArranged".as_ptr().cast())
+                    .map(|p| mem::transmute::<unsafe extern "system" fn() -> isize, IsArranged>(p))
+            }
+        });
+        // SAFETY: une fenêtre invalide donne 0.
+        f.is_some_and(|f| unsafe { f(self.hwnd()) != 0 })
     }
     pub fn hung(self) -> bool {
         // SAFETY: une fenêtre invalide donne 0.
@@ -129,6 +178,15 @@ impl Win {
     }
     pub fn has_caption(self) -> bool {
         self.long(GWL_STYLE) & WS_CAPTION == WS_CAPTION
+    }
+    /// Fenêtre principale, et non un contrôle à l'intérieur d'une autre.
+    pub fn is_top_level(self) -> bool {
+        // SAFETY: une fenêtre invalide donne null.
+        !self.hwnd().is_null() && unsafe { GetAncestor(self.hwnd(), GA_ROOT) } == self.hwnd()
+    }
+    /// Bordure redimensionnable.
+    pub fn resizable(self) -> bool {
+        self.long(GWL_STYLE) & WS_THICKFRAME != 0
     }
     pub fn owner(self) -> Option<Self> {
         // SAFETY: une fenêtre invalide donne null.
@@ -304,6 +362,14 @@ pub fn restore_all(entries: &[Entry]) -> usize {
         }
     }
     done.len()
+}
+
+/// Un processus terminé reste lisible tant qu'un programme en garde une poignée.
+fn process_ended(pid: u32) -> bool {
+    // SAFETY: droit d'attente seulement ; la poignée est fermée par `Handle`.
+    let h = Handle(unsafe { OpenProcess(PROCESS_SYNCHRONIZE, 0, pid) });
+    // SAFETY: poignée valide, attente nulle.
+    !h.0.is_null() && unsafe { WaitForSingleObject(h.0, 0) } == WAIT_OBJECT_0
 }
 
 /// Date de création d'un processus, ou `None` s'il est inaccessible.

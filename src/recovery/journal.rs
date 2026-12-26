@@ -34,6 +34,9 @@ pub struct Entry {
 /// Contenu complet du journal.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Journal {
+    /// Programme qui a écrit ce journal (numéro et date de création). Un gardien en retard ne doit pas
+    /// rejouer le journal du lancement suivant.
+    pub owner: Option<(u32, u64)>,
     pub entries: Vec<Entry>,
     /// Bureaux virtuels créés par le prototype.
     pub desktops: Vec<u128>,
@@ -54,6 +57,9 @@ pub fn journal_path() -> PathBuf {
 impl Journal {
     pub fn to_text(&self) -> String {
         let mut s = String::from("tabspace-journal 1\n");
+        if let Some((pid, born)) = self.owner {
+            s += &format!("p {pid} {born}\n");
+        }
         for e in &self.entries {
             let show = match e.show {
                 Show::Normal => 'n',
@@ -79,6 +85,7 @@ impl Journal {
             let f: Vec<&str> = line.split_whitespace().collect();
             match f.as_slice() {
                 ["w", rest @ ..] => out.entries.extend(parse_entry(rest)),
+                ["p", pid, born] => out.owner = pid.parse().ok().zip(born.parse().ok()),
                 ["d", id] => out.desktops.extend(u128::from_str_radix(id, 16)),
                 _ => {}
             }
@@ -147,6 +154,7 @@ mod tests {
             desktop: u128::MAX - 5,
         };
         Journal {
+            owner: Some((4242, 133_000_000_001)),
             entries: vec![e(65_552, Show::Normal), e(7, Show::Maximized), e(9, Show::Minimized)],
             desktops: vec![0x1234_5678],
         }

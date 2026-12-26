@@ -25,6 +25,19 @@ impl App {
                 }
             }
             ("detach", Some(w)) => self.detach(w),
+            ("dissolve", Some(w)) => {
+                if let Some(g) = self.group_of(w) {
+                    self.dissolve(g, Why::Dissolved);
+                }
+            }
+            ("exclude", Some(w)) => self.exclude(w),
+            // `set barre compacte` : même syntaxe que le fichier de réglages.
+            ("set", _) => {
+                if let [key, value] = rest[..] {
+                    let line = format!("{key} = {value}");
+                    self.set(|s| *s = Settings::parse(&(s.to_text() + &line)));
+                }
+            }
             ("space", Some(w)) => {
                 if let Some(g) = self.group_of(w) {
                     self.send_to_new_space(g);
@@ -44,11 +57,12 @@ impl App {
         let st = &self.stats;
         let _ = writeln!(
             s,
-            "stats events={} renders={} hooks={} spaces_ok={}",
+            "stats events={} renders={} hooks={} spaces_ok={} attendus={}",
             st.events,
             st.renders,
-            self.hooks.len(),
-            self.spaces_ok
+            self.reg.hook_sets(),
+            self.spaces_ok,
+            self.waiting.iter().map(|a| a.missing().len()).sum::<usize>()
         );
         let ms: Vec<String> = st.switches.iter().map(|v| format!("{v:.2}")).collect();
         let _ = writeln!(s, "switches {}", ms.join(" "));
@@ -71,7 +85,7 @@ impl App {
             );
             for w in g.tabs.items() {
                 let v = w.visible_rect().unwrap_or_default();
-                let _ = writeln!(s, "tab {} {},{},{},{} rigid={}", w.0, v.l, v.t, v.r, v.b, self.rigid.contains(w));
+                let _ = writeln!(s, "tab {} {},{},{},{} rigid={}", w.0, v.l, v.t, v.r, v.b, self.reg.rigid(*w));
             }
         }
         s

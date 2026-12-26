@@ -6,25 +6,27 @@ use std::io::{BufRead, BufReader};
 use std::os::windows::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Child, ChildStdout, Command, Stdio};
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
 use std::time::{Duration, Instant};
 use std::{env, fs, mem};
 use tabspace::model::geom::{Rect, scale, tab_rects};
-use tabspace::platform::window::{self as win, Monitor, Win};
-use tabspace::recovery::journal::{Journal, journal_path, state_dir};
+use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
+use tabspace::recovery::journal::{Entry, Journal, Show, journal_path, state_dir};
 use tabspace::spaces::Spaces;
 use windows_sys::Win32::Foundation::POINT;
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetLastInputInfo, INPUT, INPUT_0, INPUT_KEYBOARD, INPUT_MOUSE, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP,
-    LASTINPUTINFO, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, MOUSEINPUT, SendInput, VK_CONTROL, VK_LEFT, VK_LWIN,
-    VK_MENU, VK_RIGHT,
+    LASTINPUTINFO, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, MOUSEINPUT, SendInput, VK_CONTROL, VK_DOWN, VK_LEFT,
+    VK_LWIN, VK_MENU, VK_RETURN, VK_RIGHT, VK_SPACE,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetWindow, PostMessageW, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE,
-    SetCursorPos, WM_CHAR, WindowFromPoint,
+    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetWindow, KBDLLHOOKSTRUCT,
+    LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PostMessageW, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE,
+    SetCursorPos, SetWindowsHookExW, WH_KEYBOARD_LL, WH_MOUSE_LL, WM_CHAR, WindowFromPoint,
 };
 
 type Check = Result<(), String>;
@@ -32,6 +34,55 @@ type Scenario = (&'static str, fn() -> Check);
 
 macro_rules! ensure {
     ($cond:expr, $($why:tt)+) => { if !$cond { return Err(format!($($why)+)); } };
+}
+
+mod fiabilite;
+
+/// Saisies venues de l'utilisateur, et non du banc.
+static HUMAN: AtomicU32 = AtomicU32::new(0);
+
+/// Compte les saisies de l'utilisateur pendant les essais : un essai bousculé ne prouve rien.
+fn watch_user() {
+    unsafe extern "system" fn mouse(code: i32, w: usize, l: isize) -> isize {
+        // SAFETY: pour WH_MOUSE_LL, `l` vise une MSLLHOOKSTRUCT pendant l'appel.
+        unsafe {
+            if code >= 0 && (*(l as *const MSLLHOOKSTRUCT)).flags & LLMHF_INJECTED == 0 {
+                HUMAN.fetch_add(1, Ordering::Relaxed);
+            }
+            CallNextHookEx(std::ptr::null_mut(), code, w, l)
+        }
+    }
+    unsafe extern "system" fn keyboard(code: i32, w: usize, l: isize) -> isize {
+        // SAFETY: pour WH_KEYBOARD_LL, `l` vise une KBDLLHOOKSTRUCT pendant l'appel. Seul le compteur change :
+        // les touches ne sont ni lues ni conservées.
+        unsafe {
+            if code >= 0 && (*(l as *const KBDLLHOOKSTRUCT)).flags & LLKHF_INJECTED == 0 {
+                HUMAN.fetch_add(1, Ordering::Relaxed);
+            }
+            CallNextHookEx(std::ptr::null_mut(), code, w, l)
+        }
+    }
+    spawn(|| {
+        // SAFETY: crochets de ce fil, servis par sa boucle de messages et retirés avec le processus.
+        unsafe {
+            SetWindowsHookExW(WH_MOUSE_LL, Some(mouse), std::ptr::null_mut(), 0);
+            SetWindowsHookExW(WH_KEYBOARD_LL, Some(keyboard), std::ptr::null_mut(), 0);
+            let mut m = MSG::default();
+            while GetMessageW(&mut m, std::ptr::null_mut(), 0, 0) > 0 {}
+        }
+    });
+}
+
+/// Attend 6 s sans saisie. Renonce après 40 s : le PC sert à quelqu'un.
+fn wait_idle() {
+    let t = Instant::now();
+    while idle_ms() < 6000 {
+        if t.elapsed().as_secs() > 40 {
+            println!("NON LANCÉ : le PC est en cours d'utilisation");
+            std::process::exit(3);
+        }
+        pause(300);
+    }
 }
 
 fn exe(name: &str) -> PathBuf {
@@ -71,7 +122,7 @@ fn keys(codes: &[u16]) {
         only_ours(win::foreground(), "une touche");
     }
     let key = |vk: u16, up: u32| {
-        let ext = if [VK_RIGHT, VK_LEFT, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
+        let ext = if [VK_RIGHT, VK_LEFT, VK_DOWN, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
         INPUT {
             r#type: INPUT_KEYBOARD,
             Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: vk, dwFlags: ext | up, ..Default::default() } },
@@ -194,7 +245,15 @@ impl Drop for Proto {
 }
 
 impl Proto {
+    /// Lancement à neuf : ni groupe mémorisé ni réglage d'un essai précédent.
     fn start() -> Self {
+        for f in ["groupes.txt", "reglages.txt"] {
+            let _ = fs::remove_file(state_dir().join(f));
+        }
+        Self::again()
+    }
+    /// Relance avec l'état laissé par l'essai en cours.
+    fn again() -> Self {
         let p = Self(Command::new(exe("tabspace.exe")).spawn().expect("tabspace.exe à côté de banc.exe"));
         until(|| order("dump nul"));
         p
@@ -224,7 +283,10 @@ fn rect(s: &str) -> Rect {
 fn dump() -> String {
     let p = state_dir().join("dump.txt");
     let _ = fs::create_dir_all(state_dir());
+    // Un relevé d'avant ne doit pas passer pour le relevé demandé.
+    let _ = fs::remove_file(&p);
     order(&format!("dump {}", p.display()));
+    until(|| p.exists());
     fs::read_to_string(p).unwrap_or_default()
 }
 
@@ -483,12 +545,12 @@ fn crash_recovers() -> Check {
 
 /// Le prototype ET son gardien sont tués : seul le journal reste.
 fn double_crash_recovers() -> Check {
-    let mut s = trio()?;
-    let me = s.proto.0.id();
-    let guard = Command::new("powershell")
-        .args(["-NoProfile", "-Command", &format!("(Get-CimInstance Win32_Process -Filter \"ParentProcessId={me}\").ProcessId | % {{ Stop-Process -Id $_ -Force }}")])
-        .status();
-    ensure!(guard.is_ok_and(|g| g.success()), "gardien introuvable");
+    // SAFETY: banc à un seul fil actif à cet instant ; lu par le TabSpace lancé ensuite.
+    unsafe { env::set_var("TABSPACE_PANNE", "sans-gardien") };
+    let s = trio();
+    // SAFETY: idem.
+    unsafe { env::remove_var("TABSPACE_PANNE") };
+    let mut s = s?;
     s.proto.0.kill().map_err(|e| e.to_string())?;
     pause(500);
     ensure!(Journal::load(&journal_path()).is_some_and(|j| j.entries.len() == 3), "journal incomplet");
@@ -1021,27 +1083,51 @@ fn main() {
         ("geste", gesture),
         ("auxiliaire", helper_fails),
         ("plantage-bureaux", crash_with_spaces),
+        ("gardien", fiabilite::guard_relaunched),
+        ("gardien-tardif", fiabilite::late_guard),
+        ("journal-perime", fiabilite::stale_journal),
+        ("memoire", fiabilite::remembered),
+        ("fin-session", fiabilite::session_end),
+        ("cachee", fiabilite::hidden_and_back),
+        ("exclusion", fiabilite::excluded),
+        ("croix", fiabilite::close_cross),
+        ("reductions", fiabilite::minimize_storm),
+        ("compacte", fiabilite::compact_bar),
+        ("clavier", fiabilite::keyboard),
+        ("affichage", fiabilite::display_change),
+        ("ancrage", fiabilite::snap),
+        ("win-d", fiabilite::show_desktop),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
-    let t = Instant::now();
-    while idle_ms() < 6000 {
-        if t.elapsed().as_secs() > 40 {
-            println!("NON LANCÉ : le PC est en cours d'utilisation");
-            std::process::exit(3);
-        }
-        pause(300);
+    let timing = want.iter().any(|w| w == "latence");
+    if !timing {
+        // Le crochet ajoute un peu de retard à chaque clic : pas pendant une mesure de latence.
+        watch_user();
     }
+    wait_idle();
     let mut failed = 0;
     for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "tous")) {
-        let t = Instant::now();
-        let r = f();
-        failed += i32::from(r.is_err());
-        println!(
-            "{} {name} ({:.1} s) {}",
-            if r.is_ok() { "OK   " } else { "ECHEC" },
-            t.elapsed().as_secs_f32(),
-            r.err().unwrap_or_default()
-        );
+        for attempt in 1..=3 {
+            let (t, human) = (Instant::now(), HUMAN.load(Ordering::Relaxed));
+            let r = f();
+            let took = t.elapsed().as_secs_f32();
+            let disturbed = HUMAN.load(Ordering::Relaxed) != human;
+            match r {
+                Ok(()) => println!("OK    {name} ({took:.1} s)"),
+                Err(e) if disturbed && attempt < 3 => {
+                    println!(
+                        "GÊNÉ  {name} ({took:.1} s) souris ou clavier utilisés pendant l'essai, on recommence : {e}"
+                    );
+                    wait_idle();
+                    continue;
+                }
+                Err(e) => {
+                    failed += 1;
+                    println!("ECHEC {name} ({took:.1} s){} {e}", if disturbed { " [gêné]" } else { "" });
+                }
+            }
+            break;
+        }
         pause(300);
     }
     std::process::exit(failed);

@@ -1,6 +1,6 @@
 //! Fenêtre cobaye du banc d'essai : signale sur sa sortie ce qu'elle reçoit réellement.
 //!
-//! `cobaye <titre> <x> <y> <l> <h> [min=LxH] [max=LxH] [fixe] [ancien] [perso]`
+//! `cobaye <titre> <x> <y> <l> <h> [min=LxH] [max=LxH] [fixe] [ancien] [perso] [lent=MS]`
 
 use std::{env, ptr, sync::OnceLock};
 use tabspace::platform::window::wide;
@@ -11,9 +11,10 @@ use windows_sys::Win32::Graphics::Gdi::{
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, IDC_ARROW, LoadCursorW, MB_OK,
-    MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowPos,
-    TranslateMessage, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_PAINT,
-    WM_SIZE, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
+    MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE,
+    SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN,
+    WM_NCCALCSIZE, WM_PAINT, WM_SIZE, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU,
+    WS_VISIBLE,
 };
 
 #[derive(Debug, Default)]
@@ -21,6 +22,8 @@ struct Options {
     min: Option<(i32, i32)>,
     max: Option<(i32, i32)>,
     own_title_bar: bool,
+    /// Durée, en ms, pendant laquelle l'application se fige à chaque réduction ou retour.
+    slow: u64,
     color: u32,
 }
 
@@ -69,6 +72,9 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 return 0;
             }
             WM_SIZE => {
+                if o.slow > 0 && (w == SIZE_MINIMIZED as usize || w == SIZE_RESTORED as usize) {
+                    std::thread::sleep(std::time::Duration::from_millis(o.slow));
+                }
                 InvalidateRect(h, ptr::null(), 0);
             }
             WM_PAINT => {
@@ -94,7 +100,7 @@ fn pair(s: &str) -> Option<(i32, i32)> {
 fn main() {
     let a: Vec<String> = env::args().collect();
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
-        eprintln!("usage : cobaye <titre> <x> <y> <l> <h> [min=LxH] [max=LxH] [fixe] [ancien] [perso]");
+        eprintln!("usage : cobaye <titre> <x> <y> <l> <h> [min=LxH] [max=LxH] [fixe] [ancien] [perso] [lent=MS]");
         std::process::exit(2);
     };
     let has = |f: &str| flags.iter().any(|x| x == f);
@@ -104,6 +110,7 @@ fn main() {
         min: value("min="),
         max: value("max="),
         own_title_bar: has("perso"),
+        slow: flags.iter().find_map(|x| x.strip_prefix("lent=")?.parse().ok()).unwrap_or(0),
         color: seed & 0x7f_7f7f | 0x40_4040,
     };
     OPTIONS.set(options).expect("options fixées une seule fois");

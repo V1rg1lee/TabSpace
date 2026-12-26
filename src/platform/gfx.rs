@@ -3,6 +3,7 @@
 //! Rien n'est redessiné en continu : l'image est produite à un changement, puis Windows la garde.
 
 use crate::model::geom::{Rect, scale};
+use crate::platform::icon::Icon;
 use crate::platform::window::{Win, wide};
 use std::{mem, ptr, slice};
 use windows_sys::Win32::Foundation::{POINT, RECT, SIZE};
@@ -12,69 +13,10 @@ use windows_sys::Win32::Graphics::Gdi::{
     DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DeleteDC, DeleteObject, DrawTextW, FW_NORMAL, FW_SEMIBOLD, GdiFlush,
     HBITMAP, HDC, HFONT, HGDIOBJ, SelectObject, SetBkMode, SetTextColor, TRANSPARENT,
 };
-use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RegGetValueW};
-use windows_sys::Win32::UI::WindowsAndMessaging::{DI_NORMAL, DrawIconEx, HICON, ULW_ALPHA, UpdateLayeredWindow};
+use windows_sys::Win32::UI::WindowsAndMessaging::{DI_NORMAL, DrawIconEx, ULW_ALPHA, UpdateLayeredWindow};
 
 /// Couleur 0xRRVVBB.
 pub type Color = u32;
-
-/// Couleurs proches de celles des onglets de l'Explorateur de Windows 11.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Theme {
-    pub bar: Color,
-    pub tab: Color,
-    pub hover: Color,
-    pub text: Color,
-    pub dim: Color,
-    pub accent: Color,
-    pub line: Color,
-}
-
-impl Theme {
-    /// Suit le réglage clair ou sombre des applications.
-    pub fn current() -> Self {
-        let (mut v, mut n) = (1u32, 4u32);
-        let key = wide(r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
-        let name = wide("AppsUseLightTheme");
-        // SAFETY: `v` fait 4 octets, taille annoncée dans `n` ; en cas d'échec il reste à 1.
-        unsafe {
-            RegGetValueW(
-                HKEY_CURRENT_USER,
-                key.as_ptr(),
-                name.as_ptr(),
-                RRF_RT_REG_DWORD,
-                ptr::null_mut(),
-                (&raw mut v).cast(),
-                &mut n,
-            );
-        }
-        if v == 0 {
-            Self {
-                bar: 0x202020,
-                tab: 0x3a3a3a,
-                hover: 0x2d2d2d,
-                text: 0xffffff,
-                dim: 0xb8b8b8,
-                accent: 0x60cdff,
-                line: 0x454545,
-            }
-        } else {
-            Self {
-                bar: 0xe6e9ef,
-                tab: 0xfdfdfd,
-                hover: 0xf0f2f6,
-                text: 0x1a1a1a,
-                dim: 0x5c5c5c,
-                accent: 0x005fb8,
-                line: 0xcfd3da,
-            }
-        }
-    }
-}
-
-/// Icône appartenant à une autre application ; peut être périmée ou nulle.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct IconId(pub isize);
 
 /// Police utilisée pour un texte.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -210,9 +152,10 @@ impl Canvas {
         }
     }
 
-    pub fn icon(&mut self, icon: IconId, x: i32, y: i32, size: i32) {
-        // SAFETY: une icône détruite entre-temps fait échouer l'appel sans autre effet.
-        unsafe { DrawIconEx(self.dc, x, y, icon.0 as HICON, size, size, 0, ptr::null_mut(), DI_NORMAL) };
+    pub fn icon(&mut self, icon: Option<&Icon>, x: i32, y: i32, size: i32) {
+        let Some(icon) = icon else { return };
+        // SAFETY: l'icône nous appartient et vit pendant l'appel.
+        unsafe { DrawIconEx(self.dc, x, y, icon.handle(), size, size, 0, ptr::null_mut(), DI_NORMAL) };
     }
 
     /// Affiche l'image dans une fenêtre à transparence, découpée par `shape` à coins arrondis.
@@ -260,7 +203,8 @@ fn coverage(r: Rect, top: i32, bottom: i32, x: i32, y: i32) -> u32 {
     ((radius as f32 - dx.hypot(dy) + 0.5).clamp(0.0, 1.0) * 255.0) as u32
 }
 
-fn mix(under: u32, over: u32, a: u32) -> u32 {
+/// Mélange deux couleurs ; `a` de 0 (tout `under`) à 255 (tout `over`).
+pub fn mix(under: u32, over: u32, a: u32) -> u32 {
     let ch = |s: u32| ((under >> s & 0xff) * (255 - a) + (over >> s & 0xff) * a + 127) / 255;
     ch(16) << 16 | ch(8) << 8 | ch(0)
 }
