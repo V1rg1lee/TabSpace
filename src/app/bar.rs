@@ -241,10 +241,13 @@ impl App {
                         self.join(g, win);
                     }
                 }
-                Drag::Group { gid, .. } => {
-                    if let Some(g) = self.index(gid) {
+                Drag::Group { gid, x, y, from } => {
+                    if let Some(g) = self.index(gid).filter(|&g| self.groups[g].interactive) {
+                        // The active window may still have to obey: `settle` runs once it has.
                         self.groups[g].interactive = false;
-                        self.settle(g);
+                        self.groups[g].frame = from.offset(cx - x, cy - y);
+                        self.align(g);
+                        self.arm(g, Timer::Settle, SETTLE_MS);
                     }
                 }
                 Drag::Tab { .. } => self.save_session(),
@@ -282,8 +285,14 @@ impl App {
                 let Some(g) = self.index(gid) else { return };
                 if self.groups[g].maximized.is_none() && (cx, cy) != (x, y) {
                     self.groups[g].interactive = true;
-                    self.groups[g].frame = from.offset(cx - x, cy - y);
-                    self.align(g);
+                    self.groups[g].settling = false;
+                    self.park(g);
+                    // Only the active window is told. The bar follows what it really does, so that the
+                    // two never come apart, even if the application is slow.
+                    let (active, to) = (self.groups[g].tabs.active(), from.offset(cx - x, cy - y));
+                    if let Some(v) = active.visible_rect().filter(|_| !active.hung()) {
+                        active.place(Rect::new(to.l, to.t, to.l + v.w(), to.t + v.h()), ZOrder::Keep);
+                    }
                 }
             }
         }

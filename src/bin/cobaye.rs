@@ -12,9 +12,9 @@ use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, 
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, IDC_ARROW, LoadCursorW, MB_OK,
     MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE,
-    SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN,
-    WM_NCCALCSIZE, WM_PAINT, WM_SIZE, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU,
-    WS_VISIBLE,
+    SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO,
+    WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_PAINT, WM_SIZE, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW,
+    WS_SYSMENU, WS_VISIBLE,
 };
 
 #[derive(Debug, Default)]
@@ -26,6 +26,8 @@ struct Options {
     slow: u64,
     color: u32,
 }
+
+const HANG: u32 = WM_APP + 7;
 
 static OPTIONS: OnceLock<Options> = OnceLock::new();
 
@@ -85,6 +87,8 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 EndPaint(h, &p);
                 return 0;
             }
+            // The bench asks for an application that stops responding, for `w` milliseconds.
+            HANG => std::thread::sleep(std::time::Duration::from_millis(w as u64)),
             WM_DESTROY => PostQuitMessage(0),
             _ => {}
         }

@@ -14,7 +14,7 @@ impl App {
         }
         if gr.minimized || w.minimized() {
             w.unminimize();
-        } else if !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
+        } else if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
             w.place(frame, ZOrder::Keep);
         }
         let done = w.activate();
@@ -36,6 +36,37 @@ impl App {
         }
     }
 
+    /// Start of a drag: the inactive windows, all covered by the active one, leave the screen.
+    ///
+    /// Each application moves its own window when it reads its messages, so no request can keep several of
+    /// them together during a drag (see docs/BENCHMARKS.md). Off-screen, none can be seen trailing.
+    pub(super) fn park(&mut self, g: usize) {
+        let gr = &mut self.groups[g];
+        let lead = gr.tabs.active();
+        if gr.parked.is_some() || gr.minimized || gr.fullscreen {
+            return;
+        }
+        gr.parked = Some(lead);
+        let (screen, all) = (Monitor::at_rect(gr.frame).full, Monitor::all());
+        for &w in gr.tabs.items().iter().filter(|&&w| w != lead && !w.hung() && !w.minimized()) {
+            if let Some(r) = w.rect() {
+                w.move_to(parking_spot(r, screen, &all));
+                self.stats.moves.requests += 1;
+            }
+        }
+    }
+
+    /// End of a drag: the inactive windows come back under the active one.
+    pub(super) fn drop_group(&mut self, g: usize) {
+        self.groups[g].interactive = false;
+        self.follow(g);
+        self.settle(g);
+        // `settle` may have to wait, for example for the user to release the Windows key.
+        if self.groups[g].parked.is_some() {
+            self.align(g);
+        }
+    }
+
     /// Pose toutes les fenêtres du groupe sur son cadre, sous la barre.
     pub(super) fn align(&mut self, g: usize) {
         let gr = &mut self.groups[g];
@@ -46,9 +77,13 @@ impl App {
         if active.zoomed() && max.is_none() {
             gr.unzooming = Some(active);
         }
+        let lead = gr.parked.take();
         let gr = &self.groups[g];
         for &w in gr.tabs.items() {
-            if w.hung() {
+            // The request to leave may still be waiting in the application's queue: its present position
+            // proves nothing. The request to come back is queued behind it, even if it does not respond.
+            let away = lead.is_some_and(|lead| lead != w);
+            if w.hung() && !away {
                 continue;
             }
             // Les bordures ne sont justes qu'une fois l'état normal atteint : `verify` placera ensuite.
@@ -66,7 +101,7 @@ impl App {
             } else {
                 frame
             };
-            if w.visible_rect() != Some(target) {
+            if away || w.visible_rect() != Some(target) {
                 w.place(target, if w == active { ZOrder::Keep } else { ZOrder::Below(gr.bar) });
             }
         }
@@ -91,7 +126,12 @@ impl App {
         if self.still_unzooming(g, active) {
             return;
         }
-        let owner = self.groups[g].maximized.and_then(|m| m.owner);
+        let mut owner = self.groups[g].maximized.and_then(|m| m.owner);
+        if self.groups[g].interactive && owner == Some(active) && !active.zoomed() {
+            // Dragging a maximized window by its title bar restores it.
+            self.groups[g].maximized = None;
+            owner = None;
+        }
         if active.zoomed() != (owner == Some(active)) {
             return self.settle(g);
         }
@@ -111,7 +151,9 @@ impl App {
         };
         let (now, bar, resized) = (gr.frame, gr.bar, (gr.frame.w(), gr.frame.h()) != (old.w(), old.h()));
         if now != old {
-            if resized && gr.interactive {
+            if gr.parked.is_some() {
+                // Nothing to bring along: `align` places the others at the end.
+            } else if resized && gr.interactive {
                 if !mem::replace(&mut gr.following, true) {
                     self.arm(g, Timer::Follow, FOLLOW_MS);
                 }
@@ -197,6 +239,11 @@ impl App {
         gr.settling = false;
         if gr.minimized {
             return self.finish_minimizing(g);
+        }
+        let lead = gr.tabs.active();
+        if gr.interactive && self.drag.is_none() && !lead.in_move_loop() {
+            // The end-of-drag event was lost.
+            return self.drop_group(g);
         }
         if gr.interactive || gr.fullscreen {
             return;

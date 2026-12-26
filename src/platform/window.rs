@@ -6,7 +6,8 @@ use std::{ffi::c_void, mem, ptr, sync::OnceLock};
 use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, HWND, LPARAM, POINT, RECT, WAIT_OBJECT_0};
 use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
 use windows_sys::Win32::Graphics::Gdi::{
-    GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTONULL, MONITORINFO, MonitorFromPoint, MonitorFromRect,
+    EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTONULL, MONITORINFO,
+    MonitorFromPoint, MonitorFromRect,
 };
 use windows_sys::Win32::Security::{
     GetSidSubAuthority, GetSidSubAuthorityCount, GetTokenInformation, TOKEN_MANDATORY_LABEL, TOKEN_QUERY,
@@ -20,14 +21,15 @@ use windows_sys::Win32::System::Threading::{
 use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LWIN, VK_RWIN};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW,
-    GetClassNameW, GetCursorPos, GetForegroundWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect,
-    GetWindowTextW, GetWindowThreadProcessId, HICON, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible,
-    IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE,
-    SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING,
-    SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement,
-    SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION,
-    WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_THICKFRAME,
+    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_OWNER, GWL_EXSTYLE, GWL_STYLE,
+    GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo, GetWindow,
+    GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON, ICON_SMALL2,
+    IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG,
+    SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE,
+    SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW,
+    SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT,
+    WM_GETICON, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW, WS_EX_NOACTIVATE,
+    WS_EX_TOOLWINDOW, WS_THICKFRAME,
 };
 
 /// Identifiant d'une fenêtre, éventuellement périmé : chaque appel tolère une fenêtre disparue.
@@ -247,6 +249,18 @@ impl Win {
         // SAFETY: appel sans pointeur ; un échec (fenêtre disparue) est sans effet.
         unsafe { SetWindowPos(self.hwnd(), after, r.l, r.t, r.w(), r.h(), flags) };
     }
+    /// Moves the window without resizing, restacking, activating or waiting.
+    pub fn move_to(self, (x, y): (i32, i32)) {
+        let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | SWP_NOZORDER | SWP_NOSIZE;
+        // SAFETY: no pointer; a failure (window gone) has no effect.
+        unsafe { SetWindowPos(self.hwnd(), ptr::null_mut(), x, y, 0, 0, flags) };
+    }
+    /// True while the user moves or resizes the window by its title bar or border.
+    pub fn in_move_loop(self) -> bool {
+        let mut i = GUITHREADINFO { cbSize: mem::size_of::<GUITHREADINFO>() as u32, ..Default::default() };
+        // SAFETY: `cbSize` is set as the call requires; an unknown thread makes it fail.
+        unsafe { GetGUIThreadInfo(self.owner_ids().1, &mut i) != 0 && i.flags & GUI_INMOVESIZE != 0 }
+    }
     /// Change seulement l'empilement, sans déplacer, activer ni attendre.
     pub fn stack_below(self, above: Self) {
         let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | SWP_NOMOVE | SWP_NOSIZE;
@@ -448,7 +462,7 @@ pub fn is_elevated(pid: u32) -> bool {
 }
 
 impl Monitor {
-    fn read(h: windows_sys::Win32::Graphics::Gdi::HMONITOR) -> Self {
+    fn read(h: HMONITOR) -> Self {
         let mut i = MONITORINFO { cbSize: mem::size_of::<MONITORINFO>() as u32, ..Default::default() };
         let (mut x, mut y) = (96, 96);
         // SAFETY: structures initialisées, pointeurs valides en écriture.
@@ -462,6 +476,18 @@ impl Monitor {
         let w = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
         // SAFETY: renvoie toujours un écran avec DEFAULTTONEAREST.
         Self::read(unsafe { MonitorFromRect(&w, MONITOR_DEFAULTTONEAREST) })
+    }
+    /// Rectangles of every screen.
+    pub fn all() -> Vec<Rect> {
+        unsafe extern "system" fn add(_: HMONITOR, _: HDC, r: *mut RECT, out: LPARAM) -> i32 {
+            // SAFETY: Windows gives a valid rectangle, and `out` is the vector below, alive during the call.
+            unsafe { (*(out as *mut Vec<Rect>)).push(from_win32(*r)) };
+            1
+        }
+        let mut out: Vec<Rect> = Vec::new();
+        // SAFETY: the callback runs during the call only.
+        unsafe { EnumDisplayMonitors(ptr::null_mut(), ptr::null(), Some(add), &raw mut out as LPARAM) };
+        out
     }
     /// Vrai si un écran affiche au moins une partie de `r`.
     pub fn shows(r: Rect) -> bool {

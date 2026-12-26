@@ -143,6 +143,7 @@ impl App {
             fullscreen: false,
             interactive: false,
             following: false,
+            parked: None,
             bar_shown: false,
             tries: 0,
             hover: None,
@@ -178,16 +179,31 @@ impl App {
             a.remove(w.0);
         }
         let was_active = self.groups[g].tabs.active() == w;
+        let (frame, lead) = (self.groups[g].frame, self.groups[g].parked);
+        let away = |o: Win| lead.is_some_and(|lead| lead != o);
+        if away(w) && why != Why::Destroyed {
+            w.place(frame, ZOrder::Keep);
+        }
         self.release(w);
         let others: Vec<Win> = self.groups[g].tabs.items().iter().copied().filter(|&o| o != w).collect();
         if let [] | [_] = others.as_slice() {
-            others.iter().for_each(|&o| self.release(o));
+            for &o in &others {
+                if away(o) {
+                    o.place(frame, ZOrder::Keep);
+                }
+                self.release(o);
+            }
             let gone = self.groups.remove(g);
             // SAFETY: barre créée par `form`, détruite une seule fois.
             unsafe { DestroyWindow(gone.bar.hwnd()) };
             self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.gid = None);
         } else {
             self.groups[g].tabs.remove(w);
+            if lead == Some(w) {
+                // The dragged window is gone, and its end-of-drag event with it.
+                self.groups[g].interactive = false;
+                self.align(g);
+            }
             // Fermée par notre croix, nous avons le droit de choisir la suite. Sinon Windows a
             // déjà choisi : forcer un autre premier plan séparerait l'image et le clavier.
             let next = self.groups[g].tabs.active();

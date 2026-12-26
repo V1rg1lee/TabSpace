@@ -38,6 +38,7 @@ macro_rules! ensure {
 }
 
 mod comparer;
+mod dragging;
 mod fiabilite;
 mod movement;
 
@@ -706,8 +707,11 @@ fn awkward_windows() -> Check {
 fn monitors() -> Check {
     let s = trio()?;
     let mut seen = Vec::new();
-    for (x, y) in [(-1000, -800), (1200, -900), (300, 300)] {
-        let m = Monitor::at_point(x, y);
+    // Every screen really connected, then back to the first one.
+    let all = Monitor::all();
+    for r in all.iter().chain(&all[..1]) {
+        let m = Monitor::at_rect(*r);
+        let (x, y) = (m.work.l + 200, m.work.t + 200);
         let f = one()?.frame;
         // Par la barre de titre, comme à la main : traverse la frontière entre densités.
         drag((f.l + 300, f.t + 14), (x + 300, y + 14), 40);
@@ -1144,6 +1148,16 @@ fn main() {
         ("panneau", fiabilite::shell_panel),
         ("comparer", comparer::compare),
         ("movement", movement::movement),
+        ("drag-switch", dragging::drag_and_switch),
+        ("drag-cancel", dragging::drag_cancelled),
+        ("drag-change", dragging::drag_and_change),
+        ("drag-app-dies", dragging::drag_and_die),
+        ("drag-crash", dragging::drag_and_crash),
+        ("drag-double-crash", dragging::drag_and_double_crash),
+        ("drag-hung", dragging::drag_while_hung),
+        ("drag-maximized", dragging::drag_maximized),
+        ("drag-bar", dragging::drag_by_the_bar),
+        ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", fiabilite::endurance),
         ("menage-bureaux", fiabilite::remove_empty_desktops),
     ];

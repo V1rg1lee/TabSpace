@@ -14,7 +14,7 @@ mod picker;
 mod placement;
 mod registry;
 
-use crate::model::geom::{Rect, bring_into, filled, fit_below_bar, scale, tab_rects};
+use crate::model::geom::{Rect, bring_into, filled, fit_below_bar, parking_spot, scale, tab_rects};
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
 use crate::model::settings::{BarSize, Regroup, Settings, ThemeChoice};
 use crate::model::tabs::{Step, Tabs};
@@ -154,6 +154,8 @@ struct Group {
     fullscreen: bool,
     interactive: bool,
     following: bool,
+    /// Window being dragged while all the others wait off-screen.
+    parked: Option<Win>,
     bar_shown: bool,
     tries: u8,
     hover: Option<Hit>,
@@ -529,6 +531,11 @@ impl App {
             }
             if let Some(g) = self.group_of(w).filter(|&g| !self.groups[g].minimized) {
                 self.groups[g].tabs.activate(w);
+                if self.groups[g].parked.is_some_and(|lead| lead != w) {
+                    // Another tab was chosen in the middle of a drag.
+                    self.groups[g].interactive = false;
+                    self.align(g);
+                }
                 self.follow_if_moved(g, w);
                 self.refresh(g);
                 self.stack_heir(g);
@@ -587,12 +594,10 @@ impl App {
             EVENT_SYSTEM_MOVESIZESTART if active => {
                 self.groups[g].interactive = true;
                 self.groups[g].settling = false;
+                self.park(g);
             }
-            EVENT_SYSTEM_MOVESIZEEND if active => {
-                self.groups[g].interactive = false;
-                self.follow(g);
-                self.settle(g);
-            }
+            // The active tab may have changed during the drag.
+            EVENT_SYSTEM_MOVESIZEEND if active || self.groups[g].interactive => self.drop_group(g),
             EVENT_SYSTEM_MINIMIZESTART if !self.groups[g].minimized => {
                 self.groups[g].minimized = true;
                 self.show_bar(g, false);

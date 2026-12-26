@@ -66,6 +66,24 @@ pub fn bring_into(frame: Rect, work: Rect) -> Rect {
     Rect::new(l, t, l + w, t + h)
 }
 
+/// Off-screen position for a window of rectangle `r` shown on `screen`.
+///
+/// The nearest screen stays `screen`, if possible: Windows ties to it the density announced to the
+/// application and the taskbar that shows its button.
+pub fn parking_spot(r: Rect, screen: Rect, all: &[Rect]) -> (i32, i32) {
+    /// Wide enough for the shadow Windows draws around a window.
+    const GAP: i32 = 64;
+    let b = all.iter().fold(screen, |a, s| Rect::new(a.l.min(s.l), a.t.min(s.t), a.r.max(s.r), a.b.max(s.b)));
+    let spots = [(r.l, b.b + GAP), (r.l, b.t - GAP - r.h()), (b.l - GAP - r.w(), r.t), (b.r + GAP, r.t)];
+    let far = |(x, y): (i32, i32), s: Rect| {
+        let dx = i64::from((s.l - x - r.w()).max(x - s.r).max(0));
+        let dy = i64::from((s.t - y - r.h()).max(y - s.b).max(0));
+        dx * dx + dy * dy
+    };
+    let near = |&p: &(i32, i32)| all.iter().all(|&s| s == screen || far(p, screen) < far(p, s));
+    spots.into_iter().find(near).unwrap_or(spots[0])
+}
+
 /// Cadre d'un groupe agrandi : toute la zone de travail moins la barre.
 pub const fn filled(work: Rect, bar: i32) -> Rect {
     Rect::new(work.l, work.t + bar, work.r, work.b)
@@ -88,6 +106,26 @@ pub fn tab_rects(count: usize, bar: Rect, dpi: u32) -> Vec<Rect> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_parked_window_is_off_every_screen_and_nearest_to_its_own() {
+        let (a, b) = (Rect::new(0, 0, 1920, 1080), Rect::new(1920, -130, 5360, 1310));
+        let gap = |p: Rect, s: Rect| {
+            let (dx, dy) = ((s.l - p.r).max(p.l - s.r).max(0), (s.t - p.b).max(p.t - s.b).max(0));
+            dx * dx + dy * dy
+        };
+        for (r, own, other) in [
+            (Rect::new(500, 200, 1400, 800), a, b),
+            (Rect::new(1000, 100, 1910, 1070), a, b),
+            (Rect::new(1930, 0, 2900, 700), b, a),
+            (Rect::new(-300, 900, 400, 1400), a, b),
+        ] {
+            let (x, y) = parking_spot(r, own, &[a, b]);
+            let p = Rect::new(x, y, x + r.w(), y + r.h());
+            assert!(gap(p, own) > 0 && gap(p, other) > gap(p, own), "{r:?} parked at {p:?}");
+        }
+        assert_eq!(parking_spot(Rect::new(10, 10, 110, 110), a, &[a]), (10, 1144));
+    }
 
     #[test]
     fn margins_round_trip() {
