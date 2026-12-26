@@ -21,6 +21,8 @@ and a test for it.
 - Remote: `https://github.com/V1rg1lee/TabSpace` (private). Never work on `main`; use `fix/…`, `feat/…`, `docs/…`.
 - Atomic commits, Conventional Commits, in English. Push validated work to the development branch.
 - Without the owner's explicit approval: no merge into `main`, force-push, history rewrite, tag or release.
+- Pull requests are opened by Claude's own account: push the branch, then
+  `gh workflow run open-pull-request.yml -f branch=<branch>`.
 - Never commit local state (`state/`, `etat/`), logs, recovery journals, executables or personal data.
 
 ## Commands
