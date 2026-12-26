@@ -1,10 +1,10 @@
-//! Prototype jetable d'onglets universels : la logique partagée par l'exécutable et le banc d'essai.
+//! TabSpace : gestionnaire d'espaces de travail pour Windows, à base d'onglets universels.
+//!
+//! Voir `ARCHITECTURE.md`. Les dépendances vont toujours vers le bas :
+//! `app` → `recovery`, `spaces` → `platform` → `model`.
 
 pub mod app;
-pub mod geom;
-pub mod gfx;
-pub mod journal;
 pub mod model;
-pub mod picker;
+pub mod platform;
+pub mod recovery;
 pub mod spaces;
-pub mod win;

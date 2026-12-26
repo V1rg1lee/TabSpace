@@ -2,8 +2,8 @@
 //!
 //! Rien n'est redessiné en continu : l'image est produite à un changement, puis Windows la garde.
 
-use crate::geom::{Rect, scale};
-use crate::win::{Win, wide};
+use crate::model::geom::{Rect, scale};
+use crate::platform::window::{Win, wide};
 use std::{mem, ptr, slice};
 use windows_sys::Win32::Foundation::{POINT, RECT, SIZE};
 use windows_sys::Win32::Graphics::Gdi::{

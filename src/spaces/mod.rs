@@ -8,7 +8,7 @@
 //! programme et créer un bureau exigent des interfaces **internes non documentées** : elles sont
 //! isolées dans [`Internal`], contrôlées à l'ouverture, et leur absence ne retire que ces deux fonctions.
 
-use crate::win::Win;
+use crate::platform::window::Win;
 use std::os::windows::process::CommandExt;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};

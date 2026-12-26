@@ -3,7 +3,7 @@
 //! `cobaye <titre> <x> <y> <l> <h> [min=LxH] [max=LxH] [fixe] [ancien] [perso]`
 
 use std::{env, ptr, sync::OnceLock};
-use tabspace::win::wide;
+use tabspace::platform::window::wide;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows_sys::Win32::Graphics::Gdi::{
     BeginPaint, COLOR_WINDOW, CreateSolidBrush, EndPaint, FillRect, InvalidateRect, PAINTSTRUCT,

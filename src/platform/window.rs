@@ -1,7 +1,7 @@
 //! Accès sûr aux fenêtres : tout l'`unsafe` lié à une fenêtre étrangère passe par ici.
 
-use crate::geom::{Margins, Rect};
-use crate::journal::{Entry, Show};
+use crate::model::geom::{Margins, Rect};
+use crate::recovery::journal::{Entry, Show};
 use std::{ffi::c_void, mem, ptr};
 use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, HWND, LPARAM, POINT, RECT};
 use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};

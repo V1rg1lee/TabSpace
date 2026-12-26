@@ -7,10 +7,10 @@
 use std::os::windows::process::CommandExt;
 use std::process::Command;
 use std::{env, ptr};
-use tabspace::journal::{Journal, journal_path};
+use tabspace::platform::window::{self as win, Handle, wide};
+use tabspace::recovery::journal::{Journal, journal_path};
 use tabspace::spaces::{self, Helper};
-use tabspace::win::{Handle, wide};
-use tabspace::{app, win};
+use tabspace::{app, recovery};
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::Threading::{
     CREATE_NO_WINDOW, INFINITE, OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject,
@@ -21,7 +21,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, SMTO_ABORTIFHUNG,
 /// Rejoue un journal laissé par une fin anormale. Renvoie le nombre de fenêtres rendues.
 fn replay() -> usize {
     let Some(j) = Journal::load(&journal_path()) else { return 0 };
-    let n = app::recover(&j);
+    let n = recovery::recover(&j);
     // En cas d'échec le journal sera rejoué au prochain lancement, sans danger.
     let _ = Journal::default().save(&journal_path());
     n

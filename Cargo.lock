@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "tabspace-proto"
+name = "tabspace"
 version = "0.0.1"
 dependencies = [
  "windows-sys",

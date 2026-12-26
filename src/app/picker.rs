@@ -1,8 +1,8 @@
 //! Sélecteur : liste les fenêtres ouvertes et laisse choisir celles à réunir.
 
-use crate::geom::{Rect, scale};
-use crate::gfx::{Align, Canvas, Face, IconId, Theme};
-use crate::win::{self, Monitor, Win, ZOrder};
+use super::*;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_RETURN};
+use windows_sys::Win32::UI::WindowsAndMessaging::{WA_INACTIVE, WS_EX_TOPMOST};
 
 /// Une fenêtre proposée.
 #[derive(Debug, Clone)]
@@ -157,5 +157,68 @@ impl Picker {
         let label = format!("Réunir ({})", self.picked.len());
         c.text(&label, button, Face::Strong, Align::Center, if ready { th.bar } else { th.dim });
         c.present(self.win, whole, s(10), s(10));
+    }
+}
+
+impl App {
+    pub(super) fn open_picker(&mut self, target: Option<u32>) {
+        self.close_picker();
+        let rows: Vec<Row> = win::applications()
+            .into_iter()
+            .filter(|&w| self.group_of(w).is_none())
+            .map(|w| {
+                let pid = w.owner_ids().0;
+                let Look { title, icon } = self.look(w);
+                let app = win::process_path(pid).map_or_else(|| "?".into(), |p| stem(&p).to_owned());
+                Row { win: w, title, app, icon, allowed: !win::is_elevated(pid) }
+            })
+            .collect();
+        let w = create_window("TabSpaceChoix", WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
+        self.picker = Some(Picker::open(w, rows, target));
+        // SAFETY: fenêtre de ce fil.
+        unsafe { ShowWindow(w.hwnd(), SW_SHOWNOACTIVATE) };
+        w.activate();
+    }
+
+    pub(super) fn close_picker(&mut self) {
+        if let Some(p) = self.picker.take() {
+            // SAFETY: fenêtre créée par `open_picker`, détruite une seule fois.
+            unsafe { DestroyWindow(p.win.hwnd()) };
+        }
+    }
+
+    pub(super) fn on_picker(&mut self, m: u32, w: usize, x: i32, y: i32) {
+        let Some(p) = self.picker.as_mut() else { return };
+        let out = match m {
+            WM_MOUSEMOVE => {
+                p.moved(x, y);
+                Outcome::Stay
+            }
+            WM_MOUSEWHEEL => {
+                p.wheel((w >> 16) as i16 as i32);
+                Outcome::Stay
+            }
+            WM_LBUTTONUP => p.click(x, y),
+            WM_KEYDOWN if w == VK_ESCAPE as usize => Outcome::Cancel,
+            WM_KEYDOWN if w == VK_RETURN as usize => p.accept(),
+            WM_ACTIVATE if w as u32 & 0xffff == WA_INACTIVE => Outcome::Cancel,
+            _ => Outcome::Stay,
+        };
+        let target = p.target;
+        match out {
+            Outcome::Stay => {}
+            Outcome::Cancel => self.close_picker(),
+            Outcome::Done(wins) => {
+                self.close_picker();
+                match target {
+                    Some(gid) => wins.into_iter().for_each(|w| {
+                        if let Some(g) = self.index(gid) {
+                            self.join(g, w);
+                        }
+                    }),
+                    None => self.create(&wins),
+                }
+            }
+        }
     }
 }

@@ -2,8 +2,8 @@
 //!
 //! Aucun titre de fenêtre n'y figure. Le fichier est remplacé de façon atomique.
 
-use crate::geom::Rect;
-use crate::win::Win;
+use crate::model::geom::Rect;
+use crate::platform::window::Win;
 use std::path::{Path, PathBuf};
 use std::{env, fs, io};
 
