@@ -523,17 +523,21 @@ pub fn snap() -> Check {
         let v = w.win.visible_rect().unwrap_or_default();
         click((v.l + v.r) / 2, (v.t + v.b) / 2);
         snap_with(k);
-        cells.push(w.win.visible_rect().ok_or("témoin perdu")?);
-        println!("    témoin {name} : {:?}, ancrée={}", cells[cells.len() - 1], w.win.arranged());
+        let cell = w.win.visible_rect().ok_or("témoin perdu")?;
+        println!("    témoin {name} : {cell:?}, ancrée={}", w.win.arranged());
+        // Libérée, une fenêtre reprend la place qu'elle avait, et non une case.
+        cells.push(Some(cell).filter(|_| w.win.arranged()));
     }
     let mut wrong = Vec::new();
     for ((name, k), cell) in SNAPS.into_iter().zip(cells) {
         let s = trio()?;
+        let above = |g: &GroupView| Rect { t: g.frame.t - scale(36, g.dpi()), ..g.frame };
+        let home = above(&steady()?);
         snap_with(k);
         let g = steady()?;
-        let whole = Rect { t: g.frame.t - scale(36, g.dpi()), ..g.frame };
+        let whole = above(&g);
         println!("    groupe {name} : barre comprise {whole:?}");
-        if !whole.close_to(cell, 2) {
+        if !whole.close_to(cell.unwrap_or(home), 2) {
             wrong.push(name);
         }
         let (x, y) = g.tab_point(1);
