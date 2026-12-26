@@ -1,4 +1,4 @@
-//! Placement : la fenêtre active, la barre et les autres onglets partagent un cadre.
+//! Placement: the active window, the bar and the other tabs share one frame.
 
 use super::*;
 
@@ -14,14 +14,14 @@ impl App {
         }
         if gr.minimized || w.minimized() {
             w.unminimize();
-        } else if !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
+        } else if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
             w.place(frame, ZOrder::Keep);
         }
         let done = w.activate();
         self.groups[g].bar.allow_activation(false);
         if !done && win::foreground() != w {
-            // Windows réserve le premier plan au programme que l'utilisateur vient d'utiliser. En cas
-            // de refus, la barre ne doit pas annoncer un onglet qui n'est pas affiché.
+            // Windows reserves the foreground for the program the user has just used. If it
+            // refuses, the bar must not announce a tab that is not shown.
             self.pending = None;
             self.groups[g].tabs.activate(before);
         }
@@ -36,7 +36,39 @@ impl App {
         }
     }
 
-    /// Pose toutes les fenêtres du groupe sur son cadre, sous la barre.
+    /// Start of a drag: the inactive windows, all covered by the active one, leave the screen.
+    ///
+    /// Each application moves its own window when it reads its messages, so no request can keep several of
+    /// them together during a drag (see docs/BENCHMARKS.md). Off-screen, none can be seen trailing.
+    pub(super) fn park(&mut self, g: usize) {
+        let gr = &mut self.groups[g];
+        let lead = gr.tabs.active();
+        if gr.parked.is_some() || gr.minimized || gr.fullscreen {
+            return;
+        }
+        gr.parked = Some(lead);
+        gr.watch = Some(watch::Watch::start(lead, self.control));
+        let (screen, all) = (Monitor::at_rect(gr.frame).full, Monitor::all());
+        for &w in gr.tabs.items().iter().filter(|&&w| w != lead && !w.hung() && !w.minimized()) {
+            if let Some(r) = w.rect() {
+                w.move_to(parking_spot(r, screen, &all));
+                self.stats.moves.requests += 1;
+            }
+        }
+    }
+
+    /// End of a drag: the inactive windows come back under the active one.
+    pub(super) fn drop_group(&mut self, g: usize) {
+        self.groups[g].interactive = false;
+        self.follow(g);
+        self.settle(g);
+        // `settle` may have to wait, for example for the user to release the Windows key.
+        if self.groups[g].parked.is_some() {
+            self.align(g);
+        }
+    }
+
+    /// Puts all the windows of the group on its frame, under the bar.
     pub(super) fn align(&mut self, g: usize) {
         let gr = &mut self.groups[g];
         let (frame, active, max) = (gr.frame, gr.tabs.active(), gr.maximized);
@@ -46,12 +78,18 @@ impl App {
         if active.zoomed() && max.is_none() {
             gr.unzooming = Some(active);
         }
+        let lead = gr.parked.take();
+        gr.watch = None;
         let gr = &self.groups[g];
         for &w in gr.tabs.items() {
-            if w.hung() {
+            // The request to leave may still be waiting in the application's queue: its present position
+            // proves nothing. The request to come back is queued behind it, even if it does not respond.
+            let away = lead.is_some_and(|lead| lead != w);
+            if w.hung() && !away {
                 continue;
             }
-            // Les bordures ne sont justes qu'une fois l'état normal atteint : `verify` placera ensuite.
+            // Borders are right only once the normal state is reached: `verify` will place it
+            // later.
             if self.reg.going_down(w) {
                 self.reg.unminimize(w);
                 continue;
@@ -66,14 +104,14 @@ impl App {
             } else {
                 frame
             };
-            if w.visible_rect() != Some(target) {
+            if away || w.visible_rect() != Some(target) {
                 w.place(target, if w == active { ZOrder::Keep } else { ZOrder::Below(gr.bar) });
             }
         }
         self.refresh(g);
     }
 
-    /// Réagit à un déplacement de la fenêtre active : la barre et les autres fenêtres suivent.
+    /// Reacts to a movement of the active window: the bar and the other windows follow.
     pub(super) fn follow(&mut self, g: usize) {
         let active = self.groups[g].tabs.active();
         if active.minimized() || self.groups[g].minimized {
@@ -91,15 +129,20 @@ impl App {
         if self.still_unzooming(g, active) {
             return;
         }
-        let owner = self.groups[g].maximized.and_then(|m| m.owner);
+        let mut owner = self.groups[g].maximized.and_then(|m| m.owner);
+        if self.groups[g].interactive && owner == Some(active) && !active.zoomed() {
+            // Dragging a maximized window by its title bar restores it.
+            self.groups[g].maximized = None;
+            owner = None;
+        }
         if active.zoomed() != (owner == Some(active)) {
             return self.settle(g);
         }
         let rigid = self.reg.rigid(active);
         let gr = &mut self.groups[g];
         let old = gr.frame;
-        // Agrandie, la fenêtre passe par des positions transitoires et peut déborder d'un pixel
-        // (Firefox) : seul `settle` décide alors du cadre.
+        // Once maximized, the window goes through temporary positions and may overflow by one pixel
+        // (Firefox): only `settle` decides the frame then.
         let still =
             (gr.settling && !gr.interactive) || owner == Some(active) || (gr.maximized.is_some() && v.close_to(old, 1));
         gr.frame = if still {
@@ -111,7 +154,9 @@ impl App {
         };
         let (now, bar, resized) = (gr.frame, gr.bar, (gr.frame.w(), gr.frame.h()) != (old.w(), old.h()));
         if now != old {
-            if resized && gr.interactive {
+            if gr.parked.is_some() {
+                // Nothing to bring along: `align` places the others at the end.
+            } else if resized && gr.interactive {
                 if !mem::replace(&mut gr.following, true) {
                     self.arm(g, Timer::Follow, FOLLOW_MS);
                 }
@@ -119,6 +164,7 @@ impl App {
                 for &w in self.groups[g].tabs.items() {
                     if w != active && !w.hung() && !self.reg.rigid(w) {
                         w.place(now, ZOrder::Below(bar));
+                        self.stats.moves.requests += 1;
                     }
                 }
             }
@@ -137,7 +183,7 @@ impl App {
         waiting && w.zoomed()
     }
 
-    /// Fin d'un mouvement : agrandissement, place pour la barre, alignement.
+    /// End of a movement: maximizing, room for the bar, alignment.
     pub(super) fn settle(&mut self, g: usize) {
         let gr = &self.groups[g];
         let active = gr.tabs.active();
@@ -149,7 +195,7 @@ impl App {
         }
         let snapped = active.arranged();
         if snapped && win::windows_key_down() {
-            // Win+← puis ↑ : bouger la fenêtre entre deux touches ferait perdre le fil à Windows.
+            // Win+← then ↑: moving the window between two keys would make Windows lose track.
             return self.arm(g, Timer::Settle, SETTLE_MS);
         }
         let gr = &self.groups[g];
@@ -167,14 +213,17 @@ impl App {
                 }
                 (Some(Maximized { owner, before: gr.frame }), full)
             }
-            // Un autre onglet est agrandi alors que le groupe l'est déjà : le bouton sert à revenir.
+            // Another tab gets maximized while the group already is: the button is used to come
+            // back.
             Some(x) if zoomed && x.owner != Some(active) => (None, x.before),
             Some(x) if zoomed => (Some(x), full),
-            // Seul l'onglet agrandi sait revenir en arrière ; un autre onglet, simplement étiré, reste étiré.
+            // Only the maximized tab knows how to come back; another tab, simply stretched, stays
+            // stretched.
             Some(x) if x.owner != Some(active) && v.close_to(full, 1) => (Some(x), full),
             _ if self.reg.rigid(active) => (None, gr.frame),
             _ if gr.settling => (None, gr.frame),
-            // Fenêtre tout juste ancrée : la barre se loge dans la case, sans déborder sur celle du dessus.
+            // Window just snapped: the bar fits inside the cell, without overflowing onto the one
+            // above.
             _ if snapped && v.t != gr.settled.t => (None, Rect { t: v.t + bar, ..v }),
             _ => (None, fit_below_bar(v, m.work, bar)),
         };
@@ -189,7 +238,7 @@ impl App {
         self.arm(g, Timer::Verify, SETTLE_MS);
     }
 
-    /// Contrôle une fois le résultat : certaines applications refusent une taille ou réagissent au DPI.
+    /// Checks the result once: some applications refuse a size or react to the DPI.
     pub(super) fn verify(&mut self, g: usize) {
         self.sweep();
         let Some(gr) = self.groups.get_mut(g) else { return };
@@ -197,10 +246,15 @@ impl App {
         if gr.minimized {
             return self.finish_minimizing(g);
         }
+        let lead = gr.tabs.active();
+        if gr.interactive && self.drag.is_none() && !lead.in_move_loop() {
+            // The end-of-drag event was lost.
+            return self.drop_group(g);
+        }
         if gr.interactive || gr.fullscreen {
             return;
         }
-        // Le premier plan réel fait foi si une annonce s'est perdue.
+        // The real foreground is the authority if an event was lost.
         let front = root_owner(win::foreground());
         if gr.tabs.activate(front) {
             self.pending = None;
@@ -228,24 +282,24 @@ impl App {
             return self.stack_heir(g);
         }
         gr.tries += 1;
-        // (À deux pixels près : Windows arrondit la place des applications qui ignorent le DPI.)
-        // Au bon endroit mais à une autre taille : l'application a répondu, et refusé la taille.
-        // Inutile de patienter comme pour une application lente.
+        // (Within two pixels: Windows rounds the place of applications unaware of DPI.) At the right
+        // place but with another size: the application answered, and refused the size. No use waiting
+        // as for a slow application.
         let answered = off.iter().all(|(_, v)| (v.l - frame.l).abs() <= 2 && (v.t - frame.t).abs() <= 2);
         if answered && (2..4).contains(&gr.tries) {
             gr.tries = 4;
         }
         let tries = gr.tries;
         match tries {
-            // Une application lente (Calculatrice en veille) a besoin de plus d'une demi-seconde.
+            // A slow application (suspended Calculator) needs more than half a second.
             1..=3 => {}
-            // Une taille minimale plus grande que le cadre : tout le groupe s'y adapte.
+            // A minimum size larger than the frame: the whole group adapts to it.
             4 if gr.maximized.is_none() => {
                 let w = off.iter().map(|o| o.1.w()).fold(frame.w(), i32::max);
                 let h = off.iter().map(|o| o.1.h()).fold(frame.h(), i32::max);
                 gr.frame = Rect::new(frame.l, frame.t, frame.l + w, frame.t + h);
             }
-            // Taille plafonnée par l'application : on n'insiste plus.
+            // Size capped by the application: stop insisting.
             5.. if gr.maximized.is_none() => {
                 off.iter().for_each(|o| self.reg.set_rigid(o.0));
                 return self.refresh(g);
@@ -260,7 +314,7 @@ impl App {
         self.arm(g, Timer::Verify, SETTLE_MS << if answered { 1 } else { tries.min(3) });
     }
 
-    /// Le groupe est réduit : une application lente ou bousculée a pu rester affichée.
+    /// The group is minimized: a slow or rushed application may still be on screen.
     fn finish_minimizing(&mut self, g: usize) {
         let gr = &mut self.groups[g];
         let left: Vec<Win> = gr.tabs.items().iter().copied().filter(|w| !w.minimized()).collect();
@@ -270,29 +324,34 @@ impl App {
         }
         gr.tries += 1;
         let tries = gr.tries;
+        // A window that is on screen may have been brought back by the user a moment ago: Windows announces it
+        // later. Insisting at once would minimize it again under their eyes.
+        if tries == 1 {
+            return self.arm(g, Timer::Verify, SETTLE_MS * 2);
+        }
         for w in left {
-            // Une application lente n'a pas encore obéi : lui répéter la demande ne sert à rien.
+            // A slow application has not obeyed yet: repeating the request is useless.
             if !self.reg.minimize(w) {
                 continue;
             }
-            let hung = if w.hung() { " (ne répond pas)" } else { "" };
+            let hung = if w.hung() { " (not responding)" } else { "" };
             let who = self.reg.get(w).map(Member::label).unwrap_or_default();
-            self.diary.note(&format!("réduction incomplète, essai {tries} : {who}{hung}"));
+            self.diary.note(&format!("incomplete minimization, attempt {tries}: {who}{hung}"));
         }
         if tries < 6 {
             self.arm(g, Timer::Verify, SETTLE_MS << tries.min(3));
         }
     }
 
-    /// Les écrans ont changé (branchement, veille, résolution, densité).
+    /// The screens changed (connection, sleep, resolution, density).
     pub(super) fn on_display(&mut self) {
-        self.diary.note("écrans modifiés");
+        self.diary.note("screens changed");
         for g in 0..self.groups.len() {
             self.arm(g, Timer::Display, DISPLAY_MS);
         }
     }
 
-    /// Windows a fini de replacer les fenêtres : le groupe se cale sur sa fenêtre active.
+    /// Windows is done moving windows: the group settles on its active window.
     fn adapt_to_display(&mut self, g: usize) {
         let gr = &self.groups[g];
         let active = gr.tabs.active();
@@ -312,7 +371,7 @@ impl App {
         self.arm(g, Timer::Verify, SETTLE_MS);
     }
 
-    /// Déplace l'onglet actif d'un cran dans la barre.
+    /// Moves the active tab by one place in the bar.
     pub(super) fn shift(&mut self, s: Step) {
         let front = root_owner(win::foreground());
         let Some(g) = self.group_of(front) else { return };
@@ -324,7 +383,7 @@ impl App {
         }
     }
 
-    /// Une fenêtre choisie par Alt+Tab ou la barre des tâches reprend le cadre du groupe.
+    /// A window chosen with Alt+Tab or the taskbar takes the frame of the group back.
     pub(super) fn follow_if_moved(&mut self, g: usize, w: Win) {
         let gr = &self.groups[g];
         if !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.frame) {
@@ -334,7 +393,7 @@ impl App {
     }
 
     pub(super) fn on_timer(&mut self, id: usize) {
-        // SAFETY: minuterie posée par `arm` sur cette fenêtre.
+        // SAFETY: timer set by `arm` on this window.
         unsafe { KillTimer(self.control.hwnd(), id) };
         let Some(g) = self.index((id >> 2) as u32) else { return };
         match id & 3 {

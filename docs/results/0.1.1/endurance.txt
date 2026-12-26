@@ -1,0 +1,44 @@
+# bench endurance with real applications, version 0.1.1, final build
+## with TabSpace, pass 1
+    48 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (54.1 s)
+## with TabSpace, pass 2
+    65 actions on 3 windows, 3 forced stops, 2 minimization retry(ies)
+OK    endurance (53.0 s)
+## with TabSpace, pass 3
+    65 actions on 3 windows, 3 forced stops, 1 minimization retry(ies)
+OK    endurance (52.6 s)
+## with TabSpace, pass 4
+    63 actions on 3 windows, 3 forced stops, 1 minimization retry(ies)
+OK    endurance (52.9 s)
+
+# Before the 'quick-return' correction, corrected test: many more minimization retries
+## with TabSpace, pass 1
+    46 actions on 3 windows, 3 forced stops, 5 minimization retry(ies)
+OK    endurance (54.1 s)
+## with TabSpace, pass 2
+    64 actions on 3 windows, 3 forced stops, 11 minimization retry(ies)
+OK    endurance (52.9 s)
+## with TabSpace, pass 3
+    59 actions on 3 windows, 3 forced stops, 8 minimization retry(ies)
+OK    endurance (53.3 s)
+## with TabSpace, pass 4
+    67 actions on 3 windows, 3 forced stops, 14 minimization retry(ies)
+OK    endurance (53.1 s)
+
+# Before the correction of the test: a window asked to minimize while the group was still coming back
+# version 0.1.1
+## with TabSpace, pass 1
+    60 actions on 3 windows, 3 forced stops, 5 minimization retry(ies)
+OK    endurance (55.6 s)
+## with TabSpace, pass 2
+FAIL  endurance (9.9 s) round 9: 25233312 ApplicationFrameHost.exe minimized (2 already were), left ["1771848 firefox.ex
+## with TabSpace, pass 3
+FAIL  endurance (11.7 s) round 9: 25233312 ApplicationFrameHost.exe minimized (2 already were), left ["1771848 firefox.e
+# version 0.1.0
+## with TabSpace, pass 1
+FAIL  endurance (34.1 s) round 28: 8325168 ApplicationFrameHost.exe minimized (2 already were), left ["11208734 firefox.
+## with TabSpace, pass 2
+FAIL  endurance (26.3 s) round 28: 8325168 ApplicationFrameHost.exe minimized (2 already were), left ["11208734 firefox.
+## with TabSpace, pass 3
+FAIL  endurance (24.0 s) round 28: 8325168 ApplicationFrameHost.exe minimized (2 already were), left ["11208734 firefox.

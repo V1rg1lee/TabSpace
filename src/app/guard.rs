@@ -1,4 +1,4 @@
-//! Gardien : un second processus qui rend les fenêtres si TabSpace meurt. S'il meurt, on le relance.
+//! Guardian: a second process that returns the windows if TabSpace dies. If it dies, it is restarted.
 
 use super::*;
 use std::os::windows::process::CommandExt;
@@ -6,13 +6,13 @@ use std::process::Command;
 use std::thread;
 use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
 
-/// Argument qui lance ce même programme en gardien, suivi du numéro de processus à surveiller.
-pub const ARG: &str = "--surveille";
+/// Argument that starts this same program as a guardian, followed by the process id to watch.
+pub const ARG: &str = "--guard";
 pub(super) const GUARD: u32 = WM_APP + 3;
-/// Au-delà, quelque chose tue le gardien à répétition : inutile d'insister.
+/// Beyond this, something keeps killing the guardian: no use insisting.
 const ATTEMPTS: usize = 5;
 
-/// Nouvelle du gardien, transmise dans `wparam`.
+/// News of the guardian, carried by `wparam`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum News {
     Relaunched,
@@ -25,15 +25,15 @@ impl News {
     }
 }
 
-/// Lance le gardien et le remplace s'il disparaît. Le fil s'éteint avec le processus.
+/// Starts the guardian and replaces it if it disappears. The thread ends with the process.
 pub(super) fn keep(control: Win) {
-    if std::env::var("TABSPACE_PANNE").as_deref() == Ok("sans-gardien") {
+    if std::env::var("TABSPACE_FAULT").as_deref() == Ok("no-guardian") {
         return;
     }
     thread::spawn(move || {
         let me = std::process::id().to_string();
         let tell = |n: News| {
-            // SAFETY: message sans pointeur ; sans effet si la fenêtre n'existe plus.
+            // SAFETY: message without pointer; no effect if the window no longer exists.
             unsafe { PostMessageW(control.hwnd(), GUARD, n as usize, 0) };
         };
         for turn in 0..ATTEMPTS {
@@ -47,7 +47,7 @@ pub(super) fn keep(control: Win) {
             if turn > 0 {
                 tell(News::Relaunched);
             }
-            // Le gardien ne finit avant nous que s'il a été tué.
+            // The guardian ends before us only if it was killed.
             let _ = child.wait();
         }
         tell(News::GivenUp);
@@ -57,11 +57,10 @@ pub(super) fn keep(control: Win) {
 impl App {
     pub(super) fn on_guard(&self, news: News) {
         match news {
-            News::Relaunched => self.diary.note("gardien disparu, relancé"),
+            News::Relaunched => self.diary.note("guardian gone, restarted"),
             News::GivenUp => {
-                self.diary
-                    .note("gardien impossible à maintenir ; seul le prochain lancement pourra réparer un plantage");
-                self.notify("La protection contre les plantages est inactive. Relancez TabSpace.");
+                self.diary.note("guardian cannot be kept alive; only the next start can repair a crash");
+                self.notify("Crash protection is off. Restart TabSpace.");
             }
         }
     }

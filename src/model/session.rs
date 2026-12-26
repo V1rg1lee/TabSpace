@@ -1,16 +1,16 @@
-//! Groupes mémorisés : de quoi les reformer au prochain lancement.
+//! Remembered groups: what is needed to restore them at the next start.
 //!
-//! Aucun titre de fenêtre n'est conservé, seulement l'exécutable et la classe de chaque fenêtre.
+//! No window title is kept, only the executable and the class of each window.
 
 use crate::model::geom::Rect;
 use crate::model::settings::Regroup;
 
-/// Fenêtre mémorisée.
+/// Remembered window.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Slot {
     pub handle: isize,
     pub pid: u32,
-    /// Date de création du processus : distingue une fenêtre d'une autre qui aurait repris son numéro.
+    /// Creation date of the process: tells a window from another one that reused its number.
     pub born: u64,
     pub class: String,
     pub exe: String,
@@ -25,7 +25,7 @@ impl Slot {
     }
 }
 
-/// Groupe mémorisé, onglets dans l'ordre.
+/// Remembered group, tabs in order.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SavedGroup {
     pub active: usize,
@@ -33,7 +33,7 @@ pub struct SavedGroup {
     pub slots: Vec<Slot>,
 }
 
-const HEADER: &str = "tabspace-groupes 1";
+const HEADER: &str = "tabspace-groups 1";
 
 pub fn to_text(groups: &[SavedGroup]) -> String {
     let mut s = format!("{HEADER}\n");
@@ -41,7 +41,7 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
         let f = g.frame;
         s += &format!("g\t{}\t{}\t{}\t{}\t{}\n", g.active, f.l, f.t, f.r, f.b);
         for o in &g.slots {
-            // Un nom de classe peut contenir n'importe quoi : il ne doit pas casser le format.
+            // A class name can contain anything: it must not break the format.
             let class = o.class.replace(['\t', '\n', '\r'], " ");
             s += &format!("f\t{}\t{}\t{}\t{class}\t{}\n", o.handle, o.pid, o.born, o.exe);
         }
@@ -49,7 +49,7 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
     s
 }
 
-/// Relit les groupes ; une ligne abîmée ne fait perdre qu'elle-même.
+/// Reads the groups back; a damaged line loses only itself.
 pub fn parse(text: &str) -> Vec<SavedGroup> {
     let mut out: Vec<SavedGroup> = Vec::new();
     for line in text.lines() {
@@ -74,12 +74,12 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
     out
 }
 
-/// Groupe dont toutes les fenêtres ne sont pas (encore) là.
+/// Group whose windows are not all there (yet).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Awaited {
     saved: SavedGroup,
     found: Vec<Option<isize>>,
-    /// Groupe déjà reformé avec les premières fenêtres revenues.
+    /// Group already restored with the first windows that came back.
     pub gid: Option<u32>,
 }
 
@@ -87,19 +87,19 @@ impl Awaited {
     pub fn new(saved: SavedGroup, gid: Option<u32>) -> Self {
         Self { found: vec![None; saved.slots.len()], saved, gid }
     }
-    /// Attend les fenêtres d'un groupe qui ne figurent pas dans `present`.
+    /// Waits for the windows of a group that are not in `present`.
     pub fn hold(saved: SavedGroup, present: &[isize], gid: Option<u32>) -> Self {
         let found = saved.slots.iter().map(|s| Some(s.handle).filter(|h| present.contains(h))).collect();
         Self { saved, found, gid }
     }
-    /// Retire une fenêtre du groupe mémorisé : l'utilisateur l'en a sortie ou l'a fermée.
+    /// Removes a window from the remembered group: the user took it out or closed it.
     pub fn remove(&mut self, handle: isize) {
         if let Some(i) = self.found.iter().position(|f| *f == Some(handle)) {
             self.found.remove(i);
             self.saved.slots.remove(i);
         }
     }
-    /// Propose une fenêtre ; renvoie sa place si elle était attendue.
+    /// Offers a window; gives its place if it was awaited.
     pub fn offer(&mut self, w: &Slot, rule: Regroup) -> Option<usize> {
         let free = |i: &usize| self.found[*i].is_none();
         let slots = &self.saved.slots;
@@ -115,7 +115,7 @@ impl Awaited {
     pub fn members(&self) -> Vec<isize> {
         self.found.iter().flatten().copied().collect()
     }
-    /// Onglet actif mémorisé, s'il est revenu.
+    /// Remembered active tab, if it is back.
     pub fn active(&self) -> Option<isize> {
         self.found.get(self.saved.active).copied().flatten()
     }
@@ -130,8 +130,8 @@ impl Awaited {
     }
 }
 
-/// Rapproche les groupes mémorisés des fenêtres ouvertes : d'abord les fenêtres identiques, dans
-/// tous les groupes, puis seulement les fenêtres de même application.
+/// Matches the remembered groups with the open windows: first identical windows, in all groups, and only then
+/// windows of the same application.
 pub fn plan(groups: Vec<SavedGroup>, open: &[Slot], rule: Regroup) -> Vec<Awaited> {
     if rule == Regroup::Never {
         return Vec::new();
@@ -149,7 +149,7 @@ mod tests {
     use super::*;
 
     fn slot(handle: isize, exe: &str) -> Slot {
-        Slot { handle, pid: handle as u32 * 10, born: 7, class: "Fenêtre principale".into(), exe: exe.into() }
+        Slot { handle, pid: handle as u32 * 10, born: 7, class: "Main window".into(), exe: exe.into() }
     }
     fn group(slots: Vec<Slot>) -> SavedGroup {
         SavedGroup { active: 1, frame: Rect::new(-10, 20, 300, 400), slots }
@@ -157,13 +157,13 @@ mod tests {
 
     #[test]
     fn text_round_trip_and_damage() {
-        let g = vec![group(vec![slot(1, r"C:\Mes jeux\a.exe"), slot(2, "b.exe")]), group(vec![slot(3, "c.exe")])];
+        let g = vec![group(vec![slot(1, r"C:\My games\a.exe"), slot(2, "b.exe")]), group(vec![slot(3, "c.exe")])];
         let text = to_text(&g);
         assert_eq!(parse(&text), g);
         for cut in (0..text.len()).filter(|&i| text.is_char_boundary(i)) {
             assert!(parse(&text[..cut]).len() <= 2);
         }
-        assert!(parse("n'importe quoi\nf\t1\t2\t3\tx\ty").is_empty());
+        assert!(parse("anything\nf\t1\t2\t3\tx\ty").is_empty());
     }
 
     #[test]
@@ -175,7 +175,7 @@ mod tests {
 
     #[test]
     fn identical_windows_win_over_windows_of_the_same_application() {
-        // Deux groupes contiennent la même application : chacun doit retrouver sa propre fenêtre.
+        // Two groups contain the same application: each must find its own window.
         let saved =
             vec![group(vec![slot(1, "x.exe"), slot(2, "y.exe")]), group(vec![slot(3, "x.exe"), slot(4, "z.exe")])];
         let open = [slot(3, "x.exe"), slot(4, "z.exe"), slot(2, "y.exe"), slot(1, "x.exe")];
@@ -185,7 +185,7 @@ mod tests {
 
     #[test]
     fn a_reused_handle_is_not_the_same_window() {
-        let mut stranger = slot(1, "autre.exe");
+        let mut stranger = slot(1, "other.exe");
         stranger.born = 99;
         let p = plan(
             vec![group(vec![slot(1, "x.exe"), slot(2, "y.exe")])],

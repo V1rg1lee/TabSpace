@@ -1,48 +1,75 @@
-# Historique
+# Changelog
 
-## 0.1.0 (en développement, décembre 2026)
+## 0.1.1 (candidate, December 2026)
 
-Première base de travail, tirée du prototype. Le prototype d'origine est intact sous l'étiquette `prototype-v0`.
+### Movement
 
-### Fiabilité
+- **A group moves as one window.** The inactive windows no longer trail behind the active one: during a move or a
+  resize they wait outside the screens, and come back under it at the end. Up to 345 px of trailing with real
+  applications before, 0 px now (`docs/BENCHMARKS.md`).
+- The tab bar no longer waits for a busy application such as Firefox to follow the window.
+- Dragging a large group no longer floods TabSpace with requests: 882 before, 9 now, for one drag of ten windows.
+- Dragging a maximized window down restores the group with it; it used to leave the group behind.
+- A drag that ends while its tab is no longer the active one is finished properly.
 
-- Chaque fenêtre est identifiée par son numéro, son processus et la date de création de celui-ci. Un numéro
-  repris par une autre fenêtre n'est plus confondu avec l'ancienne.
-- Journal de diagnostic : entrées, départs et leur raison, demandes de fermeture et leur origine, relances.
-- La croix d'un onglet agit au relâchement, et seulement si l'appui a commencé dessus. Avant, un simple appui
-  fermait la fenêtre, sans trace.
-- Le gardien est relancé s'il est tué. Il ne rejoue plus que le journal du programme qu'il surveillait.
-- Une application lente ne fait plus se réduire et revenir le groupe en boucle : TabSpace distingue l'effet tardif
-  de ses propres demandes d'un geste de l'utilisateur. Une réduction restée incomplète est consignée et relancée.
-- Une fenêtre dont l'écran d'origine a été débranché est rendue sur l'écran le plus proche, et non hors de vue.
-- Le clic du milieu ne ferme un onglet que s'il a commencé dessus.
-- Les onglets répondent même quand le menu Démarrer ou une notification a le clavier.
-- L'onglet actif est mémorisé à l'arrêt. Un fichier de groupes illisible est mis de côté au lieu d'être écrasé.
-- Un bureau virtuel dont l'auxiliaire meurt juste après l'avoir créé est supprimé.
-- Une fenêtre détruite n'est plus prise pour une fenêtre cachée par son application.
-- Un seul TabSpace par session, même avec deux lancements simultanés. `restore` arrête proprement un TabSpace en
-  marche au lieu de défaire ses groupes dans son dos.
-- Fermeture de session Windows prise en compte.
+### Tabs
 
-### Nouveautés
+- A quick click on a tab, with the mouse leaving at once, no longer reorders or detaches the tab when the computer is
+  busy: the position of the click counts, not where the mouse is when TabSpace handles it.
+- A window brought back a fraction of a second after a minimization is no longer minimized again for a moment.
 
-- Groupes mémorisés, reformés au lancement et complétés au retour d'une fenêtre attendue.
-- Réglages : thème, hauteur de barre, regroupement, raccourcis, applications exclues.
-- Couleurs de Windows : clair, sombre, accentuation, contraste élevé.
-- Onglets déplaçables au clavier ; sélecteur utilisable au clavier.
-- Ancrage de Windows : le groupe, barre comprise, occupe la même case qu'une fenêtre seule.
-- Groupe recalé après un changement d'écran, de résolution ou de densité.
+### Language
 
-### Rapidité
+- Interface, logs, settings, code and documentation are in English. Settings, groups and recovery journal of 0.1.0
+  are adopted at the first start (`ARCHITECTURE.md`, "Data of version 0.1.0").
 
-- La barre n'est redessinée que si son image change : environ un quart de processeur en moins à chaque changement
-  d'onglet.
+### Tests
 
-### Organisation
+- 14 more scenarios (drag of a group, quick click, quick return, upgrade from 0.1.0), and a bench that films what the
+  screen shows (`bench movement`).
 
-- Un seul fichier devenu des modules séparés (`ARCHITECTURE.md`). Banc de comparaison avec WindowTabs.
+## 0.1.0 (December 2026)
 
-## Prototype (25 décembre 2026)
+First working base, taken from the prototype. The original prototype is intact under the tag `prototype-v0`.
 
-Onglets, déplacement, redimensionnement, agrandissement, réduction, plein écran, détachement, bureaux virtuels,
-gardien. Rapport : `docs/recherche/rapport-tabspace.md`.
+### Reliability
+
+- Each window is identified by its number, its process and the creation date of that process. A number reused by
+  another window is no longer confused with the old one.
+- Diagnostic log: joins, departures and their reason, requests to close and their origin, retries.
+- The close button of a tab acts on release, and only if the press started on it. Before, a simple press closed the
+  window, without a trace.
+- The guardian is restarted if it is killed. It only replays the journal of the program it was watching.
+- A slow application no longer makes the group minimize and return in a loop: TabSpace tells the late effect of its
+  own requests from an action of the user. A minimization left incomplete is logged and asked again.
+- A window whose original screen was unplugged is returned to the nearest screen, not out of sight.
+- A middle click only closes a tab if it started on it.
+- Tabs answer even when the Start menu or a notification has the keyboard.
+- The active tab is remembered on exit. An unreadable groups file is set aside instead of being overwritten.
+- A virtual desktop whose helper dies just after creating it is removed.
+- A destroyed window is no longer taken for a window hidden by its application.
+- A single TabSpace per session, even with two simultaneous starts. `restore` stops a running TabSpace cleanly
+  instead of undoing its groups behind its back.
+- The end of the Windows session is taken into account.
+
+### New
+
+- Remembered groups, formed again at startup and completed when an awaited window returns.
+- Settings: theme, bar height, regrouping, shortcuts, excluded applications.
+- Colors of Windows: light, dark, accent, high contrast.
+- Tabs can be moved with the keyboard; the picker can be used with the keyboard.
+- Windows Snap: the group, bar included, takes the same cell as a single window.
+- Group placed again after a change of screen, resolution or density.
+
+### Speed
+
+- The bar is redrawn only if its picture changes: about a quarter less processor time at each tab change.
+
+### Organization
+
+- A single file became separate modules (`ARCHITECTURE.md`). Comparison bench with WindowTabs.
+
+## Prototype (25 December 2026)
+
+Tabs, move, resize, maximize, minimize, full screen, detach, virtual desktops, guardian. Report:
+`docs/research/tabspace-prototype.md`.

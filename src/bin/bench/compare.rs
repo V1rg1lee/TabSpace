@@ -1,7 +1,7 @@
-//! Comparaison équitable : le même protocole, les mêmes fenêtres et les mêmes instruments pour TabSpace
-//! et WindowTabs. Rien ici ne lit l'état interne de TabSpace : tout est observé de l'extérieur.
+//! Fair comparison: same protocol, same windows and same instruments for TabSpace and WindowTabs. Nothing
+//! here reads the internal state of TabSpace: everything is observed from the outside.
 //!
-//! `BANC_PRODUIT=tabspace|windowtabs`, `BANC_WINDOWTABS=<exe>`, `BANC_GROUPES=1..4`, puis `banc comparer`.
+//! `BENCH_PRODUCT=tabspace|windowtabs`, `BENCH_WINDOWTABS=<exe>`, `BENCH_GROUPS=1..4`, then `bench compare`.
 
 use super::*;
 use std::path::Path;
@@ -16,10 +16,10 @@ use windows_sys::Win32::System::Threading::{
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{EnumWindows, GetWindowRect};
 
-/// Produit mesuré : son processus principal et ses auxiliaires.
-struct Product {
-    main: Child,
-    pids: Vec<u32>,
+/// Measured product: its main process and its helpers.
+pub struct Product {
+    pub main: Child,
+    pub pids: Vec<u32>,
     is_tabspace: bool,
 }
 
@@ -29,35 +29,35 @@ impl Drop for Product {
             order("quit");
             pause(500);
         }
-        // Processus lancé par ce banc ; WindowTabs n'offre pas d'arrêt par commande.
+        // Process started by this bench; WindowTabs has no command to stop.
         let _ = self.main.kill();
         let _ = self.main.wait();
     }
 }
 
-/// Fenêtres visibles d'un ensemble de processus.
+/// Visible windows of a set of processes.
 fn windows_of(pids: &[u32]) -> Vec<(Win, Rect)> {
     unsafe extern "system" fn each(h: HWND, out: LPARAM) -> i32 {
-        // SAFETY: `out` est le Vec passé à EnumWindows, vivant pendant l'appel.
+        // SAFETY: `out` is the Vec given to EnumWindows, alive during the call.
         unsafe { (*(out as *mut Vec<Win>)).push(Win::from_hwnd(h)) };
         1
     }
     let mut all: Vec<Win> = Vec::new();
-    // SAFETY: appel synchrone.
+    // SAFETY: synchronous call.
     unsafe { EnumWindows(Some(each), (&raw mut all) as LPARAM) };
     all.into_iter()
         .filter(|w| w.visible() && pids.contains(&w.owner_ids().0))
         .filter_map(|w| {
             let mut r = RECT::default();
-            // SAFETY: `r` est valide en écriture.
+            // SAFETY: `r` is valid for writing.
             unsafe { GetWindowRect(w.hwnd(), &mut r) };
             Some((w, from_win32(r))).filter(|x| x.1.w() > 60 && x.1.h() > 8)
         })
         .collect()
 }
 
-/// Barre d'onglets : fenêtre du produit posée au bord haut de `under`.
-fn strip(pids: &[u32], under: Win) -> Option<(Win, Rect)> {
+/// Tab bar: window of the product at the top edge of `under`.
+pub fn strip(pids: &[u32], under: Win) -> Option<(Win, Rect)> {
     let v = under.visible_rect()?;
     windows_of(pids)
         .into_iter()
@@ -65,11 +65,11 @@ fn strip(pids: &[u32], under: Win) -> Option<(Win, Rect)> {
         .max_by_key(|(_, r)| r.w())
 }
 
-/// (temps processeur en ms, mémoire privée, ensemble de travail) cumulés.
-fn usage(pids: &[u32]) -> (f64, f64, f64) {
+/// (processor time in ms, private memory, working set), summed.
+pub fn usage(pids: &[u32]) -> (f64, f64, f64) {
     let mut sum = (0.0, 0.0, 0.0);
     for &pid in pids {
-        // SAFETY: droits de lecture ; poignée fermée par `Handle` ; structures de la taille annoncée.
+        // SAFETY: read rights; handle closed by `Handle`; structures of the announced size.
         unsafe {
             let h = win::Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ, 0, pid));
             let mut t = [FILETIME::default(); 4];
@@ -87,9 +87,9 @@ fn usage(pids: &[u32]) -> (f64, f64, f64) {
     sum
 }
 
-/// Couleur réellement affichée à l'écran.
+/// Color really shown on screen.
 fn pixel(x: i32, y: i32) -> u32 {
-    // SAFETY: contexte de l'écran rendu aussitôt.
+    // SAFETY: screen context released at once.
     unsafe {
         let dc = GetDC(std::ptr::null_mut());
         let c = GetPixel(dc, x, y);
@@ -101,22 +101,22 @@ fn pixel(x: i32, y: i32) -> u32 {
 fn stats(v: &mut [f64]) -> String {
     v.sort_by(f64::total_cmp);
     let at = |q: f64| v[((v.len() - 1) as f64 * q) as usize];
-    format!("médiane {:.1} ms, 95 % {:.1} ms, max {:.1} ms (n={})", at(0.5), at(0.95), at(1.0), v.len())
+    format!("median {:.1} ms, 95 % {:.1} ms, max {:.1} ms (n={})", at(0.5), at(0.95), at(1.0), v.len())
 }
 
 fn json_path(p: &Path) -> String {
     p.display().to_string().replace('\\', "\\\\")
 }
 
-fn launch(is_tabspace: bool, guinea: &[PathBuf]) -> Result<Product, String> {
+pub fn launch(is_tabspace: bool, guinea: &[PathBuf]) -> Result<Product, String> {
     let main = if is_tabspace {
         Command::new(exe("tabspace.exe")).spawn()
     } else {
-        let path = PathBuf::from(env::var("BANC_WINDOWTABS").map_err(|_| "BANC_WINDOWTABS absent")?);
-        let dir = path.parent().ok_or("dossier de WindowTabs")?;
+        let path = PathBuf::from(env::var("BENCH_WINDOWTABS").map_err(|_| "BENCH_WINDOWTABS is not set")?);
+        let dir = path.parent().ok_or("WindowTabs folder")?;
         let list = guinea.iter().map(|p| format!("\"{}\"", json_path(p))).collect::<Vec<_>>().join(",");
-        // Mêmes réglages que les essais de WindowTabs : seules nos fenêtres reçoivent des onglets, et les
-        // fonctions que TabSpace n'a pas sont coupées, pour ne pas les compter dans la mesure.
+        // Same settings as the tests of WindowTabs: only our windows get tabs, and features that
+        // TabSpace does not have are off, so that they do not weigh on the measurement.
         let settings = format!(
             "{{\"enableTabbingByDefault\":false,\"includedPaths\":[{list}],\"autoGroupingPaths\":[{list}],\
              \"automaticUpdates\":false,\"runAtStartup\":false,\"replaceAltTab\":false,\"combineIconsInTaskbar\":false,\
@@ -131,7 +131,7 @@ fn launch(is_tabspace: bool, guinea: &[PathBuf]) -> Result<Product, String> {
     Ok(Product { pids: vec![main.id()], main, is_tabspace })
 }
 
-/// Point à cliquer pour l'onglet `i`, d'après la géométrie publique de chaque produit.
+/// Point to click for tab `i`, from the public geometry of each product.
 fn tab_at(p: &Product, bar: Rect, n: usize, i: usize, dpi: u32) -> (i32, i32) {
     if p.is_tabspace {
         let r = tab_rects(n, Rect { b: bar.t + scale(36, dpi), ..bar }, dpi)[i];
@@ -143,29 +143,29 @@ fn tab_at(p: &Product, bar: Rect, n: usize, i: usize, dpi: u32) -> (i32, i32) {
 }
 
 pub fn compare() -> Check {
-    let is_tabspace = env::var("BANC_PRODUIT").as_deref() != Ok("windowtabs");
-    let count: usize = env::var("BANC_GROUPES").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
-    // Une copie de l'exécutable par groupe : WindowTabs groupe d'office par application.
-    let dir = env::temp_dir().join("tabspace-comparaison");
+    let is_tabspace = env::var("BENCH_PRODUCT").as_deref() != Ok("windowtabs");
+    let count: usize = env::var("BENCH_GROUPS").ok().and_then(|v| v.parse().ok()).unwrap_or(1);
+    // One copy of the executable per group: WindowTabs always groups by application.
+    let dir = env::temp_dir().join("tabspace-compare");
     let _ = fs::create_dir_all(&dir);
     let mut exes = Vec::new();
     for g in 0..count {
-        let to = dir.join(format!("cobaye{g}.exe"));
-        fs::copy(exe("cobaye.exe"), &to).map_err(|e| e.to_string())?;
+        let to = dir.join(format!("test-window{g}.exe"));
+        fs::copy(exe("test-window.exe"), &to).map_err(|e| e.to_string())?;
         exes.push(to);
     }
-    let mut sets: Vec<Vec<Guinea>> = Vec::new();
+    let mut sets: Vec<Vec<TestWindow>> = Vec::new();
     for (g, path) in exes.iter().enumerate() {
-        // Assez écartés pour que la barre d'un groupe ne passe pas pour celle de son voisin.
+        // Far enough apart that the bar of a group is not taken for that of its neighbour.
         let at = 130 * g as i32;
         let h = if count > 1 { 400 } else { 520 };
         let names = ["Alpha", "Beta", "Gamma"];
-        sets.push(names.iter().map(|n| Guinea::with(path, n, (200 + at, 220 + at, 800, h), &[])).collect());
+        sets.push(names.iter().map(|n| TestWindow::with(path, n, (200 + at, 220 + at, 800, h), &[])).collect());
     }
     let first: Vec<Win> = sets[0].iter().map(|g| g.win).collect();
     if is_tabspace {
-        // Groupes créés une fois, puis repris au lancement mesuré, comme WindowTabs reforme les siens.
-        let p = Proto::start();
+        // Groups created once, then restored by the measured start, as WindowTabs rebuilds its own.
+        let p = Instance::start();
         for s in &sets {
             order(&format!("group {} {} {}", s[0].win.0, s[1].win.0, s[2].win.0));
             pause(300);
@@ -186,11 +186,11 @@ pub fn compare() -> Check {
     while !ready(&p) && t.elapsed().as_secs() < 15 {
         pause(5);
     }
-    ensure!(ready(&p), "groupes non formés : {:?}", windows_of(&p.pids));
-    println!("    démarrage : {} ms jusqu'aux barres de {count} groupe(s) de 3 fenêtres", t.elapsed().as_millis());
+    ensure!(ready(&p), "groups not formed: {:?}", windows_of(&p.pids));
+    println!("    startup: {} ms until the bars of {count} group(s) of 3 windows", t.elapsed().as_millis());
     pause(1500);
     if is_tabspace {
-        p.pids.extend(fiabilite::guard_of(p.main.id()));
+        p.pids.extend(reliability::guard_of(p.main.id()));
     }
     PRODUCT.store(p.main.id(), Ordering::Relaxed);
     pause(4000);
@@ -199,15 +199,15 @@ pub fn compare() -> Check {
     pause(15_000);
     let idle = usage(&p.pids).0 - cpu;
     println!(
-        "    au repos : mémoire privée {private:.1} Mo, ensemble de travail {working:.1} Mo, processeur {idle:.0} ms en {:.0} s",
+        "    idle: private memory {private:.1} MB, working set {working:.1} MB, processor {idle:.0} ms in {:.0} s",
         t.elapsed().as_secs_f32()
     );
     if count > 1 {
         return Ok(());
     }
-    // Étalonnage : chaque onglet cliqué doit amener une fenêtre différente.
+    // Calibration: each clicked tab must bring a different window.
     let front_one = || first.iter().copied().find(|w| *w == win::foreground()).unwrap_or(first[0]);
-    let (_, bar) = strip(&p.pids, front_one()).ok_or("barre introuvable")?;
+    let (_, bar) = strip(&p.pids, front_one()).ok_or("bar not found")?;
     let dpi = Monitor::at_rect(bar).dpi;
     let points: Vec<(i32, i32)> = (0..3).map(|i| tab_at(&p, bar, 3, i, dpi)).collect();
     let mut order_of = Vec::new();
@@ -219,11 +219,8 @@ pub fn compare() -> Check {
     let mut seen = order_of.clone();
     seen.sort_by_key(|w| w.0);
     seen.dedup();
-    ensure!(
-        seen.len() == 3 && seen.iter().all(|w| first.contains(w)),
-        "onglets non reconnus sur {bar:?} : {order_of:?}"
-    );
-    let v = order_of[2].visible_rect().ok_or("fenêtre perdue")?;
+    ensure!(seen.len() == 3 && seen.iter().all(|w| first.contains(w)), "tabs not recognized on {bar:?}: {order_of:?}");
+    let v = order_of[2].visible_rect().ok_or("window lost")?;
     let (cx, cy) = ((v.l + v.r) / 2, (v.t + v.b) / 2);
     let mut colors = Vec::new();
     for &(x, y) in &points {
@@ -231,8 +228,8 @@ pub fn compare() -> Check {
         pause(350);
         colors.push(pixel(cx, cy));
     }
-    ensure!(colors[0] != colors[1] && colors[1] != colors[2] && colors[0] != colors[2], "couleurs identiques");
-    // Activation : clic, puis fenêtre au premier plan. Affichage : clic, puis pixel changé à l'écran.
+    ensure!(colors[0] != colors[1] && colors[1] != colors[2] && colors[0] != colors[2], "identical colors");
+    // Activation: click, then foreground window. Display: click, then pixel changed on screen.
     let (mut active, mut shown) = (Vec::new(), Vec::new());
     for i in 0..120 {
         let k = (i + 1) % 3;
@@ -240,7 +237,8 @@ pub fn compare() -> Check {
         pause(70);
         let t = Instant::now();
         press(points[k].0, points[k].1);
-        // Relâché aussitôt : garder le bouton enfoncé pourrait retarder un produit qui attend la fin du clic.
+        // Released at once: holding the button could delay a product that waits for the end of the
+        // click.
         button(MOUSEEVENTF_LEFTUP);
         if i < 60 {
             while win::foreground() != order_of[k] && t.elapsed().as_millis() < 1000 {
@@ -252,8 +250,8 @@ pub fn compare() -> Check {
             shown.push(t.elapsed().as_secs_f64() * 1000.0);
         }
     }
-    println!("    clic vers fenêtre active : {}", stats(&mut active));
-    println!("    clic vers pixels affichés : {}", stats(&mut shown));
+    println!("    click to active window: {}", stats(&mut active));
+    println!("    click to displayed pixels: {}", stats(&mut shown));
     let before = usage(&p.pids).0;
     let work = || is_tabspace.then(|| dump().lines().next().unwrap_or("").to_owned());
     let stats_before = work();
@@ -266,17 +264,17 @@ pub fn compare() -> Check {
     let took = t.elapsed().as_secs_f64();
     pause(400);
     println!(
-        "    100 changements en {took:.1} s : processeur {:.0} ms, soit {:.1} ms par changement",
+        "    100 switches in {took:.1} s: processor {:.0} ms, or {:.1} ms per switch",
         usage(&p.pids).0 - before,
         (usage(&p.pids).0 - before) / 100.0
     );
     if let (Some(a), Some(b)) = (stats_before, work()) {
-        println!("      (interne : {a} -> {b})");
+        println!("      (internal: {a} -> {b})");
     }
-    // Déplacement par la barre de titre : retard de la barre d'onglets sur la fenêtre.
+    // Move by the title bar: delay of the tab bar behind the window.
     let a = front_one();
-    let v = a.visible_rect().ok_or("fenêtre perdue")?;
-    let (bw, bar) = strip(&p.pids, a).ok_or("barre introuvable")?;
+    let v = a.visible_rect().ok_or("window lost")?;
+    let (bw, bar) = strip(&p.pids, a).ok_or("bar not found")?;
     let from = (v.r - 260, v.t + 16);
     move_to(from.0, from.1);
     pause(60);
@@ -300,11 +298,11 @@ pub fn compare() -> Check {
         pause(8);
     }
     button(MOUSEEVENTF_LEFTUP);
-    println!("    déplacement, fenêtre : {}", stats(&mut window));
-    println!("    déplacement, retard de la barre sur la fenêtre : {}", stats(&mut late));
+    println!("    move, window: {}", stats(&mut window));
+    println!("    move, delay of the bar behind the window: {}", stats(&mut late));
     pause(700);
-    // Redimensionnement : quand les autres onglets ont-ils la nouvelle taille ?
-    let v = a.visible_rect().ok_or("fenêtre perdue")?;
+    // Resize: when do the other tabs have the new size?
+    let v = a.visible_rect().ok_or("window lost")?;
     drag((v.r - 1, v.b - 1), (v.r + 119, v.b + 79), 20);
     let t = Instant::now();
     let same = || {
@@ -315,9 +313,9 @@ pub fn compare() -> Check {
         pause(1);
     }
     if same() {
-        println!("    autres onglets à la nouvelle taille {} ms après le relâchement", t.elapsed().as_millis());
+        println!("    other tabs at the new size {} ms after the release", t.elapsed().as_millis());
     } else {
-        println!("    les autres onglets ne prennent la nouvelle taille qu'à leur activation");
+        println!("    the other tabs take the new size only when activated");
     }
     Ok(())
 }

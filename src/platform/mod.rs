@@ -1,4 +1,4 @@
-//! Enveloppe sûre autour de Win32.
+//! Safe wrapper around Win32.
 
 pub mod gfx;
 pub mod icon;

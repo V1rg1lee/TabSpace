@@ -1,22 +1,22 @@
-//! Sélecteur : liste les fenêtres ouvertes et laisse choisir celles à réunir.
+//! Picker: lists the open windows and lets the user choose the ones to group.
 
 use super::*;
 use crate::platform::icon::Icon;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_DOWN, VK_ESCAPE, VK_RETURN, VK_SPACE, VK_UP};
 use windows_sys::Win32::UI::WindowsAndMessaging::{WA_INACTIVE, WS_EX_TOPMOST};
 
-/// Une fenêtre proposée.
+/// A window on offer.
 #[derive(Debug)]
 pub struct Row {
     pub win: Win,
     pub title: String,
     pub app: String,
     pub icon: Option<Icon>,
-    /// Raison pour laquelle cette fenêtre ne peut pas être groupée.
+    /// Reason why this window cannot be grouped.
     pub refused: Option<&'static str>,
 }
 
-/// Effet d'une action dans le sélecteur.
+/// Effect of an action in the picker.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Outcome {
     Stay,
@@ -24,11 +24,11 @@ pub enum Outcome {
     Done(Vec<Win>),
 }
 
-/// Fenêtre de sélection ouverte.
+/// Open picker window.
 #[derive(Debug)]
 pub struct Picker {
     pub win: Win,
-    /// Groupe à compléter, ou `None` pour en créer un.
+    /// Group to complete, or `None` to create one.
     pub target: Option<u32>,
     rows: Vec<Row>,
     picked: Vec<Win>,
@@ -99,7 +99,7 @@ impl Picker {
         self.toggle(self.row_at(x, y));
         Outcome::Stay
     }
-    /// Clavier : flèches pour parcourir, Espace pour cocher, Entrée pour valider, Échap pour annuler.
+    /// Keyboard: arrows to browse, Space to check, Enter to confirm, Escape to cancel.
     pub fn key(&mut self, vk: u16) -> Outcome {
         match vk {
             VK_ESCAPE => return Outcome::Cancel,
@@ -143,11 +143,10 @@ impl Picker {
         let c = &mut self.canvas;
         c.fill(whole, 0, 0, th.line);
         c.fill(Rect::new(1, 1, whole.r - 1, whole.b - 1), s(10), s(10), th.bar);
-        let head =
-            if self.target.is_some() { "Ajouter des fenêtres au groupe" } else { "Réunir des fenêtres en onglets" };
+        let head = if self.target.is_some() { "Add windows to the group" } else { "Group windows into tabs" };
         c.text(head, Rect::new(s(20), s(8), whole.r, s(34)), Face::Strong, Align::Left, th.text);
         c.text(
-            "Cliquez, ou flèches et Espace, dans l'ordre voulu. Entrée pour valider.",
+            "Click, or use the arrows and Space, in the order you want. Enter to confirm.",
             Rect::new(s(20), s(30), whole.r, s(54)),
             Face::Text,
             Align::Left,
@@ -177,7 +176,7 @@ impl Picker {
             c.text(&sub, Rect::new(r.l + s(76), r.t + s(22), r.r - s(8), r.t + s(41)), Face::Text, Align::Left, th.dim);
         }
         c.fill(button, s(5), s(5), if ready { th.accent } else { th.line });
-        let label = format!("Réunir ({})", self.picked.len());
+        let label = format!("Group ({})", self.picked.len());
         c.text(&label, button, Face::Strong, Align::Center, if ready { th.on_accent } else { th.dim });
         c.present(self.win, whole, s(10), s(10));
     }
@@ -194,25 +193,25 @@ impl App {
                 let path = win::process_path(pid);
                 let app = path.as_deref().map_or("?", stem).to_owned();
                 let refused = if win::is_elevated(pid) {
-                    Some("administrateur : non pris en charge")
+                    Some("administrator: not supported")
                 } else if path.is_some_and(|p| self.settings.excludes(&p)) {
-                    Some("application exclue")
+                    Some("excluded application")
                 } else {
                     None
                 };
                 Row { win: w, title: w.title(), app, icon: Icon::of(w), refused }
             })
             .collect();
-        let w = create_window("TabSpaceChoix", WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
+        let w = create_window("TabSpacePicker", WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
         self.picker = Some(Picker::open(w, rows, target, self.theme));
-        // SAFETY: fenêtre de ce fil.
+        // SAFETY: window of this thread.
         unsafe { ShowWindow(w.hwnd(), SW_SHOWNOACTIVATE) };
         w.activate();
     }
 
     pub(super) fn close_picker(&mut self) {
         if let Some(p) = self.picker.take() {
-            // SAFETY: fenêtre créée par `open_picker`, détruite une seule fois.
+            // SAFETY: window created by `open_picker`, destroyed only once.
             unsafe { DestroyWindow(p.win.hwnd()) };
         }
     }

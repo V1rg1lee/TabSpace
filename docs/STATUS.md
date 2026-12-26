@@ -1,75 +1,102 @@
-# État au 26 décembre 2026, version 0.1.0
+# Status on 26 December 2026, version 0.1.1 (candidate)
 
-## En bref
+## In short
 
-TabSpace peut être **essayé au quotidien**, en gardant à l'esprit les points P1 ci-dessous. Groupes multiples et mémorisés,
-thèmes, réglages, exclusions, Snap au clavier et Win+D fonctionnent. Les 36 scénarios passent sur la version actuelle.
+TabSpace can be **tried daily**, keeping the P1 items below in mind. Several remembered groups, themes, settings,
+exclusions, keyboard Snap and Win+D work. A group now moves as one window. On the final build, 49 scenarios
+out of 50 pass; the last one, a click on a tab while the Start menu opens, fails about once in ten runs.
 
-Rien n'est publié : dépôt local, sans adresse distante.
+Development branch `fix/group-movement`, not merged into `main`, nothing released.
 
-## Fenêtres disparues : ce que l'on sait
+## Movement of a group
 
-Le 25 décembre, une fenêtre Calculatrice et deux fenêtres RustyFiles, ouvertes pour les essais, ont disparu.
-**La cause n'est pas trouvée. Le problème n'est pas déclaré résolu.**
+**Cause found and measured.** 0.1.0 asked every inactive window to follow at each step. Such a request is only
+carried out when the application that owns the window reads its messages, so each window lagged by its own delay. With
+ten windows, TabSpace also received events faster than it could handle them.
 
-Établi :
+**Solution.** The inactive windows, which the active one covers entirely, leave the screen during the drag and come
+back under it at the end. A thread that exists only during the drag keeps the bar with the window, even when the
+application is busy. Details in [ARCHITECTURE.md](../ARCHITECTURE.md#moving-a-group), figures and rejected solutions in
+[BENCHMARKS.md](BENCHMARKS.md).
 
-- Le journal de RustyFiles et ceux de Windows ne disent rien de ces fermetures.
-- La Calculatrice a disparu entre l'arrêt forcé de l'Explorateur et l'essai suivant, son programme toujours en
-  marche. C'est compatible avec une fenêtre morte avec l'Explorateur, sans le prouver.
-- Les écrans se sont débranchés à 23 h 05, sans doute une mise en veille. Cela explique le changement de résolution
-  constaté ce soir-là, pas les disparitions.
-- Le prototype fermait une fenêtre dès l'appui sur la croix d'un onglet, sans trace, et sur un clic du milieu commencé
-  ailleurs. C'est une cause **possible**, non démontrée. Les deux défauts sont corrigés et testés.
+**What remains**: the bar and the window belong to two programs, so nothing guarantees that both appear in the same
+frame. The bar is sometimes one frame late.
 
-Désormais, chaque départ est écrit dans `etat\diagnostic.log` avec sa raison et l'origine d'une éventuelle demande
-de fermeture. 
+## Windows that disappeared: what is known
 
-**Endurance avec de vraies applications** (Firefox, VS Code, RustyFiles, Calculatrice), ouvertes pour l'essai : 9 passes
-terminées, 703 actions, 27 arrêts brutaux de TabSpace. Aucune fenêtre n'a disparu. La disparition n'a donc pas été
-reproduite, ce qui ne prouve pas qu'elle ne reviendra pas. Une dixième passe a échoué pour une autre raison (point 4),
-deux ont été interrompues par la sécurité du banc : une fenêtre étrangère était devant.
+On 25 December, one Calculator window and two RustyFiles windows, opened for the tests, disappeared. **The cause is
+not found. The problem is not declared solved.**
 
-## Réduction incomplète
+Established:
 
-**Cause trouvée.** Une application lente exécute nos demandes en retard. TabSpace prenait leur effet pour un geste de
-l'utilisateur : le groupe se réduisait et revenait en boucle, ou une fenêtre restait affichée. Reproduit par le scénario
-`reductions`, avec une fenêtre d'essai volontairement lente, puis corrigé : trois passes de 18 réductions réussies.
+- The log of RustyFiles and those of Windows say nothing about these closings.
+- Calculator disappeared between the forced stop of Explorer and the next test, its program still running. This is
+  compatible with a window that died with Explorer, without proving it.
+- The screens were disconnected at 23:05, probably by going to sleep. This explains the change of resolution seen
+  that evening, not the disappearances.
+- The prototype closed a window as soon as the close button of a tab was pressed, without a trace, and on a middle
+  click started elsewhere. This is a **possible** cause, not demonstrated. Both defects are fixed and tested.
 
-**Reste un cas ouvert** : sur dix passes d'endurance, une réduction est restée incomplète, juste après un arrêt brutal
-suivi d'une relance. TabSpace n'a rien écrit à ce moment. Cause inconnue, non reproduit ensuite. Le banc nomme
-désormais la fenêtre qui résiste.
+Each departure is now written in `state\diagnostic.log` with its reason and the origin of any request to close.
 
-## Points à traiter, par priorité
+**Endurance with real applications**, opened for the test:
 
-**P1 : à régler avant un usage quotidien sans réserve**
+- 0.1.0, with Firefox, VS Code, RustyFiles and Calculator: 9 passes completed, 703 actions, 27 forced stops;
+- 0.1.1, with Firefox, VS Code and Calculator: 4 passes out of 4, 241 actions, 12 forced stops.
 
-| # | Point | État |
+No window lost. The disappearance was therefore not reproduced, which does not prove that it will not come back.
+
+## Incomplete minimization
+
+**Cause found.** A slow application carries out our requests late. TabSpace took their effect for an action of the user:
+the group minimized and returned in a loop, or a window stayed on screen. Reproduced by the `minimize-storm` scenario
+with a test window slow on purpose, then fixed.
+
+**The case left open in 0.1.0 is very probably a defect of the test.** Over ten endurance passes of 0.1.0, one
+minimization stayed incomplete. On a busier computer it happened in four passes out of six with 0.1.1, and in three out
+of three with 0.1.0. Each time, the bench asked to minimize a window that was not back on screen yet: Windows ignores
+such a request, and the group then finished coming back, as it should. A user cannot do that. The bench now waits until
+the group is back, and fails if it does not come back.
+
+**A close defect was found on the way and fixed**: TabSpace minimized again, for a moment, a window brought back about a
+quarter of a second after a minimization, because Windows had not announced its return yet. It happened in 4 to 8
+returns out of 24 in the `quick-return` scenario, in 0.1.0 too, and no longer happens. With real
+applications, TabSpace now repeats 4 minimizations in four endurance passes, instead of 38. This very probably explains
+one failure of the `minimize` scenario, seen once in about 130 runs just before the correction.
+
+## Items to handle, by priority
+
+**P1: to settle before daily use without reservation**
+
+| # | Item | State |
 |---|---|---|
-| 1 | Disparitions de fenêtres inexpliquées | instrumenté, à surveiller en usage réel |
-| 2 | Vrai redémarrage de Windows avec des groupes mémorisés | non essayé |
-| 3 | Application lancée en administrateur | refus programmé, non essayé |
-| 4 | Une réduction incomplète, une fois sur dix passes, après un arrêt brutal | cause inconnue, voir plus haut |
+| 1 | Unexplained disappearance of windows | instrumented, to be watched in real use |
+| 2 | Real restart of Windows with remembered groups | not tried |
+| 3 | Application run as administrator | refusal programmed, not tried |
+| 4 | One incomplete minimization in ten passes | very probably a defect of the test, corrected, see above |
 
-**P2 : gênant, contournement possible**
+**P2: annoying, workaround possible**
 
-| # | Point | État |
+| # | Item | State |
 |---|---|---|
-| 5 | L'assistant d'ancrage propose les autres onglets du groupe | Échap le ferme ; pas de solution documentée |
-| 6 | La barre n'existe pas pour le Narrateur | UI Automation à écrire |
-| 7 | Un bureau peut rester orphelin si Windows répond après le délai de 2,5 s | rare ; à fermer dans Win+Tab |
-| 8 | Si l'application active plante, Windows choisit la fenêtre qui reçoit le clavier | voulu : forcer séparerait l'image et le clavier |
-| 9 | F11 dans Firefox | non essayé dans un groupe |
+| 5 | The Snap assistant offers the other tabs of the group | Escape closes it; no documented solution |
+| 6 | The bar does not exist for Narrator | UI Automation to be written |
+| 7 | A desktop may stay orphan if Windows answers after the 2.5 s timeout | rare; to be closed in Win+Tab |
+| 8 | If the active application crashes, Windows chooses the window that gets the keyboard | intended: forcing it would separate picture and keyboard |
+| 9 | F11 in Firefox | not tried in a group |
+| 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
+| 11 | TabSpace **and** its guardian killed during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back |
+| 16 | Click on a tab while the Start menu opens: the menu sometimes keeps the keyboard | once in about ten runs of `shell-panel`; cause unknown |
+| 15 | Tab change slower on a very busy computer (about 40 to 55 ms instead of 13) | same in 0.1.0 |
 
-**P3 : confort**
+**P3: comfort**
 
-| # | Point |
+| # | Item |
 |---|---|
-| 10 | Pas de démarrage avec Windows |
-| 11 | La barre disparaît puis réapparaît pendant l'animation entre bureaux |
-| 12 | Alt+Tab montre chaque fenêtre du groupe |
+| 12 | No start with Windows |
+| 13 | The bar disappears then reappears during the animation between desktops |
+| 14 | Alt+Tab shows each window of the group |
 
-## Essais
+## Tests
 
-Résultats du 26 décembre, détail dans `docs/resultats/`. 27 tests unitaires et 36 scénarios sur 36 (`scenarios.txt`), endurance
-(`endurance.txt`), comparaison avec WindowTabs (`comparaison.txt`).
+Raw results in `docs/results/`, one folder per version.

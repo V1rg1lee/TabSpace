@@ -1,4 +1,4 @@
-//! Accès sûr aux fenêtres : tout l'`unsafe` lié à une fenêtre étrangère passe par ici.
+//! Safe access to windows: all the `unsafe` about windows of other programs goes through here.
 
 use crate::model::geom::{Margins, Rect, bring_into};
 use crate::recovery::journal::{Entry, Show};
@@ -6,7 +6,8 @@ use std::{ffi::c_void, mem, ptr, sync::OnceLock};
 use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, HWND, LPARAM, POINT, RECT, WAIT_OBJECT_0};
 use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
 use windows_sys::Win32::Graphics::Gdi::{
-    GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTONULL, MONITORINFO, MonitorFromPoint, MonitorFromRect,
+    EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTONULL, MONITORINFO,
+    MonitorFromPoint, MonitorFromRect,
 };
 use windows_sys::Win32::Security::{
     GetSidSubAuthority, GetSidSubAuthorityCount, GetTokenInformation, TOKEN_MANDATORY_LABEL, TOKEN_QUERY,
@@ -20,24 +21,25 @@ use windows_sys::Win32::System::Threading::{
 use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LWIN, VK_RWIN};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW,
-    GetClassNameW, GetCursorPos, GetForegroundWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect,
-    GetWindowTextW, GetWindowThreadProcessId, HICON, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible,
-    IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE,
-    SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING,
-    SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement,
-    SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION,
-    WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_THICKFRAME,
+    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_OWNER, GWL_EXSTYLE, GWL_STYLE,
+    GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo, GetMessagePos,
+    GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON,
+    ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE,
+    SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW,
+    SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT,
+    WM_GETICON, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW, WS_EX_NOACTIVATE,
+    WS_EX_TOOLWINDOW, WS_THICKFRAME,
 };
 
-/// Identifiant d'une fenêtre, éventuellement périmé : chaque appel tolère une fenêtre disparue.
+/// Identifier of a window, possibly outdated: every call tolerates a window that is gone.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Win(pub isize);
 
-/// Ce qui distingue une fenêtre d'une autre qui aurait repris son numéro.
+/// What tells a window from another one that reused its number.
 ///
-/// Windows réutilise les numéros de fenêtre et de processus ; la date de création du processus, non.
-/// Reste un cas indécelable et très rare : la même application recrée une fenêtre au même numéro.
+/// Windows reuses window and process numbers, but not the creation date of the process. One very rare case
+/// cannot be detected: the same application creates a new window with the same number.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Identity {
     pub win: Win,
@@ -51,12 +53,12 @@ impl Identity {
         let (pid, tid) = win.owner_ids();
         Some(Self { win, pid, tid, born: process_birth(pid)? })
     }
-    /// Vrai si le numéro désigne toujours la même fenêtre. N'ouvre pas le processus : assez léger
-    /// pour chaque contrôle.
+    /// True if the number still means the same window. Does not open the process: light enough for every
+    /// check.
     pub fn holds(&self) -> bool {
         self.win.owner_ids() == (self.pid, self.tid)
     }
-    /// Comme [`Self::holds`], en vérifiant aussi que le processus est celui d'origine.
+    /// Like [`Self::holds`], also checking that the process is the original one.
     pub fn verified(&self) -> bool {
         self.holds() && self.process_alive()
     }
@@ -65,7 +67,7 @@ impl Identity {
     }
 }
 
-/// Écran : zone complète, zone de travail et densité.
+/// Screen: full area, work area and density.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Monitor {
     pub full: Rect,
@@ -73,21 +75,21 @@ pub struct Monitor {
     pub dpi: u32,
 }
 
-/// Référence de placement vertical pour [`Win::place`].
+/// Vertical placement reference for [`Win::place`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ZOrder {
     Keep,
     Below(Win),
 }
 
-/// Ferme une poignée du noyau à la fin de sa portée.
+/// Closes a kernel handle at the end of its scope.
 #[derive(Debug)]
 pub struct Handle(pub HANDLE);
 
 impl Drop for Handle {
     fn drop(&mut self) {
         if !self.0.is_null() {
-            // SAFETY: la poignée appartient à cette valeur et n'est fermée qu'ici.
+            // SAFETY: the handle belongs to this value and is closed only here.
             unsafe { CloseHandle(self.0) };
         }
     }
@@ -97,7 +99,7 @@ pub const fn from_win32(r: RECT) -> Rect {
     Rect::new(r.left, r.top, r.right, r.bottom)
 }
 
-/// Convertit en UTF-16 terminé par zéro.
+/// Converts to zero-terminated UTF-16.
 pub fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain([0]).collect()
 }
@@ -110,58 +112,59 @@ impl Win {
         self.0 as HWND
     }
     pub fn exists(self) -> bool {
-        // SAFETY: IsWindow accepte n'importe quelle valeur.
+        // SAFETY: IsWindow accepts any value.
         unsafe { IsWindow(self.hwnd()) != 0 }
     }
     pub fn visible(self) -> bool {
-        // SAFETY: une fenêtre invalide donne 0.
+        // SAFETY: an invalid window gives 0.
         unsafe { IsWindowVisible(self.hwnd()) != 0 }
     }
     pub fn minimized(self) -> bool {
-        // SAFETY: une fenêtre invalide donne 0.
+        // SAFETY: an invalid window gives 0.
         unsafe { IsIconic(self.hwnd()) != 0 }
     }
     pub fn zoomed(self) -> bool {
-        // SAFETY: une fenêtre invalide donne 0.
+        // SAFETY: an invalid window gives 0.
         unsafe { IsZoomed(self.hwnd()) != 0 }
     }
-    /// Vrai si la fenêtre est ancrée (Snap). Fonction documentée mais absente des bibliothèques d'import.
+    /// True if the window is snapped. Documented function, but missing from the import libraries.
     pub fn arranged(self) -> bool {
         type IsArranged = unsafe extern "system" fn(HWND) -> i32;
         static F: OnceLock<Option<IsArranged>> = OnceLock::new();
         let f = F.get_or_init(|| {
-            // SAFETY: user32 est chargée dans tout programme à fenêtres ; signature de la documentation.
+            // SAFETY: user32 is loaded in every program with windows; signature from the
+            // documentation.
             unsafe {
                 let user = GetModuleHandleW(wide("user32.dll").as_ptr());
                 GetProcAddress(user, c"IsWindowArranged".as_ptr().cast())
                     .map(|p| mem::transmute::<unsafe extern "system" fn() -> isize, IsArranged>(p))
             }
         });
-        // SAFETY: une fenêtre invalide donne 0.
+        // SAFETY: an invalid window gives 0.
         f.is_some_and(|f| unsafe { f(self.hwnd()) != 0 })
     }
     pub fn hung(self) -> bool {
-        // SAFETY: une fenêtre invalide donne 0.
+        // SAFETY: an invalid window gives 0.
         unsafe { IsHungAppWindow(self.hwnd()) != 0 }
     }
-    /// Vrai si Windows masque la fenêtre, par exemple parce qu'elle est sur un autre bureau virtuel.
+    /// True if Windows cloaks the window, for example because it is on another virtual desktop.
     pub fn cloaked(self) -> bool {
         let mut v = 0u32;
-        // SAFETY: `v` fait la taille annoncée.
+        // SAFETY: `v` has the announced size.
         unsafe { DwmGetWindowAttribute(self.hwnd(), DWMWA_CLOAKED as u32, (&raw mut v).cast(), 4) };
         v != 0
     }
-    /// Rectangle complet, bordures invisibles comprises.
+    /// Full rectangle, invisible borders included.
     pub fn rect(self) -> Option<Rect> {
         let mut r = RECT::default();
-        // SAFETY: `r` est un RECT valide en écriture.
+        // SAFETY: `r` is a RECT valid for writing.
         (unsafe { GetWindowRect(self.hwnd(), &mut r) } != 0).then(|| from_win32(r))
     }
-    /// Partie visible à l'écran.
+    /// Part visible on screen.
     pub fn visible_rect(self) -> Option<Rect> {
         let mut r = RECT::default();
         let size = mem::size_of::<RECT>() as u32;
-        // SAFETY: `r` fait la taille annoncée.
+        // SAFETY: `r` has the announced size.
         let hr = unsafe {
             DwmGetWindowAttribute(self.hwnd(), DWMWA_EXTENDED_FRAME_BOUNDS as u32, (&raw mut r).cast(), size)
         };
@@ -174,15 +177,15 @@ impl Win {
         }
     }
     fn long(self, index: i32) -> u32 {
-        // SAFETY: lecture d'un style ; une fenêtre invalide donne 0.
+        // SAFETY: reads a style; an invalid window gives 0.
         unsafe { GetWindowLongPtrW(self.hwnd(), index) as u32 }
     }
     pub fn has_caption(self) -> bool {
         self.long(GWL_STYLE) & WS_CAPTION == WS_CAPTION
     }
-    /// Fenêtre principale, et non un contrôle à l'intérieur d'une autre.
+    /// Main window, not a control inside another one.
     pub fn is_top_level(self) -> bool {
-        // SAFETY: une fenêtre invalide donne null.
+        // SAFETY: an invalid window gives null.
         !self.hwnd().is_null() && unsafe { GetAncestor(self.hwnd(), GA_ROOT) } == self.hwnd()
     }
     /// Bordure redimensionnable.
@@ -190,40 +193,40 @@ impl Win {
         self.long(GWL_STYLE) & WS_THICKFRAME != 0
     }
     pub fn owner(self) -> Option<Self> {
-        // SAFETY: une fenêtre invalide donne null.
+        // SAFETY: an invalid window gives null.
         let o = unsafe { GetWindow(self.hwnd(), GW_OWNER) };
         (!o.is_null()).then(|| Self::from_hwnd(o))
     }
-    /// Plein écran : couvre tout l'écran sans être simplement agrandie.
+    /// Full screen: covers the whole screen without being simply maximized.
     pub fn fullscreen(self) -> bool {
         let Some(v) = self.visible_rect() else { return false };
-        // Égal à l'écran, et non plus grand : une fenêtre peut déborder un instant en changeant d'état.
+        // Equal to the screen, not larger: a window may overflow for a moment when changing state.
         v.close_to(Monitor::at_rect(v).full, 2) && !(self.zoomed() && self.has_caption())
     }
     pub fn class(self) -> String {
         let mut b = [0u16; 128];
-        // SAFETY: la longueur transmise est celle du tampon.
+        // SAFETY: the length given is that of the buffer.
         let n = unsafe { GetClassNameW(self.hwnd(), b.as_mut_ptr(), b.len() as i32) };
         String::from_utf16_lossy(&b[..n.max(0) as usize])
     }
-    /// Titre lu dans le cache de Windows : n'attend jamais l'application.
+    /// Title read from the cache of Windows: never waits for the application.
     pub fn title(self) -> String {
         let mut b = [0u16; 256];
-        // SAFETY: la longueur transmise est celle du tampon.
+        // SAFETY: the length given is that of the buffer.
         let n = unsafe { GetWindowTextW(self.hwnd(), b.as_mut_ptr(), b.len() as i32) };
         String::from_utf16_lossy(&b[..n.max(0) as usize])
     }
-    /// Identifiants du processus et du fil propriétaires.
+    /// Identifiers of the owning process and thread.
     pub fn owner_ids(self) -> (u32, u32) {
         let mut pid = 0;
-        // SAFETY: `pid` est valide en écriture.
+        // SAFETY: `pid` is valid for writing.
         let tid = unsafe { GetWindowThreadProcessId(self.hwnd(), &mut pid) };
         (pid, tid)
     }
-    /// Petite icône, demandée avec un délai court pour ne pas dépendre d'une application bloquée.
+    /// Small icon, requested with a short timeout so as not to depend on a hung application.
     pub fn icon(self) -> HICON {
         let mut out = 0usize;
-        // SAFETY: `out` est valide en écriture ; l'icône reste la propriété de l'application.
+        // SAFETY: `out` is valid for writing; the icon still belongs to the application.
         unsafe {
             SendMessageTimeoutW(self.hwnd(), WM_GETICON, ICON_SMALL2 as usize, 0, SMTO_ABORTIFHUNG, 60, &mut out);
             if out == 0 {
@@ -236,7 +239,7 @@ impl Win {
         out as HICON
     }
 
-    /// Place la partie visible sur `visible` sans activer la fenêtre ni attendre l'application.
+    /// Puts the visible part on `visible` without activating the window or waiting for the application.
     pub fn place(self, visible: Rect, z: ZOrder) {
         let r = self.margins().around(visible);
         let (after, extra) = match z {
@@ -244,58 +247,70 @@ impl Win {
             ZOrder::Below(w) => (w.hwnd(), 0),
         };
         let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | extra;
-        // SAFETY: appel sans pointeur ; un échec (fenêtre disparue) est sans effet.
+        // SAFETY: call without pointer; a failure (window gone) has no effect.
         unsafe { SetWindowPos(self.hwnd(), after, r.l, r.t, r.w(), r.h(), flags) };
     }
-    /// Change seulement l'empilement, sans déplacer, activer ni attendre.
+    /// Moves the window without resizing, restacking, activating or waiting.
+    pub fn move_to(self, (x, y): (i32, i32)) {
+        let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | SWP_NOZORDER | SWP_NOSIZE;
+        // SAFETY: no pointer; a failure (window gone) has no effect.
+        unsafe { SetWindowPos(self.hwnd(), ptr::null_mut(), x, y, 0, 0, flags) };
+    }
+    /// True while the user moves or resizes the window by its title bar or border.
+    pub fn in_move_loop(self) -> bool {
+        let mut i = GUITHREADINFO { cbSize: mem::size_of::<GUITHREADINFO>() as u32, ..Default::default() };
+        // SAFETY: `cbSize` is set as the call requires; an unknown thread makes it fail.
+        unsafe { GetGUIThreadInfo(self.owner_ids().1, &mut i) != 0 && i.flags & GUI_INMOVESIZE != 0 }
+    }
+    /// Changes only the stacking order, without moving, activating or waiting.
     pub fn stack_below(self, above: Self) {
         let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | SWP_NOMOVE | SWP_NOSIZE;
-        // SAFETY: appel sans pointeur ; un échec est sans effet.
+        // SAFETY: call without pointer; a failure has no effect.
         unsafe { SetWindowPos(self.hwnd(), above.hwnd(), 0, 0, 0, 0, flags) };
     }
-    /// Place une fenêtre du prototype, de façon synchrone.
+    /// Places a window of TabSpace itself, synchronously.
     pub fn place_own(self, r: Rect, z: ZOrder) {
         let (after, extra) = match z {
             ZOrder::Keep => (ptr::null_mut(), SWP_NOZORDER),
             ZOrder::Below(w) => (w.hwnd(), 0),
         };
         let flags = SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING | extra;
-        // SAFETY: appel sans pointeur sur une fenêtre de ce fil.
+        // SAFETY: call without pointer on a window of this thread.
         unsafe { SetWindowPos(self.hwnd(), after, r.l, r.t, r.w(), r.h(), flags) };
     }
     pub fn refuses_activation(self) -> bool {
         self.long(GWL_EXSTYLE) & WS_EX_NOACTIVATE != 0
     }
-    /// Permet ou non à un clic d'activer une fenêtre de TabSpace. À décider avant le clic.
+    /// Lets a click activate a window of TabSpace, or not. To be decided before the click.
     pub fn allow_activation(self, on: bool) {
         if on == self.refuses_activation() {
             let ex = self.long(GWL_EXSTYLE) ^ WS_EX_NOACTIVATE;
-            // SAFETY: change un style d'une fenêtre de ce fil.
+            // SAFETY: changes a style of a window of this thread.
             unsafe { SetWindowLongPtrW(self.hwnd(), GWL_EXSTYLE, ex as isize) };
         }
     }
     pub fn show_async(self, cmd: i32) {
-        // SAFETY: appel sans pointeur, sans attente.
+        // SAFETY: call without pointer, without waiting.
         unsafe { ShowWindowAsync(self.hwnd(), cmd) };
     }
     pub fn minimize(self) {
         self.show_async(SW_SHOWMINNOACTIVE);
     }
-    /// Restaure sans activer.
+    /// Restores without activating.
     pub fn unminimize(self) {
         self.show_async(SW_SHOWNOACTIVATE);
     }
     pub fn activate(self) -> bool {
-        // SAFETY: appel sans pointeur.
+        // SAFETY: call without pointer.
         unsafe { SetForegroundWindow(self.hwnd()) != 0 }
     }
-    /// Équivaut au bouton « fermer » : l'application garde la main et peut demander confirmation.
+    /// Same as the "close" button: the application keeps control and may ask for confirmation.
     pub fn request_close(self) {
-        // SAFETY: message sans pointeur.
+        // SAFETY: message without pointer.
         unsafe { PostMessageW(self.hwnd(), WM_SYSCOMMAND, SC_CLOSE as usize, 0) };
     }
 
-    /// Une fenêtre d'application ordinaire, celle que montrerait Alt+Tab.
+    /// An ordinary application window, as Alt+Tab would show.
     pub fn is_application(self) -> bool {
         let ex = self.long(GWL_EXSTYLE);
         self.visible()
@@ -306,10 +321,10 @@ impl Win {
             && !self.title().is_empty()
     }
 
-    /// Relève l'état d'origine, à écrire dans le journal avant toute modification.
+    /// Reads the original state, to be written in the journal before any change.
     pub fn snapshot(self) -> Option<Entry> {
         let mut p = WINDOWPLACEMENT { length: mem::size_of::<WINDOWPLACEMENT>() as u32, ..Default::default() };
-        // SAFETY: `p.length` est renseigné comme l'exige l'API.
+        // SAFETY: `p.length` is set as the API requires.
         if unsafe { GetWindowPlacement(self.hwnd(), &mut p) } == 0 {
             return None;
         }
@@ -330,7 +345,7 @@ impl Win {
     }
 }
 
-/// Remet une fenêtre dans son état d'origine. Renvoie faux si ce n'est plus la même fenêtre.
+/// Puts a window back in its original state. False if it is no longer the same window.
 pub fn restore(e: &Entry) -> bool {
     if !e.win.exists() || e.win.owner_ids().0 != e.pid || process_birth(e.pid) != Some(e.born) {
         return false;
@@ -347,7 +362,7 @@ pub fn restore(e: &Entry) -> bool {
         rcNormalPosition: RECT { left: n.l, top: n.t, right: n.r, bottom: n.b },
         ..Default::default()
     };
-    // SAFETY: `p` est complet et `length` renseigné.
+    // SAFETY: `p` is complete and `length` is set.
     unsafe { SetWindowPlacement(e.win.hwnd(), &p) };
     if e.show != Show::Minimized {
         put_back(e);
@@ -355,18 +370,18 @@ pub fn restore(e: &Entry) -> bool {
     true
 }
 
-/// Repose le rectangle exact : `SetWindowPlacement` arrondit entre écrans de densités différentes.
+/// Sets the exact rectangle again: `SetWindowPlacement` rounds between screens of different densities.
 ///
-/// Si l'écran d'origine a été débranché, la fenêtre est ramenée sur le plus proche.
+/// If the original screen was unplugged, the window is brought back to the nearest one.
 pub fn put_back(e: &Entry) {
     let title = Rect { b: e.rect.t + 30, ..e.rect };
     let r = if Monitor::shows(title) { e.rect } else { bring_into(e.rect, Monitor::at_rect(e.rect).work) };
     let flags = SWP_NOACTIVATE | SWP_NOZORDER | SWP_ASYNCWINDOWPOS;
-    // SAFETY: appel sans pointeur.
+    // SAFETY: call without pointer.
     unsafe { SetWindowPos(e.win.hwnd(), ptr::null_mut(), r.l, r.t, r.w(), r.h(), flags) };
 }
 
-/// Restaure toutes les fenêtres du journal, puis corrige celles qu'un changement de densité a décalées.
+/// Restores all the windows of the journal, then corrects those shifted by a change of density.
 pub fn restore_all(entries: &[Entry]) -> usize {
     let done: Vec<&Entry> = entries.iter().filter(|e| restore(e)).collect();
     for _ in 0..4 {
@@ -379,51 +394,51 @@ pub fn restore_all(entries: &[Entry]) -> usize {
     done.len()
 }
 
-/// Un processus terminé reste lisible tant qu'un programme en garde une poignée.
+/// An ended process stays readable as long as a program keeps a handle to it.
 fn process_ended(pid: u32) -> bool {
-    // SAFETY: droit d'attente seulement ; la poignée est fermée par `Handle`.
+    // SAFETY: right to wait only; the handle is closed by `Handle`.
     let h = Handle(unsafe { OpenProcess(PROCESS_SYNCHRONIZE, 0, pid) });
-    // SAFETY: poignée valide, attente nulle.
+    // SAFETY: valid handle, no waiting.
     !h.0.is_null() && unsafe { WaitForSingleObject(h.0, 0) } == WAIT_OBJECT_0
 }
 
-/// Date de création d'un processus, ou `None` s'il est inaccessible.
+/// Creation date of a process, or `None` if it is out of reach.
 pub fn process_birth(pid: u32) -> Option<u64> {
     let h = open_process(pid)?;
     let mut t = [FILETIME::default(); 4];
     let [a, b, c, d] = &mut t;
-    // SAFETY: les quatre pointeurs visent des FILETIME distincts.
+    // SAFETY: the four pointers aim at distinct FILETIMEs.
     let ok = unsafe { GetProcessTimes(h.0, a, b, c, d) } != 0;
     ok.then(|| u64::from(t[0].dwHighDateTime) << 32 | u64::from(t[0].dwLowDateTime))
 }
 
 fn open_process(pid: u32) -> Option<Handle> {
-    // SAFETY: droit de lecture limité ; la poignée est fermée par `Handle`.
+    // SAFETY: limited read right; the handle is closed by `Handle`.
     let h = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
     (!h.is_null()).then_some(Handle(h))
 }
 
-/// Chemin complet de l'exécutable.
+/// Full path of the executable.
 pub fn process_path(pid: u32) -> Option<String> {
     let h = open_process(pid)?;
     let mut b = [0u16; 520];
     let mut n = b.len() as u32;
-    // SAFETY: `n` contient la taille du tampon.
+    // SAFETY: `n` contains the size of the buffer.
     let ok = unsafe { QueryFullProcessImageNameW(h.0, PROCESS_NAME_WIN32, b.as_mut_ptr(), &mut n) } != 0;
     ok.then(|| String::from_utf16_lossy(&b[..n as usize]))
 }
 
 fn integrity(process: HANDLE) -> Option<u32> {
     let mut token: HANDLE = ptr::null_mut();
-    // SAFETY: `token` est valide en écriture.
+    // SAFETY: `token` is valid for writing.
     if unsafe { OpenProcessToken(process, TOKEN_QUERY, &mut token) } == 0 {
         return None;
     }
     let token = Handle(token);
     let mut buf = [0u64; 16];
     let mut len = 0;
-    // SAFETY: tampon aligné sur 8 octets et plus grand que l'étiquette suivie de son SID ;
-    // les pointeurs rendus visent ce tampon, encore vivant pendant la lecture.
+    // SAFETY: buffer aligned on 8 bytes and larger than the label followed by its SID; the returned
+    // pointers aim at this buffer, still alive while it is read.
     unsafe {
         let size = mem::size_of_val(&buf) as u32;
         let p: *mut c_void = buf.as_mut_ptr().cast();
@@ -436,9 +451,9 @@ fn integrity(process: HANDLE) -> Option<u32> {
     }
 }
 
-/// Vrai si le processus a plus de droits que nous : Windows nous interdira de déplacer ses fenêtres.
+/// True if the process has more rights than we do: Windows will not let us move its windows.
 pub fn is_elevated(pid: u32) -> bool {
-    // SAFETY: pseudo-poignée du processus courant, à ne pas fermer.
+    // SAFETY: pseudo-handle of the current process, not to be closed.
     let mine = integrity(unsafe { GetCurrentProcess() });
     let theirs = open_process(pid).and_then(|h| integrity(h.0));
     match (mine, theirs) {
@@ -448,10 +463,10 @@ pub fn is_elevated(pid: u32) -> bool {
 }
 
 impl Monitor {
-    fn read(h: windows_sys::Win32::Graphics::Gdi::HMONITOR) -> Self {
+    fn read(h: HMONITOR) -> Self {
         let mut i = MONITORINFO { cbSize: mem::size_of::<MONITORINFO>() as u32, ..Default::default() };
         let (mut x, mut y) = (96, 96);
-        // SAFETY: structures initialisées, pointeurs valides en écriture.
+        // SAFETY: initialized structures, pointers valid for writing.
         unsafe {
             GetMonitorInfoW(h, &mut i);
             GetDpiForMonitor(h, MDT_EFFECTIVE_DPI, &mut x, &mut y);
@@ -460,43 +475,63 @@ impl Monitor {
     }
     pub fn at_rect(r: Rect) -> Self {
         let w = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
-        // SAFETY: renvoie toujours un écran avec DEFAULTTONEAREST.
+        // SAFETY: always returns a screen with DEFAULTTONEAREST.
         Self::read(unsafe { MonitorFromRect(&w, MONITOR_DEFAULTTONEAREST) })
     }
-    /// Vrai si un écran affiche au moins une partie de `r`.
+    /// Rectangles of every screen.
+    pub fn all() -> Vec<Rect> {
+        unsafe extern "system" fn add(_: HMONITOR, _: HDC, r: *mut RECT, out: LPARAM) -> i32 {
+            // SAFETY: Windows gives a valid rectangle, and `out` is the vector below, alive during the call.
+            unsafe { (*(out as *mut Vec<Rect>)).push(from_win32(*r)) };
+            1
+        }
+        let mut out: Vec<Rect> = Vec::new();
+        // SAFETY: the callback runs during the call only.
+        unsafe { EnumDisplayMonitors(ptr::null_mut(), ptr::null(), Some(add), &raw mut out as LPARAM) };
+        out
+    }
+    /// True if a screen shows at least a part of `r`.
     pub fn shows(r: Rect) -> bool {
         let w = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
-        // SAFETY: `w` vit pendant l'appel.
+        // SAFETY: `w` lives during the call.
         !unsafe { MonitorFromRect(&w, MONITOR_DEFAULTTONULL) }.is_null()
     }
     pub fn at_point(x: i32, y: i32) -> Self {
-        // SAFETY: renvoie toujours un écran avec DEFAULTTONEAREST.
+        // SAFETY: always returns a screen with DEFAULTTONEAREST.
         Self::read(unsafe { MonitorFromPoint(POINT { x, y }, MONITOR_DEFAULTTONEAREST) })
     }
 }
 
 pub fn cursor() -> (i32, i32) {
     let mut p = POINT::default();
-    // SAFETY: `p` est valide en écriture.
+    // SAFETY: `p` is valid for writing.
     unsafe { GetCursorPos(&mut p) };
     (p.x, p.y)
 }
 
-/// Vrai si une touche Windows est enfoncée.
+/// Where the mouse was when the message being handled was produced. A busy program handles it later, when
+/// the mouse may be elsewhere.
+pub fn message_cursor() -> (i32, i32) {
+    // SAFETY: call without argument.
+    let p = unsafe { GetMessagePos() };
+    (i32::from(p as i16), i32::from((p >> 16) as i16))
+}
+
+/// True if a Windows key is pressed.
 pub fn windows_key_down() -> bool {
-    // SAFETY: appel sans pointeur.
+    // SAFETY: call without pointer.
     [VK_LWIN, VK_RWIN].iter().any(|&k| unsafe { GetAsyncKeyState(k.into()) } < 0)
 }
 
 pub fn foreground() -> Win {
-    // SAFETY: sans argument.
+    // SAFETY: no argument.
     Win::from_hwnd(unsafe { GetForegroundWindow() })
 }
 
-/// Fenêtres d'application, de la plus haute à la plus basse.
+/// Application windows, from top to bottom.
 pub fn applications() -> Vec<Win> {
     unsafe extern "system" fn each(h: HWND, out: LPARAM) -> i32 {
-        // SAFETY: `out` est le Vec passé à EnumWindows ci-dessous, vivant pendant tout l'appel.
+        // SAFETY: `out` is the Vec given to EnumWindows below, alive during the whole call.
         let out = unsafe { &mut *(out as *mut Vec<Win>) };
         let w = Win::from_hwnd(h);
         if w.is_application() {
@@ -505,7 +540,7 @@ pub fn applications() -> Vec<Win> {
         1
     }
     let mut out: Vec<Win> = Vec::new();
-    // SAFETY: EnumWindows est synchrone, `out` survit à l'appel.
+    // SAFETY: EnumWindows is synchronous, `out` outlives the call.
     unsafe { EnumWindows(Some(each), (&raw mut out) as LPARAM) };
     let me = std::process::id();
     out.retain(|w| w.owner_ids().0 != me);

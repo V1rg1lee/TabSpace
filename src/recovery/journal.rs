@@ -1,13 +1,13 @@
-//! Journal de récupération : l'état d'origine de chaque fenêtre, écrit avant toute modification.
+//! Recovery journal: the original state of each window, written before any change.
 //!
-//! Aucun titre de fenêtre n'y figure. Le fichier est remplacé de façon atomique.
+//! It contains no window title. The file is replaced atomically.
 
 use crate::model::geom::Rect;
 use crate::platform::window::Win;
 use std::path::{Path, PathBuf};
 use std::{env, fs, io};
 
-/// État d'affichage d'origine.
+/// Original display state.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Show {
     Normal,
@@ -15,38 +15,38 @@ pub enum Show {
     Minimized,
 }
 
-/// Fenêtre telle qu'elle était avant son entrée dans un groupe.
+/// Window as it was before joining a group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Entry {
     pub win: Win,
     pub pid: u32,
-    /// Date de création du processus : évite de toucher une fenêtre qui aurait réutilisé l'identifiant.
+    /// Creation date of the process: avoids touching a window that reused the identifier.
     pub born: u64,
     pub show: Show,
-    /// Position réelle au moment de l'entrée.
+    /// Real position when it joined.
     pub rect: Rect,
-    /// Position « normale » mémorisée par Windows (coordonnées de zone de travail).
+    /// "Normal" position remembered by Windows (work area coordinates).
     pub normal: Rect,
-    /// Bureau virtuel d'origine, 0 si la fenêtre n'a pas été déplacée vers un autre.
+    /// Original virtual desktop, 0 if the window was not moved to another one.
     pub desktop: u128,
 }
 
-/// Contenu complet du journal.
+/// Complete content of the journal.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Journal {
-    /// Programme qui a écrit ce journal (numéro et date de création). Un gardien en retard ne doit pas
-    /// rejouer le journal du lancement suivant.
+    /// Program that wrote this journal (number and creation date). A late guardian must not replay the
+    /// journal of the next run.
     pub owner: Option<(u32, u64)>,
     pub entries: Vec<Entry>,
-    /// Bureaux virtuels créés par le prototype.
+    /// Virtual desktops created by TabSpace.
     pub desktops: Vec<u128>,
 }
 
-/// Dossier d'état : `TABSPACE_DIR`, sinon `etat` à côté de l'exécutable.
+/// State folder: `TABSPACE_DIR`, else `state` next to the executable.
 pub fn state_dir() -> PathBuf {
     env::var_os("TABSPACE_DIR").map(PathBuf::from).unwrap_or_else(|| {
         let exe = env::current_exe().unwrap_or_default();
-        exe.parent().unwrap_or(Path::new(".")).join("etat")
+        exe.parent().unwrap_or(Path::new(".")).join("state")
     })
 }
 
@@ -75,10 +75,10 @@ impl Journal {
         for d in &self.desktops {
             s += &format!("d {d:x}\n");
         }
-        s + "fin\n"
+        s + "end\n"
     }
 
-    /// Relit un journal ; les lignes abîmées sont ignorées une à une.
+    /// Reads a journal back; damaged lines are ignored one by one.
     pub fn parse(text: &str) -> Self {
         let mut out = Self::default();
         for line in text.lines() {
@@ -93,16 +93,15 @@ impl Journal {
         out
     }
 
-    /// Lit le journal ; `None` s'il n'existe pas ou ne contient rien.
+    /// Reads the journal; `None` if it does not exist or contains nothing.
     pub fn load(path: &Path) -> Option<Self> {
         let j = Self::parse(&fs::read_to_string(path).ok()?);
         (!j.entries.is_empty() || !j.desktops.is_empty()).then_some(j)
     }
 
-    /// Écrit le journal, ou le supprime s'il est vide.
+    /// Writes the journal, or removes it if it is empty.
     ///
-    /// # Errors
-    /// Toute erreur du système de fichiers. L'appelant ne doit alors modifier aucune fenêtre.
+    /// # Errors Any file system error. The caller must then change no window.
     pub fn save(&self, path: &Path) -> io::Result<()> {
         if self.entries.is_empty() && self.desktops.is_empty() {
             return match fs::remove_file(path) {
@@ -171,14 +170,14 @@ mod tests {
         for cut in 0..text.len() {
             let got = Journal::parse(&text[..cut]);
             let whole = text[..cut].lines().filter(|l| l.starts_with("w ")).count();
-            assert!(got.entries.len() + 1 >= whole, "coupure à {cut}");
+            assert!(got.entries.len() + 1 >= whole, "cut at {cut}");
         }
     }
 
     #[test]
     fn saving_an_empty_journal_removes_the_file() {
         let p = env::temp_dir().join(format!("tabspace-test-{}.txt", std::process::id()));
-        sample().save(&p).expect("écriture");
+        sample().save(&p).expect("write");
         assert_eq!(Journal::load(&p), Some(sample()));
         Journal::default().save(&p).expect("suppression");
         assert!(Journal::load(&p).is_none() && !p.exists());

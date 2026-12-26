@@ -1,0 +1,180 @@
+# bench movement, solutions run by the bench itself, without TabSpace
+== native x1 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 231 (0 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    active window: 241 moves
+    frame time (ms): median 18.2, p95 36.6, p99 50.9, max 77.2; 10 of 143 frames without progress; 29 not filmed
+    processor: product 0.0 %, whole computer 47 %; private memory 0.0 MB
+    all windows in place: true, 0 ms after release
+OK    movement (8.6 s)
+== cloak x3 
+FAIL movement (3.5 s) DWMWA_CLOAK on another program's window: ["0x80070005, cloaked", "0x80070005, cloaked"] [false, false]
+== async x3 
+    visible trailing, across (px): median 0.0, p95 26.0, p99 36.0, max 45.0
+    visible trailing, down (px): median 0.0, p95 12.0, p99 14.0, max 15.0
+    frames with something trailing: 67 of 248 (27 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 3.0, p99 5.7, max 11.0; worst 63 px; 246 moves
+    test-window: late by (ms) median 0.0, p95 4.9, p99 7.7, max 15.4; worst 63 px; 246 moves
+    active window: 246 moves
+    frame time (ms): median 17.1, p95 34.8, p99 47.5, max 53.1; 9 of 155 frames without progress; 15 not filmed
+    processor: product 0.0 %, whole computer 53 %; private memory 0.0 MB
+    all windows in place: true, 2 ms after release
+OK    movement (9.1 s)
+== sync x3 
+    visible trailing, across (px): median 5.0, p95 30.0, p99 38.0, max 58.0
+    visible trailing, down (px): median 0.0, p95 18.0, p99 27.0, max 28.0
+    frames with something trailing: 100 of 222 (45 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 5.9, p99 12.3, max 20.6; worst 54 px; 227 moves
+    test-window: late by (ms) median 0.0, p95 13.3, p99 22.8, max 33.4; worst 85 px; 227 moves
+    active window: 231 moves
+    frame time (ms): median 19.0, p95 38.7, p99 46.0, max 52.5; 7 of 139 frames without progress; 21 not filmed
+    processor: product 0.0 %, whole computer 54 %; private memory 0.0 MB
+    all windows in place: true, 12 ms after release
+OK    movement (9.2 s)
+== quiet x3 
+    visible trailing, across (px): median 0.0, p95 56.0, p99 82.0, max 82.0
+    visible trailing, down (px): median 0.0, p95 25.0, p99 46.0, max 46.0
+    frames with something trailing: 24 of 116 (21 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 2.3, p99 10.7, max 22.3; worst 495 px; 108 moves
+    test-window: late by (ms) median 0.0, p95 8.5, p99 20.3, max 36.8; worst 495 px; 108 moves
+    active window: 111 moves
+    frame time (ms): median 32.2, p95 66.2, p99 219.4, max 264.1; 10 of 68 frames without progress; 6 not filmed
+    processor: product 0.0 %, whole computer 68 %; private memory 0.0 MB
+    all windows in place: true, 1 ms after release
+OK    movement (9.7 s)
+== batch x3 
+    batch refused
+    visible trailing, across (px): median 170.0, p95 247.0, p99 248.0, max 248.0
+    visible trailing, down (px): median 57.0, p95 88.0, p99 88.0, max 88.0
+    frames with something trailing: 229 of 236 (97 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 849.2, p95 3184.3, p99 3488.6, max 3564.9; worst 249 px; 0 moves
+    active window: 243 moves
+    frame time (ms): median 17.6, p95 34.8, p99 50.0, max 61.8; 6 of 145 frames without progress; 24 not filmed
+    processor: product 0.0 %, whole computer 52 %; private memory 0.0 MB
+    all windows in place: false, 2503 ms after release
+FAIL movement (11.9 s) windows not aligned: [Some(Rect { l: 520, t: 250, r: 1420, b: 850 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 })]
+== threads x3 
+    visible trailing, across (px): median 0.0, p95 20.0, p99 28.0, max 41.0
+    visible trailing, down (px): median 0.0, p95 11.0, p99 15.0, max 15.0
+    frames with something trailing: 24 of 239 (10 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 2.3, p99 4.8, max 9.0; worst 63 px; 247 moves
+    test-window: late by (ms) median 0.0, p95 2.7, p99 5.5, max 11.4; worst 63 px; 247 moves
+    active window: 247 moves
+    frame time (ms): median 17.9, p95 38.1, p99 45.0, max 52.0; 14 of 149 frames without progress; 24 not filmed
+    processor: product 0.0 %, whole computer 51 %; private memory 0.0 MB
+    all windows in place: true, 1 ms after release
+OK    movement (9.0 s)
+== park x3 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 238 (0 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    active window: 254 moves
+    frame time (ms): median 16.8, p95 38.6, p99 45.0, max 57.4; 4 of 148 frames without progress; 31 not filmed
+    processor: product 0.0 %, whole computer 46 %; private memory 0.0 MB
+    all windows in place: true, 14 ms after release
+OK    movement (9.0 s)
+== park-async x3 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 153 (0 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    active window: 183 moves
+    frame time (ms): median 23.7, p95 58.3, p99 83.6, max 195.3; 10 of 94 frames without progress; 39 not filmed
+    processor: product 0.0 %, whole computer 52 %; private memory 0.0 MB
+    all windows in place: true, 16 ms after release
+OK    movement (9.5 s)
+== async x10 
+    visible trailing, across (px): median 44.0, p95 143.0, p99 175.0, max 427.0
+    visible trailing, down (px): median 15.0, p95 40.0, p99 48.0, max 48.0
+    frames with something trailing: 91 of 110 (83 %)
+    backdrop seen between bar and window (px): median 0.0, p95 1.0, p99 1.0, max 1.0
+    test-window: late by (ms) median 7.7, p95 40.2, p99 48.6, max 55.3; worst 279 px; 94 moves
+    test-window: late by (ms) median 12.1, p95 44.8, p99 53.7, max 61.2; worst 279 px; 94 moves
+    test-window: late by (ms) median 16.2, p95 49.2, p99 57.8, max 64.5; worst 279 px; 94 moves
+    test-window: late by (ms) median 20.2, p95 53.2, p99 62.2, max 68.4; worst 428 px; 94 moves
+    test-window: late by (ms) median 24.5, p95 57.8, p99 66.6, max 76.9; worst 428 px; 94 moves
+    test-window: late by (ms) median 29.5, p95 63.1, p99 71.9, max 83.4; worst 428 px; 94 moves
+    test-window: late by (ms) median 34.3, p95 67.9, p99 76.9, max 88.1; worst 428 px; 94 moves
+    test-window: late by (ms) median 39.0, p95 72.7, p99 82.0, max 92.3; worst 428 px; 94 moves
+    test-window: late by (ms) median 43.8, p95 78.1, p99 88.2, max 96.6; worst 428 px; 94 moves
+    active window: 113 moves
+    frame time (ms): median 37.2, p95 68.4, p99 237.8, max 277.6; 5 of 62 frames without progress; 32 not filmed
+    processor: product 0.0 %, whole computer 69 %; private memory 0.0 MB
+    all windows in place: true, 81 ms after release
+OK    movement (13.5 s)
+== quiet x10 
+    visible trailing, across (px): median 38.0, p95 98.0, p99 212.0, max 282.0
+    visible trailing, down (px): median 8.0, p95 25.0, p99 32.0, max 36.0
+    frames with something trailing: 108 of 143 (76 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 1.0, max 1.0
+    test-window: late by (ms) median 0.0, p95 27.3, p99 38.2, max 52.1; worst 213 px; 112 moves
+    test-window: late by (ms) median 0.0, p95 31.7, p99 44.6, max 62.6; worst 213 px; 112 moves
+    test-window: late by (ms) median 2.3, p95 36.4, p99 51.1, max 67.0; worst 213 px; 112 moves
+    test-window: late by (ms) median 6.2, p95 41.2, p99 57.4, max 73.7; worst 213 px; 112 moves
+    test-window: late by (ms) median 9.9, p95 45.4, p99 61.6, max 79.8; worst 213 px; 112 moves
+    test-window: late by (ms) median 14.1, p95 50.5, p99 66.4, max 86.1; worst 283 px; 112 moves
+    test-window: late by (ms) median 18.2, p95 54.6, p99 71.6, max 90.5; worst 283 px; 112 moves
+    test-window: late by (ms) median 22.4, p95 59.3, p99 75.3, max 94.3; worst 283 px; 112 moves
+    test-window: late by (ms) median 26.3, p95 63.3, p99 79.1, max 97.5; worst 283 px; 112 moves
+    active window: 132 moves
+    frame time (ms): median 32.6, p95 55.8, p99 57.2, max 62.5; 9 of 85 frames without progress; 1 not filmed
+    processor: product 0.0 %, whole computer 84 %; private memory 0.0 MB
+    all windows in place: true, 55 ms after release
+OK    movement (12.6 s)
+== batch x10 
+    batch refused
+    visible trailing, across (px): median 171.0, p95 248.0, p99 248.0, max 248.0
+    visible trailing, down (px): median 44.0, p95 81.0, p99 83.0, max 83.0
+    frames with something trailing: 200 of 209 (96 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 1.0, max 1.0
+    test-window: late by (ms) median 1779.7, p95 3571.6, p99 3869.7, max 3941.5; worst 249 px; 0 moves
+    active window: 210 moves
+    frame time (ms): median 20.5, p95 42.3, p99 48.4, max 58.4; 16 of 124 frames without progress; 18 not filmed
+    processor: product 0.0 %, whole computer 53 %; private memory 0.0 MB
+    all windows in place: false, 2502 ms after release
+FAIL movement (14.9 s) windows not aligned: [Some(Rect { l: 520, t: 250, r: 1420, b: 850 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 230, r: 1380, b: 830 })]
+== threads x10 
+    visible trailing, across (px): median 22.0, p95 73.0, p99 109.0, max 244.0
+    visible trailing, down (px): median 5.0, p95 25.0, p99 31.0, max 31.0
+    frames with something trailing: 61 of 102 (60 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 1.0, max 1.0
+    test-window: late by (ms) median 0.0, p95 12.2, p99 18.1, max 30.1; worst 244 px; 107 moves
+    test-window: late by (ms) median 0.0, p95 14.0, p99 19.4, max 31.8; worst 244 px; 107 moves
+    test-window: late by (ms) median 0.0, p95 17.8, p99 24.5, max 35.6; worst 244 px; 107 moves
+    test-window: late by (ms) median 0.0, p95 19.6, p99 26.4, max 32.2; worst 244 px; 107 moves
+    test-window: late by (ms) median 0.0, p95 19.4, p99 26.5, max 38.1; worst 244 px; 107 moves
+    test-window: late by (ms) median 0.0, p95 20.8, p99 27.6, max 36.0; worst 244 px; 107 moves
+    test-window: late by (ms) median 0.0, p95 23.4, p99 29.4, max 37.2; worst 244 px; 107 moves
+    test-window: late by (ms) median 2.1, p95 26.0, p99 32.6, max 45.6; worst 244 px; 107 moves
+    test-window: late by (ms) median 2.2, p95 26.4, p99 33.4, max 49.3; worst 244 px; 107 moves
+    active window: 107 moves
+    frame time (ms): median 39.2, p95 68.1, p99 237.6, max 260.1; 7 of 66 frames without progress; 42 not filmed
+    processor: product 0.0 %, whole computer 72 %; private memory 0.0 MB
+    all windows in place: true, 7 ms after release
+OK    movement (12.3 s)
+== park x10 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 157 (0 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 10.6, max 15.7; worst 76 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 7.8, p99 28.6, max 34.6; worst 76 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 27.5, p99 51.3, max 56.7; worst 140 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 39.3, p99 62.1, max 68.8; worst 140 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 50.3, p99 73.9, max 79.5; worst 140 px; 2 moves
+    active window: 184 moves
+    frame time (ms): median 22.5, p95 58.1, p99 69.4, max 100.1; 11 of 96 frames without progress; 35 not filmed
+    processor: product 0.0 %, whole computer 54 %; private memory 0.0 MB
+    all windows in place: true, 101 ms after release
+OK    movement (13.0 s)

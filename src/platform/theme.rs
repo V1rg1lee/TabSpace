@@ -1,4 +1,4 @@
-//! Couleurs : thème clair ou sombre, couleur d'accentuation, contraste élevé.
+//! Colors: light or dark theme, accent color, high contrast.
 
 use crate::model::settings::ThemeChoice;
 use crate::platform::gfx::{Color, mix};
@@ -12,15 +12,15 @@ use windows_sys::Win32::System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, 
 use windows_sys::Win32::UI::Accessibility::{HCF_HIGHCONTRASTON, HIGHCONTRASTW};
 use windows_sys::Win32::UI::WindowsAndMessaging::{SPI_GETHIGHCONTRAST, SystemParametersInfoW};
 
-/// Couleurs proches de celles des onglets de l'Explorateur de Windows 11.
+/// Colors close to those of the tabs of the Windows 11 File Explorer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Theme {
     pub bar: Color,
     pub tab: Color,
     pub hover: Color,
-    /// Texte de l'onglet actif.
+    /// Text of the active tab.
     pub text: Color,
-    /// Texte des autres onglets et des boutons de la barre.
+    /// Text of the other tabs and of the buttons of the bar.
     pub dim: Color,
     pub accent: Color,
     pub on_accent: Color,
@@ -48,7 +48,7 @@ const LIGHT: Theme = Theme {
     line: 0xcfd3da,
 };
 
-/// 0xBBVVRR de Windows vers 0xRRVVBB.
+/// 0xBBGGRR of Windows to 0xRRGGBB.
 const fn swap(bgr: u32) -> Color {
     (bgr & 0xff) << 16 | (bgr & 0xff00) | (bgr >> 16 & 0xff)
 }
@@ -56,7 +56,7 @@ const fn swap(bgr: u32) -> Color {
 fn setting(key: &str, value: &str) -> Option<u32> {
     let (mut v, mut n) = (0u32, 4u32);
     let (key, value) = (wide(key), wide(value));
-    // SAFETY: `v` fait 4 octets, taille annoncée dans `n` ; chaînes terminées par zéro.
+    // SAFETY: `v` is 4 bytes long, the size announced in `n`; zero-terminated strings.
     let r = unsafe {
         RegGetValueW(
             HKEY_CURRENT_USER,
@@ -71,20 +71,20 @@ fn setting(key: &str, value: &str) -> Option<u32> {
     (r == 0).then_some(v)
 }
 
-/// Couleur d'accentuation choisie dans les Paramètres.
+/// Accent color chosen in the Windows Settings.
 ///
-/// La valeur du registre est exacte mais non documentée ; à défaut, la fonction documentée de DWM
-/// donne une couleur voisine.
+/// The registry value is exact but undocumented; failing that, the documented DWM function gives a close
+/// color.
 fn accent() -> Option<Color> {
     if let Some(v) = setting(r"Software\Microsoft\Windows\DWM", "AccentColor") {
         return Some(swap(v & 0xff_ffff));
     }
     let (mut c, mut opaque) = (0u32, 0i32);
-    // SAFETY: pointeurs valides en écriture.
+    // SAFETY: pointers valid for writing.
     (unsafe { DwmGetColorizationColor(&mut c, &mut opaque) } >= 0).then_some(c & 0xff_ffff)
 }
 
-/// Luminance relative (WCAG 2), de 0 à 1.
+/// Relative luminance (WCAG 2), from 0 to 1.
 fn luminance(c: Color) -> f32 {
     let ch = |s: u32| {
         let v = (c >> s & 0xff) as f32 / 255.0;
@@ -98,19 +98,19 @@ fn contrast(a: Color, b: Color) -> f32 {
     (a.max(b) + 0.05) / (a.min(b) + 0.05)
 }
 
-/// Noir ou blanc, le plus lisible sur `under`.
+/// Black or white, whichever is more readable on `under`.
 fn ink_on(under: Color) -> Color {
     if contrast(0xffffff, under) >= contrast(0, under) { 0xffffff } else { 0 }
 }
 
-/// Éclaircit ou assombrit `c` jusqu'à un contraste de 3 sur `under`, minimum pour un élément d'interface.
+/// Lightens or darkens `c` until its contrast on `under` reaches 3, the minimum for an interface element.
 fn readable(c: Color, under: Color) -> Color {
     let toward = ink_on(under);
     (0..=10).map(|i| mix(c, toward, i * 255 / 10)).find(|&x| contrast(x, under) >= 3.0).unwrap_or(toward)
 }
 
 impl Theme {
-    /// Couleurs à employer maintenant. Le contraste élevé de Windows l'emporte sur tout réglage.
+    /// Colors to use now. The high contrast of Windows wins over any setting.
     pub fn current(choice: ThemeChoice) -> Self {
         if high_contrast() {
             return Self::from_system_colors();
@@ -127,7 +127,7 @@ impl Theme {
         accent().map_or(base, |a| base.tinted(a, on_bars))
     }
 
-    /// `on_bars` : l'option de Windows « couleur d'accentuation sur les barres de titre ».
+    /// `on_bars`: the Windows option "accent color on title bars".
     fn tinted(self, accent: Color, on_bars: bool) -> Self {
         let mark = readable(accent, self.tab);
         let t = Self { accent: mark, on_accent: ink_on(mark), ..self };
@@ -139,7 +139,7 @@ impl Theme {
     }
 
     fn from_system_colors() -> Self {
-        // SAFETY: appel sans pointeur.
+        // SAFETY: call without pointer.
         let c = |i| swap(unsafe { GetSysColor(i) });
         let accent = c(COLOR_HIGHLIGHT);
         Self {
@@ -158,7 +158,7 @@ impl Theme {
 fn high_contrast() -> bool {
     let size = mem::size_of::<HIGHCONTRASTW>() as u32;
     let mut h = HIGHCONTRASTW { cbSize: size, ..Default::default() };
-    // SAFETY: structure de la taille annoncée.
+    // SAFETY: structure of the announced size.
     let read = unsafe { SystemParametersInfoW(SPI_GETHIGHCONTRAST, size, (&raw mut h).cast(), 0) } != 0;
     read && h.dwFlags & HCF_HIGHCONTRASTON != 0
 }
@@ -175,9 +175,9 @@ mod tests {
             for base in [LIGHT, DARK] {
                 for on_bars in [false, true] {
                     let t = base.tinted(c, on_bars);
-                    assert!(contrast(t.accent, t.tab) >= 3.0, "{c:06x} : repère illisible");
-                    assert!(contrast(t.on_accent, t.accent) >= 4.5, "{c:06x} : texte sur accent");
-                    assert!(contrast(t.dim, t.bar) >= 4.5, "{c:06x} : texte de la barre");
+                    assert!(contrast(t.accent, t.tab) >= 3.0, "{c:06x}: unreadable mark");
+                    assert!(contrast(t.on_accent, t.accent) >= 4.5, "{c:06x}: text on accent");
+                    assert!(contrast(t.dim, t.bar) >= 4.5, "{c:06x}: text of the bar");
                 }
             }
         }

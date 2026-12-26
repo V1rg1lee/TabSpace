@@ -1,6 +1,6 @@
-//! Géométrie des groupes : calculs purs, sans appel à Windows.
+//! Geometry of the groups: pure computations, without any call to Windows.
 
-/// Rectangle en pixels physiques, bords droit et bas exclus.
+/// Rectangle in physical pixels, right and bottom edges excluded.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Rect {
     pub l: i32,
@@ -25,7 +25,7 @@ impl Rect {
     pub const fn offset(self, dx: i32, dy: i32) -> Self {
         Self::new(self.l + dx, self.t + dy, self.r + dx, self.b + dy)
     }
-    /// Vrai si chaque bord diffère d'au plus `tol` pixels.
+    /// True if each edge differs by at most `tol` pixels.
     pub fn close_to(self, o: Self, tol: i32) -> bool {
         [self.l - o.l, self.t - o.t, self.r - o.r, self.b - o.b].iter().all(|d| d.abs() <= tol)
     }
@@ -34,7 +34,7 @@ impl Rect {
     }
 }
 
-/// Bordures invisibles d'une fenêtre : écart entre son rectangle et sa partie visible.
+/// Invisible borders of a window: difference between its rectangle and its visible part.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Margins {
     pub l: i32,
@@ -47,38 +47,56 @@ impl Margins {
     pub const fn between(window: Rect, visible: Rect) -> Self {
         Self { l: visible.l - window.l, t: visible.t - window.t, r: window.r - visible.r, b: window.b - visible.b }
     }
-    /// Rectangle de fenêtre dont la partie visible sera exactement `visible`.
+    /// Window rectangle whose visible part will be exactly `visible`.
     pub const fn around(self, visible: Rect) -> Rect {
         Rect::new(visible.l - self.l, visible.t - self.t, visible.r + self.r, visible.b + self.b)
     }
 }
 
-/// Descend le haut du cadre s'il ne reste pas la place de la barre dans la zone de travail.
+/// Lowers the top of the frame if there is no room left for the bar in the work area.
 pub fn fit_below_bar(frame: Rect, work: Rect, bar: i32) -> Rect {
     let top = frame.t.max(work.t + bar);
     Rect { t: top, b: frame.b.max(top + bar * 2), ..frame }
 }
 
-/// Ramène dans la zone de travail un cadre mémorisé, dont l'écran a pu disparaître.
+/// Brings a remembered frame, whose screen may be gone, back into the work area.
 pub fn bring_into(frame: Rect, work: Rect) -> Rect {
     let (w, h) = (frame.w().clamp(1, work.w().max(1)), frame.h().clamp(1, work.h().max(1)));
     let (l, t) = (frame.l.clamp(work.l, work.r - w), frame.t.clamp(work.t, work.b - h));
     Rect::new(l, t, l + w, t + h)
 }
 
-/// Cadre d'un groupe agrandi : toute la zone de travail moins la barre.
+/// Off-screen position for a window of rectangle `r` shown on `screen`.
+///
+/// The nearest screen stays `screen`, if possible: Windows ties to it the density announced to the
+/// application and the taskbar that shows its button.
+pub fn parking_spot(r: Rect, screen: Rect, all: &[Rect]) -> (i32, i32) {
+    /// Wide enough for the shadow Windows draws around a window.
+    const GAP: i32 = 64;
+    let b = all.iter().fold(screen, |a, s| Rect::new(a.l.min(s.l), a.t.min(s.t), a.r.max(s.r), a.b.max(s.b)));
+    let spots = [(r.l, b.b + GAP), (r.l, b.t - GAP - r.h()), (b.l - GAP - r.w(), r.t), (b.r + GAP, r.t)];
+    let far = |(x, y): (i32, i32), s: Rect| {
+        let dx = i64::from((s.l - x - r.w()).max(x - s.r).max(0));
+        let dy = i64::from((s.t - y - r.h()).max(y - s.b).max(0));
+        dx * dx + dy * dy
+    };
+    let near = |&p: &(i32, i32)| all.iter().all(|&s| s == screen || far(p, screen) < far(p, s));
+    spots.into_iter().find(near).unwrap_or(spots[0])
+}
+
+/// Frame of a maximized group: the whole work area minus the bar.
 pub const fn filled(work: Rect, bar: i32) -> Rect {
     Rect::new(work.l, work.t + bar, work.r, work.b)
 }
 
-/// Convertit une taille logique (96 ppp) en pixels physiques.
+/// Converts a logical size (96 dpi) to physical pixels.
 pub const fn scale(v: i32, dpi: u32) -> i32 {
     (v * dpi as i32 + 48) / 96
 }
 
-/// Positions des onglets dans une barre : `count` onglets de largeur égale, bornée.
+/// Places of the tabs in a bar: `count` tabs of equal, bounded width.
 pub fn tab_rects(count: usize, bar: Rect, dpi: u32) -> Vec<Rect> {
-    // Le bouton « + », puis une poignée toujours libre pour déplacer le groupe.
+    // The "+" button, then a handle always free to move the group.
     let (pad, plus, grip) = (scale(6, dpi), scale(40, dpi), scale(48, dpi));
     let free = bar.w() - 2 * pad - plus - grip;
     let width = (free / count.max(1) as i32).clamp(scale(44, dpi), scale(240, dpi));
@@ -88,6 +106,26 @@ pub fn tab_rects(count: usize, bar: Rect, dpi: u32) -> Vec<Rect> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_parked_window_is_off_every_screen_and_nearest_to_its_own() {
+        let (a, b) = (Rect::new(0, 0, 1920, 1080), Rect::new(1920, -130, 5360, 1310));
+        let gap = |p: Rect, s: Rect| {
+            let (dx, dy) = ((s.l - p.r).max(p.l - s.r).max(0), (s.t - p.b).max(p.t - s.b).max(0));
+            dx * dx + dy * dy
+        };
+        for (r, own, other) in [
+            (Rect::new(500, 200, 1400, 800), a, b),
+            (Rect::new(1000, 100, 1910, 1070), a, b),
+            (Rect::new(1930, 0, 2900, 700), b, a),
+            (Rect::new(-300, 900, 400, 1400), a, b),
+        ] {
+            let (x, y) = parking_spot(r, own, &[a, b]);
+            let p = Rect::new(x, y, x + r.w(), y + r.h());
+            assert!(gap(p, own) > 0 && gap(p, other) > gap(p, own), "{r:?} parked at {p:?}");
+        }
+        assert_eq!(parking_spot(Rect::new(10, 10, 110, 110), a, &[a]), (10, 1144));
+    }
 
     #[test]
     fn margins_round_trip() {
@@ -126,7 +164,7 @@ mod tests {
         for n in 1..30 {
             let tabs = tab_rects(n, Rect::new(0, 0, 1200, 36), 96);
             assert_eq!(tabs.len(), n);
-            assert!(tabs.windows(2).all(|p| p[0].r == p[1].l), "{n} onglets");
+            assert!(tabs.windows(2).all(|p| p[0].r == p[1].l), "{n} tabs");
         }
     }
 }

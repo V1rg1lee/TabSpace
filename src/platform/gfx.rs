@@ -1,6 +1,6 @@
-//! Petit dessin logiciel : formes arrondies lissées, texte et icônes GDI, fenêtre à transparence.
+//! Small software drawing: smooth rounded shapes, GDI text and icons, layered window.
 //!
-//! Rien n'est redessiné en continu : l'image est produite à un changement, puis Windows la garde.
+//! Nothing is redrawn continuously: the image is produced on a change, then Windows keeps it.
 
 use crate::model::geom::{Rect, scale};
 use crate::platform::icon::Icon;
@@ -18,7 +18,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{DI_NORMAL, DrawIconEx, ULW_ALP
 /// Couleur 0xRRVVBB.
 pub type Color = u32;
 
-/// Police utilisée pour un texte.
+/// Font used for a text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Face {
     Text,
@@ -26,14 +26,14 @@ pub enum Face {
     Symbol,
 }
 
-/// Alignement horizontal du texte.
+/// Horizontal alignment of the text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Align {
     Left,
     Center,
 }
 
-/// Image en mémoire de 32 bits, avec les polices de sa densité.
+/// 32-bit image in memory, with the fonts of its density.
 #[derive(Debug)]
 pub struct Canvas {
     dc: HDC,
@@ -47,7 +47,7 @@ pub struct Canvas {
 
 impl Drop for Canvas {
     fn drop(&mut self) {
-        // SAFETY: objets créés par `Canvas::new` et libérés une seule fois.
+        // SAFETY: objects created by `Canvas::new` and freed only once.
         unsafe {
             SelectObject(self.dc, self.old);
             DeleteObject(self.bitmap);
@@ -76,7 +76,7 @@ impl Canvas {
         };
         let font = |name: &str, px: i32, weight: u32| {
             let name = wide(name);
-            // SAFETY: le nom est terminé par zéro et vivant pendant l'appel.
+            // SAFETY: the name is zero-terminated and alive during the call.
             unsafe {
                 CreateFontW(
                     -scale(px, dpi),
@@ -102,7 +102,7 @@ impl Canvas {
             font("Segoe Fluent Icons", 10, FW_NORMAL),
         ];
         let mut bits = ptr::null_mut();
-        // SAFETY: en-tête complet ; Windows alloue `w * h` pixels et renseigne `bits`.
+        // SAFETY: complete header; Windows allocates `w * h` pixels and sets `bits`.
         let (dc, bitmap, old) = unsafe {
             let dc = CreateCompatibleDC(ptr::null_mut());
             let bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut bits, ptr::null_mut(), 0);
@@ -110,20 +110,20 @@ impl Canvas {
             SetBkMode(dc, TRANSPARENT as i32);
             (dc, bitmap, old)
         };
-        assert!(!bits.is_null(), "image de {w} x {h} pixels refusée par Windows");
+        assert!(!bits.is_null(), "image of {w} x {h} pixels refused by Windows");
         Self { dc, bitmap, old, bits: bits.cast(), w, h, fonts }
     }
 
     fn pixels(&mut self) -> &mut [u32] {
-        // SAFETY: `bits` vise `w * h` pixels possédés par `bitmap` ; GdiFlush termine les tracés
-        // en attente, et `&mut self` interdit tout autre accès.
+        // SAFETY: `bits` points to `w * h` pixels owned by `bitmap`; GdiFlush ends pending drawing,
+        // and `&mut self` forbids any other access.
         unsafe {
             GdiFlush();
             slice::from_raw_parts_mut(self.bits, (self.w * self.h) as usize)
         }
     }
 
-    /// Remplit un rectangle à coins hauts et bas arrondis, bords lissés.
+    /// Fills a rectangle with rounded top and bottom corners and smooth edges.
     pub fn fill(&mut self, r: Rect, top: i32, bottom: i32, color: Color) {
         let (w, h) = (self.w, self.h);
         let px = self.pixels();
@@ -144,7 +144,8 @@ impl Canvas {
         let side = if align == Align::Center { DT_CENTER } else { DT_LEFT };
         let flags = DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX | side;
         let bgr = (color & 0xff) << 16 | (color & 0xff00) | (color >> 16 & 0xff);
-        // SAFETY: la longueur du texte est transmise ; DT_END_ELLIPSIS sans MODIFYSTRING n'écrit pas dedans.
+        // SAFETY: the length of the text is given; DT_END_ELLIPSIS without MODIFYSTRING does not
+        // write into it.
         unsafe {
             SelectObject(self.dc, self.fonts[face as usize]);
             SetTextColor(self.dc, bgr);
@@ -154,11 +155,11 @@ impl Canvas {
 
     pub fn icon(&mut self, icon: Option<&Icon>, x: i32, y: i32, size: i32) {
         let Some(icon) = icon else { return };
-        // SAFETY: l'icône nous appartient et vit pendant l'appel.
+        // SAFETY: the icon belongs to us and lives during the call.
         unsafe { DrawIconEx(self.dc, x, y, icon.handle(), size, size, 0, ptr::null_mut(), DI_NORMAL) };
     }
 
-    /// Affiche l'image dans une fenêtre à transparence, découpée par `shape` à coins arrondis.
+    /// Shows the image in a layered window, cut out by `shape` with rounded corners.
     pub fn present(&mut self, to: Win, shape: Rect, top: i32, bottom: i32) {
         let w = self.w;
         for (i, p) in self.pixels().iter_mut().enumerate() {
@@ -172,14 +173,14 @@ impl Canvas {
             AlphaFormat: AC_SRC_ALPHA as u8,
         };
         let (size, zero) = (SIZE { cx: self.w, cy: self.h }, POINT::default());
-        // SAFETY: toutes les structures vivent pendant l'appel.
+        // SAFETY: all the structures live during the call.
         unsafe {
             UpdateLayeredWindow(to.hwnd(), ptr::null_mut(), ptr::null(), &size, self.dc, &zero, 0, &blend, ULW_ALPHA);
         }
     }
 }
 
-/// Part du pixel (0 à 255) couverte par un rectangle à coins arrondis.
+/// Part of the pixel (0 to 255) covered by a rectangle with rounded corners.
 fn coverage(r: Rect, top: i32, bottom: i32, x: i32, y: i32) -> u32 {
     if !r.contains(x, y) {
         return 0;
@@ -203,7 +204,7 @@ fn coverage(r: Rect, top: i32, bottom: i32, x: i32, y: i32) -> u32 {
     ((radius as f32 - dx.hypot(dy) + 0.5).clamp(0.0, 1.0) * 255.0) as u32
 }
 
-/// Mélange deux couleurs ; `a` de 0 (tout `under`) à 255 (tout `over`).
+/// Mixes two colors; `a` from 0 (all `under`) to 255 (all `over`).
 pub fn mix(under: u32, over: u32, a: u32) -> u32 {
     let ch = |s: u32| ((under >> s & 0xff) * (255 - a) + (over >> s & 0xff) * a + 127) / 255;
     ch(16) << 16 | ch(8) << 8 | ch(0)

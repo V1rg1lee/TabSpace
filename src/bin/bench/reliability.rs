@@ -1,0 +1,819 @@
+//! Reliability scenarios: failures, window identity, remembered groups, settings, Snap and Win+D.
+
+use super::*;
+use tabspace::model::settings::Settings;
+use tabspace::platform::window::process_birth;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_SHIFT};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    SMTO_ABORTIFHUNG, SW_HIDE, SW_SHOW, SendMessageTimeoutW, WM_DISPLAYCHANGE, WM_ENDSESSION, WM_QUERYENDSESSION,
+};
+
+fn session_text() -> String {
+    fs::read_to_string(state_dir().join("groups.txt")).unwrap_or_default()
+}
+
+/// Diagnostic log written since `from`.
+fn diary(from: usize) -> String {
+    let all = fs::read_to_string(state_dir().join("diagnostic.log")).unwrap_or_default();
+    all.get(from..).unwrap_or(&all).to_owned()
+}
+
+fn diary_len() -> usize {
+    fs::metadata(state_dir().join("diagnostic.log")).map_or(0, |m| m.len() as usize)
+}
+
+fn write_settings(change: impl FnOnce(&mut Settings)) {
+    let mut s = Settings::default();
+    change(&mut s);
+    let _ = fs::create_dir_all(state_dir());
+    fs::write(state_dir().join("settings.txt"), s.to_text()).expect("settings of the bench");
+}
+
+fn control() -> Win {
+    // SAFETY: zero-terminated class.
+    Win::from_hwnd(unsafe { FindWindowW(win::wide(tabspace::app::CONTROL_CLASS).as_ptr(), std::ptr::null()) })
+}
+
+fn tell(message: u32, w: usize) {
+    let mut out = 0;
+    // SAFETY: message without pointer to the control window of the bench's TabSpace.
+    unsafe { SendMessageTimeoutW(control().hwnd(), message, w, 0, SMTO_ABORTIFHUNG, 2000, &mut out) };
+}
+
+pub fn guard_of(main: u32) -> Option<u32> {
+    let out = Command::new("powershell")
+        .args([
+            "-NoProfile",
+            "-Command",
+            &format!(
+                "(Get-CimInstance Win32_Process -Filter \"ParentProcessId={main} AND Name='tabspace.exe'\").ProcessId"
+            ),
+        ])
+        .creation_flags(0x0800_0000)
+        .output()
+        .ok()?;
+    String::from_utf8_lossy(&out.stdout).split_whitespace().next()?.parse().ok()
+}
+
+/// Kills a TabSpace started by this bench.
+fn kill(pid: u32) -> bool {
+    Command::new("taskkill")
+        .args(["/F", "/PID", &pid.to_string()])
+        .stdout(Stdio::null())
+        .status()
+        .is_ok_and(|s| s.success())
+}
+
+/// The guardian is killed: another one takes its place, then really protects.
+pub fn guard_relaunched() -> Check {
+    let mut s = trio()?;
+    let log = diary_len();
+    let me = s.app.0.id();
+    let first = guard_of(me).ok_or("guardian not found")?;
+    ensure!(kill(first), "guardian not killed");
+    ensure!(until(|| diary(log).contains("guardian gone, restarted")), "guardian not restarted: {}", diary(log));
+    let second = guard_of(me).ok_or("no new guardian")?;
+    ensure!(second != first, "same guardian");
+    pause(200);
+    s.app.0.kill().map_err(|e| e.to_string())?;
+    let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start));
+    ensure!(until(back), "the second guardian did not return the windows");
+    Ok(())
+}
+
+/// A late guardian does not undo the groups of the next run.
+pub fn late_guard() -> Check {
+    let s = trio()?;
+    let before = one()?;
+    // Guardian of a program already dead: it sees the end at once, and finds the journal of another run.
+    let mut dead =
+        Command::new("cmd").args(["/C", "exit"]).creation_flags(0x0800_0000).spawn().map_err(|e| e.to_string())?;
+    let pid = dead.id();
+    let _ = dead.wait();
+    let log = diary_len();
+    let st = Command::new(exe("tabspace.exe")).args(["--guard", &pid.to_string()]).status();
+    ensure!(st.is_ok(), "guardian not started");
+    ensure!(diary(log).contains("journal of another run"), "refusal not logged: {}", diary(log));
+    let after = steady()?;
+    ensure!(after.frame == before.frame && after.tabs.len() == 3 && journal_path().exists(), "group undone: {after:?}");
+    drop(s);
+    Ok(())
+}
+
+/// Reused numbers, or Windows restarted: an old journal touches no window.
+pub fn stale_journal() -> Check {
+    let g = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let pid = g.win.owner_ids().0;
+    let born = process_birth(pid).ok_or("unreadable creation date")?;
+    let entry = |pid, born| Entry {
+        win: g.win,
+        pid,
+        born,
+        show: Show::Normal,
+        rect: Rect::new(10, 10, 300, 200),
+        normal: Rect::new(10, 10, 300, 200),
+        desktop: 0,
+    };
+    for (case, e) in [("other process", entry(pid + 4, born)), ("other date", entry(pid, born - 1))] {
+        let j = Journal { entries: vec![e], owner: Some((1, 1)), ..Journal::default() };
+        j.save(&journal_path()).map_err(|e| e.to_string())?;
+        let p = Instance::start();
+        pause(300);
+        ensure!(g.win.rect() == Some(g.start), "{case}: the window was moved");
+        ensure!(!journal_path().exists(), "{case}: outdated journal kept");
+        drop(p);
+    }
+    // Counter-check: with the right identity, the same entry does move the window.
+    Journal { entries: vec![entry(pid, born)], ..Journal::default() }
+        .save(&journal_path())
+        .map_err(|e| e.to_string())?;
+    let p = Instance::start();
+    ensure!(until(|| g.win.rect() == Some(Rect::new(10, 10, 300, 200))), "valid entry ignored");
+    drop(p);
+    // The original screen was unplugged: the window must come back into view, with its size.
+    let away = Rect::new(31_000, 9_000, 31_500, 9_400);
+    Journal { entries: vec![Entry { rect: away, normal: away, ..entry(pid, born) }], ..Journal::default() }
+        .save(&journal_path())
+        .map_err(|e| e.to_string())?;
+    let p = Instance::start();
+    ensure!(
+        until(|| g.win.rect().is_some_and(|r| r.w() == 500 && Monitor::shows(Rect { b: r.t + 30, ..r }))),
+        "window returned off the screens: {:?}",
+        g.win.rect()
+    );
+    drop(p);
+    Ok(())
+}
+
+fn order_of(g: &GroupView) -> Vec<Win> {
+    g.tabs.iter().map(|t| t.0).collect()
+}
+
+/// Groups survive an exit, a crash, then the replacement of a window by another one.
+pub fn remembered() -> Check {
+    let Set { a, b, c, mut app } = trio()?;
+    let (from, to) = (one()?.tab_point(2), one()?.tab_point(0));
+    drag(from, (to.0 - 20, to.1), 20);
+    let want = steady()?;
+    ensure!(order_of(&want) == [c.win, a.win, b.win], "initial order: {want:?}");
+    // A simple change of tab is written only at exit: it must be.
+    let (x, y) = want.tab_point(1);
+    click(x, y);
+    ensure!(until(|| one().is_ok_and(|g| g.active == Some(a.win))), "click without effect ({})", front());
+    let want = steady()?;
+    drop(app);
+    ensure!(until(|| a.win.rect() == Some(a.start)), "Alpha not returned at exit");
+    app = Instance::again();
+    let g = steady()?;
+    ensure!(order_of(&g) == order_of(&want) && g.frame == want.frame, "after exit: {g:?} instead of {want:?}");
+    ensure!(g.active == want.active, "active tab lost");
+    // Crash: the guardian returns the places, the next start restores the group.
+    app.0.kill().map_err(|e| e.to_string())?;
+    ensure!(until(|| c.win.rect() == Some(c.start) && !journal_path().exists()), "not returned after the crash");
+    app = Instance::again();
+    let g = steady()?;
+    ensure!(order_of(&g) == order_of(&want) && g.frame == want.frame, "after the crash: {g:?}");
+    // As after a restart of Windows: one of the original windows no longer exists.
+    drop(app);
+    drop(a);
+    app = Instance::again();
+    ensure!(steady()?.tabs.len() == 2 && dump().contains("awaited=1"), "one window should be awaited");
+    let late = TestWindow::new("Retardataire", (300, 200, 500, 380), &[]);
+    late.win.activate();
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "awaited window ignored ({})", front());
+    let g = steady()?;
+    ensure!(order_of(&g) == [c.win, late.win, b.win], "place lost: {g:?}");
+    ensure!(dump().contains("awaited=0"), "still waiting");
+    // One more window is not awaited: it stays alone.
+    let extra = TestWindow::new("Stranger", (1000, 200, 420, 300), &[]);
+    extra.win.activate();
+    pause(400);
+    ensure!(one()?.tabs.len() == 3 && extra.win.rect() == Some(extra.start), "window absorbed without being awaited");
+    // Dissolved by the user: forgotten.
+    order(&format!("dissolve {}", b.win.0));
+    ensure!(until(|| groups().is_empty()) && session_text().is_empty(), "dissolved group still remembered");
+    drop(app);
+    Ok(())
+}
+
+/// Windows ends the session: applications leave before us, the group stays remembered.
+pub fn session_end() -> Check {
+    let Set { a, b, c, app } = trio()?;
+    let saved = session_text();
+    ensure!(saved.matches("\nf\t").count() == 3, "group not remembered: {saved}");
+    tell(WM_QUERYENDSESSION, 0);
+    drop(a);
+    drop(b);
+    ensure!(until(|| groups().is_empty()), "the group should disappear");
+    ensure!(session_text() == saved, "windows closed with the session were forgotten");
+    tell(WM_ENDSESSION, 0);
+    ensure!(c.win.visible(), "Gamma disappeared");
+    drop(app);
+    Ok(())
+}
+
+/// An application hides (notification area), then comes back.
+pub fn hidden_and_back() -> Check {
+    let s = trio()?;
+    let log = diary_len();
+    s.b.win.show_async(SW_HIDE);
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "tab of a hidden window");
+    ensure!(diary(log).contains("hidden by its application"), "not logged: {}", diary(log));
+    steady()?;
+    keys(&[VK_MENU]);
+    keys(&[VK_MENU]);
+    s.b.win.show_async(SW_SHOW);
+    pause(60);
+    s.b.win.activate();
+    ensure!(
+        until(|| one().is_ok_and(|g| g.tabs.len() == 3)),
+        "the returning window did not take its place back ({})",
+        front()
+    );
+    let g = steady()?;
+    ensure!(order_of(&g) == [s.a.win, s.b.win, s.c.win], "order: {g:?}");
+    Ok(())
+}
+
+/// An excluded application is never touched; excluding it later frees its windows.
+pub fn excluded() -> Check {
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    write_settings(|s| s.exclude("test-window.exe"));
+    let p = Instance::again();
+    order(&format!("group {} {}", a.win.0, b.win.0));
+    pause(400);
+    ensure!(groups().is_empty() && a.win.rect() == Some(a.start) && b.win.rect() == Some(b.start), "exclusion ignored");
+    ensure!(!journal_path().exists(), "journal written for nothing");
+    drop(p);
+    let s = trio()?;
+    order(&format!("exclude {}", s.a.win.0));
+    ensure!(until(|| groups().is_empty()), "excluded windows stayed grouped");
+    let text = fs::read_to_string(state_dir().join("settings.txt")).unwrap_or_default();
+    ensure!(text.contains("exclude = test-window.exe"), "exclusion not saved");
+    ensure!([&s.a, &s.b, &s.c].iter().all(|g| g.win.visible() && !g.win.minimized()), "window lost");
+    Ok(())
+}
+
+/// The close button acts on release, and only if the press started on it.
+pub fn close_cross() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    let cross = |g: &GroupView, i: usize| {
+        let (x, y) = g.tab_point(i);
+        let w = tab_rects(g.tabs.len(), g.frame, g.dpi())[i].w();
+        (x - scale(50, g.dpi()).min(w / 2) + w - scale(16, g.dpi()), y)
+    };
+    let (x, y) = cross(&g, 1);
+    // Pressed on the close button, released elsewhere: given up.
+    drag((x, y), (x, y + 200), 6);
+    pause(200);
+    ensure!(s.b.win.exists() && one()?.tabs.len() == 3, "closed although the user gave up");
+    // Pressed elsewhere, released on the close button.
+    let e = g.empty_point();
+    drag(e, (e.0 - 1, e.1), 1);
+    ensure!(s.b.win.exists(), "closed without a click on the close button");
+    // Middle button pressed outside the tabs, released on one of them.
+    let ((ex, ey), (tx, ty)) = (g.empty_point(), one()?.tab_point(1));
+    move_to(ex, ey);
+    pause(30);
+    button(MOUSEEVENTF_MIDDLEDOWN);
+    move_to(tx, ty);
+    pause(30);
+    button(MOUSEEVENTF_MIDDLEUP);
+    pause(300);
+    ensure!(s.b.win.exists(), "closed by a middle click started elsewhere");
+    let log = diary_len();
+    let (x, y) = cross(&one()?, 1);
+    click(x, y);
+    ensure!(until(|| !s.b.win.exists()), "the close button does not close");
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "closed tab still there");
+    ensure!(diary(log).contains("TabSpace asked it to close (Cross)"), "origin not logged: {}", diary(log));
+    steady()?;
+    // A window that leaves by itself must not be attributed to us.
+    let mut s = s;
+    let log = diary_len();
+    let _ = s.a.child.kill();
+    ensure!(until(|| diary(log).contains("follow-up:")), "departure not logged: {}", diary(log));
+    let d = diary(log);
+    ensure!(
+        d.contains("TabSpace did not ask it to close") && d.contains("its program is ended"),
+        "wrong explanation: {d}"
+    );
+    Ok(())
+}
+
+/// Minimizations at any moment, with a slow application: none stays on screen.
+pub fn minimize_storm() -> Check {
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &["own-title", "slow=250"]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+    let p = Instance::start();
+    order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
+    steady()?;
+    let all = [a.win, b.win, c.win];
+    let log = diary_len();
+    let (mut worst, mut seed) = (0, 12_345u32);
+    for i in 0..18 {
+        seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+        let r = (seed >> 16) as usize;
+        let g = one()?;
+        let (x, y) = g.tab_point(r % 3);
+        click(x, y);
+        if r & 8 != 0 {
+            all[r / 16 % 3].show_async(SW_MAXIMIZE);
+        }
+        pause(((r >> 6) % 160) as u64);
+        let t = Instant::now();
+        all[(r >> 4) % 3].show_async(SW_MINIMIZE);
+        ensure!(until(|| all.iter().all(|w| w.minimized())), "round {i}: still shown {:?}", all.map(|w| w.minimized()));
+        worst = worst.max(t.elapsed().as_millis());
+        pause(((r >> 9) % 200) as u64);
+        ensure!(all.iter().all(|w| w.minimized()), "round {i}: a window came back");
+        let back = all[(r >> 5) % 3];
+        back.show_async(SW_RESTORE);
+        ensure!(until(|| all.iter().all(|w| !w.minimized())), "round {i}: incomplete return");
+        pause(250);
+        ensure!(until(|| one().is_ok_and(|g| g.shown && !g.min)), "round {i}: no bar");
+        // Restored by another program, it may come back behind a window of the user.
+        raise(back);
+        let v = back.visible_rect().unwrap_or_default();
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+        steady()?;
+    }
+    let again = diary(log).matches("incomplete minimization").count();
+    println!("    18 minimizations, the longest {worst} ms, {again} retry(ies) needed");
+    drop(p);
+    Ok(())
+}
+
+/// Compact bar: 28 logical pixels, and back to normal without a restart.
+pub fn compact_bar() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    let bar = |g: &GroupView| g.bar.and_then(|b| b.rect()).unwrap_or_default();
+    let (top, bottom) = (bar(&g).t, g.frame.b);
+    order("set bar compact");
+    pause(500);
+    let g = one()?;
+    ensure!(g.aligned() && g.frame.t - bar(&g).t == scale(28, g.dpi()), "compact: {g:?}");
+    ensure!(bar(&g).t == top && g.frame.b == bottom, "the bar or the bottom moved");
+    order("set bar normal");
+    pause(500);
+    let g = steady()?;
+    ensure!(bar(&g).t == top && g.frame.b == bottom, "back to normal: {g:?}");
+    for t in ["dark", "light", "system"] {
+        order(&format!("set theme {t}"));
+    }
+    steady()?;
+    drop(s);
+    Ok(())
+}
+
+/// Ctrl+Alt+Shift+arrow moves the active tab; the new order is remembered.
+pub fn keyboard() -> Check {
+    let s = trio()?;
+    keys(&[VK_CONTROL, VK_MENU, VK_RIGHT]);
+    ensure!(until(|| win::foreground() == s.b.win), "Ctrl+Alt+Right");
+    keys(&[VK_CONTROL, VK_MENU, VK_SHIFT, VK_RIGHT]);
+    ensure!(until(|| one().is_ok_and(|g| order_of(&g) == [s.a.win, s.c.win, s.b.win])), "Shift+Right: {:?}", one());
+    ensure!(one()?.active == Some(s.b.win), "the moved tab must stay active");
+    // Picker entirely with the keyboard.
+    let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
+    let e = TestWindow::new("Epsilon", (340, 340, 640, 420), &[]);
+    order("picker");
+    ensure!(until(|| win::foreground().class() == "TabSpacePicker"), "no picker ({})", front());
+    for w in [e.win, d.win] {
+        // Windows are listed from top to bottom, outside existing groups.
+        let at = win::applications().iter().filter(|w| ![s.a.win, s.b.win, s.c.win].contains(w)).position(|x| *x == w);
+        ensure!(at.is_some_and(|i| i < 2), "bench window missing from the list");
+    }
+    for k in [VK_DOWN, VK_SPACE, VK_DOWN, VK_SPACE, VK_RETURN] {
+        keys(&[k]);
+        pause(30);
+    }
+    ensure!(until(|| groups().len() == 2), "group not created with the keyboard");
+    let g = groups()[1].clone();
+    ensure!(g.tabs.iter().all(|t| [d.win, e.win].contains(&t.0)), "wrong windows: {g:?}");
+    order("set hotkeys no");
+    keys(&[VK_CONTROL, VK_MENU, VK_LEFT]);
+    let f = win::foreground();
+    pause(200);
+    ensure!(win::foreground() == f, "shortcut still active");
+    Ok(())
+}
+
+/// The screens change under the group: it follows its active window and stays whole.
+pub fn display_change() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    // What Windows does when a screen disappears: each window is moved separately.
+    s.a.win.place(g.frame.offset(-60, 90), ZOrder::Keep);
+    s.b.win.place(g.frame.offset(30, 10), ZOrder::Keep);
+    tell(WM_DISPLAYCHANGE, 32);
+    pause(1100);
+    let g2 = steady()?;
+    ensure!(g2.frame == g.frame.offset(-60, 90), "frame {:?} instead of {:?}", g2.frame, g.frame.offset(-60, 90));
+    // Maximized: the group keeps filling the work area.
+    s.a.win.show_async(SW_MAXIMIZE);
+    pause(500);
+    tell(WM_DISPLAYCHANGE, 32);
+    pause(1100);
+    let g3 = steady()?;
+    let m = Monitor::at_rect(g3.frame);
+    ensure!(g3.max && g3.frame.b == m.work.b && g3.frame.t == m.work.t + scale(36, m.dpi), "maximized: {g3:?}");
+    Ok(())
+}
+
+/// Temporary virtual desktop: what happens there does not touch the windows of the user.
+struct Isolated {
+    sp: Spaces,
+    home: u128,
+    here: u128,
+    theirs: Vec<(Win, Option<Rect>, bool)>,
+}
+
+impl Isolated {
+    fn go(&self, to: u128) -> bool {
+        for key in [VK_RIGHT, VK_LEFT] {
+            for _ in 0..8 {
+                if self.sp.current() == Some(to) {
+                    return true;
+                }
+                keys(&[VK_LWIN, VK_CONTROL, key]);
+                pause(450);
+            }
+        }
+        self.sp.current() == Some(to)
+    }
+    fn enter() -> Result<Self, String> {
+        let sp = Spaces::open();
+        let home = sp.current().ok_or("virtual desktops unavailable")?;
+        let theirs = win::applications().into_iter().map(|w| (w, w.rect(), w.minimized())).collect();
+        let here = sp.create().ok_or("desktop not created")?;
+        // Noted on disk: an interrupted test must not leave this desktop to the user.
+        let _ = fs::create_dir_all(state_dir());
+        let _ = fs::write(temporary_path(), format!("{here:x} {home:x}"));
+        let it = Self { sp, home, here, theirs };
+        ensure!(it.go(here), "temporary desktop out of reach");
+        pause(300);
+        Ok(it)
+    }
+    fn untouched(&self) -> Check {
+        for (w, r, m) in &self.theirs {
+            ensure!(
+                !w.exists() || (w.rect() == *r && w.minimized() == *m),
+                "window of another program changed: {}",
+                w.class()
+            );
+        }
+        Ok(())
+    }
+}
+
+impl Drop for Isolated {
+    fn drop(&mut self) {
+        self.go(self.home);
+        if self.sp.remove(self.here, self.home) {
+            let _ = fs::remove_file(temporary_path());
+        }
+    }
+}
+
+fn temporary_path() -> PathBuf {
+    state_dir().join("test-desktop.txt")
+}
+
+/// Removes the temporary desktop of an interrupted test, if one is left.
+pub fn remove_leftover_desktop() {
+    let Ok(text) = fs::read_to_string(temporary_path()) else { return };
+    let ids: Vec<u128> = text.split_whitespace().filter_map(|s| u128::from_str_radix(s, 16).ok()).collect();
+    if let [here, home] = ids[..] {
+        let sp = Spaces::open();
+        // Windows brings the user and any window of theirs back to the initial desktop.
+        println!("temporary desktop removed: {}", sp.remove(here, home));
+    }
+    let _ = fs::remove_file(temporary_path());
+}
+
+/// Removes the desktops named in `BENCH_DESKTOPS`, only if they are empty and not in front.
+pub fn remove_empty_desktops() -> Check {
+    unsafe extern "system" fn each(h: windows_sys::Win32::Foundation::HWND, out: isize) -> i32 {
+        // SAFETY: `out` is the Vec given to EnumWindows, alive during the call.
+        unsafe { (*(out as *mut Vec<Win>)).push(Win::from_hwnd(h)) };
+        1
+    }
+    let mut all: Vec<Win> = Vec::new();
+    // SAFETY: synchronous call.
+    unsafe { windows_sys::Win32::UI::WindowsAndMessaging::EnumWindows(Some(each), (&raw mut all) as isize) };
+    let sp = Spaces::open();
+    let home = sp.current().ok_or("virtual desktops unavailable")?;
+    for id in env::var("BENCH_DESKTOPS").unwrap_or_default().split_whitespace() {
+        let d = u128::from_str_radix(&id.replace('-', ""), 16).map_err(|e| e.to_string())?;
+        let there: Vec<String> = all.iter().filter(|w| sp.desktop_of(**w) == d).map(|w| w.class()).collect();
+        let removed = d != home && there.is_empty() && sp.remove(d, home);
+        println!("    {id}: {} window(s) {there:?}, removed: {removed}", there.len());
+    }
+    Ok(())
+}
+
+fn native(codes: &[u16]) {
+    only_ours(win::foreground(), "a shortcut");
+    keys(codes);
+}
+
+/// Key sequences tried with Win, each from a free window.
+const SNAPS: [(&str, &[u16]); 5] = [
+    ("left", &[VK_LEFT]),
+    ("right", &[VK_RIGHT]),
+    ("left up", &[VK_LEFT, VK_UP]),
+    ("right down", &[VK_RIGHT, VK_DOWN]),
+    ("left right", &[VK_LEFT, VK_RIGHT]),
+];
+
+/// Keeps Win pressed during the whole sequence, as by hand: Snap Assist shows up only afterwards.
+fn snap_with(keys_of: &[u16]) {
+    only_ours(win::foreground(), "a shortcut");
+    key_part(VK_LWIN, true);
+    for &k in keys_of {
+        key_part(k, true);
+        key_part(k, false);
+        pause(500);
+    }
+    key_part(VK_LWIN, false);
+    pause(500);
+    if !win::foreground().class().starts_with("TabSpaceTestWindow") {
+        keys(&[VK_LWIN, VK_ESCAPE]);
+        pause(300);
+    }
+}
+
+/// Win+arrows: the group, bar included, takes the same cell as a single window.
+pub fn snap() -> Check {
+    let iso = Isolated::enter()?;
+    let mut cells = Vec::new();
+    for (name, k) in SNAPS {
+        let w = TestWindow::new("Witness", (300, 250, 800, 520), &[]);
+        w.win.activate();
+        let v = w.win.visible_rect().unwrap_or_default();
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+        snap_with(k);
+        let cell = w.win.visible_rect().ok_or("witness lost")?;
+        println!("    witness {name}: {cell:?}, snapped={}", w.win.arranged());
+        // Once free, a window takes back the place it had, not a cell.
+        cells.push(w.win.arranged().then_some(cell));
+    }
+    let mut wrong = Vec::new();
+    for ((name, k), cell) in SNAPS.into_iter().zip(cells) {
+        let s = trio()?;
+        let above = |g: &GroupView| Rect { t: g.frame.t - scale(36, g.dpi()), ..g.frame };
+        let home = above(&steady()?);
+        snap_with(k);
+        let g = steady()?;
+        let whole = above(&g);
+        println!("    group {name}: bar included {whole:?}");
+        if !whole.close_to(cell.unwrap_or(home), 2) {
+            wrong.push(name);
+        }
+        let (x, y) = g.tab_point(1);
+        click(x, y);
+        ensure!(until(|| win::foreground() == s.b.win), "{name}: tab inactive once snapped");
+        ensure!(steady()?.frame == g.frame, "{name}: the frame changes with the tab");
+        drop(s);
+    }
+    ensure!(wrong.is_empty(), "cell different from that of a single window: {wrong:?}");
+    iso.untouched()
+}
+
+/// A Windows panel (Start menu, notification) has the keyboard: a click on a tab activates it anyway.
+pub fn shell_panel() -> Check {
+    /// Never leaves on screen a panel that the test opened.
+    struct Closed;
+    impl Drop for Closed {
+        fn drop(&mut self) {
+            if panel() {
+                keys(&[VK_LWIN]);
+                until(|| !panel());
+            }
+        }
+    }
+    fn panel() -> bool {
+        win::foreground().class() == "Windows.UI.Core.CoreWindow"
+    }
+    let _closed = Closed;
+    if panel() {
+        // Menu left open: the Windows key closes it.
+        keys(&[VK_LWIN]);
+        ensure!(until(|| !panel()), "a Windows panel was already open");
+        pause(500);
+    }
+    let _s = trio()?;
+    for i in 0..3 {
+        keys(&[VK_LWIN]);
+        let open = until(panel);
+        pause(400);
+        let front_before = front();
+        let g = one()?;
+        // The first tab: the others may be hidden by the menu.
+        let (x, y) = g.tab_point(0);
+        // SAFETY: call without pointer.
+        let under = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
+        // While it opens, the Start menu covers the whole screen for a moment.
+        let free = until(|| Some(under()) == g.bar);
+        ensure!(free, "the panel covers the tab: {} {:?}", under().class(), under().rect());
+        click(x, y);
+        let done = until(|| win::foreground() == g.tabs[0].0);
+        println!("    panel in front: {open} ({front_before}), attempt {i}, tab activated: {done}");
+        ensure!(open, "the Start menu did not open ({front_before})");
+        ensure!(done, "attempt {i}: tab not activated (in front: {})", front());
+        steady()?;
+        println!("    after tab 0: {}; tabs at {:?} and {:?}", front(), g.tab_point(0), g.tab_point(2));
+        let (x, y) = g.tab_point(2);
+        // SAFETY: call without pointer.
+        let under = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
+        ensure!(until(|| Some(under()) == g.bar), "attempt {i}: the panel does not close ({})", front());
+        click(x, y);
+        ensure!(until(|| win::foreground() == g.tabs[2].0), "attempt {i}: next click without effect");
+        println!("    after tab 2: {}", front());
+        ensure!(one()?.bar.is_some_and(Win::refuses_activation), "the bar can still be activated");
+    }
+    Ok(())
+}
+
+/// Win+D: the group disappears, then comes back whole.
+pub fn show_desktop() -> Check {
+    let iso = Isolated::enter()?;
+    let s = trio()?;
+    let f = one()?.frame;
+    for turn in 0..3 {
+        native(&[VK_LWIN, b'D'.into()]);
+        pause(900);
+        let seen = |g: &TestWindow| !g.win.minimized() && on_top(g.win);
+        println!(
+            "    Win+D {turn}: minimized {:?}, bar visible {}",
+            [&s.a, &s.b, &s.c].map(|g| g.win.minimized()),
+            one()?.shown
+        );
+        ensure!(![&s.a, &s.b, &s.c].iter().any(|g| seen(g)), "a window is still shown");
+        ensure!(!one()?.bar.is_some_and(|b| b.visible() && on_top(b)), "the bar is still shown");
+        keys(&[VK_LWIN, b'D'.into()]);
+        pause(1200);
+        let g = steady()?;
+        ensure!(g.frame.close_to(f, 1) && g.tabs.iter().all(|t| !t.0.minimized()), "return {turn}: {g:?}");
+        let (x, y) = g.tab_point(turn % 3);
+        click(x, y);
+        ensure!(until(|| win::foreground() == g.tabs[turn % 3].0), "tabs inactive afterwards");
+        steady()?;
+    }
+    drop(s);
+    iso.untouched()
+}
+
+/// True if the top middle of the window is really what is seen at that place.
+fn on_top(w: Win) -> bool {
+    let Some(r) = w.visible_rect() else { return false };
+    // SAFETY: call without pointer.
+    let under = unsafe { GetAncestor(WindowFromPoint(POINT { x: (r.l + r.r) / 2, y: r.t + 12 }), GA_ROOT) };
+    Win::from_hwnd(under) == w
+}
+
+/// Real applications handled roughly for 50 s: no window may disappear.
+///
+/// `BENCH_WINDOWS` gives their numbers. With `BENCH_WITNESS=1`, the same minimizations and maximizations are
+/// done without TabSpace, to know whether a disappearance is due to it.
+pub fn endurance() -> Check {
+    let wins: Vec<Win> = env::var("BENCH_WINDOWS")
+        .unwrap_or_default()
+        .split_whitespace()
+        .filter_map(|v| v.parse().ok())
+        .map(Win)
+        .filter(|w| w.exists())
+        .collect();
+    ensure!(wins.len() > 1, "at least two real windows, started for the test, are needed");
+    let alone = env::var_os("BENCH_WITNESS").is_some();
+    let name = |w: Win| {
+        let p = win::process_path(w.owner_ids().0).unwrap_or_default();
+        format!("{} {}", w.0, p.rsplit('\\').next().unwrap_or("?"))
+    };
+    let names: Vec<String> = wins.iter().map(|&w| name(w)).collect();
+    let start: Vec<Option<Rect>> = wins.iter().map(|w| w.rect()).collect();
+    let group = || order(&format!("group {}", wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")));
+    let mut app = (!alone).then(Instance::start);
+    if app.is_some() {
+        group();
+        pause(900);
+    }
+    let log = diary_len();
+    let (began, mut seed, mut turns, mut kills) = (Instant::now(), 2026u32, 0, 0);
+    let mut last = "start";
+    while began.elapsed().as_secs() < 50 {
+        for (w, n) in wins.iter().zip(&names) {
+            ensure!(w.exists(), "round {turns}, after \"{last}\": {n} disappeared.\n{}", diary(log));
+        }
+        seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+        let r = (seed >> 16) as usize;
+        let w = wins[(r >> 3) % wins.len()];
+        turns += 1;
+        match r % 8 {
+            0..=2 if !alone => {
+                last = "click on a tab";
+                if let Some(g) = one().ok().filter(|g| g.shown) {
+                    // A window of the user may have come to the front during a
+                    // minimization.
+                    g.bar.into_iter().chain(g.active).for_each(raise);
+                    let (x, y) = g.tab_point(r % g.tabs.len());
+                    click(x, y);
+                }
+            }
+            3 | 4 => {
+                last = "maximize then restore";
+                w.show_async(SW_MAXIMIZE);
+                pause(500);
+                w.show_async(SW_RESTORE);
+            }
+            5 | 6 => {
+                last = "minimize then restore";
+                w.show_async(SW_MINIMIZE);
+                if alone {
+                    wins.iter().for_each(|w| w.show_async(SW_MINIMIZE));
+                }
+                ensure!(
+                    until(|| wins.iter().all(|w| w.minimized())),
+                    "round {turns}: {} minimized, left {:?}; {:?}\n{}",
+                    name(w),
+                    wins.iter().filter(|w| !w.minimized()).map(|&w| name(w)).collect::<Vec<_>>(),
+                    one(),
+                    diary(log)
+                );
+                wins.iter().take(if alone { wins.len() } else { 1 }).for_each(|w| w.show_async(SW_RESTORE));
+                // Nobody can minimize a window that is not back yet: Windows would ignore the request.
+                ensure!(
+                    until(|| wins.iter().all(|w| !w.minimized())),
+                    "round {turns}: still minimized {:?}\n{}",
+                    wins.iter().filter(|w| w.minimized()).map(|&w| name(w)).collect::<Vec<_>>(),
+                    diary(log)
+                );
+            }
+            _ if !alone && kills < 3 => {
+                last = "TabSpace killed, repaired, restarted";
+                kills += 1;
+                if let Some(p) = app.as_mut() {
+                    p.0.kill().map_err(|e| e.to_string())?;
+                }
+                ensure!(until(|| !journal_path().exists()), "the guardian did nothing");
+                app = Some(Instance::again());
+            }
+            _ => last = "pause",
+        }
+        pause(350);
+    }
+    let retries = diary(log).matches("incomplete minimization").count();
+    drop(app);
+    pause(900);
+    for ((w, n), r) in wins.iter().zip(&names).zip(&start) {
+        ensure!(w.exists() && w.visible(), "{n} disappeared at the end\n{}", diary(log));
+        if !alone && w.rect() != *r {
+            println!("    {n} returned at {:?} instead of {r:?}", w.rect());
+        }
+    }
+    println!("    {turns} actions on {} windows, {kills} forced stops, {retries} minimization retry(ies)", wins.len());
+    Ok(())
+}
+
+/// Version 0.1.0 is killed with a group open, then replaced by this one in the same folder: the windows come
+/// back, the settings and the groups are adopted. `BENCH_OLD` names the executable of version 0.1.0.
+pub fn upgrade() -> Check {
+    let old = PathBuf::from(env::var("BENCH_OLD").map_err(|_| "BENCH_OLD is not set")?);
+    let dir = env::temp_dir().join("tabspace-upgrade");
+    let _ = fs::remove_dir_all(&dir);
+    let program = dir.join("tabspace.exe");
+    let io = |e: std::io::Error| e.to_string();
+    fs::create_dir_all(dir.join("etat")).map_err(io)?;
+    fs::copy(old, &program).map_err(io)?;
+    fs::write(dir.join("etat/reglages.txt"), "theme = sombre\nexclure = jeu.exe\n").map_err(io)?;
+    let launch = || Command::new(&program).env_remove("TABSPACE_DIR").env("TABSPACE_PANNE", "sans-gardien").spawn();
+
+    let a = TestWindow::new("Alpha", (300, 220, 700, 480), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let mut first = Instance(launch().map_err(io)?);
+    // The new program gives orders to the old one.
+    ensure!(until(|| order(&format!("group {} {}", a.win.0, b.win.0))), "version 0.1.0 does not answer");
+    ensure!(until(|| a.win.rect() == b.win.rect()), "not grouped by version 0.1.0");
+    ensure!(until(|| dir.join("etat/groupes.txt").exists()), "groups not saved by version 0.1.0");
+    first.0.kill().map_err(io)?;
+    let _ = first.0.wait();
+    ensure!(dir.join("etat/journal.txt").exists(), "no journal left by version 0.1.0");
+
+    fs::copy(exe("tabspace.exe"), &program).map_err(io)?;
+    // Only the identical windows come back into a group: enough to see that the groups were adopted.
+    let second = Instance(launch().map_err(io)?);
+    ensure!(until(|| groups().len() == 1), "the group of version 0.1.0 was not formed again");
+    ensure!(!dir.join("etat/journal.txt").exists(), "the old journal would be replayed again");
+    drop(second);
+    ensure!(until(|| a.win.rect() == Some(a.start) && b.win.rect() == Some(b.start)), "windows not returned");
+    let text = fs::read_to_string(dir.join("state/settings.txt")).map_err(io)?;
+    ensure!(text.contains("theme = dark") && text.contains("exclude = jeu.exe"), "settings lost: {text}");
+    ensure!(dir.join("etat/reglages.txt").exists(), "the old settings were removed");
+    let _ = fs::remove_dir_all(&dir);
+    Ok(())
+}

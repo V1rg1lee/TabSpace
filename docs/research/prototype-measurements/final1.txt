@@ -1,0 +1,14 @@
+FAIL  awkward (2.6 s) the bar should follow the fixed window: Rect { l: 307, t: 264, r: 1193, b: 310 } Rect { l: 307, t: 300, r: 713, b: 593 }
+OK    tabs (3.9 s) 
+OK    move (3.6 s) 
+OK    maximize (3.9 s) 
+OK    minimize (3.4 s) 
+OK    detach (4.5 s) 
+OK    quit (3.3 s) 
+    guardian: windows returned in 30 ms
+OK    crash (2.4 s) 
+OK    double-crash (3.0 s) 
+OK    app-killed (2.3 s) 
+OK    close (3.0 s) 
+OK    covered (7.5 s) 
+left running: 0

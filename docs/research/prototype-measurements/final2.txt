@@ -1,0 +1,10 @@
+OK    rapid (5.6 s) 
+    click to active window: median 8.7 ms, 95 % 22.6 ms, max 24.3 ms
+    resize: bar up to date in 20.1 ms on average over 100 steps, largest offset between covered windows 0 px
+OK    latency (10.4 s) 
+OK    picker (1.7 s) 
+OK    dialogs (2.8 s) 
+OK    helper (7.7 s) 
+    screens: 1920 x 1080 at 96 dpi; 1920 x 1080 at 96 dpi; 1920 x 1080 at 96 dpi
+OK    screens (7.1 s) 
+left running: 0

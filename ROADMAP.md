@@ -1,37 +1,37 @@
-# Feuille de route
+# Roadmap
 
-Espaces → Groupes → Onglets. Une étape commence quand la précédente tient.
+Spaces → Groups → Tabs. A step starts when the previous one holds.
 
-## 1. Fondation fiable (en cours)
+## 1. Reliable foundation (in progress)
 
-Usage quotidien des onglets : groupes mémorisés, réglages, reprise après panne, preuves de compatibilité.
-Fin de l'étape quand les points **P1** de [docs/STATUS.md](docs/STATUS.md) sont réglés et après deux semaines
-d'usage réel sans fenêtre perdue ni intervention manuelle.
+Daily use of tabs: remembered groups, settings, recovery after a failure, smooth movement, evidence of
+compatibility. The step ends when the **P1** items of [docs/STATUS.md](docs/STATUS.md) are settled, and after two
+weeks of real use without a lost window or a manual repair.
 
-## 2. Confort
+## 2. Comfort
 
-- Démarrage avec Windows, au choix de l'utilisateur.
-- Barre lisible par le Narrateur (UI Automation).
-- Aperçu d'un onglet au survol (vignettes DWM).
-- Règles « cette application rejoint toujours ce groupe ».
-- Installation et mise à jour propres.
+- Start with Windows, if the user wants it.
+- Bar readable by Narrator (UI Automation).
+- Preview of a tab on hover (DWM thumbnails).
+- Rules such as "this application always joins this group".
+- Clean installation and update.
 
-## 3. Vue d'ensemble
+## 3. Overview
 
-Une page qui montre tous les groupes et leurs onglets. Lecture seule d'abord : elle ne déplace rien.
+A page that shows every group and its tabs. Read-only at first: it moves nothing.
 
-## 4. Espaces
+## 4. Spaces
 
-- Un groupe envoyé sur son propre bureau (déjà possible) devient un espace nommé, qui se referme seul.
-- Applications plein écran, puis VM : voir `docs/recherche/rapport-espaces-vm.md`.
+- A group sent to its own desktop (already possible) becomes a named space, which closes by itself.
+- Full-screen applications, then VMs: see `docs/research/spaces-and-vms.md`.
 
-## 5. À étudier
+## 5. To be studied
 
-- **Espaces par écran** : Windows change de bureau sur tous les écrans à la fois. Aucune interface documentée ne
-  permet autre chose.
-- **Gestes propres à TabSpace** : inutiles tant que les réglages de Windows suffisent.
+- **Spaces per screen**: Windows changes desktop on every screen at once. No documented interface allows
+  anything else.
+- **Gestures of TabSpace itself**: useless as long as the Windows settings are enough.
 
-## Écarté
+## Rejected
 
-Injection dans les applications, pilote, droits administrateur, modification de l'Explorateur, enregistrement de
-gestes à la place de Windows.
+Injection into applications, driver, administrator rights, modification of Explorer, recording gestures in place
+of Windows.

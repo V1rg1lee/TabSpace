@@ -1,68 +1,214 @@
-# Mesures
+# Benchmarks
 
-26 décembre 2026, Windows 11 Famille 26300, écran 1920×1080 à 96 ppp. TabSpace 0.1.0 et WindowTabs 2026.11.20
-(leafOfTree, exécutable officiel, empreinte vérifiée).
+Windows 11 Home build 26300, 26 December 2026. Raw output in [`results/0.1.1/`](results/0.1.1/) and
+[`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
-## Protocole
+Contents: [movement of a group](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
+[general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
 
-`banc comparer` traite les deux programmes de la même façon et les observe **de l'extérieur** :
+## Movement of a group
 
-- mêmes fenêtres d'essai, même taille, même place, mêmes clics réels ;
-- aucune mesure ne vient du code interne de TabSpace ;
-- mémoire et processeur : tous les processus du produit, gardien compris pour TabSpace ;
-- WindowTabs en mode portable, limité aux fenêtres d'essai. Mise à jour automatique, remplacement d'Alt+Tab,
-  regroupement dans la barre des tâches et activation au survol coupés, car TabSpace n'a pas l'équivalent ;
-- un produit à la fois, passes alternées.
+### Root cause
 
-## Résultats
+In 0.1.0, each time the active window moved, TabSpace asked every other window of the group to follow
+(`SetWindowPos` with `SWP_ASYNCWINDOWPOS`). Two delays added up:
 
-Un groupe de trois fenêtres, deux passes par produit ; quand elles diffèrent, les deux valeurs sont données.
+1. **The other applications.** Such a request is only a message. The window moves when *its* program reads its
+   messages, each at its own time. Until then it shows from behind the active window.
+2. **TabSpace itself.** Every request makes Windows announce one more move. With three windows and one drag of
+   4.5 s, 460 requests were sent; with ten, 882, and the announcements reached TabSpace up to **1.9 s** late.
 
-| Mesure | TabSpace | WindowTabs |
+The bar had a third delay: Windows announces the move of a window only once its application has handled it. With a
+busy application, the bar followed the application, not the picture.
+
+### Result
+
+Test windows, same drag for all. The four figures are median / p95 / p99 / max. "Trailing windows" is what a camera
+sees beyond the active window, at each composed frame of the horizontal part. "Whole group too wide" also counts the
+bar, with the share of frames where the group looks wider than at rest. Processor time is a share of one core, during
+the drag.
+
+| Windows | Moved by | Trailing windows, px | Whole group too wide, px (frames) | Inactive windows late, ms | Bar late, ms | Frame time, ms | CPU | In place after |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Single window, no tool | 0 / 0 / 0 / 0 | n/a | n/a | n/a | 20 / 35<br>23 / 44 | n/a | 0 ms |
+| 2 | TabSpace 0.1.0 | 0 / 36 / 52 / 97<br>0 / 36 / 61 / 198 | 0 / 37 / 53 / 98 (38 %)<br>0 / 37 / 62 / 199 (38 %) | 0 / 10 / 14 / 22<br>0 / 9 / 14 / 23 | 0 / 5 / 9 / 14<br>0 / 5 / 9 / 16 | 25 / 53<br>22 / 40 | 13.4 %<br>11.7 % | 2 ms<br>0 ms |
+| 2 | TabSpace 0.1.1 | 0 / 0 / 0 / 0 | 0 / 21 / 29 / 36 (11 %)<br>0 / 12 / 25 / 26 (8 %) | 0 / 0 / 0 / 0 | 0 / 2 / 5 / 10<br>0 / 1 / 4 / 10 | 26 / 39<br>20 / 35 | 13.1 %<br>14.5 % | 13 ms<br>22 ms |
+| 2 | WindowTabs | 0 / 0 / 0 / 0 | 0 / 41 / 58 / 59 (32 %)<br>0 / 84 / 107 / 108 (47 %) | 0 / 32 / 53 / 57<br>0 / 10 / 30 / 35 | 5 / 30 / 39 / 57<br>21 / 49 / 58 / 71 | 24 / 38<br>26 / 47 | 31.9 %<br>30.9 % | 45 ms<br>95 ms |
+| 3 | TabSpace 0.1.0 | 0 / 86 / 463 / 463<br>6 / 39 / 51 / 253 | 0 / 86 / 463 / 463 (31 %)<br>6 / 40 / 51 / 254 (53 %) | 0 / 18 / 27 / 38<br>1 / 17 / 24 / 37 | 0 / 10 / 19 / 30<br>0 / 10 / 17 / 25 | 31 / 93<br>22 / 42 | 8.2 %<br>13.1 % | 3 ms<br>1 ms |
+| 3 | TabSpace 0.1.1 | 0 / 0 / 0 / 0 | 0 / 32 / 37 / 48 (14 %)<br>0 / 19 / 31 / 41 (9 %) | 0 / 0 / 0 / 0 | 0 / 2 / 5 / 11<br>0 / 1 / 4 / 8 | 25 / 40<br>19 / 36 | 10.7 %<br>14.1 % | 30 ms<br>25 ms |
+| 3 | WindowTabs | 0 / 0 / 0 / 0 | 0 / 31 / 47 / 55 (15 %)<br>0 / 58 / 74 / 84 (31 %) | 0 / 21 / 41 / 46<br>0 / 37 / 58 / 63 | 0 / 24 / 48 / 86<br>12 / 35 / 43 / 60 | 28 / 41<br>24 / 39 | 25.4 %<br>33.7 % | 48 ms<br>47 ms |
+| 5 | TabSpace 0.1.0 | 18 / 87 / 429 / 429<br>18 / 65 / 77 / 391 | 18 / 87 / 429 / 429 (59 %)<br>18 / 65 / 77 / 391 (70 %) | 7 / 40 / 54 / 73<br>6 / 34 / 46 / 59 | 0 / 29 / 43 / 62<br>0 / 25 / 36 / 48 | 38 / 66<br>36 / 48 | 9.2 %<br>13.7 % | 32 ms<br>10 ms |
+| 5 | TabSpace 0.1.1 | 0 / 0 / 0 / 0 | 0 / 20 / 38 / 39 (21 %)<br>0 / 0 / 28 / 31 (5 %) | 0 / 0 / 0 / 0 | 0 / 2 / 4 / 11<br>0 / 1 / 4 / 16 | 20 / 37<br>19 / 35 | 11.4 %<br>12.4 % | 30 ms<br>17 ms |
+| 5 | WindowTabs | 0 / 0 / 0 / 0 | 0 / 22 / 45 / 138 (13 %)<br>0 / 51 / 200 / 241 (33 %) | 0 / 8 / 28 / 32<br>0 / 64 / 85 / 91 | 0 / 18 / 36 / 70<br>4 / 37 / 57 / 109 | 32 / 44<br>30 / 48 | 27.6 %<br>32.4 % | 58 ms<br>63 ms |
+| 10 | TabSpace 0.1.0 | 47 / 165 / 195 / 195<br>54 / 134 / 454 / 454 | 47 / 165 / 195 / 195 (77 %)<br>54 / 134 / 454 / 454 (87 %) | 48 / 110 / 126 / 139<br>44 / 92 / 104 / 121 | 34 / 95 / 110 / 125<br>32 / 80 / 92 / 109 | 47 / 225<br>39 / 54 | 8.5 %<br>5.4 % | 30 ms<br>75 ms |
+| 10 | TabSpace 0.1.1 | 0 / 0 / 0 / 0 | 0 / 26 / 37 / 37 (17 %)<br>0 / 17 / 34 / 35 (9 %) | 0 / 0 / 0 / 0 | 0 / 1 / 4 / 8<br>0 / 2 / 4 / 8 | 21 / 36<br>20 / 35 | 13.8 %<br>12.7 % | 45 ms<br>55 ms |
+| 10 | WindowTabs | 0 / 0 / 0 / 0 | 0 / 74 / 132 / 132 (35 %)<br>n/a | 0 / 126 / 153 / 160<br>0 / 0 / 15 / 30 | 0 / 74 / 160 / 211<br>n/a | 53 / 245<br>48 / 63 | 23.8 %<br>34.4 % | 135 ms<br>190 ms |
+
+Two runs, on the external 3440×1440 screen (connected through DisplayLink), in opposite orders; one value when both
+are equal. Same thing on the built-in 1920×1080 screen, one run:
+
+| Windows | Moved by | Trailing windows, px | Whole group too wide, px (frames) | Inactive windows late, ms | Bar late, ms | Frame time, ms | CPU | In place after |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Single window, no tool | 0 / 0 / 0 / 0 | n/a | n/a | n/a | 17 / 34 | n/a | 0 ms |
+| 3 | TabSpace 0.1.0 | 8 / 37 / 45 / 48 | 8 / 37 / 45 / 48 (62 %) | 0 / 12 / 17 / 23 | 0 / 7 / 11 / 19 | 19 / 31 | 10.7 % | 1 ms |
+| 3 | TabSpace 0.1.1 | 0 / 0 / 0 / 0 | 0 / 23 / 36 / 41 (17 %) | 0 / 0 / 0 / 0 | 0 / 1 / 4 / 8 | 18 / 33 | 14.5 % | 26 ms |
+| 3 | WindowTabs | 0 / 0 / 0 / 0 | 9 / 69 / 80 / 80 (52 %) | 0 / 127 / 152 / 157 | 22 / 48 / 58 / 73 | 24 / 42 | 33.3 % | 104 ms |
+| 5 | TabSpace 0.1.0 | 17 / 66 / 183 / 195 | 17 / 66 / 183 / 195 (70 %) | 10 / 35 / 42 / 50 | 3 / 27 / 34 / 39 | 21 / 40 | 8.9 % | 4 ms |
+| 5 | TabSpace 0.1.1 | 0 / 0 / 0 / 0 | 0 / 0 / 27 / 32 (4 %) | 0 / 0 / 0 / 0 | 0 / 1 / 4 / 9 | 18 / 36 | 9.6 % | 30 ms |
+| 5 | WindowTabs | 0 / 0 / 0 / 0 | 9 / 106 / 134 / 333 (55 %) | 0 / 15 / 37 / 42 | 17 / 52 / 106 / 157 | 28 / 47 | 28.9 % | 163 ms |
+
+Real applications opened for the test (File Explorer, VS Code, Calculator, then also Firefox and Windows Terminal),
+two runs per version. In one run something hid the backdrop: its pixels are not given, and the bench now refuses such a
+run.
+
+| Windows | Moved by | Trailing windows, px | Whole group too wide, px (frames) | Inactive windows late, ms | Bar late, ms | Frame time, ms | CPU | In place after |
+|---|---|---|---|---|---|---|---|---|
+| 3 | TabSpace 0.1.0 | camera blind<br>77 / 177 / 202 / 217 | n/a<br>77 / 177 / 202 / 217 (90 %) | 22 / 72 / 87 / 102<br>34 / 76 / 85 / 97 | 14 / 64 / 77 / 92<br>25 / 66 / 74 / 86 | 32 / 48<br>25 / 41 | 5.1 %<br>4.5 % | 38 ms<br>93 ms |
+| 3 | TabSpace 0.1.1 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 160 (2 %)<br>0 / 0 / 93 / 124 (3 %) | 0 / 0 / 0 / 0 | 0 / 0 / 4 / 12<br>0 / 0 / 28 / 86 | 31 / 67<br>30 / 56 | 6.5 %<br>8.6 % | 91 ms<br>83 ms |
+| 5 | TabSpace 0.1.0 | 77 / 165 / 242 / 262<br>126 / 318 / 345 / 345 | 77 / 165 / 242 / 262 (98 %)<br>126 / 318 / 345 / 345 (83 %) | 44 / 91 / 101 / 112<br>53 / 122 / 142 / 178 | 32 / 78 / 87 / 96<br>40 / 107 / 124 / 163 | 33 / 47<br>45 / 181 | 6.9 %<br>4.5 % | 89 ms<br>162 ms |
+| 5 | TabSpace 0.1.1 | 0 / 0 / 0 / 0 | 0 / 22 / 100 / 111 (6 %)<br>0 / 0 / 117 / 123 (4 %) | 0 / 0 / 0 / 0 | 0 / 0 / 4 / 12<br>0 / 0 / 5 / 12 | 25 / 42<br>28 / 45 | 7.2 %<br>6.5 % | 63 ms<br>106 ms |
+
+What to read in it:
+
+- **No window trails any more**, in any run: 2 to 10 windows, two screens, five applications.
+- **The picture is as smooth as with a single window**: with ten windows, one frame every 20 ms, against 39 to 47 ms in
+  0.1.0, which spent its time moving hidden windows.
+- WindowTabs does not leave windows behind either. Its bar follows less closely, and it uses more processor time.
+- "Inactive windows late" for a window sent away only counts the instant it leaves.
+
+The computer was busy during these runs (processor at 87 % during a drag, other programs included).
+
+### What it looks like
+
+Widest frame of the same drag, five windows. The green backdrop is part of the test.
+
+| TabSpace 0.1.0 | TabSpace 0.1.1 |
+|---|---|
+| ![0.1.0: two windows and the bar trail behind the active window](results/0.1.1/drag-0.1.0.png) | ![0.1.1: the bar and the window are together](results/0.1.1/drag-0.1.1.png) |
+
+### What remains
+
+- **The bar can be one frame late.** Bar and window belong to two programs, and Windows offers nothing that places
+  both in the same frame. The figures "whole group too wide" of 0.1.1 come from the bar alone: no other window is on
+  screen. Late by 5 ms at most in 95 % of the time, but once by 86 ms with a busy real application.
+- **A little more processor time during a drag** than 0.1.0: about 13 % of one core instead of 5 to 9 % with ten
+  windows, 7 to 9 % instead of 5 to 7 % with real applications. This is the thread that reads the position every 2 ms.
+  It only exists during the drag; at rest the processor time is nil.
+- **The other windows return at the end of the drag**, a few tens of milliseconds after the release, more with a busy
+  application. The active window covers them, so nothing shows.
+
+The measurements were made just before a last correction, which only concerns minimization (`quick-return`).
+
+## Method
+
+`bench movement` drags the active window by its real title bar, with real mouse input: 3 s of fast horizontal sweeps
+(±250 px, a change of direction every half second), then 1.5 s vertically. A first drag of one second, not measured,
+lets each program warm up. Two threads watch **from the outside**, in the same way for every product:
+
+- *logical*: about every millisecond, the position Windows gives for each window. "Late" is the time since the active
+  window was at the place where the other one still is;
+- *visual*: each frame composed by Windows (Desktop Duplication), over a plain backdrop. Whatever is not backdrop
+  belongs to the group. This is the figure that counts: it is what the user sees.
+
+Limits: the reading of the screen may miss frames when the computer is busy (count given in the raw output). Two
+pixels of tolerance for shadows and antialiasing. The mouse moves every 4 ms, faster than most hands. A single window
+without any tool gives 0 px, so the bench adds no trailing of its own.
+
+## Solutions compared
+
+Each one was run by the bench itself, without TabSpace, on test windows, before the unmeasured first drag was added.
+"Trailing" as above, horizontal part. Raw output: [`solutions.txt`](results/0.1.1/solutions.txt).
+
+| Solution | 3 windows, px (frames) | 10 windows, px (frames) | Verdict |
+|---|---|---|---|
+| Asynchronous requests (0.1.0) | 0 / 26 / 36 / 45 (27 %) | 44 / 143 / 175 / 427 (83 %) | the defect |
+| Synchronous requests | 5 / 30 / 38 / 58 (45 %) | not measured | worse, and one hung application blocks all |
+| Requests without redraw or notification | 0 / 56 / 82 / 82 (21 %) | 38 / 98 / 212 / 282 (76 %) | no gain |
+| One thread per window | 0 / 20 / 28 / 41 (10 %) | 22 / 73 / 109 / 244 (60 %) | better, not solved; 74 % of frames with real applications |
+| `DeferWindowPos`, all at once | refused | refused | error 87: windows of several programs |
+| Hide with `DWMWA_CLOAK` | refused | refused | error 0x80070005: only for one's own windows |
+| Outside the screens during the drag (**0.1.1**) | 0 / 0 / 0 / 0 (0 %) | 0 / 0 / 0 / 0 (0 %) | **kept** |
+
+Not tried, because the project excludes them without a new decision: loading code into the other programs, making the
+windows children of a TabSpace window, a driver. Showing a picture of the group instead of the windows was ruled out:
+the content would freeze during the drag, and it costs memory. Minimizing or hiding the windows was ruled out too:
+applications react to it (pause, notification icon), and a crash would leave them invisible.
+
+Why this one: the inactive windows are entirely covered, so nobody sees them leave. They stay open, visible for
+Windows, at the same size. Two requests per window instead of one per move. The recovery journal, written when a
+window joins, already covers a crash in the middle (tested).
+
+## General comparison
+
+`bench compare` treats both programs the same way and watches them **from the outside**: same test windows, same
+size, same place, same real clicks. Memory and processor time count every process of the product, including the
+guardian of TabSpace. One product at a time, one group of three windows.
+
+| Measure | TabSpace 0.1.0 | TabSpace 0.1.1 | WindowTabs |
+|---|---|---|---|
+| Private memory | 5.4 MB | 5.4 MB | 38.6 to 39.2 MB |
+| Working set | 24.6 to 24.8 MB | 24.6 to 24.7 MB | 67.0 to 67.4 MB |
+| Private memory, four groups | 5.8 to 5.9 MB | 5.8 MB | 45.1 to 47.0 MB |
+| Processor at rest, over 15 s | 0 ms | 0 ms | 0 to 125 ms |
+
+Delays depend on what else the computer does. On a **quiet** computer, 0.1.0 and WindowTabs only (two runs each):
+
+| Measure | TabSpace 0.1.0 | WindowTabs |
 |---|---|---|
-| Mémoire privée | 5,4 Mo | 39,2 Mo |
-| Ensemble de travail | 24,6 à 24,8 Mo | 67,0 à 67,4 Mo |
-| Processeur au repos, sur 15 s | 0 ms | 0 à 31 ms |
-| Processeur par changement d'onglet, sur 100 | 10,5 à 10,8 ms | 58 à 61 ms |
-| Clic vers fenêtre active, médiane (95 %) | 13 ms (19) | 32 à 38 ms (48 à 49) |
-| Clic vers pixels affichés, médiane (95 %) | 46 ms (48) | 179 ms (202 à 203) |
-| Fenêtre déplacée à la souris, médiane | 6,3 à 6,4 ms | 5,1 à 5,3 ms |
-| Retard de la barre sur la fenêtre, médiane (95 %) | 1,9 ms (3 à 4) | 3,9 à 4,3 ms (11) |
-| Autres onglets à la nouvelle taille, après le relâchement | 0 ms | 7 à 8 ms |
-| Démarrage jusqu'à la barre affichée | 98 à 116 ms | 1449 à 1514 ms |
+| Click to active window, median (p95) | 13 ms (19) | 32 to 38 ms (48 to 49) |
+| Click to displayed pixels, median (p95) | 46 ms (48) | 179 ms (202 to 203) |
+| Processor time per tab change | 10.5 to 10.8 ms | 58 to 61 ms |
+| Other tabs at the new size, after the release | 0 ms | 7 to 8 ms |
+| Start until the bar shows | 98 to 116 ms | 1449 to 1514 ms |
 
-Quatre groupes de trois fenêtres :
+0.1.1 was only measured on a **busy** computer, in turn with 0.1.0 (two runs each):
 
-| Mesure | TabSpace | WindowTabs |
+| Measure | TabSpace 0.1.0 | TabSpace 0.1.1 |
 |---|---|---|
-| Mémoire privée | 5,8 à 5,9 Mo | 45,1 à 45,7 Mo |
-| Ensemble de travail | 25,5 à 25,7 Mo | 74,0 à 74,3 Mo |
-| Processeur au repos, sur 15 s | 0 ms | 0 à 16 ms |
-| Démarrage jusqu'aux quatre barres | 187 à 199 ms | 1351 à 1380 ms |
+| Click to active window, median | 38.3 and 56.6 ms | 42.1 and 49.9 ms |
+| Click to displayed pixels, median | 120.5 and 157.5 ms | 118.6 and 193.9 ms |
+| Processor time per tab change | 30.0 and 42.3 ms | 35.6 and 39.7 ms |
+| Bar behind the window during a slow move, median | 5.7 and 7.3 ms | 2.1 and 2.1 ms |
 
-WindowTabs déplace la fenêtre un peu plus vite : pour les autres mesures, TabSpace est devant.
+The two versions are within the noise for tab changes: **no regression seen, none excluded below about 10 ms**. The
+figures of a quiet computer have not been measured again for 0.1.1. The executable grows from 412,160 to 430,080 bytes.
 
-**Démarrage** : TabSpace relit ses groupes, WindowTabs reforme les siens selon ses règles. Le résultat visible est le
-même, pas le travail. Un délai voulu dans WindowTabs n'est pas exclu.
+WindowTabs could not be measured again on tab changes: on this busy computer, the bench clicked before its tabs were
+ready (two failures out of two).
 
-**Au passage**, ces mesures ont montré que TabSpace redessinait sa barre même quand rien n'avait changé. Corrigé :
-de 14 à 16 ms de processeur par changement, on passe à 11 ms environ.
+### WindowTabs: read with care
 
-## À lire avec prudence
+WindowTabs 2026.11.20 (leafOfTree), official executable, checksum verified, portable, limited to the test windows.
+Automatic update, Alt+Tab replacement, taskbar grouping and activation on hover are off: TabSpace has no equivalent.
 
-- **Ce ne sont pas des produits équivalents.** WindowTabs propose bien plus : règles de regroupement, onglets côte à
-  côte, aperçus, remplacement d'Alt+Tab, palette de commandes. Une partie de sa mémoire sert à cela, même coupé.
-- **WindowTabs repose sur .NET** : son moteur d'exécution compte dans sa mémoire, quoi que fasse le programme.
-- « Pixels affichés » s'arrête quand la couleur lue à l'écran change. Ce n'est pas la lumière émise par l'écran, et
-  la lecture ajoute elle-même jusqu'à une image de retard.
-- Fenêtres d'essai simples : une application lourde met plus de temps à se redessiner, avec l'un comme avec l'autre.
-- Un seul PC, une seule journée. Un écart de quelques millisecondes ne prouve rien.
+- **These are not equivalent products.** WindowTabs does much more: grouping rules, side by side tabs, previews,
+  Alt+Tab replacement, command palette. Part of its memory serves that, even when off.
+- **WindowTabs relies on .NET**, whose runtime counts in its memory.
+- **It also moves the inactive windows away during a drag**, and leaves no window trailing. TabSpace 0.1.1 has no
+  advantage on that point.
+- Measured too soon after its start, WindowTabs looked far worse, with windows left behind for the whole drag. That
+  came from its start, not from the drag: hence the unmeasured first drag. Those runs were discarded.
+- Start: TabSpace reads its groups again, WindowTabs forms them from its rules. A delay on purpose is not excluded.
+- "Displayed pixels" ends when the color read on screen changes. Reading adds up to one frame.
 
-## Refaire les mesures
+## Run the benchmarks again
+
+Close TabSpace first and leave the mouse alone.
 
 ```powershell
-$env:BANC_PRODUIT = 'tabspace'; .\banc.exe comparer
+.\bench.exe movement                                          # three test windows
+$env:BENCH_COUNT = '10'; .\bench.exe movement                 # ten
+$env:BENCH_MOVER = 'native'; .\bench.exe movement             # one window, without TabSpace
+$env:BENCH_MOVER = 'threads'; .\bench.exe movement            # a rejected solution
+$env:BENCH_PRODUCT = 'tabspace'; .\bench.exe compare          # memory, delays, start
 ```
 
-Pour WindowTabs : `BANC_PRODUIT=windowtabs`, et `BANC_WINDOWTABS` avec le chemin de l'exécutable, placé dans un
-dossier à part. `BANC_GROUPES=4` mesure quatre groupes de trois fenêtres au repos.
+| Variable | Use |
+|---|---|
+| `BENCH_MOVER` | `tabspace` (default), `native`, `windowtabs`, `async`, `sync`, `quiet`, `batch`, `threads`, `park`, `cloak` |
+| `BENCH_COUNT` | number of test windows |
+| `BENCH_SCREEN` | number of the screen, from 0 |
+| `BENCH_WINDOWS` | numbers of real windows to use instead of test windows |
+| `BENCH_SHOT` | saves the widest frame as a BMP picture; slower, so do not use the figures of that run |
+| `BENCH_WINDOWTABS` | path of `WindowTabs.exe`, in a folder of its own: its settings are overwritten |
+| `BENCH_GROUPS` | number of groups of three windows for `compare` |

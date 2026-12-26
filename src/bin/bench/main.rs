@@ -1,0 +1,1290 @@
+//! Test bench: drives real test windows with real clicks and checks the result.
+//!
+//! `bench <scenario>…`. Stops if someone moves the mouse.
+
+use std::io::{BufRead, BufReader};
+use std::os::windows::process::CommandExt;
+use std::path::PathBuf;
+use std::process::{Child, ChildStdout, Command, Stdio};
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::mpsc::{Receiver, channel};
+use std::thread::{sleep, spawn};
+use std::time::{Duration, Instant};
+use std::{env, fs, mem};
+use tabspace::model::geom::{Rect, scale, tab_rects};
+use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
+use tabspace::recovery::journal::{Entry, Journal, Show, journal_path, state_dir};
+use tabspace::spaces::Spaces;
+use windows_sys::Win32::Foundation::POINT;
+use windows_sys::Win32::System::SystemInformation::GetTickCount;
+use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    GetLastInputInfo, INPUT, INPUT_0, INPUT_KEYBOARD, INPUT_MOUSE, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP,
+    LASTINPUTINFO, MOUSEEVENTF_ABSOLUTE, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, MOUSEEVENTF_MIDDLEDOWN,
+    MOUSEEVENTF_MIDDLEUP, MOUSEEVENTF_MOVE, MOUSEEVENTF_VIRTUALDESK, MOUSEINPUT, SendInput, VK_CONTROL, VK_DOWN,
+    VK_LEFT, VK_LWIN, VK_MENU, VK_RETURN, VK_RIGHT, VK_SPACE, VK_UP,
+};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetSystemMetrics, GetWindow,
+    HWND_NOTOPMOST, HWND_TOPMOST, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PostMessageW,
+    SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetCursorPos, SetWindowPos, SetWindowsHookExW, WH_KEYBOARD_LL, WH_MOUSE_LL,
+    WM_CHAR, WindowFromPoint,
+};
+
+type Check = Result<(), String>;
+type Scenario = (&'static str, fn() -> Check);
+
+macro_rules! ensure {
+    ($cond:expr, $($why:tt)+) => { if !$cond { return Err(format!($($why)+)); } };
+}
+
+mod compare;
+mod dragging;
+mod movement;
+mod reliability;
+
+/// Process of the product measured by `compare`, whose windows may be clicked too.
+static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
+
+/// Input coming from the user, not from the bench.
+static HUMAN: AtomicU32 = AtomicU32::new(0);
+
+/// Counts the input of the user during the tests: a disturbed test proves nothing.
+fn watch_user() {
+    unsafe extern "system" fn mouse(code: i32, w: usize, l: isize) -> isize {
+        // SAFETY: for WH_MOUSE_LL, `l` points to an MSLLHOOKSTRUCT during the call.
+        unsafe {
+            if code >= 0 && (*(l as *const MSLLHOOKSTRUCT)).flags & LLMHF_INJECTED == 0 {
+                HUMAN.fetch_add(1, Ordering::Relaxed);
+            }
+            CallNextHookEx(std::ptr::null_mut(), code, w, l)
+        }
+    }
+    unsafe extern "system" fn keyboard(code: i32, w: usize, l: isize) -> isize {
+        // SAFETY: for WH_KEYBOARD_LL, `l` points to a KBDLLHOOKSTRUCT during the call. Only the
+        // counter changes: keys are neither read nor kept.
+        unsafe {
+            if code >= 0 && (*(l as *const KBDLLHOOKSTRUCT)).flags & LLKHF_INJECTED == 0 {
+                HUMAN.fetch_add(1, Ordering::Relaxed);
+            }
+            CallNextHookEx(std::ptr::null_mut(), code, w, l)
+        }
+    }
+    spawn(|| {
+        // SAFETY: hooks of this thread, served by its message loop and removed with the process.
+        unsafe {
+            SetWindowsHookExW(WH_MOUSE_LL, Some(mouse), std::ptr::null_mut(), 0);
+            SetWindowsHookExW(WH_KEYBOARD_LL, Some(keyboard), std::ptr::null_mut(), 0);
+            let mut m = MSG::default();
+            while GetMessageW(&mut m, std::ptr::null_mut(), 0, 0) > 0 {}
+        }
+    });
+}
+
+/// Waits for an unused computer: 6 s without input, within 40 s. `BENCH_CALM` and `BENCH_PATIENCE` change
+/// these two durations, in seconds.
+fn wait_idle() {
+    let of = |name: &str, default: u32| env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(default);
+    let (calm, patience) = (of("BENCH_CALM", 6), of("BENCH_PATIENCE", 40));
+    let t = Instant::now();
+    while idle_ms() < calm * 1000 {
+        if t.elapsed().as_secs() > u64::from(patience) {
+            println!("NOT STARTED: the computer is in use");
+            std::process::exit(3);
+        }
+        pause(300);
+    }
+}
+
+fn exe(name: &str) -> PathBuf {
+    env::current_exe().expect("path of the bench").with_file_name(name)
+}
+
+fn pause(ms: u64) {
+    sleep(Duration::from_millis(ms));
+}
+
+/// Waits for a condition to become true, 2.5 s at most.
+fn until(mut f: impl FnMut() -> bool) -> bool {
+    let t = Instant::now();
+    while t.elapsed() < Duration::from_millis(2500) {
+        if f() {
+            return true;
+        }
+        pause(10);
+    }
+    f()
+}
+
+fn send(inputs: &[INPUT]) {
+    // SAFETY: valid array, element size given.
+    unsafe { SendInput(inputs.len() as u32, inputs.as_ptr(), mem::size_of::<INPUT>() as i32) };
+}
+
+fn button(flags: u32) {
+    send(&[INPUT {
+        r#type: INPUT_MOUSE,
+        Anonymous: INPUT_0 { mi: MOUSEINPUT { dwFlags: flags, ..Default::default() } },
+    }]);
+}
+
+fn keys(codes: &[u16]) {
+    if !codes.contains(&VK_LWIN) {
+        only_ours(win::foreground(), "a key");
+    }
+    let key = |vk: u16, up: u32| {
+        let ext = if [VK_RIGHT, VK_LEFT, VK_DOWN, VK_UP, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
+        INPUT {
+            r#type: INPUT_KEYBOARD,
+            Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: vk, dwFlags: ext | up, ..Default::default() } },
+        }
+    };
+    let down = codes.iter().map(|&k| key(k, 0));
+    let up = codes.iter().rev().map(|&k| key(k, KEYEVENTF_KEYUP));
+    send(&down.chain(up).collect::<Vec<_>>());
+}
+
+/// Presses or releases a single key.
+fn key_part(vk: u16, down: bool) {
+    let ext = if [VK_RIGHT, VK_LEFT, VK_DOWN, VK_UP, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
+    let up = if down { 0 } else { KEYEVENTF_KEYUP };
+    send(&[INPUT {
+        r#type: INPUT_KEYBOARD,
+        Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: vk, dwFlags: ext | up, ..Default::default() } },
+    }]);
+}
+
+/// Refuses to act anywhere but on the windows of the bench: yours receive no click and no key.
+fn only_ours(w: Win, what: &str) {
+    let class = w.class();
+    if !class.starts_with("TabSpace") && w.owner_ids().0 != PRODUCT.load(Ordering::Relaxed) {
+        println!("STOP: {what} would have reached a \"{class}\" window ({}) foreign to the bench", w.0);
+        button(MOUSEEVENTF_LEFTUP);
+        order("quit");
+        reliability::remove_leftover_desktop();
+        std::process::exit(4);
+    }
+}
+
+fn press(x: i32, y: i32) {
+    // SAFETY: call without pointer.
+    let under = unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) };
+    only_ours(Win::from_hwnd(under), "a click");
+    button(MOUSEEVENTF_LEFTDOWN);
+}
+
+fn move_to(x: i32, y: i32) {
+    // SAFETY: call without pointer.
+    unsafe { SetCursorPos(x, y) };
+    // A real move message, even if the position did not change.
+    button(0x0001);
+}
+
+fn click(x: i32, y: i32) {
+    move_to(x, y);
+    pause(15);
+    press(x, y);
+    button(MOUSEEVENTF_LEFTUP);
+}
+
+fn drag(from: (i32, i32), to: (i32, i32), steps: i32) {
+    move_to(from.0, from.1);
+    pause(20);
+    press(from.0, from.1);
+    pause(40);
+    for i in 1..=steps {
+        move_to(from.0 + (to.0 - from.0) * i / steps, from.1 + (to.1 - from.1) * i / steps);
+        pause(8);
+    }
+    pause(60);
+    button(MOUSEEVENTF_LEFTUP);
+}
+
+fn idle_ms() -> u32 {
+    let mut i = LASTINPUTINFO { cbSize: mem::size_of::<LASTINPUTINFO>() as u32, dwTime: 0 };
+    // SAFETY: complete structure.
+    unsafe {
+        GetLastInputInfo(&mut i);
+        GetTickCount().wrapping_sub(i.dwTime)
+    }
+}
+
+/// Test window, closed with its value.
+struct TestWindow {
+    child: Child,
+    win: Win,
+    start: Rect,
+    said: Receiver<String>,
+}
+
+impl Drop for TestWindow {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
+}
+
+impl TestWindow {
+    fn new(title: &str, r: (i32, i32, i32, i32), flags: &[&str]) -> Self {
+        Self::with(&exe("test-window.exe"), title, r, flags)
+    }
+    fn with(path: &std::path::Path, title: &str, r: (i32, i32, i32, i32), flags: &[&str]) -> Self {
+        let pos = [r.0, r.1, r.2, r.3].map(|v| v.to_string());
+        let mut child = Command::new(path)
+            .arg(title)
+            .args(pos)
+            .args(flags)
+            .stdout(Stdio::piped())
+            .creation_flags(0x0800_0000)
+            .spawn()
+            .expect("test-window.exe next to bench.exe");
+        let mut out = BufReader::new(child.stdout.take().expect("redirected output"));
+        let mut line = String::new();
+        out.read_line(&mut line).expect("window number");
+        let win = Win(line.trim().parse().expect("integer identifier"));
+        until(|| win.visible());
+        raise(win);
+        pause(60);
+        Self { child, win, start: win.rect().unwrap_or_default(), said: listen(out) }
+    }
+    fn heard(&self) -> Vec<String> {
+        self.said.try_iter().collect()
+    }
+}
+
+/// Puts a window of the bench in front of the others. Started while someone uses another application, it
+/// would open behind, and clicks would be refused.
+fn raise(w: Win) {
+    for z in [HWND_TOPMOST, HWND_NOTOPMOST] {
+        // SAFETY: window of our own test program; neither place nor size changes.
+        unsafe { SetWindowPos(w.hwnd(), z, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE) };
+    }
+}
+
+fn listen(out: BufReader<ChildStdout>) -> Receiver<String> {
+    let (tx, rx) = channel();
+    spawn(move || out.lines().map_while(Result::ok).try_for_each(|l| tx.send(l)));
+    rx
+}
+
+/// Running TabSpace, quit cleanly with its value.
+struct Instance(Child);
+
+impl Drop for Instance {
+    fn drop(&mut self) {
+        // Already dead: the order would go to the next instance.
+        if matches!(self.0.try_wait(), Ok(Some(_))) {
+            return;
+        }
+        order("quit");
+        if !until(|| matches!(self.0.try_wait(), Ok(Some(_)))) {
+            let _ = self.0.kill();
+        }
+    }
+}
+
+impl Instance {
+    /// Fresh start: no remembered group and no setting from a previous test.
+    fn start() -> Self {
+        // The last two are names of version 0.1.0, which would be adopted.
+        for f in ["groups.txt", "settings.txt", "groupes.txt", "reglages.txt"] {
+            let _ = fs::remove_file(state_dir().join(f));
+        }
+        Self::again()
+    }
+    /// Starts again with the state left by the current test.
+    fn again() -> Self {
+        let p = Self(Command::new(exe("tabspace.exe")).spawn().expect("tabspace.exe next to bench.exe"));
+        until(|| order("dump nul"));
+        p
+    }
+}
+
+fn order(line: &str) -> bool {
+    Command::new(exe("tabspace.exe")).args(line.split(' ')).stderr(Stdio::null()).status().is_ok_and(|s| s.success())
+}
+
+#[derive(Debug, Default, Clone)]
+struct GroupView {
+    bar: Option<Win>,
+    shown: bool,
+    max: bool,
+    min: bool,
+    frame: Rect,
+    active: Option<Win>,
+    tabs: Vec<(Win, Rect)>,
+}
+
+fn rect(s: &str) -> Rect {
+    let n: Vec<i32> = s.split(',').filter_map(|v| v.parse().ok()).collect();
+    if let [l, t, r, b] = n[..] { Rect::new(l, t, r, b) } else { Rect::default() }
+}
+
+fn dump() -> String {
+    let p = state_dir().join("dump.txt");
+    let _ = fs::create_dir_all(state_dir());
+    // An earlier dump must not be taken for the requested one.
+    let _ = fs::remove_file(&p);
+    order(&format!("dump {}", p.display()));
+    until(|| p.exists());
+    fs::read_to_string(p).unwrap_or_default()
+}
+
+fn groups() -> Vec<GroupView> {
+    let mut out: Vec<GroupView> = Vec::new();
+    for l in dump().lines() {
+        let get = |k: &str| l.split(' ').find_map(|w| w.strip_prefix(k)).unwrap_or("").to_owned();
+        if l.starts_with("group") {
+            out.push(GroupView {
+                bar: get("bar=").parse().ok().map(Win),
+                shown: get("shown=") == "true",
+                max: get("max=") == "true",
+                min: get("min=") == "true",
+                frame: rect(&get("frame=")),
+                active: get("active=").parse().ok().map(Win),
+                tabs: Vec::new(),
+            });
+        } else if let (Some(rest), Some(g)) = (l.strip_prefix("tab "), out.last_mut()) {
+            let mut w = rest.split(' ');
+            if let (Some(h), Some(r)) = (w.next().and_then(|h| h.parse().ok()), w.next()) {
+                g.tabs.push((Win(h), rect(r)));
+            }
+        }
+    }
+    out
+}
+
+impl GroupView {
+    fn dpi(&self) -> u32 {
+        Monitor::at_rect(self.frame).dpi
+    }
+    fn tab_point(&self, i: usize) -> (i32, i32) {
+        let h = scale(36, self.dpi());
+        let bar = Rect::new(self.frame.l, self.frame.t - h, self.frame.r, self.frame.t);
+        let r = tab_rects(self.tabs.len(), bar, self.dpi())[i];
+        (r.l + scale(50, self.dpi()).min(r.w() / 2), (r.t + r.b) / 2 + 2)
+    }
+    fn empty_point(&self) -> (i32, i32) {
+        (self.frame.r - scale(20, self.dpi()), self.frame.t - scale(18, self.dpi()))
+    }
+    fn aligned(&self) -> bool {
+        self.tabs.iter().all(|t| t.1.close_to(self.frame, 1))
+    }
+}
+
+/// The bar touches the top of the frame, over its whole width, inside the screen.
+fn bar_ok(g: &GroupView) -> Check {
+    let r = g.bar.and_then(|b| b.rect()).ok_or("no bar")?;
+    let h = scale(36, g.dpi());
+    ensure!(g.shown && g.bar.is_some_and(|b| b.visible()), "bar hidden");
+    ensure!((r.l, r.t, r.r) == (g.frame.l, g.frame.t - h, g.frame.r), "bar {r:?} for a frame {:?}", g.frame);
+    ensure!(r.t >= Monitor::at_rect(g.frame).work.t, "bar off the screen: {r:?}");
+    Ok(())
+}
+
+fn one() -> Result<GroupView, String> {
+    groups().into_iter().next().ok_or_else(|| "no group".into())
+}
+
+/// Waits for the group to be stable and aligned.
+fn steady() -> Result<GroupView, String> {
+    pause(280);
+    until(|| one().is_ok_and(|g| g.aligned()));
+    let g = one()?;
+    ensure!(g.aligned(), "windows not aligned: {g:?}");
+    bar_ok(&g)?;
+    Ok(g)
+}
+
+struct Set {
+    a: TestWindow,
+    b: TestWindow,
+    c: TestWindow,
+    // Quit after the test windows would be too late to return their places: see `trio`.
+    app: Instance,
+}
+
+fn trio() -> Result<Set, String> {
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &["own-title"]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+    let app = Instance::start();
+    order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
+    steady()?;
+    // Windows often refuses the foreground to a group created by command. A click on every tab restores
+    // the real situation, where the user has just clicked in the picker.
+    for (i, w) in [(2, c.win), (1, b.win), (0, a.win)] {
+        let (x, y) = one()?.tab_point(i);
+        click(x, y);
+        ensure!(until(|| win::foreground() == w), "tab {i} not activated at the start ({})", front());
+    }
+    steady()?;
+    Ok(Set { a, b, c, app })
+}
+
+fn group_and_click() -> Check {
+    let s = trio()?;
+    for i in [1, 2, 0, 2, 1] {
+        let g = one()?;
+        let (x, y) = g.tab_point(i);
+        click(x, y);
+        let want = g.tabs[i].0;
+        ensure!(until(|| win::foreground() == want), "click on tab {i}: wrong active window");
+        let g = steady()?;
+        ensure!(g.active == Some(want), "tab {i} is not marked active");
+    }
+    // The user types and clicks in the application, not in the bar.
+    s.b.heard();
+    let f = one()?.frame;
+    click((f.l + f.r) / 2, (f.t + f.b) / 2);
+    keys(&[b'A'.into()]);
+    keys(&[b'Z'.into()]);
+    pause(150);
+    let heard = s.b.heard();
+    ensure!(heard.iter().filter(|l| l.starts_with("key")).count() == 2, "keys received: {heard:?}");
+    ensure!(heard.iter().any(|l| l.starts_with("click")), "click not received: {heard:?}");
+    ensure!(s.a.heard().is_empty() && s.c.heard().is_empty(), "another window received the input");
+    Ok(())
+}
+
+fn move_and_resize() -> Check {
+    let s = trio()?;
+    let f = one()?.frame;
+    // Title bar of the active application.
+    drag((f.l + 300, f.t + 14), (f.l + 420, f.t + 74), 20);
+    let g = steady()?;
+    ensure!((g.frame.l, g.frame.t) == (f.l + 120, f.t + 60), "move: {f:?} to {:?}", g.frame);
+    // Empty part of the bar.
+    let e = g.empty_point();
+    drag(e, (e.0 - 100, e.1 - 40), 20);
+    let g2 = steady()?;
+    ensure!(g2.frame == g.frame.offset(-100, -40), "by the bar: {:?} to {:?}", g.frame, g2.frame);
+    // Bottom right corner.
+    let c = (g2.frame.r - 1, g2.frame.b - 1);
+    drag(c, (c.0 + 130, c.1 + 90), 20);
+    let g3 = steady()?;
+    ensure!((g3.frame.w() - g2.frame.w() - 130).abs() <= 2, "width {} then {}", g2.frame.w(), g3.frame.w());
+    drop(s);
+    Ok(())
+}
+
+fn maximize_restore() -> Check {
+    let s = trio()?;
+    let before = one()?.frame;
+    s.a.win.show_async(SW_MAXIMIZE);
+    pause(500);
+    let g = steady()?;
+    let m = Monitor::at_rect(g.frame);
+    ensure!(
+        g.max && g.frame == Rect::new(m.work.l, m.work.t + scale(36, m.dpi), m.work.r, m.work.b),
+        "maximized: {g:?}"
+    );
+    let (x, y) = g.tab_point(2);
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.c.win), "tab change once maximized");
+    ensure!(steady()?.max, "the maximized state is lost when changing tab");
+    order(&format!("select {}", s.a.win.0));
+    pause(200);
+    s.a.win.show_async(SW_RESTORE);
+    pause(500);
+    let g = steady()?;
+    ensure!(!g.max && g.frame.close_to(before, 1), "restored at {:?} instead of {before:?}", g.frame);
+    Ok(())
+}
+
+/// Program and class in the foreground, to tell a defect from an action of the user.
+fn front() -> String {
+    let w = win::foreground();
+    let p = win::process_path(w.owner_ids().0).unwrap_or_default();
+    format!("in front: {} {} {}", w.0, p.rsplit('\\').next().unwrap_or("?"), w.class())
+}
+
+fn minimize_restore() -> Check {
+    let s = trio()?;
+    let f = one()?.frame;
+    s.a.win.show_async(SW_MINIMIZE);
+    ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "the whole group should minimize");
+    ensure!(!one()?.shown && one()?.min, "the bar should disappear");
+    // Back through the taskbar, from a window of another program, by each of the tabs.
+    let out = TestWindow::new("Stranger", (1000, 200, 420, 300), &[]);
+    for g in [&s.b, &s.a, &s.c] {
+        click(1200, 350);
+        ensure!(until(|| win::foreground() == out.win), "foreign window not activated");
+        // Alt releases the foreground lock, which the taskbar does not have to face.
+        keys(&[VK_MENU]);
+        keys(&[VK_MENU]);
+        g.win.show_async(SW_RESTORE);
+        g.win.activate();
+        let v = steady()?;
+        ensure!(v.active == Some(g.win) && win::foreground() == g.win, "return ({}): {v:?}", front());
+        ensure!(v.frame.close_to(f, 1) && v.tabs.iter().all(|t| !t.0.minimized()), "incomplete return: {v:?}");
+        ensure!(v.bar.is_some_and(|b| directly_below(b, g.win)), "the bar is not behind the restored tab");
+        g.win.show_async(SW_MINIMIZE);
+        ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "next minimization");
+    }
+    Ok(())
+}
+
+/// Minimize, then bring a tab back at the very moment TabSpace checks that everything is minimized.
+fn quick_return() -> Check {
+    let s = trio()?;
+    let f = one()?.frame;
+    let all = [&s.a, &s.b, &s.c];
+    let _out = TestWindow::new("Stranger", (1000, 200, 420, 300), &[]);
+    let (mut wrong, mut blinks) = (Vec::new(), 0);
+    for i in 0..24 {
+        let g = all[i % 3];
+        let wait = 120 + 5 * i as u64;
+        all[(i + 1) % 3].win.show_async(SW_MINIMIZE);
+        ensure!(until(|| all.iter().all(|g| g.win.minimized())), "round {i}: the whole group should minimize");
+        pause(wait);
+        // Alt releases the foreground lock, which the taskbar does not have to face.
+        keys(&[VK_MENU]);
+        keys(&[VK_MENU]);
+        g.win.show_async(SW_RESTORE);
+        g.win.activate();
+        // Once back, the window must stay: TabSpace must not take it for one that resists.
+        ensure!(until(|| !g.win.minimized()), "round {i}: the window did not come back");
+        let since = Instant::now();
+        while since.elapsed() < Duration::from_millis(400) {
+            if g.win.minimized() {
+                blinks += 1;
+                break;
+            }
+            pause(2);
+        }
+        pause(100);
+        let back = |v: GroupView| v.aligned() && v.frame.close_to(f, 1) && v.active == Some(g.win) && v.shown;
+        if !until(|| one().is_ok_and(back)) {
+            wrong.push(format!("after {wait} ms: {:?}", one()));
+            g.win.show_async(SW_RESTORE);
+            pause(1500);
+        }
+    }
+    ensure!(wrong.is_empty(), "{} return(s) out of 24 failed: {}", wrong.len(), wrong.join("; "));
+    ensure!(blinks == 0, "{blinks} window(s) out of 24 minimized again after coming back");
+    Ok(())
+}
+
+fn detach_and_rejoin() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    let p = g.tab_point(1);
+    drag(p, (p.0 + 60, p.1 + 260), 30);
+    pause(200);
+    let g = steady()?;
+    ensure!(g.tabs.len() == 2, "Beta should leave the group");
+    let at = s.b.win.visible_rect().unwrap_or_default();
+    ensure!(at.contains(p.0 + 60, p.1 + 262), "Beta did not follow the pointer: {at:?}");
+    // Any window dropped on the bar joins the group.
+    order(&format!("select {}", s.a.win.0));
+    let e = g.empty_point();
+    let c = TestWindow::new("Delta", (1000, 560, 500, 300), &[]);
+    drag((c.win.visible_rect().unwrap_or_default().l + 200, 574), e, 30);
+    pause(250);
+    let g = steady()?;
+    ensure!(g.tabs.len() == 3 && g.active == Some(c.win), "Delta should join the group: {g:?}");
+    // Reorder inside the bar.
+    let (from, to) = (g.tab_point(2), g.tab_point(0));
+    drag(from, (to.0 - 20, to.1), 20);
+    let g = steady()?;
+    ensure!(g.tabs[0].0 == c.win && g.active == Some(c.win), "reordering: {g:?}");
+    Ok(())
+}
+
+fn exit_restores() -> Check {
+    let Set { a, b, c, app } = trio()?;
+    let z = TestWindow::new("Zeta", (200, 260, 640, 420), &[]);
+    z.win.show_async(SW_MAXIMIZE);
+    pause(400);
+    let zoomed = z.win.rect();
+    order(&format!("group {} {}", z.win.0, a.win.0));
+    pause(300);
+    drop(app);
+    pause(700);
+    for (n, g) in [("Alpha", &a), ("Beta", &b), ("Gamma", &c)] {
+        ensure!(g.win.rect() == Some(g.start), "{n} at {:?} instead of {:?}", g.win.rect(), g.start);
+    }
+    ensure!(z.win.rect() == zoomed, "maximized Zeta changed");
+    ensure!(!journal_path().exists(), "journal not removed");
+    Ok(())
+}
+
+fn crash_recovers() -> Check {
+    let mut s = trio()?;
+    // Maximized and at another size: the worst moment to die.
+    s.a.win.show_async(SW_MAXIMIZE);
+    pause(600);
+    s.app.0.kill().map_err(|e| e.to_string())?;
+    let t = Instant::now();
+    let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start) && !g.win.zoomed());
+    ensure!(until(back), "Alpha {:?}/{:?} Beta {:?}/{:?}", s.a.win.rect(), s.a.start, s.b.win.rect(), s.b.start);
+    println!("    guardian: windows returned in {} ms", t.elapsed().as_millis());
+    ensure!(until(|| !journal_path().exists()), "journal not removed");
+    Ok(())
+}
+
+/// TabSpace AND its guardian are killed: only the journal is left.
+fn double_crash_recovers() -> Check {
+    // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
+    unsafe { env::set_var("TABSPACE_FAULT", "no-guardian") };
+    let s = trio();
+    // SAFETY: idem.
+    unsafe { env::remove_var("TABSPACE_FAULT") };
+    let mut s = s?;
+    s.app.0.kill().map_err(|e| e.to_string())?;
+    pause(500);
+    ensure!(Journal::load(&journal_path()).is_some_and(|j| j.entries.len() == 3), "incomplete journal");
+    ensure!([&s.a, &s.b, &s.c].iter().all(|g| g.win.visible()), "a window disappeared");
+    s.app = Instance::start();
+    let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start));
+    ensure!(until(back), "not returned at the next start");
+    Ok(())
+}
+
+fn app_dies() -> Check {
+    let mut s = trio()?;
+    let f = one()?.frame;
+    click((f.l + f.r) / 2, (f.t + f.b) / 2);
+    ensure!(until(|| win::foreground() == s.a.win), "Alpha does not have the keyboard");
+    pause(200);
+    let _ = s.a.child.kill();
+    let _ = s.a.child.wait();
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "the dead tab stayed");
+    let g = steady()?;
+    ensure!(g.active == Some(win::foreground()), "image and keyboard apart ({}): {g:?}", front());
+    ensure!(g.bar.is_some_and(|b| directly_below(b, win::foreground())), "the bar is not behind the active window");
+    let _ = s.b.child.kill();
+    ensure!(until(|| groups().is_empty()), "the group should disappear");
+    ensure!(s.c.win.visible(), "Gamma disappeared");
+    Ok(())
+}
+
+/// A window of another program covers the group; a click in the visible tab raises the bar too.
+fn covered() -> Check {
+    let s = trio()?;
+    let out = TestWindow::new("Stranger", (500, 150, 700, 300), &[]);
+    let mut late = 0;
+    for i in 0..12 {
+        click(1000, 300);
+        ensure!(until(|| win::foreground() == out.win), "foreign window not activated");
+        pause(150);
+        let g = one()?;
+        click(g.frame.l + 60, g.frame.b - 60);
+        ensure!(until(|| win::foreground() == s.a.win), "click {i}: Alpha does not have the keyboard");
+        let bar = g.bar.ok_or("no bar")?;
+        ensure!(until(|| directly_below(bar, s.a.win)), "click {i}: bar left behind another window");
+        pause(200);
+        late += i32::from(!directly_below(bar, s.a.win));
+    }
+    ensure!(late == 0, "bar back behind {late} times out of 12");
+    Ok(())
+}
+
+/// True if `low` follows `high` in the stacking order, ignoring invisible windows.
+fn directly_below(low: Win, high: Win) -> bool {
+    let mut h = high.hwnd();
+    loop {
+        // SAFETY: read-only walk; null at the end.
+        h = unsafe { GetWindow(h, GW_HWNDNEXT) };
+        if h.is_null() || Win::from_hwnd(h) == low {
+            return !h.is_null();
+        }
+        if Win::from_hwnd(h).visible() {
+            return false;
+        }
+    }
+}
+
+/// Normal closing, by the close button of the tab, then by the application itself.
+fn closing() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    let (x, y) = g.tab_point(0);
+    let right = tab_rects(3, Rect::new(g.frame.l, 0, g.frame.r, 45), g.dpi())[0].r;
+    move_to(x, y);
+    pause(60);
+    click(right - scale(16, g.dpi()), y);
+    ensure!(until(|| !s.a.win.exists()), "the close button did not close Alpha");
+    let g = steady()?;
+    ensure!(g.active == Some(s.b.win) && win::foreground() == s.b.win, "Beta should follow: {g:?}");
+    let d = TestWindow::new("Delta", (700, 500, 500, 320), &[]);
+    order(&format!("add {} {}", s.b.win.0, d.win.0));
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "adding Delta");
+    order(&format!("select {}", s.b.win.0));
+    steady()?;
+    s.b.win.request_close();
+    ensure!(until(|| !s.b.win.exists()), "Beta should close");
+    let g = steady()?;
+    ensure!(g.active == Some(win::foreground()), "image and keyboard apart ({}): {g:?}", front());
+    Ok(())
+}
+
+fn awkward_windows() -> Check {
+    let big = TestWindow::new("Grande", (120, 200, 900, 620), &["min=900x620"]);
+    let small = TestWindow::new("Petite", (300, 300, 500, 360), &[]);
+    let fixed = TestWindow::new("Fixed", (500, 340, 420, 300), &["fixed"]);
+    let old = TestWindow::new("Old", (200, 260, 600, 400), &["dpi-unaware"]);
+    let _p = Instance::start();
+    order(&format!("group {} {} {} {}", small.win.0, big.win.0, fixed.win.0, old.win.0));
+    pause(1100);
+    let g = one()?;
+    let get = |w: Win| g.tabs.iter().find(|t| t.0 == w).map(|t| t.1).unwrap_or_default();
+    ensure!(get(big.win).close_to(g.frame, 1) && get(small.win).close_to(g.frame, 1), "minimum size: {g:?}");
+    ensure!(get(old.win).close_to(g.frame, 2), "old application (DPI): {g:?}");
+    let f = get(fixed.win);
+    ensure!((f.l, f.t) == (g.frame.l, g.frame.t) && f.w() < g.frame.w(), "fixed window: {f:?}");
+    let i = g.tabs.iter().position(|t| t.0 == fixed.win).ok_or("no fixed tab")?;
+    let (x, y) = g.tab_point(i);
+    click(x, y);
+    ensure!(until(|| win::foreground() == fixed.win), "click without effect on the fixed window");
+    pause(400);
+    let bar = one()?.bar.and_then(|b| b.rect()).unwrap_or_default();
+    ensure!(bar.w() == f.w(), "the bar should follow the fixed window: {bar:?} {f:?}");
+    order(&format!("select {}", small.win.0));
+    pause(400);
+    ensure!(one()?.frame == g.frame, "the frame changed by going through the fixed window");
+    Ok(())
+}
+
+fn monitors() -> Check {
+    let s = trio()?;
+    let mut seen = Vec::new();
+    // Every screen really connected, then back to the first one.
+    let all = Monitor::all();
+    for r in all.iter().chain(&all[..1]) {
+        let m = Monitor::at_rect(*r);
+        let (x, y) = (m.work.l + 200, m.work.t + 200);
+        let f = one()?.frame;
+        // By the title bar, as by hand: crosses the border between densities.
+        drag((f.l + 300, f.t + 14), (x + 300, y + 14), 40);
+        pause(500);
+        let g = steady()?;
+        ensure!(Monitor::at_rect(g.frame) == m, "expected screen {m:?}, frame {:?}", g.frame);
+        let (cx, cy) = g.tab_point(2);
+        click(cx, cy);
+        ensure!(until(|| win::foreground() == s.c.win), "click on the screen at {x},{y}");
+        let (cx, cy) = g.tab_point(0);
+        click(cx, cy);
+        steady()?;
+        seen.push(format!("{} x {} at {} dpi", m.full.w(), m.full.h(), m.dpi));
+    }
+    println!("    screens: {}", seen.join("; "));
+    Ok(())
+}
+
+fn rapid() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    for i in 0..60 {
+        let (x, y) = g.tab_point(i % 3);
+        click(x, y);
+    }
+    let last = g.tabs[59 % 3].0;
+    // On a busy computer the clicks wait in line, and this tab was also active in between: the right state is
+    // the one that lasts.
+    let (start, mut since) = (Instant::now(), None);
+    while since.is_none_or(|t: Instant| t.elapsed() < Duration::from_millis(500)) {
+        let right = win::foreground() == last && one().is_ok_and(|g| g.active == Some(last));
+        since = if right { since.or_else(|| Some(Instant::now())) } else { None };
+        ensure!(start.elapsed() < Duration::from_secs(10), "the last click asked for {last:?}: {:?}", one());
+        pause(20);
+    }
+    steady()?;
+    for _ in 0..30 {
+        keys(&[VK_CONTROL, VK_MENU, VK_RIGHT]);
+        pause(12);
+    }
+    pause(200);
+    let g = steady()?;
+    ensure!(Some(win::foreground()) == g.active, "shortcuts: state and foreground differ");
+    drop(s);
+    Ok(())
+}
+
+/// Click followed at once by a move, all sent together: a click is where the button went down, not where the
+/// mouse is when TabSpace gets round to it. Otherwise the tab is dragged, reordered or detached.
+fn click_and_leave() -> Check {
+    let _s = trio()?;
+    // SAFETY: calls without pointer.
+    let [vx, vy, vw, vh] = unsafe {
+        [SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN].map(|m| GetSystemMetrics(m))
+    };
+    let mouse = |(x, y): (i32, i32), flags: u32| INPUT {
+        r#type: INPUT_MOUSE,
+        Anonymous: INPUT_0 {
+            mi: MOUSEINPUT {
+                dx: ((x - vx) * 65536 + 32768) / vw,
+                dy: ((y - vy) * 65536 + 32768) / vh,
+                dwFlags: flags | MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK,
+                ..Default::default()
+            },
+        },
+    };
+    let before = one()?.tabs.iter().map(|t| t.0).collect::<Vec<_>>();
+    for i in 0..12 {
+        let g = one()?;
+        let (from, away) = (g.tab_point(i % 3), g.tab_point((i + 1) % 3));
+        // Every other time, far below the bar: a tab dragged there is detached.
+        let away = if i % 2 == 0 { away } else { (away.0, away.1 + 200) };
+        only_ours(g.bar.ok_or("no bar")?, "a click");
+        send(&[
+            mouse(from, 0),
+            mouse(from, MOUSEEVENTF_LEFTDOWN),
+            mouse((from.0 + 1, from.1), 0),
+            mouse((from.0 + 1, from.1), MOUSEEVENTF_LEFTUP),
+            mouse(away, 0),
+        ]);
+        ensure!(until(|| win::foreground() == g.tabs[i % 3].0), "click {i} not followed ({})", front());
+        pause(150);
+        let after = groups().first().map(|g| g.tabs.iter().map(|t| t.0).collect::<Vec<_>>());
+        ensure!(after.as_ref() == Some(&before), "click {i} moved a tab: {before:?} then {after:?}");
+    }
+    Ok(())
+}
+
+fn latency() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    let mut ms = Vec::new();
+    for i in 0..60 {
+        let want = g.tabs[(i + 1) % 3].0;
+        let (x, y) = g.tab_point((i + 1) % 3);
+        move_to(x, y);
+        pause(70);
+        only_ours(g.bar.ok_or("no bar")?, "a click");
+        let t = Instant::now();
+        press(x, y);
+        while win::foreground() != want && t.elapsed().as_millis() < 1000 {
+            std::hint::spin_loop();
+        }
+        ms.push(t.elapsed().as_secs_f64() * 1000.0);
+        button(MOUSEEVENTF_LEFTUP);
+    }
+    ms.sort_by(f64::total_cmp);
+    println!("    click to active window: median {:.1} ms, 95 % {:.1} ms, max {:.1} ms", ms[30], ms[56], ms[59]);
+    // Quick resize: delay of the bar and of the windows underneath.
+    let f = g.frame;
+    let (mut late, mut n, mut worst) = (0.0, 0, 0);
+    move_to(f.r - 1, f.b - 1);
+    pause(60);
+    press(f.r - 1, f.b - 1);
+    pause(60);
+    for i in 0..100 {
+        let d = if i < 50 { i * 6 } else { (100 - i) * 6 };
+        move_to(f.r - 1 + d, f.b - 1 + d / 2);
+        let t = Instant::now();
+        let bar = g.bar.ok_or("no bar")?;
+        let edge = |w: Win| w.visible_rect().map_or(0, |r| r.r);
+        while (edge(win::foreground()) != f.r + d || edge(bar) != f.r + d) && t.elapsed().as_millis() < 100 {
+            std::hint::spin_loop();
+        }
+        late += t.elapsed().as_secs_f64() * 1000.0;
+        n += 1;
+        worst = worst.max((edge(g.tabs[1].0) - edge(g.tabs[2].0)).abs());
+        pause(8);
+    }
+    button(MOUSEEVENTF_LEFTUP);
+    println!(
+        "    resize: bar up to date in {:.1} ms on average over {n} steps, largest gap between hidden windows {worst} px",
+        late / f64::from(n)
+    );
+    steady()?;
+    drop(s);
+    Ok(())
+}
+
+/// One group per virtual desktop, switched with the native shortcut.
+fn spaces() -> Check {
+    let sp = Spaces::open();
+    ensure!(sp.can_move(), "internal interfaces missing: feature unavailable on this version");
+    let (n, home) = (sp.count(), sp.current());
+    {
+        let s = trio()?;
+        let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
+        let e = TestWindow::new("Epsilon", (340, 340, 640, 420), &[]);
+        order(&format!("group {} {}", d.win.0, e.win.0));
+        pause(500);
+        order(&format!("space {}", d.win.0));
+        ensure!(until(|| d.win.cloaked() && e.win.cloaked()), "the group did not change desktop");
+        ensure!(until(|| groups().get(1).is_some_and(|g| !g.shown)), "its bar should disappear with it");
+        ensure!(!s.a.win.cloaked() && one()?.shown, "the first group should stay");
+        // Other desktops may exist in between: move one by one.
+        let hop = |key: u16, there: &dyn Fn() -> bool| {
+            (0..8).any(|_| {
+                keys(&[VK_LWIN, VK_CONTROL, key]);
+                let t = Instant::now();
+                while !there() && t.elapsed().as_millis() < 700 {
+                    pause(5);
+                }
+                there()
+            })
+        };
+        ensure!(hop(VK_RIGHT, &|| !d.win.cloaked() && s.a.win.cloaked()), "switch to the new desktop");
+        ensure!(until(|| groups().get(1).is_some_and(|g| g.shown) && !groups()[0].shown), "bars after the switch");
+        pause(700);
+        let g = groups().get(1).cloned().ok_or("group lost")?;
+        ensure!(g.tabs.len() == 2 && g.aligned(), "group of the second desktop: {g:?}");
+        bar_ok(&g)?;
+        let (x, y) = g.tab_point(1);
+        click(x, y);
+        ensure!(until(|| win::foreground() == e.win), "tabs inactive on the second desktop");
+        ensure!(hop(VK_LEFT, &|| d.win.cloaked() && !s.a.win.cloaked()), "back to the first desktop");
+        pause(700);
+        steady()?;
+        drop(s.app);
+        pause(900);
+        ensure!(!d.win.cloaked() && d.win.rect() == Some(d.start), "Delta not returned: {:?}", d.win.rect());
+    }
+    ensure!(sp.count() == n && sp.current() == home, "desktops before {n:?}, after {:?}", sp.count());
+    Ok(())
+}
+
+/// Complete tour with real applications, started on purpose and given by number.
+fn real_apps() -> Check {
+    let wins: Vec<Win> = env::args().skip(2).filter_map(|a| a.parse().ok()).map(Win).collect();
+    let name = |w: Win| {
+        let p = win::process_path(w.owner_ids().0).unwrap_or_default();
+        p.rsplit('\\').next().unwrap_or("?").to_owned()
+    };
+    let start: Vec<(Win, Option<Rect>)> = wins.iter().map(|&w| (w, w.rect())).collect();
+    let wrong = std::cell::RefCell::new(Vec::<String>::new());
+    let note = |s: String| wrong.borrow_mut().push(s);
+    let check = |step: &str| {
+        pause(900);
+        let Ok(g) = one() else { return note(format!("{step}: group lost")) };
+        for t in g.tabs.iter().filter(|t| !t.1.close_to(g.frame, 1)) {
+            note(format!("{step}: {} at {:?} instead of {:?}", name(t.0), t.1, g.frame));
+        }
+        if let Err(e) = bar_ok(&g) {
+            note(format!("{step}: {e}"));
+        }
+    };
+    let p = Instance::start();
+    order(&format!("group {}", wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")));
+    check("group");
+    let click_all = |when: &str| {
+        let g = one()?;
+        for (i, t) in g.tabs.iter().enumerate() {
+            let (x, y) = g.tab_point(i);
+            click(x, y);
+            let began = Instant::now();
+            ensure!(until(|| win::foreground() == t.0), "{when}: click without effect on {}", name(t.0));
+            println!("    {when} {:<26} {:>3} ms", name(t.0), began.elapsed().as_millis());
+            pause(150);
+        }
+        Ok(())
+    };
+    click_all("normal")?;
+    check("tabs");
+    let e = one()?.empty_point();
+    drag(e, (e.0 + 60, e.1 + 30), 20);
+    check("moved");
+    for &w in &wins {
+        order(&format!("select {}", w.0));
+        pause(250);
+        w.show_async(SW_MAXIMIZE);
+        check(&format!("maximized by {}", name(w)));
+        w.show_async(SW_RESTORE);
+        check(&format!("restored by {}", name(w)));
+    }
+    wins[0].show_async(SW_MAXIMIZE);
+    pause(700);
+    click_all("maximized")?;
+    wins[0].show_async(SW_MINIMIZE);
+    let began = Instant::now();
+    if until(|| wins.iter().all(|w| w.minimized())) {
+        println!("    group minimized in {} ms", began.elapsed().as_millis());
+    } else {
+        let left: Vec<String> = wins.iter().filter(|w| !w.minimized()).map(|&w| name(w)).collect();
+        note(format!("incomplete minimization: {}", left.join(", ")));
+    }
+    pause(400);
+    wins[1].show_async(SW_RESTORE);
+    check("after minimization");
+    drop(p);
+    pause(900);
+    for (w, r) in start {
+        if w.rect() != r {
+            note(format!("exit: {} at {:?} instead of {r:?}", name(w), w.rect()));
+        }
+    }
+    let wrong = wrong.borrow();
+    if wrong.is_empty() { Ok(()) } else { Err(wrong.join("\n      ")) }
+}
+
+/// The way of the user: picker, three checked lines, "Group" button.
+fn picker() -> Check {
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+    let _p = Instance::start();
+    let (x, y) = (400, 500);
+    click(x, y);
+    order("picker");
+    // SAFETY: search by zero-terminated class name.
+    let find = || Win::from_hwnd(unsafe { FindWindowW(win::wide("TabSpacePicker").as_ptr(), std::ptr::null()) });
+    ensure!(until(|| find().visible()), "the picker does not open");
+    pause(150);
+    let r = find().rect().ok_or("picker gone")?;
+    let s = |v| scale(v, Monitor::at_rect(r).dpi);
+    let rows = win::applications();
+    for w in [a.win, b.win, c.win] {
+        let row = rows.iter().position(|&r| r == w).ok_or("test window missing from the list")? as i32;
+        click(r.l + s(150), r.t + s(60) + s(44) * row + s(22));
+        pause(60);
+    }
+    click(r.r - s(100), r.b - s(32));
+    ensure!(until(|| groups().len() == 1), "no group created");
+    let g = steady()?;
+    let got: Vec<isize> = g.tabs.iter().map(|t| t.0.0).collect();
+    let want = vec![a.win.0, b.win.0, c.win.0];
+    ensure!(got == want, "grouped windows: {got:?} instead of {want:?}");
+    ensure!(!find().exists(), "the picker stayed open");
+    Ok(())
+}
+
+/// Dialog box of a tab, and new window foreign to the group.
+fn dialogs_and_new_windows() -> Check {
+    let s = trio()?;
+    let f = one()?.frame;
+    click((f.l + f.r) / 2, (f.t + f.b) / 2);
+    // SAFETY: message without pointer.
+    unsafe { PostMessageW(s.a.win.hwnd(), WM_CHAR, usize::from(b'!'), 0) };
+    ensure!(until(|| win::foreground().owner() == Some(s.a.win)), "the dialog box is not in front");
+    let dialog = win::foreground();
+    let g = one()?;
+    ensure!(g.active == Some(s.a.win) && g.shown && g.tabs.len() == 3, "group disturbed: {g:?}");
+    ensure!(g.bar.is_some_and(|b| directly_below(b, s.a.win)), "the bar is no longer behind Alpha");
+    dialog.request_close();
+    ensure!(until(|| win::foreground() == s.a.win), "the focus does not come back to Alpha");
+    let n = TestWindow::new("Nouvelle", (500, 400, 500, 300), &[]);
+    pause(300);
+    ensure!(one()?.tabs.len() == 3 && n.win.rect() == Some(n.start), "the new window was touched");
+    let (x, y) = one()?.tab_point(0);
+    click(x, y);
+    steady()?;
+    Ok(())
+}
+
+/// Injects a swipe through the official synthetic touchpad API.
+fn swipe(fingers: usize, dir: i32) -> Check {
+    #[repr(C)]
+    struct Params {
+        kind: i32,
+        max: u32,
+        feedback: i32,
+        monitor: isize,
+        w: u32,
+        h: u32,
+        options: i32,
+    }
+    #[link(name = "user32", kind = "raw-dylib")]
+    unsafe extern "system" {
+        fn CreateSyntheticPointerDevice2(p: *const Params) -> isize;
+        fn InjectSyntheticPointerInput(d: isize, i: *const u8, n: u32) -> i32;
+        fn DestroySyntheticPointerDevice(d: isize);
+    }
+    const TOUCHPAD: u32 = 5;
+    let p = Params { kind: TOUCHPAD as i32, max: 5, feedback: 3, monitor: 0, w: 10_000, h: 6_000, options: 3 };
+    // SAFETY: structure as described by SYNTHETIC_DEVICE_CREATION_PARAMS.
+    let d = unsafe { CreateSyntheticPointerDevice2(&p) };
+    ensure!(d != 0, "synthetic touchpad refused");
+    for k in 0..=15i32 {
+        let (last, step) = (k == 15, k.min(14));
+        let mut b = vec![0u8; 152 * fingers];
+        for i in 0..fingers {
+            let o = 152 * i;
+            let mut put = |at: usize, v: u32| b[o + at..o + at + 4].copy_from_slice(&v.to_le_bytes());
+            let x = 1500 + 1500 * i as i32 + if dir > 0 { 0 } else { 2500 } + dir * 250 * step;
+            put(0, TOUCHPAD);
+            put(8, TOUCHPAD);
+            put(12, i as u32);
+            put(20, if last { 0x4000 } else { 0x4006 });
+            put(48, x as u32);
+            put(52, 3000);
+            put(72, 1 + 10 * k as u32);
+        }
+        // SAFETY: `fingers` POINTER_TYPE_INFO structures of 152 bytes.
+        ensure!(unsafe { InjectSyntheticPointerInput(d, b.as_ptr(), fingers as u32) } != 0, "injection refused");
+        pause(10);
+    }
+    // SAFETY: device created above.
+    unsafe { DestroySyntheticPointerDevice(d) };
+    Ok(())
+}
+
+/// Vision of the product: four fingers change space, each keeps its group of tabs.
+fn gesture() -> Check {
+    let sp = Spaces::open();
+    let n = sp.count();
+    let s = trio()?;
+    let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
+    let e = TestWindow::new("Epsilon", (340, 340, 640, 420), &[]);
+    order(&format!("group {} {}", d.win.0, e.win.0));
+    pause(500);
+    order(&format!("space {}", d.win.0));
+    ensure!(until(|| d.win.cloaked()), "the group did not change desktop");
+    let (mut there, mut back) = (0, 0);
+    for _ in 0..3 {
+        for (dir, goal, count) in [(-1, d.win, &mut there), (1, s.a.win, &mut back)] {
+            for _ in 0..6 {
+                swipe(4, dir)?;
+                *count += 1;
+                pause(650);
+                if !goal.cloaked() {
+                    break;
+                }
+            }
+            ensure!(!goal.cloaked(), "four fingers without effect (direction {dir})");
+            let shown: Vec<bool> = groups().iter().map(|g| g.shown).collect();
+            ensure!(shown == [goal == s.a.win, goal == d.win], "bars shown: {shown:?}");
+        }
+    }
+    ensure!(groups().iter().all(|g| g.aligned()), "tabs not aligned after the swipes");
+    println!("    3 times forth ({there} swipes) and 3 back ({back}) over {:?} desktops", sp.count());
+    drop(s.app);
+    pause(900);
+    ensure!(sp.count() == n, "desktops before {n:?}, after {:?}", sp.count());
+    Ok(())
+}
+
+/// The virtual desktop helper crashes, then hangs: tabs do not suffer from it.
+///
+/// Replaces the real restart of Explorer, not to be run while a dock owns the `Shell_TrayWnd` window: Windows
+/// does not start it again in that case.
+fn helper_fails() -> Check {
+    let sp = Spaces::open();
+    let desktops = sp.count();
+    for fault in ["crash", "hang", "after-creation"] {
+        // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
+        unsafe { env::set_var("TABSPACE_FAULT", fault) };
+        let s = trio()?;
+        order(&format!("space {}", s.a.win.0));
+        pause(if fault == "hang" { 2900 } else { 500 });
+        ensure!(until(|| dump().contains("spaces_ok=false")), "{fault}: failure not detected");
+        ensure!(until(|| sp.count() == desktops), "{fault}: orphan desktop, {:?} instead of {desktops:?}", sp.count());
+        let g = steady()?;
+        let (x, y) = g.tab_point(1);
+        click(x, y);
+        ensure!(until(|| win::foreground() == s.b.win), "{fault}: tabs inactive");
+        let Set { a, b, c, app } = s;
+        drop(app);
+        ensure!(until(|| [&a, &b, &c].iter().all(|g| g.win.rect() == Some(g.start))), "{fault}: windows not returned");
+    }
+    // SAFETY: idem.
+    unsafe { env::remove_var("TABSPACE_FAULT") };
+    Ok(())
+}
+
+/// TabSpace dies while a group is on another desktop.
+fn crash_with_spaces() -> Check {
+    let sp = Spaces::open();
+    let n = sp.count();
+    let mut s = trio()?;
+    order(&format!("space {}", s.a.win.0));
+    ensure!(until(|| s.a.win.cloaked() && s.b.win.cloaked() && s.c.win.cloaked()), "group not moved");
+    pause(300);
+    s.app.0.kill().map_err(|e| e.to_string())?;
+    let back = || [&s.a, &s.b, &s.c].iter().all(|g| !g.win.cloaked() && g.win.rect() == Some(g.start));
+    ensure!(until(back), "windows not brought back");
+    ensure!(until(|| sp.count() == n), "desktops before {n:?}, after {:?}", sp.count());
+    Ok(())
+}
+
+fn main() {
+    // SAFETY: called before any computation of coordinates.
+    unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
+    let all: &[Scenario] = &[
+        ("tabs", group_and_click),
+        ("move", move_and_resize),
+        ("maximize", maximize_restore),
+        ("minimize", minimize_restore),
+        ("quick-return", quick_return),
+        ("detach", detach_and_rejoin),
+        ("quit", exit_restores),
+        ("crash", crash_recovers),
+        ("double-crash", double_crash_recovers),
+        ("app-killed", app_dies),
+        ("covered", covered),
+        ("awkward", awkward_windows),
+        ("screens", monitors),
+        ("rapid", rapid),
+        ("click-and-leave", click_and_leave),
+        ("latency", latency),
+        ("desktops", spaces),
+        ("close", closing),
+        ("real-apps", real_apps),
+        ("picker", picker),
+        ("dialogs", dialogs_and_new_windows),
+        ("gesture", gesture),
+        ("helper", helper_fails),
+        ("crash-desktops", crash_with_spaces),
+        ("guardian", reliability::guard_relaunched),
+        ("late-guardian", reliability::late_guard),
+        ("stale-journal", reliability::stale_journal),
+        ("upgrade", reliability::upgrade),
+        ("remembered", reliability::remembered),
+        ("session-end", reliability::session_end),
+        ("hidden", reliability::hidden_and_back),
+        ("exclusion", reliability::excluded),
+        ("close-button", reliability::close_cross),
+        ("minimize-storm", reliability::minimize_storm),
+        ("compact", reliability::compact_bar),
+        ("keyboard", reliability::keyboard),
+        ("display-change", reliability::display_change),
+        ("snap", reliability::snap),
+        ("win-d", reliability::show_desktop),
+        ("shell-panel", reliability::shell_panel),
+        ("compare", compare::compare),
+        ("movement", movement::movement),
+        ("drag-switch", dragging::drag_and_switch),
+        ("drag-cancel", dragging::drag_cancelled),
+        ("drag-change", dragging::drag_and_change),
+        ("drag-app-dies", dragging::drag_and_die),
+        ("drag-crash", dragging::drag_and_crash),
+        ("drag-double-crash", dragging::drag_and_double_crash),
+        ("drag-hung", dragging::drag_while_hung),
+        ("drag-maximized", dragging::drag_maximized),
+        ("drag-bar", dragging::drag_by_the_bar),
+        ("drag-heavy", dragging::drag_heavy),
+        ("drag-two-groups", dragging::drag_two_groups),
+        ("endurance", reliability::endurance),
+        ("clean-desktops", reliability::remove_empty_desktops),
+    ];
+    let want: Vec<String> = env::args().skip(1).collect();
+    let timing = want.iter().any(|w| w == "latency" || w == "compare");
+    if !timing {
+        // The hook delays every click a little: not during a latency measurement.
+        watch_user();
+    }
+    reliability::remove_leftover_desktop();
+    wait_idle();
+    let mut failed = 0;
+    for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "all")) {
+        for attempt in 1..=3 {
+            let (t, human) = (Instant::now(), HUMAN.load(Ordering::Relaxed));
+            let r = f();
+            let took = t.elapsed().as_secs_f32();
+            let disturbed = HUMAN.load(Ordering::Relaxed) != human;
+            match r {
+                Ok(()) => println!("OK    {name} ({took:.1} s)"),
+                Err(e) if disturbed && attempt < 3 => {
+                    println!(
+                        "DISTURBED {name} ({took:.1} s) mouse or keyboard used during the test, trying again: {e}"
+                    );
+                    wait_idle();
+                    continue;
+                }
+                Err(e) => {
+                    failed += 1;
+                    println!("FAIL  {name} ({took:.1} s){} {e}", if disturbed { " [disturbed]" } else { "" });
+                }
+            }
+            break;
+        }
+        pause(300);
+    }
+    std::process::exit(failed);
+}

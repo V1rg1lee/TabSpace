@@ -1,40 +1,38 @@
-//! Vie des groupes : adoption, départ, dissolution, fin du programme.
+//! Life of the groups: joining, leaving, dissolution, end of the program.
 
 use super::*;
 use crate::platform::window::Identity;
 use registry::Presence;
 
-/// Pourquoi une fenêtre ne peut pas entrer dans un groupe.
+/// Why a window cannot join a group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Refusal {
     Gone,
-    /// Fenêtre de TabSpace, ou contrôle à l'intérieur d'une autre fenêtre.
+    /// TabSpace window, or control inside another window.
     NotAWindow,
     AlreadyGrouped,
     Elevated,
     Excluded,
-    /// Le journal de récupération n'a pas pu être écrit : rien ne doit être modifié.
+    /// The recovery journal could not be written: nothing may be changed.
     NoJournal,
 }
 
 impl Refusal {
     fn message(self) -> Option<&'static str> {
         match self {
-            Self::Elevated => Some("Cette application est lancée en administrateur : Windows interdit de la déplacer."),
-            Self::Excluded => Some("Cette application est dans la liste des applications exclues."),
-            Self::NoJournal => {
-                Some("Impossible d'écrire le journal de récupération : aucune fenêtre n'a été modifiée.")
-            }
+            Self::Elevated => Some("This application runs as administrator: Windows does not allow moving it."),
+            Self::Excluded => Some("This application is in the list of excluded applications."),
+            Self::NoJournal => Some("The recovery journal could not be written: no window was changed."),
             Self::Gone | Self::NotAWindow | Self::AlreadyGrouped => None,
         }
     }
 }
 
-/// Pourquoi une fenêtre quitte son groupe.
+/// Why a window leaves its group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Why {
     Destroyed,
-    /// Cachée par son application, souvent vers la zone de notification.
+    /// Hidden by its application, often to the notification area.
     Hidden,
     Detached,
     Dissolved,
@@ -42,7 +40,7 @@ pub(super) enum Why {
 }
 
 impl App {
-    /// Prépare une fenêtre à entrer dans un groupe. Le journal est écrit avant tout changement.
+    /// Prepares a window to join a group. The journal is written before any change.
     fn adopt(&mut self, w: Win) -> Result<(), Refusal> {
         if self.group_of(w).is_some() {
             return Err(Refusal::AlreadyGrouped);
@@ -62,10 +60,10 @@ impl App {
         self.journal.entries.push(entry);
         if let Err(e) = self.journal.save(&journal_path()) {
             self.journal.entries.pop();
-            self.diary.note(&format!("journal de récupération impossible à écrire : {e}"));
+            self.diary.note(&format!("recovery journal cannot be written: {e}"));
             return Err(Refusal::NoJournal);
         }
-        self.diary.note(&format!("entrée : {} ({:?}, {:?})", member.label(), entry.show, entry.rect));
+        self.diary.note(&format!("joined: {} ({:?}, {:?})", member.label(), entry.show, entry.rect));
         self.reg.enter(member);
         Ok(())
     }
@@ -73,7 +71,7 @@ impl App {
     fn admit(&mut self, w: Win) -> bool {
         let r = self.adopt(w);
         if let Err(why) = r {
-            self.diary.note(&format!("refus : fenêtre {} ({why:?})", w.0));
+            self.diary.note(&format!("refused: window {} ({why:?})", w.0));
             if let Some(text) = why.message() {
                 self.notify(text);
             }
@@ -81,7 +79,7 @@ impl App {
         r.is_ok()
     }
 
-    /// Oublie une fenêtre : crochets, icône et entrée du journal.
+    /// Forgets a window: hooks, icon and journal entry.
     fn release(&mut self, w: Win) {
         self.reg.remove(w);
         self.journal.entries.retain(|e| e.win != w);
@@ -89,9 +87,9 @@ impl App {
     }
 
     pub(super) fn save_journal(&self) {
-        // Un échec laisse des entrées en trop, sans danger : elles sont vérifiées avant usage.
+        // A failure leaves entries in excess, without danger: they are checked before use.
         if let Err(e) = self.journal.save(&journal_path()) {
-            self.diary.note(&format!("journal de récupération impossible à mettre à jour : {e}"));
+            self.diary.note(&format!("recovery journal cannot be updated: {e}"));
         }
     }
 
@@ -100,7 +98,7 @@ impl App {
         self.save_session();
     }
 
-    /// Crée un groupe d'au moins deux fenêtres. `frame` et `active` viennent d'un groupe mémorisé.
+    /// Creates a group of at least two windows. `frame` and `active` come from a remembered group.
     pub(super) fn form(&mut self, wins: &[Win], active: Option<Win>, frame: Option<Rect>) -> Option<u32> {
         let taken: Vec<Win> = wins.iter().copied().filter(|&w| self.admit(w)).collect();
         let mut tabs = match Tabs::new(&taken) {
@@ -131,7 +129,7 @@ impl App {
         self.groups.push(Group {
             id,
             tabs,
-            bar: create_window("TabSpaceBarre", WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW),
+            bar: create_window("TabSpaceBar", WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW),
             canvas: None,
             drawn: None,
             frame,
@@ -143,13 +141,15 @@ impl App {
             fullscreen: false,
             interactive: false,
             following: false,
+            parked: None,
+            watch: None,
             bar_shown: false,
             tries: 0,
             hover: None,
             drop_hint: false,
         });
         let g = self.groups.len() - 1;
-        self.diary.note(&format!("groupe {id} créé avec {} fenêtres", self.groups[g].tabs.len()));
+        self.diary.note(&format!("group {id} created with {} windows", self.groups[g].tabs.len()));
         self.groups[g].tabs.active().activate();
         self.align(g);
         self.show_bar(g, true);
@@ -167,7 +167,7 @@ impl App {
         }
     }
 
-    /// Retire une fenêtre de son groupe et la laisse vivre. Un groupe d'une seule fenêtre disparaît.
+    /// Takes a window out of its group and lets it live. A group with a single window disappears.
     pub(super) fn leave(&mut self, w: Win, why: Why) {
         let Some(g) = self.group_of(w) else { return };
         self.note_departure(w, why);
@@ -178,18 +178,34 @@ impl App {
             a.remove(w.0);
         }
         let was_active = self.groups[g].tabs.active() == w;
+        let (frame, lead) = (self.groups[g].frame, self.groups[g].parked);
+        let away = |o: Win| lead.is_some_and(|lead| lead != o);
+        if away(w) && why != Why::Destroyed {
+            w.place(frame, ZOrder::Keep);
+        }
         self.release(w);
         let others: Vec<Win> = self.groups[g].tabs.items().iter().copied().filter(|&o| o != w).collect();
         if let [] | [_] = others.as_slice() {
-            others.iter().for_each(|&o| self.release(o));
+            for &o in &others {
+                if away(o) {
+                    o.place(frame, ZOrder::Keep);
+                }
+                self.release(o);
+            }
             let gone = self.groups.remove(g);
-            // SAFETY: barre créée par `form`, détruite une seule fois.
+            // SAFETY: bar created by `form`, destroyed only once.
             unsafe { DestroyWindow(gone.bar.hwnd()) };
             self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.gid = None);
         } else {
             self.groups[g].tabs.remove(w);
-            // Fermée par notre croix, nous avons le droit de choisir la suite. Sinon Windows a
-            // déjà choisi : forcer un autre premier plan séparerait l'image et le clavier.
+            if lead == Some(w) {
+                // The dragged window is gone, and its end-of-drag event with it.
+                self.groups[g].interactive = false;
+                self.align(g);
+            }
+            // Closed by our own button: we may choose what comes next. Otherwise Windows has
+            // already chosen, and forcing another foreground window would separate what is shown
+            // from what has the keyboard.
             let next = self.groups[g].tabs.active();
             if was_active && self.closing.take_if(|c| *c == w).is_some() && !self.groups[g].minimized {
                 self.select(g, next);
@@ -204,28 +220,28 @@ impl App {
         self.save_session();
     }
 
-    /// Écrit ce qu'il faut pour savoir, plus tard, qui a fait disparaître une fenêtre.
+    /// Writes what is needed to know, later, who made a window disappear.
     fn note_departure(&self, w: Win, why: Why) {
         let Some(m) = self.reg.get(w) else { return };
         let what = match why {
-            // Pendant sa destruction, une fenêtre existe encore mais n'a déjà plus de propriétaire.
+            // While being destroyed, a window still exists but no longer has an owner.
             Why::Destroyed if w.owner_ids().0 == 0 => {
-                // Au moment où la fenêtre disparaît, un programme tué paraît encore vivant.
+                // At the moment the window disappears, a killed program still looks alive.
                 let (diary, id, label) = (self.diary.clone(), m.id, m.label());
                 std::thread::spawn(move || {
                     std::thread::sleep(Duration::from_secs(1));
-                    let state = if id.process_alive() { "toujours en marche" } else { "terminé" };
-                    diary.note(&format!("suite : {label} : son programme est {state}"));
+                    let state = if id.process_alive() { "still running" } else { "ended" };
+                    diary.note(&format!("follow-up: {label}: its program is {state}"));
                 });
-                format!("fenêtre détruite, {}", m.request())
+                format!("window destroyed, {}", m.request())
             }
-            Why::Destroyed => format!("numéro de fenêtre repris par une autre, {}", m.request()),
-            Why::Hidden => format!("cachée par son application, {}", m.request()),
-            Why::Detached => "détachée par l'utilisateur".into(),
-            Why::Dissolved => "groupe dissous".into(),
-            Why::Excluded => "application exclue".into(),
+            Why::Destroyed => format!("window number reused by another one, {}", m.request()),
+            Why::Hidden => format!("hidden by its application, {}", m.request()),
+            Why::Detached => "detached by the user".into(),
+            Why::Dissolved => "group dissolved".into(),
+            Why::Excluded => "excluded application".into(),
         };
-        self.diary.note(&format!("sortie : {} : {what}", m.label()));
+        self.diary.note(&format!("left: {}: {what}", m.label()));
     }
 
     pub(super) fn dissolve(&mut self, g: usize, why: Why) {
@@ -236,7 +252,7 @@ impl App {
         }
     }
 
-    /// Écarte les fenêtres mortes, cachées par leur application, ou dont le numéro a changé de main.
+    /// Drops the windows that are dead, hidden by their application, or whose number changed hands.
     pub(super) fn sweep(&mut self) {
         let all: Vec<Win> = self.groups.iter().flat_map(|g| g.tabs.items()).copied().collect();
         for w in all {
@@ -265,7 +281,7 @@ impl App {
         }
     }
 
-    /// Exclut une application : ses fenêtres quittent leurs groupes et n'y reviendront pas.
+    /// Excludes an application: its windows leave their groups and will not come back.
     pub(super) fn exclude(&mut self, w: Win) {
         let Some(exe) = self.reg.get(w).map(|m| m.exe.clone()) else { return };
         self.settings.exclude(&exe);
@@ -288,11 +304,11 @@ impl App {
         }
     }
 
-    /// Crée un bureau virtuel et y place le groupe entier. Dépend des interfaces non documentées.
+    /// Creates a virtual desktop and moves the whole group there. Depends on undocumented interfaces.
     pub(super) fn send_to_new_space(&mut self, g: usize) {
         let wins = self.groups[g].tabs.items().to_vec();
         let Some(p) = Helper::prepare(&wins) else {
-            return self.spaces_failed("création du bureau");
+            return self.spaces_failed("creating the desktop");
         };
         self.journal.desktops.push(p.desktop);
         for (w, &from) in wins.iter().zip(&p.origins) {
@@ -303,20 +319,20 @@ impl App {
         if self.journal.save(&journal_path()).is_ok() {
             let moves: Vec<(Win, u128)> = wins.iter().map(|&w| (w, p.desktop)).collect();
             if !Helper::send(&moves) {
-                self.spaces_failed("déplacement vers le bureau");
+                self.spaces_failed("moving to the desktop");
             }
         } else {
-            // Sans journal, rien ne garantirait le retour des fenêtres.
+            // Without the journal, nothing would guarantee the return of the windows.
             self.journal.desktops.retain(|&d| d != p.desktop);
             Helper::remove(&[p.desktop], 0);
-            self.notify("Impossible d'écrire le journal de récupération : le groupe n'a pas été déplacé.");
+            self.notify("The recovery journal could not be written: the group was not moved.");
         }
     }
 
     fn spaces_failed(&mut self, step: &str) {
         self.spaces_ok = false;
-        self.diary.note(&format!("bureaux virtuels : échec ou délai dépassé ({step}) ; fonction désactivée"));
-        self.notify("Les bureaux virtuels ne répondent pas. Les onglets continuent de fonctionner.");
+        self.diary.note(&format!("virtual desktops: failure or timeout ({step}); feature disabled"));
+        self.notify("Virtual desktops do not respond. Tabs keep working.");
     }
 
     pub(super) fn quit(&mut self) {
@@ -324,15 +340,15 @@ impl App {
         self.save_session_for_good();
         self.ending = true;
         for g in self.groups.drain(..) {
-            // SAFETY: barre de ce fil, détruite une seule fois.
+            // SAFETY: bar of this thread, destroyed only once.
             unsafe { DestroyWindow(g.bar.hwnd()) };
         }
         recovery::recover(&self.journal, &self.diary);
         self.journal = Journal::default();
         self.save_journal();
-        self.diary.note("arrêt normal");
+        self.diary.note("normal exit");
         self.tray(NIM_DELETE);
-        // SAFETY: termine la boucle de messages.
+        // SAFETY: ends the message loop.
         unsafe { PostQuitMessage(0) };
     }
 }

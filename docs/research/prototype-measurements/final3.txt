@@ -1,0 +1,5 @@
+OK    desktops (7.4 s) 
+OK    crash-desktops (2.5 s) 
+    3 times forth (6 swipes) and 3 back (6) over Some(3) desktops
+OK    gesture (14.1 s) 
+left running: 0

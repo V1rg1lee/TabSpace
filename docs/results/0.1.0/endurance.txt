@@ -1,0 +1,51 @@
+# series end
+## witness without TabSpace
+    92 actions on 4 windows, 0 forced stops, 0 minimization retry(ies)
+OK    endurance (51.3 s)
+## with TabSpace, pass 1
+FAIL  endurance (11.6 s) round 10: incomplete minimization
+2026-12-26 15:30:03.032 [23192] incomplete minimization, attempt 1: window 5965176 firefox
+2026-12-26 15:30:04.549 [24084] abnormal end detected, putting the windows back
+2026-12-26 15:30:05.115 [24084] 4 window(s) returned out of 4
+2026-12-26 15:30:05.309 [20992] TabSpace 0.1.0 starting
+2026-12-26 15:30:05.452 [20992] joined: window 395138 rustyfiles (Normal, Rect { l: 8, t: 36, r: 1942, b: 1039 })
+2026-12-26 15:30:05.471 [20992] joined: window 5965176 firefox (Normal, Rect { l: 4, t: 4, r: 1298, b: 745 })
+2026-12-26 15:30:05.484 [20992] joined: window 524944 Code (Normal, Rect { l: 51, t: 0, r: 1505, b: 816 })
+2026-12-26 15:30:05.742 [20992] joined: window 7669212 ApplicationFrameHost (Normal, Rect { l: 50, t: 0, r: 1088, b: 808 })
+2026-12-26 15:30:05.753 [20992] group 1 created with 4 windows
+2026-12-26 15:30:05.938 [20992] 1 group(s) restored, 0 waiting
+
+## with TabSpace, pass 2
+STOP: a click would have reached a "Chrome_WidgetWin_1" window foreign to the bench
+## with TabSpace, pass 3
+STOP: a click would have reached a "Chrome_WidgetWin_1" window foreign to the bench
+# series end2
+## with TabSpace, pass 1
+    73 actions on 4 windows, 3 forced stops, 5 minimization retry(ies)
+OK    endurance (53.7 s)
+## with TabSpace, pass 2
+    86 actions on 4 windows, 3 forced stops, 4 minimization retry(ies)
+OK    endurance (52.6 s)
+# series end3
+## with TabSpace, pass 1
+    65 actions on 4 windows, 3 forced stops, 4 minimization retry(ies)
+OK    endurance (53.2 s)
+## with TabSpace, pass 2
+    82 actions on 4 windows, 3 forced stops, 3 minimization retry(ies)
+OK    endurance (53.2 s)
+## with TabSpace, pass 3
+    76 actions on 4 windows, 3 forced stops, 3 minimization retry(ies)
+OK    endurance (52.8 s)
+## with TabSpace, pass 4
+    82 actions on 4 windows, 3 forced stops, 4 minimization retry(ies)
+OK    endurance (52.8 s)
+# series end4
+## with TabSpace, pass 1
+    71 actions on 4 windows, 3 forced stops, 5 minimization retry(ies)
+OK    endurance (54.0 s)
+## with TabSpace, pass 2
+    86 actions on 4 windows, 3 forced stops, 2 minimization retry(ies)
+OK    endurance (53.0 s)
+## with TabSpace, pass 3
+    82 actions on 4 windows, 3 forced stops, 3 minimization retry(ies)
+OK    endurance (52.1 s)

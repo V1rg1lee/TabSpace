@@ -1,99 +1,136 @@
 # Architecture
 
-## Principe
+## Principle
 
-Les fenêtres groupées restent **indépendantes**. TabSpace les empile au même endroit et place une barre
-d'onglets juste derrière la fenêtre active, qui la recouvre de 10 pixels logiques. Aucune fenêtre n'est cachée,
-rattachée, possédée ni modifiée de l'intérieur : pas d'injection, pas de pilote, pas de droits administrateur.
+Grouped windows stay **independent**. TabSpace stacks them in the same place and puts a tab bar just behind the
+active window, which covers 10 logical pixels of it. No window is hidden, attached, owned or modified from the
+inside: no injection, no driver, no administrator rights.
 
-Conséquence voulue : si TabSpace disparaît à n'importe quel moment, les applications restent ouvertes, visibles
-et utilisables. Il ne reste qu'à leur rendre leur place.
+Intended consequence: if TabSpace disappears at any time, the applications stay open and usable. All that is left
+is to give them their place back.
 
-## Modèle
+## Model
 
 ```
-Espace   (à venir)   un bureau virtuel de Windows, plus tard une application plein écran ou une VM
- └─ Groupe            un cadre à l'écran, une barre
-     └─ Onglet        une fenêtre d'application
+Space    (planned)   a virtual desktop of Windows, later a full-screen application or a VM
+ └─ Group             a frame on screen, a bar
+     └─ Tab           a window of an application
 ```
 
-Seuls Groupe et Onglet existent. L'Espace n'est aujourd'hui qu'une commande (« envoyer le groupe vers un
-nouveau bureau »).
+Only Group and Tab exist. Today a Space is just a command ("send the group to a new desktop").
 
 ## Modules
 
-Les dépendances vont vers le bas : `app` → `recovery`, `spaces` → `platform` → `model`. Une exception assumée :
-`recovery` appelle `spaces` pour ramener une fenêtre sur son bureau d'origine.
+Dependencies point down: `app` → `recovery`, `spaces` → `platform` → `model`. One accepted exception: `recovery`
+calls `spaces` to bring a window back to its original desktop.
 
-| Module | Rôle | Appels à Windows |
+| Module | Role | Calls to Windows |
 |---|---|---|
-| `model/geom` | Rectangles, place de la barre, densité | aucun |
-| `model/tabs` | Ordre des onglets, onglet actif, héritier | aucun |
-| `model/session` | Groupes mémorisés, rapprochement avec les fenêtres ouvertes | aucun |
-| `model/settings` | Réglages, exclusions | aucun |
-| `platform/window` | Accès sûr aux fenêtres étrangères, `Identity`, écrans | user32, dwmapi |
-| `platform/gfx`, `icon`, `theme` | Dessin, icônes possédées, couleurs de Windows | gdi32, shell32 |
-| `recovery/journal` | État d'origine, écrit **avant** toute modification | fichiers |
-| `recovery/diary` | Journal de diagnostic, sans titre de fenêtre | fichiers |
-| `spaces` | Bureaux virtuels, dans un **processus auxiliaire** | COM, en partie non documenté |
-| `app/registry` | Registre des fenêtres groupées : identité, crochets, particularités | WinEvent |
-| `app/groups` | Créer, rejoindre, quitter, dissoudre, exclure | |
-| `app/placement` | Aligner, suivre, agrandir, réduire, vérifier, changement d'écran | |
-| `app/bar`, `menu`, `picker` | Barre, menus, sélecteur | |
-| `app/persist` | Lecture et écriture des groupes et des réglages | fichiers |
-| `app/guard` | Lance le gardien et le remplace s'il meurt | |
-| `app/commands` | Ordres en ligne de commande, relevé d'état pour les tests | |
+| `model/geom` | Rectangles, place of the bar, parking place, density | none |
+| `model/tabs` | Order of the tabs, active tab, heir | none |
+| `model/session` | Remembered groups, matching with the open windows | none |
+| `model/settings` | Settings, exclusions | none |
+| `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
+| `platform/gfx`, `icon`, `theme` | Drawing, owned icons, colors of Windows | gdi32, shell32 |
+| `recovery/journal` | Original state, written **before** any change | files |
+| `recovery/legacy` | Data of version 0.1.0 | files |
+| `recovery/diary` | Diagnostic log, without window titles | files |
+| `spaces` | Virtual desktops, in a **helper process** | COM, partly undocumented |
+| `app/registry` | Grouped windows: identity, hooks, peculiarities | WinEvent |
+| `app/groups` | Create, join, leave, dissolve, exclude | |
+| `app/placement` | Align, park, follow, maximize, minimize, verify, screen change | |
+| `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
+| `app/bar`, `menu`, `picker` | Bar, menus, picker | |
+| `app/persist` | Reading and writing groups and settings | files |
+| `app/guard` | Starts the guardian and replaces it if it dies | |
+| `app/commands` | Command line orders, state dump for the tests | |
 
-## Processus
+## Processes
 
-- **Principal** : un seul fil traite tout. Les événements passent par une file ; un événement reçu pendant un
-  traitement attend son tour. Il n'y a donc ni verrou ni état partagé.
-- **Gardien** (`--surveille <pid>`) : attend la fin du principal. Si celui-ci n'a pas rangé, il rejoue le journal.
-  Un fil du principal le relance s'il est tué (5 fois au plus).
-- **Auxiliaire** (`--bureaux …`) : exécute un appel sur les bureaux virtuels, puis se termine. Délai de 2,5 s. Ces
-  interfaces ont déjà fait tomber le programme qui les appelait.
+- **Main**: a single thread handles everything. Events go through a queue; an event received during a handling
+  waits for its turn. So there is neither lock nor shared state. During a drag, one more thread (`app/watch`) only
+  reads a position and posts a message.
+- **Guardian** (`--guard <pid>`): waits for the end of the main process. If that one did not tidy up, it replays
+  the journal. A thread of the main process restarts it if it is killed (5 times at most).
+- **Helper** (`--desktops …`): makes one call on virtual desktops, then ends. Timeout of 2.5 s. These interfaces
+  have already brought down the program that called them.
 
-## Événements
+## Events
 
-Aucune interrogation périodique. Trois crochets WinEvent globaux (premier plan, déplacement, réduction) et trois
-par fil d'application groupée. Les minuteries sont à un seul coup :
+No periodic polling at rest. Three global WinEvent hooks (foreground, move, minimize) and three per thread of
+grouped application. Timers fire once:
 
-| Minuterie | Délai | Usage |
+| Timer | Delay | Use |
 |---|---|---|
-| `Settle` | 120 ms | fin d'un mouvement : décider du cadre |
-| `Verify` | 120 ms, puis plus long | contrôler le résultat, relancer une application lente |
-| `Follow` | 40 ms | cadence des fenêtres du dessous pendant un redimensionnement |
-| `Display` | 700 ms | après un changement d'écran |
+| `Settle` | 120 ms | end of a movement: decide on the frame |
+| `Verify` | 120 ms, then longer | check the result, ask a slow application again |
+| `Follow` | 40 ms | pace of the other windows when a move has no visible start |
+| `Display` | 700 ms | after a screen change |
 
-## Règles à ne pas casser
+## Moving a group
 
-1. **Journal d'abord.** Si le journal ne peut pas être écrit, aucune fenêtre n'est touchée.
-2. **Jamais d'attente sur une application étrangère.** `SWP_ASYNCWINDOWPOS`, `ShowWindowAsync`, délais courts.
-3. **Un seul endroit ferme une fenêtre étrangère** : `Registry::close`, sur un geste de l'utilisateur, avec trace.
-4. **Un numéro de fenêtre n'est pas une identité.** Comparer le processus et sa date de création (`Identity`).
-5. **Une annonce de Windows peut arriver trop tôt.** Après chaque passage au premier plan, `verify` recontrôle.
-6. **« Cachée » précède « détruite ».** On attend 100 ms avant de conclure qu'une application s'est cachée.
-7. **Un journal appartient à un lancement.** Un gardien en retard ne rejoue pas celui du suivant.
-8. **Un écho n'est pas un geste.** Une application lente obéit en retard. Réduire, rappeler ou ramener à la taille
-   normale passe par `Registry`, qui reconnaît l'effet de nos demandes. Sinon le groupe se réduit et revient en boucle.
-9. **Ne rien bouger tant que la touche Windows est enfoncée** sur une fenêtre ancrée : Win+← puis ↑ se compose.
-10. **La barre refuse le clavier, sauf devant un panneau de Windows** (menu Démarrer, notification), et le décide au
-    survol, avant le clic.
+Another program can only be *asked* to move its window: the window moves when that program reads its messages.
+No API moves several windows of different programs in the same frame (measured in
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md)). So TabSpace does not try to keep them together:
 
-## Interfaces non documentées
+1. **Start** (`EVENT_SYSTEM_MOVESIZESTART`, or drag of the empty part of the bar): `park` sends the inactive
+   windows, all covered by the active one, just outside the screens. `parking_spot` picks a place whose nearest
+   screen stays the same, so neither density nor taskbar button changes. They are neither hidden, minimized nor
+   resized.
+2. **During the drag**: only the active window and the bar move. Windows announces a move once the application has
+   handled it, but shows it before; `watch` therefore reads the position every 2 ms, and the bar does not wait for a
+   busy application.
+3. **End** (`MOVESIZEEND`, capture lost, tab change, detach, death of the window): `drop_group` puts every window at
+   its final place, under the active one, in one request each. `verify` checks.
 
-| Interface | Où | Si elle change |
+Crash in the middle: the journal was written when the windows joined, so guardian or next start bring them back.
+
+## Rules that must hold
+
+1. **Journal first.** If the journal cannot be written, no window is touched.
+2. **Never wait for another program.** `SWP_ASYNCWINDOWPOS`, `ShowWindowAsync`, short timeouts.
+3. **Only one place closes a window of another program**: `Registry::close`, on an action of the user, with a trace.
+4. **A window number is not an identity.** Compare the process and its creation date (`Identity`).
+5. **An announcement of Windows can come too early.** After each change of foreground, `verify` checks again.
+6. **"Hidden" comes before "destroyed".** Wait 100 ms before concluding that an application hid itself.
+7. **A journal belongs to one run.** A late guardian does not replay the journal of the next run.
+8. **An echo is not a gesture.** A slow application obeys late. Minimizing, recalling or restoring goes through
+   `Registry`, which recognizes the effect of our own requests. Otherwise the group minimizes and returns in a loop.
+9. **Move nothing while the Windows key is down** on a snapped window: Win+← then ↑ is one combination.
+10. **The bar refuses the keyboard, except in front of a panel of Windows** (Start menu, notification), and decides
+    it on hover, before the click.
+11. **Whoever parks must bring back.** Every way out of a drag goes through `drop_group` or `leave`, and the request to
+    come back is sent without checking the current position: an earlier request may still be waiting in a hung
+    application.
+
+## Data of version 0.1.0
+
+0.1.0 used French names. `recovery/legacy` handles them at startup, once no other TabSpace runs:
+
+| 0.1.0 | Now | What happens |
 |---|---|---|
-| `IVirtualDesktopManagerInternal`, vues d'application | `spaces`, processus auxiliaire | la commande « nouveau bureau » se grise |
-| `AccentColor`, `ColorPrevalence` (registre) | `platform/theme` | repli sur `DwmGetColorizationColor`, ou couleurs par défaut |
-| `AppsUseLightTheme` (registre) | `platform/theme` | thème clair, réglable à la main |
+| `etat\` | `state\` | the old folder is kept |
+| `reglages.txt` and its keys | `settings.txt` | copied once, translated; unknown lines are kept |
+| `groupes.txt` | `groups.txt` | copied once |
+| `journal.txt` | same name | moved, then replayed: windows left by a crash of 0.1.0 come back |
 
-`IsWindowArranged` est documentée mais absente des bibliothèques d'import : elle est cherchée à l'exécution.
+A file that already exists under its new name is never replaced. Both versions use the same mutex, so they cannot
+run together, and the new program can give orders to a running 0.1.0. The format of the files did not change.
 
-## Préparé, pas construit
+## Undocumented interfaces
 
-- **Vue d'ensemble** : les vignettes DWM (`DwmRegisterThumbnail`) sont documentées. Elle lira les groupes sans
-  changer leur modèle.
-- **Espaces d'application plein écran et de VM** : `Group` porte déjà l'état plein écran ; `spaces` est le seul
-  module à étendre.
-- **Espaces par écran** : Windows change de bureau sur tous les écrans à la fois. Aucune solution documentée.
+| Interface | Where | If it changes |
+|---|---|---|
+| `IVirtualDesktopManagerInternal`, application views | `spaces`, helper process | the "new desktop" command is greyed out |
+| `AccentColor`, `ColorPrevalence` (registry) | `platform/theme` | `DwmGetColorizationColor` instead, or default colors |
+| `AppsUseLightTheme` (registry) | `platform/theme` | light theme, can be set by hand |
+
+`IsWindowArranged` is documented but missing from the import libraries: it is looked up at run time.
+
+## Prepared, not built
+
+- **Overview**: DWM thumbnails (`DwmRegisterThumbnail`) are documented. It will read the groups without changing
+  their model.
+- **Spaces for full-screen applications and VMs**: `Group` already carries the full-screen state; `spaces` is the only
+  module to extend.
+- **Spaces per screen**: Windows changes desktop on every screen at once. No documented solution.
