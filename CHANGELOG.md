@@ -1,6 +1,31 @@
 # Changelog
 
-## Not released
+## 0.1.2 (not released)
+
+### Movement
+
+- **Dragging a group by its bar no longer chokes a busy application.** TabSpace sent one request per move of the mouse;
+  they piled up in Firefox playing a video, which trailed far behind the mouse and stopped responding. Now one request
+  at a time, always for the latest place (`docs/BENCHMARKS.md`). Same for a tab pulled out of the bar.
+- **A frozen application no longer uncovers the other windows of its group.** They used to appear beside it, where the
+  mouse was, at each release. They now wait out of sight until the application responds or another tab is chosen.
+- A frozen application no longer risks leaving its group while Windows hides its window.
+- Stretching a group: the bar keeps its image instead of making a new one at each step, and takes its place, size and
+  drawing at once. It follows the window more closely.
+
+### Recovery
+
+- The guardian survives when TabSpace is ended together with all the processes it started, during a drag for example:
+  the windows come back by themselves. They used to stay outside the screens until the next start.
+
+### Tests
+
+- Five more scenarios: active application frozen before or during a drag, TabSpace killed with its processes.
+- The bench measures the delay between the mouse and the picture, drags by the bar (`BENCH_GRIP`), and films a fast
+  resize (`bench resize`). It runs beside the TabSpace in daily use (`TABSPACE_INSTANCE`), and never uses its groups:
+  without `TABSPACE_DIR`, it takes a folder of its own.
+
+### Other
 
 - TabSpace is open source, under the MIT license.
 - The logo near the clock is as large as its neighbours: no margin around the drawing, and an image of 20 pixels instead

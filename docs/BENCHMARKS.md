@@ -1,10 +1,99 @@
 # Benchmarks
 
-Windows 11 Home build 26300, 26 December 2026. Raw output in [`results/0.1.1/`](results/0.1.1/) and
-[`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
+Windows 11 Home build 26300, 26 December 2026. Raw output in [`results/0.1.2/`](results/0.1.2/),
+[`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
-Contents: [movement of a group](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
+Contents: [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
+
+## Busy applications (0.1.2)
+
+Firefox alone in its profile, playing a full-page 1080p video made on the spot, 1200×700, on the external screen
+(DisplayLink), grouped with two test windows. Same mouse movement for all, three rounds in turn. "Delay" is the age of
+the mouse position that the picture shows. Four figures: median / p95 / p99 / max.
+
+### Dragging
+
+| Drag | Delay of the picture (ms), one line per round | Firefox answers in (ms), median and max |
+|---|---|---|
+| Firefox alone | 36 / 65 / 189 / 221<br>40 / 78 / 146 / 266<br>29 / 48 / 128 / 176 | 8 and 48<br>8 and 56<br>18 and 43 |
+| 0.1.1, by the bar | not measured (another window came in front)<br>245 / 673 / 829 / 868<br>278 / 645 / 696 / 716 | <br>18 and **2009**<br>2016 and **2033** |
+| **0.1.2, by the bar** | 47 / 92 / 108 / 118<br>57 / 109 / 124 / 138<br>80 / 165 / 203 / 286 | 42 and 106<br>64 and 106<br>104 and 233 |
+| 0.1.1, by the title bar | 29 / 51 / 108 / 163<br>47 / 173 / 272 / 299<br>29 / 51 / 61 / 82 | 16 and 47<br>16 and 81<br>20 and 44 |
+| 0.1.2, by the title bar | 48 / 148 / 232 / 250<br>31 / 55 / 104 / 136<br>29 / 54 / 94 / 139 | 17 and 48<br>21 and 52<br>15 and 49 |
+
+An answer of 2 s is the limit of the bench: Firefox had not answered at all. Windows calls it frozen after 5 s.
+
+**Cause.** Firefox needs about 50 ms to digest one move with this video, whoever asks (measured apart: asynchronous,
+synchronous, without redraw, without copy, no difference). TabSpace asked at every move of the mouse, up to 250 times
+per second. The requests piled up; Firefox went through them one by one and read nothing else.
+
+**What was tried**, by the bar, median delay:
+
+| Step | Delay | Firefox answers |
+|---|---|---|
+| 0.1.1: one request per move of the mouse | 323 ms | not for 2 s |
+| Next request as soon as the window has moved | 66 ms | still not for 2 s: always a request waiting |
+| Next request once Firefox has read its messages again | 44 to 65 ms | yes |
+| The same, for the place of the mouse at that very moment (**kept**) | 38 to 80 ms, final rounds included | yes |
+| The same with a higher thread priority | no measurable gain | not kept |
+| Drag handed over to Firefox, as if its title bar was held | does not start: Windows does not pass the pressed button on to another program | not kept |
+
+**What remains.** By the bar, the picture is still 10 to 50 ms later than Firefox alone: a request carries the place of
+the mouse when it leaves, and Firefox may finish something else before reading it. By the title bar, no difference with
+Firefox alone beyond the variation between rounds.
+
+**No moving picture in place of the window** (DWM thumbnail, screen capture). Firefox alone has nearly the same delay;
+a picture would hide the window behind an image that is not updated by anything faster, at the price of a second way to
+show a window, with its own failures. Not tried: the simple solution is close enough to the application alone.
+
+### Reading the position every 2 ms
+
+Drag by the title bar, test windows that take 20 ms per move. Share of the frames where the bar is seen away from the
+window:
+
+| Read every | Frames with the bar away |
+|---|---|
+| **2 ms** (kept) | 10 %, 6 % |
+| 8 ms | 13 %, 17 % |
+| events of Windows only | 80 % |
+
+### Fast resize
+
+`bench resize`: the lower right corner goes back and forth by ±300 px, a little over once per second.
+
+| Window | Case | Delay of the edge (ms), median | Bar edge away from the window edge (px), median | Frames with the bar away | Frames not fully drawn |
+|---|---|---|---|---|---|
+| Test window | alone | 54, 58, 67 | | | 47, 48, 49 % |
+| | 0.1.1 | 76, 63, 67 | 115, 8, 99 | 91, 54, 86 % | 54, 49, 47 % |
+| | **0.1.2** | 72, 65, 57 | **32, 1, 1** | **67, 22, 44 %** | 53, 48, 46 % |
+| Firefox, video | alone | 184, 175, 219 | | | 40, 45, 37 % |
+| | 0.1.1 | 267, 200, 185 | 220, 142, 116 | 65, 69, 68 % | 46, 44, 41 % |
+| | 0.1.2 | 195, 270, 195 | 91, 206, 154 | 66, 69, 68 % | 45, 37, 44 % |
+
+- **The bar is late by less** with an ordinary window. It used to make a new image, with its fonts, at each step, and to
+  change place before its drawing.
+- **The empty areas come from the application.** Windows enlarges the frame at once; Firefox draws the new part up to
+  0.2 s later. Until then that part is transparent and shows what is behind, a dark desktop for example. Firefox alone
+  does the same, as often. TabSpace neither causes nor hides it. The distance between the bar and Firefox in the table
+  is that same area: the bar follows the frame.
+- **Pure black** was seen in one frame out of all these runs, with 0.1.1 and a test window. Not reproduced, so its cause
+  is not established, and it is not declared fixed. The bar was never black.
+
+### At rest
+
+`bench compare`, one group of three test windows, two runs of each version in turn.
+
+| Measure | 0.1.1 | 0.1.2 |
+|---|---|---|
+| Processor at rest, over 15 s | 0 ms, 0 ms | 0 ms, 0 ms |
+| Private memory | 5.5, 5.4 MB | 5.5, 5.5 MB |
+| Click to displayed pixels, median | 46.1, 46.0 ms | 46.2, 46.3 ms |
+| Processor per change of tab | 22.5, 17.7 ms | 7.5, 8.6 ms |
+| Start, until the bar of a group shows (6 more runs) | 77 to 181 ms, median 116 | 96 to 164 ms, median 130 |
+
+The starts overlap: no difference established. The 0.1.1 measured here is the released code plus the separate instance
+name that the bench needs.
 
 ## Movement of a group
 
@@ -193,12 +282,14 @@ Automatic update, Alt+Tab replacement, taskbar grouping and activation on hover 
 
 ## Run the benchmarks again
 
-Close TabSpace first and leave the mouse alone.
+Leave the mouse alone. The bench starts its own TabSpace; the one in daily use can keep running, but costs a little.
 
 ```powershell
 .\bench.exe movement                                          # three test windows
 $env:BENCH_COUNT = '10'; .\bench.exe movement                 # ten
 $env:BENCH_MOVER = 'native'; .\bench.exe movement             # one window, without TabSpace
+$env:BENCH_GRIP = 'bar'; .\bench.exe movement                 # drag by the bar of TabSpace
+.\bench.exe resize                                            # fast resize
 $env:BENCH_MOVER = 'threads'; .\bench.exe movement            # a rejected solution
 $env:BENCH_PRODUCT = 'tabspace'; .\bench.exe compare          # memory, delays, start
 ```
@@ -208,7 +299,10 @@ $env:BENCH_PRODUCT = 'tabspace'; .\bench.exe compare          # memory, delays, 
 | `BENCH_MOVER` | `tabspace` (default), `native`, `windowtabs`, `async`, `sync`, `quiet`, `batch`, `threads`, `park`, `cloak` |
 | `BENCH_COUNT` | number of test windows |
 | `BENCH_SCREEN` | number of the screen, from 0 |
-| `BENCH_WINDOWS` | numbers of real windows to use instead of test windows |
+| `BENCH_WINDOWS` | numbers of real windows to use instead of test windows; with `BENCH_COUNT`, in front of them |
+| `BENCH_GRIP` | `title` (default) or `bar` |
+| `BENCH_SIZE` | size of the windows, `900x600` by default |
+| `BENCH_SLOW` | options of the test windows, for example `heavy=20` |
 | `BENCH_SHOT` | saves the widest frame as a BMP picture; slower, so do not use the figures of that run |
 | `BENCH_WINDOWTABS` | path of `WindowTabs.exe`, in a folder of its own: its settings are overwritten |
 | `BENCH_GROUPS` | number of groups of three windows for `compare` |
