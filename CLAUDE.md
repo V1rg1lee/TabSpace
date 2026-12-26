@@ -1,35 +1,59 @@
-# TabSpace : consignes de développement
+# TabSpace: development guide
 
-Gestionnaire d'espaces de travail pour Windows 11, en Rust. Lire `docs/STATUS.md` d'abord, puis `ARCHITECTURE.md`
-(section « Règles à ne pas casser »).
+Workspace manager for Windows 11, written in Rust. Read `docs/STATUS.md` first, then `ARCHITECTURE.md`
+(section "Rules that must hold").
 
-## Commandes
+## Language: English everywhere in the project
+
+Permanent rule, for every session and contributor. The following are always written in English: source code,
+names (variables, functions, types, modules, files), comments, documentation, test names and descriptions,
+configuration keys, logs, error messages, user interface text, commit messages, branch names, pull requests,
+GitHub Actions workflows, release notes. English is the application's default language.
+
+The only French is the conversation with the owner: explanations, summaries, questions and reports to them are
+always in French.
+
+Renaming a configuration key or a persisted file requires a migration that keeps existing installations working,
+and a test for it.
+
+## Git
+
+- Remote: `https://github.com/V1rg1lee/TabSpace` (private). Never work on `main`; use `fix/…`, `feat/…`, `docs/…`.
+- Atomic commits, Conventional Commits, in English. Push validated work to the development branch.
+- Without the owner's explicit approval: no merge into `main`, force-push, history rewrite, tag or release.
+- Never commit local state (`state/`, `etat/`), logs, recovery journals, executables or personal data.
+
+## Commands
 
 ```powershell
-cargo fmt; cargo clippy --all-targets -- -D warnings; cargo test --lib
-.\construire.ps1          # version optimisée, exécutables copiés ici
-.\essais.ps1 rapides      # scénarios sur de vraies fenêtres ; ne pas toucher la souris
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-features
+.\build.ps1            # optimized build, executables copied here
+.\run-tests.ps1 quick  # scenarios on real windows; do not touch the mouse
 ```
 
-Le dossier de compilation doit avoir un chemin court (`CARGO_TARGET_DIR`), sinon l'éditeur de liens échoue.
+The build folder needs a short path (`CARGO_TARGET_DIR`), otherwise the linker fails.
 
-## Règles
+## Rules
 
-- Code, commentaires et documents en français simple. Pas de titre de fenêtre dans les journaux.
-- Une seule dépendance (`windows-sys`). En ajouter une demande une raison écrite dans `ARCHITECTURE.md`.
-- Chaque bloc `unsafe` porte un commentaire `SAFETY`. Les fenêtres étrangères passent par `platform/window`.
-- Un défaut corrigé reçoit un scénario ou un test qui échouait avant.
-- Ne pas écrire « corrigé » ou « compatible » sans essai. Sinon, « non vérifié » dans `docs/COMPATIBILITY.md`.
+- Plain, short English. No window titles in logs.
+- A single dependency (`windows-sys`). Adding one needs a written reason in `ARCHITECTURE.md`.
+- Every `unsafe` block has a `SAFETY` comment. Windows of other programs go through `platform/window`.
+- A fixed defect gets a scenario or a test that failed before.
+- Do not write "fixed" or "compatible" without a test. Otherwise write "not verified" in `docs/COMPATIBILITY.md`.
+- Movement and latency claims need a measurement of what the screen shows, not only of API calls
+  (`bench movement`, see `docs/BENCHMARKS.md`).
 
-## Interdits sur le PC de l'utilisateur
+## Forbidden on the owner's computer
 
-- Redémarrer ou arrêter l'Explorateur : son dock RustyFiles l'empêche de revenir seul.
-- Changer les réglages du pavé tactile, créer un dépôt public, publier une version, sans accord.
-- Arrêter une application que l'essai n'a pas lancée. Le banc refuse de cliquer hors de ses fenêtres.
+- Restarting or stopping Explorer: the RustyFiles dock prevents it from coming back on its own.
+- Changing touchpad settings, or making the repository public, without approval.
+- Stopping an application the test did not start. The bench refuses to click outside its own windows.
 
-## Essais
+## Tests
 
-- Les scénarios partagent la souris et l'écran : **un seul à la fois**.
-- Un groupe créé par commande n'a pas toujours le droit au premier plan. `trio()` clique donc chaque onglet.
-- « GÊNÉ » : quelqu'un a utilisé la souris pendant l'essai ; le banc recommence.
-- `TABSPACE_TRACE=<fichier>` écrit chaque décision, mais ralentit assez pour cacher certaines courses.
+- Scenarios share the mouse and the screen: **one at a time**.
+- A group created by command does not always get the foreground, so `trio()` clicks every tab.
+- `DISTURBED`: someone used the mouse during the test; the bench tries again.
+- `TABSPACE_TRACE=<file>` records every decision, but slows things enough to hide some races.
