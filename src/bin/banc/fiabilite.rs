@@ -496,17 +496,21 @@ const SNAPS: [(&str, &[u16]); 5] = [
     ("gauche droite", &[VK_LEFT, VK_RIGHT]),
 ];
 
+/// Garde Win enfoncée pendant toute la suite, comme à la main : l'assistant d'ancrage n'apparaît qu'après.
 fn snap_with(keys_of: &[u16]) {
+    only_ours(win::foreground(), "un raccourci");
+    key_part(VK_LWIN, true);
     for &k in keys_of {
-        native(&[VK_LWIN, k]);
-        pause(700);
+        key_part(k, true);
+        key_part(k, false);
+        pause(500);
     }
-    // Referme l'assistant d'ancrage, qui propose les autres fenêtres.
-    if win::foreground().class().starts_with("TabSpaceCobaye") {
-        return;
+    key_part(VK_LWIN, false);
+    pause(500);
+    if !win::foreground().class().starts_with("TabSpaceCobaye") {
+        keys(&[VK_LWIN, VK_ESCAPE]);
+        pause(300);
     }
-    keys(&[VK_LWIN, VK_ESCAPE]);
-    pause(300);
 }
 
 /// Win+flèches : le groupe, barre comprise, occupe la même case qu'une fenêtre seule.

@@ -10,6 +10,9 @@ const ICON_EVERY: Duration = Duration::from_secs(1);
 /// Une fenêtre qui se ferme est d'abord annoncée cachée, puis détruite : on attend pour trancher.
 const HIDDEN_FOR_REAL: Duration = Duration::from_millis(100);
 
+/// Au-delà, une demande de réduction ou de rappel restée sans effet est considérée comme perdue.
+const LOST: Duration = Duration::from_secs(1);
+
 /// Présence d'une fenêtre groupée.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Presence {
@@ -45,6 +48,15 @@ pub(super) struct Member {
     asked: Option<(Asked, Instant)>,
     /// Première fois où la fenêtre a été vue cachée.
     hidden: Option<Instant>,
+    /// Demandes en route : leur effet ne doit pas passer pour un geste de l'utilisateur.
+    minimizing: Option<Instant>,
+    restoring: Option<Instant>,
+    /// Retour à la taille normale demandé : exécuté après une réduction, il ferait réapparaître la fenêtre.
+    unzooming: Option<Instant>,
+}
+
+fn pending(t: Option<Instant>) -> bool {
+    t.is_some_and(|t| t.elapsed() < LOST)
 }
 
 impl Member {
@@ -61,6 +73,9 @@ impl Member {
             stubborn: false,
             asked: None,
             hidden: None,
+            minimizing: None,
+            restoring: None,
+            unzooming: None,
         }
     }
     /// Relit le titre, et l'icône si elle date. Renvoie vrai si la barre doit être redessinée.
@@ -174,6 +189,49 @@ impl Registry {
         m.asked = Some((who, Instant::now()));
         w.request_close();
         true
+    }
+    /// Réduit une fenêtre, sauf si c'est déjà fait ou demandé. Vrai si une demande est partie.
+    pub fn minimize(&mut self, w: Win) -> bool {
+        let Some(m) = self.members.get_mut(&w) else { return false };
+        if pending(m.minimizing) || (w.minimized() && !pending(m.restoring)) {
+            return false;
+        }
+        m.minimizing = Some(Instant::now());
+        w.minimize();
+        true
+    }
+    /// Rappelle une fenêtre réduite, ou sur le point de l'être.
+    pub fn unminimize(&mut self, w: Win) {
+        let Some(m) = self.members.get_mut(&w) else { return };
+        if !pending(m.restoring) && (w.minimized() || pending(m.minimizing)) {
+            m.restoring = Some(Instant::now());
+            w.unminimize();
+        }
+    }
+    /// Ramène une fenêtre agrandie à sa taille normale.
+    pub fn unzoom(&mut self, w: Win) {
+        if let Some(m) = self.members.get_mut(&w) {
+            m.unzooming = Some(Instant::now());
+        }
+        w.unminimize();
+    }
+    /// La fenêtre est affichée à sa taille normale : la demande a été exécutée.
+    pub fn unzoomed(&mut self, w: Win) {
+        if let Some(m) = self.members.get_mut(&w) {
+            m.unzooming = None;
+        }
+    }
+    /// Vrai si la réduction annoncée répond à notre demande.
+    pub fn expected_minimize(&mut self, w: Win) -> bool {
+        self.members.get_mut(&w).is_some_and(|m| pending(m.minimizing.take()))
+    }
+    /// Vrai si le rappel annoncé répond à notre demande.
+    pub fn expected_restore(&mut self, w: Win) -> bool {
+        self.members.get_mut(&w).is_some_and(|m| pending(m.restoring.take()) | pending(m.unzooming.take()))
+    }
+    /// Vrai si une fenêtre est réduite ou va l'être.
+    pub fn going_down(&self, w: Win) -> bool {
+        w.minimized() || self.members.get(&w).is_some_and(|m| pending(m.minimizing))
     }
     pub fn presence(&mut self, w: Win) -> Presence {
         let Some(m) = self.members.get_mut(&w).filter(|m| m.id.holds()) else { return Presence::Gone };

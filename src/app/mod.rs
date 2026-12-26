@@ -139,6 +139,8 @@ struct Group {
     canvas: Option<Canvas>,
     /// Partie visible commune aux fenêtres du groupe.
     frame: Rect,
+    /// Dernier cadre décidé à la fin d'un mouvement.
+    settled: Rect,
     maximized: Option<Maximized>,
     /// Fenêtre à qui l'on vient de demander de quitter l'état agrandi : son ancien état, encore
     /// visible un instant, ne doit pas passer pour un clic de l'utilisateur.
@@ -492,6 +494,25 @@ impl App {
             }
             return;
         };
+        if ev == EVENT_OBJECT_LOCATIONCHANGE && !w.zoomed() && !w.minimized() {
+            self.reg.unzoomed(w);
+        }
+        // L'effet de nos propres demandes, parfois tardif, ne change pas l'état du groupe : c'est la
+        // fenêtre qui s'y conforme.
+        if ev == EVENT_SYSTEM_MINIMIZESTART && self.reg.expected_minimize(w) {
+            if !self.groups[g].minimized {
+                self.reg.unminimize(w);
+                self.arm(g, Timer::Verify, SETTLE_MS);
+            }
+            return;
+        }
+        if ev == EVENT_SYSTEM_MINIMIZEEND && self.reg.expected_restore(w) {
+            if self.groups[g].minimized {
+                self.reg.minimize(w);
+            }
+            self.arm(g, Timer::Verify, SETTLE_MS);
+            return;
+        }
         let active = self.groups[g].tabs.active() == w;
         match ev {
             EVENT_OBJECT_DESTROY => self.leave(w, Why::Destroyed),
@@ -521,7 +542,9 @@ impl App {
             EVENT_SYSTEM_MINIMIZESTART if !self.groups[g].minimized => {
                 self.groups[g].minimized = true;
                 self.show_bar(g, false);
-                self.groups[g].tabs.items().iter().filter(|&&o| o != w).for_each(|o| o.minimize());
+                for &o in self.groups[g].tabs.items().iter().filter(|&&o| o != w) {
+                    self.reg.minimize(o);
+                }
                 self.groups[g].tries = 0;
                 self.arm(g, Timer::Verify, SETTLE_MS * 2);
             }

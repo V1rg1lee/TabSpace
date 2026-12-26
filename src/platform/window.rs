@@ -18,6 +18,7 @@ use windows_sys::Win32::System::Threading::{
     PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE, QueryFullProcessImageNameW, WaitForSingleObject,
 };
 use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LWIN, VK_RWIN};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW,
     GetClassNameW, GetCursorPos, GetForegroundWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect,
@@ -468,6 +469,12 @@ pub fn cursor() -> (i32, i32) {
     // SAFETY: `p` est valide en écriture.
     unsafe { GetCursorPos(&mut p) };
     (p.x, p.y)
+}
+
+/// Vrai si une touche Windows est enfoncée.
+pub fn windows_key_down() -> bool {
+    // SAFETY: appel sans pointeur.
+    [VK_LWIN, VK_RWIN].iter().any(|&k| unsafe { GetAsyncKeyState(k.into()) } < 0)
 }
 
 pub fn foreground() -> Win {

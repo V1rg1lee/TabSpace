@@ -141,6 +141,16 @@ fn keys(codes: &[u16]) {
     send(&down.chain(up).collect::<Vec<_>>());
 }
 
+/// Enfonce ou relâche une seule touche.
+fn key_part(vk: u16, down: bool) {
+    let ext = if [VK_RIGHT, VK_LEFT, VK_DOWN, VK_UP, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
+    let up = if down { 0 } else { KEYEVENTF_KEYUP };
+    send(&[INPUT {
+        r#type: INPUT_KEYBOARD,
+        Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: vk, dwFlags: ext | up, ..Default::default() } },
+    }]);
+}
+
 /// Refuse d'agir ailleurs que sur les fenêtres du banc : les vôtres ne reçoivent ni clic ni touche.
 fn only_ours(w: Win, what: &str) {
     let class = w.class();

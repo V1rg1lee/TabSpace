@@ -127,12 +127,14 @@ impl App {
         let m = Monitor::at_rect(frame);
         let id = self.next_id;
         self.next_id += 1;
+        let frame = fit_below_bar(frame, m.work, self.bar_height(m.dpi));
         self.groups.push(Group {
             id,
             tabs,
             bar: create_window("TabSpaceBarre", WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW),
             canvas: None,
-            frame: fit_below_bar(frame, m.work, self.bar_height(m.dpi)),
+            frame,
+            settled: frame,
             maximized: None,
             unzooming: None,
             settling: false,

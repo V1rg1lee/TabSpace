@@ -1,0 +1,60 @@
+# État au 26 décembre 2026, version 0.1.0
+
+## En bref
+
+@BREF@
+
+## Fenêtres disparues : ce que l'on sait
+
+Le 25 décembre, une fenêtre Calculatrice et deux fenêtres RustyFiles, ouvertes pour les essais, ont disparu.
+**La cause n'est pas trouvée. Le problème n'est pas déclaré résolu.**
+
+Établi :
+
+- Le journal de RustyFiles et ceux de Windows ne disent rien de ces fermetures.
+- La Calculatrice a disparu entre l'arrêt forcé de l'Explorateur et l'essai suivant, son programme toujours en
+  marche. C'est compatible avec une fenêtre morte avec l'Explorateur, sans le prouver.
+- Les écrans se sont débranchés à 23 h 05, sans doute une mise en veille. Cela explique le changement de résolution
+  constaté ce soir-là, pas les disparitions.
+- Le prototype fermait une fenêtre dès l'appui sur la croix d'un onglet, sans trace, et sur un clic du milieu commencé
+  ailleurs. C'est une cause **possible**, non démontrée. Les deux défauts sont corrigés et testés.
+
+Désormais, chaque départ est écrit dans `etat\diagnostic.log` avec sa raison et l'origine d'une éventuelle demande
+de fermeture. @ENDURANCE@
+
+## Réduction incomplète
+
+@REDUCTION@
+
+## Points à traiter, par priorité
+
+**P1 : à régler avant un usage quotidien sans réserve**
+
+| # | Point | État |
+|---|---|---|
+| 1 | Disparitions de fenêtres inexpliquées | instrumenté, à surveiller en usage réel |
+| 2 | Vrai redémarrage de Windows avec des groupes mémorisés | non essayé |
+| 3 | Application lancée en administrateur | refus programmé, non essayé |
+@P1@
+
+**P2 : gênant, contournement possible**
+
+| # | Point | État |
+|---|---|---|
+| 4 | L'assistant d'ancrage propose les autres onglets du groupe | Échap le ferme ; pas de solution documentée |
+| 5 | La barre n'existe pas pour le Narrateur | UI Automation à écrire |
+| 6 | Un bureau peut rester orphelin si Windows répond après le délai de 2,5 s | rare ; à fermer dans Win+Tab |
+| 7 | Si l'application active plante, Windows choisit la fenêtre qui reçoit le clavier | voulu : forcer séparerait l'image et le clavier |
+| 8 | F11 dans Firefox | non essayé dans un groupe |
+
+**P3 : confort**
+
+| # | Point |
+|---|---|
+| 9 | Pas de démarrage avec Windows |
+| 10 | La barre disparaît puis réapparaît pendant l'animation entre bureaux |
+| 11 | Alt+Tab montre chaque fenêtre du groupe |
+
+## Essais
+
+Résultats du 26 décembre, détail dans `docs/resultats/`. @ESSAIS@

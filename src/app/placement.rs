@@ -50,8 +50,12 @@ impl App {
                 continue;
             }
             // Les bordures ne sont justes qu'une fois l'état normal atteint : `verify` placera ensuite.
-            if w.minimized() || (w.zoomed() && (max.is_none() || gr.unzooming == Some(w))) {
-                w.unminimize();
+            if self.reg.going_down(w) {
+                self.reg.unminimize(w);
+                continue;
+            }
+            if w.zoomed() && (max.is_none() || gr.unzooming == Some(w)) {
+                self.reg.unzoom(w);
                 continue;
             }
             let target = if self.reg.rigid(w) {
@@ -141,6 +145,11 @@ impl App {
         if self.still_unzooming(g, active) {
             return self.arm(g, Timer::Verify, SETTLE_MS);
         }
+        let snapped = active.arranged();
+        if snapped && win::windows_key_down() {
+            // Win+← puis ↑ : bouger la fenêtre entre deux touches ferait perdre le fil à Windows.
+            return self.arm(g, Timer::Settle, SETTLE_MS);
+        }
         let gr = &self.groups[g];
         let Some(v) = active.visible_rect() else { return };
         let m = Monitor::at_rect(v);
@@ -152,7 +161,7 @@ impl App {
                 let owner = Some(active).filter(|w| !self.reg.stubborn(*w));
                 if owner.is_none() {
                     leaving = Some(active);
-                    active.unminimize();
+                    self.reg.unzoom(active);
                 }
                 (Some(Maximized { owner, before: gr.frame }), full)
             }
@@ -163,9 +172,12 @@ impl App {
             Some(x) if x.owner != Some(active) && v.close_to(full, 1) => (Some(x), full),
             _ if self.reg.rigid(active) => (None, gr.frame),
             _ if gr.settling => (None, gr.frame),
+            // Fenêtre tout juste ancrée : la barre se loge dans la case, sans déborder sur celle du dessus.
+            _ if snapped && v.t != gr.settled.t => (None, Rect { t: v.t + bar, ..v }),
             _ => (None, fit_below_bar(v, m.work, bar)),
         };
         let gr = &mut self.groups[g];
+        gr.settled = frame;
         gr.unzooming = leaving;
         gr.maximized = maximized;
         if mem::replace(&mut gr.frame, frame) != frame {
@@ -204,7 +216,7 @@ impl App {
         {
             self.reg.set_stubborn(w);
             gr.unzooming = Some(w);
-            w.unminimize();
+            self.reg.unzoom(w);
             return self.arm(g, Timer::Verify, SETTLE_MS);
         }
         if off.is_empty() {
@@ -257,10 +269,13 @@ impl App {
         gr.tries += 1;
         let tries = gr.tries;
         for w in left {
+            // Une application lente n'a pas encore obéi : lui répéter la demande ne sert à rien.
+            if !self.reg.minimize(w) {
+                continue;
+            }
             let hung = if w.hung() { " (ne répond pas)" } else { "" };
             let who = self.reg.get(w).map(Member::label).unwrap_or_default();
             self.diary.note(&format!("réduction incomplète, essai {tries} : {who}{hung}"));
-            w.minimize();
         }
         if tries < 6 {
             self.arm(g, Timer::Verify, SETTLE_MS << tries.min(3));
@@ -288,6 +303,7 @@ impl App {
         } else {
             fit_below_bar(bring_into(v, m.work), m.work, bar)
         };
+        gr.settled = gr.frame;
         gr.interactive = false;
         gr.tries = 0;
         self.align(g);
