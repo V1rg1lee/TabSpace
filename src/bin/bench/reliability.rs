@@ -746,6 +746,13 @@ pub fn endurance() -> Check {
                     diary(log)
                 );
                 wins.iter().take(if alone { wins.len() } else { 1 }).for_each(|w| w.show_async(SW_RESTORE));
+                // Nobody can minimize a window that is not back yet: Windows would ignore the request.
+                ensure!(
+                    until(|| wins.iter().all(|w| !w.minimized())),
+                    "round {turns}: still minimized {:?}\n{}",
+                    wins.iter().filter(|w| w.minimized()).map(|&w| name(w)).collect::<Vec<_>>(),
+                    diary(log)
+                );
             }
             _ if !alone && kills < 3 => {
                 last = "TabSpace killed, repaired, restarted";

@@ -285,7 +285,8 @@ pub fn movement() -> Check {
         "windowtabs" => Mover::WindowTabs(compare::launch(false, std::slice::from_ref(&copy))?),
         other => Mover::Lab(other.to_owned()),
     };
-    pause(if matches!(mover, Mover::WindowTabs(_)) { 3500 } else { 1200 });
+    // WindowTabs is still busy long after its tabs appear.
+    pause(if matches!(mover, Mover::WindowTabs(_)) { 10_000 } else { 1200 });
     wins.iter().rev().for_each(|w| raise(*w));
     pause(500);
     // The window on top leads, whatever order the product chose.
@@ -311,8 +312,30 @@ pub fn movement() -> Check {
     let work = Monitor::at_rect(place).work;
     let _backdrop = Backdrop::behind(lowest(&all), work);
     pause(300);
-    let frame = wins[0].visible_rect().ok_or("the active window is gone")?;
     let (gx, gy) = grip(wins[0]).ok_or("no draggable point in the title bar")?;
+    let home = |w: &Win| w.visible_rect().zip(wins[0].visible_rect()).is_some_and(|(a, b)| a == b);
+    // One drag for nothing: the first one of a program also pays for its start.
+    let on_group = || {
+        // SAFETY: call without pointers.
+        Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x: gx, y: gy }), GA_ROOT) }) == wins[0]
+    };
+    ensure!(on_group(), "another window covers the title bar");
+    move_to(gx, gy);
+    pause(30);
+    button(MOUSEEVENTF_LEFTDOWN);
+    pause(60);
+    let warming = Instant::now();
+    while warming.elapsed().as_secs_f64() < 1.0 {
+        let (dx, dy) = path(warming.elapsed().as_secs_f64());
+        move_to(gx + dx, gy + dy);
+        sleep(Duration::from_millis(4));
+    }
+    move_to(gx, gy);
+    pause(30);
+    button(MOUSEEVENTF_LEFTUP);
+    until(|| wins.iter().all(home));
+    pause(1500);
+    let frame = wins[0].visible_rect().ok_or("the active window is gone")?;
     let lab = match &mover {
         Mover::Lab(name) => Some(Lab::start(name, wins[0], &wins[1..])?),
         _ => None,
@@ -400,11 +423,7 @@ pub fn movement() -> Check {
 
     let cpu = compare::usage(&pids);
     let (total, idle) = busy();
-    let grip_window = {
-        // SAFETY: call without pointers.
-        Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x: gx, y: gy }), GA_ROOT) })
-    };
-    ensure!(grip_window == wins[0], "another window covers the title bar");
+    ensure!(on_group(), "another window covers the title bar");
     move_to(gx, gy);
     pause(30);
     button(MOUSEEVENTF_LEFTDOWN);
@@ -432,7 +451,6 @@ pub fn movement() -> Check {
     let after = compare::usage(&pids);
     let (total_after, idle_after) = busy();
     let released = Instant::now();
-    let home = |w: &Win| w.visible_rect().zip(wins[0].visible_rect()).is_some_and(|(a, b)| a == b);
     let back = until(|| wins.iter().all(home));
     let back_ms = released.elapsed().as_millis();
     pause(300);
@@ -497,6 +515,8 @@ pub fn movement() -> Check {
     println!("    active window: {} moves", lags(&samples, 0).2);
     let mut gaps: Vec<f64> = frames.windows(2).map(|f| f[1].ms - f[0].ms).collect();
     let still = across.windows(2).filter(|f| f[0].group == f[1].group).count();
+    // Something hides the backdrop: a trailing of 0 px would mean nothing.
+    ensure!(still * 10 < across.len() * 9, "the camera does not see the group move");
     println!(
         "    frame time (ms): {}; {still} of {} frames without progress; {missed} not filmed",
         quantiles(&mut gaps),
