@@ -1,4 +1,4 @@
-# Status on 26 December 2026, version 0.1.1 (candidate)
+# Status on 26 December 2026, version 0.1.1
 
 ## In short
 
@@ -6,7 +6,7 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. Several rem
 exclusions, keyboard Snap and Win+D work. A group now moves as one window. On the final build, 49 scenarios
 out of 50 pass; the last one, a click on a tab while the Start menu opens, fails about once in ten runs.
 
-Development branch `fix/group-movement`, not merged into `main`, nothing released.
+The group movement is merged into `main`. The version is tagged `v0.1.1`; no release is published.
 
 ## Movement of a group
 

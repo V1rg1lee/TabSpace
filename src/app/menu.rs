@@ -203,8 +203,7 @@ impl App {
             uID: 1,
             uFlags: NIF_ICON | NIF_MESSAGE | NIF_TIP,
             uCallbackMessage: TRAY,
-            // SAFETY: system icon, never freed.
-            hIcon: unsafe { LoadIconW(ptr::null_mut(), IDI_APPLICATION) },
+            hIcon: icon::logo(),
             ..Default::default()
         };
         fill(&mut d.szTip, "TabSpace");

@@ -127,6 +127,12 @@ run together, and the new program can give orders to a running 0.1.0. The format
 
 `IsWindowArranged` is documented but missing from the import libraries: it is looked up at run time.
 
+## Logo
+
+`assets/tabspace.svg` is the source, `assets/tabspace.ico` holds the ten sizes Windows asks for. `build.rs` puts the
+`.ico` into `tabspace.exe`: it writes the resource file itself, so no resource compiler and no dependency are needed.
+`tests/icon.rs` checks that Windows finds it. After a change of the drawing, both files must be replaced.
+
 ## Prepared, not built
 
 - **Overview**: DWM thumbnails (`DwmRegisterThumbnail`) are documented. It will read the groups without changing

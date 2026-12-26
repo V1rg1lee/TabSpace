@@ -1,3 +1,5 @@
+<img src="assets/tabspace.svg" alt="" width="96">
+
 # TabSpace
 
 Workspace manager for Windows 11: tabs that gather the windows of any applications. Development version 0.1.1,
