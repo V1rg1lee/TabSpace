@@ -58,6 +58,7 @@ fn main() {
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
     let args: Vec<String> = env::args().skip(1).collect();
     match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
+        [app::guard::START, pid] => std::process::exit(app::guard::start(pid) as i32),
         [app::guard::ARG, pid] => watch(pid.parse().unwrap_or(0)),
         [Helper::ARG, ..] => std::process::exit(i32::from(!spaces::serve(&args[1..]))),
         // While running, TabSpace returns the windows itself when it stops.
