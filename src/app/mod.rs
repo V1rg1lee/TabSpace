@@ -54,13 +54,13 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     DispatchMessageW, EVENT_OBJECT_CLOAKED, EVENT_OBJECT_DESTROY, EVENT_OBJECT_HIDE, EVENT_OBJECT_LOCATIONCHANGE,
     EVENT_OBJECT_NAMECHANGE, EVENT_OBJECT_UNCLOAKED, EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_MINIMIZEEND,
     EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MOVESIZEEND, EVENT_SYSTEM_MOVESIZESTART, GA_ROOTOWNER, GetAncestor,
-    GetMessageW, IDC_ARROW, IDI_APPLICATION, KillTimer, LoadCursorW, LoadIconW, MA_NOACTIVATE, MSG, PostMessageW,
-    PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SW_HIDE, SW_SHOWNOACTIVATE, SetTimer, ShowWindow,
-    TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, TranslateMessage, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
-    WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_COPYDATA, WM_DISPLAYCHANGE, WM_DWMCOLORIZATIONCOLORCHANGED,
-    WM_ENDSESSION, WM_HOTKEY, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE,
-    WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_QUERYENDSESSION, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCOLORCHANGE, WM_TIMER,
-    WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
+    GetMessageW, IDC_ARROW, IDI_APPLICATION, KillTimer, LoadCursorW, LoadIconW, MA_ACTIVATE, MA_NOACTIVATE, MSG,
+    PostMessageW, PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SW_HIDE, SW_SHOWNOACTIVATE, SetTimer,
+    ShowWindow, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, TranslateMessage, WINEVENT_OUTOFCONTEXT,
+    WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_COPYDATA, WM_DISPLAYCHANGE,
+    WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_HOTKEY, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN,
+    WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_QUERYENDSESSION, WM_RBUTTONUP, WM_SETTINGCHANGE,
+    WM_SYSCOLORCHANGE, WM_TIMER, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
 };
 
 /// Partie de la barre glissée sous la fenêtre, pour remplir ses coins arrondis.
@@ -232,7 +232,10 @@ const fn low(l: LPARAM) -> (i32, i32) {
 
 unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
-        WM_MOUSEACTIVATE => return MA_NOACTIVATE as LRESULT,
+        WM_MOUSEACTIVATE => {
+            let refuse = Win::from_hwnd(h).refuses_activation();
+            return if refuse { MA_NOACTIVATE } else { MA_ACTIVATE } as LRESULT;
+        }
         WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_MBUTTONDOWN | WM_MBUTTONUP | WM_RBUTTONUP | WM_MOUSELEAVE => {
             let (x, y) = low(l);
             dispatch(Event::Bar(m, Win::from_hwnd(h), x, y));
@@ -303,6 +306,12 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         _ => return unsafe { DefWindowProcW(h, m, w, l) },
     }
     0
+}
+
+/// Vrai si une notification ou un panneau de Windows a le clavier. Windows refuse alors d'activer l'onglet
+/// choisi, sauf si la barre elle-même a été activée par le clic.
+fn shell_panel_in_front() -> bool {
+    win::foreground().class() == "Windows.UI.Core.CoreWindow"
 }
 
 fn create_window(class: &str, ex: u32) -> Win {
@@ -464,7 +473,9 @@ impl App {
             self.sweep();
             let w = root_owner(w);
             if let Some((_, t)) = self.pending.take_if(|p| p.0 == w) {
-                self.stats.switches.push(t.elapsed().as_secs_f64() * 1000.0);
+                if self.stats.switches.len() < 1000 {
+                    self.stats.switches.push(t.elapsed().as_secs_f64() * 1000.0);
+                }
             } else if let Some((next, t)) = self.pending
                 && t.elapsed() < STALE
                 && self.group_of(next).is_some()

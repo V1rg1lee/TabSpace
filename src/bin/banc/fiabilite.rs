@@ -550,6 +550,43 @@ pub fn snap() -> Check {
     iso.untouched()
 }
 
+/// Un panneau de Windows (menu Démarrer, notification) a le clavier : un clic sur un onglet l'active quand même.
+pub fn shell_panel() -> Check {
+    let panel = || win::foreground().class() == "Windows.UI.Core.CoreWindow";
+    if panel() {
+        // Menu resté ouvert : la touche Windows le referme.
+        keys(&[VK_LWIN]);
+        ensure!(until(|| !panel()), "un panneau de Windows était déjà ouvert");
+        pause(500);
+    }
+    let _s = trio()?;
+    for i in 0..3 {
+        keys(&[VK_LWIN]);
+        let open = until(panel);
+        pause(400);
+        let front_before = front();
+        let g = one()?;
+        // Le premier onglet : les autres peuvent être cachés par le menu.
+        let (x, y) = g.tab_point(0);
+        click(x, y);
+        let done = until(|| win::foreground() == g.tabs[0].0);
+        println!("    panneau devant : {open} ({front_before}), essai {i}, onglet activé : {done}");
+        ensure!(open, "le menu Démarrer ne s'est pas ouvert ({front_before})");
+        ensure!(done, "essai {i} : onglet non activé (devant : {})", front());
+        steady()?;
+        println!("    après l'onglet 0 : {} ; onglets en {:?} et {:?}", front(), g.tab_point(0), g.tab_point(2));
+        let (x, y) = g.tab_point(2);
+        // SAFETY: appel sans pointeur.
+        let under = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
+        ensure!(until(|| Some(under()) == g.bar), "essai {i} : le panneau ne se referme pas ({})", front());
+        click(x, y);
+        ensure!(until(|| win::foreground() == g.tabs[2].0), "essai {i} : clic suivant sans effet");
+        println!("    après l'onglet 2 : {}", front());
+        ensure!(one()?.bar.is_some_and(Win::refuses_activation), "la barre est restée activable");
+    }
+    Ok(())
+}
+
 /// Win+D : le groupe disparaît, puis revient entier.
 pub fn show_desktop() -> Check {
     let iso = Isolated::enter()?;

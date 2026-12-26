@@ -9,7 +9,7 @@ $series = [ordered]@{
     rapides = 'onglets', 'deplacer', 'agrandir', 'reduire', 'detacher', 'fermer', 'croix', 'clavier', 'compacte'
     pannes  = 'plantage', 'double-plantage', 'gardien', 'gardien-tardif', 'journal-perime', 'application-tuee', 'cachee', 'reductions', 'quitter'
     groupes = 'memoire', 'fin-session', 'exclusion', 'recouvert', 'difficiles', 'ecrans', 'affichage', 'rapide', 'latence', 'selecteur', 'dialogues', 'auxiliaire'
-    bureaux = 'bureaux', 'plantage-bureaux', 'geste', 'ancrage', 'win-d'
+    bureaux = 'bureaux', 'plantage-bureaux', 'geste', 'ancrage', 'win-d', 'panneau'
 }
 $liste = if ($serie -eq 'tout') { $series.Values | ForEach-Object { $_ } } else { $series[$serie] }
 $env:BANC_PATIENCE = '300'

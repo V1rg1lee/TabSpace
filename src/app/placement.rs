@@ -17,7 +17,9 @@ impl App {
         } else if !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
             w.place(frame, ZOrder::Keep);
         }
-        if !w.activate() && win::foreground() != w {
+        let done = w.activate();
+        self.groups[g].bar.allow_activation(false);
+        if !done && win::foreground() != w {
             // Windows réserve le premier plan au programme que l'utilisateur vient d'utiliser. En cas
             // de refus, la barre ne doit pas annoncer un onglet qui n'est pas affiché.
             self.pending = None;

@@ -136,6 +136,7 @@ impl App {
         let tab = |i: usize| self.groups[g].tabs.items()[i];
         match (m, hit) {
             (WM_MOUSEMOVE | WM_MOUSELEAVE, _) => {
+                bar.allow_activation(m == WM_MOUSEMOVE && shell_panel_in_front());
                 let hover = if m == WM_MOUSELEAVE { None } else { hit };
                 if self.groups[g].hover.is_none() && hover.is_some() {
                     let size = mem::size_of::<TRACKMOUSEEVENT>() as u32;

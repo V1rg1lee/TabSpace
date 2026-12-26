@@ -1139,6 +1139,7 @@ fn main() {
         ("affichage", fiabilite::display_change),
         ("ancrage", fiabilite::snap),
         ("win-d", fiabilite::show_desktop),
+        ("panneau", fiabilite::shell_panel),
         ("comparer", comparer::compare),
         ("endurance", fiabilite::endurance),
     ];

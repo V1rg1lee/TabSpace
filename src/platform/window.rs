@@ -25,9 +25,9 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     GetWindowTextW, GetWindowThreadProcessId, HICON, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible,
     IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE,
     SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING,
-    SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SetForegroundWindow, SetWindowPlacement, SetWindowPos,
-    ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW,
-    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_THICKFRAME,
+    SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement,
+    SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION,
+    WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_THICKFRAME,
 };
 
 /// Identifiant d'une fenêtre, éventuellement périmé : chaque appel tolère une fenêtre disparue.
@@ -262,6 +262,17 @@ impl Win {
         let flags = SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING | extra;
         // SAFETY: appel sans pointeur sur une fenêtre de ce fil.
         unsafe { SetWindowPos(self.hwnd(), after, r.l, r.t, r.w(), r.h(), flags) };
+    }
+    pub fn refuses_activation(self) -> bool {
+        self.long(GWL_EXSTYLE) & WS_EX_NOACTIVATE != 0
+    }
+    /// Permet ou non à un clic d'activer une fenêtre de TabSpace. À décider avant le clic.
+    pub fn allow_activation(self, on: bool) {
+        if on == self.refuses_activation() {
+            let ex = self.long(GWL_EXSTYLE) ^ WS_EX_NOACTIVATE;
+            // SAFETY: change un style d'une fenêtre de ce fil.
+            unsafe { SetWindowLongPtrW(self.hwnd(), GWL_EXSTYLE, ex as isize) };
+        }
     }
     pub fn show_async(self, cmd: i32) {
         // SAFETY: appel sans pointeur, sans attente.
