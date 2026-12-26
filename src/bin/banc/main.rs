@@ -39,6 +39,7 @@ macro_rules! ensure {
 
 mod comparer;
 mod fiabilite;
+mod movement;
 
 /// Processus du produit mesuré par `comparer`, dont les fenêtres peuvent aussi être cliquées.
 static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
@@ -1142,6 +1143,7 @@ fn main() {
         ("win-d", fiabilite::show_desktop),
         ("panneau", fiabilite::shell_panel),
         ("comparer", comparer::compare),
+        ("movement", movement::movement),
         ("endurance", fiabilite::endurance),
         ("menage-bureaux", fiabilite::remove_empty_desktops),
     ];

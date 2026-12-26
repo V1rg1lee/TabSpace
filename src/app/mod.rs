@@ -39,6 +39,7 @@ use std::{fs, mem, ptr};
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::System::Threading::SetProcessShutdownParameters;
 use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
 use windows_sys::Win32::UI::Controls::WM_MOUSELEAVE;
@@ -87,7 +88,8 @@ enum Timer {
 
 #[derive(Debug)]
 enum Event {
-    Win(u32, Win),
+    /// Event, window, and the tick count when Windows raised it.
+    Win(u32, Win, u32),
     Bar(u32, Win, i32, i32),
     Captured(u32),
     Timer(usize),
@@ -164,6 +166,40 @@ struct Stats {
     events: u64,
     renders: u64,
     switches: Vec<f64>,
+    moves: Moves,
+}
+
+/// What a dragged window costs TabSpace, one entry per position change received.
+#[derive(Debug, Default)]
+struct Moves {
+    /// Milliseconds between Windows raising the event and TabSpace starting on it (10 to 16 ms steps).
+    delivery: Vec<f64>,
+    /// Milliseconds spent on it.
+    handling: Vec<f64>,
+    /// Requests to reposition a window of another program.
+    requests: u64,
+}
+
+impl Moves {
+    fn record(&mut self, raised: u32, start: Instant) {
+        if self.handling.len() < 20_000 {
+            // SAFETY: call without arguments.
+            let late = unsafe { GetTickCount() }.wrapping_sub(raised);
+            let spent = start.elapsed().as_secs_f64() * 1000.0;
+            self.delivery.push((f64::from(late as i32) - spent).max(0.0));
+            self.handling.push(spent);
+        }
+    }
+    fn summary(&self) -> String {
+        let of = |v: &[f64]| {
+            let mut v = v.to_vec();
+            v.sort_by(f64::total_cmp);
+            let at = |q: f64| v.get(((v.len().max(1) - 1) as f64 * q) as usize).copied().unwrap_or_default();
+            format!("{:.2}/{:.2}/{:.2}", at(0.5), at(0.95), at(1.0))
+        };
+        let (n, a, b) = (self.handling.len(), of(&self.delivery), of(&self.handling));
+        format!("moves n={n} delivery={a} handling={b} requests={}", self.requests)
+    }
 }
 
 #[derive(Debug)]
@@ -221,9 +257,9 @@ fn dispatch(ev: Event) {
     }
 }
 
-unsafe extern "system" fn on_win_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, _: u32) {
+unsafe extern "system" fn on_win_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, at: u32) {
     if object == 0 && child == 0 && !h.is_null() {
-        dispatch(Event::Win(ev, Win::from_hwnd(h)));
+        dispatch(Event::Win(ev, Win::from_hwnd(h), at));
     }
 }
 
@@ -376,7 +412,13 @@ impl App {
             self.note(&format!("{ev:x?}"));
         }
         match ev {
-            Event::Win(ev, w) => self.on_window(ev, w),
+            Event::Win(ev, w, at) => {
+                let t = Instant::now();
+                self.on_window(ev, w);
+                if ev == EVENT_OBJECT_LOCATIONCHANGE {
+                    self.stats.moves.record(at, t);
+                }
+            }
             Event::Bar(m, bar, x, y) => return self.on_bar(m, bar, x, y),
             Event::Captured(m) => self.on_captured(m),
             Event::Timer(id) => self.on_timer(id),

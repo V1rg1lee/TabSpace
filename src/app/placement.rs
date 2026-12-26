@@ -119,6 +119,7 @@ impl App {
                 for &w in self.groups[g].tabs.items() {
                     if w != active && !w.hung() && !self.reg.rigid(w) {
                         w.place(now, ZOrder::Below(bar));
+                        self.stats.moves.requests += 1;
                     }
                 }
             }

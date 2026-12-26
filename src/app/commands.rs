@@ -64,6 +64,7 @@ impl App {
             self.spaces_ok,
             self.waiting.iter().map(|a| a.missing().len()).sum::<usize>()
         );
+        let _ = writeln!(s, "{}", st.moves.summary());
         let ms: Vec<String> = st.switches.iter().map(|v| format!("{v:.2}")).collect();
         let _ = writeln!(s, "switches {}", ms.join(" "));
         for g in &self.groups {

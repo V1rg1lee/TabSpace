@@ -17,9 +17,9 @@ use windows_sys::Win32::System::Threading::{
 use windows_sys::Win32::UI::WindowsAndMessaging::{EnumWindows, GetWindowRect};
 
 /// Produit mesuré : son processus principal et ses auxiliaires.
-struct Product {
-    main: Child,
-    pids: Vec<u32>,
+pub struct Product {
+    pub main: Child,
+    pub pids: Vec<u32>,
     is_tabspace: bool,
 }
 
@@ -57,7 +57,7 @@ fn windows_of(pids: &[u32]) -> Vec<(Win, Rect)> {
 }
 
 /// Barre d'onglets : fenêtre du produit posée au bord haut de `under`.
-fn strip(pids: &[u32], under: Win) -> Option<(Win, Rect)> {
+pub fn strip(pids: &[u32], under: Win) -> Option<(Win, Rect)> {
     let v = under.visible_rect()?;
     windows_of(pids)
         .into_iter()
@@ -66,7 +66,7 @@ fn strip(pids: &[u32], under: Win) -> Option<(Win, Rect)> {
 }
 
 /// (temps processeur en ms, mémoire privée, ensemble de travail) cumulés.
-fn usage(pids: &[u32]) -> (f64, f64, f64) {
+pub fn usage(pids: &[u32]) -> (f64, f64, f64) {
     let mut sum = (0.0, 0.0, 0.0);
     for &pid in pids {
         // SAFETY: droits de lecture ; poignée fermée par `Handle` ; structures de la taille annoncée.
@@ -108,7 +108,7 @@ fn json_path(p: &Path) -> String {
     p.display().to_string().replace('\\', "\\\\")
 }
 
-fn launch(is_tabspace: bool, guinea: &[PathBuf]) -> Result<Product, String> {
+pub fn launch(is_tabspace: bool, guinea: &[PathBuf]) -> Result<Product, String> {
     let main = if is_tabspace {
         Command::new(exe("tabspace.exe")).spawn()
     } else {
