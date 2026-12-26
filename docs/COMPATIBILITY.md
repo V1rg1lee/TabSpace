@@ -1,54 +1,65 @@
-# Compatibilité
+# Compatibility
 
-**Vérifié** : un essai automatique ou manuel l'a montré, sur ce PC. **Non vérifié** : rien ne permet de l'affirmer.
-Matériel d'essai : Windows 11 Famille 26300, écrans de 1920×1080 et 3440×1440.
+**Verified**: an automatic or manual test showed it, on this PC. **Not verified**: nothing allows us to claim it.
+Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the second one through DisplayLink).
 
 ## Applications
 
-| Application | État | Particularités |
+| Application | State | Peculiarities |
 |---|---|---|
-| Firefox | vérifié : onglets, agrandir, réduire | F11 non vérifié |
-| VS Code | vérifié, F11 compris | agrandi, il devient une fenêtre normale qui remplit l'écran |
-| RustyFiles | vérifié | deux fenêtres ont disparu pendant les essais du 25 décembre, cause inconnue |
-| Calculatrice | vérifié | lente à se replacer ; une fenêtre a disparu le 25 décembre, cause inconnue |
-| Taille minimale ou fixe, sans gestion du DPI, lente | vérifié avec des fenêtres d'essai | une fenêtre à taille fixe garde sa taille |
-| Application lancée en administrateur | **non vérifié** | refusée avec un message : Windows interdit de la déplacer |
-| Discord, Bloc-notes, Spotify, Office, jeux | **non vérifié** | évités pour ne pas toucher à vos comptes et documents |
+| Firefox | verified: tabs, maximize, minimize, movement of a group | F11 not verified |
+| VS Code | verified, F11 and movement of a group included | maximized, it becomes a normal window that fills the screen |
+| Windows Terminal | verified: movement of a group | |
+| RustyFiles | verified | two windows disappeared during the tests of 25 December, cause unknown |
+| Calculator | verified | slow to move; one window disappeared on 25 December, cause unknown |
+| Minimum or fixed size, not DPI-aware, slow | verified with test windows | a fixed-size window keeps its size |
+| Claude desktop | **not verified** | not used, so as not to disturb the user's session; VS Code stands for Electron applications |
+| Application run as administrator | **not verified** | refused with a message: Windows forbids moving it |
+| Discord, Notepad, Spotify, Office, games | **not verified** | avoided so as not to touch accounts and documents |
 
 ## Windows
 
-| Fonction | État |
+| Feature | State |
 |---|---|
-| Agrandir, restaurer, réduire, rappeler | vérifié |
-| Win+D, aller et retour | vérifié : trois allers-retours, sur un bureau à part |
-| Snap au clavier (Win+flèches) | vérifié : gauche, droite, coins, et retour ; le groupe, barre comprise, occupe la même case qu'une fenêtre seule |
-| Snap à la souris (bord d'écran, menu du bouton agrandir) | **non vérifié** |
-| Assistant d'ancrage | propose aussi les autres onglets du groupe : gênant, non corrigé |
-| Plusieurs écrans | vérifié : passage d'un écran à l'autre, trois écrans de même densité |
-| Densités différentes d'un écran à l'autre | **non vérifié** : les trois écrans sont à 96 ppp |
-| Écran débranché, changement de résolution | annonce simulée : vérifié ; vrai débranchement : **non vérifié** |
-| Bureaux virtuels, balayage à quatre doigts | vérifié (geste injecté) ; la barre ne suit pas l'animation |
-| Thème clair, sombre, accentuation | vérifié à l'œil sur des fenêtres d'essai, barre normale et compacte ; changement de thème en cours d'usage : **non vérifié** |
-| Menu Démarrer ou notification au premier plan | vérifié : un clic sur un onglet l'active quand même |
-| Contraste élevé | **non vérifié** |
-| Alt+Tab, barre des tâches | montrent chaque fenêtre du groupe ; choisir une fenêtre active son onglet |
-| Narrateur | **non pris en charge** : la barre ne se décrit pas |
-| Écran tactile, stylet | **non vérifié** |
-| Vrai redémarrage de Windows | **non vérifié** ; simulé par la fermeture de session et le remplacement des fenêtres |
-| Redémarrage de l'Explorateur | **non vérifié**, et à ne pas faire sur ce PC (voir plus bas) |
+| Maximize, restore, minimize, recall | verified |
+| Dragging and resizing a group, tab change, detach, crash or hang during the drag | verified |
+| Win+D, there and back | verified: three round trips, on a separate desktop |
+| Snap with the keyboard (Win+arrows) | verified: left, right, corners and back; the group, bar included, takes the same cell as a single window |
+| Snap with the mouse (edge of the screen, menu of the maximize button) | **not verified** |
+| Snap assistant | also offers the other tabs of the group: annoying, not fixed |
+| Several screens | verified: from one screen to the other, screens of the same density |
+| Different densities from one screen to another | **not verified**: both screens are at 96 dpi |
+| Unplugged screen, change of resolution | simulated announcement: verified; real unplugging: **not verified** |
+| Virtual desktops, four-finger swipe | verified (injected gesture); the bar does not follow the animation |
+| Light and dark theme, accent color | verified by eye on test windows, normal and compact bar; theme change while running: **not verified** |
+| Start menu or notification in front | verified: a click on a tab still activates it |
+| High contrast | **not verified** |
+| Alt+Tab, taskbar | show each window of the group; choosing a window activates its tab |
+| Narrator | **not supported**: the bar does not describe itself |
+| Touch screen, pen | **not verified** |
+| Real restart of Windows | **not verified**; simulated by ending the session and replacing the windows |
+| Restart of Explorer | **not verified**, and not to be done on this PC (see below) |
 
-## Autres programmes
+## During a drag
 
-- **Dock de RustyFiles** : il garde une fenêtre `Shell_TrayWnd`, celle qui signale à Windows qu'un bureau est déjà
-  présent. Un Explorateur redémarré la voit et s'arrête aussitôt. Ce conflit existe sans TabSpace, établi par lecture
-  seule. Il n'est pas corrigé ici : la correction appartient à RustyFiles.
-- **WindowTabs et outils semblables** : ne pas grouper la même fenêtre dans deux programmes.
-
-## Les 36 pixels de la barre
-
-| Piste | Verdict |
+| Point | State |
 |---|---|
-| Barre compacte de 28 px | **disponible** dans les réglages |
-| Barre posée sur la barre de titre de l'application | écarté par défaut : elle couvrirait les onglets de Firefox, le menu de VS Code et les boutons de fenêtre |
-| Barre qui n'apparaît qu'au survol | possible, à essayer après l'étape de stabilisation |
-| Retirer la barre de titre de l'application | refusé : il faudrait modifier la fenêtre d'un autre programme |
+| Inactive windows | outside the screens, still running, neither hidden nor minimized. They were already fully covered by the active one. Sound and video during a drag: **not verified** by ear or eye. A program that watches its own position sees it change |
+| Dialog box owned by an inactive window | **stays where it is** during the drag, as in 0.1.0 |
+| TabSpace and its guardian both killed during a drag | the inactive windows stay outside the screens until TabSpace starts again, or `tabspace.exe restore` |
+
+## Other programs
+
+- **RustyFiles dock**: it owns a `Shell_TrayWnd` window, the one that tells Windows a desktop is already present. An
+  Explorer that restarts sees it and stops at once. This conflict exists without TabSpace and was established by
+  reading only. It is not fixed here: the fix belongs to RustyFiles.
+- **WindowTabs and similar tools**: do not group the same window in two programs.
+
+## The 36 pixels of the bar
+
+| Idea | Verdict |
+|---|---|
+| Compact bar of 28 px | **available** in the settings |
+| Bar on top of the title bar of the application | rejected by default: it would cover the tabs of Firefox, the menu of VS Code and the window buttons |
+| Bar that only appears on hover | possible, to try after the stabilization step |
+| Removing the title bar of the application | refused: it would mean modifying the window of another program |

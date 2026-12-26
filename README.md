@@ -1,88 +1,94 @@
 # TabSpace
 
-Gestionnaire d'espaces de travail pour Windows 11 : des onglets pour réunir les fenêtres de n'importe quelles
-applications. Version de développement 0.1.0, usage personnel, non publiée.
+Workspace manager for Windows 11: tabs that gather the windows of any applications. Development version 0.1.1,
+for personal use, not released.
 
-Les fenêtres restent indépendantes. Rien n'est injecté, caché ni rattaché. Si TabSpace s'arrête ou plante, les
-applications restent ouvertes et retrouvent leur place.
+Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
+applications stay open and go back to their place.
 
-## Installer
+## Install
 
-Il faut Windows 11, Rust 1.88 ou plus récent et les outils C++ de Visual Studio. Construire, depuis ce dossier :
+You need Windows 11, Rust 1.88 or later and the C++ tools of Visual Studio. Build, from this folder:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\construire.ps1
+powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Lancer, depuis n'importe quel dossier (si le projet est dans `Documents\TabSpace`) :
+Start, from any folder (if the project is in `Documents\TabSpace`):
 
 ```powershell
 & "$env:USERPROFILE\Documents\TabSpace\tabspace.exe"
 ```
 
-Une icône apparaît près de l'horloge. Aucun droit d'administrateur, aucune installation dans Windows : pour
-désinstaller, quittez TabSpace puis supprimez ce dossier. TabSpace ne démarre pas avec Windows.
+An icon appears near the clock. No administrator rights, nothing installed in Windows: to uninstall, quit
+TabSpace, then delete this folder. TabSpace does not start with Windows.
 
-## Utiliser
+## Use
 
-| Geste | Effet |
+| Action | Effect |
 |---|---|
-| `Ctrl+Alt+G`, ou clic sur l'icône | choisir les fenêtres à réunir (flèches, Espace, Entrée, Échap) |
-| Clic sur un onglet, `Ctrl+Alt+→` / `Ctrl+Alt+←` | changer d'onglet |
-| Glisser un onglet, `Ctrl+Alt+Maj+→` / `←` | le déplacer dans la barre |
-| Glisser un onglet hors de la barre | le détacher |
-| Glisser la partie vide de la barre | déplacer tout le groupe |
-| Déposer une fenêtre sur la barre, ou `+` | l'ajouter au groupe |
-| `×` ou clic du milieu | demander à l'application de se fermer |
-| Clic droit sur un onglet | détacher, exclure l'application, dissoudre, envoyer vers un nouveau bureau |
-| Clic droit sur l'icône | réglages |
-| **`Ctrl+Alt+Maj+Q`** | **tout remettre en place et quitter** |
+| `Ctrl+Alt+G`, or click the icon | choose the windows to gather (arrows, Space, Enter, Escape) |
+| Click a tab, `Ctrl+Alt+→` / `Ctrl+Alt+←` | change tab |
+| Drag a tab, `Ctrl+Alt+Shift+→` / `←` | move it within the bar |
+| Drag a tab out of the bar | detach it |
+| Drag the title bar of the window, or the empty part of the bar | move the whole group |
+| Drop a window on the bar, or `+` | add it to the group |
+| `×` or middle click | ask the application to close |
+| Right-click a tab | detach, exclude the application, dissolve, send to a new desktop |
+| Right-click the icon | settings |
+| **`Ctrl+Alt+Shift+Q`** | **put everything back and quit** |
 
-## Régler
+While a group is moved or resized, only the active window is on screen. The others wait outside the screens and
+come back under it when the mouse is released.
 
-Clic droit sur l'icône, ou fichier `etat\reglages.txt`, lu au lancement :
+## Settings
 
-| Clé | Valeurs | Par défaut |
+Right-click the icon, or edit `state\settings.txt`, read at startup:
+
+| Key | Values | Default |
 |---|---|---|
-| `theme` | `systeme`, `clair`, `sombre` | `systeme` |
-| `barre` | `normale` (36 px), `compacte` (28 px) | `normale` |
-| `regrouper` | `applications`, `memes-fenetres`, `non` | `applications` |
-| `raccourcis` | `oui`, `non` | `oui` |
-| `exclure` | nom d'un programme, une ligne par programme | aucun |
+| `theme` | `system`, `light`, `dark` | `system` |
+| `bar` | `normal` (36 px), `compact` (28 px) | `normal` |
+| `regroup` | `applications`, `same-windows`, `no` | `applications` |
+| `hotkeys` | `yes`, `no` | `yes` |
+| `exclude` | name of a program, one line per program | none |
 
-`regrouper = applications` reforme un groupe avec une autre fenêtre du même programme quand la première n'existe
-plus, par exemple après un redémarrage du PC. `memes-fenetres` s'en tient aux fenêtres encore ouvertes.
+`regroup = applications` forms a group again with another window of the same program when the first one is gone,
+for example after a restart of the PC. `same-windows` only accepts windows that are still open.
 
-## Trois doigts pour changer d'onglet
+**Coming from 0.1.0**: settings and groups in `etat\` are read once and copied to `state\` with English names.
+The old folder stays, so 0.1.0 can still be used. See [Architecture](ARCHITECTURE.md#data-of-version-010).
 
-À faire vous-même, TabSpace ne touche pas à ces réglages : Paramètres > Bluetooth et appareils > Pavé tactile >
-Mouvements avancés. Enregistrez `Ctrl+Alt+←` et `Ctrl+Alt+→` comme raccourcis personnalisés pour trois doigts
-vers la gauche et vers la droite. Laissez quatre doigts tel quel : Windows y change de bureau.
+## Three fingers to change tab
 
-## En cas de problème
+To be done by you, TabSpace does not touch these settings: Settings > Bluetooth & devices > Touchpad > Advanced
+gestures. Record `Ctrl+Alt+←` and `Ctrl+Alt+→` as custom shortcuts for three fingers left and right. Leave four
+fingers as they are: Windows uses them to change desktop.
 
-Si TabSpace plante, un second processus, le gardien, remet les fenêtres en place. Si les deux s'arrêtent, le
-prochain lancement s'en charge. Pour tout rendre à la main :
+## If something goes wrong
+
+If TabSpace crashes, a second process, the guardian, puts the windows back. If both stop, the next start does it.
+To return everything by hand:
 
 ```powershell
 .\tabspace.exe restore
 ```
 
-`etat\diagnostic.log` raconte la vie des fenêtres groupées, sans leur titre. Si une fenêtre disparaît, gardez ce
-fichier : il dit si TabSpace avait demandé sa fermeture.
+`state\diagnostic.log` tells the life of the grouped windows, without their title. If a window disappears, keep
+this file: it says whether TabSpace had asked it to close.
 
-## Tester
+## Test
 
-Le banc clique vraiment : ne touchez ni souris ni clavier. Il attend que le PC soit au calme et refuse de cliquer
-hors de ses propres fenêtres.
+The bench really clicks: do not touch the mouse or the keyboard. It waits until the PC is unused and refuses to
+click outside its own windows.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\essais.ps1 rapides
+powershell -ExecutionPolicy Bypass -File .\run-tests.ps1 quick
 ```
 
-À lancer depuis ce dossier. Autres séries : `pannes`, `groupes`, `bureaux`, `tout`.
+Run it from this folder. Other series: `drag`, `crashes`, `groups`, `desktops`, `all`.
 
-## Lire ensuite
+## Read next
 
-[État](docs/STATUS.md) · [Compatibilité](docs/COMPATIBILITY.md) · [Mesures](docs/BENCHMARKS.md) ·
-[Architecture](ARCHITECTURE.md) · [Feuille de route](ROADMAP.md) · [Historique](CHANGELOG.md)
+[Status](docs/STATUS.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
+[Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)

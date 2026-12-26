@@ -1,0 +1,41 @@
+    normal firefox.exe                  0 ms
+    normal rustyfiles.exe              10 ms
+    normal ApplicationFrameHost.exe    10 ms
+    normal Code.exe                    10 ms
+    maximized firefox.exe                 10 ms
+    maximized rustyfiles.exe              10 ms
+    maximized ApplicationFrameHost.exe    10 ms
+    maximized Code.exe                    10 ms
+    group minimized in 62 ms
+OK    real-apps (16.5 s) 
+    normal firefox.exe                 10 ms
+    normal rustyfiles.exe              10 ms
+    normal ApplicationFrameHost.exe    10 ms
+    normal Code.exe                    10 ms
+    maximized firefox.exe                 10 ms
+    maximized rustyfiles.exe              10 ms
+    maximized ApplicationFrameHost.exe    10 ms
+    maximized Code.exe                    10 ms
+    group minimized in 41 ms
+OK    real-apps (16.6 s) 
+    normal firefox.exe                 10 ms
+    normal rustyfiles.exe              10 ms
+    normal ApplicationFrameHost.exe    10 ms
+    normal Code.exe                    10 ms
+    maximized firefox.exe                 10 ms
+    maximized rustyfiles.exe              10 ms
+    maximized ApplicationFrameHost.exe    10 ms
+    maximized Code.exe                    10 ms
+    group minimized in 41 ms
+OK    real-apps (16.5 s) 
+    normal firefox.exe                 10 ms
+    normal rustyfiles.exe              10 ms
+    normal ApplicationFrameHost.exe    10 ms
+    normal Code.exe                    11 ms
+    maximized firefox.exe                 10 ms
+    maximized rustyfiles.exe              10 ms
+    maximized ApplicationFrameHost.exe    10 ms
+    maximized Code.exe                    10 ms
+    group minimized in 52 ms
+OK    real-apps (16.5 s) 
+left running: 0
