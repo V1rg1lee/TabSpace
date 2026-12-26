@@ -1,0 +1,5 @@
+OK    bureaux (7.4 s) 
+OK    plantage-bureaux (2.5 s) 
+    3 allers (6 balayages) et 3 retours (6) sur Some(3) bureaux
+OK    geste (14.1 s) 
+restants: 0

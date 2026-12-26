@@ -1,0 +1,170 @@
+//! Modèle d'un groupe d'onglets : ordre et onglet actif, sans appel à Windows.
+
+/// Sens de parcours des onglets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Step {
+    Next,
+    Previous,
+}
+
+/// Suite d'onglets non vide dont un seul est actif.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Tabs<T> {
+    items: Vec<T>,
+    active: usize,
+}
+
+impl<T: Copy + PartialEq> Tabs<T> {
+    /// Crée un groupe ; `None` si la liste est vide. Les doublons sont retirés.
+    pub fn new(items: &[T]) -> Option<Self> {
+        let mut unique: Vec<T> = Vec::with_capacity(items.len());
+        for &it in items {
+            if !unique.contains(&it) {
+                unique.push(it);
+            }
+        }
+        (!unique.is_empty()).then_some(Self { items: unique, active: 0 })
+    }
+    pub fn items(&self) -> &[T] {
+        &self.items
+    }
+    pub fn len(&self) -> usize {
+        self.items.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+    pub fn active(&self) -> T {
+        self.items[self.active]
+    }
+    pub fn active_index(&self) -> usize {
+        self.active
+    }
+    pub fn position(&self, item: T) -> Option<usize> {
+        self.items.iter().position(|&i| i == item)
+    }
+    /// Rend `item` actif ; renvoie vrai si l'onglet actif a changé.
+    pub fn activate(&mut self, item: T) -> bool {
+        match self.position(item) {
+            Some(i) if i != self.active => {
+                self.active = i;
+                true
+            }
+            _ => false,
+        }
+    }
+    /// Onglet voisin, en bouclant aux extrémités.
+    pub fn neighbour(&self, step: Step) -> T {
+        let n = self.items.len();
+        let i = match step {
+            Step::Next => (self.active + 1) % n,
+            Step::Previous => (self.active + n - 1) % n,
+        };
+        self.items[i]
+    }
+    /// Onglet qui deviendra actif si l'actif disparaît : voisin de droite, sinon de gauche.
+    pub fn heir(&self) -> Option<T> {
+        self.items.get(self.active + 1).or_else(|| self.items.get(self.active.checked_sub(1)?)).copied()
+    }
+    /// Ajoute `item` à la fin s'il est absent.
+    pub fn push(&mut self, item: T) {
+        if self.position(item).is_none() {
+            self.items.push(item);
+        }
+    }
+    /// Retire `item`. L'actif reste le même, ou passe au voisin de droite puis de gauche.
+    pub fn remove(&mut self, item: T) -> bool {
+        let Some(i) = self.position(item) else { return false };
+        self.items.remove(i);
+        if i < self.active || (self.active == self.items.len() && self.active > 0) {
+            self.active -= 1;
+        }
+        true
+    }
+    /// Déplace `item` à l'indice `to` sans changer d'onglet actif.
+    pub fn reorder(&mut self, item: T, to: usize) -> bool {
+        let Some(from) = self.position(item) else { return false };
+        let to = to.min(self.items.len() - 1);
+        if from == to {
+            return false;
+        }
+        let active = self.active();
+        let it = self.items.remove(from);
+        self.items.insert(to, it);
+        self.active = self.position(active).unwrap_or(0);
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn duplicates_are_dropped_and_empty_groups_refused() {
+        assert_eq!(Tabs::new(&[1, 2, 1]).expect("non vide").items(), [1, 2]);
+        assert!(Tabs::<i32>::new(&[]).is_none());
+    }
+
+    #[test]
+    fn removing_any_tab_keeps_a_valid_active_tab() {
+        for active in 1..=4 {
+            for gone in 1..=4 {
+                let mut t = Tabs::new(&[1, 2, 3, 4]).expect("non vide");
+                t.activate(active);
+                assert!(t.remove(gone));
+                assert!(t.position(t.active()).is_some());
+                if active != gone {
+                    assert_eq!(t.active(), active, "actif {active}, retiré {gone}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn closing_the_active_tab_selects_its_right_neighbour_then_left() {
+        let mut t = Tabs::new(&[1, 2, 3]).expect("non vide");
+        t.activate(2);
+        t.remove(2);
+        assert_eq!(t.active(), 3);
+        t.remove(3);
+        assert_eq!(t.active(), 1);
+    }
+
+    #[test]
+    fn the_heir_is_the_tab_that_removal_selects() {
+        for active in 1..=3 {
+            let mut t = Tabs::new(&[1, 2, 3]).expect("non vide");
+            t.activate(active);
+            let heir = t.heir();
+            t.remove(active);
+            assert_eq!(Some(t.active()), heir);
+        }
+        assert_eq!(Tabs::new(&[1]).expect("non vide").heir(), None);
+    }
+
+    #[test]
+    fn stepping_wraps_and_returns() {
+        let mut t = Tabs::new(&[1, 2, 3]).expect("non vide");
+        assert_eq!(t.neighbour(Step::Previous), 3);
+        for _ in 0..3 {
+            t.activate(t.neighbour(Step::Next));
+        }
+        assert_eq!(t.active(), 1);
+    }
+
+    #[test]
+    fn reordering_never_changes_the_active_tab_or_the_set() {
+        for item in 1..=4 {
+            for to in 0..6 {
+                let mut t = Tabs::new(&[1, 2, 3, 4]).expect("non vide");
+                t.activate(3);
+                t.reorder(item, to);
+                assert_eq!(t.active(), 3);
+                let mut s = t.items().to_vec();
+                s.sort_unstable();
+                assert_eq!(s, [1, 2, 3, 4]);
+            }
+        }
+    }
+}
