@@ -187,7 +187,7 @@ impl App {
         self.close_picker();
         let rows: Vec<Row> = win::applications()
             .into_iter()
-            .filter(|&w| self.group_of(w).is_none())
+            .filter(|&w| self.group_of(w).is_none() && isolation::may_touch(w))
             .map(|w| {
                 let pid = w.owner_ids().0;
                 let path = win::process_path(pid);

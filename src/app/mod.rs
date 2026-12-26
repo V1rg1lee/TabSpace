@@ -26,6 +26,7 @@ use crate::platform::theme::Theme;
 use crate::platform::window::{self as win, Monitor, Win, ZOrder, wide};
 use crate::recovery;
 use crate::recovery::diary::Diary;
+use crate::recovery::isolation;
 use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
 use crate::spaces::Helper;
 use groups::Why;
@@ -539,7 +540,7 @@ impl App {
             let text = format!("Shortcuts already taken by another program: {}.", taken.join(", "));
             self.diary.note(&text);
             // A second instance, for tests, always finds them taken.
-            if std::env::var_os("TABSPACE_INSTANCE").is_none() {
+            if !isolation::is_test() {
                 self.notify(&text);
             }
         }

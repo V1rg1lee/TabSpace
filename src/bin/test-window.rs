@@ -1,7 +1,7 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS]`
+//! [heavy=MS] [class=NAME]`
 
 use std::{env, ptr, sync::OnceLock};
 use tabspace::platform::window::wide;
@@ -111,7 +111,7 @@ fn main() {
     let a: Vec<String> = env::args().collect();
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -128,7 +128,8 @@ fn main() {
     };
     OPTIONS.set(options).expect("options set only once");
     let n: Vec<i32> = [x, y, w, h].iter().map(|v| v.parse().expect("integer position")).collect();
-    let (class, title) = (wide("TabSpaceTestWindow"), wide(title));
+    let class = flags.iter().find_map(|x| x.strip_prefix("class=")).unwrap_or("TabSpaceTestWindow");
+    let (class, title) = (wide(class), wide(title));
     // SAFETY: class and texts alive during the calls; standard message loop.
     unsafe {
         if !has("dpi-unaware") {

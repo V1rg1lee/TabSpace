@@ -3,9 +3,11 @@
 //! `bench <scenario>…`. Stops if someone moves the mouse.
 
 use std::io::{BufRead, BufReader};
+use std::os::windows::io::AsRawHandle;
 use std::os::windows::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Child, ChildStdout, Command, Stdio};
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
@@ -13,9 +15,14 @@ use std::time::{Duration, Instant};
 use std::{env, fs, mem};
 use tabspace::model::geom::{Rect, scale, tab_rects};
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
+use tabspace::recovery::isolation;
 use tabspace::recovery::journal::{Entry, Journal, Show, journal_path, state_dir};
 use tabspace::spaces::Spaces;
-use windows_sys::Win32::Foundation::POINT;
+use windows_sys::Win32::Foundation::{HANDLE, POINT};
+use windows_sys::Win32::System::JobObjects::{
+    AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject,
+};
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
@@ -228,6 +235,26 @@ impl Drop for TestWindow {
     }
 }
 
+/// Ties a test program to the bench: Windows ends it with the bench, however that happens. TabSpace itself stays out,
+/// since its guardian must outlive it.
+fn close_with_bench(child: &Child) {
+    static JOB: OnceLock<isize> = OnceLock::new();
+    let job = *JOB.get_or_init(|| {
+        let mut limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        let size = mem::size_of_val(&limits) as u32;
+        // SAFETY: complete structure of the size given. The handle stays open until the bench ends, on purpose.
+        unsafe {
+            let job = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+            SetInformationJobObject(job, JobObjectExtendedLimitInformation, (&raw const limits).cast(), size);
+            job as isize
+        }
+    });
+    // SAFETY: both handles are valid during the call.
+    let tied = unsafe { AssignProcessToJobObject(job as HANDLE, child.as_raw_handle()) } != 0;
+    assert!(tied, "test program not tied to the bench: it could be left behind");
+}
+
 impl TestWindow {
     fn new(title: &str, r: (i32, i32, i32, i32), flags: &[&str]) -> Self {
         Self::with(&exe("test-window.exe"), title, r, flags)
@@ -242,6 +269,7 @@ impl TestWindow {
             .creation_flags(0x0800_0000)
             .spawn()
             .expect("test-window.exe next to bench.exe");
+        close_with_bench(&child);
         let mut out = BufReader::new(child.stdout.take().expect("redirected output"));
         let mut line = String::new();
         out.read_line(&mut line).expect("window number");
@@ -1196,18 +1224,40 @@ fn crash_with_spaces() -> Check {
     Ok(())
 }
 
+/// Gives this run a state folder and a TabSpace of its own. Whatever the caller had set is ignored: nothing can lead a
+/// test to the state of the user.
+fn isolate() -> PathBuf {
+    let dir = env::temp_dir().join("tabspace-tests").join(std::process::id().to_string());
+    if let Err(e) = isolation::prepare(&dir) {
+        println!("STOP: no isolated state folder: {e}");
+        std::process::exit(isolation::REFUSED);
+    }
+    let guests = env::var("BENCH_WINDOWS").unwrap_or_default();
+    // SAFETY: no other thread yet; inherited by every TabSpace started or called from here.
+    unsafe {
+        env::set_var("TABSPACE_INSTANCE", "bench");
+        env::set_var("TABSPACE_DIR", &dir);
+        env::set_var(isolation::GUESTS, guests);
+    }
+    if let Err(why) = isolation::check() {
+        println!("STOP: {why}");
+        std::process::exit(isolation::REFUSED);
+    }
+    // Left by a bench that was killed: it would answer in place of the TabSpace of this run.
+    if reliability::control().exists() {
+        order("quit");
+        if !until(|| !reliability::control().exists()) {
+            println!("STOP: the TabSpace of another run does not stop");
+            std::process::exit(isolation::REFUSED);
+        }
+    }
+    dir
+}
+
 fn main() {
     // SAFETY: called before any computation of coordinates.
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
-    if env::var_os("TABSPACE_INSTANCE").is_none() {
-        // SAFETY: no other thread yet; inherited by every TabSpace started or called from here.
-        unsafe { env::set_var("TABSPACE_INSTANCE", "bench") };
-    }
-    if env::var_os("TABSPACE_DIR").is_none() {
-        // The state of the TabSpace in daily use would bring its groups, so windows of the user, into the test.
-        // SAFETY: as above.
-        unsafe { env::set_var("TABSPACE_DIR", env::temp_dir().join("tabspace-tests")) };
-    }
+    let state = isolate();
     let all: &[Scenario] = &[
         ("tabs", group_and_click),
         ("move", move_and_resize),
@@ -1269,6 +1319,7 @@ fn main() {
         ("drag-heavy", dragging::drag_heavy),
         ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", reliability::endurance),
+        ("isolation", reliability::isolation_holds),
         ("clean-desktops", reliability::remove_empty_desktops),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
@@ -1303,6 +1354,12 @@ fn main() {
             break;
         }
         pause(300);
+    }
+    if failed == 0 {
+        // Created empty by `isolate` for this run alone.
+        let _ = fs::remove_dir_all(state);
+    } else {
+        println!("state kept in {}", state.file_name().unwrap_or_default().display());
     }
     std::process::exit(failed);
 }

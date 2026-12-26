@@ -13,6 +13,8 @@ pub(super) enum Refusal {
     AlreadyGrouped,
     Elevated,
     Excluded,
+    /// Window of the user, in a test.
+    NotForTests,
     /// The recovery journal could not be written: nothing may be changed.
     NoJournal,
 }
@@ -23,7 +25,7 @@ impl Refusal {
             Self::Elevated => Some("This application runs as administrator: Windows does not allow moving it."),
             Self::Excluded => Some("This application is in the list of excluded applications."),
             Self::NoJournal => Some("The recovery journal could not be written: no window was changed."),
-            Self::Gone | Self::NotAWindow | Self::AlreadyGrouped => None,
+            Self::Gone | Self::NotAWindow | Self::AlreadyGrouped | Self::NotForTests => None,
         }
     }
 }
@@ -47,6 +49,9 @@ impl App {
         }
         if !w.is_top_level() || w.owner_ids().0 == std::process::id() {
             return Err(Refusal::NotAWindow);
+        }
+        if !isolation::may_touch(w) {
+            return Err(Refusal::NotForTests);
         }
         let member = Member::read(Identity::of(w).ok_or(Refusal::Gone)?);
         if self.settings.excludes(&member.exe) {

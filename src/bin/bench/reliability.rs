@@ -57,8 +57,19 @@ pub fn guard_of(main: u32) -> Option<u32> {
     String::from_utf8_lossy(&out.stdout).split_whitespace().next()?.parse().ok()
 }
 
+/// Refuses to kill anything but a program that stands next to the bench.
+fn only_our_process(pid: u32) {
+    let folder = |p: PathBuf| p.parent().map(|d| d.to_string_lossy().to_lowercase());
+    let theirs = win::process_path(pid).map(PathBuf::from).and_then(folder);
+    if theirs.is_none() || theirs != env::current_exe().ok().and_then(folder) {
+        println!("STOP: process {pid} does not belong to the bench");
+        std::process::exit(4);
+    }
+}
+
 /// Kills a TabSpace started by this bench with every process it started, as the Task Manager can do.
 pub fn kill_tree(pid: u32) -> bool {
+    only_our_process(pid);
     Command::new("taskkill")
         .args(["/F", "/T", "/PID", &pid.to_string()])
         .stdout(Stdio::null())
@@ -68,6 +79,7 @@ pub fn kill_tree(pid: u32) -> bool {
 
 /// Kills a TabSpace started by this bench.
 fn kill(pid: u32) -> bool {
+    only_our_process(pid);
     Command::new("taskkill")
         .args(["/F", "/PID", &pid.to_string()])
         .stdout(Stdio::null())
@@ -791,6 +803,33 @@ pub fn endurance() -> Check {
     Ok(())
 }
 
+/// The program itself refuses to test on a real state folder, and to touch a window that is not a test window.
+pub fn isolation_holds() -> Check {
+    let real = env::temp_dir().join(format!("tabspace-like-real-{}", std::process::id()));
+    fs::create_dir_all(&real).map_err(|e| e.to_string())?;
+    let kept = "tabspace-groups 1\n";
+    fs::write(real.join("groups.txt"), kept).map_err(|e| e.to_string())?;
+    let run = |c: &mut Command| c.stderr(Stdio::null()).status().ok().and_then(|s| s.code());
+    let unmarked = run(Command::new(exe("tabspace.exe")).env("TABSPACE_DIR", &real));
+    let missing = run(Command::new(exe("tabspace.exe")).env_remove("TABSPACE_DIR"));
+    let same = fs::read_to_string(real.join("groups.txt")).is_ok_and(|t| t == kept);
+    let only = fs::read_dir(&real).map_or(0, Iterator::count) == 1;
+    let _ = fs::remove_dir_all(&real);
+    let refused = Some(isolation::REFUSED);
+    ensure!(unmarked == refused && missing == refused, "started on a real folder: {unmarked:?}, {missing:?}");
+    ensure!(same && only, "the real folder was touched");
+
+    let a = TestWindow::new("Alpha", (300, 220, 700, 480), &[]);
+    // A window of the bench whose class is not that of a test window stands for a window of the user.
+    let stranger = TestWindow::new("Stranger", (420, 300, 620, 420), &["class=SomeoneElse"]);
+    let _p = Instance::start();
+    order(&format!("group {} {}", a.win.0, stranger.win.0));
+    pause(500);
+    ensure!(groups().is_empty(), "a window of the user was grouped by a test");
+    ensure!(stranger.win.rect() == Some(stranger.start), "a window of the user was moved by a test");
+    Ok(())
+}
+
 /// Version 0.1.0 is killed with a group open, then replaced by this one in the same folder: the windows come
 /// back, the settings and the groups are adopted. `BENCH_OLD` names the executable of version 0.1.0.
 pub fn upgrade() -> Check {
@@ -801,6 +840,8 @@ pub fn upgrade() -> Check {
     let io = |e: std::io::Error| e.to_string();
     fs::create_dir_all(dir.join("etat")).map_err(io)?;
     fs::copy(old, &program).map_err(io)?;
+    // This run uses the folder next to the program, as an ordinary installation does.
+    isolation::prepare(&dir.join("state")).map_err(io)?;
     fs::write(dir.join("etat/reglages.txt"), "theme = sombre\nexclure = jeu.exe\n").map_err(io)?;
     let launch = || Command::new(&program).env_remove("TABSPACE_DIR").env("TABSPACE_PANNE", "sans-gardien").spawn();
 
