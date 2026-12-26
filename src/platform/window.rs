@@ -22,11 +22,11 @@ use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LWIN, VK_RWIN};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_OWNER, GWL_EXSTYLE, GWL_STYLE,
-    GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo, GetWindow,
-    GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON, ICON_SMALL2,
-    IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG,
-    SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE,
-    SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW,
+    GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo, GetMessagePos,
+    GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON,
+    ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE,
+    SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW,
     SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT,
     WM_GETICON, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW, WS_EX_NOACTIVATE,
     WS_EX_TOOLWINDOW, WS_THICKFRAME,
@@ -507,6 +507,14 @@ pub fn cursor() -> (i32, i32) {
     // SAFETY: `p` is valid for writing.
     unsafe { GetCursorPos(&mut p) };
     (p.x, p.y)
+}
+
+/// Where the mouse was when the message being handled was produced. A busy program handles it later, when
+/// the mouse may be elsewhere.
+pub fn message_cursor() -> (i32, i32) {
+    // SAFETY: call without argument.
+    let p = unsafe { GetMessagePos() };
+    (i32::from(p as i16), i32::from((p >> 16) as i16))
 }
 
 /// True if a Windows key is pressed.

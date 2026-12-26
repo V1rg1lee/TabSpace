@@ -152,7 +152,7 @@ impl App {
         c.present(gr.bar, whole, if square { 0 } else { s(8) }, 0);
     }
 
-    pub(super) fn on_bar(&mut self, m: u32, bar: Win, x: i32, y: i32) -> Option<Menu> {
+    pub(super) fn on_bar(&mut self, m: u32, bar: Win, (x, y): (i32, i32), (cx, cy): (i32, i32)) -> Option<Menu> {
         let g = self.groups.iter().position(|g| g.bar == bar)?;
         let hit = self.groups[g].hit(self.settings.bar, x, y);
         let gid = self.groups[g].id;
@@ -187,7 +187,6 @@ impl App {
             }
             (WM_LBUTTONDOWN, Some(Hit::Plus)) => self.open_picker(Some(gid)),
             (WM_LBUTTONDOWN, Some(h)) => {
-                let (cx, cy) = win::cursor();
                 self.drag = Some(if let Hit::Tab(i) = h {
                     let win = tab(i);
                     self.select(g, win);
@@ -227,9 +226,8 @@ impl App {
         }
     }
 
-    pub(super) fn on_captured(&mut self, m: u32) {
+    pub(super) fn on_captured(&mut self, m: u32, (cx, cy): (i32, i32)) {
         let Some(drag) = self.drag else { return };
-        let (cx, cy) = win::cursor();
         if m != WM_MOUSEMOVE {
             self.drag = None;
             // SAFETY: releases the mouse; no effect if already released.
@@ -264,7 +262,7 @@ impl App {
                     self.leave(win, Why::Detached);
                     win.activate();
                     self.drag = Some(Drag::Torn { win, dx, dy: scale(14, dpi) });
-                    return self.on_captured(WM_MOUSEMOVE);
+                    return self.on_captured(WM_MOUSEMOVE, (cx, cy));
                 }
                 let local = cx - self.groups[g].frame.l;
                 let rects = tab_rects(self.groups[g].tabs.len(), strip, dpi);

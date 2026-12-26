@@ -20,14 +20,16 @@ use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetLastInputInfo, INPUT, INPUT_0, INPUT_KEYBOARD, INPUT_MOUSE, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP,
-    LASTINPUTINFO, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, MOUSEEVENTF_MIDDLEDOWN, MOUSEEVENTF_MIDDLEUP, MOUSEINPUT,
-    SendInput, VK_CONTROL, VK_DOWN, VK_LEFT, VK_LWIN, VK_MENU, VK_RETURN, VK_RIGHT, VK_SPACE, VK_UP,
+    LASTINPUTINFO, MOUSEEVENTF_ABSOLUTE, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, MOUSEEVENTF_MIDDLEDOWN,
+    MOUSEEVENTF_MIDDLEUP, MOUSEEVENTF_MOVE, MOUSEEVENTF_VIRTUALDESK, MOUSEINPUT, SendInput, VK_CONTROL, VK_DOWN,
+    VK_LEFT, VK_LWIN, VK_MENU, VK_RETURN, VK_RIGHT, VK_SPACE, VK_UP,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetWindow, HWND_NOTOPMOST,
-    HWND_TOPMOST, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PostMessageW, SW_MAXIMIZE,
-    SW_MINIMIZE, SW_RESTORE, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetCursorPos, SetWindowPos, SetWindowsHookExW,
-    WH_KEYBOARD_LL, WH_MOUSE_LL, WM_CHAR, WindowFromPoint,
+    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetSystemMetrics, GetWindow,
+    HWND_NOTOPMOST, HWND_TOPMOST, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PostMessageW,
+    SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetCursorPos, SetWindowPos, SetWindowsHookExW, WH_KEYBOARD_LL, WH_MOUSE_LL,
+    WM_CHAR, WindowFromPoint,
 };
 
 type Check = Result<(), String>;
@@ -400,14 +402,14 @@ struct Set {
     b: TestWindow,
     c: TestWindow,
     // Quit after the test windows would be too late to return their places: see `trio`.
-    proto: Instance,
+    app: Instance,
 }
 
 fn trio() -> Result<Set, String> {
     let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
     let b = TestWindow::new("Beta", (420, 300, 620, 420), &["own-title"]);
     let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
-    let proto = Instance::start();
+    let app = Instance::start();
     order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
     steady()?;
     // Windows often refuses the foreground to a group created by command. A click on every tab restores
@@ -418,7 +420,7 @@ fn trio() -> Result<Set, String> {
         ensure!(until(|| win::foreground() == w), "tab {i} not activated at the start ({})", front());
     }
     steady()?;
-    Ok(Set { a, b, c, proto })
+    Ok(Set { a, b, c, app })
 }
 
 fn group_and_click() -> Check {
@@ -551,14 +553,14 @@ fn detach_and_rejoin() -> Check {
 }
 
 fn exit_restores() -> Check {
-    let Set { a, b, c, proto } = trio()?;
+    let Set { a, b, c, app } = trio()?;
     let z = TestWindow::new("Zeta", (200, 260, 640, 420), &[]);
     z.win.show_async(SW_MAXIMIZE);
     pause(400);
     let zoomed = z.win.rect();
     order(&format!("group {} {}", z.win.0, a.win.0));
     pause(300);
-    drop(proto);
+    drop(app);
     pause(700);
     for (n, g) in [("Alpha", &a), ("Beta", &b), ("Gamma", &c)] {
         ensure!(g.win.rect() == Some(g.start), "{n} at {:?} instead of {:?}", g.win.rect(), g.start);
@@ -573,7 +575,7 @@ fn crash_recovers() -> Check {
     // Maximized and at another size: the worst moment to die.
     s.a.win.show_async(SW_MAXIMIZE);
     pause(600);
-    s.proto.0.kill().map_err(|e| e.to_string())?;
+    s.app.0.kill().map_err(|e| e.to_string())?;
     let t = Instant::now();
     let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start) && !g.win.zoomed());
     ensure!(until(back), "Alpha {:?}/{:?} Beta {:?}/{:?}", s.a.win.rect(), s.a.start, s.b.win.rect(), s.b.start);
@@ -590,11 +592,11 @@ fn double_crash_recovers() -> Check {
     // SAFETY: idem.
     unsafe { env::remove_var("TABSPACE_FAULT") };
     let mut s = s?;
-    s.proto.0.kill().map_err(|e| e.to_string())?;
+    s.app.0.kill().map_err(|e| e.to_string())?;
     pause(500);
     ensure!(Journal::load(&journal_path()).is_some_and(|j| j.entries.len() == 3), "incomplete journal");
     ensure!([&s.a, &s.b, &s.c].iter().all(|g| g.win.visible()), "a window disappeared");
-    s.proto = Instance::start();
+    s.app = Instance::start();
     let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start));
     ensure!(until(back), "not returned at the next start");
     Ok(())
@@ -739,9 +741,16 @@ fn rapid() -> Check {
         click(x, y);
     }
     let last = g.tabs[59 % 3].0;
-    ensure!(until(|| win::foreground() == last), "last click not followed");
-    let g = steady()?;
-    ensure!(g.active == Some(last), "inconsistent active tab");
+    // On a busy computer the clicks wait in line, and this tab was also active in between: the right state is
+    // the one that lasts.
+    let (start, mut since) = (Instant::now(), None);
+    while since.is_none_or(|t: Instant| t.elapsed() < Duration::from_millis(500)) {
+        let right = win::foreground() == last && one().is_ok_and(|g| g.active == Some(last));
+        since = if right { since.or_else(|| Some(Instant::now())) } else { None };
+        ensure!(start.elapsed() < Duration::from_secs(10), "the last click asked for {last:?}: {:?}", one());
+        pause(20);
+    }
+    steady()?;
     for _ in 0..30 {
         keys(&[VK_CONTROL, VK_MENU, VK_RIGHT]);
         pause(12);
@@ -750,6 +759,47 @@ fn rapid() -> Check {
     let g = steady()?;
     ensure!(Some(win::foreground()) == g.active, "shortcuts: state and foreground differ");
     drop(s);
+    Ok(())
+}
+
+/// Click followed at once by a move, all sent together: a click is where the button went down, not where the
+/// mouse is when TabSpace gets round to it. Otherwise the tab is dragged, reordered or detached.
+fn click_and_leave() -> Check {
+    let _s = trio()?;
+    // SAFETY: calls without pointer.
+    let [vx, vy, vw, vh] = unsafe {
+        [SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN].map(|m| GetSystemMetrics(m))
+    };
+    let mouse = |(x, y): (i32, i32), flags: u32| INPUT {
+        r#type: INPUT_MOUSE,
+        Anonymous: INPUT_0 {
+            mi: MOUSEINPUT {
+                dx: ((x - vx) * 65536 + 32768) / vw,
+                dy: ((y - vy) * 65536 + 32768) / vh,
+                dwFlags: flags | MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK,
+                ..Default::default()
+            },
+        },
+    };
+    let before = one()?.tabs.iter().map(|t| t.0).collect::<Vec<_>>();
+    for i in 0..12 {
+        let g = one()?;
+        let (from, away) = (g.tab_point(i % 3), g.tab_point((i + 1) % 3));
+        // Every other time, far below the bar: a tab dragged there is detached.
+        let away = if i % 2 == 0 { away } else { (away.0, away.1 + 200) };
+        only_ours(g.bar.ok_or("no bar")?, "a click");
+        send(&[
+            mouse(from, 0),
+            mouse(from, MOUSEEVENTF_LEFTDOWN),
+            mouse((from.0 + 1, from.1), 0),
+            mouse((from.0 + 1, from.1), MOUSEEVENTF_LEFTUP),
+            mouse(away, 0),
+        ]);
+        ensure!(until(|| win::foreground() == g.tabs[i % 3].0), "click {i} not followed ({})", front());
+        pause(150);
+        let after = groups().first().map(|g| g.tabs.iter().map(|t| t.0).collect::<Vec<_>>());
+        ensure!(after.as_ref() == Some(&before), "click {i} moved a tab: {before:?} then {after:?}");
+    }
     Ok(())
 }
 
@@ -842,7 +892,7 @@ fn spaces() -> Check {
         ensure!(hop(VK_LEFT, &|| d.win.cloaked() && !s.a.win.cloaked()), "back to the first desktop");
         pause(700);
         steady()?;
-        drop(s.proto);
+        drop(s.app);
         pause(900);
         ensure!(!d.win.cloaked() && d.win.rect() == Some(d.start), "Delta not returned: {:?}", d.win.rect());
     }
@@ -1053,7 +1103,7 @@ fn gesture() -> Check {
     }
     ensure!(groups().iter().all(|g| g.aligned()), "tabs not aligned after the swipes");
     println!("    3 times forth ({there} swipes) and 3 back ({back}) over {:?} desktops", sp.count());
-    drop(s.proto);
+    drop(s.app);
     pause(900);
     ensure!(sp.count() == n, "desktops before {n:?}, after {:?}", sp.count());
     Ok(())
@@ -1078,8 +1128,8 @@ fn helper_fails() -> Check {
         let (x, y) = g.tab_point(1);
         click(x, y);
         ensure!(until(|| win::foreground() == s.b.win), "{fault}: tabs inactive");
-        let Set { a, b, c, proto } = s;
-        drop(proto);
+        let Set { a, b, c, app } = s;
+        drop(app);
         ensure!(until(|| [&a, &b, &c].iter().all(|g| g.win.rect() == Some(g.start))), "{fault}: windows not returned");
     }
     // SAFETY: idem.
@@ -1095,7 +1145,7 @@ fn crash_with_spaces() -> Check {
     order(&format!("space {}", s.a.win.0));
     ensure!(until(|| s.a.win.cloaked() && s.b.win.cloaked() && s.c.win.cloaked()), "group not moved");
     pause(300);
-    s.proto.0.kill().map_err(|e| e.to_string())?;
+    s.app.0.kill().map_err(|e| e.to_string())?;
     let back = || [&s.a, &s.b, &s.c].iter().all(|g| !g.win.cloaked() && g.win.rect() == Some(g.start));
     ensure!(until(back), "windows not brought back");
     ensure!(until(|| sp.count() == n), "desktops before {n:?}, after {:?}", sp.count());
@@ -1119,6 +1169,7 @@ fn main() {
         ("awkward", awkward_windows),
         ("screens", monitors),
         ("rapid", rapid),
+        ("click-and-leave", click_and_leave),
         ("latency", latency),
         ("desktops", spaces),
         ("close", closing),

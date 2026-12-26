@@ -9,7 +9,7 @@ $all = [ordered]@{
     quick    = 'tabs', 'move', 'maximize', 'minimize', 'detach', 'close', 'close-button', 'keyboard', 'compact'
     drag     = 'drag-switch', 'drag-cancel', 'drag-change', 'drag-app-dies', 'drag-crash', 'drag-double-crash', 'drag-hung', 'drag-maximized', 'drag-bar', 'drag-heavy', 'drag-two-groups'
     crashes  = 'crash', 'double-crash', 'guardian', 'late-guardian', 'stale-journal', 'app-killed', 'hidden', 'minimize-storm', 'quit'
-    groups   = 'remembered', 'session-end', 'exclusion', 'covered', 'awkward', 'screens', 'display-change', 'rapid', 'latency', 'picker', 'dialogs', 'helper'
+    groups   = 'remembered', 'session-end', 'exclusion', 'covered', 'awkward', 'screens', 'display-change', 'rapid', 'click-and-leave', 'latency', 'picker', 'dialogs', 'helper'
     desktops = 'desktops', 'crash-desktops', 'gesture', 'snap', 'win-d', 'shell-panel'
 }
 # The upgrade scenario needs the executable of version 0.1.0.

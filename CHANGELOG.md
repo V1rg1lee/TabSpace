@@ -12,6 +12,11 @@
 - Dragging a maximized window down restores the group with it; it used to leave the group behind.
 - A drag that ends while its tab is no longer the active one is finished properly.
 
+### Tabs
+
+- A quick click on a tab, with the mouse leaving at once, no longer reorders or detaches the tab when the computer is
+  busy: the position of the click counts, not where the mouse is when TabSpace handles it.
+
 ### Language
 
 - Interface, logs, settings, code and documentation are in English. Settings, groups and recovery journal of 0.1.0
@@ -19,7 +24,7 @@
 
 ### Tests
 
-- 12 more scenarios (drag of a group, upgrade from 0.1.0), and a bench that films what the screen really shows
+- 13 more scenarios (drag of a group, quick click, upgrade from 0.1.0), and a bench that films what the screen really shows
   (`bench movement`).
 
 ## 0.1.0 (December 2026)

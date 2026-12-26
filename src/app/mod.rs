@@ -91,8 +91,9 @@ enum Timer {
 enum Event {
     /// Event, window, and the tick count when Windows raised it.
     Win(u32, Win, u32),
-    Bar(u32, Win, i32, i32),
-    Captured(u32),
+    /// Mouse message of a bar: place in the bar, then on screen, at the time of the message.
+    Bar(u32, Win, (i32, i32), (i32, i32)),
+    Captured(u32, (i32, i32)),
     Timer(usize),
     Hotkey(usize),
     Command(String),
@@ -281,7 +282,7 @@ unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRE
         }
         WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_MBUTTONDOWN | WM_MBUTTONUP | WM_RBUTTONUP | WM_MOUSELEAVE => {
             let (x, y) = low(l);
-            dispatch(Event::Bar(m, Win::from_hwnd(h), x, y));
+            dispatch(Event::Bar(m, Win::from_hwnd(h), (x, y), win::message_cursor()));
             return 0;
         }
         _ => {}
@@ -309,7 +310,7 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         unsafe { RegisterWindowMessageW(wide("TaskbarCreated").as_ptr()) }
     });
     match m {
-        WM_MOUSEMOVE | WM_LBUTTONUP | WM_CAPTURECHANGED => dispatch(Event::Captured(m)),
+        WM_MOUSEMOVE | WM_LBUTTONUP | WM_CAPTURECHANGED => dispatch(Event::Captured(m, win::message_cursor())),
         WM_TIMER => dispatch(Event::Timer(w)),
         WM_HOTKEY => dispatch(Event::Hotkey(w)),
         WM_SETTINGCHANGE | WM_SYSCOLORCHANGE | WM_DWMCOLORIZATIONCOLORCHANGED => dispatch(Event::Theme),
@@ -426,8 +427,8 @@ impl App {
                     self.stats.moves.record(at, t);
                 }
             }
-            Event::Bar(m, bar, x, y) => return self.on_bar(m, bar, x, y),
-            Event::Captured(m) => self.on_captured(m),
+            Event::Bar(m, bar, at, screen) => return self.on_bar(m, bar, at, screen),
+            Event::Captured(m, at) => self.on_captured(m, at),
             Event::Timer(id) => self.on_timer(id),
             Event::Hotkey(id) => match id {
                 1 => self.step(Step::Next),
