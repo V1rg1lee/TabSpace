@@ -155,9 +155,10 @@ fn key_part(vk: u16, down: bool) {
 fn only_ours(w: Win, what: &str) {
     let class = w.class();
     if !class.starts_with("TabSpace") && w.owner_ids().0 != PRODUCT.load(Ordering::Relaxed) {
-        println!("ARRÊT : {what} aurait touché une fenêtre « {class} » étrangère au banc");
+        println!("ARRÊT : {what} aurait touché une fenêtre « {class} » ({}) étrangère au banc", w.0);
         button(MOUSEEVENTF_LEFTUP);
         order("quit");
+        fiabilite::remove_leftover_desktop();
         std::process::exit(4);
     }
 }
@@ -1142,6 +1143,7 @@ fn main() {
         ("panneau", fiabilite::shell_panel),
         ("comparer", comparer::compare),
         ("endurance", fiabilite::endurance),
+        ("menage-bureaux", fiabilite::remove_empty_desktops),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
     let timing = want.iter().any(|w| w == "latence" || w == "comparer");
@@ -1149,6 +1151,7 @@ fn main() {
         // Le crochet ajoute un peu de retard à chaque clic : pas pendant une mesure de latence.
         watch_user();
     }
+    fiabilite::remove_leftover_desktop();
     wait_idle();
     let mut failed = 0;
     for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "tous")) {

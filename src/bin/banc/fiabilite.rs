@@ -458,6 +458,9 @@ impl Isolated {
         let home = sp.current().ok_or("bureaux virtuels indisponibles")?;
         let theirs = win::applications().into_iter().map(|w| (w, w.rect(), w.minimized())).collect();
         let here = sp.create().ok_or("bureau non créé")?;
+        // Noté sur le disque : un essai interrompu ne doit pas laisser ce bureau à l'utilisateur.
+        let _ = fs::create_dir_all(state_dir());
+        let _ = fs::write(temporary_path(), format!("{here:x} {home:x}"));
         let it = Self { sp, home, here, theirs };
         ensure!(it.go(here), "bureau temporaire inaccessible");
         pause(300);
@@ -478,8 +481,47 @@ impl Isolated {
 impl Drop for Isolated {
     fn drop(&mut self) {
         self.go(self.home);
-        self.sp.remove(self.here, self.home);
+        if self.sp.remove(self.here, self.home) {
+            let _ = fs::remove_file(temporary_path());
+        }
     }
+}
+
+fn temporary_path() -> PathBuf {
+    state_dir().join("bureau-essai.txt")
+}
+
+/// Supprime le bureau temporaire d'un essai interrompu, s'il en reste un.
+pub fn remove_leftover_desktop() {
+    let Ok(text) = fs::read_to_string(temporary_path()) else { return };
+    let ids: Vec<u128> = text.split_whitespace().filter_map(|s| u128::from_str_radix(s, 16).ok()).collect();
+    if let [here, home] = ids[..] {
+        let sp = Spaces::open();
+        // Windows ramène l'utilisateur et ses fenêtres éventuelles sur le bureau de départ.
+        println!("bureau temporaire supprimé : {}", sp.remove(here, home));
+    }
+    let _ = fs::remove_file(temporary_path());
+}
+
+/// Supprime les bureaux cités dans `BANC_BUREAUX`, seulement s'ils sont vides et sans être devant.
+pub fn remove_empty_desktops() -> Check {
+    unsafe extern "system" fn each(h: windows_sys::Win32::Foundation::HWND, out: isize) -> i32 {
+        // SAFETY: `out` est le Vec passé à EnumWindows, vivant pendant l'appel.
+        unsafe { (*(out as *mut Vec<Win>)).push(Win::from_hwnd(h)) };
+        1
+    }
+    let mut all: Vec<Win> = Vec::new();
+    // SAFETY: appel synchrone.
+    unsafe { windows_sys::Win32::UI::WindowsAndMessaging::EnumWindows(Some(each), (&raw mut all) as isize) };
+    let sp = Spaces::open();
+    let home = sp.current().ok_or("bureaux virtuels indisponibles")?;
+    for id in env::var("BANC_BUREAUX").unwrap_or_default().split_whitespace() {
+        let d = u128::from_str_radix(&id.replace('-', ""), 16).map_err(|e| e.to_string())?;
+        let there: Vec<String> = all.iter().filter(|w| sp.desktop_of(**w) == d).map(|w| w.class()).collect();
+        let removed = d != home && there.is_empty() && sp.remove(d, home);
+        println!("    {id} : {} fenêtre(s) {there:?}, supprimé : {removed}", there.len());
+    }
+    Ok(())
 }
 
 fn native(codes: &[u16]) {
@@ -664,7 +706,10 @@ pub fn endurance() -> Check {
         match r % 8 {
             0..=2 if !alone => {
                 last = "clic sur un onglet";
-                if let Some((x, y)) = one().ok().filter(|g| g.shown).map(|g| g.tab_point(r % g.tabs.len())) {
+                if let Some(g) = one().ok().filter(|g| g.shown) {
+                    // Une fenêtre de l'utilisateur a pu passer devant pendant une réduction.
+                    g.bar.into_iter().chain(g.active).for_each(raise);
+                    let (x, y) = g.tab_point(r % g.tabs.len());
                     click(x, y);
                 }
             }
@@ -682,7 +727,10 @@ pub fn endurance() -> Check {
                 }
                 ensure!(
                     until(|| wins.iter().all(|w| w.minimized())),
-                    "tour {turns} : réduction incomplète\n{}",
+                    "tour {turns} : {} réduite, restent {:?} ; {:?}\n{}",
+                    name(w),
+                    wins.iter().filter(|w| !w.minimized()).map(|&w| name(w)).collect::<Vec<_>>(),
+                    one(),
                     diary(log)
                 );
                 wins.iter().take(if alone { wins.len() } else { 1 }).for_each(|w| w.show_async(SW_RESTORE));

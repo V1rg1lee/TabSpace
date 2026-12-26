@@ -74,6 +74,11 @@ par fil d'application groupée. Les minuteries sont à un seul coup :
 5. **Une annonce de Windows peut arriver trop tôt.** Après chaque passage au premier plan, `verify` recontrôle.
 6. **« Cachée » précède « détruite ».** On attend 100 ms avant de conclure qu'une application s'est cachée.
 7. **Un journal appartient à un lancement.** Un gardien en retard ne rejoue pas celui du suivant.
+8. **Un écho n'est pas un geste.** Une application lente obéit en retard. Réduire, rappeler ou ramener à la taille
+   normale passe par `Registry`, qui reconnaît l'effet de nos demandes. Sinon le groupe se réduit et revient en boucle.
+9. **Ne rien bouger tant que la touche Windows est enfoncée** sur une fenêtre ancrée : Win+← puis ↑ se compose.
+10. **La barre refuse le clavier, sauf devant un panneau de Windows** (menu Démarrer, notification), et le décide au
+    survol, avant le clic.
 
 ## Interfaces non documentées
 
