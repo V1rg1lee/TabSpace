@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.1.1 (candidate, December 2026)
+## Not released
+
+- The logo near the clock is as large as its neighbours: no margin around the drawing, and an image of 20 pixels instead
+  of 16 at 100 %.
+
+## 0.1.1 (December 2026)
+
+### Logo
+
+- TabSpace has a logo: in Explorer, near the clock and in the documentation.
 
 ### Movement
 

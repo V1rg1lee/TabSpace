@@ -127,6 +127,17 @@ run together, and the new program can give orders to a running 0.1.0. The format
 
 `IsWindowArranged` is documented but missing from the import libraries: it is looked up at run time.
 
+## Logo
+
+`assets/tabspace.svg` is the source. After a change, `assets/make-icon.ps1` draws `assets/tabspace.ico` again, with
+nothing to install. The drawing touches the edges: a margin makes it look small near the clock. `build.rs` puts the
+`.ico` into `tabspace.exe`: it writes the resource file itself, so no resource compiler and no dependency are needed.
+`tests/icon.rs` checks that Windows finds it and that it fills its square.
+
+At 100 %, the icons near the clock of Windows 11 have 20 pixels. One of 32 is reduced to 20, but 16 and 24 stay as
+they are: too small, or too large.
+`platform/icon` therefore asks for 1.25 times the usual "small icon". Measured at 100 % only.
+
 ## Prepared, not built
 
 - **Overview**: DWM thumbnails (`DwmRegisterThumbnail`) are documented. It will read the groups without changing
