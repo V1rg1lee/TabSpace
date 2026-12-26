@@ -246,9 +246,15 @@ pub fn movement() -> Check {
     let _ = fs::create_dir_all(&dir);
     let copy = dir.join("test-window.exe");
     fs::copy(exe("test-window.exe"), &copy).map_err(|e| e.to_string())?;
-    let place = Rect::new(480, 230, 1380, 830);
+    // Same place on every screen, relative to its corner.
+    let screen: usize = env::var("BENCH_SCREEN").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+    let screens = Monitor::all();
+    let area = screens.get(screen).ok_or("no such screen")?;
+    let place = Rect::new(480, 230, 1380, 830).offset(area.l, area.t);
     let made: Vec<TestWindow> = if given.is_empty() {
-        (0..count).map(|i| TestWindow::with(&copy, &format!("Window{i}"), (480, 230, 900, 600), &flags)).collect()
+        (0..count)
+            .map(|i| TestWindow::with(&copy, &format!("Window{i}"), (place.l, place.t, 900, 600), &flags))
+            .collect()
     } else {
         Vec::new()
     };
@@ -462,7 +468,9 @@ pub fn movement() -> Check {
                 f64::from(left.abs().min(right.abs()))
             })
             .collect();
-        println!("    visible bar offset, across (px): {}", quantiles(&mut off));
+        let apart = off.iter().filter(|&&p| p > f64::from(TOLERANCE)).count();
+        let share = 100.0 * apart as f64 / off.len().max(1) as f64;
+        println!("    visible bar offset, across (px): {}; {share:.0} % of frames", quantiles(&mut off));
     }
     let mut holes: Vec<f64> = tall.iter().map(|f| f64::from(f.holes)).collect();
     println!("    backdrop seen between bar and window (px): {}", quantiles(&mut holes));
