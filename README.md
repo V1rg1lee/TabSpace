@@ -8,14 +8,16 @@ applications restent ouvertes et retrouvent leur place.
 
 ## Installer
 
-Il faut Windows 11, Rust 1.88 ou plus récent et les outils C++ de Visual Studio.
+Il faut Windows 11, Rust 1.88 ou plus récent et les outils C++ de Visual Studio. Construire, depuis ce dossier :
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\construire.ps1
 ```
 
+Lancer, depuis n'importe quel dossier (si le projet est dans `Documents\TabSpace`) :
+
 ```powershell
-.\tabspace.exe
+& "$env:USERPROFILE\Documents\TabSpace\tabspace.exe"
 ```
 
 Une icône apparaît près de l'horloge. Aucun droit d'administrateur, aucune installation dans Windows : pour
@@ -78,7 +80,7 @@ hors de ses propres fenêtres.
 powershell -ExecutionPolicy Bypass -File .\essais.ps1 rapides
 ```
 
-Autres séries : `pannes`, `groupes`, `bureaux`, `tout`.
+À lancer depuis ce dossier. Autres séries : `pannes`, `groupes`, `bureaux`, `tout`.
 
 ## Lire ensuite
 

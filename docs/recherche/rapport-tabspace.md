@@ -11,9 +11,9 @@
 
 ## Essayer
 
-Le mode d'emploi est dans [LISEZMOI.md](tabspace-proto/LISEZMOI.md). En bref :
+Le mode d'emploi est dans [LISEZMOI.md](../../../TabSpace-prototype/LISEZMOI.md). En bref :
 
-1. Lancez `tabspace-proto\tabspace.exe`.
+1. Lancez `tabspace.exe` dans le dossier `TabSpace-prototype`, voisin de ce dépôt.
 2. `Ctrl+Alt+G`, cochez trois fenêtres, puis « Réunir ».
 3. `Ctrl+Alt+Maj+Q` remet tout en place et quitte.
 
