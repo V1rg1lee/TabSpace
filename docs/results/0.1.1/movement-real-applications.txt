@@ -1,0 +1,129 @@
+# bench movement with real applications opened for the test. The first run is not usable: the camera did not see the backdrop.
+== tabspace x3 base 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 146 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    visible bar offset, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    Code: late by (ms) median 17.3, p95 67.5, p99 80.5, max 98.4; worst 246 px; 50 moves
+    WindowsTerminal: late by (ms) median 21.8, p95 72.2, p99 86.6, max 101.8; worst 246 px; 50 moves
+    tab bar: late by (ms) median 13.8, p95 63.5, p99 76.6, max 92.0; worst 246 px; 50 moves
+    active window: 51 moves
+    frame time (ms): median 31.6, p95 47.8, p99 60.5, max 66.9; 86 of 87 frames without progress; 0 not filmed
+    processor: product 5.1 %, whole computer 100 %; private memory 3.4 MB
+    all windows in place: true, 38 ms after release
+OK    movement (27.3 s)
+== tabspace x5 base 
+    visible trailing, across (px): median 77.0, p95 165.0, p99 242.0, max 262.0
+    visible trailing, down (px): median 17.0, p95 71.0, p99 78.0, max 78.0
+    frames with something trailing: 125 of 144 (87 %)
+    whole group wider than at rest (px): median 77.0, p95 165.0, p99 242.0, max 262.0; 98 % of frames
+    visible bar offset, across (px): median 0.0, p95 54.0, p99 110.0, max 126.0; 11 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    Code: late by (ms) median 37.1, p95 83.8, p99 92.7, max 103.2; worst 298 px; 53 moves
+    WindowsTerminal: late by (ms) median 41.2, p95 88.2, p99 96.9, max 107.0; worst 298 px; 53 moves
+    ApplicationFrameHost: late by (ms) median 44.0, p95 91.0, p99 101.0, max 112.0; worst 298 px; 53 moves
+    tab bar: late by (ms) median 31.8, p95 78.3, p99 86.8, max 95.7; worst 166 px; 53 moves
+    active window: 53 moves
+    frame time (ms): median 33.2, p95 47.3, p99 49.5, max 49.6; 42 of 85 frames without progress; 1 not filmed
+    processor: product 6.9 %, whole computer 81 %; private memory 5.4 MB
+    all windows in place: true, 89 ms after release
+OK    movement (15.2 s)
+== tabspace x3 run 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 59.0, max 59.0
+    frames with something trailing: 1 of 111 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 0.0, p99 0.0, max 160.0; 2 % of frames
+    visible bar offset, across (px): median 1.0, p95 1.0, p99 1.0, max 160.0; 2 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 51.0, max 51.0
+    Code: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    WindowsTerminal: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 0.0, p99 3.7, max 11.7; worst 285 px; 49 moves
+    active window: 49 moves
+    frame time (ms): median 31.1, p95 66.8, p99 238.5, max 253.0; 40 of 65 frames without progress; 33 not filmed
+    processor: product 6.5 %, whole computer 94 %; private memory 3.5 MB
+    inside TabSpace: moves n=546 delivery=0.00/15.00/16.00 handling=0.00/0.79/5.82 requests=4
+    all windows in place: true, 91 ms after release
+OK    movement (17.2 s)
+== tabspace x5 run 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 180 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 22.0, p99 100.0, max 111.0; 6 % of frames
+    visible bar offset, across (px): median 1.0, p95 22.0, p99 100.0, max 111.0; 6 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    Code: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    WindowsTerminal: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    ApplicationFrameHost: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 0.0, p99 4.5, max 12.0; worst 258 px; 63 moves
+    active window: 63 moves
+    frame time (ms): median 24.8, p95 41.5, p99 46.0, max 53.7; 63 of 100 frames without progress; 7 not filmed
+    processor: product 7.2 %, whole computer 92 %; private memory 5.4 MB
+    inside TabSpace: moves n=685 delivery=0.00/15.00/16.00 handling=0.00/0.75/2.01 requests=6
+    all windows in place: true, 63 ms after release
+OK    movement (16.0 s)
+== tabspace x3 base 
+    visible trailing, across (px): median 77.0, p95 177.0, p99 202.0, max 217.0
+    visible trailing, down (px): median 7.0, p95 52.0, p99 57.0, max 58.0
+    frames with something trailing: 139 of 188 (74 %)
+    whole group wider than at rest (px): median 77.0, p95 177.0, p99 202.0, max 217.0; 90 % of frames
+    visible bar offset, across (px): median 0.0, p95 39.0, p99 100.0, max 108.0; 7 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    Code: late by (ms) median 31.7, p95 73.5, p99 81.8, max 94.4; worst 315 px; 61 moves
+    WindowsTerminal: late by (ms) median 34.1, p95 76.4, p99 84.9, max 96.9; worst 315 px; 61 moves
+    tab bar: late by (ms) median 24.6, p95 66.1, p99 74.5, max 85.6; worst 315 px; 61 moves
+    active window: 61 moves
+    frame time (ms): median 25.1, p95 40.8, p99 44.5, max 59.2; 62 of 108 frames without progress; 6 not filmed
+    processor: product 4.5 %, whole computer 89 %; private memory 3.4 MB
+    all windows in place: true, 93 ms after release
+OK    movement (14.5 s)
+== tabspace x5 base 
+    visible trailing, across (px): median 126.0, p95 318.0, p99 345.0, max 345.0
+    visible trailing, down (px): median 41.0, p95 77.0, p99 95.0, max 95.0
+    frames with something trailing: 68 of 81 (84 %)
+    whole group wider than at rest (px): median 126.0, p95 318.0, p99 345.0, max 345.0; 83 % of frames
+    visible bar offset, across (px): median 0.0, p95 29.0, p99 155.0, max 155.0; 9 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    Code: late by (ms) median 46.0, p95 113.9, p99 133.9, max 171.9; worst 494 px; 38 moves
+    WindowsTerminal: late by (ms) median 51.2, p95 120.6, p99 139.8, max 175.1; worst 494 px; 38 moves
+    ApplicationFrameHost: late by (ms) median 53.4, p95 122.2, p99 141.9, max 178.1; worst 494 px; 38 moves
+    tab bar: late by (ms) median 39.8, p95 107.4, p99 124.5, max 163.3; worst 494 px; 38 moves
+    active window: 39 moves
+    frame time (ms): median 45.0, p95 180.9, p99 255.1, max 268.6; 19 of 47 frames without progress; 31 not filmed
+    processor: product 4.5 %, whole computer 93 %; private memory 5.3 MB
+    all windows in place: true, 162 ms after release
+OK    movement (16.7 s)
+== tabspace x3 run 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 118 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 0.0, p99 93.0, max 124.0; 3 % of frames
+    visible bar offset, across (px): median 1.0, p95 1.0, p99 93.0, max 124.0; 3 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    Code: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    WindowsTerminal: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 0.0, p99 28.5, max 85.5; worst 277 px; 52 moves
+    active window: 52 moves
+    frame time (ms): median 29.5, p95 56.2, p99 235.1, max 238.0; 41 of 66 frames without progress; 32 not filmed
+    processor: product 8.6 %, whole computer 91 %; private memory 3.5 MB
+    inside TabSpace: moves n=573 delivery=0.00/15.00/16.00 handling=0.00/0.82/6.57 requests=4
+    all windows in place: true, 83 ms after release
+OK    movement (16.5 s)
+== tabspace x5 run 
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 34.0
+    frames with something trailing: 1 of 158 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 0.0, p99 117.0, max 123.0; 4 % of frames
+    visible bar offset, across (px): median 1.0, p95 1.0, p99 117.0, max 123.0; 4 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 26.0
+    Code: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    WindowsTerminal: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    ApplicationFrameHost: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 0.0, p99 4.9, max 12.2; worst 261 px; 55 moves
+    active window: 55 moves
+    frame time (ms): median 28.5, p95 45.3, p99 50.7, max 58.6; 61 of 92 frames without progress; 5 not filmed
+    processor: product 6.5 %, whole computer 94 %; private memory 5.4 MB
+    inside TabSpace: moves n=623 delivery=0.00/15.04/20.93 handling=0.00/0.70/20.28 requests=6
+    all windows in place: true, 106 ms after release
+OK    movement (16.0 s)

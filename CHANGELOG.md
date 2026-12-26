@@ -5,10 +5,10 @@
 ### Movement
 
 - **A group moves as one window.** The inactive windows no longer trail behind the active one: during a move or a
-  resize they wait outside the screens, and come back under it at the end. Up to 487 px of trailing with real
+  resize they wait outside the screens, and come back under it at the end. Up to 345 px of trailing with real
   applications before, 0 px now (`docs/BENCHMARKS.md`).
 - The tab bar no longer waits for a busy application such as Firefox to follow the window.
-- Dragging a large group no longer floods TabSpace with requests: from 882 to 9 for ten windows.
+- Dragging a large group no longer floods TabSpace with requests: 882 before, 9 now, for one drag of ten windows.
 - Dragging a maximized window down restores the group with it; it used to leave the group behind.
 - A drag that ends while its tab is no longer the active one is finished properly.
 
@@ -24,7 +24,7 @@
 
 ### Tests
 
-- 13 more scenarios (drag of a group, quick click, upgrade from 0.1.0), and a bench that films what the screen really shows
+- 13 more scenarios (drag of a group, quick click, upgrade from 0.1.0), and a bench that films what the screen shows
   (`bench movement`).
 
 ## 0.1.0 (December 2026)
