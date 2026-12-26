@@ -1,4 +1,4 @@
-# Status on 26 December 2026, version 0.1.2 (candidate)
+# Status on 26 December 2026, version 0.1.2
 
 ## In short
 
@@ -6,7 +6,7 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. Dragging a 
 application, and a frozen application no longer uncovers the other windows. On the final build, 55 scenarios out of 55
 pass, in one run.
 
-0.1.2 is on the branch `fix/interactive-movement`: not merged, not tagged, not released.
+0.1.2 is merged into `main` and tagged `v0.1.2`; no release is published.
 
 ## Movement of a group
 
