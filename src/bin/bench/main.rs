@@ -507,7 +507,7 @@ fn minimize_restore() -> Check {
     ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "the whole group should minimize");
     ensure!(!one()?.shown && one()?.min, "the bar should disappear");
     // Back through the taskbar, from a window of another program, by each of the tabs.
-    let out = TestWindow::new("Etrangere", (1000, 200, 420, 300), &[]);
+    let out = TestWindow::new("Stranger", (1000, 200, 420, 300), &[]);
     for g in [&s.b, &s.a, &s.c] {
         click(1200, 350);
         ensure!(until(|| win::foreground() == out.win), "foreign window not activated");
@@ -523,6 +523,47 @@ fn minimize_restore() -> Check {
         g.win.show_async(SW_MINIMIZE);
         ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "next minimization");
     }
+    Ok(())
+}
+
+/// Minimize, then bring a tab back at the very moment TabSpace checks that everything is minimized.
+fn quick_return() -> Check {
+    let s = trio()?;
+    let f = one()?.frame;
+    let all = [&s.a, &s.b, &s.c];
+    let _out = TestWindow::new("Stranger", (1000, 200, 420, 300), &[]);
+    let (mut wrong, mut blinks) = (Vec::new(), 0);
+    for i in 0..24 {
+        let g = all[i % 3];
+        let wait = 120 + 5 * i as u64;
+        all[(i + 1) % 3].win.show_async(SW_MINIMIZE);
+        ensure!(until(|| all.iter().all(|g| g.win.minimized())), "round {i}: the whole group should minimize");
+        pause(wait);
+        // Alt releases the foreground lock, which the taskbar does not have to face.
+        keys(&[VK_MENU]);
+        keys(&[VK_MENU]);
+        g.win.show_async(SW_RESTORE);
+        g.win.activate();
+        // Once back, the window must stay: TabSpace must not take it for one that resists.
+        ensure!(until(|| !g.win.minimized()), "round {i}: the window did not come back");
+        let since = Instant::now();
+        while since.elapsed() < Duration::from_millis(400) {
+            if g.win.minimized() {
+                blinks += 1;
+                break;
+            }
+            pause(2);
+        }
+        pause(100);
+        let back = |v: GroupView| v.aligned() && v.frame.close_to(f, 1) && v.active == Some(g.win) && v.shown;
+        if !until(|| one().is_ok_and(back)) {
+            wrong.push(format!("after {wait} ms: {:?}", one()));
+            g.win.show_async(SW_RESTORE);
+            pause(1500);
+        }
+    }
+    ensure!(wrong.is_empty(), "{} return(s) out of 24 failed: {}", wrong.len(), wrong.join("; "));
+    ensure!(blinks == 0, "{blinks} window(s) out of 24 minimized again after coming back");
     Ok(())
 }
 
@@ -623,7 +664,7 @@ fn app_dies() -> Check {
 /// A window of another program covers the group; a click in the visible tab raises the bar too.
 fn covered() -> Check {
     let s = trio()?;
-    let out = TestWindow::new("Etrangere", (500, 150, 700, 300), &[]);
+    let out = TestWindow::new("Stranger", (500, 150, 700, 300), &[]);
     let mut late = 0;
     for i in 0..12 {
         click(1000, 300);
@@ -1160,6 +1201,7 @@ fn main() {
         ("move", move_and_resize),
         ("maximize", maximize_restore),
         ("minimize", minimize_restore),
+        ("quick-return", quick_return),
         ("detach", detach_and_rejoin),
         ("quit", exit_restores),
         ("crash", crash_recovers),

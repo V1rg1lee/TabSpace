@@ -324,6 +324,11 @@ impl App {
         }
         gr.tries += 1;
         let tries = gr.tries;
+        // A window that is on screen may have been brought back by the user a moment ago: Windows announces it
+        // later. Insisting at once would minimize it again under their eyes.
+        if tries == 1 {
+            return self.arm(g, Timer::Verify, SETTLE_MS * 2);
+        }
         for w in left {
             // A slow application has not obeyed yet: repeating the request is useless.
             if !self.reg.minimize(w) {

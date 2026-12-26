@@ -185,7 +185,7 @@ pub fn remembered() -> Check {
     ensure!(order_of(&g) == [c.win, late.win, b.win], "place lost: {g:?}");
     ensure!(dump().contains("awaited=0"), "still waiting");
     // One more window is not awaited: it stays alone.
-    let extra = TestWindow::new("Etrangere", (1000, 200, 420, 300), &[]);
+    let extra = TestWindow::new("Stranger", (1000, 200, 420, 300), &[]);
     extra.win.activate();
     pause(400);
     ensure!(one()?.tabs.len() == 3 && extra.win.rect() == Some(extra.start), "window absorbed without being awaited");

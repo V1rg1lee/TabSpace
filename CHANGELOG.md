@@ -16,6 +16,7 @@
 
 - A quick click on a tab, with the mouse leaving at once, no longer reorders or detaches the tab when the computer is
   busy: the position of the click counts, not where the mouse is when TabSpace handles it.
+- A window brought back a fraction of a second after a minimization is no longer minimized again for a moment.
 
 ### Language
 
@@ -24,8 +25,8 @@
 
 ### Tests
 
-- 13 more scenarios (drag of a group, quick click, upgrade from 0.1.0), and a bench that films what the screen shows
-  (`bench movement`).
+- 14 more scenarios (drag of a group, quick click, quick return, upgrade from 0.1.0), and a bench that films what the
+  screen shows (`bench movement`).
 
 ## 0.1.0 (December 2026)
 
