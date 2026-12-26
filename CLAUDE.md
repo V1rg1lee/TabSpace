@@ -18,7 +18,9 @@ and a test for it.
 
 ## Git
 
-- Remote: `https://github.com/V1rg1lee/TabSpace` (private). Never work on `main`; use `fix/…`, `feat/…`, `docs/…`.
+- Remote: `https://github.com/V1rg1lee/TabSpace`. **It is public**, history, pull requests and workflow logs included:
+  no personal data, local path or window title in anything pushed. MIT license.
+- Never work on `main`; use `fix/…`, `feat/…`, `docs/…`.
 - Atomic commits, Conventional Commits, in English. Push validated work to the development branch.
 - Without the owner's explicit approval: no merge into `main`, force-push, history rewrite, tag or release.
 - Pull requests are opened by Claude's own account: push the branch, then
@@ -50,7 +52,7 @@ The build folder needs a short path (`CARGO_TARGET_DIR`), otherwise the linker f
 ## Forbidden on the owner's computer
 
 - Restarting or stopping Explorer: the RustyFiles dock prevents it from coming back on its own.
-- Changing touchpad settings, or making the repository public, without approval.
+- Changing touchpad settings without approval.
 - Stopping an application the test did not start. The bench refuses to click outside its own windows.
 
 ## Tests
