@@ -1,6 +1,7 @@
-//! Fenêtre cobaye du banc d'essai : signale sur sa sortie ce qu'elle reçoit réellement.
+//! Test window of the bench: reports on its output what it really receives.
 //!
-//! `cobaye <titre> <x> <y> <l> <h> [min=LxH] [max=LxH] [fixe] [ancien] [perso] [lent=MS]`
+//! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
+//! [heavy=MS]`
 
 use std::{env, ptr, sync::OnceLock};
 use tabspace::platform::window::wide;
@@ -22,7 +23,7 @@ struct Options {
     min: Option<(i32, i32)>,
     max: Option<(i32, i32)>,
     own_title_bar: bool,
-    /// Durée, en ms, pendant laquelle l'application se fige à chaque réduction ou retour.
+    /// Time, in ms, during which the application freezes at each minimization or restoration.
     slow: u64,
     /// Milliseconds spent on every move, as a busy application does.
     heavy: u64,
@@ -34,16 +35,16 @@ const HANG: u32 = WM_APP + 7;
 static OPTIONS: OnceLock<Options> = OnceLock::new();
 
 unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
-    let o = OPTIONS.get().expect("options lues avant la création de la fenêtre");
-    // SAFETY: `h`, `w` et `l` viennent de Windows ; les pointeurs tirés de `l` sont ceux que
-    // documente chaque message et ne servent que pendant son traitement.
+    let o = OPTIONS.get().expect("options read before the creation of the window");
+    // SAFETY: `h`, `w` and `l` come from Windows; the pointers taken from `l` are those documented for
+    // each message and are used only while it is handled.
     unsafe {
         match m {
             WM_CHAR if w == usize::from(b'!') => {
-                MessageBoxW(h, wide("Boîte de dialogue du cobaye").as_ptr(), wide("Dialogue").as_ptr(), MB_OK);
+                MessageBoxW(h, wide("Dialog box of the test window").as_ptr(), wide("Dialog").as_ptr(), MB_OK);
             }
-            WM_CHAR => println!("touche {}", char::from_u32(w as u32).unwrap_or('?')),
-            WM_LBUTTONDOWN => println!("clic {} {}", l as i16, (l >> 16) as i16),
+            WM_CHAR => println!("key {}", char::from_u32(w as u32).unwrap_or('?')),
+            WM_LBUTTONDOWN => println!("click {} {}", l as i16, (l >> 16) as i16),
             WM_GETMINMAXINFO => {
                 let i = &mut *(l as *mut MINMAXINFO);
                 if let Some((x, y)) = o.min {
@@ -54,7 +55,7 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 }
                 return 0;
             }
-            // Barre de titre propre à l'application, comme Firefox ou VS Code.
+            // Title bar drawn by the application, as in Firefox or VS Code.
             WM_NCCALCSIZE if o.own_title_bar && w != 0 => {
                 let r = &mut *(l as *mut RECT);
                 let top = r.top;
@@ -109,7 +110,9 @@ fn pair(s: &str) -> Option<(i32, i32)> {
 fn main() {
     let a: Vec<String> = env::args().collect();
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
-        eprintln!("usage : cobaye <titre> <x> <y> <l> <h> [min=LxH] [max=LxH] [fixe] [ancien] [perso] [lent=MS]");
+        eprintln!(
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS]"
+        );
         std::process::exit(2);
     };
     let has = |f: &str| flags.iter().any(|x| x == f);
@@ -118,17 +121,17 @@ fn main() {
     let options = Options {
         min: value("min="),
         max: value("max="),
-        own_title_bar: has("perso"),
-        slow: flags.iter().find_map(|x| x.strip_prefix("lent=")?.parse().ok()).unwrap_or(0),
+        own_title_bar: has("own-title"),
+        slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
         color: seed & 0x7f_7f7f | 0x40_4040,
     };
-    OPTIONS.set(options).expect("options fixées une seule fois");
-    let n: Vec<i32> = [x, y, w, h].iter().map(|v| v.parse().expect("position entière")).collect();
-    let (class, title) = (wide("TabSpaceCobaye"), wide(title));
-    // SAFETY: classe et textes vivants pendant les appels ; boucle de messages standard.
+    OPTIONS.set(options).expect("options set only once");
+    let n: Vec<i32> = [x, y, w, h].iter().map(|v| v.parse().expect("integer position")).collect();
+    let (class, title) = (wide("TabSpaceTestWindow"), wide(title));
+    // SAFETY: class and texts alive during the calls; standard message loop.
     unsafe {
-        if !has("ancien") {
+        if !has("dpi-unaware") {
             SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         }
         let c = WNDCLASSW {
@@ -139,7 +142,7 @@ fn main() {
             ..Default::default()
         };
         RegisterClassW(&c);
-        let style = if has("fixe") { WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX } else { WS_OVERLAPPEDWINDOW };
+        let style = if has("fixed") { WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX } else { WS_OVERLAPPEDWINDOW };
         let win = CreateWindowExW(
             0,
             class.as_ptr(),

@@ -1,6 +1,6 @@
-//! Journal de diagnostic : la vie des fenêtres groupées, pour expliquer une disparition après coup.
+//! Diagnostic log: the life of grouped windows, to explain a disappearance afterwards.
 //!
-//! Aucun titre de fenêtre. Un événement rare par ligne, jamais les déplacements. Taille bornée.
+//! No window title. One rare event per line, never the moves. Bounded size.
 
 use std::fs::{self, OpenOptions};
 use std::io::Write as _;
@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use windows_sys::Win32::Foundation::SYSTEMTIME;
 use windows_sys::Win32::System::SystemInformation::GetLocalTime;
 
-/// Au-delà, le fichier devient `diagnostic.1.log` et un nouveau commence.
+/// Beyond this, the file becomes `diagnostic.1.log` and a new one starts.
 const LIMIT: u64 = 256 * 1024;
 
 #[derive(Debug, Clone)]
@@ -18,7 +18,7 @@ impl Diary {
     pub fn new(dir: PathBuf) -> Self {
         Self(dir.join("diagnostic.log"))
     }
-    /// Ajoute une ligne. Un échec est ignoré : le diagnostic ne doit jamais gêner les fenêtres.
+    /// Adds a line. A failure is ignored: diagnostics must never get in the way of the windows.
     pub fn note(&self, text: &str) {
         if fs::metadata(&self.0).is_ok_and(|m| m.len() > LIMIT) {
             let _ = fs::rename(&self.0, self.0.with_extension("1.log"));
@@ -27,7 +27,7 @@ impl Diary {
             let _ = fs::create_dir_all(dir);
         }
         let mut t = SYSTEMTIME::default();
-        // SAFETY: `t` est valide en écriture.
+        // SAFETY: `t` is valid for writing.
         unsafe { GetLocalTime(&mut t) };
         let line = format!(
             "{:04}-{:02}-{:02} {:02}:{:02}:{:02}.{:03} [{}] {text}\n",
@@ -40,7 +40,7 @@ impl Diary {
             t.wMilliseconds,
             std::process::id()
         );
-        // Une seule écriture par ligne : le gardien et le programme peuvent écrire en même temps.
+        // A single write per line: the guardian and the program may write at the same time.
         if let Ok(mut f) = OpenOptions::new().create(true).append(true).open(&self.0) {
             let _ = f.write_all(line.as_bytes());
         }

@@ -178,7 +178,7 @@ pub fn drag_and_die() -> Check {
     let g = steady()?;
     ensure!(on_screen(s.c.win), "Gamma off-screen: {:?}", s.c.win.rect());
 
-    let extra = Guinea::new("Delta", (420, 300, 620, 420), &[]);
+    let extra = TestWindow::new("Delta", (420, 300, 620, 420), &[]);
     order(&format!("add {} {}", s.a.win.0, extra.win.0));
     ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "Delta not added");
     order(&format!("select {}", s.a.win.0));
@@ -203,11 +203,11 @@ pub fn drag_and_die() -> Check {
 fn crash(without_guard: bool) -> Check {
     if without_guard {
         // SAFETY: only one thread of the bench reads the environment; read by the next TabSpace.
-        unsafe { env::set_var("TABSPACE_PANNE", "sans-gardien") };
+        unsafe { env::set_var("TABSPACE_FAULT", "no-guardian") };
     }
     let s = trio();
     // SAFETY: same as above.
-    unsafe { env::remove_var("TABSPACE_PANNE") };
+    unsafe { env::remove_var("TABSPACE_FAULT") };
     let mut s = s?;
     let g = one()?;
     let mut h = Hold::title_bar(g.frame);
@@ -220,7 +220,7 @@ fn crash(without_guard: bool) -> Check {
     if without_guard {
         pause(400);
         ensure!(!on_screen(s.b.win), "Beta came back on its own: the test proves nothing");
-        s.proto = Proto::start();
+        s.proto = Instance::start();
     }
     let all = [&s.a, &s.b, &s.c];
     ensure!(
@@ -313,8 +313,8 @@ pub fn drag_by_the_bar() -> Check {
 /// Two groups: a drag leaves the other one alone. Then minimize without waiting after a drag.
 pub fn drag_two_groups() -> Check {
     let s = trio()?;
-    let d = Guinea::new("Delta", (1000, 500, 500, 360), &[]);
-    let e = Guinea::new("Epsilon", (1040, 540, 500, 360), &[]);
+    let d = TestWindow::new("Delta", (1000, 500, 500, 360), &[]);
+    let e = TestWindow::new("Epsilon", (1040, 540, 500, 360), &[]);
     order(&format!("group {} {}", d.win.0, e.win.0));
     ensure!(until(|| groups().len() == 2), "second group missing");
     pause(700);
@@ -342,9 +342,9 @@ pub fn drag_two_groups() -> Check {
 
 /// A dragged application that takes 40 ms to handle each move: the bar must not wait for it.
 pub fn drag_heavy() -> Check {
-    let a = Guinea::new("Alpha", (300, 220, 800, 520), &["heavy=40"]);
-    let b = Guinea::new("Beta", (420, 300, 620, 420), &[]);
-    let _p = Proto::start();
+    let a = TestWindow::new("Alpha", (300, 220, 800, 520), &["heavy=40"]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let _p = Instance::start();
     order(&format!("group {} {}", a.win.0, b.win.0));
     let g = steady()?;
     let (x, y) = g.tab_point(0);

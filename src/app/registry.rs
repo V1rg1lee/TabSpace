@@ -1,30 +1,30 @@
-//! Registre des fenêtres groupées : identité, crochets d'événements, apparence, particularités.
+//! Registry of the grouped windows: identity, event hooks, look, peculiarities.
 
 use super::*;
 use crate::platform::icon::Icon;
 use crate::platform::window::Identity;
 
-/// Délai minimal entre deux lectures d'icône : certains titres changent plusieurs fois par seconde.
+/// Minimum delay between two icon reads: some titles change several times per second.
 const ICON_EVERY: Duration = Duration::from_secs(1);
 
-/// Une fenêtre qui se ferme est d'abord annoncée cachée, puis détruite : on attend pour trancher.
+/// A window being closed is first announced hidden, then destroyed: wait before deciding.
 const HIDDEN_FOR_REAL: Duration = Duration::from_millis(100);
 
-/// Au-delà, une demande de réduction ou de rappel restée sans effet est considérée comme perdue.
+/// Beyond this, a request to minimize or restore that had no effect is considered lost.
 const LOST: Duration = Duration::from_secs(1);
 
-/// Présence d'une fenêtre groupée.
+/// Presence of a grouped window.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Presence {
     Here,
-    /// Cachée depuis trop peu de temps pour savoir si elle se ferme.
+    /// Hidden for too short a time to know whether it is closing.
     Fading,
     Hidden,
-    /// Détruite, ou numéro repris par une autre fenêtre.
+    /// Destroyed, or number reused by another window.
     Gone,
 }
 
-/// Origine d'une demande de fermeture, pour le journal de diagnostic.
+/// Origin of a request to close, for the diagnostic log.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Asked {
     Cross,
@@ -40,18 +40,19 @@ pub(super) struct Member {
     pub title: String,
     pub icon: Option<Icon>,
     icon_read: Instant,
-    /// Format fixe : seule sa position est suivie.
+    /// Fixed size: only its position is followed.
     pub rigid: bool,
-    /// Application (Electron surtout) qui refuse de laisser la place de la barre une fois agrandie :
-    /// elle remplit l'écran comme une fenêtre normale.
+    /// Application (mostly Electron) that refuses to leave room for the bar once maximized: it fills the
+    /// screen as a normal window.
     pub stubborn: bool,
     asked: Option<(Asked, Instant)>,
-    /// Première fois où la fenêtre a été vue cachée.
+    /// First time the window was seen hidden.
     hidden: Option<Instant>,
-    /// Demandes en route : leur effet ne doit pas passer pour un geste de l'utilisateur.
+    /// Requests on their way: their effect must not be taken for an action of the user.
     minimizing: Option<Instant>,
     restoring: Option<Instant>,
-    /// Retour à la taille normale demandé : exécuté après une réduction, il ferait réapparaître la fenêtre.
+    /// Return to normal size requested: carried out after a minimization, it would make the window
+    /// reappear.
     unzooming: Option<Instant>,
 }
 
@@ -60,7 +61,7 @@ fn pending(t: Option<Instant>) -> bool {
 }
 
 impl Member {
-    /// Ce que la barre montre de cette fenêtre : son titre et la date de lecture de son icône.
+    /// What the bar shows of this window: its title and when its icon was read.
     pub fn look(&self) -> (String, Instant) {
         (self.title.clone(), self.icon_read)
     }
@@ -82,7 +83,7 @@ impl Member {
             unzooming: None,
         }
     }
-    /// Relit le titre, et l'icône si elle date. Renvoie vrai si la barre doit être redessinée.
+    /// Reads the title again, and the icon if it is old. True if the bar must be redrawn.
     fn reread(&mut self) -> bool {
         let title = self.id.win.title();
         if title == self.title {
@@ -99,15 +100,15 @@ impl Member {
         let Identity { win, pid, born, .. } = self.id;
         Slot { handle: win.0, pid, born, class: self.class.clone(), exe: self.exe.clone() }
     }
-    /// « fenêtre 0x… programme.exe » : assez pour enquêter, sans titre ni dossier.
+    /// "window 0x… program.exe": enough to investigate, without title or folder.
     pub fn label(&self) -> String {
-        format!("fenêtre {} {}", self.id.win.0, stem(&self.exe))
+        format!("window {} {}", self.id.win.0, stem(&self.exe))
     }
-    /// Demande de fermeture faite par TabSpace, s'il y en a eu une.
+    /// Request to close made by TabSpace, if there was one.
     pub fn request(&self) -> String {
         self.asked.map_or_else(
-            || "aucune fermeture demandée par TabSpace".into(),
-            |(who, t)| format!("fermeture demandée par TabSpace ({who:?}) il y a {} ms", t.elapsed().as_millis()),
+            || "TabSpace did not ask it to close".into(),
+            |(who, t)| format!("TabSpace asked it to close ({who:?}) {} ms ago", t.elapsed().as_millis()),
         )
     }
 }
@@ -121,7 +122,7 @@ struct Hooks {
 impl Drop for Hooks {
     fn drop(&mut self) {
         for h in self.handles {
-            // SAFETY: crochet posé par `Registry::enter` sur ce fil, retiré une seule fois.
+            // SAFETY: hook set by `Registry::enter` on this thread, removed only once.
             unsafe { UnhookWinEvent(h) };
         }
     }
@@ -130,7 +131,7 @@ impl Drop for Hooks {
 #[derive(Debug, Default)]
 pub(super) struct Registry {
     members: HashMap<Win, Member>,
-    /// Un jeu de crochets par fil d'exécution surveillé, partagé entre ses fenêtres.
+    /// One set of hooks per watched thread, shared by its windows.
     hooks: HashMap<(u32, u32), Hooks>,
 }
 
@@ -148,7 +149,7 @@ impl Registry {
         hooks.members += 1;
         self.members.insert(m.id.win, m);
     }
-    /// Oublie une fenêtre. Ses identifiants viennent du registre : la fenêtre peut être déjà morte.
+    /// Forgets a window. Its identifiers come from the registry: the window may already be dead.
     pub fn remove(&mut self, w: Win) -> Option<Member> {
         let m = self.members.remove(&w)?;
         let key = (m.id.pid, m.id.tid);
@@ -185,16 +186,16 @@ impl Registry {
     pub fn reread(&mut self, w: Win) -> bool {
         self.members.get_mut(&w).is_some_and(Member::reread)
     }
-    /// Demande à l'application de fermer sa fenêtre ; elle peut refuser ou poser une question.
+    /// Asks the application to close its window; it may refuse or ask a question.
     ///
-    /// Seul endroit du programme qui ferme une fenêtre étrangère.
+    /// The only place in the program that closes a window of another program.
     pub fn close(&mut self, w: Win, who: Asked) -> bool {
         let Some(m) = self.members.get_mut(&w).filter(|m| m.id.holds()) else { return false };
         m.asked = Some((who, Instant::now()));
         w.request_close();
         true
     }
-    /// Réduit une fenêtre, sauf si c'est déjà fait ou demandé. Vrai si une demande est partie.
+    /// Minimizes a window, unless already done or requested. True if a request was sent.
     pub fn minimize(&mut self, w: Win) -> bool {
         let Some(m) = self.members.get_mut(&w) else { return false };
         if pending(m.minimizing) || (w.minimized() && !pending(m.restoring)) {
@@ -204,7 +205,7 @@ impl Registry {
         w.minimize();
         true
     }
-    /// Rappelle une fenêtre réduite, ou sur le point de l'être.
+    /// Restores a window that is minimized, or about to be.
     pub fn unminimize(&mut self, w: Win) {
         let Some(m) = self.members.get_mut(&w) else { return };
         if !pending(m.restoring) && (w.minimized() || pending(m.minimizing)) {
@@ -212,28 +213,28 @@ impl Registry {
             w.unminimize();
         }
     }
-    /// Ramène une fenêtre agrandie à sa taille normale.
+    /// Brings a maximized window back to its normal size.
     pub fn unzoom(&mut self, w: Win) {
         if let Some(m) = self.members.get_mut(&w) {
             m.unzooming = Some(Instant::now());
         }
         w.unminimize();
     }
-    /// La fenêtre est affichée à sa taille normale : la demande a été exécutée.
+    /// The window is shown at its normal size: the request was carried out.
     pub fn unzoomed(&mut self, w: Win) {
         if let Some(m) = self.members.get_mut(&w) {
             m.unzooming = None;
         }
     }
-    /// Vrai si la réduction annoncée répond à notre demande.
+    /// True if the announced minimization answers our request.
     pub fn expected_minimize(&mut self, w: Win) -> bool {
         self.members.get_mut(&w).is_some_and(|m| pending(m.minimizing.take()))
     }
-    /// Vrai si le rappel annoncé répond à notre demande.
+    /// True if the announced restoration answers our request.
     pub fn expected_restore(&mut self, w: Win) -> bool {
         self.members.get_mut(&w).is_some_and(|m| pending(m.restoring.take()) | pending(m.unzooming.take()))
     }
-    /// Vrai si une fenêtre est réduite ou va l'être.
+    /// True if a window is minimized or going to be.
     pub fn going_down(&self, w: Win) -> bool {
         w.minimized() || self.members.get(&w).is_some_and(|m| pending(m.minimizing))
     }

@@ -1,51 +1,57 @@
-//! Récupération : journal écrit avant toute modification, remise en place après un arrêt anormal.
+//! Recovery: journal written before any change, windows put back after an abnormal end.
 
 pub mod diary;
 pub mod journal;
+pub mod legacy;
 
 use crate::platform::window::{self as win, Win};
 use crate::spaces::Helper;
 use diary::Diary;
 use journal::{Journal, journal_path, state_dir};
 
-/// Rend chaque fenêtre à sa place et à son état d'origine, puis à son bureau virtuel.
+/// Returns each window to its original place and state, then to its virtual desktop.
 ///
-/// L'ordre compte : la première partie n'emploie que des appels documentés et réussit même si
-/// l'Explorateur est arrêté.
+/// The order matters: the first part uses only documented calls and succeeds even if Explorer is stopped.
 pub fn recover(journal: &Journal, diary: &Diary) -> usize {
     let n = win::restore_all(&journal.entries);
     if !journal.entries.is_empty() {
-        diary.note(&format!("{n} fenêtre(s) rendue(s) sur {}", journal.entries.len()));
+        diary.note(&format!("{n} window(s) returned out of {}", journal.entries.len()));
     }
     if !journal.desktops.is_empty() {
         let moved: Vec<(Win, u128)> =
             journal.entries.iter().filter(|e| e.desktop != 0 && e.win.exists()).map(|e| (e.win, e.desktop)).collect();
         if !moved.is_empty() && !Helper::send(&moved) {
-            diary.note("bureaux virtuels : des fenêtres n'ont pas pu être ramenées");
+            diary.note("virtual desktops: some windows could not be brought back");
         }
         if !Helper::remove(&journal.desktops, moved.first().map_or(0, |m| m.1)) {
-            diary.note("bureaux virtuels : un bureau créé par TabSpace n'a pas pu être supprimé");
+            diary.note("virtual desktops: a desktop created by TabSpace could not be removed");
         }
     }
     n
 }
 
-/// Rejoue le journal laissé par une fin anormale. Renvoie le nombre de fenêtres rendues.
+/// Returns the windows left behind by an abnormal end, of this version or of 0.1.0. Gives their number.
+pub fn replay_all() -> usize {
+    let n = replay(None);
+    if legacy::adopt_journal() { n + replay(None) } else { n }
+}
+
+/// Replays the journal left by an abnormal end. Gives the number of returned windows.
 ///
-/// `written_by` limite au journal d'un programme précis : un gardien en retard ne doit pas défaire
-/// les groupes d'un TabSpace relancé entre-temps.
+/// `written_by` restricts to the journal of a given program: a late guardian must not undo the groups of a
+/// TabSpace restarted in the meantime.
 pub fn replay(written_by: Option<u32>) -> usize {
     let diary = Diary::new(state_dir());
     let Some(j) = Journal::load(&journal_path()) else { return 0 };
     if written_by.is_some() && j.owner.map(|o| o.0) != written_by {
-        diary.note("journal d'un autre lancement : laissé tel quel");
+        diary.note("journal of another run: left as it is");
         return 0;
     }
-    diary.note("fin anormale détectée, remise en place des fenêtres");
+    diary.note("abnormal end detected, putting the windows back");
     let n = recover(&j, &diary);
-    // En cas d'échec le journal sera rejoué au prochain lancement, sans danger.
+    // On failure the journal will be replayed at the next start, without danger.
     if let Err(e) = Journal::default().save(&journal_path()) {
-        diary.note(&format!("journal de récupération impossible à effacer : {e}"));
+        diary.note(&format!("recovery journal cannot be erased: {e}"));
     }
     n
 }

@@ -1,8 +1,8 @@
-//! Barre d'onglets : dessin, clics, glisser-déposer.
+//! Tab bar: drawing, clicks, drag and drop.
 
 use super::*;
 
-/// Tout ce dont dépend le dessin de la barre. Identique au précédent : rien à redessiner.
+/// Everything the drawing of the bar depends on. Same as before: nothing to redraw.
 #[derive(Debug, PartialEq)]
 pub(super) struct Drawn {
     size: (i32, i32, u32),
@@ -17,7 +17,7 @@ impl Group {
     pub(super) fn monitor(&self) -> Monitor {
         Monitor::at_rect(self.frame)
     }
-    /// Zone sensible de la barre dans ses propres coordonnées.
+    /// Clickable part of the bar, in its own coordinates.
     pub(super) fn strip(&self, bar: BarSize) -> (Rect, u32) {
         let dpi = self.monitor().dpi;
         let w = self.canvas.as_ref().map_or(0, |c| c.w);
@@ -39,7 +39,7 @@ impl Group {
 }
 
 impl App {
-    // --- Barre -------------------------------------------------------------------------------
+    // --- Bar ---------------------------------------------------------------------------------
 
     pub(super) fn show_bar(&mut self, g: usize, shown: bool) {
         if shown && !self.groups[g].bar_shown {
@@ -50,14 +50,14 @@ impl App {
         if shown {
             self.refresh(g);
         }
-        // SAFETY: fenêtre de ce fil.
+        // SAFETY: window of this thread.
         unsafe { ShowWindow(bar.hwnd(), if shown { SW_SHOWNOACTIVATE } else { SW_HIDE }) };
         if shown {
             self.refresh(g);
         }
     }
 
-    /// Replace la barre juste derrière la fenêtre active et la redessine si sa taille a changé.
+    /// Puts the bar just behind the active window, and redraws it if its size changed.
     pub(super) fn refresh(&mut self, g: usize) {
         let gr = &self.groups[g];
         if !gr.bar_shown {
@@ -80,8 +80,8 @@ impl App {
         self.render(g);
     }
 
-    /// Garde l'onglet voisin juste sous l'actif : si l'application active disparaît, Windows le
-    /// choisit de lui-même, sans qu'on ait à lui demander le premier plan.
+    /// Keeps the neighbouring tab just under the active one: if the active application goes away, Windows
+    /// picks that tab by itself, and nobody has to ask for the foreground.
     pub(super) fn stack_heir(&self, g: usize) {
         let gr = &self.groups[g];
         if let Some(w) = gr.tabs.heir().filter(|w| gr.bar_shown && !w.minimized()) {
@@ -94,7 +94,7 @@ impl App {
         let gr = &mut self.groups[g];
         let (strip, dpi) = gr.strip(self.settings.bar);
         let s = |v| scale(v, dpi);
-        // En barre compacte, l'espace au-dessus des onglets diminue en premier.
+        // In a compact bar, the space above the tabs shrinks first.
         let gap = if self.settings.bar == BarSize::Compact { 2 } else { 5 };
         let square = gr.maximized.is_some();
         let Some(c) = gr.canvas.as_mut() else { return };
@@ -127,7 +127,7 @@ impl App {
             let Some(look) = self.reg.get(*w) else { continue };
             let mid = r.t + s(gap) + (r.h() - s(gap)) / 2;
             if i == active {
-                // Même repère que dans les listes de Windows 11 : un trait court, couleur d'accentuation.
+                // Same mark as in the lists of Windows 11: a short line in the accent color.
                 c.fill(Rect::new(r.l + s(4), mid - s(7), r.l + s(7), mid + s(7)), 1, 1, th.accent);
             }
             c.icon(look.icon.as_ref(), r.l + s(12), mid - s(8), s(16));
@@ -168,7 +168,7 @@ impl App {
                     let size = mem::size_of::<TRACKMOUSEEVENT>() as u32;
                     let mut t =
                         TRACKMOUSEEVENT { cbSize: size, dwFlags: TME_LEAVE, hwndTrack: bar.hwnd(), dwHoverTime: 0 };
-                    // SAFETY: structure complète, fenêtre de ce fil.
+                    // SAFETY: complete structure, window of this thread.
                     unsafe { TrackMouseEvent(&mut t) };
                 }
                 if self.groups[g].hover != hover {
@@ -176,8 +176,8 @@ impl App {
                     self.render(g);
                 }
             }
-            // Comme partout dans Windows, la croix agit au relâchement, et seulement si le bouton a été
-            // enfoncé sur elle : un onglet qui glisse sous le pointeur ne doit pas être fermé.
+            // As everywhere in Windows, the close button acts on release, and only if the press
+            // started on it: a tab that slides under the pointer must not be closed.
             (WM_LBUTTONDOWN, Some(Hit::Close(i))) => self.pressed = Some(tab(i)),
             (WM_LBUTTONUP, Some(Hit::Close(i))) => {
                 let w = tab(i);
@@ -197,7 +197,7 @@ impl App {
                     self.select(g, active);
                     Drag::Group { gid, x: cx, y: cy, from: self.groups[g].frame }
                 });
-                // SAFETY: fenêtre de ce fil ; elle reçoit la souris jusqu'au relâchement.
+                // SAFETY: window of this thread; it receives the mouse until the release.
                 unsafe { SetCapture(self.control.hwnd()) };
             }
             (WM_MBUTTONDOWN, Some(Hit::Tab(i) | Hit::Close(i))) => self.pressed = Some(tab(i)),
@@ -232,7 +232,7 @@ impl App {
         let (cx, cy) = win::cursor();
         if m != WM_MOUSEMOVE {
             self.drag = None;
-            // SAFETY: rend la souris ; sans effet si elle est déjà rendue.
+            // SAFETY: releases the mouse; no effect if already released.
             unsafe { ReleaseCapture() };
             self.hint(None);
             match drag {

@@ -1,9 +1,9 @@
-//! Ordres reçus d'un autre lancement du programme, et relevé d'état pour les tests.
+//! Orders received from another run of the program, and state dump for the tests.
 
 use super::*;
 
 impl App {
-    /// Ordres reçus d'un autre lancement du programme : `tabspace group 0x1234 0x5678`…
+    /// Orders received from another run of the program: `tabspace group 0x1234 0x5678`…
     pub(super) fn command(&mut self, line: &str) {
         let mut words = line.split_whitespace();
         let verb = words.next().unwrap_or("");
@@ -31,7 +31,7 @@ impl App {
                 }
             }
             ("exclude", Some(w)) => self.exclude(w),
-            // `set barre compacte` : même syntaxe que le fichier de réglages.
+            // `set bar compact`: same syntax as the settings file.
             ("set", _) => {
                 if let [key, value] = rest[..] {
                     let line = format!("{key} = {value}");
@@ -57,7 +57,7 @@ impl App {
         let st = &self.stats;
         let _ = writeln!(
             s,
-            "stats events={} renders={} hooks={} spaces_ok={} attendus={}",
+            "stats events={} renders={} hooks={} spaces_ok={} awaited={}",
             st.events,
             st.renders,
             self.reg.hook_sets(),

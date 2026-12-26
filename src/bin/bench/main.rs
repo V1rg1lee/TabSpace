@@ -1,6 +1,6 @@
-//! Banc d'essai : pilote de vraies fenêtres cobayes avec de vrais clics et contrôle le résultat.
+//! Test bench: drives real test windows with real clicks and checks the result.
 //!
-//! `banc <scénario>…`. S'arrête si quelqu'un bouge la souris.
+//! `bench <scenario>…`. Stops if someone moves the mouse.
 
 use std::io::{BufRead, BufReader};
 use std::os::windows::process::CommandExt;
@@ -37,21 +37,21 @@ macro_rules! ensure {
     ($cond:expr, $($why:tt)+) => { if !$cond { return Err(format!($($why)+)); } };
 }
 
-mod comparer;
+mod compare;
 mod dragging;
-mod fiabilite;
 mod movement;
+mod reliability;
 
-/// Processus du produit mesuré par `comparer`, dont les fenêtres peuvent aussi être cliquées.
+/// Process of the product measured by `compare`, whose windows may be clicked too.
 static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
 
-/// Saisies venues de l'utilisateur, et non du banc.
+/// Input coming from the user, not from the bench.
 static HUMAN: AtomicU32 = AtomicU32::new(0);
 
-/// Compte les saisies de l'utilisateur pendant les essais : un essai bousculé ne prouve rien.
+/// Counts the input of the user during the tests: a disturbed test proves nothing.
 fn watch_user() {
     unsafe extern "system" fn mouse(code: i32, w: usize, l: isize) -> isize {
-        // SAFETY: pour WH_MOUSE_LL, `l` vise une MSLLHOOKSTRUCT pendant l'appel.
+        // SAFETY: for WH_MOUSE_LL, `l` points to an MSLLHOOKSTRUCT during the call.
         unsafe {
             if code >= 0 && (*(l as *const MSLLHOOKSTRUCT)).flags & LLMHF_INJECTED == 0 {
                 HUMAN.fetch_add(1, Ordering::Relaxed);
@@ -60,8 +60,8 @@ fn watch_user() {
         }
     }
     unsafe extern "system" fn keyboard(code: i32, w: usize, l: isize) -> isize {
-        // SAFETY: pour WH_KEYBOARD_LL, `l` vise une KBDLLHOOKSTRUCT pendant l'appel. Seul le compteur change :
-        // les touches ne sont ni lues ni conservées.
+        // SAFETY: for WH_KEYBOARD_LL, `l` points to a KBDLLHOOKSTRUCT during the call. Only the
+        // counter changes: keys are neither read nor kept.
         unsafe {
             if code >= 0 && (*(l as *const KBDLLHOOKSTRUCT)).flags & LLKHF_INJECTED == 0 {
                 HUMAN.fetch_add(1, Ordering::Relaxed);
@@ -70,7 +70,7 @@ fn watch_user() {
         }
     }
     spawn(|| {
-        // SAFETY: crochets de ce fil, servis par sa boucle de messages et retirés avec le processus.
+        // SAFETY: hooks of this thread, served by its message loop and removed with the process.
         unsafe {
             SetWindowsHookExW(WH_MOUSE_LL, Some(mouse), std::ptr::null_mut(), 0);
             SetWindowsHookExW(WH_KEYBOARD_LL, Some(keyboard), std::ptr::null_mut(), 0);
@@ -80,15 +80,15 @@ fn watch_user() {
     });
 }
 
-/// Attend un PC inutilisé : 6 s sans saisie, dans les 40 s. `BANC_CALME` et `BANC_PATIENCE` changent
-/// ces deux durées, en secondes.
+/// Waits for an unused computer: 6 s without input, within 40 s. `BENCH_CALM` and `BENCH_PATIENCE` change
+/// these two durations, in seconds.
 fn wait_idle() {
     let of = |name: &str, default: u32| env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(default);
-    let (calm, patience) = (of("BANC_CALME", 6), of("BANC_PATIENCE", 40));
+    let (calm, patience) = (of("BENCH_CALM", 6), of("BENCH_PATIENCE", 40));
     let t = Instant::now();
     while idle_ms() < calm * 1000 {
         if t.elapsed().as_secs() > u64::from(patience) {
-            println!("NON LANCÉ : le PC est en cours d'utilisation");
+            println!("NOT STARTED: the computer is in use");
             std::process::exit(3);
         }
         pause(300);
@@ -96,14 +96,14 @@ fn wait_idle() {
 }
 
 fn exe(name: &str) -> PathBuf {
-    env::current_exe().expect("chemin du banc").with_file_name(name)
+    env::current_exe().expect("path of the bench").with_file_name(name)
 }
 
 fn pause(ms: u64) {
     sleep(Duration::from_millis(ms));
 }
 
-/// Attend qu'une condition devienne vraie, 2,5 s au plus.
+/// Waits for a condition to become true, 2.5 s at most.
 fn until(mut f: impl FnMut() -> bool) -> bool {
     let t = Instant::now();
     while t.elapsed() < Duration::from_millis(2500) {
@@ -116,7 +116,7 @@ fn until(mut f: impl FnMut() -> bool) -> bool {
 }
 
 fn send(inputs: &[INPUT]) {
-    // SAFETY: tableau valide, taille d'élément transmise.
+    // SAFETY: valid array, element size given.
     unsafe { SendInput(inputs.len() as u32, inputs.as_ptr(), mem::size_of::<INPUT>() as i32) };
 }
 
@@ -129,7 +129,7 @@ fn button(flags: u32) {
 
 fn keys(codes: &[u16]) {
     if !codes.contains(&VK_LWIN) {
-        only_ours(win::foreground(), "une touche");
+        only_ours(win::foreground(), "a key");
     }
     let key = |vk: u16, up: u32| {
         let ext = if [VK_RIGHT, VK_LEFT, VK_DOWN, VK_UP, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
@@ -143,7 +143,7 @@ fn keys(codes: &[u16]) {
     send(&down.chain(up).collect::<Vec<_>>());
 }
 
-/// Enfonce ou relâche une seule touche.
+/// Presses or releases a single key.
 fn key_part(vk: u16, down: bool) {
     let ext = if [VK_RIGHT, VK_LEFT, VK_DOWN, VK_UP, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
     let up = if down { 0 } else { KEYEVENTF_KEYUP };
@@ -153,29 +153,29 @@ fn key_part(vk: u16, down: bool) {
     }]);
 }
 
-/// Refuse d'agir ailleurs que sur les fenêtres du banc : les vôtres ne reçoivent ni clic ni touche.
+/// Refuses to act anywhere but on the windows of the bench: yours receive no click and no key.
 fn only_ours(w: Win, what: &str) {
     let class = w.class();
     if !class.starts_with("TabSpace") && w.owner_ids().0 != PRODUCT.load(Ordering::Relaxed) {
-        println!("ARRÊT : {what} aurait touché une fenêtre « {class} » ({}) étrangère au banc", w.0);
+        println!("STOP: {what} would have reached a \"{class}\" window ({}) foreign to the bench", w.0);
         button(MOUSEEVENTF_LEFTUP);
         order("quit");
-        fiabilite::remove_leftover_desktop();
+        reliability::remove_leftover_desktop();
         std::process::exit(4);
     }
 }
 
 fn press(x: i32, y: i32) {
-    // SAFETY: appel sans pointeur.
+    // SAFETY: call without pointer.
     let under = unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) };
-    only_ours(Win::from_hwnd(under), "un clic");
+    only_ours(Win::from_hwnd(under), "a click");
     button(MOUSEEVENTF_LEFTDOWN);
 }
 
 fn move_to(x: i32, y: i32) {
-    // SAFETY: appel sans pointeur.
+    // SAFETY: call without pointer.
     unsafe { SetCursorPos(x, y) };
-    // Un vrai message de déplacement, même si la position n'a pas changé.
+    // A real move message, even if the position did not change.
     button(0x0001);
 }
 
@@ -201,31 +201,31 @@ fn drag(from: (i32, i32), to: (i32, i32), steps: i32) {
 
 fn idle_ms() -> u32 {
     let mut i = LASTINPUTINFO { cbSize: mem::size_of::<LASTINPUTINFO>() as u32, dwTime: 0 };
-    // SAFETY: structure complète.
+    // SAFETY: complete structure.
     unsafe {
         GetLastInputInfo(&mut i);
         GetTickCount().wrapping_sub(i.dwTime)
     }
 }
 
-/// Fenêtre cobaye, fermée avec sa valeur.
-struct Guinea {
+/// Test window, closed with its value.
+struct TestWindow {
     child: Child,
     win: Win,
     start: Rect,
     said: Receiver<String>,
 }
 
-impl Drop for Guinea {
+impl Drop for TestWindow {
     fn drop(&mut self) {
         let _ = self.child.kill();
         let _ = self.child.wait();
     }
 }
 
-impl Guinea {
+impl TestWindow {
     fn new(title: &str, r: (i32, i32, i32, i32), flags: &[&str]) -> Self {
-        Self::with(&exe("cobaye.exe"), title, r, flags)
+        Self::with(&exe("test-window.exe"), title, r, flags)
     }
     fn with(path: &std::path::Path, title: &str, r: (i32, i32, i32, i32), flags: &[&str]) -> Self {
         let pos = [r.0, r.1, r.2, r.3].map(|v| v.to_string());
@@ -236,11 +236,11 @@ impl Guinea {
             .stdout(Stdio::piped())
             .creation_flags(0x0800_0000)
             .spawn()
-            .expect("cobaye.exe à côté de banc.exe");
-        let mut out = BufReader::new(child.stdout.take().expect("sortie redirigée"));
+            .expect("test-window.exe next to bench.exe");
+        let mut out = BufReader::new(child.stdout.take().expect("redirected output"));
         let mut line = String::new();
-        out.read_line(&mut line).expect("identifiant de fenêtre");
-        let win = Win(line.trim().parse().expect("identifiant entier"));
+        out.read_line(&mut line).expect("window number");
+        let win = Win(line.trim().parse().expect("integer identifier"));
         until(|| win.visible());
         raise(win);
         pause(60);
@@ -251,11 +251,11 @@ impl Guinea {
     }
 }
 
-/// Passe une fenêtre du banc devant les autres. Lancée pendant que quelqu'un se sert d'une autre
-/// application, elle s'ouvrirait derrière, et les clics seraient refusés.
+/// Puts a window of the bench in front of the others. Started while someone uses another application, it
+/// would open behind, and clicks would be refused.
 fn raise(w: Win) {
     for z in [HWND_TOPMOST, HWND_NOTOPMOST] {
-        // SAFETY: fenêtre de notre propre cobaye ; ni place ni taille modifiées.
+        // SAFETY: window of our own test program; neither place nor size changes.
         unsafe { SetWindowPos(w.hwnd(), z, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE) };
     }
 }
@@ -266,12 +266,12 @@ fn listen(out: BufReader<ChildStdout>) -> Receiver<String> {
     rx
 }
 
-/// Prototype en cours d'exécution, quitté proprement avec sa valeur.
-struct Proto(Child);
+/// Running TabSpace, quit cleanly with its value.
+struct Instance(Child);
 
-impl Drop for Proto {
+impl Drop for Instance {
     fn drop(&mut self) {
-        // Déjà mort : l'ordre irait à l'instance suivante.
+        // Already dead: the order would go to the next instance.
         if matches!(self.0.try_wait(), Ok(Some(_))) {
             return;
         }
@@ -282,17 +282,18 @@ impl Drop for Proto {
     }
 }
 
-impl Proto {
-    /// Lancement à neuf : ni groupe mémorisé ni réglage d'un essai précédent.
+impl Instance {
+    /// Fresh start: no remembered group and no setting from a previous test.
     fn start() -> Self {
-        for f in ["groupes.txt", "reglages.txt"] {
+        // The last two are names of version 0.1.0, which would be adopted.
+        for f in ["groups.txt", "settings.txt", "groupes.txt", "reglages.txt"] {
             let _ = fs::remove_file(state_dir().join(f));
         }
         Self::again()
     }
-    /// Relance avec l'état laissé par l'essai en cours.
+    /// Starts again with the state left by the current test.
     fn again() -> Self {
-        let p = Self(Command::new(exe("tabspace.exe")).spawn().expect("tabspace.exe à côté de banc.exe"));
+        let p = Self(Command::new(exe("tabspace.exe")).spawn().expect("tabspace.exe next to bench.exe"));
         until(|| order("dump nul"));
         p
     }
@@ -321,7 +322,7 @@ fn rect(s: &str) -> Rect {
 fn dump() -> String {
     let p = state_dir().join("dump.txt");
     let _ = fs::create_dir_all(state_dir());
-    // Un relevé d'avant ne doit pas passer pour le relevé demandé.
+    // An earlier dump must not be taken for the requested one.
     let _ = fs::remove_file(&p);
     order(&format!("dump {}", p.display()));
     until(|| p.exists());
@@ -370,51 +371,51 @@ impl GroupView {
     }
 }
 
-/// La barre touche le haut du cadre, sur toute sa largeur, dans l'écran.
+/// The bar touches the top of the frame, over its whole width, inside the screen.
 fn bar_ok(g: &GroupView) -> Check {
-    let r = g.bar.and_then(|b| b.rect()).ok_or("barre absente")?;
+    let r = g.bar.and_then(|b| b.rect()).ok_or("no bar")?;
     let h = scale(36, g.dpi());
-    ensure!(g.shown && g.bar.is_some_and(|b| b.visible()), "barre cachée");
-    ensure!((r.l, r.t, r.r) == (g.frame.l, g.frame.t - h, g.frame.r), "barre {r:?} pour un cadre {:?}", g.frame);
-    ensure!(r.t >= Monitor::at_rect(g.frame).work.t, "barre hors de l'écran : {r:?}");
+    ensure!(g.shown && g.bar.is_some_and(|b| b.visible()), "bar hidden");
+    ensure!((r.l, r.t, r.r) == (g.frame.l, g.frame.t - h, g.frame.r), "bar {r:?} for a frame {:?}", g.frame);
+    ensure!(r.t >= Monitor::at_rect(g.frame).work.t, "bar off the screen: {r:?}");
     Ok(())
 }
 
 fn one() -> Result<GroupView, String> {
-    groups().into_iter().next().ok_or_else(|| "aucun groupe".into())
+    groups().into_iter().next().ok_or_else(|| "no group".into())
 }
 
-/// Attend que le groupe soit stable et aligné.
+/// Waits for the group to be stable and aligned.
 fn steady() -> Result<GroupView, String> {
     pause(280);
     until(|| one().is_ok_and(|g| g.aligned()));
     let g = one()?;
-    ensure!(g.aligned(), "fenêtres désalignées : {g:?}");
+    ensure!(g.aligned(), "windows not aligned: {g:?}");
     bar_ok(&g)?;
     Ok(g)
 }
 
 struct Set {
-    a: Guinea,
-    b: Guinea,
-    c: Guinea,
-    // Quitté après les cobayes serait trop tard pour rendre leurs places : voir `trio`.
-    proto: Proto,
+    a: TestWindow,
+    b: TestWindow,
+    c: TestWindow,
+    // Quit after the test windows would be too late to return their places: see `trio`.
+    proto: Instance,
 }
 
 fn trio() -> Result<Set, String> {
-    let a = Guinea::new("Alpha", (150, 220, 800, 520), &[]);
-    let b = Guinea::new("Beta", (420, 300, 620, 420), &["perso"]);
-    let c = Guinea::new("Gamma", (90, 330, 700, 460), &[]);
-    let proto = Proto::start();
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &["own-title"]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+    let proto = Instance::start();
     order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
     steady()?;
-    // Windows refuse souvent le premier plan à un groupe créé par commande. Un clic sur chaque onglet
-    // rétablit la situation réelle, où l'utilisateur vient de cliquer dans le sélecteur.
+    // Windows often refuses the foreground to a group created by command. A click on every tab restores
+    // the real situation, where the user has just clicked in the picker.
     for (i, w) in [(2, c.win), (1, b.win), (0, a.win)] {
         let (x, y) = one()?.tab_point(i);
         click(x, y);
-        ensure!(until(|| win::foreground() == w), "onglet {i} non activé au départ ({})", front());
+        ensure!(until(|| win::foreground() == w), "tab {i} not activated at the start ({})", front());
     }
     steady()?;
     Ok(Set { a, b, c, proto })
@@ -427,11 +428,11 @@ fn group_and_click() -> Check {
         let (x, y) = g.tab_point(i);
         click(x, y);
         let want = g.tabs[i].0;
-        ensure!(until(|| win::foreground() == want), "clic sur l'onglet {i} : mauvaise fenêtre active");
+        ensure!(until(|| win::foreground() == want), "click on tab {i}: wrong active window");
         let g = steady()?;
-        ensure!(g.active == Some(want), "l'onglet {i} n'est pas marqué actif");
+        ensure!(g.active == Some(want), "tab {i} is not marked active");
     }
-    // L'utilisateur tape et clique dans l'application, pas dans la barre.
+    // The user types and clicks in the application, not in the bar.
     s.b.heard();
     let f = one()?.frame;
     click((f.l + f.r) / 2, (f.t + f.b) / 2);
@@ -439,29 +440,29 @@ fn group_and_click() -> Check {
     keys(&[b'Z'.into()]);
     pause(150);
     let heard = s.b.heard();
-    ensure!(heard.iter().filter(|l| l.starts_with("touche")).count() == 2, "touches reçues : {heard:?}");
-    ensure!(heard.iter().any(|l| l.starts_with("clic")), "clic non reçu : {heard:?}");
-    ensure!(s.a.heard().is_empty() && s.c.heard().is_empty(), "une autre fenêtre a reçu la saisie");
+    ensure!(heard.iter().filter(|l| l.starts_with("key")).count() == 2, "keys received: {heard:?}");
+    ensure!(heard.iter().any(|l| l.starts_with("click")), "click not received: {heard:?}");
+    ensure!(s.a.heard().is_empty() && s.c.heard().is_empty(), "another window received the input");
     Ok(())
 }
 
 fn move_and_resize() -> Check {
     let s = trio()?;
     let f = one()?.frame;
-    // Barre de titre de l'application active.
+    // Title bar of the active application.
     drag((f.l + 300, f.t + 14), (f.l + 420, f.t + 74), 20);
     let g = steady()?;
-    ensure!((g.frame.l, g.frame.t) == (f.l + 120, f.t + 60), "déplacement : {f:?} vers {:?}", g.frame);
-    // Zone vide de la barre.
+    ensure!((g.frame.l, g.frame.t) == (f.l + 120, f.t + 60), "move: {f:?} to {:?}", g.frame);
+    // Empty part of the bar.
     let e = g.empty_point();
     drag(e, (e.0 - 100, e.1 - 40), 20);
     let g2 = steady()?;
-    ensure!(g2.frame == g.frame.offset(-100, -40), "par la barre : {:?} vers {:?}", g.frame, g2.frame);
-    // Coin bas droit.
+    ensure!(g2.frame == g.frame.offset(-100, -40), "by the bar: {:?} to {:?}", g.frame, g2.frame);
+    // Bottom right corner.
     let c = (g2.frame.r - 1, g2.frame.b - 1);
     drag(c, (c.0 + 130, c.1 + 90), 20);
     let g3 = steady()?;
-    ensure!((g3.frame.w() - g2.frame.w() - 130).abs() <= 2, "largeur {} puis {}", g2.frame.w(), g3.frame.w());
+    ensure!((g3.frame.w() - g2.frame.w() - 130).abs() <= 2, "width {} then {}", g2.frame.w(), g3.frame.w());
     drop(s);
     Ok(())
 }
@@ -475,50 +476,50 @@ fn maximize_restore() -> Check {
     let m = Monitor::at_rect(g.frame);
     ensure!(
         g.max && g.frame == Rect::new(m.work.l, m.work.t + scale(36, m.dpi), m.work.r, m.work.b),
-        "agrandi : {g:?}"
+        "maximized: {g:?}"
     );
     let (x, y) = g.tab_point(2);
     click(x, y);
-    ensure!(until(|| win::foreground() == s.c.win), "changement d'onglet une fois agrandi");
-    ensure!(steady()?.max, "l'état agrandi est perdu en changeant d'onglet");
+    ensure!(until(|| win::foreground() == s.c.win), "tab change once maximized");
+    ensure!(steady()?.max, "the maximized state is lost when changing tab");
     order(&format!("select {}", s.a.win.0));
     pause(200);
     s.a.win.show_async(SW_RESTORE);
     pause(500);
     let g = steady()?;
-    ensure!(!g.max && g.frame.close_to(before, 1), "restauré en {:?} au lieu de {before:?}", g.frame);
+    ensure!(!g.max && g.frame.close_to(before, 1), "restored at {:?} instead of {before:?}", g.frame);
     Ok(())
 }
 
-/// Programme et classe au premier plan, pour distinguer un défaut d'une activité de l'utilisateur.
+/// Program and class in the foreground, to tell a defect from an action of the user.
 fn front() -> String {
     let w = win::foreground();
     let p = win::process_path(w.owner_ids().0).unwrap_or_default();
-    format!("devant : {} {} {}", w.0, p.rsplit('\\').next().unwrap_or("?"), w.class())
+    format!("in front: {} {} {}", w.0, p.rsplit('\\').next().unwrap_or("?"), w.class())
 }
 
 fn minimize_restore() -> Check {
     let s = trio()?;
     let f = one()?.frame;
     s.a.win.show_async(SW_MINIMIZE);
-    ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "tout le groupe devait se réduire");
-    ensure!(!one()?.shown && one()?.min, "la barre devait disparaître");
-    // Retour par la barre des tâches, depuis une fenêtre étrangère, par chacun des onglets.
-    let out = Guinea::new("Etrangere", (1000, 200, 420, 300), &[]);
+    ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "the whole group should minimize");
+    ensure!(!one()?.shown && one()?.min, "the bar should disappear");
+    // Back through the taskbar, from a window of another program, by each of the tabs.
+    let out = TestWindow::new("Etrangere", (1000, 200, 420, 300), &[]);
     for g in [&s.b, &s.a, &s.c] {
         click(1200, 350);
-        ensure!(until(|| win::foreground() == out.win), "fenêtre étrangère non activée");
-        // Alt lève le verrou du premier plan, que la barre des tâches n'a pas à subir.
+        ensure!(until(|| win::foreground() == out.win), "foreign window not activated");
+        // Alt releases the foreground lock, which the taskbar does not have to face.
         keys(&[VK_MENU]);
         keys(&[VK_MENU]);
         g.win.show_async(SW_RESTORE);
         g.win.activate();
         let v = steady()?;
-        ensure!(v.active == Some(g.win) && win::foreground() == g.win, "retour ({}) : {v:?}", front());
-        ensure!(v.frame.close_to(f, 1) && v.tabs.iter().all(|t| !t.0.minimized()), "retour incomplet : {v:?}");
-        ensure!(v.bar.is_some_and(|b| directly_below(b, g.win)), "la barre n'est pas derrière l'onglet rappelé");
+        ensure!(v.active == Some(g.win) && win::foreground() == g.win, "return ({}): {v:?}", front());
+        ensure!(v.frame.close_to(f, 1) && v.tabs.iter().all(|t| !t.0.minimized()), "incomplete return: {v:?}");
+        ensure!(v.bar.is_some_and(|b| directly_below(b, g.win)), "the bar is not behind the restored tab");
         g.win.show_async(SW_MINIMIZE);
-        ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "réduction suivante");
+        ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "next minimization");
     }
     Ok(())
 }
@@ -530,28 +531,28 @@ fn detach_and_rejoin() -> Check {
     drag(p, (p.0 + 60, p.1 + 260), 30);
     pause(200);
     let g = steady()?;
-    ensure!(g.tabs.len() == 2, "Beta devait quitter le groupe");
+    ensure!(g.tabs.len() == 2, "Beta should leave the group");
     let at = s.b.win.visible_rect().unwrap_or_default();
-    ensure!(at.contains(p.0 + 60, p.1 + 262), "Beta n'a pas suivi le pointeur : {at:?}");
-    // Une fenêtre quelconque déposée sur la barre rejoint le groupe.
+    ensure!(at.contains(p.0 + 60, p.1 + 262), "Beta did not follow the pointer: {at:?}");
+    // Any window dropped on the bar joins the group.
     order(&format!("select {}", s.a.win.0));
     let e = g.empty_point();
-    let c = Guinea::new("Delta", (1000, 560, 500, 300), &[]);
+    let c = TestWindow::new("Delta", (1000, 560, 500, 300), &[]);
     drag((c.win.visible_rect().unwrap_or_default().l + 200, 574), e, 30);
     pause(250);
     let g = steady()?;
-    ensure!(g.tabs.len() == 3 && g.active == Some(c.win), "Delta devait rejoindre le groupe : {g:?}");
-    // Réordonner dans la barre.
+    ensure!(g.tabs.len() == 3 && g.active == Some(c.win), "Delta should join the group: {g:?}");
+    // Reorder inside the bar.
     let (from, to) = (g.tab_point(2), g.tab_point(0));
     drag(from, (to.0 - 20, to.1), 20);
     let g = steady()?;
-    ensure!(g.tabs[0].0 == c.win && g.active == Some(c.win), "réordonnancement : {g:?}");
+    ensure!(g.tabs[0].0 == c.win && g.active == Some(c.win), "reordering: {g:?}");
     Ok(())
 }
 
 fn exit_restores() -> Check {
     let Set { a, b, c, proto } = trio()?;
-    let z = Guinea::new("Zeta", (200, 260, 640, 420), &[]);
+    let z = TestWindow::new("Zeta", (200, 260, 640, 420), &[]);
     z.win.show_async(SW_MAXIMIZE);
     pause(400);
     let zoomed = z.win.rect();
@@ -560,42 +561,42 @@ fn exit_restores() -> Check {
     drop(proto);
     pause(700);
     for (n, g) in [("Alpha", &a), ("Beta", &b), ("Gamma", &c)] {
-        ensure!(g.win.rect() == Some(g.start), "{n} en {:?} au lieu de {:?}", g.win.rect(), g.start);
+        ensure!(g.win.rect() == Some(g.start), "{n} at {:?} instead of {:?}", g.win.rect(), g.start);
     }
-    ensure!(z.win.rect() == zoomed, "Zeta agrandie modifiée");
-    ensure!(!journal_path().exists(), "journal non supprimé");
+    ensure!(z.win.rect() == zoomed, "maximized Zeta changed");
+    ensure!(!journal_path().exists(), "journal not removed");
     Ok(())
 }
 
 fn crash_recovers() -> Check {
     let mut s = trio()?;
-    // Agrandi et sur l'autre taille : le pire moment pour mourir.
+    // Maximized and at another size: the worst moment to die.
     s.a.win.show_async(SW_MAXIMIZE);
     pause(600);
     s.proto.0.kill().map_err(|e| e.to_string())?;
     let t = Instant::now();
     let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start) && !g.win.zoomed());
     ensure!(until(back), "Alpha {:?}/{:?} Beta {:?}/{:?}", s.a.win.rect(), s.a.start, s.b.win.rect(), s.b.start);
-    println!("    gardien : fenêtres rendues en {} ms", t.elapsed().as_millis());
-    ensure!(until(|| !journal_path().exists()), "journal non supprimé");
+    println!("    guardian: windows returned in {} ms", t.elapsed().as_millis());
+    ensure!(until(|| !journal_path().exists()), "journal not removed");
     Ok(())
 }
 
-/// Le prototype ET son gardien sont tués : seul le journal reste.
+/// TabSpace AND its guardian are killed: only the journal is left.
 fn double_crash_recovers() -> Check {
-    // SAFETY: banc à un seul fil actif à cet instant ; lu par le TabSpace lancé ensuite.
-    unsafe { env::set_var("TABSPACE_PANNE", "sans-gardien") };
+    // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
+    unsafe { env::set_var("TABSPACE_FAULT", "no-guardian") };
     let s = trio();
     // SAFETY: idem.
-    unsafe { env::remove_var("TABSPACE_PANNE") };
+    unsafe { env::remove_var("TABSPACE_FAULT") };
     let mut s = s?;
     s.proto.0.kill().map_err(|e| e.to_string())?;
     pause(500);
-    ensure!(Journal::load(&journal_path()).is_some_and(|j| j.entries.len() == 3), "journal incomplet");
-    ensure!([&s.a, &s.b, &s.c].iter().all(|g| g.win.visible()), "une fenêtre a disparu");
-    s.proto = Proto::start();
+    ensure!(Journal::load(&journal_path()).is_some_and(|j| j.entries.len() == 3), "incomplete journal");
+    ensure!([&s.a, &s.b, &s.c].iter().all(|g| g.win.visible()), "a window disappeared");
+    s.proto = Instance::start();
     let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start));
-    ensure!(until(back), "non rendues au redémarrage");
+    ensure!(until(back), "not returned at the next start");
     Ok(())
 }
 
@@ -603,46 +604,46 @@ fn app_dies() -> Check {
     let mut s = trio()?;
     let f = one()?.frame;
     click((f.l + f.r) / 2, (f.t + f.b) / 2);
-    ensure!(until(|| win::foreground() == s.a.win), "Alpha n'a pas le clavier");
+    ensure!(until(|| win::foreground() == s.a.win), "Alpha does not have the keyboard");
     pause(200);
     let _ = s.a.child.kill();
     let _ = s.a.child.wait();
-    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "l'onglet mort est resté");
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "the dead tab stayed");
     let g = steady()?;
-    ensure!(g.active == Some(win::foreground()), "image et clavier séparés ({}) : {g:?}", front());
-    ensure!(g.bar.is_some_and(|b| directly_below(b, win::foreground())), "la barre n'est pas derrière l'actif");
+    ensure!(g.active == Some(win::foreground()), "image and keyboard apart ({}): {g:?}", front());
+    ensure!(g.bar.is_some_and(|b| directly_below(b, win::foreground())), "the bar is not behind the active window");
     let _ = s.b.child.kill();
-    ensure!(until(|| groups().is_empty()), "le groupe devait disparaître");
-    ensure!(s.c.win.visible(), "Gamma a disparu");
+    ensure!(until(|| groups().is_empty()), "the group should disappear");
+    ensure!(s.c.win.visible(), "Gamma disappeared");
     Ok(())
 }
 
-/// Une fenêtre étrangère recouvre le groupe ; un clic dans l'onglet visible remonte aussi la barre.
+/// A window of another program covers the group; a click in the visible tab raises the bar too.
 fn covered() -> Check {
     let s = trio()?;
-    let out = Guinea::new("Etrangere", (500, 150, 700, 300), &[]);
+    let out = TestWindow::new("Etrangere", (500, 150, 700, 300), &[]);
     let mut late = 0;
     for i in 0..12 {
         click(1000, 300);
-        ensure!(until(|| win::foreground() == out.win), "fenêtre étrangère non activée");
+        ensure!(until(|| win::foreground() == out.win), "foreign window not activated");
         pause(150);
         let g = one()?;
         click(g.frame.l + 60, g.frame.b - 60);
-        ensure!(until(|| win::foreground() == s.a.win), "clic {i} : Alpha n'a pas le clavier");
-        let bar = g.bar.ok_or("barre absente")?;
-        ensure!(until(|| directly_below(bar, s.a.win)), "clic {i} : barre restée derrière une autre fenêtre");
+        ensure!(until(|| win::foreground() == s.a.win), "click {i}: Alpha does not have the keyboard");
+        let bar = g.bar.ok_or("no bar")?;
+        ensure!(until(|| directly_below(bar, s.a.win)), "click {i}: bar left behind another window");
         pause(200);
         late += i32::from(!directly_below(bar, s.a.win));
     }
-    ensure!(late == 0, "barre repassée derrière {late} fois sur 12");
+    ensure!(late == 0, "bar back behind {late} times out of 12");
     Ok(())
 }
 
-/// Vrai si `low` suit `high` dans l'empilement, en ignorant les fenêtres invisibles.
+/// True if `low` follows `high` in the stacking order, ignoring invisible windows.
 fn directly_below(low: Win, high: Win) -> bool {
     let mut h = high.hwnd();
     loop {
-        // SAFETY: parcours en lecture seule ; null à la fin.
+        // SAFETY: read-only walk; null at the end.
         h = unsafe { GetWindow(h, GW_HWNDNEXT) };
         if h.is_null() || Win::from_hwnd(h) == low {
             return !h.is_null();
@@ -653,7 +654,7 @@ fn directly_below(low: Win, high: Win) -> bool {
     }
 }
 
-/// Fermeture normale, par la croix de l'onglet puis par l'application elle-même.
+/// Normal closing, by the close button of the tab, then by the application itself.
 fn closing() -> Check {
     let s = trio()?;
     let g = one()?;
@@ -662,45 +663,45 @@ fn closing() -> Check {
     move_to(x, y);
     pause(60);
     click(right - scale(16, g.dpi()), y);
-    ensure!(until(|| !s.a.win.exists()), "la croix n'a pas fermé Alpha");
+    ensure!(until(|| !s.a.win.exists()), "the close button did not close Alpha");
     let g = steady()?;
-    ensure!(g.active == Some(s.b.win) && win::foreground() == s.b.win, "Beta devait suivre : {g:?}");
-    let d = Guinea::new("Delta", (700, 500, 500, 320), &[]);
+    ensure!(g.active == Some(s.b.win) && win::foreground() == s.b.win, "Beta should follow: {g:?}");
+    let d = TestWindow::new("Delta", (700, 500, 500, 320), &[]);
     order(&format!("add {} {}", s.b.win.0, d.win.0));
-    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "ajout de Delta");
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "adding Delta");
     order(&format!("select {}", s.b.win.0));
     steady()?;
     s.b.win.request_close();
-    ensure!(until(|| !s.b.win.exists()), "Beta devait se fermer");
+    ensure!(until(|| !s.b.win.exists()), "Beta should close");
     let g = steady()?;
-    ensure!(g.active == Some(win::foreground()), "image et clavier séparés ({}) : {g:?}", front());
+    ensure!(g.active == Some(win::foreground()), "image and keyboard apart ({}): {g:?}", front());
     Ok(())
 }
 
 fn awkward_windows() -> Check {
-    let big = Guinea::new("Grande", (120, 200, 900, 620), &["min=900x620"]);
-    let small = Guinea::new("Petite", (300, 300, 500, 360), &[]);
-    let fixed = Guinea::new("Fixe", (500, 340, 420, 300), &["fixe"]);
-    let old = Guinea::new("Ancienne", (200, 260, 600, 400), &["ancien"]);
-    let _p = Proto::start();
+    let big = TestWindow::new("Grande", (120, 200, 900, 620), &["min=900x620"]);
+    let small = TestWindow::new("Petite", (300, 300, 500, 360), &[]);
+    let fixed = TestWindow::new("Fixed", (500, 340, 420, 300), &["fixed"]);
+    let old = TestWindow::new("Old", (200, 260, 600, 400), &["dpi-unaware"]);
+    let _p = Instance::start();
     order(&format!("group {} {} {} {}", small.win.0, big.win.0, fixed.win.0, old.win.0));
     pause(1100);
     let g = one()?;
     let get = |w: Win| g.tabs.iter().find(|t| t.0 == w).map(|t| t.1).unwrap_or_default();
-    ensure!(get(big.win).close_to(g.frame, 1) && get(small.win).close_to(g.frame, 1), "taille minimale : {g:?}");
-    ensure!(get(old.win).close_to(g.frame, 2), "ancienne application (DPI) : {g:?}");
+    ensure!(get(big.win).close_to(g.frame, 1) && get(small.win).close_to(g.frame, 1), "minimum size: {g:?}");
+    ensure!(get(old.win).close_to(g.frame, 2), "old application (DPI): {g:?}");
     let f = get(fixed.win);
-    ensure!((f.l, f.t) == (g.frame.l, g.frame.t) && f.w() < g.frame.w(), "fenêtre fixe : {f:?}");
-    let i = g.tabs.iter().position(|t| t.0 == fixed.win).ok_or("onglet fixe absent")?;
+    ensure!((f.l, f.t) == (g.frame.l, g.frame.t) && f.w() < g.frame.w(), "fixed window: {f:?}");
+    let i = g.tabs.iter().position(|t| t.0 == fixed.win).ok_or("no fixed tab")?;
     let (x, y) = g.tab_point(i);
     click(x, y);
-    ensure!(until(|| win::foreground() == fixed.win), "clic sans effet sur la fenêtre fixe");
+    ensure!(until(|| win::foreground() == fixed.win), "click without effect on the fixed window");
     pause(400);
     let bar = one()?.bar.and_then(|b| b.rect()).unwrap_or_default();
-    ensure!(bar.w() == f.w(), "la barre devait suivre la fenêtre fixe : {bar:?} {f:?}");
+    ensure!(bar.w() == f.w(), "the bar should follow the fixed window: {bar:?} {f:?}");
     order(&format!("select {}", small.win.0));
     pause(400);
-    ensure!(one()?.frame == g.frame, "le cadre a changé en passant par la fenêtre fixe");
+    ensure!(one()?.frame == g.frame, "the frame changed by going through the fixed window");
     Ok(())
 }
 
@@ -713,20 +714,20 @@ fn monitors() -> Check {
         let m = Monitor::at_rect(*r);
         let (x, y) = (m.work.l + 200, m.work.t + 200);
         let f = one()?.frame;
-        // Par la barre de titre, comme à la main : traverse la frontière entre densités.
+        // By the title bar, as by hand: crosses the border between densities.
         drag((f.l + 300, f.t + 14), (x + 300, y + 14), 40);
         pause(500);
         let g = steady()?;
-        ensure!(Monitor::at_rect(g.frame) == m, "écran attendu {m:?}, cadre {:?}", g.frame);
+        ensure!(Monitor::at_rect(g.frame) == m, "expected screen {m:?}, frame {:?}", g.frame);
         let (cx, cy) = g.tab_point(2);
         click(cx, cy);
-        ensure!(until(|| win::foreground() == s.c.win), "clic sur l'écran {x},{y}");
+        ensure!(until(|| win::foreground() == s.c.win), "click on the screen at {x},{y}");
         let (cx, cy) = g.tab_point(0);
         click(cx, cy);
         steady()?;
-        seen.push(format!("{} x {} à {} ppp", m.full.w(), m.full.h(), m.dpi));
+        seen.push(format!("{} x {} at {} dpi", m.full.w(), m.full.h(), m.dpi));
     }
-    println!("    écrans : {}", seen.join(" ; "));
+    println!("    screens: {}", seen.join("; "));
     Ok(())
 }
 
@@ -738,16 +739,16 @@ fn rapid() -> Check {
         click(x, y);
     }
     let last = g.tabs[59 % 3].0;
-    ensure!(until(|| win::foreground() == last), "dernier clic non suivi");
+    ensure!(until(|| win::foreground() == last), "last click not followed");
     let g = steady()?;
-    ensure!(g.active == Some(last), "onglet actif incohérent");
+    ensure!(g.active == Some(last), "inconsistent active tab");
     for _ in 0..30 {
         keys(&[VK_CONTROL, VK_MENU, VK_RIGHT]);
         pause(12);
     }
     pause(200);
     let g = steady()?;
-    ensure!(Some(win::foreground()) == g.active, "raccourcis : état et premier plan divergent");
+    ensure!(Some(win::foreground()) == g.active, "shortcuts: state and foreground differ");
     drop(s);
     Ok(())
 }
@@ -761,7 +762,7 @@ fn latency() -> Check {
         let (x, y) = g.tab_point((i + 1) % 3);
         move_to(x, y);
         pause(70);
-        only_ours(g.bar.ok_or("barre absente")?, "un clic");
+        only_ours(g.bar.ok_or("no bar")?, "a click");
         let t = Instant::now();
         press(x, y);
         while win::foreground() != want && t.elapsed().as_millis() < 1000 {
@@ -771,8 +772,8 @@ fn latency() -> Check {
         button(MOUSEEVENTF_LEFTUP);
     }
     ms.sort_by(f64::total_cmp);
-    println!("    clic vers fenêtre active : médiane {:.1} ms, 95 % {:.1} ms, max {:.1} ms", ms[30], ms[56], ms[59]);
-    // Redimensionnement vif : retard de la barre et des fenêtres du dessous.
+    println!("    click to active window: median {:.1} ms, 95 % {:.1} ms, max {:.1} ms", ms[30], ms[56], ms[59]);
+    // Quick resize: delay of the bar and of the windows underneath.
     let f = g.frame;
     let (mut late, mut n, mut worst) = (0.0, 0, 0);
     move_to(f.r - 1, f.b - 1);
@@ -783,7 +784,7 @@ fn latency() -> Check {
         let d = if i < 50 { i * 6 } else { (100 - i) * 6 };
         move_to(f.r - 1 + d, f.b - 1 + d / 2);
         let t = Instant::now();
-        let bar = g.bar.ok_or("barre absente")?;
+        let bar = g.bar.ok_or("no bar")?;
         let edge = |w: Win| w.visible_rect().map_or(0, |r| r.r);
         while (edge(win::foreground()) != f.r + d || edge(bar) != f.r + d) && t.elapsed().as_millis() < 100 {
             std::hint::spin_loop();
@@ -795,7 +796,7 @@ fn latency() -> Check {
     }
     button(MOUSEEVENTF_LEFTUP);
     println!(
-        "    redimensionnement : barre à jour en {:.1} ms en moyenne sur {n} pas, écart max entre fenêtres cachées {worst} px",
+        "    resize: bar up to date in {:.1} ms on average over {n} steps, largest gap between hidden windows {worst} px",
         late / f64::from(n)
     );
     steady()?;
@@ -803,22 +804,22 @@ fn latency() -> Check {
     Ok(())
 }
 
-/// Un groupe par bureau virtuel, avec bascule par le raccourci natif.
+/// One group per virtual desktop, switched with the native shortcut.
 fn spaces() -> Check {
     let sp = Spaces::open();
-    ensure!(sp.can_move(), "interfaces internes absentes : fonction indisponible sur cette version");
+    ensure!(sp.can_move(), "internal interfaces missing: feature unavailable on this version");
     let (n, home) = (sp.count(), sp.current());
     {
         let s = trio()?;
-        let d = Guinea::new("Delta", (300, 300, 640, 420), &[]);
-        let e = Guinea::new("Epsilon", (340, 340, 640, 420), &[]);
+        let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
+        let e = TestWindow::new("Epsilon", (340, 340, 640, 420), &[]);
         order(&format!("group {} {}", d.win.0, e.win.0));
         pause(500);
         order(&format!("space {}", d.win.0));
-        ensure!(until(|| d.win.cloaked() && e.win.cloaked()), "le groupe n'a pas changé de bureau");
-        ensure!(until(|| groups().get(1).is_some_and(|g| !g.shown)), "sa barre devait disparaître avec lui");
-        ensure!(!s.a.win.cloaked() && one()?.shown, "le premier groupe devait rester");
-        // D'autres bureaux peuvent exister entre les deux : on avance un par un.
+        ensure!(until(|| d.win.cloaked() && e.win.cloaked()), "the group did not change desktop");
+        ensure!(until(|| groups().get(1).is_some_and(|g| !g.shown)), "its bar should disappear with it");
+        ensure!(!s.a.win.cloaked() && one()?.shown, "the first group should stay");
+        // Other desktops may exist in between: move one by one.
         let hop = |key: u16, there: &dyn Fn() -> bool| {
             (0..8).any(|_| {
                 keys(&[VK_LWIN, VK_CONTROL, key]);
@@ -829,27 +830,27 @@ fn spaces() -> Check {
                 there()
             })
         };
-        ensure!(hop(VK_RIGHT, &|| !d.win.cloaked() && s.a.win.cloaked()), "bascule vers le nouveau bureau");
-        ensure!(until(|| groups().get(1).is_some_and(|g| g.shown) && !groups()[0].shown), "barres après bascule");
+        ensure!(hop(VK_RIGHT, &|| !d.win.cloaked() && s.a.win.cloaked()), "switch to the new desktop");
+        ensure!(until(|| groups().get(1).is_some_and(|g| g.shown) && !groups()[0].shown), "bars after the switch");
         pause(700);
-        let g = groups().get(1).cloned().ok_or("groupe perdu")?;
-        ensure!(g.tabs.len() == 2 && g.aligned(), "groupe du second bureau : {g:?}");
+        let g = groups().get(1).cloned().ok_or("group lost")?;
+        ensure!(g.tabs.len() == 2 && g.aligned(), "group of the second desktop: {g:?}");
         bar_ok(&g)?;
         let (x, y) = g.tab_point(1);
         click(x, y);
-        ensure!(until(|| win::foreground() == e.win), "onglets inactifs sur le second bureau");
-        ensure!(hop(VK_LEFT, &|| d.win.cloaked() && !s.a.win.cloaked()), "retour au premier bureau");
+        ensure!(until(|| win::foreground() == e.win), "tabs inactive on the second desktop");
+        ensure!(hop(VK_LEFT, &|| d.win.cloaked() && !s.a.win.cloaked()), "back to the first desktop");
         pause(700);
         steady()?;
         drop(s.proto);
         pause(900);
-        ensure!(!d.win.cloaked() && d.win.rect() == Some(d.start), "Delta non rendue : {:?}", d.win.rect());
+        ensure!(!d.win.cloaked() && d.win.rect() == Some(d.start), "Delta not returned: {:?}", d.win.rect());
     }
-    ensure!(sp.count() == n && sp.current() == home, "bureaux avant {n:?}, après {:?}", sp.count());
+    ensure!(sp.count() == n && sp.current() == home, "desktops before {n:?}, after {:?}", sp.count());
     Ok(())
 }
 
-/// Parcours complet sur des applications réelles, lancées exprès et passées par identifiant.
+/// Complete tour with real applications, started on purpose and given by number.
 fn real_apps() -> Check {
     let wins: Vec<Win> = env::args().skip(2).filter_map(|a| a.parse().ok()).map(Win).collect();
     let name = |w: Win| {
@@ -861,122 +862,122 @@ fn real_apps() -> Check {
     let note = |s: String| wrong.borrow_mut().push(s);
     let check = |step: &str| {
         pause(900);
-        let Ok(g) = one() else { return note(format!("{step} : groupe perdu")) };
+        let Ok(g) = one() else { return note(format!("{step}: group lost")) };
         for t in g.tabs.iter().filter(|t| !t.1.close_to(g.frame, 1)) {
-            note(format!("{step} : {} en {:?} au lieu de {:?}", name(t.0), t.1, g.frame));
+            note(format!("{step}: {} at {:?} instead of {:?}", name(t.0), t.1, g.frame));
         }
         if let Err(e) = bar_ok(&g) {
-            note(format!("{step} : {e}"));
+            note(format!("{step}: {e}"));
         }
     };
-    let p = Proto::start();
+    let p = Instance::start();
     order(&format!("group {}", wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")));
-    check("groupe");
+    check("group");
     let click_all = |when: &str| {
         let g = one()?;
         for (i, t) in g.tabs.iter().enumerate() {
             let (x, y) = g.tab_point(i);
             click(x, y);
             let began = Instant::now();
-            ensure!(until(|| win::foreground() == t.0), "{when} : clic sans effet sur {}", name(t.0));
+            ensure!(until(|| win::foreground() == t.0), "{when}: click without effect on {}", name(t.0));
             println!("    {when} {:<26} {:>3} ms", name(t.0), began.elapsed().as_millis());
             pause(150);
         }
         Ok(())
     };
     click_all("normal")?;
-    check("onglets");
+    check("tabs");
     let e = one()?.empty_point();
     drag(e, (e.0 + 60, e.1 + 30), 20);
-    check("déplacé");
+    check("moved");
     for &w in &wins {
         order(&format!("select {}", w.0));
         pause(250);
         w.show_async(SW_MAXIMIZE);
-        check(&format!("agrandi par {}", name(w)));
+        check(&format!("maximized by {}", name(w)));
         w.show_async(SW_RESTORE);
-        check(&format!("restauré par {}", name(w)));
+        check(&format!("restored by {}", name(w)));
     }
     wins[0].show_async(SW_MAXIMIZE);
     pause(700);
-    click_all("agrandi")?;
+    click_all("maximized")?;
     wins[0].show_async(SW_MINIMIZE);
     let began = Instant::now();
     if until(|| wins.iter().all(|w| w.minimized())) {
-        println!("    groupe réduit en {} ms", began.elapsed().as_millis());
+        println!("    group minimized in {} ms", began.elapsed().as_millis());
     } else {
         let left: Vec<String> = wins.iter().filter(|w| !w.minimized()).map(|&w| name(w)).collect();
-        note(format!("réduction incomplète : {}", left.join(", ")));
+        note(format!("incomplete minimization: {}", left.join(", ")));
     }
     pause(400);
     wins[1].show_async(SW_RESTORE);
-    check("après réduction");
+    check("after minimization");
     drop(p);
     pause(900);
     for (w, r) in start {
         if w.rect() != r {
-            note(format!("sortie : {} en {:?} au lieu de {r:?}", name(w), w.rect()));
+            note(format!("exit: {} at {:?} instead of {r:?}", name(w), w.rect()));
         }
     }
     let wrong = wrong.borrow();
     if wrong.is_empty() { Ok(()) } else { Err(wrong.join("\n      ")) }
 }
 
-/// Le parcours de l'utilisateur : sélecteur, trois lignes cochées, bouton « Réunir ».
+/// The way of the user: picker, three checked lines, "Group" button.
 fn picker() -> Check {
-    let a = Guinea::new("Alpha", (150, 220, 800, 520), &[]);
-    let b = Guinea::new("Beta", (420, 300, 620, 420), &[]);
-    let c = Guinea::new("Gamma", (90, 330, 700, 460), &[]);
-    let _p = Proto::start();
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+    let _p = Instance::start();
     let (x, y) = (400, 500);
     click(x, y);
     order("picker");
-    // SAFETY: recherche par nom de classe terminé par zéro.
-    let find = || Win::from_hwnd(unsafe { FindWindowW(win::wide("TabSpaceChoix").as_ptr(), std::ptr::null()) });
-    ensure!(until(|| find().visible()), "le sélecteur ne s'ouvre pas");
+    // SAFETY: search by zero-terminated class name.
+    let find = || Win::from_hwnd(unsafe { FindWindowW(win::wide("TabSpacePicker").as_ptr(), std::ptr::null()) });
+    ensure!(until(|| find().visible()), "the picker does not open");
     pause(150);
-    let r = find().rect().ok_or("sélecteur disparu")?;
+    let r = find().rect().ok_or("picker gone")?;
     let s = |v| scale(v, Monitor::at_rect(r).dpi);
     let rows = win::applications();
     for w in [a.win, b.win, c.win] {
-        let row = rows.iter().position(|&r| r == w).ok_or("cobaye absent de la liste")? as i32;
+        let row = rows.iter().position(|&r| r == w).ok_or("test window missing from the list")? as i32;
         click(r.l + s(150), r.t + s(60) + s(44) * row + s(22));
         pause(60);
     }
     click(r.r - s(100), r.b - s(32));
-    ensure!(until(|| groups().len() == 1), "aucun groupe créé");
+    ensure!(until(|| groups().len() == 1), "no group created");
     let g = steady()?;
     let got: Vec<isize> = g.tabs.iter().map(|t| t.0.0).collect();
     let want = vec![a.win.0, b.win.0, c.win.0];
-    ensure!(got == want, "fenêtres réunies : {got:?} au lieu de {want:?}");
-    ensure!(!find().exists(), "le sélecteur est resté ouvert");
+    ensure!(got == want, "grouped windows: {got:?} instead of {want:?}");
+    ensure!(!find().exists(), "the picker stayed open");
     Ok(())
 }
 
-/// Boîte de dialogue d'un onglet et nouvelle fenêtre étrangère au groupe.
+/// Dialog box of a tab, and new window foreign to the group.
 fn dialogs_and_new_windows() -> Check {
     let s = trio()?;
     let f = one()?.frame;
     click((f.l + f.r) / 2, (f.t + f.b) / 2);
-    // SAFETY: message sans pointeur.
+    // SAFETY: message without pointer.
     unsafe { PostMessageW(s.a.win.hwnd(), WM_CHAR, usize::from(b'!'), 0) };
-    ensure!(until(|| win::foreground().owner() == Some(s.a.win)), "la boîte de dialogue n'est pas devant");
+    ensure!(until(|| win::foreground().owner() == Some(s.a.win)), "the dialog box is not in front");
     let dialog = win::foreground();
     let g = one()?;
-    ensure!(g.active == Some(s.a.win) && g.shown && g.tabs.len() == 3, "groupe perturbé : {g:?}");
-    ensure!(g.bar.is_some_and(|b| directly_below(b, s.a.win)), "la barre n'est plus derrière Alpha");
+    ensure!(g.active == Some(s.a.win) && g.shown && g.tabs.len() == 3, "group disturbed: {g:?}");
+    ensure!(g.bar.is_some_and(|b| directly_below(b, s.a.win)), "the bar is no longer behind Alpha");
     dialog.request_close();
-    ensure!(until(|| win::foreground() == s.a.win), "le focus ne revient pas à Alpha");
-    let n = Guinea::new("Nouvelle", (500, 400, 500, 300), &[]);
+    ensure!(until(|| win::foreground() == s.a.win), "the focus does not come back to Alpha");
+    let n = TestWindow::new("Nouvelle", (500, 400, 500, 300), &[]);
     pause(300);
-    ensure!(one()?.tabs.len() == 3 && n.win.rect() == Some(n.start), "la nouvelle fenêtre a été touchée");
+    ensure!(one()?.tabs.len() == 3 && n.win.rect() == Some(n.start), "the new window was touched");
     let (x, y) = one()?.tab_point(0);
     click(x, y);
     steady()?;
     Ok(())
 }
 
-/// Injecte un balayage par l'API officielle de pavé tactile synthétique.
+/// Injects a swipe through the official synthetic touchpad API.
 fn swipe(fingers: usize, dir: i32) -> Check {
     #[repr(C)]
     struct Params {
@@ -996,9 +997,9 @@ fn swipe(fingers: usize, dir: i32) -> Check {
     }
     const TOUCHPAD: u32 = 5;
     let p = Params { kind: TOUCHPAD as i32, max: 5, feedback: 3, monitor: 0, w: 10_000, h: 6_000, options: 3 };
-    // SAFETY: structure conforme à SYNTHETIC_DEVICE_CREATION_PARAMS.
+    // SAFETY: structure as described by SYNTHETIC_DEVICE_CREATION_PARAMS.
     let d = unsafe { CreateSyntheticPointerDevice2(&p) };
-    ensure!(d != 0, "pavé synthétique refusé");
+    ensure!(d != 0, "synthetic touchpad refused");
     for k in 0..=15i32 {
         let (last, step) = (k == 15, k.min(14));
         let mut b = vec![0u8; 152 * fingers];
@@ -1014,26 +1015,26 @@ fn swipe(fingers: usize, dir: i32) -> Check {
             put(52, 3000);
             put(72, 1 + 10 * k as u32);
         }
-        // SAFETY: `fingers` structures POINTER_TYPE_INFO de 152 octets.
-        ensure!(unsafe { InjectSyntheticPointerInput(d, b.as_ptr(), fingers as u32) } != 0, "injection refusée");
+        // SAFETY: `fingers` POINTER_TYPE_INFO structures of 152 bytes.
+        ensure!(unsafe { InjectSyntheticPointerInput(d, b.as_ptr(), fingers as u32) } != 0, "injection refused");
         pause(10);
     }
-    // SAFETY: périphérique créé plus haut.
+    // SAFETY: device created above.
     unsafe { DestroySyntheticPointerDevice(d) };
     Ok(())
 }
 
-/// Vision du produit : quatre doigts changent d'espace, chacun garde son groupe d'onglets.
+/// Vision of the product: four fingers change space, each keeps its group of tabs.
 fn gesture() -> Check {
     let sp = Spaces::open();
     let n = sp.count();
     let s = trio()?;
-    let d = Guinea::new("Delta", (300, 300, 640, 420), &[]);
-    let e = Guinea::new("Epsilon", (340, 340, 640, 420), &[]);
+    let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
+    let e = TestWindow::new("Epsilon", (340, 340, 640, 420), &[]);
     order(&format!("group {} {}", d.win.0, e.win.0));
     pause(500);
     order(&format!("space {}", d.win.0));
-    ensure!(until(|| d.win.cloaked()), "le groupe n'a pas changé de bureau");
+    ensure!(until(|| d.win.cloaked()), "the group did not change desktop");
     let (mut there, mut back) = (0, 0);
     for _ in 0..3 {
         for (dir, goal, count) in [(-1, d.win, &mut there), (1, s.a.win, &mut back)] {
@@ -1045,108 +1046,105 @@ fn gesture() -> Check {
                     break;
                 }
             }
-            ensure!(!goal.cloaked(), "quatre doigts sans effet (sens {dir})");
+            ensure!(!goal.cloaked(), "four fingers without effect (direction {dir})");
             let shown: Vec<bool> = groups().iter().map(|g| g.shown).collect();
-            ensure!(shown == [goal == s.a.win, goal == d.win], "barres affichées : {shown:?}");
+            ensure!(shown == [goal == s.a.win, goal == d.win], "bars shown: {shown:?}");
         }
     }
-    ensure!(groups().iter().all(|g| g.aligned()), "onglets désalignés après les balayages");
-    println!("    3 allers ({there} balayages) et 3 retours ({back}) sur {:?} bureaux", sp.count());
+    ensure!(groups().iter().all(|g| g.aligned()), "tabs not aligned after the swipes");
+    println!("    3 times forth ({there} swipes) and 3 back ({back}) over {:?} desktops", sp.count());
     drop(s.proto);
     pause(900);
-    ensure!(sp.count() == n, "bureaux avant {n:?}, après {:?}", sp.count());
+    ensure!(sp.count() == n, "desktops before {n:?}, after {:?}", sp.count());
     Ok(())
 }
 
-/// L'auxiliaire des bureaux virtuels plante, puis se bloque : les onglets n'en souffrent pas.
+/// The virtual desktop helper crashes, then hangs: tabs do not suffer from it.
 ///
-/// Remplace le vrai redémarrage de l'Explorateur, à ne plus lancer tant qu'un dock occupe la
-/// fenêtre `Shell_TrayWnd` : Windows ne le relance pas dans ce cas.
+/// Replaces the real restart of Explorer, not to be run while a dock owns the `Shell_TrayWnd` window: Windows
+/// does not start it again in that case.
 fn helper_fails() -> Check {
     let sp = Spaces::open();
     let desktops = sp.count();
-    for fault in ["plantage", "blocage", "apres-creation"] {
-        // SAFETY: banc à un seul fil actif à cet instant ; lu par le prototype lancé ensuite.
-        unsafe { env::set_var("TABSPACE_PANNE", fault) };
+    for fault in ["crash", "hang", "after-creation"] {
+        // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
+        unsafe { env::set_var("TABSPACE_FAULT", fault) };
         let s = trio()?;
         order(&format!("space {}", s.a.win.0));
-        pause(if fault == "blocage" { 2900 } else { 500 });
-        ensure!(until(|| dump().contains("spaces_ok=false")), "{fault} : échec non détecté");
-        ensure!(
-            until(|| sp.count() == desktops),
-            "{fault} : bureau orphelin, {:?} au lieu de {desktops:?}",
-            sp.count()
-        );
+        pause(if fault == "hang" { 2900 } else { 500 });
+        ensure!(until(|| dump().contains("spaces_ok=false")), "{fault}: failure not detected");
+        ensure!(until(|| sp.count() == desktops), "{fault}: orphan desktop, {:?} instead of {desktops:?}", sp.count());
         let g = steady()?;
         let (x, y) = g.tab_point(1);
         click(x, y);
-        ensure!(until(|| win::foreground() == s.b.win), "{fault} : onglets inactifs");
+        ensure!(until(|| win::foreground() == s.b.win), "{fault}: tabs inactive");
         let Set { a, b, c, proto } = s;
         drop(proto);
-        ensure!(until(|| [&a, &b, &c].iter().all(|g| g.win.rect() == Some(g.start))), "{fault} : fenêtres non rendues");
+        ensure!(until(|| [&a, &b, &c].iter().all(|g| g.win.rect() == Some(g.start))), "{fault}: windows not returned");
     }
     // SAFETY: idem.
-    unsafe { env::remove_var("TABSPACE_PANNE") };
+    unsafe { env::remove_var("TABSPACE_FAULT") };
     Ok(())
 }
 
-/// Le prototype meurt alors qu'un groupe est sur un autre bureau.
+/// TabSpace dies while a group is on another desktop.
 fn crash_with_spaces() -> Check {
     let sp = Spaces::open();
     let n = sp.count();
     let mut s = trio()?;
     order(&format!("space {}", s.a.win.0));
-    ensure!(until(|| s.a.win.cloaked() && s.b.win.cloaked() && s.c.win.cloaked()), "groupe non déplacé");
+    ensure!(until(|| s.a.win.cloaked() && s.b.win.cloaked() && s.c.win.cloaked()), "group not moved");
     pause(300);
     s.proto.0.kill().map_err(|e| e.to_string())?;
     let back = || [&s.a, &s.b, &s.c].iter().all(|g| !g.win.cloaked() && g.win.rect() == Some(g.start));
-    ensure!(until(back), "fenêtres non ramenées");
-    ensure!(until(|| sp.count() == n), "bureaux avant {n:?}, après {:?}", sp.count());
+    ensure!(until(back), "windows not brought back");
+    ensure!(until(|| sp.count() == n), "desktops before {n:?}, after {:?}", sp.count());
     Ok(())
 }
 
 fn main() {
-    // SAFETY: appelé avant tout calcul de coordonnées.
+    // SAFETY: called before any computation of coordinates.
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
     let all: &[Scenario] = &[
-        ("onglets", group_and_click),
-        ("deplacer", move_and_resize),
-        ("agrandir", maximize_restore),
-        ("reduire", minimize_restore),
-        ("detacher", detach_and_rejoin),
-        ("quitter", exit_restores),
-        ("plantage", crash_recovers),
-        ("double-plantage", double_crash_recovers),
-        ("application-tuee", app_dies),
-        ("recouvert", covered),
-        ("difficiles", awkward_windows),
-        ("ecrans", monitors),
-        ("rapide", rapid),
-        ("latence", latency),
-        ("bureaux", spaces),
-        ("fermer", closing),
-        ("reelles", real_apps),
-        ("selecteur", picker),
-        ("dialogues", dialogs_and_new_windows),
-        ("geste", gesture),
-        ("auxiliaire", helper_fails),
-        ("plantage-bureaux", crash_with_spaces),
-        ("gardien", fiabilite::guard_relaunched),
-        ("gardien-tardif", fiabilite::late_guard),
-        ("journal-perime", fiabilite::stale_journal),
-        ("memoire", fiabilite::remembered),
-        ("fin-session", fiabilite::session_end),
-        ("cachee", fiabilite::hidden_and_back),
-        ("exclusion", fiabilite::excluded),
-        ("croix", fiabilite::close_cross),
-        ("reductions", fiabilite::minimize_storm),
-        ("compacte", fiabilite::compact_bar),
-        ("clavier", fiabilite::keyboard),
-        ("affichage", fiabilite::display_change),
-        ("ancrage", fiabilite::snap),
-        ("win-d", fiabilite::show_desktop),
-        ("panneau", fiabilite::shell_panel),
-        ("comparer", comparer::compare),
+        ("tabs", group_and_click),
+        ("move", move_and_resize),
+        ("maximize", maximize_restore),
+        ("minimize", minimize_restore),
+        ("detach", detach_and_rejoin),
+        ("quit", exit_restores),
+        ("crash", crash_recovers),
+        ("double-crash", double_crash_recovers),
+        ("app-killed", app_dies),
+        ("covered", covered),
+        ("awkward", awkward_windows),
+        ("screens", monitors),
+        ("rapid", rapid),
+        ("latency", latency),
+        ("desktops", spaces),
+        ("close", closing),
+        ("real-apps", real_apps),
+        ("picker", picker),
+        ("dialogs", dialogs_and_new_windows),
+        ("gesture", gesture),
+        ("helper", helper_fails),
+        ("crash-desktops", crash_with_spaces),
+        ("guardian", reliability::guard_relaunched),
+        ("late-guardian", reliability::late_guard),
+        ("stale-journal", reliability::stale_journal),
+        ("upgrade", reliability::upgrade),
+        ("remembered", reliability::remembered),
+        ("session-end", reliability::session_end),
+        ("hidden", reliability::hidden_and_back),
+        ("exclusion", reliability::excluded),
+        ("close-button", reliability::close_cross),
+        ("minimize-storm", reliability::minimize_storm),
+        ("compact", reliability::compact_bar),
+        ("keyboard", reliability::keyboard),
+        ("display-change", reliability::display_change),
+        ("snap", reliability::snap),
+        ("win-d", reliability::show_desktop),
+        ("shell-panel", reliability::shell_panel),
+        ("compare", compare::compare),
         ("movement", movement::movement),
         ("drag-switch", dragging::drag_and_switch),
         ("drag-cancel", dragging::drag_cancelled),
@@ -1159,19 +1157,19 @@ fn main() {
         ("drag-bar", dragging::drag_by_the_bar),
         ("drag-heavy", dragging::drag_heavy),
         ("drag-two-groups", dragging::drag_two_groups),
-        ("endurance", fiabilite::endurance),
-        ("menage-bureaux", fiabilite::remove_empty_desktops),
+        ("endurance", reliability::endurance),
+        ("clean-desktops", reliability::remove_empty_desktops),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
-    let timing = want.iter().any(|w| w == "latence" || w == "comparer");
+    let timing = want.iter().any(|w| w == "latency" || w == "compare");
     if !timing {
-        // Le crochet ajoute un peu de retard à chaque clic : pas pendant une mesure de latence.
+        // The hook delays every click a little: not during a latency measurement.
         watch_user();
     }
-    fiabilite::remove_leftover_desktop();
+    reliability::remove_leftover_desktop();
     wait_idle();
     let mut failed = 0;
-    for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "tous")) {
+    for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "all")) {
         for attempt in 1..=3 {
             let (t, human) = (Instant::now(), HUMAN.load(Ordering::Relaxed));
             let r = f();
@@ -1181,14 +1179,14 @@ fn main() {
                 Ok(()) => println!("OK    {name} ({took:.1} s)"),
                 Err(e) if disturbed && attempt < 3 => {
                     println!(
-                        "GÊNÉ  {name} ({took:.1} s) souris ou clavier utilisés pendant l'essai, on recommence : {e}"
+                        "DISTURBED {name} ({took:.1} s) mouse or keyboard used during the test, trying again: {e}"
                     );
                     wait_idle();
                     continue;
                 }
                 Err(e) => {
                     failed += 1;
-                    println!("ECHEC {name} ({took:.1} s){} {e}", if disturbed { " [gêné]" } else { "" });
+                    println!("FAIL  {name} ({took:.1} s){} {e}", if disturbed { " [disturbed]" } else { "" });
                 }
             }
             break;

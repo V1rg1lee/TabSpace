@@ -1,8 +1,8 @@
-//! Contrôleur : relie les événements de Windows aux groupes d'onglets.
+//! Controller: links the events of Windows to the groups of tabs.
 //!
-//! Principe : chaque application garde sa propre fenêtre, indépendante. Les fenêtres d'un groupe
-//! sont empilées au même endroit et la barre se place juste derrière la fenêtre active.
-//! Aucune n'est cachée, rattachée ni modifiée de l'intérieur.
+//! Principle: every application keeps its own, independent window. The windows of a group are stacked at the
+//! same place and the bar sits just behind the active one. None is hidden, reparented or modified from the
+//! inside. During a drag, the inactive ones wait off-screen.
 
 mod bar;
 mod commands;
@@ -65,19 +65,19 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     WM_SYSCOLORCHANGE, WM_TIMER, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
 };
 
-/// Partie de la barre glissée sous la fenêtre, pour remplir ses coins arrondis.
+/// Part of the bar slipped under the window, to fill its rounded corners.
 const TUCK: i32 = 10;
-/// Attente après le dernier mouvement avant de réaligner, en millisecondes.
+/// Wait after the last movement before realigning, in milliseconds.
 const SETTLE_MS: u32 = 120;
-/// Intervalle minimal entre deux redimensionnements des fenêtres du dessous.
+/// Minimum interval between two resizes of the windows underneath.
 const FOLLOW_MS: u32 = 40;
-/// Durée pendant laquelle une annonce de premier plan peut encore concerner l'onglet précédent.
+/// Time during which a foreground event may still be about the previous tab.
 const STALE: Duration = Duration::from_millis(400);
-/// Attente après un changement d'écran : Windows déplace encore les fenêtres.
+/// Wait after a display change: Windows is still moving windows.
 const DISPLAY_MS: u32 = 700;
 const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
-pub const CONTROL_CLASS: &str = "TabSpaceControle";
+pub const CONTROL_CLASS: &str = "TabSpaceControl";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Timer {
@@ -96,7 +96,7 @@ enum Event {
     Timer(usize),
     Hotkey(usize),
     Command(String),
-    /// Réveille la file sans rien demander d'autre.
+    /// Wakes the queue up without asking for anything else.
     Nothing,
     /// The dragged window has moved.
     Moved,
@@ -107,7 +107,7 @@ enum Event {
     Chosen(Menu, Option<Choice>),
     Display,
     Guard(guard::News),
-    /// Fermeture de la session Windows annoncée (vrai) ou annulée (faux).
+    /// End of the Windows session announced (true) or cancelled (false).
     Ending(bool),
 }
 
@@ -121,17 +121,17 @@ enum Hit {
 
 #[derive(Debug, Clone, Copy)]
 enum Drag {
-    /// Bouton enfoncé sur un onglet, encore dans la barre.
+    /// Button pressed on a tab, still inside the bar.
     Tab { gid: u32, win: Win, x: i32, y: i32 },
-    /// Onglet sorti de la barre : la fenêtre suit le pointeur.
+    /// Tab pulled out of the bar: the window follows the pointer.
     Torn { win: Win, dx: i32, dy: i32 },
-    /// Zone vide de la barre : tout le groupe suit le pointeur.
+    /// Empty part of the bar: the whole group follows the pointer.
     Group { gid: u32, x: i32, y: i32, from: Rect },
 }
 
 #[derive(Debug, Clone, Copy)]
 struct Maximized {
-    /// Fenêtre réellement agrandie au sens de Windows, s'il y en a une.
+    /// Window really maximized in the sense of Windows, if there is one.
     owner: Option<Win>,
     before: Rect,
 }
@@ -143,15 +143,15 @@ struct Group {
     bar: Win,
     canvas: Option<Canvas>,
     drawn: Option<bar::Drawn>,
-    /// Partie visible commune aux fenêtres du groupe.
+    /// Visible part shared by the windows of the group.
     frame: Rect,
-    /// Dernier cadre décidé à la fin d'un mouvement.
+    /// Last frame decided at the end of a movement.
     settled: Rect,
     maximized: Option<Maximized>,
-    /// Fenêtre à qui l'on vient de demander de quitter l'état agrandi : son ancien état, encore
-    /// visible un instant, ne doit pas passer pour un clic de l'utilisateur.
+    /// Window just asked to leave the maximized state: its old state, still visible for a moment, must
+    /// not be taken for a click of the user.
     unzooming: Option<Win>,
-    /// Réalignement en cours : le cadre fait autorité et les positions lues sont provisoires.
+    /// Realignment in progress: the frame is the authority and the positions read are temporary.
     settling: bool,
     minimized: bool,
     fullscreen: bool,
@@ -166,7 +166,7 @@ struct Group {
     drop_hint: bool,
 }
 
-/// Compteurs exposés au banc d'essai.
+/// Counters shown to the bench.
 #[derive(Debug, Default)]
 struct Stats {
     events: u64,
@@ -217,20 +217,20 @@ struct App {
     journal: Journal,
     diary: Diary,
     settings: Settings,
-    /// Groupes mémorisés dont des fenêtres manquent encore.
+    /// Remembered groups that still miss some windows.
     waiting: Vec<Awaited>,
-    /// Dernier état des groupes écrit sur le disque.
+    /// Last state of the groups written to disk.
     written: Vec<SavedGroup>,
-    /// Windows ferme la session, ou nous quittons : les groupes mémorisés ne bougent plus.
+    /// Windows is ending the session, or we are quitting: remembered groups no longer change.
     ending: bool,
-    /// Faux après un échec des interfaces internes : la commande est alors grisée.
+    /// False after a failure of the internal interfaces: the command is then greyed out.
     spaces_ok: bool,
     drag: Option<Drag>,
     picker: Option<Picker>,
     pending: Option<(Win, Instant)>,
-    /// Onglet dont la croix vient d'être cliquée.
+    /// Tab whose close button was just clicked.
     closing: Option<Win>,
-    /// Onglet sur la croix duquel le bouton est enfoncé.
+    /// Tab on whose close button the mouse is pressed.
     pressed: Option<Win>,
     trace: Option<PathBuf>,
     born: Instant,
@@ -243,7 +243,7 @@ thread_local! {
     static APP: RefCell<Option<App>> = const { RefCell::new(None) };
 }
 
-/// Met un événement en file et la vide, sauf si le contrôleur est déjà au travail plus haut dans la pile.
+/// Queues an event and empties the queue, unless the controller is already working higher in the stack.
 fn dispatch(ev: Event) {
     QUEUE.with(|q| q.borrow_mut().push_back(ev));
     loop {
@@ -286,7 +286,7 @@ unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRE
         }
         _ => {}
     }
-    // SAFETY: arguments reçus tels quels de Windows.
+    // SAFETY: arguments received as they are from Windows.
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
@@ -299,13 +299,13 @@ unsafe extern "system" fn picker_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> 
         }
         _ => {}
     }
-    // SAFETY: arguments reçus tels quels de Windows.
+    // SAFETY: arguments received as they are from Windows.
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
 unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     thread_local!(static CREATED: u32 = {
-        // SAFETY: nom terminé par zéro.
+        // SAFETY: zero-terminated name.
         unsafe { RegisterWindowMessageW(wide("TaskbarCreated").as_ptr()) }
     });
     match m {
@@ -324,7 +324,7 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         watch::MOVED => dispatch(Event::Moved),
         TRAY => dispatch(Event::Tray(l as u32 & 0xffff)),
         WM_COPYDATA => {
-            // SAFETY: pour WM_COPYDATA, `l` vise une COPYDATASTRUCT valide pendant le message.
+            // SAFETY: for WM_COPYDATA, `l` points to a COPYDATASTRUCT valid during the message.
             let bytes = unsafe {
                 let d = &*(l as *const COPYDATASTRUCT);
                 if d.lpData.is_null() {
@@ -337,30 +337,30 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
             if line.starts_with("dump") {
                 dispatch(Event::Command(line));
             } else {
-                // Windows interdit les appels COM pendant un message synchrone d'un autre
-                // programme : l'ordre est exécuté juste après, depuis notre propre boucle.
+                // Windows forbids COM calls during a synchronous message of another program:
+                // the order runs just after, from our own loop.
                 QUEUE.with(|q| q.borrow_mut().push_back(Event::Command(line)));
-                // SAFETY: message sans pointeur vers notre propre fenêtre.
+                // SAFETY: message without pointer to our own window.
                 unsafe { PostMessageW(h, DRAIN, 0, 0) };
             }
             return 1;
         }
         _ if m == CREATED.with(|c| *c) => dispatch(Event::TaskbarCreated),
-        // SAFETY: arguments reçus tels quels de Windows.
+        // SAFETY: arguments received as they are from Windows.
         _ => return unsafe { DefWindowProcW(h, m, w, l) },
     }
     0
 }
 
-/// Vrai si une notification ou un panneau de Windows a le clavier. Windows refuse alors d'activer l'onglet
-/// choisi, sauf si la barre elle-même a été activée par le clic.
+/// True if a notification or a Windows panel has the keyboard. Windows then refuses to activate the chosen
+/// tab, unless the bar itself was activated by the click.
 fn shell_panel_in_front() -> bool {
     win::foreground().class() == "Windows.UI.Core.CoreWindow"
 }
 
 fn create_window(class: &str, ex: u32) -> Win {
     let class = wide(class);
-    // SAFETY: classe enregistrée par `run`, chaînes vivantes pendant l'appel.
+    // SAFETY: class registered by `run`, strings alive during the call.
     Win::from_hwnd(unsafe {
         CreateWindowExW(
             ex,
@@ -380,7 +380,7 @@ fn create_window(class: &str, ex: u32) -> Win {
 }
 
 fn root_owner(w: Win) -> Win {
-    // SAFETY: une fenêtre invalide donne null.
+    // SAFETY: an invalid window gives null.
     Win::from_hwnd(unsafe { GetAncestor(w.hwnd(), GA_ROOTOWNER) })
 }
 
@@ -389,7 +389,7 @@ fn stem(path: &str) -> &str {
 }
 
 impl App {
-    /// Trace de mise au point, active seulement si `TABSPACE_TRACE` désigne un fichier.
+    /// Debug trace, active only if `TABSPACE_TRACE` names a file.
     fn note(&self, what: &str) {
         let Some(path) = &self.trace else { return };
         let mut line = format!("{:>8.1} {what}", self.born.elapsed().as_secs_f64() * 1000.0);
@@ -397,7 +397,7 @@ impl App {
             let a = g.tabs.active();
             let _ = write!(
                 line,
-                " | actif {} zoom={} v={:?} cadre={:?} max={:?} attente={:?} essais={} barre={}",
+                " | active {} zoom={} v={:?} frame={:?} max={:?} pending={:?} tries={} bar={}",
                 a.0,
                 a.zoomed(),
                 a.visible_rect().unwrap_or_default(),
@@ -458,7 +458,7 @@ impl App {
                     self.save_session_for_good();
                 }
                 self.ending = on;
-                self.diary.note(if on { "fermeture de la session Windows" } else { "fermeture de session annulée" });
+                self.diary.note(if on { "Windows session ending" } else { "end of session cancelled" });
             }
             Event::Theme => {
                 let theme = Theme::current(self.settings.theme);
@@ -466,7 +466,7 @@ impl App {
                     self.theme = theme;
                     (0..self.groups.len()).for_each(|g| self.render(g));
                 }
-                // La zone de travail a pu changer (barre des tâches, écran).
+                // The work area may have changed (taskbar, screen).
                 (0..self.groups.len()).for_each(|g| self.arm(g, Timer::Settle, SETTLE_MS));
             }
             Event::Picker(m, w, x, y) => self.on_picker(m, w, x, y),
@@ -475,26 +475,26 @@ impl App {
         None
     }
 
-    /// Hauteur visible de la barre sur un écran de densité `dpi`.
+    /// Visible height of the bar on a screen of density `dpi`.
     fn bar_height(&self, dpi: u32) -> i32 {
         scale(self.settings.bar.height(), dpi)
     }
 
-    /// Réserve ou rend les raccourcis clavier, selon le réglage.
+    /// Takes or gives back the keyboard shortcuts, depending on the setting.
     fn bind_keys(&self) {
         let mods = MOD_CONTROL | MOD_ALT;
-        // Pas de chiffres : sur un clavier français, AltGr vaut Ctrl+Alt et sert à taper # { [ | @ ].
+        // No digits: on a French keyboard, AltGr is Ctrl+Alt and types # { [ | @ ].
         let keys = [
-            (1, mods, VK_RIGHT, "Ctrl+Alt+Droite"),
-            (2, mods, VK_LEFT, "Ctrl+Alt+Gauche"),
+            (1, mods, VK_RIGHT, "Ctrl+Alt+Right"),
+            (2, mods, VK_LEFT, "Ctrl+Alt+Left"),
             (3, mods | MOD_NOREPEAT, b'G'.into(), "Ctrl+Alt+G"),
-            (4, mods | MOD_SHIFT | MOD_NOREPEAT, b'Q'.into(), "Ctrl+Alt+Maj+Q"),
-            (5, mods | MOD_SHIFT, VK_RIGHT, "Ctrl+Alt+Maj+Droite"),
-            (6, mods | MOD_SHIFT, VK_LEFT, "Ctrl+Alt+Maj+Gauche"),
+            (4, mods | MOD_SHIFT | MOD_NOREPEAT, b'Q'.into(), "Ctrl+Alt+Shift+Q"),
+            (5, mods | MOD_SHIFT, VK_RIGHT, "Ctrl+Alt+Shift+Right"),
+            (6, mods | MOD_SHIFT, VK_LEFT, "Ctrl+Alt+Shift+Left"),
         ];
         let mut taken = Vec::new();
         for (id, mods, key, name) in keys {
-            // SAFETY: appels sans pointeur sur notre fenêtre.
+            // SAFETY: calls without pointer on our window.
             unsafe {
                 UnregisterHotKey(self.control.hwnd(), id);
                 if self.settings.hotkeys && RegisterHotKey(self.control.hwnd(), id, mods, key.into()) == 0 {
@@ -503,7 +503,7 @@ impl App {
             }
         }
         if !taken.is_empty() {
-            let text = format!("Raccourcis déjà pris par un autre programme : {}.", taken.join(", "));
+            let text = format!("Shortcuts already taken by another program: {}.", taken.join(", "));
             self.diary.note(&text);
             self.notify(&text);
         }
@@ -518,11 +518,11 @@ impl App {
     fn arm(&mut self, g: usize, t: Timer, ms: u32) {
         self.groups[g].settling |= t == Timer::Verify;
         let id = (self.groups[g].id as usize) << 2 | t as usize;
-        // SAFETY: minuterie rattachée à notre fenêtre de contrôle.
+        // SAFETY: timer attached to our control window.
         unsafe { SetTimer(self.control.hwnd(), id, ms, None) };
     }
 
-    // --- Événements --------------------------------------------------------------------------
+    // --- Events ------------------------------------------------------------------------------
 
     fn on_window(&mut self, ev: u32, w: Win) {
         if ev == EVENT_SYSTEM_FOREGROUND {
@@ -537,7 +537,7 @@ impl App {
                 && self.group_of(next).is_some()
                 && self.group_of(next) == self.group_of(w)
             {
-                // Annonce en retard d'une fenêtre déjà remplacée ; `verify` tranchera en cas de doute.
+                // Late event of a window already replaced; `verify` will settle any doubt.
                 return;
             }
             if let Some(g) = self.group_of(w).filter(|&g| !self.groups[g].minimized) {
@@ -550,7 +550,7 @@ impl App {
                 self.follow_if_moved(g, w);
                 self.refresh(g);
                 self.stack_heir(g);
-                // Windows peut annoncer la fenêtre avant de l'avoir remontée : on recontrôle après.
+                // Windows may announce the window before raising it: check again afterwards.
                 self.arm(g, Timer::Verify, SETTLE_MS);
             } else if self.group_of(w).is_none() {
                 self.welcome(w);
@@ -569,8 +569,8 @@ impl App {
         if ev == EVENT_OBJECT_LOCATIONCHANGE && !w.zoomed() && !w.minimized() {
             self.reg.unzoomed(w);
         }
-        // L'effet de nos propres demandes, parfois tardif, ne change pas l'état du groupe : c'est la
-        // fenêtre qui s'y conforme.
+        // The effect of our own requests, sometimes late, does not change the state of the group: the
+        // window complies with it.
         if ev == EVENT_SYSTEM_MINIMIZESTART && self.reg.expected_minimize(w) {
             if !self.groups[g].minimized {
                 self.reg.unminimize(w);
@@ -621,8 +621,8 @@ impl App {
             EVENT_SYSTEM_MINIMIZEEND if self.groups[g].minimized => {
                 let gr = &mut self.groups[g];
                 gr.minimized = false;
-                // Une fenêtre agrandie puis réduite revient à l'état normal quand on la réaffiche
-                // sans l'activer ; le groupe continue de remplir l'écran.
+                // A window maximized then minimized comes back to the normal state when shown
+                // without being activated; the group keeps filling the screen.
                 if let Some(m) = gr.maximized.as_mut() {
                     m.owner = m.owner.filter(|&o| o == w && w.zoomed());
                 }
@@ -638,18 +638,18 @@ impl App {
 
 fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
     let flags = WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS;
-    // SAFETY: rappel hors contexte, donc exécuté sur ce fil par sa boucle de messages.
+    // SAFETY: out-of-context callback, so run on this thread by its message loop.
     unsafe { SetWinEventHook(first, last, ptr::null_mut(), Some(on_win_event), pid, tid, flags) }
 }
 
-/// Fait tourner TabSpace jusqu'à ce que l'utilisateur quitte.
+/// Runs TabSpace until the user quits.
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let classes: [(&str, Proc); 3] =
-        [("TabSpaceBarre", bar_proc), ("TabSpaceChoix", picker_proc), (CONTROL_CLASS, control_proc)];
+        [("TabSpaceBar", bar_proc), ("TabSpacePicker", picker_proc), (CONTROL_CLASS, control_proc)];
     for (name, proc) in classes {
         let name = wide(name);
-        // SAFETY: structure complète, nom vivant pendant l'appel.
+        // SAFETY: complete structure, name alive during the call.
         unsafe {
             let c = WNDCLASSW {
                 lpfnWndProc: Some(proc),
@@ -663,7 +663,7 @@ pub fn run() {
     }
     let control = create_window(CONTROL_CLASS, WS_EX_TOOLWINDOW);
     let diary = Diary::new(state_dir());
-    diary.note(&format!("démarrage de TabSpace {}", env!("CARGO_PKG_VERSION")));
+    diary.note(&format!("TabSpace {} starting", env!("CARGO_PKG_VERSION")));
     let settings = persist::load_settings(&diary);
     let me = std::process::id();
     let mut app = App {
@@ -691,12 +691,12 @@ pub fn run() {
     guard::keep(control);
     app.tray(NIM_ADD);
     app.bind_keys();
-    // SAFETY: appel sans pointeur. Demande à être prévenu avant les autres programmes de la fermeture de
-    // la session : sinon les groupes mémorisés se videraient à mesure que les applications partent.
+    // SAFETY: call without pointer. Asks to be told about the end of the session before other programs:
+    // otherwise remembered groups would empty as the applications leave.
     unsafe { SetProcessShutdownParameters(0x3ff, 0) };
     app.recall();
     APP.with(|a| *a.borrow_mut() = Some(app));
-    // Traite les ordres arrivés pendant la reprise des groupes.
+    // Handles the orders received while the groups were being restored.
     dispatch(Event::Nothing);
     let _global = [
         hook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, 0, 0),
@@ -704,7 +704,7 @@ pub fn run() {
         hook(EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MINIMIZEEND, 0, 0),
     ];
     let mut m = MSG::default();
-    // SAFETY: boucle de messages standard ; `m` est valide en écriture.
+    // SAFETY: standard message loop; `m` is valid for writing.
     unsafe {
         while GetMessageW(&mut m, ptr::null_mut(), 0, 0) > 0 {
             TranslateMessage(&m);

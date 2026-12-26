@@ -1,7 +1,7 @@
-//! TabSpace : gestionnaire d'espaces de travail pour Windows, à base d'onglets universels.
+//! TabSpace: workspace manager for Windows, based on universal tabs.
 //!
-//! Voir `ARCHITECTURE.md`. Les dépendances vont toujours vers le bas :
-//! `app` → `recovery`, `spaces` → `platform` → `model`.
+//! See `ARCHITECTURE.md`. Dependencies always point down: `app` → `recovery`, `spaces` → `platform` →
+//! `model`.
 
 pub mod app;
 pub mod model;

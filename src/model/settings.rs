@@ -1,6 +1,6 @@
-//! Réglages : un fichier texte « clé = valeur », lisible et modifiable à la main.
+//! Settings: a `key = value` text file, readable and editable by hand.
 
-/// Couleurs de l'interface.
+/// Colors of the interface.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ThemeChoice {
     #[default]
@@ -9,7 +9,7 @@ pub enum ThemeChoice {
     Dark,
 }
 
-/// Hauteur de la barre d'onglets.
+/// Height of the tab bar.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum BarSize {
     #[default]
@@ -18,7 +18,7 @@ pub enum BarSize {
 }
 
 impl BarSize {
-    /// Hauteur visible, en pixels logiques.
+    /// Visible height, in logical pixels.
     pub const fn height(self) -> i32 {
         match self {
             Self::Normal => 36,
@@ -27,25 +27,25 @@ impl BarSize {
     }
 }
 
-/// Ce que devient un groupe mémorisé quand TabSpace redémarre.
+/// What becomes of a remembered group when TabSpace starts again.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Regroup {
-    /// Mêmes fenêtres, ou à défaut une fenêtre de la même application (après un redémarrage du PC).
+    /// Same windows, or failing that a window of the same application (after a restart of the computer).
     #[default]
     Applications,
-    /// Seulement si les fenêtres d'origine sont toujours ouvertes.
+    /// Only if the original windows are still open.
     SameWindows,
     Never,
 }
 
-/// Réglages complets. Les lignes inconnues sont conservées telles quelles.
+/// Complete settings. Unknown lines are kept as they are.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Settings {
     pub theme: ThemeChoice,
     pub bar: BarSize,
     pub regroup: Regroup,
     pub hotkeys: bool,
-    /// Noms d'exécutables en minuscules, triés.
+    /// Names of executables in lower case, sorted.
     excluded: Vec<String>,
     unknown: Vec<String>,
 }
@@ -63,17 +63,36 @@ impl Default for Settings {
     }
 }
 
-/// Nom d'exécutable en minuscules, tiré d'un chemin complet ou d'un simple nom.
+/// Name of an executable in lower case, from a full path or a simple name.
 fn exe_name(path: &str) -> String {
     path.rsplit(['\\', '/']).next().unwrap_or(path).trim().to_lowercase()
 }
 
 const THEMES: [(&str, ThemeChoice); 3] =
-    [("systeme", ThemeChoice::System), ("clair", ThemeChoice::Light), ("sombre", ThemeChoice::Dark)];
-const BARS: [(&str, BarSize); 2] = [("normale", BarSize::Normal), ("compacte", BarSize::Compact)];
+    [("system", ThemeChoice::System), ("light", ThemeChoice::Light), ("dark", ThemeChoice::Dark)];
+const BARS: [(&str, BarSize); 2] = [("normal", BarSize::Normal), ("compact", BarSize::Compact)];
 const REGROUPS: [(&str, Regroup); 3] =
-    [("applications", Regroup::Applications), ("memes-fenetres", Regroup::SameWindows), ("non", Regroup::Never)];
-const SWITCH: [(&str, bool); 2] = [("oui", true), ("non", false)];
+    [("applications", Regroup::Applications), ("same-windows", Regroup::SameWindows), ("no", Regroup::Never)];
+const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
+
+/// Words of version 0.1.0, still understood so that existing files keep their meaning. Never written.
+const OLD_WORDS: [(&str, &str); 8] = [
+    ("systeme", "system"),
+    ("clair", "light"),
+    ("sombre", "dark"),
+    ("normale", "normal"),
+    ("compacte", "compact"),
+    ("memes-fenetres", "same-windows"),
+    ("oui", "yes"),
+    ("non", "no"),
+];
+const OLD_KEYS: [(&str, &str); 4] =
+    [("barre", "bar"), ("regrouper", "regroup"), ("raccourcis", "hotkeys"), ("exclure", "exclude")];
+
+/// Current name of a key or a word of version 0.1.0; any other text is returned as it is.
+fn current<'a>(table: &[(&str, &'static str)], word: &'a str) -> &'a str {
+    table.iter().find(|(old, _)| *old == word).map_or(word, |(_, new)| new)
+}
 
 fn read<T: Copy>(table: &[(&str, T)], word: &str, into: &mut T) -> bool {
     let found = table.iter().find(|(n, _)| *n == word);
@@ -95,13 +114,14 @@ impl Settings {
                 continue;
             }
             let (key, value) = line.split_once('=').map_or((line, ""), |(k, v)| (k.trim(), v.trim()));
-            let word = value.to_lowercase();
-            let known = match key.to_lowercase().as_str() {
-                "theme" => read(&THEMES, &word, &mut s.theme),
-                "barre" => read(&BARS, &word, &mut s.bar),
-                "regrouper" => read(&REGROUPS, &word, &mut s.regroup),
-                "raccourcis" => read(&SWITCH, &word, &mut s.hotkeys),
-                "exclure" if !word.is_empty() => {
+            let (key, word) = (key.to_lowercase(), value.to_lowercase());
+            let word = current(&OLD_WORDS, &word);
+            let known = match current(&OLD_KEYS, &key) {
+                "theme" => read(&THEMES, word, &mut s.theme),
+                "bar" => read(&BARS, word, &mut s.bar),
+                "regroup" => read(&REGROUPS, word, &mut s.regroup),
+                "hotkeys" => read(&SWITCH, word, &mut s.hotkeys),
+                "exclude" if !word.is_empty() => {
                     s.exclude(value);
                     true
                 }
@@ -116,19 +136,19 @@ impl Settings {
 
     pub fn to_text(&self) -> String {
         let mut t = format!(
-            "# Réglages de TabSpace. Relus au démarrage.\n\
-             # theme : systeme, clair, sombre\ntheme = {}\n\
-             # barre : normale, compacte\nbarre = {}\n\
-             # regrouper au démarrage : applications, memes-fenetres, non\nregrouper = {}\n\
-             raccourcis = {}\n\
-             # Une ligne « exclure = programme.exe » par application à ne jamais grouper.\n",
+            "# TabSpace settings. Read at startup.\n\
+             # theme: system, light, dark\ntheme = {}\n\
+             # bar: normal, compact\nbar = {}\n\
+             # regroup at startup: applications, same-windows, no\nregroup = {}\n\
+             hotkeys = {}\n\
+             # One line `exclude = program.exe` per application never to be grouped.\n",
             name(&THEMES, &self.theme),
             name(&BARS, &self.bar),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
         );
         for e in &self.excluded {
-            t += &format!("exclure = {e}\n");
+            t += &format!("exclude = {e}\n");
         }
         for u in &self.unknown {
             t += &format!("{u}\n");
@@ -163,16 +183,16 @@ mod tests {
         let mut s = Settings { theme: ThemeChoice::Dark, bar: BarSize::Compact, ..Settings::default() };
         s.regroup = Regroup::SameWindows;
         s.hotkeys = false;
-        s.exclude(r"C:\Jeux\Jeu.EXE");
-        s.unknown.push("futur = 3".into());
+        s.exclude(r"C:\Games\Game.EXE");
+        s.unknown.push("future = 3".into());
         assert_eq!(Settings::parse(&s.to_text()), s);
     }
 
     #[test]
     fn a_bad_value_falls_back_to_the_default_and_is_kept() {
-        let s = Settings::parse("\u{feff}theme = violet\nBARRE = Compacte\n");
+        let s = Settings::parse("\u{feff}theme = purple\nBAR = Compact\n");
         assert_eq!((s.theme, s.bar), (ThemeChoice::System, BarSize::Compact));
-        assert!(s.to_text().contains("theme = violet"));
+        assert!(s.to_text().contains("theme = purple"));
     }
 
     #[test]

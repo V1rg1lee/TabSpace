@@ -1,12 +1,12 @@
-//! Bureaux virtuels de Windows.
+//! Virtual desktops of Windows.
 //!
-//! **Tout s'exécute dans un processus auxiliaire de courte durée** ([`Helper`]) : ces interfaces
-//! dépendent de l'Explorateur et peuvent faire tomber le programme qui les appelle. Constaté lors
-//! d'un redémarrage de l'Explorateur : ni les onglets ni la récupération ne doivent en dépendre.
+//! **Everything runs in a short-lived helper process** ([`Helper`]): these interfaces depend on Explorer and
+//! can bring down the program that calls them. Observed during a restart of Explorer: neither tabs nor
+//! recovery may depend on them.
 //!
-//! La lecture passe par `IVirtualDesktopManager`, documentée. Déplacer la fenêtre d'un autre
-//! programme et créer un bureau exigent des interfaces **internes non documentées** : elles sont
-//! isolées dans [`Internal`], contrôlées à l'ouverture, et leur absence ne retire que ces deux fonctions.
+//! Reading goes through `IVirtualDesktopManager`, which is documented. Moving the window of another program
+//! and creating a desktop require **undocumented internal interfaces**: they are isolated in [`Internal`],
+//! checked when opened, and their absence removes only these two features.
 
 use crate::platform::window::Win;
 use std::os::windows::process::CommandExt;
@@ -25,7 +25,7 @@ const MANAGER_IID: GUID = GUID::from_u128(0xa5cd92ff_29be_454c_8d04_d82879fb3f1b
 const SHELL_CLSID: GUID = GUID::from_u128(0xc2f03a33_21f5_47fa_b4bb_156362a2f239);
 const PROVIDER_IID: GUID = GUID::from_u128(0x6d5140c1_7436_11ce_8034_00aa006009fa);
 const INTERNAL_SERVICE: GUID = GUID::from_u128(0xc5e0cdca_7b6e_41b2_9fc4_d93975cc467b);
-/// Version 24H2 et suivantes (26100+). Windows change cet identifiant quand la table change.
+/// Version 24H2 and later (26100+). Windows changes this identifier when the table changes.
 const INTERNAL_IID: GUID = GUID::from_u128(0x53f5ca0b_158f_4124_900c_057158060b27);
 const VIEWS_IID: GUID = GUID::from_u128(0x1841c6d7_4f9d_42c0_af41_8747538f10e5);
 
@@ -33,51 +33,49 @@ const fn to_u128(g: &GUID) -> u128 {
     (g.data1 as u128) << 96 | (g.data2 as u128) << 80 | (g.data3 as u128) << 64 | u64::from_be_bytes(g.data4) as u128
 }
 
-/// Pointeur COM possédé, relâché à la destruction.
+/// Owned COM pointer, released on destruction.
 #[derive(Debug)]
 struct Com(Raw);
 
 impl Drop for Com {
     fn drop(&mut self) {
-        // SAFETY: `Release` est à l'indice 2 de toute interface COM ; la référence nous appartient.
+        // SAFETY: `Release` is at index 2 of every COM interface; the reference belongs to us.
         unsafe { self.slot::<unsafe extern "system" fn(Raw) -> u32>(2)(self.0) };
     }
 }
 
 impl Com {
-    /// # Safety
-    /// `F` doit être la signature exacte de la méthode à l'indice `i`.
+    /// # Safety `F` must be the exact signature of the method at index `i`.
     unsafe fn slot<F: Copy>(&self, i: usize) -> F {
-        // SAFETY: un objet COM commence par un pointeur vers sa table de méthodes ;
-        // l'appelant garantit l'indice et la signature.
+        // SAFETY: a COM object starts with a pointer to its method table; the caller guarantees the
+        // index and the signature.
         unsafe { (*self.0.cast::<*const *const c_void>()).add(i).cast::<F>().read() }
     }
     fn create(clsid: &GUID, ctx: u32, iid: &GUID) -> Option<Self> {
         let mut p = ptr::null_mut();
-        // SAFETY: pointeurs valides ; `p` n'est utilisé qu'en cas de succès.
+        // SAFETY: valid pointers; `p` is used only on success.
         let hr = unsafe { CoCreateInstance(clsid, ptr::null_mut(), ctx, iid, &mut p) };
         (hr >= 0 && !p.is_null()).then_some(Self(p))
     }
     fn service(&self, service: &GUID, iid: &GUID) -> Option<Self> {
         type Query = unsafe extern "system" fn(Raw, *const GUID, *const GUID, *mut Raw) -> i32;
         let mut p = ptr::null_mut();
-        // SAFETY: `self` est un IServiceProvider, dont QueryService est à l'indice 3.
+        // SAFETY: `self` is an IServiceProvider, whose QueryService is at index 3.
         let hr = unsafe { self.slot::<Query>(3)(self.0, service, iid, &mut p) };
         (hr >= 0 && !p.is_null()).then_some(Self(p))
     }
-    /// Appelle une méthode `(this, out objet)`.
+    /// Calls a method `(this, out object)`.
     ///
-    /// # Safety
-    /// La méthode `i` doit avoir cette signature.
+    /// # Safety Method `i` must have this signature.
     unsafe fn object(&self, i: usize) -> Option<Self> {
         let mut p = ptr::null_mut();
-        // SAFETY: garanti par l'appelant.
+        // SAFETY: guaranteed by the caller.
         let hr = unsafe { self.slot::<unsafe extern "system" fn(Raw, *mut Raw) -> i32>(i)(self.0, &mut p) };
         (hr >= 0 && !p.is_null()).then_some(Self(p))
     }
 }
 
-/// Interfaces internes de l'Explorateur, version 24H2+.
+/// Internal interfaces of Explorer, version 24H2+.
 #[derive(Debug)]
 struct Internal {
     manager: Com,
@@ -104,7 +102,7 @@ impl Internal {
     }
     fn id(desktop: &Com) -> Option<u128> {
         let mut g = GUID::from_u128(0);
-        // SAFETY: indice 4 = GetId(this, out GUID) de IVirtualDesktop.
+        // SAFETY: index 4 = GetId(this, out GUID) of IVirtualDesktop.
         let hr = unsafe { desktop.slot::<unsafe extern "system" fn(Raw, *mut GUID) -> i32>(4)(desktop.0, &mut g) };
         (hr >= 0).then(|| to_u128(&g))
     }
@@ -112,20 +110,20 @@ impl Internal {
         let g = GUID::from_u128(id);
         let mut p = ptr::null_mut();
         type Find = unsafe extern "system" fn(Raw, *const GUID, *mut Raw) -> i32;
-        // SAFETY: indice 14 = FindDesktop(this, in GUID, out bureau).
+        // SAFETY: index 14 = FindDesktop(this, in GUID, out desktop).
         let hr = unsafe { self.manager.slot::<Find>(14)(self.manager.0, &g, &mut p) };
         (hr >= 0 && !p.is_null()).then_some(Com(p))
     }
     fn view(&self, w: Win) -> Option<Com> {
         let mut p = ptr::null_mut();
         type View = unsafe extern "system" fn(Raw, Raw, *mut Raw) -> i32;
-        // SAFETY: indice 6 = GetViewForHwnd(this, hwnd, out vue) de IApplicationViewCollection.
+        // SAFETY: index 6 = GetViewForHwnd(this, hwnd, out view) of IApplicationViewCollection.
         let hr = unsafe { self.views.slot::<View>(6)(self.views.0, w.hwnd(), &mut p) };
         (hr >= 0 && !p.is_null()).then_some(Com(p))
     }
 }
 
-/// Accès aux bureaux virtuels, avec ou sans les interfaces internes.
+/// Access to virtual desktops, with or without the internal interfaces.
 #[derive(Debug)]
 pub struct Spaces {
     documented: Option<Com>,
@@ -133,18 +131,18 @@ pub struct Spaces {
 }
 
 impl Spaces {
-    /// Ouvre ce qui est disponible sur cette version de Windows.
+    /// Opens what is available on this version of Windows.
     pub fn open() -> Self {
-        // SAFETY: initialise COM sur ce fil ; un second appel est sans danger.
+        // SAFETY: initializes COM on this thread; a second call is harmless.
         unsafe { CoInitializeEx(ptr::null(), COINIT_APARTMENTTHREADED as u32) };
-        let internal = if std::env::var_os("TABSPACE_SANS_INTERNE").is_some() { None } else { Internal::open() };
+        let internal = if std::env::var_os("TABSPACE_NO_INTERNALS").is_some() { None } else { Internal::open() };
         Self { documented: Com::create(&MANAGER_CLSID, CLSCTX_INPROC_SERVER, &MANAGER_IID), internal }
     }
-    /// Vrai si les fonctions non documentées répondent.
+    /// True if the undocumented functions answer.
     pub fn can_move(&self) -> bool {
         self.internal.is_some()
     }
-    /// Bureau d'une fenêtre (API documentée), 0 si inconnu.
+    /// Desktop of a window (documented API), 0 if unknown.
     pub fn desktop_of(&self, w: Win) -> u128 {
         let mut g = GUID::from_u128(0);
         if let Some(m) = &self.documented {
@@ -154,57 +152,57 @@ impl Spaces {
         }
         to_u128(&g)
     }
-    /// Nombre de bureaux (interface interne).
+    /// Number of desktops (internal interface).
     pub fn count(&self) -> Option<u32> {
         self.internal.as_ref()?.count()
     }
-    /// Bureau affiché (interface interne).
+    /// Desktop on screen (internal interface).
     pub fn current(&self) -> Option<u128> {
-        // SAFETY: indice 6 = GetCurrentDesktop(this, out bureau).
+        // SAFETY: index 6 = GetCurrentDesktop(this, out desktop).
         Internal::id(&unsafe { self.internal.as_ref()?.manager.object(6) }?)
     }
-    /// Crée un bureau sans y aller (interface interne).
+    /// Creates a desktop without going there (internal interface).
     pub fn create(&self) -> Option<u128> {
-        // SAFETY: indice 11 = CreateDesktop(this, out bureau).
+        // SAFETY: index 11 = CreateDesktop(this, out desktop).
         Internal::id(&unsafe { self.internal.as_ref()?.manager.object(11) }?)
     }
-    /// Déplace la fenêtre d'un autre programme vers un bureau (interface interne).
+    /// Moves the window of another program to a desktop (internal interface).
     pub fn move_window(&self, w: Win, desktop: u128) -> bool {
         let Some(i) = &self.internal else { return false };
         let (Some(v), Some(d)) = (i.view(w), i.find(desktop)) else { return false };
-        // SAFETY: indice 4 = MoveViewToDesktop(this, vue, bureau).
+        // SAFETY: index 4 = MoveViewToDesktop(this, view, desktop).
         unsafe { i.manager.slot::<TwoObjects>(4)(i.manager.0, v.0, d.0) >= 0 }
     }
-    /// Supprime un bureau ; Windows ramène ses fenêtres éventuelles sur `fallback`.
+    /// Removes a desktop; Windows brings any window left there to `fallback`.
     pub fn remove(&self, desktop: u128, fallback: u128) -> bool {
         let Some(i) = &self.internal else { return false };
         if desktop == fallback {
             return false;
         }
         let (Some(d), Some(f)) = (i.find(desktop), i.find(fallback)) else { return false };
-        // SAFETY: indice 13 = RemoveDesktop(this, bureau, repli).
+        // SAFETY: index 13 = RemoveDesktop(this, desktop, fallback).
         unsafe { i.manager.slot::<TwoObjects>(13)(i.manager.0, d.0, f.0) >= 0 }
     }
 }
 
-/// Nouveau bureau et bureau d'origine de chaque fenêtre, dans l'ordre demandé.
+/// New desktop, and original desktop of each window, in the requested order.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Prepared {
     pub desktop: u128,
     pub origins: Vec<u128>,
 }
 
-/// Demandes adressées au processus auxiliaire. `None` ou faux : échec, plantage ou délai dépassé.
+/// Requests sent to the helper process. `None` or false: failure, crash or timeout.
 #[derive(Debug, Clone, Copy)]
 pub struct Helper;
 
 impl Helper {
-    /// Argument qui lance l'auxiliaire.
-    pub const ARG: &str = "--bureaux";
-    /// Bien au-delà des 50 ms habituelles, sans figer l'interface si l'Explorateur ne répond pas.
+    /// Argument that starts the helper.
+    pub const ARG: &str = "--desktops";
+    /// Well beyond the usual 50 ms, without freezing the interface if Explorer does not answer.
     const LIMIT: Duration = Duration::from_millis(2500);
 
-    /// Lance l'auxiliaire. Renvoie sa réussite et ce qu'il a eu le temps d'écrire.
+    /// Starts the helper. Gives its success and what it had time to write.
     fn run(args: &[String]) -> Option<(bool, String)> {
         const NO_WINDOW: u32 = 0x0800_0000;
         let mut child = Command::new(env::current_exe().ok()?)
@@ -218,7 +216,7 @@ impl Helper {
         let began = Instant::now();
         while child.try_wait().ok()?.is_none() {
             if began.elapsed() > Self::LIMIT {
-                // Notre propre processus auxiliaire, sans rien à perdre.
+                // Our own helper process, with nothing to lose.
                 let _ = child.kill();
                 break;
             }
@@ -230,9 +228,9 @@ impl Helper {
     fn done(args: &[String]) -> bool {
         Self::run(args).is_some_and(|r| r.0)
     }
-    /// Crée un bureau et relève celui de chaque fenêtre, sans rien déplacer.
+    /// Creates a desktop and reads that of each window, without moving anything.
     pub fn prepare(wins: &[Win]) -> Option<Prepared> {
-        let mut args = vec!["creer".to_owned()];
+        let mut args = vec!["create".to_owned()];
         args.extend(wins.iter().map(|w| w.0.to_string()));
         let (ok, text) = Self::run(&args)?;
         let ids: Vec<u128> =
@@ -241,49 +239,49 @@ impl Helper {
         if ok && origins.len() == wins.len() {
             return Some(Prepared { desktop, origins: origins.to_vec() });
         }
-        // Mort après avoir créé le bureau : sans ce ménage, il resterait vide et sans propriétaire.
+        // Died after creating the desktop: without this cleanup, it would stay empty and ownerless.
         Self::remove(&[desktop], 0);
         None
     }
-    /// Déplace des fenêtres, chacune vers le bureau indiqué.
+    /// Moves windows, each to the given desktop.
     pub fn send(moves: &[(Win, u128)]) -> bool {
-        let mut args = vec!["deplacer".to_owned()];
+        let mut args = vec!["move".to_owned()];
         args.extend(moves.iter().map(|(w, d)| format!("{}:{d:x}", w.0)));
         Self::done(&args)
     }
-    /// Supprime des bureaux créés par le prototype.
+    /// Removes desktops created by TabSpace.
     pub fn remove(desktops: &[u128], fallback: u128) -> bool {
-        let mut args = vec!["retirer".to_owned(), format!("{fallback:x}")];
+        let mut args = vec!["remove".to_owned(), format!("{fallback:x}")];
         args.extend(desktops.iter().map(|d| format!("{d:x}")));
         Self::done(&args)
     }
 }
 
-/// Corps du processus auxiliaire. Renvoie faux en cas d'échec.
+/// Body of the helper process. False on failure.
 pub fn serve(args: &[String]) -> bool {
-    match env::var("TABSPACE_PANNE").as_deref() {
-        Ok("plantage") => std::process::abort(),
-        Ok("blocage") => thread::sleep(Duration::from_secs(20)),
+    match env::var("TABSPACE_FAULT").as_deref() {
+        Ok("crash") => std::process::abort(),
+        Ok("hang") => thread::sleep(Duration::from_secs(20)),
         _ => {}
     }
     let hex = |s: &str| u128::from_str_radix(s, 16).ok();
     let sp = Spaces::open();
     let Some((verb, rest)) = args.split_first().filter(|_| sp.can_move()) else { return false };
     match verb.as_str() {
-        "creer" => {
+        "create" => {
             let wins: Vec<Win> = rest.iter().filter_map(|s| s.parse().ok()).map(Win).collect();
             let origins: Vec<String> = wins.iter().map(|&w| format!("{:x}", sp.desktop_of(w))).collect();
             let Some(id) = sp.create() else { return false };
             println!("{id:x} {}", origins.join(" "));
-            if env::var("TABSPACE_PANNE").as_deref() == Ok("apres-creation") {
+            if env::var("TABSPACE_FAULT").as_deref() == Ok("after-creation") {
                 std::process::abort();
             }
             true
         }
-        "deplacer" => rest.iter().all(|s| {
+        "move" => rest.iter().all(|s| {
             s.split_once(':').and_then(|(w, d)| Some(sp.move_window(Win(w.parse().ok()?), hex(d)?))).unwrap_or(false)
         }),
-        "retirer" => {
+        "remove" => {
             let mut ids = rest.iter().filter_map(|s| hex(s));
             let home = ids.next().filter(|&d| d != 0).or_else(|| sp.current());
             home.is_some_and(|home| ids.filter(|&d| !sp.remove(d, home)).count() == 0)

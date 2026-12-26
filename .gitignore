@@ -1,3 +1,5 @@
+# Local state: settings, groups, recovery journal, logs (`etat/` is the folder of version 0.1.0)
+state/
 etat/
 target/
 *.exe

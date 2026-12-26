@@ -220,8 +220,8 @@ fn busy() -> (f64, f64) {
 /// Tab bar and processes of the product under test, if there is one.
 enum Mover {
     Native,
-    TabSpace(Proto),
-    WindowTabs(comparer::Product),
+    TabSpace(Instance),
+    WindowTabs(compare::Product),
     Lab(String),
 }
 
@@ -244,11 +244,11 @@ pub fn movement() -> Check {
     let flags: Vec<&str> = slow.split_whitespace().collect();
     let dir = state_dir().join("movement");
     let _ = fs::create_dir_all(&dir);
-    let copy = dir.join("cobaye.exe");
-    fs::copy(exe("cobaye.exe"), &copy).map_err(|e| e.to_string())?;
+    let copy = dir.join("test-window.exe");
+    fs::copy(exe("test-window.exe"), &copy).map_err(|e| e.to_string())?;
     let place = Rect::new(480, 230, 1380, 830);
-    let made: Vec<Guinea> = if given.is_empty() {
-        (0..count).map(|i| Guinea::with(&copy, &format!("Window{i}"), (480, 230, 900, 600), &flags)).collect()
+    let made: Vec<TestWindow> = if given.is_empty() {
+        (0..count).map(|i| TestWindow::with(&copy, &format!("Window{i}"), (480, 230, 900, 600), &flags)).collect()
     } else {
         Vec::new()
     };
@@ -272,11 +272,11 @@ pub fn movement() -> Check {
     let mover = match mover.as_str() {
         "native" => Mover::Native,
         "tabspace" => {
-            let p = Proto::start();
+            let p = Instance::start();
             order(&format!("group {}", wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")));
             Mover::TabSpace(p)
         }
-        "windowtabs" => Mover::WindowTabs(comparer::launch(false, std::slice::from_ref(&copy))?),
+        "windowtabs" => Mover::WindowTabs(compare::launch(false, std::slice::from_ref(&copy))?),
         other => Mover::Lab(other.to_owned()),
     };
     pause(if matches!(mover, Mover::WindowTabs(_)) { 3500 } else { 1200 });
@@ -290,7 +290,7 @@ pub fn movement() -> Check {
     wins.swap(0, lead);
     let bar = match &mover {
         Mover::TabSpace(_) => one()?.bar,
-        Mover::WindowTabs(p) => comparer::strip(&p.pids, wins[0]).map(|b| b.0),
+        Mover::WindowTabs(p) => compare::strip(&p.pids, wins[0]).map(|b| b.0),
         _ => None,
     };
     let mut pids = match &mover {
@@ -299,7 +299,7 @@ pub fn movement() -> Check {
         _ => Vec::new(),
     };
     if let Mover::TabSpace(p) = &mover {
-        pids.extend(fiabilite::guard_of(p.0.id()));
+        pids.extend(reliability::guard_of(p.0.id()));
     }
     let all: Vec<Win> = wins.iter().copied().chain(bar).collect();
     let work = Monitor::at_rect(place).work;
@@ -392,7 +392,7 @@ pub fn movement() -> Check {
         Ok::<_, String>((out, missed))
     });
 
-    let cpu = comparer::usage(&pids);
+    let cpu = compare::usage(&pids);
     let (total, idle) = busy();
     let grip_window = {
         // SAFETY: call without pointers.
@@ -423,7 +423,7 @@ pub fn movement() -> Check {
     pause(30);
     button(MOUSEEVENTF_LEFTUP);
     let spent = moving.elapsed().as_secs_f64();
-    let after = comparer::usage(&pids);
+    let after = compare::usage(&pids);
     let (total_after, idle_after) = busy();
     let released = Instant::now();
     let home = |w: &Win| w.visible_rect().zip(wins[0].visible_rect()).is_some_and(|(a, b)| a == b);

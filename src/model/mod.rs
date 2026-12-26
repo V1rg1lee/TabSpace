@@ -1,4 +1,4 @@
-//! Règles et données pures : aucun appel à Windows, donc testables sans fenêtre.
+//! Pure rules and data: no call to Windows, so testable without a window.
 
 pub mod geom;
 pub mod session;

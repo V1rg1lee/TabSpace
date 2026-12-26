@@ -1,17 +1,17 @@
-//! Menus et icône de la zone de notification.
+//! Menus and notification area icon.
 
 use super::*;
 use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING, NIM_MODIFY};
 use windows_sys::Win32::UI::WindowsAndMessaging::{HMENU, MF_CHECKED, MF_GRAYED, MF_POPUP, MF_SEPARATOR, MF_STRING};
 
-/// Menu à ouvrir une fois le contrôleur libéré, car Windows y fait tourner sa propre boucle.
+/// Menu to open once the controller is free, because Windows runs its own loop there.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Menu {
     Tray,
     Tab(u32, Win),
 }
 
-/// Choix de l'utilisateur dans un menu.
+/// Choice of the user in a menu.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Choice {
     New,
@@ -34,15 +34,15 @@ pub(super) enum Choice {
 pub(super) enum Item {
     Line,
     Do(Choice, String),
-    /// Option d'un réglage, cochée ou non.
+    /// Option of a setting, checked or not.
     Option(Choice, &'static str, bool),
     Off(&'static str),
     Sub(&'static str, Vec<Item>),
 }
 
-/// Remplit un menu ; `choices` reçoit les choix dans l'ordre de leurs identifiants (1, 2, 3…).
+/// Fills a menu; `choices` receives the choices in the order of their identifiers (1, 2, 3…).
 fn build(items: &[Item], choices: &mut Vec<Choice>) -> HMENU {
-    // SAFETY: appel sans argument.
+    // SAFETY: call without arguments.
     let m = unsafe { CreatePopupMenu() };
     for i in items {
         let (flags, id, text) = match i {
@@ -58,19 +58,19 @@ fn build(items: &[Item], choices: &mut Vec<Choice>) -> HMENU {
                 (if *on { MF_CHECKED } else { MF_STRING }, choices.len(), *text)
             }
         };
-        // SAFETY: le texte vit pendant l'appel ; un sous-menu est détruit avec son parent.
+        // SAFETY: the text lives during the call; a submenu is destroyed with its parent.
         unsafe { AppendMenuW(m, flags, id, wide(text).as_ptr()) };
     }
     m
 }
 
-/// Ouvre un menu et attend le choix. Aucun emprunt du contrôleur ne doit être en cours.
+/// Opens a menu and waits for the choice. The controller must not be borrowed meanwhile.
 pub(super) fn open(items: &[Item], control: Win) -> Option<Choice> {
     let mut choices = Vec::new();
     let m = build(items, &mut choices);
     let (x, y) = win::cursor();
     control.activate();
-    // SAFETY: menu créé juste au-dessus, détruit ici une seule fois.
+    // SAFETY: menu created just above, destroyed here only once.
     let id = unsafe {
         let r = TrackPopupMenu(m, TPM_RETURNCMD | TPM_NONOTIFY, x, y, 0, control.hwnd(), ptr::null());
         DestroyMenu(m);
@@ -90,54 +90,54 @@ impl App {
     fn tray_items(&self) -> Vec<Item> {
         let act = |c, text: &str| Item::Do(c, text.to_owned());
         let s = &self.settings;
-        let mut items = vec![act(Choice::New, "Nouveau groupe…\tCtrl+Alt+G")];
+        let mut items = vec![act(Choice::New, "New group…\tCtrl+Alt+G")];
         if self.waiting.iter().any(|a| !a.missing().is_empty()) {
-            items.push(act(Choice::ForgetWaiting, "Ne plus attendre les fenêtres absentes"));
+            items.push(act(Choice::ForgetWaiting, "Stop waiting for missing windows"));
         }
         let theme = |t, text| Item::Option(Choice::Theme(t), text, s.theme == t);
         let bar = |b, text| Item::Option(Choice::Bar(b), text, s.bar == b);
         let regroup = |r, text| Item::Option(Choice::Regroup(r), text, s.regroup == r);
         let excluded: Vec<Item> = if s.excluded().is_empty() {
-            vec![Item::Off("Aucune. Clic droit sur un onglet pour en ajouter une.")]
+            vec![Item::Off("None. Right-click a tab to add one.")]
         } else {
-            let undo = |e: &String| Item::Do(Choice::Include(e.clone()), format!("Autoriser de nouveau {e}"));
+            let undo = |e: &String| Item::Do(Choice::Include(e.clone()), format!("Allow {e} again"));
             s.excluded().iter().map(undo).collect()
         };
         let themes = vec![
-            theme(ThemeChoice::System, "Comme Windows"),
-            theme(ThemeChoice::Light, "Clair"),
-            theme(ThemeChoice::Dark, "Sombre"),
+            theme(ThemeChoice::System, "Same as Windows"),
+            theme(ThemeChoice::Light, "Light"),
+            theme(ThemeChoice::Dark, "Dark"),
         ];
         let regroups = vec![
-            regroup(Regroup::Applications, "Avec les mêmes applications"),
-            regroup(Regroup::SameWindows, "Seulement si les fenêtres sont encore ouvertes"),
-            regroup(Regroup::Never, "Jamais"),
+            regroup(Regroup::Applications, "With the same applications"),
+            regroup(Regroup::SameWindows, "Only if the windows are still open"),
+            regroup(Regroup::Never, "Never"),
         ];
         items.extend([
             Item::Line,
-            Item::Sub("Thème", themes),
-            Item::Sub("Hauteur de la barre", vec![bar(BarSize::Normal, "Normale"), bar(BarSize::Compact, "Compacte")]),
-            Item::Sub("Au démarrage, reformer les groupes", regroups),
-            Item::Sub("Applications exclues", excluded),
-            Item::Option(Choice::Hotkeys(!s.hotkeys), "Raccourcis clavier", s.hotkeys),
+            Item::Sub("Theme", themes),
+            Item::Sub("Bar height", vec![bar(BarSize::Normal, "Normal"), bar(BarSize::Compact, "Compact")]),
+            Item::Sub("At startup, restore groups", regroups),
+            Item::Sub("Excluded applications", excluded),
+            Item::Option(Choice::Hotkeys(!s.hotkeys), "Keyboard shortcuts", s.hotkeys),
             Item::Line,
-            act(Choice::Quit, "Tout restaurer et quitter\tCtrl+Alt+Maj+Q"),
+            act(Choice::Quit, "Restore everything and quit\tCtrl+Alt+Shift+Q"),
         ]);
         items
     }
 
     fn tab_items(&self, w: Win) -> Vec<Item> {
         let act = |c, text: &str| Item::Do(c, text.to_owned());
-        let app = self.reg.get(w).map_or("cette application", |m| stem(&m.exe));
-        let space = "Envoyer le groupe vers un nouveau bureau";
+        let app = self.reg.get(w).map_or("this application", |m| stem(&m.exe));
+        let space = "Send the group to a new desktop";
         vec![
-            act(Choice::Detach, "Détacher cette fenêtre"),
-            act(Choice::Add, "Ajouter des fenêtres…"),
+            act(Choice::Detach, "Detach this window"),
+            act(Choice::Add, "Add windows…"),
             if self.spaces_ok { act(Choice::ToNewSpace, space) } else { Item::Off(space) },
-            act(Choice::Dissolve, "Dissoudre le groupe"),
+            act(Choice::Dissolve, "Dissolve the group"),
             Item::Line,
-            act(Choice::Exclude, &format!("Ne jamais grouper {app}")),
-            act(Choice::Close, "Fermer cette fenêtre"),
+            act(Choice::Exclude, &format!("Never group {app}")),
+            act(Choice::Close, "Close this window"),
         ]
     }
 
@@ -163,7 +163,7 @@ impl App {
             (Some(Choice::Close), Some((_, _, w))) => {
                 self.reg.close(w, Asked::Menu);
             }
-            // Menu refermé sans choix : le clavier revient à l'application.
+            // Menu closed without a choice: the keyboard goes back to the application.
             (None, Some((g, ..))) => {
                 self.groups[g].tabs.active().activate();
             }
@@ -171,7 +171,7 @@ impl App {
         }
     }
 
-    /// Change un réglage, l'enregistre et l'applique aussitôt.
+    /// Changes a setting, saves it and applies it at once.
     pub(super) fn set(&mut self, change: impl FnOnce(&mut Settings)) {
         let before = self.settings.clone();
         change(&mut self.settings);
@@ -186,7 +186,8 @@ impl App {
         for g in 0..self.groups.len() {
             if self.settings.bar != before.bar {
                 let dpi = self.groups[g].monitor().dpi;
-                // Le haut de la barre ne bouge pas : les fenêtres gagnent ou rendent la différence.
+                // The top of the bar does not move: the windows gain or give back the
+                // difference.
                 self.groups[g].frame.t += self.bar_height(dpi) - scale(before.bar.height(), dpi);
                 self.align(g);
                 self.arm(g, Timer::Verify, SETTLE_MS);
@@ -202,7 +203,7 @@ impl App {
             uID: 1,
             uFlags: NIF_ICON | NIF_MESSAGE | NIF_TIP,
             uCallbackMessage: TRAY,
-            // SAFETY: icône du système, jamais libérée.
+            // SAFETY: system icon, never freed.
             hIcon: unsafe { LoadIconW(ptr::null_mut(), IDI_APPLICATION) },
             ..Default::default()
         };
@@ -212,23 +213,23 @@ impl App {
 
     pub(super) fn tray(&self, action: u32) {
         let d = self.icon_data();
-        // SAFETY: structure complète, texte terminé par zéro.
+        // SAFETY: complete structure, zero-terminated text.
         unsafe { Shell_NotifyIconW(action, &d) };
     }
 
-    /// Prévient l'utilisateur d'un problème qu'il doit connaître.
+    /// Tells the user about a problem they must know.
     pub(super) fn notify(&self, text: &str) {
         let mut d = self.icon_data();
         d.uFlags |= NIF_INFO;
         d.dwInfoFlags = NIIF_WARNING;
         fill(&mut d.szInfoTitle, "TabSpace");
         fill(&mut d.szInfo, text);
-        // SAFETY: structure complète, textes terminés par zéro.
+        // SAFETY: complete structure, zero-terminated texts.
         unsafe { Shell_NotifyIconW(NIM_MODIFY, &d) };
     }
 }
 
-/// Copie un texte dans un tampon fixe, coupé si nécessaire et toujours terminé par zéro.
+/// Copies a text into a fixed buffer, cut if needed and always zero-terminated.
 fn fill(to: &mut [u16], text: &str) {
     let room = to.len() - 1;
     for (t, c) in to.iter_mut().zip(text.encode_utf16().take(room)) {
