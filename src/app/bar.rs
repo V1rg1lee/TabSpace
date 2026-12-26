@@ -130,7 +130,7 @@ impl App {
         let g = self.groups.iter().position(|g| g.bar == bar)?;
         let hit = self.groups[g].hit(self.settings.bar, x, y);
         let gid = self.groups[g].id;
-        if m == WM_LBUTTONDOWN {
+        if matches!(m, WM_LBUTTONDOWN | WM_MBUTTONDOWN) {
             self.pressed = None;
         }
         let tab = |i: usize| self.groups[g].tabs.items()[i];
@@ -173,9 +173,12 @@ impl App {
                 // SAFETY: fenêtre de ce fil ; elle reçoit la souris jusqu'au relâchement.
                 unsafe { SetCapture(self.control.hwnd()) };
             }
+            (WM_MBUTTONDOWN, Some(Hit::Tab(i) | Hit::Close(i))) => self.pressed = Some(tab(i)),
             (WM_MBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => {
                 let w = tab(i);
-                self.reg.close(w, Asked::MiddleClick);
+                if self.pressed.take() == Some(w) {
+                    self.reg.close(w, Asked::MiddleClick);
+                }
             }
             (WM_RBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => return Some(Menu::Tab(gid, tab(i))),
             (WM_RBUTTONUP, _) => return Some(Menu::Tab(gid, self.groups[g].tabs.active())),

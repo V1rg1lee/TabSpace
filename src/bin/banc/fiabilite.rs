@@ -133,6 +133,18 @@ pub fn stale_journal() -> Check {
     let p = Proto::start();
     ensure!(until(|| g.win.rect() == Some(Rect::new(10, 10, 300, 200))), "entrée valable ignorée");
     drop(p);
+    // L'écran d'origine a été débranché : la fenêtre doit revenir en vue, avec sa taille.
+    let away = Rect::new(31_000, 9_000, 31_500, 9_400);
+    Journal { entries: vec![Entry { rect: away, normal: away, ..entry(pid, born) }], ..Journal::default() }
+        .save(&journal_path())
+        .map_err(|e| e.to_string())?;
+    let p = Proto::start();
+    ensure!(
+        until(|| g.win.rect().is_some_and(|r| r.w() == 500 && Monitor::shows(Rect { b: r.t + 30, ..r }))),
+        "fenêtre rendue hors des écrans : {:?}",
+        g.win.rect()
+    );
+    drop(p);
     Ok(())
 }
 
@@ -264,6 +276,16 @@ pub fn close_cross() -> Check {
     let e = g.empty_point();
     drag(e, (e.0 - 1, e.1), 1);
     ensure!(s.b.win.exists(), "fermée sans clic sur la croix");
+    // Bouton du milieu enfoncé hors des onglets, relâché sur l'un d'eux.
+    let ((ex, ey), (tx, ty)) = (g.empty_point(), one()?.tab_point(1));
+    move_to(ex, ey);
+    pause(30);
+    button(MOUSEEVENTF_MIDDLEDOWN);
+    move_to(tx, ty);
+    pause(30);
+    button(MOUSEEVENTF_MIDDLEUP);
+    pause(300);
+    ensure!(s.b.win.exists(), "fermée par un clic du milieu commencé ailleurs");
     let log = diary_len();
     let (x, y) = cross(&one()?, 1);
     click(x, y);
@@ -315,10 +337,16 @@ pub fn minimize_storm() -> Check {
         worst = worst.max(t.elapsed().as_millis());
         pause(((r >> 9) % 200) as u64);
         ensure!(all.iter().all(|w| w.minimized()), "tour {i} : une fenêtre est réapparue");
-        all[(r >> 5) % 3].show_async(SW_RESTORE);
+        let back = all[(r >> 5) % 3];
+        back.show_async(SW_RESTORE);
         ensure!(until(|| all.iter().all(|w| !w.minimized())), "tour {i} : retour incomplet");
         pause(250);
         ensure!(until(|| one().is_ok_and(|g| g.shown && !g.min)), "tour {i} : barre absente");
+        // Rappelée par un autre programme, elle peut revenir derrière une fenêtre de l'utilisateur.
+        raise(back);
+        let v = back.visible_rect().unwrap_or_default();
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+        steady()?;
     }
     let again = diary(log).matches("réduction incomplète").count();
     println!("    18 réductions, la plus longue {worst} ms, {again} relance(s) nécessaire(s)");
@@ -459,34 +487,58 @@ fn native(codes: &[u16]) {
     keys(codes);
 }
 
-/// Win+flèches : l'ancrage natif s'applique au groupe entier, barre comprise.
+/// Suites de touches essayées avec Win, chacune depuis une fenêtre libre.
+const SNAPS: [(&str, &[u16]); 5] = [
+    ("gauche", &[VK_LEFT]),
+    ("droite", &[VK_RIGHT]),
+    ("gauche haut", &[VK_LEFT, VK_UP]),
+    ("droite bas", &[VK_RIGHT, VK_DOWN]),
+    ("gauche droite", &[VK_LEFT, VK_RIGHT]),
+];
+
+fn snap_with(keys_of: &[u16]) {
+    for &k in keys_of {
+        native(&[VK_LWIN, k]);
+        pause(700);
+    }
+    // Referme l'assistant d'ancrage, qui propose les autres fenêtres.
+    if win::foreground().class().starts_with("TabSpaceCobaye") {
+        return;
+    }
+    keys(&[VK_LWIN, VK_ESCAPE]);
+    pause(300);
+}
+
+/// Win+flèches : le groupe, barre comprise, occupe la même case qu'une fenêtre seule.
 pub fn snap() -> Check {
     let iso = Isolated::enter()?;
-    let s = trio()?;
-    let f = one()?.frame;
-    let m = Monitor::at_rect(f);
-    let h = scale(36, m.dpi);
-    let half = (m.work.l + m.work.r) / 2;
-    for (key, l, r) in [(VK_LEFT, m.work.l, half), (VK_RIGHT, half, m.work.r)] {
-        native(&[VK_LWIN, key]);
-        pause(900);
-        // Referme l'assistant d'ancrage, qui propose les autres fenêtres.
-        keys(&[VK_LWIN, VK_ESCAPE]);
-        pause(300);
+    let mut cells = Vec::new();
+    for (name, k) in SNAPS {
+        let w = Guinea::new("Temoin", (300, 250, 800, 520), &[]);
+        w.win.activate();
+        let v = w.win.visible_rect().unwrap_or_default();
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+        snap_with(k);
+        cells.push(w.win.visible_rect().ok_or("témoin perdu")?);
+        println!("    témoin {name} : {:?}, ancrée={}", cells[cells.len() - 1], w.win.arranged());
+    }
+    let mut wrong = Vec::new();
+    for ((name, k), cell) in SNAPS.into_iter().zip(cells) {
+        let s = trio()?;
+        snap_with(k);
         let g = steady()?;
-        println!("    ancré {:?}, zone {:?}, arrangée={}", g.frame, m.work, g.tabs[0].0.arranged());
-        ensure!((g.frame.l - l).abs() <= 2 && (g.frame.r - r).abs() <= 2, "largeur ancrée : {:?}", g.frame);
-        ensure!(g.frame.t == m.work.t + h && (g.frame.b - m.work.b).abs() <= 2, "hauteur ancrée : {:?}", g.frame);
+        let whole = Rect { t: g.frame.t - scale(36, g.dpi()), ..g.frame };
+        println!("    groupe {name} : barre comprise {whole:?}");
+        if !whole.close_to(cell, 2) {
+            wrong.push(name);
+        }
         let (x, y) = g.tab_point(1);
         click(x, y);
-        ensure!(until(|| win::foreground() == s.b.win), "onglet inactif une fois ancré");
-        let g = steady()?;
-        let (x, y) = g.tab_point(0);
-        click(x, y);
-        ensure!(until(|| win::foreground() == s.a.win), "retour au premier onglet");
-        steady()?;
+        ensure!(until(|| win::foreground() == s.b.win), "{name} : onglet inactif une fois ancré");
+        ensure!(steady()?.frame == g.frame, "{name} : le cadre change avec l'onglet");
+        drop(s);
     }
-    drop(s);
+    ensure!(wrong.is_empty(), "case différente de celle d'une fenêtre seule : {wrong:?}");
     iso.untouched()
 }
 

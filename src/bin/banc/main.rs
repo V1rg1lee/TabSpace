@@ -20,13 +20,14 @@ use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetLastInputInfo, INPUT, INPUT_0, INPUT_KEYBOARD, INPUT_MOUSE, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP,
-    LASTINPUTINFO, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, MOUSEINPUT, SendInput, VK_CONTROL, VK_DOWN, VK_LEFT,
-    VK_LWIN, VK_MENU, VK_RETURN, VK_RIGHT, VK_SPACE,
+    LASTINPUTINFO, MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP, MOUSEEVENTF_MIDDLEDOWN, MOUSEEVENTF_MIDDLEUP, MOUSEINPUT,
+    SendInput, VK_CONTROL, VK_DOWN, VK_LEFT, VK_LWIN, VK_MENU, VK_RETURN, VK_RIGHT, VK_SPACE, VK_UP,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetWindow, KBDLLHOOKSTRUCT,
-    LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PostMessageW, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE,
-    SetCursorPos, SetWindowsHookExW, WH_KEYBOARD_LL, WH_MOUSE_LL, WM_CHAR, WindowFromPoint,
+    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetWindow, HWND_NOTOPMOST,
+    HWND_TOPMOST, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PostMessageW, SW_MAXIMIZE,
+    SW_MINIMIZE, SW_RESTORE, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetCursorPos, SetWindowPos, SetWindowsHookExW,
+    WH_KEYBOARD_LL, WH_MOUSE_LL, WM_CHAR, WindowFromPoint,
 };
 
 type Check = Result<(), String>;
@@ -129,7 +130,7 @@ fn keys(codes: &[u16]) {
         only_ours(win::foreground(), "une touche");
     }
     let key = |vk: u16, up: u32| {
-        let ext = if [VK_RIGHT, VK_LEFT, VK_DOWN, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
+        let ext = if [VK_RIGHT, VK_LEFT, VK_DOWN, VK_UP, VK_LWIN].contains(&vk) { KEYEVENTF_EXTENDEDKEY } else { 0 };
         INPUT {
             r#type: INPUT_KEYBOARD,
             Anonymous: INPUT_0 { ki: KEYBDINPUT { wVk: vk, dwFlags: ext | up, ..Default::default() } },
@@ -228,11 +229,21 @@ impl Guinea {
         out.read_line(&mut line).expect("identifiant de fenêtre");
         let win = Win(line.trim().parse().expect("identifiant entier"));
         until(|| win.visible());
+        raise(win);
         pause(60);
         Self { child, win, start: win.rect().unwrap_or_default(), said: listen(out) }
     }
     fn heard(&self) -> Vec<String> {
         self.said.try_iter().collect()
+    }
+}
+
+/// Passe une fenêtre du banc devant les autres. Lancée pendant que quelqu'un se sert d'une autre
+/// application, elle s'ouvrirait derrière, et les clics seraient refusés.
+fn raise(w: Win) {
+    for z in [HWND_TOPMOST, HWND_NOTOPMOST] {
+        // SAFETY: fenêtre de notre propre cobaye ; ni place ni taille modifiées.
+        unsafe { SetWindowPos(w.hwnd(), z, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE) };
     }
 }
 

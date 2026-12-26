@@ -1,12 +1,12 @@
 //! Accès sûr aux fenêtres : tout l'`unsafe` lié à une fenêtre étrangère passe par ici.
 
-use crate::model::geom::{Margins, Rect};
+use crate::model::geom::{Margins, Rect, bring_into};
 use crate::recovery::journal::{Entry, Show};
 use std::{ffi::c_void, mem, ptr, sync::OnceLock};
 use windows_sys::Win32::Foundation::{CloseHandle, FILETIME, HANDLE, HWND, LPARAM, POINT, RECT, WAIT_OBJECT_0};
 use windows_sys::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute};
 use windows_sys::Win32::Graphics::Gdi::{
-    GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint, MonitorFromRect,
+    GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTONULL, MONITORINFO, MonitorFromPoint, MonitorFromRect,
 };
 use windows_sys::Win32::Security::{
     GetSidSubAuthority, GetSidSubAuthorityCount, GetTokenInformation, TOKEN_MANDATORY_LABEL, TOKEN_QUERY,
@@ -344,8 +344,11 @@ pub fn restore(e: &Entry) -> bool {
 }
 
 /// Repose le rectangle exact : `SetWindowPlacement` arrondit entre écrans de densités différentes.
+///
+/// Si l'écran d'origine a été débranché, la fenêtre est ramenée sur le plus proche.
 pub fn put_back(e: &Entry) {
-    let r = e.rect;
+    let title = Rect { b: e.rect.t + 30, ..e.rect };
+    let r = if Monitor::shows(title) { e.rect } else { bring_into(e.rect, Monitor::at_rect(e.rect).work) };
     let flags = SWP_NOACTIVATE | SWP_NOZORDER | SWP_ASYNCWINDOWPOS;
     // SAFETY: appel sans pointeur.
     unsafe { SetWindowPos(e.win.hwnd(), ptr::null_mut(), r.l, r.t, r.w(), r.h(), flags) };
@@ -447,6 +450,12 @@ impl Monitor {
         let w = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
         // SAFETY: renvoie toujours un écran avec DEFAULTTONEAREST.
         Self::read(unsafe { MonitorFromRect(&w, MONITOR_DEFAULTTONEAREST) })
+    }
+    /// Vrai si un écran affiche au moins une partie de `r`.
+    pub fn shows(r: Rect) -> bool {
+        let w = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
+        // SAFETY: `w` vit pendant l'appel.
+        !unsafe { MonitorFromRect(&w, MONITOR_DEFAULTTONULL) }.is_null()
     }
     pub fn at_point(x: i32, y: i32) -> Self {
         // SAFETY: renvoie toujours un écran avec DEFAULTTONEAREST.
