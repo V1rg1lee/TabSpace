@@ -334,3 +334,49 @@ pub fn drag_two_groups() -> Check {
     ensure!(groups()[1].frame == other.frame, "the other group moved");
     Ok(())
 }
+
+/// A dragged application that takes 40 ms to handle each move: the bar must not wait for it.
+pub fn drag_heavy() -> Check {
+    let a = Guinea::new("Alpha", (300, 220, 800, 520), &["heavy=40"]);
+    let b = Guinea::new("Beta", (420, 300, 620, 420), &[]);
+    let _p = Proto::start();
+    order(&format!("group {} {}", a.win.0, b.win.0));
+    let g = steady()?;
+    let (x, y) = g.tab_point(0);
+    click(x, y);
+    ensure!(until(|| win::foreground() == a.win), "Alpha not active");
+    pause(400);
+    let bar = g.bar.ok_or("no bar")?;
+    let done = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let stop = done.clone();
+    let lead = a.win;
+    let watch = spawn(move || {
+        let (mut apart, mut worst, mut moves) = (Instant::now(), Duration::ZERO, 0);
+        let mut last = lead.rect();
+        while !stop.load(Ordering::Relaxed) {
+            let (b, v) = (bar.rect().unwrap_or_default(), lead.visible_rect().unwrap_or_default());
+            if b.l == v.l && b.r == v.r {
+                apart = Instant::now();
+            }
+            worst = worst.max(apart.elapsed());
+            moves += i32::from(lead.rect() != last);
+            last = lead.rect();
+            pause(1);
+        }
+        (worst, moves)
+    });
+    let mut h = Hold::title_bar(g.frame);
+    for _ in 0..3 {
+        h.by(200, 0, 50);
+        h.by(-200, 0, 50);
+    }
+    done.store(true, Ordering::Relaxed);
+    drop(h);
+    let (worst, moves) = watch.join().map_err(|_| "watch stopped")?;
+    println!("    bar apart from the window for {} ms at most, over {moves} moves", worst.as_millis());
+    ensure!(moves > 10, "the window hardly moved: {moves}");
+    ensure!(worst < Duration::from_millis(30), "the bar waited for the application");
+    pause(300);
+    steady()?;
+    Ok(())
+}

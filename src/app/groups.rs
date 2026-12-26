@@ -144,6 +144,7 @@ impl App {
             interactive: false,
             following: false,
             parked: None,
+            watch: None,
             bar_shown: false,
             tries: 0,
             hover: None,

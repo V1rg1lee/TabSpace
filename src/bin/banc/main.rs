@@ -1157,6 +1157,7 @@ fn main() {
         ("drag-hung", dragging::drag_while_hung),
         ("drag-maximized", dragging::drag_maximized),
         ("drag-bar", dragging::drag_by_the_bar),
+        ("drag-heavy", dragging::drag_heavy),
         ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", fiabilite::endurance),
         ("menage-bureaux", fiabilite::remove_empty_desktops),

@@ -13,6 +13,7 @@ mod persist;
 mod picker;
 mod placement;
 mod registry;
+mod watch;
 
 use crate::model::geom::{Rect, bring_into, filled, fit_below_bar, parking_spot, scale, tab_rects};
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
@@ -97,6 +98,8 @@ enum Event {
     Command(String),
     /// Réveille la file sans rien demander d'autre.
     Nothing,
+    /// The dragged window has moved.
+    Moved,
     Tray(u32),
     TaskbarCreated,
     Theme,
@@ -156,6 +159,7 @@ struct Group {
     following: bool,
     /// Window being dragged while all the others wait off-screen.
     parked: Option<Win>,
+    watch: Option<watch::Watch>,
     bar_shown: bool,
     tries: u8,
     hover: Option<Hit>,
@@ -317,6 +321,7 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         }
         WM_ENDSESSION => dispatch(Event::Ending(w != 0)),
         DRAIN => dispatch(Event::Nothing),
+        watch::MOVED => dispatch(Event::Moved),
         TRAY => dispatch(Event::Tray(l as u32 & 0xffff)),
         WM_COPYDATA => {
             // SAFETY: pour WM_COPYDATA, `l` vise une COPYDATASTRUCT valide pendant le message.
@@ -439,6 +444,12 @@ impl App {
             Event::TaskbarCreated => {
                 self.tray(NIM_ADD);
                 self.spaces_ok = true;
+            }
+            Event::Moved => {
+                if let Some(g) = self.groups.iter().position(|g| g.watch.is_some()) {
+                    self.groups[g].watch.iter().for_each(watch::Watch::seen);
+                    self.follow(g);
+                }
             }
             Event::Display => self.on_display(),
             Event::Guard(news) => self.on_guard(news),

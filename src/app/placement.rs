@@ -47,6 +47,7 @@ impl App {
             return;
         }
         gr.parked = Some(lead);
+        gr.watch = Some(watch::Watch::start(lead, self.control));
         let (screen, all) = (Monitor::at_rect(gr.frame).full, Monitor::all());
         for &w in gr.tabs.items().iter().filter(|&&w| w != lead && !w.hung() && !w.minimized()) {
             if let Some(r) = w.rect() {
@@ -78,6 +79,7 @@ impl App {
             gr.unzooming = Some(active);
         }
         let lead = gr.parked.take();
+        gr.watch = None;
         let gr = &self.groups[g];
         for &w in gr.tabs.items() {
             // The request to leave may still be waiting in the application's queue: its present position

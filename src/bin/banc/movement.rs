@@ -225,7 +225,14 @@ enum Mover {
     Lab(String),
 }
 
+/// The instruments must not wait behind the load they observe.
+fn urgent() {
+    // SAFETY: calls without pointer on the current thread.
+    unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST) };
+}
+
 pub fn movement() -> Check {
+    urgent();
     let mover = env::var("BENCH_MOVER").unwrap_or_else(|_| "tabspace".into());
     let count: usize = env::var("BENCH_COUNT").ok().and_then(|v| v.parse().ok()).unwrap_or(3);
     let given: Vec<Win> = env::var("BENCH_WINDOWS")
@@ -246,6 +253,9 @@ pub fn movement() -> Check {
         Vec::new()
     };
     let mut wins: Vec<Win> = if made.is_empty() { given.clone() } else { made.iter().map(|g| g.win).collect() };
+    // A start-up window may have closed since the list was made.
+    wins.retain(|w| w.exists());
+    ensure!(!wins.is_empty(), "no window left to move");
     // An earlier run may have left them minimized.
     wins.iter().filter(|w| w.minimized()).for_each(|w| w.unminimize());
     pause(300);
@@ -318,7 +328,18 @@ pub fn movement() -> Check {
     let now = move || start.elapsed().as_secs_f64() * 1000.0;
     let watched = all.clone();
     let stop_logical = stop.clone();
+    // Other work on the computer: as many busy threads as asked.
+    let load: usize = env::var("BENCH_LOAD").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+    for _ in 0..load {
+        let stop = stop.clone();
+        spawn(move || {
+            while !stop.load(Ordering::Relaxed) {
+                std::hint::spin_loop();
+            }
+        });
+    }
     let logical = spawn(move || {
+        urgent();
         // SAFETY: applies to this thread only.
         unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST) };
         let mut out: Vec<Sample> = Vec::new();
@@ -335,6 +356,7 @@ pub fn movement() -> Check {
     let down_seen = down_from.clone();
     let has_bar = rest_bar.is_some();
     let visual = spawn(move || {
+        urgent();
         // SAFETY: applies to this thread only.
         unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST) };
         let camera = Camera::open(place)?;

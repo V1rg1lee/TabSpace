@@ -13,8 +13,8 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, IDC_ARROW, LoadCursorW, MB_OK,
     MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE,
     SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO,
-    WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_PAINT, WM_SIZE, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW,
-    WS_SYSMENU, WS_VISIBLE,
+    WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_PAINT, WM_SIZE, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX,
+    WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
 };
 
 #[derive(Debug, Default)]
@@ -24,6 +24,8 @@ struct Options {
     own_title_bar: bool,
     /// Durée, en ms, pendant laquelle l'application se fige à chaque réduction ou retour.
     slow: u64,
+    /// Milliseconds spent on every move, as a busy application does.
+    heavy: u64,
     color: u32,
 }
 
@@ -79,6 +81,9 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 }
                 InvalidateRect(h, ptr::null(), 0);
             }
+            WM_WINDOWPOSCHANGED if o.heavy > 0 => {
+                std::thread::sleep(std::time::Duration::from_millis(o.heavy));
+            }
             WM_PAINT => {
                 let (mut p, mut r) = (PAINTSTRUCT::default(), RECT::default());
                 let dc = BeginPaint(h, &mut p);
@@ -115,6 +120,7 @@ fn main() {
         max: value("max="),
         own_title_bar: has("perso"),
         slow: flags.iter().find_map(|x| x.strip_prefix("lent=")?.parse().ok()).unwrap_or(0),
+        heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
         color: seed & 0x7f_7f7f | 0x40_4040,
     };
     OPTIONS.set(options).expect("options fixées une seule fois");
