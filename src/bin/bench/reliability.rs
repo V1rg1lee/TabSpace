@@ -31,7 +31,7 @@ fn write_settings(change: impl FnOnce(&mut Settings)) {
 
 fn control() -> Win {
     // SAFETY: zero-terminated class.
-    Win::from_hwnd(unsafe { FindWindowW(win::wide(tabspace::app::CONTROL_CLASS).as_ptr(), std::ptr::null()) })
+    Win::from_hwnd(unsafe { FindWindowW(win::wide(&tabspace::app::control_class()).as_ptr(), std::ptr::null()) })
 }
 
 fn tell(message: u32, w: usize) {

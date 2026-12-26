@@ -25,7 +25,7 @@ use crate::platform::theme::Theme;
 use crate::platform::window::{self as win, Monitor, Win, ZOrder, wide};
 use crate::recovery;
 use crate::recovery::diary::Diary;
-use crate::recovery::journal::{Journal, journal_path, state_dir};
+use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
 use crate::spaces::Helper;
 use groups::Why;
 use menu::{Choice, Menu};
@@ -78,7 +78,10 @@ const STALE: Duration = Duration::from_millis(400);
 const DISPLAY_MS: u32 = 700;
 const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
-pub const CONTROL_CLASS: &str = "TabSpaceControl";
+/// Class of the window that receives the orders of the command line.
+pub fn control_class() -> String {
+    instance_name("TabSpaceControl")
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Timer {
@@ -507,7 +510,10 @@ impl App {
         if !taken.is_empty() {
             let text = format!("Shortcuts already taken by another program: {}.", taken.join(", "));
             self.diary.note(&text);
-            self.notify(&text);
+            // A second instance, for tests, always finds them taken.
+            if std::env::var_os("TABSPACE_INSTANCE").is_none() {
+                self.notify(&text);
+            }
         }
     }
 
@@ -646,9 +652,10 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 
 /// Runs TabSpace until the user quits.
 pub fn run() {
+    let control_class = control_class();
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let classes: [(&str, Proc); 3] =
-        [("TabSpaceBar", bar_proc), ("TabSpacePicker", picker_proc), (CONTROL_CLASS, control_proc)];
+        [("TabSpaceBar", bar_proc), ("TabSpacePicker", picker_proc), (&control_class, control_proc)];
     for (name, proc) in classes {
         let name = wide(name);
         // SAFETY: complete structure, name alive during the call.
@@ -663,7 +670,7 @@ pub fn run() {
             RegisterClassW(&c);
         }
     }
-    let control = create_window(CONTROL_CLASS, WS_EX_TOOLWINDOW);
+    let control = create_window(&control_class, WS_EX_TOOLWINDOW);
     let diary = Diary::new(state_dir());
     diary.note(&format!("TabSpace {} starting", env!("CARGO_PKG_VERSION")));
     let settings = persist::load_settings(&diary);
