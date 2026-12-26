@@ -1,0 +1,51 @@
+# série end
+## temoin sans TabSpace
+    92 actions sur 4 fenêtres, 0 arrêts brutaux, 0 relance(s) de réduction
+OK    endurance (51.3 s)
+## avec TabSpace, passe 1
+ECHEC endurance (11.6 s) tour 10 : réduction incomplète
+2026-12-26 15:30:03.032 [23192] réduction incomplète, essai 1 : fenêtre 5965176 firefox
+2026-12-26 15:30:04.549 [24084] fin anormale détectée, remise en place des fenêtres
+2026-12-26 15:30:05.115 [24084] 4 fenêtre(s) rendue(s) sur 4
+2026-12-26 15:30:05.309 [20992] démarrage de TabSpace 0.1.0
+2026-12-26 15:30:05.452 [20992] entrée : fenêtre 395138 rustyfiles (Normal, Rect { l: 8, t: 36, r: 1942, b: 1039 })
+2026-12-26 15:30:05.471 [20992] entrée : fenêtre 5965176 firefox (Normal, Rect { l: 4, t: 4, r: 1298, b: 745 })
+2026-12-26 15:30:05.484 [20992] entrée : fenêtre 524944 Code (Normal, Rect { l: 51, t: 0, r: 1505, b: 816 })
+2026-12-26 15:30:05.742 [20992] entrée : fenêtre 7669212 ApplicationFrameHost (Normal, Rect { l: 50, t: 0, r: 1088, b: 808 })
+2026-12-26 15:30:05.753 [20992] groupe 1 créé avec 4 fenêtres
+2026-12-26 15:30:05.938 [20992] 1 groupe(s) repris, 0 en attente
+
+## avec TabSpace, passe 2
+ARRÊT : un clic aurait touché une fenêtre « Chrome_WidgetWin_1 » étrangère au banc
+## avec TabSpace, passe 3
+ARRÊT : un clic aurait touché une fenêtre « Chrome_WidgetWin_1 » étrangère au banc
+# série end2
+## avec TabSpace, passe 1
+    73 actions sur 4 fenêtres, 3 arrêts brutaux, 5 relance(s) de réduction
+OK    endurance (53.7 s)
+## avec TabSpace, passe 2
+    86 actions sur 4 fenêtres, 3 arrêts brutaux, 4 relance(s) de réduction
+OK    endurance (52.6 s)
+# série end3
+## avec TabSpace, passe 1
+    65 actions sur 4 fenêtres, 3 arrêts brutaux, 4 relance(s) de réduction
+OK    endurance (53.2 s)
+## avec TabSpace, passe 2
+    82 actions sur 4 fenêtres, 3 arrêts brutaux, 3 relance(s) de réduction
+OK    endurance (53.2 s)
+## avec TabSpace, passe 3
+    76 actions sur 4 fenêtres, 3 arrêts brutaux, 3 relance(s) de réduction
+OK    endurance (52.8 s)
+## avec TabSpace, passe 4
+    82 actions sur 4 fenêtres, 3 arrêts brutaux, 4 relance(s) de réduction
+OK    endurance (52.8 s)
+# série end4
+## avec TabSpace, passe 1
+    71 actions sur 4 fenêtres, 3 arrêts brutaux, 5 relance(s) de réduction
+OK    endurance (54.0 s)
+## avec TabSpace, passe 2
+    86 actions sur 4 fenêtres, 3 arrêts brutaux, 2 relance(s) de réduction
+OK    endurance (53.0 s)
+## avec TabSpace, passe 3
+    82 actions sur 4 fenêtres, 3 arrêts brutaux, 3 relance(s) de réduction
+OK    endurance (52.1 s)

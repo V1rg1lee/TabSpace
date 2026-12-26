@@ -1,0 +1,56 @@
+== tabspace, 1 groupe(s), passe 1
+    démarrage : 98 ms jusqu'aux barres de 1 groupe(s) de 3 fenêtres
+    au repos : mémoire privée 5.4 Mo, ensemble de travail 24.6 Mo, processeur 0 ms en 15 s
+    clic vers fenêtre active : médiane 13.4 ms, 95 % 19.2 ms, max 20.0 ms (n=60)
+    clic vers pixels affichés : médiane 46.2 ms, 95 % 47.6 ms, max 67.6 ms (n=60)
+    100 changements en 7.7 s : processeur 1078 ms, soit 10.8 ms par changement
+    déplacement, fenêtre : médiane 6.4 ms, 95 % 13.9 ms, max 33.6 ms (n=80)
+    déplacement, retard de la barre sur la fenêtre : médiane 1.9 ms, 95 % 3.9 ms, max 4.8 ms (n=80)
+    autres onglets à la nouvelle taille 0 ms après le relâchement
+OK    comparer (49.2 s)
+== windowtabs, 1 groupe(s), passe 1
+    démarrage : 1449 ms jusqu'aux barres de 1 groupe(s) de 3 fenêtres
+    au repos : mémoire privée 39.2 Mo, ensemble de travail 67.0 Mo, processeur 0 ms en 15 s
+    clic vers fenêtre active : médiane 32.4 ms, 95 % 49.2 ms, max 64.9 ms (n=60)
+    clic vers pixels affichés : médiane 179.2 ms, 95 % 203.3 ms, max 207.1 ms (n=60)
+    100 changements en 8.5 s : processeur 5828 ms, soit 58.3 ms par changement
+    déplacement, fenêtre : médiane 5.1 ms, 95 % 17.0 ms, max 46.2 ms (n=80)
+    déplacement, retard de la barre sur la fenêtre : médiane 3.9 ms, 95 % 10.5 ms, max 19.4 ms (n=80)
+    autres onglets à la nouvelle taille 8 ms après le relâchement
+OK    comparer (57.9 s)
+== tabspace, 1 groupe(s), passe 1
+    démarrage : 116 ms jusqu'aux barres de 1 groupe(s) de 3 fenêtres
+    au repos : mémoire privée 5.4 Mo, ensemble de travail 24.8 Mo, processeur 0 ms en 15 s
+    clic vers fenêtre active : médiane 13.1 ms, 95 % 19.3 ms, max 21.4 ms (n=60)
+    clic vers pixels affichés : médiane 46.2 ms, 95 % 47.8 ms, max 49.5 ms (n=60)
+    100 changements en 7.6 s : processeur 1047 ms, soit 10.5 ms par changement
+    déplacement, fenêtre : médiane 6.3 ms, 95 % 9.3 ms, max 40.7 ms (n=80)
+    déplacement, retard de la barre sur la fenêtre : médiane 1.9 ms, 95 % 3.3 ms, max 5.0 ms (n=80)
+    autres onglets à la nouvelle taille 0 ms après le relâchement
+OK    comparer (49.0 s)
+== windowtabs, 1 groupe(s), passe 1
+    démarrage : 1514 ms jusqu'aux barres de 1 groupe(s) de 3 fenêtres
+    au repos : mémoire privée 39.2 Mo, ensemble de travail 67.4 Mo, processeur 31 ms en 15 s
+    clic vers fenêtre active : médiane 38.2 ms, 95 % 47.6 ms, max 52.8 ms (n=60)
+    clic vers pixels affichés : médiane 178.5 ms, 95 % 201.8 ms, max 214.4 ms (n=60)
+    100 changements en 8.6 s : processeur 6109 ms, soit 61.1 ms par changement
+    déplacement, fenêtre : médiane 5.3 ms, 95 % 16.7 ms, max 46.4 ms (n=80)
+    déplacement, retard de la barre sur la fenêtre : médiane 4.3 ms, 95 % 10.7 ms, max 13.6 ms (n=80)
+    autres onglets à la nouvelle taille 7 ms après le relâchement
+OK    comparer (58.2 s)
+== tabspace, 4 groupe(s), passe 1
+    démarrage : 187 ms jusqu'aux barres de 4 groupe(s) de 3 fenêtres
+    au repos : mémoire privée 5.9 Mo, ensemble de travail 25.7 Mo, processeur 0 ms en 15 s
+OK    comparer (27.1 s)
+== windowtabs, 4 groupe(s), passe 1
+    démarrage : 1380 ms jusqu'aux barres de 4 groupe(s) de 3 fenêtres
+    au repos : mémoire privée 45.1 Mo, ensemble de travail 74.0 Mo, processeur 0 ms en 15 s
+OK    comparer (24.8 s)
+== tabspace, 4 groupe(s), passe 1
+    démarrage : 199 ms jusqu'aux barres de 4 groupe(s) de 3 fenêtres
+    au repos : mémoire privée 5.8 Mo, ensemble de travail 25.5 Mo, processeur 0 ms en 15 s
+OK    comparer (27.2 s)
+== windowtabs, 4 groupe(s), passe 1
+    démarrage : 1351 ms jusqu'aux barres de 4 groupe(s) de 3 fenêtres
+    au repos : mémoire privée 45.7 Mo, ensemble de travail 74.3 Mo, processeur 16 ms en 15 s
+OK    comparer (24.7 s)

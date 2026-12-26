@@ -33,6 +33,11 @@ Première base de travail, tirée du prototype. Le prototype d'origine est intac
 - Ancrage de Windows : le groupe, barre comprise, occupe la même case qu'une fenêtre seule.
 - Groupe recalé après un changement d'écran, de résolution ou de densité.
 
+### Rapidité
+
+- La barre n'est redessinée que si son image change : environ un quart de processeur en moins à chaque changement
+  d'onglet.
+
 ### Organisation
 
 - Un seul fichier devenu des modules séparés (`ARCHITECTURE.md`). Banc de comparaison avec WindowTabs.
