@@ -60,6 +60,10 @@ fn pending(t: Option<Instant>) -> bool {
 }
 
 impl Member {
+    /// Ce que la barre montre de cette fenêtre : son titre et la date de lecture de son icône.
+    pub fn look(&self) -> (String, Instant) {
+        (self.title.clone(), self.icon_read)
+    }
     pub fn read(id: Identity) -> Self {
         let w = id.win;
         Self {

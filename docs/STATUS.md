@@ -24,7 +24,11 @@ de fermeture. @ENDURANCE@
 
 ## Réduction incomplète
 
-@REDUCTION@
+**Cause trouvée.** Une application lente exécute nos demandes en retard. TabSpace prenait leur effet pour un geste de
+l'utilisateur : le groupe se réduisait et revenait en boucle, ou une fenêtre restait affichée. Reproduit par le scénario
+`reductions`, avec une fenêtre d'essai volontairement lente, puis corrigé : trois passes de 18 réductions réussies.
+
+@RESTE@
 
 ## Points à traiter, par priorité
 

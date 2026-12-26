@@ -568,7 +568,7 @@ pub fn snap() -> Check {
         let cell = w.win.visible_rect().ok_or("témoin perdu")?;
         println!("    témoin {name} : {cell:?}, ancrée={}", w.win.arranged());
         // Libérée, une fenêtre reprend la place qu'elle avait, et non une case.
-        cells.push(Some(cell).filter(|_| w.win.arranged()));
+        cells.push(w.win.arranged().then_some(cell));
     }
     let mut wrong = Vec::new();
     for ((name, k), cell) in SNAPS.into_iter().zip(cells) {

@@ -16,7 +16,37 @@
 
 ## Résultats
 
-@RESULTATS@
+Un groupe de trois fenêtres, deux passes par produit ; quand elles diffèrent, les deux valeurs sont données.
+
+| Mesure | TabSpace | WindowTabs |
+|---|---|---|
+| Mémoire privée | 5,4 Mo | 39,2 Mo |
+| Ensemble de travail | 24,6 à 24,8 Mo | 67,0 à 67,4 Mo |
+| Processeur au repos, sur 15 s | 0 ms | 0 à 31 ms |
+| Processeur par changement d'onglet, sur 100 | 10,5 à 10,8 ms | 58 à 61 ms |
+| Clic vers fenêtre active, médiane (95 %) | 13 ms (19) | 32 à 38 ms (48 à 49) |
+| Clic vers pixels affichés, médiane (95 %) | 46 ms (48) | 179 ms (202 à 203) |
+| Fenêtre déplacée à la souris, médiane | 6,3 à 6,4 ms | 5,1 à 5,3 ms |
+| Retard de la barre sur la fenêtre, médiane (95 %) | 1,9 ms (3 à 4) | 3,9 à 4,3 ms (11) |
+| Autres onglets à la nouvelle taille, après le relâchement | 0 ms | 7 à 8 ms |
+| Démarrage jusqu'à la barre affichée | 98 à 116 ms | 1449 à 1514 ms |
+
+Quatre groupes de trois fenêtres :
+
+| Mesure | TabSpace | WindowTabs |
+|---|---|---|
+| Mémoire privée | 5,8 à 5,9 Mo | 45,1 à 45,7 Mo |
+| Ensemble de travail | 25,5 à 25,7 Mo | 74,0 à 74,3 Mo |
+| Processeur au repos, sur 15 s | 0 ms | 0 à 16 ms |
+| Démarrage jusqu'aux quatre barres | 187 à 199 ms | 1351 à 1380 ms |
+
+WindowTabs déplace la fenêtre un peu plus vite : pour les autres mesures, TabSpace est devant.
+
+**Démarrage** : TabSpace relit ses groupes, WindowTabs reforme les siens selon ses règles. Le résultat visible est le
+même, pas le travail. Un délai voulu dans WindowTabs n'est pas exclu.
+
+**Au passage**, ces mesures ont montré que TabSpace redessinait sa barre même quand rien n'avait changé. Corrigé :
+de 14 à 16 ms de processeur par changement, on passe à 11 ms environ.
 
 ## À lire avec prudence
 

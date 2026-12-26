@@ -156,9 +156,11 @@ pub fn compare() -> Check {
     }
     let mut sets: Vec<Vec<Guinea>> = Vec::new();
     for (g, path) in exes.iter().enumerate() {
-        let at = 60 * g as i32;
+        // Assez écartés pour que la barre d'un groupe ne passe pas pour celle de son voisin.
+        let at = 130 * g as i32;
+        let h = if count > 1 { 400 } else { 520 };
         let names = ["Alpha", "Beta", "Gamma"];
-        sets.push(names.iter().map(|n| Guinea::with(path, n, (200 + at, 220 + at, 800, 520), &[])).collect());
+        sets.push(names.iter().map(|n| Guinea::with(path, n, (200 + at, 220 + at, 800, h), &[])).collect());
     }
     let first: Vec<Win> = sets[0].iter().map(|g| g.win).collect();
     if is_tabspace {
@@ -238,6 +240,8 @@ pub fn compare() -> Check {
         pause(70);
         let t = Instant::now();
         press(points[k].0, points[k].1);
+        // Relâché aussitôt : garder le bouton enfoncé pourrait retarder un produit qui attend la fin du clic.
+        button(MOUSEEVENTF_LEFTUP);
         if i < 60 {
             while win::foreground() != order_of[k] && t.elapsed().as_millis() < 1000 {
                 std::hint::spin_loop();
@@ -247,11 +251,12 @@ pub fn compare() -> Check {
             while pixel(cx, cy) != colors[k] && t.elapsed().as_millis() < 1000 {}
             shown.push(t.elapsed().as_secs_f64() * 1000.0);
         }
-        button(MOUSEEVENTF_LEFTUP);
     }
     println!("    clic vers fenêtre active : {}", stats(&mut active));
     println!("    clic vers pixels affichés : {}", stats(&mut shown));
     let before = usage(&p.pids).0;
+    let work = || is_tabspace.then(|| dump().lines().next().unwrap_or("").to_owned());
+    let stats_before = work();
     let t = Instant::now();
     for i in 0..100 {
         let (x, y) = points[(i + 1) % 3];
@@ -265,6 +270,9 @@ pub fn compare() -> Check {
         usage(&p.pids).0 - before,
         (usage(&p.pids).0 - before) / 100.0
     );
+    if let (Some(a), Some(b)) = (stats_before, work()) {
+        println!("      (interne : {a} -> {b})");
+    }
     // Déplacement par la barre de titre : retard de la barre d'onglets sur la fenêtre.
     let a = front_one();
     let v = a.visible_rect().ok_or("fenêtre perdue")?;

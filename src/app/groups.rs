@@ -133,6 +133,7 @@ impl App {
             tabs,
             bar: create_window("TabSpaceBarre", WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW),
             canvas: None,
+            drawn: None,
             frame,
             settled: frame,
             maximized: None,

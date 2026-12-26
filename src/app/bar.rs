@@ -2,6 +2,17 @@
 
 use super::*;
 
+/// Tout ce dont dépend le dessin de la barre. Identique au précédent : rien à redessiner.
+#[derive(Debug, PartialEq)]
+pub(super) struct Drawn {
+    size: (i32, i32, u32),
+    theme: Theme,
+    layout: (BarSize, bool, bool),
+    hover: Option<Hit>,
+    active: usize,
+    tabs: Vec<(Win, Option<(String, Instant)>)>,
+}
+
 impl Group {
     pub(super) fn monitor(&self) -> Monitor {
         Monitor::at_rect(self.frame)
@@ -31,6 +42,9 @@ impl App {
     // --- Barre -------------------------------------------------------------------------------
 
     pub(super) fn show_bar(&mut self, g: usize, shown: bool) {
+        if shown && !self.groups[g].bar_shown {
+            self.groups[g].drawn = None;
+        }
         self.groups[g].bar_shown = shown;
         let bar = self.groups[g].bar;
         if shown {
@@ -84,6 +98,18 @@ impl App {
         let gap = if self.settings.bar == BarSize::Compact { 2 } else { 5 };
         let square = gr.maximized.is_some();
         let Some(c) = gr.canvas.as_mut() else { return };
+        let face = Drawn {
+            size: (c.w, c.h, dpi),
+            theme: th,
+            layout: (self.settings.bar, square, gr.drop_hint),
+            hover: gr.hover,
+            active: gr.tabs.active_index(),
+            tabs: gr.tabs.items().iter().map(|w| (*w, self.reg.get(*w).map(Member::look))).collect(),
+        };
+        if gr.drawn.as_ref() == Some(&face) {
+            return;
+        }
+        gr.drawn = Some(face);
         self.stats.renders += 1;
         let whole = Rect::new(0, 0, c.w, c.h);
         c.fill(whole, 0, 0, if gr.drop_hint { th.accent } else { th.bar });

@@ -137,6 +137,7 @@ struct Group {
     tabs: Tabs<Win>,
     bar: Win,
     canvas: Option<Canvas>,
+    drawn: Option<bar::Drawn>,
     /// Partie visible commune aux fenêtres du groupe.
     frame: Rect,
     /// Dernier cadre décidé à la fin d'un mouvement.

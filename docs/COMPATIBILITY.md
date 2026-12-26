@@ -20,15 +20,16 @@ Matériel d'essai : Windows 11 Famille 26300, écrans de 1920×1080 et 3440×144
 | Fonction | État |
 |---|---|
 | Agrandir, restaurer, réduire, rappeler | vérifié |
-| Win+D, aller et retour | @WIND@ |
-| Snap au clavier (Win+flèches) | @SNAP@ |
+| Win+D, aller et retour | vérifié : trois allers-retours, sur un bureau à part |
+| Snap au clavier (Win+flèches) | vérifié : gauche, droite, coins, et retour ; le groupe, barre comprise, occupe la même case qu'une fenêtre seule |
 | Snap à la souris (bord d'écran, menu du bouton agrandir) | **non vérifié** |
 | Assistant d'ancrage | propose aussi les autres onglets du groupe : gênant, non corrigé |
-| Plusieurs écrans | @ECRANS@ |
-| Densités différentes d'un écran à l'autre | @DPI@ |
+| Plusieurs écrans | vérifié : passage d'un écran à l'autre, trois écrans de même densité |
+| Densités différentes d'un écran à l'autre | **non vérifié** : les trois écrans sont à 96 ppp |
 | Écran débranché, changement de résolution | annonce simulée : vérifié ; vrai débranchement : **non vérifié** |
 | Bureaux virtuels, balayage à quatre doigts | vérifié (geste injecté) ; la barre ne suit pas l'animation |
-| Thème clair, sombre, accentuation | @THEME@ |
+| Thème clair, sombre, accentuation | vérifié à l'œil sur des fenêtres d'essai, barre normale et compacte ; changement de thème en cours d'usage : **non vérifié** |
+| Menu Démarrer ou notification au premier plan | vérifié : un clic sur un onglet l'active quand même |
 | Contraste élevé | **non vérifié** |
 | Alt+Tab, barre des tâches | montrent chaque fenêtre du groupe ; choisir une fenêtre active son onglet |
 | Narrateur | **non pris en charge** : la barre ne se décrit pas |
