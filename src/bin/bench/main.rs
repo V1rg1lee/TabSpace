@@ -157,8 +157,11 @@ fn key_part(vk: u16, down: bool) {
 
 /// Refuses to act anywhere but on the windows of the bench: yours receive no click and no key.
 fn only_ours(w: Win, what: &str) {
-    let class = w.class();
-    if !class.starts_with("TabSpace") && w.owner_ids().0 != PRODUCT.load(Ordering::Relaxed) {
+    let (class, pid) = (w.class(), w.owner_ids().0);
+    // The TabSpace of daily use has the same classes as the one of the bench: only the process differs.
+    let test = class.starts_with("TabSpaceTest") || class.starts_with("TabSpaceBench");
+    let product = class.starts_with("TabSpace") && pid == reliability::control().owner_ids().0;
+    if !test && !product && pid != PRODUCT.load(Ordering::Relaxed) {
         println!("STOP: {what} would have reached a \"{class}\" window ({}) foreign to the bench", w.0);
         button(MOUSEEVENTF_LEFTUP);
         order("quit");
@@ -1196,6 +1199,15 @@ fn crash_with_spaces() -> Check {
 fn main() {
     // SAFETY: called before any computation of coordinates.
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
+    if env::var_os("TABSPACE_INSTANCE").is_none() {
+        // SAFETY: no other thread yet; inherited by every TabSpace started or called from here.
+        unsafe { env::set_var("TABSPACE_INSTANCE", "bench") };
+    }
+    if env::var_os("TABSPACE_DIR").is_none() {
+        // The state of the TabSpace in daily use would bring its groups, so windows of the user, into the test.
+        // SAFETY: as above.
+        unsafe { env::set_var("TABSPACE_DIR", env::temp_dir().join("tabspace-tests")) };
+    }
     let all: &[Scenario] = &[
         ("tabs", group_and_click),
         ("move", move_and_resize),
@@ -1239,13 +1251,19 @@ fn main() {
         ("shell-panel", reliability::shell_panel),
         ("compare", compare::compare),
         ("movement", movement::movement),
+        ("resize", movement::resizing::resize),
         ("drag-switch", dragging::drag_and_switch),
         ("drag-cancel", dragging::drag_cancelled),
         ("drag-change", dragging::drag_and_change),
         ("drag-app-dies", dragging::drag_and_die),
         ("drag-crash", dragging::drag_and_crash),
         ("drag-double-crash", dragging::drag_and_double_crash),
+        ("drag-tree-kill", dragging::drag_and_tree_kill),
         ("drag-hung", dragging::drag_while_hung),
+        ("drag-hung-bar", dragging::lead_hangs_by_the_bar),
+        ("drag-hung-title", dragging::lead_hangs_by_the_title),
+        ("grab-frozen", dragging::grab_frozen),
+        ("frozen", dragging::frozen_at_rest),
         ("drag-maximized", dragging::drag_maximized),
         ("drag-bar", dragging::drag_by_the_bar),
         ("drag-heavy", dragging::drag_heavy),

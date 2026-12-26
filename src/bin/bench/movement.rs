@@ -31,6 +31,8 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 mod camera;
 #[path = "lab.rs"]
 mod lab;
+#[path = "resizing.rs"]
+pub mod resizing;
 
 /// Horizontal phase, then vertical phase, in seconds.
 const ACROSS: f64 = 3.0;
@@ -231,8 +233,20 @@ fn urgent() {
     unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST) };
 }
 
-pub fn movement() -> Check {
-    urgent();
+/// Everything on screen for a measurement, closed in this order.
+struct Stage {
+    _backdrop: Backdrop,
+    mover: Mover,
+    pids: Vec<u32>,
+    bar: Option<Win>,
+    /// The active window first.
+    wins: Vec<Win>,
+    place: Rect,
+    work: Rect,
+    _made: Vec<TestWindow>,
+}
+
+fn stage() -> Result<Stage, String> {
     let mover = env::var("BENCH_MOVER").unwrap_or_else(|_| "tabspace".into());
     let count: usize = env::var("BENCH_COUNT").ok().and_then(|v| v.parse().ok()).unwrap_or(3);
     let given: Vec<Win> = env::var("BENCH_WINDOWS")
@@ -250,15 +264,15 @@ pub fn movement() -> Check {
     let screen: usize = env::var("BENCH_SCREEN").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
     let screens = Monitor::all();
     let area = screens.get(screen).ok_or("no such screen")?;
-    let place = Rect::new(480, 230, 1380, 830).offset(area.l, area.t);
-    let made: Vec<TestWindow> = if given.is_empty() {
-        (0..count)
-            .map(|i| TestWindow::with(&copy, &format!("Window{i}"), (place.l, place.t, 900, 600), &flags))
-            .collect()
-    } else {
-        Vec::new()
-    };
-    let mut wins: Vec<Win> = if made.is_empty() { given.clone() } else { made.iter().map(|g| g.win).collect() };
+    let size = env::var("BENCH_SIZE").ok();
+    let (w, h) = size.as_deref().and_then(|s| s.split_once('x')).unwrap_or(("900", "600"));
+    let (w, h): (i32, i32) = (w.parse().unwrap_or(900), h.parse().unwrap_or(600));
+    let place = Rect::new(480, 230, 480 + w, 230 + h).offset(area.l, area.t);
+    // Real windows alone, unless test windows are asked for as well: the real one then leads.
+    let extra = if given.is_empty() || env::var_os("BENCH_COUNT").is_some() { count } else { 0 };
+    let made: Vec<TestWindow> =
+        (0..extra).map(|i| TestWindow::with(&copy, &format!("Window{i}"), (place.l, place.t, w, h), &flags)).collect();
+    let mut wins: Vec<Win> = given.iter().copied().chain(made.iter().map(|g| g.win)).collect();
     // A start-up window may have closed since the list was made.
     wins.retain(|w| w.exists());
     ensure!(!wins.is_empty(), "no window left to move");
@@ -312,12 +326,56 @@ pub fn movement() -> Check {
     let work = Monitor::at_rect(place).work;
     let _backdrop = Backdrop::behind(lowest(&all), work);
     pause(300);
-    let (gx, gy) = grip(wins[0]).ok_or("no draggable point in the title bar")?;
+    Ok(Stage { _backdrop, mover, pids, bar, wins, place, work, _made: made })
+}
+
+/// Position of the cursor over time, relative to where the button was pressed.
+type Trail = Vec<(f64, i32, i32)>;
+
+/// Milliseconds since the cursor was at `offset` (`axis` 0 across, 1 down), seen at `ms`; and the gap in pixels.
+fn behind(trail: &Trail, axis: usize, offset: i32, ms: f64) -> Option<(f64, f64)> {
+    let at = |s: &(f64, i32, i32)| if axis == 0 { s.1 } else { s.2 };
+    let n = trail.iter().rposition(|s| s.0 <= ms)?;
+    let gap = f64::from((at(&trail[n]) - offset).abs());
+    // The latest moment when the cursor was on that point, or passed over it.
+    let k = (1..=n).rev().find(|&k| {
+        let (a, b) = (at(&trail[k - 1]), at(&trail[k]));
+        a.min(b) - 1 <= offset && offset <= a.max(b) + 1
+    })?;
+    Some((if k == n { 0.0 } else { ms - trail[k].0 }, gap))
+}
+
+/// Asks the active application for a sign of life every 40 ms, like Windows before calling it frozen.
+fn pulse(w: Win, stop: Arc<AtomicBool>) -> JoinHandle<Vec<f64>> {
+    spawn(move || {
+        let mut out = Vec::new();
+        while !stop.load(Ordering::Relaxed) {
+            let (t, mut answer) = (Instant::now(), 0);
+            // SAFETY: empty message, bounded wait.
+            unsafe { SendMessageTimeoutW(w.hwnd(), 0, 0, 0, SMTO_ABORTIFHUNG, 2000, &mut answer) };
+            out.push(t.elapsed().as_secs_f64() * 1000.0);
+            pause(40);
+        }
+        out
+    })
+}
+
+pub fn movement() -> Check {
+    urgent();
+    let mut stage = stage()?;
+    let (wins, bar, pids, place, work) = (stage.wins.clone(), stage.bar, stage.pids.clone(), stage.place, stage.work);
+    let mover = &mut stage.mover;
+    let all: Vec<Win> = wins.iter().copied().chain(bar).collect();
+    // `BENCH_GRIP=bar` drags the empty part of TabSpace's own bar instead of the title bar of the application.
+    let by_bar = env::var("BENCH_GRIP").is_ok_and(|g| g == "bar") && bar.is_some();
+    let (gx, gy) =
+        if by_bar { one()?.empty_point() } else { grip(wins[0]).ok_or("no draggable point in the title bar")? };
+    let held = if by_bar { bar.unwrap_or(wins[0]) } else { wins[0] };
     let home = |w: &Win| w.visible_rect().zip(wins[0].visible_rect()).is_some_and(|(a, b)| a == b);
     // One drag for nothing: the first one of a program also pays for its start.
     let on_group = || {
         // SAFETY: call without pointers.
-        Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x: gx, y: gy }), GA_ROOT) }) == wins[0]
+        Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x: gx, y: gy }), GA_ROOT) }) == held
     };
     ensure!(on_group(), "another window covers the title bar");
     move_to(gx, gy);
@@ -421,6 +479,8 @@ pub fn movement() -> Check {
         Ok::<_, String>((out, missed))
     });
 
+    let life = pulse(wins[0], stop.clone());
+    let mut trail: Trail = vec![(0.0, 0, 0)];
     let cpu = compare::usage(&pids);
     let (total, idle) = busy();
     ensure!(on_group(), "another window covers the title bar");
@@ -442,6 +502,7 @@ pub fn movement() -> Check {
         }
         let (dx, dy) = path(t);
         move_to(gx + dx, gy + dy);
+        trail.push((now(), dx, dy));
         sleep(Duration::from_millis(4));
     }
     move_to(gx + 40, gy + 20);
@@ -458,9 +519,22 @@ pub fn movement() -> Check {
     let samples = logical.join().map_err(|_| "sampler stopped")?;
     let (frames, missed) = visual.join().map_err(|_| "camera stopped")??;
     drop(lab);
+    let mut life = life.join().map_err(|_| "pulse stopped")?;
     ensure!(frames.len() > 30, "only {} frames seen", frames.len());
 
     // --- Report ---
+    let (mut wait, mut gap): (Vec<f64>, Vec<f64>) = frames
+        .iter()
+        .filter(|f| f.group != (0, 0) && f.ms < trail.last().map_or(0.0, |l| l.0))
+        .filter_map(|f| {
+            // The top of the group is out of the measured column when it touches the top of the screen.
+            let (axis, rest) = if f.down { (1, rest_tall.1) } else { (0, rest_group.1) };
+            behind(&trail, axis, f.group.1 - rest, f.ms)
+        })
+        .unzip();
+    println!("    cursor to picture (ms): {}", quantiles(&mut wait));
+    println!("    cursor to picture (px): {}", quantiles(&mut gap));
+    println!("    active application answers in (ms): {}", quantiles(&mut life));
     let width = |f: &Frame| f.group.1 - f.group.0;
     let across: Vec<&Frame> = frames.iter().filter(|f| !f.down && f.group != (0, 0)).collect();
     let tall: Vec<&Frame> = frames.iter().filter(|f| f.down && f.group != (0, 0)).collect();
@@ -532,7 +606,7 @@ pub fn movement() -> Check {
         dump().lines().filter(|l| l.starts_with("moves")).for_each(|l| println!("    inside TabSpace: {l}"));
     }
     println!("    all windows in place: {back}, {back_ms} ms after release");
-    if let Mover::WindowTabs(mut p) = mover {
+    if let Mover::WindowTabs(p) = mover {
         let _ = p.main.kill();
         let _ = p.main.wait();
     }
