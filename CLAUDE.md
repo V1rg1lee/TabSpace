@@ -55,8 +55,32 @@ The build folder needs a short path (`CARGO_TARGET_DIR`), otherwise the linker f
 - Changing touchpad settings without approval.
 - Stopping an application the test did not start. The bench refuses to click outside its own windows.
 
+## Testing policy
+
+Permanent rule. Expensive tests run at the end of a milestone, not after every change.
+
+**While developing**, run only what the change can break:
+
+- the unit tests of the changed modules, and the smallest scenario that covers it (`.\bench.exe <scenario>`);
+- the reported problem itself, reproduced before and after;
+- short measurements (one mover, one count of windows), never the same benchmark twice on unchanged code;
+- incremental builds, and one expensive check for several related changes.
+
+Visibility, positions, recovery and threads always get their targeted safety scenarios (`drag-*`, `crash`,
+`double-crash`), even for a small change.
+
+**At the end of a milestone**, once, when the targeted tests pass: format, clippy, all unit tests, `run-tests.ps1 all`,
+endurance, release build, before and after benchmarks. A full run earlier needs a technical reason, written down.
+If it fails: investigate with targeted tests, fix, then run the complete suite again.
+
+Never remove, weaken, skip or bend a test to save time.
+
 ## Tests
 
+- The bench starts its own TabSpace (`TABSPACE_INSTANCE`): the one in daily use can keep running, except for `upgrade`.
+- Never run two series, or a compilation, at the same time as a measurement.
+- The bench keeps its state in a folder of its own (`TABSPACE_DIR`). Never point it at `state/`: the owner's windows would
+  join the test.
 - Scenarios share the mouse and the screen: **one at a time**.
 - A group created by command does not always get the foreground, so `trio()` clicks every tab.
 - `DISTURBED`: someone used the mouse during the test; the bench tries again.

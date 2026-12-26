@@ -29,9 +29,10 @@ fn write_settings(change: impl FnOnce(&mut Settings)) {
     fs::write(state_dir().join("settings.txt"), s.to_text()).expect("settings of the bench");
 }
 
-fn control() -> Win {
+/// Window of the bench's TabSpace that receives orders.
+pub fn control() -> Win {
     // SAFETY: zero-terminated class.
-    Win::from_hwnd(unsafe { FindWindowW(win::wide(tabspace::app::CONTROL_CLASS).as_ptr(), std::ptr::null()) })
+    Win::from_hwnd(unsafe { FindWindowW(win::wide(&tabspace::app::control_class()).as_ptr(), std::ptr::null()) })
 }
 
 fn tell(message: u32, w: usize) {
@@ -46,13 +47,23 @@ pub fn guard_of(main: u32) -> Option<u32> {
             "-NoProfile",
             "-Command",
             &format!(
-                "(Get-CimInstance Win32_Process -Filter \"ParentProcessId={main} AND Name='tabspace.exe'\").ProcessId"
+                "(Get-CimInstance Win32_Process -Filter \"Name='tabspace.exe' AND (CommandLine LIKE '%--guard {main}' OR \
+                 ParentProcessId={main})\").ProcessId"
             ),
         ])
         .creation_flags(0x0800_0000)
         .output()
         .ok()?;
     String::from_utf8_lossy(&out.stdout).split_whitespace().next()?.parse().ok()
+}
+
+/// Kills a TabSpace started by this bench with every process it started, as the Task Manager can do.
+pub fn kill_tree(pid: u32) -> bool {
+    Command::new("taskkill")
+        .args(["/F", "/T", "/PID", &pid.to_string()])
+        .stdout(Stdio::null())
+        .status()
+        .is_ok_and(|s| s.success())
 }
 
 /// Kills a TabSpace started by this bench.

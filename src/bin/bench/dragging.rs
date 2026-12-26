@@ -2,7 +2,9 @@
 
 use super::*;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
-use windows_sys::Win32::UI::WindowsAndMessaging::{PostMessageW, WM_APP};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    FindWindowExW, PostMessageW, WM_APP, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE,
+};
 
 /// Mouse button held on a title bar, released with its value even if a check fails.
 struct Hold {
@@ -199,8 +201,18 @@ pub fn drag_and_die() -> Check {
     Ok(())
 }
 
-/// TabSpace killed in the middle of a drag, with its guardian (`alone_too`) or without it.
-fn crash(without_guard: bool) -> Check {
+/// How TabSpace is killed in the middle of a drag.
+#[derive(Clone, Copy, PartialEq)]
+enum End {
+    Alone,
+    /// With all the processes it started.
+    Tree,
+    /// With its guardian: only the next start can repair.
+    Everything,
+}
+
+fn crash(end: End) -> Check {
+    let without_guard = end == End::Everything;
     if without_guard {
         // SAFETY: only one thread of the bench reads the environment; read by the next TabSpace.
         unsafe { env::set_var("TABSPACE_FAULT", "no-guardian") };
@@ -214,7 +226,10 @@ fn crash(without_guard: bool) -> Check {
     h.by(80, 60, 10);
     alone(&g, s.a.win)?;
     let t = Instant::now();
-    s.app.0.kill().map_err(|e| e.to_string())?;
+    if end == End::Tree {
+        ensure!(reliability::kill_tree(s.app.0.id()), "TabSpace not killed");
+    }
+    let _ = s.app.0.kill();
     let _ = s.app.0.wait();
     drop(h);
     if without_guard {
@@ -233,11 +248,15 @@ fn crash(without_guard: bool) -> Check {
 }
 
 pub fn drag_and_crash() -> Check {
-    crash(false)
+    crash(End::Alone)
 }
 
 pub fn drag_and_double_crash() -> Check {
-    crash(true)
+    crash(End::Everything)
+}
+
+pub fn drag_and_tree_kill() -> Check {
+    crash(End::Tree)
 }
 
 /// Inactive applications that stop responding during the drag, or just before it.
@@ -383,5 +402,204 @@ pub fn drag_heavy() -> Check {
     ensure!(worst < Duration::from_millis(30), "the bar waited for the application");
     pause(300);
     steady()?;
+    Ok(())
+}
+
+/// What the user sees of the group while its active application is frozen.
+#[derive(PartialEq, Clone, Debug)]
+struct Sight {
+    front: String,
+    ghost: Option<Rect>,
+    lead: (bool, bool, Rect),
+    others: Vec<(bool, Rect)>,
+    tabs: usize,
+}
+
+fn sight(lead: Win, others: &[Win], tabs: usize) -> Sight {
+    let at = |w: Win| w.visible_rect().unwrap_or_default();
+    Sight {
+        front: win::foreground().class(),
+        ghost: ghost(lead).map(at),
+        lead: (lead.visible(), lead.hung(), at(lead)),
+        others: others.iter().map(|&w| (on_screen(w), at(w))).collect(),
+        tabs,
+    }
+}
+
+/// Window that Windows shows in place of an application that no longer responds.
+fn ghost(of: Win) -> Option<Win> {
+    let mut found = None;
+    let mut w = std::ptr::null_mut();
+    loop {
+        // SAFETY: zero-terminated class; the walk ends with null.
+        w = unsafe { FindWindowExW(std::ptr::null_mut(), w, win::wide("Ghost").as_ptr(), std::ptr::null()) };
+        if w.is_null() {
+            return found;
+        }
+        let it = Win::from_hwnd(w);
+        if it.visible() && it.title().starts_with(&of.title()) {
+            found = Some(it);
+        }
+    }
+}
+
+/// The active application freezes for 9 s in the middle of a drag.
+///
+/// Whatever Windows does with it, the other windows of the group stay out of sight until the release, no tab is
+/// lost, and everything is in place once the application responds again.
+fn lead_hangs(by_the_bar: bool) -> Check {
+    let s = trio()?;
+    let g = one()?;
+    let others = [s.b.win, s.c.win];
+    let mut h = if by_the_bar { Hold::on(g.empty_point()) } else { Hold::title_bar(g.frame) };
+    h.by(60, 40, 12);
+    alone(&g, s.a.win)?;
+    // SAFETY: private message of our own test window, without pointer.
+    unsafe { PostMessageW(s.a.win.hwnd(), WM_APP + 7, 9000, 0) };
+    let t = Instant::now();
+    let (mut last, mut seen) = (None, Vec::new());
+    let mut step = 0;
+    while t.elapsed() < Duration::from_millis(7500) {
+        h.by(if step / 25 % 2 == 0 { 8 } else { -8 }, 0, 1);
+        step += 1;
+        pause(12);
+        let tabs = if step % 25 == 0 { groups().first().map_or(0, |g| g.tabs.len()) } else { 0 };
+        let mut now = sight(s.a.win, &others, tabs);
+        if now.others.iter().any(|o| o.0) {
+            seen.push(t.elapsed().as_millis());
+        }
+        if tabs == 0 {
+            now.tabs = last.as_ref().map_or(3, |l: &Sight| l.tabs);
+        }
+        if last.as_ref() != Some(&now) {
+            if env::var_os("BENCH_VERBOSE").is_some() {
+                println!("    {:>5} ms {now:?}", t.elapsed().as_millis());
+            }
+            last = Some(now);
+        }
+    }
+    drop(h);
+    let lost = groups().first().map_or(0, |g| g.tabs.len());
+    ensure!(until_ms(6000, || !s.a.win.hung() && ghost(s.a.win).is_none()), "Alpha still frozen");
+    // Windows drops simulated input while a ghost window is in front, the release included.
+    pause(200);
+    button(MOUSEEVENTF_LEFTUP);
+    ensure!(seen.is_empty(), "an inactive window was on screen for {} readings, from {} ms on", seen.len(), seen[0]);
+    ensure!(lost == 3, "{lost} tabs left while Alpha was frozen");
+    pause(600);
+    together()?;
+    Ok(())
+}
+
+fn until_ms(ms: u64, mut f: impl FnMut() -> bool) -> bool {
+    let t = Instant::now();
+    while t.elapsed() < Duration::from_millis(ms) {
+        if f() {
+            return true;
+        }
+        pause(20);
+    }
+    f()
+}
+
+pub fn lead_hangs_by_the_bar() -> Check {
+    lead_hangs(true)
+}
+
+pub fn lead_hangs_by_the_title() -> Check {
+    lead_hangs(false)
+}
+
+/// Freezes the active application until Windows shows a ghost window in its place.
+fn freeze(s: &Set, g: &GroupView, ms: usize) -> Check {
+    // SAFETY: private message of our own test window, without pointer.
+    unsafe { PostMessageW(s.a.win.hwnd(), WM_APP + 7, ms, 0) };
+    pause(100);
+    // Windows calls an application frozen only once it owes an answer to the user.
+    let (x, y) = (g.frame.l + 300, g.frame.t + 200);
+    click(x, y);
+    let mut turn = 0;
+    let shown = until_ms(9000, || {
+        turn += 1;
+        move_to(x + turn % 40, y);
+        // Another click after a while, as an impatient user does.
+        if turn % 50 == 0 && !s.a.win.hung() {
+            click(x, y);
+        }
+        ghost(s.a.win).is_some()
+    });
+    ensure!(shown, "Windows shows no ghost window");
+    Ok(())
+}
+
+/// An inactive window shows if it is on screen anywhere but exactly under the active one.
+fn exposed(lead: Win, others: &[Win]) -> usize {
+    others.iter().filter(|o| on_screen(**o) && o.visible_rect() != lead.visible_rect()).count()
+}
+
+/// The group is grabbed by its bar, twice, while its active application is already frozen.
+///
+/// Windows drops simulated clicks while a ghost window is in front: the messages of the mouse go straight to
+/// TabSpace.
+pub fn grab_frozen() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    let others = [s.b.win, s.c.win];
+    freeze(&s, &g, 12_000)?;
+    pause(300);
+    let (bar, control) = (g.bar.ok_or("no bar")?, reliability::control());
+    let at = g.empty_point();
+    let r = bar.rect().ok_or("no bar")?;
+    // SAFETY: mouse messages without pointer, to the windows of the bench's TabSpace.
+    let post =
+        |w: Win, m: u32, x: i32, y: i32| unsafe { PostMessageW(w.hwnd(), m, 0, (y << 16 | x & 0xffff) as isize) };
+    let mut seen = 0;
+    for turn in 0..2 {
+        move_to(at.0, at.1);
+        pause(20);
+        post(bar, WM_LBUTTONDOWN, at.0 - r.l, at.1 - r.t);
+        pause(30);
+        for i in 1..=40 {
+            move_to(at.0 + 5 * i, at.1 + 3 * i);
+            post(control, WM_MOUSEMOVE, 0, 0);
+            pause(12);
+            seen += usize::from(exposed(s.a.win, &others) > 0);
+        }
+        post(control, WM_LBUTTONUP, 0, 0);
+        for _ in 0..20 {
+            pause(12);
+            seen += usize::from(exposed(s.a.win, &others) > 0);
+        }
+        if env::var_os("BENCH_VERBOSE").is_some() {
+            println!("    turn {turn}: {:?}, bar {:?}", sight(s.a.win, &others, 0), bar.rect());
+        }
+    }
+    let tabs = one()?.tabs.len();
+    // The user can still go to an application that responds.
+    let t = Instant::now();
+    order(&format!("select {}", s.b.win.0));
+    let switched = until(|| on_screen(s.b.win) && one().is_ok_and(|g| g.active == Some(s.b.win)));
+    println!("    other tab shown in {} ms while the first one is frozen", t.elapsed().as_millis());
+    ensure!(until_ms(12_000, || !s.a.win.hung() && ghost(s.a.win).is_none()), "Alpha still frozen");
+    ensure!(seen == 0, "an inactive window showed beside the frozen one in {seen} readings of 120");
+    ensure!(tabs == 3, "{tabs} tabs left while Alpha was frozen");
+    ensure!(switched, "Beta could not be chosen while Alpha was frozen");
+    pause(600);
+    together()?;
+    Ok(())
+}
+
+/// Frozen without any drag: the other windows leave, so that moving the ghost window uncovers nothing, and come
+/// back when the application responds again.
+pub fn frozen_at_rest() -> Check {
+    let s = trio()?;
+    let g = one()?;
+    let others = [s.b.win, s.c.win];
+    freeze(&s, &g, 8_000)?;
+    ensure!(until(|| !others.iter().any(|&w| on_screen(w))), "inactive windows still behind the ghost window");
+    ensure!(one()?.tabs.len() == 3, "a tab was lost: {:?}", one()?);
+    ensure!(until_ms(9000, || !s.a.win.hung() && ghost(s.a.win).is_none()), "Alpha still frozen");
+    let g2 = together()?;
+    ensure!(g2.frame == g.frame, "the group moved from {:?} to {:?}", g.frame, g2.frame);
     Ok(())
 }

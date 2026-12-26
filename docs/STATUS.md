@@ -1,26 +1,31 @@
-# Status on 26 December 2026, version 0.1.1
+# Status on 26 December 2026, version 0.1.2 (candidate)
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. Several remembered groups, themes, settings,
-exclusions, keyboard Snap and Win+D work. A group now moves as one window. On the final build, 49 scenarios
-out of 50 pass; the last one, a click on a tab while the Start menu opens, fails about once in ten runs.
+TabSpace can be **tried daily**, keeping the P1 items below in mind. Dragging a group by its bar no longer chokes a busy
+application, and a frozen application no longer uncovers the other windows. On the final build, 55 scenarios out of 55
+pass, in one run.
 
-The group movement is merged into `main`. The version is tagged `v0.1.1`; no release is published.
+0.1.2 is on the branch `fix/interactive-movement`: not merged, not tagged, not released.
 
 ## Movement of a group
 
-**Cause found and measured.** 0.1.0 asked every inactive window to follow at each step. Such a request is only
-carried out when the application that owns the window reads its messages, so each window lagged by its own delay. With
-ten windows, TabSpace also received events faster than it could handle them.
+**Trailing windows (0.1.1).** The inactive windows, which the active one covers entirely, leave the screen during the
+drag and come back under it at the end.
 
-**Solution.** The inactive windows, which the active one covers entirely, leave the screen during the drag and come
-back under it at the end. A thread that exists only during the drag keeps the bar with the window, even when the
-application is busy. Details in [ARCHITECTURE.md](../ARCHITECTURE.md#moving-a-group), figures and rejected solutions in
-[BENCHMARKS.md](BENCHMARKS.md).
+**Busy applications (0.1.2).** Three problems reported with Firefox playing a video:
 
-**What remains**: the bar and the window belong to two programs, so nothing guarantees that both appear in the same
-frame. The bar is sometimes one frame late.
+| Problem | Cause | State |
+|---|---|---|
+| The window trails far behind the mouse, then Firefox stops responding | dragging by the bar sent up to 250 requests per second; Firefox digests about 20 | **fixed**: one request at a time. From about 260 ms to 47-80 ms; Firefox alone takes 29-40 ms |
+| Another window of the group shows and follows the mouse while the active one is frozen | at the release, the other windows were placed at the mouse, not where the frozen window was | **fixed** and tested with a frozen test window |
+| Dark areas while stretching fast | Firefox draws late; its undrawn part is transparent. Same without TabSpace | **not fixable here**. The bar, which was late too, now follows better an ordinary window |
+
+Details in [ARCHITECTURE.md](../ARCHITECTURE.md#moving-a-group), figures and rejected solutions in
+[BENCHMARKS.md](BENCHMARKS.md#busy-applications-012).
+
+**What remains**: by the bar, the window is still 10 to 50 ms later than when Firefox is dragged by its own title bar.
+The bar and the window belong to two programs, so the bar is sometimes one frame late.
 
 ## Windows that disappeared: what is known
 
@@ -42,7 +47,8 @@ Each departure is now written in `state\diagnostic.log` with its reason and the 
 **Endurance with real applications**, opened for the test:
 
 - 0.1.0, with Firefox, VS Code, RustyFiles and Calculator: 9 passes completed, 703 actions, 27 forced stops;
-- 0.1.1, with Firefox, VS Code and Calculator: 4 passes out of 4, 241 actions, 12 forced stops.
+- 0.1.1, with Firefox, VS Code and Calculator: 4 passes out of 4, 241 actions, 12 forced stops;
+- 0.1.2, with two Firefox windows, one playing a video, and VS Code: 4 passes out of 4, 305 actions, 12 forced stops.
 
 No window lost. The disappearance was therefore not reproduced, which does not prove that it will not come back.
 
@@ -85,8 +91,10 @@ one failure of the `minimize` scenario, seen once in about 130 runs just before 
 | 8 | If the active application crashes, Windows chooses the window that gets the keyboard | intended: forcing it would separate picture and keyboard |
 | 9 | F11 in Firefox | not tried in a group |
 | 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
-| 11 | TabSpace **and** its guardian killed during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back |
-| 16 | Click on a tab while the Start menu opens: the menu sometimes keeps the keyboard | once in about ten runs of `shell-panel`; cause unknown |
+| 11 | TabSpace **and** its guardian both killed by name during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back. Ending TabSpace with its processes no longer does this |
+| 17 | An inactive application already frozen when a drag starts cannot be moved away | it stays visible where it was, and joins the group when it responds |
+| 18 | Stretching Firefox fast shows empty areas for a moment | comes from Firefox, same without TabSpace |
+| 16 | Click on a tab while the Start menu opens: the menu sometimes keeps the keyboard | once in about ten runs of `shell-panel`; not seen in the only full run of 0.1.2, which proves nothing; cause unknown |
 | 15 | Tab change slower on a very busy computer (about 40 to 55 ms instead of 13) | same in 0.1.0 |
 
 **P3: comfort**

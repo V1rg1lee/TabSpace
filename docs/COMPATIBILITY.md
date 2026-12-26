@@ -7,7 +7,7 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 
 | Application | State | Peculiarities |
 |---|---|---|
-| Firefox | verified: tabs, maximize, minimize, movement of a group | F11 not verified |
+| Firefox | verified: tabs, maximize, minimize, movement of a group, also with a video | F11 not verified. Stretched fast, it draws late: the new part of its window stays transparent for a moment, without TabSpace too |
 | VS Code | verified, F11 and movement of a group included | maximized, it becomes a normal window that fills the screen |
 | Windows Terminal | verified: movement of a group | |
 | RustyFiles | verified | two windows disappeared during the tests of 25 December, cause unknown |
@@ -23,6 +23,8 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 |---|---|
 | Maximize, restore, minimize, recall | verified |
 | Dragging and resizing a group, tab change, detach, crash or hang during the drag | verified |
+| Active application frozen, before or during a drag | verified with a test window: no other window shows, no tab is lost, another tab can be chosen. With a real frozen application: **not verified** |
+| Moving the ghost window of a frozen application by its title bar | **not verified**: Windows drops simulated clicks on it. The other windows are already away (verified); the bar stays where it was until the application responds |
 | Win+D, there and back | verified: three round trips, on a separate desktop |
 | Snap with the keyboard (Win+arrows) | verified: left, right, corners and back; the group, bar included, takes the same cell as a single window |
 | Snap with the mouse (edge of the screen, menu of the maximize button) | **not verified** |
@@ -46,7 +48,9 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 |---|---|
 | Inactive windows | outside the screens, still running, neither hidden nor minimized. They were already fully covered by the active one. Sound and video during a drag: **not verified** by ear or eye. A program that watches its own position sees it change |
 | Dialog box owned by an inactive window | **stays where it is** during the drag, as in 0.1.0 |
-| TabSpace and its guardian both killed during a drag | the inactive windows stay outside the screens until TabSpace starts again, or `tabspace.exe restore` |
+| TabSpace killed with all the processes it started | verified: the guardian is not one of them, and puts the windows back in about one second |
+| TabSpace and its guardian both killed by name during a drag | the inactive windows stay outside the screens until TabSpace starts again, or `tabspace.exe restore` |
+| Inactive application frozen before the drag | its window cannot be moved away: it stays where it was, visible, and joins the group again when it responds |
 
 ## Other programs
 

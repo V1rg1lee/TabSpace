@@ -50,6 +50,12 @@ pub fn state_dir() -> PathBuf {
     })
 }
 
+/// Names shared by the programs of one TabSpace, such as its window class. `TABSPACE_INSTANCE` sets a second TabSpace
+/// apart: the bench runs its own without disturbing the one in daily use.
+pub fn instance_name(base: &str) -> String {
+    env::var("TABSPACE_INSTANCE").map_or_else(|_| base.to_owned(), |i| format!("{base}-{i}"))
+}
+
 pub fn journal_path() -> PathBuf {
     state_dir().join("journal.txt")
 }

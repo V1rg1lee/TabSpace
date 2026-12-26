@@ -5,7 +5,7 @@
 Workspace manager for Windows 11: tabs that gather the windows of any applications. Free and open source, under
 the [MIT license](LICENSE).
 
-Version 0.1.1 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+Version 0.1.2 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the

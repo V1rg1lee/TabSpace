@@ -47,7 +47,8 @@ impl App {
             return;
         }
         gr.parked = Some(lead);
-        gr.watch = Some(watch::Watch::start(lead, self.control));
+        // A frozen window does not move: its return is awaited by `settle`.
+        gr.watch = (!lead.hung()).then(|| watch::Watch::start(lead, self.control));
         let (screen, all) = (Monitor::at_rect(gr.frame).full, Monitor::all());
         for &w in gr.tabs.items().iter().filter(|&&w| w != lead && !w.hung() && !w.minimized()) {
             if let Some(r) = w.rect() {
@@ -68,8 +69,58 @@ impl App {
         }
     }
 
+    /// The bar was released: the active window goes to its last place, then the others come back under it.
+    ///
+    /// Never before: beside a slow or frozen application, they would show.
+    pub(super) fn land(&mut self, g: usize) {
+        let Some(since) = self.groups[g].landing else { return };
+        let lead = self.groups[g].tabs.active();
+        let there = self.steer.as_mut().filter(|s| s.win == lead).is_none_or(Steer::arrived);
+        if !there && !lead.hung() && since.elapsed() < LANDING {
+            return self.arm(g, Timer::Settle, FOLLOW_MS);
+        }
+        self.steer = None;
+        self.groups[g].landing = None;
+        self.drop_group(g);
+    }
+
+    /// The active application stops responding: Windows shows a copy of its window, which the user can move
+    /// away. The windows behind must not appear.
+    pub(super) fn on_freeze(&mut self, w: Win) {
+        let Some(g) = self.group_of(w).filter(|&g| self.groups[g].tabs.active() == w && w.hung()) else { return };
+        self.groups[g].froze = Some(Instant::now());
+        if self.groups[g].maximized.is_none() {
+            self.park(g);
+        }
+        self.arm(g, Timer::Settle, FROZEN_MS);
+    }
+
+    /// True if `w` came to the front only because Windows hid the frozen active window, or in the middle of its
+    /// drag: nobody chose that tab.
+    pub(super) fn windows_chose(&mut self, g: usize, w: Win) -> bool {
+        let gr = &self.groups[g];
+        let lead = gr.tabs.active();
+        let held = gr.interactive || gr.landing.is_some() || gr.froze.is_some_and(|t| t.elapsed() < STALE);
+        let so = w != lead && gr.parked == Some(lead) && lead.hung() && held;
+        if so {
+            self.arm(g, Timer::Settle, FROZEN_MS);
+        }
+        so
+    }
+
+    /// True while the inactive windows must stay out of sight: the active one is dragged, or frozen.
+    fn holds_back(&self, g: usize) -> bool {
+        let gr = &self.groups[g];
+        let lead = gr.tabs.active();
+        gr.parked == Some(lead) && (gr.interactive || gr.landing.is_some() || lead.hung())
+    }
+
     /// Puts all the windows of the group on its frame, under the bar.
     pub(super) fn align(&mut self, g: usize) {
+        if self.holds_back(g) {
+            self.arm(g, Timer::Settle, FROZEN_MS);
+            return self.refresh(g);
+        }
         let gr = &mut self.groups[g];
         let (frame, active, max) = (gr.frame, gr.tabs.active(), gr.maximized);
         if gr.minimized {
@@ -170,6 +221,9 @@ impl App {
             }
             self.refresh(g);
         }
+        if self.groups[g].landing.is_some() {
+            return self.land(g);
+        }
         if !self.groups[g].interactive && !self.groups[g].settling {
             self.arm(g, Timer::Settle, SETTLE_MS);
         }
@@ -185,8 +239,22 @@ impl App {
 
     /// End of a movement: maximizing, room for the bar, alignment.
     pub(super) fn settle(&mut self, g: usize) {
-        let gr = &self.groups[g];
+        if self.groups[g].landing.is_some() {
+            return self.land(g);
+        }
+        let gr = &mut self.groups[g];
         let active = gr.tabs.active();
+        if gr.parked.is_some() && !gr.interactive {
+            if gr.parked == Some(active) && active.hung() {
+                gr.watch = None;
+                return self.arm(g, Timer::Settle, FROZEN_MS);
+            }
+            // It responds again, perhaps from another place: the group goes there.
+            gr.froze = None;
+            gr.settling = false;
+            self.follow(g);
+        }
+        let gr = &self.groups[g];
         if gr.minimized || gr.interactive || active.minimized() || active.fullscreen() {
             return;
         }
@@ -247,6 +315,9 @@ impl App {
             return self.finish_minimizing(g);
         }
         let lead = gr.tabs.active();
+        if gr.landing.is_some() || gr.parked.is_some() && !gr.interactive {
+            return self.settle(g);
+        }
         if gr.interactive && self.drag.is_none() && !lead.in_move_loop() {
             // The end-of-drag event was lost.
             return self.drop_group(g);
@@ -397,7 +468,13 @@ impl App {
         unsafe { KillTimer(self.control.hwnd(), id) };
         let Some(g) = self.index((id >> 2) as u32) else { return };
         match id & 3 {
-            x if x == Timer::Settle as usize => self.settle(g),
+            x if x == Timer::Settle as usize => {
+                self.settle(g);
+                // `settle` may have nothing to decide (minimized, full screen): the others come back all the same.
+                if self.groups.get(g).is_some_and(|gr| gr.parked.is_some() && !gr.interactive) {
+                    self.align(g);
+                }
+            }
             x if x == Timer::Verify as usize => self.verify(g),
             x if x == Timer::Display as usize => self.adapt_to_display(g),
             _ => {

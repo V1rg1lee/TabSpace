@@ -72,12 +72,17 @@ impl App {
         }
         let dpi = gr.monitor().dpi;
         let r = Rect::new(under.l, under.t - self.bar_height(dpi), under.r, under.t + scale(TUCK, dpi));
-        let resized = gr.canvas.as_ref().is_none_or(|c| (c.w, c.h) != (r.w(), r.h()));
-        gr.bar.place_own(r, ZOrder::Below(active));
+        let bar = gr.bar;
+        let resized = gr.canvas.as_ref().is_none_or(|c| (c.w, c.h, c.dpi) != (r.w(), r.h(), dpi));
         if resized {
-            self.groups[g].canvas = Some(Canvas::new(r.w(), r.h(), dpi));
+            match self.groups[g].canvas.as_mut().filter(|c| c.dpi == dpi) {
+                Some(c) => c.resize(r.w(), r.h()),
+                None => self.groups[g].canvas = Some(Canvas::new(r.w(), r.h(), dpi)),
+            }
         }
-        self.render(g);
+        // Resized, the bar takes its new place with its new image, then only its rank may change.
+        self.draw(g, resized.then_some((r.l, r.t)));
+        bar.place_own(r, ZOrder::Below(active));
     }
 
     /// Keeps the neighbouring tab just under the active one: if the active application goes away, Windows
@@ -90,6 +95,11 @@ impl App {
     }
 
     pub(super) fn render(&mut self, g: usize) {
+        self.draw(g, None);
+    }
+
+    /// Draws the bar if it looks different from last time, and places it at `at` in the same step.
+    fn draw(&mut self, g: usize, at: Option<(i32, i32)>) {
         let th = self.theme;
         let gr = &mut self.groups[g];
         let (strip, dpi) = gr.strip(self.settings.bar);
@@ -106,7 +116,7 @@ impl App {
             active: gr.tabs.active_index(),
             tabs: gr.tabs.items().iter().map(|w| (*w, self.reg.get(*w).map(Member::look))).collect(),
         };
-        if gr.drawn.as_ref() == Some(&face) {
+        if at.is_none() && gr.drawn.as_ref() == Some(&face) {
             return;
         }
         gr.drawn = Some(face);
@@ -149,7 +159,7 @@ impl App {
             c.fill(plus, s(5), s(5), th.hover);
         }
         c.text("\u{e710}", plus, Face::Symbol, Align::Center, th.dim);
-        c.present(gr.bar, whole, if square { 0 } else { s(8) }, 0);
+        c.present(gr.bar, at, whole, if square { 0 } else { s(8) }, 0);
     }
 
     pub(super) fn on_bar(&mut self, m: u32, bar: Win, (x, y): (i32, i32), (cx, cy): (i32, i32)) -> Option<Menu> {
@@ -234,18 +244,22 @@ impl App {
             unsafe { ReleaseCapture() };
             self.hint(None);
             match drag {
-                Drag::Torn { win, .. } => {
+                Drag::Torn { win, dx, dy } => {
+                    if let (Some(mut s), Some(v)) = (self.steer.take(), win.visible_rect()) {
+                        s.finish((cx - dx.min(v.w() - 1), cy - dy));
+                    }
                     if let Some(g) = self.bar_at(cx, cy) {
                         self.join(g, win);
                     }
                 }
                 Drag::Group { gid, x, y, from } => {
                     if let Some(g) = self.index(gid).filter(|&g| self.groups[g].interactive) {
-                        // The active window may still have to obey: `settle` runs once it has.
+                        if let Some(s) = self.steer.as_mut() {
+                            s.finish((from.l + cx - x, from.t + cy - y));
+                        }
                         self.groups[g].interactive = false;
-                        self.groups[g].frame = from.offset(cx - x, cy - y);
-                        self.align(g);
-                        self.arm(g, Timer::Settle, SETTLE_MS);
+                        self.groups[g].landing = Some(Instant::now());
+                        self.land(g);
                     }
                 }
                 Drag::Tab { .. } => self.save_session(),
@@ -275,7 +289,12 @@ impl App {
             }
             Drag::Torn { win, dx, dy } => {
                 if let Some(v) = win.visible_rect() {
-                    win.place(Rect::new(0, 0, v.w(), v.h()).offset(cx - dx.min(v.w() - 1), cy - dy), ZOrder::Keep);
+                    if self.steer.as_ref().is_none_or(|s| s.win != win) {
+                        self.steer = Steer::new(win).map(|s| s.watched(self.control));
+                    }
+                    if let Some(s) = self.steer.as_mut() {
+                        s.aim((cx - dx.min(v.w() - 1), cy - dy));
+                    }
                 }
                 self.hint(self.bar_at(cx, cy));
             }
@@ -287,9 +306,12 @@ impl App {
                     self.park(g);
                     // Only the active window is told. The bar follows what it really does, so that the
                     // two never come apart, even if the application is slow.
-                    let (active, to) = (self.groups[g].tabs.active(), from.offset(cx - x, cy - y));
-                    if let Some(v) = active.visible_rect().filter(|_| !active.hung()) {
-                        active.place(Rect::new(to.l, to.t, to.l + v.w(), to.t + v.h()), ZOrder::Keep);
+                    let active = self.groups[g].tabs.active();
+                    if self.steer.as_ref().is_none_or(|s| s.win != active) {
+                        self.steer = Steer::new(active);
+                    }
+                    if let Some(s) = self.steer.as_mut() {
+                        self.stats.moves.requests += u64::from(s.aim((from.l + cx - x, from.t + cy - y)));
                     }
                 }
             }

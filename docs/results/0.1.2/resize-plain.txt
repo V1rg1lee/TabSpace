@@ -1,0 +1,93 @@
+== f1 resize native title round1
+    cursor to right edge (ms): median 53.6, p95 77.3, p99 83.9, max 98.0
+    cursor to right edge (px): median 98.0, p95 157.0, p99 181.0, max 189.0
+    window not drawn yet (px): median 0.0, p95 121.0, p99 133.0, max 138.0; 47 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    frame time (ms): median 21.8, p95 37.7, p99 41.1, max 54.8; 156 sizes shown in 172 frames
+    active application answers in (ms): median 3.7, p95 17.5, p99 27.3, max 33.5
+    processor: product 0.0 %; aligned: true, 0 ms after release
+OK    resize (8.6 s)
+== b11 resize tabspace title round1
+    cursor to right edge (ms): median 75.5, p95 121.7, p99 211.3, max 257.2
+    cursor to right edge (px): median 130.0, p95 239.0, p99 321.0, max 334.0
+    window not drawn yet (px): median 22.0, p95 174.0, p99 213.0, max 229.0; 54 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 95.3; 1 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 115.0, p95 382.0, p99 506.0, max 509.0; 91 % of frames
+    frame time (ms): median 28.3, p95 50.1, p99 66.6, max 237.0; 98 sizes shown in 107 frames
+    active application answers in (ms): median 15.1, p95 55.0, p99 69.3, max 142.6
+    processor: product 19.7 %; aligned: true, 47 ms after release
+OK    resize (15.7 s)
+== f1 resize tabspace title round1
+    cursor to right edge (ms): median 71.9, p95 117.9, p99 160.2, max 168.3
+    cursor to right edge (px): median 121.0, p95 236.0, p99 340.0, max 399.0
+    window not drawn yet (px): median 25.0, p95 164.0, p99 198.0, max 217.0; 53 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 32.0, p95 225.0, p99 337.0, max 385.0; 67 % of frames
+    frame time (ms): median 25.5, p95 44.9, p99 83.0, max 112.0; 108 sizes shown in 126 frames
+    active application answers in (ms): median 12.3, p95 38.3, p99 41.4, max 42.4
+    processor: product 23.1 %; aligned: true, 41 ms after release
+OK    resize (16.9 s)
+== f1 resize native title round2
+    cursor to right edge (ms): median 58.2, p95 79.8, p99 85.6, max 88.5
+    cursor to right edge (px): median 104.0, p95 158.0, p99 192.0, max 198.0
+    window not drawn yet (px): median 0.0, p95 126.0, p99 145.0, max 146.0; 48 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    frame time (ms): median 24.1, p95 38.5, p99 44.6, max 51.5; 130 sizes shown in 155 frames
+    active application answers in (ms): median 2.7, p95 20.9, p99 25.1, max 30.2
+    processor: product 0.0 %; aligned: true, 0 ms after release
+OK    resize (9.7 s)
+== b11 resize tabspace title round2
+    cursor to right edge (ms): median 62.9, p95 85.2, p99 91.0, max 92.0
+    cursor to right edge (px): median 107.0, p95 169.0, p99 195.0, max 200.0
+    window not drawn yet (px): median 3.0, p95 140.0, p99 153.0, max 169.0; 49 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 8.0, p95 66.0, p99 91.0, max 110.0; 54 % of frames
+    frame time (ms): median 21.8, p95 35.2, p99 39.9, max 43.1; 151 sizes shown in 172 frames
+    active application answers in (ms): median 4.1, p95 14.8, p99 22.7, max 24.6
+    processor: product 41.3 %; aligned: true, 26 ms after release
+OK    resize (10.7 s)
+== f1 resize tabspace title round2
+    cursor to right edge (ms): median 65.1, p95 83.4, p99 96.5, max 134.1
+    cursor to right edge (px): median 115.0, p95 172.0, p99 201.0, max 204.0
+    window not drawn yet (px): median 0.0, p95 142.0, p99 172.0, max 201.0; 48 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 1.0, p95 63.0, p99 98.0, max 117.0; 22 % of frames
+    frame time (ms): median 24.8, p95 39.6, p99 48.9, max 51.3; 131 sizes shown in 147 frames
+    active application answers in (ms): median 5.6, p95 22.4, p99 29.5, max 30.4
+    processor: product 26.7 %; aligned: true, 24 ms after release
+OK    resize (11.4 s)
+== f1 resize native title round3
+    cursor to right edge (ms): median 66.8, p95 129.4, p99 177.8, max 194.4
+    cursor to right edge (px): median 116.0, p95 287.0, p99 371.0, max 414.0
+    window not drawn yet (px): median 6.0, p95 158.0, p99 280.0, max 280.0; 49 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    frame time (ms): median 25.5, p95 59.8, p99 121.9, max 127.8; 100 sizes shown in 114 frames
+    active application answers in (ms): median 5.5, p95 38.7, p99 61.4, max 121.4
+    processor: product 0.0 %; aligned: true, 1 ms after release
+OK    resize (11.2 s)
+== b11 resize tabspace title round3
+    cursor to right edge (ms): median 66.5, p95 101.8, p99 113.5, max 116.5
+    cursor to right edge (px): median 118.0, p95 208.0, p99 236.0, max 243.0
+    window not drawn yet (px): median 4.0, p95 143.0, p99 186.0, max 207.0; 47 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 99.0, p95 350.0, p99 490.0, max 517.0; 86 % of frames
+    frame time (ms): median 23.3, p95 44.9, p99 69.7, max 72.3; 132 sizes shown in 144 frames
+    active application answers in (ms): median 6.5, p95 31.9, p99 35.7, max 45.2
+    processor: product 16.2 %; aligned: true, 131 ms after release
+OK    resize (14.9 s)
+== f1 resize tabspace title round3
+    cursor to right edge (ms): median 57.0, p95 79.4, p99 96.7, max 97.3
+    cursor to right edge (px): median 99.0, p95 166.0, p99 199.0, max 208.0
+    window not drawn yet (px): median 0.0, p95 130.0, p99 143.0, max 148.0; 46 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 1.0, p95 102.0, p99 281.0, max 351.0; 44 % of frames
+    frame time (ms): median 21.3, p95 33.9, p99 42.8, max 54.2; 154 sizes shown in 175 frames
+    active application answers in (ms): median 7.3, p95 28.3, p99 44.9, max 72.2
+    processor: product 25.2 %; aligned: true, 12 ms after release
+OK    resize (12.2 s)

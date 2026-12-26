@@ -10,7 +10,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 /// Message sent to the control window when the dragged window has moved.
 pub(super) const MOVED: u32 = WM_APP + 4;
-/// Time between two reads. A read takes a few microseconds.
+/// Time between two reads. A read takes a few microseconds. Measured (docs/BENCHMARKS.md): with 8 ms, or with events
+/// alone, the bar is seen apart from a busy window far more often.
 const PERIOD: Duration = Duration::from_millis(2);
 
 /// Watch in progress, stopped with its value.

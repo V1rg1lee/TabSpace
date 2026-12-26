@@ -1,0 +1,16 @@
+== pass 1
+    79 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (55.2 s)
+exit 0
+== pass 2
+    80 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (53.3 s)
+exit 0
+== pass 3
+    69 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.5 s)
+exit 0
+== pass 4
+    77 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (53.2 s)
+exit 0

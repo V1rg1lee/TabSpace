@@ -40,6 +40,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/groups` | Create, join, leave, dissolve, exclude | |
 | `app/placement` | Align, park, follow, maximize, minimize, verify, screen change | |
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
+| `app/steer` | Moves a window after the pointer, one request at a time | user32 |
 | `app/bar`, `menu`, `picker` | Bar, menus, picker | |
 | `app/persist` | Reading and writing groups and settings | files |
 | `app/guard` | Starts the guardian and replaces it if it dies | |
@@ -51,7 +52,9 @@ calls `spaces` to bring a window back to its original desktop.
   waits for its turn. So there is neither lock nor shared state. During a drag, one more thread (`app/watch`) only
   reads a position and posts a message.
 - **Guardian** (`--guard <pid>`): waits for the end of the main process. If that one did not tidy up, it replays
-  the journal. A thread of the main process restarts it if it is killed (5 times at most).
+  the journal. A thread of the main process restarts it if it is killed (5 times at most). It is not a child of the
+  main process: a third one (`--start-guard <pid>`) starts it and ends at once. Otherwise, ending TabSpace "with its
+  tree", or closing the terminal it was started from, would kill both.
 - **Helper** (`--desktops …`): makes one call on virtual desktops, then ends. Timeout of 2.5 s. These interfaces
   have already brought down the program that called them.
 
@@ -62,7 +65,7 @@ grouped application. Timers fire once:
 
 | Timer | Delay | Use |
 |---|---|---|
-| `Settle` | 120 ms | end of a movement: decide on the frame |
+| `Settle` | 120 ms (40 ms while a dragged window arrives, 250 ms while the active application is frozen) | end of a movement: decide on the frame |
 | `Verify` | 120 ms, then longer | check the result, ask a slow application again |
 | `Follow` | 40 ms | pace of the other windows when a move has no visible start |
 | `Display` | 700 ms | after a screen change |
@@ -80,8 +83,22 @@ No API moves several windows of different programs in the same frame (measured i
 2. **During the drag**: only the active window and the bar move. Windows announces a move once the application has
    handled it, but shows it before; `watch` therefore reads the position every 2 ms, and the bar does not wait for a
    busy application.
+   Two kinds of drag:
+   - **title bar or border of the application**: the application moves its own window, TabSpace only follows;
+   - **empty part of the bar, or a tab pulled out**: `steer` asks the application to move. The next request waits until
+     the application has handled the previous one and gone back to its messages (an empty message sent behind each
+     request comes back), then asks for the place of the pointer **at that moment**. So at most one request is waiting,
+     whatever the application does. The last place is always asked for at the release.
 3. **End** (`MOVESIZEEND`, capture lost, tab change, detach, death of the window): `drop_group` puts every window at
    its final place, under the active one, in one request each. `verify` checks.
+
+After a drag by the bar, `land` waits until the active window has reached its last place (1 s at most). Before that, the
+other windows would show beside it.
+
+**Frozen active application.** After about five seconds without an answer, Windows hides the window and shows a copy, the
+"ghost", which belongs to Windows and is in no group. `on_freeze` then parks the other windows even without a drag:
+moving the ghost uncovers nothing. The tab stays active, and nothing more is asked of the application. Choosing another
+tab brings that one back at once. When the application responds again, the group gathers at the place of its window.
 
 Crash in the middle: the journal was written when the windows joined, so guardian or next start bring them back.
 
@@ -102,6 +119,9 @@ Crash in the middle: the journal was written when the windows joined, so guardia
 11. **Whoever parks must bring back.** Every way out of a drag goes through `drop_group` or `leave`, and the request to
     come back is sent without checking the current position: an earlier request may still be waiting in a hung
     application.
+12. **Never more than one move request waiting in an application.** The pointer moves faster than a busy application can
+    follow. Requests that pile up make it late, then deaf, then frozen.
+13. **Inactive windows go where the active one is, never where it should be.** It may be slow, or frozen.
 
 ## Data of version 0.1.0
 

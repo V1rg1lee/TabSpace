@@ -6,6 +6,7 @@
 
 use std::{env, ptr};
 use tabspace::platform::window::{self as win, Handle, wide};
+use tabspace::recovery::journal::instance_name;
 use tabspace::spaces::{self, Helper};
 use tabspace::{app, recovery};
 use windows_sys::Win32::Foundation::WAIT_TIMEOUT;
@@ -32,9 +33,10 @@ fn send(line: &str) -> bool {
     let mut out = 0;
     // SAFETY: zero-terminated class; `d` and `line` live during the synchronous send.
     unsafe {
-        let find = |class| FindWindowW(wide(class).as_ptr(), ptr::null());
+        let find = |class: &str| FindWindowW(wide(class).as_ptr(), ptr::null());
         // Version 0.1.0 understands the same orders.
-        let current = find(app::CONTROL_CLASS);
+        let class = app::control_class();
+        let current = find(&class);
         let h = if current.is_null() { find(recovery::legacy::CONTROL_CLASS) } else { current };
         !h.is_null()
             && SendMessageTimeoutW(h, WM_COPYDATA, 0, (&raw const d) as isize, SMTO_ABORTIFHUNG, 3000, &mut out) != 0
@@ -45,7 +47,7 @@ fn send(line: &str) -> bool {
 fn only_instance() -> Option<Handle> {
     // SAFETY: zero-terminated name; the handle is kept until the end of the process.
     unsafe {
-        let h = Handle(CreateMutexW(ptr::null(), 0, wide("Local\\TabSpaceUnique").as_ptr()));
+        let h = Handle(CreateMutexW(ptr::null(), 0, wide(&instance_name("Local\\TabSpaceUnique")).as_ptr()));
         // Released by a normal exit or abandoned by a crash: the place is free in both cases.
         (h.0.is_null() || WaitForSingleObject(h.0, 3000) != WAIT_TIMEOUT).then_some(h)
     }
@@ -56,6 +58,7 @@ fn main() {
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
     let args: Vec<String> = env::args().skip(1).collect();
     match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
+        [app::guard::START, pid] => std::process::exit(app::guard::start(pid) as i32),
         [app::guard::ARG, pid] => watch(pid.parse().unwrap_or(0)),
         [Helper::ARG, ..] => std::process::exit(i32::from(!spaces::serve(&args[1..]))),
         // While running, TabSpace returns the windows itself when it stops.

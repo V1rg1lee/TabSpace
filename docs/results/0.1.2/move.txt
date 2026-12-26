@@ -1,0 +1,189 @@
+== f1 movement native title round1
+    cursor to picture (ms): median 35.9, p95 65.0, p99 189.3, max 221.2
+    cursor to picture (px): median 28.0, p95 87.0, p99 261.0, max 316.0
+    active application answers in (ms): median 8.2, p95 44.0, p99 46.5, max 48.3
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 259 (0 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    active window: 104 moves
+    all windows in place: true, 1 ms after release
+OK    movement (12.0 s)
+== b11 movement tabspace bar round1
+FAIL  movement (17.8 s) the backdrop hides the group
+== f1 movement tabspace bar round1
+    cursor to picture (ms): median 47.4, p95 91.8, p99 108.3, max 118.3
+    cursor to picture (px): median 38.0, p95 108.0, p99 130.0, max 165.0
+    active application answers in (ms): median 41.7, p95 66.6, p99 82.5, max 105.5
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 31.0, max 40.0
+    frames with something trailing: 4 of 274 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 74.0, p99 100.0, max 112.0; 42 % of frames
+    visible bar offset, across (px): median 1.0, p95 7.0, p99 74.0, max 106.0; 8 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 23.0, max 32.0
+    active window: 107 moves
+    inside TabSpace: moves n=1194 delivery=0.00/0.00/16.00 handling=0.00/0.65/4.51 requests=132
+    all windows in place: true, 35 ms after release
+OK    movement (18.4 s)
+== b11 movement tabspace title round1
+    cursor to picture (ms): median 29.3, p95 51.4, p99 107.5, max 162.5
+    cursor to picture (px): median 24.0, p95 69.0, p99 180.0, max 200.0
+    active application answers in (ms): median 16.3, p95 37.1, p99 42.0, max 47.2
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 7.0, max 11.0
+    frames with something trailing: 3 of 272 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 20.0, p99 54.0, max 72.0; 6 % of frames
+    visible bar offset, across (px): median 1.0, p95 20.0, p99 54.0, max 72.0; 6 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 3.0
+    active window: 126 moves
+    inside TabSpace: moves n=1419 delivery=0.00/0.00/31.00 handling=0.00/0.36/4.58 requests=4
+    all windows in place: true, 27 ms after release
+OK    movement (13.9 s)
+== f1 movement tabspace title round1
+    cursor to picture (ms): median 48.1, p95 148.3, p99 231.9, max 250.3
+    cursor to picture (px): median 42.0, p95 147.0, p99 309.0, max 352.0
+    active application answers in (ms): median 16.9, p95 35.7, p99 43.3, max 48.4
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 20.0, p99 36.0, max 46.0
+    frames with something trailing: 5 of 211 (2 %)
+    whole group wider than at rest (px): median 0.0, p95 68.0, p99 145.0, max 154.0; 8 % of frames
+    visible bar offset, across (px): median 1.0, p95 68.0, p99 145.0, max 154.0; 8 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 12.0, p99 28.0, max 38.0
+    active window: 67 moves
+    inside TabSpace: moves n=745 delivery=0.00/16.00/62.00 handling=0.00/0.77/10.02 requests=4
+    all windows in place: true, 72 ms after release
+OK    movement (17.4 s)
+== f1 movement native title round2
+    cursor to picture (ms): median 40.2, p95 77.9, p99 145.7, max 266.0
+    cursor to picture (px): median 31.0, p95 97.0, p99 213.0, max 311.0
+    active application answers in (ms): median 8.4, p95 39.0, p99 48.9, max 55.5
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 258 (0 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    active window: 85 moves
+    all windows in place: true, 0 ms after release
+OK    movement (12.8 s)
+== b11 movement tabspace bar round2
+    cursor to picture (ms): median 244.5, p95 673.3, p99 828.6, max 868.0
+    cursor to picture (px): median 92.0, p95 448.0, p99 492.0, max 497.0
+    active application answers in (ms): median 17.9, p95 2009.4, p99 2009.4, max 2009.4
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 278 (0 %)
+    whole group wider than at rest (px): median 3.0, p95 399.0, p99 432.0, max 439.0; 50 % of frames
+    visible bar offset, across (px): median 1.0, p95 9.0, p99 20.0, max 55.0; 6 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    active window: 123 moves
+    inside TabSpace: moves n=2210 delivery=0.00/7.59/16.00 handling=0.00/0.55/17.11 requests=150
+    all windows in place: true, 29 ms after release
+OK    movement (15.9 s)
+== f1 movement tabspace bar round2
+    cursor to picture (ms): median 57.2, p95 109.1, p99 123.5, max 138.1
+    cursor to picture (px): median 42.0, p95 126.0, p99 157.0, max 176.0
+    active application answers in (ms): median 64.3, p95 96.9, p99 103.6, max 105.6
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 5.0, max 30.0
+    frames with something trailing: 2 of 265 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 98.0, p99 142.0, max 159.0; 36 % of frames
+    visible bar offset, across (px): median 1.0, p95 5.0, p99 84.0, max 159.0; 6 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 22.0
+    active window: 82 moves
+    inside TabSpace: moves n=1023 delivery=0.00/14.99/16.00 handling=0.00/0.78/5.06 requests=114
+    all windows in place: true, 28 ms after release
+OK    movement (14.5 s)
+== b11 movement tabspace title round2
+    cursor to picture (ms): median 46.6, p95 173.0, p99 271.8, max 298.5
+    cursor to picture (px): median 42.0, p95 325.0, p99 440.0, max 471.0
+    active application answers in (ms): median 15.6, p95 40.9, p99 60.3, max 81.3
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 44.0, p99 46.0, max 50.0
+    frames with something trailing: 7 of 206 (3 %)
+    whole group wider than at rest (px): median 0.0, p95 12.0, p99 87.0, max 326.0; 7 % of frames
+    visible bar offset, across (px): median 1.0, p95 12.0, p99 87.0, max 326.0; 7 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 36.0, p99 38.0, max 42.0
+    active window: 68 moves
+    inside TabSpace: moves n=726 delivery=0.00/15.00/16.00 handling=0.00/0.91/4.17 requests=4
+    all windows in place: true, 75 ms after release
+OK    movement (21.4 s)
+== f1 movement tabspace title round2
+    cursor to picture (ms): median 31.1, p95 55.1, p99 104.2, max 136.0
+    cursor to picture (px): median 26.0, p95 71.0, p99 84.0, max 93.0
+    active application answers in (ms): median 21.3, p95 45.5, p99 46.4, max 51.5
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 17.0, max 22.0
+    frames with something trailing: 3 of 274 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 44.0, p99 64.0, max 117.0; 10 % of frames
+    visible bar offset, across (px): median 1.0, p95 44.0, p99 64.0, max 117.0; 10 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 9.0, max 14.0
+    active window: 110 moves
+    inside TabSpace: moves n=1204 delivery=0.00/15.00/47.00 handling=0.00/0.44/13.11 requests=4
+    all windows in place: true, 47 ms after release
+OK    movement (17.7 s)
+== f1 movement native title round3
+    cursor to picture (ms): median 29.1, p95 48.0, p99 128.4, max 176.2
+    cursor to picture (px): median 24.0, p95 62.0, p99 155.0, max 181.0
+    active application answers in (ms): median 18.1, p95 35.0, p99 40.7, max 43.1
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 279 (0 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    active window: 144 moves
+    all windows in place: true, 0 ms after release
+OK    movement (11.6 s)
+== b11 movement tabspace bar round3
+    cursor to picture (ms): median 278.2, p95 644.9, p99 695.6, max 716.0
+    cursor to picture (px): median 131.0, p95 482.0, p99 494.0, max 494.0
+    active application answers in (ms): median 2016.2, p95 2033.0, p99 2033.0, max 2033.0
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 318 (0 %)
+    whole group wider than at rest (px): median 9.0, p95 446.0, p99 475.0, max 476.0; 52 % of frames
+    visible bar offset, across (px): median 1.0, p95 13.0, p99 24.0, max 48.0; 8 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    active window: 108 moves
+    inside TabSpace: moves n=1757 delivery=0.00/14.99/16.00 handling=0.00/0.76/17.81 requests=130
+    all windows in place: true, 1292 ms after release
+OK    movement (17.4 s)
+== f1 movement tabspace bar round3
+    cursor to picture (ms): median 79.9, p95 164.6, p99 202.8, max 286.3
+    cursor to picture (px): median 69.0, p95 198.0, p99 270.0, max 360.0
+    active application answers in (ms): median 103.9, p95 145.4, p99 232.7, max 232.7
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 2.0, max 18.0
+    frames with something trailing: 1 of 225 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 171.0, p99 221.0, max 234.0; 46 % of frames
+    visible bar offset, across (px): median 1.0, p95 9.0, p99 190.0, max 221.0; 7 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 10.0
+    active window: 63 moves
+    inside TabSpace: moves n=726 delivery=0.00/15.00/16.00 handling=0.00/1.29/9.36 requests=80
+    all windows in place: true, 146 ms after release
+OK    movement (20.8 s)
+== b11 movement tabspace title round3
+    cursor to picture (ms): median 29.3, p95 51.0, p99 60.5, max 81.8
+    cursor to picture (px): median 25.0, p95 70.0, p99 107.0, max 137.0
+    active application answers in (ms): median 20.4, p95 38.1, p99 43.7, max 44.1
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 11.0
+    frames with something trailing: 1 of 276 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 17.0, p99 58.0, max 109.0; 8 % of frames
+    visible bar offset, across (px): median 1.0, p95 17.0, p99 58.0, max 109.0; 8 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 3.0
+    active window: 127 moves
+    inside TabSpace: moves n=1392 delivery=0.00/0.00/47.00 handling=0.00/0.39/3.25 requests=4
+    all windows in place: true, 25 ms after release
+OK    movement (14.4 s)
+== f1 movement tabspace title round3
+    cursor to picture (ms): median 29.3, p95 53.8, p99 94.2, max 138.9
+    cursor to picture (px): median 23.0, p95 75.0, p99 163.0, max 181.0
+    active application answers in (ms): median 15.3, p95 41.0, p99 47.6, max 48.6
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 23.0, max 42.0
+    frames with something trailing: 5 of 277 (2 %)
+    whole group wider than at rest (px): median 0.0, p95 12.0, p99 56.0, max 69.0; 9 % of frames
+    visible bar offset, across (px): median 1.0, p95 12.0, p99 56.0, max 69.0; 9 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 15.0, max 34.0
+    active window: 122 moves
+    inside TabSpace: moves n=1358 delivery=0.00/0.00/31.00 handling=0.00/0.40/2.61 requests=4
+    all windows in place: true, 34 ms after release
+OK    movement (14.5 s)

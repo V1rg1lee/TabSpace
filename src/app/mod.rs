@@ -13,6 +13,7 @@ mod persist;
 mod picker;
 mod placement;
 mod registry;
+mod steer;
 mod watch;
 
 use crate::model::geom::{Rect, bring_into, filled, fit_below_bar, parking_spot, scale, tab_rects};
@@ -25,7 +26,7 @@ use crate::platform::theme::Theme;
 use crate::platform::window::{self as win, Monitor, Win, ZOrder, wide};
 use crate::recovery;
 use crate::recovery::diary::Diary;
-use crate::recovery::journal::{Journal, journal_path, state_dir};
+use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
 use crate::spaces::Helper;
 use groups::Why;
 use menu::{Choice, Menu};
@@ -38,6 +39,7 @@ use std::io::Write as _;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 use std::{fs, mem, ptr};
+use steer::Steer;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -76,9 +78,16 @@ const FOLLOW_MS: u32 = 40;
 const STALE: Duration = Duration::from_millis(400);
 /// Wait after a display change: Windows is still moving windows.
 const DISPLAY_MS: u32 = 700;
+/// Time between two looks at an application that does not respond.
+const FROZEN_MS: u32 = 250;
+/// Longest wait for a dragged window to reach its last place, if its application responds.
+const LANDING: Duration = Duration::from_millis(1000);
 const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
-pub const CONTROL_CLASS: &str = "TabSpaceControl";
+/// Class of the window that receives the orders of the command line.
+pub fn control_class() -> String {
+    instance_name("TabSpaceControl")
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Timer {
@@ -102,6 +111,8 @@ enum Event {
     Nothing,
     /// The dragged window has moved.
     Moved,
+    /// Its application is done with the request of this number.
+    Answered(Win, usize),
     Tray(u32),
     TaskbarCreated,
     Theme,
@@ -159,8 +170,12 @@ struct Group {
     fullscreen: bool,
     interactive: bool,
     following: bool,
-    /// Window being dragged while all the others wait off-screen.
+    /// Window being dragged, or frozen, while all the others wait off-screen.
     parked: Option<Win>,
+    /// Bar released: the active window still has to reach its last place.
+    landing: Option<Instant>,
+    /// When the active application was seen to stop responding.
+    froze: Option<Instant>,
     watch: Option<watch::Watch>,
     bar_shown: bool,
     tries: u8,
@@ -228,6 +243,8 @@ struct App {
     /// False after a failure of the internal interfaces: the command is then greyed out.
     spaces_ok: bool,
     drag: Option<Drag>,
+    /// Window moved by `drag`, at the pace of its application.
+    steer: Option<Steer>,
     picker: Option<Picker>,
     pending: Option<(Win, Instant)>,
     /// Tab whose close button was just clicked.
@@ -452,6 +469,20 @@ impl App {
                     self.groups[g].watch.iter().for_each(watch::Watch::seen);
                     self.follow(g);
                 }
+                if let Some(s) = self.steer.as_mut() {
+                    s.seen();
+                    self.stats.moves.requests += u64::from(s.push());
+                }
+            }
+            Event::Answered(w, serial) => {
+                if let Some(s) = self.steer.as_mut().filter(|s| s.win == w) {
+                    s.answered(serial);
+                    // Moves of the mouse may still wait behind this answer: ask for where it is now.
+                    match self.drag {
+                        Some(Drag::Group { .. } | Drag::Torn { .. }) => self.on_captured(WM_MOUSEMOVE, win::cursor()),
+                        _ => self.stats.moves.requests += u64::from(s.push()),
+                    }
+                }
             }
             Event::Display => self.on_display(),
             Event::Guard(news) => self.on_guard(news),
@@ -507,7 +538,10 @@ impl App {
         if !taken.is_empty() {
             let text = format!("Shortcuts already taken by another program: {}.", taken.join(", "));
             self.diary.note(&text);
-            self.notify(&text);
+            // A second instance, for tests, always finds them taken.
+            if std::env::var_os("TABSPACE_INSTANCE").is_none() {
+                self.notify(&text);
+            }
         }
     }
 
@@ -541,12 +575,15 @@ impl App {
             {
                 // Late event of a window already replaced; `verify` will settle any doubt.
                 return;
+            } else if self.group_of(w).is_some_and(|g| self.windows_chose(g, w)) {
+                return;
             }
             if let Some(g) = self.group_of(w).filter(|&g| !self.groups[g].minimized) {
                 self.groups[g].tabs.activate(w);
                 if self.groups[g].parked.is_some_and(|lead| lead != w) {
                     // Another tab was chosen in the middle of a drag.
                     self.groups[g].interactive = false;
+                    self.groups[g].landing = None;
                     self.align(g);
                 }
                 self.follow_if_moved(g, w);
@@ -590,8 +627,16 @@ impl App {
         let active = self.groups[g].tabs.active() == w;
         match ev {
             EVENT_OBJECT_DESTROY => self.leave(w, Why::Destroyed),
-            EVENT_OBJECT_HIDE => self.sweep(),
-            EVENT_OBJECT_LOCATIONCHANGE if active => self.follow(g),
+            EVENT_OBJECT_HIDE => {
+                self.sweep();
+                self.on_freeze(w);
+            }
+            EVENT_OBJECT_LOCATIONCHANGE if active => {
+                self.follow(g);
+                if let Some(s) = self.steer.as_mut().filter(|s| s.win == w) {
+                    self.stats.moves.requests += u64::from(s.push());
+                }
+            }
             EVENT_OBJECT_NAMECHANGE => {
                 if self.reg.reread(w) {
                     self.render(g);
@@ -647,8 +692,9 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 /// Runs TabSpace until the user quits.
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
+    let control_class = control_class();
     let classes: [(&str, Proc); 3] =
-        [("TabSpaceBar", bar_proc), ("TabSpacePicker", picker_proc), (CONTROL_CLASS, control_proc)];
+        [("TabSpaceBar", bar_proc), ("TabSpacePicker", picker_proc), (&control_class, control_proc)];
     for (name, proc) in classes {
         let name = wide(name);
         // SAFETY: complete structure, name alive during the call.
@@ -663,7 +709,7 @@ pub fn run() {
             RegisterClassW(&c);
         }
     }
-    let control = create_window(CONTROL_CLASS, WS_EX_TOOLWINDOW);
+    let control = create_window(&control_class, WS_EX_TOOLWINDOW);
     let diary = Diary::new(state_dir());
     diary.note(&format!("TabSpace {} starting", env!("CARGO_PKG_VERSION")));
     let settings = persist::load_settings(&diary);
@@ -682,6 +728,7 @@ pub fn run() {
         ending: false,
         spaces_ok: true,
         drag: None,
+        steer: None,
         picker: None,
         pending: None,
         closing: None,
