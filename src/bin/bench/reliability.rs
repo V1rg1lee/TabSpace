@@ -68,14 +68,14 @@ fn kill(pid: u32) -> bool {
 pub fn guard_relaunched() -> Check {
     let mut s = trio()?;
     let log = diary_len();
-    let me = s.proto.0.id();
+    let me = s.app.0.id();
     let first = guard_of(me).ok_or("guardian not found")?;
     ensure!(kill(first), "guardian not killed");
     ensure!(until(|| diary(log).contains("guardian gone, restarted")), "guardian not restarted: {}", diary(log));
     let second = guard_of(me).ok_or("no new guardian")?;
     ensure!(second != first, "same guardian");
     pause(200);
-    s.proto.0.kill().map_err(|e| e.to_string())?;
+    s.app.0.kill().map_err(|e| e.to_string())?;
     let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start));
     ensure!(until(back), "the second guardian did not return the windows");
     Ok(())
@@ -151,7 +151,7 @@ fn order_of(g: &GroupView) -> Vec<Win> {
 
 /// Groups survive an exit, a crash, then the replacement of a window by another one.
 pub fn remembered() -> Check {
-    let Set { a, b, c, mut proto } = trio()?;
+    let Set { a, b, c, mut app } = trio()?;
     let (from, to) = (one()?.tab_point(2), one()?.tab_point(0));
     drag(from, (to.0 - 20, to.1), 20);
     let want = steady()?;
@@ -161,22 +161,22 @@ pub fn remembered() -> Check {
     click(x, y);
     ensure!(until(|| one().is_ok_and(|g| g.active == Some(a.win))), "click without effect ({})", front());
     let want = steady()?;
-    drop(proto);
+    drop(app);
     ensure!(until(|| a.win.rect() == Some(a.start)), "Alpha not returned at exit");
-    proto = Instance::again();
+    app = Instance::again();
     let g = steady()?;
     ensure!(order_of(&g) == order_of(&want) && g.frame == want.frame, "after exit: {g:?} instead of {want:?}");
     ensure!(g.active == want.active, "active tab lost");
     // Crash: the guardian returns the places, the next start restores the group.
-    proto.0.kill().map_err(|e| e.to_string())?;
+    app.0.kill().map_err(|e| e.to_string())?;
     ensure!(until(|| c.win.rect() == Some(c.start) && !journal_path().exists()), "not returned after the crash");
-    proto = Instance::again();
+    app = Instance::again();
     let g = steady()?;
     ensure!(order_of(&g) == order_of(&want) && g.frame == want.frame, "after the crash: {g:?}");
     // As after a restart of Windows: one of the original windows no longer exists.
-    drop(proto);
+    drop(app);
     drop(a);
-    proto = Instance::again();
+    app = Instance::again();
     ensure!(steady()?.tabs.len() == 2 && dump().contains("awaited=1"), "one window should be awaited");
     let late = TestWindow::new("Retardataire", (300, 200, 500, 380), &[]);
     late.win.activate();
@@ -192,13 +192,13 @@ pub fn remembered() -> Check {
     // Dissolved by the user: forgotten.
     order(&format!("dissolve {}", b.win.0));
     ensure!(until(|| groups().is_empty()) && session_text().is_empty(), "dissolved group still remembered");
-    drop(proto);
+    drop(app);
     Ok(())
 }
 
 /// Windows ends the session: applications leave before us, the group stays remembered.
 pub fn session_end() -> Check {
-    let Set { a, b, c, proto } = trio()?;
+    let Set { a, b, c, app } = trio()?;
     let saved = session_text();
     ensure!(saved.matches("\nf\t").count() == 3, "group not remembered: {saved}");
     tell(WM_QUERYENDSESSION, 0);
@@ -208,7 +208,7 @@ pub fn session_end() -> Check {
     ensure!(session_text() == saved, "windows closed with the session were forgotten");
     tell(WM_ENDSESSION, 0);
     ensure!(c.win.visible(), "Gamma disappeared");
-    drop(proto);
+    drop(app);
     Ok(())
 }
 
@@ -587,7 +587,20 @@ pub fn snap() -> Check {
 
 /// A Windows panel (Start menu, notification) has the keyboard: a click on a tab activates it anyway.
 pub fn shell_panel() -> Check {
-    let panel = || win::foreground().class() == "Windows.UI.Core.CoreWindow";
+    /// Never leaves on screen a panel that the test opened.
+    struct Closed;
+    impl Drop for Closed {
+        fn drop(&mut self) {
+            if panel() {
+                keys(&[VK_LWIN]);
+                until(|| !panel());
+            }
+        }
+    }
+    fn panel() -> bool {
+        win::foreground().class() == "Windows.UI.Core.CoreWindow"
+    }
+    let _closed = Closed;
     if panel() {
         // Menu left open: the Windows key closes it.
         keys(&[VK_LWIN]);
@@ -603,6 +616,11 @@ pub fn shell_panel() -> Check {
         let g = one()?;
         // The first tab: the others may be hidden by the menu.
         let (x, y) = g.tab_point(0);
+        // SAFETY: call without pointer.
+        let under = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
+        // While it opens, the Start menu covers the whole screen for a moment.
+        let free = until(|| Some(under()) == g.bar);
+        ensure!(free, "the panel covers the tab: {} {:?}", under().class(), under().rect());
         click(x, y);
         let done = until(|| win::foreground() == g.tabs[0].0);
         println!("    panel in front: {open} ({front_before}), attempt {i}, tab activated: {done}");
@@ -680,8 +698,8 @@ pub fn endurance() -> Check {
     let names: Vec<String> = wins.iter().map(|&w| name(w)).collect();
     let start: Vec<Option<Rect>> = wins.iter().map(|w| w.rect()).collect();
     let group = || order(&format!("group {}", wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")));
-    let mut proto = (!alone).then(Instance::start);
-    if proto.is_some() {
+    let mut app = (!alone).then(Instance::start);
+    if app.is_some() {
         group();
         pause(900);
     }
@@ -732,18 +750,18 @@ pub fn endurance() -> Check {
             _ if !alone && kills < 3 => {
                 last = "TabSpace killed, repaired, restarted";
                 kills += 1;
-                if let Some(p) = proto.as_mut() {
+                if let Some(p) = app.as_mut() {
                     p.0.kill().map_err(|e| e.to_string())?;
                 }
                 ensure!(until(|| !journal_path().exists()), "the guardian did nothing");
-                proto = Some(Instance::again());
+                app = Some(Instance::again());
             }
             _ => last = "pause",
         }
         pause(350);
     }
     let retries = diary(log).matches("incomplete minimization").count();
-    drop(proto);
+    drop(app);
     pause(900);
     for ((w, n), r) in wins.iter().zip(&names).zip(&start) {
         ensure!(w.exists() && w.visible(), "{n} disappeared at the end\n{}", diary(log));

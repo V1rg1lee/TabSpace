@@ -160,7 +160,7 @@ pub fn drag_and_change() -> Check {
     let all = [s.a.win, s.b.win, s.c.win];
     ensure!(until(|| all.iter().all(|&w| on_screen(w))), "dissolved: {:?}", all.map(|w| w.rect()));
     ensure!(until(|| groups().is_empty()), "the group is still there");
-    ensure!(matches!(s.proto.0.try_wait(), Ok(None)), "TabSpace stopped");
+    ensure!(matches!(s.app.0.try_wait(), Ok(None)), "TabSpace stopped");
     Ok(())
 }
 
@@ -213,14 +213,14 @@ fn crash(without_guard: bool) -> Check {
     let mut h = Hold::title_bar(g.frame);
     h.by(80, 60, 10);
     alone(&g, s.a.win)?;
-    s.proto.0.kill().map_err(|e| e.to_string())?;
-    let _ = s.proto.0.wait();
-    drop(h);
     let t = Instant::now();
+    s.app.0.kill().map_err(|e| e.to_string())?;
+    let _ = s.app.0.wait();
+    drop(h);
     if without_guard {
         pause(400);
         ensure!(!on_screen(s.b.win), "Beta came back on its own: the test proves nothing");
-        s.proto = Instance::start();
+        s.app = Instance::start();
     }
     let all = [&s.a, &s.b, &s.c];
     ensure!(
