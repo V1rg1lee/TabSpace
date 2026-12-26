@@ -459,6 +459,17 @@ pub fn movement() -> Check {
         100.0 * seen as f64 / frames.len() as f64
     );
     if let Some(rest) = rest_bar.filter(|_| bar.is_some()) {
+        // Same rule for every product, whatever stays behind: a single window never looks wider than at rest.
+        let extent = |bar: (i32, i32), row: (i32, i32)| bar.1.max(row.1) - bar.0.min(row.0);
+        let still = extent(rest, rest_group);
+        let mut wider: Vec<f64> = across
+            .iter()
+            .filter(|f| f.bar != (0, 0))
+            .map(|f| f64::from((extent(f.bar, f.group) - still).max(0)))
+            .collect();
+        let apart = wider.iter().filter(|&&p| p > f64::from(TOLERANCE)).count();
+        let share = 100.0 * apart as f64 / wider.len().max(1) as f64;
+        println!("    whole group wider than at rest (px): {}; {share:.0} % of frames", quantiles(&mut wider));
         let mut off: Vec<f64> = across
             .iter()
             .filter(|f| f.bar != (0, 0))
