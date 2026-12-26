@@ -387,7 +387,9 @@ impl App {
             Event::Display => self.on_display(),
             Event::Guard(news) => self.on_guard(news),
             Event::Ending(on) => {
-                self.save_session();
+                if !self.ending {
+                    self.save_session_for_good();
+                }
                 self.ending = on;
                 self.diary.note(if on { "fermeture de la session Windows" } else { "fermeture de session annulée" });
             }

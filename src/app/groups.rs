@@ -205,7 +205,8 @@ impl App {
     fn note_departure(&self, w: Win, why: Why) {
         let Some(m) = self.reg.get(w) else { return };
         let what = match why {
-            Why::Destroyed if !w.exists() => {
+            // Pendant sa destruction, une fenêtre existe encore mais n'a déjà plus de propriétaire.
+            Why::Destroyed if w.owner_ids().0 == 0 => {
                 // Au moment où la fenêtre disparaît, un programme tué paraît encore vivant.
                 let (diary, id, label) = (self.diary.clone(), m.id, m.label());
                 std::thread::spawn(move || {
@@ -312,7 +313,7 @@ impl App {
 
     pub(super) fn quit(&mut self) {
         self.close_picker();
-        self.save_session();
+        self.save_session_for_good();
         self.ending = true;
         for g in self.groups.drain(..) {
             // SAFETY: barre de ce fil, détruite une seule fois.

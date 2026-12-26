@@ -36,7 +36,11 @@ macro_rules! ensure {
     ($cond:expr, $($why:tt)+) => { if !$cond { return Err(format!($($why)+)); } };
 }
 
+mod comparer;
 mod fiabilite;
+
+/// Processus du produit mesuré par `comparer`, dont les fenêtres peuvent aussi être cliquées.
+static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
 
 /// Saisies venues de l'utilisateur, et non du banc.
 static HUMAN: AtomicU32 = AtomicU32::new(0);
@@ -73,11 +77,14 @@ fn watch_user() {
     });
 }
 
-/// Attend 6 s sans saisie. Renonce après 40 s : le PC sert à quelqu'un.
+/// Attend un PC inutilisé : 6 s sans saisie, dans les 40 s. `BANC_CALME` et `BANC_PATIENCE` changent
+/// ces deux durées, en secondes.
 fn wait_idle() {
+    let of = |name: &str, default: u32| env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(default);
+    let (calm, patience) = (of("BANC_CALME", 6), of("BANC_PATIENCE", 40));
     let t = Instant::now();
-    while idle_ms() < 6000 {
-        if t.elapsed().as_secs() > 40 {
+    while idle_ms() < calm * 1000 {
+        if t.elapsed().as_secs() > u64::from(patience) {
             println!("NON LANCÉ : le PC est en cours d'utilisation");
             std::process::exit(3);
         }
@@ -136,7 +143,7 @@ fn keys(codes: &[u16]) {
 /// Refuse d'agir ailleurs que sur les fenêtres du banc : les vôtres ne reçoivent ni clic ni touche.
 fn only_ours(w: Win, what: &str) {
     let class = w.class();
-    if !class.starts_with("TabSpace") {
+    if !class.starts_with("TabSpace") && w.owner_ids().0 != PRODUCT.load(Ordering::Relaxed) {
         println!("ARRÊT : {what} aurait touché une fenêtre « {class} » étrangère au banc");
         button(MOUSEEVENTF_LEFTUP);
         order("quit");
@@ -204,8 +211,11 @@ impl Drop for Guinea {
 
 impl Guinea {
     fn new(title: &str, r: (i32, i32, i32, i32), flags: &[&str]) -> Self {
+        Self::with(&exe("cobaye.exe"), title, r, flags)
+    }
+    fn with(path: &std::path::Path, title: &str, r: (i32, i32, i32, i32), flags: &[&str]) -> Self {
         let pos = [r.0, r.1, r.2, r.3].map(|v| v.to_string());
-        let mut child = Command::new(exe("cobaye.exe"))
+        let mut child = Command::new(path)
             .arg(title)
             .args(pos)
             .args(flags)
@@ -237,6 +247,10 @@ struct Proto(Child);
 
 impl Drop for Proto {
     fn drop(&mut self) {
+        // Déjà mort : l'ordre irait à l'instance suivante.
+        if matches!(self.0.try_wait(), Ok(Some(_))) {
+            return;
+        }
         order("quit");
         if !until(|| matches!(self.0.try_wait(), Ok(Some(_)))) {
             let _ = self.0.kill();
@@ -1097,9 +1111,11 @@ fn main() {
         ("affichage", fiabilite::display_change),
         ("ancrage", fiabilite::snap),
         ("win-d", fiabilite::show_desktop),
+        ("comparer", comparer::compare),
+        ("endurance", fiabilite::endurance),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
-    let timing = want.iter().any(|w| w == "latence");
+    let timing = want.iter().any(|w| w == "latence" || w == "comparer");
     if !timing {
         // Le crochet ajoute un peu de retard à chaque clic : pas pendant une mesure de latence.
         watch_user();

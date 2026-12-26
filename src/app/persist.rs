@@ -53,7 +53,14 @@ impl App {
         SavedGroup { active: g.tabs.active_index(), frame: g.maximized.map_or(g.frame, |m| m.before), slots }
     }
 
-    /// Mémorise les groupes, si leur composition ou leur place a changé.
+    /// Mémorise les groupes une dernière fois, onglet actif compris.
+    pub(super) fn save_session_for_good(&mut self) {
+        self.written.clear();
+        self.save_session();
+    }
+
+    /// Mémorise les groupes, si leur composition ou leur place a changé. Le seul changement d'onglet
+    /// actif n'écrit rien : il est trop fréquent.
     pub(super) fn save_session(&mut self) {
         // Pendant la fermeture de session, les applications partent une à une : ne rien oublier.
         if self.ending {
@@ -79,7 +86,15 @@ impl App {
 
     /// Au lancement : reforme les groupes dont au moins deux fenêtres sont ouvertes, attend les autres.
     pub(super) fn recall(&mut self) {
-        let Ok(text) = fs::read_to_string(session_path()) else { return };
+        let text = match fs::read_to_string(session_path()) {
+            Ok(t) => t,
+            Err(e) if e.kind() == ErrorKind::NotFound => return,
+            Err(e) => {
+                // Mis de côté : la prochaine écriture effacerait les groupes de l'utilisateur.
+                let kept = fs::rename(session_path(), session_path().with_extension("illisible")).is_ok();
+                return self.diary.note(&format!("groupes mémorisés illisibles (copie gardée : {kept}) : {e}"));
+            }
+        };
         let saved = session::parse(&text);
         let open: Vec<Slot> = win::applications().into_iter().filter_map(slot).collect();
         self.waiting = session::plan(saved, &open, self.settings.regroup);

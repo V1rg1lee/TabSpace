@@ -40,7 +40,7 @@ fn tell(message: u32, w: usize) {
     unsafe { SendMessageTimeoutW(control().hwnd(), message, w, 0, SMTO_ABORTIFHUNG, 2000, &mut out) };
 }
 
-fn guard_of(main: u32) -> Option<u32> {
+pub fn guard_of(main: u32) -> Option<u32> {
     let out = Command::new("powershell")
         .args([
             "-NoProfile",
@@ -147,6 +147,11 @@ pub fn remembered() -> Check {
     drag(from, (to.0 - 20, to.1), 20);
     let want = steady()?;
     ensure!(order_of(&want) == [c.win, a.win, b.win], "ordre de départ : {want:?}");
+    // Un simple changement d'onglet n'est écrit qu'à l'arrêt : il doit l'être.
+    let (x, y) = want.tab_point(1);
+    click(x, y);
+    ensure!(until(|| one().is_ok_and(|g| g.active == Some(a.win))), "clic sans effet ({})", front());
+    let want = steady()?;
     drop(proto);
     ensure!(until(|| a.win.rect() == Some(a.start)), "Alpha non rendue à l'arrêt");
     proto = Proto::again();
@@ -520,4 +525,96 @@ fn on_top(w: Win) -> bool {
     // SAFETY: appel sans pointeur.
     let under = unsafe { GetAncestor(WindowFromPoint(POINT { x: (r.l + r.r) / 2, y: r.t + 12 }), GA_ROOT) };
     Win::from_hwnd(under) == w
+}
+
+/// Applications réelles malmenées pendant 50 s : aucune fenêtre ne doit disparaître.
+///
+/// `BANC_FENETRES` donne leurs numéros. Avec `BANC_TEMOIN=1`, les mêmes réductions et agrandissements
+/// sont faits sans TabSpace, pour savoir si une disparition lui est due.
+pub fn endurance() -> Check {
+    let wins: Vec<Win> = env::var("BANC_FENETRES")
+        .unwrap_or_default()
+        .split_whitespace()
+        .filter_map(|v| v.parse().ok())
+        .map(Win)
+        .filter(|w| w.exists())
+        .collect();
+    ensure!(wins.len() > 1, "il faut au moins deux fenêtres réelles, lancées pour l'essai");
+    let alone = env::var_os("BANC_TEMOIN").is_some();
+    let name = |w: Win| {
+        let p = win::process_path(w.owner_ids().0).unwrap_or_default();
+        format!("{} {}", w.0, p.rsplit('\\').next().unwrap_or("?"))
+    };
+    let names: Vec<String> = wins.iter().map(|&w| name(w)).collect();
+    let start: Vec<Option<Rect>> = wins.iter().map(|w| w.rect()).collect();
+    let group = || order(&format!("group {}", wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")));
+    let mut proto = (!alone).then(Proto::start);
+    if proto.is_some() {
+        group();
+        pause(900);
+    }
+    let log = diary_len();
+    let (began, mut seed, mut turns, mut kills) = (Instant::now(), 2026u32, 0, 0);
+    let mut last = "départ";
+    while began.elapsed().as_secs() < 50 {
+        for (w, n) in wins.iter().zip(&names) {
+            ensure!(w.exists(), "tour {turns}, après « {last} » : {n} a disparu.\n{}", diary(log));
+        }
+        seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+        let r = (seed >> 16) as usize;
+        let w = wins[(r >> 3) % wins.len()];
+        turns += 1;
+        match r % 8 {
+            0..=2 if !alone => {
+                last = "clic sur un onglet";
+                if let Some((x, y)) = one().ok().filter(|g| g.shown).map(|g| g.tab_point(r % g.tabs.len())) {
+                    click(x, y);
+                }
+            }
+            3 | 4 => {
+                last = "agrandir puis restaurer";
+                w.show_async(SW_MAXIMIZE);
+                pause(500);
+                w.show_async(SW_RESTORE);
+            }
+            5 | 6 => {
+                last = "réduire puis rappeler";
+                w.show_async(SW_MINIMIZE);
+                if alone {
+                    wins.iter().for_each(|w| w.show_async(SW_MINIMIZE));
+                }
+                ensure!(
+                    until(|| wins.iter().all(|w| w.minimized())),
+                    "tour {turns} : réduction incomplète\n{}",
+                    diary(log)
+                );
+                wins.iter().take(if alone { wins.len() } else { 1 }).for_each(|w| w.show_async(SW_RESTORE));
+            }
+            _ if !alone && kills < 3 => {
+                last = "TabSpace tué, réparé, relancé";
+                kills += 1;
+                if let Some(p) = proto.as_mut() {
+                    p.0.kill().map_err(|e| e.to_string())?;
+                }
+                ensure!(until(|| !journal_path().exists()), "gardien muet");
+                proto = Some(Proto::again());
+            }
+            _ => last = "attente",
+        }
+        pause(350);
+    }
+    let retries = diary(log).matches("réduction incomplète").count();
+    drop(proto);
+    pause(900);
+    for ((w, n), r) in wins.iter().zip(&names).zip(&start) {
+        ensure!(w.exists() && w.visible(), "{n} a disparu à la fin\n{}", diary(log));
+        if !alone && w.rect() != *r {
+            println!("    {n} rendue en {:?} au lieu de {r:?}", w.rect());
+        }
+    }
+    println!(
+        "    {turns} actions sur {} fenêtres, {kills} arrêts brutaux, {retries} relance(s) de réduction",
+        wins.len()
+    );
+    Ok(())
 }
