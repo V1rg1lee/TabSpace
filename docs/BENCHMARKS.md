@@ -97,6 +97,8 @@ Widest frame of the same drag, five windows. The green backdrop is part of the t
 - **The other windows return at the end of the drag**, a few tens of milliseconds after the release, more with a busy
   application. The active window covers them, so nothing shows.
 
+The measurements were made just before a last correction, which only concerns minimization (`quick-return`).
+
 ## Method
 
 `bench movement` drags the active window by its real title bar, with real mouse input: 3 s of fast horizontal sweeps

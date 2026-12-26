@@ -1,4 +1,18 @@
-# bench endurance with real applications, version 0.1.1, corrected test
+# bench endurance with real applications, version 0.1.1, final build
+## with TabSpace, pass 1
+    48 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (54.1 s)
+## with TabSpace, pass 2
+    65 actions on 3 windows, 3 forced stops, 2 minimization retry(ies)
+OK    endurance (53.0 s)
+## with TabSpace, pass 3
+    65 actions on 3 windows, 3 forced stops, 1 minimization retry(ies)
+OK    endurance (52.6 s)
+## with TabSpace, pass 4
+    63 actions on 3 windows, 3 forced stops, 1 minimization retry(ies)
+OK    endurance (52.9 s)
+
+# Before the 'quick-return' correction, corrected test: many more minimization retries
 ## with TabSpace, pass 1
     46 actions on 3 windows, 3 forced stops, 5 minimization retry(ies)
 OK    endurance (54.1 s)

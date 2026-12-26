@@ -32,7 +32,7 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Unplugged screen, change of resolution | simulated announcement: verified; real unplugging: **not verified** |
 | Virtual desktops, four-finger swipe | verified (injected gesture); the bar does not follow the animation |
 | Light and dark theme, accent color | verified by eye on test windows, normal and compact bar; theme change while running: **not verified** |
-| Start menu or notification in front | verified: a click on a tab still activates it |
+| Start menu or notification in front | verified, but the Start menu keeps the keyboard about once in ten runs |
 | High contrast | **not verified** |
 | Alt+Tab, taskbar | show each window of the group; choosing a window activates its tab |
 | Narrator | **not supported**: the bar does not describe itself |

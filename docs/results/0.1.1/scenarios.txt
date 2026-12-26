@@ -1,58 +1,59 @@
-OK    tabs (9.0 s)
-OK    move (9.5 s)
-OK    maximize (8.8 s)
-OK    minimize (8.1 s)
-OK    detach (8.3 s)
-OK    close (7.5 s)
-OK    close-button (8.4 s)
-OK    keyboard (6.2 s)
-OK    compact (6.1 s)
-OK    drag-switch (9.7 s)
-OK    drag-cancel (9.6 s)
-OK    drag-change (10.2 s)
-OK    drag-app-dies (6.8 s)
-    windows returned in 197 ms
-OK    drag-crash (4.4 s)
-    windows returned in 937 ms
-OK    drag-double-crash (5.7 s)
-OK    drag-hung (8.3 s)
-OK    drag-maximized (12.4 s)
-OK    drag-bar (5.9 s)
-    bar apart from the window for 13 ms at most, over 60 moves
-OK    drag-heavy (6.7 s)
-OK    drag-two-groups (7.4 s)
-    guardian: windows returned in 100 ms
-OK    crash (4.6 s)
-OK    double-crash (5.3 s)
-OK    guardian (13.0 s)
-OK    late-guardian (4.2 s)
-OK    stale-journal (3.7 s)
-OK    app-killed (4.8 s)
-OK    hidden (5.7 s)
-    18 minimizations, the longest 789 ms, 3 retry(ies) needed
-OK    minimize-storm (40.4 s)
-OK    quit (5.2 s)
-OK    upgrade (4.4 s)
-OK    remembered (14.1 s)
-OK    session-end (4.8 s)
-OK    exclusion (5.6 s)
-OK    covered (12.1 s)
-OK    awkward (4.6 s)
+OK    tabs (6.8 s)
+OK    move (6.5 s)
+OK    maximize (7.5 s)
+OK    minimize (7.9 s)
+OK    quick-return (24.5 s)
+OK    detach (7.5 s)
+OK    close (7.6 s)
+OK    close-button (7.2 s)
+OK    keyboard (6.5 s)
+OK    compact (5.7 s)
+OK    drag-switch (8.7 s)
+OK    drag-cancel (8.7 s)
+OK    drag-change (9.7 s)
+OK    drag-app-dies (7.0 s)
+    windows returned in 117 ms
+OK    drag-crash (3.6 s)
+    windows returned in 696 ms
+OK    drag-double-crash (4.2 s)
+OK    drag-hung (6.0 s)
+OK    drag-maximized (10.9 s)
+OK    drag-bar (6.6 s)
+    bar apart from the window for 14 ms at most, over 61 moves
+OK    drag-heavy (6.4 s)
+OK    drag-two-groups (7.2 s)
+    guardian: windows returned in 61 ms
+OK    crash (3.7 s)
+OK    double-crash (4.1 s)
+OK    guardian (11.8 s)
+OK    late-guardian (5.1 s)
+OK    stale-journal (4.1 s)
+OK    app-killed (5.5 s)
+OK    hidden (4.8 s)
+    18 minimizations, the longest 913 ms, 2 retry(ies) needed
+OK    minimize-storm (34.9 s)
+OK    quit (6.0 s)
+OK    upgrade (5.2 s)
+OK    remembered (10.6 s)
+OK    session-end (3.4 s)
+OK    exclusion (5.3 s)
+OK    covered (12.3 s)
+OK    awkward (5.1 s)
     screens: 3440 x 1440 at 96 dpi; 1920 x 1080 at 96 dpi; 3440 x 1440 at 96 dpi
-OK    screens (14.5 s)
-OK    display-change (7.3 s)
-OK    rapid (16.8 s)
-OK    click-and-leave (7.8 s)
-    click to active window: median 30.5 ms, 95 % 41.5 ms, max 45.4 ms
-    resize: bar up to date in 31.9 ms on average over 100 steps, largest gap between hidden windows 0 px
-OK    latency (17.5 s)
-OK    picker (5.1 s)
-OK    dialogs (6.6 s)
-OK    helper (19.1 s)
-OK    desktops (12.5 s)
-OK    crash-desktops (6.2 s)
+OK    screens (13.2 s)
+OK    display-change (7.9 s)
+OK    rapid (12.9 s)
+OK    click-and-leave (8.7 s)
+    click to active window: median 39.9 ms, 95 % 60.1 ms, max 187.8 ms
+    resize: bar up to date in 27.4 ms on average over 100 steps, largest gap between hidden windows 0 px
+OK    latency (17.9 s)
+OK    picker (3.9 s)
+OK    dialogs (5.0 s)
+OK    helper (18.0 s)
+OK    desktops (13.3 s)
+OK    crash-desktops (5.7 s)
     3 times forth (6 swipes) and 3 back (6) over Some(3) desktops
-OK    gesture (21.8 s)
+OK    gesture (19.4 s)
     witness left: Rect { l: 0, t: 0, r: 960, b: 1032 }, snapped=true
     witness right: Rect { l: 960, t: 0, r: 1920, b: 1032 }, snapped=true
     witness left up: Rect { l: 0, t: 0, r: 960, b: 516 }, snapped=true
@@ -63,12 +64,24 @@ OK    gesture (21.8 s)
     group left up: bar included Rect { l: 0, t: 0, r: 960, b: 516 }
     group right down: bar included Rect { l: 960, t: 516, r: 1920, b: 1032 }
     group left right: bar included Rect { l: 157, t: 184, r: 943, b: 733 }
-OK    snap (50.1 s)
+OK    snap (52.7 s)
     Win+D 0: minimized [true, true, true], bar visible false
     Win+D 1: minimized [true, true, true], bar visible false
     Win+D 2: minimized [true, true, true], bar visible false
-OK    win-d (21.8 s)
+OK    win-d (19.5 s)
     panel in front: true (in front: 328626 SearchHost.exe Windows.UI.Core.CoreWindow), attempt 0, tab activated: true
-    panel in front: true (in front: 328626 SearchHost.exe Windows.UI.Core.CoreWindow), attempt 1, tab activated: true
-    panel in front: true (in front: 328626 SearchHost.exe Windows.UI.Core.CoreWindow), attempt 2, tab activated: true
-OK    shell-panel (9.1 s)
+    panel in front: true (in front: 328626 SearchHost.exe Windows.UI.Core.CoreWindow), attempt 1, tab activated: false
+FAIL  shell-panel (9.6 s) attempt 1: tab not activated (in front: in front: 66120 StartMenuExperienceHost.exe Windows.UI.Core.CoreWindow)
+
+# shell-panel repeated, 0.1.1 ('run') and 0.1.0 ('base') in turn
+run OK    shell-panel (13.1 s)
+base OK    shell-panel (11.7 s)
+run OK    shell-panel (10.5 s)
+base OK    shell-panel (8.3 s)
+run OK    shell-panel (8.1 s)
+base OK    shell-panel (8.2 s)
+run OK    shell-panel (11.3 s)
+base OK    shell-panel (11.1 s)
+run OK    shell-panel (11.3 s)
+base OK    shell-panel (8.2 s)
+base OK    shell-panel (11.0 s)

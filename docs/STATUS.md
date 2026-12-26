@@ -3,8 +3,8 @@
 ## In short
 
 TabSpace can be **tried daily**, keeping the P1 items below in mind. Several remembered groups, themes, settings,
-exclusions, keyboard Snap and Win+D work. A group now moves as one window. The 49 scenarios pass (three of them on a
-second try, because the computer was in use).
+exclusions, keyboard Snap and Win+D work. A group now moves as one window. On the final build, 49 scenarios
+out of 50 pass; the last one, a click on a tab while the Start menu opens, fails about once in ten runs.
 
 Development branch `fix/group-movement`, not merged into `main`, nothing released.
 
@@ -42,7 +42,7 @@ Each departure is now written in `state\diagnostic.log` with its reason and the 
 **Endurance with real applications**, opened for the test:
 
 - 0.1.0, with Firefox, VS Code, RustyFiles and Calculator: 9 passes completed, 703 actions, 27 forced stops;
-- 0.1.1, with Firefox, VS Code and Calculator: 4 passes out of 4, 236 actions, 12 forced stops.
+- 0.1.1, with Firefox, VS Code and Calculator: 4 passes out of 4, 241 actions, 12 forced stops.
 
 No window lost. The disappearance was therefore not reproduced, which does not prove that it will not come back.
 
@@ -57,6 +57,12 @@ minimization stayed incomplete. On a busier computer it happened in four passes 
 of three with 0.1.0. Each time, the bench asked to minimize a window that was not back on screen yet: Windows ignores
 such a request, and the group then finished coming back, as it should. A user cannot do that. The bench now waits until
 the group is back, and fails if it does not come back.
+
+**A close defect was found on the way and fixed**: TabSpace minimized again, for a moment, a window brought back about a
+quarter of a second after a minimization, because Windows had not announced its return yet. It happened in 4 to 8
+returns out of 24 in the `quick-return` scenario, in 0.1.0 too, and no longer happens. With real
+applications, TabSpace now repeats 4 minimizations in four endurance passes, instead of 38. This very probably explains
+one failure of the `minimize` scenario, seen once in about 130 runs just before the correction.
 
 ## Items to handle, by priority
 
@@ -80,6 +86,7 @@ the group is back, and fails if it does not come back.
 | 9 | F11 in Firefox | not tried in a group |
 | 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
 | 11 | TabSpace **and** its guardian killed during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back |
+| 16 | Click on a tab while the Start menu opens: the menu sometimes keeps the keyboard | once in about ten runs of `shell-panel`; cause unknown |
 | 15 | Tab change slower on a very busy computer (about 40 to 55 ms instead of 13) | same in 0.1.0 |
 
 **P3: comfort**
