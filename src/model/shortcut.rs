@@ -12,6 +12,7 @@ pub enum Action {
     ListTabs,
     NewGroup,
     Spaces,
+    MissionControl,
     Quit,
 }
 
@@ -19,7 +20,7 @@ impl Action {
     /// Every action, with its name in the settings and its shortcut by default.
     ///
     /// No digits: on a French keyboard, AltGr is Ctrl+Alt and types # { [ | @ ].
-    pub const ALL: [(Self, &str, &str); 8] = [
+    pub const ALL: [(Self, &str, &str); 9] = [
         (Self::NextTab, "next-tab", "Ctrl+Alt+Right"),
         (Self::PreviousTab, "previous-tab", "Ctrl+Alt+Left"),
         (Self::MoveTabRight, "move-tab-right", "Ctrl+Alt+Shift+Right"),
@@ -27,6 +28,7 @@ impl Action {
         (Self::ListTabs, "list-tabs", "Ctrl+Alt+Down"),
         (Self::NewGroup, "new-group", "Ctrl+Alt+G"),
         (Self::Spaces, "spaces", "Ctrl+Alt+Up"),
+        (Self::MissionControl, "mission-control", "Ctrl+Alt+M"),
         (Self::Quit, "quit", "Ctrl+Alt+Shift+Q"),
     ];
 }

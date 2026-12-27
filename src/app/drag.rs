@@ -210,7 +210,7 @@ impl App {
     }
 
     /// Keeps the card of the dragged tab beside the pointer.
-    fn carry(&mut self, w: Win, note: String, (x, y): (i32, i32), picture: Picture) {
+    pub(super) fn carry(&mut self, w: Win, note: String, (x, y): (i32, i32), picture: Picture) {
         let dpi = Monitor::at_point(x, y).dpi;
         if self.card.as_ref().is_none_or(|c| !c.shows(w, &note, dpi)) {
             let (icon, title) = match self.reg.get(w) {

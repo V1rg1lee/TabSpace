@@ -49,6 +49,7 @@ macro_rules! ensure {
 mod compare;
 mod demo;
 mod dragging;
+mod mission;
 mod movement;
 mod reliability;
 mod spaces;
@@ -369,6 +370,7 @@ fn order(line: &str) -> bool {
 
 #[derive(Debug, Default, Clone)]
 struct GroupView {
+    id: u32,
     bar: Option<Win>,
     shown: bool,
     max: bool,
@@ -405,6 +407,7 @@ fn groups() -> Vec<GroupView> {
         let get = |k: &str| l.split(' ').find_map(|w| w.strip_prefix(k)).unwrap_or("").to_owned();
         if l.starts_with("group") {
             out.push(GroupView {
+                id: l.split(' ').nth(1).and_then(|n| n.parse().ok()).unwrap_or(0),
                 bar: get("bar=").parse().ok().map(Win),
                 shown: get("shown=") == "true",
                 max: get("max=") == "true",
@@ -1253,6 +1256,16 @@ fn main() {
         ("compare", compare::compare),
         ("instruments", compare::instruments),
         ("thumbnails", thumbnails::states),
+        ("mission-pictures", mission::pictures),
+        ("mission-navigate", mission::navigate),
+        ("mission-search", mission::searches),
+        ("mission-drag-group", mission::drag_groups),
+        ("mission-drag-tab", mission::drag_tabs),
+        ("mission-changes", mission::changes),
+        ("mission-failures", mission::failures),
+        ("mission-screens", mission::screens),
+        ("mission-lasting", mission::lasting),
+        ("mission-measure", mission::measure),
         ("movement", movement::movement),
         ("resize", movement::resizing::resize),
         ("drag-switch", dragging::drag_and_switch),

@@ -174,7 +174,7 @@ impl App {
                 if keep {
                     self.set_name(g, &name);
                 }
-                if had_keyboard {
+                if had_keyboard && self.overview.is_none() {
                     self.groups[g].tabs.active().activate();
                 }
             }
@@ -187,6 +187,7 @@ impl App {
             }
             Named::Space(_) => {}
         }
+        self.back_to_overview(had_keyboard);
     }
 
     pub(super) fn set_name(&mut self, g: usize, name: &str) {

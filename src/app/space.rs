@@ -8,6 +8,7 @@
 
 use super::*;
 use crate::spaces;
+use errand::Errand;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
@@ -40,6 +41,15 @@ pub(super) enum Reply {
     /// New desktop, and whether it is now on screen.
     Created(Option<u128>, bool),
     Renamed(bool),
+    /// New desktop, asked for in Mission Control: the user stays where they are.
+    Added(Option<u128>),
+    Removed(bool),
+    /// Where the windows outside any group are.
+    Placed(Option<Vec<(Win, u128)>>),
+    /// One window is about to move, then is there or not, then is back or not.
+    Lifted(Errand),
+    Landed(Errand, bool),
+    Returned(Errand, bool),
     /// The windows of a failed move were sent back to where they were: all of them, or not.
     Back(u32, Travel, bool),
 }
@@ -62,7 +72,7 @@ pub(super) enum Destination {
 }
 
 /// Group on its way to another desktop. The journal knows where each window was.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub(super) struct Travel {
     to: u128,
     /// Created for this move: removed if the move fails.
@@ -71,7 +81,7 @@ pub(super) struct Travel {
 }
 
 /// On a precise desktop, neither unknown nor shown on all of them.
-fn precise(d: u128) -> bool {
+pub(super) fn precise(d: u128) -> bool {
     d != 0 && !spaces::everywhere(d)
 }
 
@@ -102,8 +112,10 @@ impl App {
             std::thread::sleep(Duration::from_millis(5));
         }
         while let Some(r) = next_reply() {
-            if let Reply::Ready { to: Some(id), fresh: true, .. } = r {
-                self.journal.desktops.push(id);
+            match r {
+                Reply::Ready { to: Some(id), fresh: true, .. } => self.journal.desktops.push(id),
+                Reply::Lifted(e) => self.journal.desktops.extend(e.made()),
+                _ => {}
             }
         }
     }
@@ -155,6 +167,7 @@ impl App {
         }
         // The name of a desktop may have changed.
         self.save_session();
+        self.refresh_overview();
     }
 
     /// The windows were moved without TabSpace: from the Task View, by another program, or by the removal of a desktop.
@@ -192,14 +205,19 @@ impl App {
 
     // --- Moving a group -----------------------------------------------------------------------
 
+    /// True while the group is being moved, on screen or between desktops.
+    pub(super) fn is_busy(&self, g: usize) -> bool {
+        let gr = &self.groups[g];
+        gr.travel.is_some() || gr.interactive || gr.landing.is_some()
+    }
+
     /// Moves a whole group to another desktop, without going there.
     ///
     /// Three steps, each with the windows in a known place: the journal learns where they are, they move, then where they
     /// ended is checked. If one of them did not follow, all come back.
     pub(super) fn send_to_space(&mut self, g: usize, to: Destination) {
         let gr = &self.groups[g];
-        let busy = gr.travel.is_some() || gr.interactive || gr.landing.is_some();
-        if busy || !self.spaces_ok || matches!(to, Destination::Known(d) if d == gr.space) {
+        if self.is_busy(g) || !self.spaces_ok || matches!(to, Destination::Known(d) if d == gr.space) {
             return;
         }
         let (gid, wins) = (gr.id, gr.tabs.items().to_vec());
@@ -291,7 +309,8 @@ impl App {
             }
             self.save_session();
             self.watch_spaces();
-            if self.settings.follow && t.to != self.here() {
+            // In Mission Control, the user is arranging: they go nowhere before they say so.
+            if self.settings.follow && t.to != self.here() && self.overview.is_none() {
                 return self.go_to_space(t.to);
             }
             return self.refocus();
@@ -324,7 +343,7 @@ impl App {
     }
 
     /// The keyboard does not stay with a window that is on another desktop.
-    fn refocus(&self) {
+    pub(super) fn refocus(&self) {
         let front = root_owner(win::foreground());
         if front.exists() && !front.cloaked() {
             return;
@@ -336,6 +355,13 @@ impl App {
 
     pub(super) fn on_reply(&mut self, r: Reply) {
         match r {
+            Reply::Switched(id, ok) if self.arrive(id, ok) => {}
+            Reply::Added(id) => self.space_added(id),
+            Reply::Placed(at) => self.windows_placed(at.unwrap_or_default()),
+            Reply::Removed(ok) => self.space_removed(ok),
+            Reply::Lifted(e) => self.start_errand(e),
+            Reply::Landed(e, there) => self.end_errand(e, there),
+            Reply::Returned(e, back) => self.close_errand(e, back),
             Reply::Located(Some(at)) => self.settle_spaces(&at.into_iter().collect()),
             Reply::Located(None) => self.diary.note("virtual desktops: the place of the groups could not be checked"),
             Reply::Ready { gid, at, to, fresh } => self.start_travel(gid, at, to, fresh),

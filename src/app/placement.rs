@@ -497,6 +497,9 @@ impl App {
             x if x == Shared::Active as usize => return self.save_session_for_good(),
             x if x == Shared::Space as usize => return self.check_spaces(),
             x if x == Shared::Front as usize => return self.check_front(),
+            x if x == Shared::Overview as usize => return self.refresh_overview(),
+            x if x == Shared::Frame as usize => return self.animate_overview(),
+            x if x == Shared::Spring as usize => return self.overview_spring(),
             _ => {}
         }
         let Some(g) = self.index((id >> 2) as u32) else { return };

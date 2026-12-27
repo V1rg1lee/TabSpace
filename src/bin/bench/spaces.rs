@@ -34,6 +34,9 @@ impl Desktops {
         ensure!(sp.current() == Some(before.current()), "the registry names another current desktop");
         Ok(Self { sp, before })
     }
+    pub fn before_count(&self) -> u32 {
+        self.before.desktops().len() as u32
+    }
     pub fn home(&self) -> u128 {
         self.before.current()
     }
@@ -105,12 +108,12 @@ pub fn remove_leftovers() {
     println!("{} desktop(s) of an interrupted test removed", left.len());
 }
 
-fn group_with(w: Win) -> Option<GroupView> {
+pub fn group_with(w: Win) -> Option<GroupView> {
     groups().into_iter().find(|g| g.tabs.iter().any(|t| t.0 == w))
 }
 
 /// Waits for the end of the move of the group of `w`, then checks that all its windows are on `to`.
-fn arrived(d: &Desktops, w: Win, to: u128) -> Result<GroupView, String> {
+pub fn arrived(d: &Desktops, w: Win, to: u128) -> Result<GroupView, String> {
     ensure!(until(|| group_with(w).is_some_and(|g| !g.moving && g.space == to)), "not arrived: {:?}", group_with(w));
     let g = group_with(w).ok_or("group lost")?;
     for t in &g.tabs {
@@ -482,20 +485,25 @@ pub fn desktops_protected() -> Check {
 }
 
 /// Shortcuts of the tests, different from the default ones: the TabSpace in daily use may hold those.
-const KEYS: &str = "next-tab = Ctrl+Alt+F7\nprevious-tab = Ctrl+Alt+F8\nspaces = Ctrl+Alt+F9\n";
+pub const KEYS: &str =
+    "next-tab = Ctrl+Alt+F7\nprevious-tab = Ctrl+Alt+F8\nspaces = Ctrl+Alt+F9\nmission-control = Ctrl+Alt+F10\n";
 const F7: u16 = 0x76;
 const F8: u16 = 0x77;
 const F9: u16 = 0x78;
+pub const F10: u16 = 0x79;
 
-fn chord(key: u16) {
+pub fn chord(key: u16) {
     keys(&[VK_CONTROL, VK_MENU, key]);
 }
 
 /// Starts TabSpace with these settings and groups the windows.
-fn started_with(text: &str, wins: &[&TestWindow]) -> Result<Instance, String> {
+pub fn started_with(text: &str, wins: &[&TestWindow]) -> Result<Instance, String> {
     let _ = fs::remove_file(state_dir().join("groups.txt"));
     write_settings(|s| *s = Settings::parse(text));
     let app = Instance::again();
+    if wins.is_empty() {
+        return Ok(app);
+    }
     let ids: Vec<String> = wins.iter().map(|w| w.win.0.to_string()).collect();
     order(&format!("group {}", ids.join(" ")));
     ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == wins.len() && g.aligned())), "not grouped: {:?}", groups());
@@ -503,7 +511,7 @@ fn started_with(text: &str, wins: &[&TestWindow]) -> Result<Instance, String> {
 }
 
 /// Text of the open name field, empty without one.
-fn field_text() -> String {
+pub fn field_text() -> String {
     let mut text = [0u16; 64];
     let mut n = 0;
     // SAFETY: zero-terminated classes; Windows copies WM_GETTEXT between processes, within the length given.

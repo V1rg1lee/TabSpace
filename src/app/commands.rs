@@ -56,6 +56,7 @@ impl App {
             }
             ("new-space", _) => self.new_space(rest.join(" ")),
             ("spaces", _) => self.open_navigator(),
+            ("mission-control", _) => self.open_overview(),
             // `move 0x1234 0x5678 1`: the first window goes to the group of the second one, at gap 1.
             ("move", Some(w)) => {
                 if let Some(g) = wins.get(1).and_then(|&o| self.group_of(o)) {
@@ -123,6 +124,9 @@ impl App {
                 let v = w.visible_rect().unwrap_or_default();
                 let _ = writeln!(s, "tab {} {},{},{},{} rigid={}", w.0, v.l, v.t, v.r, v.b, self.reg.rigid(*w));
             }
+        }
+        if let Some(o) = &self.overview {
+            o.dump(&mut s);
         }
         s
     }

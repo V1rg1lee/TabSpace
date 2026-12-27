@@ -407,7 +407,14 @@ pub fn serve(args: &[String]) -> bool {
             } else if i == 1 && fault("slow-move") {
                 thread::sleep(Duration::from_millis(1500));
             }
-            s.split_once(':').and_then(|(w, d)| Some(sp.move_window(Win(w.parse().ok()?), hex(d)?))).unwrap_or(false)
+            if rest.len() == 1 && fault("lone-crash") {
+                std::process::abort();
+            }
+            let moved = s.split_once(':').and_then(|(w, d)| Some(sp.move_window(Win(w.parse().ok()?), hex(d)?)));
+            if rest.len() == 1 && fault("lone-slow") {
+                thread::sleep(Duration::from_millis(1500));
+            }
+            moved.unwrap_or(false)
         }),
         "remove" => {
             let mut ids = rest.iter().filter_map(|s| hex(s));

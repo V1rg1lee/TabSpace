@@ -36,7 +36,7 @@ pub fn control() -> Win {
     Win::from_hwnd(unsafe { FindWindowW(win::wide(&tabspace::app::control_class()).as_ptr(), std::ptr::null()) })
 }
 
-fn tell(message: u32, w: usize) {
+pub fn tell(message: u32, w: usize) {
     let mut out = 0;
     // SAFETY: message without pointer to the control window of the bench's TabSpace.
     unsafe { SendMessageTimeoutW(control().hwnd(), message, w, 0, SMTO_ABORTIFHUNG, 2000, &mut out) };

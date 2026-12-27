@@ -51,7 +51,7 @@ impl Drop for Card {
 }
 
 /// True if the application lets its content be shown elsewhere than in its own window.
-fn may_show(w: Win) -> bool {
+pub(super) fn may_show(w: Win) -> bool {
     let mut affinity = 0;
     // SAFETY: `affinity` is valid for writing.
     unsafe { GetWindowDisplayAffinity(w.hwnd(), &mut affinity) == 0 || affinity == WDA_NONE }
