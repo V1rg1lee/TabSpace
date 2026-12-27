@@ -25,6 +25,7 @@ use std::{env, ffi::c_void, fs::File, mem, ptr, thread};
 use windows_sys::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, CLSCTX_LOCAL_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
 };
+use windows_sys::Win32::System::Diagnostics::Debug::{SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode};
 use windows_sys::Win32::System::JobObjects::{
     AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject,
@@ -372,6 +373,10 @@ impl Helper {
 
 /// Body of the helper process. False on failure.
 pub fn serve(args: &[String]) -> bool {
+    // Without this, the report that Windows writes about a crash keeps the dead process for one to four seconds, and
+    // TabSpace would wait for it.
+    // SAFETY: changes only how this process ends if it fails.
+    unsafe { SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX) };
     match env::var("TABSPACE_FAULT").as_deref() {
         Ok("crash") => std::process::abort(),
         Ok("hang") => thread::sleep(Duration::from_secs(20)),
