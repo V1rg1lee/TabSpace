@@ -69,6 +69,7 @@ This part is written from the program itself, and a test fails when it is out of
 | `groups.new` | New group. Opens the list of the windows that can be put together |  |  | `Ctrl+Alt+G` |
 | `groups.activate` | Go to a group. Brings a group to the front, in any Space | group |  |  |
 | `groups.last-used` | Go to the last group. Goes back to the group in use before this one |  |  |  |
+| `groups.toggle-taskbar-grouping` | One taskbar button for the group, or one per window. Only for this group, whatever the settings say |  | a group in front |  |
 | `groups.add-windows` | Add windows to the group. Opens the list of the windows that can join this group |  | a group in front |  |
 | `groups.open-application` | Open an application in the group. Starts an application whose window becomes a tab | application | a group in front |  |
 | `groups.rename` | Name the group. Gives this group a name |  | a group in front |  |
@@ -141,6 +142,8 @@ This part is written from the program itself, and a test fails when it is out of
 | `settings.pause-inputs` | Pause or resume corners, edges and gestures. They do nothing until you resume them, or restart TabSpace |  |  |  |
 | `settings.integration` | Switcher and Windows. Settings of the switcher, and what TabSpace takes over from Windows |  |  |  |
 | `settings.toggle-alt-tab` | Give Alt+Tab to TabSpace, or back to Windows. With TabSpace, Alt+Tab goes through the groups |  |  |  |
+| `settings.toggle-taskbar` | One taskbar button per group, or per window. Applies to every group that has no choice of its own |  |  |  |
+| `settings.reset-integration` | Give everything back to Windows. Alt+Tab and the taskbar are as without TabSpace. Groups and workspaces stay |  |  |  |
 
 ### Application
 

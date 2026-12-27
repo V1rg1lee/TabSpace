@@ -413,6 +413,8 @@ struct App {
     next_id: u32,
     reg: Registry,
     journal: Journal,
+    /// Windows that refused to share the button of their group in the taskbar. Not asked again.
+    undressable: Vec<Identity>,
     diary: Diary,
     settings: Settings,
     /// Remembered groups that still miss some windows.
@@ -1235,7 +1237,13 @@ pub fn run() {
         groups: Vec::new(),
         next_id: FIRST_GROUP,
         reg: Registry::default(),
-        journal: Journal { owner: win::process_birth(me).map(|b| (me, b)), ..Journal::default() },
+        journal: Journal {
+            owner: win::process_birth(me).map(|b| (me, b)),
+            // What the last run could not put back is tried again with the first change.
+            taskbar: Journal::load(&journal_path()).map(|j| j.taskbar).unwrap_or_default(),
+            ..Journal::default()
+        },
+        undressable: Vec::new(),
         diary,
         theme: Theme::current(settings.theme),
         settings,

@@ -96,6 +96,9 @@ pub const SIZES: [(&str, BarSize); 3] =
     [("normal", BarSize::Normal), ("compact", BarSize::Compact), ("icons", BarSize::Icons)];
 pub const HIDINGS: [(&str, Hiding); 2] = [("never", Hiding::Never), ("always", Hiding::Always)];
 
+/// One button in the taskbar for a group, or one for each window.
+const ONE_BUTTON: [(&str, bool); 2] = [("one", true), ("each", false)];
+
 /// Value of a word in one of these tables.
 pub fn named<T: Copy>(table: &[(&str, T)], word: &str) -> Option<T> {
     table.iter().find(|(n, _)| *n == word).map(|(_, v)| *v)
@@ -151,6 +154,8 @@ pub struct Look {
     pub hiding: Option<Hiding>,
     /// Above the windows of the other applications.
     pub on_top: bool,
+    /// One button in the taskbar for the whole group.
+    pub taskbar: Option<bool>,
 }
 
 impl Look {
@@ -162,6 +167,7 @@ impl Look {
             ("bar", self.size.map(|t| name_of(&SIZES, &t))),
             ("hide", self.hiding.map(|t| name_of(&HIDINGS, &t))),
             ("on-top", self.on_top.then_some("yes")),
+            ("taskbar", self.taskbar.map(|t| name_of(&ONE_BUTTON, &t))),
         ];
         all.into_iter().filter_map(|(k, v)| Some((k, v?))).collect()
     }
@@ -174,6 +180,7 @@ impl Look {
             "bar" => self.size = named(&SIZES, value),
             "hide" => self.hiding = named(&HIDINGS, value),
             "on-top" => self.on_top = value == "yes",
+            "taskbar" => self.taskbar = named(&ONE_BUTTON, value),
             _ => return false,
         }
         true
@@ -198,6 +205,7 @@ mod tests {
             size: Some(BarSize::Icons),
             hiding: Some(Hiding::Always),
             on_top: true,
+            taskbar: Some(false),
         };
         let mut back = Look::default();
         assert!(look.lines().iter().all(|(k, v)| back.read(k, v)));

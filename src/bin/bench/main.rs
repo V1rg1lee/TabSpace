@@ -61,6 +61,7 @@ mod shortcuts;
 mod spaces;
 mod switching;
 mod tabs;
+mod taskbars;
 mod thumbnails;
 mod workspaces;
 
@@ -1404,6 +1405,13 @@ fn main() {
         ("alt-tab", switching::alt_tab_taken),
         ("alt-tab-left", switching::alt_tab_left),
         ("alt-tab-crash", switching::alt_tab_crash),
+        ("taskbar", taskbars::one_button),
+        ("taskbar-merge", taskbars::merged_and_closed),
+        ("taskbar-crash", taskbars::crash),
+        ("taskbar-refused", taskbars::refused),
+        ("taskbar-others", taskbars::others),
+        ("taskbar-spaces", taskbars::over_spaces),
+        ("taskbar-cost", taskbars::cost),
         ("command-line", commanding::command_line),
         ("shortcut-manager", shortcuts::manage),
         ("shortcut-targets", shortcuts::targets),

@@ -4,6 +4,7 @@
 
 use crate::model::geom::Rect;
 use crate::platform::window::Win;
+use crate::recovery::dressed::Dressed;
 use std::path::{Path, PathBuf};
 use std::{env, fs, io};
 
@@ -42,6 +43,8 @@ pub struct Journal {
     pub entries: Vec<Entry>,
     /// Virtual desktops created for a move that has not ended.
     pub desktops: Vec<u128>,
+    /// Windows that share the button of their group in the taskbar. Kept until what they said before is back.
+    pub taskbar: Vec<Dressed>,
 }
 
 /// State folder: `TABSPACE_DIR`, else `state` next to the executable.
@@ -86,6 +89,9 @@ impl Journal {
         for d in &self.desktops {
             s += &format!("d {d:x}\n");
         }
+        for b in &self.taskbar {
+            s += &format!("b {}\n", b.encode());
+        }
         s + "end\n"
     }
 
@@ -101,6 +107,7 @@ impl Journal {
                     let of = |e: &&mut Entry| win.parse() == Ok(e.win.0);
                     out.entries.iter_mut().filter(of).for_each(|e| e.raised = true);
                 }
+                ["b", rest @ ..] => out.taskbar.extend(Dressed::decode(rest)),
                 ["d", id] => out.desktops.extend(u128::from_str_radix(id, 16)),
                 _ => {}
             }
@@ -108,17 +115,21 @@ impl Journal {
         out
     }
 
+    fn is_empty(&self) -> bool {
+        self.entries.is_empty() && self.desktops.is_empty() && self.taskbar.is_empty()
+    }
+
     /// Reads the journal; `None` if it does not exist or contains nothing.
     pub fn load(path: &Path) -> Option<Self> {
         let j = Self::parse(&fs::read_to_string(path).ok()?);
-        (!j.entries.is_empty() || !j.desktops.is_empty()).then_some(j)
+        (!j.is_empty()).then_some(j)
     }
 
     /// Writes the journal, or removes it if it is empty.
     ///
     /// # Errors Any file system error. The caller must then change no window.
     pub fn save(&self, path: &Path) -> io::Result<()> {
-        if self.entries.is_empty() && self.desktops.is_empty() {
+        if self.is_empty() {
             return match fs::remove_file(path) {
                 Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
                 _ => Ok(()),
@@ -157,6 +168,7 @@ fn parse_entry(f: &[&str]) -> Option<Entry> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::recovery::dressed::dress;
 
     fn sample() -> Journal {
         let e = |w, show| Entry {
@@ -173,6 +185,13 @@ mod tests {
             owner: Some((4242, 133_000_000_001)),
             entries: vec![e(65_552, Show::Normal), e(7, Show::Maximized), e(9, Show::Minimized)],
             desktops: vec![0x1234_5678],
+            taskbar: vec![Dressed {
+                win: Win(7),
+                pid: 42,
+                born: 133_000_000_000,
+                before: Default::default(),
+                wrote: dress(9, "Work | home", None, true),
+            }],
         }
     }
 
@@ -189,6 +208,15 @@ mod tests {
             let whole = text[..cut].lines().filter(|l| l.starts_with("w ")).count();
             assert!(got.entries.len() + 1 >= whole, "cut at {cut}");
         }
+    }
+
+    #[test]
+    fn a_record_of_the_taskbar_alone_is_kept() {
+        let p = env::temp_dir().join(format!("tabspace-test-b-{}.txt", std::process::id()));
+        let j = Journal { taskbar: sample().taskbar, ..Journal::default() };
+        j.save(&p).expect("write");
+        assert_eq!(Journal::load(&p), Some(j));
+        Journal::default().save(&p).expect("removal");
     }
 
     #[test]

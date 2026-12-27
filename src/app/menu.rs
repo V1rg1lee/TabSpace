@@ -326,6 +326,11 @@ impl App {
                     hide(Some(Hiding::Always), "Until the pointer comes"),
                 ],
             ),
+            Item::Option(
+                Choice::Run(Id::TaskbarGroup.into()),
+                "One button in the taskbar".into(),
+                self.has_one_button(g),
+            ),
         ]
     }
 
@@ -607,6 +612,9 @@ impl App {
         }
         if self.settings.alt_tab != before.alt_tab {
             self.mind_alt_tab();
+        }
+        if self.settings.taskbar != before.taskbar {
+            self.mind_taskbar();
         }
         if self.settings.quiet() != before.quiet() {
             self.mind_front();

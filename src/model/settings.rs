@@ -137,6 +137,8 @@ pub struct Settings {
     pub switch_images: bool,
     /// Alt+Tab opens the switcher instead of the one of Windows. This needs a hook of the keyboard.
     pub alt_tab: bool,
+    /// A group has one button in the taskbar, unless its look says otherwise.
+    pub taskbar: bool,
     /// Names of executables in lower case, sorted.
     excluded: Vec<String>,
     /// Colors of the tabs of an application, by name of executable in lower case, sorted.
@@ -178,6 +180,7 @@ impl Default for Settings {
             switch_all: false,
             switch_images: true,
             alt_tab: false,
+            taskbar: false,
             excluded: Vec::new(),
             tints: Vec::new(),
             unknown: Vec::new(),
@@ -312,6 +315,7 @@ impl Settings {
                 "switcher-spaces" => read(&REACH, word, &mut s.switch_all),
                 "switcher-previews" => read(&SWITCH, word, &mut s.switch_images),
                 "alt-tab" => read(&SWITCH, word, &mut s.alt_tab),
+                "taskbar-groups" => read(&SWITCH, word, &mut s.taskbar),
                 name => {
                     said.extend(NEWCOMERS.into_iter().filter(|id| id.get().key == Some(name)));
                     s.set_shortcut(name, word)
@@ -366,6 +370,7 @@ impl Settings {
              # switcher-spaces: current, all\nswitcher-spaces = {}\n\
              # switcher-previews: the switcher shows the windows as they are now\nswitcher-previews = {}\n\
              # alt-tab: yes gives Alt+Tab to the switcher of TabSpace, no leaves it to Windows\nalt-tab = {}\n\
+             # taskbar-groups: yes gives each group one button in the taskbar, no leaves one to each window\ntaskbar-groups = {}\n\
              # One line `quiet = program.exe shortcuts corners edges gestures` per application left alone by some of them.\n\
              # One line `color = program.exe blue` per application whose tabs have a color.\n\
              # One line `exclude = program.exe` per application never to be grouped.\n",
@@ -397,6 +402,7 @@ impl Settings {
             name(&REACH, &self.switch_all),
             name(&SWITCH, &self.switch_images),
             name(&SWITCH, &self.alt_tab),
+            name(&SWITCH, &self.taskbar),
         );
         for b in &self.bindings {
             t += &format!("bind = {b}\n");
@@ -697,12 +703,12 @@ mod tests {
         let old = "palette = Ctrl+Alt+P\npreviews = no\nrecent-commands = no\ncorners = yes\n";
         let s = Settings::parse(old);
         assert_eq!((s.keys(Id::Switcher), s.previews, s.inputs.corners), ("Ctrl+Alt+S".into(), false, true));
-        assert!(!s.alt_tab && !s.switch_all && s.switch_images);
+        assert!(!s.alt_tab && !s.taskbar && !s.switch_all && s.switch_images);
         assert_eq!(Settings::parse(&s.to_text()), s);
         let s = Settings::parse("rename-tab = Ctrl+Alt+S\n");
         assert_eq!((s.keys(Id::Switcher), s.keys(Id::RenameTab)), ("none".into(), "Ctrl+Alt+S".into()));
-        let s = Settings::parse("alt-tab = yes\nswitcher-spaces = all\nswitcher-previews = no\n");
-        assert!(s.alt_tab && s.switch_all && !s.switch_images);
+        let s = Settings::parse("alt-tab = yes\ntaskbar-groups = yes\nswitcher-spaces = all\nswitcher-previews = no\n");
+        assert!(s.alt_tab && s.taskbar && s.switch_all && !s.switch_images);
         assert_eq!(Settings::parse(&s.to_text()), s);
     }
 

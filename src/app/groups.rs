@@ -672,8 +672,8 @@ impl App {
             hovering::end_bar(g.bar);
         }
         self.end_moves();
-        recovery::recover(&self.journal, &self.diary);
-        self.journal = Journal::default();
+        let (_, taskbar) = recovery::recover(&self.journal, &self.diary);
+        self.journal = Journal { taskbar, ..Journal::default() };
         self.save_journal();
         self.diary.note("normal exit");
         self.tray(NIM_DELETE);

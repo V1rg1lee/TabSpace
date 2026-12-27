@@ -140,6 +140,7 @@ ids!(
     NewGroup,
     ActivateGroup,
     LastGroup,
+    TaskbarGroup,
     NextGroup,
     PreviousGroup,
     AddWindows,
@@ -182,6 +183,8 @@ ids!(
     HoldInputs,
     Integration,
     ToggleAltTab,
+    ToggleTaskbar,
+    NoIntegration,
     ForgetRecent,
     Quit,
 );
@@ -351,6 +354,8 @@ pub const ALL: &[Command] = &{
         .words("switch find").takes(Takes::Group),
     new(Id::LastGroup, "groups.last-used", Groups, "Go to the last group", "Goes back to the group in use before this one.")
         .words("previous recent back toggle"),
+    new(Id::TaskbarGroup, "groups.toggle-taskbar-grouping", Groups, "One taskbar button for the group, or one per window", "Only for this group, whatever the settings say.")
+        .words("explorer combine").needs(Needs::Group),
     new(Id::NextGroup, "switcher.next-group", Navigation, "Next group", "Goes through the groups, always in the same order.")
         .words("cycle forward"),
     new(Id::PreviousGroup, "switcher.previous-group", Navigation, "Previous group", "Goes through the groups the other way.")
@@ -441,6 +446,10 @@ pub const ALL: &[Command] = &{
         .words("alt tab taskbar options preferences"),
     new(Id::ToggleAltTab, "settings.toggle-alt-tab", Settings, "Give Alt+Tab to TabSpace, or back to Windows", "With TabSpace, Alt+Tab goes through the groups.")
         .words("switcher keyboard replace"),
+    new(Id::ToggleTaskbar, "settings.toggle-taskbar", Settings, "One taskbar button per group, or per window", "Applies to every group that has no choice of its own.")
+        .words("explorer grouping combine"),
+    new(Id::NoIntegration, "settings.reset-integration", Settings, "Give everything back to Windows", "Alt+Tab and the taskbar are as without TabSpace. Groups and workspaces stay.")
+        .words("disable stop taskbar alt tab"),
 
     new(Id::ForgetRecent, "application.forget-recent", Application, "Forget the recent commands", "Empties the list of the commands last used in the palette.")
         .words("clear history privacy"),

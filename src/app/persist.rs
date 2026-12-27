@@ -87,6 +87,7 @@ impl App {
         if self.ending {
             return;
         }
+        self.mind_taskbar();
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
         all.extend(self.waiting.iter().filter(|a| a.gid.is_none()).map(|a| a.saved().clone()));
         let same = all.len() == self.written.len()

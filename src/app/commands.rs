@@ -276,6 +276,7 @@ impl App {
             }
         }
         self.dump_draft(&mut s);
+        self.dump_taskbar(&mut s);
         if let Some(m) = &self.manager {
             m.dump(&mut s);
         }

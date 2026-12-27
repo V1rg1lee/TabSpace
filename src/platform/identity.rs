@@ -2,7 +2,9 @@
 
 use crate::model::app_id::{App, AppId, FOLDERS, expand, is_place, is_program, shorten};
 use crate::model::look::Marks;
+use crate::platform::taskbar;
 use crate::platform::window::{Handle, Win, open_process, process_path, wide};
+use crate::recovery::dressed::OURS;
 use crate::recovery::isolation;
 use std::ffi::c_void;
 use std::path::{Path, PathBuf};
@@ -19,37 +21,43 @@ use windows_sys::Win32::UI::Shell::ApplicationActivationManager;
 use windows_sys::Win32::UI::Shell::PropertiesSystem::SHGetPropertyStoreForWindow;
 use windows_sys::core::GUID;
 
-type Raw = *mut c_void;
+pub(super) type Raw = *mut c_void;
 
-const STORE_IID: GUID = GUID::from_u128(0x886d8eeb_8cf2_4446_8d02_cdba1dbdcf99);
+pub(super) const STORE_IID: GUID = GUID::from_u128(0x886d8eeb_8cf2_4446_8d02_cdba1dbdcf99);
 const ACTIVATION_IID: GUID = GUID::from_u128(0x2e941141_7f97_4756_ba1d_9decde894a3d);
 /// `CreateProcess` refuses a program that asks for administrator rights.
 const NEEDS_ELEVATION: i32 = 740;
 
 /// PROPERTYKEY.
 #[repr(C)]
-struct Key {
-    set: GUID,
-    id: u32,
+pub(super) struct Key {
+    pub set: GUID,
+    pub id: u32,
 }
 
-/// PROPVARIANT, of which only the texts are read.
+/// PROPVARIANT, of which only texts and switches are read. `text` holds the value of the others.
 #[repr(C)]
-struct Value {
-    kind: u16,
+pub(super) struct Value {
+    pub kind: u16,
     reserved: [u16; 3],
-    text: *mut u16,
+    pub text: *mut u16,
     more: usize,
 }
 
+impl Value {
+    pub const fn empty() -> Self {
+        Self { kind: 0, reserved: [0; 3], text: ptr::null_mut(), more: 0 }
+    }
+}
+
 const MODEL_KEY: Key = Key { set: GUID::from_u128(0x9f4c2855_9f79_4b39_a8d0_e1d42de1d5f3), id: 5 };
-const VT_LPWSTR: u16 = 31;
+pub(super) const VT_LPWSTR: u16 = 31;
 
 /// Method `i` of a COM object.
 ///
 /// # Safety
 /// `object` is alive, and `F` is the exact signature of its method at index `i`.
-unsafe fn method<F: Copy>(object: Raw, i: usize) -> F {
+pub(super) unsafe fn method<F: Copy>(object: Raw, i: usize) -> F {
     // SAFETY: a COM object starts with a pointer to its method table; the caller guarantees the rest.
     unsafe { (*object.cast::<*const *const c_void>()).add(i).cast::<F>().read() }
 }
@@ -59,7 +67,7 @@ fn model_of_window(w: Win) -> Option<String> {
     type GetValue = unsafe extern "system" fn(Raw, *const Key, *mut Value) -> i32;
     type Release = unsafe extern "system" fn(Raw) -> u32;
     let mut store: Raw = ptr::null_mut();
-    let mut v = Value { kind: 0, reserved: [0; 3], text: ptr::null_mut(), more: 0 };
+    let mut v = Value::empty();
     // SAFETY: IPropertyStore: Release at index 2, GetValue at index 5. The text belongs to us and is freed once, after
     // having been read up to its zero.
     unsafe {
@@ -74,6 +82,10 @@ fn model_of_window(w: Win) -> Option<String> {
         let n = (0..1000).take_while(|&i| *v.text.add(i) != 0).count();
         let text = String::from_utf16_lossy(slice::from_raw_parts(v.text, n));
         CoTaskMemFree(v.text.cast());
+        if text.starts_with(OURS) {
+            // The one of its group: the application is still itself.
+            return taskbar::original_model(w);
+        }
         Some(text).filter(|t| !t.is_empty())
     }
 }

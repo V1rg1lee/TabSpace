@@ -366,6 +366,12 @@ impl App {
                 return self.go_to_window(self.groups[g].tabs.active());
             }
             Id::LastGroup => return self.go_to_group(self.last_group()),
+            Id::TaskbarGroup => {
+                let g = target?.g;
+                let on = !self.has_one_button(g);
+                let own = (on != self.settings.taskbar).then_some(on);
+                self.change_look(g, |l| l.taskbar = own);
+            }
             Id::NextGroup => return self.go_to_group(self.group_beside(false)),
             Id::PreviousGroup => return self.go_to_group(self.group_beside(true)),
             Id::AddWindows => self.open_picker(Some(self.groups[target?.g].id), &[]),
@@ -482,6 +488,19 @@ impl App {
             }
             Id::ForgetRecent => self.forget_recent(),
             Id::Integration => self.open_manager(Page::Integration),
+            Id::ToggleTaskbar => {
+                self.set(|s| s.taskbar = !s.taskbar);
+                self.refresh_manager();
+                self.say(if self.settings.taskbar {
+                    "Each group has one button in the taskbar."
+                } else {
+                    "Each window has its own button in the taskbar again."
+                });
+            }
+            Id::NoIntegration => {
+                self.change_integration(integration::Change::Nothing);
+                self.say("Alt+Tab and the taskbar are the ones of Windows again.");
+            }
             Id::ToggleAltTab => {
                 self.set(|s| s.alt_tab = !s.alt_tab);
                 self.refresh_manager();
