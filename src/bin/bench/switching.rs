@@ -338,9 +338,7 @@ pub fn over_screens() -> Check {
         println!("    skipped: a single screen");
         return Ok(());
     }
-    let on = |m: &Monitor, name: &str, x: i32| {
-        TestWindow::new(name, (m.work.l + x, m.work.t + 160, 560, 380), &[])
-    };
+    let on = |m: &Monitor, name: &str, x: i32| TestWindow::new(name, (m.work.l + x, m.work.t + 160, 560, 380), &[]);
     let [a, b] = [("Alpha", 100), ("Beta", 200)].map(|(n, x)| on(&all[0], n, x));
     let d = on(&all[1], "Delta", 120);
     let app = started_with("switcher = Ctrl+Alt+F9\n", &[&a, &b])?;

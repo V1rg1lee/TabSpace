@@ -3,7 +3,9 @@
 use super::dragging::Hold;
 use super::*;
 use tabspace::model::settings::Settings;
+use tabspace::platform::taskbar;
 use tabspace::platform::window::process_birth;
+use tabspace::recovery::dressed::MODEL;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_SHIFT};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     SMTO_ABORTIFHUNG, SW_HIDE, SW_SHOW, SendMessageTimeoutW, WM_DISPLAYCHANGE, WM_ENDSESSION, WM_QUERYENDSESSION,
@@ -869,9 +871,20 @@ pub fn endurance() -> Check {
     let start: Vec<Option<Rect>> = wins.iter().map(|w| w.rect()).collect();
     let group = || order(&format!("group {}", wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")));
     let mut app = (!alone).then(Instance::start);
+    // What each application says to the taskbar by itself. Real ones have an identifier of their own.
+    let buttons: Vec<_> = wins.iter().map(|&w| taskbar::said(w)).collect();
+    let given_back = |when: &str| -> Check {
+        for ((&w, n), b) in wins.iter().zip(&names).zip(&buttons) {
+            ensure!(taskbar::said(w) == *b, "{when}: {n} says {:?} to the taskbar instead of {b:?}", taskbar::said(w));
+        }
+        Ok(())
+    };
     if app.is_some() {
+        order("set taskbar-groups yes");
         group();
         pause(900);
+        let ours = |&w: &Win| taskbar::said(w).is_some_and(|v| v[MODEL].is_ours());
+        ensure!(until(|| wins.iter().all(ours)), "not one button for the group");
     }
     let log = diary_len();
     let (began, mut seed, mut turns, mut kills) = (Instant::now(), 2026u32, 0, 0);
@@ -931,6 +944,7 @@ pub fn endurance() -> Check {
                     p.0.kill().map_err(|e| e.to_string())?;
                 }
                 ensure!(until(|| !journal_path().exists()), "the guardian did nothing");
+                given_back("after a forced stop")?;
                 app = Some(Instance::again());
             }
             _ => last = "pause",
@@ -946,6 +960,7 @@ pub fn endurance() -> Check {
             println!("    {n} returned at {:?} instead of {r:?}", w.rect());
         }
     }
+    given_back("at the end")?;
     println!("    {turns} actions on {} windows, {kills} forced stops, {retries} minimization retry(ies)", wins.len());
     Ok(())
 }
