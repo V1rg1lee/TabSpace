@@ -4,7 +4,8 @@
 
 Grouped windows stay **independent**. TabSpace stacks them in the same place and puts a tab bar just behind the
 active window, which covers 10 logical pixels of it. No window is hidden, attached, owned or modified from the
-inside: no injection, no driver, no administrator rights.
+inside: no injection, no driver, no administrator rights. One option writes something on the windows, four properties that the
+taskbar reads: see [Taskbar](#taskbar).
 
 Intended consequence: if TabSpace disappears at any time, the applications stay open and usable. All that is left
 is to give them their place back.
@@ -40,17 +41,23 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/command` | **The registry**: every command, its name, what it needs and is given | none |
 | `model/search`, `model/recent` | Search shared by the palette and the pages; pinned and last commands | none |
 | `model/input` | Corners, edges, gestures: where, how long, which way; applications left alone | none |
+| `model/history` | Groups and windows, last used first. In memory only, 64 at most | none |
+| `model/switcher`, `model/alt_tab` | Tiles and moves of the switcher; which keys Alt+Tab keeps | none |
+| `model/ico` | Icon files: checked, or built | none |
 | `model/line` | Words of `tabspace-cli`, its answers and results | none |
 | `platform/identity` | Identifier of an application, place of its program, start of a missing one | shell32, packages |
 | `platform/screens`, `platform/files` | Description of the screens; dialogs to choose a file | user32, comdlg32 |
 | `platform/dropping` | Hears what another program carries over the bars. Reads nothing, accepts nothing | ole32 |
 | `platform/keyboard` | Keys held now, characters of `AltGr` | user32 |
 | `platform/edge` | The wheel, only while the pointer is on an edge that does something | mouse hook |
+| `platform/alt_tab` | Alt+Tab, only if the user gives it to TabSpace | keyboard hook |
+| `platform/taskbar` | What a window tells the taskbar: read, written, put back | shell32 |
 | `platform/ask` | Question of `tabspace-cli` to the running TabSpace, and its answer | `WM_COPYDATA` |
 | `platform/startup` | Start with Windows, when the user asks for it | registry |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
 | `platform/gfx`, `icon`, `theme` | Drawing, owned icons, colors of Windows | gdi32, shell32 |
 | `recovery/journal` | Original state, written **before** any change | files |
+| `recovery/dressed` | What a window said to the taskbar before, and what must go back | none |
 | `recovery/legacy` | Data of version 0.1.0 | files |
 | `recovery/diary` | Diagnostic log, without window titles | files |
 | `spaces` | Virtual desktops, in a **helper process** | COM, partly undocumented |
@@ -75,6 +82,9 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/palette`, `app/hint` | Command palette; short words on the screen | user32 |
 | `app/key_pages`, `app/input_pages` | Pages of the shortcuts, then of the corners, edges and gestures | |
 | `app/pointing` | What the pointer starts | user32 |
+| `app/switcher` | The switcher: tiles, tabs, images, keyboard, mouse | user32, dwmapi |
+| `app/integration` | Page of the integration; Alt+Tab on and off; buttons of the taskbar | |
+| `app/picture` | Icon of a group | files |
 | `app/line` | Answers to `tabspace-cli` | |
 | `app/dock` | Edges of the screen, for a group dragged by its bar | user32, DWM |
 | `app/steer` | Moves a window after the pointer, one request at a time | user32 |
@@ -118,6 +128,7 @@ grouped application. One more, open with Mission Control only, tells which other
 | `Spring` | 450 ms | something in hand rests on a Space |
 | `Pointer` | 30, 80 or 240 ms | corners and edges, **only if they are on**: in a corner, while the mouse moves, at rest |
 | `Gesture` | 15 ms | only while the keys of the gestures are held |
+| `Switch` | 10 to 70 ms | the switcher: its next live images, or its first showing with Alt held |
 
 ## Moving a group
 
@@ -232,9 +243,22 @@ named pipe was the other choice: one more thread that waits, for the same servic
 
 ## Inputs
 
-**Shortcuts** are `RegisterHotKey` only: Windows finds the keys, and tells when another program has them. There is no keyboard hook, so TabSpace never sees what is
+**Shortcuts** are `RegisterHotKey` only: Windows finds the keys, and tells when another program has them. Without the Alt+Tab option there is no keyboard hook, so TabSpace never sees what is
 typed. For an application left alone, the shortcuts are given back to Windows while it is in front: nothing else lets the application receive them.
 Counted: about 1 ms for each.
+
+**Alt+Tab** is refused by `RegisterHotKey`, so the option needs `WH_KEYBOARD_LL`. Every key of every program passes there, which is why it is off by default and kept small:
+
+- its thread waits for keys and does nothing else. What a key means is decided by `model/alt_tab`, a pure state machine tested with random sequences: every key taken down is taken up, and no other;
+- `Alt` is never taken. An unassigned key (0xE8) is sent when the switcher opens, otherwise releasing `Alt` alone would open the menu of the application;
+- it only posts to the main thread. 500 ms without an answer, and the keys are for Windows again;
+- it steps aside in front of a full screen, a remote desktop, a virtual machine and an application left alone. Windows itself does not show it the keys of an elevated program nor of its secure desktop.
+
+| Solution | Why not |
+|---|---|
+| Take the place of the window of Alt+Tab (`Win+Tab`, `MultitaskingView`) | belongs to Explorer |
+| Raw input | sees the keys, cannot keep them: two switchers would open |
+| Turn Alt+Tab off by the registry | a lasting change of the computer, for every program, that a crash leaves behind |
 
 **Corners** are read by a timer, 4 times a second at rest and 12 while the mouse moves. This is the one accepted exception to "no polling", and it exists only if the user turned
 them on.
@@ -253,6 +277,18 @@ to hold back each right click of each program, then give it again.
 
 **Coming to the front.** Windows lets a program activate a window only just after an input meant for it. A shortcut is one, a pointer at rest is not. `claim_front` sends an empty
 mouse event (no movement, no button) from TabSpace itself: Windows then accepts. Without it, the `corners` scenario fails.
+
+## Taskbar
+
+Windows gives one button to the windows that say the same `AppUserModel.ID`. `SHGetPropertyStoreForWindow` lets any program of the same user say it for them. Two other ways were tried and refused: taking the
+buttons away and showing one of ours, or making the windows owned by one of ours. [Study and measures](docs/research/windows-integration.md); table of the properties in [Integration](docs/INTEGRATION.md#what-is-written-and-how-it-comes-back).
+
+- `app/integration::mind_taskbar` compares what the groups want with the records of the journal, after each change of a group. Only the differences reach Windows; at rest it costs nothing.
+- Order of writing: journal, then name, icon, pin, and the identifier last. Order of the return: the identifier first, the pin last. So a stop anywhere leaves a trace of TabSpace until the return is complete.
+- `recovery/dressed::undo` decides from three states (before, written, now), without any call to Windows. With an identifier of TabSpace, everything goes back. Without it, only what still has the value written by
+  TabSpace. Without any trace, nothing: it is another window with the same number.
+- The taskbar remembers the name and the icon of an identifier. So the identifier holds a number made from them, and changes with them.
+- `platform/identity` never sees the identifier of a group: an application stays itself for the rules and the workspaces.
 
 ## Workspaces
 
@@ -373,10 +409,12 @@ run together, and the new program can give orders to a running 0.1.0. The format
 26. **A program that starts is not a window that opens.** Only a window that was not there before, of the same application, joins a group. One that
     was already open belongs to the user.
 27. **One command, one place.** What a shortcut, a menu, the palette or a script does goes through `App::run`. None has its own version.
-28. **No listener stays on the mouse or the keyboard.** The hook of the wheel lives as long as the pointer is on the edge. When in doubt, the input goes to
-    the application.
+28. **No listener stays on the mouse or the keyboard without the user asking for it.** The hook of the wheel lives as long as the pointer is on the edge, the one of Alt+Tab as long as its option is on.
+    When in doubt, the input goes to the application.
 29. **What the mouse starts by accident must be harmless**: off by default, never a command that closes, nothing during a drag, over a full screen or while a menu is open.
 30. **No title and no target in a history or a log.** Names of commands only.
+31. **What is written on the window of another program is in the journal first, and its record stays until the window was read again.** Not only until the request was accepted.
+32. **Windows keeps what it had unless the user says otherwise.** Alt+Tab and the taskbar are off by default, and one command gives both back.
 
 ## Dependencies
 
@@ -421,8 +459,8 @@ they are: too small, or too large.
 - `Stance` is what a bar really does: the look of the group where it says something, the settings elsewhere. `Edge` turns it into rectangles, for the
   four sides with the same code.
 - Closing several windows sends the ordinary request to each, then looks once, after 700 ms, for one that shows a question.
-- Going back through the tabs looks at the modifier keys every 40 ms, only while they are held. There is no keyboard hook.
-- The timers shared by the program are the numbers below 16, all taken: the next one needs `FIRST_GROUP` to grow.
+- Going back through the tabs looks at the modifier keys every 40 ms, only while they are held, without a keyboard hook.
+- The timers shared by the program are the numbers below 32 (four for each group, from the group 8).
 
 ## Prepared, not built
 
