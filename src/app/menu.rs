@@ -169,6 +169,7 @@ impl App {
             with_keys(Id::Workspaces, "Workspaces…"),
             with_keys(Id::Rules, "Automatic rules…"),
             with_keys(Id::Shortcuts, "Keyboard shortcuts…"),
+            with_keys(Id::Inputs, "Corners, edges and gestures…"),
         ];
         if self.auto.rules.iter().any(|r| r.on) {
             let pause = Choice::Run(Id::PauseRules.into());
@@ -601,6 +602,9 @@ impl App {
         let keys = |s: &Settings| if s.hotkeys { s.every_shortcut() } else { Vec::new() };
         if keys(&self.settings) != keys(&before) {
             self.bind_keys();
+        }
+        if self.settings.inputs != before.inputs || self.settings.bindings() != before.bindings() {
+            self.watch_pointer();
         }
         self.theme = Theme::current(self.settings.theme);
         for g in 0..self.groups.len() {

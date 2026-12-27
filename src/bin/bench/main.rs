@@ -55,6 +55,7 @@ mod dragging;
 mod experience;
 mod mission;
 mod movement;
+mod pointing;
 mod reliability;
 mod shortcuts;
 mod spaces;
@@ -1397,6 +1398,10 @@ fn main() {
         ("shortcut-manager", shortcuts::manage),
         ("shortcut-targets", shortcuts::targets),
         ("shortcut-workspace", shortcuts::workspace),
+        ("corners", pointing::corners),
+        ("edges", pointing::edges),
+        ("gestures", pointing::gestures),
+        ("inputs-manager", pointing::inputs_managed),
         ("sort", experience::sorted),
         ("sides", experience::sides),
         ("hide", experience::hiding),

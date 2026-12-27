@@ -285,6 +285,7 @@ impl App {
         if let Some(h) = &self.hint {
             let _ = writeln!(s, "hint {}", h.text);
         }
+        self.pointing.dump(&mut s);
         self.dump_rules(&mut s);
         self.launches.dump(&mut s);
         if let Some(o) = &self.overview {

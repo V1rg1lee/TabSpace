@@ -5,7 +5,7 @@
 
 use super::*;
 use crate::model::command::{ALL, Care, Category, Command, Takes};
-use crate::model::input::Held;
+use crate::model::input::{Held, Trigger};
 use crate::model::search::{self, Entry};
 use crate::model::shortcut::Pressed;
 use crate::platform::keyboard;
@@ -86,7 +86,7 @@ pub(super) enum Change {
 }
 
 /// A command as its line says it.
-fn title_of(c: &Command) -> &'static str {
+pub(super) fn title_of(c: &Command) -> &'static str {
     c.title.trim_end_matches('\u{2026}')
 }
 
@@ -249,6 +249,7 @@ impl App {
                 .clone_from(&keys[i]);
         }
         s.foot(Look::Button, "Restore the defaults\u{2026}", Act::Show(Page::KeysReset));
+        s.foot(Look::Button, "Corners, edges, gestures\u{2026}", Act::Show(Page::Inputs));
     }
 
     pub(super) fn keys_reset_page(&self, s: &mut Sheet<'_>) {
@@ -397,7 +398,7 @@ impl App {
             let title = b.call.arg.as_ref().map_or_else(String::new, |a| self.arg_title(call.id, a));
             s.row(symbol(c.category), &title, &why, Some(edit(u)), Vec::new()).keys = keys.to_string();
         }
-        s.buttons(vec![Extra::button(format!("Choose a {what}\u{2026}"), Act::Show(Page::Targets(call.id)))]);
+        s.buttons(vec![Extra::button(format!("Choose a {what}\u{2026}"), Act::Show(Page::Targets(call.id, None)))]);
     }
 
     /// Everything a shortcut can lead to for this command, wherever the user is.
@@ -413,7 +414,7 @@ impl App {
         }
     }
 
-    pub(super) fn targets_page(&self, id: Id, s: &mut Sheet<'_>) {
+    pub(super) fn targets_page(&self, id: Id, from: Option<Trigger>, s: &mut Sheet<'_>) {
         let c = id.get();
         s.title = format!("Which {}?", c.takes.title());
         s.detail = title_of(c).into();
@@ -422,14 +423,24 @@ impl App {
             s.gap(6);
             s.note("There is nothing to choose from now.");
         }
+        if let Some(t) = from {
+            let act = Act::Input(input_pages::Change::Bind(t, Some(id.into())));
+            s.row("\u{e897}", "Ask each time", "Opens the palette to choose", Some(act), Vec::new());
+        }
         for o in all {
-            let what = Use::Command(Call::with(id, o.arg));
+            let call = Call::with(id, o.arg);
+            if let Some(t) = from {
+                let act = Act::Input(input_pages::Change::Bind(t, Some(call)));
+                s.row(symbol(c.category), &o.title, &o.detail, Some(act), Vec::new());
+                continue;
+            }
+            let what = Use::Command(call);
             let keys = self.keys_text(&what);
             s.row(symbol(c.category), &o.title, &o.detail, Some(edit(what)), Vec::new()).keys = keys;
         }
         if matches!(c.takes, Takes::Group | Takes::OtherGroup | Takes::Tab) {
             s.gap(4);
-            s.note("The shortcut finds the group again after a restart, even with another name, as long as it is restored.");
+            s.note("The group is found again after a restart, even with another name, as long as it is restored.");
         }
         s.foot(Look::Button, "Back", Act::Back);
     }
@@ -483,7 +494,7 @@ impl App {
 
     /// The list again, on the line of what was just changed.
     fn show_keys(&mut self, what: &Use) {
-        self.turn_to(Page::Keys);
+        self.turn_to(if *what == Use::Gestures { Page::Inputs } else { Page::Keys });
         self.focus_on(&edit(what.clone()));
     }
 

@@ -2,6 +2,7 @@
 
 pub mod ask;
 pub mod dropping;
+pub mod edge;
 pub mod files;
 pub mod gfx;
 pub mod icon;

@@ -34,7 +34,7 @@ pub fn seek(text: &str, title: &str) -> Result<Item, String> {
     first().ok_or_else(|| "line lost".into())
 }
 
-fn says(text: &str) -> Check {
+pub fn says(text: &str) -> Check {
     let all = || items().iter().any(|i| i.text.contains(text) || i.detail.contains(text));
     ensure!(until(all), "{text:?} is not said: {:?}", items().iter().map(|i| &i.text).collect::<Vec<_>>());
     Ok(())
@@ -172,10 +172,7 @@ pub fn manage() -> Check {
     // Nothing that was typed reached the test windows.
     for w in [&s.a, &s.b, &s.c] {
         let heard = w.heard();
-        ensure!(
-            !heard.iter().any(|l| l.starts_with("key 78") || l.starts_with("key 118")),
-            "typed elsewhere: {heard:?}"
-        );
+        ensure!(!heard.iter().any(|l| l.starts_with("key ")), "typed elsewhere: {heard:?}");
     }
     Ok(())
 }

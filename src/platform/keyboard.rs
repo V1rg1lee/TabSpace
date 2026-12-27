@@ -1,9 +1,10 @@
 //! State and layout of the keyboard.
 
 use crate::model::input::Held;
+use crate::model::shortcut::Shortcut;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    GetKeyState, GetKeyboardLayout, MAPVK_VK_TO_VSC_EX, MapVirtualKeyExW, ToUnicodeEx, VK_CONTROL, VK_LWIN, VK_MENU,
-    VK_RWIN, VK_SHIFT,
+    GetAsyncKeyState, GetKeyState, GetKeyboardLayout, MAPVK_VK_TO_VSC_EX, MapVirtualKeyExW, ToUnicodeEx, VK_CONTROL,
+    VK_LWIN, VK_MENU, VK_RWIN, VK_SHIFT,
 };
 
 /// Keys held when the present message was sent.
@@ -11,6 +12,27 @@ pub fn held() -> Held {
     // SAFETY: call without pointer.
     let down = |k: u16| unsafe { GetKeyState(i32::from(k)) } < 0;
     Held { ctrl: down(VK_CONTROL), alt: down(VK_MENU), shift: down(VK_SHIFT), win: down(VK_LWIN) || down(VK_RWIN) }
+}
+
+/// Keys held now, whatever the window that has the keyboard.
+pub fn held_now() -> Held {
+    Held {
+        ctrl: is_down(VK_CONTROL),
+        alt: is_down(VK_MENU),
+        shift: is_down(VK_SHIFT),
+        win: is_down(VK_LWIN) || is_down(VK_RWIN),
+    }
+}
+
+/// True while every key of a shortcut is held.
+pub fn is_held(s: Shortcut) -> bool {
+    let h = held_now();
+    is_down(s.key) && (!s.ctrl || h.ctrl) && (!s.alt || h.alt) && (!s.shift || h.shift) && (!s.win || h.win)
+}
+
+fn is_down(vk: u16) -> bool {
+    // SAFETY: call without pointer.
+    unsafe { GetAsyncKeyState(vk.into()) < 0 }
 }
 
 /// What this key types with AltGr on the keyboard in use. Windows takes AltGr for Ctrl+Alt.

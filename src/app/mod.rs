@@ -17,6 +17,7 @@ pub mod guard;
 mod hiding;
 mod hint;
 mod hovering;
+mod input_pages;
 mod key_pages;
 mod launching;
 mod line;
@@ -30,6 +31,7 @@ mod palette;
 mod persist;
 mod picker;
 mod placement;
+mod pointing;
 mod profiles;
 mod registry;
 mod rename;
@@ -188,6 +190,10 @@ enum Shared {
     Rest = 15,
     /// The words at the bottom of the screen were there long enough.
     Hint = 16,
+    /// Next look at the place of the pointer.
+    Pointer = 17,
+    /// Same, during a gesture.
+    Gesture = 18,
 }
 
 #[derive(Debug)]
@@ -207,6 +213,8 @@ enum Event {
     Asked(String, Win),
     /// Another program carries something over the bars.
     Carried(dropping::Carried),
+    /// The wheel turned on an edge of the screen.
+    Rolled(i32),
     /// Wakes the queue up without asking for anything else.
     Nothing,
     /// The dragged window has moved.
@@ -448,6 +456,8 @@ struct App {
     /// Window to show once Windows is on its desktop.
     bound_for: Option<(u128, win::Identity)>,
     hint: Option<hint::Hint>,
+    /// Corners, edges and gestures.
+    pointing: pointing::Pointing,
     /// Workspace manager, while it is open.
     manager: Option<Manager>,
     /// What the name typed over the manager is for.
@@ -664,6 +674,7 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         WM_ENDSESSION => dispatch(Event::Ending(w != 0)),
         DRAIN => dispatch(Event::Nothing),
         watch::MOVED => dispatch(Event::Moved),
+        pointing::ROLLED => dispatch(Event::Rolled(w as i32)),
         TRAY => dispatch(Event::Tray(l as u32 & 0xffff)),
         WM_COPYDATA => {
             // SAFETY: parameter of the message being handled.
@@ -788,10 +799,14 @@ impl App {
             Event::Reordered => self.arm_shared(Shared::Front, FRONT_MS),
             Event::Bar(m, bar, at, screen, held) => return self.on_bar(m, bar, at, screen, held),
             Event::Captured(m, at) => self.on_captured(m, at),
+            Event::Timer(id) if id == Shared::Pointer as usize => return self.look_at_pointer(),
+            Event::Timer(id) if id == Shared::Gesture as usize => return self.look_at_gesture(),
             Event::Timer(id) => self.on_timer(id),
+            Event::Rolled(delta) => return self.on_rolled(delta),
             Event::Carried(c) => self.on_carried(c),
             Event::Hotkey(drag::ESCAPE, _) if self.drag.is_some() => self.cancel_drag(),
             Event::Hotkey(drag::ESCAPE, _) => self.unselect(),
+            Event::Hotkey(pointing::ESCAPE, _) => return self.end_gesture(false),
             Event::Hotkey(id, keys) => {
                 // The shortcuts may have changed since the keys were pressed: a number alone would run something else.
                 let same = |b: &&Bound| u32::from(b.keys.key) == keys >> 16 && modifiers(b.keys) == keys & 0xffff;
@@ -802,7 +817,7 @@ impl App {
                     Use::TabNumber(n) => {
                         return self.run_by_keys(&Call::with(Id::GoToTab, Arg::Place(n as u8)));
                     }
-                    Use::Gestures => {}
+                    Use::Gestures => self.begin_gesture(),
                 }
             }
             Event::Command(c) => self.command(&c),
@@ -837,6 +852,7 @@ impl App {
             Event::Display => {
                 self.close_overview();
                 self.on_display();
+                self.watch_pointer();
             }
             Event::Guard(news) => self.on_guard(news),
             Event::Desktops => self.on_desktops(),
@@ -883,6 +899,9 @@ impl App {
         }
         let (mut taken, mut twice) = (Vec::new(), Vec::new());
         for (keys, what) in self.settings.every_shortcut() {
+            if what == Use::Gestures && self.pointing.paused {
+                continue;
+            }
             // Two commands for the same keys: the first one wins, and the user is told.
             let double = self.bound.iter().any(|b| b.keys == keys);
             // Kept pressed, the keys go through the tabs. Everything else happens once.
@@ -1201,6 +1220,7 @@ pub fn run() {
         told: Vec::new(),
         bound_for: None,
         hint: None,
+        pointing: pointing::Pointing::default(),
         manager: None,
         naming: None,
         auto: Automatic::load(),
@@ -1220,6 +1240,7 @@ pub fn run() {
     crate::spaces::watch(control, space::CHANGED);
     app.tray(NIM_ADD);
     app.bind_keys();
+    app.watch_pointer();
     // SAFETY: call without pointer. Asks to be told about the end of the session before other programs:
     // otherwise remembered groups would empty as the applications leave.
     unsafe { SetProcessShutdownParameters(0x3ff, 0) };

@@ -1,6 +1,7 @@
 //! Workspace manager: what its pages say, and what their buttons do.
 
 use super::*;
+use crate::model::input::Trigger;
 use crate::model::profile::{ICONS, Profile, Set};
 use crate::model::restore::{Lack, Options, Seat, Where};
 use crate::model::rules::Action as Wish;
@@ -39,14 +40,18 @@ pub(super) enum Page {
     Key(Box<key_pages::Draft>),
     /// Asks before giving the default shortcuts back.
     KeysReset,
-    /// What a shortcut of this command leads to.
-    Targets(Id),
+    /// What a shortcut of this command leads to, or what this corner, edge or gesture starts with it.
+    Targets(Id, Option<Trigger>),
+    /// Corners, edges and gestures.
+    Inputs,
+    /// What one of them starts.
+    Start(Trigger),
 }
 
 impl Page {
     /// Nothing comes before it.
     pub(super) const fn is_first(&self) -> bool {
-        matches!(self, Self::List | Self::Keys)
+        matches!(self, Self::List | Self::Keys | Self::Inputs)
     }
 }
 
@@ -76,6 +81,7 @@ pub(super) enum Act {
     GroupName,
     Rule(Change),
     Key(key_pages::Change),
+    Input(input_pages::Change),
     /// Adds the rules that a workspace carries to the others.
     AddRules(String),
     RenameProfile(String),
@@ -155,7 +161,9 @@ impl App {
             Page::Keys => self.keys_page(&m.sought, m.only, s),
             Page::Key(d) => self.key_page(d, s),
             Page::KeysReset => self.keys_reset_page(s),
-            Page::Targets(id) => self.targets_page(*id, s),
+            Page::Targets(id, t) => self.targets_page(*id, *t, s),
+            Page::Inputs => self.inputs_page(s),
+            Page::Start(t) => self.start_page(*t, s),
         }
     }
 
@@ -446,8 +454,11 @@ impl App {
                     Page::Rule(_) => Page::Rules,
                     Page::Apps(d) if d.rule.id.program.is_empty() => Page::Rules,
                     Page::Apps(d) => Page::Rule(d),
+                    Page::Key(d) if d.what == Use::Gestures => Page::Inputs,
                     Page::Key(_) | Page::KeysReset => Page::Keys,
-                    Page::Targets(id) => Page::Key(Box::new(key_pages::Draft::of(Use::Command(id.into())))),
+                    Page::Start(_) => Page::Inputs,
+                    Page::Targets(_, Some(t)) => Page::Start(t),
+                    Page::Targets(id, None) => Page::Key(Box::new(key_pages::Draft::of(Use::Command(id.into())))),
                     _ => Page::List,
                 });
             }
@@ -467,6 +478,7 @@ impl App {
             Act::RenameProfile(stem) => self.type_name(Field::Profile(stem)),
             Act::Rule(change) => self.change_rule(change),
             Act::Key(change) => self.change_keys(change),
+            Act::Input(change) => self.change_inputs(change),
             Act::AddRules(stem) => {
                 if let Some(p) = self.stored(&stem) {
                     self.add_rules(p.rules);

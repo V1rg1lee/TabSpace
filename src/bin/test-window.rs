@@ -26,8 +26,9 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     GetWindowRect, HTCAPTION, HTCLIENT, IDC_ARROW, IDOK, IsIconic, LoadCursorW, MB_OK, MB_OKCANCEL, MINMAXINFO, MSG,
     MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER,
     SetForegroundWindow, SetTimer, SetWindowDisplayAffinity, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_CLOSE,
-    WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE,
-    WM_TIMER, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
+    WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_MOUSEWHEEL, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT,
+    WM_SIZE, WM_TIMER, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU,
+    WS_VISIBLE,
 };
 use windows_sys::core::GUID;
 
@@ -81,6 +82,7 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 println!("released effect={}", carry(h, o.drags.as_deref().unwrap_or("")));
                 return 0;
             }
+            WM_MOUSEWHEEL => println!("wheel {}", (w >> 16) as i16),
             WM_LBUTTONDOWN => println!("click {} {}", l as i16, (l >> 16) as i16),
             WM_GETMINMAXINFO => {
                 let i = &mut *(l as *mut MINMAXINFO);

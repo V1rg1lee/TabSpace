@@ -23,6 +23,16 @@ pub(super) enum Source {
     Menu,
     Palette,
     Line,
+    Corner,
+    Edge,
+    Gesture,
+}
+
+impl Source {
+    /// Whoever asks says nothing more: what is missing is asked in the palette.
+    const fn is_silent(self) -> bool {
+        matches!(self, Self::Keys | Self::Corner | Self::Edge | Self::Gesture)
+    }
 }
 
 /// What a command acts on: the window that was in use when the user asked, or the tab whose menu was opened.
@@ -135,7 +145,7 @@ impl App {
             Id::CancelRestoration if !self.is_restoring() => "No workspace is being restored.",
             Id::UndoRestoration if self.undo.is_empty() || self.is_restoring() => "There is no restoration to undo.",
             Id::PauseRules if !self.auto.rules.iter().any(|r| r.on) => "There is no active rule.",
-            Id::Inputs | Id::HoldInputs => "Not there yet.",
+            Id::HoldInputs if !self.has_inputs() => "No corner, edge or gesture is in use.",
             _ => return Ok(()),
         };
         no(why)
@@ -248,7 +258,7 @@ impl App {
         self.can(call.id, ctx)?;
         if c.takes != Takes::Nothing && call.arg.is_none() {
             // A shortcut without its target asks for it.
-            if by == Source::Keys {
+            if by.is_silent() {
                 self.open_palette(Some(call.id), Some(ctx.clone()));
                 return Ok(Outcome::Started);
             }
@@ -447,7 +457,16 @@ impl App {
             Id::Palette => self.open_palette(None, None),
             Id::ForgetRecent => self.forget_recent(),
             Id::Shortcuts => self.open_manager(Page::Keys),
-            Id::Inputs | Id::HoldInputs => return no("Not there yet."),
+            Id::Inputs => self.open_manager(Page::Inputs),
+            Id::HoldInputs => {
+                self.pause_inputs(!self.pointing.paused);
+                let said = if self.pointing.paused {
+                    "The corners, edges and gestures are paused."
+                } else {
+                    "The corners, edges and gestures work again."
+                };
+                self.say(said);
+            }
         }
         Ok(Outcome::Done)
     }
