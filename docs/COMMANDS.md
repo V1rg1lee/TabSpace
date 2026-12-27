@@ -68,6 +68,7 @@ This part is written from the program itself, and a test fails when it is out of
 |---|---|---|---|---|
 | `groups.new` | New group. Opens the list of the windows that can be put together |  |  | `Ctrl+Alt+G` |
 | `groups.activate` | Go to a group. Brings a group to the front, in any Space | group |  |  |
+| `groups.last-used` | Go to the last group. Goes back to the group in use before this one |  |  |  |
 | `groups.add-windows` | Add windows to the group. Opens the list of the windows that can join this group |  | a group in front |  |
 | `groups.open-application` | Open an application in the group. Starts an application whose window becomes a tab | application | a group in front |  |
 | `groups.rename` | Name the group. Gives this group a name |  | a group in front |  |
@@ -106,8 +107,11 @@ This part is written from the program itself, and a test fails when it is out of
 
 | Command | What it does | Given | Needs | Keys |
 |---|---|---|---|---|
+| `switcher.next-group` | Next group. Goes through the groups, always in the same order |  |  |  |
+| `switcher.previous-group` | Previous group. Goes through the groups the other way |  |  |  |
 | `mission-control.open` | Mission Control. Shows every Space, group and window |  |  | `Ctrl+Alt+M` |
 | `palette.open` | Command palette. Finds commands, tabs, groups, Spaces and workspaces |  |  | `Ctrl+Alt+P` |
+| `switcher.open` | Switcher. Goes to a group or a window, the last used first |  |  | `Ctrl+Alt+S` |
 
 ### Windows
 
@@ -135,6 +139,8 @@ This part is written from the program itself, and a test fails when it is out of
 | `settings.shortcuts` | Keyboard shortcuts. Lists every command with its shortcut, and changes them |  |  |  |
 | `settings.inputs` | Corners, edges and gestures. Chooses what the mouse can start |  |  |  |
 | `settings.pause-inputs` | Pause or resume corners, edges and gestures. They do nothing until you resume them, or restart TabSpace |  |  |  |
+| `settings.integration` | Switcher and Windows. Settings of the switcher, and what TabSpace takes over from Windows |  |  |  |
+| `settings.toggle-alt-tab` | Give Alt+Tab to TabSpace, or back to Windows. With TabSpace, Alt+Tab goes through the groups |  |  |  |
 
 ### Application
 

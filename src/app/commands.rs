@@ -38,8 +38,8 @@ impl App {
             ("exclude", Some(w)) => self.exclude(w),
             // `set bar compact`: same syntax as the settings file.
             ("set", _) => {
-                if let [key, value] = rest[..] {
-                    let line = format!("{key} = {value}");
+                if let [key, value @ ..] = &rest[..] {
+                    let line = format!("{key} = {}", value.join(" "));
                     self.set(|s| *s = Settings::parse(&(s.to_text() + &line)));
                 }
             }
@@ -62,6 +62,7 @@ impl App {
             ("new-space", _) => self.new_space(rest.join(" ")),
             ("spaces", _) => self.obey(Id::Navigator.into()),
             ("mission-control", _) => self.obey(Id::MissionControl.into()),
+            ("switcher", _) => self.obey(Id::Switcher.into()),
             // `move 0x1234 0x5678 1`: the first window goes to the group of the second one, at gap 1.
             ("move", Some(w)) => {
                 if let Some(g) = wins.get(1).and_then(|&o| self.group_of(o)) {
@@ -280,6 +281,9 @@ impl App {
         }
         self.dump_restoration(&mut s);
         if let Some(p) = &self.palette {
+            p.dump(&mut s);
+        }
+        if let Some(p) = &self.switcher {
             p.dump(&mut s);
         }
         if let Some(h) = &self.hint {

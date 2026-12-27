@@ -638,7 +638,7 @@ impl App {
     }
 
     /// What there is to show, and the Space on screen. `places`: desktops of the windows that no group knows.
-    fn spaces_of(&self, places: &HashMap<Win, u128>) -> (Vec<SpaceOf>, u128) {
+    pub(super) fn spaces_of(&self, places: &HashMap<Win, u128>) -> (Vec<SpaceOf>, u128) {
         // Without the list of the desktops, one Space holds what is on screen.
         let here = self.here();
         let mut spaces: Vec<SpaceOf> = self.layout.as_ref().map_or_else(
@@ -754,6 +754,7 @@ impl App {
 
     /// Desktops of the windows that no group knows.
     pub(super) fn windows_placed(&mut self, at: Vec<(Win, u128)>) {
+        self.placed_for_switcher(&at);
         if let Some(o) = self.overview.as_mut() {
             o.places.extend(at.into_iter().filter(|x| precise(x.1)));
             self.refresh_overview();

@@ -1,5 +1,6 @@
 //! Safe wrapper around Win32.
 
+pub mod alt_tab;
 pub mod ask;
 pub mod dropping;
 pub mod edge;

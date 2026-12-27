@@ -59,6 +59,7 @@ mod pointing;
 mod reliability;
 mod shortcuts;
 mod spaces;
+mod switching;
 mod tabs;
 mod thumbnails;
 mod workspaces;
@@ -1395,6 +1396,14 @@ fn main() {
         ("palette", commanding::palette_keys),
         ("palette-spaces", commanding::palette_spaces),
         ("palette-lasting", commanding::palette_lasting),
+        ("switcher", switching::keyboard_only),
+        ("switcher-mouse", switching::mouse_and_closing),
+        ("switcher-groups", switching::groups_in_order),
+        ("switcher-spaces", switching::over_spaces),
+        ("switcher-lasting", switching::lasting),
+        ("alt-tab", switching::alt_tab_taken),
+        ("alt-tab-left", switching::alt_tab_left),
+        ("alt-tab-crash", switching::alt_tab_crash),
         ("command-line", commanding::command_line),
         ("shortcut-manager", shortcuts::manage),
         ("shortcut-targets", shortcuts::targets),

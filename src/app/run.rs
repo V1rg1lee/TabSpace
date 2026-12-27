@@ -8,12 +8,14 @@
 use super::*;
 use crate::model::command::{Arg, Call, GroupRef, Id, Needs, Takes};
 use crate::model::restore::Options;
+use crate::model::switcher::Go;
 use crate::platform::identity;
 use crate::platform::window::Identity;
 use choosing::{By, Which};
 use pages::Page;
 use profiles::Need;
 use space::{Destination, Reply};
+use switcher::Hold;
 use windows_sys::Win32::UI::WindowsAndMessaging::{SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE};
 
 /// Who asks for a command.
@@ -145,6 +147,9 @@ impl App {
             Id::CancelRestoration if !self.is_restoring() => "No workspace is being restored.",
             Id::UndoRestoration if self.undo.is_empty() || self.is_restoring() => "There is no restoration to undo.",
             Id::PauseRules if !self.auto.rules.iter().any(|r| r.on) => "There is no active rule.",
+            Id::LastGroup | Id::NextGroup | Id::PreviousGroup if self.last_group().is_none() => {
+                "There is no other group here."
+            }
             Id::HoldInputs if !self.has_inputs() => "No corner, edge or gesture is in use.",
             _ => return Ok(()),
         };
@@ -236,6 +241,18 @@ impl App {
 
     /// Runs a command that a shortcut started. Says why if it cannot.
     pub(super) fn run_by_keys(&mut self, call: &Call) -> Option<Menu> {
+        // While the switcher is there, the keys of the tabs walk through it.
+        if self.switcher.is_some() {
+            match call.id {
+                Id::NextTab => self.switcher_told(Tell::Go(Go::Next)),
+                Id::PreviousTab => self.switcher_told(Tell::Go(Go::Previous)),
+                Id::Switcher => _ = self.perform(call, &Context::default()),
+                _ => self.switcher = None,
+            }
+            if matches!(call.id, Id::NextTab | Id::PreviousTab | Id::Switcher) {
+                return None;
+            }
+        }
         let ran = self.run(call, &self.context(), Source::Keys);
         self.after(ran)
     }
@@ -348,6 +365,9 @@ impl App {
                 let g = self.group_arg(arg)?;
                 return self.go_to_window(self.groups[g].tabs.active());
             }
+            Id::LastGroup => return self.go_to_group(self.last_group()),
+            Id::NextGroup => return self.go_to_group(self.group_beside(false)),
+            Id::PreviousGroup => return self.go_to_group(self.group_beside(true)),
             Id::AddWindows => self.open_picker(Some(self.groups[target?.g].id), &[]),
             Id::OpenInGroup => {
                 let g = target?.g;
@@ -455,7 +475,22 @@ impl App {
             }
             Id::Quit => self.quit(),
             Id::Palette => self.open_palette(None, None),
+            Id::Switcher => {
+                // Asked by its keys, they may be held to go on. Asked otherwise, it waits.
+                let keys = self.settings.shortcut(Id::Switcher).filter(|k| win::still_held(*k));
+                self.open_switcher(keys.map_or(Hold::No, Hold::Keys), false);
+            }
             Id::ForgetRecent => self.forget_recent(),
+            Id::Integration => self.open_manager(Page::Integration),
+            Id::ToggleAltTab => {
+                self.set(|s| s.alt_tab = !s.alt_tab);
+                self.refresh_manager();
+                self.say(match (self.settings.alt_tab, self.alt_tab.is_some()) {
+                    (true, true) => "Alt+Tab now goes through the groups.",
+                    (true, false) => "Windows refused: Alt+Tab is still its own.",
+                    _ => "Alt+Tab is the one of Windows again.",
+                });
+            }
             Id::Shortcuts => self.open_manager(Page::Keys),
             Id::Inputs => self.open_manager(Page::Inputs),
             Id::HoldInputs => {

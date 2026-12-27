@@ -165,11 +165,13 @@ impl App {
         let mut items = vec![
             with_keys(Id::NewGroup, "New group…"),
             with_keys(Id::MissionControl, "Mission Control…"),
+            with_keys(Id::Switcher, "Switcher…"),
             with_keys(Id::Navigator, "Spaces…"),
             with_keys(Id::Workspaces, "Workspaces…"),
             with_keys(Id::Rules, "Automatic rules…"),
             with_keys(Id::Shortcuts, "Keyboard shortcuts…"),
             with_keys(Id::Inputs, "Corners, edges and gestures…"),
+            with_keys(Id::Integration, "Switcher and Windows…"),
         ];
         if self.auto.rules.iter().any(|r| r.on) {
             let pause = Choice::Run(Id::PauseRules.into());
@@ -602,6 +604,9 @@ impl App {
         let keys = |s: &Settings| if s.hotkeys { s.every_shortcut() } else { Vec::new() };
         if keys(&self.settings) != keys(&before) {
             self.bind_keys();
+        }
+        if self.settings.alt_tab != before.alt_tab {
+            self.mind_alt_tab();
         }
         if self.settings.quiet() != before.quiet() {
             self.mind_front();

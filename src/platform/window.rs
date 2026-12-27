@@ -40,7 +40,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 /// Identifier of a window, possibly outdated: every call tolerates a window that is gone.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Win(pub isize);
 
 /// What tells a window from another one that reused its number.

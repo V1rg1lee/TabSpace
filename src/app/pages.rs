@@ -44,6 +44,8 @@ pub(super) enum Page {
     Targets(Id, Option<Trigger>),
     /// Corners, edges and gestures.
     Inputs,
+    /// The switcher, and what TabSpace takes over from Windows.
+    Integration,
     /// What one of them starts.
     Start(Trigger),
     /// Applications, and what they are left alone by.
@@ -55,7 +57,7 @@ pub(super) enum Page {
 impl Page {
     /// Nothing comes before it.
     pub(super) const fn is_first(&self) -> bool {
-        matches!(self, Self::List | Self::Keys | Self::Inputs)
+        matches!(self, Self::List | Self::Keys | Self::Inputs | Self::Integration)
     }
 }
 
@@ -86,6 +88,7 @@ pub(super) enum Act {
     Rule(Change),
     Key(key_pages::Change),
     Input(input_pages::Change),
+    Integration(integration::Change),
     /// Adds the rules that a workspace carries to the others.
     AddRules(String),
     RenameProfile(String),
@@ -167,6 +170,7 @@ impl App {
             Page::KeysReset => self.keys_reset_page(s),
             Page::Targets(id, t) => self.targets_page(*id, *t, s),
             Page::Inputs => self.inputs_page(s),
+            Page::Integration => self.integration_page(s),
             Page::Start(t) => self.start_page(*t, s),
             Page::Alone => self.alone_page(s),
             Page::Quiet(app) => self.quiet_page(app, s),
@@ -486,6 +490,7 @@ impl App {
             Act::Rule(change) => self.change_rule(change),
             Act::Key(change) => self.change_keys(change),
             Act::Input(change) => self.change_inputs(change),
+            Act::Integration(change) => self.change_integration(change),
             Act::AddRules(stem) => {
                 if let Some(p) = self.stored(&stem) {
                     self.add_rules(p.rules);

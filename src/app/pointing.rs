@@ -117,6 +117,7 @@ impl App {
         let kinds = [Kind::Shortcuts, Kind::Gestures];
         let before = kinds.map(|k| self.is_spared(k));
         self.pointing.spared = self.quiet_of(self.front).cloned();
+        alt_tab::spare(self.is_spared(Kind::Shortcuts));
         if kinds.map(|k| self.is_spared(k)) != before {
             self.bind_keys();
         }

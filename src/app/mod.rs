@@ -18,6 +18,7 @@ mod hiding;
 mod hint;
 mod hovering;
 mod input_pages;
+mod integration;
 mod key_pages;
 mod launching;
 mod line;
@@ -40,11 +41,14 @@ mod rule_pages;
 mod run;
 mod space;
 mod steer;
+mod switcher;
 mod watch;
 
+use crate::model::alt_tab::Tell;
 use crate::model::bar::{BarLayout, BarSize, Edge, Hiding, Side, Stance};
 use crate::model::command::{Arg, Call, Id};
 use crate::model::geom::{Rect, bring_into, parking_spot, scale, under_pointer};
+use crate::model::history::History;
 use crate::model::input::Kind;
 use crate::model::look::{Look, Marks, Tint, named};
 use crate::model::selection::Selection;
@@ -52,13 +56,14 @@ use crate::model::session::{self, Awaited, SavedGroup, Slot};
 use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Use};
 use crate::model::shortcut::Shortcut;
 use crate::model::tabs::{Step, Tabs};
+use crate::platform::alt_tab::{self, AltTab};
 use crate::platform::ask;
 use crate::platform::dropping;
 use crate::platform::files;
 use crate::platform::gfx::{Align, Canvas, Face};
 use crate::platform::icon;
 use crate::platform::theme::Theme;
-use crate::platform::window::{self as win, Monitor, Win, ZOrder, wide};
+use crate::platform::window::{self as win, Identity, Monitor, Win, ZOrder, wide};
 use crate::recovery;
 use crate::recovery::diary::Diary;
 use crate::recovery::isolation;
@@ -88,6 +93,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 use std::{fs, mem, ptr};
 use steer::Steer;
+use switcher::Switcher;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::Graphics::Gdi::{COLOR_HIGHLIGHT, HBRUSH, ValidateRect};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
@@ -136,6 +142,8 @@ const FROZEN_MS: u32 = 250;
 const LANDING: Duration = Duration::from_millis(1000);
 const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
+/// Alt+Tab said something: see [`alt_tab::next_told`].
+const ALT_TAB: u32 = WM_APP + 5;
 /// Identifier of the first shortcut of the settings. Those before are taken for a moment, such as Escape.
 const FIRST_KEY: usize = 16;
 /// Class of the window that receives the orders of the command line.
@@ -195,6 +203,8 @@ enum Shared {
     Pointer = 17,
     /// Same, during a gesture.
     Gesture = 18,
+    /// Next look at the keys held for the switcher, and at what it shows.
+    Switch = 19,
 }
 
 #[derive(Debug)]
@@ -229,6 +239,10 @@ enum Event {
     Navigator(u32, usize, i32, i32),
     /// Same, for the palette.
     Palette(u32, usize, i32, i32),
+    /// Same, for the switcher.
+    Switcher(u32, usize, i32, i32),
+    /// A key read by the hook of Alt+Tab.
+    AltTab(Tell),
     Manager(u32, usize, i32, i32),
     /// A window that belongs to no group appeared or went away while Mission Control is open.
     Around(u32, Win),
@@ -437,6 +451,11 @@ struct App {
     picker: Option<Picker>,
     navigator: Option<Navigator>,
     palette: Option<Palette>,
+    switcher: Option<Switcher>,
+    /// Hook of the keyboard, only if the user gave Alt+Tab to TabSpace.
+    alt_tab: Option<AltTab>,
+    /// What was used, the last one first. In memory only.
+    history: History<Identity>,
     /// Commands that the palette shows first.
     recent: crate::model::recent::Recent,
     overview: Option<Overview>,
@@ -598,6 +617,26 @@ unsafe extern "system" fn palette_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+unsafe extern "system" fn switcher_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    match m {
+        WM_ERASEBKGND => return 1,
+        WM_PAINT => {
+            // SAFETY: window of this thread. The picture is copied whole.
+            unsafe { ValidateRect(h, ptr::null()) };
+            dispatch(Event::Switcher(m, w, 0, 0));
+            return 0;
+        }
+        WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_ACTIVATE => {
+            let (x, y) = low(l);
+            dispatch(Event::Switcher(m, w, x, y));
+            return 0;
+        }
+        _ => {}
+    }
+    // SAFETY: arguments received as they are from Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
 unsafe extern "system" fn manager_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     // While new keys are awaited, those with Alt are for the page, not for the menu of the window.
     let alt = key_pages::listening() && matches!(m, WM_SYSKEYDOWN | WM_SYSKEYUP | WM_SYSCHAR);
@@ -675,6 +714,11 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         WM_ENDSESSION => dispatch(Event::Ending(w != 0)),
         DRAIN => dispatch(Event::Nothing),
         watch::MOVED => dispatch(Event::Moved),
+        ALT_TAB => {
+            while let Some(t) = alt_tab::next_told() {
+                dispatch(Event::AltTab(t));
+            }
+        }
         pointing::ROLLED => dispatch(Event::Rolled(w as i32)),
         TRAY => dispatch(Event::Tray(l as u32 & 0xffff)),
         WM_COPYDATA => {
@@ -877,6 +921,8 @@ impl App {
             Event::Picker(m, w, x, y) => self.on_picker(m, w, x, y),
             Event::Navigator(m, w, x, y) => self.on_navigator(m, w, x, y),
             Event::Palette(m, w, x, y) => return self.on_palette(m, w, x, y),
+            Event::Switcher(m, w, x, y) => self.on_switcher(m, w, x, y),
+            Event::AltTab(t) => self.on_alt_tab(t),
             Event::Manager(m, w, x, y) => self.on_manager(m, w, x, y),
             Event::Overview(m, w, at) => return self.on_overview(m, w, at),
             Event::Around(ev, w) => self.around(ev, w),
@@ -991,6 +1037,7 @@ impl App {
             }
             let w = root_owner(w);
             self.left_behind(self.group_of(w));
+            self.note_used(w);
             if let Some((_, t)) = self.pending.take_if(|p| p.0 == w) {
                 if self.stats.switches.len() < 1000 {
                     self.stats.switches.push(t.elapsed().as_secs_f64() * 1000.0);
@@ -1148,11 +1195,12 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 10] = [
+    let classes: [(&str, Proc); 11] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
         ("TabSpacePalette", palette_proc),
+        ("TabSpaceSwitcher", switcher_proc),
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
         ("TabSpaceCard", card_proc),
@@ -1211,6 +1259,9 @@ pub fn run() {
         picker: None,
         navigator: None,
         palette: None,
+        switcher: None,
+        alt_tab: None,
+        history: History::default(),
         recent: palette::read_recent(),
         overview: None,
         guest: None,
@@ -1245,6 +1296,7 @@ pub fn run() {
     app.bind_keys();
     app.mind_front();
     app.watch_pointer();
+    app.mind_alt_tab();
     // SAFETY: call without pointer. Asks to be told about the end of the session before other programs:
     // otherwise remembered groups would empty as the applications leave.
     unsafe { SetProcessShutdownParameters(0x3ff, 0) };

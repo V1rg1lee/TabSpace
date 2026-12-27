@@ -525,6 +525,7 @@ impl App {
             x if x == Shared::Asking as usize => return self.show_question(),
             x if x == Shared::Launch as usize => return self.step_launches(),
             x if x == Shared::Rest as usize => return self.carried_rested(),
+            x if x == Shared::Switch as usize => return self.step_switcher(),
             x if x == Shared::Hint as usize => return self.hint = None,
             _ => {}
         }
