@@ -1,0 +1,25 @@
+Firefox, VS Code and Calculator, new windows, profiles of their own. Delivered executable.
+
+== 1
+    79 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.3 s)
+== 2
+    86 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.6 s)
+== 3
+    79 actions on 3 windows, 3 forced stops, 1 minimization retry(ies)
+OK    endurance (53.1 s)
+
+    3 windows
+    program = firefox.exe, Code.exe, ApplicationFrameHost.exe
+    model = SAM1047
+    class = MozillaWindowClass, Chrome_WidgetWin_, ApplicationFrameWindow
+    452 ms: ok Real: in place
+OK    workspace-real (1.8 s)
+
+    three applications joined
+    one tab sent to another Space
+    the group went there and came back
+OK    mission-real-drag (3.3 s)
+
+mission-real: not run, it would write pictures of real applications on the disk.

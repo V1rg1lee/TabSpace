@@ -1,6 +1,6 @@
 # Ready for a public alpha?
 
-Assessment of 27 December 2026, version 0.5.0. Nothing was published: no release, no executable, no tag.
+Assessment of 27 December 2026, version 0.5.1. Nothing was published: no release, no executable, no tag.
 
 **In short: the source can be shown, an executable should not be offered yet.** Two weeks of daily use without a lost window and one real restart of Windows
 are still missing, and nobody has run it on another computer.
@@ -14,9 +14,9 @@ are still missing, and nobody has run it on another computer.
 | Attribution | nothing required beside an executable but the text of the MIT license of `windows-sys`: **to be added to the archive of the first release** |
 | Build | `build.ps1`, versions fixed by `Cargo.lock`, checked by GitHub for each push. The toolchain is not fixed, so two computers may give two different files |
 | Windows | written for Windows 11. Tried on one computer, one edition, build 26300. Windows 10 and ARM: **not verified** |
-| Portable use | one executable and its `state` folder beside it. Nothing written elsewhere |
+| Portable use | one executable and its `state` folder beside it. Elsewhere, only the value `TabSpace` in `Run` of the registry of the user, if they ask for the start with Windows |
 | Signature | none: SmartScreen will warn. A certificate costs money or needs an application to a program for open source |
-| Install, uninstall | copy the folder; quit, then delete the folder |
+| Install, uninstall | copy the folder; turn "Start with Windows" off if it is on, quit, then delete the folder |
 | Windows back in place | `Ctrl+Alt+Shift+Q`, `tabspace.exe restore`, automatic after a crash |
 | Reporting a problem | form on GitHub, which asks not to paste titles or personal screenshots |
 | Privacy | no network code, no account, no telemetry. See below |
@@ -29,7 +29,7 @@ All of it in `state\`, never sent anywhere.
 | File | Holds |
 |---|---|
 | `settings.txt`, `rules.txt`, `profiles\` | what you chose, names of programs, their folders |
-| `groups.txt` | groups to form again: programs, places, names you gave |
+| `groups.txt` | groups to form again: programs, places, names you gave to groups and tabs |
 | recovery journal | original places of the grouped windows; deleted on a normal exit |
 | `diagnostic.log` | names of programs, numbers and places of windows, times. **No title, document or address** |
 

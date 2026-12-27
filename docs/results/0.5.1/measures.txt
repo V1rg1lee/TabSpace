@@ -1,0 +1,35 @@
+Delivered executable.
+
+    without group: 2.0 MB
+    3 windows: grouped in 271 ms; click to window median 14.5 ms, 95 % 25.8 ms, max 32.0 ms (n=24); 10.4 ms of processor; half pinned 79 ms; bar on the left 66 ms; 4.9 MB private, 22.1 MB working set; at rest 0.00 ms per second
+    10 windows: grouped in 345 ms; click to window median 14.8 ms, 95 % 22.1 ms, max 28.4 ms (n=24); 29.3 ms of processor; half pinned 96 ms; bar on the left 110 ms; half to a new group 86 ms; and back 93 ms; 5.0 MB private, 22.3 MB working set; at rest 0.00 ms per second
+    25 windows: grouped in 736 ms; click to window median 17.5 ms, 95 % 29.9 ms, max 33.2 ms (n=24); 25.4 ms of processor; half pinned 172 ms; bar on the left 312 ms; half to a new group 182 ms; and back 140 ms; 5.2 MB private, 22.5 MB working set; at rest 0.00 ms per second
+    50 windows: grouped in 851 ms; click to window median 16.5 ms, 95 % 36.7 ms, max 41.1 ms (n=24); 15.0 ms of processor; half pinned 152 ms; bar on the left 436 ms; half to a new group 251 ms; and back 132 ms; 5.8 MB private, 23.2 MB working set; at rest 0.00 ms per second
+OK    tabs-measure (64.8 s)
+
+    10 windows, 2 Spaces, 6 images on screen
+      from the key: seen between 56 and 105 ms, opaque between 148 and 174 ms, image in the first card between 56 and 105 ms
+      inside TabSpace, keyboard included: median 40.3 ms, 95 % 45.8 ms, max 64.7 ms (n=11)
+      from a letter to the results: between 13 and 28 ms
+      68 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.4 MB closed, 13.9 MB open
+    25 windows, 3 Spaces, 14 images on screen
+      from the key: seen between 70 and 115 ms, opaque between 207 and 236 ms, image in the first card between 190 and 199 ms
+      inside TabSpace, keyboard included: median 73.7 ms, 95 % 98.6 ms, max 141.2 ms (n=11)
+      from a letter to the results: between 22 and 32 ms
+      139 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.0 MB closed, 14.5 MB open
+    50 windows, 5 Spaces, 21 images on screen
+      from the key: seen between 50 and 97 ms, opaque between 173 and 189 ms, image in the first card between 128 and 147 ms
+      inside TabSpace, keyboard included: median 52.1 ms, 95 % 71.3 ms, max 115.5 ms (n=11)
+      from a letter to the results: between 22 and 29 ms
+      148 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.8 MB closed, 15.3 MB open
+OK    mission-measure (75.5 s)
+
+    0 rules: 2.0 MB, 0 ms of processor in 6 s at rest, 0.0 ms for each new window
+    20 rules: 2.0 MB, 0 ms of processor in 6 s at rest, 3.9 ms for each new window
+    saving 20 windows: 229 ms, seen from another program
+    20 windows in 5 groups put back in [757, 762, 606] ms; 411 ms of processor each time; memory 5.6 -> 5.8 MB
+    manager opened 20 times: 20 ms of processor each time; memory 5.8 -> 5.4 MB; then 0 ms in 6 s
+OK    workspace-measure (55.5 s)

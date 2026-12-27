@@ -1,0 +1,336 @@
+Movement seen on screen. title: by the title bar; bar: by the bar of TabSpace. "native": one window, nothing else.
+First part: three test windows. "video": Firefox playing a 1080p video, leading two test windows.
+
+== 1-0.5.1-native-title plain
+    cursor to picture (ms): median 20.8, p95 29.7, p99 40.2, max 101.6
+    cursor to picture (px): median 19.0, p95 47.0, p99 57.0, max 146.0
+    active application answers in (ms): median 0.5, p95 4.2, p99 7.4, max 10.9
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 276 (0 %)
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    active window: 256 moves
+    frame time (ms): median 16.5, p95 25.6, p99 32.8, max 40.9; 8 of 178 frames without progress; 0 not filmed
+    processor: product 0.0 %, whole computer 52 %; private memory 0.0 MB
+    all windows in place: true, 1 ms after release
+OK    movement (12.5 s)
+== 1-0.5.0-tabspace-bar video
+    cursor to picture (ms): median 35.9, p95 72.7, p99 87.8, max 110.8
+    cursor to picture (px): median 29.0, p95 96.0, p99 124.0, max 141.0
+    active application answers in (ms): median 27.0, p95 53.9, p99 58.9, max 65.4
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 27.0, max 45.0
+    frames with something trailing: 3 of 277 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 57.0, p99 86.0, max 105.0; 34 % of frames
+    visible bar offset, across (px): median 1.0, p95 3.0, p99 53.0, max 105.0; 6 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 19.0, max 37.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.0, p99 4.0, max 9.2; worst 142 px; 132 moves
+    active window: 132 moves
+    frame time (ms): median 15.6, p95 28.9, p99 41.8, max 122.3; 93 of 181 frames without progress; 0 not filmed
+    processor: product 11.0 %, whole computer 74 %; private memory 5.9 MB
+    inside TabSpace: moves n=1499 delivery=0.00/0.00/78.98 handling=0.00/0.55/8.45 requests=166
+    all windows in place: true, 23 ms after release
+OK    movement (13.4 s)
+== 2-0.5.1-tabspace-bar video
+    cursor to picture (ms): median 28.0, p95 61.1, p99 70.5, max 71.8
+    cursor to picture (px): median 24.0, p95 70.0, p99 86.0, max 102.0
+    active application answers in (ms): median 17.3, p95 44.2, p99 51.2, max 53.6
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 24.0, max 36.0
+    frames with something trailing: 4 of 283 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 42.0, p99 60.0, max 62.0; 35 % of frames
+    visible bar offset, across (px): median 1.0, p95 14.0, p99 47.0, max 62.0; 10 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 16.0, max 28.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.0, p99 4.5, max 16.6; worst 94 px; 158 moves
+    active window: 158 moves
+    frame time (ms): median 16.5, p95 27.5, p99 30.6, max 79.3; 73 of 182 frames without progress; 0 not filmed
+    processor: product 15.1 %, whole computer 66 %; private memory 6.5 MB
+    inside TabSpace: moves n=1778 delivery=0.00/0.00/32.00 handling=0.00/0.48/3.99 requests=198
+    all windows in place: true, 24 ms after release
+OK    movement (12.6 s)
+== 2-0.5.1-tabspace-title plain
+    cursor to picture (ms): median 18.8, p95 27.6, p99 32.6, max 70.5
+    cursor to picture (px): median 17.0, p95 43.0, p99 50.0, max 119.0
+    active application answers in (ms): median 0.3, p95 4.2, p99 5.5, max 7.1
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 281 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    visible bar offset, across (px): median 1.0, p95 1.0, p99 1.0, max 1.0; 0 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.1, p99 2.5, max 9.3; worst 99 px; 256 moves
+    active window: 256 moves
+    frame time (ms): median 16.7, p95 25.5, p99 30.7, max 43.5; 9 of 182 frames without progress; 1 not filmed
+    processor: product 18.6 %, whole computer 49 %; private memory 6.4 MB
+    inside TabSpace: moves n=320 delivery=0.00/15.09/15.85 handling=2.53/4.61/12.11 requests=4
+    all windows in place: true, 10 ms after release
+OK    movement (12.7 s)
+== 21-0.5.0-tabspace-title video
+    cursor to picture (ms): median 40.4, p95 84.9, p99 100.0, max 262.5
+    cursor to picture (px): median 32.0, p95 97.0, p99 127.0, max 378.0
+    active application answers in (ms): median 18.1, p95 38.3, p99 46.6, max 54.7
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 32.0, max 32.0
+    frames with something trailing: 2 of 253 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 80.0, p99 98.0, max 109.0; 10 % of frames
+    visible bar offset, across (px): median 1.0, p95 80.0, p99 98.0, max 109.0; 10 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 24.0, max 24.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 3.4, p99 47.3, max 73.3; worst 171 px; 71 moves
+    active window: 73 moves
+    frame time (ms): median 16.3, p95 32.2, p99 42.2, max 211.1; 108 of 152 frames without progress; 14 not filmed
+    processor: product 7.2 %, whole computer 95 %; private memory 5.9 MB
+    inside TabSpace: moves n=789 delivery=0.00/15.99/78.00 handling=0.00/0.80/5.58 requests=4
+    all windows in place: true, 94 ms after release
+OK    movement (15.7 s)
+== 22-0.5.1-tabspace-title video
+    cursor to picture (ms): median 28.3, p95 50.0, p99 69.5, max 120.4
+    cursor to picture (px): median 23.0, p95 71.0, p99 137.0, max 148.0
+    active application answers in (ms): median 17.8, p95 41.1, p99 44.4, max 45.1
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 21.0, p99 27.0, max 42.0
+    frames with something trailing: 7 of 271 (3 %)
+    whole group wider than at rest (px): median 0.0, p95 41.0, p99 81.0, max 136.0; 8 % of frames
+    visible bar offset, across (px): median 1.0, p95 41.0, p99 81.0, max 136.0; 8 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 13.0, p99 19.0, max 34.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 2.2, p99 30.0, max 54.1; worst 137 px; 112 moves
+    active window: 114 moves
+    frame time (ms): median 15.6, p95 32.1, p99 41.1, max 50.5; 100 of 171 frames without progress; 5 not filmed
+    processor: product 10.3 %, whole computer 89 %; private memory 6.5 MB
+    inside TabSpace: moves n=1249 delivery=0.00/15.00/46.00 handling=0.00/0.47/5.72 requests=4
+    all windows in place: true, 35 ms after release
+OK    movement (14.3 s)
+== 23-0.5.1-tabspace-title video
+    cursor to picture (ms): median 26.0, p95 43.2, p99 90.2, max 116.5
+    cursor to picture (px): median 21.0, p95 56.0, p99 148.0, max 164.0
+    active application answers in (ms): median 16.3, p95 33.7, p99 39.3, max 40.9
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 12.0
+    frames with something trailing: 1 of 282 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 7.0, p99 37.0, max 73.0; 7 % of frames
+    visible bar offset, across (px): median 1.0, p95 7.0, p99 37.0, max 73.0; 7 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 4.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.1, p99 6.6, max 26.8; worst 139 px; 146 moves
+    active window: 147 moves
+    frame time (ms): median 16.1, p95 28.9, p99 33.8, max 44.3; 78 of 179 frames without progress; 3 not filmed
+    processor: product 11.7 %, whole computer 81 %; private memory 6.5 MB
+    inside TabSpace: moves n=1698 delivery=0.00/0.00/31.00 handling=0.00/0.34/5.02 requests=4
+    all windows in place: true, 34 ms after release
+OK    movement (12.7 s)
+== 24-0.5.0-tabspace-title video
+    cursor to picture (ms): median 28.8, p95 54.1, p99 103.2, max 150.2
+    cursor to picture (px): median 23.0, p95 64.0, p99 156.0, max 194.0
+    active application answers in (ms): median 13.3, p95 40.3, p99 43.2, max 44.8
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 1.0, max 23.0
+    frames with something trailing: 1 of 279 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 7.0, p99 47.0, max 67.0; 6 % of frames
+    visible bar offset, across (px): median 1.0, p95 7.0, p99 47.0, max 67.0; 6 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 15.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 0.0, p99 4.7, max 13.1; worst 158 px; 116 moves
+    active window: 116 moves
+    frame time (ms): median 16.5, p95 30.4, p99 40.1, max 50.3; 95 of 176 frames without progress; 5 not filmed
+    processor: product 11.4 %, whole computer 94 %; private memory 5.9 MB
+    inside TabSpace: moves n=1375 delivery=0.00/0.00/16.00 handling=0.00/0.43/3.70 requests=4
+    all windows in place: true, 47 ms after release
+OK    movement (13.1 s)
+== 25-0.5.1-windowtabs-title plain
+    cursor to picture (ms): median 33.6, p95 111.9, p99 200.7, max 229.5
+    cursor to picture (px): median 36.0, p95 116.0, p99 206.0, max 321.0
+    active application answers in (ms): median 2.7, p95 10.7, p99 17.4, max 23.1
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 515.0, p95 637.0, p99 640.0, max 651.0
+    frames with something trailing: 69 of 228 (30 %)
+    whole group wider than at rest (px): median 0.0, p95 77.0, p99 115.0, max 123.0; 30 % of frames
+    visible bar offset, across (px): median 19.0, p95 92.0, p99 126.0, max 129.0; 80 % of frames
+    backdrop seen between bar and window (px): median 300.0, p95 408.0, p99 411.0, max 422.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 1020 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 1020 px; 2 moves
+    tab bar: late by (ms) median 17.4, p95 42.0, p99 55.8, max 77.4; worst 130 px; 153 moves
+    active window: 183 moves
+    frame time (ms): median 16.0, p95 34.7, p99 189.1, max 192.3; 46 of 148 frames without progress; 31 not filmed
+    processor: product 30.9 %, whole computer 92 %; private memory 40.3 MB
+    all windows in place: true, 73 ms after release
+OK    movement (21.6 s)
+== 26-0.5.1-windowtabs-title plain
+    cursor to picture (ms): median 20.3, p95 32.1, p99 45.6, max 70.4
+    cursor to picture (px): median 25.0, p95 54.0, p99 117.0, max 135.0
+    active application answers in (ms): median 1.0, p95 5.9, p99 8.0, max 10.4
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 536.0, p95 649.0, p99 651.0, max 651.0
+    frames with something trailing: 89 of 279 (32 %)
+    whole group wider than at rest (px): median 0.0, p95 27.0, p99 41.0, max 128.0; 26 % of frames
+    visible bar offset, across (px): median 1.0, p95 30.0, p99 44.0, max 131.0; 41 % of frames
+    backdrop seen between bar and window (px): median 313.0, p95 420.0, p99 422.0, max 422.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 1020 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 1020 px; 2 moves
+    tab bar: late by (ms) median 2.1, p95 17.5, p99 25.8, max 41.9; worst 132 px; 248 moves
+    active window: 252 moves
+    frame time (ms): median 15.6, p95 29.0, p99 45.0, max 94.4; 12 of 178 frames without progress; 2 not filmed
+    processor: product 27.9 %, whole computer 92 %; private memory 40.7 MB
+    all windows in place: true, 23 ms after release
+OK    movement (20.8 s)
+== 3-0.5.0-tabspace-title video
+    cursor to picture (ms): median 34.9, p95 63.6, p99 69.7, max 80.5
+    cursor to picture (px): median 29.0, p95 73.0, p99 102.0, max 111.0
+    active application answers in (ms): median 15.3, p95 38.6, p99 53.3, max 57.2
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 18.0, max 40.0
+    frames with something trailing: 2 of 276 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 0.0, p99 66.0, max 86.0; 4 % of frames
+    visible bar offset, across (px): median 1.0, p95 1.0, p99 66.0, max 86.0; 4 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 10.0, max 32.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.1, p99 27.0, max 76.8; worst 100 px; 88 moves
+    active window: 89 moves
+    frame time (ms): median 16.2, p95 31.7, p99 37.3, max 74.0; 106 of 169 frames without progress; 5 not filmed
+    processor: product 9.3 %, whole computer 84 %; private memory 5.9 MB
+    inside TabSpace: moves n=1094 delivery=0.00/14.99/62.00 handling=0.00/0.53/5.13 requests=4
+    all windows in place: true, 112 ms after release
+OK    movement (13.4 s)
+== 3-0.5.0-tabspace-title plain
+    cursor to picture (ms): median 18.6, p95 27.4, p99 33.0, max 65.5
+    cursor to picture (px): median 18.0, p95 42.0, p99 49.0, max 100.0
+    active application answers in (ms): median 0.2, p95 4.0, p99 5.2, max 6.2
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 283 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    visible bar offset, across (px): median 1.0, p95 1.0, p99 1.0, max 1.0; 0 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 0.0, p99 1.3, max 5.6; worst 84 px; 256 moves
+    active window: 256 moves
+    frame time (ms): median 16.6, p95 24.8, p99 30.0, max 37.4; 12 of 185 frames without progress; 0 not filmed
+    processor: product 15.5 %, whole computer 44 %; private memory 5.9 MB
+    inside TabSpace: moves n=321 delivery=0.00/14.72/15.90 handling=2.43/4.44/7.48 requests=4
+    all windows in place: true, 10 ms after release
+OK    movement (12.2 s)
+== 4-0.5.1-tabspace-title video
+    cursor to picture (ms): median 44.4, p95 105.0, p99 202.7, max 263.5
+    cursor to picture (px): median 34.0, p95 107.0, p99 170.0, max 370.0
+    active application answers in (ms): median 18.0, p95 42.7, p99 47.0, max 63.1
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 10.0, p99 12.0, max 12.0
+    frames with something trailing: 5 of 223 (2 %)
+    whole group wider than at rest (px): median 0.0, p95 81.0, p99 94.0, max 121.0; 14 % of frames
+    visible bar offset, across (px): median 1.0, p95 81.0, p99 94.0, max 121.0; 14 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 2.0, p99 4.0, max 4.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 4.4, p99 60.5, max 90.4; worst 122 px; 68 moves
+    active window: 70 moves
+    frame time (ms): median 16.3, p95 34.4, p99 227.2, max 247.3; 99 of 141 frames without progress; 31 not filmed
+    processor: product 9.3 %, whole computer 89 %; private memory 6.5 MB
+    inside TabSpace: moves n=842 delivery=0.00/16.00/77.95 handling=0.00/0.67/5.50 requests=4
+    all windows in place: true, 70 ms after release
+OK    movement (14.9 s)
+== 4-0.5.1-windowtabs-title plain
+    cursor to picture (ms): median 27.6, p95 54.1, p99 58.7, max 98.3
+    cursor to picture (px): median 32.0, p95 74.0, p99 88.0, max 124.0
+    active application answers in (ms): median 3.2, p95 13.3, p99 17.2, max 17.5
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 544.0, p95 646.0, p99 651.0, max 651.0
+    frames with something trailing: 88 of 270 (33 %)
+    whole group wider than at rest (px): median 0.0, p95 68.0, p99 87.0, max 100.0; 35 % of frames
+    visible bar offset, across (px): median 18.0, p95 85.0, p99 115.0, max 116.0; 71 % of frames
+    backdrop seen between bar and window (px): median 327.0, p95 420.0, p99 422.0, max 422.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 1020 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 1020 px; 2 moves
+    tab bar: late by (ms) median 17.6, p95 46.9, p99 56.6, max 73.9; worst 127 px; 167 moves
+    active window: 190 moves
+    frame time (ms): median 15.7, p95 34.7, p99 40.5, max 99.8; 37 of 171 frames without progress; 10 not filmed
+    processor: product 33.7 %, whole computer 80 %; private memory 40.9 MB
+    all windows in place: true, 80 ms after release
+OK    movement (21.0 s)
+== 5-0.5.1-tabspace-bar video
+    cursor to picture (ms): median 34.4, p95 70.7, p99 76.6, max 84.5
+    cursor to picture (px): median 28.0, p95 87.0, p99 107.0, max 114.0
+    active application answers in (ms): median 30.3, p95 49.1, p99 57.1, max 76.1
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 25.0, max 31.0
+    frames with something trailing: 2 of 269 (1 %)
+    whole group wider than at rest (px): median 0.0, p95 56.0, p99 91.0, max 101.0; 33 % of frames
+    visible bar offset, across (px): median 1.0, p95 9.0, p99 17.0, max 97.0; 6 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 17.0, max 23.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.0, p99 3.9, max 15.8; worst 117 px; 128 moves
+    active window: 128 moves
+    frame time (ms): median 16.2, p95 28.6, p99 32.9, max 225.6; 93 of 176 frames without progress; 5 not filmed
+    processor: product 13.8 %, whole computer 78 %; private memory 6.5 MB
+    inside TabSpace: moves n=1464 delivery=0.00/0.00/46.74 handling=0.00/0.56/5.78 requests=162
+    all windows in place: true, 12 ms after release
+OK    movement (13.8 s)
+== 5-0.5.0-tabspace-bar plain
+    cursor to picture (ms): median 15.9, p95 25.3, p99 27.7, max 30.9
+    cursor to picture (px): median 13.0, p95 37.0, p99 46.0, max 54.0
+    active application answers in (ms): median 0.5, p95 6.5, p99 8.0, max 8.1
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 3.0
+    frames with something trailing: 1 of 274 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 6.0, p99 8.0, max 13.0; 12 % of frames
+    visible bar offset, across (px): median 1.0, p95 3.0, p99 8.0, max 13.0; 5 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.6, p99 4.7, max 12.2; worst 40 px; 381 moves
+    active window: 398 moves
+    frame time (ms): median 16.4, p95 25.5, p99 28.1, max 103.6; 15 of 183 frames without progress; 0 not filmed
+    processor: product 23.4 %, whole computer 49 %; private memory 5.8 MB
+    inside TabSpace: moves n=483 delivery=0.00/15.91/30.73 handling=0.44/5.08/8.68 requests=479
+    all windows in place: true, 13 ms after release
+OK    movement (13.5 s)
+== 6-0.5.1-tabspace-bar plain
+    cursor to picture (ms): median 17.0, p95 25.9, p99 28.7, max 31.4
+    cursor to picture (px): median 14.0, p95 40.0, p99 45.0, max 54.0
+    active application answers in (ms): median 0.3, p95 5.2, p99 9.1, max 10.8
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    frames with something trailing: 0 of 276 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 6.0, p99 10.0, max 14.0; 14 % of frames
+    visible bar offset, across (px): median 1.0, p95 1.0, p99 4.0, max 10.0; 2 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.1, p99 3.8, max 8.8; worst 40 px; 351 moves
+    active window: 362 moves
+    frame time (ms): median 16.6, p95 25.2, p99 31.2, max 56.1; 11 of 184 frames without progress; 0 not filmed
+    processor: product 16.9 %, whole computer 44 %; private memory 6.5 MB
+    inside TabSpace: moves n=454 delivery=0.00/15.71/30.59 handling=0.81/4.54/8.16 requests=450
+    all windows in place: true, 11 ms after release
+OK    movement (12.3 s)
+== 6-0.5.0-tabspace-bar video
+    cursor to picture (ms): median 31.9, p95 62.3, p99 73.3, max 85.9
+    cursor to picture (px): median 26.0, p95 75.0, p99 88.0, max 97.0
+    active application answers in (ms): median 16.3, p95 43.3, p99 62.7, max 73.7
+    visible trailing, across (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    visible trailing, down (px): median 0.0, p95 0.0, p99 0.0, max 3.0
+    frames with something trailing: 1 of 276 (0 %)
+    whole group wider than at rest (px): median 0.0, p95 48.0, p99 79.0, max 109.0; 33 % of frames
+    visible bar offset, across (px): median 1.0, p95 9.0, p99 55.0, max 109.0; 6 % of frames
+    backdrop seen between bar and window (px): median 0.0, p95 0.0, p99 0.0, max 0.0
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    test-window: late by (ms) median 0.0, p95 0.0, p99 0.0, max 0.0; worst 0 px; 2 moves
+    tab bar: late by (ms) median 0.0, p95 1.0, p99 3.7, max 8.2; worst 110 px; 147 moves
+    active window: 147 moves
+    frame time (ms): median 16.4, p95 28.8, p99 34.1, max 148.3; 82 of 182 frames without progress; 2 not filmed
+    processor: product 12.1 %, whole computer 72 %; private memory 6.0 MB
+    inside TabSpace: moves n=1760 delivery=0.00/0.00/31.99 handling=0.00/0.47/6.36 requests=196
+    all windows in place: true, 12 ms after release
+OK    movement (12.7 s)

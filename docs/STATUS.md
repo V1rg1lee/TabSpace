@@ -1,21 +1,40 @@
-# Status on 27 December 2026, version 0.5.0
+# Status on 27 December 2026, version 0.5.1
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. New: working environments saved and restored, and optional rules for
-new windows. Guide: [Workspaces](WORKSPACES.md). What is missing before a public alpha: [Ready for an alpha?](READINESS.md).
+TabSpace can be **tried daily**, keeping the P1 items below in mind. New: everything that is done every day with tabs, from pinned tabs to bars on the four
+sides. Guide: [Tabs](TABS.md). What is missing before a public alpha: [Ready for an alpha?](READINESS.md).
 
-**109 scenarios out of 109 passed in one series**, `keyboard` and `upgrade` included, without a second try. They ran on the final source, but in a **quick build**
-(little optimization), like the endurance and most measurements. On the optimized executable, only five were run again, all passed: `tabs`, `crash`, `mission-navigate`,
-`workspace-restore`, `rules`, and `bench compare`. The complete series was not repeated on it. The series before the complete one did
-not: `shell-panel-still` was stopped by the guard of the bench, because the Start menu came over the bar between its check and its click, and the 24
-scenarios after it left no readable result. They are not counted as passed. The scenario now checks right before it clicks, and each one has a
-result file of its own.
+**Everything below ran on the delivered optimized executable** (1,088,512 bytes, SHA-256 `a3d5ff20e45620864bf59b57515a2f15ec1de44f0a0250f2dc34178cddcacd29`), in this order:
 
-Endurance with Firefox, VS Code and Calculator, just opened: 3 passes out of 3, 236 actions, 9 forced stops, no window lost.
-Unit tests: 107 passed. The same checks, without the scenarios, pass on GitHub for each push.
+| Check | Result |
+|---|---|
+| Format, Clippy, unit tests | passed, 128 tests |
+| Complete series, 123 scenarios | 120 passed. The three others passed when run again on the same file |
+| Endurance with Firefox, VS Code and Calculator, just opened | 3 passes out of 3, 244 actions, 9 forced stops, no window lost; one minimization had to be asked twice |
+| The same three, saved, put back, dragged in Mission Control | passed |
+| `mission-real` | not run: it writes pictures of real applications on the disk |
+| Memory, delays, movement, WindowTabs | [Benchmarks](BENCHMARKS.md) |
 
-0.5.0 is merged into `main` and tagged `v0.5.0`; no release is published.
+The three scenarios: `drag-maximized` and `snap-bar` met a check of the bench that had become stricter than in 0.5.0; the bench was corrected, and `tabspace.exe`, built
+again, was the same file to the byte. `drag-heavy` saw the bar 199 ms late, once, for a limit of 30; not seen again in 4 runs (3 to 14 ms). **Its cause is not established**: other
+commands were running at that moment. Raw results: [`docs/results/0.5.1`](results/0.5.1).
+
+0.5.0 is merged into `main` and tagged `v0.5.0`; no release is published. 0.5.1 is on `feat/tab-experience-plus`.
+
+## Tabs (0.5.1)
+
+| Part | State |
+|---|---|
+| Pinned tabs, several tabs at once, names, colors, sorting, going back | done, verified (`pinned`, `choose`, `carry`, `tab-names`, `recent`, `sort`) |
+| Several windows closed, always by an ordinary request | done, verified (`close-many`) |
+| Bar on the four sides, as icons, hidden | done, verified (`sides`, `hide`) |
+| Always on top, given back after a crash | done, verified (`on-top`) |
+| Application opened in the group, from `+` | done, verified with test programs (`open-in`) |
+| File carried over a tab | done, verified with a test program (`file-drag`). The Explorer: **not verified** |
+| Same things in Mission Control | done, verified (`mission-choose`) |
+| Start with Windows, off until asked for | registry verified (`startup`); a real start of Windows: **not verified** |
+| Stacks of tabs | put off, see the [roadmap](../ROADMAP.md) |
 
 ## Workspaces and rules (0.5.0)
 
@@ -174,9 +193,9 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 8 | If the active application crashes, Windows chooses the window that gets the keyboard | intended: forcing it would separate picture and keyboard |
 | 9 | F11 in Firefox | not tried in a group |
 | 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
-| 25 | Real applications started by a workspace, one of the Store included | verified with test programs only |
-| 28 | Complete series and endurance on the optimized executable of 0.5.0 | five scenarios only; same source as the quick build that passed everything |
+| 25 | Real applications started by a workspace or from `+`, one of the Store included | verified with test programs only |
 | 27 | Screens of different densities | both screens here have 96 dpi; tried with altered files and a window that ignores density |
+| 29 | A file carried from the Explorer over a tab; a real start with Windows | verified with test programs only |
 | 11 | TabSpace **and** its guardian both killed by name during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back. Ending TabSpace with its processes no longer does this |
 | 17 | An inactive application already frozen when a drag starts cannot be moved away | it stays visible where it was, and joins the group when it responds |
 | 18 | Stretching Firefox fast shows empty areas for a moment | comes from Firefox, same without TabSpace |
@@ -189,7 +208,6 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 
 | # | Item |
 |---|---|
-| 12 | No start with Windows |
 | 13 | The bar disappears then reappears during the animation between desktops |
 | 14 | Alt+Tab shows each window of the group |
 
