@@ -10,6 +10,7 @@ use windows_sys::Win32::Graphics::Gdi::{
     BeginPaint, COLOR_WINDOW, CreateSolidBrush, EndPaint, FillRect, InvalidateRect, PAINTSTRUCT,
 };
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
+use windows_sys::Win32::UI::Shell::ExtractIconW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, GetWindowRect, HTCAPTION, HTCLIENT,
     IDC_ARROW, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED,
@@ -132,7 +133,7 @@ fn main() {
         own_title_bar: has("own-title"),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
-        color: seed & 0x7f_7f7f | 0x40_4040,
+        color: if has("plain") { 0x5c_4a3e } else { seed & 0x7f_7f7f | 0x40_4040 },
     };
     OPTIONS.set(options).expect("options set only once");
     let n: Vec<i32> = [x, y, w, h].iter().map(|v| v.parse().expect("integer position")).collect();
@@ -146,6 +147,10 @@ fn main() {
         let c = WNDCLASSW {
             lpfnWndProc: Some(proc),
             hCursor: LoadCursorW(ptr::null_mut(), IDC_ARROW),
+            hIcon: match flags.iter().find_map(|x| x.strip_prefix("icon=")?.parse().ok()) {
+                Some(i) => ExtractIconW(ptr::null_mut(), wide("imageres.dll").as_ptr(), i),
+                None => ptr::null_mut(),
+            },
             hbrBackground: (COLOR_WINDOW as usize + 1) as _,
             lpszClassName: class.as_ptr(),
             ..Default::default()

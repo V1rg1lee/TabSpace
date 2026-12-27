@@ -47,6 +47,7 @@ macro_rules! ensure {
 }
 
 mod compare;
+mod demo;
 mod dragging;
 mod movement;
 mod reliability;
@@ -452,6 +453,9 @@ fn bar_ok(g: &GroupView) -> Check {
     ensure!(g.shown && g.bar.is_some_and(|b| b.visible()), "bar hidden");
     ensure!((r.l, r.t, r.r) == (g.frame.l, g.frame.t - h, g.frame.r), "bar {r:?} for a frame {:?}", g.frame);
     ensure!(r.t >= Monitor::at_rect(g.frame).work.t, "bar off the screen: {r:?}");
+    let lead = g.active.ok_or("no active tab")?;
+    let seen = || g.tabs.iter().all(|t| t.0 == lead || t.0.minimized() || in_front(lead, t.0));
+    ensure!(until(seen), "another tab covers the active one: {g:?}");
     Ok(())
 }
 
@@ -767,6 +771,19 @@ fn directly_below(low: Win, high: Win) -> bool {
             return false;
         }
     }
+}
+
+/// True if `a` is above `b`.
+fn in_front(a: Win, b: Win) -> bool {
+    let mut w = a;
+    while w.0 != 0 {
+        // SAFETY: read-only walk; null at the end.
+        w = Win::from_hwnd(unsafe { GetWindow(w.hwnd(), GW_HWNDNEXT) });
+        if w == b {
+            return true;
+        }
+    }
+    false
 }
 
 /// Normal closing, by the close button of the tab, then by the application itself.
@@ -1374,6 +1391,7 @@ fn main() {
         ("name", tabs::naming),
         ("preview", tabs::preview),
         ("reform", tabs::reform),
+        ("demo", demo::demo),
         ("isolation", reliability::isolation_holds),
         ("clean-desktops", reliability::remove_empty_desktops),
     ];

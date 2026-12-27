@@ -156,19 +156,6 @@ pub fn stacking() -> Check {
     Ok(())
 }
 
-/// True if `a` is above `b`.
-fn in_front(a: Win, b: Win) -> bool {
-    let mut w = a;
-    while w.0 != 0 {
-        // SAFETY: read-only walk; null at the end.
-        w = Win::from_hwnd(unsafe { GetWindow(w.hwnd(), GW_HWNDNEXT) });
-        if w == b {
-            return true;
-        }
-    }
-    false
-}
-
 /// A tab goes to another group at the chosen place, then comes back.
 pub fn move_between() -> Check {
     let p = Pair::open()?;
