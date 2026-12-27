@@ -1,5 +1,5 @@
 ﻿# Runs a series of scenarios, one by one: they share the mouse and the screen.
-param([ValidateSet('quick', 'tabs', 'drag', 'crashes', 'groups', 'desktops', 'all')][string]$series = 'quick')
+param([ValidateSet('quick', 'tabs', 'drag', 'crashes', 'groups', 'desktops', 'mission', 'all')][string]$series = 'quick')
 $bench = Join-Path $PSScriptRoot 'bench.exe'
 if (-not (Test-Path $bench)) { throw 'Run build.ps1 first.' }
 # The tests start their own TabSpace, but two of them cannot share keyboard shortcuts or the place of version 0.1.0.
@@ -13,6 +13,7 @@ $all = [ordered]@{
     crashes  = 'crash', 'double-crash', 'guardian', 'late-guardian', 'stale-journal', 'app-killed', 'hidden', 'minimize-storm', 'quit'
     groups   = 'remembered', 'session-end', 'exclusion', 'covered', 'awkward', 'screens', 'display-change', 'rapid', 'click-and-leave', 'latency', 'picker', 'dialogs', 'helper'
     desktops = 'desktops', 'crash-desktops', 'space-move', 'space-taken', 'space-pinned', 'space-failure', 'space-navigator', 'space-saved', 'space-no-helper', 'space-fullscreen', 'tab-shortcuts', 'gesture', 'snap', 'snap-mouse', 'snap-bar', 'win-d', 'shell-panel'
+    mission  = 'thumbnails', 'mission-navigate', 'mission-search', 'mission-drag-group', 'mission-drag-tab', 'mission-changes', 'mission-failures', 'mission-screens', 'mission-lasting'
 }
 # The upgrade scenario needs the executable of version 0.1.0.
 if ($env:BENCH_OLD) { $all.crashes += 'upgrade' }
