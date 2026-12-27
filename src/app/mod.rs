@@ -73,16 +73,16 @@ use windows_sys::Win32::UI::Shell::{
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CREATESTRUCTW, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow,
     DispatchMessageW, EVENT_OBJECT_CLOAKED, EVENT_OBJECT_DESTROY, EVENT_OBJECT_HIDE, EVENT_OBJECT_LOCATIONCHANGE,
-    EVENT_OBJECT_NAMECHANGE, EVENT_OBJECT_SHOW, EVENT_OBJECT_UNCLOAKED, EVENT_SYSTEM_FOREGROUND,
+    EVENT_OBJECT_NAMECHANGE, EVENT_OBJECT_REORDER, EVENT_OBJECT_SHOW, EVENT_OBJECT_UNCLOAKED, EVENT_SYSTEM_FOREGROUND,
     EVENT_SYSTEM_MINIMIZEEND, EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MOVESIZEEND, EVENT_SYSTEM_MOVESIZESTART,
-    GA_ROOTOWNER, GetAncestor, GetMessageW, IDC_ARROW, KillTimer, LoadCursorW, MA_ACTIVATE, MA_NOACTIVATE, MSG,
-    PostMessageW, PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SW_HIDE, SW_SHOWNOACTIVATE, SetTimer,
-    ShowWindow, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, TranslateMessage, WINEVENT_OUTOFCONTEXT,
-    WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_COPYDATA, WM_DISPLAYCHANGE,
-    WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_ERASEBKGND, WM_HOTKEY, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP,
-    WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_PAINT, WM_QUERYENDSESSION,
-    WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCOLORCHANGE, WM_TIMER, WNDCLASSW, WS_EX_LAYERED,
-    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
+    GA_ROOTOWNER, GetAncestor, GetDesktopWindow, GetMessageW, IDC_ARROW, KillTimer, LoadCursorW, MA_ACTIVATE,
+    MA_NOACTIVATE, MSG, PostMessageW, PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SW_HIDE,
+    SW_SHOWNOACTIVATE, SetTimer, ShowWindow, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, TranslateMessage,
+    WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_COPYDATA,
+    WM_DISPLAYCHANGE, WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_ERASEBKGND, WM_HOTKEY, WM_KEYDOWN,
+    WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_MOUSEWHEEL,
+    WM_PAINT, WM_QUERYENDSESSION, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCOLORCHANGE, WM_TIMER,
+    WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
 };
 
 /// Part of the bar slipped under the window, to fill its rounded corners.
@@ -95,6 +95,8 @@ const FOLLOW_MS: u32 = 40;
 const STALE: Duration = Duration::from_millis(400);
 /// Wait after a display change: Windows is still moving windows.
 const DISPLAY_MS: u32 = 700;
+/// Time left to Windows to announce the window in front, before looking.
+const FRONT_MS: u32 = 15;
 /// Time between two looks at an application that does not respond.
 const FROZEN_MS: u32 = 250;
 /// Longest wait for a dragged window to reach its last place, if its application responds.
@@ -116,7 +118,10 @@ enum Timer {
     Display = 3,
 }
 
-/// Timers that belong to no group. Groups are numbered from 1: their timers start after these.
+/// Number of the first group. The timers of the groups come after those of [`Shared`].
+const FIRST_GROUP: u32 = 4;
+
+/// Timers that belong to no group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Shared {
     /// Place of a window just detached.
@@ -127,12 +132,16 @@ enum Shared {
     Active = 2,
     /// Something moved between the desktops.
     Space = 3,
+    /// The order of the windows changed: Windows may have forgotten to say which one is in front.
+    Front = 4,
 }
 
 #[derive(Debug)]
 enum Event {
     /// Event, window, and the tick count when Windows raised it.
     Win(u32, Win, u32),
+    /// The order of the windows on the desktop changed.
+    Reordered,
     /// Mouse message of a bar: place in the bar, then on screen, at the time of the message.
     Bar(u32, Win, (i32, i32), (i32, i32)),
     Captured(u32, (i32, i32)),
@@ -329,6 +338,8 @@ struct App {
     /// Bar whose name was last pressed, and when: two presses in a row rename the group.
     named: Option<(Win, Instant)>,
     pending: Option<(Win, Instant)>,
+    /// Last window known to be in front.
+    front: Win,
     /// Tab whose close button was just clicked.
     closing: Option<Win>,
     /// Tab on whose close button the mouse is pressed.
@@ -365,7 +376,12 @@ fn dispatch(ev: Event) {
 }
 
 unsafe extern "system" fn on_win_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, at: u32) {
-    if object == 0 && child == 0 && !h.is_null() {
+    if ev == EVENT_OBJECT_REORDER {
+        // SAFETY: call without arguments.
+        if h == unsafe { GetDesktopWindow() } {
+            dispatch(Event::Reordered);
+        }
+    } else if object == 0 && child == 0 && !h.is_null() {
         dispatch(Event::Win(ev, Win::from_hwnd(h), at));
     }
 }
@@ -578,6 +594,7 @@ impl App {
                     self.stats.moves.record(at, t);
                 }
             }
+            Event::Reordered => self.arm_shared(Shared::Front, FRONT_MS),
             Event::Bar(m, bar, at, screen) => return self.on_bar(m, bar, at, screen),
             Event::Captured(m, at) => self.on_captured(m, at),
             Event::Timer(id) => self.on_timer(id),
@@ -710,8 +727,19 @@ impl App {
 
     // --- Events ------------------------------------------------------------------------------
 
+    /// Windows sometimes gives the foreground without announcing it, for example when an application takes it back while
+    /// windows open. It still announces that the order of the windows changed.
+    fn check_front(&mut self) {
+        let front = win::foreground();
+        // Null for a moment between two windows. Our own ones are never announced.
+        if front != self.front && front.0 != 0 && front.owner_ids().0 != std::process::id() {
+            self.on_window(EVENT_SYSTEM_FOREGROUND, front);
+        }
+    }
+
     fn on_window(&mut self, ev: u32, w: Win) {
         if ev == EVENT_SYSTEM_FOREGROUND {
+            self.front = w;
             self.sweep();
             // An event may be late: another window had the keyboard just before the field opened.
             if self.rename.as_ref().is_some_and(|r| !r.has_keyboard()) {
@@ -890,7 +918,7 @@ pub fn run() {
     let mut app = App {
         control,
         groups: Vec::new(),
-        next_id: 1,
+        next_id: FIRST_GROUP,
         reg: Registry::default(),
         journal: Journal { owner: win::process_birth(me).map(|b| (me, b)), ..Journal::default() },
         diary,
@@ -913,6 +941,7 @@ pub fn run() {
         dissolved: None,
         named: None,
         pending: None,
+        front: win::foreground(),
         closing: None,
         pressed: None,
         trace: std::env::var_os("TABSPACE_TRACE").map(PathBuf::from),
@@ -930,8 +959,12 @@ pub fn run() {
     APP.with(|a| *a.borrow_mut() = Some(app));
     // Handles the orders received while the groups were being restored.
     dispatch(Event::Nothing);
+    // A test may ask not to hear who is in front, as happens at times on a real computer.
+    let deaf = isolation::is_test() && std::env::var("TABSPACE_FAULT").as_deref() == Ok("silent-front");
+    let announced = if deaf { EVENT_OBJECT_REORDER } else { EVENT_SYSTEM_FOREGROUND };
     let _global = [
-        hook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, 0, 0),
+        hook(announced, announced, 0, 0),
+        hook(EVENT_OBJECT_REORDER, EVENT_OBJECT_REORDER, 0, 0),
         hook(EVENT_SYSTEM_MOVESIZESTART, EVENT_SYSTEM_MOVESIZEEND, 0, 0),
         hook(EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MINIMIZEEND, 0, 0),
     ];
