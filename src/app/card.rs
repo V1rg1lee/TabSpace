@@ -19,6 +19,14 @@ const HEAD: i32 = 36;
 const NOTE: i32 = 28;
 const PAD: i32 = 8;
 
+/// What a card shows under its title.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Picture {
+    /// The window as it is now.
+    Live,
+    None,
+}
+
 /// Shown card, removed from the screen with its value.
 #[derive(Debug)]
 pub(super) struct Card {
@@ -50,7 +58,14 @@ fn may_show(w: Win) -> bool {
 }
 
 impl Card {
-    pub fn new(of: Win, icon: Option<&Icon>, title: &str, note: &str, dpi: u32, th: Theme) -> Self {
+    pub fn new(
+        of: Win,
+        (icon, title): (Option<&Icon>, &str),
+        note: &str,
+        dpi: u32,
+        th: Theme,
+        picture: Picture,
+    ) -> Self {
         let s = |v| scale(v, dpi);
         let win =
             create_window("TabSpaceCard", WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT);
@@ -59,7 +74,8 @@ impl Card {
         unsafe {
             let round = DWMWCP_ROUND;
             DwmSetWindowAttribute(win.hwnd(), DWMWA_WINDOW_CORNER_PREFERENCE as u32, (&raw const round).cast(), 4);
-            if may_show(of) && DwmRegisterThumbnail(win.hwnd(), of.hwnd(), &mut image) >= 0 {
+            if picture == Picture::Live && may_show(of) && DwmRegisterThumbnail(win.hwnd(), of.hwnd(), &mut image) >= 0
+            {
                 DwmQueryThumbnailSourceSize(image, &mut full);
             }
         }
@@ -87,7 +103,7 @@ impl Card {
             unsafe { DwmUpdateThumbnailProperties(image, &p) };
         }
         if foot > 0 {
-            c.text(note, Rect::new(s(12), h - foot, w - s(12), h), Face::Strong, Align::Left, th.accent);
+            c.text(note, Rect::new(s(12), h - foot, w - s(12), h), Face::Strong, Align::Left, th.text);
         }
         Self { win, of, note: note.to_owned(), canvas: c, image }
     }

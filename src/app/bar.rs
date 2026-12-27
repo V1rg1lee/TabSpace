@@ -349,7 +349,7 @@ impl App {
         else {
             return;
         };
-        let card = Card::new(w, m.icon.as_ref(), &m.title, "", dpi, self.theme);
+        let card = Card::new(w, (m.icon.as_ref(), &m.title), "", dpi, self.theme, Picture::Live);
         card.place(bar.l + r.l, bar.t + strip.h() + scale(6, dpi));
         self.card = Some(card);
     }

@@ -283,7 +283,7 @@ impl App {
         if gr.name.is_empty() {
             gr.name = old.name;
         }
-        let (frame, bar) = (gr.frame, gr.bar);
+        let (frame, bar, active) = (gr.frame, gr.bar, old.tabs.active());
         for (i, &w) in old.tabs.items().iter().enumerate() {
             gr.tabs.insert(w, at.saturating_add(i));
         }
@@ -294,9 +294,9 @@ impl App {
                 self.reg.unminimize(w);
             }
             // Those that waited off-screen must come back, even if their move away is still in their queue.
-            w.place(frame, ZOrder::Below(bar));
+            // The active one stays on top: it has the keyboard already, so nothing would raise it again.
+            w.place(frame, if w == active { ZOrder::Keep } else { ZOrder::Below(bar) });
         }
-        let active = old.tabs.active();
         if active.zoomed() {
             self.groups[d].unzooming = Some(active);
         }

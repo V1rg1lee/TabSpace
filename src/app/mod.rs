@@ -34,7 +34,7 @@ use crate::recovery::diary::Diary;
 use crate::recovery::isolation;
 use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
 use crate::spaces::Helper;
-use card::Card;
+use card::{Card, Picture};
 use drag::Guest;
 use groups::Why;
 use menu::{Choice, Menu};

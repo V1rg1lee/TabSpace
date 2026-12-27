@@ -62,6 +62,19 @@ impl App {
         Target::Nowhere
     }
 
+    /// Shows where `w`, or the whole group it leads, would be inserted. The dragged window often covers the mark in the
+    /// bar: a small card says the same thing beside the pointer.
+    fn announce(&mut self, w: Win, target: Target) {
+        self.hint(target);
+        let Target::Bar { g, at } = target else {
+            self.card = None;
+            return;
+        };
+        let before = at.checked_sub(1).and_then(|i| self.groups[g].tabs.items().get(i)).and_then(|&w| self.reg.get(w));
+        let place = before.map_or_else(|| "first".into(), |m| format!("after {}", m.title));
+        self.carry(w, format!("Into {}, {place}", self.label(g)), win::cursor(), Picture::None);
+    }
+
     /// Shows where a drop would insert something, in the bar of one group at most.
     pub(super) fn hint(&mut self, target: Target) {
         for g in 0..self.groups.len() {
@@ -181,22 +194,28 @@ impl App {
         }
         let target = if matches!(target, Target::Bar { g: t, .. } if t == g) { Target::Nowhere } else { target };
         self.hint(target);
+        // Its place in this bar is its own until the release.
+        if self.groups[g].tabs.reorder(win, home) {
+            self.render(g);
+        }
         let note = match target {
             Target::Bar { g, .. } => format!("Move to {}", self.label(g)),
             Target::Title(w) => format!("New group with {}", app_name(w)),
             Target::Nowhere => "Separate window".into(),
         };
-        self.carry(win, note, at);
+        self.carry(win, note, at, Picture::Live);
     }
 
     /// Keeps the card of the dragged tab beside the pointer.
-    fn carry(&mut self, w: Win, note: String, (x, y): (i32, i32)) {
+    fn carry(&mut self, w: Win, note: String, (x, y): (i32, i32), picture: Picture) {
         let dpi = Monitor::at_point(x, y).dpi;
-        if self.card.as_ref().is_none_or(|c| !c.shows(w, &note, dpi))
-            && let Some(m) = self.reg.get(w)
-        {
+        if self.card.as_ref().is_none_or(|c| !c.shows(w, &note, dpi)) {
+            let (icon, title) = match self.reg.get(w) {
+                Some(m) => (m.icon.as_ref(), m.title.clone()),
+                None => (None, app_name(w)),
+            };
             // The old one goes only once the new one is there.
-            self.card = Some(Card::new(w, m.icon.as_ref(), &m.title, &note, dpi, self.theme));
+            self.card = Some(Card::new(w, (icon, &title), &note, dpi, self.theme, picture));
         }
         if let Some(c) = &self.card {
             c.place(x + scale(14, dpi), y + scale(18, dpi));
@@ -273,7 +292,7 @@ impl App {
         if let Some(s) = self.steer.as_mut() {
             self.stats.moves.requests += u64::from(s.aim((from.l + at.0 - x, from.t + at.1 - y)));
         }
-        self.hint(self.under_group(gid, at));
+        self.announce(active, self.under_group(gid, at));
     }
 
     /// The bar was released: the group goes to its last place.
@@ -291,7 +310,7 @@ impl App {
     /// A group is dragged by the title bar of its active window: shows the bar under the pointer, if any.
     pub(super) fn hint_for_group(&mut self, g: usize) {
         if self.drag.is_none() && self.groups.len() > 1 {
-            self.hint(self.under_group(self.groups[g].id, win::cursor()));
+            self.announce(self.groups[g].tabs.active(), self.under_group(self.groups[g].id, win::cursor()));
         }
     }
 
@@ -299,7 +318,7 @@ impl App {
     pub(super) fn dropped_by_title(&mut self, g: usize, w: Win) -> bool {
         let (gid, from) = (self.groups[g].id, self.groups[g].settled);
         let target = self.under_group(gid, win::cursor());
-        self.hint(Target::Nowhere);
+        self.announce(w, Target::Nowhere);
         // Escape brings the window back to where it was; at the edge of the screen, Windows snaps it.
         let kept = w.zoomed() || w.arranged() || w.visible_rect().is_none_or(|v| !moved(from, v));
         match target {
@@ -328,13 +347,12 @@ impl App {
     }
     pub(super) fn guest_moves(&mut self, w: Win) {
         if self.guest.as_ref().is_some_and(|g| g.win == w) {
-            let target = self.target_at(win::cursor(), &[w]);
-            self.hint(target);
+            self.announce(w, self.target_at(win::cursor(), &[w]));
         }
     }
     pub(super) fn guest_ends(&mut self, w: Win) {
         let Some(guest) = self.guest.take().filter(|g| g.win == w) else { return };
-        self.hint(Target::Nowhere);
+        self.announce(w, Target::Nowhere);
         // Resized, snapped, maximized or brought back by Escape: the user did not drop it here.
         let kept = w.zoomed() || w.arranged() || w.visible_rect().is_none_or(|v| !moved(guest.from, v));
         if let Target::Bar { g, at } = self.target_at(win::cursor(), &[w])
