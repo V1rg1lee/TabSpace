@@ -773,10 +773,12 @@ pub fn shell_panel_still() -> Check {
         keys(&[VK_LWIN]);
         ensure!(until(panel), "the Start menu did not open ({})", front());
         pause(wait);
+        let before = front();
+        // Nothing between the check and the click: the menu is still moving.
         uncovered(g.bar, (x, y))?;
-        println!("    clicked {wait} ms after the menu opened, in front: {}", front());
         press(x, y);
         button(MOUSEEVENTF_LEFTUP);
+        println!("    clicked {wait} ms after the menu opened, in front: {before}");
         let done = until(|| win::foreground() == g.tabs[0].0);
         ensure!(done, "clicked {wait} ms after the menu opened: tab not activated (in front: {})", front());
         steady()?;

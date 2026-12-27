@@ -35,7 +35,7 @@ fn compile(ico: &[u8]) -> Option<Vec<u8>> {
     let mut res = Vec::new();
     add(&mut res, 0, 0, &[]);
     let mut list = head.to_vec();
-    for (id, entry) in (1..=count).zip(rest.chunks_exact(16)) {
+    for (id, entry) in (1..=count).zip(rest.as_chunks::<16>().0) {
         let number = |at: usize| Some(u32::from_le_bytes(entry.get(at..at + 4)?.try_into().ok()?) as usize);
         let (size, offset) = (number(8)?, number(12)?);
         add(&mut res, RT_ICON, id, ico.get(offset..offset.checked_add(size)?)?);

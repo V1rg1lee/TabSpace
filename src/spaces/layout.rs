@@ -89,7 +89,7 @@ fn binary(value: &str) -> Option<Vec<u8>> {
 
 fn name(id: u128) -> String {
     let bytes = read(&format!(r"{KEY}\Desktops\{}", braced(id)), "Name", RRF_RT_REG_SZ).unwrap_or_default();
-    let text: Vec<u16> = bytes.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect();
+    let text: Vec<u16> = bytes.as_chunks().0.iter().map(|c| u16::from_le_bytes(*c)).collect();
     String::from_utf16_lossy(text.split(|&c| c == 0).next().unwrap_or_default()).trim().to_owned()
 }
 
