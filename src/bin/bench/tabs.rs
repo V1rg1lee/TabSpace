@@ -551,6 +551,107 @@ pub fn reform() -> Check {
     Ok(())
 }
 
+/// Tabs and groups handled at random for 50 s, TabSpace killed three times: no window may be lost, no group may come apart,
+/// and every window is still on screen at the end. `BENCH_WINDOWS` replaces the test windows by real applications.
+pub fn shuffle() -> Check {
+    let guests = env::var("BENCH_WINDOWS").unwrap_or_default();
+    let mut wins: Vec<Win> = guests.split_whitespace().filter_map(|v| v.parse().ok()).map(Win).collect();
+    let mine: Vec<TestWindow> = (0..if wins.is_empty() { 6 } else { 3 })
+        .map(|i| TestWindow::new(&format!("Window {i}"), (150 + i * 140, 200 + i * 40, 700, 460), &[]))
+        .collect();
+    wins.extend(mine.iter().map(|t| t.win));
+    let start: Vec<Option<Rect>> = wins.iter().map(|w| w.rect()).collect();
+    let mut app = Instance::start();
+    let (half, id) = (wins.len() / 2, |w: &Win| w.0.to_string());
+    for part in [&wins[..half], &wins[half..]] {
+        order(&format!("group {}", part.iter().map(id).collect::<Vec<_>>().join(" ")));
+    }
+    let (began, mut seed, mut turns, mut kills) = (Instant::now(), 2027u32, 0, 0);
+    let mut done = [0; 7];
+    while began.elapsed().as_secs() < 50 {
+        seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+        let r = (seed >> 16) as usize;
+        let (w, o) = (wins[(r >> 3) % wins.len()], wins[(r >> 7) % wins.len()]);
+        let all = groups();
+        let of = |w: Win| all.iter().position(|g| g.tabs.iter().any(|t| t.0 == w));
+        turns += 1;
+        let what = match (r % 8, of(w), of(o)) {
+            // By hand if the tab can be seen, by command otherwise.
+            (0..=2 | 5 | 6, Some(a), Some(b)) if a != b => {
+                let i = all[a].tabs.iter().position(|t| t.0 == w).unwrap_or(0);
+                let (from, to) = (all[a].bar, all[b].bar);
+                to.into_iter().chain(all[b].active).chain(from).chain(all[a].active).for_each(raise);
+                let (at, end) = (all[a].tab_point(i), gap(&all[b], r % 3));
+                if win::top_at(end.0, end.1, &[]) == to && win::top_at(at.0, at.1, &[]) == from {
+                    let mut h = Hold::on(at);
+                    h.to(end, 15);
+                    h.rest();
+                    0
+                } else {
+                    order(&format!("move {} {} {}", w.0, o.0, r % 3));
+                    1
+                }
+            }
+            (0 | 1, None, Some(_)) => {
+                order(&format!("add {} {}", o.0, w.0));
+                2
+            }
+            (3, Some(a), _) if all[a].tabs.len() > 2 => {
+                order(&format!("detach {}", w.0));
+                3
+            }
+            (4, Some(a), Some(b)) if a != b => {
+                order(&format!("merge {} {}", w.0, o.0));
+                4
+            }
+            (2 | 5 | 6, None, None) if w != o => {
+                order(&format!("group {} {}", w.0, o.0));
+                5
+            }
+            // Two groups again, or nothing could move from one to the other.
+            (5 | 6, Some(_), Some(_)) if all.len() == 1 && all[0].tabs.len() > 3 && w != o => {
+                order(&format!("group {} {}", w.0, o.0));
+                5
+            }
+            (7, ..) if kills < 3 && turns % 8 == 0 => {
+                kills += 1;
+                app.0.kill().map_err(|e| e.to_string())?;
+                ensure!(until(|| !journal_path().exists()), "the guardian did nothing");
+                app = Instance::again();
+                6
+            }
+            _ => continue,
+        };
+        done[what] += 1;
+        pause(450);
+        let whole = || {
+            let all = groups();
+            let mut seen: Vec<Win> = all.iter().flat_map(order_of).collect();
+            let n = seen.len();
+            seen.sort_unstable_by_key(|w| w.0);
+            seen.dedup();
+            seen.len() == n && all.iter().all(|g| g.tabs.len() > 1 && g.aligned() && bar_ok(g).is_ok())
+        };
+        ensure!(until(whole), "turn {turns}, action {what}: {:?}", groups());
+        for w in &wins {
+            let r = w.visible_rect().unwrap_or_default();
+            ensure!(w.visible() && Monitor::shows(r), "turn {turns}, action {what}: window {} lost at {r:?}", w.0);
+        }
+    }
+    println!(
+        "    {} tabs carried by hand, {} by command, {} added, {} detached, {} merges, {} new groups, {} forced stops",
+        done[0], done[1], done[2], done[3], done[4], done[5], done[6]
+    );
+    drop(app);
+    pause(900);
+    for (w, r) in wins.iter().zip(&start) {
+        ensure!(w.exists() && w.visible(), "window {} lost at the end", w.0);
+        // Those released on the way stay where they were left, so their place cannot be compared.
+        ensure!(w.rect().is_some_and(Monitor::shows) && r.is_some(), "window {} off the screen", w.0);
+    }
+    Ok(())
+}
+
 fn wheel(delta: i32) {
     send(&[INPUT {
         r#type: INPUT_MOUSE,

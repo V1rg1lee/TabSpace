@@ -1392,6 +1392,7 @@ fn main() {
         ("name", tabs::naming),
         ("preview", tabs::preview),
         ("reform", tabs::reform),
+        ("shuffle", tabs::shuffle),
         ("demo", demo::demo),
         ("isolation", reliability::isolation_holds),
         ("clean-desktops", reliability::remove_empty_desktops),
