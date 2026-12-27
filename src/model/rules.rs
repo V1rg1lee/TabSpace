@@ -149,12 +149,17 @@ pub fn to_text(rules: &[Rule]) -> String {
     format!("{HEADER}\n{}", all.concat())
 }
 
+/// True if [`parse`] understands this text. Another one may come from a later version: it must not be written over.
+pub fn is_known(text: &str) -> bool {
+    text.trim_start_matches('\u{feff}').lines().next().map(str::trim) == Some(HEADER)
+}
+
 /// Reads the rules back. A damaged rule loses only itself.
 pub fn parse(text: &str) -> Vec<Rule> {
-    let mut lines = text.trim_start_matches('\u{feff}').lines();
-    if lines.next().map(str::trim) != Some(HEADER) {
+    if !is_known(text) {
         return Vec::new();
     }
+    let lines = text.lines().skip(1);
     let mut out: Vec<Rule> = Vec::new();
     for line in lines.map(str::trim) {
         if line == "[rule]" {

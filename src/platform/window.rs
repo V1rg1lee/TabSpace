@@ -21,7 +21,9 @@ use windows_sys::Win32::System::Threading::{
     PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SYNCHRONIZE, QueryFullProcessImageNameW, WaitForSingleObject,
 };
 use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LWIN, VK_RWIN};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    GetAsyncKeyState, GetKeyState, VK_CONTROL, VK_LBUTTON, VK_LWIN, VK_RBUTTON, VK_RWIN,
+};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE,
     GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo,
@@ -624,4 +626,16 @@ fn applications_somewhere() -> Vec<Win> {
     let me = std::process::id();
     out.retain(|w| w.owner_ids().0 != me);
     out
+}
+
+/// True if Ctrl was held when the message being handled was sent.
+pub fn ctrl_held() -> bool {
+    // SAFETY: call without pointer.
+    unsafe { GetKeyState(i32::from(VK_CONTROL)) < 0 }
+}
+
+/// True while a button of the mouse is held down, in any program: something is being dragged, or may soon be.
+pub fn mouse_held() -> bool {
+    // SAFETY: call without pointer. Both buttons are read: which one is the main one does not matter here.
+    [VK_LBUTTON, VK_RBUTTON].iter().any(|&k| unsafe { GetAsyncKeyState(k.into()) } < 0)
 }

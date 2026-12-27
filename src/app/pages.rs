@@ -3,10 +3,12 @@
 use super::*;
 use crate::model::profile::{ICONS, Profile, Set};
 use crate::model::restore::{Lack, Options, Seat, Where};
+use crate::model::rules::Action as Wish;
 use crate::platform::{files, identity};
 use manager::{Extra, Look, Manager, Sheet};
 use overview::shown_name;
 use profiles::{Need, Scope};
+use rule_pages::{Change, Draft as Written};
 
 /// Page of the manager.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -25,6 +27,22 @@ pub(super) enum Page {
     Preview,
     /// How far it is, then its results.
     Progress,
+    /// Automatic rules.
+    Rules,
+    /// One of them, being written.
+    Rule(Box<Written>),
+    /// Application it is about.
+    Apps(Box<Written>),
+}
+
+/// What a name typed over the manager is for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Field {
+    /// The workspace being saved.
+    New,
+    Profile(String),
+    /// Group of the rule being written.
+    Group,
 }
 
 /// Effect of an element.
@@ -37,8 +55,13 @@ pub(super) enum Act {
     Prepare(String),
     Import,
     Export(String),
-    /// Types a name for what the page is about.
+    /// Types the name of the workspace to be saved.
     Name,
+    /// Types the name of the group of a rule.
+    GroupName,
+    Rule(Change),
+    /// Adds the rules that a workspace carries to the others.
+    AddRules(String),
     RenameProfile(String),
     Icon(String, usize),
     /// Offers to start what is missing.
@@ -110,6 +133,9 @@ impl App {
             Page::Save { name, what } => self.save_page(name, what, s),
             Page::Preview => self.preview_page(s),
             Page::Progress => self.progress_page(s),
+            Page::Rules => self.rules_page(s),
+            Page::Rule(d) => self.rule_page(d, s),
+            Page::Apps(d) => self.apps_page(d, s),
         }
     }
 
@@ -143,6 +169,14 @@ impl App {
             let text = if r.over { "Results of the last restoration" } else { "A workspace is being restored" };
             s.row("\u{e81c}", text, "", Some(Act::Show(Page::Progress)), Vec::new());
         }
+        let on = self.auto.rules.iter().filter(|r| r.on).count();
+        let detail = match (self.auto.rules.len(), self.auto.paused) {
+            (0, _) => "None: no window is ever grouped by itself.".into(),
+            (_, true) => "Paused".into(),
+            (n, false) => format!("{on} of {n} active"),
+        };
+        s.gap(6);
+        s.row("\u{e945}", "Automatic rules", &detail, Some(Act::Show(Page::Rules)), Vec::new());
         s.foot(Look::Main, "Save what is open\u{2026}", Act::Show(self.new_save()));
         s.foot(Look::Button, "Import\u{2026}", Act::Import);
     }
@@ -188,11 +222,18 @@ impl App {
                 }
             }
         }
+        if !p.rules.is_empty() {
+            s.head("Automatic rules that go with it");
+            for r in &p.rules {
+                s.note(&r.sentence());
+            }
+            s.buttons(vec![Extra::button("Add them to my rules", Act::AddRules(of()))]);
+        }
         s.foot(Look::Main, "Restore\u{2026}", Act::Prepare(of()));
     }
 
     /// Name of a Space that exists. A test shows only those it made.
-    fn space_label(&self, id: u128) -> String {
+    pub(super) fn space_label(&self, id: u128) -> String {
         let l = self.layout.as_ref();
         if isolation::is_test() && !isolation::may_change_desktop(id) {
             return l.and_then(|l| l.position(id)).map_or_else(String::new, |i| format!("Space {}", i + 1));
@@ -218,10 +259,14 @@ impl App {
 
     /// Save page for the Space the user is on.
     pub(super) fn new_save(&self) -> Page {
-        let here = self.here();
-        let label = self.space_label(here);
+        self.save_of(self.here())
+    }
+
+    /// Save page for this Space.
+    pub(super) fn save_of(&self, id: u128) -> Page {
+        let label = self.space_label(id);
         let name = if label.is_empty() { "My workspace".into() } else { label };
-        Page::Save { name, what: Scope::Spaces(vec![here]) }
+        Page::Save { name, what: Scope::Spaces(vec![id]) }
     }
 
     fn save_page(&self, name: &str, what: &Scope, s: &mut Sheet<'_>) {
@@ -370,6 +415,9 @@ impl App {
                 self.draft = None;
                 self.turn_to(match page {
                     Page::Delete(stem) => Page::Detail(stem),
+                    Page::Rule(_) => Page::Rules,
+                    Page::Apps(d) if d.rule.id.program.is_empty() => Page::Rules,
+                    Page::Apps(d) => Page::Rule(d),
                     _ => Page::List,
                 });
             }
@@ -388,7 +436,16 @@ impl App {
                 let name: String = name.chars().filter(|c| !r#"\/:*?"<>|"#.contains(*c)).collect();
                 self.ask(move || space::Reply::Picked(Some(stem), files::ask(Some(&name))));
             }
-            Act::Name | Act::RenameProfile(_) => self.type_name(&page),
+            Act::Name => self.type_name(Field::New),
+            Act::GroupName => self.type_name(Field::Group),
+            Act::RenameProfile(stem) => self.type_name(Field::Profile(stem)),
+            Act::Rule(change) => self.change_rule(change),
+            Act::AddRules(stem) => {
+                if let Some(p) = self.stored(&stem) {
+                    self.add_rules(p.rules);
+                    self.turn_to(Page::Rules);
+                }
+            }
             Act::Icon(stem, i) => self.edit(&stem, |p| p.icon = i),
             Act::Launch(stem, on) => self.edit(&stem, |p| p.launch = on),
             Act::Create(stem, on) => self.edit(&stem, |p| p.create_spaces = on),
@@ -464,32 +521,34 @@ impl App {
         if delete {
             return self.turn_to(Page::Delete(stem));
         }
-        self.type_name(&Page::Detail(stem));
+        self.type_name(Field::Profile(stem));
     }
 
-    fn type_name(&mut self, page: &Page) {
-        let text = match page {
-            Page::Save { name, .. } => Some(name.clone()),
-            Page::Detail(stem) => self.manager.as_ref().and_then(|m| m.stored(stem)).map(|p| p.name.clone()),
+    fn type_name(&mut self, field: Field) {
+        let m = self.manager.as_ref();
+        let text = match (&field, m.map(|m| &m.page)) {
+            (Field::New, Some(Page::Save { name, .. })) => Some(name.clone()),
+            (Field::Profile(stem), _) => m.and_then(|m| m.stored(stem)).map(|p| p.name.clone()),
+            (Field::Group, Some(Page::Rule(d))) => match &d.rule.action {
+                Wish::Group(name) => Some(name.clone()),
+                _ => None,
+            },
             _ => None,
         };
         let (Some(text), Some((at, dpi))) = (text, self.manager_field()) else { return };
-        if let Page::Detail(stem) = page {
-            self.naming = Some(stem.clone());
-        }
+        self.naming = Some(field);
         self.open_field(rename::Named::Workspace, at, dpi, &text);
     }
 
     /// A name was typed over the manager.
     pub(super) fn workspace_named(&mut self, name: &str, keep: bool) {
         let name = session::clean_name(name);
-        let stem = self.naming.take();
-        if keep && !name.is_empty() {
-            match (stem, self.manager.as_mut().map(|m| &mut m.page)) {
-                (Some(stem), _) => self.edit(&stem, |p| p.name = name),
-                (None, Some(Page::Save { name: old, .. })) => *old = name,
-                _ => {}
-            }
+        let field = self.naming.take().filter(|_| keep && !name.is_empty());
+        match (field, self.manager.as_mut().map(|m| &mut m.page)) {
+            (Some(Field::Profile(stem)), _) => self.edit(&stem, |p| p.name = name),
+            (Some(Field::New), Some(Page::Save { name: old, .. })) => *old = name,
+            (Some(Field::Group), _) => self.change_rule(Change::Wish(Wish::Group(name))),
+            _ => {}
         }
         self.refresh_manager();
         if let Some(m) = &self.manager {

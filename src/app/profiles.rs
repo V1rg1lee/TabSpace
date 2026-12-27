@@ -114,7 +114,8 @@ impl App {
         match need {
             Need::Save(scope, name) => {
                 let rooms = self.rooms(&scope, &free);
-                self.keep(None, Profile { name, rooms, ..Profile::default() });
+                let rules = self.rules_about(&rooms);
+                self.keep(None, Profile { name, rooms, rules, ..Profile::default() });
             }
             Need::Update(stem) => self.update(&stem, &free),
             Need::Restore { stem, options, now } => {
@@ -348,8 +349,4 @@ impl App {
             }
         }
     }
-}
-
-impl App {
-    pub(super) fn known_to_rules(&mut self) {}
 }

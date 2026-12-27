@@ -4,6 +4,7 @@
 //! same place and the bar sits just behind the active one. None is hidden, reparented or modified from the
 //! inside. During a drag, the inactive ones wait off-screen.
 
+mod automatic;
 mod bar;
 mod card;
 mod commands;
@@ -25,6 +26,7 @@ mod profiles;
 mod registry;
 mod rename;
 mod restoring;
+mod rule_pages;
 mod space;
 mod steer;
 mod watch;
@@ -45,6 +47,7 @@ use crate::recovery::diary::Diary;
 use crate::recovery::isolation;
 use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
 use crate::spaces::{Helper, Layout};
+use automatic::Automatic;
 use card::{Card, Picture};
 use dock::{Docked, Goal, Home, Landing};
 use drag::Guest;
@@ -153,6 +156,8 @@ enum Shared {
     Spring = 7,
     /// Next step of a restoration.
     Restore = 8,
+    /// New windows to look at.
+    Rules = 9,
 }
 
 #[derive(Debug)]
@@ -362,8 +367,10 @@ struct App {
     dissolved: Option<SavedGroup>,
     /// Workspace manager, while it is open.
     manager: Option<Manager>,
-    /// Saved workspace whose name is being typed.
-    naming: Option<String>,
+    /// What the name typed over the manager is for.
+    naming: Option<pages::Field>,
+    /// Automatic rules.
+    auto: Automatic,
     /// Workspace being restored, or the last one, with its results.
     restoring: Option<Restoring>,
     /// What the last restoration changed.
@@ -855,6 +862,9 @@ impl App {
                 self.arm(g, Timer::Verify, SETTLE_MS);
             } else if self.group_of(w).is_none() {
                 self.welcome(w);
+                if self.group_of(w).is_none() {
+                    self.consider(w);
+                }
             }
             return;
         }
@@ -1039,6 +1049,7 @@ pub fn run() {
         dissolved: None,
         manager: None,
         naming: None,
+        auto: Automatic::load(),
         restoring: None,
         undo: Vec::new(),
         draft: None,
@@ -1059,6 +1070,7 @@ pub fn run() {
     // otherwise remembered groups would empty as the applications leave.
     unsafe { SetProcessShutdownParameters(0x3ff, 0) };
     app.recall();
+    app.known_to_rules();
     APP.with(|a| *a.borrow_mut() = Some(app));
     // Handles the orders received while the groups were being restored.
     dispatch(Event::Nothing);

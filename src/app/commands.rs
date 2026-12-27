@@ -41,7 +41,7 @@ impl App {
                     self.set(|s| *s = Settings::parse(&(s.to_text() + &line)));
                 }
             }
-            // `space 0x1234` or `space 0x1234 new My name`: new desktop; `space 0x1234 id 784c92f7…`: that one.
+            // `space 0x1234` or `space 0x1234 new My name`: new desktop; `space 0x1234 id ID`: that one.
             ("space", Some(w)) => {
                 let to = match rest.get(1..) {
                     Some(["id", id]) => u128::from_str_radix(id, 16).ok().map(space::Destination::Known),
@@ -104,7 +104,7 @@ impl App {
         let first_word = || rest.get(1..).unwrap_or_default().join(" ");
         match verb {
             "save" => self.survey(Need::Save(Scope::Spaces(vec![self.here()]), name)),
-            // `save-spaces 784c92f7…,b756f3f5… NAME`.
+            // `save-spaces ID,ID NAME`, in hexadecimal.
             "save-spaces" => {
                 let ids = rest.first().unwrap_or(&"").split(',').filter_map(|i| u128::from_str_radix(i, 16).ok());
                 self.survey(Need::Save(Scope::Spaces(ids.collect()), first_word()));
@@ -117,6 +117,7 @@ impl App {
                 }
             }
             "manage" => self.open_manager(Page::List),
+            "rules" => self.open_manager(Page::Rules),
             "close" => self.close_manager(),
             "cancel" => self.cancel_restoration(),
             "undo" => self.undo_restoration(),
@@ -188,6 +189,7 @@ impl App {
             m.dump(&mut s);
         }
         self.dump_restoration(&mut s);
+        self.dump_rules(&mut s);
         if let Some(o) = &self.overview {
             o.dump(&mut s);
         }

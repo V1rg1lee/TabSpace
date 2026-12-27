@@ -597,3 +597,304 @@ pub fn import() -> Check {
     drop((app, e));
     Ok(())
 }
+
+/// Rules of a test, all active.
+fn set_rules(all: &[&str]) -> Check {
+    let text: String = all.iter().map(|r| format!("[rule]\non = yes\n{r}\n")).collect();
+    fs::write(state_dir().join("rules.txt"), format!("tabspace-rules 1\n{text}")).map_err(|e| e.to_string())
+}
+
+/// Opens a window and brings it to the front as its user would.
+fn arrive(name: &str, title: &str, at: (i32, i32, i32, i32)) -> TestWindow {
+    let w = open(name, title, at);
+    click(at.0 + 200, at.1 + 14);
+    w
+}
+
+/// Time after which a rule would have acted.
+const RULED_MS: u64 = 900;
+
+const TERMINALS: &str = "name = Shells\nprogram = test-terminal.exe\naction = group\ngroup = Development";
+const EDITORS: &str = "program = test-editor.exe\naction = group\ngroup = Development";
+
+/// A rule acts once, on new windows only, never against the user.
+pub fn rules() -> Check {
+    let old = open("terminal", "Already here", (60, 640, 420, 300));
+    drop(Instance::start());
+    set_rules(&[TERMINALS, EDITORS, "program = test-mail.exe\naction = ignore"])?;
+    fs::write(state_dir().join("settings.txt"), "").map_err(|e| e.to_string())?;
+    let app = Instance::again();
+    // It was there first: looking at it changes nothing.
+    click(260, 654);
+    pause(RULED_MS);
+    ensure!(groups().is_empty(), "an old window was grouped");
+
+    // A new one joins it, and the group has the name of the rule. The old one keeps its place.
+    let was = old.win.rect();
+    let began = Instant::now();
+    let a = arrive("terminal", "A", (420, 260, 620, 420));
+    ensure!(until(|| group_with(a.win).is_some_and(|g| g.aligned())), "not grouped: {}", dump());
+    println!("    grouped {} ms after it opened", began.elapsed().as_millis());
+    let g = aligned(a.win)?;
+    ensure!(g.name == "Development" && tabs(&g) == [old.win, a.win], "{g:?}");
+    ensure!(was.zip(old.win.rect()).is_some_and(|(x, y)| (x.l - y.l).abs() <= 1 && x.b == y.b), "the group moved");
+    ensure!(
+        dump().contains(&format!("why {} Placed by the rule \u{201c}Shells\u{201d}", a.win.0)),
+        "no reason: {}",
+        dump()
+    );
+    // Another application, same group.
+    let e = arrive("editor", "E", (700, 200, 620, 420));
+    ensure!(until(|| group_with(e.win).is_some_and(|g| g.tabs.len() == 3 && g.aligned())), "editor: {:?}", groups());
+    // No rule, or a rule that says no.
+    let n = arrive("notes", "N", (900, 420, 420, 300));
+    let m = arrive("mail", "M", (1000, 520, 420, 300));
+    pause(RULED_MS);
+    ensure!(group_with(n.win).is_none() && group_with(m.win).is_none(), "touched without a rule");
+
+    // The user takes a window out: it stays out, whatever happens next.
+    order(&format!("detach {}", a.win.0));
+    ensure!(until(|| group_with(a.win).is_none()), "not detached");
+    let r = a.win.rect().ok_or("no place")?;
+    for _ in 0..2 {
+        click(r.l + 200, r.t + 14);
+        pause(RULED_MS);
+        let r = n.win.rect().ok_or("no place")?;
+        click(r.l + 200, r.t + 14);
+        pause(200);
+    }
+    ensure!(group_with(a.win).is_none(), "taken back against the user");
+
+    // Nothing happens while the mouse holds the window.
+    let b = open("terminal", "B", (1100, 100, 420, 300));
+    press(1300, 114);
+    pause(RULED_MS + 500);
+    let early = group_with(b.win).is_some();
+    button(MOUSEEVENTF_LEFTUP);
+    ensure!(!early, "moved while the user holds it");
+    ensure!(until(|| group_with(b.win).is_some_and(|g| g.aligned())), "forgotten after the wait: {}", dump());
+
+    // Full screen: never.
+    let f = open("terminal", "F", (1100, 500, 420, 300));
+    spaces::set_fullscreen(&f, true);
+    f.win.activate();
+    pause(RULED_MS);
+    spaces::set_fullscreen(&f, false);
+    pause(300);
+    ensure!(group_with(f.win).is_none(), "a full screen window was grouped");
+    drop(f);
+
+    // Groups dissolved by the user do not come back, even with a new window.
+    order(&format!("dissolve {}", e.win.0));
+    ensure!(until(|| groups().is_empty()), "not dissolved");
+    let c = arrive("terminal", "C", (500, 120, 420, 300));
+    pause(RULED_MS);
+    ensure!(groups().is_empty(), "a dissolved group is back: {:?}", groups());
+    drop(app);
+
+    // No active rule: no window is looked at.
+    let off =
+        fs::read_to_string(state_dir().join("rules.txt")).map_err(|e| e.to_string())?.replace("on = yes", "on = no");
+    fs::write(state_dir().join("rules.txt"), off).map_err(|e| e.to_string())?;
+    let app = Instance::start_with_workspaces();
+    let d = arrive("terminal", "D", (600, 160, 420, 300));
+    pause(RULED_MS);
+    ensure!(groups().is_empty(), "a rule that is off acted");
+    drop((app, c, d));
+    Ok(())
+}
+
+/// Rules that name a Space: missing, left alone; found, used; and never against the user.
+pub fn rules_over_spaces() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("work")?;
+    let space = format!("{PREFIX} work");
+    drop(Instance::start());
+    set_rules(&[
+        &format!("{TERMINALS}\nspace = {space}"),
+        &format!("program = test-mail.exe\naction = alone\nspace = {space}"),
+        &format!("program = test-notes.exe\naction = alone\nspace = {PREFIX} absent"),
+        &format!("program = test-editor.exe\naction = alone\nspace = {PREFIX} made\ncreate-space = yes"),
+    ])?;
+    let app = Instance::again();
+    let count = desks.sp.count();
+
+    let n = arrive("notes", "N", (900, 420, 420, 300));
+    pause(RULED_MS);
+    ensure!(desks.sp.desktop_of(n.win) == desks.home() && desks.sp.count() == count, "missing Space: moved or created");
+
+    let m = arrive("mail", "M", (1000, 220, 420, 300));
+    ensure!(until(|| desks.sp.desktop_of(m.win) == there), "mail not on its Space");
+    ensure!(until(|| !journal_path().exists()), "the move is not finished");
+    ensure!(desks.sp.current() == Some(desks.home()), "the user was taken away");
+    // The user brings it back here: it stays.
+    ensure!(desks.sp.move_window(m.win, desks.home()), "not brought back");
+    ensure!(until(|| !m.win.cloaked()), "still there");
+    click(1200, 234);
+    pause(RULED_MS);
+    ensure!(desks.sp.desktop_of(m.win) == desks.home(), "sent back against the user");
+
+    // The first terminal waits there, the second one forms the group with it, the third one joins.
+    let a = arrive("terminal", "A", (420, 260, 620, 420));
+    ensure!(until(|| desks.sp.desktop_of(a.win) == there), "first terminal not on its Space");
+    let b = arrive("terminal", "B", (460, 300, 620, 420));
+    let g = spaces::arrived(&desks, b.win, there)?;
+    ensure!(until(|| group_with(b.win).is_some_and(|g| g.name == "Development")), "name: {g:?}");
+    let c = arrive("terminal", "C", (500, 340, 620, 420));
+    ensure!(until(|| group_with(c.win).is_some_and(|g| g.tabs.len() == 3)), "third terminal: {:?}", groups());
+    ensure!(desks.sp.current() == Some(desks.home()), "the user was taken away");
+
+    // This one allows its Space to be created.
+    let e = arrive("editor", "E", (600, 200, 620, 420));
+    ensure!(until(|| desks.sp.count() == count.map(|n| n + 1)), "Space not created");
+    ensure!(until(|| desks.sp.desktop_of(e.win) != desks.home()), "editor left here");
+    ensure!(until(|| !dump().contains("due=1")), "still waiting");
+    drop((app, n, m, a, b, c, e));
+    desks.restore()
+}
+
+/// A rule made, changed and deleted in the manager.
+pub fn rules_managed() -> Check {
+    let t = open("terminal", "Shell", (60, 640, 420, 300));
+    let m = open("mail", "Inbox", (980, 260, 420, 300));
+    let app = Instance::start();
+    let file = || fs::read_to_string(state_dir().join("rules.txt")).unwrap_or_default();
+    manage()?;
+    press_on("Automatic rules")?;
+    ensure!(until(|| titled("Automatic rules")), "no page of rules");
+    ensure!(items().iter().any(|i| i.text.contains("never groups a window by itself")), "{:?}", items());
+    press_on("New rule\u{2026}")?;
+    press_on("Test-terminal")?;
+    ensure!(until(|| titled("New rule")), "no rule");
+    let name = items().into_iter().find(|i| i.detail.contains("second window")).ok_or("no name of group")?;
+    click(name.r.l + 60, (name.r.t + name.r.b) / 2);
+    write(b"SHELLS")?;
+    picture("rules-edit")?;
+    ensure!(!file().contains("[rule]"), "kept before being asked");
+    press_on("Save the rule")?;
+    ensure!(until(|| file().to_lowercase().contains("group = shells")), "not kept: {}", file());
+    ensure!(file().contains("on = yes") && !file().contains("Shell\n"), "{}", file());
+    ensure!(groups().is_empty(), "the windows already open were grouped");
+
+    // A second one, which leaves the same application alone: the list says which one wins.
+    press_on("New rule\u{2026}")?;
+    press_on("Test-terminal")?;
+    press_on("Never touch this application")?;
+    press_on("Save the rule")?;
+    ensure!(until(|| file().matches("[rule]").count() == 2), "{}", file());
+    ensure!(items().iter().any(|i| i.text == "The rule below wins for the same windows."), "conflict: {:?}", items());
+    ensure!(items().iter().any(|i| i.text == "Wins over the rule above, about the same windows."), "{:?}", items());
+    picture("rules-list")?;
+    // Off, then deleted.
+    let on = items().into_iter().rfind(|i| i.text == "On").ok_or("no switch")?;
+    click((on.r.l + on.r.r) / 2, (on.r.t + on.r.b) / 2);
+    ensure!(until(|| file().contains("on = no")), "still on: {}", file());
+    ensure!(until(|| !items().iter().any(|i| i.text.contains("same windows"))), "conflict still told");
+    let last = items().into_iter().rfind(|i| i.detail.contains("left alone")).ok_or("no second rule")?;
+    click(last.r.l + 80, (last.r.t + last.r.b) / 2);
+    ensure!(until(|| titled("Edit a rule")), "not opened");
+    press_on("Delete")?;
+    ensure!(until(|| file().matches("[rule]").count() == 1), "not deleted: {}", file());
+
+    // It works at once, and its pause too.
+    press_on("Pause all the rules until TabSpace restarts")?;
+    order("workspace close");
+    let a = arrive("terminal", "A", (420, 200, 620, 420));
+    pause(RULED_MS);
+    ensure!(groups().is_empty(), "paused, and yet");
+    order("workspace rules");
+    ensure!(until(|| manager().is_some_and(Win::visible)), "no manager");
+    press_on("Pause all the rules until TabSpace restarts")?;
+    order("workspace close");
+    let b = arrive("terminal", "B", (520, 260, 620, 420));
+    ensure!(until(|| group_with(b.win).is_some_and(|g| g.aligned())), "the rule does nothing: {}", dump());
+    ensure!(group_with(b.win).is_some_and(|g| g.name.eq_ignore_ascii_case("shells")), "{:?}", groups());
+    ensure!(group_with(m.win).is_none(), "another application was taken");
+    // Saved with the workspace that has this group, and off when read again elsewhere.
+    ensure!(saved("workspace save With rules")?.contains("[rule]"), "the rule of the group is not in the workspace");
+    drop((app, a, t));
+    Ok(())
+}
+
+/// Places on each screen, then on screens that are no longer there: always back, and always within reach.
+pub fn on_screens() -> Check {
+    let screens: Vec<Monitor> = Monitor::all().into_iter().map(Monitor::at_rect).collect();
+    let e = open("editor", "One", (150, 220, 800, 520));
+    let t = open("terminal", "Two", (420, 300, 620, 420));
+    let m = open("mail", "Three", (980, 260, 500, 400));
+    let app = Instance::start();
+    let put = |w: Win, r: (i32, i32, i32, i32)| {
+        // SAFETY: windows of our own test programs.
+        unsafe { SetWindowPos(w.hwnd(), std::ptr::null_mut(), r.0, r.1, r.2, r.3, SWP_NOACTIVATE) };
+    };
+    let scatter = || {
+        order(&format!("dissolve {}", e.win.0));
+        pause(300);
+        put(e.win, (60, 80, 500, 300));
+        put(t.win, (300, 200, 500, 300));
+        put(m.win, (500, 300, 500, 300));
+        pause(200);
+    };
+    let stem = |name: &str| {
+        let all = fs::read_dir(state_dir().join("profiles")).into_iter().flatten().flatten();
+        all.map(|f| f.path()).find(|p| fs::read_to_string(p).is_ok_and(|t| t.contains(&format!("name = {name}\n"))))
+    };
+    for (i, s) in screens.iter().enumerate() {
+        let at = |x: i32, y: i32| (s.work.l + x, s.work.t + y);
+        for (w, (x, y)) in [(e.win, at(200, 160)), (t.win, at(300, 200)), (m.win, at(900, 300))] {
+            // Twice: the first move may change the density of the window.
+            put(w, (x, y, 640, 420));
+            put(w, (x, y, 640, 420));
+        }
+        pause(300);
+        order(&format!("group {} {}", e.win.0, t.win.0));
+        let g = aligned(e.win)?;
+        let mail = m.win.visible_rect();
+        saved(&format!("workspace save Screen {i}"))?;
+        scatter();
+        order(&format!("workspace restore Screen {i}"));
+        pause(150);
+        let lines = results(10)?;
+        ensure!(lines.iter().all(|l| l.starts_with("ok")), "{lines:?}");
+        let back = aligned(e.win)?;
+        ensure!(back.frame.close_to(g.frame, 1), "screen {i}: at {:?} instead of {:?}", back.frame, g.frame);
+        let close = |a: Option<Rect>| a.zip(mail).is_some_and(|(a, b)| a.close_to(b, 1));
+        ensure!(until(|| close(m.win.visible_rect())), "alone: {:?} instead of {mail:?}", m.win.visible_rect());
+        println!("    screen {i} ({}x{} at {} dpi): same places", s.full.w(), s.full.h(), s.dpi);
+
+        // The same file, saved on another computer: a screen that is not here, or numbers that make no sense.
+        let file = stem(&format!("Screen {i}")).ok_or("no file")?;
+        let text = fs::read_to_string(&file).map_err(|e| e.to_string())?;
+        for (what, screen, dpi, frame) in [
+            ("larger, on the right", "20000 0 23840 2160", 192, "21000 400 23700 2000"),
+            ("small, above", "0 -5000 1280 -4280", 96, "900 -4600 1280 -4280"),
+            ("impossible", "0 0 1280 720", 96, "-30000 -30000 30000 30000"),
+        ] {
+            let line = |l: &str| match l.split_once(" = ").map_or("", |x| x.0) {
+                "screen" | "work" => format!("{} = {screen}", if l.starts_with("work") { "work" } else { "screen" }),
+                "dpi" => format!("dpi = {dpi}"),
+                "model" if !l.contains('.') && !l.contains('!') => "model = ZZZ0000".into(),
+                "frame" => format!("frame = {frame}"),
+                "primary" => "primary = no".into(),
+                _ => l.to_owned(),
+            };
+            let other: Vec<String> = text.lines().map(line).collect();
+            fs::write(&file, other.join("\n") + "\n").map_err(|e| e.to_string())?;
+            scatter();
+            order(&format!("workspace restore Screen {i}"));
+            pause(150);
+            results(10)?;
+            let g = aligned(e.win)?;
+            let seen = |r: Rect| {
+                let w = Monitor::at_rect(r).work;
+                r.l >= w.l - 1 && r.t >= w.t - 1 && r.r <= w.r + 1 && r.b <= w.b + 1 && r.w() >= 200 && r.h() >= 150
+            };
+            ensure!(seen(g.frame), "{what}: group at {:?}", g.frame);
+            ensure!(until(|| m.win.visible_rect().is_some_and(seen)), "{what}: alone at {:?}", m.win.visible_rect());
+            bar_ok(&g)?;
+        }
+        scatter();
+    }
+    drop(app);
+    Ok(())
+}

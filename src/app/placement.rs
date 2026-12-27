@@ -513,6 +513,7 @@ impl App {
             x if x == Shared::Frame as usize => return self.animate_overview(),
             x if x == Shared::Spring as usize => return self.overview_spring(),
             x if x == Shared::Restore as usize => return self.step_restoration(),
+            x if x == Shared::Rules as usize => return self.apply_rules(),
             _ => {}
         }
         let Some(g) = self.index((id >> 2) as u32) else { return };

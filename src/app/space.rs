@@ -59,6 +59,13 @@ pub(super) enum Reply {
     Made(usize, Option<u128>),
     /// A group of a workspace misses this application, which was started, or not.
     Started(usize, usize, Result<(), Failure>),
+    /// Windows of the Space where a rule sends a new window, which joins a group of this name.
+    Neighbours {
+        win: Win,
+        space: u128,
+        near: Vec<Win>,
+        name: String,
+    },
     /// File chosen by the user, to export this workspace or to import one.
     Picked(Option<String>, Option<PathBuf>),
 }
@@ -373,6 +380,7 @@ impl App {
             Reply::Picked(Some(stem), Some(path)) => self.export(&stem, &path),
             Reply::Picked(None, Some(path)) => self.import(&path),
             Reply::Picked(_, None) => {}
+            Reply::Neighbours { win, space, near, name } => self.neighbours(win, space, &near, name),
             Reply::Made(room, id) => self.space_made(room, id),
             Reply::Started(job, place, done) => self.program_started(job, place, done),
             Reply::Placed(at) => self.windows_placed(at.unwrap_or_default()),

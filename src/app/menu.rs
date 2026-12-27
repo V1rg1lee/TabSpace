@@ -23,6 +23,8 @@ pub(super) enum Choice {
     Spaces,
     MissionControl,
     Workspaces,
+    Rules,
+    PauseRules(bool),
     ForgetWaiting,
     Theme(ThemeChoice),
     Bar(BarSize),
@@ -61,6 +63,8 @@ pub(super) enum Item {
     /// Option of a setting, checked or not.
     Option(Choice, String, bool),
     Off(&'static str),
+    /// Something to know, which cannot be chosen.
+    Say(String),
     Sub(&'static str, Vec<Item>),
 }
 
@@ -71,6 +75,7 @@ fn build(items: &[Item], choices: &mut Vec<Choice>) -> HMENU {
     for i in items {
         let (flags, id, text) = match i {
             Item::Line => (MF_SEPARATOR, 0, ""),
+            Item::Say(text) => (MF_STRING | MF_GRAYED, 0, text.as_str()),
             Item::Off(text) => (MF_STRING | MF_GRAYED, 0, *text),
             Item::Sub(text, inner) => (MF_POPUP, build(inner, choices) as usize, *text),
             Item::Do(c, text) => {
@@ -135,7 +140,12 @@ impl App {
             with_keys(Choice::MissionControl, "Mission Control…", Action::MissionControl),
             with_keys(Choice::Spaces, "Spaces…", Action::Spaces),
             act(Choice::Workspaces, "Workspaces…"),
+            act(Choice::Rules, "Automatic rules…"),
         ];
+        if self.auto.rules.iter().any(|r| r.on) {
+            let on = self.auto.paused;
+            items.push(Item::Option(Choice::PauseRules(!on), "Pause the automatic rules".into(), on));
+        }
         if self.waiting.iter().any(|a| !a.missing().is_empty()) {
             items.push(act(Choice::ForgetWaiting, "Stop waiting for missing windows"));
         }
@@ -235,6 +245,9 @@ impl App {
             Item::Line,
             act(Choice::Exclude, &format!("Never group {app}")),
         ]);
+        if let Some(why) = self.auto.why(w) {
+            items.extend([Item::Line, Item::Say(escaped(why))]);
+        }
         items
     }
 
@@ -273,6 +286,8 @@ impl App {
             (Some(Choice::Spaces), _) => self.open_navigator(),
             (Some(Choice::MissionControl), _) => self.open_overview(),
             (Some(Choice::Workspaces), _) => self.open_manager(Page::List),
+            (Some(Choice::Rules), _) => self.open_manager(Page::Rules),
+            (Some(Choice::PauseRules(on)), _) => self.pause_rules(on),
             (Some(Choice::Animations(on)), _) => self.set(|s| s.animations = on),
             (Some(Choice::Screen(w)), _) => self.set(|s| s.screen = w),
             (Some(Choice::Ends(e)), _) => self.set(|s| s.ends = e),
