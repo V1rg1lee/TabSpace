@@ -12,6 +12,7 @@ on the approval of the owner.
 - **0.5.0**: workspaces saved and restored, optional rules for new windows, groups and tabs arranged in Mission Control.
 - **0.5.1**: more for the tabs, see below.
 - **0.5.2**: one registry of commands for every way to start them, see below.
+- **0.5.3**: a switcher of groups, Alt+Tab and taskbar on request, icons of groups, see below.
 
 ## 0.5.1: Tab Experience Plus (done)
 
@@ -41,13 +42,21 @@ Deferred, with the reason:
 - **A command when the pointer merely touches an edge.** It happens all day long. The wheel on the edge is a clear request.
 - **Tabs that follow the fingers on the touchpad**: Windows gives no documented way to it.
 
-## 0.5.3: Windows Integration
+## 0.5.3: Windows Integration (done)
 
-Alt+Tab that knows the groups, research on taskbar grouping, safe recovery of the shell properties of windows.
+A switcher that knows the groups, order of the last use, Alt+Tab on request, one taskbar button for a group on request, icons of groups, recovery of the properties written on windows.
+[Study](docs/research/windows-integration.md).
+
+Deferred, with the reason:
+
+- **A click on the button of a group that minimizes it, pinned tabs left out of "Close all windows".** The button belongs to Windows, which asks nobody. It would take a button of
+  our own, whose stand-in windows would survive or disappear in the wrong way after a crash.
+- **A size for each tab.** Every rule of movement relies on inactive windows being covered by the active one. To be looked at with Split View, which needs the same change.
+- **Snap for the whole group.** The active window snaps, the group follows: already so. The assistant that offers the other tabs has no documented switch.
 
 ## 0.5.4: Advanced Window Composition
 
-Split View, panes, focus, layouts remembered. The split of WindowTabs is studied first. See
+Split View, panes, focus, a size for each tab, layouts remembered. The split of WindowTabs is studied first. See
 `docs/research/split-view.md`.
 
 ## 0.6.0: Advanced Spaces

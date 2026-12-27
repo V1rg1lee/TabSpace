@@ -82,6 +82,18 @@ a fourth as a witness. The buttons were read by UI Automation.
 Not tried in the prototype: a real click on the button (UI Automation offers no action on it). Desktops, forced stops and `restore` are checked with the
 program itself, by the `taskbar-*` scenarios.
 
+### In the program
+
+What the prototype said was found again with TabSpace 0.5.3 and test windows:
+
+- on the main taskbar of Windows: one button with the name and the icon of the group, "3 running windows", then "2 running windows" once a tab is detached, then the original
+  buttons once the group is dissolved;
+- the taskbar remembers the name and the icon of an identifier. An identifier kept after a new name went on showing the old one, so it changes with them;
+- forced stops of TabSpace, of its guardian, of both; a window that closes, or does not answer, in the middle; a refusal when writing, and one when putting back: each has its scenario.
+  The two refusals are **simulated** by the program, no real application refused;
+- a restart of the Explorer was **not** tried. The properties belong to the windows, not to the Explorer, so they should stay: deduced, not verified;
+- a dock that replaces the taskbar, here RustyFiles, offers nothing to read by UI Automation. What it shows for a group: **not verified**.
+
 ## Switcher and Alt+Tab
 
 WindowTabs (`WtProgram/TaskSwitch.fs`, `Shared/KeyboardHooks.fs`) installs a permanent low-level keyboard hook, decides inside it, draws on another queue, and

@@ -1,6 +1,6 @@
 # Ready for a public alpha?
 
-Assessment of 27 December 2026, version 0.5.2. The versions are tagged, but no release and no executable were published.
+Assessment of 27 December 2026, version 0.5.3. The versions are tagged, but no release and no executable were published.
 
 **In short: the source can be shown, an executable should not be offered yet.** Two weeks of daily use without a lost window and one real restart of Windows
 are still missing, and nobody has run it on another computer.
@@ -20,6 +20,7 @@ are still missing, and nobody has run it on another computer.
 | Windows back in place | `Ctrl+Alt+Shift+Q`, `tabspace.exe restore`, automatic after a crash |
 | Reporting a problem | form on GitHub, which asks not to paste titles or personal screenshots |
 | Privacy | no network code, no account, no telemetry. See below |
+| Keyboard | shortcuts are given by Windows, TabSpace sees no other key. With the Alt+Tab option, off by default, keys pass through it: nothing typed is kept or written |
 | Security | no administrator rights, no injection; imported files are not trusted and start nothing |
 
 ## What is written on the disk
@@ -31,7 +32,8 @@ All of it in `state\`, never sent anywhere.
 | `settings.txt`, `rules.txt`, `profiles\` | what you chose, names of programs, their folders |
 | `groups.txt` | groups to form again: programs, places, names you gave to groups and tabs |
 | `commands.txt` | names of the commands last used in the palette, and how many times. No title, no target |
-| recovery journal | original places of the grouped windows; deleted on a normal exit |
+| recovery journal | original places of the grouped windows, and what they said to the taskbar if this option is on; deleted on a normal exit |
+| `icons\` | copies of the icons given to groups. Where they came from is not written |
 | `diagnostic.log` | names of programs, numbers and places of windows, times. **No title, document or address** |
 
 The folder of an application installed for one user is written `%LocalAppData%\…` in a workspace, without the name of the account. A program anywhere else keeps its full
