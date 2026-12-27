@@ -6,6 +6,7 @@ pub mod files;
 pub mod gfx;
 pub mod icon;
 pub mod identity;
+pub mod keyboard;
 pub mod screens;
 pub mod startup;
 pub mod theme;

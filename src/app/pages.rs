@@ -33,6 +33,21 @@ pub(super) enum Page {
     Rule(Box<Written>),
     /// Application it is about.
     Apps(Box<Written>),
+    /// Every command and its shortcut.
+    Keys,
+    /// One of them, being changed.
+    Key(Box<key_pages::Draft>),
+    /// Asks before giving the default shortcuts back.
+    KeysReset,
+    /// What a shortcut of this command leads to.
+    Targets(Id),
+}
+
+impl Page {
+    /// Nothing comes before it.
+    pub(super) const fn is_first(&self) -> bool {
+        matches!(self, Self::List | Self::Keys)
+    }
 }
 
 /// What a name typed over the manager is for.
@@ -60,6 +75,7 @@ pub(super) enum Act {
     /// Types the name of the group of a rule.
     GroupName,
     Rule(Change),
+    Key(key_pages::Change),
     /// Adds the rules that a workspace carries to the others.
     AddRules(String),
     RenameProfile(String),
@@ -136,6 +152,10 @@ impl App {
             Page::Rules => self.rules_page(s),
             Page::Rule(d) => self.rule_page(d, s),
             Page::Apps(d) => self.apps_page(d, s),
+            Page::Keys => self.keys_page(&m.sought, m.only, s),
+            Page::Key(d) => self.key_page(d, s),
+            Page::KeysReset => self.keys_reset_page(s),
+            Page::Targets(id) => self.targets_page(*id, s),
         }
     }
 
@@ -418,6 +438,8 @@ impl App {
                     Page::Rule(_) => Page::Rules,
                     Page::Apps(d) if d.rule.id.program.is_empty() => Page::Rules,
                     Page::Apps(d) => Page::Rule(d),
+                    Page::Key(_) | Page::KeysReset => Page::Keys,
+                    Page::Targets(id) => Page::Key(Box::new(key_pages::Draft::of(Use::Command(id.into())))),
                     _ => Page::List,
                 });
             }
@@ -436,6 +458,7 @@ impl App {
             Act::GroupName => self.type_name(Field::Group),
             Act::RenameProfile(stem) => self.type_name(Field::Profile(stem)),
             Act::Rule(change) => self.change_rule(change),
+            Act::Key(change) => self.change_keys(change),
             Act::AddRules(stem) => {
                 if let Some(p) = self.stored(&stem) {
                     self.add_rules(p.rules);

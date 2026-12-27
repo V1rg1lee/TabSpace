@@ -17,6 +17,7 @@ pub mod guard;
 mod hiding;
 mod hint;
 mod hovering;
+mod key_pages;
 mod launching;
 mod line;
 mod manager;
@@ -106,11 +107,12 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     GA_ROOTOWNER, GetAncestor, GetDesktopWindow, GetMessageW, IDC_ARROW, KillTimer, LoadCursorW, MA_ACTIVATE,
     MA_NOACTIVATE, MSG, PostMessageW, PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SW_HIDE,
     SW_SHOWNOACTIVATE, SetTimer, ShowWindow, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, TranslateMessage,
-    WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_CHAR, WM_CLOSE,
-    WM_COPYDATA, WM_DISPLAYCHANGE, WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_ERASEBKGND, WM_HOTKEY, WM_KEYDOWN,
-    WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_MOUSEWHEEL,
-    WM_PAINT, WM_QUERYENDSESSION, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCOLORCHANGE, WM_TIMER,
-    WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
+    WA_INACTIVE, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_CHAR,
+    WM_CLOSE, WM_COPYDATA, WM_DISPLAYCHANGE, WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_ERASEBKGND, WM_HOTKEY,
+    WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE,
+    WM_MOUSEWHEEL, WM_PAINT, WM_QUERYENDSESSION, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCHAR,
+    WM_SYSCOLORCHANGE, WM_SYSKEYDOWN, WM_SYSKEYUP, WM_TIMER, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE,
+    WS_EX_TOOLWINDOW, WS_POPUP,
 };
 
 /// Part of the bar slipped under the window, to fill its rounded corners.
@@ -198,7 +200,8 @@ enum Event {
     Bar(u32, Win, (i32, i32), (i32, i32), u32),
     Captured(u32, (i32, i32)),
     Timer(usize),
-    Hotkey(usize),
+    /// Its number, and the keys that Windows saw.
+    Hotkey(usize, u32),
     Command(String),
     /// Question of `tabspace-cli`, and the window that waits for the answer.
     Asked(String, Win),
@@ -440,6 +443,8 @@ struct App {
     dissolved: Option<SavedGroup>,
     /// Shortcuts as they are now, from [`FIRST_KEY`].
     bound: Vec<Bound>,
+    /// What the user was last told about them.
+    told: Vec<String>,
     /// Window to show once Windows is on its desktop.
     bound_for: Option<(u128, win::Identity)>,
     hint: Option<hint::Hint>,
@@ -583,7 +588,13 @@ unsafe extern "system" fn palette_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
 }
 
 unsafe extern "system" fn manager_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
-    if matches!(m, WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_CLOSE) {
+    // While new keys are awaited, those with Alt are for the page, not for the menu of the window.
+    let alt = key_pages::listening() && matches!(m, WM_SYSKEYDOWN | WM_SYSKEYUP | WM_SYSCHAR);
+    let left = m == WM_ACTIVATE && w as u32 & 0xffff == WA_INACTIVE;
+    if alt
+        || left
+        || matches!(m, WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL | WM_CLOSE)
+    {
         let (x, y) = low(l);
         dispatch(Event::Manager(m, w, x, y));
         return 0;
@@ -636,7 +647,7 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
             dispatch(Event::Captured(m, win::message_cursor()))
         }
         WM_TIMER => dispatch(Event::Timer(w)),
-        WM_HOTKEY => dispatch(Event::Hotkey(w)),
+        WM_HOTKEY => dispatch(Event::Hotkey(w, l as u32)),
         WM_SETTINGCHANGE | WM_SYSCOLORCHANGE | WM_DWMCOLORIZATIONCOLORCHANGED => dispatch(Event::Theme),
         WM_DISPLAYCHANGE => dispatch(Event::Display),
         guard::GUARD => dispatch(Event::Guard(guard::News::from_wparam(w))),
@@ -714,6 +725,12 @@ fn root_owner(w: Win) -> Win {
     Win::from_hwnd(unsafe { GetAncestor(w.hwnd(), GA_ROOTOWNER) })
 }
 
+/// Keys held with a shortcut, as Windows numbers them.
+fn modifiers(s: Shortcut) -> u32 {
+    let held = [(s.ctrl, MOD_CONTROL), (s.alt, MOD_ALT), (s.shift, MOD_SHIFT), (s.win, MOD_WIN)];
+    held.iter().filter(|h| h.0).fold(0, |all, h| all | h.1)
+}
+
 /// Name of the application of a window, for the user.
 fn app_name(w: Win) -> String {
     win::process_path(w.owner_ids().0).as_deref().map_or("this window", stem).to_owned()
@@ -773,10 +790,13 @@ impl App {
             Event::Captured(m, at) => self.on_captured(m, at),
             Event::Timer(id) => self.on_timer(id),
             Event::Carried(c) => self.on_carried(c),
-            Event::Hotkey(drag::ESCAPE) if self.drag.is_some() => self.cancel_drag(),
-            Event::Hotkey(drag::ESCAPE) => self.unselect(),
-            Event::Hotkey(id) => {
-                let what = id.checked_sub(FIRST_KEY).and_then(|i| self.bound.get(i)).map(|b| b.what.clone())?;
+            Event::Hotkey(drag::ESCAPE, _) if self.drag.is_some() => self.cancel_drag(),
+            Event::Hotkey(drag::ESCAPE, _) => self.unselect(),
+            Event::Hotkey(id, keys) => {
+                // The shortcuts may have changed since the keys were pressed: a number alone would run something else.
+                let same = |b: &&Bound| u32::from(b.keys.key) == keys >> 16 && modifiers(b.keys) == keys & 0xffff;
+                let bound = id.checked_sub(FIRST_KEY).and_then(|i| self.bound.get(i)).filter(same);
+                let what = bound.map(|b| b.what.clone())?;
                 match what {
                     Use::Command(call) => return self.run_by_keys(&call),
                     Use::TabNumber(n) => {
@@ -856,12 +876,9 @@ impl App {
 
     /// Takes or gives back the keyboard shortcuts, depending on the settings.
     fn bind_keys(&mut self) {
-        for i in 0..self.bound.len() {
-            // SAFETY: call without pointer on our window.
-            unsafe { UnregisterHotKey(self.control.hwnd(), (FIRST_KEY + i) as i32) };
-        }
-        self.bound.clear();
-        if !self.settings.hotkeys {
+        self.release_keys();
+        // New keys are being chosen: they come back afterwards.
+        if !self.settings.hotkeys || key_pages::listening() {
             return;
         }
         let (mut taken, mut twice) = (Vec::new(), Vec::new());
@@ -878,24 +895,36 @@ impl App {
             }
             self.bound.push(Bound { keys, what, ours });
         }
+        let mut problems = Vec::new();
         for (keys, why) in [(taken, "Shortcuts already taken by another program"), (twice, "Shortcuts given twice")] {
             if keys.is_empty() {
                 continue;
             }
-            let text = format!("{why}: {}.", keys.join(", "));
-            self.diary.note(&text);
+            problems.push(format!("{why}: {}.", keys.join(", ")));
+        }
+        // Said once: the shortcuts are taken again each time something about them changes.
+        for text in problems.iter().filter(|p| !self.told.contains(p)) {
+            self.diary.note(text);
             // A second instance, for tests, always finds them taken.
             if !isolation::is_test() {
-                self.notify(&text);
+                self.notify(text);
             }
         }
+        self.told = problems;
+    }
+
+    /// Gives every shortcut back to Windows.
+    fn release_keys(&mut self) {
+        for i in 0..self.bound.len() {
+            // SAFETY: call without pointer on our window.
+            unsafe { UnregisterHotKey(self.control.hwnd(), (FIRST_KEY + i) as i32) };
+        }
+        self.bound.clear();
     }
 
     /// Asks Windows for a shortcut. False if another program has it.
     fn take_keys(&self, id: i32, s: Shortcut, repeats: bool) -> bool {
-        let held =
-            [(s.ctrl, MOD_CONTROL), (s.alt, MOD_ALT), (s.shift, MOD_SHIFT), (s.win, MOD_WIN), (!repeats, MOD_NOREPEAT)];
-        let mods = held.iter().filter(|h| h.0).fold(0, |all, h| all | h.1);
+        let mods = modifiers(s) | if repeats { 0 } else { MOD_NOREPEAT };
         // SAFETY: call without pointer on our window.
         unsafe { RegisterHotKey(self.control.hwnd(), id, mods, s.key.into()) != 0 }
     }
@@ -1169,6 +1198,7 @@ pub fn run() {
         rename: None,
         dissolved: None,
         bound: Vec::new(),
+        told: Vec::new(),
         bound_for: None,
         hint: None,
         manager: None,

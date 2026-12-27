@@ -463,15 +463,15 @@ pub fn crash() -> Check {
 
 /// Element of the workspace manager.
 #[derive(Debug, Clone)]
-struct Item {
-    focus: bool,
-    kind: String,
-    r: Rect,
-    text: String,
-    detail: String,
+pub struct Item {
+    pub focus: bool,
+    pub kind: String,
+    pub r: Rect,
+    pub text: String,
+    pub detail: String,
 }
 
-fn items() -> Vec<Item> {
+pub fn items() -> Vec<Item> {
     let one = |l: &str| {
         let mut w = l.strip_prefix("item ")?.splitn(4, ' ');
         let (focus, kind, r) = (w.next()? == "*", w.next()?.to_owned(), rect(w.next()?));
@@ -481,15 +481,15 @@ fn items() -> Vec<Item> {
     dump().lines().filter_map(one).collect()
 }
 
-fn manager() -> Option<Win> {
+pub fn manager() -> Option<Win> {
     dump().lines().find_map(|l| l.strip_prefix("manager ")?.split(' ').next()?.parse().ok()).map(Win)
 }
 
-fn titled(text: &str) -> bool {
+pub fn titled(text: &str) -> bool {
     dump().lines().any(|l| l.starts_with("manager ") && l.split_once("title=").is_some_and(|t| t.1.contains(text)))
 }
 
-fn find(text: &str) -> Result<Item, String> {
+pub fn find(text: &str) -> Result<Item, String> {
     let get = || items().into_iter().find(|i| i.text == text && !["text", "bad"].contains(&i.kind.as_str()));
     ensure!(
         until(|| get().is_some()),
@@ -499,14 +499,14 @@ fn find(text: &str) -> Result<Item, String> {
     get().ok_or_else(|| "element lost".into())
 }
 
-fn press_on(text: &str) -> Check {
+pub fn press_on(text: &str) -> Check {
     let r = find(text)?.r;
     click((r.l + r.r) / 2, (r.t + r.b) / 2);
     pause(80);
     Ok(())
 }
 
-fn picture(name: &str) -> Check {
+pub fn picture(name: &str) -> Check {
     if env::var_os("BENCH_SHOTS").is_none() {
         return Ok(());
     }

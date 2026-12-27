@@ -37,6 +37,12 @@ pub(super) struct Offer {
     win: Option<Win>,
 }
 
+impl Offer {
+    pub(super) const fn new(title: String, arg: Arg) -> Self {
+        Self { title, detail: String::new(), arg, win: None }
+    }
+}
+
 /// What a line does.
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Goal {
@@ -105,7 +111,7 @@ impl Drop for Palette {
 }
 
 /// Symbol of a category.
-const fn symbol(c: Category) -> &'static str {
+pub(super) const fn symbol(c: Category) -> &'static str {
     match c {
         Category::Tabs => "\u{e737}",
         Category::Groups => "\u{e8a9}",

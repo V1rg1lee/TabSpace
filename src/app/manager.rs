@@ -23,6 +23,8 @@ const HEAD: i32 = 64;
 /// Main buttons, always in view.
 const FOOT: i32 = 60;
 const SIDE: i32 = 20;
+/// In the high word of a key message: the key was already down.
+const REPEATED: i32 = 0x4000;
 
 /// How an element looks.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -42,6 +44,8 @@ pub(super) enum Look {
     /// Small square with a symbol, chosen or not.
     Symbol(bool),
     Toggle(bool),
+    /// What is typed to search, or what to type.
+    Field,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -52,6 +56,8 @@ pub(super) struct Item {
     pub text: String,
     pub detail: String,
     pub symbol: &'static str,
+    /// Shortcut, at the right end of a line.
+    pub keys: String,
     pub act: Option<Act>,
     /// In the footer: it does not scroll.
     pub foot: bool,
@@ -92,15 +98,15 @@ impl<'a> Sheet<'a> {
     }
     fn push(&mut self, r: Rect, look: Look, text: &str, act: Option<Act>) -> &mut Item {
         let (text, detail) = (text.to_owned(), String::new());
-        self.items.push(Item { r, look, text, detail, symbol: "", act, foot: false });
+        self.items.push(Item { r, look, text, detail, symbol: "", keys: String::new(), act, foot: false });
         self.items.last_mut().expect("element just added")
     }
     fn width_of(&self, e: &Extra) -> i32 {
         match e.look {
             Look::Symbol(_) => self.s(32),
             // Its box comes before the text.
-            Look::Toggle(_) => (self.measure)(e.text) + self.s(44),
-            _ => (self.measure)(e.text) + self.s(28),
+            Look::Toggle(_) => (self.measure)(&e.text) + self.s(44),
+            _ => (self.measure)(&e.text) + self.s(28),
         }
     }
     pub fn gap(&mut self, height: i32) {
@@ -143,19 +149,33 @@ impl<'a> Sheet<'a> {
         self.gap(2);
     }
     /// Line of a list. `after`: small buttons at its right, from left to right.
-    pub fn row(&mut self, symbol: &'static str, text: &str, detail: &str, act: Option<Act>, after: Vec<Extra>) {
+    pub fn row(
+        &mut self,
+        symbol: &'static str,
+        text: &str,
+        detail: &str,
+        act: Option<Act>,
+        after: Vec<Extra>,
+    ) -> &mut Item {
         let mut r = self.line(if detail.is_empty() { 34 } else { 50 });
         for e in after.into_iter().rev() {
             let w = self.width_of(&e);
             let place = Rect::new(r.r - w, r.t + (r.h() - self.s(30)) / 2, r.r, r.t + (r.h() + self.s(30)) / 2);
-            let i = self.push(place, e.look, e.text, Some(e.act));
+            let i = self.push(place, e.look, &e.text, Some(e.act));
             i.symbol = e.symbol;
             r.r = place.l - self.s(6);
         }
+        self.gap(4);
         let i = self.push(r, Look::Row, text, act);
         i.symbol = symbol;
         i.detail = detail.to_owned();
-        self.gap(4);
+        i
+    }
+    /// What the user types is shown there. `hint`: what to type.
+    pub fn field(&mut self, text: &str, hint: &str) {
+        let r = self.line(36);
+        self.push(r, Look::Field, text, None).detail = hint.to_owned();
+        self.gap(6);
     }
     pub fn toggle(&mut self, on: bool, text: &str, detail: &str, act: Act) {
         let r = self.line(if detail.is_empty() { 32 } else { 46 });
@@ -174,7 +194,7 @@ impl<'a> Sheet<'a> {
                 line = self.line(32);
                 x = left;
             }
-            self.push(Rect::new(x, line.t, x + w, line.b), e.look, e.text, Some(e.act)).symbol = e.symbol;
+            self.push(Rect::new(x, line.t, x + w, line.b), e.look, &e.text, Some(e.act)).symbol = e.symbol;
             x += w + gap;
         }
         self.gap(6);
@@ -191,21 +211,21 @@ impl<'a> Sheet<'a> {
 /// Button of a line.
 pub(super) struct Extra {
     look: Look,
-    text: &'static str,
+    text: String,
     symbol: &'static str,
     act: Act,
 }
 
 impl Extra {
-    pub fn button(text: &'static str, act: Act) -> Self {
-        Self { look: Look::Button, text, symbol: "", act }
+    pub fn button(text: impl Into<String>, act: Act) -> Self {
+        Self { look: Look::Button, text: text.into(), symbol: "", act }
     }
-    pub fn toggle(on: bool, text: &'static str, act: Act) -> Self {
-        Self { look: Look::Toggle(on), text, symbol: "", act }
+    pub fn toggle(on: bool, text: impl Into<String>, act: Act) -> Self {
+        Self { look: Look::Toggle(on), text: text.into(), symbol: "", act }
     }
     /// `text` says what the symbol does, to a screen reader and to the tests.
     pub fn symbol(on: bool, symbol: &'static str, text: &'static str, act: Act) -> Self {
-        Self { look: Look::Symbol(on), text, symbol, act }
+        Self { look: Look::Symbol(on), text: text.into(), symbol, act }
     }
 }
 
@@ -216,6 +236,9 @@ pub(super) struct Manager {
     /// Saved workspaces, and how many files could not be read.
     pub shelf: Vec<Stored>,
     pub unreadable: usize,
+    /// What is looked for in the list of the shortcuts, and which ones are listed.
+    pub sought: String,
+    pub only: key_pages::Only,
     title: String,
     detail: String,
     items: Vec<Item>,
@@ -249,6 +272,8 @@ impl Manager {
             page,
             shelf,
             unreadable,
+            sought: String::new(),
+            only: key_pages::Only::default(),
             title: String::new(),
             detail: String::new(),
             items: Vec::new(),
@@ -326,7 +351,7 @@ impl Manager {
         let whole = Rect::new(0, 0, self.canvas.w, self.canvas.h);
         let (view, close, back) = (self.view(), self.close_button(), self.back_button());
         let places: Vec<Rect> = self.items.iter().map(|i| self.place(i)).collect();
-        let has_back = self.page != Page::List;
+        let has_back = !self.page.is_first();
         let long = view.h() + self.depth();
         let c = &mut self.canvas;
         c.fill(whole, 0, 0, th.line);
@@ -367,7 +392,7 @@ impl Manager {
                 Look::Toggle(false) => ", off",
                 _ => "",
             };
-            format!("{}{state}. {}", i.text, i.detail)
+            format!("{}{state}. {} {}", i.text, i.keys, i.detail)
         };
         let focus = self.items.get(self.at).filter(|i| i.act.is_some()).map(of).unwrap_or_default();
         let name = wide(&format!("{} \u{2014} {focus}", self.title));
@@ -397,7 +422,9 @@ impl Manager {
                 _ => "text",
             };
             let focus = if n == self.at { "*" } else { "-" };
-            let _ = writeln!(out, "item {focus} {kind} {},{},{},{} {} | {}", r.l, r.t, r.r, r.b, i.text, i.detail);
+            let keys = if i.keys.is_empty() { String::new() } else { format!(" | {}", i.keys) };
+            let _ =
+                writeln!(out, "item {focus} {kind} {},{},{},{} {} | {}{keys}", r.l, r.t, r.r, r.b, i.text, i.detail);
         }
     }
 }
@@ -431,7 +458,27 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool) {
                 c.text(i.symbol, square(left, 24), Face::Symbol, Align::Center, th.accent);
                 left += s(34);
             }
-            two_lines(c, th, i, Rect::new(left, r.t, r.r - s(8), r.b));
+            let mut right = r.r - s(8);
+            if !i.keys.is_empty() {
+                let w = c.measure(&i.keys, Face::Text) + s(16);
+                let chip = Rect::new(right - w, mid - s(11), right, mid + s(11));
+                c.fill(chip, s(4), s(4), th.line);
+                c.text(&i.keys, chip, Face::Text, Align::Center, th.text);
+                right = chip.l - s(8);
+            }
+            two_lines(c, th, i, Rect::new(left, r.t, right, r.b));
+        }
+        Look::Field => {
+            c.fill(r, s(6), s(6), th.line);
+            c.fill(Rect::new(r.l + 1, r.t + 1, r.r - 1, r.b - 1), s(5), s(5), th.tab);
+            c.text("\u{e721}", square(r.l + s(8), 20), Face::Symbol, Align::Center, th.dim);
+            let room = Rect::new(r.l + s(36), r.t, r.r - s(10), r.b);
+            let x = (room.l + c.measure(&i.text, Face::Strong) + s(1)).min(room.r);
+            c.text(&i.text, room, Face::Strong, Align::Left, th.text);
+            if i.text.is_empty() {
+                c.text(&i.detail, Rect::new(room.l + s(5), room.t, room.r, room.b), Face::Text, Align::Left, th.dim);
+            }
+            c.fill(Rect::new(x, r.t + s(9), x + s(1).max(1), r.b - s(9)), 0, 0, th.accent);
         }
         Look::Toggle(on) => {
             if live {
@@ -504,6 +551,7 @@ impl App {
     }
 
     pub(super) fn close_manager(&mut self) {
+        self.stop_listening(false);
         if self.manager.take().is_some() {
             self.draft = None;
             self.refocus();
@@ -512,11 +560,33 @@ impl App {
 
     /// Shows another page, from its top.
     pub(super) fn turn_to(&mut self, page: Page) {
+        self.listen(false);
         let Some(m) = self.manager.as_mut() else { return };
         m.page = page;
         (m.at, m.scroll) = (usize::MAX, 0);
         m.items.clear();
         self.refresh_manager();
+    }
+
+    /// Gives the focus to the element that does this, if the page has it.
+    pub(super) fn focus_on(&mut self, act: &Act) {
+        self.focus_where(|i| i.act.as_ref() == Some(act));
+    }
+    pub(super) fn focus_first_row(&mut self) {
+        self.focus_where(|i| i.look == Look::Row && i.act.is_some());
+    }
+    /// The button that keeps what is on the page, if it is safe to press it at once.
+    pub(super) fn focus_main(&mut self) {
+        self.focus_where(|i| i.look == Look::Main);
+    }
+    fn focus_where(&mut self, wanted: impl Fn(&Item) -> bool) {
+        let th = self.theme;
+        let Some(m) = self.manager.as_mut() else { return };
+        if let Some(at) = m.items.iter().position(wanted) {
+            m.at = at;
+            m.reveal();
+            m.draw(th);
+        }
     }
 
     /// Makes the page again, and draws it if something changed. The focus stays on the same action.
@@ -554,7 +624,7 @@ impl App {
                 }
             }
             WM_LBUTTONDOWN if y < m.s(HEAD) => {
-                let button = m.close_button().contains(x, y) || m.page != Page::List && m.back_button().contains(x, y);
+                let button = m.close_button().contains(x, y) || !m.page.is_first() && m.back_button().contains(x, y);
                 if !button {
                     // By its title, the window moves as any other. Posted: Windows runs its own loop meanwhile.
                     // SAFETY: calls without pointer on a window of this thread.
@@ -568,7 +638,7 @@ impl App {
                 if m.close_button().contains(x, y) {
                     return self.close_manager();
                 }
-                if m.page != Page::List && m.back_button().contains(x, y) {
+                if !m.page.is_first() && m.back_button().contains(x, y) {
                     return self.act(Act::Back);
                 }
                 if let Some(i) = m.item_at(x, y) {
@@ -580,7 +650,22 @@ impl App {
                 let step = m.s(if (w >> 16) as i16 > 0 { -60 } else { 60 });
                 m.scroll = (m.scroll + step).clamp(0, m.depth());
             }
+            // Held down, the key that asked for new keys is not one of them.
+            WM_KEYDOWN | WM_SYSKEYDOWN if key_pages::listening() => {
+                if y & REPEATED == 0 {
+                    self.hear(w as u16);
+                }
+                return;
+            }
             WM_KEYDOWN => return self.manager_key(w as u16),
+            WM_CHAR if m.page == Page::Keys => {
+                let c = char::from_u32(w as u32).filter(|c| !c.is_control() && m.sought.len() < 60);
+                if let Some(c) = c {
+                    self.seek_keys(|q| q.push(c));
+                }
+                return;
+            }
+            WM_ACTIVATE => return self.stop_listening(true),
             WM_CLOSE => return self.close_manager(),
             _ => {}
         }
@@ -602,7 +687,11 @@ impl App {
         let shift = unsafe { GetKeyState(i32::from(VK_SHIFT)) } < 0;
         let page = m.view().h() - m.s(40);
         match vk {
-            VK_ESCAPE | VK_BACK if m.page != Page::List => return self.act(Act::Back),
+            VK_BACK if m.page == Page::Keys => return self.seek_keys(|q| _ = q.pop()),
+            VK_ESCAPE if m.page == Page::Keys && !m.sought.is_empty() => return self.seek_keys(String::clear),
+            // Written by the message that follows.
+            VK_SPACE if m.page == Page::Keys && !m.sought.is_empty() => return,
+            VK_ESCAPE | VK_BACK if !m.page.is_first() => return self.act(Act::Back),
             VK_ESCAPE => return self.close_manager(),
             VK_RETURN | VK_SPACE => {
                 let at = m.at;

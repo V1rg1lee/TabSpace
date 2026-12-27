@@ -56,6 +56,7 @@ mod experience;
 mod mission;
 mod movement;
 mod reliability;
+mod shortcuts;
 mod spaces;
 mod tabs;
 mod thumbnails;
@@ -1393,6 +1394,7 @@ fn main() {
         ("palette-spaces", commanding::palette_spaces),
         ("palette-lasting", commanding::palette_lasting),
         ("command-line", commanding::command_line),
+        ("shortcut-manager", shortcuts::manage),
         ("sort", experience::sorted),
         ("sides", experience::sides),
         ("hide", experience::hiding),

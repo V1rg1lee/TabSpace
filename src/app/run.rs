@@ -135,7 +135,7 @@ impl App {
             Id::CancelRestoration if !self.is_restoring() => "No workspace is being restored.",
             Id::UndoRestoration if self.undo.is_empty() || self.is_restoring() => "There is no restoration to undo.",
             Id::PauseRules if !self.auto.rules.iter().any(|r| r.on) => "There is no active rule.",
-            Id::Shortcuts | Id::Inputs | Id::HoldInputs => "Not there yet.",
+            Id::Inputs | Id::HoldInputs => "Not there yet.",
             _ => return Ok(()),
         };
         no(why)
@@ -446,7 +446,8 @@ impl App {
             Id::Quit => self.quit(),
             Id::Palette => self.open_palette(None, None),
             Id::ForgetRecent => self.forget_recent(),
-            Id::Shortcuts | Id::Inputs | Id::HoldInputs => return no("Not there yet."),
+            Id::Shortcuts => self.open_manager(Page::Keys),
+            Id::Inputs | Id::HoldInputs => return no("Not there yet."),
         }
         Ok(Outcome::Done)
     }

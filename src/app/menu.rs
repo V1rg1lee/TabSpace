@@ -168,6 +168,7 @@ impl App {
             with_keys(Id::Navigator, "Spaces…"),
             with_keys(Id::Workspaces, "Workspaces…"),
             with_keys(Id::Rules, "Automatic rules…"),
+            with_keys(Id::Shortcuts, "Keyboard shortcuts…"),
         ];
         if self.auto.rules.iter().any(|r| r.on) {
             let pause = Choice::Run(Id::PauseRules.into());
@@ -225,7 +226,7 @@ impl App {
                 ],
             ),
             sub("Excluded applications", excluded),
-            Item::Option(Choice::Hotkeys(!s.hotkeys), "Keyboard shortcuts".into(), s.hotkeys),
+            Item::Option(Choice::Hotkeys(!s.hotkeys), "Use the keyboard shortcuts".into(), s.hotkeys),
             Item::Option(
                 Choice::Ends(if s.ends == Ends::Wrap { Ends::Stop } else { Ends::Wrap }),
                 "After the last tab, go to the first".into(),

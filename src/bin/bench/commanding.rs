@@ -76,6 +76,15 @@ pub fn hint() -> String {
     dump().lines().find_map(|l| l.strip_prefix("hint ").map(str::to_owned)).unwrap_or_default()
 }
 
+/// Picture of the palette, for a look at it.
+fn picture(name: &str) -> Check {
+    if env::var_os("BENCH_SHOTS").is_none() {
+        return Ok(());
+    }
+    pause(150);
+    demo::shot(name, palette().and_then(|p| p.win.rect()).ok_or("no palette")?)
+}
+
 /// Opens the palette with its shortcut, and types a text there.
 pub fn ask(text: &str) -> Result<Shown, String> {
     chord(VK_F9);
@@ -133,6 +142,13 @@ pub fn palette_keys() -> Check {
     ask("")?;
     chord(VK_F9);
     gone(a, "the shortcut again")?;
+
+    ask("")?;
+    picture("palette-open")?;
+    write("space");
+    picture("palette-search")?;
+    keys(&[VK_ESCAPE]);
+    gone(a, "Escape after a search")?;
 
     // A command, on the group that was in use.
     let p = ask("next tab")?;
@@ -324,6 +340,13 @@ fn cli(words: &[&str]) -> (i32, String) {
     let out = out.expect("tabspace-cli.exe next to bench.exe");
     let text = [out.stdout, out.stderr].map(|b| String::from_utf8_lossy(&b).trim().to_owned()).concat();
     (out.status.code().unwrap_or(-1), text)
+}
+
+/// Runs a command by the command line, which must accept it.
+pub fn asks(words: &[&str]) -> Check {
+    let (code, text) = cli(words);
+    ensure!(code == 0, "{words:?}: {code} {text}");
+    Ok(())
 }
 
 /// The command line: lists that change nothing, commands, refusals, results, and no start of TabSpace by itself.

@@ -426,6 +426,33 @@ impl Settings {
     pub fn used_by(&self, keys: Shortcut) -> Vec<Use> {
         self.every_shortcut().into_iter().filter(|s| s.0 == keys).map(|s| s.1).collect()
     }
+    /// Shortcut of anything that can have one.
+    pub fn keys_for(&self, what: &Use) -> Option<Shortcut> {
+        match what {
+            Use::Command(call) => self.keys_of(call),
+            Use::TabNumber(_) => self.tab_shortcut(1),
+            Use::Gestures => self.inputs.gesture_keys,
+        }
+    }
+    /// Gives it another shortcut, or none. For the numbers of the tabs, the one of tab 1.
+    pub fn give(&mut self, what: &Use, keys: Option<Shortcut>) {
+        match what {
+            Use::Command(call) => self.assign(call, keys),
+            Use::TabNumber(_) => self.tab_keys = keys,
+            Use::Gestures => self.inputs.gesture_keys = keys,
+        }
+    }
+    /// Every command gets the shortcut of a new installation, unless something with a target has it. What leads to one
+    /// target stays.
+    pub fn default_shortcuts(&mut self) {
+        let own = |b: &Binding| b.trigger.keys().is_some() && b.call.arg.is_none();
+        self.bindings.retain(|b| !own(b));
+        self.shortcuts.iter_mut().for_each(|s| s.1 = None);
+        for (c, _) in keyed() {
+            let keys = Shortcut::parse(c.shortcut).filter(|k| self.used_by(*k).is_empty());
+            self.assign(&c.id.into(), keys);
+        }
+    }
     /// Command started by a corner, an edge or a gesture.
     pub fn started_by(&self, t: Trigger) -> Option<&Call> {
         self.bindings.iter().find(|b| b.trigger == t).map(|b| &b.call)
@@ -701,5 +728,39 @@ mod tests {
         let mut s = s;
         s.set_quiet(Quiet::new("My Game.exe", &[]));
         assert!(s.quiet().is_empty());
+    }
+
+    #[test]
+    fn the_default_shortcuts_come_back_and_targets_stay() {
+        let keys = |t: &str| Shortcut::parse(t).expect(t);
+        let mut s = Settings::default();
+        s.assign(&Id::NextTab.into(), None);
+        s.assign(&Id::NewGroup.into(), Some(keys("F9")));
+        s.assign(&Id::ShowDesktop.into(), Some(keys("F8")));
+        let to = Call::with(Id::RestoreWorkspace, Arg::Workspace("dev".into()));
+        // It has the default keys of Mission Control.
+        s.assign(&Id::MissionControl.into(), None);
+        s.assign(&to, Some(keys("Ctrl+Alt+M")));
+        s.default_shortcuts();
+        assert_eq!(s.keys(Id::NextTab), "Ctrl+Alt+Right");
+        assert_eq!(s.keys(Id::NewGroup), "Ctrl+Alt+G");
+        assert_eq!((s.shortcut(Id::ShowDesktop), s.shortcut(Id::MissionControl)), (None, None));
+        assert_eq!(s.keys_of(&to), Some(keys("Ctrl+Alt+M")));
+        s.unbind(Trigger::Keys(keys("Ctrl+Alt+M")));
+        s.default_shortcuts();
+        assert_eq!(s, Settings::default());
+    }
+
+    #[test]
+    fn anything_can_be_given_keys() {
+        let k = Shortcut::parse("Ctrl+Win+1");
+        let mut s = Settings::default();
+        for what in [Use::Command(Id::NewSpace.into()), Use::TabNumber(1), Use::Gestures] {
+            s.give(&what, k);
+            assert_eq!(s.keys_for(&what), k);
+            assert_eq!(Settings::parse(&s.to_text()), s);
+            s.give(&what, None);
+        }
+        assert_eq!(s, Settings::default());
     }
 }
