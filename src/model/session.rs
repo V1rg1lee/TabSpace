@@ -28,6 +28,8 @@ impl Slot {
 /// Remembered group, tabs in order.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SavedGroup {
+    /// Name given by the user, empty if none.
+    pub name: String,
     pub active: usize,
     pub frame: Rect,
     pub slots: Vec<Slot>,
@@ -40,6 +42,10 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
     for g in groups {
         let f = g.frame;
         s += &format!("g\t{}\t{}\t{}\t{}\t{}\n", g.active, f.l, f.t, f.r, f.b);
+        // A line of its own: older versions ignore it.
+        if !g.name.is_empty() {
+            s += &format!("n\t{}\n", clean_name(&g.name));
+        }
         for o in &g.slots {
             // A class name can contain anything: it must not break the format.
             let class = o.class.replace(['\t', '\n', '\r'], " ");
@@ -47,6 +53,12 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
         }
     }
     s
+}
+
+/// Name fit for the bar and for the file: one line, 40 characters at most.
+pub fn clean_name(name: &str) -> String {
+    let flat: String = name.chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
+    flat.trim().chars().take(40).collect::<String>().trim_end().to_owned()
 }
 
 /// Reads the groups back; a damaged line loses only itself.
@@ -57,7 +69,17 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
             ["g", active, l, t, r, b] => {
                 let n: Vec<i32> = [l, t, r, b].iter().filter_map(|v| v.parse().ok()).collect();
                 let frame = if let [l, t, r, b] = n[..] { Rect::new(l, t, r, b) } else { Rect::default() };
-                out.push(SavedGroup { active: active.parse().unwrap_or(0), frame, slots: Vec::new() });
+                out.push(SavedGroup {
+                    name: String::new(),
+                    active: active.parse().unwrap_or(0),
+                    frame,
+                    slots: Vec::new(),
+                });
+            }
+            ["n", name] => {
+                if let Some(g) = out.last_mut() {
+                    g.name = clean_name(name);
+                }
             }
             ["f", handle, pid, born, class, exe] => {
                 if let (Some(g), Ok(handle), Ok(pid), Ok(born)) =
@@ -152,7 +174,7 @@ mod tests {
         Slot { handle, pid: handle as u32 * 10, born: 7, class: "Main window".into(), exe: exe.into() }
     }
     fn group(slots: Vec<Slot>) -> SavedGroup {
-        SavedGroup { active: 1, frame: Rect::new(-10, 20, 300, 400), slots }
+        SavedGroup { name: String::new(), active: 1, frame: Rect::new(-10, 20, 300, 400), slots }
     }
 
     #[test]
@@ -164,6 +186,18 @@ mod tests {
             assert!(parse(&text[..cut]).len() <= 2);
         }
         assert!(parse("anything\nf\t1\t2\t3\tx\ty").is_empty());
+    }
+
+    #[test]
+    fn a_name_is_kept_and_a_file_without_names_still_reads() {
+        let mut g = group(vec![slot(1, "a.exe"), slot(2, "b.exe")]);
+        let old = to_text(std::slice::from_ref(&g));
+        assert!(!old.contains("\nn\t"), "a group without a name is written as before");
+        assert_eq!(parse(&old)[0].name, "");
+        g.name = "Work \u{e9}t\u{e9}".into();
+        assert_eq!(parse(&to_text(&[g.clone()])), [g]);
+        assert_eq!(clean_name("  a\tb\nc  "), "a b c");
+        assert_eq!(clean_name(&"x".repeat(99)).len(), 40);
     }
 
     #[test]

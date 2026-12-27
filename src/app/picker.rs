@@ -45,7 +45,7 @@ const ROW: i32 = 44;
 const FOOTER: i32 = 64;
 
 impl Picker {
-    pub fn open(win: Win, rows: Vec<Row>, target: Option<u32>, theme: Theme) -> Self {
+    pub fn open(win: Win, rows: Vec<Row>, target: Option<u32>, picked: Vec<Win>, theme: Theme) -> Self {
         let (x, y) = win::cursor();
         let m = Monitor::at_point(x, y);
         let s = |v| scale(v, m.dpi);
@@ -55,8 +55,7 @@ impl Picker {
         let (l, t) = (m.work.l + (m.work.w() - w) / 2, m.work.t + (m.work.h() - h) / 2);
         win.place_own(Rect::new(l, t, l + w, t + h), ZOrder::Keep);
         let canvas = Canvas::new(w, h, m.dpi);
-        let mut p =
-            Self { win, target, rows, picked: Vec::new(), first: 0, shown, canvas, dpi: m.dpi, theme, hover: None };
+        let mut p = Self { win, target, rows, picked, first: 0, shown, canvas, dpi: m.dpi, theme, hover: None };
         p.draw();
         p
     }
@@ -183,11 +182,13 @@ impl Picker {
 }
 
 impl App {
-    pub(super) fn open_picker(&mut self, target: Option<u32>) {
+    /// Opens the picker, to complete group `target` or create one. `picked`: windows already checked, even if they are
+    /// tabs of a group.
+    pub(super) fn open_picker(&mut self, target: Option<u32>, picked: &[Win]) {
         self.close_picker();
         let rows: Vec<Row> = win::applications()
             .into_iter()
-            .filter(|&w| self.group_of(w).is_none() && isolation::may_touch(w))
+            .filter(|&w| (self.group_of(w).is_none() || picked.contains(&w)) && isolation::may_touch(w))
             .map(|w| {
                 let pid = w.owner_ids().0;
                 let path = win::process_path(pid);
@@ -203,7 +204,7 @@ impl App {
             })
             .collect();
         let w = create_window("TabSpacePicker", WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
-        self.picker = Some(Picker::open(w, rows, target, self.theme));
+        self.picker = Some(Picker::open(w, rows, target, picked.to_vec(), self.theme));
         // SAFETY: window of this thread.
         unsafe { ShowWindow(w.hwnd(), SW_SHOWNOACTIVATE) };
         w.activate();

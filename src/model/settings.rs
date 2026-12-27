@@ -45,6 +45,8 @@ pub struct Settings {
     pub bar: BarSize,
     pub regroup: Regroup,
     pub hotkeys: bool,
+    /// Preview of a tab when the pointer rests on it.
+    pub previews: bool,
     /// Names of executables in lower case, sorted.
     excluded: Vec<String>,
     unknown: Vec<String>,
@@ -57,6 +59,7 @@ impl Default for Settings {
             bar: BarSize::default(),
             regroup: Regroup::default(),
             hotkeys: true,
+            previews: true,
             excluded: Vec::new(),
             unknown: Vec::new(),
         }
@@ -121,6 +124,7 @@ impl Settings {
                 "bar" => read(&BARS, word, &mut s.bar),
                 "regroup" => read(&REGROUPS, word, &mut s.regroup),
                 "hotkeys" => read(&SWITCH, word, &mut s.hotkeys),
+                "previews" => read(&SWITCH, word, &mut s.previews),
                 "exclude" if !word.is_empty() => {
                     s.exclude(value);
                     true
@@ -141,11 +145,13 @@ impl Settings {
              # bar: normal, compact\nbar = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\
+             # previews: a tab shows its window when the pointer rests on it\npreviews = {}\n\
              # One line `exclude = program.exe` per application never to be grouped.\n",
             name(&THEMES, &self.theme),
             name(&BARS, &self.bar),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
+            name(&SWITCH, &self.previews),
         );
         for e in &self.excluded {
             t += &format!("exclude = {e}\n");

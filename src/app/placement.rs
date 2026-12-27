@@ -466,6 +466,12 @@ impl App {
     pub(super) fn on_timer(&mut self, id: usize) {
         // SAFETY: timer set by `arm` on this window.
         unsafe { KillTimer(self.control.hwnd(), id) };
+        match id {
+            x if x == Shared::Loose as usize => return self.check_loose(),
+            x if x == Shared::Preview as usize => return self.preview(),
+            x if x == Shared::Active as usize => return self.save_session_for_good(),
+            _ => {}
+        }
         let Some(g) = self.index((id >> 2) as u32) else { return };
         match id & 3 {
             x if x == Timer::Settle as usize => {

@@ -31,7 +31,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW,
     SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync,
     WINDOWPLACEMENT, WM_GETICON, WM_NULL, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW,
-    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_THICKFRAME,
+    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_THICKFRAME,
 };
 
 /// Identifier of a window, possibly outdated: every call tolerates a window that is gone.
@@ -241,6 +241,19 @@ impl Win {
         out as HICON
     }
 
+    /// Size of the visible part of this window for a full rectangle `r`, invisible borders included.
+    pub fn visible_size(self, r: Rect) -> (i32, i32) {
+        let around = self.margins().around(Rect::default());
+        (r.w() - around.w(), r.h() - around.h())
+    }
+    /// True if the window stays above the ordinary ones.
+    pub fn topmost(self) -> bool {
+        self.long(GWL_EXSTYLE) & WS_EX_TOPMOST != 0
+    }
+    /// True if clicks go through the window.
+    fn click_through(self) -> bool {
+        self.long(GWL_EXSTYLE) & WS_EX_TRANSPARENT != 0
+    }
     /// Puts the visible part on `visible` without activating the window or waiting for the application.
     pub fn place(self, visible: Rect, z: ZOrder) {
         let r = self.margins().around(visible);
@@ -534,6 +547,33 @@ pub fn windows_key_down() -> bool {
 pub fn foreground() -> Win {
     // SAFETY: no argument.
     Win::from_hwnd(unsafe { GetForegroundWindow() })
+}
+
+/// Window seen at a point of the screen, ignoring those of `skip`.
+pub fn top_at(x: i32, y: i32, skip: &[Win]) -> Option<Win> {
+    struct Search<'a> {
+        at: (i32, i32),
+        skip: &'a [Win],
+        found: Option<Win>,
+    }
+    unsafe extern "system" fn each(h: HWND, search: LPARAM) -> i32 {
+        // SAFETY: `search` is the structure below, alive during the whole call.
+        let s = unsafe { &mut *(search as *mut Search) };
+        let w = Win::from_hwnd(h);
+        let here = w.visible()
+            && w.visible_rect().is_some_and(|r| r.contains(s.at.0, s.at.1))
+            && !s.skip.contains(&w)
+            && !w.click_through()
+            && !w.cloaked();
+        if here {
+            s.found = Some(w);
+        }
+        i32::from(!here)
+    }
+    let mut search = Search { at: (x, y), skip, found: None };
+    // SAFETY: EnumWindows is synchronous, `search` outlives the call.
+    unsafe { EnumWindows(Some(each), (&raw mut search) as LPARAM) };
+    search.found
 }
 
 /// Application windows, from top to bottom.

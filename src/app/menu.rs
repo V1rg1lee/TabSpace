@@ -9,6 +9,8 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{HMENU, MF_CHECKED, MF_GRAYED, 
 pub(super) enum Menu {
     Tray,
     Tab(u32, Win),
+    /// List of the tabs of a group.
+    Tabs(u32),
 }
 
 /// Choice of the user in a menu.
@@ -20,6 +22,15 @@ pub(super) enum Choice {
     Bar(BarSize),
     Regroup(Regroup),
     Hotkeys(bool),
+    Previews(bool),
+    /// Forms the last dissolved group again.
+    Reform,
+    Select(Win),
+    Rename,
+    /// New group with this tab and windows to choose.
+    NewWith,
+    MoveTo(u32),
+    MergeInto(u32),
     Include(String),
     Quit,
     Detach,
@@ -35,7 +46,7 @@ pub(super) enum Item {
     Line,
     Do(Choice, String),
     /// Option of a setting, checked or not.
-    Option(Choice, &'static str, bool),
+    Option(Choice, String, bool),
     Off(&'static str),
     Sub(&'static str, Vec<Item>),
 }
@@ -55,7 +66,7 @@ fn build(items: &[Item], choices: &mut Vec<Choice>) -> HMENU {
             }
             Item::Option(c, text, on) => {
                 choices.push(c.clone());
-                (if *on { MF_CHECKED } else { MF_STRING }, choices.len(), *text)
+                (if *on { MF_CHECKED } else { MF_STRING }, choices.len(), text.as_str())
             }
         };
         // SAFETY: the text lives during the call; a submenu is destroyed with its parent.
@@ -65,10 +76,9 @@ fn build(items: &[Item], choices: &mut Vec<Choice>) -> HMENU {
 }
 
 /// Opens a menu and waits for the choice. The controller must not be borrowed meanwhile.
-pub(super) fn open(items: &[Item], control: Win) -> Option<Choice> {
+pub(super) fn open(items: &[Item], (x, y): (i32, i32), control: Win) -> Option<Choice> {
     let mut choices = Vec::new();
     let m = build(items, &mut choices);
-    let (x, y) = win::cursor();
     control.activate();
     // SAFETY: menu created just above, destroyed here only once.
     let id = unsafe {
@@ -83,8 +93,20 @@ impl App {
     pub(super) fn menu_items(&self, menu: Menu) -> Vec<Item> {
         match menu {
             Menu::Tray => self.tray_items(),
-            Menu::Tab(_, w) => self.tab_items(w),
+            Menu::Tab(gid, w) => self.index(gid).map_or_else(Vec::new, |g| self.tab_items(g, w)),
+            Menu::Tabs(gid) => self.index(gid).map_or_else(Vec::new, |g| self.list_items(g)),
         }
+    }
+
+    /// Where a menu opens: at the pointer, or under the button that lists the tabs.
+    pub(super) fn menu_place(&self, menu: Menu) -> (i32, i32) {
+        let under_bar = || {
+            let Menu::Tabs(gid) = menu else { return None };
+            let gr = &self.groups[self.index(gid)?];
+            let (bar, l) = (gr.bar.rect()?, gr.layout(self.settings.bar));
+            Some((bar.l + l.more.or(l.tabs.first().copied())?.l, bar.t + gr.strip(self.settings.bar).0.h()))
+        };
+        under_bar().unwrap_or_else(win::cursor)
     }
 
     fn tray_items(&self) -> Vec<Item> {
@@ -94,9 +116,12 @@ impl App {
         if self.waiting.iter().any(|a| !a.missing().is_empty()) {
             items.push(act(Choice::ForgetWaiting, "Stop waiting for missing windows"));
         }
-        let theme = |t, text| Item::Option(Choice::Theme(t), text, s.theme == t);
-        let bar = |b, text| Item::Option(Choice::Bar(b), text, s.bar == b);
-        let regroup = |r, text| Item::Option(Choice::Regroup(r), text, s.regroup == r);
+        if self.dissolved.is_some() {
+            items.push(act(Choice::Reform, "Restore the last dissolved group"));
+        }
+        let theme = |t, text| Item::Option(Choice::Theme(t), String::from(text), s.theme == t);
+        let bar = |b, text| Item::Option(Choice::Bar(b), String::from(text), s.bar == b);
+        let regroup = |r, text| Item::Option(Choice::Regroup(r), String::from(text), s.regroup == r);
         let excluded: Vec<Item> = if s.excluded().is_empty() {
             vec![Item::Off("None. Right-click a tab to add one.")]
         } else {
@@ -119,32 +144,64 @@ impl App {
             Item::Sub("Bar height", vec![bar(BarSize::Normal, "Normal"), bar(BarSize::Compact, "Compact")]),
             Item::Sub("At startup, restore groups", regroups),
             Item::Sub("Excluded applications", excluded),
-            Item::Option(Choice::Hotkeys(!s.hotkeys), "Keyboard shortcuts", s.hotkeys),
+            Item::Option(Choice::Hotkeys(!s.hotkeys), "Keyboard shortcuts".into(), s.hotkeys),
+            Item::Option(Choice::Previews(!s.previews), "Preview tabs under the pointer".into(), s.previews),
             Item::Line,
             act(Choice::Quit, "Restore everything and quit\tCtrl+Alt+Shift+Q"),
         ]);
         items
     }
 
-    fn tab_items(&self, w: Win) -> Vec<Item> {
+    fn tab_items(&self, g: usize, w: Win) -> Vec<Item> {
         let act = |c, text: &str| Item::Do(c, text.to_owned());
         let app = self.reg.get(w).map_or("this application", |m| stem(&m.exe));
         let space = "Send the group to a new desktop";
-        vec![
+        let others = |choice: fn(u32) -> Choice| -> Vec<Item> {
+            let to = |o: usize| Item::Do(choice(self.groups[o].id), escaped(&self.label(o)));
+            (0..self.groups.len()).filter(|&o| o != g).map(to).collect()
+        };
+        let mut moves = others(Choice::MoveTo);
+        if !moves.is_empty() {
+            moves.push(Item::Line);
+        }
+        moves.push(act(Choice::NewWith, "New group\u{2026}"));
+        let mut items = vec![
             act(Choice::Detach, "Detach this window"),
-            act(Choice::Add, "Add windows…"),
+            Item::Sub("Move this tab to", moves),
+            act(Choice::Close, "Close this window"),
+            Item::Line,
+            act(
+                Choice::Rename,
+                if self.groups[g].name.is_empty() { "Name the group\u{2026}" } else { "Rename the group\u{2026}" },
+            ),
+            act(Choice::Add, "Add windows to the group\u{2026}"),
+        ];
+        if self.groups.len() > 1 {
+            items.push(Item::Sub("Merge the group into", others(Choice::MergeInto)));
+        }
+        items.extend([
             if self.spaces_ok { act(Choice::ToNewSpace, space) } else { Item::Off(space) },
             act(Choice::Dissolve, "Dissolve the group"),
             Item::Line,
             act(Choice::Exclude, &format!("Never group {app}")),
-            act(Choice::Close, "Close this window"),
-        ]
+        ]);
+        items
+    }
+
+    fn list_items(&self, g: usize) -> Vec<Item> {
+        let gr = &self.groups[g];
+        let title = |w: Win| self.reg.get(w).map_or_else(String::new, |m| escaped(&shortened(&m.title)));
+        gr.tabs.items().iter().map(|&w| Item::Option(Choice::Select(w), title(w), w == gr.tabs.active())).collect()
     }
 
     pub(super) fn on_choice(&mut self, menu: Menu, choice: Option<Choice>) {
-        let tab = if let Menu::Tab(gid, w) = menu { self.index(gid).map(|g| (g, gid, w)) } else { None };
+        let tab = match menu {
+            Menu::Tab(gid, w) => self.index(gid).map(|g| (g, gid, w)),
+            Menu::Tabs(gid) => self.index(gid).map(|g| (g, gid, self.groups[g].tabs.active())),
+            Menu::Tray => None,
+        };
         match (choice, tab) {
-            (Some(Choice::New), _) => self.open_picker(None),
+            (Some(Choice::New), _) => self.open_picker(None, &[]),
             (Some(Choice::Quit), _) => self.quit(),
             (Some(Choice::ForgetWaiting), _) => {
                 self.waiting.clear();
@@ -155,8 +212,19 @@ impl App {
             (Some(Choice::Regroup(r)), _) => self.set(|s| s.regroup = r),
             (Some(Choice::Hotkeys(on)), _) => self.set(|s| s.hotkeys = on),
             (Some(Choice::Include(e)), _) => self.set(|s| s.include(&e)),
+            (Some(Choice::Previews(on)), _) => self.set(|s| s.previews = on),
+            (Some(Choice::Reform), _) => self.reform(),
+            (Some(Choice::Select(w)), Some((g, ..))) => {
+                if self.groups[g].tabs.position(w).is_some() {
+                    self.select(g, w);
+                }
+            }
+            (Some(Choice::Rename), Some((g, ..))) => self.rename(g),
+            (Some(Choice::NewWith), Some((_, _, w))) => self.open_picker(None, &[w]),
+            (Some(Choice::MoveTo(to)), Some((_, _, w))) => self.transfer(w, to, usize::MAX),
+            (Some(Choice::MergeInto(to)), Some((_, gid, _))) => self.merge(gid, to, usize::MAX),
             (Some(Choice::Detach), Some((_, _, w))) => self.detach(w),
-            (Some(Choice::Add), Some((_, gid, _))) => self.open_picker(Some(gid)),
+            (Some(Choice::Add), Some((_, gid, _))) => self.open_picker(Some(gid), &[]),
             (Some(Choice::ToNewSpace), Some((g, ..))) => self.send_to_new_space(g),
             (Some(Choice::Dissolve), Some((g, ..))) => self.dissolve(g, Why::Dissolved),
             (Some(Choice::Exclude), Some((_, _, w))) => self.exclude(w),
@@ -226,6 +294,15 @@ impl App {
         // SAFETY: complete structure, zero-terminated texts.
         unsafe { Shell_NotifyIconW(NIM_MODIFY, &d) };
     }
+}
+
+/// In a menu, `&` underlines the next letter, and a tab starts the column of the shortcuts.
+fn escaped(text: &str) -> String {
+    text.replace('&', "&&").replace('\t', " ")
+}
+
+fn shortened(text: &str) -> String {
+    if text.chars().count() <= 70 { text.to_owned() } else { text.chars().take(69).chain(['\u{2026}']).collect() }
 }
 
 /// Copies a text into a fixed buffer, cut if needed and always zero-terminated.

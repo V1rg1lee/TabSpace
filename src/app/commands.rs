@@ -43,9 +43,26 @@ impl App {
                     self.send_to_new_space(g);
                 }
             }
+            // `move 0x1234 0x5678 1`: the first window goes to the group of the second one, at gap 1.
+            ("move", Some(w)) => {
+                if let Some(g) = wins.get(1).and_then(|&o| self.group_of(o)) {
+                    self.transfer(w, self.groups[g].id, wins.get(2).map_or(usize::MAX, |i| i.0.max(0) as usize));
+                }
+            }
+            ("merge", Some(w)) => {
+                if let (Some(s), Some(d)) = (self.group_of(w), wins.get(1).and_then(|&o| self.group_of(o))) {
+                    self.merge(self.groups[s].id, self.groups[d].id, usize::MAX);
+                }
+            }
+            ("rename", Some(w)) => {
+                if let Some(g) = self.group_of(w) {
+                    self.set_name(g, &rest[1..].join(" "));
+                }
+            }
+            ("reform", _) => self.reform(),
             ("next", _) => self.step(Step::Next),
             ("prev", _) => self.step(Step::Previous),
-            ("picker", _) => self.open_picker(None),
+            ("picker", _) => self.open_picker(None, &[]),
             ("dump", _) => drop(fs::write(line.trim_start_matches("dump ").trim(), self.dump())),
             ("quit", _) => self.quit(),
             _ => {}
@@ -71,7 +88,7 @@ impl App {
             let f = g.frame;
             let _ = writeln!(
                 s,
-                "group {} bar={} shown={} max={} min={} full={} frame={},{},{},{} active={}",
+                "group {} bar={} shown={} max={} min={} full={} frame={},{},{},{} active={} first={} name_w={} name={}",
                 g.id,
                 g.bar.0,
                 g.bar_shown,
@@ -82,7 +99,10 @@ impl App {
                 f.t,
                 f.r,
                 f.b,
-                g.tabs.active().0
+                g.tabs.active().0,
+                g.first,
+                g.name_width(self.settings.bar).unwrap_or(0),
+                g.name
             );
             for w in g.tabs.items() {
                 let v = w.visible_rect().unwrap_or_default();

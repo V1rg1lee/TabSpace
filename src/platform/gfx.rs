@@ -8,14 +8,15 @@ use crate::platform::window::{Win, wide};
 use std::{mem, ptr, slice};
 use windows_sys::Win32::Foundation::{POINT, RECT, SIZE};
 use windows_sys::Win32::Graphics::Gdi::{
-    AC_SRC_ALPHA, AC_SRC_OVER, ANTIALIASED_QUALITY, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION,
-    CreateCompatibleDC, CreateDIBSection, CreateFontW, DIB_RGB_COLORS, DT_CENTER, DT_END_ELLIPSIS, DT_LEFT,
-    DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DeleteDC, DeleteObject, DrawTextW, FW_NORMAL, FW_SEMIBOLD, GdiFlush,
-    HBITMAP, HDC, HFONT, HGDIOBJ, SelectObject, SetBkMode, SetTextColor, TRANSPARENT,
+    AC_SRC_ALPHA, AC_SRC_OVER, ANTIALIASED_QUALITY, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION, BitBlt,
+    CreateCompatibleDC, CreateDIBSection, CreateFontW, DIB_RGB_COLORS, DT_CALCRECT, DT_CENTER, DT_END_ELLIPSIS,
+    DT_LEFT, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DeleteDC, DeleteObject, DrawTextW, FW_NORMAL, FW_SEMIBOLD,
+    GdiFlush, GetDC, HBITMAP, HDC, HFONT, HGDIOBJ, ReleaseDC, SRCCOPY, SelectObject, SetBkMode, SetTextColor,
+    TRANSPARENT,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{DI_NORMAL, DrawIconEx, ULW_ALPHA, UpdateLayeredWindow};
 
-/// Couleur 0xRRVVBB.
+/// Color 0xRRGGBB.
 pub type Color = u32;
 
 /// Font used for a text.
@@ -189,6 +190,31 @@ impl Canvas {
             SelectObject(self.dc, self.fonts[face as usize]);
             SetTextColor(self.dc, bgr);
             DrawTextW(self.dc, s.as_ptr(), s.len() as i32, &mut rc, flags);
+        }
+    }
+
+    /// Font of this density, which lives as long as the image.
+    pub fn font(&self, face: Face) -> HFONT {
+        self.fonts[face as usize]
+    }
+    /// Width of a text on one line.
+    pub fn measure(&self, s: &str, face: Face) -> i32 {
+        let (mut rc, s) = (RECT::default(), s.encode_utf16().collect::<Vec<u16>>());
+        // SAFETY: the length of the text is given; DT_CALCRECT only fills `rc`.
+        unsafe {
+            SelectObject(self.dc, self.fonts[face as usize]);
+            DrawTextW(self.dc, s.as_ptr(), s.len() as i32, &mut rc, DT_SINGLELINE | DT_NOPREFIX | DT_CALCRECT);
+        }
+        rc.right
+    }
+
+    /// Copies the image into an ordinary window.
+    pub fn copy_to(&self, to: Win) {
+        // SAFETY: context of our own window, given back at once.
+        unsafe {
+            let dc = GetDC(to.hwnd());
+            BitBlt(dc, 0, 0, self.w, self.h, self.dc, 0, 0, SRCCOPY);
+            ReleaseDC(to.hwnd(), dc);
         }
     }
 

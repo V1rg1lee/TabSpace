@@ -36,6 +36,9 @@ fn slot(w: Win) -> Option<Slot> {
     Some(Slot { handle: w.0, pid, born, class: w.class(), exe: win::process_path(pid)? })
 }
 
+/// Time before a change of active tab is written.
+const ACTIVE_MS: u32 = 5000;
+
 impl App {
     pub(super) fn save_settings(&self) {
         if let Err(e) = replace(&settings_path(), &self.settings.to_text()) {
@@ -44,13 +47,18 @@ impl App {
         }
     }
 
-    fn saved(&self, g: &Group) -> SavedGroup {
+    pub(super) fn saved(&self, g: &Group) -> SavedGroup {
         let mut slots: Vec<Slot> = g.tabs.items().iter().filter_map(|&w| self.reg.get(w)).map(Member::slot).collect();
         if let Some(a) = self.waiting.iter().find(|a| a.gid == Some(g.id)) {
             slots.extend(a.missing());
         }
         // A maximized group will come back to its previous size.
-        SavedGroup { active: g.tabs.active_index(), frame: g.maximized.map_or(g.frame, |m| m.before), slots }
+        SavedGroup {
+            name: g.name.clone(),
+            active: g.tabs.active_index(),
+            frame: g.maximized.map_or(g.frame, |m| m.before),
+            slots,
+        }
     }
 
     /// Remembers the groups one last time, active tab included.
@@ -69,8 +77,12 @@ impl App {
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
         all.extend(self.waiting.iter().filter(|a| a.gid.is_none()).map(|a| a.saved().clone()));
         let same = all.len() == self.written.len()
-            && all.iter().zip(&self.written).all(|(a, b)| a.frame == b.frame && a.slots == b.slots);
+            && all.iter().zip(&self.written).all(|(a, b)| (a.frame, &a.name, &a.slots) == (b.frame, &b.name, &b.slots));
         if same {
+            // Written a little later, once for many changes: after a crash, the right tab comes back in front.
+            if all.iter().zip(&self.written).any(|(a, b)| a.active != b.active) {
+                self.arm_shared(Shared::Active, ACTIVE_MS);
+            }
             return;
         }
         let done = if all.is_empty() {
@@ -111,9 +123,14 @@ impl App {
         let a = &self.waiting[i];
         let wins: Vec<Win> = a.members().into_iter().map(Win).filter(|w| w.is_application()).collect();
         if a.gid.is_none() && wins.len() > 1 {
-            let (active, frame) = (a.active().map(Win), a.frame());
+            let (active, frame, name) = (a.active().map(Win), a.frame(), a.saved().name.clone());
             let frame = bring_into(frame, Monitor::at_rect(frame).work);
-            self.waiting[i].gid = self.form(&wins, active, Some(frame));
+            let gid = self.form(&wins, active, Some(frame));
+            if let Some(g) = gid.and_then(|id| self.index(id)) {
+                self.groups[g].name = name;
+                self.render(g);
+            }
+            self.waiting[i].gid = gid;
         }
     }
 
@@ -130,6 +147,34 @@ impl App {
         self.waiting.push(held);
     }
 
+    /// Group `from` is now part of group `to`: windows awaited by either are awaited there.
+    pub(super) fn await_together(&mut self, from: u32, to: u32) {
+        let concerned = |a: &Awaited| a.gid == Some(from) || a.gid == Some(to);
+        let missing: Vec<Slot> = self.waiting.iter().filter(|a| concerned(a)).flat_map(Awaited::missing).collect();
+        self.waiting.retain(|a| !concerned(a));
+        let Some(gr) = self.index(to).map(|g| &self.groups[g]) else { return };
+        if !missing.is_empty() {
+            let mut saved = self.saved(gr);
+            saved.slots.extend(missing);
+            let present: Vec<isize> = gr.tabs.items().iter().map(|w| w.0).collect();
+            self.waiting.push(Awaited::hold(saved, &present, Some(to)));
+        }
+    }
+
+    /// Forms again the last group dissolved, with those of its windows that are still open.
+    pub(super) fn reform(&mut self) {
+        let Some(saved) = self.dissolved.take() else { return };
+        let open: Vec<Slot> = win::applications().into_iter().filter_map(slot).collect();
+        for a in session::plan(vec![saved], &open, Regroup::SameWindows) {
+            self.waiting.push(a);
+            let i = self.waiting.len() - 1;
+            self.gather(i);
+            // Only a correction: windows closed since then are not awaited.
+            self.waiting.remove(i);
+        }
+        self.save_session();
+    }
+
     /// A window outside any group comes to the front: was it awaited?
     pub(super) fn welcome(&mut self, w: Win) {
         if self.waiting.is_empty() || !w.is_application() {
@@ -141,9 +186,7 @@ impl App {
         let Some((i, at)) = found else { return };
         self.diary.note(&format!("awaited window is back: window {} {}", w.0, stem(&s.exe)));
         if let Some(g) = self.waiting[i].gid.and_then(|id| self.index(id)) {
-            self.join(g, w);
-            self.groups[g].tabs.reorder(w, at);
-            self.render(g);
+            self.join_at(g, w, at);
         } else {
             self.gather(i);
         }
