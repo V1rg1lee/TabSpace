@@ -293,7 +293,13 @@ impl App {
                 }
                 let active = self.groups[g].tabs.active();
                 self.select(g, active);
-                self.start_drag(Drag::Group { gid, x: cx, y: cy, from: self.groups[g].frame });
+                self.start_drag(Drag::Group {
+                    gid,
+                    x: cx,
+                    y: cy,
+                    from: self.groups[g].frame,
+                    home: Home::of(&self.groups[g]),
+                });
             }
             (WM_MBUTTONDOWN, Some(Hit::Tab(i) | Hit::Close(i))) => self.pressed = Some(tab(i)),
             (WM_MBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => {

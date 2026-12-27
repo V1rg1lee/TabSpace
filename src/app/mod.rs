@@ -7,6 +7,7 @@
 mod bar;
 mod card;
 mod commands;
+mod dock;
 mod drag;
 mod groups;
 pub mod guard;
@@ -35,6 +36,7 @@ use crate::recovery::isolation;
 use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
 use crate::spaces::Helper;
 use card::{Card, Picture};
+use dock::{Docked, Goal, Home, Landing};
 use drag::Guest;
 use groups::Why;
 use menu::{Choice, Menu};
@@ -50,7 +52,7 @@ use std::time::{Duration, Instant};
 use std::{fs, mem, ptr};
 use steer::Steer;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
-use windows_sys::Win32::Graphics::Gdi::ValidateRect;
+use windows_sys::Win32::Graphics::Gdi::{COLOR_HIGHLIGHT, HBRUSH, ValidateRect};
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
@@ -170,7 +172,8 @@ enum Drag {
     /// away from the bar.
     Tab { gid: u32, win: Win, x: i32, y: i32, home: usize, moving: bool, out: bool },
     /// Empty part of the bar: the whole group follows the pointer.
-    Group { gid: u32, x: i32, y: i32, from: Rect },
+    /// It was at `from` when the pointer was at (x, y).
+    Group { gid: u32, x: i32, y: i32, from: Rect, home: Home },
 }
 
 /// Window just detached, on its way to its place.
@@ -216,7 +219,10 @@ struct Group {
     /// Window being dragged, or frozen, while all the others wait off-screen.
     parked: Option<Win>,
     /// Bar released: the active window still has to reach its last place.
-    landing: Option<Instant>,
+    landing: Option<Landing>,
+    docked: Option<Docked>,
+    /// Size to give the active window once it is no longer maximized: its borders are not the same before.
+    regains: Option<(i32, i32)>,
     /// When the active application was seen to stop responding.
     froze: Option<Instant>,
     watch: Option<watch::Watch>,
@@ -296,6 +302,8 @@ struct App {
     guest: Option<Guest>,
     /// Card of the dragged tab, or preview of the tab under the pointer.
     card: Option<Card>,
+    /// Edge of the screen where the dragged group would go.
+    dock: Option<dock::Preview>,
     loose: Option<Loose>,
     rename: Option<Rename>,
     /// Last group dissolved, in case it was a mistake.
@@ -381,6 +389,11 @@ unsafe extern "system" fn card_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LR
         }
         _ => {}
     }
+    // SAFETY: arguments received as they are from Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
+unsafe extern "system" fn dock_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     // SAFETY: arguments received as they are from Windows.
     unsafe { DefWindowProcW(h, m, w, l) }
 }
@@ -753,7 +766,7 @@ impl App {
                 self.groups[g].settling = false;
                 self.park(g);
             }
-            EVENT_SYSTEM_MOVESIZEEND if active && self.dropped_by_title(g, w) => {}
+            EVENT_SYSTEM_MOVESIZEEND if active && (self.dropped_by_title(g, w) || self.undocked_by_title(g, w)) => {}
             // The active tab may have changed during the drag.
             EVENT_SYSTEM_MOVESIZEEND if active || self.groups[g].interactive => self.drop_group(g),
             EVENT_SYSTEM_MINIMIZESTART if !self.groups[g].minimized => {
@@ -794,7 +807,8 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 5] = [
+    let classes: [(&str, Proc); 6] = [
+        ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
         ("TabSpaceCard", card_proc),
         ("TabSpacePicker", picker_proc),
@@ -809,6 +823,8 @@ pub fn run() {
                 lpfnWndProc: Some(proc),
                 hInstance: GetModuleHandleW(ptr::null()),
                 hCursor: LoadCursorW(ptr::null_mut(), IDC_ARROW),
+                // Seen only in the announced place of a group: the other windows are drawn entirely.
+                hbrBackground: (COLOR_HIGHLIGHT + 1) as usize as HBRUSH,
                 lpszClassName: name.as_ptr(),
                 ..Default::default()
             };
@@ -838,6 +854,7 @@ pub fn run() {
         picker: None,
         guest: None,
         card: None,
+        dock: None,
         loose: None,
         rename: None,
         dissolved: None,

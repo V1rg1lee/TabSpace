@@ -27,7 +27,9 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Moving the ghost window of a frozen application by its title bar | **not verified**: Windows drops simulated clicks on it. The other windows are already away (verified); the bar stays where it was until the application responds |
 | Win+D, there and back | verified: three round trips, on a separate desktop |
 | Snap with the keyboard (Win+arrows) | verified: left, right, corners and back; the group, bar included, takes the same cell as a single window |
-| Snap with the mouse, left edge and top of the screen | verified: same cell as a single window, and the size comes back afterwards |
+| Snap with the mouse by the title bar, left, right and top edges | verified: same cell as a single window, and the size comes back afterwards |
+| Bar dragged to the left, right or top edge | verified: same place as a single window snapped there; Escape, another tab in front, size given back by the bar and by the title bar. Not Windows Snap: no corners, no layouts, no assistant |
+| Same, with snapping turned off in Windows, or a taskbar elsewhere than at the bottom | programmed, **not verified** |
 | Snap from the menu of the maximize button | **not verified** |
 | Tabs dragged between groups, detached, merged | verified with test windows, also from one screen to another, and with Firefox and VS Code (mostly by command) |
 | Preview of a tab | verified with test windows. A window that forbids screen capture has none: programmed, **not verified** |

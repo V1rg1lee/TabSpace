@@ -611,10 +611,18 @@ pub fn snap() -> Check {
 
 /// Dragged by its title bar to an edge of the screen: the group takes the same cell as a single window.
 pub fn snap_by_mouse() -> Check {
+    snap_dragged(|g| (g.frame.l + 300, g.frame.t + 14))
+}
+
+/// Same, dragged by the empty part of the bar.
+pub fn snap_by_bar() -> Check {
+    snap_dragged(GroupView::empty_point)
+}
+
+fn snap_dragged(grip: fn(&GroupView) -> (i32, i32)) -> Check {
     let iso = Isolated::enter()?;
-    let dropped = |w: Win, to: (i32, i32)| {
-        let v = w.visible_rect().unwrap_or_default();
-        let mut h = Hold::on((v.l + 300, v.t + 14));
+    let dropped = |w: Win, from: (i32, i32), to: (i32, i32)| {
+        let mut h = Hold::on(from);
         h.to(to, 40);
         // Windows shows the cell before the release.
         pause(500);
@@ -626,24 +634,28 @@ pub fn snap_by_mouse() -> Check {
         }
         w.visible_rect().ok_or("window lost")
     };
-    for (name, to) in [("left", (0, 500)), ("top", (900, 0))] {
+    let work = Monitor::at_point(900, 500).work;
+    for (name, to) in [("left", (0, 500)), ("top", (900, 0)), ("right", (work.r - 1, 500))] {
         let w = TestWindow::new("Witness", (300, 250, 800, 520), &[]);
         let v = w.win.visible_rect().unwrap_or_default();
         click((v.l + v.r) / 2, (v.t + v.b) / 2);
-        let cell = dropped(w.win, to)?;
+        let cell = dropped(w.win, (v.l + 300, v.t + 14), to)?;
         let held = (w.win.arranged(), w.win.zoomed());
         println!("    witness {name}: {cell:?}, snapped={} maximized={}", held.0, held.1);
-        ensure!(held.0 || held.1, "Windows did not snap a single window: nothing to compare with");
+        if !(held.0 || held.1) {
+            println!("    no snapping on this side, next to another screen");
+            continue;
+        }
         drop(w);
         let s = trio()?;
         let g = steady()?;
-        dropped(s.a.win, to)?;
+        dropped(s.a.win, grip(&g), to)?;
         let now = steady()?;
         let whole = Rect { t: now.frame.t - scale(36, now.dpi()), ..now.frame };
         println!("    group {name}: bar included {whole:?}");
         ensure!(whole.close_to(cell, 2), "{name}: cell different from that of a single window");
         // Pulled away from there, it finds its size again.
-        let mut h = Hold::on((now.frame.l + 300, now.frame.t + 14));
+        let mut h = Hold::on(grip(&now));
         h.to((700, 460), 30);
         h.rest();
         let back = steady()?;

@@ -43,7 +43,7 @@ impl Drop for Guest {
 }
 
 /// True if a window went from `a` to `b` by being moved, not resized, and really ended elsewhere.
-fn moved(a: Rect, b: Rect) -> bool {
+pub(super) fn moved(a: Rect, b: Rect) -> bool {
     let same_size = (a.w(), a.h()) == (b.w(), b.h());
     a != b && (same_size || Monitor::at_rect(a).dpi != Monitor::at_rect(b).dpi)
 }
@@ -110,6 +110,7 @@ impl App {
             UnregisterHotKey(self.control.hwnd(), ESCAPE as i32);
         }
         self.card = None;
+        self.dock = None;
         self.hint(Target::Nowhere);
         Some(drag)
     }
@@ -124,7 +125,7 @@ impl App {
                     self.render(g);
                 }
             }
-            Some(Drag::Group { gid, from, .. }) => self.let_go(gid, (from.l, from.t)),
+            Some(Drag::Group { gid, home, .. }) => self.go_home(gid, &home),
             None => {}
         }
     }
@@ -142,15 +143,17 @@ impl App {
             (WM_MOUSEMOVE, Some(Drag::Tab { .. })) => self.drag_tab(at),
             (WM_MOUSEMOVE, Some(Drag::Group { .. })) => self.drag_group(at),
             (WM_LBUTTONUP, Some(Drag::Tab { .. })) => self.drop_tab(at),
-            (WM_LBUTTONUP, Some(Drag::Group { gid, x, y, from })) => {
+            (WM_LBUTTONUP, Some(Drag::Group { gid, x, y, from, home })) => {
                 let target = self.under_group(gid, at);
+                let edge = self.index(gid).and_then(|g| self.dock_at(g, at));
                 self.stop_drag();
-                match target {
-                    Target::Bar { g, at } => self.merge(gid, self.groups[g].id, at),
+                match (target, edge) {
+                    (Target::Bar { g, at }, _) => self.merge(gid, self.groups[g].id, at),
+                    (_, Some(edge)) => self.dock(gid, edge, &home),
                     _ => self.let_go(gid, (from.l + at.0 - x, from.t + at.1 - y)),
                 }
             }
-            (WM_CAPTURECHANGED, Some(Drag::Group { gid, x, y, from })) => {
+            (WM_CAPTURECHANGED, Some(Drag::Group { gid, x, y, from, .. })) => {
                 // Taken away by Windows, not by the user: the group stays where it is.
                 self.stop_drag();
                 self.let_go(gid, (from.l + at.0 - x, from.t + at.1 - y));
@@ -267,22 +270,28 @@ impl App {
     }
 
     fn drag_group(&mut self, at: (i32, i32)) {
-        let Some(Drag::Group { gid, x, y, from }) = self.drag else { return };
+        let Some(Drag::Group { gid, mut x, mut y, mut from, home }) = self.drag else { return };
         let Some(g) = self.index(gid) else {
             self.stop_drag();
             return;
         };
         let slack = scale(SLACK, self.groups[g].monitor().dpi) / 2;
         let still = (at.0 - x).abs() <= slack && (at.1 - y).abs() <= slack;
-        if self.groups[g].maximized.is_some() || still && !self.groups[g].interactive {
+        let starts = !self.groups[g].interactive;
+        if still && starts {
             return;
-        }
-        if !self.groups[g].interactive {
-            self.listen_to_escape();
         }
         self.groups[g].interactive = true;
         self.groups[g].settling = false;
         self.park(g);
+        if starts {
+            self.listen_to_escape();
+            let own = self.lift(g, x, at, &home);
+            if own != from {
+                ((x, y), from) = (at, own);
+                self.drag = Some(Drag::Group { gid, x, y, from, home });
+            }
+        }
         // Only the active window is told. The bar follows what it really does, so that the two never come
         // apart, even if the application is slow.
         let active = self.groups[g].tabs.active();
@@ -292,7 +301,10 @@ impl App {
         if let Some(s) = self.steer.as_mut() {
             self.stats.moves.requests += u64::from(s.aim((from.l + at.0 - x, from.t + at.1 - y)));
         }
-        self.announce(active, self.under_group(gid, at));
+        let target = self.under_group(gid, at);
+        self.announce(active, target);
+        let edge = if target == Target::Nowhere { self.dock_at(g, at) } else { None };
+        self.preview_dock(g, edge);
     }
 
     /// The bar was released: the group goes to its last place.
@@ -301,9 +313,7 @@ impl App {
             if let Some(s) = self.steer.as_mut() {
                 s.finish(to);
             }
-            self.groups[g].interactive = false;
-            self.groups[g].landing = Some(Instant::now());
-            self.land(g);
+            self.release_to(g, Goal::Pointer);
         }
     }
 

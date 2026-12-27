@@ -183,6 +183,8 @@ impl App {
             following: false,
             parked: None,
             landing: None,
+            docked: None,
+            regains: None,
             froze: None,
             watch: None,
             bar_shown: false,

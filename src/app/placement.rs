@@ -73,10 +73,14 @@ impl App {
     ///
     /// Never before: beside a slow or frozen application, they would show.
     pub(super) fn land(&mut self, g: usize) {
-        let Some(since) = self.groups[g].landing else { return };
+        let Some(l) = self.groups[g].landing else { return };
         let lead = self.groups[g].tabs.active();
-        let there = self.steer.as_mut().filter(|s| s.win == lead).is_none_or(Steer::arrived);
-        if !there && !lead.hung() && since.elapsed() < LANDING {
+        let there = match l.goal {
+            Goal::Pointer => self.steer.as_mut().filter(|s| s.win == lead).is_none_or(Steer::arrived),
+            Goal::Frame(f) => !lead.zoomed() && lead.visible_rect().is_none_or(|v| v.close_to(f, 1)),
+            Goal::Maximized => lead.zoomed(),
+        };
+        if !there && !lead.hung() && l.since.elapsed() < LANDING {
             return self.arm(g, Timer::Settle, FOLLOW_MS);
         }
         self.steer = None;
@@ -179,6 +183,9 @@ impl App {
         }
         if self.still_unzooming(g, active) {
             return;
+        }
+        if let Some((w, h)) = self.groups[g].regains.take().filter(|&s| s != (v.w(), v.h())) {
+            active.place(Rect::new(v.l, v.t, v.l + w, v.t + h), ZOrder::Keep);
         }
         let mut owner = self.groups[g].maximized.and_then(|m| m.owner);
         if self.groups[g].interactive && owner == Some(active) && !active.zoomed() {
@@ -303,6 +310,7 @@ impl App {
         gr.settled = frame;
         gr.unzooming = leaving;
         gr.maximized = maximized;
+        gr.docked = gr.docked.filter(|d| d.cell.close_to(frame, 2));
         if mem::replace(&mut gr.frame, frame) != frame {
             gr.tries = 0;
         }

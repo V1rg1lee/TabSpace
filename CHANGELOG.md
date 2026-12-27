@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (not released)
+
+### Groups
+
+- **A group dragged by its TabSpace bar can be maximized or put on a half of the screen**, like by its title bar: top, left and
+  right edges. The place is shown before the release. Pulled away, the group takes its own size back. A maximized group can
+  now be moved by its bar.
+
 ## 0.2.0 (not released)
 
 ### Tabs and groups

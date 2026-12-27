@@ -40,6 +40,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/groups` | Create, join, leave, dissolve, exclude | |
 | `app/placement` | Align, park, follow, maximize, minimize, verify, screen change | |
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
+| `app/dock` | Edges of the screen, for a group dragged by its bar | user32, DWM |
 | `app/steer` | Moves a window after the pointer, one request at a time | user32 |
 | `app/bar`, `menu`, `picker`, `rename` | Bar, menus, picker, field for the name of a group | |
 | `app/drag` | Everything dropped on a bar or away from it: tab, group, lone window | user32 |
@@ -126,6 +127,13 @@ what would happen. So Escape, a crash, a lost mouse or an application that close
 - A detached window takes the size written in the journal, adapted to the density of the screen where it is dropped.
 - A lone window dragged by its own title bar joins only if it really moved: resized, snapped, maximized or brought back by
   Escape, it stays out.
+- **Edges of the screen, by the bar** (`app/dock`): Windows snaps only the windows it moves itself. Handing the drag over to it
+  (`SC_MOVE`, even with the input state shared by `AttachThreadInput`) was tried: the move does not start, because the
+  button was pressed in another program. So TabSpace announces the place, then asks for a real maximized state at the top,
+  or gives half of the work area on the sides. It is **not** Windows Snap: no corners, no Snap layouts, no Snap assistant,
+  and Win+arrows does not see the group as snapped. The title bar and the keyboard keep all of that. The Windows setting
+  that turns snapping off is respected. An edge shared with another screen is only a way through.
+- A maximized window left behind another tab is restored at the end of the drag only: restored earlier, it would show.
 - In a merge, the active window keeps its place in the stacking order. It already has the keyboard, so Windows would not
   raise it again.
 

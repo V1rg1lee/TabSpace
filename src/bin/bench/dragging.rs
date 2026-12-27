@@ -333,6 +333,77 @@ pub fn drag_by_the_bar() -> Check {
     Ok(())
 }
 
+/// Group put on an edge by its bar: Escape, another tab, then back to its own size by the bar or by the title bar.
+pub fn docked_and_back() -> Check {
+    let s = trio()?;
+    let home = one()?.frame;
+    let m = Monitor::at_rect(home);
+    // SAFETY: class name alive during the call, no window name.
+    let announced = || unsafe { !FindWindowW(win::wide("TabSpaceDock").as_ptr(), std::ptr::null()).is_null() };
+    let size = |r: Rect| (r.w(), r.h());
+    let mut h = Hold::on(one()?.empty_point());
+    h.to((m.full.l + 900, m.full.t), 16);
+    ensure!(until(announced), "the place at the top is not announced");
+    h.rest();
+    ensure!(until(|| one().is_ok_and(|g| g.max)), "not maximized: {:?}", one()?);
+    let full = together()?.frame;
+    ensure!(!announced(), "the announced place stays on screen");
+
+    let mut h = Hold::on(one()?.empty_point());
+    h.by(-200, 200, 16);
+    ensure!(until(|| !s.a.win.zoomed()), "still maximized while dragged");
+    keys(&[VK_ESCAPE]);
+    pause(100);
+    drop(h);
+    ensure!(until(|| one().is_ok_and(|g| g.max)), "Escape did not maximize it again: {:?}", one()?);
+    ensure!(together()?.frame == full, "maximized elsewhere after Escape");
+
+    // With another tab in front, the maximized window is not the one that is dragged.
+    let (x, y) = one()?.tab_point(1);
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.b.win), "Beta not active");
+    let mut h = Hold::on(steady()?.empty_point());
+    h.by(-200, 200, 16);
+    alone(&one()?, s.b.win)?;
+    keys(&[VK_ESCAPE]);
+    pause(100);
+    drop(h);
+    let g = together()?;
+    ensure!(g.max && g.frame == full, "Escape with another tab in front: {g:?}");
+    let mut h = Hold::on(g.empty_point());
+    h.by(-200, 200, 16);
+    alone(&one()?, s.b.win)?;
+    h.rest();
+    let g = together()?;
+    ensure!(!g.max && size(g.frame) == size(home), "pulled from the top: {:?} instead of {home:?}", g.frame);
+
+    let left = (m.full.l, m.full.t + 500);
+    let mut h = Hold::on(g.empty_point());
+    h.to(left, 16);
+    ensure!(until(announced), "the place on the left is not announced");
+    keys(&[VK_ESCAPE]);
+    pause(100);
+    drop(h);
+    let now = together()?.frame;
+    ensure!(now == g.frame && !announced(), "after Escape at the edge: {now:?} instead of {:?}", g.frame);
+
+    let mut h = Hold::on(g.empty_point());
+    h.to(left, 16);
+    h.rest();
+    let half = together()?.frame;
+    ensure!((half.l, half.b, half.r) == (m.work.l, m.work.b, m.work.l + m.work.w() / 2), "not the left half: {half:?}");
+    let (x, y) = one()?.tab_point(0);
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
+    let mut h = Hold::title_bar(steady()?.frame);
+    h.by(160, 60, 14);
+    alone(&one()?, s.a.win)?;
+    h.rest();
+    let g = together()?;
+    ensure!(size(g.frame) == size(home), "pulled by the title bar: {:?} instead of {home:?}", g.frame);
+    Ok(())
+}
+
 /// Two groups: a drag leaves the other one alone. Then minimize without waiting after a drag.
 pub fn drag_two_groups() -> Check {
     let s = trio()?;
