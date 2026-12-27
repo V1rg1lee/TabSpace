@@ -437,7 +437,7 @@ impl App {
             }
             Id::BarSize => {
                 let word = word(arg)?;
-                self.change_look(target?.g, |l| _ = l.read("size", word));
+                self.change_look(target?.g, |l| _ = l.read("bar", word));
             }
             Id::HideBar => {
                 let g = target?.g;
