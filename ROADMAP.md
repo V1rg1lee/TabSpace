@@ -11,7 +11,7 @@ on the approval of the owner.
 - **0.4**: Mission Control: every Space, group, tab and window on one screen, with search and drag and drop.
 - **0.5.0**: workspaces saved and restored, optional rules for new windows, groups and tabs arranged in Mission Control.
 
-## 0.5.1: Tab Experience Plus (in progress)
+## 0.5.1: Tab Experience Plus (done)
 
 Pinned tabs, several tabs chosen together, names, closing many, order of use, sides and sizes of the bar, bars that hide,
 colors, groups that stay on top, applications opened from "+", sorting, files carried over the tabs, start with Windows.
