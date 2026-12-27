@@ -1264,6 +1264,7 @@ fn main() {
         ("mission-changes", mission::changes),
         ("mission-failures", mission::failures),
         ("mission-screens", mission::screens),
+        ("mission-real", mission::real),
         ("mission-lasting", mission::lasting),
         ("mission-measure", mission::measure),
         ("movement", movement::movement),

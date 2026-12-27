@@ -10,6 +10,7 @@ use windows_sys::Win32::System::Threading::{
     GR_GDIOBJECTS, GR_USEROBJECTS, GetGuiResources, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
 };
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_F2, VK_RETURN, VK_UP};
+use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNOACTIVATE;
 
 /// What Mission Control says of itself.
 #[derive(Debug, Clone, Default)]
@@ -867,4 +868,58 @@ fn trio_on(m: Monitor, more: &str) -> Result<Set, String> {
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active");
     Ok(Set { a, b, c, app })
+}
+
+/// Real applications opened on purpose (`BENCH_WINDOWS`, their numbers): is their live preview on the screen, here,
+/// on another Space, then minimized?
+pub fn real() -> Check {
+    let wins: Vec<Win> = env::var("BENCH_WINDOWS")
+        .unwrap_or_default()
+        .split_whitespace()
+        .filter_map(|w| w.parse().ok().map(Win))
+        .collect();
+    ensure!(!wins.is_empty(), "BENCH_WINDOWS: numbers of windows opened for this test");
+    let desks = Desktops::enter()?;
+    let there = desks.add("36")?;
+    let app = started_with(KEYS, &[])?;
+    let home = desks.home();
+    for (state, id) in [("here", home), ("on another Space", there), ("minimized", there)] {
+        for w in &wins {
+            match state {
+                "minimized" => w.show_async(SW_MINIMIZE),
+                _ => ensure!(desks.sp.move_window(*w, id), "window not moved"),
+            }
+        }
+        pause(600);
+        // By command: the bench never sends a key to an application it did not write.
+        order("mission-control");
+        let first = shows("not open", |_| true)?;
+        // Windows gives the keyboard to a command only after a click.
+        click(first.room.l - 10, first.room.b - 5);
+        ensure!(until(|| win::foreground().0 == first.win), "Mission Control has no keyboard");
+        // A second click on the selected Space would go there.
+        if first.selected != id {
+            click_on(first.space(id)?);
+        }
+        let o = shows("Space not selected", |o| o.selected == id)?;
+        ensure!(o.cards.len() == wins.len(), "{} cards for {} windows", o.cards.len(), wins.len());
+        pause(600);
+        // Without a preview, the middle of a card is one color around an icon.
+        let look = |r: Rect| -> Vec<u32> {
+            let at = |i: i32| (r.l + r.w() * (2 + i % 7) / 10, r.t + r.h() * (3 + i / 7) / 9);
+            (0..35).map(|i| pixel(at(i).0, at(i).1)).collect()
+        };
+        for (i, (_, r)) in o.cards.iter().enumerate() {
+            let (a, b) = (look(*r), look(*r));
+            let colors: std::collections::HashSet<u32> = a.iter().copied().collect();
+            println!("    {state}, window {}: {} colors, moving: {}", i + 1, colors.len(), a != b);
+        }
+        println!("      {} images for {} windows", o.images, wins.len());
+        shot(&format!("real-{}", state.replace(' ', "-")), Win(o.win).rect().ok_or("closed")?)?;
+        keys(&[VK_ESCAPE]);
+        ensure!(until(|| seen().is_none()), "still open");
+    }
+    drop(app);
+    wins.iter().for_each(|w| w.show_async(SW_SHOWNOACTIVATE));
+    desks.restore()
 }

@@ -627,7 +627,10 @@ impl App {
             }
             let Some(exe) = win::process_path(w.owner_ids().0).filter(|e| !self.settings.excludes(e)) else { continue };
             let at = if w.minimized() { None } else { w.visible_rect() };
-            let (app, title) = (shown_name(stem(&exe)), w.title());
+            let title = w.title();
+            // Applications of the Store share one host, whose name says nothing.
+            let host = stem(&exe).eq_ignore_ascii_case("ApplicationFrameHost");
+            let app = if host { title.clone() } else { shown_name(stem(&exe)) };
             let name = app.clone();
             cards.push((s, CardOf { gid: None, name, tabs: vec![Tile { win: w, app, title, at }], active: 0 }));
         }
