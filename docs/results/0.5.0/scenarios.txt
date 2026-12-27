@@ -1,4 +1,5 @@
-Complete series on the final build, 27 December 2026. One line per scenario.
+0.5.0 in a quick build (opt-level 1, no link-time optimization), same source as the version delivered.
+Complete series, 27 December 2026. One line per scenario.
 OK    isolation (2.2 s)
 OK    isolation-desktops (0.7 s)
 OK    tabs (5.6 s)

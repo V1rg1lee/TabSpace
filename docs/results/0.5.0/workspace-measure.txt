@@ -1,3 +1,4 @@
+0.5.0 in a quick build (opt-level 1, no link-time optimization), same source as the version delivered.
     0 rules: 1.9 MB, 0 ms of processor in 6 s at rest, 0.0 ms for each new window
     20 rules: 1.9 MB, 0 ms of processor in 6 s at rest, 2.6 ms for each new window
     saving 20 windows: 341 ms, seen from another program

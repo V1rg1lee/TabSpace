@@ -5,7 +5,9 @@
 TabSpace can be **tried daily**, keeping the P1 items below in mind. New: working environments saved and restored, and optional rules for
 new windows. Guide: [Workspaces](WORKSPACES.md). What is missing before a public alpha: [Ready for an alpha?](READINESS.md).
 
-On the final build, **109 scenarios out of 109 passed in one series**, `keyboard` and `upgrade` included, without a second try. The series before it did
+**109 scenarios out of 109 passed in one series**, `keyboard` and `upgrade` included, without a second try. They ran on the final source, but in a **quick build**
+(little optimization), like the endurance and most measurements. On the optimized executable, only five were run again, all passed: `tabs`, `crash`, `mission-navigate`,
+`workspace-restore`, `rules`, and `bench compare`. The complete series was not repeated on it. The series before the complete one did
 not: `shell-panel-still` was stopped by the guard of the bench, because the Start menu came over the bar between its check and its click, and the 24
 scenarios after it left no readable result. They are not counted as passed. The scenario now checks right before it clicks, and each one has a
 result file of its own.
@@ -173,6 +175,7 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 9 | F11 in Firefox | not tried in a group |
 | 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
 | 25 | Real applications started by a workspace, one of the Store included | verified with test programs only |
+| 28 | Complete series and endurance on the optimized executable of 0.5.0 | five scenarios only; same source as the quick build that passed everything |
 | 27 | Screens of different densities | both screens here have 96 dpi; tried with altered files and a window that ignores density |
 | 11 | TabSpace **and** its guardian both killed by name during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back. Ending TabSpace with its processes no longer does this |
 | 17 | An inactive application already frozen when a drag starts cannot be moved away | it stays visible where it was, and joins the group when it responds |

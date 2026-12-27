@@ -1,3 +1,4 @@
+0.5.0 in a quick build (opt-level 1, no link-time optimization), same source as the version delivered.
 == compare-0.4.0-1
     startup: 258 ms until the bars of 1 group(s) of 3 windows
     idle: private memory 5.6 MB, working set 25.7 MB, processor 0 ms in 15 s

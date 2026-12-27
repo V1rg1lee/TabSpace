@@ -8,7 +8,8 @@ Contents: [busy applications, 0.1.2](#busy-applications-012), [movement of a gro
 
 ## Workspaces and rules (0.5.0)
 
-`bench workspace-measure`, 27 December 2026, test windows only.
+`bench workspace-measure`, 27 December 2026, test windows only. **0.5.0 was measured in a quick build** (`opt-level = 1`, no link-time optimization), while 0.4.0 was
+the optimized executable: the times and the processor of 0.5.0 below are therefore not those of the version delivered, which should not be slower.
 
 | | 0 rules | 20 rules |
 |---|---|---|
@@ -47,6 +48,8 @@ times simply grew from run to run. The balanced order below removes this trap.
 | 50 windows, same | 47 to 131 ms | 63 to 112 ms | 152 to 276 ms | 120 to 203 ms |
 | 50 windows, processor for one opening | 146 ms | 190 ms | 241 ms | 212 ms |
 | 50 windows, private memory open | 14.8 MB | 15.1 MB | 15.0 MB | 14.8 MB |
+
+The optimized executable of 0.5.0, once, a little later: 5.8 MB, 0 ms at rest, 16.2 ms to the active window, 55.2 ms to the pixels, 10.0 ms of processor per change of tab, bar 1.3 ms behind.
 
 **0.5.0 keeps 0.2 to 0.3 MB more. No other difference is established.** The 45 to 47 ms of 0.4.0 between a click and the pixels were not seen again that evening, with either version. The
 movement on screen (`bench movement`) was not measured.
