@@ -8,6 +8,7 @@ pub mod input;
 pub mod look;
 pub mod overview;
 pub mod profile;
+pub mod recent;
 pub mod restore;
 pub mod rules;
 pub mod search;

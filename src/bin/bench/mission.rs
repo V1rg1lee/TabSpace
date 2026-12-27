@@ -808,7 +808,7 @@ pub fn failures() -> Check {
 }
 
 /// Handles of drawing and windows held by a process.
-fn handles(pid: u32) -> (u32, u32) {
+pub fn handles(pid: u32) -> (u32, u32) {
     // SAFETY: read rights on a process of the test; handle closed by `Handle`.
     unsafe {
         let h = win::Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid));

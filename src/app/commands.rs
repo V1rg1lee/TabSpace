@@ -279,6 +279,9 @@ impl App {
             m.dump(&mut s);
         }
         self.dump_restoration(&mut s);
+        if let Some(p) = &self.palette {
+            p.dump(&mut s);
+        }
         if let Some(h) = &self.hint {
             let _ = writeln!(s, "hint {}", h.text);
         }

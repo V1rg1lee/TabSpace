@@ -535,6 +535,7 @@ impl App {
         let start = Instant::now();
         self.close_picker();
         self.navigator = None;
+        self.palette = None;
         self.end_rename(true);
         self.cancel_drag();
         self.unselect();

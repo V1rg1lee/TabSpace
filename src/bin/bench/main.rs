@@ -48,6 +48,7 @@ macro_rules! ensure {
     ($cond:expr, $($why:tt)+) => { if !$cond { return Err(format!($($why)+)); } };
 }
 
+mod commanding;
 mod compare;
 mod demo;
 mod dragging;
@@ -360,8 +361,8 @@ impl Drop for Instance {
 impl Instance {
     /// Fresh start: no remembered group and no setting from a previous test.
     fn start() -> Self {
-        // The last two are names of version 0.1.0, which would be adopted.
-        for f in ["groups.txt", "settings.txt", "groupes.txt", "reglages.txt"] {
+        // Two of them are names of version 0.1.0, which would be adopted.
+        for f in ["groups.txt", "settings.txt", "groupes.txt", "reglages.txt", "commands.txt"] {
             let _ = fs::remove_file(state_dir().join(f));
         }
         // The state of a test, as `isolate` checked: the workspaces of the previous one.
@@ -1387,6 +1388,10 @@ fn main() {
         ("tab-names", experience::tab_names),
         ("close-many", experience::closing_many),
         ("recent", experience::recent),
+        ("refusals", commanding::refusals),
+        ("palette", commanding::palette_keys),
+        ("palette-spaces", commanding::palette_spaces),
+        ("palette-lasting", commanding::palette_lasting),
         ("sort", experience::sorted),
         ("sides", experience::sides),
         ("hide", experience::hiding),

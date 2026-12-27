@@ -21,6 +21,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{SW_MAXIMIZE, SW_MINIMIZE, SW_R
 pub(super) enum Source {
     Keys,
     Menu,
+    Palette,
 }
 
 /// What a command acts on: the window that was in use when the user asked, or the tab whose menu was opened.
@@ -61,6 +62,12 @@ fn word(arg: Option<&Arg>) -> Result<&str, String> {
     match arg {
         Some(Arg::Word(w)) => Ok(w),
         _ => no("Something must be chosen first."),
+    }
+}
+
+impl Context {
+    pub(super) const fn group(&self) -> Option<u32> {
+        self.gid
     }
 }
 
@@ -127,7 +134,7 @@ impl App {
             Id::CancelRestoration if !self.is_restoring() => "No workspace is being restored.",
             Id::UndoRestoration if self.undo.is_empty() || self.is_restoring() => "There is no restoration to undo.",
             Id::PauseRules if !self.auto.rules.iter().any(|r| r.on) => "There is no active rule.",
-            Id::Shortcuts | Id::Inputs | Id::HoldInputs | Id::Palette | Id::ForgetRecent => "Not there yet.",
+            Id::Shortcuts | Id::Inputs | Id::HoldInputs => "Not there yet.",
             _ => return Ok(()),
         };
         no(why)
@@ -237,15 +244,20 @@ impl App {
     pub(super) fn run(&mut self, call: &Call, ctx: &Context, by: Source) -> Ran {
         self.sweep();
         let c = call.id.get();
-        if c.care == Care::Deliberate && !matches!(by, Source::Keys | Source::Menu) {
+        if c.care == Care::Deliberate && !matches!(by, Source::Keys | Source::Menu | Source::Palette) {
             return no("This command must be asked for on purpose.");
         }
         self.can(call.id, ctx)?;
         if c.takes != Takes::Nothing && call.arg.is_none() {
+            // A shortcut without its target asks for it.
+            if by == Source::Keys {
+                self.open_palette(Some(call.id), Some(ctx.clone()));
+                return Ok(Outcome::Started);
+            }
             return Err(format!("A {} must be chosen first.", c.takes.title()));
         }
         let ran = self.perform(call, ctx);
-        self.note(&format!("command {} by {by:?}: {ran:?}", call.id));
+        self.note(&format!("command {} by {by:?}: {}", call.id, if ran.is_ok() { "done" } else { "refused" }));
         ran.map(|o| if o == Outcome::Done && c.later { Outcome::Started } else { o })
     }
 
@@ -434,9 +446,9 @@ impl App {
                 self.set(|s| s.theme = theme);
             }
             Id::Quit => self.quit(),
-            Id::Shortcuts | Id::Inputs | Id::HoldInputs | Id::Palette | Id::ForgetRecent => {
-                return no("Not there yet.");
-            }
+            Id::Palette => self.open_palette(None, None),
+            Id::ForgetRecent => self.forget_recent(),
+            Id::Shortcuts | Id::Inputs | Id::HoldInputs => return no("Not there yet."),
         }
         Ok(Outcome::Done)
     }

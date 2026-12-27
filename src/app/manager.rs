@@ -487,6 +487,7 @@ impl App {
     pub(super) fn open_manager(&mut self, page: Page) {
         self.close_picker();
         self.navigator = None;
+        self.palette = None;
         self.end_rename(true);
         self.close_overview();
         self.layout = Layout::read();

@@ -52,14 +52,7 @@ impl App {
         if front != win::shell() && front.fullscreen() {
             return;
         }
-        let at = front.visible_rect().filter(|r| r.w() > 0);
-        let m = at.map_or_else(
-            || {
-                let (x, y) = win::cursor();
-                Monitor::at_point(x, y)
-            },
-            Monitor::at_rect,
-        );
+        let m = self.screen_in_use();
         self.hint = Some(Hint::new(text, m, self.theme));
         self.arm_shared(Shared::Hint, STAY_MS);
     }

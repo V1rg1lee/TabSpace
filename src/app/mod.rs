@@ -24,6 +24,7 @@ mod navigator;
 mod overview;
 mod overview_view;
 mod pages;
+mod palette;
 mod persist;
 mod picker;
 mod placement;
@@ -66,6 +67,7 @@ use manager::Manager;
 use menu::{Choice, Menu};
 use navigator::Navigator;
 use overview::Overview;
+use palette::Palette;
 use picker::Picker;
 use profiles::Draft;
 use registry::{Asked, Member, Registry};
@@ -210,6 +212,8 @@ enum Event {
     Theme,
     Picker(u32, usize, i32, i32),
     Navigator(u32, usize, i32, i32),
+    /// Same, for the palette.
+    Palette(u32, usize, i32, i32),
     Manager(u32, usize, i32, i32),
     /// A window that belongs to no group appeared or went away while Mission Control is open.
     Around(u32, Win),
@@ -417,6 +421,9 @@ struct App {
     steer: Option<Steer>,
     picker: Option<Picker>,
     navigator: Option<Navigator>,
+    palette: Option<Palette>,
+    /// Commands that the palette shows first.
+    recent: crate::model::recent::Recent,
     overview: Option<Overview>,
     /// Window outside any group being moved by the user.
     guest: Option<Guest>,
@@ -551,6 +558,19 @@ unsafe extern "system" fn navigator_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) 
         WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_ACTIVATE => {
             let (x, y) = low(l);
             dispatch(Event::Navigator(m, w, x, y));
+            return 0;
+        }
+        _ => {}
+    }
+    // SAFETY: arguments received as they are from Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
+unsafe extern "system" fn palette_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    match m {
+        WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL | WM_ACTIVATE => {
+            let (x, y) = low(l);
+            dispatch(Event::Palette(m, w, x, y));
             return 0;
         }
         _ => {}
@@ -816,6 +836,7 @@ impl App {
             }
             Event::Picker(m, w, x, y) => self.on_picker(m, w, x, y),
             Event::Navigator(m, w, x, y) => self.on_navigator(m, w, x, y),
+            Event::Palette(m, w, x, y) => return self.on_palette(m, w, x, y),
             Event::Manager(m, w, x, y) => self.on_manager(m, w, x, y),
             Event::Overview(m, w, at) => return self.on_overview(m, w, at),
             Event::Around(ev, w) => self.around(ev, w),
@@ -1073,10 +1094,11 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 9] = [
+    let classes: [(&str, Proc); 10] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
+        ("TabSpacePalette", palette_proc),
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
         ("TabSpaceCard", card_proc),
@@ -1134,6 +1156,8 @@ pub fn run() {
         steer: None,
         picker: None,
         navigator: None,
+        palette: None,
+        recent: palette::read_recent(),
         overview: None,
         guest: None,
         card: None,
