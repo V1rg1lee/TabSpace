@@ -569,15 +569,16 @@ pub fn snap() -> Check {
 
 /// Dragged by its title bar to an edge of the screen: the group takes the same cell as a single window.
 pub fn snap_by_mouse() -> Check {
-    snap_dragged(|g| (g.frame.l + 300, g.frame.t + 14))
+    snap_dragged(|g| (g.frame.l + 300, g.frame.t + 14), false)
 }
 
 /// Same, dragged by the empty part of the bar.
 pub fn snap_by_bar() -> Check {
-    snap_dragged(GroupView::empty_point)
+    snap_dragged(GroupView::empty_point, true)
 }
 
-fn snap_dragged(grip: fn(&GroupView) -> (i32, i32)) -> Check {
+/// `by_bar`: TabSpace moves the group, not Windows. An edge shared with another screen is then only a way through.
+fn snap_dragged(grip: fn(&GroupView) -> (i32, i32), by_bar: bool) -> Check {
     let iso = Isolated::enter()?;
     let dropped = |w: Win, from: (i32, i32), to: (i32, i32)| {
         let mut h = Hold::on(from);
@@ -611,6 +612,12 @@ fn snap_dragged(grip: fn(&GroupView) -> (i32, i32)) -> Check {
         let now = steady()?;
         let whole = Rect { t: now.frame.t - scale(36, now.dpi()), ..now.frame };
         println!("    group {name}: bar included {whole:?}");
+        if by_bar && Monitor::all().iter().any(|m| m.contains(work.r, to.1)) && name == "right" {
+            println!("    {name}: edge shared with another screen");
+            let size = |g: &GroupView| (g.frame.w(), g.frame.h());
+            ensure!(size(&now) == size(&g) && !now.max, "{name}: docked on a way through: {:?}", now.frame);
+            continue;
+        }
         ensure!(whole.close_to(cell, 2), "{name}: cell different from that of a single window");
         // Pulled away from there, it finds its size again.
         let mut h = Hold::on(grip(&now));
