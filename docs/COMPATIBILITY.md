@@ -27,7 +27,10 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Moving the ghost window of a frozen application by its title bar | **not verified**: Windows drops simulated clicks on it. The other windows are already away (verified); the bar stays where it was until the application responds |
 | Win+D, there and back | verified: three round trips, on a separate desktop |
 | Snap with the keyboard (Win+arrows) | verified: left, right, corners and back; the group, bar included, takes the same cell as a single window |
-| Snap with the mouse (edge of the screen, menu of the maximize button) | **not verified** |
+| Snap with the mouse, left edge and top of the screen | verified: same cell as a single window, and the size comes back afterwards |
+| Snap from the menu of the maximize button | **not verified** |
+| Tabs dragged between groups, detached, merged | verified with test windows, also from one screen to another, and with Firefox and VS Code (mostly by command) |
+| Preview of a tab | verified with test windows. A window that forbids screen capture has none: programmed, **not verified** |
 | Snap assistant | also offers the other tabs of the group: annoying, not fixed |
 | Several screens | verified: from one screen to the other, screens of the same density |
 | Different densities from one screen to another | **not verified**: both screens are at 96 dpi |
@@ -36,8 +39,8 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Light and dark theme, accent color | verified by eye on test windows, normal and compact bar; theme change while running: **not verified** |
 | Start menu or notification in front | verified, but the Start menu keeps the keyboard about once in ten runs |
 | High contrast | **not verified** |
-| Alt+Tab, taskbar | show each window of the group; choosing a window activates its tab |
-| Narrator | **not supported**: the bar does not describe itself |
+| Alt+Tab, taskbar, Task View | show each window of the group; choosing a window activates its tab. The documented functions do not let a program group the windows of others there |
+| Narrator | the bar has a text (group, tab in use, title); the tabs are not separate elements. Reading aloud: **not verified** |
 | Touch screen, pen | **not verified** |
 | Real restart of Windows | **not verified**; simulated by ending the session and replacing the windows |
 | Restart of Explorer | **not verified**, and not to be done on this PC (see below) |

@@ -1,12 +1,28 @@
-# Status on 26 December 2026, version 0.1.2
+# Status on 27 December 2026, version 0.2.0 (candidate)
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. Dragging a group by its bar no longer chokes a busy
-application, and a frozen application no longer uncovers the other windows. On the final build, 55 scenarios out of 55
-pass, in one run.
+TabSpace can be **tried daily**, keeping the P1 items below in mind. Tabs now move between groups, come out at their
+original size, and groups merge, all by dragging. On the final build, 72 scenarios out of 72
+pass, in one run. Two passes of endurance and two of random tab moves on Firefox and VS Code lost no window.
 
-0.1.2 is merged into `main` and tagged `v0.1.2`; no release is published.
+0.2.0 is on the branch `feat/tab-experience`: neither merged nor tagged. 0.1.2 is on `main`, tagged `v0.1.2`; no release is
+published.
+
+**0.1.2 crashes when a group is maximized by dragging it to the top of the screen.** Found while writing a scenario for
+0.2.0, where it is fixed (`snap-mouse`). The guardian puts the windows back. Until 0.2.0 is used, maximize a group with the
+button of the window or `Win+↑`.
+
+## Tabs and groups (0.2.0)
+
+| Part | State |
+|---|---|
+| Move a tab to another group, detach, new group, merge, name, full bar, preview, restore a dissolved group | done, one scenario each at least (`run-tests.ps1 tabs`) |
+| Same with real applications | verified by command and a few drags (`shuffle` on Firefox and VS Code), 6 forced stops; long daily use: **not verified** |
+| Application closed, or TabSpace killed, while a tab is carried or just after | verified: no window lost, all come back |
+| Split view | not started, see [split-view.md](research/split-view.md) |
+| Grouping by rules | not started; an application that comes back still finds its remembered group |
+| Alt+Tab, taskbar, Task View | unchanged: they show every window. Removing the buttons of windows that belong to other programs would leave them missing after a crash |
 
 ## Movement of a group
 
@@ -86,7 +102,7 @@ one failure of the `minimize` scenario, seen once in about 130 runs just before 
 | # | Item | State |
 |---|---|---|
 | 5 | The Snap assistant offers the other tabs of the group | Escape closes it; no documented solution |
-| 6 | The bar does not exist for Narrator | UI Automation to be written |
+| 6 | Narrator reads the bar as one text, not each tab | UI Automation to be written |
 | 7 | A desktop may stay orphan if Windows answers after the 2.5 s timeout | rare; to be closed in Win+Tab |
 | 8 | If the active application crashes, Windows chooses the window that gets the keyboard | intended: forcing it would separate picture and keyboard |
 | 9 | F11 in Firefox | not tried in a group |
@@ -96,6 +112,8 @@ one failure of the `minimize` scenario, seen once in about 130 runs just before 
 | 18 | Stretching Firefox fast shows empty areas for a moment | comes from Firefox, same without TabSpace |
 | 16 | Click on a tab while the Start menu opens: the menu sometimes keeps the keyboard | once in about ten runs of `shell-panel`; not seen in the only full run of 0.1.2, which proves nothing; cause unknown |
 | 15 | Tab change slower on a very busy computer (about 40 to 55 ms instead of 13) | same in 0.1.0 |
+| 19 | Merging hides the mark: the dragged group covers the bar it is dropped on | the card says after which tab it goes |
+| 20 | The name of a dissolved group is forgotten when TabSpace stops | the restore command only covers the last one |
 
 **P3: comfort**
 

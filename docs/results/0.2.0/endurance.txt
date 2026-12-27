@@ -1,0 +1,12 @@
+== endurance
+    80 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.8 s)
+== shuffle
+    2 tabs carried by hand, 21 by command, 12 added, 11 detached, 5 merges, 18 new groups, 3 forced stops
+OK    shuffle (52.7 s)
+== endurance
+    86 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.9 s)
+== shuffle
+    1 tabs carried by hand, 22 by command, 12 added, 11 detached, 5 merges, 19 new groups, 3 forced stops
+OK    shuffle (52.5 s)

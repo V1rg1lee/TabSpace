@@ -1,0 +1,112 @@
+OK    isolation (2.5 s)
+OK    tabs (8.3 s)
+OK    move (6.9 s)
+OK    maximize (6.4 s)
+OK    minimize (5.6 s)
+OK    quick-return (21.6 s)
+OK    detach (5.7 s)
+OK    close (5.0 s)
+OK    close-button (5.8 s)
+OK    keyboard (7.9 s)
+OK    compact (6.7 s)
+    bar behind its window for 3 ms (median), 3 ms at most
+OK    stacking (12.9 s)
+OK    tab-move (6.2 s)
+OK    tab-cancel (7.7 s)
+OK    tab-detach (7.2 s)
+OK    tab-guest (5.4 s)
+OK    tab-pair (6.8 s)
+OK    tab-merge (16.5 s)
+OK    tab-app-dies (6.3 s)
+OK    tab-crash (15.8 s)
+OK    tab-screens (6.9 s)
+OK    overflow (8.9 s)
+OK    name (7.0 s)
+OK    preview (7.2 s)
+OK    reform (4.9 s)
+    2 tabs carried by hand, 23 by command, 14 added, 12 detached, 5 merges, 19 new groups, 3 forced stops
+OK    shuffle (54.0 s)
+OK    drag-switch (9.2 s)
+OK    drag-cancel (8.2 s)
+OK    drag-change (7.2 s)
+OK    drag-app-dies (5.9 s)
+    windows returned in 35 ms
+OK    drag-crash (2.8 s)
+    windows returned in 641 ms
+OK    drag-double-crash (3.5 s)
+    windows returned in 297 ms
+OK    drag-tree-kill (3.2 s)
+OK    drag-hung (4.4 s)
+OK    drag-hung-bar (13.0 s)
+OK    drag-hung-title (13.4 s)
+    other tab shown in 97 ms while the first one is frozen
+OK    grab-frozen (18.5 s)
+OK    frozen (11.2 s)
+OK    drag-maximized (6.8 s)
+OK    drag-bar (4.2 s)
+    bar apart from the window for 8 ms at most, over 62 moves
+OK    drag-heavy (5.3 s)
+OK    drag-two-groups (5.9 s)
+    guardian: windows returned in 30 ms
+OK    crash (4.0 s)
+OK    double-crash (5.4 s)
+OK    guardian (9.2 s)
+OK    late-guardian (4.2 s)
+OK    stale-journal (3.8 s)
+OK    app-killed (4.6 s)
+OK    hidden (4.3 s)
+    18 minimizations, the longest 621 ms, 1 retry(ies) needed
+OK    minimize-storm (27.8 s)
+OK    quit (3.9 s)
+OK    upgrade (3.9 s)
+OK    remembered (9.4 s)
+OK    session-end (4.6 s)
+OK    exclusion (6.9 s)
+OK    covered (11.1 s)
+OK    awkward (3.7 s)
+    screens: 3440 x 1440 at 96 dpi; 1920 x 1080 at 96 dpi; 3440 x 1440 at 96 dpi
+OK    screens (8.4 s)
+OK    display-change (5.9 s)
+OK    rapid (9.4 s)
+OK    click-and-leave (6.1 s)
+    click to active window: median 25.8 ms, 95 % 37.8 ms, max 50.8 ms
+    resize: bar up to date in 19.3 ms on average over 100 steps, largest gap between hidden windows 0 px
+OK    latency (14.3 s)
+OK    picker (3.1 s)
+OK    dialogs (4.1 s)
+OK    helper (16.7 s)
+OK    desktops (9.2 s)
+OK    crash-desktops (3.7 s)
+    3 times forth (6 swipes) and 3 back (6) over Some(3) desktops
+OK    gesture (18.4 s)
+    witness left: Rect { l: 0, t: 0, r: 960, b: 1032 }, snapped=true
+    witness right: Rect { l: 960, t: 0, r: 1920, b: 1032 }, snapped=true
+    witness left up: Rect { l: 0, t: 0, r: 960, b: 516 }, snapped=true
+    witness right down: Rect { l: 960, t: 516, r: 1920, b: 1032 }, snapped=true
+    witness left right: Rect { l: 307, t: 250, r: 1093, b: 763 }, snapped=false
+    group left: bar included Rect { l: 0, t: 0, r: 960, b: 1032 }
+    group right: bar included Rect { l: 960, t: 0, r: 1920, b: 1032 }
+    group left up: bar included Rect { l: 0, t: 0, r: 960, b: 516 }
+    group right down: bar included Rect { l: 960, t: 516, r: 1920, b: 1032 }
+    group left right: bar included Rect { l: 157, t: 184, r: 943, b: 733 }
+OK    snap (40.4 s)
+    witness left: Rect { l: 0, t: 0, r: 960, b: 1032 }, snapped=true maximized=false
+    group left: bar included Rect { l: 0, t: 0, r: 960, b: 1032 }
+    witness top: Rect { l: 0, t: 0, r: 1920, b: 1032 }, snapped=false maximized=true
+    group top: bar included Rect { l: 0, t: 0, r: 1920, b: 1032 }
+OK    snap-mouse (22.5 s)
+    Win+D 0: minimized [true, true, true], bar visible false
+    Win+D 1: minimized [true, true, true], bar visible false
+    Win+D 2: minimized [true, true, true], bar visible false
+OK    win-d (18.1 s)
+    panel in front: true (in front: 328626 SearchHost.exe Windows.UI.Core.CoreWindow), attempt 0, tab activated: true
+    after tab 0: in front: 28182510 test-window.exe TabSpaceTestWindow; tabs at (213, 204) and (669, 204)
+    after tab 2: in front: 33030610 test-window.exe TabSpaceTestWindow
+    panel in front: true (in front: 328626 SearchHost.exe Windows.UI.Core.CoreWindow), attempt 1, tab activated: true
+    after tab 0: in front: 28182510 test-window.exe TabSpaceTestWindow; tabs at (213, 204) and (669, 204)
+    after tab 2: in front: 33030610 test-window.exe TabSpaceTestWindow
+    panel in front: true (in front: 328626 SearchHost.exe Windows.UI.Core.CoreWindow), attempt 2, tab activated: true
+    after tab 0: in front: 28182510 test-window.exe TabSpaceTestWindow; tabs at (213, 204) and (669, 204)
+    after tab 2: in front: 33030610 test-window.exe TabSpaceTestWindow
+OK    shell-panel (6.2 s)
+72 of 72 scenario(s) passed

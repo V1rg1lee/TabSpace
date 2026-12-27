@@ -1,0 +1,44 @@
+== 0.1.2
+    startup: 92 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 5.5 MB, working set 25.2 MB, processor 0 ms in 15 s
+    click to active window: median 14.0 ms, 95 % 30.2 ms, max 35.3 ms (n=60)
+    click to displayed pixels: median 46.3 ms, 95 % 66.4 ms, max 82.1 ms (n=60)
+    100 switches in 8.1 s: processor 703 ms, or 7.0 ms per switch
+      (internal: stats events=880 renders=445 hooks=3 spaces_ok=true awaited=0 -> stats events=1625 renders=845 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 6.8 ms, 95 % 9.0 ms, max 54.0 ms (n=80)
+    move, delay of the bar behind the window: median 1.4 ms, 95 % 3.5 ms, max 5.9 ms (n=80)
+    other tabs at the new size 3 ms after the release
+OK    compare (50.1 s)
+== 0.2.0
+    startup: 98 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 5.5 MB, working set 25.4 MB, processor 0 ms in 15 s
+    click to active window: median 13.9 ms, 95 % 24.8 ms, max 32.0 ms (n=60)
+    click to displayed pixels: median 46.7 ms, 95 % 64.6 ms, max 75.8 ms (n=60)
+    100 switches in 8.2 s: processor 1000 ms, or 10.0 ms per switch
+      (internal: stats events=872 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=1630 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 6.9 ms, 95 % 7.8 ms, max 38.3 ms (n=80)
+    move, delay of the bar behind the window: median 1.4 ms, 95 % 3.6 ms, max 4.4 ms (n=80)
+    other tabs at the new size 4 ms after the release
+OK    compare (50.1 s)
+== 0.1.2
+    startup: 134 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 5.5 MB, working set 25.3 MB, processor 0 ms in 15 s
+    click to active window: median 14.2 ms, 95 % 24.7 ms, max 30.3 ms (n=60)
+    click to displayed pixels: median 45.9 ms, 95 % 50.1 ms, max 51.7 ms (n=60)
+    100 switches in 8.3 s: processor 1188 ms, or 11.9 ms per switch
+      (internal: stats events=844 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=1609 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 6.7 ms, 95 % 8.1 ms, max 54.1 ms (n=80)
+    move, delay of the bar behind the window: median 1.6 ms, 95 % 3.6 ms, max 5.0 ms (n=80)
+    other tabs at the new size 5 ms after the release
+OK    compare (49.7 s)
+== 0.2.0
+    startup: 165 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 5.5 MB, working set 25.4 MB, processor 0 ms in 15 s
+    click to active window: median 15.4 ms, 95 % 25.6 ms, max 34.1 ms (n=60)
+    click to displayed pixels: median 46.6 ms, 95 % 64.2 ms, max 66.7 ms (n=60)
+    100 switches in 8.1 s: processor 781 ms, or 7.8 ms per switch
+      (internal: stats events=883 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=1641 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 7.0 ms, 95 % 9.9 ms, max 35.0 ms (n=80)
+    move, delay of the bar behind the window: median 1.2 ms, 95 % 3.6 ms, max 4.9 ms (n=80)
+    other tabs at the new size 5 ms after the release
+OK    compare (50.4 s)

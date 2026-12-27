@@ -6,6 +6,26 @@ Windows 11 Home build 26300, 26 December 2026. Raw output in [`results/0.1.2/`](
 Contents: [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
 
+## Cost of the new features (0.2.0)
+
+`bench compare`, one group of three test windows, 0.1.2 and 0.2.0 in turn, two rounds each, same bench.
+
+| Measure | 0.1.2 | 0.2.0 |
+|---|---|---|
+| Private memory | 5.5, 5.5 MB | 5.5, 5.5 MB |
+| Processor at rest, over 15 s | 0, 0 ms | 0, 0 ms |
+| Click to displayed pixels, median | 46.3, 45.9 ms | 46.7, 46.6 ms |
+| Processor per change of tab | 7.0, 11.9 ms | 10.0, 7.8 ms |
+| Start, until the bar of a group shows | 92, 134 ms | 98, 165 ms |
+| Bar behind the window during a move, median | 1.4, 1.6 ms | 1.4, 1.2 ms |
+
+No difference established: the two rounds of one version differ more than the two versions.
+
+Group with a slow application (50 ms per move), dragged by its bar, median and p95 from pointer to picture: 18.3 / 27.3 and
+15.5 / 28.3 ms with 0.1.2, 17.3 / 26.6 and 17.6 / 25.5 ms with 0.2.0. Raw output in [`results/0.2.0`](results/0.2.0).
+
+Not measured: memory while a preview is on screen, and movement with a video in Firefox (0.1.2 figures below).
+
 ## Busy applications (0.1.2)
 
 Firefox alone in its profile, playing a full-page 1080p video made on the spot, 1200×700, on the external screen

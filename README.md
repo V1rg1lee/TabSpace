@@ -5,7 +5,9 @@
 Workspace manager for Windows 11: tabs that gather the windows of any applications. Free and open source, under
 the [MIT license](LICENSE).
 
-Version 0.1.2 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+![A tab carried from one group to another](docs/images/move-dark.png)
+
+Version 0.2.0 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
@@ -41,13 +43,26 @@ TabSpace, then delete this folder. TabSpace does not start with Windows.
 | `Ctrl+Alt+G`, or click the icon | choose the windows to gather (arrows, Space, Enter, Escape) |
 | Click a tab, `Ctrl+Alt+→` / `Ctrl+Alt+←` | change tab |
 | Drag a tab, `Ctrl+Alt+Shift+→` / `←` | move it within the bar |
-| Drag a tab out of the bar | detach it |
+| Drop a tab on **another bar** | move it to that group |
+| Drop a tab on the **title bar of a lone window** | new group with that window |
+| Drop a tab **anywhere else** | separate window again, at its original size |
 | Drag the title bar of the window, or the empty part of the bar | move the whole group |
-| Drop a window on the bar, or `+` | add it to the group |
+| Drop a group on another bar | merge both groups |
+| Drop a window on a bar, or `+` | add it to the group, where the mark shows |
+| `Escape` or right click during a drag | give up, nothing changes |
+| Double-click the name of the group | rename it (first time: right-click a tab) |
+| Rest on an inactive tab | preview of its window |
+| Arrow at the end of a full bar, `Ctrl+Alt+↓` | list of all the tabs; the wheel scrolls the bar |
 | `×` or middle click | ask the application to close |
-| Right-click a tab | detach, exclude the application, dissolve, send to a new desktop |
-| Right-click the icon | settings |
+| Right-click a tab | move to a group, detach, merge, name, exclude the application, dissolve, send to a new desktop |
+| Right-click the icon | settings, restore the last dissolved group |
 | **`Ctrl+Alt+Shift+Q`** | **put everything back and quit** |
+
+A small card follows the pointer during a drag and says what the release will do. Until then, nothing has changed.
+
+| Drop it away from any bar | Join two groups |
+|---|---|
+| ![A detached tab](docs/images/detach-light.png) | ![Two groups about to be merged](docs/images/merge-dark.png) |
 
 While a group is moved or resized, only the active window is on screen. The others wait outside the screens and
 come back under it when the mouse is released.
@@ -62,7 +77,11 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `bar` | `normal` (36 px), `compact` (28 px) | `normal` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
+| `previews` | `yes`, `no` | `yes` |
 | `exclude` | name of a program, one line per program | none |
+
+Previews are drawn by Windows itself from the live window. TabSpace never receives the picture, so nothing is recorded or
+written, and it shows none for a window that forbids screen capture.
 
 `regroup = applications` forms a group again with another window of the same program when the first one is gone,
 for example after a restart of the PC. `same-windows` only accepts windows that are still open.
@@ -97,7 +116,7 @@ click outside its own windows.
 powershell -ExecutionPolicy Bypass -File .\run-tests.ps1 quick
 ```
 
-Run it from this folder. Other series: `drag`, `crashes`, `groups`, `desktops`, `all`.
+Run it from this folder. Other series: `tabs`, `drag`, `crashes`, `groups`, `desktops`, `all`.
 
 ## Read next
 
