@@ -165,6 +165,9 @@ impl App {
             // Said in the log, and in the list of rules: a message at each new window would be a nuisance.
             return self.diary.note("a rule names a Space that does not exist: window left where it is");
         };
+        if to != Destination::Known(here) && !self.spaces_ok {
+            return self.diary.note("a rule needs another Space, and desktops do not respond: window left where it is");
+        }
         self.diary.note(&format!("rule applied to window {} {}", w.0, app_name(w)));
         match &rule.action {
             Wish::Ignore => {}

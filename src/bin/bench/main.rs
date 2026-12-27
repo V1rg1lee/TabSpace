@@ -1332,6 +1332,8 @@ fn main() {
         ("workspace-crash", workspaces::crash),
         ("workspace-manager", workspaces::managed),
         ("workspace-screens", workspaces::on_screens),
+        ("workspace-measure", workspaces::measure),
+        ("workspace-real", workspaces::real),
         ("workspace-import", workspaces::import),
         ("rules", workspaces::rules),
         ("rules-spaces", workspaces::rules_over_spaces),

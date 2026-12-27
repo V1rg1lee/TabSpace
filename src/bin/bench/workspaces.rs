@@ -898,3 +898,140 @@ pub fn on_screens() -> Check {
     drop(app);
     Ok(())
 }
+
+/// Cost of what this version adds: rules and workspaces at rest, windows that open, twenty windows put back.
+pub fn measure() -> Check {
+    drop(Instance::start());
+    let spot = |i: usize| (60 + (i as i32 % 10) * 70, 100 + (i as i32 % 6) * 50, 560, 380);
+    let mut rows: Vec<String> = Vec::new();
+    for rules in [0, 20] {
+        let many: Vec<String> = (0..rules)
+            .map(|i| if i == 0 { TERMINALS.to_owned() } else { format!("program = other-{i}.exe\naction = ignore") })
+            .collect();
+        set_rules(&many.iter().map(String::as_str).collect::<Vec<_>>())?;
+        let app = Instance::again();
+        let pid = app.0.id();
+        pause(1500);
+        let start = compare::usage(&[pid]);
+        pause(6000);
+        let rest = compare::usage(&[pid]);
+        // No rule is about these windows: only the cost of looking at them.
+        let wins: Vec<TestWindow> = (0..12).map(|i| arrive("notes", &format!("N{i}"), spot(i))).collect();
+        pause(RULED_MS);
+        let end = compare::usage(&[pid]);
+        rows.push(format!(
+            "{rules} rules: {:.1} MB, {:.0} ms of processor in 6 s at rest, {:.1} ms for each new window",
+            rest.1,
+            rest.0 - start.0,
+            (end.0 - rest.0) / wins.len() as f64
+        ));
+        ensure!(groups().is_empty(), "a rule acted on another application");
+        drop((app, wins));
+    }
+
+    // Twenty windows in five groups, scattered, then put back.
+    let app = Instance::start();
+    let pid = app.0.id();
+    let names = ["editor", "terminal", "browser", "mail", "notes"];
+    let wins: Vec<TestWindow> = (0..20).map(|i| open(names[i / 4], &format!("W{i}"), spot(i))).collect();
+    for four in wins.chunks(4) {
+        let ids: Vec<String> = four.iter().map(|w| w.win.0.to_string()).collect();
+        order(&format!("group {}", ids.join(" ")));
+        order(&format!("rename {} {}", ids[0], four[0].win.0));
+        aligned(four[0].win)?;
+    }
+    let t = Instant::now();
+    saved("workspace save Large")?;
+    rows.push(format!("saving 20 windows: {} ms, seen from another program", t.elapsed().as_millis()));
+    let mut times = Vec::new();
+    let quiet = compare::usage(&[pid]);
+    for _ in 0..3 {
+        for four in wins.chunks(4) {
+            order(&format!("dissolve {}", four[0].win.0));
+        }
+        pause(500);
+        let t = Instant::now();
+        order("workspace restore Large");
+        let whole = || wins.chunks(4).all(|f| group_with(f[0].win).is_some_and(|g| g.tabs.len() == 4 && g.aligned()));
+        while !whole() && t.elapsed().as_secs() < 15 {
+            pause(20);
+        }
+        ensure!(whole(), "not all put back: {:?}", groups());
+        times.push(t.elapsed().as_millis());
+        results(10)?;
+    }
+    let after = compare::usage(&[pid]);
+    rows.push(format!(
+        "20 windows in 5 groups put back in {times:?} ms; {:.0} ms of processor each time; memory {:.1} -> {:.1} MB",
+        (after.0 - quiet.0) / 3.0,
+        quiet.1,
+        after.1
+    ));
+    drop(wins);
+
+    // The manager, opened and closed again and again.
+    order("workspace manage");
+    ensure!(until(|| manager().is_some_and(Win::visible)), "no manager");
+    order("workspace close");
+    let before = compare::usage(&[pid]);
+    for _ in 0..20 {
+        order("workspace manage");
+        ensure!(until(|| manager().is_some()), "no manager");
+        order("workspace close");
+        ensure!(until(|| manager().is_none()), "still open");
+    }
+    let after = compare::usage(&[pid]);
+    pause(6000);
+    let idle = compare::usage(&[pid]).0 - after.0;
+    rows.push(format!(
+        "manager opened 20 times: {:.0} ms of processor each time; memory {:.1} -> {:.1} MB; then {idle:.0} ms in 6 s",
+        (after.0 - before.0) / 20.0,
+        before.1,
+        after.1
+    ));
+    for r in rows {
+        println!("    {r}");
+    }
+    ensure!(idle < 40.0, "something runs while the manager is closed");
+    ensure!(after.1 - before.1 < 3.0, "memory left behind");
+    drop(app);
+    Ok(())
+}
+
+/// Real applications opened on purpose (`BENCH_WINDOWS`, their numbers): recognized again, grouped, put back in place.
+pub fn real() -> Check {
+    let listed = env::var("BENCH_WINDOWS").unwrap_or_default();
+    // Some applications first show a window that does not stay.
+    let lasting = |w: &Win| w.is_application();
+    let wins: Vec<Win> = listed.split_whitespace().filter_map(|w| w.parse().ok().map(Win)).filter(lasting).collect();
+    ensure!(wins.len() > 1, "BENCH_WINDOWS: numbers of windows opened for this test");
+    println!("    {} windows", wins.len());
+    let app = Instance::start();
+    order(&format!("group {}", wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")));
+    let first = wins[0];
+    let whole = || group_with(first).is_some_and(|g| g.tabs.len() == wins.len() && g.aligned());
+    ensure!(until(whole), "not all grouped: {:?}", groups());
+    order(&format!("rename {} Real", first.0));
+    let g = group_with(first).ok_or("group lost")?;
+    let text = saved(&format!("workspace save-group {} Real", first.0))?;
+    for key in ["program = ", "model = ", "class = "] {
+        let found: Vec<&str> = text.lines().filter_map(|l| l.strip_prefix(key)).collect();
+        println!("    {key}{}", found.join(", "));
+    }
+    order(&format!("dissolve {}", first.0));
+    ensure!(until(|| groups().is_empty()), "not dissolved");
+    pause(800);
+    let t = Instant::now();
+    order("workspace restore Real");
+    let lines = results(20)?;
+    println!("    {} ms: {}", t.elapsed().as_millis(), lines.join("; "));
+    ensure!(lines.iter().all(|l| l.starts_with("ok")), "{lines:?}");
+    ensure!(until(whole), "not all put back: {:?}", groups());
+    let back = group_with(first).ok_or("group lost")?;
+    ensure!(tabs(&back) == tabs(&g) && back.name == "Real", "order or name: {back:?}");
+    ensure!(back.frame.close_to(g.frame, 2), "at {:?} instead of {:?}", back.frame, g.frame);
+    order(&format!("dissolve {}", first.0));
+    ensure!(until(|| groups().is_empty()), "not dissolved at the end");
+    drop(app);
+    Ok(())
+}

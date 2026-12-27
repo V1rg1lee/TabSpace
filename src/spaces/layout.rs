@@ -77,7 +77,7 @@ fn ids(b: &[u8]) -> Option<Vec<u128>> {
     b.chunks(16).map(guid).collect()
 }
 
-/// `{784C92F7-904D-4273-B9B4-26168D538FFE}`
+/// `{11223344-5566-4788-99AA-BBCCDDEEFF01}`
 fn braced(id: u128) -> String {
     let h = format!("{id:032X}");
     format!("{{{}-{}-{}-{}-{}}}", &h[..8], &h[8..12], &h[12..16], &h[16..20], &h[20..])
@@ -135,14 +135,14 @@ pub fn watch(to: Win, message: u32) {
 mod tests {
     use super::*;
 
-    const ID: u128 = 0x784c92f7_904d_4273_b9b4_26168d538ffe;
+    const ID: u128 = 0x11223344_5566_4788_99aa_bbccddeeff01;
     const BYTES: [u8; 16] =
-        [0xf7, 0x92, 0x4c, 0x78, 0x4d, 0x90, 0x73, 0x42, 0xb9, 0xb4, 0x26, 0x16, 0x8d, 0x53, 0x8f, 0xfe];
+        [0x44, 0x33, 0x22, 0x11, 0x66, 0x55, 0x88, 0x47, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x01];
 
     #[test]
     fn identifiers_are_read_as_windows_writes_them() {
         assert_eq!(guid(&BYTES), Some(ID));
-        assert_eq!(braced(ID), "{784C92F7-904D-4273-B9B4-26168D538FFE}");
+        assert_eq!(braced(ID), "{11223344-5566-4788-99AA-BBCCDDEEFF01}");
         assert_eq!(ids(&[BYTES, BYTES].concat()), Some(vec![ID, ID]));
     }
 
