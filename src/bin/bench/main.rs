@@ -182,7 +182,6 @@ fn only_ours(w: Win, what: &str) {
         println!("      {}; windows from the top: {}", front(), stack().join(", "));
         button(MOUSEEVENTF_LEFTUP);
         order("quit");
-        reliability::remove_leftover_desktop();
         spaces::remove_leftovers();
         std::process::exit(4);
     }
@@ -1251,6 +1250,7 @@ fn main() {
         ("win-d", reliability::show_desktop),
         ("shell-panel", reliability::shell_panel),
         ("compare", compare::compare),
+        ("instruments", compare::instruments),
         ("movement", movement::movement),
         ("resize", movement::resizing::resize),
         ("drag-switch", dragging::drag_and_switch),
@@ -1272,6 +1272,7 @@ fn main() {
         ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", reliability::endurance),
         ("stacking", tabs::stacking),
+        ("stacking-silent", tabs::stacking_silent),
         ("tab-move", tabs::move_between),
         ("tab-cancel", tabs::move_cancelled),
         ("tab-detach", tabs::detach_sizes),
@@ -1290,7 +1291,7 @@ fn main() {
         ("demo-spaces", spaces::pictures),
         ("space-apps", spaces::applications),
         ("isolation", reliability::isolation_holds),
-        ("clean-desktops", reliability::remove_empty_desktops),
+        ("isolation-desktops", spaces::desktops_protected),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
     // A mistake in a name must not count as a success.
@@ -1298,12 +1299,11 @@ fn main() {
         println!("FAIL  {w}: no scenario with this name");
         std::process::exit(5);
     }
-    let timing = want.iter().any(|w| w == "latency" || w == "compare");
+    let timing = want.iter().any(|w| ["latency", "compare", "instruments"].contains(&w.as_str()));
     if !timing {
         // The hook delays every click a little: not during a latency measurement.
         watch_user();
     }
-    reliability::remove_leftover_desktop();
     spaces::remove_leftovers();
     wait_idle();
     let mut failed = 0;

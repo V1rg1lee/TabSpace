@@ -475,8 +475,6 @@ impl Isolated {
         let home = sp.current().ok_or("virtual desktops unavailable")?;
         let theirs = win::applications().into_iter().map(|w| (w, w.rect(), w.minimized())).collect();
         let here = sp.create().ok_or("desktop not created")?;
-        // Noted on disk: an interrupted test must not leave this desktop to the user.
-        let _ = fs::write(temporary_path(), format!("{here:x} {home:x}"));
         let it = Self { sp, home, here, theirs };
         ensure!(it.go(here), "temporary desktop out of reach");
         pause(300);
@@ -497,48 +495,8 @@ impl Isolated {
 impl Drop for Isolated {
     fn drop(&mut self) {
         self.go(self.home);
-        if self.sp.remove(self.here, self.home) {
-            let _ = fs::remove_file(temporary_path());
-        }
+        self.sp.remove(self.here, self.home);
     }
-}
-
-fn temporary_path() -> PathBuf {
-    // Beside the state folders, which are never the same twice: the next run must find it.
-    env::temp_dir().join("tabspace-tests").join("test-desktop.txt")
-}
-
-/// Removes the temporary desktop of an interrupted test, if one is left.
-pub fn remove_leftover_desktop() {
-    let Ok(text) = fs::read_to_string(temporary_path()) else { return };
-    let ids: Vec<u128> = text.split_whitespace().filter_map(|s| u128::from_str_radix(s, 16).ok()).collect();
-    if let [here, home] = ids[..] {
-        let sp = Spaces::open();
-        // Windows brings the user and any window of theirs back to the initial desktop.
-        println!("temporary desktop removed: {}", sp.remove(here, home));
-    }
-    let _ = fs::remove_file(temporary_path());
-}
-
-/// Removes the desktops named in `BENCH_DESKTOPS`, only if they are empty and not in front.
-pub fn remove_empty_desktops() -> Check {
-    unsafe extern "system" fn each(h: windows_sys::Win32::Foundation::HWND, out: isize) -> i32 {
-        // SAFETY: `out` is the Vec given to EnumWindows, alive during the call.
-        unsafe { (*(out as *mut Vec<Win>)).push(Win::from_hwnd(h)) };
-        1
-    }
-    let mut all: Vec<Win> = Vec::new();
-    // SAFETY: synchronous call.
-    unsafe { windows_sys::Win32::UI::WindowsAndMessaging::EnumWindows(Some(each), (&raw mut all) as isize) };
-    let sp = Spaces::open();
-    let home = sp.current().ok_or("virtual desktops unavailable")?;
-    for id in env::var("BENCH_DESKTOPS").unwrap_or_default().split_whitespace() {
-        let d = u128::from_str_radix(&id.replace('-', ""), 16).map_err(|e| e.to_string())?;
-        let there: Vec<String> = all.iter().filter(|w| sp.desktop_of(**w) == d).map(|w| w.class()).collect();
-        let removed = d != home && there.is_empty() && sp.remove(d, home);
-        println!("    {id}: {} window(s) {there:?}, removed: {removed}", there.len());
-    }
-    Ok(())
 }
 
 fn native(codes: &[u16]) {

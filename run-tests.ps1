@@ -7,8 +7,8 @@ if ($series -in 'quick', 'crashes', 'all' -and (Get-Process tabspace -ErrorActio
     throw 'Quit TabSpace (Ctrl+Alt+Shift+Q) before this series.'
 }
 $all = [ordered]@{
-    quick    = 'isolation', 'tabs', 'move', 'maximize', 'minimize', 'quick-return', 'detach', 'close', 'close-button', 'keyboard', 'compact'
-    tabs     = 'stacking', 'tab-move', 'tab-cancel', 'tab-detach', 'tab-guest', 'tab-pair', 'tab-merge', 'tab-app-dies', 'tab-crash', 'tab-screens', 'overflow', 'name', 'preview', 'reform', 'shuffle'
+    quick    = 'isolation', 'isolation-desktops', 'tabs', 'move', 'maximize', 'minimize', 'quick-return', 'detach', 'close', 'close-button', 'keyboard', 'compact'
+    tabs     = 'stacking', 'stacking-silent', 'tab-move', 'tab-cancel', 'tab-detach', 'tab-guest', 'tab-pair', 'tab-merge', 'tab-app-dies', 'tab-crash', 'tab-screens', 'overflow', 'name', 'preview', 'reform', 'shuffle'
     drag     = 'drag-switch', 'drag-cancel', 'drag-edges', 'drag-change', 'drag-app-dies', 'drag-crash', 'drag-double-crash', 'drag-tree-kill', 'drag-hung', 'drag-hung-bar', 'drag-hung-title', 'grab-frozen', 'frozen', 'drag-maximized', 'drag-bar', 'drag-heavy', 'drag-two-groups'
     crashes  = 'crash', 'double-crash', 'guardian', 'late-guardian', 'stale-journal', 'app-killed', 'hidden', 'minimize-storm', 'quit'
     groups   = 'remembered', 'session-end', 'exclusion', 'covered', 'awkward', 'screens', 'display-change', 'rapid', 'click-and-leave', 'latency', 'picker', 'dialogs', 'helper'

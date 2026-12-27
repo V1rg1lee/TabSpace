@@ -3,10 +3,14 @@
 //! A test instance (`TABSPACE_INSTANCE` is set) stops at once unless its state folder carries a marker, which only the
 //! bench writes and only in an empty folder. It groups nothing but test windows. Both rules live in the program
 //! itself: a mistake in a test script cannot get around them.
+//!
+//! The desktops of the user are protected the same way. A test, and the TabSpace it starts, may rename or remove only
+//! the desktops written in a list when a test created them. Their identifier decides, never their name.
 
 use crate::platform::window::Win;
 use crate::recovery::journal::state_dir;
-use std::path::Path;
+use std::io::Write as _;
+use std::path::{Path, PathBuf};
 use std::{env, fs, io};
 
 /// File that tells the state folder of a test from a real one.
@@ -46,6 +50,50 @@ pub fn prepare(dir: &Path) -> io::Result<()> {
     fs::write(marker, "State of a test. Never the state of a user.\n")
 }
 
+/// List of the desktops created by tests. Beside the state folders, which are never the same twice: the next run must find
+/// what an interrupted one left.
+fn ledger() -> Option<PathBuf> {
+    Some(state_dir().parent()?.join("test-desktops.txt"))
+}
+
+fn listed(path: &Path) -> Vec<u128> {
+    let text = fs::read_to_string(path).unwrap_or_default();
+    text.lines().filter_map(|l| u128::from_str_radix(l, 16).ok()).collect()
+}
+
+/// Desktops created by the tests and not removed yet. Empty if the list cannot be read.
+pub fn test_desktops() -> Vec<u128> {
+    ledger().map(|p| listed(&p)).unwrap_or_default()
+}
+
+/// Writes down a desktop that was just created. False in a test that cannot do it: the desktop must then be removed.
+pub fn adopt_desktop(id: u128) -> bool {
+    let write = || {
+        let path = ledger().filter(|_| state_dir().join(MARKER).is_file())?;
+        let mut f = fs::OpenOptions::new().create(true).append(true).open(&path).ok()?;
+        writeln!(f, "{id:x}").ok()?;
+        listed(&path).contains(&id).then_some(())
+    };
+    !is_test() || write().is_some()
+}
+
+/// Forgets desktops that no longer exist.
+pub fn forget_desktops(gone: impl Fn(u128) -> bool) {
+    if let Some(path) = ledger().filter(|_| is_test()) {
+        let left: String = listed(&path).into_iter().filter(|&d| !gone(d)).map(|d| format!("{d:x}\n")).collect();
+        let _ = fs::write(path, left);
+    }
+}
+
+fn may_change(test: bool, id: u128, created: &[u128]) -> bool {
+    !test || id != 0 && created.contains(&id)
+}
+
+/// True if this program may rename or remove the desktop: always in daily use, only those of the tests in a test.
+pub fn may_change_desktop(id: u128) -> bool {
+    may_change(is_test(), id, &test_desktops())
+}
+
 fn accepts(test: bool, class: &str, number: isize, guests: &str) -> bool {
     !test || class.starts_with(TEST_CLASS) || guests.split_whitespace().any(|g| g.parse() == Ok(number))
 }
@@ -66,6 +114,15 @@ mod tests {
         assert!(!accepts(true, "MozillaWindowClass", 42, "420 4 x"));
         assert!(accepts(true, "MozillaWindowClass", 42, "7 42"));
         assert!(accepts(false, "MozillaWindowClass", 42, ""));
+    }
+
+    #[test]
+    fn a_test_changes_only_the_desktops_it_created() {
+        assert!(may_change(true, 7, &[3, 7]));
+        assert!(!may_change(true, 8, &[3, 7]), "a desktop of the user");
+        assert!(!may_change(true, 7, &[]), "an unreadable list protects everything");
+        assert!(!may_change(true, 0, &[0]), "an unknown desktop");
+        assert!(may_change(false, 8, &[]), "daily use");
     }
 
     #[test]
