@@ -53,6 +53,7 @@ mod movement;
 mod reliability;
 mod spaces;
 mod tabs;
+mod thumbnails;
 
 /// Process of the product measured by `compare`, whose windows may be clicked too.
 static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
@@ -1251,6 +1252,7 @@ fn main() {
         ("shell-panel", reliability::shell_panel),
         ("compare", compare::compare),
         ("instruments", compare::instruments),
+        ("thumbnails", thumbnails::states),
         ("movement", movement::movement),
         ("resize", movement::resizing::resize),
         ("drag-switch", dragging::drag_and_switch),

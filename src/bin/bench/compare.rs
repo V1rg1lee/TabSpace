@@ -88,7 +88,7 @@ pub fn usage(pids: &[u32]) -> (f64, f64, f64) {
 }
 
 /// Color really shown on screen.
-fn pixel(x: i32, y: i32) -> u32 {
+pub fn pixel(x: i32, y: i32) -> u32 {
     // SAFETY: screen context released at once.
     unsafe {
         let dc = GetDC(std::ptr::null_mut());
@@ -98,7 +98,7 @@ fn pixel(x: i32, y: i32) -> u32 {
     }
 }
 
-fn stats(v: &mut [f64]) -> String {
+pub fn stats(v: &mut [f64]) -> String {
     v.sort_by(f64::total_cmp);
     let at = |q: f64| v[((v.len() - 1) as f64 * q) as usize];
     format!("median {:.1} ms, 95 % {:.1} ms, max {:.1} ms (n={})", at(0.5), at(0.95), at(1.0), v.len())

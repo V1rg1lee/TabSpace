@@ -3,7 +3,9 @@
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
 //! [heavy=MS] [class=NAME]`
 
-use std::{env, ptr, sync::OnceLock};
+use std::sync::OnceLock;
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::{env, ptr};
 use tabspace::platform::window::wide;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows_sys::Win32::Graphics::Gdi::{
@@ -14,9 +16,9 @@ use windows_sys::Win32::UI::Shell::ExtractIconW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, GetWindowRect, HTCAPTION, HTCLIENT,
     IDC_ARROW, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED,
-    SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY,
-    WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE,
-    WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
+    SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowDisplayAffinity, SetWindowPos, TranslateMessage, WM_APP,
+    WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT,
+    WM_SIZE, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
 };
 
 #[derive(Debug, Default)]
@@ -28,10 +30,15 @@ struct Options {
     slow: u64,
     /// Milliseconds spent on every move, as a busy application does.
     heavy: u64,
-    color: u32,
 }
 
 const HANG: u32 = WM_APP + 7;
+/// Another color, 0xBBGGRR.
+const COLOR: u32 = WM_APP + 8;
+/// Whether other programs may see the content, as for a protected video: 0, or a value of `SetWindowDisplayAffinity`.
+const PROTECT: u32 = WM_APP + 9;
+
+static PAPER: AtomicU32 = AtomicU32::new(0);
 
 static OPTIONS: OnceLock<Options> = OnceLock::new();
 
@@ -98,12 +105,17 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 let (mut p, mut r) = (PAINTSTRUCT::default(), RECT::default());
                 let dc = BeginPaint(h, &mut p);
                 GetClientRect(h, &mut r);
-                FillRect(dc, &r, CreateSolidBrush(o.color));
+                FillRect(dc, &r, CreateSolidBrush(PAPER.load(Ordering::Relaxed)));
                 EndPaint(h, &p);
                 return 0;
             }
             // The bench asks for an application that stops responding, for `w` milliseconds.
             HANG => std::thread::sleep(std::time::Duration::from_millis(w as u64)),
+            COLOR => {
+                PAPER.store(w as u32, Ordering::Relaxed);
+                InvalidateRect(h, ptr::null(), 0);
+            }
+            PROTECT => println!("protected {}", SetWindowDisplayAffinity(h, w as u32)),
             WM_DESTROY => PostQuitMessage(0),
             _ => {}
         }
@@ -133,8 +145,8 @@ fn main() {
         own_title_bar: has("own-title"),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
-        color: if has("plain") { 0x5c_4a3e } else { seed & 0x7f_7f7f | 0x40_4040 },
     };
+    PAPER.store(if has("plain") { 0x5c_4a3e } else { seed & 0x7f_7f7f | 0x40_4040 }, Ordering::Relaxed);
     OPTIONS.set(options).expect("options set only once");
     let n: Vec<i32> = [x, y, w, h].iter().map(|v| v.parse().expect("integer position")).collect();
     let class = flags.iter().find_map(|x| x.strip_prefix("class=")).unwrap_or("TabSpaceTestWindow");
