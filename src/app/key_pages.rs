@@ -90,7 +90,8 @@ fn title_of(c: &Command) -> &'static str {
     c.title.trim_end_matches('\u{2026}')
 }
 
-fn edit(what: Use) -> Act {
+/// Page of a shortcut.
+pub(super) fn edit(what: Use) -> Act {
     Act::Show(Page::Key(Box::new(Draft::of(what))))
 }
 
@@ -175,7 +176,8 @@ impl App {
         out
     }
 
-    fn keys_text(&self, what: &Use) -> String {
+    /// Its shortcut, or nothing.
+    pub(super) fn keys_text(&self, what: &Use) -> String {
         match (what, self.settings.keys_for(what)) {
             (_, None) => String::new(),
             (Use::TabNumber(_), Some(k)) => format!("{}+1\u{2026}9", k.to_string().trim_end_matches("+1")),

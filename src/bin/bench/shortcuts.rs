@@ -1,10 +1,12 @@
 //! Scenarios of the shortcut manager, and of the shortcuts that lead to one place.
 
 use super::commanding::write;
+use super::spaces::{Desktops, PREFIX, group_with};
 use super::workspaces::{Item, find, items, manager, picture, press_on, titled};
 use super::*;
+use tabspace::spaces::Layout;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    MOD_ALT, MOD_CONTROL, RegisterHotKey, UnregisterHotKey, VK_BACK, VK_ESCAPE, VK_F4, VK_F8, VK_RETURN,
+    MOD_ALT, MOD_CONTROL, RegisterHotKey, UnregisterHotKey, VK_BACK, VK_ESCAPE, VK_F4, VK_F7, VK_F8, VK_F9, VK_RETURN,
 };
 
 /// Opens the list of the shortcuts. Its title is clicked: see `workspaces::manage`.
@@ -175,5 +177,152 @@ pub fn manage() -> Check {
             "typed elsewhere: {heard:?}"
         );
     }
+    Ok(())
+}
+
+/// Gives Ctrl+Alt and a key to a command for one target only, through the window.
+fn lead(command: &str, what: &str, target: &str, key: u16) -> Check {
+    list()?;
+    seek(command, command)?;
+    keys(&[VK_RETURN]);
+    press_on(&format!("Choose a {what}\u{2026}"))?;
+    press_on(target)?;
+    ensure!(until(|| titled(target)), "not the page of {target}");
+    keys(&[VK_RETURN]);
+    says("Press the new keys")?;
+    keys(&[VK_CONTROL, VK_MENU, key]);
+    says("Nothing else has them")?;
+    keys(&[VK_RETURN]);
+    ensure!(until(|| titled("Keyboard shortcuts")), "not kept: {target}");
+    order("workspace close");
+    ensure!(until(|| manager().is_none()), "the list is still open");
+    Ok(())
+}
+
+/// Shortcuts to one group, one tab, one Space and one workspace: they follow a new name and a restart, and do nothing when
+/// their target is gone.
+pub fn targets() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("52")?;
+    let room = format!("{PREFIX} 52");
+    let [a, b, c, d] = [("Alpha", 40), ("Beta", 60), ("Gamma", 1220), ("Delta", 1240)]
+        .map(|(n, x)| TestWindow::new(n, (x, 240, 640, 420), &[]));
+    let app = Instance::start();
+    order(&format!("group {} {}", a.win.0, b.win.0));
+    order(&format!("group {} {}", c.win.0, d.win.0));
+    tabs::settled(2)?;
+    order(&format!("rename {} Research", a.win.0));
+    order(&format!("name-tab {} Notes", b.win.0));
+    pause(200);
+    lead("Go to a group", "group", "Research", VK_F8)?;
+    lead("Go to a tab", "tab", "Notes", VK_F9)?;
+    lead("Go to a Space", "Space", &room, VK_F7)?;
+    let text = fs::read_to_string(state_dir().join("settings.txt")).unwrap_or_default();
+    ensure!(!text.contains(&a.win.0.to_string()) && !text.contains("Beta"), "a window is written down: {text}");
+    let press = |key: u16| keys(&[VK_CONTROL, VK_MENU, key]);
+    let front_is = |w: Win| until(|| win::foreground() == w);
+    let on_gamma = || -> Check {
+        let g = group_with(c.win).ok_or("group lost")?;
+        let (x, y) = g.tab_point(0);
+        click(x, y);
+        ensure!(front_is(c.win), "Gamma not active: {}", front());
+        Ok(())
+    };
+    on_gamma()?;
+    press(VK_F8);
+    ensure!(front_is(a.win), "the group: {}", front());
+    on_gamma()?;
+    press(VK_F9);
+    ensure!(front_is(b.win), "the tab: {}", front());
+
+    // Another name, then another run: the same group.
+    order(&format!("rename {} Study", a.win.0));
+    pause(600);
+    drop(app);
+    pause(500);
+    let app = Instance::again();
+    tabs::settled(2)?;
+    on_gamma()?;
+    press(VK_F8);
+    ensure!(until(|| [a.win, b.win].contains(&win::foreground())), "after a restart: {}", front());
+
+    // From another Space, and back.
+    press(VK_F7);
+    let at = |id: u128| until(|| Layout::read().is_some_and(|l| l.current() == id));
+    ensure!(at(there), "not on the Space");
+    press(VK_F9);
+    ensure!(at(desks.home()) && front_is(b.win), "a tab of another Space: {}", front());
+
+    // Dissolved, the group is not there, and no other one takes its place. Restored, it is found again.
+    let said = |want: &str| {
+        ensure!(until(|| commanding::hint().contains(want)), "{:?} instead of {want:?}", commanding::hint());
+        Ok(())
+    };
+    order(&format!("dissolve {}", a.win.0));
+    ensure!(until(|| groups().len() == 1), "not dissolved");
+    on_gamma()?;
+    press(VK_F8);
+    said("is not open")?;
+    ensure!(win::foreground() == c.win, "something else came to the front: {}", front());
+    order("reform");
+    tabs::settled(2)?;
+    on_gamma()?;
+    press(VK_F8);
+    ensure!(until(|| [a.win, b.win].contains(&win::foreground())), "the restored group: {}", front());
+
+    // A Space that is gone.
+    ensure!(desks.sp.remove(there, desks.home()), "Space not removed");
+    pause(400);
+    press(VK_F7);
+    said("does not exist any more")?;
+    ensure!(at(desks.home()), "went to another Space");
+    drop((app, a, b, c, d));
+    desks.restore()
+}
+
+/// Shortcut to a workspace: it moves only windows that are open, follows a new name, and goes away with the workspace.
+pub fn workspace() -> Check {
+    let e = workspaces::open("editor", "One", (150, 220, 800, 520));
+    let t = workspaces::open("terminal", "Two", (420, 300, 620, 420));
+    let m = workspaces::open("mail", "Three", (980, 260, 500, 400));
+    let app = Instance::start();
+    order(&format!("group {} {}", e.win.0, t.win.0));
+    ensure!(until(|| one().is_ok_and(|g| g.aligned())), "not grouped");
+    order("workspace save Dev");
+    let saved = || fs::read_dir(state_dir().join("profiles")).ok()?.flatten().next().map(|e| e.path());
+    ensure!(until(|| saved().is_some()), "not saved");
+    let file = saved().ok_or("not saved")?;
+    let stem = file.file_stem().and_then(|s| s.to_str()).ok_or("name of the file")?;
+    lead("Restore a workspace", "workspace", "Dev", VK_F8)?;
+    kept(&format!("bind = Ctrl+Alt+F8 workspaces.restore {stem}"))?;
+    let place = m.win.rect();
+    drop(t);
+    order(&format!("dissolve {}", e.win.0));
+    ensure!(until(|| groups().is_empty()), "not dissolved");
+    m.win.place(place.ok_or("no place")?.offset(-200, 60), ZOrder::Keep);
+    pause(200);
+    // Another name: the shortcut is about the workspace, not about its name.
+    let text = fs::read_to_string(&file).map_err(|e| e.to_string())?;
+    fs::write(&file, text.replace("name = Dev", "name = Coding")).map_err(|e| e.to_string())?;
+    let started = || win::applications().into_iter().filter(|w| w.class().starts_with("TabSpaceTest")).count();
+    let before = started();
+    let r = e.win.rect().ok_or("window lost")?;
+    click(r.l + 60, r.b - 60);
+    ensure!(until(|| win::foreground() == e.win), "One not active: {}", front());
+    keys(&[VK_CONTROL, VK_MENU, VK_F8]);
+    ensure!(until(|| m.win.rect() == place), "not restored: {:?} instead of {place:?}", m.win.rect());
+    ensure!(until(|| dump().lines().any(|l| l.starts_with("restoration over=true"))), "not over");
+    pause(800);
+    ensure!(started() == before, "a shortcut started an application");
+    // Deleted, its shortcut goes with it.
+    order("workspace manage");
+    ensure!(until(|| manager().is_some_and(Win::visible)), "no manager");
+    press_on("Coding")?;
+    picture("workspaces-shortcuts")?;
+    press_on("Delete\u{2026}")?;
+    press_on("Delete")?;
+    let settings = || fs::read_to_string(state_dir().join("settings.txt")).unwrap_or_default();
+    ensure!(until(|| !file.exists() && !settings().contains("\nbind = ")), "the shortcut stays: {}", settings());
+    drop((app, e, m));
     Ok(())
 }

@@ -217,6 +217,14 @@ impl App {
             Extra::button("Export\u{2026}", Act::Export(of())),
             Extra::button("Delete\u{2026}", Act::Show(Page::Delete(of()))),
         ]);
+        s.head("Shortcuts");
+        let keys = |s: &mut Sheet<'_>, id: Id, text: &str, detail: &str| {
+            let what = Use::Command(Call::with(id, Arg::Workspace(of())));
+            let keys = self.keys_text(&what);
+            s.row("\u{e765}", text, detail, Some(key_pages::edit(what)), Vec::new()).keys = keys;
+        };
+        keys(s, Id::PreviewWorkspace, "Open it", "Shows what would move, start and be created, and asks.");
+        keys(s, Id::RestoreWorkspace, "Put its windows back at once", "Only those that are open. Starts nothing.");
         s.head("When it is restored");
         let text = "Offer to start the applications that are missing";
         s.toggle(p.launch, text, "Only those ticked below. You see the list first.", Act::Launch(of(), !p.launch));

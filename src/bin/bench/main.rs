@@ -1395,6 +1395,8 @@ fn main() {
         ("palette-lasting", commanding::palette_lasting),
         ("command-line", commanding::command_line),
         ("shortcut-manager", shortcuts::manage),
+        ("shortcut-targets", shortcuts::targets),
+        ("shortcut-workspace", shortcuts::workspace),
         ("sort", experience::sorted),
         ("sides", experience::sides),
         ("hide", experience::hiding),
