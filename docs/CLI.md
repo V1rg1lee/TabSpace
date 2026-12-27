@@ -9,6 +9,8 @@
 .\tabspace-cli.exe groups activate "My project"
 .\tabspace-cli.exe workspaces restore Development
 .\tabspace-cli.exe tabs color green --group Work
+.\tabspace-cli.exe groups set-icon star --group Work
+.\tabspace-cli.exe settings reset-integration
 ```
 
 | Words | Answer |

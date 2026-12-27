@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.5.3 (not released)
+
+[Guide](docs/INTEGRATION.md) for all of it.
+
+### Switcher
+
+- **`Ctrl+Alt+S`**: one tile for each group and each other window, the last used first, with live images. Arrows go into the tabs. On this Space or on all of them.
+- New commands: last used group, next and previous group in the order of use.
+- **Alt+Tab can open it**, if you want. Off by default. Windows keeps Alt+Tab in full screens, remote desktops, virtual machines and applications left alone.
+
+### Taskbar
+
+- **One button for a group**, with its name. Off by default, with a choice for each group. What the windows said before always comes back: normal exit, guardian, next start, `restore`.
+
+### Groups
+
+- **An icon**: the application in front, one of the applications, TabSpace, one of its signs, or your own `.ico` file.
+
+### Fixes
+
+- The command *Size of the tabs* said "Done" and changed nothing.
+
+### Files
+
+- `settings.txt` has new optional lines; `groups.txt` and the workspaces have new values for `icon` and a line `taskbar`. Those of 0.5.2 are read as before, and 0.5.2 ignores what it does not know.
+- `journal.txt` can hold records about the taskbar, unknown to older versions: quit 0.5.3 before going back to one of them.
+- `Ctrl+Alt+S` is a new shortcut. If your settings already use it, yours stays.
+
 ## 0.5.2 (not released)
 
 ### Commands
