@@ -1,4 +1,4 @@
-# Status on 27 December 2026, version 0.2.0 (candidate)
+# Status on 27 December 2026, version 0.2.0
 
 ## In short
 
@@ -6,8 +6,7 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. Tabs now mo
 original size, and groups merge, all by dragging. On the final build, 72 scenarios out of 72
 pass, in one run. Two passes of endurance and two of random tab moves on Firefox and VS Code lost no window.
 
-0.2.0 is on the branch `feat/tab-experience`: neither merged nor tagged. 0.1.2 is on `main`, tagged `v0.1.2`; no release is
-published.
+0.2.0 is merged into `main` and tagged `v0.2.0`; no release is published.
 
 **0.1.2 crashes when a group is maximized by dragging it to the top of the screen.** Found while writing a scenario for
 0.2.0, where it is fixed (`snap-mouse`). The guardian puts the windows back. Until 0.2.0 is used, maximize a group with the
