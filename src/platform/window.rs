@@ -23,15 +23,16 @@ use windows_sys::Win32::System::Threading::{
 use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LWIN, VK_RWIN};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_OWNER, GWL_EXSTYLE, GWL_STYLE,
-    GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo, GetMessagePos,
-    GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON,
-    ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE,
-    SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS,
-    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW,
-    SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync,
-    WINDOWPLACEMENT, WM_GETICON, WM_NULL, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW,
-    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_THICKFRAME,
+    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE,
+    GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo,
+    GetMessagePos, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW,
+    GetWindowThreadProcessId, HICON, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed,
+    PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE,
+    SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING,
+    SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW, SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW,
+    SetWindowPlacement, SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_NULL, WM_SYSCOMMAND,
+    WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
+    WS_EX_TRANSPARENT, WS_THICKFRAME,
 };
 
 /// Identifier of a window, possibly outdated: every call tolerates a window that is gone.
@@ -547,6 +548,14 @@ pub fn windows_key_down() -> bool {
 pub fn foreground() -> Win {
     // SAFETY: no argument.
     Win::from_hwnd(unsafe { GetForegroundWindow() })
+}
+
+/// Windows above `w`, from the closest one.
+pub fn above(w: Win) -> impl Iterator<Item = Win> {
+    // SAFETY: call without pointer; an invalid window gives null, which ends the walk.
+    let up = |w: &Win| Some(Win::from_hwnd(unsafe { GetWindow(w.hwnd(), GW_HWNDPREV) })).filter(|w| w.0 != 0);
+    // The order may change during the walk: a limit, rather than a chance to go round in circles.
+    std::iter::successors(up(&w), up).take(1000)
 }
 
 /// Window seen at a point of the screen, ignoring those of `skip`.

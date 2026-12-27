@@ -310,6 +310,15 @@ impl App {
         self.arm(g, Timer::Verify, SETTLE_MS);
     }
 
+    /// Puts back under the bar the tabs that stand above the active one: Windows may give the keyboard to a window
+    /// without raising it, or a frozen application may wake up in front.
+    fn uncover(&self, g: usize) {
+        let gr = &self.groups[g];
+        for w in win::above(gr.tabs.active()).filter(|&w| gr.tabs.position(w).is_some()).collect::<Vec<_>>() {
+            w.stack_below(gr.bar);
+        }
+    }
+
     /// Checks the result once: some applications refuse a size or react to the DPI.
     pub(super) fn verify(&mut self, g: usize) {
         self.sweep();
@@ -353,6 +362,7 @@ impl App {
         if off.is_empty() {
             gr.tries = 0;
             self.refresh(g);
+            self.uncover(g);
             self.save_session();
             return self.stack_heir(g);
         }
