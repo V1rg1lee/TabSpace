@@ -51,6 +51,7 @@ mod demo;
 mod dragging;
 mod movement;
 mod reliability;
+mod spaces;
 mod tabs;
 
 /// Process of the product measured by `compare`, whose windows may be clicked too.
@@ -182,6 +183,7 @@ fn only_ours(w: Win, what: &str) {
         button(MOUSEEVENTF_LEFTUP);
         order("quit");
         reliability::remove_leftover_desktop();
+        spaces::remove_leftovers();
         std::process::exit(4);
     }
 }
@@ -371,6 +373,8 @@ struct GroupView {
     shown: bool,
     max: bool,
     min: bool,
+    space: u128,
+    moving: bool,
     frame: Rect,
     active: Option<Win>,
     tabs: Vec<(Win, Rect)>,
@@ -405,6 +409,8 @@ fn groups() -> Vec<GroupView> {
                 shown: get("shown=") == "true",
                 max: get("max=") == "true",
                 min: get("min=") == "true",
+                space: u128::from_str_radix(&get("space="), 16).unwrap_or(0),
+                moving: get("moving=") == "true",
                 frame: rect(&get("frame=")),
                 active: get("active=").parse().ok().map(Win),
                 tabs: Vec::new(),
@@ -984,52 +990,6 @@ fn latency() -> Check {
     Ok(())
 }
 
-/// One group per virtual desktop, switched with the native shortcut.
-fn spaces() -> Check {
-    let sp = Spaces::open();
-    ensure!(sp.can_move(), "internal interfaces missing: feature unavailable on this version");
-    let (n, home) = (sp.count(), sp.current());
-    {
-        let s = trio()?;
-        let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
-        let e = TestWindow::new("Epsilon", (340, 340, 640, 420), &[]);
-        order(&format!("group {} {}", d.win.0, e.win.0));
-        pause(500);
-        order(&format!("space {}", d.win.0));
-        ensure!(until(|| d.win.cloaked() && e.win.cloaked()), "the group did not change desktop");
-        ensure!(until(|| groups().get(1).is_some_and(|g| !g.shown)), "its bar should disappear with it");
-        ensure!(!s.a.win.cloaked() && one()?.shown, "the first group should stay");
-        // Other desktops may exist in between: move one by one.
-        let hop = |key: u16, there: &dyn Fn() -> bool| {
-            (0..8).any(|_| {
-                keys(&[VK_LWIN, VK_CONTROL, key]);
-                let t = Instant::now();
-                while !there() && t.elapsed().as_millis() < 700 {
-                    pause(5);
-                }
-                there()
-            })
-        };
-        ensure!(hop(VK_RIGHT, &|| !d.win.cloaked() && s.a.win.cloaked()), "switch to the new desktop");
-        ensure!(until(|| groups().get(1).is_some_and(|g| g.shown) && !groups()[0].shown), "bars after the switch");
-        pause(700);
-        let g = groups().get(1).cloned().ok_or("group lost")?;
-        ensure!(g.tabs.len() == 2 && g.aligned(), "group of the second desktop: {g:?}");
-        bar_ok(&g)?;
-        let (x, y) = g.tab_point(1);
-        click(x, y);
-        ensure!(until(|| win::foreground() == e.win), "tabs inactive on the second desktop");
-        ensure!(hop(VK_LEFT, &|| d.win.cloaked() && !s.a.win.cloaked()), "back to the first desktop");
-        pause(700);
-        steady()?;
-        drop(s.app);
-        pause(900);
-        ensure!(!d.win.cloaked() && d.win.rect() == Some(d.start), "Delta not returned: {:?}", d.win.rect());
-    }
-    ensure!(sp.count() == n && sp.current() == home, "desktops before {n:?}, after {:?}", sp.count());
-    Ok(())
-}
-
 /// Complete tour with real applications, started on purpose and given by number.
 fn real_apps() -> Check {
     let wins: Vec<Win> = env::args().skip(2).filter_map(|a| a.parse().ok()).map(Win).collect();
@@ -1204,84 +1164,6 @@ fn swipe(fingers: usize, dir: i32) -> Check {
     Ok(())
 }
 
-/// Vision of the product: four fingers change space, each keeps its group of tabs.
-fn gesture() -> Check {
-    let sp = Spaces::open();
-    let n = sp.count();
-    let s = trio()?;
-    let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
-    let e = TestWindow::new("Epsilon", (340, 340, 640, 420), &[]);
-    order(&format!("group {} {}", d.win.0, e.win.0));
-    pause(500);
-    order(&format!("space {}", d.win.0));
-    ensure!(until(|| d.win.cloaked()), "the group did not change desktop");
-    let (mut there, mut back) = (0, 0);
-    for _ in 0..3 {
-        for (dir, goal, count) in [(-1, d.win, &mut there), (1, s.a.win, &mut back)] {
-            for _ in 0..6 {
-                swipe(4, dir)?;
-                *count += 1;
-                pause(650);
-                if !goal.cloaked() {
-                    break;
-                }
-            }
-            ensure!(!goal.cloaked(), "four fingers without effect (direction {dir})");
-            let shown: Vec<bool> = groups().iter().map(|g| g.shown).collect();
-            ensure!(shown == [goal == s.a.win, goal == d.win], "bars shown: {shown:?}");
-        }
-    }
-    ensure!(groups().iter().all(|g| g.aligned()), "tabs not aligned after the swipes");
-    println!("    3 times forth ({there} swipes) and 3 back ({back}) over {:?} desktops", sp.count());
-    drop(s.app);
-    pause(900);
-    ensure!(sp.count() == n, "desktops before {n:?}, after {:?}", sp.count());
-    Ok(())
-}
-
-/// The virtual desktop helper crashes, then hangs: tabs do not suffer from it.
-///
-/// Replaces the real restart of Explorer, not to be run while a dock owns the `Shell_TrayWnd` window: Windows
-/// does not start it again in that case.
-fn helper_fails() -> Check {
-    let sp = Spaces::open();
-    let desktops = sp.count();
-    for fault in ["crash", "hang", "after-creation"] {
-        // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
-        unsafe { env::set_var("TABSPACE_FAULT", fault) };
-        let s = trio()?;
-        order(&format!("space {}", s.a.win.0));
-        pause(if fault == "hang" { 2900 } else { 500 });
-        ensure!(until(|| dump().contains("spaces_ok=false")), "{fault}: failure not detected");
-        ensure!(until(|| sp.count() == desktops), "{fault}: orphan desktop, {:?} instead of {desktops:?}", sp.count());
-        let g = steady()?;
-        let (x, y) = g.tab_point(1);
-        click(x, y);
-        ensure!(until(|| win::foreground() == s.b.win), "{fault}: tabs inactive");
-        let Set { a, b, c, app } = s;
-        drop(app);
-        ensure!(until(|| [&a, &b, &c].iter().all(|g| g.win.rect() == Some(g.start))), "{fault}: windows not returned");
-    }
-    // SAFETY: idem.
-    unsafe { env::remove_var("TABSPACE_FAULT") };
-    Ok(())
-}
-
-/// TabSpace dies while a group is on another desktop.
-fn crash_with_spaces() -> Check {
-    let sp = Spaces::open();
-    let n = sp.count();
-    let mut s = trio()?;
-    order(&format!("space {}", s.a.win.0));
-    ensure!(until(|| s.a.win.cloaked() && s.b.win.cloaked() && s.c.win.cloaked()), "group not moved");
-    pause(300);
-    s.app.0.kill().map_err(|e| e.to_string())?;
-    let back = || [&s.a, &s.b, &s.c].iter().all(|g| !g.win.cloaked() && g.win.rect() == Some(g.start));
-    ensure!(until(back), "windows not brought back");
-    ensure!(until(|| sp.count() == n), "desktops before {n:?}, after {:?}", sp.count());
-    Ok(())
-}
-
 /// Gives this run a state folder and a TabSpace of its own. Whatever the caller had set is ignored: nothing can lead a
 /// test to the state of the user.
 fn isolate() -> PathBuf {
@@ -1333,14 +1215,23 @@ fn main() {
         ("rapid", rapid),
         ("click-and-leave", click_and_leave),
         ("latency", latency),
-        ("desktops", spaces),
+        ("desktops", spaces::native_switch),
         ("close", closing),
         ("real-apps", real_apps),
         ("picker", picker),
         ("dialogs", dialogs_and_new_windows),
-        ("gesture", gesture),
-        ("helper", helper_fails),
-        ("crash-desktops", crash_with_spaces),
+        ("gesture", spaces::gesture),
+        ("helper", spaces::helper_fails),
+        ("crash-desktops", spaces::crash),
+        ("space-move", spaces::there_and_back),
+        ("space-taken", spaces::taken_away),
+        ("space-pinned", spaces::pinned),
+        ("space-failure", spaces::move_fails),
+        ("space-navigator", spaces::navigator),
+        ("space-saved", spaces::saved),
+        ("space-no-helper", spaces::go_without_helper),
+        ("space-fullscreen", spaces::fullscreen),
+        ("tab-shortcuts", spaces::shortcuts),
         ("guardian", reliability::guard_relaunched),
         ("late-guardian", reliability::late_guard),
         ("stale-journal", reliability::stale_journal),
@@ -1356,6 +1247,7 @@ fn main() {
         ("display-change", reliability::display_change),
         ("snap", reliability::snap),
         ("snap-mouse", reliability::snap_by_mouse),
+        ("snap-bar", reliability::snap_by_bar),
         ("win-d", reliability::show_desktop),
         ("shell-panel", reliability::shell_panel),
         ("compare", compare::compare),
@@ -1364,6 +1256,7 @@ fn main() {
         ("drag-switch", dragging::drag_and_switch),
         ("drag-cancel", dragging::drag_cancelled),
         ("drag-change", dragging::drag_and_change),
+        ("drag-edges", dragging::docked_and_back),
         ("drag-app-dies", dragging::drag_and_die),
         ("drag-crash", dragging::drag_and_crash),
         ("drag-double-crash", dragging::drag_and_double_crash),
@@ -1394,16 +1287,24 @@ fn main() {
         ("reform", tabs::reform),
         ("shuffle", tabs::shuffle),
         ("demo", demo::demo),
+        ("demo-spaces", spaces::pictures),
+        ("space-apps", spaces::applications),
         ("isolation", reliability::isolation_holds),
         ("clean-desktops", reliability::remove_empty_desktops),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
+    // A mistake in a name must not count as a success.
+    if let Some(w) = want.iter().find(|w| *w != "all" && !all.iter().any(|(n, _)| n == w)) {
+        println!("FAIL  {w}: no scenario with this name");
+        std::process::exit(5);
+    }
     let timing = want.iter().any(|w| w == "latency" || w == "compare");
     if !timing {
         // The hook delays every click a little: not during a latency measurement.
         watch_user();
     }
     reliability::remove_leftover_desktop();
+    spaces::remove_leftovers();
     wait_idle();
     let mut failed = 0;
     for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "all")) {

@@ -203,9 +203,59 @@ pub fn under_pointer((x, y): (i32, i32), (w, h): (i32, i32), grip: (i32, i32), w
     bring_into(Rect::new(l, y - grip.1, l + w, y - grip.1 + h), work)
 }
 
+/// Edge of the screen where a group is dropped.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Dock {
+    Full,
+    Left,
+    Right,
+}
+
+impl Dock {
+    /// Edge of `screen` touched by a pointer. An edge shared with another screen, as told by `elsewhere`, is only a way
+    /// through.
+    pub fn at((x, y): (i32, i32), screen: Rect, elsewhere: impl Fn(i32, i32) -> bool) -> Option<Self> {
+        if !screen.contains(x, y) {
+            None
+        } else if y == screen.t && !elsewhere(x, y - 1) {
+            Some(Self::Full)
+        } else if x == screen.l && !elsewhere(x - 1, y) {
+            Some(Self::Left)
+        } else if x == screen.r - 1 && !elsewhere(x + 1, y) {
+            Some(Self::Right)
+        } else {
+            None
+        }
+    }
+    /// Part of the work area given to the group, bar included.
+    pub const fn cell(self, work: Rect) -> Rect {
+        let middle = work.l + work.w() / 2;
+        match self {
+            Self::Full => work,
+            Self::Left => Rect { r: middle, ..work },
+            Self::Right => Rect { l: middle, ..work },
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_outer_edges_dock_and_the_halves_share_the_work_area() {
+        let (a, b) = (Rect::new(0, 0, 1920, 1080), Rect::new(1920, 0, 3840, 1080));
+        let on = |p, s| Dock::at(p, s, |x, y| a.contains(x, y) || b.contains(x, y));
+        assert_eq!(on((0, 500), a), Some(Dock::Left));
+        assert_eq!(on((1919, 500), a), None, "way to the second screen");
+        assert_eq!(on((1920, 500), b), None);
+        assert_eq!(on((3839, 500), b), Some(Dock::Right));
+        assert_eq!((on((900, 0), a), on((900, 1), a), on((0, 0), a)), (Some(Dock::Full), None, Some(Dock::Full)));
+        let work = Rect::new(-1921, 40, 0, 1080);
+        let (l, r) = (Dock::Left.cell(work), Dock::Right.cell(work));
+        assert_eq!((l.l, l.r, r.r), (work.l, r.l, work.r));
+        assert_eq!(Dock::Full.cell(work), work);
+    }
 
     #[test]
     fn every_tab_can_be_reached_whatever_their_number_and_the_width() {

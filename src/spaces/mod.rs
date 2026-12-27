@@ -6,19 +6,43 @@
 //!
 //! Reading goes through `IVirtualDesktopManager`, which is documented. Moving the window of another program
 //! and creating a desktop require **undocumented internal interfaces**: they are isolated in [`Internal`],
-//! checked when opened, and their absence removes only these two features.
+//! checked when opened, and their absence removes only these features. The list of the desktops comes from the
+//! registry instead ([`Layout`]), without any interface.
+
+mod layout;
+
+pub use layout::{Desktop, Layout, watch};
 
 use crate::platform::window::Win;
+use crate::recovery::journal::state_dir;
+use std::os::windows::io::AsRawHandle;
 use std::os::windows::process::CommandExt;
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, Stdio};
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
-use std::{env, ffi::c_void, ptr, thread};
+use std::{env, ffi::c_void, fs::File, mem, ptr, thread};
 use windows_sys::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, CLSCTX_LOCAL_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
+};
+use windows_sys::Win32::System::JobObjects::{
+    AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject,
 };
 use windows_sys::core::GUID;
 
 type Raw = *mut c_void;
+
+/// True if this "desktop" means all of them: the user pinned the window, or its whole application, in the Task View.
+pub const fn everywhere(desktop: u128) -> bool {
+    matches!(desktop, 0xc2ddea68_66f2_4cf9_8264_1bfd00fbbbac | 0xbb64d5b7_4de3_4ab2_a87c_db7601aea7dc)
+}
+
+// Documented, but absent from `windows-sys`.
+#[link(name = "combase", kind = "raw-dylib")]
+unsafe extern "system" {
+    fn WindowsCreateString(text: *const u16, length: u32, out: *mut Raw) -> i32;
+    fn WindowsDeleteString(s: Raw) -> i32;
+}
 
 const MANAGER_CLSID: GUID = GUID::from_u128(0xaa509086_5ca9_4c25_8f95_589d3c07b48a);
 const MANAGER_IID: GUID = GUID::from_u128(0xa5cd92ff_29be_454c_8d04_d82879fb3f1b);
@@ -27,6 +51,8 @@ const PROVIDER_IID: GUID = GUID::from_u128(0x6d5140c1_7436_11ce_8034_00aa006009f
 const INTERNAL_SERVICE: GUID = GUID::from_u128(0xc5e0cdca_7b6e_41b2_9fc4_d93975cc467b);
 /// Version 24H2 and later (26100+). Windows changes this identifier when the table changes.
 const INTERNAL_IID: GUID = GUID::from_u128(0x53f5ca0b_158f_4124_900c_057158060b27);
+const PINNED_SERVICE: GUID = GUID::from_u128(0xb5a399e7_1c87_46b8_88e9_fc5747b171bd);
+const PINNED_IID: GUID = GUID::from_u128(0x4ce81583_1e4c_4632_a621_07a53543148f);
 const VIEWS_IID: GUID = GUID::from_u128(0x1841c6d7_4f9d_42c0_af41_8747538f10e5);
 
 const fn to_u128(g: &GUID) -> u128 {
@@ -173,6 +199,38 @@ impl Spaces {
         // SAFETY: index 4 = MoveViewToDesktop(this, view, desktop).
         unsafe { i.manager.slot::<TwoObjects>(4)(i.manager.0, v.0, d.0) >= 0 }
     }
+    /// Shows a window on all desktops, or on one again. TabSpace never does it: only its tests.
+    pub fn pin(&self, w: Win, on: bool) -> bool {
+        let Some(v) = self.internal.as_ref().and_then(|i| i.view(w)) else { return false };
+        let shell = Com::create(&SHELL_CLSID, CLSCTX_LOCAL_SERVER, &PROVIDER_IID);
+        let Some(pins) = shell.and_then(|s| s.service(&PINNED_SERVICE, &PINNED_IID)) else { return false };
+        // SAFETY: index 7 = PinView(this, view), 8 = UnpinView(this, view).
+        unsafe { pins.slot::<unsafe extern "system" fn(Raw, Raw) -> i32>(if on { 7 } else { 8 })(pins.0, v.0) >= 0 }
+    }
+    /// Shows a desktop (internal interface).
+    pub fn switch(&self, desktop: u128) -> bool {
+        let Some(i) = &self.internal else { return false };
+        let Some(d) = i.find(desktop) else { return false };
+        // SAFETY: index 9 = SwitchDesktop(this, desktop).
+        unsafe { i.manager.slot::<unsafe extern "system" fn(Raw, Raw) -> i32>(9)(i.manager.0, d.0) >= 0 }
+    }
+    /// Names a desktop (internal interface). Explorer writes the name in the registry itself.
+    pub fn rename(&self, desktop: u128, name: &str) -> bool {
+        let Some(i) = &self.internal else { return false };
+        let Some(d) = i.find(desktop) else { return false };
+        let text: Vec<u16> = name.encode_utf16().collect();
+        let mut s = ptr::null_mut();
+        // SAFETY: index 16 = SetDesktopName(this, desktop, HSTRING); the string is copied by `WindowsCreateString` and
+        // freed once, after the call.
+        unsafe {
+            if WindowsCreateString(text.as_ptr(), text.len() as u32, &mut s) < 0 {
+                return false;
+            }
+            let hr = i.manager.slot::<TwoObjects>(16)(i.manager.0, d.0, s);
+            WindowsDeleteString(s);
+            hr >= 0
+        }
+    }
     /// Removes a desktop; Windows brings any window left there to `fallback`.
     pub fn remove(&self, desktop: u128, fallback: u128) -> bool {
         let Some(i) = &self.internal else { return false };
@@ -185,11 +243,36 @@ impl Spaces {
     }
 }
 
-/// New desktop, and original desktop of each window, in the requested order.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Prepared {
-    pub desktop: u128,
-    pub origins: Vec<u128>,
+/// Ties the helper to this process: after a crash, it must not go on moving windows that the guardian brings back.
+fn end_with_us(child: &Child) {
+    static JOB: OnceLock<usize> = OnceLock::new();
+    let job = *JOB.get_or_init(|| {
+        let mut limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        let size = mem::size_of_val(&limits) as u32;
+        // SAFETY: complete structure of the size given. The handle stays open until this process ends, on purpose.
+        unsafe {
+            let job = CreateJobObjectW(ptr::null(), ptr::null());
+            SetInformationJobObject(job, JobObjectExtendedLimitInformation, (&raw const limits).cast(), size);
+            job as usize
+        }
+    });
+    // SAFETY: both handles are valid during the call. A failure leaves an ordinary child process.
+    unsafe { AssignProcessToJobObject(job as Raw, child.as_raw_handle()) };
+}
+
+/// Failure asked for by a test, `TABSPACE_FAULT=name:count`: true for the first `count` calls, in all the processes that
+/// share this state folder.
+fn fault(name: &str) -> bool {
+    let Ok(wanted) = env::var("TABSPACE_FAULT") else { return false };
+    let Some(count) = wanted.strip_prefix(name).and_then(|n| n.strip_prefix(':')?.parse::<u32>().ok()) else {
+        return false;
+    };
+    (1..=count).any(|n| File::create_new(state_dir().join(format!("fault-{n}"))).is_ok())
+}
+
+fn numbers(text: &str) -> Option<Vec<u128>> {
+    text.split_whitespace().map(|s| u128::from_str_radix(s, 16).ok()).collect()
 }
 
 /// Requests sent to the helper process. `None` or false: failure, crash or timeout.
@@ -213,6 +296,7 @@ impl Helper {
             .creation_flags(NO_WINDOW)
             .spawn()
             .ok()?;
+        end_with_us(&child);
         let began = Instant::now();
         while child.try_wait().ok()?.is_none() {
             if began.elapsed() > Self::LIMIT {
@@ -228,20 +312,29 @@ impl Helper {
     fn done(args: &[String]) -> bool {
         Self::run(args).is_some_and(|r| r.0)
     }
-    /// Creates a desktop and reads that of each window, without moving anything.
-    pub fn prepare(wins: &[Win]) -> Option<Prepared> {
-        let mut args = vec!["create".to_owned()];
-        args.extend(wins.iter().map(|w| w.0.to_string()));
+    /// Desktop of each window, 0 if unknown. Uses the documented interface only.
+    pub fn locate(wins: &[Win]) -> Option<Vec<u128>> {
+        let args: Vec<String> =
+            [String::from("locate")].into_iter().chain(wins.iter().map(|w| w.0.to_string())).collect();
         let (ok, text) = Self::run(&args)?;
-        let ids: Vec<u128> =
-            text.split_whitespace().map(|s| u128::from_str_radix(s, 16)).collect::<Result<_, _>>().ok()?;
-        let (&desktop, origins) = ids.split_first()?;
-        if ok && origins.len() == wins.len() {
-            return Some(Prepared { desktop, origins: origins.to_vec() });
+        numbers(&text).filter(|n| ok && n.len() == wins.len())
+    }
+    /// Creates a desktop, named unless `name` is empty, without going there.
+    pub fn create(name: &str) -> Option<u128> {
+        let (ok, text) = Self::run(&["create".into(), name.into()])?;
+        let id = *numbers(&text)?.first()?;
+        if !ok {
+            // Died after creating the desktop: without this cleanup, it would stay empty and ownerless.
+            Self::remove(&[id], 0);
         }
-        // Died after creating the desktop: without this cleanup, it would stay empty and ownerless.
-        Self::remove(&[desktop], 0);
-        None
+        ok.then_some(id)
+    }
+    pub fn rename(desktop: u128, name: &str) -> bool {
+        Self::done(&["rename".into(), format!("{desktop:x}"), name.into()])
+    }
+    /// Shows a desktop.
+    pub fn switch(desktop: u128) -> bool {
+        Self::done(&["switch".into(), format!("{desktop:x}")])
     }
     /// Moves windows, each to the given desktop.
     pub fn send(moves: &[(Win, u128)]) -> bool {
@@ -266,19 +359,34 @@ pub fn serve(args: &[String]) -> bool {
     }
     let hex = |s: &str| u128::from_str_radix(s, 16).ok();
     let sp = Spaces::open();
-    let Some((verb, rest)) = args.split_first().filter(|_| sp.can_move()) else { return false };
+    let Some((verb, rest)) = args.split_first().filter(|a| sp.can_move() || a.0 == "locate") else { return false };
     match verb.as_str() {
+        "locate" => {
+            let at = |s: &String| s.parse().map_or(0, |w| sp.desktop_of(Win(w)));
+            let all: Vec<String> = rest.iter().map(|s| format!("{:x}", at(s))).collect();
+            println!("{}", all.join(" "));
+            sp.documented.is_some()
+        }
         "create" => {
-            let wins: Vec<Win> = rest.iter().filter_map(|s| s.parse().ok()).map(Win).collect();
-            let origins: Vec<String> = wins.iter().map(|&w| format!("{:x}", sp.desktop_of(w))).collect();
             let Some(id) = sp.create() else { return false };
-            println!("{id:x} {}", origins.join(" "));
+            println!("{id:x}");
             if env::var("TABSPACE_FAULT").as_deref() == Ok("after-creation") {
                 std::process::abort();
             }
+            // A desktop without its name is still the one that was asked for.
+            if let Some(name) = rest.first().filter(|n| !n.is_empty()) {
+                sp.rename(id, name);
+            }
             true
         }
-        "move" => rest.iter().all(|s| {
+        "rename" => matches!(rest, [d, name] if hex(d).is_some_and(|d| sp.rename(d, name))),
+        "switch" => matches!(rest, [d] if hex(d).is_some_and(|d| sp.switch(d))),
+        "move" => rest.iter().enumerate().all(|(i, s)| {
+            if i == 1 && fault("half-move") {
+                std::process::abort();
+            } else if i == 1 && fault("slow-move") {
+                thread::sleep(Duration::from_millis(1500));
+            }
             s.split_once(':').and_then(|(w, d)| Some(sp.move_window(Win(w.parse().ok()?), hex(d)?))).unwrap_or(false)
         }),
         "remove" => {

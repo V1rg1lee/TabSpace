@@ -9,10 +9,10 @@ if ($series -in 'quick', 'crashes', 'all' -and (Get-Process tabspace -ErrorActio
 $all = [ordered]@{
     quick    = 'isolation', 'tabs', 'move', 'maximize', 'minimize', 'quick-return', 'detach', 'close', 'close-button', 'keyboard', 'compact'
     tabs     = 'stacking', 'tab-move', 'tab-cancel', 'tab-detach', 'tab-guest', 'tab-pair', 'tab-merge', 'tab-app-dies', 'tab-crash', 'tab-screens', 'overflow', 'name', 'preview', 'reform', 'shuffle'
-    drag     = 'drag-switch', 'drag-cancel', 'drag-change', 'drag-app-dies', 'drag-crash', 'drag-double-crash', 'drag-tree-kill', 'drag-hung', 'drag-hung-bar', 'drag-hung-title', 'grab-frozen', 'frozen', 'drag-maximized', 'drag-bar', 'drag-heavy', 'drag-two-groups'
+    drag     = 'drag-switch', 'drag-cancel', 'drag-edges', 'drag-change', 'drag-app-dies', 'drag-crash', 'drag-double-crash', 'drag-tree-kill', 'drag-hung', 'drag-hung-bar', 'drag-hung-title', 'grab-frozen', 'frozen', 'drag-maximized', 'drag-bar', 'drag-heavy', 'drag-two-groups'
     crashes  = 'crash', 'double-crash', 'guardian', 'late-guardian', 'stale-journal', 'app-killed', 'hidden', 'minimize-storm', 'quit'
     groups   = 'remembered', 'session-end', 'exclusion', 'covered', 'awkward', 'screens', 'display-change', 'rapid', 'click-and-leave', 'latency', 'picker', 'dialogs', 'helper'
-    desktops = 'desktops', 'crash-desktops', 'gesture', 'snap', 'snap-mouse', 'win-d', 'shell-panel'
+    desktops = 'desktops', 'crash-desktops', 'space-move', 'space-taken', 'space-pinned', 'space-failure', 'space-navigator', 'space-saved', 'space-no-helper', 'space-fullscreen', 'tab-shortcuts', 'gesture', 'snap', 'snap-mouse', 'snap-bar', 'win-d', 'shell-panel'
 }
 # The upgrade scenario needs the executable of version 0.1.0.
 if ($env:BENCH_OLD) { $all.crashes += 'upgrade' }

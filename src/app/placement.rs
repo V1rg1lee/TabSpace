@@ -30,9 +30,12 @@ impl App {
 
     pub(super) fn step(&mut self, s: Step) {
         let front = root_owner(win::foreground());
-        if let Some(g) = self.group_of(front) {
-            let next = self.groups[g].tabs.neighbour(s);
-            self.select(g, next);
+        // Never a group that is not on screen: the keyboard may stay for a moment with a window that just left.
+        if let Some(g) = self.group_of(front).filter(|_| !front.cloaked()) {
+            let next = self.groups[g].tabs.neighbour(s, self.settings.ends);
+            if next != front {
+                self.select(g, next);
+            }
         }
     }
 
@@ -73,10 +76,14 @@ impl App {
     ///
     /// Never before: beside a slow or frozen application, they would show.
     pub(super) fn land(&mut self, g: usize) {
-        let Some(since) = self.groups[g].landing else { return };
+        let Some(l) = self.groups[g].landing else { return };
         let lead = self.groups[g].tabs.active();
-        let there = self.steer.as_mut().filter(|s| s.win == lead).is_none_or(Steer::arrived);
-        if !there && !lead.hung() && since.elapsed() < LANDING {
+        let there = match l.goal {
+            Goal::Pointer => self.steer.as_mut().filter(|s| s.win == lead).is_none_or(Steer::arrived),
+            Goal::Frame(f) => !lead.zoomed() && lead.visible_rect().is_none_or(|v| v.close_to(f, 1)),
+            Goal::Maximized => lead.zoomed(),
+        };
+        if !there && !lead.hung() && l.since.elapsed() < LANDING {
             return self.arm(g, Timer::Settle, FOLLOW_MS);
         }
         self.steer = None;
@@ -179,6 +186,9 @@ impl App {
         }
         if self.still_unzooming(g, active) {
             return;
+        }
+        if let Some((w, h)) = self.groups[g].regains.take().filter(|&s| s != (v.w(), v.h())) {
+            active.place(Rect::new(v.l, v.t, v.l + w, v.t + h), ZOrder::Keep);
         }
         let mut owner = self.groups[g].maximized.and_then(|m| m.owner);
         if self.groups[g].interactive && owner == Some(active) && !active.zoomed() {
@@ -303,6 +313,7 @@ impl App {
         gr.settled = frame;
         gr.unzooming = leaving;
         gr.maximized = maximized;
+        gr.docked = gr.docked.filter(|d| d.cell.close_to(frame, 2));
         if mem::replace(&mut gr.frame, frame) != frame {
             gr.tries = 0;
         }
@@ -461,7 +472,7 @@ impl App {
         let front = root_owner(win::foreground());
         let Some(g) = self.group_of(front) else { return };
         let tabs = &mut self.groups[g].tabs;
-        let to = tabs.position(tabs.neighbour(s)).unwrap_or(0);
+        let to = tabs.position(tabs.neighbour(s, self.settings.ends)).unwrap_or(0);
         if tabs.reorder(front, to) {
             self.render(g);
             self.save_session();
@@ -484,6 +495,7 @@ impl App {
             x if x == Shared::Loose as usize => return self.check_loose(),
             x if x == Shared::Preview as usize => return self.preview(),
             x if x == Shared::Active as usize => return self.save_session_for_good(),
+            x if x == Shared::Space as usize => return self.check_spaces(),
             _ => {}
         }
         let Some(g) = self.index((id >> 2) as u32) else { return };

@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.3.0 (not released)
+
+### Groups
+
+- **A group dragged by its TabSpace bar can be maximized or put on a half of the screen**, like by its title bar: top, left and
+  right edges. The place is shown before the release. Pulled away, the group takes its own size back. A maximized group can
+  now be moved by its bar.
+
+### Spaces
+
+- **List of the Spaces** (`Ctrl+Alt+↑` or the icon): where you are, which groups are where, go there with the arrows, a digit or
+  a click, `F2` to rename, last row for a new one. The icon near the clock tells the current Space.
+- **Groups find their Space again** when TabSpace restarts. `restore-spaces = yes` also sends them back there after a restart
+  of the computer. No application is started and no desktop is made again.
+- **A Space is a virtual desktop of Windows**, and each group knows the one it lives on. Groups and bars follow the native
+  switch (four fingers, `Win+Ctrl+arrows`, Task View).
+- **A group moves to another Space from the menu of a tab**, new or not, with all its windows, its name, its place and the tab
+  in use. You stay where you are. If a window does not follow, or if TabSpace dies in the middle, all come back.
+- A window taken to another desktop from the Task View leaves its group, with its own size. When a desktop is removed, its
+  group stays whole on the desktop where Windows brings it.
+- The bar no longer waits for the program that talks to the virtual desktops: up to 2.5 s in 0.2.0 when it did not answer.
+- **Changed**: a desktop created on request belongs to you. 0.2.0 removed it when it stopped; TabSpace now leaves it, and
+  the windows on it, where you put them.
+
+### Keyboard and touchpad
+
+- **Every shortcut can be changed or removed** in `settings.txt`. `wrap = no` stops at the last tab.
+- A shortcut no longer changes the tabs of a group that just left for another desktop.
+- [Guide](docs/GESTURES.md) for three fingers (tabs) and four fingers (Spaces). TabSpace changes no setting of Windows.
+
+### Fixed
+
+- Quitting right after a group was sent to a new desktop could leave this desktop behind, empty.
+- The field for a name could close at once when the window before it gave the keyboard back late.
+
 ## 0.2.0 (not released)
 
 ### Tabs and groups

@@ -12,12 +12,12 @@ is to give them their place back.
 ## Model
 
 ```
-Space    (planned)   a virtual desktop of Windows, later a full-screen application or a VM
+Space                a virtual desktop of Windows, later a full-screen application or a VM
  └─ Group             a frame on screen, a bar
      └─ Tab           a window of an application
 ```
 
-Only Group and Tab exist. Today a Space is just a command ("send the group to a new desktop").
+TabSpace owns no Space: Windows does. A group only remembers the identifier of the desktop where its windows are.
 
 ## Modules
 
@@ -29,17 +29,21 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/geom` | Rectangles, place of the bar, parking place, density | none |
 | `model/tabs` | Order of the tabs, active tab, heir | none |
 | `model/session` | Remembered groups, matching with the open windows | none |
-| `model/settings` | Settings, exclusions | none |
+| `model/settings`, `model/shortcut` | Settings, exclusions, keyboard shortcuts as text | none |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
 | `platform/gfx`, `icon`, `theme` | Drawing, owned icons, colors of Windows | gdi32, shell32 |
 | `recovery/journal` | Original state, written **before** any change | files |
 | `recovery/legacy` | Data of version 0.1.0 | files |
 | `recovery/diary` | Diagnostic log, without window titles | files |
 | `spaces` | Virtual desktops, in a **helper process** | COM, partly undocumented |
+| `spaces/layout` | List, names and current desktop, and the announcement of their changes | registry |
 | `app/registry` | Grouped windows: identity, hooks, peculiarities | WinEvent |
 | `app/groups` | Create, join, leave, dissolve, exclude | |
 | `app/placement` | Align, park, follow, maximize, minimize, verify, screen change | |
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
+| `app/space` | Which group is where, move of a group to another Space | |
+| `app/navigator` | List of the Spaces, made on request | |
+| `app/dock` | Edges of the screen, for a group dragged by its bar | user32, DWM |
 | `app/steer` | Moves a window after the pointer, one request at a time | user32 |
 | `app/bar`, `menu`, `picker`, `rename` | Bar, menus, picker, field for the name of a group | |
 | `app/drag` | Everything dropped on a bar or away from it: tab, group, lone window | user32 |
@@ -59,7 +63,8 @@ calls `spaces` to bring a window back to its original desktop.
   main process: a third one (`--start-guard <pid>`) starts it and ends at once. Otherwise, ending TabSpace "with its
   tree", or closing the terminal it was started from, would kill both.
 - **Helper** (`--desktops …`): makes one call on virtual desktops, then ends. Timeout of 2.5 s. These interfaces
-  have already brought down the program that called them.
+  have already brought down the program that called them. It belongs to a job of the main process, so it ends with it:
+  otherwise it could go on moving windows that the guardian is bringing back.
 
 ## Events
 
@@ -108,6 +113,30 @@ tab brings that one back at once. When the application responds again, the group
 
 Crash in the middle: the journal was written when the windows joined, so guardian or next start bring them back.
 
+## Spaces
+
+**Reading** needs no undocumented interface. Explorer writes the list, the names and the current desktop in the registry
+(`Explorer\VirtualDesktops`); a thread sleeps in `RegNotifyChangeKeyValue` until they change. The desktop of a window comes from
+`IVirtualDesktopManager`, documented. Nothing is polled. A change of desktop also cloaks and uncloaks windows, which TabSpace
+hears like any other event: the bar follows without waiting for the registry.
+
+**Moving a group** (`app/space`), each step from a thread that posts its answer, so the bar never waits:
+
+1. Ask where every window is, and create the desktop if it is a new one.
+2. Write the origin of each window in the journal, and the new desktop.
+3. Move the windows. The active one leaves last and arrives first, so no other tab shows.
+4. Ask again where they are. All arrived: the group belongs to its new Space, and the journal forgets the origins. One is
+   missing: a second try, then all come back and the new desktop is removed.
+
+A crash between 2 and 4 is repaired by the guardian, from the journal. After 4, the desktop belongs to the user: neither the
+guardian nor a normal exit removes it.
+
+**What others do.** 250 ms after windows were cloaked or uncloaked, TabSpace asks where they are. If the whole group moved, it
+follows. If only some windows did, those leave the group, with their own size. TabSpace never moves them back.
+
+**The keyboard.** When a group leaves the current desktop, the next window there gets it, or the desktop itself. Giving it to a
+window of another desktop would take the user there.
+
 ## Dragging tabs and groups
 
 **Nothing changes before the release.** A carried tab stays in its group; only a card and a mark in the target bar show
@@ -126,6 +155,13 @@ what would happen. So Escape, a crash, a lost mouse or an application that close
 - A detached window takes the size written in the journal, adapted to the density of the screen where it is dropped.
 - A lone window dragged by its own title bar joins only if it really moved: resized, snapped, maximized or brought back by
   Escape, it stays out.
+- **Edges of the screen, by the bar** (`app/dock`): Windows snaps only the windows it moves itself. Handing the drag over to it
+  (`SC_MOVE`, even with the input state shared by `AttachThreadInput`) was tried: the move does not start, because the
+  button was pressed in another program. So TabSpace announces the place, then asks for a real maximized state at the top,
+  or gives half of the work area on the sides. It is **not** Windows Snap: no corners, no Snap layouts, no Snap assistant,
+  and Win+arrows does not see the group as snapped. The title bar and the keyboard keep all of that. The Windows setting
+  that turns snapping off is respected. An edge shared with another screen is only a way through.
+- A maximized window left behind another tab is restored at the end of the drag only: restored earlier, it would show.
 - In a merge, the active window keeps its place in the stacking order. It already has the keyboard, so Windows would not
   raise it again.
 
@@ -154,6 +190,10 @@ thumbnail with the card.
 13. **Show the bar before stacking anything under it.** Still hidden, it may be behind every other application, and the
     windows placed under it would go there too.
 14. **Inactive windows go where the active one is, never where it should be.** It may be slow, or frozen.
+15. **Never activate a window of another desktop** without a request to go there: Windows would change desktop.
+16. **A desktop is removed only if TabSpace created it for a move that failed.**
+17. **A pointer that appears is not a pointer that moves.** Windows announces a movement when a window opens under the mouse:
+    compare the positions before changing a selection.
 
 ## Data of version 0.1.0
 
@@ -173,7 +213,8 @@ run together, and the new program can give orders to a running 0.1.0. The format
 
 | Interface | Where | If it changes |
 |---|---|---|
-| `IVirtualDesktopManagerInternal`, application views | `spaces`, helper process | the "new desktop" command is greyed out |
+| `IVirtualDesktopManagerInternal`, application views | `spaces`, helper process | moving and creating are greyed out; going to a Space activates one of its windows instead; tabs are not concerned |
+| `Explorer\VirtualDesktops` (registry) | `spaces/layout` | the list of Spaces says that it is not available |
 | `AccentColor`, `ColorPrevalence` (registry) | `platform/theme` | `DwmGetColorizationColor` instead, or default colors |
 | `AppsUseLightTheme` (registry) | `platform/theme` | light theme, can be set by hand |
 
@@ -195,6 +236,6 @@ they are: too small, or too large.
 - **Split view**: see [docs/research/split-view.md](docs/research/split-view.md).
 - **Overview**: DWM thumbnails are already used for previews. It will read the groups without changing
   their model.
-- **Spaces for full-screen applications and VMs**: `Group` already carries the full-screen state; `spaces` is the only
-  module to extend.
+- **Spaces for full-screen applications and VMs**: see
+  [docs/research/fullscreen-spaces.md](docs/research/fullscreen-spaces.md).
 - **Spaces per screen**: Windows changes desktop on every screen at once. No documented solution.

@@ -40,6 +40,8 @@ pub(super) enum Why {
     Detached,
     Dissolved,
     Excluded,
+    /// Taken to another virtual desktop than its group, or shown on all of them.
+    Elsewhere,
 }
 
 impl App {
@@ -167,6 +169,8 @@ impl App {
         self.groups.push(Group {
             id,
             name: String::new(),
+            space: if tabs.active().cloaked() { 0 } else { self.here() },
+            travel: None,
             tabs,
             first: 0,
             bar: create_window("TabSpaceBar", WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW),
@@ -183,6 +187,8 @@ impl App {
             following: false,
             parked: None,
             landing: None,
+            docked: None,
+            regains: None,
             froze: None,
             watch: None,
             bar_shown: false,
@@ -193,12 +199,17 @@ impl App {
         });
         let g = self.groups.len() - 1;
         self.diary.note(&format!("group {id} created with {} windows", self.groups[g].tabs.len()));
-        self.groups[g].tabs.active().activate();
+        let lead = self.groups[g].tabs.active();
+        if !lead.cloaked() {
+            lead.activate();
+        }
         // The bar first: the inactive windows are stacked under it. Still hidden, it can be behind every other
         // application, and would take them there.
         self.show_bar(g, true);
         self.align(g);
         self.arm(g, Timer::Verify, SETTLE_MS);
+        // Its windows may come from several desktops.
+        self.watch_spaces();
         Some(id)
     }
 
@@ -391,6 +402,7 @@ impl App {
             Why::Detached => "detached by the user".into(),
             Why::Dissolved => "group dissolved".into(),
             Why::Excluded => "excluded application".into(),
+            Why::Elsewhere => "no longer on the desktop of its group".into(),
         };
         self.diary.note(&format!("left: {}: {what}", m.label()));
     }
@@ -435,20 +447,37 @@ impl App {
         }
     }
 
-    /// Makes a tab an independent window again. `place` receives the size it had before joining, for the density of
-    /// screen `m`.
-    pub(super) fn set_apart(&mut self, w: Win, place: impl FnOnce((i32, i32), Monitor) -> Rect, m: Monitor) {
+    /// A window leaves its group without any choice of the user there: it takes its own size back, and nothing comes to
+    /// the front.
+    pub(super) fn part(&mut self, w: Win, why: Why) {
         let Some(g) = self.group_of(w) else { return };
-        let frame = self.groups[g].frame;
-        let size = self.journal.entries.iter().find(|e| e.win == w).map_or((frame.w(), frame.h()), |e| {
+        let (frame, m) = (self.groups[g].frame, self.groups[g].monitor());
+        let size = self.own_size(w, m, frame);
+        self.leave(w, why);
+        if w.zoomed() {
+            w.unminimize();
+        }
+        w.place(bring_into(Rect::new(frame.l, frame.t, frame.l + size.0, frame.t + size.1), m.work), ZOrder::Keep);
+    }
+
+    /// Size a window had before joining, for the density of screen `m`.
+    fn own_size(&self, w: Win, m: Monitor, frame: Rect) -> (i32, i32) {
+        self.journal.entries.iter().find(|e| e.win == w).map_or((frame.w(), frame.h()), |e| {
             // Maximized or minimized, it still knows its normal size.
             let full = if e.show == Show::Normal { e.rect } else { e.normal };
             let (w, h) = w.visible_size(full);
             let dpi = Monitor::at_rect(full).dpi;
             let fit = |v: i32| (i64::from(v) * i64::from(m.dpi) / i64::from(dpi.max(1))) as i32;
             (fit(w), fit(h))
-        });
-        let to = place(size, m);
+        })
+    }
+
+    /// Makes a tab an independent window again. `place` receives the size it had before joining, for the density of
+    /// screen `m`.
+    pub(super) fn set_apart(&mut self, w: Win, place: impl FnOnce((i32, i32), Monitor) -> Rect, m: Monitor) {
+        let Some(g) = self.group_of(w) else { return };
+        let frame = self.groups[g].frame;
+        let to = place(self.own_size(w, m, frame), m);
         self.leave(w, Why::Detached);
         if w.zoomed() || w.minimized() {
             w.unminimize();
@@ -495,37 +524,6 @@ impl App {
         }
     }
 
-    /// Creates a virtual desktop and moves the whole group there. Depends on undocumented interfaces.
-    pub(super) fn send_to_new_space(&mut self, g: usize) {
-        let wins = self.groups[g].tabs.items().to_vec();
-        let Some(p) = Helper::prepare(&wins) else {
-            return self.spaces_failed("creating the desktop");
-        };
-        self.journal.desktops.push(p.desktop);
-        for (w, &from) in wins.iter().zip(&p.origins) {
-            if let Some(e) = self.journal.entries.iter_mut().find(|e| e.win == *w && e.desktop == 0) {
-                e.desktop = from;
-            }
-        }
-        if self.journal.save(&journal_path()).is_ok() {
-            let moves: Vec<(Win, u128)> = wins.iter().map(|&w| (w, p.desktop)).collect();
-            if !Helper::send(&moves) {
-                self.spaces_failed("moving to the desktop");
-            }
-        } else {
-            // Without the journal, nothing would guarantee the return of the windows.
-            self.journal.desktops.retain(|&d| d != p.desktop);
-            Helper::remove(&[p.desktop], 0);
-            self.notify("The recovery journal could not be written: the group was not moved.");
-        }
-    }
-
-    fn spaces_failed(&mut self, step: &str) {
-        self.spaces_ok = false;
-        self.diary.note(&format!("virtual desktops: failure or timeout ({step}); feature disabled"));
-        self.notify("Virtual desktops do not respond. Tabs keep working.");
-    }
-
     pub(super) fn quit(&mut self) {
         self.close_picker();
         self.save_session_for_good();
@@ -534,6 +532,7 @@ impl App {
             // SAFETY: bar of this thread, destroyed only once.
             unsafe { DestroyWindow(g.bar.hwnd()) };
         }
+        self.end_moves();
         recovery::recover(&self.journal, &self.diary);
         self.journal = Journal::default();
         self.save_journal();

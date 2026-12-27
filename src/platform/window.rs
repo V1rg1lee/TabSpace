@@ -25,7 +25,7 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LWIN,
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE,
     GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo,
-    GetMessagePos, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW,
+    GetMessagePos, GetShellWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW,
     GetWindowThreadProcessId, HICON, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed,
     PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE,
     SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING,
@@ -334,9 +334,13 @@ impl Win {
 
     /// An ordinary application window, as Alt+Tab would show.
     pub fn is_application(self) -> bool {
+        !self.cloaked() && self.is_application_somewhere()
+    }
+    /// Same, on any virtual desktop. Windows also hides there windows that nobody ever sees, such as those of suspended
+    /// applications: to be used only on windows known otherwise.
+    pub fn is_application_somewhere(self) -> bool {
         let ex = self.long(GWL_EXSTYLE);
         self.visible()
-            && !self.cloaked()
             && (self.owner().is_none() || ex & WS_EX_APPWINDOW != 0)
             && ex & (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) == 0
             && !matches!(self.class().as_str(), "Progman" | "WorkerW" | "Shell_TrayWnd" | "TabSpaceMenu")
@@ -545,6 +549,11 @@ pub fn windows_key_down() -> bool {
     [VK_LWIN, VK_RWIN].iter().any(|&k| unsafe { GetAsyncKeyState(k.into()) } < 0)
 }
 
+/// Window of the desktop itself, behind all the others.
+pub fn shell() -> Win {
+    // SAFETY: call without arguments.
+    Win::from_hwnd(unsafe { GetShellWindow() })
+}
 pub fn foreground() -> Win {
     // SAFETY: no argument.
     Win::from_hwnd(unsafe { GetForegroundWindow() })
@@ -587,11 +596,24 @@ pub fn top_at(x: i32, y: i32, skip: &[Win]) -> Option<Win> {
 
 /// Application windows, from top to bottom.
 pub fn applications() -> Vec<Win> {
+    let mut all = applications_somewhere();
+    all.retain(|w| !w.cloaked());
+    all
+}
+
+/// Windows that are not on screen but may be on another virtual desktop: see [`Win::is_application_somewhere`].
+pub fn applications_elsewhere() -> Vec<Win> {
+    let mut all = applications_somewhere();
+    all.retain(|w| w.cloaked());
+    all
+}
+
+fn applications_somewhere() -> Vec<Win> {
     unsafe extern "system" fn each(h: HWND, out: LPARAM) -> i32 {
         // SAFETY: `out` is the Vec given to EnumWindows below, alive during the whole call.
         let out = unsafe { &mut *(out as *mut Vec<Win>) };
         let w = Win::from_hwnd(h);
-        if w.is_application() {
+        if w.is_application_somewhere() {
             out.push(w);
         }
         1

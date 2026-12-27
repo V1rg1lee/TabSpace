@@ -55,6 +55,12 @@ impl App {
         // A maximized group will come back to its previous size.
         SavedGroup {
             name: g.name.clone(),
+            space: self
+                .layout
+                .iter()
+                .flat_map(Layout::desktops)
+                .find(|d| d.id == g.space)
+                .map(|d| session::Space { id: d.id, name: d.name.clone() }),
             active: g.tabs.active_index(),
             frame: g.maximized.map_or(g.frame, |m| m.before),
             slots,
@@ -77,7 +83,10 @@ impl App {
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
         all.extend(self.waiting.iter().filter(|a| a.gid.is_none()).map(|a| a.saved().clone()));
         let same = all.len() == self.written.len()
-            && all.iter().zip(&self.written).all(|(a, b)| (a.frame, &a.name, &a.slots) == (b.frame, &b.name, &b.slots));
+            && all
+                .iter()
+                .zip(&self.written)
+                .all(|(a, b)| (a.frame, &a.name, &a.space, &a.slots) == (b.frame, &b.name, &b.space, &b.slots));
         if same {
             // Written a little later, once for many changes: after a crash, the right tab comes back in front.
             if all.iter().zip(&self.written).any(|(a, b)| a.active != b.active) {
@@ -109,7 +118,8 @@ impl App {
         };
         let saved = session::parse(&text);
         let open: Vec<Slot> = win::applications().into_iter().filter_map(slot).collect();
-        self.waiting = session::plan(saved, &open, self.settings.regroup);
+        let elsewhere: Vec<Slot> = win::applications_elsewhere().into_iter().filter_map(slot).collect();
+        self.waiting = session::plan(saved, &open, &elsewhere, self.settings.regroup);
         for i in 0..self.waiting.len() {
             self.gather(i);
         }
@@ -121,14 +131,16 @@ impl App {
     /// Restores an awaited group if two of its windows are there.
     fn gather(&mut self, i: usize) {
         let a = &self.waiting[i];
-        let wins: Vec<Win> = a.members().into_iter().map(Win).filter(|w| w.is_application()).collect();
+        let wins: Vec<Win> = a.members().into_iter().map(Win).filter(|w| w.is_application_somewhere()).collect();
         if a.gid.is_none() && wins.len() > 1 {
-            let (active, frame, name) = (a.active().map(Win), a.frame(), a.saved().name.clone());
+            let (active, frame) = (a.active().map(Win), a.frame());
+            let (name, space) = (a.saved().name.clone(), a.saved().space.clone());
             let frame = bring_into(frame, Monitor::at_rect(frame).work);
             let gid = self.form(&wins, active, Some(frame));
             if let Some(g) = gid.and_then(|id| self.index(id)) {
                 self.groups[g].name = name;
                 self.render(g);
+                self.back_to_space(g, space.as_ref());
             }
             self.waiting[i].gid = gid;
         }
@@ -165,7 +177,7 @@ impl App {
     pub(super) fn reform(&mut self) {
         let Some(saved) = self.dissolved.take() else { return };
         let open: Vec<Slot> = win::applications().into_iter().filter_map(slot).collect();
-        for a in session::plan(vec![saved], &open, Regroup::SameWindows) {
+        for a in session::plan(vec![saved], &open, &[], Regroup::SameWindows) {
             self.waiting.push(a);
             let i = self.waiting.len() - 1;
             self.gather(i);
@@ -182,7 +194,12 @@ impl App {
         }
         let Some(s) = slot(w).filter(|s| !self.settings.excludes(&s.exe)) else { return };
         let rule = self.settings.regroup;
-        let found = self.waiting.iter_mut().enumerate().find_map(|(i, a)| a.offer(&s, rule).map(|at| (i, at)));
+        // A group of another Space cannot take a window that opens here.
+        let here = self.here();
+        let apart: Vec<u32> = self.groups.iter().filter(|g| g.space != 0 && g.space != here).map(|g| g.id).collect();
+        let near = |a: &Awaited| a.gid.is_none_or(|id| !apart.contains(&id));
+        let mut near = self.waiting.iter_mut().enumerate().filter(|(_, a)| near(a));
+        let found = near.find_map(|(i, a)| a.offer(&s, rule).map(|at| (i, at)));
         let Some((i, at)) = found else { return };
         self.diary.note(&format!("awaited window is back: window {} {}", w.0, stem(&s.exe)));
         if let Some(g) = self.waiting[i].gid.and_then(|id| self.index(id)) {

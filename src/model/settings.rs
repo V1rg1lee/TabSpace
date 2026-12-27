@@ -1,5 +1,8 @@
 //! Settings: a `key = value` text file, readable and editable by hand.
 
+use crate::model::shortcut::{Action, Shortcut};
+use crate::model::tabs::Ends;
+
 /// Colors of the interface.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ThemeChoice {
@@ -45,6 +48,14 @@ pub struct Settings {
     pub bar: BarSize,
     pub regroup: Regroup,
     pub hotkeys: bool,
+    /// Shortcut of each action of [`Action::ALL`], in the same order.
+    shortcuts: [Option<Shortcut>; Action::ALL.len()],
+    /// What the next tab is, once at the last one.
+    pub ends: Ends,
+    /// Go to the other Space with a group that is moved there.
+    pub follow: bool,
+    /// Send the groups restored at startup back to the Space where they were.
+    pub to_spaces: bool,
     /// Preview of a tab when the pointer rests on it.
     pub previews: bool,
     /// Names of executables in lower case, sorted.
@@ -59,6 +70,10 @@ impl Default for Settings {
             bar: BarSize::default(),
             regroup: Regroup::default(),
             hotkeys: true,
+            shortcuts: Action::ALL.map(|a| Shortcut::parse(a.2)),
+            ends: Ends::default(),
+            follow: false,
+            to_spaces: false,
             previews: true,
             excluded: Vec::new(),
             unknown: Vec::new(),
@@ -76,6 +91,7 @@ const THEMES: [(&str, ThemeChoice); 3] =
 const BARS: [(&str, BarSize); 2] = [("normal", BarSize::Normal), ("compact", BarSize::Compact)];
 const REGROUPS: [(&str, Regroup); 3] =
     [("applications", Regroup::Applications), ("same-windows", Regroup::SameWindows), ("no", Regroup::Never)];
+const ENDS: [(&str, Ends); 2] = [("yes", Ends::Wrap), ("no", Ends::Stop)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
 
 /// Words of version 0.1.0, still understood so that existing files keep their meaning. Never written.
@@ -125,11 +141,14 @@ impl Settings {
                 "regroup" => read(&REGROUPS, word, &mut s.regroup),
                 "hotkeys" => read(&SWITCH, word, &mut s.hotkeys),
                 "previews" => read(&SWITCH, word, &mut s.previews),
+                "wrap" => read(&ENDS, word, &mut s.ends),
+                "follow-moved-group" => read(&SWITCH, word, &mut s.follow),
+                "restore-spaces" => read(&SWITCH, word, &mut s.to_spaces),
                 "exclude" if !word.is_empty() => {
                     s.exclude(value);
                     true
                 }
-                _ => false,
+                name => s.set_shortcut(name, word),
             };
             if !known {
                 s.unknown.push(line.to_owned());
@@ -145,13 +164,23 @@ impl Settings {
              # bar: normal, compact\nbar = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\
+             # wrap: the first tab comes after the last one\nwrap = {}\n\
+             # follow-moved-group: go to the Space where a group is moved\nfollow-moved-group = {}\n\
+             # restore-spaces at startup: a restored group goes back to its Space, if it still exists\n\
+             restore-spaces = {}\n\
              # previews: a tab shows its window when the pointer rests on it\npreviews = {}\n\
+             # Shortcuts, such as Ctrl+Alt+Right or Win+F6, or none. They need Ctrl, Alt or Win, or a key from F1 to F24.\n\
+             {}\
              # One line `exclude = program.exe` per application never to be grouped.\n",
             name(&THEMES, &self.theme),
             name(&BARS, &self.bar),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
+            name(&ENDS, &self.ends),
+            name(&SWITCH, &self.follow),
+            name(&SWITCH, &self.to_spaces),
             name(&SWITCH, &self.previews),
+            Action::ALL.map(|a| format!("{} = {}\n", a.1, self.keys(a.0))).concat(),
         );
         for e in &self.excluded {
             t += &format!("exclude = {e}\n");
@@ -160,6 +189,22 @@ impl Settings {
             t += &format!("{u}\n");
         }
         t
+    }
+
+    pub fn shortcut(&self, a: Action) -> Option<Shortcut> {
+        self.shortcuts[a as usize]
+    }
+    /// Shortcut of an action as text, `none` without one.
+    pub fn keys(&self, a: Action) -> String {
+        self.shortcut(a).map_or_else(|| "none".to_owned(), |s| s.to_string())
+    }
+    fn set_shortcut(&mut self, name: &str, word: &str) -> bool {
+        let Some(i) = Action::ALL.iter().position(|a| a.1 == name) else { return false };
+        let new = Shortcut::parse(word);
+        if new.is_some() || word == "none" {
+            self.shortcuts[i] = new;
+        }
+        new.is_some() || word == "none"
     }
 
     pub fn excluded(&self) -> &[String] {
@@ -199,6 +244,25 @@ mod tests {
         let s = Settings::parse("\u{feff}theme = purple\nBAR = Compact\n");
         assert_eq!((s.theme, s.bar), (ThemeChoice::System, BarSize::Compact));
         assert!(s.to_text().contains("theme = purple"));
+    }
+
+    #[test]
+    fn shortcuts_can_be_changed_removed_and_survive_a_mistake() {
+        let s = Settings::parse("next-tab = win+alt+pagedown\nspaces = none\nquit = Q\nwrap = no\n");
+        let keys = |a| s.keys(a);
+        assert_eq!((keys(Action::NextTab), keys(Action::Spaces)), ("Alt+Win+PageDown".into(), "none".into()));
+        assert_eq!(keys(Action::Quit), "Ctrl+Alt+Shift+Q", "a letter alone is refused");
+        assert!(s.to_text().contains("quit = Q"), "and stays in the file for the user to see");
+        assert_eq!(s.ends, Ends::Stop);
+        assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+
+    #[test]
+    fn a_file_of_0_2_0_keeps_its_meaning_and_gets_the_new_defaults() {
+        let s = Settings::parse("theme = dark\nhotkeys = no\npreviews = no\nexclude = game.exe\n");
+        assert_eq!((s.theme, s.hotkeys, s.previews, s.excludes("game.exe")), (ThemeChoice::Dark, false, false, true));
+        let new = Settings::default();
+        assert_eq!((s.ends, s.follow, s.to_spaces, s.shortcuts), (new.ends, false, false, new.shortcuts));
     }
 
     #[test]

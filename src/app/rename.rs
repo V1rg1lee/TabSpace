@@ -1,4 +1,4 @@
-//! Name of a group, typed in its bar.
+//! Name of a group, typed in its bar, or of a Space, typed in the navigator.
 //!
 //! The text field is the one of Windows: selection, clipboard, input methods and screen readers work in it.
 
@@ -33,14 +33,27 @@ thread_local! {
     static FIELD: Cell<HWND> = const { Cell::new(ptr::null_mut()) };
 }
 
+/// What gets the name.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Named {
+    Group(u32),
+    Space(u128),
+}
+
 /// Open field, closed with its value.
 #[derive(Debug)]
 pub(super) struct Rename {
-    gid: u32,
+    of: Named,
     frame: Win,
     field: Win,
     /// Holds the font of the field.
     _font: Canvas,
+}
+
+impl Rename {
+    pub(super) fn has_keyboard(&self) -> bool {
+        win::foreground() == self.frame
+    }
 }
 
 impl Drop for Rename {
@@ -95,22 +108,28 @@ pub(super) fn verdict(m: &MSG) -> Option<bool> {
 impl App {
     /// Opens the field over the name of a group.
     pub(super) fn rename(&mut self, g: usize) {
-        self.end_rename(false);
         let gr = &self.groups[g];
         let Some(bar) = gr.bar.rect().filter(|_| gr.bar_shown) else { return };
         let (strip, dpi) = gr.strip(self.settings.bar);
+        let at = (bar.l + scale(6, dpi), bar.t + strip.h() / 2);
+        self.open_field(Named::Group(gr.id), at, dpi, &gr.name.clone());
+    }
+
+    /// Opens the field on this text. `at`: middle of its left side.
+    pub(super) fn open_field(&mut self, of: Named, at: (i32, i32), dpi: u32, text: &str) {
+        self.end_rename(false);
         let (s, th) = (|v| scale(v, dpi), self.theme);
         let swap = |c: u32| (c & 0xff) << 16 | (c & 0xff00) | (c >> 16 & 0xff);
         // SAFETY: calls without pointer.
         let (brush, border) = unsafe { (CreateSolidBrush(swap(th.tab)), CreateSolidBrush(swap(th.accent))) };
         PAINT.set(Some(Paint { text: swap(th.text), back: swap(th.tab), brush, border }));
         let frame = create_window("TabSpaceRename", WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
-        let (l, h) = (bar.l + s(6), s(26));
-        let t = bar.t + (strip.h() - h) / 2;
+        let h = s(26);
+        let (l, t) = (at.0, at.1 - h / 2);
         frame.place_own(Rect::new(l, t, l + s(WIDTH), t + h), ZOrder::Keep);
         let font = Canvas::new(1, 1, dpi);
         let style = WS_CHILD | WS_VISIBLE | ES_AUTOHSCROLL as u32;
-        let (class, text) = (wide("EDIT"), wide(&gr.name));
+        let (class, text) = (wide("EDIT"), wide(text));
         // SAFETY: strings alive during the calls, windows of this thread.
         let field = unsafe {
             let field = CreateWindowExW(
@@ -137,7 +156,7 @@ impl App {
         frame.activate();
         // SAFETY: window of this thread.
         unsafe { SetFocus(field.hwnd()) };
-        self.rename = Some(Rename { gid: gr.id, frame, field, _font: font });
+        self.rename = Some(Rename { of, frame, field, _font: font });
     }
 
     /// Closes the field, if it is open, and gives the keyboard back to the application.
@@ -146,15 +165,27 @@ impl App {
         let mut text = [0u16; 64];
         // SAFETY: the length given is that of the buffer.
         let n = unsafe { GetWindowTextW(r.field.hwnd(), text.as_mut_ptr(), text.len() as i32) };
-        let had_keyboard = win::foreground() == r.frame;
-        let gid = r.gid;
+        let had_keyboard = r.has_keyboard();
+        let (of, name) = (r.of, String::from_utf16_lossy(&text[..n.max(0) as usize]));
         drop(r);
-        let Some(g) = self.index(gid) else { return };
-        if keep {
-            self.set_name(g, &String::from_utf16_lossy(&text[..n.max(0) as usize]));
-        }
-        if had_keyboard {
-            self.groups[g].tabs.active().activate();
+        match of {
+            Named::Group(gid) => {
+                let Some(g) = self.index(gid) else { return };
+                if keep {
+                    self.set_name(g, &name);
+                }
+                if had_keyboard {
+                    self.groups[g].tabs.active().activate();
+                }
+            }
+            Named::Space(id) if keep => {
+                let name = session::clean_name(&name);
+                let same = self.layout.iter().flat_map(Layout::desktops).any(|d| d.id == id && d.name == name);
+                if !same {
+                    self.ask(move || space::Reply::Renamed(Helper::rename(id, &name)));
+                }
+            }
+            Named::Space(_) => {}
         }
     }
 

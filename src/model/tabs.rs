@@ -7,6 +7,14 @@ pub enum Step {
     Previous,
 }
 
+/// What comes after the last tab, and before the first one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Ends {
+    #[default]
+    Wrap,
+    Stop,
+}
+
 /// Non-empty sequence of tabs, exactly one of which is active.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Tabs<T> {
@@ -53,12 +61,14 @@ impl<T: Copy + PartialEq> Tabs<T> {
             _ => false,
         }
     }
-    /// Neighbouring tab, wrapping around at both ends.
-    pub fn neighbour(&self, step: Step) -> T {
-        let n = self.items.len();
-        let i = match step {
-            Step::Next => (self.active + 1) % n,
-            Step::Previous => (self.active + n - 1) % n,
+    /// Neighbouring tab. After the last one comes the first if `ends` says so, else nothing changes.
+    pub fn neighbour(&self, step: Step, ends: Ends) -> T {
+        let (n, last) = (self.items.len(), self.items.len() - 1);
+        let i = match (step, ends) {
+            (Step::Next, Ends::Stop) => (self.active + 1).min(last),
+            (Step::Previous, Ends::Stop) => self.active.saturating_sub(1),
+            (Step::Next, Ends::Wrap) => (self.active + 1) % n,
+            (Step::Previous, Ends::Wrap) => (self.active + last) % n,
         };
         self.items[i]
     }
@@ -169,11 +179,16 @@ mod tests {
     #[test]
     fn stepping_wraps_and_returns() {
         let mut t = Tabs::new(&[1, 2, 3]).expect("not empty");
-        assert_eq!(t.neighbour(Step::Previous), 3);
+        assert_eq!(t.neighbour(Step::Previous, Ends::Wrap), 3);
+        assert_eq!(t.neighbour(Step::Previous, Ends::Stop), 1);
         for _ in 0..3 {
-            t.activate(t.neighbour(Step::Next));
+            t.activate(t.neighbour(Step::Next, Ends::Wrap));
         }
         assert_eq!(t.active(), 1);
+        for _ in 0..5 {
+            t.activate(t.neighbour(Step::Next, Ends::Stop));
+        }
+        assert_eq!(t.active(), 3, "stops at the last tab");
     }
 
     #[test]

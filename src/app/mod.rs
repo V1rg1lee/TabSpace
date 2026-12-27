@@ -7,15 +7,18 @@
 mod bar;
 mod card;
 mod commands;
+mod dock;
 mod drag;
 mod groups;
 pub mod guard;
 mod menu;
+mod navigator;
 mod persist;
 mod picker;
 mod placement;
 mod registry;
 mod rename;
+mod space;
 mod steer;
 mod watch;
 
@@ -24,6 +27,7 @@ use crate::model::geom::{
 };
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
 use crate::model::settings::{BarSize, Regroup, Settings, ThemeChoice};
+use crate::model::shortcut::Action;
 use crate::model::tabs::{Step, Tabs};
 use crate::platform::gfx::{Align, Canvas, Face};
 use crate::platform::icon;
@@ -33,11 +37,13 @@ use crate::recovery;
 use crate::recovery::diary::Diary;
 use crate::recovery::isolation;
 use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
-use crate::spaces::Helper;
+use crate::spaces::{Helper, Layout};
 use card::{Card, Picture};
+use dock::{Docked, Goal, Home, Landing};
 use drag::Guest;
 use groups::Why;
 use menu::{Choice, Menu};
+use navigator::Navigator;
 use picker::Picker;
 use registry::{Asked, Member, Registry};
 use rename::Rename;
@@ -50,7 +56,7 @@ use std::time::{Duration, Instant};
 use std::{fs, mem, ptr};
 use steer::Steer;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
-use windows_sys::Win32::Graphics::Gdi::ValidateRect;
+use windows_sys::Win32::Graphics::Gdi::{COLOR_HIGHLIGHT, HBRUSH, ValidateRect};
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
@@ -58,11 +64,11 @@ use windows_sys::Win32::System::Threading::SetProcessShutdownParameters;
 use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
 use windows_sys::Win32::UI::Controls::WM_MOUSELEAVE;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, MOD_SHIFT, RegisterHotKey, ReleaseCapture, SetCapture, TME_LEAVE,
-    TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VK_DOWN, VK_LEFT, VK_RIGHT,
+    MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, MOD_SHIFT, MOD_WIN, RegisterHotKey, ReleaseCapture, SetCapture, TME_LEAVE,
+    TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VK_DOWN,
 };
 use windows_sys::Win32::UI::Shell::{
-    NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW, Shell_NotifyIconW,
+    NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NIM_MODIFY, NOTIFYICONDATAW, Shell_NotifyIconW,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CREATESTRUCTW, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow,
@@ -95,6 +101,8 @@ const FROZEN_MS: u32 = 250;
 const LANDING: Duration = Duration::from_millis(1000);
 const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
+/// Identifier of the first shortcut of the settings. Those before are taken for a moment, such as Escape.
+const FIRST_KEY: usize = 16;
 /// Class of the window that receives the orders of the command line.
 pub fn control_class() -> String {
     instance_name("TabSpaceControl")
@@ -117,6 +125,8 @@ enum Shared {
     Preview = 1,
     /// The active tabs are worth writing down.
     Active = 2,
+    /// Something moved between the desktops.
+    Space = 3,
 }
 
 #[derive(Debug)]
@@ -139,6 +149,7 @@ enum Event {
     TaskbarCreated,
     Theme,
     Picker(u32, usize, i32, i32),
+    Navigator(u32, usize, i32, i32),
     /// Windows wants the card drawn again.
     PaintCard,
     /// End of the edition of a name, kept or not.
@@ -148,6 +159,9 @@ enum Event {
     Chosen(Menu, Option<Choice>),
     Display,
     Guard(guard::News),
+    /// The desktops changed.
+    Desktops,
+    Space(space::Reply),
     /// End of the Windows session announced (true) or cancelled (false).
     Ending(bool),
 }
@@ -170,7 +184,8 @@ enum Drag {
     /// away from the bar.
     Tab { gid: u32, win: Win, x: i32, y: i32, home: usize, moving: bool, out: bool },
     /// Empty part of the bar: the whole group follows the pointer.
-    Group { gid: u32, x: i32, y: i32, from: Rect },
+    /// It was at `from` when the pointer was at (x, y).
+    Group { gid: u32, x: i32, y: i32, from: Rect, home: Home },
 }
 
 /// Window just detached, on its way to its place.
@@ -193,6 +208,9 @@ struct Group {
     id: u32,
     /// Given by the user, empty if none.
     name: String,
+    /// Virtual desktop of its windows, 0 if unknown, or if they are shown on all desktops.
+    space: u128,
+    travel: Option<space::Travel>,
     tabs: Tabs<Win>,
     /// First tab shown, when the bar is too short for all.
     first: usize,
@@ -216,7 +234,10 @@ struct Group {
     /// Window being dragged, or frozen, while all the others wait off-screen.
     parked: Option<Win>,
     /// Bar released: the active window still has to reach its last place.
-    landing: Option<Instant>,
+    landing: Option<Landing>,
+    docked: Option<Docked>,
+    /// Size to give the active window once it is no longer maximized: its borders are not the same before.
+    regains: Option<(i32, i32)>,
     /// When the active application was seen to stop responding.
     froze: Option<Instant>,
     watch: Option<watch::Watch>,
@@ -286,16 +307,21 @@ struct App {
     written: Vec<SavedGroup>,
     /// Windows is ending the session, or we are quitting: remembered groups no longer change.
     ending: bool,
-    /// False after a failure of the internal interfaces: the command is then greyed out.
+    /// Virtual desktops, `None` if Windows tells nothing about them.
+    layout: Option<Layout>,
+    /// False after a failure of the helper: the commands that need it are then greyed out.
     spaces_ok: bool,
     drag: Option<Drag>,
     /// Window moved by `drag`, at the pace of its application.
     steer: Option<Steer>,
     picker: Option<Picker>,
+    navigator: Option<Navigator>,
     /// Window outside any group being moved by the user.
     guest: Option<Guest>,
     /// Card of the dragged tab, or preview of the tab under the pointer.
     card: Option<Card>,
+    /// Edge of the screen where the dragged group would go.
+    dock: Option<dock::Preview>,
     loose: Option<Loose>,
     rename: Option<Rename>,
     /// Last group dissolved, in case it was a mistake.
@@ -385,6 +411,24 @@ unsafe extern "system" fn card_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LR
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+unsafe extern "system" fn dock_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    // SAFETY: arguments received as they are from Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
+unsafe extern "system" fn navigator_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    match m {
+        WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_ACTIVATE => {
+            let (x, y) = low(l);
+            dispatch(Event::Navigator(m, w, x, y));
+            return 0;
+        }
+        _ => {}
+    }
+    // SAFETY: arguments received as they are from Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
 unsafe extern "system" fn picker_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_ACTIVATE => {
@@ -412,6 +456,12 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         WM_SETTINGCHANGE | WM_SYSCOLORCHANGE | WM_DWMCOLORIZATIONCOLORCHANGED => dispatch(Event::Theme),
         WM_DISPLAYCHANGE => dispatch(Event::Display),
         guard::GUARD => dispatch(Event::Guard(guard::News::from_wparam(w))),
+        space::CHANGED => dispatch(Event::Desktops),
+        space::REPLY => {
+            while let Some(r) = space::next_reply() {
+                dispatch(Event::Space(r));
+            }
+        }
         WM_QUERYENDSESSION => {
             dispatch(Event::Ending(true));
             return 1;
@@ -531,15 +581,17 @@ impl App {
             Event::Bar(m, bar, at, screen) => return self.on_bar(m, bar, at, screen),
             Event::Captured(m, at) => self.on_captured(m, at),
             Event::Timer(id) => self.on_timer(id),
-            Event::Hotkey(id) => match id {
-                1 => self.step(Step::Next),
-                2 => self.step(Step::Previous),
-                3 => self.open_picker(None, &[]),
-                4 => self.quit(),
-                5 => self.shift(Step::Next),
-                drag::ESCAPE => self.cancel_drag(),
-                8 => return self.list_tabs(),
-                _ => self.shift(Step::Previous),
+            Event::Hotkey(drag::ESCAPE) => self.cancel_drag(),
+            Event::Hotkey(id) => match Action::ALL.get(id.wrapping_sub(FIRST_KEY)).map(|a| a.0) {
+                Some(Action::NextTab) => self.step(Step::Next),
+                Some(Action::PreviousTab) => self.step(Step::Previous),
+                Some(Action::MoveTabRight) => self.shift(Step::Next),
+                Some(Action::MoveTabLeft) => self.shift(Step::Previous),
+                Some(Action::ListTabs) => return self.list_tabs(),
+                Some(Action::NewGroup) => self.open_picker(None, &[]),
+                Some(Action::Spaces) => self.open_navigator(),
+                Some(Action::Quit) => self.quit(),
+                None => {}
             },
             Event::Command(c) => self.command(&c),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
@@ -548,6 +600,7 @@ impl App {
             Event::TaskbarCreated => {
                 self.tray(NIM_ADD);
                 self.spaces_ok = true;
+                self.watch_spaces();
             }
             Event::Moved => {
                 if let Some(g) = self.groups.iter().position(|g| g.watch.is_some()) {
@@ -570,6 +623,8 @@ impl App {
             }
             Event::Display => self.on_display(),
             Event::Guard(news) => self.on_guard(news),
+            Event::Desktops => self.on_desktops(),
+            Event::Space(r) => self.on_reply(r),
             Event::Ending(on) => {
                 if !self.ending {
                     self.save_session_for_good();
@@ -587,6 +642,7 @@ impl App {
                 (0..self.groups.len()).for_each(|g| self.arm(g, Timer::Settle, SETTLE_MS));
             }
             Event::Picker(m, w, x, y) => self.on_picker(m, w, x, y),
+            Event::Navigator(m, w, x, y) => self.on_navigator(m, w, x, y),
             Event::PaintCard => self.card.iter().for_each(Card::paint),
             Event::Rename(keep) => self.end_rename(keep),
             Event::Wheel(bar, up) => self.scroll(bar, up),
@@ -602,25 +658,26 @@ impl App {
 
     /// Takes or gives back the keyboard shortcuts, depending on the setting.
     fn bind_keys(&self) {
-        let mods = MOD_CONTROL | MOD_ALT;
-        // No digits: on a French keyboard, AltGr is Ctrl+Alt and types # { [ | @ ].
-        let keys = [
-            (1, mods, VK_RIGHT, "Ctrl+Alt+Right"),
-            (2, mods, VK_LEFT, "Ctrl+Alt+Left"),
-            (3, mods | MOD_NOREPEAT, b'G'.into(), "Ctrl+Alt+G"),
-            (4, mods | MOD_SHIFT | MOD_NOREPEAT, b'Q'.into(), "Ctrl+Alt+Shift+Q"),
-            (5, mods | MOD_SHIFT, VK_RIGHT, "Ctrl+Alt+Shift+Right"),
-            (6, mods | MOD_SHIFT, VK_LEFT, "Ctrl+Alt+Shift+Left"),
-            (8, mods | MOD_NOREPEAT, VK_DOWN, "Ctrl+Alt+Down"),
-        ];
         let mut taken = Vec::new();
-        for (id, mods, key, name) in keys {
-            // SAFETY: calls without pointer on our window.
-            unsafe {
-                UnregisterHotKey(self.control.hwnd(), id);
-                if self.settings.hotkeys && RegisterHotKey(self.control.hwnd(), id, mods, key.into()) == 0 {
-                    taken.push(name);
-                }
+        for (i, (action, ..)) in Action::ALL.into_iter().enumerate() {
+            let id = (FIRST_KEY + i) as i32;
+            // SAFETY: call without pointer on our window.
+            unsafe { UnregisterHotKey(self.control.hwnd(), id) };
+            let Some(s) = self.settings.shortcut(action).filter(|_| self.settings.hotkeys) else { continue };
+            // Kept pressed, the keys go through the tabs. Everything else happens once.
+            let repeats =
+                matches!(action, Action::NextTab | Action::PreviousTab | Action::MoveTabRight | Action::MoveTabLeft);
+            let held = [
+                (s.ctrl, MOD_CONTROL),
+                (s.alt, MOD_ALT),
+                (s.shift, MOD_SHIFT),
+                (s.win, MOD_WIN),
+                (!repeats, MOD_NOREPEAT),
+            ];
+            let mods = held.iter().filter(|h| h.0).fold(0, |all, h| all | h.1);
+            // SAFETY: idem.
+            if unsafe { RegisterHotKey(self.control.hwnd(), id, mods, s.key.into()) } == 0 {
+                taken.push(s.to_string());
             }
         }
         if !taken.is_empty() {
@@ -656,7 +713,10 @@ impl App {
     fn on_window(&mut self, ev: u32, w: Win) {
         if ev == EVENT_SYSTEM_FOREGROUND {
             self.sweep();
-            self.end_rename(true);
+            // An event may be late: another window had the keyboard just before the field opened.
+            if self.rename.as_ref().is_some_and(|r| !r.has_keyboard()) {
+                self.end_rename(true);
+            }
             let w = root_owner(w);
             if let Some((_, t)) = self.pending.take_if(|p| p.0 == w) {
                 if self.stats.switches.len() < 1000 {
@@ -718,6 +778,9 @@ impl App {
             self.arm(g, Timer::Verify, SETTLE_MS);
             return;
         }
+        if matches!(ev, EVENT_OBJECT_CLOAKED | EVENT_OBJECT_UNCLOAKED) {
+            self.watch_spaces();
+        }
         let active = self.groups[g].tabs.active() == w;
         match ev {
             EVENT_OBJECT_DESTROY => self.leave(w, Why::Destroyed),
@@ -753,7 +816,7 @@ impl App {
                 self.groups[g].settling = false;
                 self.park(g);
             }
-            EVENT_SYSTEM_MOVESIZEEND if active && self.dropped_by_title(g, w) => {}
+            EVENT_SYSTEM_MOVESIZEEND if active && (self.dropped_by_title(g, w) || self.undocked_by_title(g, w)) => {}
             // The active tab may have changed during the drag.
             EVENT_SYSTEM_MOVESIZEEND if active || self.groups[g].interactive => self.drop_group(g),
             EVENT_SYSTEM_MINIMIZESTART if !self.groups[g].minimized => {
@@ -794,7 +857,9 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 5] = [
+    let classes: [(&str, Proc); 7] = [
+        ("TabSpaceNavigator", navigator_proc),
+        ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
         ("TabSpaceCard", card_proc),
         ("TabSpacePicker", picker_proc),
@@ -809,6 +874,8 @@ pub fn run() {
                 lpfnWndProc: Some(proc),
                 hInstance: GetModuleHandleW(ptr::null()),
                 hCursor: LoadCursorW(ptr::null_mut(), IDC_ARROW),
+                // Seen only in the announced place of a group: the other windows are drawn entirely.
+                hbrBackground: (COLOR_HIGHLIGHT + 1) as usize as HBRUSH,
                 lpszClassName: name.as_ptr(),
                 ..Default::default()
             };
@@ -832,12 +899,15 @@ pub fn run() {
         waiting: Vec::new(),
         written: Vec::new(),
         ending: false,
+        layout: Layout::read(),
         spaces_ok: true,
         drag: None,
         steer: None,
         picker: None,
+        navigator: None,
         guest: None,
         card: None,
+        dock: None,
         loose: None,
         rename: None,
         dissolved: None,
@@ -850,6 +920,7 @@ pub fn run() {
         stats: Stats::default(),
     };
     guard::keep(control);
+    crate::spaces::watch(control, space::CHANGED);
     app.tray(NIM_ADD);
     app.bind_keys();
     // SAFETY: call without pointer. Asks to be told about the end of the session before other programs:
