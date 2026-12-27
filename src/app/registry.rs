@@ -234,6 +234,12 @@ impl Registry {
     pub fn expected_restore(&mut self, w: Win) -> bool {
         self.members.get_mut(&w).is_some_and(|m| pending(m.restoring.take()) | pending(m.unzooming.take()))
     }
+    /// True if a window is minimized without a recent request of TabSpace: the user has just done it. Windows says so only
+    /// once the application is done with its own work.
+    pub fn put_down(&self, w: Win) -> bool {
+        let asked = |m: &Member| [m.minimizing, m.restoring, m.unzooming].into_iter().any(pending);
+        w.minimized() && self.members.get(&w).is_some_and(|m| !asked(m))
+    }
     /// True if a window is minimized or going to be.
     pub fn going_down(&self, w: Win) -> bool {
         w.minimized() || self.members.get(&w).is_some_and(|m| pending(m.minimizing))

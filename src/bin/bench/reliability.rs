@@ -36,7 +36,7 @@ pub fn control() -> Win {
     Win::from_hwnd(unsafe { FindWindowW(win::wide(&tabspace::app::control_class()).as_ptr(), std::ptr::null()) })
 }
 
-fn tell(message: u32, w: usize) {
+pub fn tell(message: u32, w: usize) {
     let mut out = 0;
     // SAFETY: message without pointer to the control window of the bench's TabSpace.
     unsafe { SendMessageTimeoutW(control().hwnd(), message, w, 0, SMTO_ABORTIFHUNG, 2000, &mut out) };
@@ -327,6 +327,42 @@ pub fn close_cross() -> Check {
     Ok(())
 }
 
+/// A busy application is minimized just when TabSpace checks the group: Windows announces it only once the application has
+/// handled the change. It must not be called back, nor minimized again when the user wants it.
+pub fn minimize_unannounced() -> Check {
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &["late=200"]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+    let p = Instance::start();
+    let all = [a.win, b.win, c.win];
+    order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
+    steady()?;
+    for ms in (20..=140).step_by(20) {
+        let g = steady()?;
+        let place = |w: Win| g.tabs.iter().position(|t| t.0 == w).ok_or("tab lost");
+        for w in [b.win, a.win] {
+            let (x, y) = g.tab_point(place(w)?);
+            click(x, y);
+            ensure!(until(|| win::foreground() == w), "{ms} ms: tab not in use");
+        }
+        pause(ms);
+        a.win.show_async(SW_MINIMIZE);
+        ensure!(until(|| a.win.minimized()), "{ms} ms: not minimized");
+        ensure!(!dragging::until_ms(600, || !a.win.minimized()), "{ms} ms: called back");
+        ensure!(all.iter().all(|w| w.minimized()), "{ms} ms: only one minimized");
+        a.win.show_async(SW_RESTORE);
+        ensure!(until(|| all.iter().all(|w| !w.minimized())), "{ms} ms: incomplete return");
+        pause(500);
+        ensure!(all.iter().all(|w| !w.minimized()), "{ms} ms: minimized again");
+        // Restored by another program, it may come back behind a window of the user.
+        raise(a.win);
+        let v = a.win.visible_rect().unwrap_or_default();
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+    }
+    drop(p);
+    Ok(())
+}
+
 /// Minimizations at any moment, with a slow application: none stays on screen.
 pub fn minimize_storm() -> Check {
     let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
@@ -475,8 +511,6 @@ impl Isolated {
         let home = sp.current().ok_or("virtual desktops unavailable")?;
         let theirs = win::applications().into_iter().map(|w| (w, w.rect(), w.minimized())).collect();
         let here = sp.create().ok_or("desktop not created")?;
-        // Noted on disk: an interrupted test must not leave this desktop to the user.
-        let _ = fs::write(temporary_path(), format!("{here:x} {home:x}"));
         let it = Self { sp, home, here, theirs };
         ensure!(it.go(here), "temporary desktop out of reach");
         pause(300);
@@ -497,48 +531,8 @@ impl Isolated {
 impl Drop for Isolated {
     fn drop(&mut self) {
         self.go(self.home);
-        if self.sp.remove(self.here, self.home) {
-            let _ = fs::remove_file(temporary_path());
-        }
+        self.sp.remove(self.here, self.home);
     }
-}
-
-fn temporary_path() -> PathBuf {
-    // Beside the state folders, which are never the same twice: the next run must find it.
-    env::temp_dir().join("tabspace-tests").join("test-desktop.txt")
-}
-
-/// Removes the temporary desktop of an interrupted test, if one is left.
-pub fn remove_leftover_desktop() {
-    let Ok(text) = fs::read_to_string(temporary_path()) else { return };
-    let ids: Vec<u128> = text.split_whitespace().filter_map(|s| u128::from_str_radix(s, 16).ok()).collect();
-    if let [here, home] = ids[..] {
-        let sp = Spaces::open();
-        // Windows brings the user and any window of theirs back to the initial desktop.
-        println!("temporary desktop removed: {}", sp.remove(here, home));
-    }
-    let _ = fs::remove_file(temporary_path());
-}
-
-/// Removes the desktops named in `BENCH_DESKTOPS`, only if they are empty and not in front.
-pub fn remove_empty_desktops() -> Check {
-    unsafe extern "system" fn each(h: windows_sys::Win32::Foundation::HWND, out: isize) -> i32 {
-        // SAFETY: `out` is the Vec given to EnumWindows, alive during the call.
-        unsafe { (*(out as *mut Vec<Win>)).push(Win::from_hwnd(h)) };
-        1
-    }
-    let mut all: Vec<Win> = Vec::new();
-    // SAFETY: synchronous call.
-    unsafe { windows_sys::Win32::UI::WindowsAndMessaging::EnumWindows(Some(each), (&raw mut all) as isize) };
-    let sp = Spaces::open();
-    let home = sp.current().ok_or("virtual desktops unavailable")?;
-    for id in env::var("BENCH_DESKTOPS").unwrap_or_default().split_whitespace() {
-        let d = u128::from_str_radix(&id.replace('-', ""), 16).map_err(|e| e.to_string())?;
-        let there: Vec<String> = all.iter().filter(|w| sp.desktop_of(**w) == d).map(|w| w.class()).collect();
-        let removed = d != home && there.is_empty() && sp.remove(d, home);
-        println!("    {id}: {} window(s) {there:?}, removed: {removed}", there.len());
-    }
-    Ok(())
 }
 
 fn native(codes: &[u16]) {
@@ -611,15 +605,16 @@ pub fn snap() -> Check {
 
 /// Dragged by its title bar to an edge of the screen: the group takes the same cell as a single window.
 pub fn snap_by_mouse() -> Check {
-    snap_dragged(|g| (g.frame.l + 300, g.frame.t + 14))
+    snap_dragged(|g| (g.frame.l + 300, g.frame.t + 14), false)
 }
 
 /// Same, dragged by the empty part of the bar.
 pub fn snap_by_bar() -> Check {
-    snap_dragged(GroupView::empty_point)
+    snap_dragged(GroupView::empty_point, true)
 }
 
-fn snap_dragged(grip: fn(&GroupView) -> (i32, i32)) -> Check {
+/// `by_bar`: TabSpace moves the group, not Windows. An edge shared with another screen is then only a way through.
+fn snap_dragged(grip: fn(&GroupView) -> (i32, i32), by_bar: bool) -> Check {
     let iso = Isolated::enter()?;
     let dropped = |w: Win, from: (i32, i32), to: (i32, i32)| {
         let mut h = Hold::on(from);
@@ -653,6 +648,12 @@ fn snap_dragged(grip: fn(&GroupView) -> (i32, i32)) -> Check {
         let now = steady()?;
         let whole = Rect { t: now.frame.t - scale(36, now.dpi()), ..now.frame };
         println!("    group {name}: bar included {whole:?}");
+        if by_bar && Monitor::all().iter().any(|m| m.contains(work.r, to.1)) && name == "right" {
+            println!("    {name}: edge shared with another screen");
+            let size = |g: &GroupView| (g.frame.w(), g.frame.h());
+            ensure!(size(&now) == size(&g) && !now.max, "{name}: docked on a way through: {:?}", now.frame);
+            continue;
+        }
         ensure!(whole.close_to(cell, 2), "{name}: cell different from that of a single window");
         // Pulled away from there, it finds its size again.
         let mut h = Hold::on(grip(&now));
@@ -665,22 +666,30 @@ fn snap_dragged(grip: fn(&GroupView) -> (i32, i32)) -> Check {
     iso.untouched()
 }
 
+fn panel() -> bool {
+    win::foreground().class() == "Windows.UI.Core.CoreWindow"
+}
+
+/// Closes the Start menu that a test opened: the Windows key does it.
+pub fn close_panel() {
+    if panel() {
+        keys(&[VK_LWIN]);
+        until(|| !panel());
+    }
+}
+
 /// A Windows panel (Start menu, notification) has the keyboard: a click on a tab activates it anyway.
 pub fn shell_panel() -> Check {
     /// Never leaves on screen a panel that the test opened.
     struct Closed;
     impl Drop for Closed {
         fn drop(&mut self) {
-            if panel() {
-                keys(&[VK_LWIN]);
-                until(|| !panel());
-            }
+            close_panel();
+            PANEL.store(false, Ordering::Relaxed);
         }
     }
-    fn panel() -> bool {
-        win::foreground().class() == "Windows.UI.Core.CoreWindow"
-    }
     let _closed = Closed;
+    PANEL.store(true, Ordering::Relaxed);
     if panel() {
         // Menu left open: the Windows key closes it.
         keys(&[VK_LWIN]);

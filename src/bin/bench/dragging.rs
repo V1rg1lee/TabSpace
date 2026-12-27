@@ -566,7 +566,7 @@ fn lead_hangs(by_the_bar: bool) -> Check {
     Ok(())
 }
 
-fn until_ms(ms: u64, mut f: impl FnMut() -> bool) -> bool {
+pub fn until_ms(ms: u64, mut f: impl FnMut() -> bool) -> bool {
     let t = Instant::now();
     while t.elapsed() < Duration::from_millis(ms) {
         if f() {

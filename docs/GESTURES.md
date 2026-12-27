@@ -1,4 +1,4 @@
-# Touchpad: three fingers for tabs, four for Spaces
+# Touchpad: three fingers for tabs and Mission Control, four for Spaces
 
 TabSpace reads no gesture and changes no touchpad setting. Windows recognizes the fingers, then either changes desktop by
 itself or presses a keyboard shortcut that TabSpace knows. You need a **precision touchpad**: if the pages below do not show
@@ -20,7 +20,8 @@ By default, three fingers change application. To give them to the tabs:
 3. Choose **Start recording**, press `Ctrl+Alt+→`, then **Stop recording**. The tabs move with the fingers: a swipe to the
    left brings the next tab.
 4. Do the same for **Swipe right** with `Ctrl+Alt+←`.
-5. Optional: **Swipe down** with `Ctrl+Alt+↑` for the list of Spaces.
+5. For **Mission Control**, do the same for **Swipe up** with `Ctrl+Alt+M`. The same swipe closes it.
+6. Optional: **Swipe down** with `Ctrl+Alt+↑` for the list of Spaces.
 
 The names of the pages may differ a little from one version of Windows to another. To go back, choose "Switch apps and show
 desktop" again in Three-finger gestures > Swipes.
@@ -43,6 +44,7 @@ set `hotkeys = no` for that moment.
 |---|---|
 | Four fingers, there and back, one group on each desktop | verified with injected touchpad contacts (`gesture`) |
 | Shortcuts: next, previous, last tab, group on another desktop, no group in use | verified with an injected keyboard (`tab-shortcuts`) |
+| Mission Control by its shortcut, opened and closed | verified with an injected keyboard (`mission-navigate`) |
 | Three fingers recorded in Windows as above | **not verified**: it needs a change of the global touchpad settings, which the tests never make |
 
 Source for the settings: [Touch gestures for

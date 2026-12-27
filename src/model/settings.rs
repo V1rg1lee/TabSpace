@@ -41,6 +41,16 @@ pub enum Regroup {
     Never,
 }
 
+/// Screen where Mission Control opens.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Screen {
+    /// That of the pointer.
+    #[default]
+    Pointer,
+    /// That of the window in use.
+    Active,
+}
+
 /// Complete settings. Unknown lines are kept as they are.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Settings {
@@ -58,6 +68,9 @@ pub struct Settings {
     pub to_spaces: bool,
     /// Preview of a tab when the pointer rests on it.
     pub previews: bool,
+    pub screen: Screen,
+    /// Short transitions in Mission Control. Those of Windows must be on too.
+    pub animations: bool,
     /// Names of executables in lower case, sorted.
     excluded: Vec<String>,
     unknown: Vec<String>,
@@ -75,6 +88,8 @@ impl Default for Settings {
             follow: false,
             to_spaces: false,
             previews: true,
+            screen: Screen::default(),
+            animations: true,
             excluded: Vec::new(),
             unknown: Vec::new(),
         }
@@ -92,6 +107,7 @@ const BARS: [(&str, BarSize); 2] = [("normal", BarSize::Normal), ("compact", Bar
 const REGROUPS: [(&str, Regroup); 3] =
     [("applications", Regroup::Applications), ("same-windows", Regroup::SameWindows), ("no", Regroup::Never)];
 const ENDS: [(&str, Ends); 2] = [("yes", Ends::Wrap), ("no", Ends::Stop)];
+const SCREENS: [(&str, Screen); 2] = [("pointer", Screen::Pointer), ("active-window", Screen::Active)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
 
 /// Words of version 0.1.0, still understood so that existing files keep their meaning. Never written.
@@ -141,6 +157,8 @@ impl Settings {
                 "regroup" => read(&REGROUPS, word, &mut s.regroup),
                 "hotkeys" => read(&SWITCH, word, &mut s.hotkeys),
                 "previews" => read(&SWITCH, word, &mut s.previews),
+                "mission-control-screen" => read(&SCREENS, word, &mut s.screen),
+                "animations" => read(&SWITCH, word, &mut s.animations),
                 "wrap" => read(&ENDS, word, &mut s.ends),
                 "follow-moved-group" => read(&SWITCH, word, &mut s.follow),
                 "restore-spaces" => read(&SWITCH, word, &mut s.to_spaces),
@@ -169,6 +187,8 @@ impl Settings {
              # restore-spaces at startup: a restored group goes back to its Space, if it still exists\n\
              restore-spaces = {}\n\
              # previews: a tab shows its window when the pointer rests on it\npreviews = {}\n\
+             # mission-control-screen: pointer, active-window\nmission-control-screen = {}\n\
+             # animations in Mission Control: yes, no\nanimations = {}\n\
              # Shortcuts, such as Ctrl+Alt+Right or Win+F6, or none. They need Ctrl, Alt or Win, or a key from F1 to F24.\n\
              {}\
              # One line `exclude = program.exe` per application never to be grouped.\n",
@@ -180,6 +200,8 @@ impl Settings {
             name(&SWITCH, &self.follow),
             name(&SWITCH, &self.to_spaces),
             name(&SWITCH, &self.previews),
+            name(&SCREENS, &self.screen),
+            name(&SWITCH, &self.animations),
             Action::ALL.map(|a| format!("{} = {}\n", a.1, self.keys(a.0))).concat(),
         );
         for e in &self.excluded {
@@ -263,6 +285,20 @@ mod tests {
         assert_eq!((s.theme, s.hotkeys, s.previews, s.excludes("game.exe")), (ThemeChoice::Dark, false, false, true));
         let new = Settings::default();
         assert_eq!((s.ends, s.follow, s.to_spaces, s.shortcuts), (new.ends, false, false, new.shortcuts));
+    }
+
+    #[test]
+    fn a_file_of_0_3_0_opens_mission_control_with_its_defaults() {
+        let old = "spaces = Ctrl+Alt+Up\nquit = none\n";
+        let s = Settings::parse(old);
+        assert_eq!((s.keys(Action::Spaces), s.keys(Action::Quit)), ("Ctrl+Alt+Up".into(), "none".into()));
+        assert_eq!(
+            (s.keys(Action::MissionControl), s.screen, s.animations),
+            ("Ctrl+Alt+M".into(), Screen::Pointer, true)
+        );
+        let s = Settings::parse("mission-control-screen = active-window\nanimations = no\n");
+        assert_eq!((s.screen, s.animations), (Screen::Active, false));
+        assert_eq!(Settings::parse(&s.to_text()), s);
     }
 
     #[test]

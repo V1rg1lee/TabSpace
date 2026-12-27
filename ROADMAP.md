@@ -7,6 +7,7 @@ Spaces → Groups → Tabs. A step starts when the previous one holds.
 - **0.1**: tabs, remembered groups, recovery, smooth movement.
 - **0.2**: tabs dragged between groups, detached and merged; names; bar with overflow and previews.
 - **0.3**: Spaces: groups on several desktops, moved, listed and remembered; configurable shortcuts.
+- **0.4**: Mission Control: every Space, group, tab and window on one screen, with search and drag and drop.
 
 ## 1. Reliable foundation (in progress)
 
@@ -22,9 +23,12 @@ weeks of real use without a lost window or a manual repair.
 - Rules such as "this application always joins this group".
 - Clean installation and update.
 
-## 3. Overview
+## 3. Mission Control
 
-A page that shows every Space, its groups and their tabs, with previews (0.4). The list of Spaces of 0.3 is its first step.
+Done in 0.4, except:
+
+- Merge two groups, or change the order of the tabs and of the Spaces, from there.
+- Each card readable by Narrator (UI Automation). Today only the selected element is read.
 
 ## 4. Spaces
 

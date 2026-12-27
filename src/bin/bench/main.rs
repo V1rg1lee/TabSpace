@@ -8,7 +8,7 @@ use std::os::windows::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Child, ChildStdout, Command, Stdio};
 use std::sync::OnceLock;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
 use std::time::{Duration, Instant};
@@ -49,12 +49,16 @@ macro_rules! ensure {
 mod compare;
 mod demo;
 mod dragging;
+mod mission;
 mod movement;
 mod reliability;
 mod spaces;
 mod tabs;
+mod thumbnails;
 
 /// Process of the product measured by `compare`, whose windows may be clicked too.
+/// The Start menu may be open because of the test.
+pub static PANEL: AtomicBool = AtomicBool::new(false);
 static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
 
 /// Input coming from the user, not from the bench.
@@ -181,8 +185,11 @@ fn only_ours(w: Win, what: &str) {
         );
         println!("      {}; windows from the top: {}", front(), stack().join(", "));
         button(MOUSEEVENTF_LEFTUP);
+        if PANEL.swap(false, Ordering::Relaxed) {
+            // Left open, it would stop the next scenarios too.
+            reliability::close_panel();
+        }
         order("quit");
-        reliability::remove_leftover_desktop();
         spaces::remove_leftovers();
         std::process::exit(4);
     }
@@ -369,6 +376,7 @@ fn order(line: &str) -> bool {
 
 #[derive(Debug, Default, Clone)]
 struct GroupView {
+    id: u32,
     bar: Option<Win>,
     shown: bool,
     max: bool,
@@ -405,6 +413,7 @@ fn groups() -> Vec<GroupView> {
         let get = |k: &str| l.split(' ').find_map(|w| w.strip_prefix(k)).unwrap_or("").to_owned();
         if l.starts_with("group") {
             out.push(GroupView {
+                id: l.split(' ').nth(1).and_then(|n| n.parse().ok()).unwrap_or(0),
                 bar: get("bar=").parse().ok().map(Win),
                 shown: get("shown=") == "true",
                 max: get("max=") == "true",
@@ -1242,6 +1251,7 @@ fn main() {
         ("exclusion", reliability::excluded),
         ("close-button", reliability::close_cross),
         ("minimize-storm", reliability::minimize_storm),
+        ("minimize-unannounced", reliability::minimize_unannounced),
         ("compact", reliability::compact_bar),
         ("keyboard", reliability::keyboard),
         ("display-change", reliability::display_change),
@@ -1251,6 +1261,19 @@ fn main() {
         ("win-d", reliability::show_desktop),
         ("shell-panel", reliability::shell_panel),
         ("compare", compare::compare),
+        ("instruments", compare::instruments),
+        ("thumbnails", thumbnails::states),
+        ("mission-pictures", mission::pictures),
+        ("mission-navigate", mission::navigate),
+        ("mission-search", mission::searches),
+        ("mission-drag-group", mission::drag_groups),
+        ("mission-drag-tab", mission::drag_tabs),
+        ("mission-changes", mission::changes),
+        ("mission-failures", mission::failures),
+        ("mission-screens", mission::screens),
+        ("mission-real", mission::real),
+        ("mission-lasting", mission::lasting),
+        ("mission-measure", mission::measure),
         ("movement", movement::movement),
         ("resize", movement::resizing::resize),
         ("drag-switch", dragging::drag_and_switch),
@@ -1272,6 +1295,7 @@ fn main() {
         ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", reliability::endurance),
         ("stacking", tabs::stacking),
+        ("stacking-silent", tabs::stacking_silent),
         ("tab-move", tabs::move_between),
         ("tab-cancel", tabs::move_cancelled),
         ("tab-detach", tabs::detach_sizes),
@@ -1290,7 +1314,7 @@ fn main() {
         ("demo-spaces", spaces::pictures),
         ("space-apps", spaces::applications),
         ("isolation", reliability::isolation_holds),
-        ("clean-desktops", reliability::remove_empty_desktops),
+        ("isolation-desktops", spaces::desktops_protected),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
     // A mistake in a name must not count as a success.
@@ -1298,12 +1322,11 @@ fn main() {
         println!("FAIL  {w}: no scenario with this name");
         std::process::exit(5);
     }
-    let timing = want.iter().any(|w| w == "latency" || w == "compare");
+    let timing = want.iter().any(|w| ["latency", "compare", "instruments"].contains(&w.as_str()));
     if !timing {
         // The hook delays every click a little: not during a latency measurement.
         watch_user();
     }
-    reliability::remove_leftover_desktop();
     spaces::remove_leftovers();
     wait_idle();
     let mut failed = 0;

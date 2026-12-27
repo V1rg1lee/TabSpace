@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.4.0 (not released)
+
+### Mission Control
+
+- **Every Space on one screen** (`Ctrl+Alt+M` or the icon): the Spaces at the top, the groups, tabs and other windows of the
+  selected one below, with live previews. Looking at a Space does not go there.
+- **Search by typing**, in every Space: application, title, group, Space. Titles stay in memory and are never written.
+- **Go anywhere at once**: a tab of another Space comes to the front, with the keyboard, without showing anything else on the way.
+- **Drag and drop**: a group to another Space; a tab or a window into a group, next to another window, to a Space or a new one. If
+  Windows refuses, or if TabSpace stops in the middle, the window comes back.
+- Create, rename and remove (empty, twice `Delete`) a Space.
+- It opens on the screen of the pointer, or of the active window (`mission-control-screen`). Its transitions follow the setting of
+  Windows, or `animations = no`.
+- If it cannot be drawn, the list of Spaces opens instead.
+
+### Fixes
+
+- **The bar no longer stays behind its window** when another application gives the front back. Windows does tell about the new
+  order, but through a hook that TabSpace did not have.
+- **A group minimized while TabSpace checks it stays minimized.** Windows announces a minimization late when the application is
+  busy; the window showed again for a moment, and its next return could minimize the whole group again. Also in 0.3.0.
+- A crash of the program that talks to the virtual desktops is noticed at once. Windows kept it for one to four seconds to write
+  its report, and TabSpace waited.
+- Rounded shapes are drawn faster.
+
+### Tests
+
+- The bench only changes desktops that it created, known by their identity, and nothing else can: the helper refuses too.
+
 ## 0.3.0 (not released)
 
 ### Groups

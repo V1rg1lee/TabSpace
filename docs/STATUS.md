@@ -1,20 +1,42 @@
-# Status on 27 December 2026, version 0.3.0
+# Status on 27 December 2026, version 0.4.0
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. Groups now live on the virtual desktops of Windows, move
-from one to another, and find their place again. On the final build, 80 scenarios
-out of 81 pass. The other one, `stacking`, passes alone and fails in the series, with 0.2.0 too: item 23 below. Endurance,
-random tab moves and transfers between Spaces on real applications lost no window.
+TabSpace can be **tried daily**, keeping the P1 items below in mind. Mission Control shows every Space, group, tab and window on
+one screen, finds them, opens them and moves them.
 
-`keyboard` and `upgrade` were **not run** for 0.3.0: they need the TabSpace in daily use to be closed. Shortcuts are covered,
-with other keys, by `tab-shortcuts`.
+On the final build, 91 scenarios out of 95 passed in the series, `keyboard` and `upgrade` included in the 95. The guard of the
+bench stopped `shell-panel` before a click (item 16), which left the Start menu open and made the next three fail: `keyboard`,
+`thumbnails`, `mission-navigate`. All four passed right after, one by one, and the bench now closes that menu. Endurance with
+real applications, just opened: 3 passes out of 3, 9 forced stops, no window lost.
 
-0.3.0 is merged into `main` and tagged `v0.3.0`; no release is published.
+0.4.0 is on the branch `feat/mission-control`: not merged, no tag. 0.3.0 is merged into `main` and tagged `v0.3.0`. No release is
+published.
 
-**0.1.2 crashes when a group is maximized by dragging it to the top of the screen.** Found while writing a scenario for
-0.2.0, where it is fixed (`snap-mouse`). The guardian puts the windows back. Until 0.2.0 is used, maximize a group with the
-button of the window or `Win+↑`.
+## Mission Control (0.4.0)
+
+| Part | State |
+|---|---|
+| Spaces, groups, tabs and other windows on one screen, live previews | done, verified on screen (`thumbnails`, `mission-pictures`) |
+| Keyboard, mouse, going to a tab of another Space | done, verified (`mission-navigate`) |
+| Search in every Space | done, verified (`mission-search`) |
+| Group, tab or window dragged to a Space, a new Space, a group or a window | done, verified; comes back if Windows refuses, does not answer, or if TabSpace is killed (`mission-drag-group`, `mission-drag-tab`, `mission-failures`) |
+| Create, rename, remove an empty Space | done, verified, only on desktops made by the test |
+| Windows and Spaces that change while it is open | done, verified (`mission-changes`) |
+| Two screens, screen of the pointer or of the active window | done, verified (`mission-screens`); a screen really unplugged: **not verified** |
+| Opened and closed 40 times | no leak seen (`mission-lasting`) |
+| Real applications | previews of Firefox, VS Code, RustyFiles and Calculator verified: here, on another Space, minimized (`mission-real`). Dragging them there: **not verified**, `space-apps` covers their moves by command |
+| Three fingers up | possible with the settings of Windows, **not verified** ([guide](GESTURES.md)) |
+| Merge two groups, change the order of tabs or Spaces | not in Mission Control |
+| Narrator | says the selected element only; **not verified** by ear |
+
+**Correction.** In 0.3.0 this page said that Windows sometimes does not announce that another application took the front back,
+so that the bar stayed behind it. That was wrong: Windows announces the new order (`EVENT_OBJECT_REORDER`), and TabSpace did not
+listen to it. It does now (`stacking`, `stacking-silent`).
+
+**Where tests run matters.** Started from an application installed as a package (MSIX), such as a terminal inside an editor or an
+assistant, a program sees a private copy of a part of the registry. Changes of desktops are then never announced to it. The same
+scenario passes from an ordinary terminal. Run the tests, and TabSpace, from an ordinary terminal.
 
 ## Spaces (0.3.0)
 
@@ -108,6 +130,11 @@ returns out of 24 in the `quick-return` scenario, in 0.1.0 too, and no longer ha
 applications, TabSpace now repeats 4 minimizations in four endurance passes, instead of 38. This very probably explains
 one failure of the `minimize` scenario, seen once in about 130 runs just before the correction.
 
+**Another cause, found by the endurance of 0.4.0 and fixed.** With applications opened a moment before, the group minimized
+again right after its return, at every run. Between the click that minimizes and the announcement of Windows, TabSpace checked
+the group and called the window back. The defect was in 0.3.0 too; the new hook of 0.4.0 made it frequent. The scenario
+`minimize-unannounced` failed with both versions. It may also explain item 4 below, which is not proven.
+
 ## Items to handle, by priority
 
 **P1: to settle before daily use without reservation**
@@ -127,15 +154,15 @@ one failure of the `minimize` scenario, seen once in about 130 runs just before 
 | 6 | Narrator reads the bar as one text, not each tab | UI Automation to be written |
 | 7 | A desktop may stay orphan if Windows answers after the 2.5 s timeout | rare; to be closed in Win+Tab |
 | 21 | A group leaves 0.2 to 0.8 s after the choice of a Space | time of the helper process and of slow applications; not hidden by an animation |
-| 22 | Movement of a group on screen not measured for 0.3.0 | Windows refused the capture that day, also with 0.2.0; to be done again |
-| 23 | The bar may stay behind another application, until the next change of window | Windows did not announce two changes of foreground, nor any change of keyboard focus, to two programs that listened. Seen when another application takes the foreground back while windows open. Same in 0.2.0. Without any announcement, only a permanent watch would see it |
+| 22 | Movement of a group on screen not measured for 0.3.0 and 0.4.0 | Windows refused the capture for 0.3.0; not done again since |
+| 24 | An edge shared by two screens does not dock a group dragged by its bar | by design; Windows does it for a lone window |
 | 8 | If the active application crashes, Windows chooses the window that gets the keyboard | intended: forcing it would separate picture and keyboard |
 | 9 | F11 in Firefox | not tried in a group |
 | 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
 | 11 | TabSpace **and** its guardian both killed by name during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back. Ending TabSpace with its processes no longer does this |
 | 17 | An inactive application already frozen when a drag starts cannot be moved away | it stays visible where it was, and joins the group when it responds |
 | 18 | Stretching Firefox fast shows empty areas for a moment | comes from Firefox, same without TabSpace |
-| 16 | Click on a tab while the Start menu opens: the menu sometimes keeps the keyboard | once in about ten runs of `shell-panel`; not seen in the only full run of 0.1.2, which proves nothing; cause unknown |
+| 16 | Click on a tab while the Start menu opens: the menu sometimes keeps the keyboard | seen again with 0.4.0, in 1 of 6 runs of `shell-panel`; in another one, the menu covered the tab. Cause unknown |
 | 15 | Tab change slower on a very busy computer (about 40 to 55 ms instead of 13) | same in 0.1.0 |
 | 19 | Merging hides the mark: the dragged group covers the bar it is dropped on | the card says after which tab it goes |
 | 20 | The name of a dissolved group is forgotten when TabSpace stops | the restore command only covers the last one |

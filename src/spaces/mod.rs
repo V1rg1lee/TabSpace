@@ -14,6 +14,7 @@ mod layout;
 pub use layout::{Desktop, Layout, watch};
 
 use crate::platform::window::Win;
+use crate::recovery::isolation;
 use crate::recovery::journal::state_dir;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::process::CommandExt;
@@ -24,6 +25,7 @@ use std::{env, ffi::c_void, fs::File, mem, ptr, thread};
 use windows_sys::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, CLSCTX_LOCAL_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
 };
+use windows_sys::Win32::System::Diagnostics::Debug::{SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode};
 use windows_sys::Win32::System::JobObjects::{
     AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject,
@@ -140,6 +142,11 @@ impl Internal {
         let hr = unsafe { self.manager.slot::<Find>(14)(self.manager.0, &g, &mut p) };
         (hr >= 0 && !p.is_null()).then_some(Com(p))
     }
+    /// Desktop about to be renamed or removed: the object given by Explorer must carry this very identifier, and a test
+    /// must have created it.
+    fn to_change(&self, id: u128) -> Option<Com> {
+        self.find(id).filter(|d| Self::id(d) == Some(id) && isolation::may_change_desktop(id))
+    }
     fn view(&self, w: Win) -> Option<Com> {
         let mut p = ptr::null_mut();
         type View = unsafe extern "system" fn(Raw, Raw, *mut Raw) -> i32;
@@ -189,19 +196,33 @@ impl Spaces {
     }
     /// Creates a desktop without going there (internal interface).
     pub fn create(&self) -> Option<u128> {
+        let i = self.internal.as_ref()?;
         // SAFETY: index 11 = CreateDesktop(this, out desktop).
-        Internal::id(&unsafe { self.internal.as_ref()?.manager.object(11) }?)
+        let new = unsafe { i.manager.object(11) }?;
+        let id = Internal::id(&new)?;
+        if !isolation::adopt_desktop(id) {
+            // Nothing would ever let the test remove it: it goes at once.
+            // SAFETY: index 6 = GetCurrentDesktop, 13 = RemoveDesktop(this, desktop, fallback), on the desktop made above.
+            unsafe {
+                let here = i.manager.object(6)?;
+                i.manager.slot::<TwoObjects>(13)(i.manager.0, new.0, here.0);
+            }
+            return None;
+        }
+        Some(id)
     }
     /// Moves the window of another program to a desktop (internal interface).
     pub fn move_window(&self, w: Win, desktop: u128) -> bool {
-        let Some(i) = &self.internal else { return false };
+        let Some(i) = self.internal.as_ref().filter(|_| isolation::may_touch(w)) else { return false };
         let (Some(v), Some(d)) = (i.view(w), i.find(desktop)) else { return false };
         // SAFETY: index 4 = MoveViewToDesktop(this, view, desktop).
         unsafe { i.manager.slot::<TwoObjects>(4)(i.manager.0, v.0, d.0) >= 0 }
     }
     /// Shows a window on all desktops, or on one again. TabSpace never does it: only its tests.
     pub fn pin(&self, w: Win, on: bool) -> bool {
-        let Some(v) = self.internal.as_ref().and_then(|i| i.view(w)) else { return false };
+        let Some(v) = self.internal.as_ref().filter(|_| isolation::may_touch(w)).and_then(|i| i.view(w)) else {
+            return false;
+        };
         let shell = Com::create(&SHELL_CLSID, CLSCTX_LOCAL_SERVER, &PROVIDER_IID);
         let Some(pins) = shell.and_then(|s| s.service(&PINNED_SERVICE, &PINNED_IID)) else { return false };
         // SAFETY: index 7 = PinView(this, view), 8 = UnpinView(this, view).
@@ -217,7 +238,7 @@ impl Spaces {
     /// Names a desktop (internal interface). Explorer writes the name in the registry itself.
     pub fn rename(&self, desktop: u128, name: &str) -> bool {
         let Some(i) = &self.internal else { return false };
-        let Some(d) = i.find(desktop) else { return false };
+        let Some(d) = i.to_change(desktop) else { return false };
         let text: Vec<u16> = name.encode_utf16().collect();
         let mut s = ptr::null_mut();
         // SAFETY: index 16 = SetDesktopName(this, desktop, HSTRING); the string is copied by `WindowsCreateString` and
@@ -237,7 +258,7 @@ impl Spaces {
         if desktop == fallback {
             return false;
         }
-        let (Some(d), Some(f)) = (i.find(desktop), i.find(fallback)) else { return false };
+        let (Some(d), Some(f)) = (i.to_change(desktop), i.find(fallback)) else { return false };
         // SAFETY: index 13 = RemoveDesktop(this, desktop, fallback).
         unsafe { i.manager.slot::<TwoObjects>(13)(i.manager.0, d.0, f.0) >= 0 }
     }
@@ -352,6 +373,10 @@ impl Helper {
 
 /// Body of the helper process. False on failure.
 pub fn serve(args: &[String]) -> bool {
+    // Without this, the report that Windows writes about a crash keeps the dead process for one to four seconds, and
+    // TabSpace would wait for it.
+    // SAFETY: changes only how this process ends if it fails.
+    unsafe { SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX) };
     match env::var("TABSPACE_FAULT").as_deref() {
         Ok("crash") => std::process::abort(),
         Ok("hang") => thread::sleep(Duration::from_secs(20)),
@@ -387,7 +412,14 @@ pub fn serve(args: &[String]) -> bool {
             } else if i == 1 && fault("slow-move") {
                 thread::sleep(Duration::from_millis(1500));
             }
-            s.split_once(':').and_then(|(w, d)| Some(sp.move_window(Win(w.parse().ok()?), hex(d)?))).unwrap_or(false)
+            if rest.len() == 1 && fault("lone-crash") {
+                std::process::abort();
+            }
+            let moved = s.split_once(':').and_then(|(w, d)| Some(sp.move_window(Win(w.parse().ok()?), hex(d)?)));
+            if rest.len() == 1 && fault("lone-slow") {
+                thread::sleep(Duration::from_millis(1500));
+            }
+            moved.unwrap_or(false)
         }),
         "remove" => {
             let mut ids = rest.iter().filter_map(|s| hex(s));

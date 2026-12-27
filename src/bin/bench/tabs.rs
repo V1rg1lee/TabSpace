@@ -75,12 +75,25 @@ fn card() -> Option<Win> {
 /// A new group, then a group brought back from the taskbar, stands in one piece: no other application between its
 /// windows and its bar, and the bar follows at once a tab chosen from behind.
 pub fn stacking() -> Check {
+    stack_and_choose(None)
+}
+
+/// Same, while Windows never announces which window is in front. It really forgets some, now and then.
+pub fn stacking_silent() -> Check {
+    stack_and_choose(Some("silent-front"))
+}
+
+fn stack_and_choose(fault: Option<&str>) -> Check {
     let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
     let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
     let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
     // It covers the bar, but not the bottom of the group.
     let other = TestWindow::new("Other", (60, 120, 1100, 560), &[]);
+    // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
+    unsafe { env::set_var("TABSPACE_FAULT", fault.unwrap_or_default()) };
     let _p = Instance::start();
+    // SAFETY: idem.
+    unsafe { env::remove_var("TABSPACE_FAULT") };
     // Another application is in use: the group is created behind it.
     order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
     steady()?;

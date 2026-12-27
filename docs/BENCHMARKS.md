@@ -1,10 +1,51 @@
 # Benchmarks
 
-Windows 11 Home build 26300, 26 December 2026. Raw output in [`results/0.1.2/`](results/0.1.2/),
+Windows 11 Home build 26300, 26 and 27 December 2026. Raw output in [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
 [`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
 Contents: [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
+
+## Mission Control (0.4.0)
+
+`bench mission-measure`, 27 December 2026, 1920×1080, all windows of the test, eleven openings for each line.
+
+| | 10 windows, 2 Spaces | 25 windows, 3 Spaces | 50 windows, 5 Spaces |
+|---|---|---|---|
+| Live images on screen | 6 | 14 | 21 |
+| From the shortcut to something on screen | 78 to 93 ms | 57 to 111 ms | 50 to 97 ms |
+| From the shortcut to the end of the fade | 156 to 189 ms | 179 to 198 ms | 183 to 189 ms |
+| Work of TabSpace before it shows, keyboard included, median | 28 ms | 74 ms | 62 ms |
+| From a letter to the results | 20 ms at most | 16 to 37 ms | 20 to 32 ms |
+| Processor for one opening | 62 ms | 138 ms | 139 ms |
+| Processor in 3 s, left open | 0 ms | 0 ms | 0 ms |
+| Private memory, closed then open | 4.9 and 13.4 MB | 5.6 and 14.0 MB | 6.6 and 15.0 MB |
+
+The times on screen are given as "between the last look that came too early and the first good one". A run a few minutes earlier
+gave the same order of magnitude, with a median of 43 ms instead of 74 for 25 windows. Forty openings in a row leave no memory,
+window or drawing object behind (`mission-lasting`), and closed, it costs nothing: 0 ms of processor in 8 s.
+
+**How not to measure this.** The first version read pixels in a loop and found openings of 0.5 to 1.5 s. The bench caused them:
+while a program reads the screen, every call to a DWM thumbnail waits for a whole frame. The bench now looks once for each
+opening, later and later.
+
+### Same measures as before
+
+`bench compare`, one group of three test windows, 0.3.0 and 0.4.0 in turn, then the final build alone.
+
+| Measure | 0.3.0 | 0.4.0 | 0.4.0, final build |
+|---|---|---|---|
+| Private memory | 5.6, 5.6 MB | 5.5, 5.6 MB | 5.6 MB |
+| Processor at rest, over 15 s | 0, 0 ms | 0, 0 ms | 0 ms |
+| Click to active window, median | 17.6, 32.8 ms | 27.4, 15.9 ms | 15.3 ms |
+| Click to displayed pixels, median | 67.1, 80.2 ms | 70.3, 47.1 ms | 45.5 ms |
+| Processor per change of tab | 12.8, 13.0 ms | 11.4, 12.3 ms | 9.2 ms |
+| Start, until the bar of a group shows | 224, 128 ms | 151, 87 ms | 74 ms |
+| Bar behind the window during a move, median | 1.9, 2.0 ms | 2.0, 2.3 ms | 1.3 ms |
+
+No difference established: two rounds of one version differ more than the two versions. The 250 ms measured on the day of 0.3.0
+did not come back, with the same executable: they came from the state of the computer. The movement on screen (`bench
+movement`) was not measured again. Raw output in [`results/0.4.0`](results/0.4.0).
 
 ## Cost of the new features (0.3.0)
 

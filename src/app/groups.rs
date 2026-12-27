@@ -76,7 +76,7 @@ impl App {
         Ok(())
     }
 
-    fn admit(&mut self, w: Win) -> bool {
+    pub(super) fn admit(&mut self, w: Win) -> bool {
         let r = self.adopt(w);
         if let Err(why) = r {
             self.diary.note(&format!("refused: window {} ({why:?})", w.0));
@@ -95,7 +95,7 @@ impl App {
             && !win::is_elevated(pid)
     }
 
-    fn known_or_admitted(&mut self, w: Win) -> bool {
+    pub(super) fn known_or_admitted(&mut self, w: Win) -> bool {
         self.reg.get(w).is_some() || self.admit(w)
     }
 
@@ -118,7 +118,7 @@ impl App {
     }
 
     /// Forgets a window: hooks, icon and journal entry.
-    fn release(&mut self, w: Win) {
+    pub(super) fn release(&mut self, w: Win) {
         if self.card.as_ref().is_some_and(|c| c.about() == w) {
             self.card = None;
         }
@@ -200,7 +200,7 @@ impl App {
         let g = self.groups.len() - 1;
         self.diary.note(&format!("group {id} created with {} windows", self.groups[g].tabs.len()));
         let lead = self.groups[g].tabs.active();
-        if !lead.cloaked() {
+        if !lead.cloaked() && self.overview.is_none() {
             lead.activate();
         }
         // The bar first: the inactive windows are stacked under it. Still hidden, it can be behind every other
@@ -226,13 +226,16 @@ impl App {
     }
 
     /// Gives a known window, in no group, the place `at` in a group, and shows it.
-    fn take_in(&mut self, g: usize, w: Win, at: usize) {
+    pub(super) fn take_in(&mut self, g: usize, w: Win, at: usize) {
         self.groups[g].tabs.insert(w, at);
         if w.zoomed() {
             // Its own maximized state does not decide for the group.
             self.groups[g].unzooming = Some(w);
         }
-        self.select(g, w);
+        // Mission Control keeps the keyboard, and activating a window of another Space would take the user there.
+        if self.overview.is_none() && !self.groups[g].tabs.active().cloaked() {
+            self.select(g, w);
+        }
         self.align(g);
         self.arm(g, Timer::Verify, SETTLE_MS);
     }
@@ -526,6 +529,7 @@ impl App {
 
     pub(super) fn quit(&mut self) {
         self.close_picker();
+        self.overview = None;
         self.save_session_for_good();
         self.ending = true;
         for g in self.groups.drain(..) {

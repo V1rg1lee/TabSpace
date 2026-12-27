@@ -88,7 +88,7 @@ pub fn usage(pids: &[u32]) -> (f64, f64, f64) {
 }
 
 /// Color really shown on screen.
-fn pixel(x: i32, y: i32) -> u32 {
+pub fn pixel(x: i32, y: i32) -> u32 {
     // SAFETY: screen context released at once.
     unsafe {
         let dc = GetDC(std::ptr::null_mut());
@@ -98,7 +98,7 @@ fn pixel(x: i32, y: i32) -> u32 {
     }
 }
 
-fn stats(v: &mut [f64]) -> String {
+pub fn stats(v: &mut [f64]) -> String {
     v.sort_by(f64::total_cmp);
     let at = |q: f64| v[((v.len() - 1) as f64 * q) as usize];
     format!("median {:.1} ms, 95 % {:.1} ms, max {:.1} ms (n={})", at(0.5), at(0.95), at(1.0), v.len())
@@ -129,6 +129,60 @@ pub fn launch(is_tabspace: bool, guinea: &[PathBuf]) -> Result<Product, String> 
     }
     .map_err(|e| e.to_string())?;
     Ok(Product { pids: vec![main.id()], main, is_tabspace })
+}
+
+/// What the computer and the instruments cost by themselves, without TabSpace: the part of `compare` that is not ours.
+pub fn instruments() -> Check {
+    let time = |n: usize, f: &mut dyn FnMut(usize)| {
+        let mut v = Vec::new();
+        for i in 0..n {
+            let t = Instant::now();
+            f(i);
+            v.push(t.elapsed().as_secs_f64() * 1000.0);
+        }
+        v
+    };
+    let [a, b] = [("Alpha", 200), ("Beta", 700)].map(|(n, x)| TestWindow::new(n, (x, 220, 480, 420), &[]));
+    let at = |w: &TestWindow| (w.start.l + 240, w.start.t + 300);
+    let (pa, pb) = (at(&a), at(&b));
+    click(pa.0, pa.1);
+    pause(300);
+    println!("    one injected mouse move: {}", stats(&mut time(60, &mut |i| move_to(pa.0 + i as i32 % 2, pa.1))));
+    println!("    one pixel read on screen: {}", stats(&mut time(60, &mut |_| _ = pixel(pa.0, pa.1))));
+    let mut active = Vec::new();
+    for i in 0..40 {
+        let (w, p) = if i % 2 == 0 { (&b, pb) } else { (&a, pa) };
+        move_to(p.0, p.1);
+        pause(70);
+        let t = Instant::now();
+        press(p.0, p.1);
+        button(MOUSEEVENTF_LEFTUP);
+        while win::foreground() != w.win && t.elapsed().as_millis() < 1000 {
+            std::hint::spin_loop();
+        }
+        active.push(t.elapsed().as_secs_f64() * 1000.0);
+    }
+    println!("    click on a plain window to active window: {}", stats(&mut active));
+    // The same window placed over the other one, without any click: only Windows and the instrument.
+    let place = |w: &TestWindow| raise(w.win);
+    b.win.place(a.win.visible_rect().ok_or("window lost")?, ZOrder::Keep);
+    pause(300);
+    let mut colors = Vec::new();
+    for w in [&a, &b] {
+        place(w);
+        pause(300);
+        colors.push(pixel(pa.0, pa.1));
+    }
+    ensure!(colors[0] != colors[1], "identical colors");
+    let mut shown = time(40, &mut |i| {
+        pause(60);
+        place([&a, &b][i % 2]);
+        let t = Instant::now();
+        while pixel(pa.0, pa.1) != colors[i % 2] && t.elapsed().as_millis() < 1000 {}
+    });
+    shown.iter_mut().for_each(|t| *t -= 60.0);
+    println!("    window raised to displayed pixels: {}", stats(&mut shown));
+    Ok(())
 }
 
 /// Point to click for tab `i`, from the public geometry of each product.

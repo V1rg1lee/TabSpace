@@ -1,6 +1,7 @@
 //! Menus and notification area icon.
 
 use super::*;
+use crate::model::settings::Screen;
 use crate::model::tabs::Ends;
 use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING};
 use windows_sys::Win32::UI::WindowsAndMessaging::{HMENU, MF_CHECKED, MF_GRAYED, MF_POPUP, MF_SEPARATOR, MF_STRING};
@@ -19,12 +20,15 @@ pub(super) enum Menu {
 pub(super) enum Choice {
     New,
     Spaces,
+    MissionControl,
     ForgetWaiting,
     Theme(ThemeChoice),
     Bar(BarSize),
     Regroup(Regroup),
     Hotkeys(bool),
     Previews(bool),
+    Animations(bool),
+    Screen(Screen),
     Ends(Ends),
     Follow(bool),
     ToSpaces(bool),
@@ -126,6 +130,7 @@ impl App {
         };
         let mut items = vec![
             with_keys(Choice::New, "New group…", Action::NewGroup),
+            with_keys(Choice::MissionControl, "Mission Control…", Action::MissionControl),
             with_keys(Choice::Spaces, "Spaces…", Action::Spaces),
         ];
         if self.waiting.iter().any(|a| !a.missing().is_empty()) {
@@ -137,6 +142,7 @@ impl App {
         let theme = |t, text| Item::Option(Choice::Theme(t), String::from(text), s.theme == t);
         let bar = |b, text| Item::Option(Choice::Bar(b), String::from(text), s.bar == b);
         let regroup = |r, text| Item::Option(Choice::Regroup(r), String::from(text), s.regroup == r);
+        let screen = |w, text| Item::Option(Choice::Screen(w), String::from(text), s.screen == w);
         let excluded: Vec<Item> = if s.excluded().is_empty() {
             vec![Item::Off("None. Right-click a tab to add one.")]
         } else {
@@ -167,6 +173,15 @@ impl App {
                         "At startup, send groups back to their Space".into(),
                         s.to_spaces,
                     ),
+                ],
+            ),
+            Item::Sub(
+                "Mission Control",
+                vec![
+                    screen(Screen::Pointer, "On the screen of the pointer"),
+                    screen(Screen::Active, "On the screen of the active window"),
+                    Item::Line,
+                    Item::Option(Choice::Animations(!s.animations), "Animations".into(), s.animations),
                 ],
             ),
             Item::Sub("Excluded applications", excluded),
@@ -253,6 +268,9 @@ impl App {
         match (choice, tab) {
             (Some(Choice::New), _) => self.open_picker(None, &[]),
             (Some(Choice::Spaces), _) => self.open_navigator(),
+            (Some(Choice::MissionControl), _) => self.open_overview(),
+            (Some(Choice::Animations(on)), _) => self.set(|s| s.animations = on),
+            (Some(Choice::Screen(w)), _) => self.set(|s| s.screen = w),
             (Some(Choice::Ends(e)), _) => self.set(|s| s.ends = e),
             (Some(Choice::Follow(on)), _) => self.set(|s| s.follow = on),
             (Some(Choice::ToSpaces(on)), _) => self.set(|s| s.to_spaces = on),

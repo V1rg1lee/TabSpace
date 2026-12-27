@@ -1,7 +1,8 @@
 //! Scenarios on virtual desktops.
 //!
-//! The desktops of the user are written down first and compared at the end. A test creates its own, whose names start
-//! with [`PREFIX`], and only those are ever removed: at the end of the test, or by the next run if this one is killed.
+//! The desktops of the user are written down first and compared at the end. A test creates its own, and the program itself
+//! refuses to rename or remove any other one (`recovery/isolation`). They go at the end of the test, or at the start of
+//! the next run if this one is killed.
 
 use super::demo::{app, shot};
 use super::reliability::{kill_tree, write_settings};
@@ -33,6 +34,9 @@ impl Desktops {
         ensure!(sp.current() == Some(before.current()), "the registry names another current desktop");
         Ok(Self { sp, before })
     }
+    pub fn before_count(&self) -> u32 {
+        self.before.desktops().len() as u32
+    }
     pub fn home(&self) -> u128 {
         self.before.current()
     }
@@ -59,13 +63,6 @@ impl Desktops {
             self.sp.switch(self.home());
         }
         clean_up(&self.sp, self.home());
-        // Names too: a test that types in the wrong field must not leave a trace on the desktops of the user.
-        let now = Layout::read();
-        for d in self.before.desktops() {
-            if now.iter().flat_map(Layout::desktops).any(|n| n.id == d.id && n.name != d.name) {
-                self.sp.rename(d.id, &d.name);
-            }
-        }
     }
 }
 
@@ -80,33 +77,43 @@ fn find(name: &str) -> Option<Desktop> {
     Layout::read()?.desktops().iter().find(|d| d.name == full).cloned()
 }
 
+/// Desktops of the tests that exist now.
+fn ours() -> Vec<u128> {
+    let all = Layout::read();
+    let made = isolation::test_desktops();
+    all.iter().flat_map(Layout::desktops).map(|d| d.id).filter(|id| made.contains(id)).collect()
+}
+
 fn clean_up(sp: &Spaces, home: u128) {
-    for d in Layout::read().iter().flat_map(Layout::desktops).filter(|d| d.name.starts_with(PREFIX) && d.id != home) {
-        sp.remove(d.id, home);
+    for id in ours() {
+        sp.remove(id, home);
+    }
+    if let Some(l) = Layout::read() {
+        isolation::forget_desktops(|id| l.position(id).is_none());
     }
 }
 
 /// Removes the desktops left by an interrupted run.
 pub fn remove_leftovers() {
-    let Some(l) = Layout::read() else { return };
-    let ours = |d: &&Desktop| d.name.starts_with(PREFIX);
-    let Some(home) = l.desktops().iter().find(|d| !ours(d)).filter(|_| l.desktops().iter().any(|d| ours(&d))) else {
+    let (left, all) = (ours(), Layout::read());
+    let Some(home) = all.iter().flat_map(Layout::desktops).map(|d| d.id).find(|id| !left.contains(id)) else { return };
+    if left.is_empty() {
         return;
-    };
-    let sp = Spaces::open();
-    if l.desktops().iter().any(|d| ours(&d) && d.id == l.current()) {
-        sp.switch(home.id);
     }
-    clean_up(&sp, home.id);
-    println!("desktops of an interrupted test removed");
+    let sp = Spaces::open();
+    if sp.current().is_some_and(|c| left.contains(&c)) {
+        sp.switch(home);
+    }
+    clean_up(&sp, home);
+    println!("{} desktop(s) of an interrupted test removed", left.len());
 }
 
-fn group_with(w: Win) -> Option<GroupView> {
+pub fn group_with(w: Win) -> Option<GroupView> {
     groups().into_iter().find(|g| g.tabs.iter().any(|t| t.0 == w))
 }
 
 /// Waits for the end of the move of the group of `w`, then checks that all its windows are on `to`.
-fn arrived(d: &Desktops, w: Win, to: u128) -> Result<GroupView, String> {
+pub fn arrived(d: &Desktops, w: Win, to: u128) -> Result<GroupView, String> {
     ensure!(until(|| group_with(w).is_some_and(|g| !g.moving && g.space == to)), "not arrived: {:?}", group_with(w));
     let g = group_with(w).ok_or("group lost")?;
     for t in &g.tabs {
@@ -455,21 +462,48 @@ pub fn helper_fails() -> Check {
     Ok(())
 }
 
+/// A desktop that no test created is neither renamed nor removed, by the bench or by the TabSpace of a test.
+///
+/// Played on a desktop of the test struck off the list: the ones of the user are never put at risk.
+pub fn desktops_protected() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("18")?;
+    let name = || Layout::read().and_then(|l| l.label(there));
+    let known = name();
+    isolation::forget_desktops(|id| id == there);
+    let refused = !desks.sp.rename(there, &format!("{PREFIX} wrong")) && !desks.sp.remove(there, desks.home());
+    let helper = |args: &[&str]| {
+        Command::new(exe("tabspace.exe")).arg("--desktops").args(args).status().is_ok_and(|s| s.success())
+    };
+    let id = format!("{there:x}");
+    let by_helper = !helper(&["rename", &id, &format!("{PREFIX} wrong")]) && !helper(&["remove", "0", &id]);
+    pause(300);
+    let kept = name() == known;
+    ensure!(isolation::adopt_desktop(there), "test desktop not written down again");
+    ensure!(refused && by_helper && kept, "bench refused: {refused}, helper refused: {by_helper}, kept: {kept}");
+    desks.restore()
+}
+
 /// Shortcuts of the tests, different from the default ones: the TabSpace in daily use may hold those.
-const KEYS: &str = "next-tab = Ctrl+Alt+F7\nprevious-tab = Ctrl+Alt+F8\nspaces = Ctrl+Alt+F9\n";
+pub const KEYS: &str =
+    "next-tab = Ctrl+Alt+F7\nprevious-tab = Ctrl+Alt+F8\nspaces = Ctrl+Alt+F9\nmission-control = Ctrl+Alt+F10\n";
 const F7: u16 = 0x76;
 const F8: u16 = 0x77;
 const F9: u16 = 0x78;
+pub const F10: u16 = 0x79;
 
-fn chord(key: u16) {
+pub fn chord(key: u16) {
     keys(&[VK_CONTROL, VK_MENU, key]);
 }
 
 /// Starts TabSpace with these settings and groups the windows.
-fn started_with(text: &str, wins: &[&TestWindow]) -> Result<Instance, String> {
+pub fn started_with(text: &str, wins: &[&TestWindow]) -> Result<Instance, String> {
     let _ = fs::remove_file(state_dir().join("groups.txt"));
     write_settings(|s| *s = Settings::parse(text));
     let app = Instance::again();
+    if wins.is_empty() {
+        return Ok(app);
+    }
     let ids: Vec<String> = wins.iter().map(|w| w.win.0.to_string()).collect();
     order(&format!("group {}", ids.join(" ")));
     ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == wins.len() && g.aligned())), "not grouped: {:?}", groups());
@@ -477,7 +511,7 @@ fn started_with(text: &str, wins: &[&TestWindow]) -> Result<Instance, String> {
 }
 
 /// Text of the open name field, empty without one.
-fn field_text() -> String {
+pub fn field_text() -> String {
     let mut text = [0u16; 64];
     let mut n = 0;
     // SAFETY: zero-terminated classes; Windows copies WM_GETTEXT between processes, within the length given.
@@ -565,14 +599,14 @@ pub fn navigator() -> Check {
     let named = |id: u128| Layout::read().and_then(|l| l.label(id)).unwrap_or_default();
     ensure!(until(|| named(there).eq_ignore_ascii_case(&format!("{PREFIX} 11b"))), "name: {}", named(there));
 
-    // The last row makes a Space. It has no name yet: it gets one at once, so that it is removed whatever happens.
+    // The last row makes a Space. It has no name yet.
     let known: Vec<u128> = Layout::read().iter().flat_map(Layout::desktops).map(|d| d.id).collect();
     let r = opened()?;
     click(r.l + s(150), r.b - s(12) - s(22));
     let fresh = || Layout::read()?.desktops().iter().find(|d| !known.contains(&d.id)).map(|d| d.id);
     ensure!(until(|| fresh().is_some()), "no new Space");
     let new = fresh().ok_or("new Space lost")?;
-    ensure!(desks.sp.rename(new, &format!("{PREFIX} 12")), "new Space not named");
+    ensure!(desks.sp.rename(new, &format!("{PREFIX} 12")), "new Space not named, or not made by this test");
     ensure!(until(|| Layout::read().is_some_and(|l| l.current() == new)), "the new Space is not on screen");
     pause(300);
     ensure!(groups().iter().all(|g| !g.shown), "a bar followed to the empty Space");
