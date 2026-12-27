@@ -20,7 +20,7 @@ The three scenarios: `drag-maximized` and `snap-bar` met a check of the bench th
 again, was the same file to the byte. `drag-heavy` saw the bar 199 ms late, once, for a limit of 30; not seen again in 4 runs (3 to 14 ms). **Its cause is not established**: other
 commands were running at that moment. Raw results: [`docs/results/0.5.1`](results/0.5.1).
 
-0.5.0 is merged into `main` and tagged `v0.5.0`; no release is published. 0.5.1 is on `feat/tab-experience-plus`.
+0.5.1 is merged into `main` and tagged `v0.5.1`; no release is published.
 
 ## Tabs (0.5.1)
 
