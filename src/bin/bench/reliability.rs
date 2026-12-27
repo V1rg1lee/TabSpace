@@ -798,21 +798,35 @@ pub fn shell_panel_still() -> Check {
 
 /// Win+D: the group disappears, then comes back whole.
 pub fn show_desktop() -> Check {
+    let press = |how: fn(&[u16])| {
+        how(&[VK_LWIN, b'D'.into()]);
+        Ok(())
+    };
+    desktop_shown(&|| press(native), &|| press(keys))
+}
+
+/// The same by the command of TabSpace, which asks the shell of Windows.
+pub fn show_desktop_by_command() -> Check {
+    let run = || commanding::asks(&["command", "run", "windows.show-desktop"]);
+    desktop_shown(&run, &run)
+}
+
+fn desktop_shown(away: &dyn Fn() -> Check, back: &dyn Fn() -> Check) -> Check {
     let iso = Isolated::enter()?;
     let s = trio()?;
     let f = one()?.frame;
     for turn in 0..3 {
-        native(&[VK_LWIN, b'D'.into()]);
+        away()?;
         pause(900);
         let seen = |g: &TestWindow| !g.win.minimized() && on_top(g.win);
         println!(
-            "    Win+D {turn}: minimized {:?}, bar visible {}",
+            "    desktop shown {turn}: minimized {:?}, bar visible {}",
             [&s.a, &s.b, &s.c].map(|g| g.win.minimized()),
             one()?.shown
         );
         ensure!(![&s.a, &s.b, &s.c].iter().any(|g| seen(g)), "a window is still shown");
         ensure!(!one()?.bar.is_some_and(|b| b.visible() && on_top(b)), "the bar is still shown");
-        keys(&[VK_LWIN, b'D'.into()]);
+        back()?;
         pause(1200);
         let g = steady()?;
         ensure!(g.frame.close_to(f, 1) && g.tabs.iter().all(|t| !t.0.minimized()), "return {turn}: {g:?}");

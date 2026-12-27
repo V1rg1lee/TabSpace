@@ -4,13 +4,17 @@
 //! never reaches another program.
 
 use super::commanding::{asks, hint};
+use super::compare::usage;
 use super::shortcuts::{reach, says, take_keyboard};
 use super::spaces::{set_fullscreen, started_with};
 use super::tabs::wheel;
 use super::workspaces::{items, manager, picture, press_on, titled};
 use super::*;
 use tabspace::model::input::{Corner, corner_at, edge_at};
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_ESCAPE, VK_F9, VK_SHIFT};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    GetAsyncKeyState, MOD_ALT, MOD_CONTROL, MOD_SHIFT, MOD_WIN, RegisterHotKey, UnregisterHotKey, VK_ESCAPE, VK_F9,
+    VK_SHIFT,
+};
 
 /// The right side of the main screen: its two corners, and the middle of the edge.
 struct Places {
@@ -474,5 +478,62 @@ pub fn left_alone() -> Check {
     wheel(-120);
     ensure!(until(|| win::foreground() == b.win), "the edge does nothing any more: {}", front());
     drop((app, a, b, e));
+    Ok(())
+}
+
+/// What the corners, the edges and the gestures cost while nobody uses them, and what the shortcuts cost.
+pub fn inputs_cost() -> Check {
+    let bound =
+        "bind = corner-top-right tabs.next\nbind = wheel-right-down tabs.next\nbind = gesture-right tabs.next\n";
+    let corners = "corners = yes\n";
+    let edges = "corners = yes\nedges = yes\n";
+    let all = "corners = yes\nedges = yes\ngesture-keys = Ctrl+Alt+F9\n";
+    for (what, on, moving) in [
+        ("everything off", "", false),
+        ("corners", corners, false),
+        ("corners and edges", edges, false),
+        ("corners, edges and gestures", all, false),
+        ("the same, pointer in movement", all, true),
+    ] {
+        let (p, a, b, app) = covered(&format!("{on}{bound}"))?;
+        move_to(p.inside.0, p.inside.1);
+        pause(1500);
+        let pid = app.0.id();
+        let (before, looks) = (usage(&[pid]), state("looks"));
+        let t = Instant::now();
+        while t.elapsed() < Duration::from_secs(8) {
+            if moving {
+                move_to(p.inside.0 - (t.elapsed().as_millis() / 8 % 200) as i32, p.inside.1);
+            }
+            pause(if moving { 8 } else { 100 });
+        }
+        let after = usage(&[pid]);
+        let ms = (after.0 - before.0) as u32;
+        println!(
+            "    {what}: {ms} ms of processor in 8 s, looks {looks} -> {}, private {:.1} MB",
+            state("looks"),
+            after.1
+        );
+        ensure!(on.is_empty() || state("on") == "true", "nothing is watched: {}", dump());
+        ensure!(!on.is_empty() || state("on") == "false" && ms < 40, "something runs although all is off");
+        ensure!(ms < 400, "too much for something that waits");
+        drop((app, a, b));
+    }
+    let keys: Vec<u32> = (0..40).collect();
+    let t = Instant::now();
+    // SAFETY: calls without pointer; these identifiers belong to this thread and are given back below.
+    let taken = keys.iter().filter(|&&i| unsafe {
+        RegisterHotKey(std::ptr::null_mut(), 900 + i as i32, MOD_CONTROL | MOD_ALT | MOD_SHIFT | MOD_WIN, 0x41 + i % 26 + i / 26 * 0x2f)
+    } != 0).count();
+    let registered = t.elapsed();
+    for i in &keys {
+        // SAFETY: as above.
+        unsafe { UnregisterHotKey(std::ptr::null_mut(), 900 + *i as i32) };
+    }
+    println!(
+        "    {taken} shortcuts given by Windows in {:.2} ms, given back in {:.2} ms",
+        registered.as_secs_f64() * 1e3,
+        (t.elapsed() - registered).as_secs_f64() * 1e3
+    );
     Ok(())
 }
