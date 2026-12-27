@@ -1293,6 +1293,11 @@ fn main() {
         ("clean-desktops", reliability::remove_empty_desktops),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
+    // A mistake in a name must not count as a success.
+    if let Some(w) = want.iter().find(|w| *w != "all" && !all.iter().any(|(n, _)| n == w)) {
+        println!("FAIL  {w}: no scenario with this name");
+        std::process::exit(5);
+    }
     let timing = want.iter().any(|w| w == "latency" || w == "compare");
     if !timing {
         // The hook delays every click a little: not during a latency measurement.
