@@ -1355,6 +1355,7 @@ fn main() {
         ("keyboard", reliability::keyboard),
         ("display-change", reliability::display_change),
         ("snap", reliability::snap),
+        ("snap-mouse", reliability::snap_by_mouse),
         ("win-d", reliability::show_desktop),
         ("shell-panel", reliability::shell_panel),
         ("compare", compare::compare),

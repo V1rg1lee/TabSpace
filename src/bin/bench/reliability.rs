@@ -1,5 +1,6 @@
 //! Reliability scenarios: failures, window identity, remembered groups, settings, Snap and Win+D.
 
+use super::dragging::Hold;
 use super::*;
 use tabspace::model::settings::Settings;
 use tabspace::platform::window::process_birth;
@@ -605,6 +606,50 @@ pub fn snap() -> Check {
         drop(s);
     }
     ensure!(wrong.is_empty(), "cell different from that of a single window: {wrong:?}");
+    iso.untouched()
+}
+
+/// Dragged by its title bar to an edge of the screen: the group takes the same cell as a single window.
+pub fn snap_by_mouse() -> Check {
+    let iso = Isolated::enter()?;
+    let dropped = |w: Win, to: (i32, i32)| {
+        let v = w.visible_rect().unwrap_or_default();
+        let mut h = Hold::on((v.l + 300, v.t + 14));
+        h.to(to, 40);
+        // Windows shows the cell before the release.
+        pause(500);
+        h.rest();
+        pause(700);
+        if !win::foreground().class().starts_with("TabSpaceTestWindow") {
+            keys(&[VK_LWIN, VK_ESCAPE]);
+            pause(300);
+        }
+        w.visible_rect().ok_or("window lost")
+    };
+    for (name, to) in [("left", (0, 500)), ("top", (900, 0))] {
+        let w = TestWindow::new("Witness", (300, 250, 800, 520), &[]);
+        let v = w.win.visible_rect().unwrap_or_default();
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+        let cell = dropped(w.win, to)?;
+        let held = (w.win.arranged(), w.win.zoomed());
+        println!("    witness {name}: {cell:?}, snapped={} maximized={}", held.0, held.1);
+        ensure!(held.0 || held.1, "Windows did not snap a single window: nothing to compare with");
+        drop(w);
+        let s = trio()?;
+        let g = steady()?;
+        dropped(s.a.win, to)?;
+        let now = steady()?;
+        let whole = Rect { t: now.frame.t - scale(36, now.dpi()), ..now.frame };
+        println!("    group {name}: bar included {whole:?}");
+        ensure!(whole.close_to(cell, 2), "{name}: cell different from that of a single window");
+        // Pulled away from there, it finds its size again.
+        let mut h = Hold::on((now.frame.l + 300, now.frame.t + 14));
+        h.to((700, 460), 30);
+        h.rest();
+        let back = steady()?;
+        let size = |g: &GroupView| (g.frame.w(), g.frame.h());
+        ensure!(size(&back) == size(&g), "{name}: size {:?} instead of {:?}", size(&back), size(&g));
+    }
     iso.untouched()
 }
 
