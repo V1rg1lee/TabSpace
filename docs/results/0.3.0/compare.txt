@@ -1,0 +1,26 @@
+== 0.2.0
+    startup: 83 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 5.5 MB, working set 25.4 MB, processor 0 ms in 15 s
+    click to active window: median 81.5 ms, 95 % 94.2 ms, max 96.5 ms (n=60)
+    click to displayed pixels: median 253.7 ms, 95 % 272.3 ms, max 281.3 ms (n=60)
+    100 switches in 11.6 s: processor 812 ms, or 8.1 ms per switch
+      (internal: stats events=937 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=1574 renders=745 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 68.5 ms, 95 % 70.6 ms, max 150.0 ms (n=80)
+    move, delay of the bar behind the window: median 1.4 ms, 95 % 1.8 ms, max 2.2 ms (n=80)
+    other tabs at the new size 6 ms after the release
+OK    compare (74.7 s)
+== 0.3.0
+    startup: 107 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 5.6 MB, working set 25.6 MB, processor 0 ms in 15 s
+    click to active window: median 80.5 ms, 95 % 94.6 ms, max 106.3 ms (n=60)
+    click to displayed pixels: median 251.3 ms, 95 % 272.8 ms, max 279.4 ms (n=60)
+    100 switches in 11.9 s: processor 797 ms, or 8.0 ms per switch
+      (internal: stats events=934 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=1582 renders=745 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 69.0 ms, 95 % 71.5 ms, max 150.0 ms (n=80)
+    move, delay of the bar behind the window: median 1.4 ms, 95 % 1.9 ms, max 2.1 ms (n=80)
+    other tabs at the new size 7 ms after the release
+OK    compare (75.2 s)
+== 0.2.0 movement tabspace bar 
+FAIL  movement (6.7 s) desktop duplication: 0x80070005
+== 0.3.0 movement tabspace bar 
+FAIL  movement (6.7 s) desktop duplication: 0x80070005

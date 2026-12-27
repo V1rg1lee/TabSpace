@@ -6,6 +6,36 @@ Windows 11 Home build 26300, 26 December 2026. Raw output in [`results/0.1.2/`](
 Contents: [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
 
+## Cost of the new features (0.3.0)
+
+`bench compare`, 27 December 2026, one group of three test windows, one round each, same bench.
+
+| Measure | 0.2.0 | 0.3.0 |
+|---|---|---|
+| Private memory | 5.5 MB | 5.6 MB |
+| Processor at rest, over 15 s | 0 ms | 0 ms |
+| Click to active window, median | 81.5 ms | 80.5 ms |
+| Click to displayed pixels, median | 253.7 ms | 251.3 ms |
+| Processor per change of tab | 8.1 ms | 8.0 ms |
+| Start, until the bar of a group shows | 83 ms | 107 ms |
+| Bar behind the window during a move, median | 1.4 ms | 1.4 ms |
+
+No difference established, except about 0.1 MB: one more thread, asleep, waits for the changes of the virtual desktops.
+
+**The times from a click are not comparable with those of 0.2.0 below** (47 ms). Both versions were slow that day, by the same
+amount, so the cause is in the state of the computer. It was not found. On the same day, Windows refused the screen capture
+that `bench movement` needs (`0x80070005`), for both versions: **the movement on screen was not measured for 0.3.0**. The last
+line of the table compares positions given by Windows, not pictures.
+
+| Move of a group to another Space | Time, at most |
+|---|---|
+| Three test windows | 183 to 218 ms |
+| Firefox, VS Code, RustyFiles and Calculator | 324 to 830 ms |
+| Group in full screen, until it is on the other desktop | 186 to 203 ms |
+
+From the order until the bench sees every window arrived. Most of it is the start of the helper process, three times. The bar
+answers meanwhile. Raw output in [`results/0.3.0`](results/0.3.0).
+
 ## Cost of the new features (0.2.0)
 
 `bench compare`, one group of three test windows, 0.1.2 and 0.2.0 in turn, two rounds each, same bench.

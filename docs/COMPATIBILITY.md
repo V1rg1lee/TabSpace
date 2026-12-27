@@ -37,7 +37,15 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Several screens | verified: from one screen to the other, screens of the same density |
 | Different densities from one screen to another | **not verified**: both screens are at 96 dpi |
 | Unplugged screen, change of resolution | simulated announcement: verified; real unplugging: **not verified** |
-| Virtual desktops, four-finger swipe | verified (injected gesture); the bar does not follow the animation |
+| Virtual desktops, four-finger swipe | verified (injected gesture), one group on each desktop; the bar does not follow the animation |
+| Group moved to another Space and back | verified with test windows: new or existing desktop, one application frozen, one that closes on the way, helper that dies, TabSpace killed or asked to quit in the middle. Also Firefox, VS Code, RustyFiles and Calculator in one group, three times there and back (`space-apps`) |
+| Window taken to another desktop by another program, desktop removed under a group | verified by the same interface as the Task View; by hand in the Task View: **not verified** |
+| Window shown on all desktops | verified: it leaves the group that moves. A whole application shown on all desktops: programmed the same way, **not verified** |
+| Group in full screen moved to another Space | verified with a test window without border; video, game: **not verified** |
+| List of the Spaces, new Space, new name | verified: keyboard and mouse |
+| Virtual desktops of another version of Windows | **not verified**: build 26300 only. The interfaces that move and create are undocumented and have changed before |
+| Without these interfaces | verified (simulated failure): tabs work, going to a Space still works if a group is there |
+| Three-finger swipe recorded in Windows | **not verified**: it needs a change of the global settings, see [GESTURES.md](GESTURES.md) |
 | Light and dark theme, accent color | verified by eye on test windows, normal and compact bar; theme change while running: **not verified** |
 | Start menu or notification in front | verified, but the Start menu keeps the keyboard about once in ten runs |
 | High contrast | **not verified** |

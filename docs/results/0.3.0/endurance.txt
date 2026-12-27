@@ -1,0 +1,5 @@
+    98 actions on 4 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.5 s)
+== shuffle
+    6 tabs carried by hand, 19 by command, 10 added, 21 detached, 6 merges, 20 new groups, 3 forced stops
+OK    shuffle (52.1 s)

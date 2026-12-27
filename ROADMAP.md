@@ -6,6 +6,7 @@ Spaces → Groups → Tabs. A step starts when the previous one holds.
 
 - **0.1**: tabs, remembered groups, recovery, smooth movement.
 - **0.2**: tabs dragged between groups, detached and merged; names; bar with overflow and previews.
+- **0.3**: Spaces: groups on several desktops, moved, listed and remembered; configurable shortcuts.
 
 ## 1. Reliable foundation (in progress)
 
@@ -23,12 +24,14 @@ weeks of real use without a lost window or a manual repair.
 
 ## 3. Overview
 
-A page that shows every group and its tabs. Read-only at first: it moves nothing.
+A page that shows every Space, its groups and their tabs, with previews (0.4). The list of Spaces of 0.3 is its first step.
 
 ## 4. Spaces
 
-- A group sent to its own desktop (already possible) becomes a named space, which closes by itself.
-- Full-screen applications, then VMs: see `docs/research/spaces-and-vms.md`.
+Done in 0.3, except:
+
+- A full-screen application in its own Space, by rule: studied, see `docs/research/fullscreen-spaces.md`.
+- VMs: see `docs/research/spaces-and-vms.md`.
 
 ## 5. To be studied
 
