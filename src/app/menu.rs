@@ -3,6 +3,7 @@
 use super::*;
 use crate::model::settings::Screen;
 use crate::model::tabs::Ends;
+use pages::Page;
 use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING};
 use windows_sys::Win32::UI::WindowsAndMessaging::{HMENU, MF_CHECKED, MF_GRAYED, MF_POPUP, MF_SEPARATOR, MF_STRING};
 
@@ -21,6 +22,7 @@ pub(super) enum Choice {
     New,
     Spaces,
     MissionControl,
+    Workspaces,
     ForgetWaiting,
     Theme(ThemeChoice),
     Bar(BarSize),
@@ -132,6 +134,7 @@ impl App {
             with_keys(Choice::New, "New group…", Action::NewGroup),
             with_keys(Choice::MissionControl, "Mission Control…", Action::MissionControl),
             with_keys(Choice::Spaces, "Spaces…", Action::Spaces),
+            act(Choice::Workspaces, "Workspaces…"),
         ];
         if self.waiting.iter().any(|a| !a.missing().is_empty()) {
             items.push(act(Choice::ForgetWaiting, "Stop waiting for missing windows"));
@@ -269,6 +272,7 @@ impl App {
             (Some(Choice::New), _) => self.open_picker(None, &[]),
             (Some(Choice::Spaces), _) => self.open_navigator(),
             (Some(Choice::MissionControl), _) => self.open_overview(),
+            (Some(Choice::Workspaces), _) => self.open_manager(Page::List),
             (Some(Choice::Animations(on)), _) => self.set(|s| s.animations = on),
             (Some(Choice::Screen(w)), _) => self.set(|s| s.screen = w),
             (Some(Choice::Ends(e)), _) => self.set(|s| s.ends = e),

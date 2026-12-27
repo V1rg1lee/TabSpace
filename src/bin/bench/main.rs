@@ -11,7 +11,7 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::{env, fs, mem};
 use tabspace::model::geom::{BarLayout, Rect, bar_layout, scale, tab_rects};
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
@@ -55,6 +55,7 @@ mod reliability;
 mod spaces;
 mod tabs;
 mod thumbnails;
+mod workspaces;
 
 /// Process of the product measured by `compare`, whose windows may be clicked too.
 /// The Start menu may be open because of the test.
@@ -360,6 +361,14 @@ impl Instance {
         for f in ["groups.txt", "settings.txt", "groupes.txt", "reglages.txt"] {
             let _ = fs::remove_file(state_dir().join(f));
         }
+        // The state of a test, as `isolate` checked: the workspaces of the previous one.
+        let _ = fs::remove_file(state_dir().join("rules.txt"));
+        let _ = fs::remove_dir_all(state_dir().join("profiles"));
+        Self::again()
+    }
+    /// Without the remembered groups, but with the saved workspaces of the current test.
+    fn start_with_workspaces() -> Self {
+        let _ = fs::remove_file(state_dir().join("groups.txt"));
         Self::again()
     }
     /// Starts again with the state left by the current test.
@@ -1176,7 +1185,10 @@ fn swipe(fingers: usize, dir: i32) -> Check {
 /// Gives this run a state folder and a TabSpace of its own. Whatever the caller had set is ignored: nothing can lead a
 /// test to the state of the user.
 fn isolate() -> PathBuf {
-    let dir = env::temp_dir().join("tabspace-tests").join(std::process::id().to_string());
+    // Windows gives the number of a process again, and the guardian of an earlier run may have written a last line after its
+    // folder was removed: the time makes the name unique.
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis();
+    let dir = env::temp_dir().join("tabspace-tests").join(format!("{}-{now:x}", std::process::id()));
     if let Err(e) = isolation::prepare(&dir) {
         println!("STOP: no isolated state folder: {e}");
         std::process::exit(isolation::REFUSED);
@@ -1311,6 +1323,14 @@ fn main() {
         ("preview", tabs::preview),
         ("reform", tabs::reform),
         ("shuffle", tabs::shuffle),
+        ("workspace-save", workspaces::save),
+        ("workspace-restore", workspaces::restore),
+        ("workspace-spaces", workspaces::over_spaces),
+        ("workspace-launch", workspaces::launch),
+        ("workspace-cancel", workspaces::cancel),
+        ("workspace-crash", workspaces::crash),
+        ("workspace-manager", workspaces::managed),
+        ("workspace-import", workspaces::import),
         ("demo", demo::demo),
         ("demo-spaces", spaces::pictures),
         ("space-apps", spaces::applications),

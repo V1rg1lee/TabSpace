@@ -2,9 +2,14 @@
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
 //! [heavy=MS] [late=MS] [class=NAME]`
+//!
+//! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
+//! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
 
+use std::path::Path;
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::time::Duration;
 use std::{env, ptr};
 use tabspace::platform::window::wide;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
@@ -14,12 +19,12 @@ use windows_sys::Win32::Graphics::Gdi::{
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::Shell::ExtractIconW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, GetWindowRect, HTCAPTION, HTCLIENT,
-    IDC_ARROW, IsIconic, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW,
-    SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowDisplayAffinity, SetWindowPos,
-    TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE,
-    WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW,
-    WS_SYSMENU, WS_VISIBLE,
+    CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, GetClientRect, GetMessageW, GetWindowRect,
+    HTCAPTION, HTCLIENT, IDC_ARROW, IsIconic, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage,
+    RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetTimer, SetWindowDisplayAffinity,
+    SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN,
+    WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_TIMER, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION,
+    WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
 };
 
 #[derive(Debug, Default)]
@@ -123,6 +128,9 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
             }
             PROTECT => println!("protected {}", SetWindowDisplayAffinity(h, w as u32)),
             WM_DESTROY => PostQuitMessage(0),
+            WM_TIMER => {
+                DestroyWindow(h);
+            }
             _ => {}
         }
         DefWindowProcW(h, m, w, l)
@@ -134,8 +142,28 @@ fn pair(s: &str) -> Option<(i32, i32)> {
     Some((a.parse().ok()?, b.parse().ok()?))
 }
 
+/// Arguments of a program started without any. `test-splash` announces itself with another window first, `test-silent`
+/// never shows anything.
+fn started(me: String) -> Vec<String> {
+    let stem = Path::new(&me).file_stem().and_then(|s| s.to_str()).unwrap_or("test").to_owned();
+    // Longer than any test: a last resort if the bench is killed.
+    std::thread::spawn(|| {
+        std::thread::sleep(Duration::from_secs(100));
+        std::process::exit(0);
+    });
+    if stem == "test-silent" {
+        std::thread::sleep(Duration::from_secs(40));
+        std::process::exit(0);
+    }
+    let flag = if stem == "test-splash" { "splash" } else { "own-title" };
+    [me, stem].into_iter().chain(["700", "360", "640", "400", flag].map(str::to_owned)).collect()
+}
+
 fn main() {
-    let a: Vec<String> = env::args().collect();
+    let mut a: Vec<String> = env::args().collect();
+    if a.len() == 1 {
+        a = started(a.remove(0));
+    }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
             "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [class=NAME]"
@@ -175,6 +203,16 @@ fn main() {
             ..Default::default()
         };
         RegisterClassW(&c);
+        if has("splash") {
+            let c = wide("TabSpaceTestSplash");
+            RegisterClassW(&WNDCLASSW { lpfnWndProc: Some(proc), lpszClassName: c.as_ptr(), ..Default::default() });
+            let (none, style) = (ptr::null_mut(), WS_CAPTION | WS_SYSMENU | WS_VISIBLE);
+            let s =
+                CreateWindowExW(0, c.as_ptr(), c.as_ptr(), style, 800, 420, 360, 200, none, none, none, ptr::null());
+            // It destroys itself, which ends this loop.
+            SetTimer(s, 1, 1200, None);
+            pump();
+        }
         let style = if has("fixed") { WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX } else { WS_OVERLAPPEDWINDOW };
         let win = CreateWindowExW(
             0,
@@ -191,7 +229,14 @@ fn main() {
             ptr::null(),
         );
         println!("{}", win as isize);
-        let mut m = MSG::default();
+        pump();
+    }
+}
+
+fn pump() {
+    let mut m = MSG::default();
+    // SAFETY: standard message loop, over a complete structure.
+    unsafe {
         while GetMessageW(&mut m, ptr::null_mut(), 0, 0) > 0 {
             TranslateMessage(&m);
             DispatchMessageW(&m);

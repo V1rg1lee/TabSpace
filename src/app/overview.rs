@@ -1167,7 +1167,7 @@ impl App {
 }
 
 /// Name of an executable, as a name: "firefox" is written "Firefox".
-fn shown_name(stem: &str) -> String {
+pub(super) fn shown_name(stem: &str) -> String {
     let mut c = stem.chars();
     c.next().map_or_else(String::new, |first| first.to_uppercase().chain(c).collect())
 }

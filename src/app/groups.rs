@@ -200,7 +200,7 @@ impl App {
         let g = self.groups.len() - 1;
         self.diary.note(&format!("group {id} created with {} windows", self.groups[g].tabs.len()));
         let lead = self.groups[g].tabs.active();
-        if !lead.cloaked() && self.overview.is_none() {
+        if !lead.cloaked() && self.overview.is_none() && !self.is_restoring() {
             lead.activate();
         }
         // The bar first: the inactive windows are stacked under it. Still hidden, it can be behind every other
@@ -233,7 +233,8 @@ impl App {
             self.groups[g].unzooming = Some(w);
         }
         // Mission Control keeps the keyboard, and activating a window of another Space would take the user there.
-        if self.overview.is_none() && !self.groups[g].tabs.active().cloaked() {
+        // A restoration has its own order, and activates once.
+        if self.overview.is_none() && !self.is_restoring() && !self.groups[g].tabs.active().cloaked() {
             self.select(g, w);
         }
         self.align(g);

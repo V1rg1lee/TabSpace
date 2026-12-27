@@ -12,15 +12,19 @@ mod drag;
 mod errand;
 mod groups;
 pub mod guard;
+mod manager;
 mod menu;
 mod navigator;
 mod overview;
 mod overview_view;
+mod pages;
 mod persist;
 mod picker;
 mod placement;
+mod profiles;
 mod registry;
 mod rename;
+mod restoring;
 mod space;
 mod steer;
 mod watch;
@@ -45,12 +49,15 @@ use card::{Card, Picture};
 use dock::{Docked, Goal, Home, Landing};
 use drag::Guest;
 use groups::Why;
+use manager::Manager;
 use menu::{Choice, Menu};
 use navigator::Navigator;
 use overview::Overview;
 use picker::Picker;
+use profiles::Draft;
 use registry::{Asked, Member, Registry};
 use rename::Rename;
+use restoring::{Before, Restoring};
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::fmt::Write as _;
@@ -144,6 +151,8 @@ enum Shared {
     Frame = 6,
     /// Something in hand rests on a Space.
     Spring = 7,
+    /// Next step of a restoration.
+    Restore = 8,
 }
 
 #[derive(Debug)]
@@ -169,6 +178,7 @@ enum Event {
     Theme,
     Picker(u32, usize, i32, i32),
     Navigator(u32, usize, i32, i32),
+    Manager(u32, usize, i32, i32),
     /// A window that belongs to no group appeared or went away while Mission Control is open.
     Around(u32, Win),
     /// Message of Mission Control, and the place of the mouse in it.
@@ -350,6 +360,16 @@ struct App {
     rename: Option<Rename>,
     /// Last group dissolved, in case it was a mistake.
     dissolved: Option<SavedGroup>,
+    /// Workspace manager, while it is open.
+    manager: Option<Manager>,
+    /// Saved workspace whose name is being typed.
+    naming: Option<String>,
+    /// Workspace being restored, or the last one, with its results.
+    restoring: Option<Restoring>,
+    /// What the last restoration changed.
+    undo: Vec<Before>,
+    /// Restoration shown before anything is done.
+    draft: Option<Draft>,
     /// Bar whose name was last pressed, and when: two presses in a row rename the group.
     named: Option<(Win, Instant)>,
     pending: Option<(Win, Instant)>,
@@ -455,6 +475,16 @@ unsafe extern "system" fn navigator_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) 
             return 0;
         }
         _ => {}
+    }
+    // SAFETY: arguments received as they are from Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
+unsafe extern "system" fn manager_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    if matches!(m, WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_CLOSE) {
+        let (x, y) = low(l);
+        dispatch(Event::Manager(m, w, x, y));
+        return 0;
     }
     // SAFETY: arguments received as they are from Windows.
     unsafe { DefWindowProcW(h, m, w, l) }
@@ -707,6 +737,7 @@ impl App {
             }
             Event::Picker(m, w, x, y) => self.on_picker(m, w, x, y),
             Event::Navigator(m, w, x, y) => self.on_navigator(m, w, x, y),
+            Event::Manager(m, w, x, y) => self.on_manager(m, w, x, y),
             Event::Overview(m, w, at) => self.on_overview(m, w, at),
             Event::Around(ev, w) => self.around(ev, w),
             Event::PaintCard => self.card.iter().for_each(Card::paint),
@@ -949,7 +980,8 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 8] = [
+    let classes: [(&str, Proc); 9] = [
+        ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
         ("TabSpaceDock", dock_proc),
@@ -1005,6 +1037,11 @@ pub fn run() {
         loose: None,
         rename: None,
         dissolved: None,
+        manager: None,
+        naming: None,
+        restoring: None,
+        undo: Vec::new(),
+        draft: None,
         named: None,
         pending: None,
         front: win::foreground(),

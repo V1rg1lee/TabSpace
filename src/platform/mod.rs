@@ -1,5 +1,6 @@
 //! Safe wrapper around Win32.
 
+pub mod files;
 pub mod gfx;
 pub mod icon;
 pub mod identity;

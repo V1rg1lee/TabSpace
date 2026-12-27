@@ -12,8 +12,8 @@ fn settings_path() -> PathBuf {
 }
 
 /// Replaces a file in one step: a power cut leaves the old content or the new one.
-fn replace(path: &Path, text: &str) -> io::Result<()> {
-    fs::create_dir_all(state_dir())?;
+pub(super) fn replace(path: &Path, text: &str) -> io::Result<()> {
+    fs::create_dir_all(path.parent().unwrap_or(Path::new(".")))?;
     let tmp = path.with_extension("tmp");
     fs::write(&tmp, text)?;
     fs::rename(&tmp, path)
@@ -189,7 +189,7 @@ impl App {
 
     /// A window outside any group comes to the front: was it awaited?
     pub(super) fn welcome(&mut self, w: Win) {
-        if self.waiting.is_empty() || !w.is_application() {
+        if self.waiting.is_empty() || self.is_restoring() || !w.is_application() {
             return;
         }
         let Some(s) = slot(w).filter(|s| !self.settings.excludes(&s.exe)) else { return };

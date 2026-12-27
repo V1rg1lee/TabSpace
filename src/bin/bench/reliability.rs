@@ -79,7 +79,7 @@ pub fn kill_tree(pid: u32) -> bool {
 }
 
 /// Kills a TabSpace started by this bench.
-fn kill(pid: u32) -> bool {
+pub fn kill(pid: u32) -> bool {
     only_our_process(pid);
     Command::new("taskkill")
         .args(["/F", "/PID", &pid.to_string()])
