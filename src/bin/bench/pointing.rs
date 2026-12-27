@@ -12,8 +12,8 @@ use super::workspaces::{items, manager, picture, press_on, titled};
 use super::*;
 use tabspace::model::input::{Corner, corner_at, edge_at};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    GetAsyncKeyState, MOD_ALT, MOD_CONTROL, MOD_SHIFT, MOD_WIN, RegisterHotKey, UnregisterHotKey, VK_ESCAPE, VK_F9,
-    VK_SHIFT,
+    GetAsyncKeyState, INPUT, INPUT_MOUSE, MOD_ALT, MOD_CONTROL, MOD_SHIFT, MOD_WIN, MOUSEEVENTF_MOVE, MOUSEINPUT,
+    RegisterHotKey, SendInput, UnregisterHotKey, VK_ESCAPE, VK_F9, VK_SHIFT,
 };
 
 /// The right side of the main screen: its two corners, and the middle of the edge.
@@ -72,6 +72,14 @@ fn hover((x, y): (i32, i32), cover: &[&TestWindow]) -> Check {
     let under = win::top_at(x, y, &[]);
     ensure!(under.is_some_and(|w| cover.iter().any(|c| c.win == w)), "another window is at {x},{y}: {:?}", stack());
     Ok(())
+}
+
+/// A movement as a mouse makes it. `move_to` puts the pointer somewhere, which Windows does not tell to the hooks.
+fn slide(dx: i32) {
+    let mut i = INPUT { r#type: INPUT_MOUSE, ..Default::default() };
+    i.Anonymous.mi = MOUSEINPUT { dx, dwFlags: MOUSEEVENTF_MOVE, ..Default::default() };
+    // SAFETY: one complete event of the announced size.
+    unsafe { SendInput(1, &i, std::mem::size_of::<INPUT>() as i32) };
 }
 
 fn at_rest(w: Win, ms: u64) -> bool {
@@ -250,8 +258,9 @@ pub fn edges() -> Check {
     ensure!(both.iter().flat_map(|w| w.heard()).any(|l| l.starts_with("click ")), "a click on the edge was lost");
 
     // The first movement away removes the hook.
-    hover(p.inside, &both)?;
-    pause(40);
+    ensure!(until(|| state("hook") == "true"), "the wheel is not watched any more");
+    slide(-30);
+    pause(30);
     ensure!(state("hook") == "false", "the hook stays on the mouse");
     wheel(-120);
     pause(300);
