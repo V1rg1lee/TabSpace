@@ -992,8 +992,8 @@ pub fn measure() -> Check {
     for r in rows {
         println!("    {r}");
     }
-    ensure!(idle < 40.0, "something runs while the manager is closed");
-    ensure!(after.1 - before.1 < 3.0, "memory left behind");
+    ensure!((idle as i32) < 40, "something runs while the manager is closed");
+    ensure!(((after.1 - before.1) as i32) < 3, "memory left behind");
     drop(app);
     Ok(())
 }
