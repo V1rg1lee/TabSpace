@@ -11,11 +11,11 @@ use windows_sys::Win32::Graphics::Gdi::{
 };
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, IDC_ARROW, LoadCursorW, MB_OK,
-    MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE,
-    SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO,
-    WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_PAINT, WM_SIZE, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX,
-    WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
+    CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, GetWindowRect, HTCAPTION, HTCLIENT,
+    IDC_ARROW, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED,
+    SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY,
+    WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE,
+    WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
 };
 
 #[derive(Debug, Default)]
@@ -62,6 +62,14 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 DefWindowProcW(h, m, w, l);
                 r.top = top;
                 return 0;
+            }
+            // Such applications tell Windows where that bar is, or the window could not be moved.
+            WM_NCHITTEST if o.own_title_bar => {
+                let mut r = RECT::default();
+                GetWindowRect(h, &mut r);
+                let hit = DefWindowProcW(h, m, w, l);
+                let y = i32::from((l >> 16) as i16) - r.top;
+                return if hit == HTCLIENT as LRESULT && y < 30 { HTCAPTION as LRESULT } else { hit };
             }
             WM_DPICHANGED => {
                 let r = &*(l as *const RECT);

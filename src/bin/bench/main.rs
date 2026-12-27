@@ -13,7 +13,7 @@ use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
 use std::time::{Duration, Instant};
 use std::{env, fs, mem};
-use tabspace::model::geom::{Rect, scale, tab_rects};
+use tabspace::model::geom::{BarLayout, Rect, bar_layout, scale, tab_rects};
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
 use tabspace::recovery::isolation;
 use tabspace::recovery::journal::{Entry, Journal, Show, journal_path, state_dir};
@@ -32,11 +32,11 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     VK_LEFT, VK_LWIN, VK_MENU, VK_RETURN, VK_RIGHT, VK_SPACE, VK_UP,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetSystemMetrics, GetWindow,
-    HWND_NOTOPMOST, HWND_TOPMOST, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PostMessageW,
-    SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE,
-    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetCursorPos, SetWindowPos, SetWindowsHookExW, WH_KEYBOARD_LL, WH_MOUSE_LL,
-    WM_CHAR, WindowFromPoint,
+    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetSystemMetrics, GetTopWindow,
+    GetWindow, HWND_NOTOPMOST, HWND_TOPMOST, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT,
+    PostMessageW, SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SW_MAXIMIZE,
+    SW_MINIMIZE, SW_RESTORE, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetCursorPos, SetWindowPos, SetWindowsHookExW,
+    WH_KEYBOARD_LL, WH_MOUSE_LL, WM_CHAR, WindowFromPoint,
 };
 
 type Check = Result<(), String>;
@@ -50,6 +50,7 @@ mod compare;
 mod dragging;
 mod movement;
 mod reliability;
+mod tabs;
 
 /// Process of the product measured by `compare`, whose windows may be clicked too.
 static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
@@ -169,12 +170,39 @@ fn only_ours(w: Win, what: &str) {
     let test = class.starts_with("TabSpaceTest") || class.starts_with("TabSpaceBench");
     let product = class.starts_with("TabSpace") && pid == reliability::control().owner_ids().0;
     if !test && !product && pid != PRODUCT.load(Ordering::Relaxed) {
-        println!("STOP: {what} would have reached a \"{class}\" window ({}) foreign to the bench", w.0);
+        let human = HUMAN.load(Ordering::Relaxed);
+        println!(
+            "STOP: {what} at {:?} would have reached a \"{class}\" window ({}) foreign to the bench, after {human} \
+             input(s) of the user",
+            win::cursor(),
+            w.0
+        );
+        println!("      {}; windows from the top: {}", front(), stack().join(", "));
         button(MOUSEEVENTF_LEFTUP);
         order("quit");
         reliability::remove_leftover_desktop();
         std::process::exit(4);
     }
+}
+
+/// Classes and places of the first visible windows, from the top.
+fn stack() -> Vec<String> {
+    let mut w = Win(0);
+    let mut out = Vec::new();
+    // SAFETY: calls without pointer; a null window gives the topmost one.
+    while out.len() < 9 && {
+        w = Win::from_hwnd(unsafe {
+            if w.0 == 0 { GetTopWindow(std::ptr::null_mut()) } else { GetWindow(w.hwnd(), GW_HWNDNEXT) }
+        });
+        w.0 != 0
+    } {
+        // Windows always on top cannot explain who is over whom below them.
+        if w.visible() && !w.cloaked() && !w.topmost() {
+            let r = w.rect().unwrap_or_default();
+            out.push(format!("{} {},{},{},{}", w.class(), r.l, r.t, r.r, r.b));
+        }
+    }
+    out
 }
 
 fn press(x: i32, y: i32) {
@@ -345,6 +373,10 @@ struct GroupView {
     frame: Rect,
     active: Option<Win>,
     tabs: Vec<(Win, Rect)>,
+    /// First tab shown in the bar.
+    first: usize,
+    name: String,
+    name_width: i32,
 }
 
 fn rect(s: &str) -> Rect {
@@ -375,6 +407,9 @@ fn groups() -> Vec<GroupView> {
                 frame: rect(&get("frame=")),
                 active: get("active=").parse().ok().map(Win),
                 tabs: Vec::new(),
+                first: get("first=").parse().unwrap_or(0),
+                name: l.split_once(" name=").map_or("", |(_, n)| n).to_owned(),
+                name_width: get("name_w=").parse().unwrap_or(0),
             });
         } else if let (Some(rest), Some(g)) = (l.strip_prefix("tab "), out.last_mut()) {
             let mut w = rest.split(' ');
@@ -390,11 +425,17 @@ impl GroupView {
     fn dpi(&self) -> u32 {
         Monitor::at_rect(self.frame).dpi
     }
+    /// Places in the bar, from its top left corner.
+    fn layout(&self) -> BarLayout {
+        let bar = Rect::new(0, 0, self.frame.w(), scale(36, self.dpi()));
+        let active = self.tabs.iter().position(|t| Some(t.0) == self.active).unwrap_or(0);
+        let name = (self.name_width > 0).then_some(self.name_width);
+        bar_layout(self.tabs.len(), active, self.first, name, bar, self.dpi())
+    }
     fn tab_point(&self, i: usize) -> (i32, i32) {
-        let h = scale(36, self.dpi());
-        let bar = Rect::new(self.frame.l, self.frame.t - h, self.frame.r, self.frame.t);
-        let r = tab_rects(self.tabs.len(), bar, self.dpi())[i];
-        (r.l + scale(50, self.dpi()).min(r.w() / 2), (r.t + r.b) / 2 + 2)
+        let r = self.layout().tab(i).expect("tab shown in the bar");
+        let (l, t) = (self.frame.l + r.l, self.frame.t - scale(36, self.dpi()));
+        (l + scale(50, self.dpi()).min(r.w() / 2), t + r.b / 2 + 2)
     }
     fn empty_point(&self) -> (i32, i32) {
         (self.frame.r - scale(20, self.dpi()), self.frame.t - scale(18, self.dpi()))
@@ -1319,6 +1360,20 @@ fn main() {
         ("drag-heavy", dragging::drag_heavy),
         ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", reliability::endurance),
+        ("stacking", tabs::stacking),
+        ("tab-move", tabs::move_between),
+        ("tab-cancel", tabs::move_cancelled),
+        ("tab-detach", tabs::detach_sizes),
+        ("tab-guest", tabs::guest_kept_out),
+        ("tab-pair", tabs::new_pair),
+        ("tab-merge", tabs::merge),
+        ("tab-app-dies", tabs::move_and_die),
+        ("tab-crash", tabs::move_and_crash),
+        ("tab-screens", tabs::move_across_screens),
+        ("overflow", tabs::overflow),
+        ("name", tabs::naming),
+        ("preview", tabs::preview),
+        ("reform", tabs::reform),
         ("isolation", reliability::isolation_holds),
         ("clean-desktops", reliability::remove_empty_desktops),
     ];
