@@ -7,7 +7,7 @@ use super::*;
 use tabspace::platform::keyboard;
 use tabspace::spaces::Layout;
 use windows_sys::Win32::System::Threading::{OpenThread, ResumeThread, SuspendThread, THREAD_SUSPEND_RESUME};
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F9, VK_SHIFT, VK_SPACE, VK_TAB};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F9, VK_LEFT, VK_SHIFT, VK_SPACE, VK_TAB};
 
 #[derive(Debug, Clone, Default)]
 struct Item {
@@ -363,6 +363,51 @@ pub fn over_screens() -> Check {
     // From another screen, the frame of the group did not move.
     ensure!(one()?.aligned() && Monitor::at_rect(one()?.frame).full == all[0].full, "the group moved: {:?}", one()?);
     drop((app, a, b, d));
+    Ok(())
+}
+
+/// Not a test: pictures of the switcher for the guides, over windows of the bench only.
+pub fn pictures() -> Check {
+    for theme in ["dark", "light"] {
+        let new = |title: &str, r, icon: &str| demo::app(title, r, icon);
+        let (wide, side, low) = ((420, 160, 1080, 760), (460, 240, 900, 640), (500, 320, 900, 640));
+        let sets = [
+            ("Trip", "pink", "star", vec![new("Tickets", side, "icon=14"), new("Hotel", side, "icon=109")]),
+            ("Evenings", "orange", "music", vec![new("Volume 2", low, "icon=103"), new("Pictures", low, "icon=108")]),
+            (
+                "Report",
+                "teal",
+                "work",
+                vec![new("Budget", wide, "icon=165"), new("Draft", wide, "icon=97"), new("Mail", wide, "icon=20")],
+            ),
+        ];
+        let _p = Instance::start();
+        order(&format!("set theme {theme}"));
+        order("set switcher ctrl+alt+f9");
+        for (i, (name, color, icon, wins)) in sets.iter().enumerate() {
+            let first = wins[0].win.0;
+            order(&format!("group {}", wins.iter().map(|w| w.win.0.to_string()).collect::<Vec<_>>().join(" ")));
+            ensure!(until(|| groups().len() == i + 1), "group missing");
+            for line in [format!("rename {first} {name}"), format!("look {first} color {color}")] {
+                order(&line);
+            }
+            order(&format!("look {first} icon {icon}"));
+            pause(200);
+            let g = groups().into_iter().find(|g| g.tabs[0].0 == wins[0].win).ok_or("group missing")?;
+            // The windows of the next groups are already there, and cover this one.
+            g.active.into_iter().chain(g.bar).for_each(raise);
+            let (x, y) = g.tab_point(0);
+            click(x, y);
+            ensure!(until(|| win::foreground() == wins[0].win), "not in front: {}", front());
+        }
+        open()?;
+        // Back to the group in use, the first one.
+        keys(&[VK_LEFT]);
+        keys(&[VK_DOWN]);
+        ensure!(until(|| panel().is_some_and(|p| p.tab >= 0)), "not in the tabs: {:?}", panel());
+        picture(&format!("switcher-{theme}"))?;
+        keys(&[VK_ESCAPE]);
+    }
     Ok(())
 }
 

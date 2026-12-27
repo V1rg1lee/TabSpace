@@ -1449,6 +1449,7 @@ fn main() {
         ("rules-manager", workspaces::rules_managed),
         ("demo", demo::demo),
         ("demo-tabs", demo::demo_tabs),
+        ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),
         ("space-apps", spaces::applications),
         ("isolation", reliability::isolation_holds),
