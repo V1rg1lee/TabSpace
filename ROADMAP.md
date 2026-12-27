@@ -10,6 +10,8 @@ on the approval of the owner.
 - **0.3**: Spaces: groups on several desktops, moved, listed and remembered; configurable shortcuts.
 - **0.4**: Mission Control: every Space, group, tab and window on one screen, with search and drag and drop.
 - **0.5.0**: workspaces saved and restored, optional rules for new windows, groups and tabs arranged in Mission Control.
+- **0.5.1**: more for the tabs, see below.
+- **0.5.2**: one registry of commands for every way to start them, see below.
 
 ## 0.5.1: Tab Experience Plus (done)
 
@@ -25,9 +27,19 @@ Deferred, with the reason:
 - **Explorer folders as targets of a file released on a tab.** The bar refuses every drop on purpose: only the
   application knows what a drop means.
 
-## 0.5.2: Command System
+## 0.5.2: Command System (done)
 
-A registry of commands, a palette, a wider command line, shortcuts for workspaces, hot corners, mouse navigation.
+A registry of commands, a palette, `tabspace-cli`, a page for the shortcuts, shortcuts for workspaces, Spaces and groups, corners and edges of the screen, gestures of the
+mouse with keys held, applications left alone.
+
+Deferred, with the reason:
+
+- **Gestures drawn with the mouse** (letters, shapes). They need the whole path of the pointer, a recognition that is wrong now and then, and a way to teach them. Four
+  directions with keys held do the same without a doubt. In WindowTabs they exist in the beta version only, looked at on 27 December 2026.
+- **Gestures with the right button held.** Every right click of every application would wait for TabSpace, then be made again by it. Menus, drags with the right button and games
+  could break, against the rule "when in doubt, the input goes to the application".
+- **A command when the pointer merely touches an edge.** It happens all day long. The wheel on the edge is a clear request.
+- **Tabs that follow the fingers on the touchpad**: Windows gives no documented way to it.
 
 ## 0.5.3: Windows Integration
 

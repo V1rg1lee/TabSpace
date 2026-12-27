@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.5.2 (not released)
+
+### Commands
+
+- **One list of commands**, used by the shortcuts, the menus, the palette, the command line and the mouse. [Reference](docs/COMMANDS.md).
+- **Command palette**, `Ctrl+Alt+P`: finds commands, tabs, groups, Spaces and workspaces. The last commands come first, a pinned one stays there. Only names of commands are
+  remembered, and this can be emptied or turned off.
+- **`tabspace-cli.exe`**: runs commands and lists what is open, for scripts, with `--json`. It never starts TabSpace. [Guide](docs/CLI.md).
+- New commands: go to a tab, group or Space by name, next and previous Space, minimize or maximize the group, show the desktop, vertical tabs.
+
+### Shortcuts
+
+- **A page to change them**: search, conflicts told before saving, defaults given back on request.
+- **Shortcuts for one workspace, one Space or one group.** Restoring by a shortcut starts no application.
+
+### Mouse, all off at first
+
+- **Corners** of the screen, **wheel on an edge**, **gestures** in four directions with keys held.
+- **Applications left alone** by the shortcuts, corners, edges or gestures. They can still be grouped.
+
+### Fixes
+
+- A window outside any group finds its size again when a workspace brings it, or an undo takes it back, to a screen of another density.
+
+### Files
+
+- `settings.txt` has new optional lines, and `state\commands.txt` is new. Those of 0.5.1 are read as before.
+- `Ctrl+Alt+P` is a new shortcut: if another program has it, TabSpace says so and goes on.
+
 ## 0.5.1 (not released)
 
 ### Tabs
