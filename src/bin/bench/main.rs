@@ -13,7 +13,7 @@ use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::{env, fs, mem};
-use tabspace::model::bar::{BarLayout, Contents, Stance, tab_rects};
+use tabspace::model::bar::{BarLayout, Contents, Side, Stance, tab_rects};
 use tabspace::model::geom::{Rect, scale};
 use tabspace::model::look::{HIDINGS, SIDES, SIZES, named};
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
@@ -516,14 +516,22 @@ impl GroupView {
     }
 }
 
-/// The bar touches its side of the frame, over its whole length, inside the screen.
+/// The bar touches its side of the frame, over its whole length, and does not leave the screen on that side.
 fn bar_ok(g: &GroupView) -> Check {
     let r = g.bar.and_then(|b| b.rect()).ok_or("no bar")?;
     let strip = g.strip();
     ensure!(g.shown && g.bar.is_some_and(|b| b.visible()), "bar hidden");
     // A few pixels more go under the windows.
     ensure!(r.covers(strip) && r.w() * r.h() < strip.w() * strip.h() * 3, "bar {r:?} for a frame {:?}", g.frame);
-    ensure!(Monitor::at_rect(g.frame).work.covers(strip), "bar off the screen: {r:?}");
+    // Along its length, the bar goes as far as the windows, which the user may leave partly off the screen.
+    let work = Monitor::at_rect(g.frame).work;
+    let inside = match g.stance.side {
+        Side::Top => r.t >= work.t,
+        Side::Bottom => r.b <= work.b,
+        Side::Left => r.l >= work.l,
+        Side::Right => r.r <= work.r,
+    };
+    ensure!(inside, "bar off the screen: {r:?}");
     let lead = g.active.ok_or("no active tab")?;
     let seen = || g.tabs.iter().all(|t| t.0 == lead || t.0.minimized() || in_front(lead, t.0));
     ensure!(until(seen), "another tab covers the active one: {g:?}");
