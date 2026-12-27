@@ -1028,3 +1028,56 @@ pub fn real() -> Check {
     wins.iter().for_each(|w| w.show_async(SW_SHOWNOACTIVATE));
     desks.restore()
 }
+
+/// Real applications dragged in Mission Control: joined, one sent to another Space, then the group after it and back.
+pub fn real_drag() -> Check {
+    let wins: Vec<Win> = env::var("BENCH_WINDOWS")
+        .unwrap_or_default()
+        .split_whitespace()
+        .filter_map(|w| w.parse().ok().map(Win))
+        .collect();
+    ensure!(wins.len() == 3, "BENCH_WINDOWS: numbers of three windows opened for this test");
+    let desks = Desktops::enter()?;
+    let there = desks.add("37")?;
+    let app = started_with(KEYS, &[])?;
+    let home = desks.home();
+    let on = |id: u128| until(|| wins.iter().all(|w| desks.sp.desktop_of(*w) == id));
+    order("mission-control");
+    let o = shows("three windows not shown", |o| o.cards.iter().filter(|c| c.0 == 0).count() == 3)?;
+    click(o.room.l - 10, o.room.b - 5);
+
+    let alone = |o: &Seen| -> Vec<Rect> { o.cards.iter().filter(|c| c.0 == 0).map(|c| c.1).collect() };
+    let cards = alone(&o);
+    carry(middle(cards[0]), middle(cards[1]), 60);
+    drop_here();
+    let o = shows("two windows did not join", |o| o.cards.len() == 2 && alone(o).len() == 1)?;
+    let gid = o.cards.iter().find(|c| c.0 != 0).ok_or("no group")?.0;
+    carry(middle(alone(&o)[0]), middle(o.card(gid)?), 60);
+    drop_here();
+    let o = shows("the third did not join", |o| o.cards.len() == 1 && o.tabs.len() == 3)?;
+    println!("    three applications joined");
+
+    carry(middle(o.tab(wins[1])?), middle(o.space(there)?), 60);
+    drop_here();
+    ensure!(until(|| desks.sp.desktop_of(wins[1]) == there), "the tab did not reach the other Space");
+    ensure!(until(|| group_with(wins[1]).is_none()), "it is still in the group");
+    println!("    one tab sent to another Space");
+
+    let o = shows("the group is not alone here", |o| o.cards.len() == 1 && o.tabs.len() == 2)?;
+    carry(middle(o.card(gid)?), middle(o.space(there)?), 60);
+    drop_here();
+    ensure!(on(there), "the group did not reach the other Space");
+    click_on(now()?.space(there)?);
+    let o = shows("both cards not shown there", |o| o.selected == there && o.cards.len() == 2)?;
+    carry(middle(o.card(gid)?), middle(o.space(home)?), 60);
+    drop_here();
+    ensure!(
+        until(|| [wins[0], wins[2]].iter().all(|w| desks.sp.desktop_of(*w) == home)),
+        "the group did not come back"
+    );
+    println!("    the group went there and came back");
+    ensure!(Layout::read().is_some_and(|l| l.current() == home), "the user was taken elsewhere");
+    drop(app);
+    ensure!(wins.iter().all(|w| w.rect().is_some()), "a window is gone");
+    desks.restore()
+}
