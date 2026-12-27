@@ -172,6 +172,10 @@ impl Canvas {
     }
 
     pub fn text(&mut self, s: &str, r: Rect, face: Face, align: Align, color: Color) {
+        // An empty text has no address, and Windows reads there all the same: the program would stop.
+        if s.is_empty() {
+            return;
+        }
         let mut rc = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
         let s: Vec<u16> = s.encode_utf16().collect();
         let side = if align == Align::Center { DT_CENTER } else { DT_LEFT };
@@ -204,6 +208,9 @@ impl Canvas {
     }
     /// Width of a text on one line.
     pub fn measure(&self, s: &str, face: Face) -> i32 {
+        if s.is_empty() {
+            return 0;
+        }
         let (mut rc, s) = (RECT::default(), s.encode_utf16().collect::<Vec<u16>>());
         // SAFETY: the length of the text is given; DT_CALCRECT only fills `rc`.
         unsafe {
@@ -311,6 +318,18 @@ mod tests {
             assert_eq!(draw(&mut c), draw(&mut Canvas::new(w, h, 96)), "{w} x {h}");
         }
         assert_eq!(draw(&mut c), first);
+    }
+
+    #[test]
+    fn an_empty_text_is_drawn_as_nothing() {
+        let mut c = Canvas::new(40, 20, 96);
+        let whole = Rect::new(0, 0, 40, 20);
+        c.fill(whole, 0, 0, 0x12_3456);
+        for face in [Face::Text, Face::Strong, Face::Symbol, Face::Title] {
+            c.text("", whole, face, Align::Left, 0xff_ffff);
+            assert_eq!(c.measure("", face), 0);
+        }
+        assert!(c.pixels()[..40].iter().all(|p| p & 0xff_ffff == 0x12_3456));
     }
 
     #[test]
