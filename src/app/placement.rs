@@ -30,9 +30,12 @@ impl App {
 
     pub(super) fn step(&mut self, s: Step) {
         let front = root_owner(win::foreground());
-        if let Some(g) = self.group_of(front) {
-            let next = self.groups[g].tabs.neighbour(s);
-            self.select(g, next);
+        // Never a group that is not on screen: the keyboard may stay for a moment with a window that just left.
+        if let Some(g) = self.group_of(front).filter(|_| !front.cloaked()) {
+            let next = self.groups[g].tabs.neighbour(s, self.settings.ends);
+            if next != front {
+                self.select(g, next);
+            }
         }
     }
 
@@ -469,7 +472,7 @@ impl App {
         let front = root_owner(win::foreground());
         let Some(g) = self.group_of(front) else { return };
         let tabs = &mut self.groups[g].tabs;
-        let to = tabs.position(tabs.neighbour(s)).unwrap_or(0);
+        let to = tabs.position(tabs.neighbour(s, self.settings.ends)).unwrap_or(0);
         if tabs.reorder(front, to) {
             self.render(g);
             self.save_session();

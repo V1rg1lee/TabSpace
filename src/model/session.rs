@@ -25,11 +25,33 @@ impl Slot {
     }
 }
 
+/// Virtual desktop of a remembered group.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Space {
+    pub id: u128,
+    /// Given by the user, empty if none. Finds the desktop again if Windows changed its identifier.
+    pub name: String,
+}
+
+impl Space {
+    /// This desktop among those that exist (identifier and name): the same one, else the only one with its name.
+    pub fn find(&self, all: &[(u128, &str)]) -> Option<u128> {
+        if all.iter().any(|d| d.0 == self.id) {
+            return Some(self.id);
+        }
+        let mut named = all.iter().filter(|d| !self.name.is_empty() && d.1 == self.name);
+        let found = named.next()?.0;
+        named.next().is_none().then_some(found)
+    }
+}
+
 /// Remembered group, tabs in order.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SavedGroup {
     /// Name given by the user, empty if none.
     pub name: String,
+    /// Virtual desktop where it was, if known.
+    pub space: Option<Space>,
     pub active: usize,
     pub frame: Rect,
     pub slots: Vec<Slot>,
@@ -45,6 +67,9 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
         // A line of its own: older versions ignore it.
         if !g.name.is_empty() {
             s += &format!("n\t{}\n", clean_name(&g.name));
+        }
+        if let Some(at) = &g.space {
+            s += &format!("s\t{:x}\t{}\n", at.id, clean_name(&at.name));
         }
         for o in &g.slots {
             // A class name can contain anything: it must not break the format.
@@ -71,6 +96,7 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
                 let frame = if let [l, t, r, b] = n[..] { Rect::new(l, t, r, b) } else { Rect::default() };
                 out.push(SavedGroup {
                     name: String::new(),
+                    space: None,
                     active: active.parse().unwrap_or(0),
                     frame,
                     slots: Vec::new(),
@@ -79,6 +105,11 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
             ["n", name] => {
                 if let Some(g) = out.last_mut() {
                     g.name = clean_name(name);
+                }
+            }
+            ["s", id, name] => {
+                if let (Some(g), Ok(id)) = (out.last_mut(), u128::from_str_radix(id, 16)) {
+                    g.space = Some(Space { id, name: clean_name(name) });
                 }
             }
             ["f", handle, pid, born, class, exe] => {
@@ -153,12 +184,16 @@ impl Awaited {
 }
 
 /// Matches the remembered groups with the open windows: first identical windows, in all groups, and only then
-/// windows of the same application.
-pub fn plan(groups: Vec<SavedGroup>, open: &[Slot], rule: Regroup) -> Vec<Awaited> {
+/// windows of the same application. `elsewhere`: windows of the other virtual desktops, taken only if they are the very
+/// same ones, since Windows also keeps there windows that no user ever sees.
+pub fn plan(groups: Vec<SavedGroup>, open: &[Slot], elsewhere: &[Slot], rule: Regroup) -> Vec<Awaited> {
     if rule == Regroup::Never {
         return Vec::new();
     }
     let mut out: Vec<Awaited> = groups.into_iter().map(|g| Awaited::new(g, None)).collect();
+    for w in elsewhere {
+        out.iter_mut().find_map(|a| a.offer(w, Regroup::SameWindows));
+    }
     let mut left: Vec<&Slot> = open.iter().collect();
     for pass in [Regroup::SameWindows, rule] {
         left.retain(|w| !out.iter_mut().any(|a| a.offer(w, pass).is_some()));
@@ -174,7 +209,34 @@ mod tests {
         Slot { handle, pid: handle as u32 * 10, born: 7, class: "Main window".into(), exe: exe.into() }
     }
     fn group(slots: Vec<Slot>) -> SavedGroup {
-        SavedGroup { name: String::new(), active: 1, frame: Rect::new(-10, 20, 300, 400), slots }
+        SavedGroup { name: String::new(), space: None, active: 1, frame: Rect::new(-10, 20, 300, 400), slots }
+    }
+
+    #[test]
+    fn a_space_is_found_by_its_identifier_then_by_a_name_that_is_not_shared() {
+        let s = Space { id: 7, name: "Work".into() };
+        assert_eq!(s.find(&[(1, "Work"), (7, "Renamed")]), Some(7));
+        assert_eq!(s.find(&[(1, "Work"), (2, "")]), Some(1), "same name, new identifier");
+        assert_eq!(s.find(&[(1, "Work"), (2, "Work")]), None, "two desktops with this name");
+        assert_eq!(Space { id: 7, name: String::new() }.find(&[(1, ""), (2, "Work")]), None);
+    }
+
+    #[test]
+    fn the_space_is_remembered_and_older_files_have_none() {
+        let mut g = group(vec![slot(1, "a.exe"), slot(2, "b.exe")]);
+        let old = to_text(std::slice::from_ref(&g));
+        assert!(!old.contains("\ns\t"));
+        assert_eq!(parse(&old)[0].space, None);
+        g.space = Some(Space { id: u128::MAX - 3, name: "Work".into() });
+        assert_eq!(parse(&to_text(std::slice::from_ref(&g))), [g]);
+    }
+
+    #[test]
+    fn a_window_of_another_desktop_comes_back_only_if_it_is_the_same_one() {
+        let saved = vec![group(vec![slot(1, "a.exe"), slot(2, "b.exe")])];
+        let got = plan(saved.clone(), &[], &[slot(1, "a.exe"), slot(9, "b.exe")], Regroup::Applications);
+        assert_eq!(got[0].members(), [1], "9 is the same application, but not the same window");
+        assert_eq!(plan(saved, &[slot(9, "b.exe")], &[], Regroup::Applications)[0].members(), [9]);
     }
 
     #[test]
@@ -213,7 +275,7 @@ mod tests {
         let saved =
             vec![group(vec![slot(1, "x.exe"), slot(2, "y.exe")]), group(vec![slot(3, "x.exe"), slot(4, "z.exe")])];
         let open = [slot(3, "x.exe"), slot(4, "z.exe"), slot(2, "y.exe"), slot(1, "x.exe")];
-        let p = plan(saved, &open, Regroup::Applications);
+        let p = plan(saved, &open, &[], Regroup::Applications);
         assert_eq!((p[0].members(), p[1].members()), (vec![1, 2], vec![3, 4]));
     }
 
@@ -224,6 +286,7 @@ mod tests {
         let p = plan(
             vec![group(vec![slot(1, "x.exe"), slot(2, "y.exe")])],
             &[stranger, slot(2, "y.exe")],
+            &[],
             Regroup::Applications,
         );
         assert_eq!(p[0].members(), [2]);
@@ -235,9 +298,9 @@ mod tests {
         let new = |h, exe: &str| Slot { pid: 9999, born: 50, ..slot(h, exe) };
         let saved = || vec![group(vec![slot(1, "x.exe"), slot(2, "y.exe")])];
         let open = [new(70, "Y.EXE"), new(80, "x.exe")];
-        assert_eq!(plan(saved(), &open, Regroup::Applications)[0].members(), [80, 70]);
-        assert!(plan(saved(), &open, Regroup::SameWindows)[0].members().is_empty());
-        assert!(plan(saved(), &open, Regroup::Never).is_empty());
+        assert_eq!(plan(saved(), &open, &[], Regroup::Applications)[0].members(), [80, 70]);
+        assert!(plan(saved(), &open, &[], Regroup::SameWindows)[0].members().is_empty());
+        assert!(plan(saved(), &open, &[], Regroup::Never).is_empty());
     }
 
     #[test]

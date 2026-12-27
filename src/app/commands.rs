@@ -49,6 +49,13 @@ impl App {
                     self.send_to_space(g, to);
                 }
             }
+            ("go", _) => {
+                if let Some(id) = rest.first().and_then(|id| u128::from_str_radix(id, 16).ok()) {
+                    self.go_to_space(id);
+                }
+            }
+            ("new-space", _) => self.new_space(rest.join(" ")),
+            ("spaces", _) => self.open_navigator(),
             // `move 0x1234 0x5678 1`: the first window goes to the group of the second one, at gap 1.
             ("move", Some(w)) => {
                 if let Some(g) = wins.get(1).and_then(|&o| self.group_of(o)) {

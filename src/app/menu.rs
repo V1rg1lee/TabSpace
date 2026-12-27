@@ -1,7 +1,8 @@
 //! Menus and notification area icon.
 
 use super::*;
-use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING, NIM_MODIFY};
+use crate::model::tabs::Ends;
+use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING};
 use windows_sys::Win32::UI::WindowsAndMessaging::{HMENU, MF_CHECKED, MF_GRAYED, MF_POPUP, MF_SEPARATOR, MF_STRING};
 
 /// Menu to open once the controller is free, because Windows runs its own loop there.
@@ -17,12 +18,16 @@ pub(super) enum Menu {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Choice {
     New,
+    Spaces,
     ForgetWaiting,
     Theme(ThemeChoice),
     Bar(BarSize),
     Regroup(Regroup),
     Hotkeys(bool),
     Previews(bool),
+    Ends(Ends),
+    Follow(bool),
+    ToSpaces(bool),
     /// Forms the last dissolved group again.
     Reform,
     Select(Win),
@@ -114,7 +119,15 @@ impl App {
     fn tray_items(&self) -> Vec<Item> {
         let act = |c, text: &str| Item::Do(c, text.to_owned());
         let s = &self.settings;
-        let mut items = vec![act(Choice::New, "New group…\tCtrl+Alt+G")];
+        // The column of the shortcuts says what really works.
+        let with_keys = |c, text: &str, a| {
+            let keys = (s.hotkeys && s.shortcut(a).is_some()).then(|| s.keys(a));
+            Item::Do(c, keys.map_or_else(|| text.to_owned(), |k| format!("{text}\t{k}")))
+        };
+        let mut items = vec![
+            with_keys(Choice::New, "New group…", Action::NewGroup),
+            with_keys(Choice::Spaces, "Spaces…", Action::Spaces),
+        ];
         if self.waiting.iter().any(|a| !a.missing().is_empty()) {
             items.push(act(Choice::ForgetWaiting, "Stop waiting for missing windows"));
         }
@@ -145,11 +158,27 @@ impl App {
             Item::Sub("Theme", themes),
             Item::Sub("Bar height", vec![bar(BarSize::Normal, "Normal"), bar(BarSize::Compact, "Compact")]),
             Item::Sub("At startup, restore groups", regroups),
+            Item::Sub(
+                "Spaces",
+                vec![
+                    Item::Option(Choice::Follow(!s.follow), "Go with a group moved to another Space".into(), s.follow),
+                    Item::Option(
+                        Choice::ToSpaces(!s.to_spaces),
+                        "At startup, send groups back to their Space".into(),
+                        s.to_spaces,
+                    ),
+                ],
+            ),
             Item::Sub("Excluded applications", excluded),
             Item::Option(Choice::Hotkeys(!s.hotkeys), "Keyboard shortcuts".into(), s.hotkeys),
+            Item::Option(
+                Choice::Ends(if s.ends == Ends::Wrap { Ends::Stop } else { Ends::Wrap }),
+                "After the last tab, go to the first".into(),
+                s.ends == Ends::Wrap,
+            ),
             Item::Option(Choice::Previews(!s.previews), "Preview tabs under the pointer".into(), s.previews),
             Item::Line,
-            act(Choice::Quit, "Restore everything and quit\tCtrl+Alt+Shift+Q"),
+            with_keys(Choice::Quit, "Restore everything and quit", Action::Quit),
         ]);
         items
     }
@@ -223,6 +252,10 @@ impl App {
         };
         match (choice, tab) {
             (Some(Choice::New), _) => self.open_picker(None, &[]),
+            (Some(Choice::Spaces), _) => self.open_navigator(),
+            (Some(Choice::Ends(e)), _) => self.set(|s| s.ends = e),
+            (Some(Choice::Follow(on)), _) => self.set(|s| s.follow = on),
+            (Some(Choice::ToSpaces(on)), _) => self.set(|s| s.to_spaces = on),
             (Some(Choice::Quit), _) => self.quit(),
             (Some(Choice::ForgetWaiting), _) => {
                 self.waiting.clear();
@@ -269,7 +302,8 @@ impl App {
             return;
         }
         self.save_settings();
-        if self.settings.hotkeys != before.hotkeys {
+        let keys = |s: &Settings| Action::ALL.map(|a| s.shortcut(a.0).filter(|_| s.hotkeys));
+        if keys(&self.settings) != keys(&before) {
             self.bind_keys();
         }
         self.theme = Theme::current(self.settings.theme);
@@ -296,7 +330,8 @@ impl App {
             hIcon: icon::logo(),
             ..Default::default()
         };
-        fill(&mut d.szTip, "TabSpace");
+        let here = self.layout.as_ref().filter(|l| l.desktops().len() > 1).and_then(|l| l.label(l.current()));
+        fill(&mut d.szTip, &here.map_or_else(|| "TabSpace".to_owned(), |h| format!("TabSpace: {h}")));
         d
     }
 

@@ -23,7 +23,7 @@ fn diary_len() -> usize {
     fs::metadata(state_dir().join("diagnostic.log")).map_or(0, |m| m.len() as usize)
 }
 
-fn write_settings(change: impl FnOnce(&mut Settings)) {
+pub fn write_settings(change: impl FnOnce(&mut Settings)) {
     let mut s = Settings::default();
     change(&mut s);
     let _ = fs::create_dir_all(state_dir());

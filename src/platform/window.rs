@@ -334,9 +334,13 @@ impl Win {
 
     /// An ordinary application window, as Alt+Tab would show.
     pub fn is_application(self) -> bool {
+        !self.cloaked() && self.is_application_somewhere()
+    }
+    /// Same, on any virtual desktop. Windows also hides there windows that nobody ever sees, such as those of suspended
+    /// applications: to be used only on windows known otherwise.
+    pub fn is_application_somewhere(self) -> bool {
         let ex = self.long(GWL_EXSTYLE);
         self.visible()
-            && !self.cloaked()
             && (self.owner().is_none() || ex & WS_EX_APPWINDOW != 0)
             && ex & (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) == 0
             && !matches!(self.class().as_str(), "Progman" | "WorkerW" | "Shell_TrayWnd" | "TabSpaceMenu")
@@ -592,11 +596,24 @@ pub fn top_at(x: i32, y: i32, skip: &[Win]) -> Option<Win> {
 
 /// Application windows, from top to bottom.
 pub fn applications() -> Vec<Win> {
+    let mut all = applications_somewhere();
+    all.retain(|w| !w.cloaked());
+    all
+}
+
+/// Windows that are not on screen but may be on another virtual desktop: see [`Win::is_application_somewhere`].
+pub fn applications_elsewhere() -> Vec<Win> {
+    let mut all = applications_somewhere();
+    all.retain(|w| w.cloaked());
+    all
+}
+
+fn applications_somewhere() -> Vec<Win> {
     unsafe extern "system" fn each(h: HWND, out: LPARAM) -> i32 {
         // SAFETY: `out` is the Vec given to EnumWindows below, alive during the whole call.
         let out = unsafe { &mut *(out as *mut Vec<Win>) };
         let w = Win::from_hwnd(h);
-        if w.is_application() {
+        if w.is_application_somewhere() {
             out.push(w);
         }
         1

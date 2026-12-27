@@ -3,4 +3,5 @@
 pub mod geom;
 pub mod session;
 pub mod settings;
+pub mod shortcut;
 pub mod tabs;

@@ -34,6 +34,10 @@ pub(super) enum Reply {
         to: u128,
         at: Option<Vec<(Win, u128)>>,
     },
+    Switched(u128, bool),
+    /// New desktop, and whether it is now on screen.
+    Created(Option<u128>, bool),
+    Renamed(bool),
     /// The windows of a failed move were sent back to where they were: all of them, or not.
     Back(u32, Travel, bool),
 }
@@ -72,7 +76,7 @@ fn located(wins: Vec<Win>) -> Option<Vec<(Win, u128)>> {
 
 impl App {
     /// Runs `work` in another thread, then handles its answer here.
-    fn ask(&self, work: impl FnOnce() -> Reply + Send + 'static) {
+    pub(super) fn ask(&self, work: impl FnOnce() -> Reply + Send + 'static) {
         let to = self.control;
         std::thread::spawn(move || {
             let r = work();
@@ -94,7 +98,13 @@ impl App {
     }
 
     pub(super) fn on_desktops(&mut self) {
+        let label = |l: &Option<Layout>| l.as_ref().and_then(|l| l.label(l.current()));
+        let before = label(&self.layout);
         self.layout = Layout::read();
+        if label(&self.layout) != before {
+            // The icon near the clock says where we are.
+            self.tray(NIM_MODIFY);
+        }
         self.watch_spaces();
     }
 
@@ -121,6 +131,8 @@ impl App {
         if !wins.is_empty() {
             self.ask(move || Reply::Located(located(wins)));
         }
+        // The name of a desktop may have changed.
+        self.save_session();
     }
 
     /// The windows were moved without TabSpace: from the Task View, by another program, or by the removal of a desktop.
@@ -206,6 +218,11 @@ impl App {
             self.journal.desktops.push(to);
         }
         let travel = Travel { to, fresh, from };
+        if travel.from.iter().all(|x| x.1 == to) {
+            self.forget_travel(&travel);
+            self.groups[g].space = to;
+            return;
+        }
         if self.journal.save(&journal_path()).is_err() {
             // Without the journal, nothing would guarantee the return of the windows.
             self.forget_travel(&travel);
@@ -252,6 +269,9 @@ impl App {
             }
             self.save_session();
             self.watch_spaces();
+            if self.settings.follow && t.to != self.here() {
+                return self.go_to_space(t.to);
+            }
             return self.refocus();
         }
         self.diary.note(&format!("group {gid}: the move to another desktop failed, coming back"));
@@ -298,6 +318,12 @@ impl App {
             Reply::Located(None) => self.diary.note("virtual desktops: the place of the groups could not be checked"),
             Reply::Ready { gid, at, to, fresh } => self.start_travel(gid, at, to, fresh),
             Reply::Moved { gid, to, at } => self.end_travel(gid, to, at.as_deref()),
+            Reply::Switched(_, true) | Reply::Created(Some(_), true) => self.refocus(),
+            Reply::Switched(id, false) => self.go_by_a_window(id),
+            Reply::Created(Some(_), false) => self.notify("The new Space is ready. Windows did not go there."),
+            Reply::Created(None, _) => self.spaces_failed("creating a desktop"),
+            Reply::Renamed(true) => {}
+            Reply::Renamed(false) => self.notify("The Space could not be renamed. The Task View (Win+Tab) can do it."),
             Reply::Back(gid, t, ok) => {
                 if let Some(g) = self.index(gid) {
                     self.groups[g].travel = None;

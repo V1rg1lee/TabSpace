@@ -3,10 +3,14 @@
 //! The desktops of the user are written down first and compared at the end. A test creates its own, whose names start
 //! with [`PREFIX`], and only those are ever removed: at the end of the test, or by the next run if this one is killed.
 
-use super::reliability::kill_tree;
+use super::reliability::{kill_tree, write_settings};
 use super::*;
+use tabspace::model::settings::Settings;
 use tabspace::spaces::{Desktop, Layout};
-use windows_sys::Win32::UI::WindowsAndMessaging::PostMessageW;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_DOWN, VK_END, VK_ESCAPE, VK_F2, VK_MENU, VK_RETURN};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    FindWindowExW, PostMessageW, SMTO_ABORTIFHUNG, SendMessageTimeoutW, WM_GETTEXT,
+};
 
 pub const PREFIX: &str = "TabSpace test";
 
@@ -51,6 +55,13 @@ impl Desktops {
             self.sp.switch(self.home());
         }
         clean_up(&self.sp, self.home());
+        // Names too: a test that types in the wrong field must not leave a trace on the desktops of the user.
+        let now = Layout::read();
+        for d in self.before.desktops() {
+            if now.iter().flat_map(Layout::desktops).any(|n| n.id == d.id && n.name != d.name) {
+                self.sp.rename(d.id, &d.name);
+            }
+        }
     }
 }
 
@@ -97,8 +108,9 @@ fn arrived(d: &Desktops, w: Win, to: u128) -> Result<GroupView, String> {
     for t in &g.tabs {
         ensure!(d.sp.desktop_of(t.0) == to, "a window did not follow");
     }
-    let here = Layout::read().is_some_and(|l| l.current() == to);
-    ensure!(until(|| group_with(w).is_some_and(|g| g.shown == here)), "bar shown: {}, expected {here}", !here);
+    // Read each time: the user may go along with the group.
+    let here = || Layout::read().is_some_and(|l| l.current() == to);
+    ensure!(until(|| group_with(w).is_some_and(|g| g.shown == here())), "bar shown: {}, expected {}", !here(), here());
     Ok(g)
 }
 
@@ -425,4 +437,262 @@ pub fn helper_fails() -> Check {
     // SAFETY: idem.
     unsafe { env::remove_var("TABSPACE_FAULT") };
     Ok(())
+}
+
+/// Shortcuts of the tests, different from the default ones: the TabSpace in daily use may hold those.
+const KEYS: &str = "next-tab = Ctrl+Alt+F7\nprevious-tab = Ctrl+Alt+F8\nspaces = Ctrl+Alt+F9\n";
+const F7: u16 = 0x76;
+const F8: u16 = 0x77;
+const F9: u16 = 0x78;
+
+fn chord(key: u16) {
+    keys(&[VK_CONTROL, VK_MENU, key]);
+}
+
+/// Starts TabSpace with these settings and groups the windows.
+fn started_with(text: &str, wins: &[&TestWindow]) -> Result<Instance, String> {
+    let _ = fs::remove_file(state_dir().join("groups.txt"));
+    write_settings(|s| *s = Settings::parse(text));
+    let app = Instance::again();
+    let ids: Vec<String> = wins.iter().map(|w| w.win.0.to_string()).collect();
+    order(&format!("group {}", ids.join(" ")));
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == wins.len() && g.aligned())), "not grouped: {:?}", groups());
+    Ok(app)
+}
+
+/// Text of the open name field, empty without one.
+fn field_text() -> String {
+    let mut text = [0u16; 64];
+    let mut n = 0;
+    // SAFETY: zero-terminated classes; Windows copies WM_GETTEXT between processes, within the length given.
+    unsafe {
+        let frame = FindWindowW(win::wide("TabSpaceRename").as_ptr(), std::ptr::null());
+        let edit = FindWindowExW(frame, std::ptr::null_mut(), win::wide("EDIT").as_ptr(), std::ptr::null());
+        if !frame.is_null() && !edit.is_null() {
+            let to = text.as_mut_ptr() as isize;
+            SendMessageTimeoutW(edit, WM_GETTEXT, text.len(), to, SMTO_ABORTIFHUNG, 1000, &mut n);
+        }
+    }
+    String::from_utf16_lossy(&text[..n.min(text.len())])
+}
+
+fn navigator_window() -> Win {
+    // SAFETY: search by zero-terminated class name.
+    Win::from_hwnd(unsafe { FindWindowW(win::wide("TabSpaceNavigator").as_ptr(), std::ptr::null()) })
+}
+
+fn opened() -> Result<Rect, String> {
+    chord(F9);
+    ensure!(until(|| navigator_window().visible() && win::foreground() == navigator_window()), "navigator not open");
+    pause(120);
+    navigator_window().rect().ok_or_else(|| "navigator gone".into())
+}
+
+/// The Spaces on screen: by the keyboard, by the mouse, a new name, a new Space.
+pub fn navigator() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("11")?;
+    let at = Layout::read().and_then(|l| l.position(there)).ok_or("test desktop missing")?;
+    let home_at = Layout::read().and_then(|l| l.position(desks.home())).ok_or("desktop missing")?;
+    ensure!(at < 9, "too many desktops for this test");
+    let [a, b] = [("Alpha", 150), ("Beta", 420)].map(|(n, x)| TestWindow::new(n, (x, 240, 640, 420), &[]));
+    let app = started_with(KEYS, &[&a, &b])?;
+    let [d, e] = [("Delta", 300), ("Epsilon", 340)].map(|(n, x)| TestWindow::new(n, (x, 300, 640, 420), &[]));
+    order(&format!("group {} {}", d.win.0, e.win.0));
+    pause(400);
+    order(&format!("space {} id {there:x}", d.win.0));
+    let front = arrived(&desks, d.win, there)?.active.ok_or("no active tab")?;
+    let (x, y) = group_with(a.win).ok_or("group lost")?.tab_point(0);
+    click(x, y);
+    ensure!(until(|| win::foreground() == a.win), "Alpha not active");
+
+    opened()?;
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| !navigator_window().exists()), "Escape does not close");
+    ensure!(until(|| win::foreground() == a.win), "the keyboard does not come back after Escape");
+    opened()?;
+    chord(F9);
+    ensure!(until(|| !navigator_window().exists()), "the shortcut does not close");
+
+    // A digit, a click, then the arrows: each time the group of that Space gets the keyboard.
+    opened()?;
+    keys(&[0x31 + at as u16]);
+    let on = |id: u128, w: Win| until(|| Layout::read().is_some_and(|l| l.current() == id) && win::foreground() == w);
+    ensure!(on(there, front), "digit: keyboard on another window than the tab in use there");
+    ensure!(!navigator_window().exists(), "the navigator stays open");
+    ensure!(until(|| group_with(d.win).is_some_and(|g| g.shown)), "no bar after the switch");
+    let r = opened()?;
+    let s = |v| scale(v, Monitor::at_rect(r).dpi);
+    click(r.l + s(150), r.t + s(60) + s(52) * home_at as i32 + s(26));
+    ensure!(on(desks.home(), a.win), "click: not back to the first Space");
+    opened()?;
+    for _ in home_at..at {
+        keys(&[VK_DOWN]);
+    }
+    keys(&[VK_RETURN]);
+    ensure!(on(there, front), "arrows and Enter: wrong Space");
+
+    // F2 opens the field on the current name, whose start marks our desktops: only a letter is added.
+    opened()?;
+    keys(&[VK_F2]);
+    pause(250);
+    // Nothing is typed unless the field holds the name of a desktop of the test.
+    let field = field_text();
+    if !field.starts_with(PREFIX) {
+        keys(&[VK_ESCAPE]);
+        return Err(format!("F2 edits another name: {field:?}"));
+    }
+    keys(&[VK_END]);
+    keys(&[b'B'.into()]);
+    pause(60);
+    keys(&[VK_RETURN]);
+    let named = |id: u128| Layout::read().and_then(|l| l.label(id)).unwrap_or_default();
+    ensure!(until(|| named(there).eq_ignore_ascii_case(&format!("{PREFIX} 11b"))), "name: {}", named(there));
+
+    // The last row makes a Space. It has no name yet: it gets one at once, so that it is removed whatever happens.
+    let known: Vec<u128> = Layout::read().iter().flat_map(Layout::desktops).map(|d| d.id).collect();
+    let r = opened()?;
+    click(r.l + s(150), r.b - s(12) - s(22));
+    let fresh = || Layout::read()?.desktops().iter().find(|d| !known.contains(&d.id)).map(|d| d.id);
+    ensure!(until(|| fresh().is_some()), "no new Space");
+    let new = fresh().ok_or("new Space lost")?;
+    ensure!(desks.sp.rename(new, &format!("{PREFIX} 12")), "new Space not named");
+    ensure!(until(|| Layout::read().is_some_and(|l| l.current() == new)), "the new Space is not on screen");
+    pause(300);
+    ensure!(groups().iter().all(|g| !g.shown), "a bar followed to the empty Space");
+
+    // Go along with a group, only if the settings say so.
+    desks.go(there)?;
+    order("set follow-moved-group yes");
+    order(&format!("space {} id {:x}", d.win.0, desks.home()));
+    arrived(&desks, d.win, desks.home())?;
+    ensure!(on(desks.home(), front), "the user did not go with the group");
+    drop((app, a, b, d, e));
+    desks.restore()
+}
+
+/// Shortcuts chosen in the settings: only the group in use on this desktop moves, and it stops at the last tab.
+pub fn shortcuts() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("13")?;
+    let [a, b, c] =
+        [("Alpha", 150), ("Beta", 420), ("Gamma", 90)].map(|(n, x)| TestWindow::new(n, (x, 240, 640, 420), &[]));
+    let app = started_with(&format!("{KEYS}wrap = no\n"), &[&a, &b, &c])?;
+    let (x, y) = one()?.tab_point(0);
+    click(x, y);
+    ensure!(until(|| win::foreground() == a.win), "Alpha not active");
+    for (i, (key, goal)) in [(F7, &b), (F7, &c), (F7, &c), (F8, &b), (F8, &a), (F8, &a)].into_iter().enumerate() {
+        chord(key);
+        ensure!(
+            until(|| win::foreground() == goal.win),
+            "step {i}: {:?} in front instead of {:?}, {:?}",
+            win::foreground(),
+            goal.win,
+            one()
+        );
+        pause(120);
+        ensure!(win::foreground() == goal.win, "went further than the end");
+    }
+    order("set wrap yes");
+    chord(F8);
+    ensure!(until(|| win::foreground() == c.win), "does not wrap");
+    steady()?;
+
+    // Another window in front, then a group that is elsewhere: nothing moves.
+    let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
+    let r = d.win.rect().ok_or("Delta gone")?;
+    click((r.l + r.r) / 2, (r.t + r.b) / 2);
+    ensure!(until(|| win::foreground() == d.win), "Delta not active");
+    chord(F7);
+    pause(250);
+    ensure!(one()?.active == Some(c.win) && win::foreground() == d.win, "a group that is not in use changed");
+    order(&format!("space {} id {there:x}", a.win.0));
+    arrived(&desks, a.win, there)?;
+    chord(F7);
+    pause(250);
+    ensure!(one()?.active == Some(c.win), "a group of another desktop changed");
+    ensure!(desks.sp.current() == Some(desks.home()), "the shortcut changed desktop");
+    drop((app, a, b, c, d));
+    desks.restore()
+}
+
+/// Spaces, groups and tabs after a restart of TabSpace, then after windows opened again on the first desktop.
+pub fn saved() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("14")?;
+    let s = trio()?;
+    order(&format!("rename {} Work", s.a.win.0));
+    let (x, y) = one()?.tab_point(1);
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.b.win), "Beta not active");
+    order(&format!("space {} id {there:x}", s.a.win.0));
+    let before = arrived(&desks, s.a.win, there)?;
+    let Set { a, b, c, app } = s;
+    drop(app);
+    let same = |g: &GroupView| {
+        let tabs = |g: &GroupView| g.tabs.iter().map(|t| t.0).collect::<Vec<_>>();
+        (g.active, &g.name, g.frame, tabs(g)) == (before.active, &before.name, before.frame, tabs(&before))
+    };
+    let back = |space: u128| until(|| one().is_ok_and(|g| g.space == space && !g.moving && g.aligned() && same(&g)));
+
+    let app = Instance::again();
+    ensure!(back(there), "not found again on its Space: {:?}", groups());
+    ensure!(desks.sp.current() == Some(desks.home()), "the restart changed desktop");
+    ensure!(!one()?.shown && [&a, &b, &c].iter().all(|w| w.win.cloaked()), "a window or a bar shown here");
+    drop(app);
+
+    // As after a restart of the computer: Windows opens everything on the current desktop.
+    for (text, space) in [("", desks.home()), ("restore-spaces = yes\n", there)] {
+        let kept = fs::read_to_string(state_dir().join("groups.txt")).map_err(|e| e.to_string())?;
+        for w in [&a, &b, &c] {
+            desks.sp.move_window(w.win, desks.home());
+        }
+        ensure!(until(|| [&a, &b, &c].iter().all(|w| !w.win.cloaked())), "windows not brought back");
+        write_settings(|s| *s = Settings::parse(text));
+        let app = Instance::again();
+        ensure!(back(space), "settings {text:?}: {:?}", groups());
+        ensure!(desks.sp.current() == Some(desks.home()), "the restart changed desktop");
+        drop(app);
+        fs::write(state_dir().join("groups.txt"), kept).map_err(|e| e.to_string())?;
+    }
+
+    // The desktop is gone: the group stays with the user, and no desktop is made again.
+    ensure!(desks.sp.remove(there, desks.home()), "desktop not removed");
+    ensure!(until(|| [&a, &b, &c].iter().all(|w| !w.win.cloaked())), "windows not brought back");
+    let app = Instance::again();
+    ensure!(back(desks.home()), "after the removal of its Space: {:?}", groups());
+    ensure!(Layout::read().as_ref() == Some(&desks.before), "a desktop was made again");
+    drop((app, a, b, c));
+    desks.restore()
+}
+
+/// Without the internal interfaces, Windows itself goes to the desktop of a window that becomes active.
+pub fn go_without_helper() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("15")?;
+    desks.go(there)?;
+    let at = Layout::read().and_then(|l| l.position(there)).ok_or("test desktop missing")?;
+    let [a, b] = [("Alpha", 150), ("Beta", 420)].map(|(n, x)| TestWindow::new(n, (x, 240, 640, 420), &[]));
+    // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
+    unsafe { env::set_var("TABSPACE_FAULT", "crash") };
+    let app = started_with(KEYS, &[&a, &b]);
+    // SAFETY: idem.
+    unsafe { env::remove_var("TABSPACE_FAULT") };
+    let app = app?;
+    ensure!(until(|| one().is_ok_and(|g| g.space == there)), "Space of the group unknown: {:?}", groups());
+    desks.go(desks.home())?;
+    ensure!(until(|| one().is_ok_and(|g| !g.shown)), "the bar follows");
+    let d = TestWindow::new("Delta", (300, 300, 640, 420), &[]);
+    let r = d.win.rect().ok_or("Delta gone")?;
+    click((r.l + r.r) / 2, (r.t + r.b) / 2);
+    ensure!(until(|| win::foreground() == d.win), "Delta not active");
+    // By the keyboard, as the user does: Windows lets only the program in use put a window in front.
+    opened()?;
+    keys(&[0x31 + at as u16]);
+    ensure!(until(|| Layout::read().is_some_and(|l| l.current() == there)), "not gone there");
+    ensure!(until(|| one().is_ok_and(|g| g.shown)), "no bar there");
+    steady()?;
+    desks.go(desks.home())?;
+    drop((app, a, b, d));
+    desks.restore()
 }
