@@ -10,7 +10,7 @@ random tab moves and transfers between Spaces on real applications lost no windo
 `keyboard` and `upgrade` were **not run** for 0.3.0: they need the TabSpace in daily use to be closed. Shortcuts are covered,
 with other keys, by `tab-shortcuts`.
 
-0.3.0 is on the branch `feat/spaces-and-gestures`, not merged. 0.2.0 is in `main`, tagged `v0.2.0`. No release is published.
+0.3.0 is merged into `main` and tagged `v0.3.0`; no release is published.
 
 **0.1.2 crashes when a group is maximized by dragging it to the top of the screen.** Found while writing a scenario for
 0.2.0, where it is fixed (`snap-mouse`). The guardian puts the windows back. Until 0.2.0 is used, maximize a group with the
