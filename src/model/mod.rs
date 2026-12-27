@@ -5,6 +5,7 @@ pub mod bar;
 pub mod command;
 pub mod geom;
 pub mod input;
+pub mod line;
 pub mod look;
 pub mod overview;
 pub mod profile;

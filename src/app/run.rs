@@ -6,7 +6,7 @@
 //! again just before anything changes: a window that closed meanwhile never gives its place to another one.
 
 use super::*;
-use crate::model::command::{Arg, Call, Care, GroupRef, Id, Needs, Takes};
+use crate::model::command::{Arg, Call, GroupRef, Id, Needs, Takes};
 use crate::model::restore::Options;
 use crate::platform::identity;
 use crate::platform::window::Identity;
@@ -22,6 +22,7 @@ pub(super) enum Source {
     Keys,
     Menu,
     Palette,
+    Line,
 }
 
 /// What a command acts on: the window that was in use when the user asked, or the tab whose menu was opened.
@@ -244,9 +245,6 @@ impl App {
     pub(super) fn run(&mut self, call: &Call, ctx: &Context, by: Source) -> Ran {
         self.sweep();
         let c = call.id.get();
-        if c.care == Care::Deliberate && !matches!(by, Source::Keys | Source::Menu | Source::Palette) {
-            return no("This command must be asked for on purpose.");
-        }
         self.can(call.id, ctx)?;
         if c.takes != Takes::Nothing && call.arg.is_none() {
             // A shortcut without its target asks for it.

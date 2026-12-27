@@ -18,6 +18,7 @@ mod hiding;
 mod hint;
 mod hovering;
 mod launching;
+mod line;
 mod manager;
 mod menu;
 mod navigator;
@@ -47,6 +48,7 @@ use crate::model::session::{self, Awaited, SavedGroup, Slot};
 use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Use};
 use crate::model::shortcut::Shortcut;
 use crate::model::tabs::{Step, Tabs};
+use crate::platform::ask;
 use crate::platform::dropping;
 use crate::platform::files;
 use crate::platform::gfx::{Align, Canvas, Face};
@@ -84,7 +86,6 @@ use std::{fs, mem, ptr};
 use steer::Steer;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::Graphics::Gdi::{COLOR_HIGHLIGHT, HBRUSH, ValidateRect};
-use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::System::Threading::SetProcessShutdownParameters;
@@ -199,6 +200,8 @@ enum Event {
     Timer(usize),
     Hotkey(usize),
     Command(String),
+    /// Question of `tabspace-cli`, and the window that waits for the answer.
+    Asked(String, Win),
     /// Another program carries something over the bars.
     Carried(dropping::Carried),
     /// Wakes the queue up without asking for anything else.
@@ -652,16 +655,15 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         watch::MOVED => dispatch(Event::Moved),
         TRAY => dispatch(Event::Tray(l as u32 & 0xffff)),
         WM_COPYDATA => {
-            // SAFETY: for WM_COPYDATA, `l` points to a COPYDATASTRUCT valid during the message.
-            let bytes = unsafe {
-                let d = &*(l as *const COPYDATASTRUCT);
-                if d.lpData.is_null() {
-                    &[]
-                } else {
-                    std::slice::from_raw_parts(d.lpData.cast::<u8>(), d.cbData as usize)
-                }
-            };
-            let line = String::from_utf8_lossy(bytes).into_owned();
+            // SAFETY: parameter of the message being handled.
+            let Some((mark, line)) = (unsafe { ask::text_of(l, crate::model::line::LONGEST) }) else { return 0 };
+            if mark == ask::QUESTION {
+                // As below. Whoever asks waits for the answer in its own loop.
+                QUEUE.with(|q| q.borrow_mut().push_back(Event::Asked(line, Win(w as isize))));
+                // SAFETY: message without pointer to our own window.
+                unsafe { PostMessageW(h, DRAIN, 0, 0) };
+                return 1;
+            }
             if line.starts_with("dump") {
                 dispatch(Event::Command(line));
             } else {
@@ -784,6 +786,7 @@ impl App {
                 }
             }
             Event::Command(c) => self.command(&c),
+            Event::Asked(text, from) => return self.asked(&text, from),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
             Event::Tray(m) if m == WM_LBUTTONUP => self.open_picker(None, &[]),
             Event::Tray(_) | Event::Nothing => {}

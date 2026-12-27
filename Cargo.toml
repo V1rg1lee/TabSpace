@@ -15,6 +15,10 @@ name = "tabspace"
 name = "tabspace"
 path = "src/main.rs"
 
+[[bin]]
+name = "tabspace-cli"
+path = "src/bin/cli.rs"
+
 [dependencies]
 windows-sys = { version = "0.101", features = [
   "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Security",

@@ -317,3 +317,139 @@ pub fn palette_spaces() -> Check {
     drop((app, a, b, d, e));
     desks.restore()
 }
+
+/// Runs `tabspace-cli`: its result, and what it printed on both outputs.
+fn cli(words: &[&str]) -> (i32, String) {
+    let out = Command::new(exe("tabspace-cli.exe")).args(words).creation_flags(0x0800_0000).output();
+    let out = out.expect("tabspace-cli.exe next to bench.exe");
+    let text = [out.stdout, out.stderr].map(|b| String::from_utf8_lossy(&b).trim().to_owned()).concat();
+    (out.status.code().unwrap_or(-1), text)
+}
+
+/// The command line: lists that change nothing, commands, refusals, results, and no start of TabSpace by itself.
+pub fn command_line() -> Check {
+    let says = |words: &[&str], code: i32, want: &str| {
+        let (got, text) = cli(words);
+        ensure!(got == code && text.contains(want), "{words:?}: {got} {text:?} instead of {code} {want:?}");
+        Ok(text)
+    };
+    // Without TabSpace: what the commands are, and nothing is started.
+    says(&["command", "list"], 0, "tabs.next")?;
+    says(&["command", "help", "tabs.color"], 0, "teal")?;
+    says(&["groups", "list"], 3, "not running")?;
+    says(&["tabs", "next"], 3, "not running")?;
+    ensure!(!until_short(|| order("dump nul")), "TabSpace was started by a command line");
+
+    let s = trio()?;
+    let (a, b, c) = (s.a.win, s.b.win, s.c.win);
+    let files = || {
+        let of = |f: &str| fs::read_to_string(state_dir().join(f)).unwrap_or_default();
+        (of("groups.txt"), of("settings.txt"), of("commands.txt"))
+    };
+    pause(400);
+    let before = files();
+    let text = says(&["tabs", "list"], 0, "APPLICATION")?;
+    ensure!(text.lines().count() == 4 && !text.contains("Alpha"), "a title is shown without being asked: {text}");
+    says(&["tabs", "list", "--titles"], 0, "Alpha")?;
+    let text = says(&["groups", "list", "--json"], 0, "\"tabs\": 3")?;
+    ensure!(text.contains("\"in use\": true"), "group in use: {text}");
+    says(&["spaces", "list"], 0, "CURRENT")?;
+    says(&["workspaces", "list", "--json"], 0, "[]")?;
+    says(&["command", "check", "tabs.next"], 0, "can run")?;
+    says(&["command", "check", "tabs.new-group"], 1, "Choose several tabs")?;
+    ensure!(files() == before && win::foreground() == a, "a list changed something");
+
+    let reach = |w: Win, what: &str| {
+        ensure!(until(|| win::foreground() == w), "{what}: {}", front());
+        Ok(())
+    };
+    says(&["tabs", "next"], 0, "Done")?;
+    reach(b, "tabs next")?;
+    says(&["tabs", "last-used"], 0, "Done")?;
+    reach(a, "tabs last-used")?;
+    says(&["tabs", "go-to", "3", "--json"], 0, "\"result\": \"done\"")?;
+    reach(c, "tabs go-to")?;
+    says(&["tabs", "color", "green"], 0, "Done")?;
+    ensure!(until(|| one().is_ok_and(|g| g.marks[2].1 == "green")), "not colored: {:?}", one()?.marks);
+    says(&["tabs", "go-to", "8"], 1, "no tab number 8")?;
+    says(&["tabs", "nxt"], 2, "Did you mean tabs.next?")?;
+    says(&["groups", "activate", "Nowhere"], 1, "Nothing is named")?;
+    says(&["workspace", "restore", "Nothing"], 1, "Nothing is named")?;
+    says(&["tabs", "next", "a\u{1f}b"], 2, "cannot be typed")?;
+
+    // What closes something waits for a word more.
+    says(&["tabs", "close"], 5, "--yes")?;
+    pause(200);
+    ensure!(c.exists() && one()?.tabs.len() == 3, "closed without --yes");
+
+    // Another window in use: nothing is done to a group that nobody named.
+    order(&format!("rename {} Work", a.0));
+    let d = TestWindow::new("Delta", (1000, 500, 520, 360), &[]);
+    let r = d.win.rect().ok_or("Delta gone")?;
+    click((r.l + r.r) / 2, (r.t + r.b) / 2);
+    reach(d.win, "Delta")?;
+    says(&["tabs", "next"], 1, "not in a group")?;
+    ensure!(one()?.active == Some(c), "a group that is not in use changed");
+    says(&["tabs", "sort", "name-down", "--group", "work"], 0, "Done")?;
+    ensure!(until(|| one().is_ok_and(|g| tabs::order_of(&g) == [c, b, a])), "not sorted: {:?}", one());
+    // As from a shell in use, which may bring a window to the front. The bench has no window: Alt gives it this right.
+    keys(&[VK_MENU]);
+    keys(&[VK_MENU]);
+    says(&["groups", "activate", "Work"], 0, "Done.")?;
+    reach(c, "groups activate")?;
+    says(&["palette"], 0, "Done")?;
+    ensure!(until(|| palette().is_some()), "no palette");
+    says(&["palette"], 0, "Done")?;
+    gone(c, "palette again")?;
+
+    // Damaged or foreign messages do nothing.
+    ensure!(foreign_question() && until(|| order("dump nul")), "TabSpace does not answer any more");
+    ensure!(tabs::order_of(&one()?) == [c, b, a], "a foreign message did something");
+
+    let mut times: Vec<f64> = Vec::new();
+    for _ in 0..30 {
+        let start = Instant::now();
+        let (code, _) = cli(&["spaces", "list"]);
+        times.push(start.elapsed().as_secs_f64() * 1000.0);
+        ensure!(code == 0, "no answer among many");
+    }
+    times.sort_by(f64::total_cmp);
+    println!(
+        "    question and answer, with the start of the program: median {:.1} ms, slowest {:.1} ms",
+        times[15], times[29]
+    );
+    says(&["application", "quit", "--yes"], 0, "Done")?;
+    let mut app = s.app;
+    ensure!(until(|| matches!(app.0.try_wait(), Ok(Some(_)))), "still running");
+    Ok(())
+}
+
+/// Something that should not happen, looked for during a moment only.
+fn until_short(f: impl Fn() -> bool) -> bool {
+    (0..5).any(|_| {
+        pause(100);
+        f()
+    })
+}
+
+/// Sends questions that no `tabspace-cli` would send. True if none of them was accepted as text.
+fn foreign_question() -> bool {
+    use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{SMTO_ABORTIFHUNG, SendMessageTimeoutW, WM_COPYDATA};
+    let to = reliability::control();
+    let send = |mark: usize, bytes: &[u8]| {
+        let d = COPYDATASTRUCT { dwData: mark, cbData: bytes.len() as u32, lpData: bytes.as_ptr().cast_mut().cast() };
+        let mut out = 0;
+        // SAFETY: `d` and `bytes` live during the synchronous send, to the TabSpace of the bench.
+        unsafe {
+            SendMessageTimeoutW(to.hwnd(), WM_COPYDATA, 0, (&raw const d) as isize, SMTO_ABORTIFHUNG, 1000, &mut out)
+        };
+        out != 0
+    };
+    // Without a window that waits: accepted as text, then refused.
+    send(1, b"tabs\x1fsort\x1fname");
+    let bad = send(1, &[0xff, 0xfe, 0x80]);
+    let long = send(1, &vec![b'a'; 100_000]);
+    pause(200);
+    !bad && !long
+}

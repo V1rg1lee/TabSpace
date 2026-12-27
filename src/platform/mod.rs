@@ -1,5 +1,6 @@
 //! Safe wrapper around Win32.
 
+pub mod ask;
 pub mod dropping;
 pub mod files;
 pub mod gfx;

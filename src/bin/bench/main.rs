@@ -1392,6 +1392,7 @@ fn main() {
         ("palette", commanding::palette_keys),
         ("palette-spaces", commanding::palette_spaces),
         ("palette-lasting", commanding::palette_lasting),
+        ("command-line", commanding::command_line),
         ("sort", experience::sorted),
         ("sides", experience::sides),
         ("hide", experience::hiding),
