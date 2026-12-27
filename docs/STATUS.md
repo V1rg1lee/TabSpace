@@ -161,7 +161,7 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 11 | TabSpace **and** its guardian both killed by name during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back. Ending TabSpace with its processes no longer does this |
 | 17 | An inactive application already frozen when a drag starts cannot be moved away | it stays visible where it was, and joins the group when it responds |
 | 18 | Stretching Firefox fast shows empty areas for a moment | comes from Firefox, same without TabSpace |
-| 16 | Click on a tab while the Start menu opens: the menu sometimes keeps the keyboard | seen again with 0.4.0, in 1 of 6 runs of `shell-panel`; in another one, the menu covered the tab. Cause unknown |
+| 16 | Click on a tab less than 100 ms after the Start menu starts to open: the menu may take the click, or keep the keyboard | explained: Windows refuses the keyboard, or gives the click to the menu, during that animation. From 100 ms on, the click works, with a moving or a resting pointer (`shell-panel`, `shell-panel-still`) |
 | 15 | Tab change slower on a very busy computer (about 40 to 55 ms instead of 13) | same in 0.1.0 |
 | 19 | Merging hides the mark: the dragged group covers the bar it is dropped on | the card says after which tab it goes |
 | 20 | The name of a dissolved group is forgotten when TabSpace stops | the restore command only covers the last one |

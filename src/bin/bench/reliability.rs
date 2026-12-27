@@ -670,12 +670,43 @@ fn panel() -> bool {
     win::foreground().class() == "Windows.UI.Core.CoreWindow"
 }
 
-/// Closes the Start menu that a test opened: the Windows key does it.
+/// The Start menu is on screen, with or without the keyboard. Windows leaves its panels out of the list of windows: only
+/// looking at points of the screen finds them.
+pub fn panel_open() -> bool {
+    let covered = |x, y| {
+        // SAFETY: call without pointer.
+        let w = Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
+        let path = || win::process_path(w.owner_ids().0).unwrap_or_default();
+        w.class() == "Windows.UI.Core.CoreWindow"
+            && ["StartMenuExperienceHost.exe", "SearchHost.exe"].iter().any(|n| path().ends_with(n))
+    };
+    panel()
+        || Monitor::all().into_iter().any(|m| {
+            let (w, h) = (m.w() / 12, m.h() / 12);
+            (0..144).any(|i| covered(m.l + w / 2 + w * (i % 12), m.t + h / 2 + h * (i / 12)))
+        })
+}
+
+/// Closes the Start menu that a test opened: the Windows key does it. It may stay on screen without the keyboard, and
+/// would then receive the clicks of the next scenarios.
 pub fn close_panel() {
-    if panel() {
+    for _ in 0..3 {
+        if !panel_open() {
+            return;
+        }
         keys(&[VK_LWIN]);
-        until(|| !panel());
+        until(|| !panel_open());
     }
+}
+
+/// Waits until nothing covers this point of the bar. The Start menu covers the whole screen for a moment while it opens and
+/// closes: free once is not enough.
+fn uncovered(bar: Option<Win>, (x, y): (i32, i32)) -> Check {
+    // SAFETY: call without pointer.
+    let under = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
+    let free = until(|| (0..15).all(|_| (Some(under()) == bar, pause(10)).0));
+    ensure!(free, "the panel covers the tab: {} {:?} ({})", under().class(), under().rect(), front());
+    Ok(())
 }
 
 /// A Windows panel (Start menu, notification) has the keyboard: a click on a tab activates it anyway.
@@ -690,12 +721,6 @@ pub fn shell_panel() -> Check {
     }
     let _closed = Closed;
     PANEL.store(true, Ordering::Relaxed);
-    if panel() {
-        // Menu left open: the Windows key closes it.
-        keys(&[VK_LWIN]);
-        ensure!(until(|| !panel()), "a Windows panel was already open");
-        pause(500);
-    }
     let _s = trio()?;
     for i in 0..3 {
         keys(&[VK_LWIN]);
@@ -705,11 +730,7 @@ pub fn shell_panel() -> Check {
         let g = one()?;
         // The first tab: the others may be hidden by the menu.
         let (x, y) = g.tab_point(0);
-        // SAFETY: call without pointer.
-        let under = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
-        // While it opens, the Start menu covers the whole screen for a moment.
-        let free = until(|| Some(under()) == g.bar);
-        ensure!(free, "the panel covers the tab: {} {:?}", under().class(), under().rect());
+        uncovered(g.bar, (x, y))?;
         click(x, y);
         let done = until(|| win::foreground() == g.tabs[0].0);
         println!("    panel in front: {open} ({front_before}), attempt {i}, tab activated: {done}");
@@ -718,13 +739,48 @@ pub fn shell_panel() -> Check {
         steady()?;
         println!("    after tab 0: {}; tabs at {:?} and {:?}", front(), g.tab_point(0), g.tab_point(2));
         let (x, y) = g.tab_point(2);
-        // SAFETY: call without pointer.
-        let under = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
-        ensure!(until(|| Some(under()) == g.bar), "attempt {i}: the panel does not close ({})", front());
+        uncovered(g.bar, (x, y))?;
         click(x, y);
         ensure!(until(|| win::foreground() == g.tabs[2].0), "attempt {i}: next click without effect");
         println!("    after tab 2: {}", front());
         ensure!(one()?.bar.is_some_and(Win::refuses_activation), "the bar can still be activated");
+    }
+    Ok(())
+}
+
+/// Same, but the pointer already rests on the tab when the menu opens: no movement warns the bar before the click.
+pub fn shell_panel_still() -> Check {
+    struct Closed;
+    impl Drop for Closed {
+        fn drop(&mut self) {
+            close_panel();
+            PANEL.store(false, Ordering::Relaxed);
+        }
+    }
+    let _s = trio()?;
+    let _closed = Closed;
+    PANEL.store(true, Ordering::Relaxed);
+    // Sooner, the opening menu may take the click for itself: the bar then hears nothing of it.
+    for wait in [100, 200, 400, 700] {
+        let g = one()?;
+        let (x, y) = g.tab_point(2);
+        uncovered(g.bar, (x, y))?;
+        click(x, y);
+        ensure!(until(|| win::foreground() == g.tabs[2].0), "Gamma not active ({})", front());
+        let (x, y) = one()?.tab_point(0);
+        move_to(x, y);
+        pause(400);
+        keys(&[VK_LWIN]);
+        ensure!(until(panel), "the Start menu did not open ({})", front());
+        pause(wait);
+        uncovered(g.bar, (x, y))?;
+        println!("    clicked {wait} ms after the menu opened, in front: {}", front());
+        press(x, y);
+        button(MOUSEEVENTF_LEFTUP);
+        let done = until(|| win::foreground() == g.tabs[0].0);
+        ensure!(done, "clicked {wait} ms after the menu opened: tab not activated (in front: {})", front());
+        steady()?;
+        ensure!(until(|| one().is_ok_and(|g| g.bar.is_some_and(Win::refuses_activation))), "the bar stays activable");
     }
     Ok(())
 }

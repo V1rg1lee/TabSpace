@@ -1260,6 +1260,7 @@ fn main() {
         ("snap-bar", reliability::snap_by_bar),
         ("win-d", reliability::show_desktop),
         ("shell-panel", reliability::shell_panel),
+        ("shell-panel-still", reliability::shell_panel_still),
         ("compare", compare::compare),
         ("instruments", compare::instruments),
         ("thumbnails", thumbnails::states),
@@ -1329,6 +1330,12 @@ fn main() {
     }
     spaces::remove_leftovers();
     wait_idle();
+    // Left open by an interrupted run, it would receive the clicks of this one.
+    reliability::close_panel();
+    if reliability::panel_open() {
+        println!("NOT STARTED: the Start menu does not close");
+        std::process::exit(3);
+    }
     let mut failed = 0;
     for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "all")) {
         for attempt in 1..=3 {
