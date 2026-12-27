@@ -388,8 +388,10 @@ pub fn pictures() -> Check {
     let name = format!("{:016x}.ico,0", tabspace::model::ico::number(&tile));
     ensure!(until(|| icon().ends_with(&name)), "the file of the user: {:?}", says(a));
     let _ = fs::remove_file(&own);
-    let kept = fs::read_to_string(state_dir().join("groups.txt")).map_err(|e| e.to_string())?;
-    ensure!(kept.contains("file:") && !kept.contains("My own icon"), "where the file was is written");
+    // Written a moment after the change, not at once.
+    let kept = || fs::read_to_string(state_dir().join("groups.txt")).unwrap_or_default();
+    ensure!(until(|| kept().contains("file:")), "the icon is not written:\n{}", kept());
+    ensure!(!kept().contains("My own icon"), "where the file was is written");
     order("quit");
     ensure!(until(|| matches!(s.app.0.try_wait(), Ok(Some(_)))), "still running");
     s.returned("normal exit")?;

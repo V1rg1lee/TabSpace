@@ -13,8 +13,7 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP, VK_DOWN, VK_END, VK_ESCAPE, VK_F2, VK_MENU, VK_RETURN,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    FindWindowExW, GWL_STYLE, GetWindowLongPtrW, PostMessageW, SMTO_ABORTIFHUNG, SWP_FRAMECHANGED, SWP_NOZORDER,
-    SendMessageTimeoutW, SetWindowLongPtrW, WM_GETTEXT, WS_CAPTION, WS_THICKFRAME,
+    FindWindowExW, PostMessageW, SMTO_ABORTIFHUNG, SendMessageTimeoutW, SendMessageW, WM_APP, WM_GETTEXT,
 };
 
 pub const PREFIX: &str = "TabSpace test";
@@ -330,7 +329,7 @@ pub fn move_fails() -> Check {
     let there = desks.add("6")?;
     let s = trio()?;
     // SAFETY: message understood by our test windows only.
-    unsafe { PostMessageW(s.b.win.hwnd(), windows_sys::Win32::UI::WindowsAndMessaging::WM_APP + 7, 2500, 0) };
+    unsafe { PostMessageW(s.b.win.hwnd(), WM_APP + 7, 2500, 0) };
     order(&format!("space {} id {there:x}", s.a.win.0));
     arrived(&desks, s.a.win, there)?;
     ensure!(until(|| !s.b.win.hung()), "Beta still frozen");
@@ -747,17 +746,14 @@ pub fn go_without_helper() -> Check {
     desks.restore()
 }
 
-/// Gives a window of the bench the look of a video or of a game in full screen, or takes it back.
+/// A window of the bench takes the whole screen, as a video or a game does, or gives it back.
+///
+/// It does it by itself. Moved from here, by another program, Windows sometimes answered that it was done and left the
+/// window where it was (once in about forty times), which no real application goes through.
 pub fn set_fullscreen(w: &TestWindow, on: bool) {
-    let frame = (WS_CAPTION | WS_THICKFRAME) as isize;
-    let r = if on { Monitor::at_rect(w.start).full } else { w.start };
-    // SAFETY: window of our own test program; no pointer is given.
-    unsafe {
-        let style = GetWindowLongPtrW(w.win.hwnd(), GWL_STYLE);
-        SetWindowLongPtrW(w.win.hwnd(), GWL_STYLE, if on { style & !frame } else { style | frame });
-        let flags = SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED;
-        SetWindowPos(w.win.hwnd(), std::ptr::null_mut(), r.l, r.t, r.w(), r.h(), flags);
-    }
+    // SAFETY: message of our own test program, without pointer.
+    let done = unsafe { SendMessageW(w.win.hwnd(), WM_APP + 10, usize::from(on), 0) };
+    assert_eq!(done, 1, "the test window did not answer");
 }
 
 /// A group whose active window is in full screen goes to its own Space and comes back, still in full screen.

@@ -553,6 +553,45 @@ pub fn alt_tab_taken() -> Check {
     windows_has_it(e.win, "given back")
 }
 
+/// Not a test of the series: rest and typing with the options off, then on, then off again.
+pub fn integration_cost() -> Check {
+    let (_s, _d, e) = five()?;
+    use_window(&e)?;
+    e.heard();
+    let pid = reliability::control().owner_ids().0;
+    for on in ["no", "yes", "no"] {
+        order(&format!("set alt-tab {on}"));
+        order(&format!("set taskbar-groups {on}"));
+        pause(800);
+        let typed = usage(&[pid]).0;
+        let mut waits = Vec::new();
+        for _ in 0..60 {
+            let t = Instant::now();
+            keys(&[b'A'.into()]);
+            let heard = || e.said.try_recv().is_ok_and(|l| l == "key a");
+            while !heard() {
+                ensure!(t.elapsed().as_millis() < 500, "a letter was lost");
+                std::thread::yield_now();
+            }
+            waits.push(t.elapsed().as_secs_f64() * 1000.0);
+        }
+        waits.sort_unstable_by(f64::total_cmp);
+        let rest = usage(&[pid]);
+        pause(10_000);
+        let end = usage(&[pid]);
+        println!(
+            "    options {on}: a letter typed arrives in {:.2} ms (median of 60, slowest {:.2}), {:.0} ms of processor for them; \
+             at rest for 10 s: {:.0} ms, {:.1} MB",
+            waits[30],
+            waits[59],
+            rest.0 - typed,
+            end.0 - rest.0,
+            end.1
+        );
+    }
+    Ok(())
+}
+
 /// Where Windows keeps Alt+Tab: an application left alone, a full screen, a TabSpace that does not answer.
 pub fn alt_tab_left() -> Check {
     let (s, d, _e) = five()?;
