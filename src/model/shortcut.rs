@@ -2,51 +2,9 @@
 
 use std::fmt;
 
-/// What a shortcut does. The order is that of the settings file.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Action {
-    NextTab,
-    PreviousTab,
-    MoveTabRight,
-    MoveTabLeft,
-    ListTabs,
-    NewGroup,
-    Spaces,
-    MissionControl,
-    Quit,
-    RecentTab,
-    TabMenu,
-    RenameTab,
-    PinTab,
-    ShowBar,
-}
-
-impl Action {
-    /// Every action, with its name in the settings and its shortcut by default.
-    ///
-    /// No digits: on a French keyboard, AltGr is Ctrl+Alt and types # { [ | @ ]. The last ones have none: every shortcut is
-    /// taken away from all the applications, so the user decides.
-    pub const ALL: [(Self, &str, &str); 14] = [
-        (Self::NextTab, "next-tab", "Ctrl+Alt+Right"),
-        (Self::PreviousTab, "previous-tab", "Ctrl+Alt+Left"),
-        (Self::MoveTabRight, "move-tab-right", "Ctrl+Alt+Shift+Right"),
-        (Self::MoveTabLeft, "move-tab-left", "Ctrl+Alt+Shift+Left"),
-        (Self::ListTabs, "list-tabs", "Ctrl+Alt+Down"),
-        (Self::NewGroup, "new-group", "Ctrl+Alt+G"),
-        (Self::Spaces, "spaces", "Ctrl+Alt+Up"),
-        (Self::MissionControl, "mission-control", "Ctrl+Alt+M"),
-        (Self::Quit, "quit", "Ctrl+Alt+Shift+Q"),
-        (Self::RecentTab, "recent-tab", "none"),
-        (Self::TabMenu, "tab-menu", "none"),
-        (Self::RenameTab, "rename-tab", "none"),
-        (Self::PinTab, "pin-tab", "none"),
-        (Self::ShowBar, "show-bar", "none"),
-    ];
-}
-
 /// Keys pressed together. At least one of Ctrl, Alt and Win, unless the key is a function key: a shortcut must not take
 /// an ordinary letter away from every application.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Shortcut {
     pub ctrl: bool,
     pub alt: bool,
@@ -123,21 +81,6 @@ impl fmt::Display for Shortcut {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn every_default_is_valid_different_and_written_the_same_way() {
-        let mut seen: Vec<Shortcut> = Vec::new();
-        for (i, a) in Action::ALL.into_iter().enumerate() {
-            assert_eq!(a.0 as usize, i, "the settings find a shortcut by the rank of its action");
-            if a.2 != "none" {
-                let s = Shortcut::parse(a.2).expect(a.2);
-                assert_eq!(s.to_string(), a.2);
-                assert!(!seen.contains(&s), "{} twice", a.2);
-                seen.push(s);
-            }
-        }
-        assert_eq!(seen.len(), 9, "a new action takes no shortcut by itself");
-    }
 
     #[test]
     fn case_spaces_and_function_keys() {

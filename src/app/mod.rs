@@ -15,6 +15,7 @@ mod errand;
 mod groups;
 pub mod guard;
 mod hiding;
+mod hint;
 mod hovering;
 mod launching;
 mod manager;
@@ -31,17 +32,19 @@ mod registry;
 mod rename;
 mod restoring;
 mod rule_pages;
+mod run;
 mod space;
 mod steer;
 mod watch;
 
 use crate::model::bar::{BarLayout, BarSize, Edge, Hiding, Side, Stance};
+use crate::model::command::{Arg, Call, Id};
 use crate::model::geom::{Rect, bring_into, parking_spot, scale, under_pointer};
-use crate::model::look::{Look, Marks};
+use crate::model::look::{Look, Marks, Tint, named};
 use crate::model::selection::Selection;
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
-use crate::model::settings::{Regroup, Settings, ThemeChoice};
-use crate::model::shortcut::Action;
+use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Use};
+use crate::model::shortcut::Shortcut;
 use crate::model::tabs::{Step, Tabs};
 use crate::platform::dropping;
 use crate::platform::files;
@@ -68,6 +71,7 @@ use profiles::Draft;
 use registry::{Asked, Member, Registry};
 use rename::Rename;
 use restoring::{Before, Restoring};
+use run::Source;
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::fmt::Write as _;
@@ -126,8 +130,6 @@ const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
 /// Identifier of the first shortcut of the settings. Those before are taken for a moment, such as Escape.
 const FIRST_KEY: usize = 16;
-/// Identifier of the shortcut of tab 1. The eight next ones follow.
-const FIRST_DIGIT: usize = 48;
 /// Class of the window that receives the orders of the command line.
 pub fn control_class() -> String {
     instance_name("TabSpaceControl")
@@ -142,7 +144,7 @@ enum Timer {
 }
 
 /// Number of the first group. The timers of the groups come after those of [`Shared`].
-const FIRST_GROUP: u32 = 4;
+const FIRST_GROUP: u32 = 8;
 
 /// Timers that belong to no group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -179,6 +181,8 @@ enum Shared {
     Launch = 14,
     /// Something carried by another program rests on a tab.
     Rest = 15,
+    /// The words at the bottom of the screen were there long enough.
+    Hint = 16,
 }
 
 #[derive(Debug)]
@@ -264,9 +268,20 @@ struct Maximized {
     before: Rect,
 }
 
+/// Shortcut of the settings, and what Windows made of it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Bound {
+    keys: Shortcut,
+    what: Use,
+    /// Windows gives it to TabSpace. Otherwise another program has it, or another command of TabSpace.
+    ours: bool,
+}
+
 #[derive(Debug)]
 struct Group {
     id: u32,
+    /// The same from one run to the next, unlike `id`: a shortcut remembers it.
+    key: u64,
     /// Given by the user, empty if none.
     name: String,
     look: Look,
@@ -413,6 +428,11 @@ struct App {
     rename: Option<Rename>,
     /// Last group dissolved, in case it was a mistake.
     dissolved: Option<SavedGroup>,
+    /// Shortcuts as they are now, from [`FIRST_KEY`].
+    bound: Vec<Bound>,
+    /// Window to show once Windows is on its desktop.
+    bound_for: Option<(u128, win::Identity)>,
+    hint: Option<hint::Hint>,
     /// Workspace manager, while it is open.
     manager: Option<Manager>,
     /// What the name typed over the manager is for.
@@ -733,33 +753,16 @@ impl App {
             Event::Carried(c) => self.on_carried(c),
             Event::Hotkey(drag::ESCAPE) if self.drag.is_some() => self.cancel_drag(),
             Event::Hotkey(drag::ESCAPE) => self.unselect(),
-            Event::Hotkey(id) if id >= FIRST_DIGIT => self.go_to_tab(id - FIRST_DIGIT),
-            Event::Hotkey(id) => match Action::ALL.get(id.wrapping_sub(FIRST_KEY)).map(|a| a.0) {
-                Some(Action::NextTab) => self.step(Step::Next),
-                Some(Action::PreviousTab) => self.step(Step::Previous),
-                Some(Action::MoveTabRight) => self.shift(Step::Next),
-                Some(Action::MoveTabLeft) => self.shift(Step::Previous),
-                Some(Action::ListTabs) => return self.list_tabs(),
-                Some(Action::NewGroup) => self.open_picker(None, &[]),
-                Some(Action::Spaces) => self.open_navigator(),
-                Some(Action::MissionControl) => self.open_overview(),
-                Some(Action::Quit) => self.quit(),
-                Some(Action::RecentTab) => self.recent_tab(),
-                Some(Action::TabMenu) => return self.tab_menu(),
-                Some(Action::RenameTab) => {
-                    if let Some(g) = self.front_group() {
-                        self.rename_tab(self.groups[g].tabs.active());
+            Event::Hotkey(id) => {
+                let what = id.checked_sub(FIRST_KEY).and_then(|i| self.bound.get(i)).map(|b| b.what.clone())?;
+                match what {
+                    Use::Command(call) => return self.run_by_keys(&call),
+                    Use::TabNumber(n) => {
+                        return self.run_by_keys(&Call::with(Id::GoToTab, Arg::Place(n as u8)));
                     }
+                    Use::Gestures => {}
                 }
-                Some(Action::PinTab) => {
-                    if let Some(g) = self.front_group() {
-                        let w = self.groups[g].tabs.active();
-                        self.pin(&self.chosen(w), !self.groups[g].tabs.is_pinned(w));
-                    }
-                }
-                Some(Action::ShowBar) => self.toggle_bar(),
-                None => {}
-            },
+            }
             Event::Command(c) => self.command(&c),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
             Event::Tray(m) if m == WM_LBUTTONUP => self.open_picker(None, &[]),
@@ -827,42 +830,50 @@ impl App {
         None
     }
 
-    /// Takes or gives back the keyboard shortcuts, depending on the setting.
-    fn bind_keys(&self) {
-        let mut taken = Vec::new();
-        // Kept pressed, the keys go through the tabs. Everything else happens once.
-        let again = [Action::NextTab, Action::PreviousTab, Action::MoveTabRight, Action::MoveTabLeft];
-        let actions = Action::ALL
-            .into_iter()
-            .enumerate()
-            .map(|(i, (a, ..))| (FIRST_KEY + i, self.settings.shortcut(a), again.contains(&a)));
-        let digits = (0..9u16).map(|n| (FIRST_DIGIT + usize::from(n), self.settings.tab_shortcut(n + 1), false));
-        for (id, keys, repeats) in actions.chain(digits) {
-            let id = id as i32;
+    /// Takes or gives back the keyboard shortcuts, depending on the settings.
+    fn bind_keys(&mut self) {
+        for i in 0..self.bound.len() {
             // SAFETY: call without pointer on our window.
-            unsafe { UnregisterHotKey(self.control.hwnd(), id) };
-            let Some(s) = keys.filter(|_| self.settings.hotkeys) else { continue };
-            let held = [
-                (s.ctrl, MOD_CONTROL),
-                (s.alt, MOD_ALT),
-                (s.shift, MOD_SHIFT),
-                (s.win, MOD_WIN),
-                (!repeats, MOD_NOREPEAT),
-            ];
-            let mods = held.iter().filter(|h| h.0).fold(0, |all, h| all | h.1);
-            // SAFETY: idem.
-            if unsafe { RegisterHotKey(self.control.hwnd(), id, mods, s.key.into()) } == 0 {
-                taken.push(s.to_string());
-            }
+            unsafe { UnregisterHotKey(self.control.hwnd(), (FIRST_KEY + i) as i32) };
         }
-        if !taken.is_empty() {
-            let text = format!("Shortcuts already taken by another program: {}.", taken.join(", "));
+        self.bound.clear();
+        if !self.settings.hotkeys {
+            return;
+        }
+        let (mut taken, mut twice) = (Vec::new(), Vec::new());
+        for (keys, what) in self.settings.every_shortcut() {
+            // Two commands for the same keys: the first one wins, and the user is told.
+            let double = self.bound.iter().any(|b| b.keys == keys);
+            // Kept pressed, the keys go through the tabs. Everything else happens once.
+            let repeats = matches!(&what, Use::Command(c) if c.id.get().repeats);
+            let ours = !double && self.take_keys((FIRST_KEY + self.bound.len()) as i32, keys, repeats);
+            if double {
+                twice.push(keys.to_string());
+            } else if !ours {
+                taken.push(keys.to_string());
+            }
+            self.bound.push(Bound { keys, what, ours });
+        }
+        for (keys, why) in [(taken, "Shortcuts already taken by another program"), (twice, "Shortcuts given twice")] {
+            if keys.is_empty() {
+                continue;
+            }
+            let text = format!("{why}: {}.", keys.join(", "));
             self.diary.note(&text);
             // A second instance, for tests, always finds them taken.
             if !isolation::is_test() {
                 self.notify(&text);
             }
         }
+    }
+
+    /// Asks Windows for a shortcut. False if another program has it.
+    fn take_keys(&self, id: i32, s: Shortcut, repeats: bool) -> bool {
+        let held =
+            [(s.ctrl, MOD_CONTROL), (s.alt, MOD_ALT), (s.shift, MOD_SHIFT), (s.win, MOD_WIN), (!repeats, MOD_NOREPEAT)];
+        let mods = held.iter().filter(|h| h.0).fold(0, |all, h| all | h.1);
+        // SAFETY: call without pointer on our window.
+        unsafe { RegisterHotKey(self.control.hwnd(), id, mods, s.key.into()) != 0 }
     }
 
     fn group_of(&self, w: Win) -> Option<usize> {
@@ -1130,6 +1141,9 @@ pub fn run() {
         loose: None,
         rename: None,
         dissolved: None,
+        bound: Vec::new(),
+        bound_for: None,
+        hint: None,
         manager: None,
         naming: None,
         auto: Automatic::load(),

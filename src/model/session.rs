@@ -51,6 +51,8 @@ impl Space {
 /// Remembered group, tabs in order.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SavedGroup {
+    /// Its own number, which a shortcut remembers. 0 in the files of the versions before 0.5.2.
+    pub key: u64,
     /// Name given by the user, empty if none.
     pub name: String,
     pub look: Look,
@@ -68,7 +70,10 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
     for g in groups {
         let f = g.frame;
         s += &format!("g\t{}\t{}\t{}\t{}\t{}\n", g.active, f.l, f.t, f.r, f.b);
-        // A line of its own: older versions ignore it.
+        // Lines of their own: older versions ignore them.
+        if g.key != 0 {
+            s += &format!("k\t{:x}\n", g.key);
+        }
         if !g.name.is_empty() {
             s += &format!("n\t{}\n", clean_name(&g.name));
         }
@@ -113,6 +118,7 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
                 let n: Vec<i32> = [l, t, r, b].iter().filter_map(|v| v.parse().ok()).collect();
                 let frame = if let [l, t, r, b] = n[..] { Rect::new(l, t, r, b) } else { Rect::default() };
                 out.push(SavedGroup {
+                    key: 0,
                     name: String::new(),
                     look: Look::default(),
                     space: None,
@@ -120,6 +126,11 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
                     frame,
                     slots: Vec::new(),
                 });
+            }
+            ["k", key] => {
+                if let (Some(g), Ok(key)) = (out.last_mut(), u64::from_str_radix(key, 16)) {
+                    g.key = key;
+                }
             }
             ["n", name] => {
                 if let Some(g) = out.last_mut() {
@@ -259,6 +270,7 @@ mod tests {
     }
     fn group(slots: Vec<Slot>) -> SavedGroup {
         SavedGroup {
+            key: 0,
             name: String::new(),
             look: Look::default(),
             space: None,
@@ -326,6 +338,18 @@ mod tests {
         assert_eq!(parse(&to_text(&[g.clone()])), [g]);
         assert_eq!(clean_name("  a\tb\nc  "), "a b c");
         assert_eq!(clean_name(&"x".repeat(99)).len(), 40);
+    }
+
+    #[test]
+    fn a_group_keeps_its_number_and_an_older_file_has_none() {
+        let mut g = group(vec![slot(1, "a.exe"), slot(2, "b.exe")]);
+        assert!(!to_text(std::slice::from_ref(&g)).contains("\nk\t"));
+        g.key = u64::MAX - 7;
+        let text = to_text(std::slice::from_ref(&g));
+        assert_eq!(parse(&text), [g]);
+        // 0.5.1 knows only one line with two parts, `n`.
+        assert!(text.lines().any(|l| l.starts_with("k\t") && l.split('\t').count() == 2));
+        assert_eq!(parse(&text.replace("k\t", "k\tz"))[0].key, 0, "damaged");
     }
 
     #[test]

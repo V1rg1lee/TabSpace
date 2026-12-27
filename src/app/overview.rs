@@ -982,6 +982,13 @@ impl App {
 
     // --- Spaces -------------------------------------------------------------------------------
 
+    pub(super) fn overview_says(&mut self, text: String) {
+        if let Some(o) = self.overview.as_mut() {
+            o.note = Some(text);
+            self.redraw_overview();
+        }
+    }
+
     /// Makes a Space without going there.
     fn add_space(&mut self) {
         if !self.spaces_ok {

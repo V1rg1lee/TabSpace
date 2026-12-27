@@ -423,11 +423,7 @@ impl App {
             }
             Act::Close => self.close_manager(),
             Act::Show(p) => self.turn_to(p),
-            Act::Prepare(stem) => {
-                let Some(p) = self.manager.as_ref().and_then(|m| m.stored(&stem)) else { return };
-                let options = Options { launch: p.launch, create: p.create_spaces, regroup: false };
-                self.survey(Need::Restore { stem, options, now: false });
-            }
+            Act::Prepare(stem) => self.prepare(stem),
             Act::Import => self.ask(|| space::Reply::Picked(None, files::ask(None))),
             Act::Export(stem) => {
                 let Some(name) = self.manager.as_ref().and_then(|m| m.stored(&stem)).map(|p| p.name.clone()) else {

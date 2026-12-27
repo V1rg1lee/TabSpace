@@ -18,6 +18,10 @@ fn path_of(stem: &str) -> PathBuf {
     folder().join(format!("{stem}.txt"))
 }
 
+pub(super) fn exists(stem: &str) -> bool {
+    path_of(stem).is_file()
+}
+
 /// Saved profile, and the name of its file.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Stored {
@@ -84,6 +88,14 @@ pub(super) struct Draft {
 }
 
 impl App {
+    /// Shows what the restoration of this workspace would do, with what its page allows.
+    pub(super) fn prepare(&mut self, stem: String) {
+        if let Some(p) = self.stored(&stem) {
+            let options = Options { launch: p.launch, create: p.create_spaces, regroup: false };
+            self.survey(Need::Restore { stem, options, now: false });
+        }
+    }
+
     /// Looks where every window is, then does what is needed. The answer comes later: see [`Self::surveyed`].
     pub(super) fn survey(&mut self, need: Need) {
         self.sweep();
@@ -183,6 +195,11 @@ impl App {
         if let Err(e) = fs::remove_file(path_of(stem)) {
             self.diary.note(&format!("workspace cannot be deleted: {e}"));
             self.notify("The workspace could not be deleted.");
+        }
+        if !exists(stem) {
+            // Its shortcuts go with it: the next workspace of this name is another one.
+            let stem = stem.to_owned();
+            self.set(|s| s.forget_workspace(&stem));
         }
         self.shelf_changed(None, false);
     }

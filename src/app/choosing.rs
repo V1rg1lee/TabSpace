@@ -73,7 +73,7 @@ impl App {
     }
 
     /// True if these are all the tabs of group `g`.
-    fn whole(&self, g: usize, wins: &[Win]) -> bool {
+    pub(super) fn whole(&self, g: usize, wins: &[Win]) -> bool {
         self.groups[g].tabs.items().iter().all(|w| wins.contains(w))
     }
 
@@ -291,8 +291,7 @@ impl App {
     // --- Going back through the tabs -----------------------------------------------------------
 
     /// One press: the tab used before this one. Pressed again with the keys still held: an older one.
-    pub(super) fn recent_tab(&mut self) {
-        let Some(g) = self.front_group() else { return };
+    pub(super) fn recent_tab(&mut self, g: usize) {
         let w = self.groups[g].tabs.walk();
         self.select(g, w);
         self.arm_shared(Shared::Walk, WALK_MS);
@@ -300,19 +299,10 @@ impl App {
 
     /// The order of use changes only once the keys are released.
     pub(super) fn end_walk(&mut self) {
-        if self.settings.shortcut(Action::RecentTab).is_some_and(win::still_held) {
+        if self.settings.shortcut(Id::LastTab).is_some_and(win::still_held) {
             return self.arm_shared(Shared::Walk, WALK_MS);
         }
         self.groups.iter_mut().for_each(|g| g.tabs.end_walk());
-    }
-
-    /// Tab number `n` of the group in use, from 0.
-    pub(super) fn go_to_tab(&mut self, n: usize) {
-        if let Some(g) = self.front_group()
-            && let Some(&w) = self.groups[g].tabs.items().get(n)
-        {
-            self.select(g, w);
-        }
     }
 
     // --- Look ----------------------------------------------------------------------------------
