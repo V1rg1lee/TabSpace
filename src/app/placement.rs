@@ -492,6 +492,7 @@ impl App {
             x if x == Shared::Loose as usize => return self.check_loose(),
             x if x == Shared::Preview as usize => return self.preview(),
             x if x == Shared::Active as usize => return self.save_session_for_good(),
+            x if x == Shared::Space as usize => return self.check_spaces(),
             _ => {}
         }
         let Some(g) = self.index((id >> 2) as u32) else { return };

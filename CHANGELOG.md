@@ -8,6 +8,18 @@
   right edges. The place is shown before the release. Pulled away, the group takes its own size back. A maximized group can
   now be moved by its bar.
 
+### Spaces
+
+- **A Space is a virtual desktop of Windows**, and each group knows the one it lives on. Groups and bars follow the native
+  switch (four fingers, `Win+Ctrl+arrows`, Task View).
+- **A group moves to another Space from the menu of a tab**, new or not, with all its windows, its name, its place and the tab
+  in use. You stay where you are. If a window does not follow, or if TabSpace dies in the middle, all come back.
+- A window taken to another desktop from the Task View leaves its group, with its own size. When a desktop is removed, its
+  group stays whole on the desktop where Windows brings it.
+- The bar no longer waits for the program that talks to the virtual desktops: up to 2.5 s in 0.2.0 when it did not answer.
+- **Changed**: a desktop created on request belongs to you. 0.2.0 removed it when it stopped; TabSpace now leaves it, and
+  the windows on it, where you put them.
+
 ## 0.2.0 (not released)
 
 ### Tabs and groups

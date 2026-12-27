@@ -38,9 +38,15 @@ impl App {
                     self.set(|s| *s = Settings::parse(&(s.to_text() + &line)));
                 }
             }
+            // `space 0x1234` or `space 0x1234 new My name`: new desktop; `space 0x1234 id 784c92f7…`: that one.
             ("space", Some(w)) => {
-                if let Some(g) = self.group_of(w) {
-                    self.send_to_new_space(g);
+                let to = match rest.get(1..) {
+                    Some(["id", id]) => u128::from_str_radix(id, 16).ok().map(space::Destination::Known),
+                    Some(["new", name @ ..]) => Some(space::Destination::New(name.join(" "))),
+                    _ => Some(space::Destination::New(String::new())),
+                };
+                if let Some((g, to)) = self.group_of(w).zip(to) {
+                    self.send_to_space(g, to);
                 }
             }
             // `move 0x1234 0x5678 1`: the first window goes to the group of the second one, at gap 1.
@@ -88,13 +94,15 @@ impl App {
             let f = g.frame;
             let _ = writeln!(
                 s,
-                "group {} bar={} shown={} max={} min={} full={} frame={},{},{},{} active={} first={} name_w={} name={}",
+                "group {} bar={} shown={} max={} min={} full={} space={:x} moving={} frame={},{},{},{} active={} first={} name_w={} name={}",
                 g.id,
                 g.bar.0,
                 g.bar_shown,
                 g.maximized.is_some(),
                 g.minimized,
                 g.fullscreen,
+                g.space,
+                g.travel.is_some(),
                 f.l,
                 f.t,
                 f.r,

@@ -1,0 +1,321 @@
+//! Spaces: the virtual desktops of Windows. A group lives on one of them, with all its windows.
+//!
+//! What is on screen comes from the registry ([`Layout`]) and from the cloaked state of the windows. Everything else is
+//! asked to the helper process, **from another thread**: tabs keep working while Explorer is slow, or does not answer.
+//!
+//! Activating a window of another desktop makes Windows go there. So nothing here activates a cloaked window, unless the
+//! user asked to go to it.
+
+use super::*;
+use crate::spaces;
+use std::sync::{Mutex, PoisonError};
+
+/// The desktops changed.
+pub(super) const CHANGED: u32 = WM_APP + 20;
+/// The helper answered: see [`REPLIES`].
+pub(super) const REPLY: u32 = WM_APP + 21;
+/// Wait for the end of a burst of events: Windows moves the windows of a desktop one by one.
+const BURST_MS: u32 = 250;
+
+/// Answer of the helper process. `None`: it failed, crashed or took too long.
+#[derive(Debug)]
+pub(super) enum Reply {
+    Located(Option<Vec<(Win, u128)>>),
+    /// Everything is known to start moving a group: where its windows are, and the desktop to go to.
+    Ready {
+        gid: u32,
+        at: Option<Vec<(Win, u128)>>,
+        to: Option<u128>,
+        fresh: bool,
+    },
+    /// Where the windows of a group are after the move to `to`.
+    Moved {
+        gid: u32,
+        to: u128,
+        at: Option<Vec<(Win, u128)>>,
+    },
+    /// The windows of a failed move were sent back to where they were: all of them, or not.
+    Back(u32, Travel, bool),
+}
+
+static REPLIES: Mutex<VecDeque<Reply>> = Mutex::new(VecDeque::new());
+
+pub(super) fn next_reply() -> Option<Reply> {
+    REPLIES.lock().unwrap_or_else(PoisonError::into_inner).pop_front()
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Destination {
+    Known(u128),
+    /// Created for the occasion, with this name, or none.
+    New(String),
+}
+
+/// Group on its way to another desktop. The journal knows where each window was.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct Travel {
+    to: u128,
+    /// Created for this move: removed if the move fails.
+    fresh: bool,
+    from: Vec<(Win, u128)>,
+}
+
+/// On a precise desktop, neither unknown nor shown on all of them.
+fn precise(d: u128) -> bool {
+    d != 0 && !spaces::everywhere(d)
+}
+
+fn located(wins: Vec<Win>) -> Option<Vec<(Win, u128)>> {
+    let at = Helper::locate(&wins)?;
+    Some(wins.into_iter().zip(at).collect())
+}
+
+impl App {
+    /// Runs `work` in another thread, then handles its answer here.
+    fn ask(&self, work: impl FnOnce() -> Reply + Send + 'static) {
+        let to = self.control;
+        std::thread::spawn(move || {
+            let r = work();
+            REPLIES.lock().unwrap_or_else(PoisonError::into_inner).push_back(r);
+            // SAFETY: message without pointer.
+            unsafe { PostMessageW(to.hwnd(), REPLY, 0, 0) };
+        });
+    }
+
+    /// Desktop on screen, 0 if unknown.
+    pub(super) fn here(&self) -> u128 {
+        self.layout.as_ref().map_or(0, Layout::current)
+    }
+
+    /// True if both groups can be shown together. A doubt does not forbid anything: a mistake is repaired afterwards.
+    pub(super) fn same_space(&self, a: usize, b: usize) -> bool {
+        let (a, b) = (self.groups[a].space, self.groups[b].space);
+        a == b || a == 0 || b == 0
+    }
+
+    pub(super) fn on_desktops(&mut self) {
+        self.layout = Layout::read();
+        self.watch_spaces();
+    }
+
+    /// Checks, once the present burst of events is over, that each group is where it should be.
+    pub(super) fn watch_spaces(&self) {
+        self.arm_shared(Shared::Space, BURST_MS);
+    }
+
+    pub(super) fn check_spaces(&mut self) {
+        self.layout = Layout::read();
+        let Some(l) = &self.layout else { return };
+        let odd = |g: &&Group| {
+            let here = g.space == l.current();
+            l.position(g.space).is_none() || g.tabs.items().iter().any(|w| w.cloaked() == here)
+        };
+        let wins: Vec<Win> = self
+            .groups
+            .iter()
+            .filter(|g| g.travel.is_none())
+            .filter(odd)
+            .flat_map(|g| g.tabs.items())
+            .copied()
+            .collect();
+        if !wins.is_empty() {
+            self.ask(move || Reply::Located(located(wins)));
+        }
+    }
+
+    /// The windows were moved without TabSpace: from the Task View, by another program, or by the removal of a desktop.
+    fn settle_spaces(&mut self, places: &HashMap<Win, u128>) {
+        let mut strays = Vec::new();
+        for gr in self.groups.iter_mut().filter(|g| g.travel.is_none()) {
+            let Some(at) = gr.tabs.items().iter().map(|w| places.get(w).copied()).collect::<Option<Vec<u128>>>() else {
+                continue;
+            };
+            let lead = at[gr.tabs.active_index()];
+            let votes = |d: u128| at.iter().filter(|&&o| o == d).count();
+            let home = if precise(gr.space) && at.contains(&gr.space) {
+                // Those that stayed keep the group. The others were taken away from it.
+                Some(gr.space)
+            } else {
+                at.iter().copied().filter(|&d| precise(d)).max_by_key(|&d| (votes(d), d == lead))
+            };
+            gr.space = home.unwrap_or(0);
+            if let Some(home) = home {
+                strays.extend(gr.tabs.items().iter().copied().zip(at).filter(|s| s.1 != 0 && s.1 != home).map(|s| s.0));
+            }
+        }
+        for w in strays {
+            self.part(w, Why::Elsewhere);
+        }
+        for g in 0..self.groups.len() {
+            let gr = &self.groups[g];
+            let shown = !gr.minimized && !gr.fullscreen && !gr.tabs.active().cloaked();
+            if gr.bar_shown != shown {
+                self.show_bar(g, shown);
+            }
+        }
+        self.save_session();
+    }
+
+    // --- Moving a group -----------------------------------------------------------------------
+
+    /// Moves a whole group to another desktop, without going there.
+    ///
+    /// Three steps, each with the windows in a known place: the journal learns where they are, they move, then where they
+    /// ended is checked. If one of them did not follow, all come back.
+    pub(super) fn send_to_space(&mut self, g: usize, to: Destination) {
+        let gr = &self.groups[g];
+        let busy = gr.travel.is_some() || gr.interactive || gr.landing.is_some();
+        if busy || !self.spaces_ok || matches!(to, Destination::Known(d) if d == gr.space) {
+            return;
+        }
+        let (gid, wins) = (gr.id, gr.tabs.items().to_vec());
+        self.groups[g].travel = Some(Travel { to: 0, fresh: false, from: Vec::new() });
+        self.ask(move || {
+            let at = located(wins);
+            let movable = at.as_ref().is_some_and(|a| a.iter().any(|x| precise(x.1)));
+            let (to, fresh) = match to {
+                Destination::Known(d) => (Some(d), false),
+                Destination::New(name) if movable => (Helper::create(&name), true),
+                Destination::New(_) => (Some(0), false),
+            };
+            Reply::Ready { gid, at, to, fresh }
+        });
+    }
+
+    fn start_travel(&mut self, gid: u32, at: Option<Vec<(Win, u128)>>, to: Option<u128>, fresh: bool) {
+        let g = self.index(gid);
+        if let Some(g) = g {
+            self.groups[g].travel = None;
+        }
+        let (Some(from), Some(to)) = (at, to) else { return self.spaces_failed("preparing the move of a group") };
+        let give_up = || {
+            if fresh {
+                std::thread::spawn(move || Helper::remove(&[to], 0));
+            }
+        };
+        let Some(g) = g else { return give_up() };
+        if !from.iter().any(|x| precise(x.1)) {
+            return self.notify("The windows of this group are shown on all desktops: there is nothing to move.");
+        }
+        for &(w, d) in from.iter().filter(|x| precise(x.1)) {
+            if let Some(e) = self.journal.entries.iter_mut().find(|e| e.win == w && e.desktop == 0) {
+                e.desktop = d;
+            }
+        }
+        if fresh {
+            self.journal.desktops.push(to);
+        }
+        let travel = Travel { to, fresh, from };
+        if self.journal.save(&journal_path()).is_err() {
+            // Without the journal, nothing would guarantee the return of the windows.
+            self.forget_travel(&travel);
+            give_up();
+            return self.notify("The recovery journal could not be written: the group was not moved.");
+        }
+        // Leaving, the visible window goes last: those behind it never show. Coming, it goes first, for the same reason.
+        let lead = self.groups[g].tabs.active();
+        let coming = to == self.here();
+        let mut moves: Vec<(Win, u128)> = travel.from.iter().filter(|x| precise(x.1)).map(|x| (x.0, to)).collect();
+        moves.sort_by_key(|m| (m.0 == lead) != coming);
+        self.groups[g].travel = Some(travel);
+        self.ask(move || {
+            let mut left = moves.clone();
+            let mut at = None;
+            // A second try: a window may be closing, or Explorer busy.
+            for _ in 0..2 {
+                Helper::send(&left);
+                at = located(moves.iter().map(|m| m.0).collect());
+                let Some(at) = &at else { break };
+                left = at.iter().filter(|x| x.0.exists() && precise(x.1) && x.1 != to).map(|x| (x.0, to)).collect();
+                if left.is_empty() {
+                    break;
+                }
+            }
+            Reply::Moved { gid, to, at }
+        });
+    }
+
+    fn end_travel(&mut self, gid: u32, to: u128, at: Option<&[(Win, u128)]>) {
+        let g = self.index(gid);
+        let Some(t) = g.and_then(|g| self.groups[g].travel.take()) else {
+            // The group was dissolved meanwhile: its windows live where they are.
+            self.journal.desktops.retain(|&d| d != to);
+            return self.save_journal();
+        };
+        let there = |&(w, d): &(Win, u128)| d == t.to || spaces::everywhere(d) || !w.visible();
+        if at.is_some_and(|at| at.iter().all(there)) {
+            self.forget_travel(&t);
+            self.save_journal();
+            if let Some(g) = g {
+                self.groups[g].space = t.to;
+                self.diary.note(&format!("group {gid} moved to another desktop"));
+            }
+            self.save_session();
+            self.watch_spaces();
+            return self.refocus();
+        }
+        self.diary.note(&format!("group {gid}: the move to another desktop failed, coming back"));
+        if at.is_none() {
+            self.spaces_failed("moving a group");
+        }
+        if let Some(g) = g {
+            // Still on its way, for whoever looks at where its windows are.
+            self.groups[g].travel = Some(t.clone());
+        }
+        self.ask(move || {
+            let back: Vec<(Win, u128)> = t.from.iter().copied().filter(|x| x.0.exists() && precise(x.1)).collect();
+            let mut ok = Helper::send(&back);
+            if t.fresh {
+                // Windows brings back by itself whatever would still be there.
+                ok &= Helper::remove(&[t.to], back.first().map_or(0, |b| b.1));
+            }
+            Reply::Back(gid, t, ok)
+        });
+    }
+
+    /// The windows of this move are where they must be: the journal has nothing left to undo.
+    fn forget_travel(&mut self, t: &Travel) {
+        for e in self.journal.entries.iter_mut().filter(|e| t.from.iter().any(|f| f.0 == e.win)) {
+            e.desktop = 0;
+        }
+        self.journal.desktops.retain(|&d| d != t.to);
+    }
+
+    /// The keyboard does not stay with a window that is on another desktop.
+    fn refocus(&self) {
+        let front = root_owner(win::foreground());
+        if front.exists() && !front.cloaked() {
+            return;
+        }
+        // Without any window left, the desktop itself, as when the last one is closed.
+        let next = win::applications().into_iter().find(|w| !w.minimized() && isolation::may_touch(*w));
+        next.unwrap_or_else(win::shell).activate();
+    }
+
+    pub(super) fn on_reply(&mut self, r: Reply) {
+        match r {
+            Reply::Located(Some(at)) => self.settle_spaces(&at.into_iter().collect()),
+            Reply::Located(None) => self.diary.note("virtual desktops: the place of the groups could not be checked"),
+            Reply::Ready { gid, at, to, fresh } => self.start_travel(gid, at, to, fresh),
+            Reply::Moved { gid, to, at } => self.end_travel(gid, to, at.as_deref()),
+            Reply::Back(gid, t, ok) => {
+                if let Some(g) = self.index(gid) {
+                    self.groups[g].travel = None;
+                }
+                if ok {
+                    // Otherwise the journal keeps what is needed to try again at the end.
+                    self.forget_travel(&t);
+                    self.save_journal();
+                }
+                self.watch_spaces();
+                self.notify("The group could not be moved to the other desktop. It stays where it was.");
+            }
+        }
+    }
+
+    pub(super) fn spaces_failed(&mut self, step: &str) {
+        self.spaces_ok = false;
+        self.diary.note(&format!("virtual desktops: failure or timeout ({step}); feature disabled"));
+        self.notify("Virtual desktops do not respond. Tabs keep working.");
+    }
+}

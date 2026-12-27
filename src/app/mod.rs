@@ -17,6 +17,7 @@ mod picker;
 mod placement;
 mod registry;
 mod rename;
+mod space;
 mod steer;
 mod watch;
 
@@ -34,7 +35,7 @@ use crate::recovery;
 use crate::recovery::diary::Diary;
 use crate::recovery::isolation;
 use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
-use crate::spaces::Helper;
+use crate::spaces::{Helper, Layout};
 use card::{Card, Picture};
 use dock::{Docked, Goal, Home, Landing};
 use drag::Guest;
@@ -119,6 +120,8 @@ enum Shared {
     Preview = 1,
     /// The active tabs are worth writing down.
     Active = 2,
+    /// Something moved between the desktops.
+    Space = 3,
 }
 
 #[derive(Debug)]
@@ -150,6 +153,9 @@ enum Event {
     Chosen(Menu, Option<Choice>),
     Display,
     Guard(guard::News),
+    /// The desktops changed.
+    Desktops,
+    Space(space::Reply),
     /// End of the Windows session announced (true) or cancelled (false).
     Ending(bool),
 }
@@ -196,6 +202,9 @@ struct Group {
     id: u32,
     /// Given by the user, empty if none.
     name: String,
+    /// Virtual desktop of its windows, 0 if unknown, or if they are shown on all desktops.
+    space: u128,
+    travel: Option<space::Travel>,
     tabs: Tabs<Win>,
     /// First tab shown, when the bar is too short for all.
     first: usize,
@@ -292,7 +301,9 @@ struct App {
     written: Vec<SavedGroup>,
     /// Windows is ending the session, or we are quitting: remembered groups no longer change.
     ending: bool,
-    /// False after a failure of the internal interfaces: the command is then greyed out.
+    /// Virtual desktops, `None` if Windows tells nothing about them.
+    layout: Option<Layout>,
+    /// False after a failure of the helper: the commands that need it are then greyed out.
     spaces_ok: bool,
     drag: Option<Drag>,
     /// Window moved by `drag`, at the pace of its application.
@@ -425,6 +436,12 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         WM_SETTINGCHANGE | WM_SYSCOLORCHANGE | WM_DWMCOLORIZATIONCOLORCHANGED => dispatch(Event::Theme),
         WM_DISPLAYCHANGE => dispatch(Event::Display),
         guard::GUARD => dispatch(Event::Guard(guard::News::from_wparam(w))),
+        space::CHANGED => dispatch(Event::Desktops),
+        space::REPLY => {
+            while let Some(r) = space::next_reply() {
+                dispatch(Event::Space(r));
+            }
+        }
         WM_QUERYENDSESSION => {
             dispatch(Event::Ending(true));
             return 1;
@@ -561,6 +578,7 @@ impl App {
             Event::TaskbarCreated => {
                 self.tray(NIM_ADD);
                 self.spaces_ok = true;
+                self.watch_spaces();
             }
             Event::Moved => {
                 if let Some(g) = self.groups.iter().position(|g| g.watch.is_some()) {
@@ -583,6 +601,8 @@ impl App {
             }
             Event::Display => self.on_display(),
             Event::Guard(news) => self.on_guard(news),
+            Event::Desktops => self.on_desktops(),
+            Event::Space(r) => self.on_reply(r),
             Event::Ending(on) => {
                 if !self.ending {
                     self.save_session_for_good();
@@ -731,6 +751,9 @@ impl App {
             self.arm(g, Timer::Verify, SETTLE_MS);
             return;
         }
+        if matches!(ev, EVENT_OBJECT_CLOAKED | EVENT_OBJECT_UNCLOAKED) {
+            self.watch_spaces();
+        }
         let active = self.groups[g].tabs.active() == w;
         match ev {
             EVENT_OBJECT_DESTROY => self.leave(w, Why::Destroyed),
@@ -848,6 +871,7 @@ pub fn run() {
         waiting: Vec::new(),
         written: Vec::new(),
         ending: false,
+        layout: Layout::read(),
         spaces_ok: true,
         drag: None,
         steer: None,
@@ -867,6 +891,7 @@ pub fn run() {
         stats: Stats::default(),
     };
     guard::keep(control);
+    crate::spaces::watch(control, space::CHANGED);
     app.tray(NIM_ADD);
     app.bind_keys();
     // SAFETY: call without pointer. Asks to be told about the end of the session before other programs:

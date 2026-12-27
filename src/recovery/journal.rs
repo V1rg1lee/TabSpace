@@ -27,7 +27,7 @@ pub struct Entry {
     pub rect: Rect,
     /// "Normal" position remembered by Windows (work area coordinates).
     pub normal: Rect,
-    /// Original virtual desktop, 0 if the window was not moved to another one.
+    /// Virtual desktop to come back to while the window is being moved to another one, else 0.
     pub desktop: u128,
 }
 
@@ -38,7 +38,7 @@ pub struct Journal {
     /// journal of the next run.
     pub owner: Option<(u32, u64)>,
     pub entries: Vec<Entry>,
-    /// Virtual desktops created by TabSpace.
+    /// Virtual desktops created for a move that has not ended.
     pub desktops: Vec<u128>,
 }
 

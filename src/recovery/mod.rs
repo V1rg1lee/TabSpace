@@ -18,13 +18,15 @@ pub fn recover(journal: &Journal, diary: &Diary) -> usize {
     if !journal.entries.is_empty() {
         diary.note(&format!("{n} window(s) returned out of {}", journal.entries.len()));
     }
-    if !journal.desktops.is_empty() {
+    let moved_away = journal.entries.iter().any(|e| e.desktop != 0);
+    if moved_away || !journal.desktops.is_empty() {
         let moved: Vec<(Win, u128)> =
             journal.entries.iter().filter(|e| e.desktop != 0 && e.win.exists()).map(|e| (e.win, e.desktop)).collect();
         if !moved.is_empty() && !Helper::send(&moved) {
             diary.note("virtual desktops: some windows could not be brought back");
         }
-        if !Helper::remove(&journal.desktops, moved.first().map_or(0, |m| m.1)) {
+        // Created for a move that did not end, or by 0.2.0, which removed its desktops when it stopped.
+        if !journal.desktops.is_empty() && !Helper::remove(&journal.desktops, moved.first().map_or(0, |m| m.1)) {
             diary.note("virtual desktops: a desktop created by TabSpace could not be removed");
         }
     }

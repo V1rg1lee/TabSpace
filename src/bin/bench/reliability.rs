@@ -476,7 +476,6 @@ impl Isolated {
         let theirs = win::applications().into_iter().map(|w| (w, w.rect(), w.minimized())).collect();
         let here = sp.create().ok_or("desktop not created")?;
         // Noted on disk: an interrupted test must not leave this desktop to the user.
-        let _ = fs::create_dir_all(state_dir());
         let _ = fs::write(temporary_path(), format!("{here:x} {home:x}"));
         let it = Self { sp, home, here, theirs };
         ensure!(it.go(here), "temporary desktop out of reach");
@@ -505,7 +504,8 @@ impl Drop for Isolated {
 }
 
 fn temporary_path() -> PathBuf {
-    state_dir().join("test-desktop.txt")
+    // Beside the state folders, which are never the same twice: the next run must find it.
+    env::temp_dir().join("tabspace-tests").join("test-desktop.txt")
 }
 
 /// Removes the temporary desktop of an interrupted test, if one is left.

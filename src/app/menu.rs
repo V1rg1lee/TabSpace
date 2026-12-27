@@ -35,7 +35,9 @@ pub(super) enum Choice {
     Quit,
     Detach,
     Add,
-    ToNewSpace,
+    ToSpace(space::Destination),
+    /// Try the virtual desktops again after a failure.
+    RetrySpaces,
     Dissolve,
     Exclude,
     Close,
@@ -155,10 +157,10 @@ impl App {
     fn tab_items(&self, g: usize, w: Win) -> Vec<Item> {
         let act = |c, text: &str| Item::Do(c, text.to_owned());
         let app = self.reg.get(w).map_or("this application", |m| stem(&m.exe));
-        let space = "Send the group to a new desktop";
+        // Windows of two desktops cannot share a frame: only the groups shown here are on offer.
         let others = |choice: fn(u32) -> Choice| -> Vec<Item> {
             let to = |o: usize| Item::Do(choice(self.groups[o].id), escaped(&self.label(o)));
-            (0..self.groups.len()).filter(|&o| o != g).map(to).collect()
+            (0..self.groups.len()).filter(|&o| o != g && self.same_space(o, g)).map(to).collect()
         };
         let mut moves = others(Choice::MoveTo);
         if !moves.is_empty() {
@@ -176,15 +178,34 @@ impl App {
             ),
             act(Choice::Add, "Add windows to the group\u{2026}"),
         ];
-        if self.groups.len() > 1 {
-            items.push(Item::Sub("Merge the group into", others(Choice::MergeInto)));
+        let mergeable = others(Choice::MergeInto);
+        if !mergeable.is_empty() {
+            items.push(Item::Sub("Merge the group into", mergeable));
         }
         items.extend([
-            if self.spaces_ok { act(Choice::ToNewSpace, space) } else { Item::Off(space) },
+            Item::Sub("Move the group to Space", self.space_items(g)),
             act(Choice::Dissolve, "Dissolve the group"),
             Item::Line,
             act(Choice::Exclude, &format!("Never group {app}")),
         ]);
+        items
+    }
+
+    fn space_items(&self, g: usize) -> Vec<Item> {
+        if !self.spaces_ok {
+            let retry = Item::Do(Choice::RetrySpaces, "Try again".into());
+            return vec![Item::Off("Virtual desktops do not respond"), retry];
+        }
+        let mut items = Vec::new();
+        for d in self.layout.iter().flat_map(Layout::desktops) {
+            let name = self.layout.as_ref().and_then(|l| l.label(d.id)).unwrap_or_default();
+            let to = Choice::ToSpace(space::Destination::Known(d.id));
+            items.push(Item::Option(to, escaped(&name), d.id == self.groups[g].space));
+        }
+        if !items.is_empty() {
+            items.push(Item::Line);
+        }
+        items.push(Item::Do(Choice::ToSpace(space::Destination::New(String::new())), "New Space".into()));
         items
     }
 
@@ -225,7 +246,8 @@ impl App {
             (Some(Choice::MergeInto(to)), Some((_, gid, _))) => self.merge(gid, to, usize::MAX),
             (Some(Choice::Detach), Some((_, _, w))) => self.detach(w),
             (Some(Choice::Add), Some((_, gid, _))) => self.open_picker(Some(gid), &[]),
-            (Some(Choice::ToNewSpace), Some((g, ..))) => self.send_to_new_space(g),
+            (Some(Choice::ToSpace(to)), Some((g, ..))) => self.send_to_space(g, to),
+            (Some(Choice::RetrySpaces), _) => self.spaces_ok = true,
             (Some(Choice::Dissolve), Some((g, ..))) => self.dissolve(g, Why::Dissolved),
             (Some(Choice::Exclude), Some((_, _, w))) => self.exclude(w),
             (Some(Choice::Close), Some((_, _, w))) => {
