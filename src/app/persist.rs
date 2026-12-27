@@ -4,7 +4,7 @@ use super::*;
 use crate::platform::window::Identity;
 use std::io::{self, ErrorKind};
 
-fn session_path() -> PathBuf {
+pub(super) fn session_path() -> PathBuf {
     state_dir().join("groups.txt")
 }
 fn settings_path() -> PathBuf {

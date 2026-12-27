@@ -1,13 +1,14 @@
 //! Owned icon: a copy, which survives the original application.
 
 use crate::platform::window::{Win, process_path, wide};
+use std::path::Path;
 use std::{mem, ptr};
 use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_NORMAL;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::Shell::{SHFILEINFOW, SHGFI_ICON, SHGFI_SMALLICON, SHGetFileInfoW};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CopyIcon, DestroyIcon, GetSystemMetrics, HICON, IDI_APPLICATION, IMAGE_ICON, LR_SHARED, LoadIconW, LoadImageW,
-    SM_CXSMICON, SM_CYSMICON,
+    CopyIcon, DestroyIcon, GetSystemMetrics, HICON, IDI_APPLICATION, IMAGE_ICON, LR_LOADFROMFILE, LR_SHARED, LoadIconW,
+    LoadImageW, SM_CXSMICON, SM_CYSMICON,
 };
 
 /// Number that `build.rs` gives to the logo in the executable.
@@ -40,6 +41,22 @@ impl Drop for Icon {
 impl Icon {
     pub fn handle(&self) -> HICON {
         self.0
+    }
+    /// Logo of TabSpace, `side` pixels wide.
+    pub fn logo(side: i32) -> Option<Self> {
+        // SAFETY: a resource number is passed in place of a name, as Windows expects. Not shared: the icon is ours.
+        let icon = unsafe {
+            let name = ptr::without_provenance(usize::from(LOGO_ID));
+            LoadImageW(GetModuleHandleW(ptr::null()), name, IMAGE_ICON, side, side, 0)
+        };
+        (!icon.is_null()).then_some(Self(icon))
+    }
+    /// An icon file, which the caller has checked.
+    pub fn read(file: &Path, side: i32) -> Option<Self> {
+        let name = wide(file.to_str()?);
+        // SAFETY: the zero-terminated path lives during the call. The icon is ours.
+        let icon = unsafe { LoadImageW(ptr::null_mut(), name.as_ptr(), IMAGE_ICON, side, side, LR_LOADFROMFILE) };
+        (!icon.is_null()).then_some(Self(icon))
     }
     /// Icon of the window, else that of its program.
     pub fn of(w: Win) -> Option<Self> {

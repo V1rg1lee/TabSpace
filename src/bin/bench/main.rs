@@ -1411,6 +1411,8 @@ fn main() {
         ("taskbar-refused", taskbars::refused),
         ("taskbar-others", taskbars::others),
         ("taskbar-spaces", taskbars::over_spaces),
+        ("group-icon", taskbars::pictures),
+        ("taskbar-show", taskbars::show),
         ("taskbar-cost", taskbars::cost),
         ("command-line", commanding::command_line),
         ("shortcut-manager", shortcuts::manage),

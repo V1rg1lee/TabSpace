@@ -78,6 +78,7 @@ This part is written from the program itself, and a test fails when it is out of
 | `groups.move-to-new-space` | Move the group to a new Space. Creates a Space and moves this group there |  | a group in front, virtual desktops |  |
 | `groups.toggle-topmost` | Keep the group on top, or not. The group stays above the windows of the other applications |  | a group in front |  |
 | `groups.color` | Color the group. Gives a color to this group | `none`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `purple`, `pink` | a group in front |  |
+| `groups.set-icon` | Icon of the group. Shown in the bar, the switcher, Mission Control, the palette and the taskbar | `none`, `active`, `application`, `tabspace`, `work`, `code`, `web`, `mail`, `files`, `music`, `game`, `study`, `star`, `home`, `file` | a group in front |  |
 | `groups.dissolve` | Dissolve the group. Every tab becomes an independent window again. Nothing is closed |  | a group in front |  |
 | `groups.restore-dissolved` | Restore the last dissolved group. Puts together again the windows that are still open |  |  |  |
 

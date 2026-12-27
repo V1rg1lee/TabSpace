@@ -120,6 +120,13 @@ impl App {
                     self.change_look(g, |l| _ = l.read(key, value));
                 }
             }
+            // `icon-file 0x1234 C:\icon.ico`: as if this file had been chosen in the dialog.
+            ("icon-file", Some(w)) => {
+                if let Some(g) = self.group_of(w) {
+                    let taken = picture::take_in(Path::new(&rest[1..].join(" ")));
+                    self.picture_chosen(self.groups[g].key, taken);
+                }
+            }
             ("tab-color", Some(w)) => {
                 self.tint_tabs(&[w], rest.get(1).and_then(|t| named(&Tint::ALL, t)));
             }

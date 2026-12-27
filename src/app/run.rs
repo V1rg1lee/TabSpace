@@ -403,6 +403,10 @@ impl App {
                 let tint = named(&Tint::ALL, word(arg)?);
                 self.change_look(target?.g, |l| l.tint = tint);
             }
+            Id::GroupIcon => {
+                let word = word(arg)?.to_owned();
+                self.set_picture(target?.g, &word);
+            }
             Id::Dissolve => self.dissolve(target?.g, Why::Dissolved),
             Id::Reform => self.reform(),
 

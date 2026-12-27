@@ -236,11 +236,8 @@ impl Switcher {
             c.fill(Rect::new(r.l + s(10), r.t + s(3), r.r - s(10), r.t + s(5)), 0, 0, ink);
         }
         let line = Rect::new(r.l + s(10), r.t + s(4), r.r - s(10), r.t + s(HEAD));
-        match card.emblem {
-            Some(e) => {
-                let at = Rect { r: line.l + s(16), ..line };
-                c.text(e.glyph(), at, Face::Symbol, Align::Center, ink.unwrap_or(th.text));
-            }
+        match &card.sign {
+            Some(sign) => sign.draw(c, reg, Rect { r: line.l + s(16), ..line }, s(16), ink.unwrap_or(th.text)),
             None => c.icon(self.icon_of(front.win, reg), line.l, line.t + s(6), s(16)),
         }
         let count = if card.gid.is_some() { card.tabs.len().to_string() } else { String::new() };

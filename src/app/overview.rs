@@ -8,7 +8,7 @@
 
 use super::*;
 use crate::model::bar::reveal;
-use crate::model::look::{Emblem, Tint};
+use crate::model::look::Tint;
 use crate::model::overview::{Entry, search};
 use crate::model::selection::Pick;
 use crate::model::settings::Screen;
@@ -77,7 +77,7 @@ pub(super) struct CardOf {
     pub tabs: Vec<Tile>,
     pub active: usize,
     pub tint: Option<Tint>,
-    pub emblem: Option<Emblem>,
+    pub sign: Option<Sign>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -674,7 +674,7 @@ impl App {
                 tabs,
                 active: gr.tabs.active_index(),
                 tint: gr.look.tint,
-                emblem: gr.look.emblem,
+                sign: self.sign_of(g),
             };
             cards.push((of(gr.space).unwrap_or(now), card));
         }
@@ -695,7 +695,7 @@ impl App {
             let name = app.clone();
             let tint = self.settings.app_tint(&exe);
             let tile = Tile { win: w, app, title, name: String::new(), pinned: false, tint, at };
-            cards.push((s, CardOf { gid: None, name, tabs: vec![tile], active: 0, tint: None, emblem: None }));
+            cards.push((s, CardOf { gid: None, name, tabs: vec![tile], active: 0, tint: None, sign: None }));
         }
         for (s, c) in cards {
             spaces[s].cards.push(c);

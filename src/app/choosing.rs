@@ -101,7 +101,7 @@ impl App {
             return None;
         }
         // It looks like the one it comes from, but its name and its color say what that one is.
-        let look = Look { tint: None, emblem: None, ..self.groups[g].look.clone() };
+        let look = Look { tint: None, picture: None, ..self.groups[g].look.clone() };
         self.regroup(wins, Some(lead), Some(frame), look)
     }
 

@@ -64,6 +64,8 @@ pub(super) enum Reply {
     Started(usize, usize, Result<(), Failure>),
     /// Program chosen by the user, to open in this group.
     Program(u32, Option<PathBuf>),
+    /// Icon file chosen by the user for the group with this key, already copied, or why it cannot be used.
+    Picture(u64, Option<Result<u64, &'static str>>),
     /// The application started for a group, and whether Windows accepted.
     Opened(AppId, Result<(), Failure>),
     /// Windows of the Space where a rule sends a new window, which joins a group of this name.
@@ -394,7 +396,8 @@ impl App {
             Reply::Made(room, id) => self.space_made(room, id),
             Reply::Started(job, place, done) => self.program_started(job, place, done),
             Reply::Program(gid, Some(path)) => self.program_chosen(gid, &path),
-            Reply::Program(_, None) => {}
+            Reply::Program(_, None) | Reply::Picture(_, None) => {}
+            Reply::Picture(key, Some(chosen)) => self.picture_chosen(key, chosen),
             Reply::Opened(id, done) => self.program_opened(&id, done),
             Reply::Placed(at) => self.windows_placed(at.unwrap_or_default()),
             Reply::Removed(ok) => self.space_removed(ok),

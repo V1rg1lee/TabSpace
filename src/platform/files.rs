@@ -26,6 +26,11 @@ pub fn ask(save: Option<&str>) -> Option<PathBuf> {
     dialog(&format!("TabSpace workspace (*.{EXTENSION})\0*.{EXTENSION}\0"), EXTENSION, title, save)
 }
 
+/// Asks the user for an icon file. `None` if they give up. Same warning.
+pub fn icon() -> Option<PathBuf> {
+    dialog("Icon (*.ico)\0*.ico\0", "ico", "Choose an icon for the group", None)
+}
+
 fn dialog(filter: &str, extension: &str, title: &str, save: Option<&str>) -> Option<PathBuf> {
     let (filter, extension, title) = (wide(filter), wide(extension), wide(title));
     let mut path = [0u16; 1024];

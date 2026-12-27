@@ -6,6 +6,7 @@ pub mod bar;
 pub mod command;
 pub mod geom;
 pub mod history;
+pub mod ico;
 pub mod input;
 pub mod line;
 pub mod look;

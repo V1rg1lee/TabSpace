@@ -457,9 +457,9 @@ impl Overview {
         let line = Rect::new(r.l + s(14), r.t + s(8), r.r - s(14), r.t + s(36));
         let (name, side, l) = if card.gid.is_some() {
             let mut l = line.l;
-            if let Some(e) = card.emblem {
+            if let Some(sign) = &card.sign {
                 let ink = card.tint.map_or(th.text, |t| t.rgb(th.is_dark()));
-                c.text(e.glyph(), Rect { r: l + s(16), ..line }, Face::Symbol, Align::Center, ink);
+                sign.draw(c, reg, Rect { r: l + s(16), ..line }, s(16), ink);
                 l += s(24);
             }
             (card.name.as_str(), format!("{} tabs", card.tabs.len()), l)

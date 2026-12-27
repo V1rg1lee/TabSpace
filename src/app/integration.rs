@@ -119,7 +119,7 @@ impl App {
         let mut wanted: Vec<(Win, Values)> = Vec::new();
         for g in (0..self.groups.len()).filter(|&g| self.has_one_button(g)) {
             let gr = &self.groups[g];
-            let values = dressed::dress(gr.key, &self.label(g), None, isolation::is_test());
+            let values = dressed::dress(gr.key, &self.label(g), self.taskbar_icon(g).as_deref(), isolation::is_test());
             wanted.extend(gr.tabs.items().iter().map(|&w| (w, values.clone())));
         }
         if wanted.is_empty() && self.journal.taskbar.is_empty() {

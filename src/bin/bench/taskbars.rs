@@ -6,7 +6,7 @@
 use super::spaces::{Desktops, arrived, started_with};
 use super::*;
 use tabspace::platform::taskbar;
-use tabspace::recovery::dressed::{Dressed, Held, MODEL, NAME, NO_PIN, Values};
+use tabspace::recovery::dressed::{Dressed, Held, ICON, MODEL, NAME, NO_PIN, Values};
 use windows_sys::Win32::System::Threading::{OpenThread, ResumeThread, SuspendThread, THREAD_SUSPEND_RESUME};
 
 fn says(w: Win) -> Values {
@@ -330,6 +330,104 @@ pub fn over_spaces() -> Check {
     s.returned("stopped during a transfer")?;
     drop(s);
     desks.restore()
+}
+
+/// The picture of a group: in its bar, in the taskbar, after a restart, and what is refused.
+pub fn pictures() -> Check {
+    let mut s = stage()?;
+    let [a, ..] = s.wins();
+    let icon = || match &says(a)[ICON] {
+        Held::Text(t) => t.clone(),
+        _ => String::new(),
+    };
+    let wins = s.wins();
+    let look = |word: &str| order(&format!("look {} icon {word}", a.0));
+    let shot = |name: &str| -> Check {
+        let r = one()?.bar.and_then(Win::rect).ok_or("no bar")?;
+        if env::var_os("BENCH_SHOTS").is_some() { demo::shot(name, r) } else { Ok(()) }
+    };
+    order(&format!("rename {} Work", a.0));
+    let plain = together(&wins, "Work")?;
+    let width = one()?.name_width;
+    ensure!(icon().is_empty(), "an icon that nobody chose: {}", icon());
+
+    look("star");
+    ensure!(until(|| icon().ends_with(r"icons\star-plain.ico,0")), "a sign of TabSpace: {:?}", says(a));
+    ensure!(together(&wins, "Work")? != plain, "the taskbar would keep the old icon");
+    ensure!(until(|| one().is_ok_and(|g| g.name_width > width)), "no place for the icon in the bar");
+    let tile = fs::read(icon().trim_end_matches(",0")).map_err(|e| e.to_string())?;
+    ensure!(tabspace::model::ico::is_sound(&tile), "the file of the taskbar is not an icon");
+    shot("icon-star")?;
+    order(&format!("look {} color purple", a.0));
+    ensure!(until(|| icon().ends_with(r"icons\star-purple.ico,0")), "another color: {:?}", says(a));
+
+    look("tabspace");
+    ensure!(until(|| icon().ends_with("tabspace.exe,0")), "the logo: {:?}", says(a));
+    shot("icon-tabspace")?;
+    look("app:test-window.exe");
+    ensure!(until(|| icon().ends_with("test-window.exe,0")), "an application: {:?}", says(a));
+    look("app:absent.exe");
+    ensure!(until(|| icon().is_empty()), "an application that is not there: {:?}", says(a));
+    look("active");
+    shot("icon-active")?;
+    let (x, y) = one()?.tab_point(0);
+    click(x, y);
+    ensure!(until(|| win::foreground() == a), "Alpha not active: {}", front());
+    commanding::asks(&["groups", "set-icon", "application"])?;
+    ensure!(until(|| icon().ends_with("test-window.exe,0")), "by the command: {:?}", says(a));
+
+    // A file of the user: refused if it is something else, copied otherwise, and its place is not written.
+    let own = state_dir().join("My own icon.ico");
+    let before = icon();
+    fs::write(&own, b"MZ, not an icon").map_err(|e| e.to_string())?;
+    order(&format!("icon-file {} {}", a.0, own.display()));
+    pause(300);
+    ensure!(icon() == before, "a file that is not an icon was taken: {:?}", says(a));
+    fs::write(&own, &tile).map_err(|e| e.to_string())?;
+    order(&format!("icon-file {} {}", a.0, own.display()));
+    let name = format!("{:016x}.ico,0", tabspace::model::ico::number(&tile));
+    ensure!(until(|| icon().ends_with(&name)), "the file of the user: {:?}", says(a));
+    let _ = fs::remove_file(&own);
+    let kept = fs::read_to_string(state_dir().join("groups.txt")).map_err(|e| e.to_string())?;
+    ensure!(kept.contains("file:") && !kept.contains("My own icon"), "where the file was is written");
+    order("quit");
+    ensure!(until(|| matches!(s.app.0.try_wait(), Ok(Some(_)))), "still running");
+    s.returned("normal exit")?;
+    s.app = Instance::again();
+    ensure!(until(|| icon().ends_with(&name)), "not the same after a restart: {:?}", says(a));
+    shot("icon-file")?;
+
+    // The copy is damaged or gone: the group goes on without it.
+    let copy = icon();
+    fs::write(copy.trim_end_matches(",0"), b"damaged").map_err(|e| e.to_string())?;
+    order("quit");
+    ensure!(until(|| matches!(s.app.0.try_wait(), Ok(Some(_)))), "still running");
+    s.app = Instance::again();
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3 && g.aligned())), "no group: {:?}", groups());
+    let _ = fs::remove_dir_all(state_dir().join("icons"));
+    order(&format!("rename {} Home", a.0));
+    ensure!(until(|| says(a)[NAME] == text("Home") && icon().is_empty()), "without its file: {:?}", says(a));
+    Ok(())
+}
+
+/// Not a test: holds each state for some seconds, so that the taskbar itself can be looked at.
+pub fn show() -> Check {
+    let s = stage()?;
+    let hold = |what: &str| {
+        println!("    {what}");
+        pause(7000);
+    };
+    let a = s.a.win.0;
+    order(&format!("rename {a} TestWork"));
+    hold("one button");
+    order(&format!("look {a} color purple"));
+    order(&format!("look {a} icon star"));
+    hold("with an icon");
+    order(&format!("detach {}", s.b.win.0));
+    hold("without Beta");
+    order(&format!("dissolve {a}"));
+    hold("dissolved");
+    Ok(())
 }
 
 /// What it costs: nothing while nothing changes.

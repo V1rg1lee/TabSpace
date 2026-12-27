@@ -2,6 +2,7 @@
 //!
 //! Kept by TabSpace alone. The window of the application is never told, and its title never changes.
 
+use crate::model::app_id::is_program;
 use crate::model::bar::{BarSize, Hiding, Side};
 use crate::model::session::clean_name;
 
@@ -90,6 +91,42 @@ impl Emblem {
     }
 }
 
+/// Picture of a group, wherever the group is shown.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Picture {
+    Emblem(Emblem),
+    /// Icon of the application in front, whichever it is.
+    Active,
+    /// Icon of one application of the group, by the name of its program.
+    Application(String),
+    /// Logo of TabSpace.
+    TabSpace,
+    /// Icon file chosen by the user, by its number in the state folder. Its place on the computer is written nowhere.
+    File(u64),
+}
+
+impl Picture {
+    pub fn word(&self) -> String {
+        match self {
+            Self::Emblem(e) => name_of(&Emblem::ALL, e).to_owned(),
+            Self::Active => "active".to_owned(),
+            Self::Application(program) => format!("app:{program}"),
+            Self::TabSpace => "tabspace".to_owned(),
+            Self::File(number) => format!("file:{number:016x}"),
+        }
+    }
+    pub fn read(word: &str) -> Option<Self> {
+        match word.split_once(':') {
+            Some(("app", program)) => is_program(program).then(|| Self::Application(program.to_lowercase())),
+            Some(("file", n)) if n.len() == 16 => u64::from_str_radix(n, 16).ok().map(Self::File),
+            Some(_) => None,
+            None if word == "active" => Some(Self::Active),
+            None if word == "tabspace" => Some(Self::TabSpace),
+            None => named(&Emblem::ALL, word).map(Self::Emblem),
+        }
+    }
+}
+
 pub const SIDES: [(&str, Side); 4] =
     [("top", Side::Top), ("bottom", Side::Bottom), ("left", Side::Left), ("right", Side::Right)];
 pub const SIZES: [(&str, BarSize); 3] =
@@ -148,7 +185,7 @@ impl Marks {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Look {
     pub tint: Option<Tint>,
-    pub emblem: Option<Emblem>,
+    pub picture: Option<Picture>,
     pub side: Option<Side>,
     pub size: Option<BarSize>,
     pub hiding: Option<Hiding>,
@@ -159,15 +196,16 @@ pub struct Look {
 }
 
 impl Look {
-    pub fn lines(&self) -> Vec<(&'static str, &'static str)> {
+    pub fn lines(&self) -> Vec<(&'static str, String)> {
+        let own = |v: &'static str| v.to_owned();
         let all = [
-            ("color", self.tint.map(|t| name_of(&Tint::ALL, &t))),
-            ("icon", self.emblem.map(|t| name_of(&Emblem::ALL, &t))),
-            ("side", self.side.map(|t| name_of(&SIDES, &t))),
-            ("bar", self.size.map(|t| name_of(&SIZES, &t))),
-            ("hide", self.hiding.map(|t| name_of(&HIDINGS, &t))),
-            ("on-top", self.on_top.then_some("yes")),
-            ("taskbar", self.taskbar.map(|t| name_of(&ONE_BUTTON, &t))),
+            ("color", self.tint.map(|t| own(name_of(&Tint::ALL, &t)))),
+            ("icon", self.picture.as_ref().map(Picture::word)),
+            ("side", self.side.map(|t| own(name_of(&SIDES, &t)))),
+            ("bar", self.size.map(|t| own(name_of(&SIZES, &t)))),
+            ("hide", self.hiding.map(|t| own(name_of(&HIDINGS, &t)))),
+            ("on-top", self.on_top.then(|| own("yes"))),
+            ("taskbar", self.taskbar.map(|t| own(name_of(&ONE_BUTTON, &t)))),
         ];
         all.into_iter().filter_map(|(k, v)| Some((k, v?))).collect()
     }
@@ -175,7 +213,7 @@ impl Look {
     pub fn read(&mut self, key: &str, value: &str) -> bool {
         match key {
             "color" => self.tint = named(&Tint::ALL, value),
-            "icon" => self.emblem = named(&Emblem::ALL, value),
+            "icon" => self.picture = Picture::read(value),
             "side" => self.side = named(&SIDES, value),
             "bar" => self.size = named(&SIZES, value),
             "hide" => self.hiding = named(&HIDINGS, value),
@@ -200,7 +238,7 @@ mod tests {
         assert!(Marks::default().lines().is_empty() && Look::default().lines().is_empty());
         let look = Look {
             tint: Some(Tint::Pink),
-            emblem: Some(Emblem::Code),
+            picture: Some(Picture::Emblem(Emblem::Code)),
             side: Some(Side::Left),
             size: Some(BarSize::Icons),
             hiding: Some(Hiding::Always),
@@ -210,6 +248,27 @@ mod tests {
         let mut back = Look::default();
         assert!(look.lines().iter().all(|(k, v)| back.read(k, v)));
         assert_eq!(back, look);
+    }
+
+    #[test]
+    fn every_picture_is_read_back_and_nothing_else_is() {
+        let emblems = Emblem::ALL.map(|(_, e)| Picture::Emblem(e));
+        let app = Picture::Application("my app.exe".into());
+        for p in emblems.into_iter().chain([Picture::Active, app, Picture::TabSpace, Picture::File(7)]) {
+            assert_eq!(Picture::read(&p.word()), Some(p));
+        }
+        for bad in [
+            "",
+            "app:",
+            r"app:..\x.exe",
+            "app:notes.txt",
+            "file:7",
+            r"file:C:\icons\a.ico",
+            "file:+00000000000007",
+            "none",
+        ] {
+            assert_eq!(Picture::read(bad), None, "{bad}");
+        }
     }
 
     #[test]

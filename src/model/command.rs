@@ -151,6 +151,7 @@ ids!(
     GroupToNewSpace,
     OnTop,
     ColorGroup,
+    GroupIcon,
     Dissolve,
     Reform,
     NextSpace,
@@ -289,6 +290,23 @@ const PLACES: Takes = Takes::Word(&[
     ("left", "On the left"),
     ("right", "On the right"),
 ]);
+const PICTURES: Takes = Takes::Word(&[
+    ("none", "No icon"),
+    ("active", "The application in front"),
+    ("application", "The present application, whichever is in front"),
+    ("tabspace", "TabSpace"),
+    ("work", "Work"),
+    ("code", "Code"),
+    ("web", "Web"),
+    ("mail", "Mail"),
+    ("files", "Files"),
+    ("music", "Music"),
+    ("game", "Game"),
+    ("study", "Study"),
+    ("star", "Star"),
+    ("home", "Home"),
+    ("file", "An icon file\u{2026}"),
+]);
 const DENSITIES: Takes = Takes::Word(&[
     ("default", "Same as the other bars"),
     ("normal", "Normal"),
@@ -376,6 +394,8 @@ pub const ALL: &[Command] = &{
         .words("always pin above topmost").needs(Needs::Group),
     new(Id::ColorGroup, "groups.color", Groups, "Color the group", "Gives a color to this group.")
         .words("tint").takes(COLORS).needs(Needs::Group),
+    new(Id::GroupIcon, "groups.set-icon", Groups, "Icon of the group", "Shown in the bar, the switcher, Mission Control, the palette and the taskbar.")
+        .words("picture emblem logo").takes(PICTURES).needs(Needs::Group),
     new(Id::Dissolve, "groups.dissolve", Groups, "Dissolve the group", "Every tab becomes an independent window again. Nothing is closed.")
         .words("ungroup separate").needs(Needs::Group).undone_by(Id::Reform),
     new(Id::Reform, "groups.restore-dissolved", Groups, "Restore the last dissolved group", "Puts together again the windows that are still open.")

@@ -3,11 +3,12 @@
 use super::*;
 use crate::model::app_id::App as Known;
 use crate::model::command::{GroupRef, Takes};
-use crate::model::look::{Emblem, SIDES, SIZES, name_of};
+use crate::model::look::{Emblem, Picture, SIDES, SIZES, name_of};
 use crate::model::settings::{CloseButton, Screen};
 use crate::model::tabs::Ends;
 use crate::platform::startup::{self, Startup};
 use choosing::Which;
+use overview::shown_name;
 use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING};
 use windows_sys::Win32::UI::WindowsAndMessaging::{HMENU, MF_CHECKED, MF_GRAYED, MF_POPUP, MF_SEPARATOR, MF_STRING};
 
@@ -52,7 +53,9 @@ pub(super) enum Choice {
     AppTint(Option<Tint>),
     CloseTabs(Which),
     CloseThem,
-    Emblem(Option<Emblem>),
+    Picture(Option<Picture>),
+    /// Asks for an icon file.
+    PictureFile,
     GroupHiding(Option<Hiding>),
     /// New group with this tab and windows to choose.
     NewWith,
@@ -289,13 +292,32 @@ impl App {
             Item::Option(with_word(Id::BarSize, word), text.into(), look.size == v)
         };
         let hide = |v, text: &str| Item::Option(Choice::GroupHiding(v), text.into(), look.hiding == v);
-        let emblem = |v, text: String| Item::Option(Choice::Emblem(v), text, look.emblem == v);
-        let mut emblems = vec![emblem(None, "None".into()), Item::Line];
-        emblems.extend(Emblem::ALL.map(|(name, e)| emblem(Some(e), capital(name))));
+        let picture = |v: Option<Picture>, text: String| {
+            let on = look.picture == v;
+            Item::Option(Choice::Picture(v), text, on)
+        };
+        let mut pictures = vec![
+            picture(None, "None".into()),
+            picture(Some(Picture::Active), "The application in front".into()),
+            picture(Some(Picture::TabSpace), "TabSpace".into()),
+            Item::Line,
+        ];
+        let programs = self.programs_of(g);
+        if !programs.is_empty() {
+            pictures.extend(programs.into_iter().map(|p| {
+                let name = shown_name(stem(&p));
+                picture(Some(Picture::Application(p)), name)
+            }));
+            pictures.push(Item::Line);
+        }
+        pictures.extend(Emblem::ALL.map(|(name, e)| picture(Some(Picture::Emblem(e)), capital(name))));
+        pictures.push(Item::Line);
+        let file = matches!(look.picture, Some(Picture::File(_)));
+        pictures.push(Item::Option(Choice::PictureFile, "Choose a file\u{2026}".into(), file));
         const SAME: &str = "Same as the other bars";
         vec![
             sub("Color", tints(look.tint, |t| with_word(Id::ColorGroup, tint_word(t)))),
-            sub("Icon", emblems),
+            sub("Icon", pictures),
             sub(
                 "Place of the bar",
                 vec![
@@ -573,7 +595,8 @@ impl App {
                     self.set(|s| s.set_app_tint(&exe, t));
                 }
             }
-            (Some(Choice::Emblem(e)), Some((g, ..))) => self.change_look(g, |l| l.emblem = e),
+            (Some(Choice::Picture(p)), Some((g, ..))) => self.change_look(g, |l| l.picture = p),
+            (Some(Choice::PictureFile), Some((g, ..))) => self.set_picture(g, "file"),
             (Some(Choice::GroupHiding(v)), Some((g, ..))) => self.change_look(g, |l| l.hiding = v),
             (Some(Choice::NewWith), Some(_)) => self.open_picker(None, &chosen),
             (Some(Choice::RetrySpaces), _) => self.spaces_ok = true,
