@@ -169,7 +169,7 @@ fork has none of these files.
 ### Search
 
 - **WindowTabs**: `TabSearch.fs` ranks whole words, then words joined together, then initials.
-- **TabSpace**: exact text, start, start of a word, inside a word, initials, then letters in order, each always better than
+- **TabSpace**: exact text, start, start of a word, initials, inside a word, then letters in order, each always better than
   the next one. Mission Control keeps the order it had in 0.5.1.
 
 ### Command line
