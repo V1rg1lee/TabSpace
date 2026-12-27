@@ -13,7 +13,7 @@ use crate::model::restore::{Candidate, Lack, Seat, Where};
 use crate::platform::identity::{self, Failure};
 use crate::platform::screens;
 use crate::platform::window::Identity;
-use crate::recovery::journal::Entry;
+use crate::recovery::journal::{Entry, Show};
 use overview::shown_name;
 use profiles::Draft;
 use space::{Destination, Reply};
@@ -78,6 +78,8 @@ struct Job {
     marks: Vec<Marks>,
     gid: Option<u32>,
     step: Step,
+    /// Times a window alone was put in place again.
+    tries: u8,
     since: Instant,
 }
 
@@ -171,6 +173,23 @@ pub(super) const fn lack(l: Lack) -> &'static str {
     }
 }
 
+/// Puts the windows of a job without a group in place again, if they are not there. Between two screens of different
+/// densities, an application gives itself another size once it has arrived. False if there was nothing to do.
+fn correct_alone(j: &Job) -> bool {
+    let mut any = false;
+    for w in j.windows().filter(|w| !w.minimized()) {
+        match &j.exact {
+            Some(e) if e.show == Show::Normal && w.rect() != Some(e.rect) => win::put_back(e),
+            None if !j.maximized && !w.visible_rect().is_some_and(|v| v.close_to(j.frame, 1)) => {
+                w.place(j.frame, ZOrder::Keep);
+            }
+            _ => continue,
+        }
+        any = true;
+    }
+    any
+}
+
 impl App {
     /// True while windows are being put in place: nothing else may take them, or bring them to the front.
     pub(super) fn is_restoring(&self) -> bool {
@@ -222,6 +241,7 @@ impl App {
                         marks: set.apps.iter().map(marks).collect(),
                         gid: None,
                         step: Step::Gather,
+                        tries: 0,
                         since: Instant::now(),
                     }
                 })
@@ -311,6 +331,7 @@ impl App {
             marks: b.marks,
             gid: None,
             step: Step::Gather,
+            tries: 0,
             since: Instant::now(),
         });
         let jobs = jobs.collect();
@@ -531,6 +552,10 @@ impl App {
                     None => j.since.elapsed() > Duration::from_millis(300),
                 };
                 if !calm && !late {
+                    return (j, None);
+                }
+                if j.gid.is_none() && j.tries < 2 && correct_alone(&j) {
+                    (j.tries, j.since) = (j.tries + 1, Instant::now());
                     return (j, None);
                 }
                 let line = self.result_of(&j);

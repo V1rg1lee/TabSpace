@@ -928,7 +928,9 @@ pub fn on_screens() -> Check {
     };
     for (i, s) in screens.iter().enumerate() {
         let at = |x: i32, y: i32| (s.work.l + x, s.work.t + y);
-        for (w, (x, y)) in [(e.win, at(200, 160)), (t.win, at(300, 200)), (m.win, at(900, 300))] {
+        // Entirely on this screen: a window over two of them is brought back into one.
+        let far = 900.min(s.work.w() - 660);
+        for (w, (x, y)) in [(e.win, at(200, 160)), (t.win, at(300, 200)), (m.win, at(far, 300))] {
             // Twice: the first move may change the density of the window.
             put(w, (x, y, 640, 420));
             put(w, (x, y, 640, 420));
@@ -939,6 +941,7 @@ pub fn on_screens() -> Check {
         let mail = m.win.visible_rect();
         saved(&format!("workspace save Screen {i}"))?;
         scatter();
+        let was = m.win.rect();
         order(&format!("workspace restore Screen {i}"));
         pause(150);
         let lines = results(10)?;
@@ -948,6 +951,12 @@ pub fn on_screens() -> Check {
         let close = |a: Option<Rect>| a.zip(mail).is_some_and(|(a, b)| a.close_to(b, 1));
         ensure!(until(|| close(m.win.visible_rect())), "alone: {:?} instead of {mail:?}", m.win.visible_rect());
         println!("    screen {i} ({}x{} at {} dpi): same places", s.full.w(), s.full.h(), s.dpi);
+
+        // Undone: the window alone finds the place and the size it had on the other screen.
+        order("workspace undo");
+        ensure!(until(|| m.win.rect() == was), "undone, alone: {:?} instead of {was:?}", m.win.rect());
+        pause(800);
+        ensure!(m.win.rect() == was, "undone, then moved: {:?} instead of {was:?}", m.win.rect());
 
         // The same file, saved on another computer: a screen that is not here, or numbers that make no sense.
         let file = stem(&format!("Screen {i}")).ok_or("no file")?;
