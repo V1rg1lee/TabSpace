@@ -31,6 +31,11 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/session` | Remembered groups, matching with the open windows | none |
 | `model/overview` | Mission Control: places of the cards, proportions, search | none |
 | `model/settings`, `model/shortcut` | Settings, exclusions, keyboard shortcuts as text | none |
+| `model/app_id` | What an application is, whatever its window, version or folder | none |
+| `model/profile`, `model/rules` | Workspaces and rules as text, screens, limits | none |
+| `model/restore` | Plan of a restoration: which window takes which place, what is missing | none |
+| `platform/identity` | Identifier of an application, place of its program, start of a missing one | shell32, packages |
+| `platform/screens`, `platform/files` | Description of the screens; dialogs to choose a file | user32, comdlg32 |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
 | `platform/gfx`, `icon`, `theme` | Drawing, owned icons, colors of Windows | gdi32, shell32 |
 | `recovery/journal` | Original state, written **before** any change | files |
@@ -46,6 +51,10 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/navigator` | List of the Spaces, made on request | |
 | `app/overview`, `overview_view` | Mission Control: what is shown and asked, then its picture | user32, dwmapi |
 | `app/errand` | One window taken to another Space, group or window | |
+| `app/profiles` | Saved workspaces: files, and what a workspace becomes from what is open | files |
+| `app/restoring` | A restoration, step by step, its cancellation and its undoing | |
+| `app/automatic` | Rules for the windows that have just opened | |
+| `app/manager`, `pages`, `rule_pages` | Window of the workspaces: elements, then its pages | user32 |
 | `app/dock` | Edges of the screen, for a group dragged by its bar | user32, DWM |
 | `app/steer` | Moves a window after the pointer, one request at a time | user32 |
 | `app/bar`, `menu`, `picker`, `rename` | Bar, menus, picker, field for the name of a group | |
@@ -171,6 +180,38 @@ changed, no window moves, and TabSpace never receives a pixel.
   enough: Windows goes there.
 - **If it cannot be drawn**, the list of Spaces opens instead. Tabs do not depend on it.
 
+## Workspaces
+
+Four things that are easily confused, and never mixed in the code:
+
+| | Type | Lives |
+|---|---|---|
+| What is on screen now | `Group`, `Registry` | while TabSpace runs |
+| A saved description | `model/profile::Profile` | in a file |
+| An application | `model/app_id::AppId` | anywhere: no number, no folder, no title |
+| A window | `platform/window::Identity` | until it closes |
+
+**Restoring** is a plan, then steps. `model/restore::plan` is pure: the same windows and the same profile give the same plan, tested without Windows. The preview shows
+this plan and nothing else. Then `app/restoring` runs, at a step every 100 ms **only while it lasts**:
+
+1. *Gather*: missing Spaces are created, missing applications started. Each group waits only for its own windows.
+2. *Travel*: windows on another Space go there with the transfer of 0.3.0, written in the journal first.
+3. *Settle*: the group is formed or completed, in order, at its place. The keyboard is given once, at the end.
+4. *Done*: each group says what is in place and what is not, with the reason.
+
+What was there before is remembered for undoing: groups, Spaces, places. The journal still holds the original place of each window, so a stop at any
+step brings everything back, as for any group.
+
+**Starting** (`platform/identity`): `CreateProcessW` with the full path and no argument, or `IApplicationActivationManager` for an application of the Store. Never
+`ShellExecute`, which would open documents and links. The program of a profile is a bare file name, looked up where it was, then in *App Paths*; the preview shows what was
+found. A process is not a success: the window that opens must be of this application, otherwise the place is lost after 30 s.
+
+**Rules** (`app/automatic`) hang on an event that already existed: a window outside any group comes to the front. A one-shot timer lets it settle. Nothing runs without an active
+rule. A loop is impossible, because a window is looked at once in its life, by its number and its thread.
+
+**The window of the workspaces** draws with the canvas of the bars and exists only while it is open. A page is a list of elements; it is made again when something changes, and drawn only
+if the list is different. The keyboard, the mouse, the screen reader and the tests all read this same list.
+
 ## Dragging tabs and groups
 
 **Nothing changes before the release.** A carried tab stays in its group; only a card and a mark in the target bar show
@@ -245,6 +286,18 @@ thumbnail with the card.
 
 A file that already exists under its new name is never replaced. Both versions use the same mutex, so they cannot
 run together, and the new program can give orders to a running 0.1.0. The format of the files did not change.
+19. **A profile describes, it does not order.** It never holds the number of a window, a title, an argument or a document. What it asks for is shown before it is done.
+20. **What the user does wins over a rule.** A window is looked at once; moved, taken out or dissolved by the user, it is never taken again.
+
+## Dependencies
+
+One: `windows-sys`, declarations without code. Parts of it added in 0.5.0, each for one need:
+
+| Feature | Reason |
+|---|---|
+| `Win32_Storage_Packaging_Appx` | identifier of an application of the Store, from its process |
+| `Win32_UI_Shell_PropertiesSystem` | identifier that a window gives to the taskbar: tells a web application from its browser |
+| `Win32_UI_Controls_Dialogs` | the dialogs of Windows to open and save a file |
 
 ## Undocumented interfaces
 
