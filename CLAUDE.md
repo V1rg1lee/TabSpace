@@ -69,9 +69,24 @@ Permanent rule. Expensive tests run at the end of a milestone, not after every c
 Visibility, positions, recovery and threads always get their targeted safety scenarios (`drag-*`, `crash`,
 `double-crash`), even for a small change.
 
-**At the end of a milestone**, once, when the targeted tests pass: format, clippy, all unit tests, `run-tests.ps1 all`,
-endurance, release build, before and after benchmarks. A full run earlier needs a technical reason, written down.
-If it fails: investigate with targeted tests, fix, then run the complete suite again.
+**At the end of a milestone**, once, when the targeted tests pass, in this order:
+
+1. finish the source: nothing changes after this point;
+2. format and clippy;
+3. all unit tests;
+4. build the final optimized executable (`.\build.ps1`), the one that is delivered;
+5. write down its SHA-256;
+6. the complete integration series on this very file;
+7. endurance with real applications on this very file;
+8. final benchmarks on this very file;
+9. check that the delivered file has the same SHA-256.
+
+A quick build never replaces it silently. The executable is not rebuilt or changed after this validation; if it is, the
+results must be looked at again. If something fails: investigate with targeted tests, fix, then validate the new
+executable. Until all of this is done, it is called an **incompletely validated candidate**.
+
+Reports say for each check: passed, failed, skipped, not run, passed on a quick build only, or passed on the delivered
+executable.
 
 Never remove, weaken, skip or bend a test to save time.
 
