@@ -15,7 +15,7 @@ result file of its own.
 Endurance with Firefox, VS Code and Calculator, just opened: 3 passes out of 3, 236 actions, 9 forced stops, no window lost.
 Unit tests: 107 passed. The same checks, without the scenarios, pass on GitHub for each push.
 
-0.5.0 is on the branch `feat/smart-workspaces`. Nothing is merged, tagged or released.
+0.5.0 is merged into `main` and tagged `v0.5.0`; no release is published.
 
 ## Workspaces and rules (0.5.0)
 
