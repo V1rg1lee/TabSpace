@@ -23,6 +23,7 @@
 ### Fixes
 
 - A window outside any group finds its size again when a workspace brings it, or an undo takes it back, to a screen of another density.
+- A group dragged by its bar up to a screen of another density, then given up with `Escape`, comes back at its own size.
 
 ### Files
 

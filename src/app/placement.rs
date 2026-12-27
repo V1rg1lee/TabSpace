@@ -83,6 +83,16 @@ impl App {
             Goal::Frame(f) => !lead.zoomed() && lead.visible_rect().is_none_or(|v| v.close_to(f, 1)),
             Goal::Maximized => lead.zoomed(),
         };
+        // Back from a screen of another density, an application gives itself another size once it has arrived.
+        if let Goal::Frame(f) = l.goal
+            && !there
+            && l.again < 2
+            && !self.reg.rigid(lead)
+            && lead.visible_rect().is_some_and(|v| (v.l - f.l).abs() <= 2 && (v.t - f.t).abs() <= 2)
+        {
+            lead.place(f, ZOrder::Keep);
+            self.groups[g].landing = Some(Landing { again: l.again + 1, ..l });
+        }
         if !there && !lead.hung() && l.since.elapsed() < LANDING {
             return self.arm(g, Timer::Settle, FOLLOW_MS);
         }

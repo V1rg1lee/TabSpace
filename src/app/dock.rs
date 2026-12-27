@@ -26,6 +26,8 @@ pub(super) enum Goal {
 pub(super) struct Landing {
     pub since: Instant,
     pub goal: Goal,
+    /// Times its size was asked again.
+    pub again: u8,
 }
 
 /// Group put on a half of the screen by its bar.
@@ -193,7 +195,7 @@ impl App {
             self.steer = None;
         }
         self.groups[g].interactive = false;
-        self.groups[g].landing = Some(Landing { since: Instant::now(), goal });
+        self.groups[g].landing = Some(Landing { since: Instant::now(), goal, again: 0 });
         self.land(g);
     }
 
