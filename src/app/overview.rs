@@ -12,6 +12,7 @@ use crate::model::settings::Screen;
 use crate::platform::icon::Icon;
 use errand::Goal;
 use overview_view::{self as view, Shot, View};
+use pages::Page;
 use space::{Destination, Reply, precise};
 use std::collections::{HashSet, VecDeque};
 use std::sync::Arc;
@@ -37,6 +38,9 @@ const OPENING: f64 = 0.35;
 const SPRING_MS: u32 = 450;
 /// Movement below which a press is a click, in logical pixels.
 const SLACK: i32 = 6;
+/// Virtual keys of letters are their capitals.
+const KEY_S: u16 = b'S' as u16;
+const KEY_O: u16 = b'O' as u16;
 /// Longest text of a search.
 const LONGEST: usize = 60;
 
@@ -111,6 +115,9 @@ pub(super) enum Spot {
     Card(usize),
     Tab(usize, usize),
     Hit(usize),
+    /// Buttons beside the name of the selected Space: saves it, or opens the workspaces.
+    Save,
+    Workspaces,
     /// Room of the selected Space, outside its cards.
     Room,
     Nothing,
@@ -139,8 +146,10 @@ pub(super) enum Onto {
     /// To this Space, alone if it was a tab.
     Space(u128),
     NewSpace,
-    /// Into this card of the selected Space: joins the group, or makes one with the window.
+    /// Into this card of the selected Space: joins the group, or makes one with the window. Two groups become one.
     Card(usize),
+    /// At this place among the tabs of its own card.
+    Slot(usize, usize),
 }
 
 /// Where the user asked to go: waiting for Windows to show the Space.
@@ -267,6 +276,10 @@ fn windows_animates() -> bool {
 impl Overview {
     pub fn space(&self) -> &SpaceOf {
         &self.spaces[self.at]
+    }
+    /// Tab in the hand of the user.
+    pub fn held(&self) -> Option<Win> {
+        self.press.and_then(|p| if let Load::Window(w) = p.load { Some(w) } else { None })
     }
     pub fn searching(&self) -> bool {
         !self.query.is_empty()
@@ -465,6 +478,9 @@ impl Overview {
             let _ = writeln!(s, "ov-space {:x} {} cards={}", o.id, r.map_or("-".into(), at), o.cards.len());
         }
         let _ = writeln!(s, "ov-new {}", at(v.new));
+        if !self.searching() {
+            let _ = writeln!(s, "ov-save {}\nov-workspaces {}", at(v.save), at(v.workspaces));
+        }
         for (i, c) in sp.cards.iter().enumerate().filter(|_| !self.searching()) {
             let Some(r) = v.grid.place(i, self.first_row) else { continue };
             let _ = writeln!(s, "ov-card {} {}", c.gid.unwrap_or(0), at(r));
@@ -776,6 +792,21 @@ impl App {
             o.note = None;
         }
         match vk {
+            VK_LEFT | VK_RIGHT if win::ctrl_held() => {
+                if let Focus::Card(c, t) = o.focus {
+                    let to = if vk == VK_LEFT { t.checked_sub(1) } else { Some(t + 1) };
+                    let card = &o.space().cards[c];
+                    if let (Some(to), Some(w)) =
+                        (to.filter(|&to| to < card.tabs.len()), card.tabs.get(t).map(|t| t.win))
+                    {
+                        // The choice follows its window when the picture is made again.
+                        return self.overview_reorder(w, to);
+                    }
+                }
+                return;
+            }
+            KEY_S if win::ctrl_held() => return self.overview_workspaces(true),
+            KEY_O if win::ctrl_held() => return self.overview_workspaces(false),
             VK_ESCAPE if o.press.is_some_and(|p| p.moving) => self.end_carry(),
             VK_ESCAPE if o.searching() => o.typed(String::new()),
             VK_ESCAPE => return self.close_overview(),
@@ -1050,6 +1081,8 @@ impl App {
                 self.redraw_overview();
             }
             Spot::New => self.add_space(),
+            Spot::Save => self.overview_workspaces(true),
+            Spot::Workspaces => self.overview_workspaces(false),
             Spot::Card(_) | Spot::Tab(..) if press.is_some() => {
                 let (c, t) = match spot {
                     Spot::Tab(c, t) => (c, t),
@@ -1076,9 +1109,16 @@ impl App {
         let drop = match (spot, p.load) {
             (Spot::Space(i), _) => (o.spaces[i].id != p.on).then_some(Onto::Space(o.spaces[i].id)),
             (Spot::New, _) => Some(Onto::NewSpace),
-            // Its own card means "leave it there".
+            (Spot::Tab(c, t), Load::Window(w)) if shown.cards[c].tabs.iter().any(|t| t.win == w) => {
+                (shown.cards[c].tabs[t].win != w).then_some(Onto::Slot(c, t))
+            }
+            // The rest of its own card means "leave it there".
             (Spot::Card(c) | Spot::Tab(c, _), Load::Window(w)) if !shown.cards[c].tabs.iter().any(|t| t.win == w) => {
                 Some(Onto::Card(c))
+            }
+            // From another Space, a group first comes to this one: a second drop joins the two.
+            (Spot::Card(c) | Spot::Tab(c, _), Load::Group(gid)) if shown.id == p.on => {
+                (shown.cards[c].gid != Some(gid)).then_some(Onto::Card(c))
             }
             (Spot::Room, Load::Window(_)) if !lone => Some(Onto::Space(shown.id)),
             (Spot::Room | Spot::Card(_) | Spot::Tab(..), _) if shown.id != p.on => Some(Onto::Space(shown.id)),
@@ -1089,6 +1129,8 @@ impl App {
             Some(Onto::Space(id)) if id == p.on => "Take out of its group".to_owned(),
             Some(Onto::Space(id)) => format!("Move to {}", name(id)),
             Some(Onto::NewSpace) => "Move to a new Space".to_owned(),
+            Some(Onto::Slot(..)) => String::new(),
+            Some(Onto::Card(c)) if matches!(p.load, Load::Group(_)) => format!("Join with {}", shown.cards[c].name),
             Some(Onto::Card(c)) if shown.cards[c].gid.is_some() => format!("Into {}", shown.cards[c].name),
             Some(Onto::Card(c)) => format!("New group with {}", shown.cards[c].name),
             None => String::from("Drop on a Space or a group"),
@@ -1102,7 +1144,10 @@ impl App {
             Load::Window(w) => Some(w),
             Load::Group(gid) => self.index(gid).map(|g| self.groups[g].tabs.active()),
         };
-        if let Some(w) = win {
+        if matches!(drop, Some(Onto::Slot(..))) {
+            // As in the bar of a group: its image would hide the mark that shows where the tab goes.
+            self.card = None;
+        } else if let Some(w) = win {
             self.carry(w, note, win::cursor(), Picture::Live);
         }
         if changed {
@@ -1140,7 +1185,16 @@ impl App {
         match (p.load, d) {
             (Load::Group(gid), Onto::Space(id)) => self.overview_send(gid, to(id)),
             (Load::Group(gid), Onto::NewSpace) => self.overview_send(gid, Destination::New(String::new())),
-            (Load::Group(_), Onto::Card(_)) => {}
+            (Load::Group(gid), Onto::Card(c)) => {
+                let card = &o.space().cards[c];
+                match card.gid {
+                    Some(into) => self.merge(gid, into, usize::MAX),
+                    // A window alone: the group takes it, and stays where it is.
+                    None => self.bring(card.tabs[0].win, p.on, to(p.on), Goal::Group(gid)),
+                }
+            }
+            (Load::Window(w), Onto::Slot(_, t)) => return self.overview_reorder(w, t),
+            (Load::Group(_), Onto::Slot(..)) => {}
             (Load::Window(w), Onto::Space(id)) => self.bring(w, p.on, to(id), Goal::Alone),
             (Load::Window(w), Onto::NewSpace) => {
                 self.bring(w, p.on, Destination::New(String::new()), Goal::Alone);
@@ -1157,6 +1211,25 @@ impl App {
             o.asked.remove(&w);
         }
         self.arm_shared(Shared::Overview, REFRESH_MS);
+    }
+
+    /// Gives a tab another place in its group.
+    fn overview_reorder(&mut self, w: Win, to: usize) {
+        if let Some(g) = self.group_of(w)
+            && self.groups[g].tabs.reorder(w, to)
+        {
+            self.render(g);
+            self.save_session();
+            self.refresh_overview();
+        }
+    }
+
+    /// Leaves for the workspaces: to save the selected Space, or to see them all.
+    fn overview_workspaces(&mut self, save: bool) {
+        let Some(id) = self.overview.as_ref().map(|o| o.space().id) else { return };
+        let page = if save { self.save_of(id) } else { Page::List };
+        self.close_overview();
+        self.open_manager(page);
     }
 
     fn overview_send(&mut self, gid: u32, to: Destination) {

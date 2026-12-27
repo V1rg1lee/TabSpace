@@ -78,6 +78,8 @@ pub(super) struct View {
     pub tiles: Vec<Option<Rect>>,
     pub new: Rect,
     head: Rect,
+    pub save: Rect,
+    pub workspaces: Rect,
     pub main: Rect,
     foot: Rect,
     pub grid: Grid,
@@ -104,7 +106,12 @@ impl View {
         // The heading starts where the cards do.
         let first = grid.place(o.first_row * grid.cols, o.first_row).filter(|_| !o.searching());
         let head = Rect { l: first.map_or(head.l, |r| r.l), ..head };
-        Self { dpi, field, tiles, new, head, main, foot, grid }
+        // Two buttons at the end of the heading, if there is room for them and the name.
+        let end = grid.place(grid.cols - 1, 0).map_or(head.r, |r| r.r.max(head.l + s(560))).min(w - s(EDGE));
+        let workspaces = Rect::new(end - s(132), head.t, end, head.t + s(32));
+        let save = Rect::new(workspaces.l - s(8 + 160), workspaces.t, workspaces.l - s(8), workspaces.b);
+        let head = Rect { r: save.l - s(12), ..head };
+        Self { dpi, field, tiles, new, head, save, workspaces, main, foot, grid }
     }
 
     fn picture(&self, tile: Rect) -> Rect {
@@ -160,6 +167,12 @@ impl View {
         }
         if o.searching() {
             return self.hits(o).into_iter().find(|h| on(&h.1)).map_or(Spot::Nothing, |h| Spot::Hit(h.0));
+        }
+        if on(&self.save) {
+            return Spot::Save;
+        }
+        if on(&self.workspaces) {
+            return Spot::Workspaces;
         }
         for i in 0..o.space().cards.len() {
             let Some(r) = self.grid.place(i, o.first_row).filter(on) else { continue };
@@ -275,7 +288,7 @@ impl Overview {
         let help = if self.searching() {
             "Enter to go there \u{b7} arrows to choose \u{b7} Esc to clear"
         } else {
-            "Type to search \u{b7} arrows and Enter to open \u{b7} drag a group or a tab onto a Space \u{b7} F2 to rename \u{b7} Esc to close"
+            "Type to search \u{b7} arrows and Enter to open \u{b7} drag a group or a tab onto a Space, a group or another place \u{b7} F2 to rename \u{b7} Ctrl+S to save the Space \u{b7} Esc to close"
         };
         c.text(self.note.as_deref().unwrap_or(help), v.foot, Face::Text, Align::Center, th.dim);
         self.canvas = c;
@@ -356,6 +369,20 @@ impl Overview {
             String::new()
         };
         c.text(&format!("{}{here}{more}", space.count()), sub, Face::Text, Align::Left, th.dim);
+        for (r, spot, text) in
+            [(v.save, Spot::Save, "Save this Space\u{2026}"), (v.workspaces, Spot::Workspaces, "Workspaces\u{2026}")]
+        {
+            let hover = self.hover == spot;
+            framed(
+                c,
+                r,
+                s(6),
+                if hover { th.dim } else { th.line },
+                if hover { th.tab } else { th.hover },
+                s(1).max(1),
+            );
+            c.text(text, r, Face::Text, Align::Center, th.text);
+        }
         if space.cards.is_empty() {
             let on = matches!(self.drop, Some(Onto::Space(id)) if id == space.id);
             let mid = (v.main.t + v.main.b) / 2;
@@ -393,6 +420,13 @@ impl Overview {
                 if wide {
                     let room = Rect::new(chip.l + s(28), chip.t, chip.r - s(6), chip.b);
                     c.text(&tab.title, room, Face::Text, Align::Left, ink);
+                }
+                if self.drop == Some(Onto::Slot(i, t)) {
+                    // On the side where the tab will slip in.
+                    let after =
+                        self.held().and_then(|w| card.tabs.iter().position(|x| x.win == w)).is_some_and(|k| k < t);
+                    let x = if after { chip.r } else { chip.l - s(4) };
+                    c.fill(Rect::new(x, chip.t - s(3), x + s(4), chip.b + s(3)), s(2), s(2), th.accent);
                 }
             }
         }

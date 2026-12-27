@@ -1281,6 +1281,7 @@ fn main() {
         ("mission-search", mission::searches),
         ("mission-drag-group", mission::drag_groups),
         ("mission-drag-tab", mission::drag_tabs),
+        ("mission-arrange", mission::arrange),
         ("mission-changes", mission::changes),
         ("mission-failures", mission::failures),
         ("mission-screens", mission::screens),
