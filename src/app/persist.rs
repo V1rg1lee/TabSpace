@@ -59,6 +59,7 @@ impl App {
         }
         // A maximized group will come back to its previous size.
         SavedGroup {
+            key: g.key,
             name: g.name.clone(),
             look: g.look.clone(),
             space: self
@@ -137,11 +138,14 @@ impl App {
         let wins: Vec<Win> = a.members().into_iter().map(Win).filter(|w| w.is_application_somewhere()).collect();
         if a.gid.is_none() && wins.len() > 1 {
             let (active, frame) = (a.active().map(Win), a.frame());
-            let (name, space, look) = (a.saved().name.clone(), a.saved().space.clone(), a.saved().look.clone());
+            let SavedGroup { key, name, space, look, .. } = a.saved().clone();
             let frame = bring_into(frame, Monitor::at_rect(frame).work);
             let gid = self.form(&wins, active, Some(frame), look);
             if let Some(g) = gid.and_then(|id| self.index(id)) {
                 self.groups[g].name = name;
+                if key != 0 {
+                    self.groups[g].key = key;
+                }
                 self.give_back(i, g, &wins);
                 self.back_to_space(g, space.as_ref());
             }

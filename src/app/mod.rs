@@ -15,34 +15,44 @@ mod errand;
 mod groups;
 pub mod guard;
 mod hiding;
+mod hint;
 mod hovering;
+mod input_pages;
+mod key_pages;
 mod launching;
+mod line;
 mod manager;
 mod menu;
 mod navigator;
 mod overview;
 mod overview_view;
 mod pages;
+mod palette;
 mod persist;
 mod picker;
 mod placement;
+mod pointing;
 mod profiles;
 mod registry;
 mod rename;
 mod restoring;
 mod rule_pages;
+mod run;
 mod space;
 mod steer;
 mod watch;
 
 use crate::model::bar::{BarLayout, BarSize, Edge, Hiding, Side, Stance};
+use crate::model::command::{Arg, Call, Id};
 use crate::model::geom::{Rect, bring_into, parking_spot, scale, under_pointer};
-use crate::model::look::{Look, Marks};
+use crate::model::input::Kind;
+use crate::model::look::{Look, Marks, Tint, named};
 use crate::model::selection::Selection;
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
-use crate::model::settings::{Regroup, Settings, ThemeChoice};
-use crate::model::shortcut::Action;
+use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Use};
+use crate::model::shortcut::Shortcut;
 use crate::model::tabs::{Step, Tabs};
+use crate::platform::ask;
 use crate::platform::dropping;
 use crate::platform::files;
 use crate::platform::gfx::{Align, Canvas, Face};
@@ -63,11 +73,13 @@ use manager::Manager;
 use menu::{Choice, Menu};
 use navigator::Navigator;
 use overview::Overview;
+use palette::Palette;
 use picker::Picker;
 use profiles::Draft;
 use registry::{Asked, Member, Registry};
 use rename::Rename;
 use restoring::{Before, Restoring};
+use run::Source;
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::fmt::Write as _;
@@ -78,7 +90,6 @@ use std::{fs, mem, ptr};
 use steer::Steer;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::Graphics::Gdi::{COLOR_HIGHLIGHT, HBRUSH, ValidateRect};
-use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::System::Threading::SetProcessShutdownParameters;
@@ -99,11 +110,12 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     GA_ROOTOWNER, GetAncestor, GetDesktopWindow, GetMessageW, IDC_ARROW, KillTimer, LoadCursorW, MA_ACTIVATE,
     MA_NOACTIVATE, MSG, PostMessageW, PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SW_HIDE,
     SW_SHOWNOACTIVATE, SetTimer, ShowWindow, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, TranslateMessage,
-    WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_CHAR, WM_CLOSE,
-    WM_COPYDATA, WM_DISPLAYCHANGE, WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_ERASEBKGND, WM_HOTKEY, WM_KEYDOWN,
-    WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_MOUSEWHEEL,
-    WM_PAINT, WM_QUERYENDSESSION, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCOLORCHANGE, WM_TIMER,
-    WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
+    WA_INACTIVE, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_CHAR,
+    WM_CLOSE, WM_COPYDATA, WM_DISPLAYCHANGE, WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_ERASEBKGND, WM_HOTKEY,
+    WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE,
+    WM_MOUSEWHEEL, WM_PAINT, WM_QUERYENDSESSION, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCHAR,
+    WM_SYSCOLORCHANGE, WM_SYSKEYDOWN, WM_SYSKEYUP, WM_TIMER, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE,
+    WS_EX_TOOLWINDOW, WS_POPUP,
 };
 
 /// Part of the bar slipped under the window, to fill its rounded corners.
@@ -126,8 +138,6 @@ const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
 /// Identifier of the first shortcut of the settings. Those before are taken for a moment, such as Escape.
 const FIRST_KEY: usize = 16;
-/// Identifier of the shortcut of tab 1. The eight next ones follow.
-const FIRST_DIGIT: usize = 48;
 /// Class of the window that receives the orders of the command line.
 pub fn control_class() -> String {
     instance_name("TabSpaceControl")
@@ -142,7 +152,7 @@ enum Timer {
 }
 
 /// Number of the first group. The timers of the groups come after those of [`Shared`].
-const FIRST_GROUP: u32 = 4;
+const FIRST_GROUP: u32 = 8;
 
 /// Timers that belong to no group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -179,6 +189,12 @@ enum Shared {
     Launch = 14,
     /// Something carried by another program rests on a tab.
     Rest = 15,
+    /// The words at the bottom of the screen were there long enough.
+    Hint = 16,
+    /// Next look at the place of the pointer.
+    Pointer = 17,
+    /// Same, during a gesture.
+    Gesture = 18,
 }
 
 #[derive(Debug)]
@@ -191,10 +207,15 @@ enum Event {
     Bar(u32, Win, (i32, i32), (i32, i32), u32),
     Captured(u32, (i32, i32)),
     Timer(usize),
-    Hotkey(usize),
+    /// Its number, and the keys that Windows saw.
+    Hotkey(usize, u32),
     Command(String),
+    /// Question of `tabspace-cli`, and the window that waits for the answer.
+    Asked(String, Win),
     /// Another program carries something over the bars.
     Carried(dropping::Carried),
+    /// The wheel turned on an edge of the screen.
+    Rolled(i32),
     /// Wakes the queue up without asking for anything else.
     Nothing,
     /// The dragged window has moved.
@@ -206,6 +227,8 @@ enum Event {
     Theme,
     Picker(u32, usize, i32, i32),
     Navigator(u32, usize, i32, i32),
+    /// Same, for the palette.
+    Palette(u32, usize, i32, i32),
     Manager(u32, usize, i32, i32),
     /// A window that belongs to no group appeared or went away while Mission Control is open.
     Around(u32, Win),
@@ -264,9 +287,20 @@ struct Maximized {
     before: Rect,
 }
 
+/// Shortcut of the settings, and what Windows made of it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Bound {
+    keys: Shortcut,
+    what: Use,
+    /// Windows gives it to TabSpace. Otherwise another program has it, or another command of TabSpace.
+    ours: bool,
+}
+
 #[derive(Debug)]
 struct Group {
     id: u32,
+    /// The same from one run to the next, unlike `id`: a shortcut remembers it.
+    key: u64,
     /// Given by the user, empty if none.
     name: String,
     look: Look,
@@ -402,6 +436,9 @@ struct App {
     steer: Option<Steer>,
     picker: Option<Picker>,
     navigator: Option<Navigator>,
+    palette: Option<Palette>,
+    /// Commands that the palette shows first.
+    recent: crate::model::recent::Recent,
     overview: Option<Overview>,
     /// Window outside any group being moved by the user.
     guest: Option<Guest>,
@@ -413,6 +450,15 @@ struct App {
     rename: Option<Rename>,
     /// Last group dissolved, in case it was a mistake.
     dissolved: Option<SavedGroup>,
+    /// Shortcuts as they are now, from [`FIRST_KEY`].
+    bound: Vec<Bound>,
+    /// What the user was last told about them.
+    told: Vec<String>,
+    /// Window to show once Windows is on its desktop.
+    bound_for: Option<(u128, win::Identity)>,
+    hint: Option<hint::Hint>,
+    /// Corners, edges and gestures.
+    pointing: pointing::Pointing,
     /// Workspace manager, while it is open.
     manager: Option<Manager>,
     /// What the name typed over the manager is for.
@@ -539,8 +585,27 @@ unsafe extern "system" fn navigator_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) 
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+unsafe extern "system" fn palette_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    match m {
+        WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL | WM_ACTIVATE => {
+            let (x, y) = low(l);
+            dispatch(Event::Palette(m, w, x, y));
+            return 0;
+        }
+        _ => {}
+    }
+    // SAFETY: arguments received as they are from Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
 unsafe extern "system" fn manager_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
-    if matches!(m, WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_CLOSE) {
+    // While new keys are awaited, those with Alt are for the page, not for the menu of the window.
+    let alt = key_pages::listening() && matches!(m, WM_SYSKEYDOWN | WM_SYSKEYUP | WM_SYSCHAR);
+    let left = m == WM_ACTIVATE && w as u32 & 0xffff == WA_INACTIVE;
+    if alt
+        || left
+        || matches!(m, WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL | WM_CLOSE)
+    {
         let (x, y) = low(l);
         dispatch(Event::Manager(m, w, x, y));
         return 0;
@@ -593,7 +658,7 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
             dispatch(Event::Captured(m, win::message_cursor()))
         }
         WM_TIMER => dispatch(Event::Timer(w)),
-        WM_HOTKEY => dispatch(Event::Hotkey(w)),
+        WM_HOTKEY => dispatch(Event::Hotkey(w, l as u32)),
         WM_SETTINGCHANGE | WM_SYSCOLORCHANGE | WM_DWMCOLORIZATIONCOLORCHANGED => dispatch(Event::Theme),
         WM_DISPLAYCHANGE => dispatch(Event::Display),
         guard::GUARD => dispatch(Event::Guard(guard::News::from_wparam(w))),
@@ -610,18 +675,18 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         WM_ENDSESSION => dispatch(Event::Ending(w != 0)),
         DRAIN => dispatch(Event::Nothing),
         watch::MOVED => dispatch(Event::Moved),
+        pointing::ROLLED => dispatch(Event::Rolled(w as i32)),
         TRAY => dispatch(Event::Tray(l as u32 & 0xffff)),
         WM_COPYDATA => {
-            // SAFETY: for WM_COPYDATA, `l` points to a COPYDATASTRUCT valid during the message.
-            let bytes = unsafe {
-                let d = &*(l as *const COPYDATASTRUCT);
-                if d.lpData.is_null() {
-                    &[]
-                } else {
-                    std::slice::from_raw_parts(d.lpData.cast::<u8>(), d.cbData as usize)
-                }
-            };
-            let line = String::from_utf8_lossy(bytes).into_owned();
+            // SAFETY: parameter of the message being handled.
+            let Some((mark, line)) = (unsafe { ask::text_of(l, crate::model::line::LONGEST) }) else { return 0 };
+            if mark == ask::QUESTION {
+                // As below. Whoever asks waits for the answer in its own loop.
+                QUEUE.with(|q| q.borrow_mut().push_back(Event::Asked(line, Win(w as isize))));
+                // SAFETY: message without pointer to our own window.
+                unsafe { PostMessageW(h, DRAIN, 0, 0) };
+                return 1;
+            }
             if line.starts_with("dump") {
                 dispatch(Event::Command(line));
             } else {
@@ -670,6 +735,12 @@ fn create_window(class: &str, ex: u32) -> Win {
 fn root_owner(w: Win) -> Win {
     // SAFETY: an invalid window gives null.
     Win::from_hwnd(unsafe { GetAncestor(w.hwnd(), GA_ROOTOWNER) })
+}
+
+/// Keys held with a shortcut, as Windows numbers them.
+fn modifiers(s: Shortcut) -> u32 {
+    let held = [(s.ctrl, MOD_CONTROL), (s.alt, MOD_ALT), (s.shift, MOD_SHIFT), (s.win, MOD_WIN)];
+    held.iter().filter(|h| h.0).fold(0, |all, h| all | h.1)
 }
 
 /// Name of the application of a window, for the user.
@@ -729,38 +800,29 @@ impl App {
             Event::Reordered => self.arm_shared(Shared::Front, FRONT_MS),
             Event::Bar(m, bar, at, screen, held) => return self.on_bar(m, bar, at, screen, held),
             Event::Captured(m, at) => self.on_captured(m, at),
+            Event::Timer(id) if id == Shared::Pointer as usize => return self.look_at_pointer(),
+            Event::Timer(id) if id == Shared::Gesture as usize => return self.look_at_gesture(),
             Event::Timer(id) => self.on_timer(id),
+            Event::Rolled(delta) => return self.on_rolled(delta),
             Event::Carried(c) => self.on_carried(c),
-            Event::Hotkey(drag::ESCAPE) if self.drag.is_some() => self.cancel_drag(),
-            Event::Hotkey(drag::ESCAPE) => self.unselect(),
-            Event::Hotkey(id) if id >= FIRST_DIGIT => self.go_to_tab(id - FIRST_DIGIT),
-            Event::Hotkey(id) => match Action::ALL.get(id.wrapping_sub(FIRST_KEY)).map(|a| a.0) {
-                Some(Action::NextTab) => self.step(Step::Next),
-                Some(Action::PreviousTab) => self.step(Step::Previous),
-                Some(Action::MoveTabRight) => self.shift(Step::Next),
-                Some(Action::MoveTabLeft) => self.shift(Step::Previous),
-                Some(Action::ListTabs) => return self.list_tabs(),
-                Some(Action::NewGroup) => self.open_picker(None, &[]),
-                Some(Action::Spaces) => self.open_navigator(),
-                Some(Action::MissionControl) => self.open_overview(),
-                Some(Action::Quit) => self.quit(),
-                Some(Action::RecentTab) => self.recent_tab(),
-                Some(Action::TabMenu) => return self.tab_menu(),
-                Some(Action::RenameTab) => {
-                    if let Some(g) = self.front_group() {
-                        self.rename_tab(self.groups[g].tabs.active());
+            Event::Hotkey(drag::ESCAPE, _) if self.drag.is_some() => self.cancel_drag(),
+            Event::Hotkey(drag::ESCAPE, _) => self.unselect(),
+            Event::Hotkey(pointing::ESCAPE, _) => return self.end_gesture(false),
+            Event::Hotkey(id, keys) => {
+                // The shortcuts may have changed since the keys were pressed: a number alone would run something else.
+                let same = |b: &&Bound| u32::from(b.keys.key) == keys >> 16 && modifiers(b.keys) == keys & 0xffff;
+                let bound = id.checked_sub(FIRST_KEY).and_then(|i| self.bound.get(i)).filter(same);
+                let what = bound.map(|b| b.what.clone())?;
+                match what {
+                    Use::Command(call) => return self.run_by_keys(&call),
+                    Use::TabNumber(n) => {
+                        return self.run_by_keys(&Call::with(Id::GoToTab, Arg::Place(n as u8)));
                     }
+                    Use::Gestures => self.begin_gesture(),
                 }
-                Some(Action::PinTab) => {
-                    if let Some(g) = self.front_group() {
-                        let w = self.groups[g].tabs.active();
-                        self.pin(&self.chosen(w), !self.groups[g].tabs.is_pinned(w));
-                    }
-                }
-                Some(Action::ShowBar) => self.toggle_bar(),
-                None => {}
-            },
+            }
             Event::Command(c) => self.command(&c),
+            Event::Asked(text, from) => return self.asked(&text, from),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
             Event::Tray(m) if m == WM_LBUTTONUP => self.open_picker(None, &[]),
             Event::Tray(_) | Event::Nothing => {}
@@ -791,6 +853,7 @@ impl App {
             Event::Display => {
                 self.close_overview();
                 self.on_display();
+                self.watch_pointer();
             }
             Event::Guard(news) => self.on_guard(news),
             Event::Desktops => self.on_desktops(),
@@ -813,6 +876,7 @@ impl App {
             }
             Event::Picker(m, w, x, y) => self.on_picker(m, w, x, y),
             Event::Navigator(m, w, x, y) => self.on_navigator(m, w, x, y),
+            Event::Palette(m, w, x, y) => return self.on_palette(m, w, x, y),
             Event::Manager(m, w, x, y) => self.on_manager(m, w, x, y),
             Event::Overview(m, w, at) => return self.on_overview(m, w, at),
             Event::Around(ev, w) => self.around(ev, w),
@@ -827,42 +891,63 @@ impl App {
         None
     }
 
-    /// Takes or gives back the keyboard shortcuts, depending on the setting.
-    fn bind_keys(&self) {
-        let mut taken = Vec::new();
-        // Kept pressed, the keys go through the tabs. Everything else happens once.
-        let again = [Action::NextTab, Action::PreviousTab, Action::MoveTabRight, Action::MoveTabLeft];
-        let actions = Action::ALL
-            .into_iter()
-            .enumerate()
-            .map(|(i, (a, ..))| (FIRST_KEY + i, self.settings.shortcut(a), again.contains(&a)));
-        let digits = (0..9u16).map(|n| (FIRST_DIGIT + usize::from(n), self.settings.tab_shortcut(n + 1), false));
-        for (id, keys, repeats) in actions.chain(digits) {
-            let id = id as i32;
-            // SAFETY: call without pointer on our window.
-            unsafe { UnregisterHotKey(self.control.hwnd(), id) };
-            let Some(s) = keys.filter(|_| self.settings.hotkeys) else { continue };
-            let held = [
-                (s.ctrl, MOD_CONTROL),
-                (s.alt, MOD_ALT),
-                (s.shift, MOD_SHIFT),
-                (s.win, MOD_WIN),
-                (!repeats, MOD_NOREPEAT),
-            ];
-            let mods = held.iter().filter(|h| h.0).fold(0, |all, h| all | h.1);
-            // SAFETY: idem.
-            if unsafe { RegisterHotKey(self.control.hwnd(), id, mods, s.key.into()) } == 0 {
-                taken.push(s.to_string());
-            }
+    /// Takes or gives back the keyboard shortcuts, depending on the settings.
+    fn bind_keys(&mut self) {
+        self.release_keys();
+        // New keys are being chosen: they come back afterwards.
+        if !self.settings.hotkeys || key_pages::listening() {
+            return;
         }
-        if !taken.is_empty() {
-            let text = format!("Shortcuts already taken by another program: {}.", taken.join(", "));
-            self.diary.note(&text);
+        let (mut taken, mut twice) = (Vec::new(), Vec::new());
+        for (keys, what) in self.settings.every_shortcut() {
+            let kind = if what == Use::Gestures { Kind::Gestures } else { Kind::Shortcuts };
+            if self.is_spared(kind) || kind == Kind::Gestures && self.pointing.paused {
+                continue;
+            }
+            // Two commands for the same keys: the first one wins, and the user is told.
+            let double = self.bound.iter().any(|b| b.keys == keys);
+            // Kept pressed, the keys go through the tabs. Everything else happens once.
+            let repeats = matches!(&what, Use::Command(c) if c.id.get().repeats);
+            let ours = !double && self.take_keys((FIRST_KEY + self.bound.len()) as i32, keys, repeats);
+            if double {
+                twice.push(keys.to_string());
+            } else if !ours {
+                taken.push(keys.to_string());
+            }
+            self.bound.push(Bound { keys, what, ours });
+        }
+        let mut problems = Vec::new();
+        for (keys, why) in [(taken, "Shortcuts already taken by another program"), (twice, "Shortcuts given twice")] {
+            if keys.is_empty() {
+                continue;
+            }
+            problems.push(format!("{why}: {}.", keys.join(", ")));
+        }
+        // Said once: the shortcuts are taken again each time something about them changes.
+        for text in problems.iter().filter(|p| !self.told.contains(p)) {
+            self.diary.note(text);
             // A second instance, for tests, always finds them taken.
             if !isolation::is_test() {
-                self.notify(&text);
+                self.notify(text);
             }
         }
+        self.told = problems;
+    }
+
+    /// Gives every shortcut back to Windows.
+    fn release_keys(&mut self) {
+        for i in 0..self.bound.len() {
+            // SAFETY: call without pointer on our window.
+            unsafe { UnregisterHotKey(self.control.hwnd(), (FIRST_KEY + i) as i32) };
+        }
+        self.bound.clear();
+    }
+
+    /// Asks Windows for a shortcut. False if another program has it.
+    fn take_keys(&self, id: i32, s: Shortcut, repeats: bool) -> bool {
+        let mods = modifiers(s) | if repeats { 0 } else { MOD_NOREPEAT };
+        // SAFETY: call without pointer on our window.
+        unsafe { RegisterHotKey(self.control.hwnd(), id, mods, s.key.into()) != 0 }
     }
 
     fn group_of(&self, w: Win) -> Option<usize> {
@@ -898,6 +983,7 @@ impl App {
     fn on_window(&mut self, ev: u32, w: Win) {
         if ev == EVENT_SYSTEM_FOREGROUND {
             self.front = w;
+            self.mind_front();
             self.sweep();
             // An event may be late: another window had the keyboard just before the field opened.
             if self.rename.as_ref().is_some_and(|r| !r.has_keyboard()) {
@@ -1062,10 +1148,11 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 9] = [
+    let classes: [(&str, Proc); 10] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
+        ("TabSpacePalette", palette_proc),
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
         ("TabSpaceCard", card_proc),
@@ -1123,6 +1210,8 @@ pub fn run() {
         steer: None,
         picker: None,
         navigator: None,
+        palette: None,
+        recent: palette::read_recent(),
         overview: None,
         guest: None,
         card: None,
@@ -1130,6 +1219,11 @@ pub fn run() {
         loose: None,
         rename: None,
         dissolved: None,
+        bound: Vec::new(),
+        told: Vec::new(),
+        bound_for: None,
+        hint: None,
+        pointing: pointing::Pointing::default(),
         manager: None,
         naming: None,
         auto: Automatic::load(),
@@ -1149,6 +1243,8 @@ pub fn run() {
     crate::spaces::watch(control, space::CHANGED);
     app.tray(NIM_ADD);
     app.bind_keys();
+    app.mind_front();
+    app.watch_pointer();
     // SAFETY: call without pointer. Asks to be told about the end of the session before other programs:
     // otherwise remembered groups would empty as the applications leave.
     unsafe { SetProcessShutdownParameters(0x3ff, 0) };

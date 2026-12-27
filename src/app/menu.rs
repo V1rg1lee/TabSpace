@@ -2,12 +2,12 @@
 
 use super::*;
 use crate::model::app_id::App as Known;
-use crate::model::look::{Emblem, Tint};
+use crate::model::command::{GroupRef, Takes};
+use crate::model::look::{Emblem, SIDES, SIZES, name_of};
 use crate::model::settings::{CloseButton, Screen};
 use crate::model::tabs::Ends;
 use crate::platform::startup::{self, Startup};
-use choosing::{By, Which};
-use pages::Page;
+use choosing::Which;
 use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING};
 use windows_sys::Win32::UI::WindowsAndMessaging::{HMENU, MF_CHECKED, MF_GRAYED, MF_POPUP, MF_SEPARATOR, MF_STRING};
 
@@ -31,14 +31,9 @@ pub(super) enum Menu {
 /// Choice of the user in a menu.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Choice {
-    New,
-    Spaces,
-    MissionControl,
-    Workspaces,
-    Rules,
-    PauseRules(bool),
+    /// A command, on the tab or on the group whose menu it is.
+    Run(Call),
     ForgetWaiting,
-    Theme(ThemeChoice),
     Bar(BarSize),
     Side(Side),
     Hiding(Hiding),
@@ -51,46 +46,23 @@ pub(super) enum Choice {
     Ends(Ends),
     Follow(bool),
     ToSpaces(bool),
-    /// Forms the last dissolved group again.
-    Reform,
     Select(Win),
-    Rename,
-    RenameTab,
     /// The tab shows the title of its window again.
     OwnTitle,
-    Pin(bool),
-    Tint(Option<Tint>),
     AppTint(Option<Tint>),
-    /// New group with the chosen tabs.
-    Split,
-    TabsToSpace(space::Destination),
     CloseTabs(Which),
     CloseThem,
-    Sort(By, bool),
-    GroupTint(Option<Tint>),
     Emblem(Option<Emblem>),
-    GroupSide(Option<Side>),
-    GroupSize(Option<BarSize>),
     GroupHiding(Option<Hiding>),
-    OnTop(bool),
     /// New group with this tab and windows to choose.
     NewWith,
-    MoveTo(u32),
-    MergeInto(u32),
     Include(String),
-    /// Start this application in the group.
-    Open(Known),
-    /// Same with a program to choose.
+    /// Asks for a program to start in the group.
     OpenOther,
     /// Start with Windows.
     Startup(bool),
-    Quit,
-    Detach,
-    Add,
-    ToSpace(space::Destination),
     /// Try the virtual desktops again after a failure.
     RetrySpaces,
-    Dissolve,
     Exclude,
     /// Changes nothing.
     Nothing,
@@ -182,38 +154,35 @@ impl App {
         beside_bar().unwrap_or_else(win::cursor)
     }
 
-    /// The menu of the tab in use, for the keyboard.
-    pub(super) fn tab_menu(&self) -> Option<Menu> {
-        let gr = &self.groups[self.front_group()?];
-        Some(Menu::TabKeys(gr.id, gr.tabs.active()))
-    }
-
     fn tray_items(&self) -> Vec<Item> {
         let act = |c, text: &str| Item::Do(c, text.to_owned());
         let s = &self.settings;
         // The column of the shortcuts says what really works.
-        let with_keys = |c, text: &str, a| {
-            let keys = (s.hotkeys && s.shortcut(a).is_some()).then(|| s.keys(a));
-            Item::Do(c, keys.map_or_else(|| text.to_owned(), |k| format!("{text}\t{k}")))
+        let with_keys = |id: Id, text: &str| {
+            let keys = (s.hotkeys && s.shortcut(id).is_some()).then(|| s.keys(id));
+            Item::Do(Choice::Run(id.into()), keys.map_or_else(|| text.to_owned(), |k| format!("{text}\t{k}")))
         };
         let mut items = vec![
-            with_keys(Choice::New, "New group…", Action::NewGroup),
-            with_keys(Choice::MissionControl, "Mission Control…", Action::MissionControl),
-            with_keys(Choice::Spaces, "Spaces…", Action::Spaces),
-            act(Choice::Workspaces, "Workspaces…"),
-            act(Choice::Rules, "Automatic rules…"),
+            with_keys(Id::NewGroup, "New group…"),
+            with_keys(Id::MissionControl, "Mission Control…"),
+            with_keys(Id::Navigator, "Spaces…"),
+            with_keys(Id::Workspaces, "Workspaces…"),
+            with_keys(Id::Rules, "Automatic rules…"),
+            with_keys(Id::Shortcuts, "Keyboard shortcuts…"),
+            with_keys(Id::Inputs, "Corners, edges and gestures…"),
         ];
         if self.auto.rules.iter().any(|r| r.on) {
-            let on = self.auto.paused;
-            items.push(Item::Option(Choice::PauseRules(!on), "Pause the automatic rules".into(), on));
+            let pause = Choice::Run(Id::PauseRules.into());
+            items.push(Item::Option(pause, "Pause the automatic rules".into(), self.auto.paused));
         }
         if self.waiting.iter().any(|a| !a.missing().is_empty()) {
             items.push(act(Choice::ForgetWaiting, "Stop waiting for missing windows"));
         }
         if self.dissolved.is_some() {
-            items.push(act(Choice::Reform, "Restore the last dissolved group"));
+            items.push(with_keys(Id::Reform, "Restore the last dissolved group"));
         }
-        let theme = |t, text| Item::Option(Choice::Theme(t), String::from(text), s.theme == t);
+        let theme =
+            |t, text| Item::Option(with_word(Id::ThemeOf, name_of(&THEMES, &t)), String::from(text), s.theme == t);
         let regroup = |r, text| Item::Option(Choice::Regroup(r), String::from(text), s.regroup == r);
         let screen = |w, text| Item::Option(Choice::Screen(w), String::from(text), s.screen == w);
         let excluded: Vec<Item> = if s.excluded().is_empty() {
@@ -258,7 +227,7 @@ impl App {
                 ],
             ),
             sub("Excluded applications", excluded),
-            Item::Option(Choice::Hotkeys(!s.hotkeys), "Keyboard shortcuts".into(), s.hotkeys),
+            Item::Option(Choice::Hotkeys(!s.hotkeys), "Use the keyboard shortcuts".into(), s.hotkeys),
             Item::Option(
                 Choice::Ends(if s.ends == Ends::Wrap { Ends::Stop } else { Ends::Wrap }),
                 "After the last tab, go to the first".into(),
@@ -272,7 +241,7 @@ impl App {
                 }
             },
             Item::Line,
-            with_keys(Choice::Quit, "Restore everything and quit", Action::Quit),
+            with_keys(Id::Quit, "Restore everything and quit"),
         ]);
         items
     }
@@ -309,15 +278,21 @@ impl App {
     /// Settings of one group, over those of all the bars.
     fn look_items(&self, g: usize) -> Vec<Item> {
         let look = &self.groups[g].look;
-        let side = |v, text: &str| Item::Option(Choice::GroupSide(v), text.into(), look.side == v);
-        let size = |v, text: &str| Item::Option(Choice::GroupSize(v), text.into(), look.size == v);
+        let side = |v: Option<Side>, text: &str| {
+            let word = v.map_or("default", |v| name_of(&SIDES, &v));
+            Item::Option(with_word(Id::BarSide, word), text.into(), look.side == v)
+        };
+        let size = |v: Option<BarSize>, text: &str| {
+            let word = v.map_or("default", |v| name_of(&SIZES, &v));
+            Item::Option(with_word(Id::BarSize, word), text.into(), look.size == v)
+        };
         let hide = |v, text: &str| Item::Option(Choice::GroupHiding(v), text.into(), look.hiding == v);
         let emblem = |v, text: String| Item::Option(Choice::Emblem(v), text, look.emblem == v);
         let mut emblems = vec![emblem(None, "None".into()), Item::Line];
         emblems.extend(Emblem::ALL.map(|(name, e)| emblem(Some(e), capital(name))));
         const SAME: &str = "Same as the other bars";
         vec![
-            sub("Color", tints(look.tint, Choice::GroupTint)),
+            sub("Color", tints(look.tint, |t| with_word(Id::ColorGroup, tint_word(t)))),
             sub("Icon", emblems),
             sub(
                 "Place of the bar",
@@ -353,7 +328,8 @@ impl App {
     }
 
     fn plus_items(&self, g: usize) -> Vec<Item> {
-        let mut items = vec![Item::Do(Choice::Add, "Add open windows\u{2026}".into()), Item::Line];
+        let mut items =
+            vec![Item::Do(Choice::Run(Id::AddWindows.into()), "Add open windows\u{2026}".into()), Item::Line];
         items.push(Item::Say("Open a new window of".into()));
         items.extend(self.opening_items(g));
         items
@@ -363,8 +339,8 @@ impl App {
     fn opening_items(&self, g: usize) -> Vec<Item> {
         let (here, others) = self.known_apps(g);
         let open = |a: Known| {
-            let name = escaped(&a.id.label());
-            Item::Do(Choice::Open(a), name)
+            let call = Call { id: Id::OpenInGroup, arg: a.id.key().map(Arg::Application) };
+            Item::Do(Choice::Run(call), escaped(&a.id.label()))
         };
         let mut items: Vec<Item> = here.into_iter().map(open).collect();
         items.push(Item::Line);
@@ -388,40 +364,48 @@ impl App {
     /// What can be done to a tab, or to all the chosen ones if it is one of them, then to its group.
     fn tab_items(&self, g: usize, w: Win) -> Vec<Item> {
         let act = |c, text: &str| Item::Do(c, text.to_owned());
+        let run = |id: Id, text: &str| Item::Do(Choice::Run(id.into()), text.to_owned());
         let (gr, m) = (&self.groups[g], self.reg.get(w));
         let app = m.map_or("this application", |m| stem(&m.exe));
         let wins = self.chosen(w);
         let n = wins.len();
         let what = |one: &str, many: &str| if n == 1 { one.to_owned() } else { many.replace('#', &n.to_string()) };
         // Windows of two desktops cannot share a frame: only the groups shown here are on offer.
-        let others = |choice: fn(u32) -> Choice| -> Vec<Item> {
-            let to = |o: usize| Item::Do(choice(self.groups[o].id), escaped(&self.label(o)));
+        let others = |id: Id| -> Vec<Item> {
+            let to = |o: usize| {
+                let gr = &self.groups[o];
+                let to = GroupRef { key: gr.key, name: gr.name.clone() };
+                Item::Do(Choice::Run(Call::with(id, Arg::Group(to))), escaped(&self.label(o)))
+            };
             (0..self.groups.len()).filter(|&o| o != g && self.same_space(o, g)).map(to).collect()
         };
-        let mut moves = others(Choice::MoveTo);
+        let mut moves = others(Id::TabsToGroup);
         if !moves.is_empty() {
             moves.push(Item::Line);
         }
         if n > 1 && n < gr.tabs.len() {
-            moves.push(act(Choice::Split, "New group"));
+            moves.push(run(Id::SplitTabs, "New group"));
         }
         moves.push(act(Choice::NewWith, "New group with other windows\u{2026}"));
-        moves.push(sub("Space", self.space_items(g, Choice::TabsToSpace)));
+        moves.push(sub("Space", self.space_items(g, Id::TabsToSpace, Id::TabsToNewSpace)));
 
         let mut items = Vec::new();
         if n == 1 {
-            items.push(act(Choice::RenameTab, "Name this tab\u{2026}"));
+            items.push(run(Id::RenameTab, "Name this tab\u{2026}"));
             if m.is_some_and(|m| !m.name.is_empty()) {
                 items.push(act(Choice::OwnTitle, "Show the title of the window again"));
             }
         }
         let pinned = wins.iter().all(|&w| gr.tabs.is_pinned(w));
-        items.push(if pinned {
-            Item::Do(Choice::Pin(false), what("Unpin this tab", "Unpin these # tabs"))
-        } else {
-            Item::Do(Choice::Pin(true), what("Pin this tab", "Pin these # tabs"))
-        });
-        let mut colors = tints(m.and_then(|m| m.tint), Choice::Tint);
+        items.push(run(
+            Id::PinTab,
+            &if pinned {
+                what("Unpin this tab", "Unpin these # tabs")
+            } else {
+                what("Pin this tab", "Pin these # tabs")
+            },
+        ));
+        let mut colors = tints(m.and_then(|m| m.tint), |t| with_word(Id::ColorTab, tint_word(t)));
         if n == 1 {
             let tint = m.and_then(|m| self.settings.app_tint(&m.exe));
             colors
@@ -430,8 +414,11 @@ impl App {
         items.extend([
             sub("Color", colors),
             sub(&what("Move this tab to", "Move these # tabs to"), moves),
-            Item::Do(Choice::Detach, what("Detach this window", "Detach these # windows")),
-            Item::Do(Choice::CloseTabs(Which::Chosen), what("Close this window", "Close these # windows")),
+            run(Id::DetachTab, &what("Detach this window", "Detach these # windows")),
+            run(
+                if n == 1 { Id::CloseTab } else { Id::CloseChosen },
+                &what("Close this window", "Close these # windows"),
+            ),
         ]);
         if n == 1 {
             let many = [
@@ -448,7 +435,9 @@ impl App {
             ];
             let close = many.into_iter().filter_map(|(which, text)| {
                 let n = self.meant(which, w).len();
-                (n > 0).then(|| Item::Do(Choice::CloseTabs(which), format!("{text} ({n})")))
+                let choice =
+                    if which == Which::Others { Choice::Run(Id::CloseOthers.into()) } else { Choice::CloseTabs(which) };
+                (n > 0).then(|| Item::Do(choice, format!("{text} ({n})")))
             });
             let close: Vec<Item> = close.collect();
             if !close.is_empty() {
@@ -457,30 +446,31 @@ impl App {
         }
         items.extend([
             Item::Line,
-            act(Choice::Rename, if gr.name.is_empty() { "Name the group\u{2026}" } else { "Rename the group\u{2026}" }),
-            act(Choice::Add, "Add windows to the group\u{2026}"),
+            run(
+                Id::RenameGroup,
+                if gr.name.is_empty() { "Name the group\u{2026}" } else { "Rename the group\u{2026}" },
+            ),
+            run(Id::AddWindows, "Add windows to the group\u{2026}"),
             sub("Open in the group", self.opening_items(g)),
             sub("Look of the group", self.look_items(g)),
             sub(
                 "Sort the tabs",
-                vec![
-                    act(Choice::Sort(By::Application, false), "By application"),
-                    act(Choice::Sort(By::Application, true), "By application, from Z to A"),
-                    act(Choice::Sort(By::Name, false), "By name"),
-                    act(Choice::Sort(By::Name, true), "By name, from Z to A"),
-                    act(Choice::Sort(By::Use, false), "Last used first"),
-                    act(Choice::Sort(By::Use, true), "Last used last"),
-                ],
+                match Id::SortTabs.get().takes {
+                    Takes::Word(all) => {
+                        all.iter().map(|w| Item::Do(with_word(Id::SortTabs, w.0), w.1.to_owned())).collect()
+                    }
+                    _ => Vec::new(),
+                },
             ),
-            Item::Option(Choice::OnTop(!gr.look.on_top), "Keep the group on top".into(), gr.look.on_top),
+            Item::Option(Choice::Run(Id::OnTop.into()), "Keep the group on top".into(), gr.look.on_top),
         ]);
-        let mergeable = others(Choice::MergeInto);
+        let mergeable = others(Id::MergeGroup);
         if !mergeable.is_empty() {
             items.push(sub("Merge the group into", mergeable));
         }
         items.extend([
-            sub("Move the group to Space", self.space_items(g, Choice::ToSpace)),
-            act(Choice::Dissolve, "Dissolve the group"),
+            sub("Move the group to Space", self.space_items(g, Id::GroupToSpace, Id::GroupToNewSpace)),
+            run(Id::Dissolve, "Dissolve the group"),
             Item::Line,
             act(Choice::Exclude, &format!("Never group {}", escaped(app))),
         ]);
@@ -490,7 +480,7 @@ impl App {
         items
     }
 
-    fn space_items(&self, g: usize, choice: fn(space::Destination) -> Choice) -> Vec<Item> {
+    fn space_items(&self, g: usize, known: Id, new: Id) -> Vec<Item> {
         if !self.spaces_ok {
             let retry = Item::Do(Choice::RetrySpaces, "Try again".into());
             return vec![Item::Off("Virtual desktops do not respond"), retry];
@@ -498,13 +488,13 @@ impl App {
         let mut items = Vec::new();
         for d in self.layout.iter().flat_map(Layout::desktops) {
             let name = self.layout.as_ref().and_then(|l| l.label(d.id)).unwrap_or_default();
-            let to = choice(space::Destination::Known(d.id));
+            let to = Choice::Run(Call::with(known, Arg::Space { id: d.id, name: d.name.clone() }));
             items.push(Item::Option(to, escaped(&name), d.id == self.groups[g].space));
         }
         if !items.is_empty() {
             items.push(Item::Line);
         }
-        items.push(Item::Do(choice(space::Destination::New(String::new())), "New Space".into()));
+        items.push(Item::Do(Choice::Run(new.into()), "New Space".into()));
         items
     }
 
@@ -534,31 +524,29 @@ impl App {
             Menu::Tabs(gid) | Menu::Plus(gid) => self.index(gid).map(|g| (g, gid, self.groups[g].tabs.active())),
             Menu::Tray | Menu::Confirm => None,
         };
+        let ctx = tab.map(|(_, _, w)| self.context_of(w)).unwrap_or_default();
         let chosen = tab.map(|(_, _, w)| self.chosen(w)).unwrap_or_default();
         if choice.is_some() {
             self.unselect();
         }
         match (choice, tab) {
-            (Some(Choice::New), _) => self.open_picker(None, &[]),
-            (Some(Choice::Spaces), _) => self.open_navigator(),
-            (Some(Choice::MissionControl), _) => self.open_overview(),
-            (Some(Choice::Workspaces), _) => self.open_manager(Page::List),
-            (Some(Choice::Rules), _) => self.open_manager(Page::Rules),
-            (Some(Choice::PauseRules(on)), _) => self.pause_rules(on),
+            (Some(Choice::Run(call)), _) => {
+                // What the notification area offers is about the group in front, as with the keyboard.
+                let ctx = if tab.is_some() { ctx } else { self.context() };
+                let ran = self.run(&call, &ctx, Source::Menu);
+                return self.after(ran);
+            }
             (Some(Choice::Animations(on)), _) => self.set(|s| s.animations = on),
             (Some(Choice::Screen(w)), _) => self.set(|s| s.screen = w),
             (Some(Choice::Ends(e)), _) => self.set(|s| s.ends = e),
             (Some(Choice::Follow(on)), _) => self.set(|s| s.follow = on),
             (Some(Choice::ToSpaces(on)), _) => self.set(|s| s.to_spaces = on),
-            (Some(Choice::Quit), _) => self.quit(),
             (Some(Choice::Startup(on)), _) => self.start_with_windows(on),
-            (Some(Choice::Open(app)), Some((_, gid, _))) => self.open_in(gid, app),
             (Some(Choice::OpenOther), Some((_, gid, _))) => self.choose_program(gid),
             (Some(Choice::ForgetWaiting), _) => {
                 self.waiting.clear();
                 self.save_session();
             }
-            (Some(Choice::Theme(t)), _) => self.set(|s| s.theme = t),
             (Some(Choice::Bar(b)), _) => self.set(|s| s.bar = b),
             (Some(Choice::Side(v)), _) => self.set(|s| s.side = v),
             (Some(Choice::Hiding(v)), _) => self.set(|s| s.hiding = v),
@@ -567,48 +555,24 @@ impl App {
             (Some(Choice::Hotkeys(on)), _) => self.set(|s| s.hotkeys = on),
             (Some(Choice::Include(e)), _) => self.set(|s| s.include(&e)),
             (Some(Choice::Previews(on)), _) => self.set(|s| s.previews = on),
-            (Some(Choice::Reform), _) => self.reform(),
             (Some(Choice::Select(w)), Some((g, ..))) => {
                 if self.groups[g].tabs.position(w).is_some() {
                     self.select(g, w);
                 }
             }
-            (Some(Choice::Rename), Some(_)) if self.overview.is_some() => self.overview_rename(None),
-            (Some(Choice::RenameTab), Some((_, _, w))) if self.overview.is_some() => self.overview_rename(Some(w)),
-            (Some(Choice::Rename), Some((g, ..))) => self.rename(g),
-            (Some(Choice::RenameTab), Some((_, _, w))) => self.rename_tab(w),
             (Some(Choice::OwnTitle), Some((_, _, w))) => self.name_tab(w, ""),
-            (Some(Choice::Pin(on)), Some(_)) => self.pin(&chosen, on),
-            (Some(Choice::Tint(t)), Some(_)) => self.tint_tabs(&chosen, t),
             (Some(Choice::AppTint(t)), Some((_, _, w))) => {
                 if let Some(exe) = self.reg.get(w).map(|m| m.exe.clone()) {
                     self.set(|s| s.set_app_tint(&exe, t));
                 }
             }
-            (Some(Choice::Split), Some(_)) => self.split(&chosen),
-            (Some(Choice::TabsToSpace(to)), Some(_)) => self.send_tabs(&chosen, to),
-            (Some(Choice::Sort(by, reversed)), Some((g, ..))) => self.sort(g, by, reversed),
-            (Some(Choice::GroupTint(t)), Some((g, ..))) => self.change_look(g, |l| l.tint = t),
             (Some(Choice::Emblem(e)), Some((g, ..))) => self.change_look(g, |l| l.emblem = e),
-            (Some(Choice::GroupSide(v)), Some((g, ..))) => self.change_look(g, |l| l.side = v),
-            (Some(Choice::GroupSize(v)), Some((g, ..))) => self.change_look(g, |l| l.size = v),
             (Some(Choice::GroupHiding(v)), Some((g, ..))) => self.change_look(g, |l| l.hiding = v),
-            (Some(Choice::OnTop(on)), Some((g, ..))) => self.change_look(g, |l| l.on_top = on),
             (Some(Choice::NewWith), Some(_)) => self.open_picker(None, &chosen),
-            (Some(Choice::MoveTo(to)), Some(_)) => self.transfer_all(&chosen, to, usize::MAX),
-            (Some(Choice::MergeInto(to)), Some((_, gid, _))) => self.merge(gid, to, usize::MAX),
-            (Some(Choice::Detach), Some(_)) => self.detach_all(&chosen),
-            (Some(Choice::Add), Some((_, gid, _))) => self.open_picker(Some(gid), &[]),
-            (Some(Choice::ToSpace(to)), Some((g, ..))) => self.send_to_space(g, to),
             (Some(Choice::RetrySpaces), _) => self.spaces_ok = true,
-            (Some(Choice::Dissolve), Some((g, ..))) => self.dissolve(g, Why::Dissolved),
             (Some(Choice::Exclude), Some((_, _, w))) => self.exclude(w),
-            (Some(Choice::CloseTabs(Which::Chosen)), Some((_, _, w))) if chosen.len() == 1 => {
-                self.reg.close(w, Asked::Menu);
-            }
             (Some(Choice::CloseTabs(which)), Some((_, _, w))) => {
-                let wins = if which == Which::Chosen { chosen } else { self.meant(which, w) };
-                return self.close_all(wins);
+                return self.close_all(self.meant(which, w));
             }
             (Some(Choice::CloseThem), _) => self.close_now(),
             (None | Some(Choice::Nothing), _) if self.overview.is_some() => self.to_close.clear(),
@@ -635,12 +599,15 @@ impl App {
             return;
         }
         self.save_settings();
-        let keys = |s: &Settings| {
-            let all = Action::ALL.map(|a| s.shortcut(a.0)).into_iter().chain([s.tab_shortcut(1)]);
-            all.map(|k| k.filter(|_| s.hotkeys)).collect::<Vec<_>>()
-        };
+        let keys = |s: &Settings| if s.hotkeys { s.every_shortcut() } else { Vec::new() };
         if keys(&self.settings) != keys(&before) {
             self.bind_keys();
+        }
+        if self.settings.quiet() != before.quiet() {
+            self.mind_front();
+        }
+        if self.settings.inputs != before.inputs || self.settings.bindings() != before.bindings() {
+            self.watch_pointer();
         }
         self.theme = Theme::current(self.settings.theme);
         for g in 0..self.groups.len() {
@@ -700,6 +667,15 @@ fn sub(text: &str, items: Vec<Item>) -> Item {
 /// What the option "hide" becomes once pressed.
 const fn other(hides: bool) -> Hiding {
     if hides { Hiding::Never } else { Hiding::Always }
+}
+
+/// A command and the word it takes.
+fn with_word(id: Id, word: &str) -> Choice {
+    Choice::Run(Call::with(id, Arg::Word(word.to_owned())))
+}
+
+fn tint_word(t: Option<Tint>) -> &'static str {
+    t.map_or("none", |t| name_of(&Tint::ALL, &t))
 }
 
 /// Every color, and none.

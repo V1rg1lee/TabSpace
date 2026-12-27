@@ -1,6 +1,7 @@
 //! Mission Control without any call to Windows: where everything goes, and what a search finds.
 
 use crate::model::geom::{Rect, scale};
+use crate::model::search::{plain, starts_a_word};
 
 /// Smallest and largest card, in logical pixels.
 const CARD_MIN: (i32, i32) = (232, 188);
@@ -95,30 +96,13 @@ pub struct Entry {
     pub space: String,
 }
 
-/// Lower case, without the accents of the Latin alphabet: "Éditeur" is found by "editeur".
-fn plain(text: &str) -> String {
-    let base = |c: char| match c {
-        'à'..='å' => 'a',
-        'ç' => 'c',
-        'è'..='ë' => 'e',
-        'ì'..='ï' => 'i',
-        'ñ' => 'n',
-        'ò'..='ö' => 'o',
-        'ù'..='ü' => 'u',
-        'ý' | 'ÿ' => 'y',
-        c => c,
-    };
-    text.chars().flat_map(char::to_lowercase).map(base).collect()
-}
-
 /// How well `word` is found: 0 is the best. The start of a word is worth more than its middle.
 fn rank(e: &Entry, word: &str) -> Option<usize> {
-    let starts = |t: &str| t.split(|c: char| !c.is_alphanumeric()).any(|w| w.starts_with(word)) || t.starts_with(word);
     [&e.app, &e.title, &e.group, &e.space]
         .into_iter()
         .enumerate()
         .filter(|(_, t)| t.contains(word))
-        .map(|(i, t)| 2 * i + usize::from(!starts(t)))
+        .map(|(i, t)| 2 * i + usize::from(!starts_a_word(t, word)))
         .min()
 }
 

@@ -535,6 +535,7 @@ impl App {
         let start = Instant::now();
         self.close_picker();
         self.navigator = None;
+        self.palette = None;
         self.end_rename(true);
         self.cancel_drag();
         self.unselect();
@@ -981,6 +982,13 @@ impl App {
     }
 
     // --- Spaces -------------------------------------------------------------------------------
+
+    pub(super) fn overview_says(&mut self, text: String) {
+        if let Some(o) = self.overview.as_mut() {
+            o.note = Some(text);
+            self.redraw_overview();
+        }
+    }
 
     /// Makes a Space without going there.
     fn add_space(&mut self) {

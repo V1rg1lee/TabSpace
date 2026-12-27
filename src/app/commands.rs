@@ -1,7 +1,7 @@
 //! Orders received from another run of the program, and state dump for the tests.
 
 use super::*;
-use crate::model::look::{HIDINGS, SIDES, SIZES, Tint, name_of, named};
+use crate::model::look::{HIDINGS, SIDES, SIZES, name_of};
 use crate::model::restore::Options;
 use choosing::By;
 use pages::Page;
@@ -60,8 +60,8 @@ impl App {
                 }
             }
             ("new-space", _) => self.new_space(rest.join(" ")),
-            ("spaces", _) => self.open_navigator(),
-            ("mission-control", _) => self.open_overview(),
+            ("spaces", _) => self.obey(Id::Navigator.into()),
+            ("mission-control", _) => self.obey(Id::MissionControl.into()),
             // `move 0x1234 0x5678 1`: the first window goes to the group of the second one, at gap 1.
             ("move", Some(w)) => {
                 if let Some(g) = wins.get(1).and_then(|&o| self.group_of(o)) {
@@ -132,23 +132,29 @@ impl App {
                     self.sort(g, by, rest.get(2) == Some(&"down"));
                 }
             }
-            ("recent", _) => self.recent_tab(),
+            ("recent", _) => self.obey(Id::LastTab.into()),
             ("tab", _) => {
-                if let Some(n) = first.and_then(|n| usize::try_from(n.0 - 1).ok()) {
-                    self.go_to_tab(n);
+                if let Some(n) = first.and_then(|n| u8::try_from(n.0).ok()).filter(|n| *n > 0) {
+                    self.obey(Call::with(Id::GoToTab, Arg::Place(n)));
                 }
             }
-            ("show-bar", _) => self.toggle_bar(),
-            ("reform", _) => self.reform(),
-            ("next", _) => self.step(Step::Next),
-            ("prev", _) => self.step(Step::Previous),
-            ("picker", _) => self.open_picker(None, &[]),
+            ("show-bar", _) => self.obey(Id::ShowBar.into()),
+            ("reform", _) => self.obey(Id::Reform.into()),
+            ("next", _) => self.obey(Id::NextTab.into()),
+            ("prev", _) => self.obey(Id::PreviousTab.into()),
+            ("picker", _) => self.obey(Id::NewGroup.into()),
             ("dump", _) => drop(fs::write(line.trim_start_matches("dump ").trim(), self.dump())),
             ("workspace", _) => self.workspace_command(&rest),
-            ("quit", _) => self.quit(),
+            ("quit", _) => self.obey(Id::Quit.into()),
             ("start-with-windows", _) => self.start_with_windows(rest.first() == Some(&"on")),
             _ => {}
         }
+    }
+
+    /// An order that means the same as a command, on the group in front. None of them asks a question.
+    fn obey(&mut self, call: Call) {
+        let ran = self.run(&call, &self.context(), Source::Keys);
+        self.after(ran);
     }
 
     /// `workspace save NAME`, `workspace restore launch create NAME`…: the options come before the name.
@@ -273,6 +279,13 @@ impl App {
             m.dump(&mut s);
         }
         self.dump_restoration(&mut s);
+        if let Some(p) = &self.palette {
+            p.dump(&mut s);
+        }
+        if let Some(h) = &self.hint {
+            let _ = writeln!(s, "hint {}", h.text);
+        }
+        self.pointing.dump(&mut s);
         self.dump_rules(&mut s);
         self.launches.dump(&mut s);
         if let Some(o) = &self.overview {

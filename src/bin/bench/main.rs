@@ -48,13 +48,16 @@ macro_rules! ensure {
     ($cond:expr, $($why:tt)+) => { if !$cond { return Err(format!($($why)+)); } };
 }
 
+mod commanding;
 mod compare;
 mod demo;
 mod dragging;
 mod experience;
 mod mission;
 mod movement;
+mod pointing;
 mod reliability;
+mod shortcuts;
 mod spaces;
 mod tabs;
 mod thumbnails;
@@ -360,8 +363,8 @@ impl Drop for Instance {
 impl Instance {
     /// Fresh start: no remembered group and no setting from a previous test.
     fn start() -> Self {
-        // The last two are names of version 0.1.0, which would be adopted.
-        for f in ["groups.txt", "settings.txt", "groupes.txt", "reglages.txt"] {
+        // Two of them are names of version 0.1.0, which would be adopted.
+        for f in ["groups.txt", "settings.txt", "groupes.txt", "reglages.txt", "commands.txt"] {
             let _ = fs::remove_file(state_dir().join(f));
         }
         // The state of a test, as `isolate` checked: the workspaces of the previous one.
@@ -1326,6 +1329,7 @@ fn main() {
         ("snap-mouse", reliability::snap_by_mouse),
         ("snap-bar", reliability::snap_by_bar),
         ("win-d", reliability::show_desktop),
+        ("show-desktop", reliability::show_desktop_by_command),
         ("shell-panel", reliability::shell_panel),
         ("shell-panel-still", reliability::shell_panel_still),
         ("compare", compare::compare),
@@ -1387,6 +1391,20 @@ fn main() {
         ("tab-names", experience::tab_names),
         ("close-many", experience::closing_many),
         ("recent", experience::recent),
+        ("refusals", commanding::refusals),
+        ("palette", commanding::palette_keys),
+        ("palette-spaces", commanding::palette_spaces),
+        ("palette-lasting", commanding::palette_lasting),
+        ("command-line", commanding::command_line),
+        ("shortcut-manager", shortcuts::manage),
+        ("shortcut-targets", shortcuts::targets),
+        ("shortcut-workspace", shortcuts::workspace),
+        ("corners", pointing::corners),
+        ("edges", pointing::edges),
+        ("gestures", pointing::gestures),
+        ("inputs-manager", pointing::inputs_managed),
+        ("left-alone", pointing::left_alone),
+        ("inputs-cost", pointing::inputs_cost),
         ("sort", experience::sorted),
         ("sides", experience::sides),
         ("hide", experience::hiding),

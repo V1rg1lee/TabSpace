@@ -663,7 +663,7 @@ pub fn shuffle() -> Check {
     Ok(())
 }
 
-fn wheel(delta: i32) {
+pub fn wheel(delta: i32) {
     send(&[INPUT {
         r#type: INPUT_MOUSE,
         Anonymous: INPUT_0 {

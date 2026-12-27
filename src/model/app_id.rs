@@ -103,6 +103,12 @@ impl AppId {
         self.model.split_once('!').is_some_and(|(family, app)| family.contains('_') && !app.is_empty())
     }
 
+    /// Short name of the application, the same from one run to the next: its program, or its identity in Windows if its
+    /// windows belong to a program that shows many applications.
+    pub fn key(&self) -> Option<String> {
+        self.is_usable().then(|| if self.is_host() { &self.model } else { &self.program }.to_lowercase())
+    }
+
     /// Name for the user: `firefox`, or what the package says for a Store application behind its host.
     pub fn label(&self) -> String {
         if self.is_host() {
@@ -122,6 +128,11 @@ pub fn is_program(name: &str) -> bool {
         && name.get(name.len() - 4..).is_some_and(|e| e.eq_ignore_ascii_case(".exe"))
         && !name.contains(bad)
         && !name.starts_with(['.', ' ', '-'])
+}
+
+/// What [`AppId::key`] can give, and nothing else.
+pub fn is_key(name: &str) -> bool {
+    is_program(name) || !name.is_empty() && name.contains('!') && AppId::clean_model(name) == name
 }
 
 /// A place that ends with this program and cannot lead anywhere else.
@@ -262,5 +273,15 @@ mod tests {
         assert_eq!(portable_place(r"%LocalAppData%\Programs\A\a.exe"), r"%LocalAppData%\Programs\A\a.exe");
         assert_eq!(portable_place(r"%LocalAppData%\Client\a.exe"), "");
         assert_eq!(portable_place(r"D:\a.exe"), "");
+    }
+
+    #[test]
+    fn store_applications_have_different_names() {
+        let id = |program: &str, model: &str| AppId { program: program.into(), model: model.into(), class: "W".into() };
+        let host = "ApplicationFrameHost.exe";
+        assert_eq!(id("Code.exe", "Microsoft.Code").key().as_deref(), Some("code.exe"));
+        assert_eq!(id(host, "Calc_8wek!App").key().as_deref(), Some("calc_8wek!app"));
+        assert!(is_key("calc_8wek!app") && is_key("code.exe") && !is_key("code") && !is_key("..!x/y"));
+        assert_eq!(id(host, "").key(), None, "it could be any of them");
     }
 }

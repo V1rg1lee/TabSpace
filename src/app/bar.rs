@@ -478,11 +478,6 @@ impl App {
         let front = root_owner(win::foreground());
         self.group_of(front).filter(|_| !front.cloaked())
     }
-
-    /// The list of all the tabs of the group in use, for the keyboard.
-    pub(super) fn list_tabs(&self) -> Option<Menu> {
-        Some(Menu::Tabs(self.groups[self.front_group()?].id))
-    }
 }
 
 /// Asks Windows to say when the pointer leaves a bar.

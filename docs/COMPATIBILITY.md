@@ -1,7 +1,8 @@
 # Compatibility
 
 **Verified**: an automatic or manual test showed it, on this PC. **Not verified**: nothing allows us to claim it.
-Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the second one through DisplayLink).
+Test equipment: Windows 11 Home 26300. Up to 0.5.1, screens of 1920×1080 and 3440×1440, both at 96 dpi (the second one through DisplayLink); since 0.5.2, 1920×1080 at 120 dpi
+and 1280×1024 at 96 dpi.
 
 ## Applications
 
@@ -37,8 +38,7 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Live images in Mission Control | verified on screen with test windows: covered, minimized, inactive tab, other desktop, frozen. With VS Code, Firefox (WebGL page), RustyFiles and Calculator: here, on another Space, minimized. A window protected against capture shows its icon. Protected video in a real player: **not verified** |
 | Mission Control on several screens | verified: 1920×1080 and 3440×1440, screen of the pointer or of the active window, closed by a change of screens (simulated) |
 | Snap assistant | also offers the other tabs of the group: annoying, not fixed |
-| Several screens | verified: from one screen to the other, screens of the same density |
-| Different densities from one screen to another | **not verified**: both screens are at 96 dpi |
+| Several screens | verified: from one screen to the other, of the same density and of different ones (120 and 96 dpi) |
 | Unplugged screen, change of resolution | simulated announcement: verified; real unplugging: **not verified** |
 | Virtual desktops, four-finger swipe | verified (injected gesture), one group on each desktop; the bar does not follow the animation |
 | Group moved to another Space and back | verified with test windows: new or existing desktop, one application frozen, one that closes on the way, helper that dies, TabSpace killed or asked to quit in the middle. Also Firefox, VS Code, RustyFiles and Calculator in one group, three times there and back (`space-apps`) |
@@ -70,7 +70,8 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Application that starts through another program (launcher, update) | its window is recognized if the program has the right name; otherwise reported as missing. **Not verified** |
 | Two screens of 3440×1440 and 1920×1080, 96 dpi both | verified, places exact to the pixel |
 | Screen gone, other resolution, other density, impossible numbers | verified with altered files: always inside a real work area. No screen was unplugged |
-| Mixed densities, DisplayLink, laptop screen alone | **not verified** on real screens |
+| Mixed densities | verified on real screens of 120 and 96 dpi (`workspace-screens`), after a defect fixed in 0.5.2 |
+| DisplayLink, laptop screen alone | **not verified** |
 | Rules: group, Space, new Space, full screen, window held by the mouse, detached, dissolved | verified with test windows |
 | Rules with real applications in daily use | **not verified** |
 | Import of a hostile file | verified: nothing starts, no folder outside the usual ones, no active rule |
@@ -82,7 +83,7 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Pins, several tabs at once, names, colors, sorting, going back | verified with test windows, in the bars and in Mission Control |
 | Several windows closed, one of which asks a question or already shows one | verified with test windows. "Save?" of a real editor: **not verified**, so as not to touch a document |
 | Bar at the bottom, left, right; hidden; as icons | verified with test windows, maximized included |
-| The same on two screens of different densities | **not verified** |
+| The same on two screens of different densities | verified at 120 and 96 dpi (`tab-screens`, `sides`, `hide`) |
 | Bar on the side of a full-screen application or a game | **not verified** |
 | Always on top, given back at the end, after a crash too | verified with test windows |
 | Application opened from `+` | verified with test programs, one that shows its only window again included. A real application, or one of the Store: **not verified** |
@@ -90,6 +91,19 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | File carried from or to a program started as administrator | does not work, by a rule of Windows |
 | Start with Windows | the value in the registry is verified, in a place of its own for tests. A real start of Windows: **not verified** |
 | Shortcut `tab-keys` taken by another program | told when TabSpace starts; the other shortcuts keep working |
+
+## Commands and inputs (0.5.2)
+
+| Case | State |
+|---|---|
+| Palette, command line, shortcuts, their conflicts | verified with test windows, a real keyboard layout (that of this PC) and an injected keyboard |
+| Corners, edges, gestures, applications left alone | verified with test windows and an injected mouse. By hand, with a touchpad or a wheel that spins freely: **not verified** |
+| Two screens side by side | verified for the edge between them (unit tests); corners tried on the main screen only |
+| Real game, film or remote desktop in full screen | **not verified**. A test window in full screen: verified, nothing starts |
+| Computer locked, Ctrl+Alt+Delete, screen unplugged, sleep during a gesture | programmed, **not verified** |
+| Program started as administrator in front | Windows gives neither its wheel nor its keys to TabSpace: corners, edges and gestures **not verified** there |
+| `tabspace-cli` from another session or another user | refused by the code, **not verified** |
+| Other tools that use corners or mouse gestures | **not verified** together |
 
 ## During a drag
 

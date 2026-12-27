@@ -12,7 +12,7 @@ const FOLD_MS: u32 = 350;
 
 impl Group {
     /// True if the bar has more to show than what stays on screen.
-    fn unfolds(&self) -> bool {
+    pub(super) fn unfolds(&self) -> bool {
         self.stance.hiding == Hiding::Always || self.stance.shown(true) != self.stance.size
     }
 }
@@ -96,8 +96,7 @@ impl App {
     }
 
     /// Keyboard: shows the bar of the group in use until the next press, or until another group is in front.
-    pub(super) fn toggle_bar(&mut self) {
-        let Some(g) = self.front_group().filter(|&g| self.groups[g].unfolds()) else { return };
+    pub(super) fn toggle_bar(&mut self, g: usize) {
         if self.groups[g].out {
             self.held = None;
             self.fold(g);

@@ -37,9 +37,16 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/app_id` | What an application is, whatever its window, version or folder | none |
 | `model/profile`, `model/rules` | Workspaces and rules as text, screens, limits | none |
 | `model/restore` | Plan of a restoration: which window takes which place, what is missing | none |
+| `model/command` | **The registry**: every command, its name, what it needs and is given | none |
+| `model/search`, `model/recent` | Search shared by the palette and the pages; pinned and last commands | none |
+| `model/input` | Corners, edges, gestures: where, how long, which way; applications left alone | none |
+| `model/line` | Words of `tabspace-cli`, its answers and results | none |
 | `platform/identity` | Identifier of an application, place of its program, start of a missing one | shell32, packages |
 | `platform/screens`, `platform/files` | Description of the screens; dialogs to choose a file | user32, comdlg32 |
 | `platform/dropping` | Hears what another program carries over the bars. Reads nothing, accepts nothing | ole32 |
+| `platform/keyboard` | Keys held now, characters of `AltGr` | user32 |
+| `platform/edge` | The wheel, only while the pointer is on an edge that does something | mouse hook |
+| `platform/ask` | Question of `tabspace-cli` to the running TabSpace, and its answer | `WM_COPYDATA` |
 | `platform/startup` | Start with Windows, when the user asks for it | registry |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
 | `platform/gfx`, `icon`, `theme` | Drawing, owned icons, colors of Windows | gdi32, shell32 |
@@ -64,6 +71,11 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/restoring` | A restoration, step by step, its cancellation and its undoing | |
 | `app/automatic` | Rules for the windows that have just opened | |
 | `app/manager`, `pages`, `rule_pages` | Window of the workspaces: elements, then its pages | user32 |
+| `app/run` | **The only place that runs a command**: context, refusal, result | |
+| `app/palette`, `app/hint` | Command palette; short words on the screen | user32 |
+| `app/key_pages`, `app/input_pages` | Pages of the shortcuts, then of the corners, edges and gestures | |
+| `app/pointing` | What the pointer starts | user32 |
+| `app/line` | Answers to `tabspace-cli` | |
 | `app/dock` | Edges of the screen, for a group dragged by its bar | user32, DWM |
 | `app/steer` | Moves a window after the pointer, one request at a time | user32 |
 | `app/bar`, `menu`, `picker`, `rename` | Bar, menus, picker, field for the name of a group | |
@@ -89,7 +101,7 @@ calls `spaces` to bring a window back to its original desktop.
 
 ## Events
 
-No periodic polling at rest. Three global WinEvent hooks (foreground, move, minimize) and three per thread of
+No periodic polling at rest, unless the user turns corners or edges on (below). Three global WinEvent hooks (foreground, move, minimize) and three per thread of
 grouped application. One more, open with Mission Control only, tells which other windows appear and go. Timers fire once:
 
 | Timer | Delay | Use |
@@ -104,6 +116,8 @@ grouped application. One more, open with Mission Control only, tells which other
 | `Overview` | 40 ms | Mission Control: read everything once after a burst of events |
 | `Frame` | 10 ms | Mission Control: next step of a transition, or next live images; stops with them |
 | `Spring` | 450 ms | something in hand rests on a Space |
+| `Pointer` | 30, 80 or 240 ms | corners and edges, **only if they are on**: in a corner, while the mouse moves, at rest |
+| `Gesture` | 15 ms | only while the keys of the gestures are held |
 
 ## Moving a group
 
@@ -188,6 +202,57 @@ changed, no window moves, and TabSpace never receives a pixel.
   goes. It covers the screen meanwhile, so no other tab is seen. If the change of desktop fails, activating the window is
   enough: Windows goes there.
 - **If it cannot be drawn**, the list of Spaces opens instead. Tabs do not depend on it.
+
+## Commands
+
+```
+shortcut   menu   palette   tabspace-cli   corner   edge   gesture
+    └────────┴───────┴──────────┬┴────────────┴───────┴───────┘
+                         Call { id, argument }
+                                 │
+                     App::run(call, context, source)
+                                 │
+           refused, with a reason  ·  done  ·  started  ·  asks for a target
+```
+
+- **`model/command::ALL`** is a constant table without any call to Windows. The palette, the page of the shortcuts, `tabspace-cli command list` and
+  [docs/COMMANDS.md](docs/COMMANDS.md) read it; a test fails if the document differs. An `enum` names the commands in the code, so a command without
+  an action does not compile.
+- **`Context`** is taken when the user acts, before a palette or a menu takes the keyboard: the group in front, its tab, the chosen tabs. The command runs on that,
+  not on what is in front later. It is checked again when the command runs: a group that is gone is a refusal, never another group.
+- **`Source`** changes only how a refusal or a missing target is told, never what the command does. The exceptions are about safety: `tabspace-cli` needs `--yes` to
+  close something, and a corner, an edge or a gesture cannot be given such a command.
+- **To add one**: a line in `ALL`, a branch in `App::run`, then `UPDATE_DOCS=1 cargo test --test commands`. It is then found, listed, bound and called
+  everywhere. Split View and the others to come go through here.
+- **Targets** are kept by an identifier: file of the workspace, GUID of the Space, name of the group. Never by title.
+
+**Command line.** `tabspace-cli` finds the control window of the running program and sends one `WM_COPYDATA`; the answer comes back the same way. The receiver
+checks the size, the text, and that the other process has the same user and session. Nothing is started, listened to on a port, or passed to a shell. A
+named pipe was the other choice: one more thread that waits, for the same service.
+
+## Inputs
+
+**Shortcuts** are `RegisterHotKey` only: Windows finds the keys, and tells when another program has them. There is no keyboard hook, so TabSpace never sees what is
+typed. For an application left alone, the shortcuts are given back to Windows while it is in front: nothing else lets the application receive them.
+Counted: about 1 ms for each.
+
+**Corners** are read by a timer, 4 times a second at rest and 12 while the mouse moves. This is the one accepted exception to "no polling", and it exists only if the user turned
+them on.
+
+| Solution | Why not |
+|---|---|
+| Mouse hook all the time | every movement of every program would wait for TabSpace; a slow moment of TabSpace would slow the mouse |
+| Raw input | wakes TabSpace hundreds of times per second |
+| A tiny window in each corner | takes clicks from what is under it, and does not see a corner covered by another topmost window |
+
+**Edges** need to take the wheel away from the window under the pointer, which only a hook does (`WH_MOUSE_LL`). It exists **only while the pointer is on an edge that does
+something**, in a thread of its own that does nothing else. The first movement away from the edge removes it, in the hook itself. If TabSpace dies, Windows removes it.
+
+**Gestures** start with a registered shortcut, then read the pointer until the keys are released. Mouse buttons are never read nor kept: a gesture with the right button would have
+to hold back each right click of each program, then give it again.
+
+**Coming to the front.** Windows lets a program activate a window only just after an input meant for it. A shortcut is one, a pointer at rest is not. `claim_front` sends an empty
+mouse event (no movement, no button) from TabSpace itself: Windows then accepts. Without it, the `corners` scenario fails.
 
 ## Workspaces
 
@@ -307,6 +372,11 @@ run together, and the new program can give orders to a running 0.1.0. The format
     carries.
 26. **A program that starts is not a window that opens.** Only a window that was not there before, of the same application, joins a group. One that
     was already open belongs to the user.
+27. **One command, one place.** What a shortcut, a menu, the palette or a script does goes through `App::run`. None has its own version.
+28. **No listener stays on the mouse or the keyboard.** The hook of the wheel lives as long as the pointer is on the edge. When in doubt, the input goes to
+    the application.
+29. **What the mouse starts by accident must be harmless**: off by default, never a command that closes, nothing during a drag, over a full screen or while a menu is open.
+30. **No title and no target in a history or a log.** Names of commands only.
 
 ## Dependencies
 

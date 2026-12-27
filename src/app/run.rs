@@ -1,0 +1,508 @@
+//! Does the commands of [`crate::model::command`], for whoever asks: a shortcut, a menu, the palette, the command line, a
+//! corner, an edge or a gesture.
+//!
+//! Always in the same order: what the command acts on, whether it can run now, its target, and only then the operation,
+//! which is the same one whatever the way it was asked. What it acts on is written down when the user asks, and checked
+//! again just before anything changes: a window that closed meanwhile never gives its place to another one.
+
+use super::*;
+use crate::model::command::{Arg, Call, GroupRef, Id, Needs, Takes};
+use crate::model::restore::Options;
+use crate::platform::identity;
+use crate::platform::window::Identity;
+use choosing::{By, Which};
+use pages::Page;
+use profiles::Need;
+use space::{Destination, Reply};
+use windows_sys::Win32::UI::WindowsAndMessaging::{SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE};
+
+/// Who asks for a command.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Source {
+    Keys,
+    Menu,
+    Palette,
+    Line,
+    Corner,
+    Edge,
+    Gesture,
+}
+
+impl Source {
+    /// Whoever asks says nothing more: what is missing is asked in the palette.
+    const fn is_silent(self) -> bool {
+        matches!(self, Self::Keys | Self::Corner | Self::Edge | Self::Gesture)
+    }
+}
+
+/// What a command acts on: the window that was in use when the user asked, or the tab whose menu was opened.
+#[derive(Debug, Clone, Default)]
+pub(super) struct Context {
+    gid: Option<u32>,
+    tab: Option<Identity>,
+    /// Tabs chosen together with it, itself included.
+    chosen: Vec<Identity>,
+}
+
+/// The same, checked: these windows are there, and in this group.
+#[derive(Debug)]
+struct Target {
+    g: usize,
+    w: Win,
+    wins: Vec<Win>,
+}
+
+/// How a command went. A refusal is a sentence for the user.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Outcome {
+    Done,
+    /// Goes on by itself.
+    Started,
+    /// One more question.
+    Ask(Menu),
+}
+
+pub(super) type Ran = Result<Outcome, String>;
+
+fn no<T>(why: &str) -> Result<T, String> {
+    Err(why.to_owned())
+}
+
+/// Colors, sides and sizes have the same words as in the files.
+fn word(arg: Option<&Arg>) -> Result<&str, String> {
+    match arg {
+        Some(Arg::Word(w)) => Ok(w),
+        _ => no("Something must be chosen first."),
+    }
+}
+
+impl Context {
+    pub(super) const fn group(&self) -> Option<u32> {
+        self.gid
+    }
+}
+
+impl App {
+    /// What the keyboard is about: the group in front, if there is one.
+    pub(super) fn context(&self) -> Context {
+        self.front_group().map_or_else(Context::default, |_| self.context_of(root_owner(win::foreground())))
+    }
+
+    /// What the menu of this tab is about.
+    pub(super) fn context_of(&self, w: Win) -> Context {
+        Context {
+            gid: self.group_of(w).map(|g| self.groups[g].id),
+            tab: Identity::of(w),
+            chosen: self.chosen(w).into_iter().filter_map(Identity::of).collect(),
+        }
+    }
+
+    fn target(&self, ctx: &Context) -> Result<Target, String> {
+        let Some(gid) = ctx.gid else { return no("The window in front is not in a group.") };
+        let Some(g) = self.index(gid) else { return no("This group is gone.") };
+        let there = |i: &Identity| i.verified() && self.group_of(i.win) == Some(g);
+        let Some(tab) = ctx.tab.filter(there) else { return no("This tab is gone.") };
+        // In Mission Control, tabs of several groups may be chosen together.
+        let too = |i: &&Identity| there(i) || self.overview.is_some() && i.verified();
+        let wins = ctx.chosen.iter().filter(too).map(|i| i.win).collect();
+        Ok(Target { g, w: tab.win, wins })
+    }
+
+    /// Whether a command could run now, or why not, in words for the user. Changes nothing.
+    pub(super) fn can(&self, id: Id, ctx: &Context) -> Result<(), String> {
+        const NO_SPACES: &str = "Windows does not answer about its virtual desktops.";
+        let c = id.get();
+        let group = matches!(c.needs, Needs::Group | Needs::GroupAndSpaces | Needs::ChosenTabs);
+        let t = if group { Some(self.target(ctx)?) } else { None };
+        if matches!(c.needs, Needs::Spaces | Needs::GroupAndSpaces) && (!self.spaces_ok || self.layout.is_none()) {
+            return no(NO_SPACES);
+        }
+        if c.needs == Needs::ChosenTabs && t.as_ref().is_some_and(|t| t.wins.len() < 2) {
+            return no("Choose several tabs first: Ctrl or Shift, and a click.");
+        }
+        let g = t.as_ref().map(|t| t.g);
+        let alone = |g: usize| !(0..self.groups.len()).any(|o| o != g && self.same_space(o, g));
+        let step = |by: isize| self.space_beside(by).is_none();
+        let why = match id {
+            Id::SplitTabs if t.as_ref().is_some_and(|t| self.whole(t.g, &t.wins)) => {
+                "All the tabs are chosen: nothing would change."
+            }
+            Id::CloseOthers if t.as_ref().is_some_and(|t| self.meant(Which::Others, t.w).is_empty()) => {
+                "There is no other tab, apart from the pinned ones."
+            }
+            Id::TabsToGroup | Id::MergeGroup if g.is_some_and(alone) => "There is no other group in this Space.",
+            Id::GroupToSpace | Id::GroupToNewSpace | Id::TabsToSpace | Id::TabsToNewSpace
+                if g.is_some_and(|g| self.is_busy(g)) =>
+            {
+                "This group is still moving."
+            }
+            Id::ShowBar if g.is_some_and(|g| !self.groups[g].unfolds()) => "The tabs of this group do not hide.",
+            Id::Reform if self.dissolved.is_none() => "No group was dissolved since TabSpace started.",
+            Id::ActivateGroup if self.groups.is_empty() => "There is no group.",
+            Id::NextSpace if step(1) => "This is the last Space.",
+            Id::PreviousSpace if step(-1) => "This is the first Space.",
+            Id::RestoreWorkspace | Id::PreviewWorkspace if self.is_restoring() => "A workspace is being restored.",
+            Id::CancelRestoration if !self.is_restoring() => "No workspace is being restored.",
+            Id::UndoRestoration if self.undo.is_empty() || self.is_restoring() => "There is no restoration to undo.",
+            Id::PauseRules if !self.auto.rules.iter().any(|r| r.on) => "There is no active rule.",
+            Id::HoldInputs if !self.has_inputs() => "No corner, edge or gesture is in use.",
+            _ => return Ok(()),
+        };
+        no(why)
+    }
+
+    /// The Space before or after the present one.
+    fn space_beside(&self, by: isize) -> Option<u128> {
+        let l = self.layout.as_ref()?;
+        let at = l.position(l.current())?.checked_add_signed(by)?;
+        l.desktops().get(at).map(|d| d.id)
+    }
+
+    // --- Targets ------------------------------------------------------------------------------
+
+    /// An open group, by its own number, else by its name if no other has it.
+    pub(super) fn find_group(&self, r: &GroupRef) -> Result<usize, String> {
+        if let Some(g) = self.groups.iter().position(|g| r.key != 0 && g.key == r.key) {
+            return Ok(g);
+        }
+        let named = |g: &&usize| !r.name.is_empty() && crate::model::command::flat(&self.groups[**g].name) == r.name;
+        let all: Vec<usize> = (0..self.groups.len()).collect();
+        match all.iter().filter(named).collect::<Vec<_>>()[..] {
+            [g] => Ok(*g),
+            [] if r.name.is_empty() => no("This group is not open any more."),
+            [] => Err(format!("The group \u{201c}{}\u{201d} is not open.", r.name)),
+            _ => Err(format!("Several groups are named \u{201c}{}\u{201d}.", r.name)),
+        }
+    }
+
+    pub(super) fn find_space(&self, id: u128, name: &str) -> Result<u128, String> {
+        let all: Vec<(u128, &str)> =
+            self.layout.iter().flat_map(Layout::desktops).map(|d| (d.id, d.name.as_str())).collect();
+        session::Space { id, name: name.to_owned() }.find(&all).ok_or_else(|| {
+            if name.is_empty() {
+                "This Space does not exist any more.".into()
+            } else {
+                format!("The Space \u{201c}{name}\u{201d} does not exist any more.")
+            }
+        })
+    }
+
+    /// Tab of an application in a group: the one with this name, else a pinned one, else the one used last.
+    fn find_tab(&self, group: &GroupRef, app: &str, name: &str) -> Result<Win, String> {
+        let g = self.find_group(group)?;
+        let tabs = &self.groups[g].tabs;
+        let same = |w: &Win| identity::app_of(*w).is_some_and(|id| id.key().as_deref() == Some(app));
+        let called = |w: &Win| self.reg.get(*w).is_some_and(|m| crate::model::command::flat(&m.name) == name);
+        let mut all: Vec<Win> = tabs.recent().iter().copied().filter(same).collect();
+        if !name.is_empty() {
+            all.retain(called);
+        }
+        let found = all.iter().find(|w| tabs.is_pinned(**w)).or(all.first()).copied();
+        found.ok_or_else(|| "This tab is not open in its group.".into())
+    }
+
+    fn space_arg(&self, arg: Option<&Arg>) -> Result<u128, String> {
+        match arg {
+            Some(Arg::Space { id, name }) => self.find_space(*id, name),
+            _ => no("A Space must be chosen first."),
+        }
+    }
+
+    fn group_arg(&self, arg: Option<&Arg>) -> Result<usize, String> {
+        match arg {
+            Some(Arg::Group(r)) => self.find_group(r),
+            _ => no("A group must be chosen first."),
+        }
+    }
+
+    /// Another group that can share a frame with group `g`.
+    fn other_group(&self, arg: Option<&Arg>, g: usize) -> Result<u32, String> {
+        match self.group_arg(arg)? {
+            o if o == g => no("This is the same group."),
+            o if !self.same_space(o, g) => no("This group is on another Space."),
+            o => Ok(self.groups[o].id),
+        }
+    }
+
+    fn workspace_arg(arg: Option<&Arg>) -> Result<String, String> {
+        match arg {
+            Some(Arg::Workspace(stem)) if profiles::exists(stem) => Ok(stem.clone()),
+            Some(_) => no("This workspace was deleted."),
+            None => no("A workspace must be chosen first."),
+        }
+    }
+
+    // --- Running ------------------------------------------------------------------------------
+
+    /// Runs a command that a shortcut started. Says why if it cannot.
+    pub(super) fn run_by_keys(&mut self, call: &Call) -> Option<Menu> {
+        let ran = self.run(call, &self.context(), Source::Keys);
+        self.after(ran)
+    }
+
+    /// Shows a refusal, or gives the question to ask.
+    pub(super) fn after(&mut self, ran: Ran) -> Option<Menu> {
+        match ran {
+            Ok(Outcome::Ask(menu)) => return Some(menu),
+            Ok(_) => {}
+            Err(why) if self.overview.is_some() => self.overview_says(why),
+            Err(why) => self.say(&why),
+        }
+        None
+    }
+
+    /// Runs a command on what `ctx` says. The only way in: nothing is done without these checks.
+    pub(super) fn run(&mut self, call: &Call, ctx: &Context, by: Source) -> Ran {
+        self.sweep();
+        let c = call.id.get();
+        self.can(call.id, ctx)?;
+        if c.takes != Takes::Nothing && call.arg.is_none() {
+            // A shortcut without its target asks for it.
+            if by.is_silent() {
+                self.open_palette(Some(call.id), Some(ctx.clone()));
+                return Ok(Outcome::Started);
+            }
+            return Err(format!("A {} must be chosen first.", c.takes.title()));
+        }
+        let ran = self.perform(call, ctx);
+        self.note(&format!("command {} by {by:?}: {}", call.id, if ran.is_ok() { "done" } else { "refused" }));
+        ran.map(|o| if o == Outcome::Done && c.later { Outcome::Started } else { o })
+    }
+
+    fn perform(&mut self, call: &Call, ctx: &Context) -> Ran {
+        let arg = call.arg.as_ref();
+        let target = self.target(ctx);
+        match call.id {
+            // --- Tabs
+            Id::NextTab => self.step(target?.g, Step::Next),
+            Id::PreviousTab => self.step(target?.g, Step::Previous),
+            Id::LastTab => self.recent_tab(target?.g),
+            Id::GoToTab => {
+                let Some(Arg::Place(n)) = arg else { return no("The number of a tab must be given.") };
+                let g = target?.g;
+                let Some(&w) = self.groups[g].tabs.items().get(usize::from(*n) - 1) else {
+                    return Err(format!("This group has no tab number {n}."));
+                };
+                self.select(g, w);
+            }
+            Id::ActivateTab => {
+                let Some(Arg::Tab { group, app, name }) = arg else { return no("A tab must be chosen first.") };
+                let w = self.find_tab(group, app, name)?;
+                return self.go_to_window(w);
+            }
+            Id::MoveTabRight => {
+                let t = target?;
+                self.shift(t.g, t.w, Step::Next);
+            }
+            Id::MoveTabLeft => {
+                let t = target?;
+                self.shift(t.g, t.w, Step::Previous);
+            }
+            Id::ListTabs => return Ok(Outcome::Ask(Menu::Tabs(self.groups[target?.g].id))),
+            Id::TabMenu => {
+                let t = target?;
+                return Ok(Outcome::Ask(Menu::TabKeys(self.groups[t.g].id, t.w)));
+            }
+            Id::RenameTab if self.overview.is_some() => self.overview_rename(Some(target?.w)),
+            Id::RenameTab => self.rename_tab(target?.w),
+            Id::PinTab => {
+                let t = target?;
+                let all = t.wins.iter().all(|&w| self.groups[t.g].tabs.is_pinned(w));
+                self.pin(&t.wins, !all);
+            }
+            Id::ColorTab => {
+                let tint = named(&Tint::ALL, word(arg)?);
+                self.tint_tabs(&target?.wins, tint);
+            }
+            Id::SortTabs => {
+                let (by, down) = word(arg)?.split_once('-').map_or((word(arg)?, false), |w| (w.0, true));
+                let by = match by {
+                    "application" => By::Application,
+                    "use" => By::Use,
+                    _ => By::Name,
+                };
+                self.sort(target?.g, by, down);
+            }
+            Id::SplitTabs => self.split(&target?.wins),
+            Id::TabsToGroup => {
+                let t = target?;
+                let to = self.other_group(arg, t.g)?;
+                self.transfer_all(&t.wins, to, usize::MAX);
+            }
+            Id::TabsToSpace => {
+                let (t, to) = (target?, self.space_arg(arg)?);
+                self.send_tabs(&t.wins, Destination::Known(to));
+            }
+            Id::TabsToNewSpace => self.send_tabs(&target?.wins, Destination::New(String::new())),
+            Id::DetachTab => self.detach_all(&target?.wins),
+            Id::CloseTab => _ = self.reg.close(target?.w, Asked::Menu),
+            Id::CloseChosen => return Ok(self.close_all(target?.wins).map_or(Outcome::Started, Outcome::Ask)),
+            Id::CloseOthers => {
+                let others = self.meant(Which::Others, target?.w);
+                return Ok(self.close_all(others).map_or(Outcome::Started, Outcome::Ask));
+            }
+
+            // --- Groups
+            Id::NewGroup => self.open_picker(None, &[]),
+            Id::ActivateGroup => {
+                let g = self.group_arg(arg)?;
+                return self.go_to_window(self.groups[g].tabs.active());
+            }
+            Id::AddWindows => self.open_picker(Some(self.groups[target?.g].id), &[]),
+            Id::OpenInGroup => {
+                let g = target?.g;
+                let Some(Arg::Application(key)) = arg else { return no("An application must be chosen first.") };
+                let (here, others) = self.known_apps(g);
+                let known = here.into_iter().chain(others).find(|a| a.id.key().as_ref() == Some(key));
+                let Some(app) = known else { return no("This application is not one of those offered.") };
+                self.open_in(self.groups[g].id, app);
+            }
+            Id::RenameGroup if self.overview.is_some() => self.overview_rename(None),
+            Id::RenameGroup => self.rename(target?.g),
+            Id::MergeGroup => {
+                let g = target?.g;
+                let to = self.other_group(arg, g)?;
+                self.merge(self.groups[g].id, to, usize::MAX);
+            }
+            Id::GroupToSpace => {
+                let (g, to) = (target?.g, self.space_arg(arg)?);
+                if self.groups[g].space == to {
+                    return no("The group is already there.");
+                }
+                self.send_to_space(g, Destination::Known(to));
+            }
+            Id::GroupToNewSpace => self.send_to_space(target?.g, Destination::New(String::new())),
+            Id::OnTop => self.change_look(target?.g, |l| l.on_top = !l.on_top),
+            Id::ColorGroup => {
+                let tint = named(&Tint::ALL, word(arg)?);
+                self.change_look(target?.g, |l| l.tint = tint);
+            }
+            Id::Dissolve => self.dissolve(target?.g, Why::Dissolved),
+            Id::Reform => self.reform(),
+
+            // --- Spaces
+            Id::NextSpace => self.space_beside(1).into_iter().for_each(|id| self.go_to_space(id)),
+            Id::PreviousSpace => self.space_beside(-1).into_iter().for_each(|id| self.go_to_space(id)),
+            Id::SwitchSpace => {
+                let id = self.space_arg(arg)?;
+                self.go_to_space(id);
+            }
+            Id::NewSpace => self.new_space(String::new()),
+            Id::Navigator => self.open_navigator(),
+
+            // --- Workspaces
+            Id::Workspaces => self.open_manager(Page::List),
+            Id::SaveWorkspace => self.open_manager(self.new_save()),
+            Id::PreviewWorkspace => {
+                let stem = Self::workspace_arg(arg)?;
+                self.prepare(stem);
+            }
+            Id::RestoreWorkspace => {
+                let stem = Self::workspace_arg(arg)?;
+                // No option: windows that are open, Spaces that exist, and nothing taken from another group.
+                self.survey(Need::Restore { stem, options: Options::default(), now: true });
+            }
+            Id::CancelRestoration => self.cancel_restoration(),
+            Id::UndoRestoration => self.undo_restoration(),
+            Id::Rules => self.open_manager(Page::Rules),
+            Id::PauseRules => self.pause_rules(!self.auto.paused),
+
+            // --- Everything else
+            Id::MissionControl => self.open_overview(),
+            // The group follows its window, as when its own buttons are pressed.
+            Id::MinimizeGroup => self.groups[target?.g].tabs.active().show_async(SW_MINIMIZE),
+            Id::MaximizeGroup => {
+                let g = target?.g;
+                let (active, max) = (self.groups[g].tabs.active(), self.groups[g].maximized);
+                match max {
+                    Some(m) if !active.zoomed() => self.put(g, m.before),
+                    Some(_) => active.show_async(SW_RESTORE),
+                    None => active.show_async(SW_MAXIMIZE),
+                }
+            }
+            Id::ShowDesktop => self.ask(|| Reply::Desktop(Helper::show_desktop())),
+            Id::VerticalTabs => {
+                let usual = self.settings.side;
+                let g = target?.g;
+                let side = match (self.groups[g].stance.side.vertical(), usual.vertical()) {
+                    (true, true) => Some(Side::Top),
+                    (false, false) => Some(Side::Left),
+                    _ => None,
+                };
+                self.change_look(g, |l| l.side = side);
+            }
+            Id::BarSide => {
+                let word = word(arg)?;
+                self.change_look(target?.g, |l| _ = l.read("side", word));
+            }
+            Id::BarSize => {
+                let word = word(arg)?;
+                self.change_look(target?.g, |l| _ = l.read("size", word));
+            }
+            Id::HideBar => {
+                let g = target?.g;
+                let wanted = match self.groups[g].stance.hiding {
+                    Hiding::Always => Hiding::Never,
+                    Hiding::Never => Hiding::Always,
+                };
+                let hiding = (wanted != self.settings.hiding).then_some(wanted);
+                self.change_look(g, |l| l.hiding = hiding);
+            }
+            Id::ShowBar => self.toggle_bar(target?.g),
+            Id::ThemeOf => {
+                let theme = named(&THEMES, word(arg)?).unwrap_or_default();
+                self.set(|s| s.theme = theme);
+            }
+            Id::Quit => self.quit(),
+            Id::Palette => self.open_palette(None, None),
+            Id::ForgetRecent => self.forget_recent(),
+            Id::Shortcuts => self.open_manager(Page::Keys),
+            Id::Inputs => self.open_manager(Page::Inputs),
+            Id::HoldInputs => {
+                self.pause_inputs(!self.pointing.paused);
+                let said = if self.pointing.paused {
+                    "The corners, edges and gestures are paused."
+                } else {
+                    "The corners, edges and gestures work again."
+                };
+                self.say(said);
+            }
+        }
+        Ok(Outcome::Done)
+    }
+
+    /// Brings a window to the front, with its group, wherever it is.
+    pub(super) fn go_to_window(&mut self, w: Win) -> Ran {
+        let Some(id) = Identity::of(w) else { return no("This window is gone.") };
+        let space = self.group_of(w).map_or(0, |g| self.groups[g].space);
+        if space != 0 && space != self.here() && self.spaces_ok {
+            // First the Space, then the window: Windows would go there too, but with whatever was last in front.
+            self.bound_for = Some((space, id));
+            self.ask(move || Reply::Switched(space, Helper::switch(space)));
+            return Ok(Outcome::Started);
+        }
+        self.show_window(w);
+        Ok(Outcome::Done)
+    }
+
+    /// Windows went to desktop `id`, or not. True if a command had asked for it to show a window.
+    pub(super) fn bound(&mut self, id: u128) -> bool {
+        let Some((_, to)) = self.bound_for.take_if(|b| b.0 == id) else { return false };
+        self.layout = Layout::read();
+        if to.verified() {
+            // Without the helper, Windows goes by itself to the desktop of a window that becomes active.
+            self.show_window(to.win);
+        }
+        true
+    }
+
+    fn show_window(&mut self, w: Win) {
+        if let Some(g) = self.group_of(w) {
+            return self.select(g, w);
+        }
+        if w.minimized() {
+            w.unminimize();
+        }
+        w.activate();
+    }
+}

@@ -43,6 +43,8 @@ pub(super) enum Reply {
     /// New desktop, and whether it is now on screen.
     Created(Option<u128>, bool),
     Renamed(bool),
+    /// The desktop itself is shown, or shows its windows again.
+    Desktop(bool),
     /// New desktop, asked for in Mission Control: the user stays where they are.
     Added(Option<u128>),
     Removed(bool),
@@ -380,6 +382,9 @@ impl App {
     pub(super) fn on_reply(&mut self, r: Reply) {
         match r {
             Reply::Switched(id, ok) if self.arrive(id, ok) => {}
+            Reply::Switched(id, _) if self.bound(id) => {}
+            Reply::Desktop(true) => {}
+            Reply::Desktop(false) => self.say("Windows did not show the desktop."),
             Reply::Added(id) => self.space_added(id),
             Reply::Surveyed(need, at) => self.surveyed(need, at),
             Reply::Picked(Some(stem), Some(path)) => self.export(&stem, &path),

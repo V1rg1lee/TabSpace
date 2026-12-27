@@ -32,14 +32,10 @@ impl App {
         self.refresh(g);
     }
 
-    pub(super) fn step(&mut self, s: Step) {
-        let front = root_owner(win::foreground());
-        // Never a group that is not on screen: the keyboard may stay for a moment with a window that just left.
-        if let Some(g) = self.group_of(front).filter(|_| !front.cloaked()) {
-            let next = self.groups[g].tabs.neighbour(s, self.settings.ends);
-            if next != front {
-                self.select(g, next);
-            }
+    pub(super) fn step(&mut self, g: usize, s: Step) {
+        let next = self.groups[g].tabs.neighbour(s, self.settings.ends);
+        if next != root_owner(win::foreground()) {
+            self.select(g, next);
         }
     }
 
@@ -87,6 +83,16 @@ impl App {
             Goal::Frame(f) => !lead.zoomed() && lead.visible_rect().is_none_or(|v| v.close_to(f, 1)),
             Goal::Maximized => lead.zoomed(),
         };
+        // Back from a screen of another density, an application gives itself another size once it has arrived.
+        if let Goal::Frame(f) = l.goal
+            && !there
+            && l.again < 2
+            && !self.reg.rigid(lead)
+            && lead.visible_rect().is_some_and(|v| (v.l - f.l).abs() <= 2 && (v.t - f.t).abs() <= 2)
+        {
+            lead.place(f, ZOrder::Keep);
+            self.groups[g].landing = Some(Landing { again: l.again + 1, ..l });
+        }
         if !there && !lead.hung() && l.since.elapsed() < LANDING {
             return self.arm(g, Timer::Settle, FOLLOW_MS);
         }
@@ -478,13 +484,11 @@ impl App {
         self.arm(g, Timer::Verify, SETTLE_MS);
     }
 
-    /// Moves the active tab by one place in the bar.
-    pub(super) fn shift(&mut self, s: Step) {
-        let front = root_owner(win::foreground());
-        let Some(g) = self.group_of(front) else { return };
+    /// Moves a tab by one place in the bar.
+    pub(super) fn shift(&mut self, g: usize, w: Win, s: Step) {
         let tabs = &mut self.groups[g].tabs;
         let to = tabs.position(tabs.neighbour(s, self.settings.ends)).unwrap_or(0);
-        if tabs.reorder(front, to) {
+        if tabs.reorder(w, to) {
             self.render(g);
             self.save_session();
         }
@@ -521,6 +525,7 @@ impl App {
             x if x == Shared::Asking as usize => return self.show_question(),
             x if x == Shared::Launch as usize => return self.step_launches(),
             x if x == Shared::Rest as usize => return self.carried_rested(),
+            x if x == Shared::Hint as usize => return self.hint = None,
             _ => {}
         }
         let Some(g) = self.index((id >> 2) as u32) else { return };

@@ -377,10 +377,24 @@ pub fn docked_and_back() -> Check {
     let g = together()?;
     ensure!(!g.max && size(g.frame) == size(home), "pulled from the top: {:?} instead of {home:?}", g.frame);
 
-    let left = (m.full.l, m.full.t + 500);
+    // An edge that leads to another screen docks nothing: the other one is used.
+    let shared = Monitor::all().iter().any(|s| s.contains(m.full.l - 1, m.full.t + 500));
+    let (edge, x) = if shared { ("right", m.full.r - 1) } else { ("left", m.full.l) };
+    let side = (x, m.full.t + 500);
+    if shared {
+        let mut h = Hold::on(g.empty_point());
+        h.to((m.full.l, side.1), 16);
+        pause(300);
+        ensure!(!announced(), "a place is announced on the way to another screen");
+        keys(&[VK_ESCAPE]);
+        pause(100);
+        drop(h);
+        let now = together()?.frame;
+        ensure!(now == g.frame, "after Escape on the way to another screen: {now:?} instead of {:?}", g.frame);
+    }
     let mut h = Hold::on(g.empty_point());
-    h.to(left, 16);
-    ensure!(until(announced), "the place on the left is not announced");
+    h.to(side, 16);
+    ensure!(until(announced), "the place on the {edge} is not announced");
     keys(&[VK_ESCAPE]);
     pause(100);
     drop(h);
@@ -388,10 +402,12 @@ pub fn docked_and_back() -> Check {
     ensure!(now == g.frame && !announced(), "after Escape at the edge: {now:?} instead of {:?}", g.frame);
 
     let mut h = Hold::on(g.empty_point());
-    h.to(left, 16);
+    h.to(side, 16);
     h.rest();
     let half = together()?.frame;
-    ensure!((half.l, half.b, half.r) == (m.work.l, m.work.b, m.work.l + m.work.w() / 2), "not the left half: {half:?}");
+    let middle = m.work.l + m.work.w() / 2;
+    let (l, r) = if shared { (middle, m.work.r) } else { (m.work.l, middle) };
+    ensure!((half.l, half.b, half.r) == (l, m.work.b, r), "not the {edge} half: {half:?}");
     let (x, y) = one()?.tab_point(0);
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");

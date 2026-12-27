@@ -1,8 +1,10 @@
 //! Settings: a `key = value` text file, readable and editable by hand.
 
 use crate::model::bar::{BarSize, Hiding, Side, Stance};
+use crate::model::command::{ALL, Arg, Call, Command, Id};
+use crate::model::input::{Binding, Held, Kind, Quiet, Trigger};
 use crate::model::look::{HIDINGS, Look, SIDES, SIZES, Tint, name_of as name, named};
-use crate::model::shortcut::{Action, Shortcut};
+use crate::model::shortcut::Shortcut;
 use crate::model::tabs::Ends;
 
 /// Colors of the interface.
@@ -49,6 +51,51 @@ pub enum Screen {
     Active,
 }
 
+/// Screens whose corners and edges are looked at.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Screens {
+    #[default]
+    All,
+    /// Only the main one, which has the clock.
+    Main,
+}
+
+/// Time to rest in a corner, in milliseconds. Less would start things on the way to a button.
+const DELAY: std::ops::RangeInclusive<u32> = 150..=3000;
+/// Length of a gesture, in logical pixels.
+const DISTANCE: std::ops::RangeInclusive<i32> = 30..=600;
+
+/// What the mouse may start. All of it is off until the user turns it on.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Inputs {
+    pub corners: bool,
+    pub corner_delay: u32,
+    /// Keys to hold for a corner to do something.
+    pub corner_keys: Held,
+    pub edges: bool,
+    pub edge_keys: Held,
+    /// Corners and edges.
+    pub screens: Screens,
+    /// Shortcut held during a gesture. Without one, there is no gesture.
+    pub gesture_keys: Option<Shortcut>,
+    pub gesture_distance: i32,
+}
+
+impl Default for Inputs {
+    fn default() -> Self {
+        Self {
+            corners: false,
+            corner_delay: 400,
+            corner_keys: Held::default(),
+            edges: false,
+            edge_keys: Held::default(),
+            screens: Screens::default(),
+            gesture_keys: None,
+            gesture_distance: 80,
+        }
+    }
+}
+
 /// Complete settings. Unknown lines are kept as they are.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Settings {
@@ -62,8 +109,10 @@ pub struct Settings {
     pub close_button: CloseButton,
     pub regroup: Regroup,
     pub hotkeys: bool,
-    /// Shortcut of each action of [`Action::ALL`], in the same order.
-    shortcuts: [Option<Shortcut>; Action::ALL.len()],
+    /// Shortcuts of the commands that have a line of their own, in the order of [`ALL`].
+    shortcuts: Vec<(Id, Option<Shortcut>)>,
+    /// Everything else that starts a command.
+    bindings: Vec<Binding>,
     /// Keys that, held with a digit from 1 to 9, go to that tab. Kept as the shortcut of tab 1.
     tab_keys: Option<Shortcut>,
     /// What the next tab is, once at the last one.
@@ -77,11 +126,24 @@ pub struct Settings {
     pub screen: Screen,
     /// Short transitions in Mission Control. Those of Windows must be on too.
     pub animations: bool,
+    pub inputs: Inputs,
+    /// Applications left alone by some kinds of input, sorted by name.
+    quiet: Vec<Quiet>,
+    /// The palette remembers the commands last used, by name only.
+    pub recent: bool,
     /// Names of executables in lower case, sorted.
     excluded: Vec<String>,
     /// Colors of the tabs of an application, by name of executable in lower case, sorted.
     tints: Vec<(String, Tint)>,
     unknown: Vec<String>,
+}
+
+/// Who has a shortcut in TabSpace.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Use {
+    Command(Call),
+    TabNumber(u16),
+    Gestures,
 }
 
 impl Default for Settings {
@@ -95,7 +157,8 @@ impl Default for Settings {
             close_button: CloseButton::default(),
             regroup: Regroup::default(),
             hotkeys: true,
-            shortcuts: Action::ALL.map(|a| Shortcut::parse(a.2)),
+            shortcuts: keyed().map(|(c, _)| (c.id, Shortcut::parse(c.shortcut))).collect(),
+            bindings: Vec::new(),
             tab_keys: None,
             ends: Ends::default(),
             follow: false,
@@ -103,6 +166,9 @@ impl Default for Settings {
             previews: true,
             screen: Screen::default(),
             animations: true,
+            inputs: Inputs::default(),
+            quiet: Vec::new(),
+            recent: true,
             excluded: Vec::new(),
             tints: Vec::new(),
             unknown: Vec::new(),
@@ -110,12 +176,17 @@ impl Default for Settings {
     }
 }
 
+/// Commands whose shortcut has a line of its own, and the name of this line. All but one are those of 0.5.1.
+fn keyed() -> impl Iterator<Item = (&'static Command, &'static str)> {
+    ALL.iter().filter_map(|c| Some((c, c.key?)))
+}
+
 /// Name of an executable in lower case, from a full path or a simple name.
 fn exe_name(path: &str) -> String {
     path.rsplit(['\\', '/']).next().unwrap_or(path).trim().to_lowercase()
 }
 
-const THEMES: [(&str, ThemeChoice); 3] =
+pub const THEMES: [(&str, ThemeChoice); 3] =
     [("system", ThemeChoice::System), ("light", ThemeChoice::Light), ("dark", ThemeChoice::Dark)];
 const CLOSE_BUTTONS: [(&str, CloseButton); 3] =
     [("active", CloseButton::Active), ("hover", CloseButton::Hover), ("never", CloseButton::Never)];
@@ -123,6 +194,7 @@ const REGROUPS: [(&str, Regroup); 3] =
     [("applications", Regroup::Applications), ("same-windows", Regroup::SameWindows), ("no", Regroup::Never)];
 const ENDS: [(&str, Ends); 2] = [("yes", Ends::Wrap), ("no", Ends::Stop)];
 const SCREENS: [(&str, Screen); 2] = [("pointer", Screen::Pointer), ("active-window", Screen::Active)];
+const SCREENS_USED: [(&str, Screens); 2] = [("all", Screens::All), ("main", Screens::Main)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
 
 /// Words of version 0.1.0, still understood so that existing files keep their meaning. Never written.
@@ -152,9 +224,19 @@ fn read<T: Copy>(table: &[(&str, T)], word: &str, into: &mut T) -> bool {
     found.is_some()
 }
 
+/// Takes a value that may be refused.
+fn take<T>(new: Option<T>, into: &mut T) -> bool {
+    let ok = new.is_some();
+    if let Some(v) = new {
+        *into = v;
+    }
+    ok
+}
+
 impl Settings {
     pub fn parse(text: &str) -> Self {
         let mut s = Self::default();
+        let mut palette = false;
         for line in text.trim_start_matches('\u{feff}').lines().map(str::trim) {
             if line.is_empty() || line.starts_with('#') {
                 continue;
@@ -199,16 +281,40 @@ impl Settings {
                     s.exclude(value);
                     true
                 }
-                name => s.set_shortcut(name, word),
+                "bind" => Binding::parse(value).map(|b| s.bind(b)).is_some(),
+                "corners" => read(&SWITCH, word, &mut s.inputs.corners),
+                "corner-delay" => take(word.parse().ok().filter(|d| DELAY.contains(d)), &mut s.inputs.corner_delay),
+                "corner-keys" => take(Held::parse(word), &mut s.inputs.corner_keys),
+                "edges" => read(&SWITCH, word, &mut s.inputs.edges),
+                "edge-keys" => take(Held::parse(word), &mut s.inputs.edge_keys),
+                "corner-screens" => read(&SCREENS_USED, word, &mut s.inputs.screens),
+                "gesture-keys" => {
+                    let keys = Shortcut::parse(word);
+                    take((keys.is_some() || word == "none").then_some(keys), &mut s.inputs.gesture_keys)
+                }
+                "gesture-distance" => {
+                    take(word.parse().ok().filter(|d| DISTANCE.contains(d)), &mut s.inputs.gesture_distance)
+                }
+                "quiet" => Quiet::parse(value).map(|q| s.set_quiet(q)).is_some(),
+                "recent-commands" => read(&SWITCH, word, &mut s.recent),
+                name => {
+                    palette |= Some(name) == Id::Palette.get().key;
+                    s.set_shortcut(name, word)
+                }
             };
             if !known {
                 s.unknown.push(line.to_owned());
             }
         }
+        // A file of an earlier version says nothing about the palette. What the user chose keeps its keys.
+        if !palette && s.shortcut(Id::Palette).is_some_and(|k| s.used_by(k).len() > 1) {
+            s.assign(&Id::Palette.into(), None);
+        }
         s
     }
 
     pub fn to_text(&self) -> String {
+        let i = &self.inputs;
         let mut t = format!(
             "# TabSpace settings. Read at startup.\n\
              # theme: system, light, dark\ntheme = {}\n\
@@ -229,6 +335,18 @@ impl Settings {
              # Shortcuts, such as Ctrl+Alt+Right or Win+F6, or none. They need Ctrl, Alt or Win, or a key from F1 to F24.\n\
              {}\
              # tab-keys, such as Ctrl+Win: held with a digit from 1 to 9, they go to that tab. Or none\ntab-keys = {}\n\
+             # One line `bind = Ctrl+Alt+F5 workspaces.restore coding-1` per other shortcut: `tabspace-cli command list` gives\n\
+             # the commands. Instead of keys: corner-top-left, wheel-left-up (wheel on the left edge), gesture-right\n\
+             # corners of the screen: yes, no\ncorners = {}\n\
+             # corner-delay, in milliseconds, from 150 to 3000\ncorner-delay = {}\n\
+             # corner-keys to hold, such as Ctrl, or none\ncorner-keys = {}\n\
+             # edges of the screen, with the wheel: yes, no\nedges = {}\n\
+             edge-keys = {}\n\
+             # corner-screens, for the corners and the edges: all, main\ncorner-screens = {}\n\
+             # gesture-keys: shortcut to hold while the mouse moves, or none\ngesture-keys = {}\n\
+             # gesture-distance, from 30 to 600\ngesture-distance = {}\n\
+             # recent-commands: the palette shows the last ones first. Only their names are kept\nrecent-commands = {}\n\
+             # One line `quiet = program.exe shortcuts corners edges gestures` per application left alone by some of them.\n\
              # One line `color = program.exe blue` per application whose tabs have a color.\n\
              # One line `exclude = program.exe` per application never to be grouped.\n",
             name(&THEMES, &self.theme),
@@ -245,9 +363,24 @@ impl Settings {
             name(&SWITCH, &self.previews),
             name(&SCREENS, &self.screen),
             name(&SWITCH, &self.animations),
-            Action::ALL.map(|a| format!("{} = {}\n", a.1, self.keys(a.0))).concat(),
+            keyed().map(|(c, key)| format!("{key} = {}\n", self.keys(c.id))).collect::<String>(),
             self.tab_keys.map_or_else(|| "none".to_owned(), |k| k.to_string().trim_end_matches("+1").to_owned()),
+            name(&SWITCH, &i.corners),
+            i.corner_delay,
+            i.corner_keys,
+            name(&SWITCH, &i.edges),
+            i.edge_keys,
+            name(&SCREENS_USED, &i.screens),
+            i.gesture_keys.map_or_else(|| "none".to_owned(), |k| k.to_string()),
+            i.gesture_distance,
+            name(&SWITCH, &self.recent),
         );
+        for b in &self.bindings {
+            t += &format!("bind = {b}\n");
+        }
+        for q in &self.quiet {
+            t += &format!("quiet = {q}\n");
+        }
         for (app, tint) in &self.tints {
             t += &format!("color = {app} {}\n", name(&Tint::ALL, tint));
         }
@@ -260,20 +393,117 @@ impl Settings {
         t
     }
 
-    pub fn shortcut(&self, a: Action) -> Option<Shortcut> {
-        self.shortcuts[a as usize]
+    // --- What starts a command ----------------------------------------------------------------
+
+    /// Shortcut of a command without a target.
+    pub fn shortcut(&self, id: Id) -> Option<Shortcut> {
+        self.keys_of(&id.into())
     }
-    /// Shortcut of an action as text, `none` without one.
-    pub fn keys(&self, a: Action) -> String {
-        self.shortcut(a).map_or_else(|| "none".to_owned(), |s| s.to_string())
+    /// The same as text, `none` without one.
+    pub fn keys(&self, id: Id) -> String {
+        self.shortcut(id).map_or_else(|| "none".to_owned(), |s| s.to_string())
+    }
+    pub fn keys_of(&self, call: &Call) -> Option<Shortcut> {
+        let own = || self.shortcuts.iter().find(|k| k.0 == call.id && call.arg.is_none()).and_then(|k| k.1);
+        own().or_else(|| self.bindings.iter().filter(|b| b.call == *call).find_map(|b| b.trigger.keys()))
+    }
+    /// Every shortcut and what it starts, apart from the numbers of the tabs.
+    pub fn shortcuts(&self) -> impl Iterator<Item = (Shortcut, Call)> + '_ {
+        let own = self.shortcuts.iter().filter_map(|&(id, k)| Some((k?, id.into())));
+        own.chain(self.bindings.iter().filter_map(|b| Some((b.trigger.keys()?, b.call.clone()))))
+    }
+    pub fn bindings(&self) -> &[Binding] {
+        &self.bindings
+    }
+    /// Every shortcut, with the numbers of the tabs and the key of the gestures.
+    pub fn every_shortcut(&self) -> Vec<(Shortcut, Use)> {
+        let mut out: Vec<(Shortcut, Use)> = self.shortcuts().map(|(k, c)| (k, Use::Command(c))).collect();
+        out.extend((1..=9).filter_map(|n| Some((self.tab_shortcut(n)?, Use::TabNumber(n)))));
+        out.extend(self.inputs.gesture_keys.map(|k| (k, Use::Gestures)));
+        out
+    }
+    /// What this shortcut starts: more than one is a mistake. The gestures and the tabs count too, in words.
+    pub fn used_by(&self, keys: Shortcut) -> Vec<Use> {
+        self.every_shortcut().into_iter().filter(|s| s.0 == keys).map(|s| s.1).collect()
+    }
+    /// Shortcut of anything that can have one.
+    pub fn keys_for(&self, what: &Use) -> Option<Shortcut> {
+        match what {
+            Use::Command(call) => self.keys_of(call),
+            Use::TabNumber(_) => self.tab_shortcut(1),
+            Use::Gestures => self.inputs.gesture_keys,
+        }
+    }
+    /// Gives it another shortcut, or none. For the numbers of the tabs, the one of tab 1.
+    pub fn give(&mut self, what: &Use, keys: Option<Shortcut>) {
+        match what {
+            Use::Command(call) => self.assign(call, keys),
+            Use::TabNumber(_) => self.tab_keys = keys,
+            Use::Gestures => self.inputs.gesture_keys = keys,
+        }
+    }
+    /// Every command gets the shortcut of a new installation, unless something with a target has it. What leads to one
+    /// target stays.
+    pub fn default_shortcuts(&mut self) {
+        let own = |b: &Binding| b.trigger.keys().is_some() && b.call.arg.is_none();
+        self.bindings.retain(|b| !own(b));
+        self.shortcuts.iter_mut().for_each(|s| s.1 = None);
+        for (c, _) in keyed() {
+            let keys = Shortcut::parse(c.shortcut).filter(|k| self.used_by(*k).is_empty());
+            self.assign(&c.id.into(), keys);
+        }
+    }
+    /// Command started by a corner, an edge or a gesture.
+    pub fn started_by(&self, t: Trigger) -> Option<&Call> {
+        self.bindings.iter().find(|b| b.trigger == t).map(|b| &b.call)
+    }
+    /// Gives a command another shortcut, or none.
+    pub fn assign(&mut self, call: &Call, keys: Option<Shortcut>) {
+        self.bindings.retain(|b| b.trigger.keys().is_none() || b.call != *call);
+        if let Some(own) = self.shortcuts.iter_mut().find(|k| k.0 == call.id && call.arg.is_none()) {
+            own.1 = keys;
+        } else if let Some(k) = keys {
+            self.bindings.push(Binding { trigger: Trigger::Keys(k), call: call.clone() });
+        }
+    }
+    /// Adds a binding. A corner, an edge or a gesture starts only one thing.
+    pub fn bind(&mut self, b: Binding) {
+        let same = |o: &Binding| *o == b || b.trigger.keys().is_none() && o.trigger == b.trigger;
+        self.bindings.retain(|o| !same(o));
+        self.bindings.push(b);
+    }
+    pub fn unbind(&mut self, t: Trigger) {
+        self.bindings.retain(|b| b.trigger != t);
+    }
+    /// The workspace was deleted: nothing must open another one that would take its place.
+    pub fn forget_workspace(&mut self, stem: &str) {
+        self.bindings.retain(|b| !matches!(&b.call.arg, Some(Arg::Workspace(s)) if s == stem));
     }
     fn set_shortcut(&mut self, name: &str, word: &str) -> bool {
-        let Some(i) = Action::ALL.iter().position(|a| a.1 == name) else { return false };
+        let Some((c, _)) = keyed().find(|k| k.1 == name) else { return false };
         let new = Shortcut::parse(word);
         if new.is_some() || word == "none" {
-            self.shortcuts[i] = new;
+            self.assign(&c.id.into(), new);
         }
         new.is_some() || word == "none"
+    }
+
+    // --- Applications left alone --------------------------------------------------------------
+
+    pub fn quiet(&self) -> &[Quiet] {
+        &self.quiet
+    }
+    /// True if the application with this name is left alone by this kind of input.
+    pub fn is_quiet(&self, app: &str, kind: Kind) -> bool {
+        self.quiet.iter().any(|q| q.app == app && q.has(kind))
+    }
+    /// Takes the place of what was known of this application. Without any kind, nothing is left of it.
+    pub fn set_quiet(&mut self, q: Quiet) {
+        self.quiet.retain(|o| o.app != q.app);
+        if !q.is_empty() {
+            let at = self.quiet.partition_point(|o| o.app < q.app);
+            self.quiet.insert(at, q);
+        }
     }
 
     /// Shortcut of tab `n`, from 1 to 9.
@@ -350,8 +580,8 @@ mod tests {
     fn shortcuts_can_be_changed_removed_and_survive_a_mistake() {
         let s = Settings::parse("next-tab = win+alt+pagedown\nspaces = none\nquit = Q\nwrap = no\n");
         let keys = |a| s.keys(a);
-        assert_eq!((keys(Action::NextTab), keys(Action::Spaces)), ("Alt+Win+PageDown".into(), "none".into()));
-        assert_eq!(keys(Action::Quit), "Ctrl+Alt+Shift+Q", "a letter alone is refused");
+        assert_eq!((keys(Id::NextTab), keys(Id::Navigator)), ("Alt+Win+PageDown".into(), "none".into()));
+        assert_eq!(keys(Id::Quit), "Ctrl+Alt+Shift+Q", "a letter alone is refused");
         assert!(s.to_text().contains("quit = Q"), "and stays in the file for the user to see");
         assert_eq!(s.ends, Ends::Stop);
         assert_eq!(Settings::parse(&s.to_text()), s);
@@ -369,11 +599,8 @@ mod tests {
     fn a_file_of_0_3_0_opens_mission_control_with_its_defaults() {
         let old = "spaces = Ctrl+Alt+Up\nquit = none\n";
         let s = Settings::parse(old);
-        assert_eq!((s.keys(Action::Spaces), s.keys(Action::Quit)), ("Ctrl+Alt+Up".into(), "none".into()));
-        assert_eq!(
-            (s.keys(Action::MissionControl), s.screen, s.animations),
-            ("Ctrl+Alt+M".into(), Screen::Pointer, true)
-        );
+        assert_eq!((s.keys(Id::Navigator), s.keys(Id::Quit)), ("Ctrl+Alt+Up".into(), "none".into()));
+        assert_eq!((s.keys(Id::MissionControl), s.screen, s.animations), ("Ctrl+Alt+M".into(), Screen::Pointer, true));
         let s = Settings::parse("mission-control-screen = active-window\nanimations = no\n");
         assert_eq!((s.screen, s.animations), (Screen::Active, false));
         assert_eq!(Settings::parse(&s.to_text()), s);
@@ -385,7 +612,7 @@ mod tests {
         let look = Look::default();
         let want = Stance { side: Side::Top, size: BarSize::Compact, hiding: Hiding::Never, column: 200 };
         assert_eq!((s.stance(&look), s.close_button), (want, CloseButton::Active));
-        assert_eq!((s.tab_shortcut(1), s.shortcut(Action::RecentTab), s.app_tint("a.exe")), (None, None, None));
+        assert_eq!((s.tab_shortcut(1), s.shortcut(Id::LastTab), s.app_tint("a.exe")), (None, None, None));
         assert_eq!(Settings::parse(&s.to_text()), s);
     }
 
@@ -430,5 +657,110 @@ mod tests {
         assert_eq!(s.excluded().len(), 1);
         s.include("DISCORD.exe");
         assert!(!s.excludes("discord.exe"));
+    }
+
+    #[test]
+    fn a_file_of_0_5_1_gets_the_palette_and_nothing_else() {
+        let old = "next-tab = Ctrl+Alt+Right\nnew-group = Ctrl+Alt+G\npin-tab = Ctrl+Alt+F8\ntab-keys = none\n";
+        let s = Settings::parse(old);
+        assert_eq!((s.keys(Id::Palette), s.keys(Id::PinTab)), ("Ctrl+Alt+P".into(), "Ctrl+Alt+F8".into()));
+        assert_eq!((s.inputs.clone(), s.bindings().len()), (Inputs::default(), 0));
+        assert!(!s.inputs.corners && !s.inputs.edges && s.inputs.gesture_keys.is_none(), "nothing new by itself");
+        assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+
+    #[test]
+    fn the_palette_never_takes_a_shortcut_of_the_user() {
+        let s = Settings::parse("rename-tab = Ctrl+Alt+P\n");
+        assert_eq!((s.keys(Id::Palette), s.keys(Id::RenameTab)), ("none".into(), "Ctrl+Alt+P".into()));
+        let again = Settings::parse(&s.to_text());
+        assert_eq!(again, s, "and it stays so");
+        // Written by hand, both are the choice of the user: kept, and shown as a conflict.
+        let s = Settings::parse("rename-tab = Ctrl+Alt+P\npalette = Ctrl+Alt+P\n");
+        assert_eq!(s.used_by(s.shortcut(Id::Palette).expect("kept")).len(), 2);
+    }
+
+    #[test]
+    fn a_command_with_a_target_has_its_own_shortcut() {
+        let mut s = Settings::parse(
+            "bind = Ctrl+Alt+F1 workspaces.restore coding-1\nbind = Ctrl+Alt+F2 workspaces.restore mail-1\n\
+             bind = corner-top-left palette.open\nbind = corner-top-left mission-control.open\n\
+             bind = Ctrl+Alt+F3 tabs.fly\n",
+        );
+        let restore = |stem: &str| Call::with(Id::RestoreWorkspace, Arg::Workspace(stem.into()));
+        let keys = |s: &Settings, c: &Call| s.keys_of(c).map(|k| k.to_string());
+        assert_eq!(keys(&s, &restore("mail-1")).as_deref(), Some("Ctrl+Alt+F2"));
+        let corner = Trigger::parse("corner-top-left").expect("valid");
+        assert_eq!(s.started_by(corner), Some(&Id::MissionControl.into()), "one command for a corner");
+        assert!(s.to_text().contains("bind = Ctrl+Alt+F3 tabs.fly"), "kept for the user to see");
+        assert_eq!(Settings::parse(&s.to_text()), s);
+        s.assign(&restore("mail-1"), Shortcut::parse("Ctrl+Alt+F9"));
+        assert_eq!(keys(&s, &restore("mail-1")).as_deref(), Some("Ctrl+Alt+F9"));
+        s.forget_workspace("mail-1");
+        assert_eq!((keys(&s, &restore("mail-1")), keys(&s, &restore("coding-1")).is_some()), (None, true));
+        s.assign(&Id::NextTab.into(), None);
+        s.unbind(corner);
+        assert_eq!((s.keys(Id::NextTab), s.started_by(corner)), ("none".into(), None));
+    }
+
+    #[test]
+    fn a_shortcut_used_twice_is_seen() {
+        let s = Settings::parse("tab-keys = ctrl+win\npin-tab = ctrl+win+3\ngesture-keys = ctrl+win+3\n");
+        let keys = Shortcut::parse("Ctrl+Win+3").expect("valid");
+        assert_eq!(s.used_by(keys), [Use::Command(Id::PinTab.into()), Use::TabNumber(3), Use::Gestures]);
+        assert!(s.used_by(Shortcut::parse("Ctrl+Alt+F9").expect("valid")).is_empty());
+    }
+
+    #[test]
+    fn the_inputs_are_read_back_and_kept_within_reason() {
+        let text = "corners = yes\ncorner-delay = 700\ncorner-keys = ctrl\nedges = yes\nedge-keys = ctrl+shift\n\
+                    corner-screens = main\ngesture-keys = ctrl+alt+z\ngesture-distance = 120\nrecent-commands = no\n\
+                    quiet = my game.exe corners shortcuts\n";
+        let s = Settings::parse(text);
+        let i = &s.inputs;
+        assert!(i.corners && i.edges && !s.recent && i.corner_keys.ctrl && i.edge_keys.shift);
+        assert_eq!((i.corner_delay, i.gesture_distance, i.screens), (700, 120, Screens::Main));
+        assert!(s.is_quiet("my game.exe", Kind::Corners) && !s.is_quiet("my game.exe", Kind::Edges));
+        assert_eq!(Settings::parse(&s.to_text()), s);
+        let bad = Settings::parse("corner-delay = 0\ngesture-distance = 9999\ncorner-keys = maybe\ngesture-keys = z\n");
+        assert_eq!(bad.inputs, Inputs::default());
+        assert!(bad.to_text().contains("gesture-keys = z"), "kept for the user to see");
+        let mut s = s;
+        s.set_quiet(Quiet::new("My Game.exe", &[]));
+        assert!(s.quiet().is_empty());
+    }
+
+    #[test]
+    fn the_default_shortcuts_come_back_and_targets_stay() {
+        let keys = |t: &str| Shortcut::parse(t).expect(t);
+        let mut s = Settings::default();
+        s.assign(&Id::NextTab.into(), None);
+        s.assign(&Id::NewGroup.into(), Some(keys("F9")));
+        s.assign(&Id::ShowDesktop.into(), Some(keys("F8")));
+        let to = Call::with(Id::RestoreWorkspace, Arg::Workspace("dev".into()));
+        // It has the default keys of Mission Control.
+        s.assign(&Id::MissionControl.into(), None);
+        s.assign(&to, Some(keys("Ctrl+Alt+M")));
+        s.default_shortcuts();
+        assert_eq!(s.keys(Id::NextTab), "Ctrl+Alt+Right");
+        assert_eq!(s.keys(Id::NewGroup), "Ctrl+Alt+G");
+        assert_eq!((s.shortcut(Id::ShowDesktop), s.shortcut(Id::MissionControl)), (None, None));
+        assert_eq!(s.keys_of(&to), Some(keys("Ctrl+Alt+M")));
+        s.unbind(Trigger::Keys(keys("Ctrl+Alt+M")));
+        s.default_shortcuts();
+        assert_eq!(s, Settings::default());
+    }
+
+    #[test]
+    fn anything_can_be_given_keys() {
+        let k = Shortcut::parse("Ctrl+Win+1");
+        let mut s = Settings::default();
+        for what in [Use::Command(Id::NewSpace.into()), Use::TabNumber(1), Use::Gestures] {
+            s.give(&what, k);
+            assert_eq!(s.keys_for(&what), k);
+            assert_eq!(Settings::parse(&s.to_text()), s);
+            s.give(&what, None);
+        }
+        assert_eq!(s, Settings::default());
     }
 }

@@ -1,6 +1,7 @@
 //! Workspace manager: what its pages say, and what their buttons do.
 
 use super::*;
+use crate::model::input::Trigger;
 use crate::model::profile::{ICONS, Profile, Set};
 use crate::model::restore::{Lack, Options, Seat, Where};
 use crate::model::rules::Action as Wish;
@@ -33,6 +34,29 @@ pub(super) enum Page {
     Rule(Box<Written>),
     /// Application it is about.
     Apps(Box<Written>),
+    /// Every command and its shortcut.
+    Keys,
+    /// One of them, being changed.
+    Key(Box<key_pages::Draft>),
+    /// Asks before giving the default shortcuts back.
+    KeysReset,
+    /// What a shortcut of this command leads to, or what this corner, edge or gesture starts with it.
+    Targets(Id, Option<Trigger>),
+    /// Corners, edges and gestures.
+    Inputs,
+    /// What one of them starts.
+    Start(Trigger),
+    /// Applications, and what they are left alone by.
+    Alone,
+    /// One of them.
+    Quiet(String),
+}
+
+impl Page {
+    /// Nothing comes before it.
+    pub(super) const fn is_first(&self) -> bool {
+        matches!(self, Self::List | Self::Keys | Self::Inputs)
+    }
 }
 
 /// What a name typed over the manager is for.
@@ -60,6 +84,8 @@ pub(super) enum Act {
     /// Types the name of the group of a rule.
     GroupName,
     Rule(Change),
+    Key(key_pages::Change),
+    Input(input_pages::Change),
     /// Adds the rules that a workspace carries to the others.
     AddRules(String),
     RenameProfile(String),
@@ -136,6 +162,14 @@ impl App {
             Page::Rules => self.rules_page(s),
             Page::Rule(d) => self.rule_page(d, s),
             Page::Apps(d) => self.apps_page(d, s),
+            Page::Keys => self.keys_page(&m.sought, m.only, s),
+            Page::Key(d) => self.key_page(d, s),
+            Page::KeysReset => self.keys_reset_page(s),
+            Page::Targets(id, t) => self.targets_page(*id, *t, s),
+            Page::Inputs => self.inputs_page(s),
+            Page::Start(t) => self.start_page(*t, s),
+            Page::Alone => self.alone_page(s),
+            Page::Quiet(app) => self.quiet_page(app, s),
         }
     }
 
@@ -197,6 +231,14 @@ impl App {
             Extra::button("Export\u{2026}", Act::Export(of())),
             Extra::button("Delete\u{2026}", Act::Show(Page::Delete(of()))),
         ]);
+        s.head("Shortcuts");
+        let keys = |s: &mut Sheet<'_>, id: Id, text: &str, detail: &str| {
+            let what = Use::Command(Call::with(id, Arg::Workspace(of())));
+            let keys = self.keys_text(&what);
+            s.row("\u{e765}", text, detail, Some(key_pages::edit(what)), Vec::new()).keys = keys;
+        };
+        keys(s, Id::PreviewWorkspace, "Open it", "Shows what would move, start and be created, and asks.");
+        keys(s, Id::RestoreWorkspace, "Put its windows back at once", "Only those that are open. Starts nothing.");
         s.head("When it is restored");
         let text = "Offer to start the applications that are missing";
         s.toggle(p.launch, text, "Only those ticked below. You see the list first.", Act::Launch(of(), !p.launch));
@@ -418,16 +460,18 @@ impl App {
                     Page::Rule(_) => Page::Rules,
                     Page::Apps(d) if d.rule.id.program.is_empty() => Page::Rules,
                     Page::Apps(d) => Page::Rule(d),
+                    Page::Key(d) if d.what == Use::Gestures => Page::Inputs,
+                    Page::Key(_) | Page::KeysReset => Page::Keys,
+                    Page::Start(_) | Page::Alone => Page::Inputs,
+                    Page::Quiet(_) => Page::Alone,
+                    Page::Targets(_, Some(t)) => Page::Start(t),
+                    Page::Targets(id, None) => Page::Key(Box::new(key_pages::Draft::of(Use::Command(id.into())))),
                     _ => Page::List,
                 });
             }
             Act::Close => self.close_manager(),
             Act::Show(p) => self.turn_to(p),
-            Act::Prepare(stem) => {
-                let Some(p) = self.manager.as_ref().and_then(|m| m.stored(&stem)) else { return };
-                let options = Options { launch: p.launch, create: p.create_spaces, regroup: false };
-                self.survey(Need::Restore { stem, options, now: false });
-            }
+            Act::Prepare(stem) => self.prepare(stem),
             Act::Import => self.ask(|| space::Reply::Picked(None, files::ask(None))),
             Act::Export(stem) => {
                 let Some(name) = self.manager.as_ref().and_then(|m| m.stored(&stem)).map(|p| p.name.clone()) else {
@@ -440,6 +484,8 @@ impl App {
             Act::GroupName => self.type_name(Field::Group),
             Act::RenameProfile(stem) => self.type_name(Field::Profile(stem)),
             Act::Rule(change) => self.change_rule(change),
+            Act::Key(change) => self.change_keys(change),
+            Act::Input(change) => self.change_inputs(change),
             Act::AddRules(stem) => {
                 if let Some(p) = self.stored(&stem) {
                     self.add_rules(p.rules);

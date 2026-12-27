@@ -1,26 +1,45 @@
-# Status on 27 December 2026, version 0.5.1
+# Status on 27 December 2026, version 0.5.2
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. New: everything that is done every day with tabs, from pinned tabs to bars on the four
-sides. Guide: [Tabs](TABS.md). What is missing before a public alpha: [Ready for an alpha?](READINESS.md).
+TabSpace can be **tried daily**, keeping the P1 items below in mind. New: every action has a name, and is reached by a shortcut, a palette, a menu, the command line, a corner of
+the screen, the wheel or a gesture. Guides: [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
+[Ready for an alpha?](READINESS.md).
 
-**Everything below ran on the delivered optimized executable** (1,088,512 bytes, SHA-256 `a3d5ff20e45620864bf59b57515a2f15ec1de44f0a0250f2dc34178cddcacd29`), in this order:
+**0.5.2 is an incompletely validated candidate.** The complete series ran on a first optimized executable. It led to one correction of the product, and the owner decided not to run it a
+second time. The delivered executable (1,340,928 bytes, SHA-256 `1abc2eb81b23636c4b3e904b33486bbbb9e43c18b532e94a8c69c986ce1413f9`) went through a sample.
 
-| Check | Result |
+| Check | On which executable | Result |
+|---|---|---|
+| Format, Clippy, unit tests | source of the delivered one | passed, 174 tests |
+| Complete series, 138 scenarios | **the first one** | 132 passed, 6 failed, again when run alone |
+| The six that failed, once corrected | delivered | passed |
+| 13 more, about groups dragged by their bar, forced stops and screens | delivered | passed |
+| The 119 others | delivered | **not run** |
+| Endurance with Firefox, VS Code and Calculator | delivered | one pass, 86 actions, 3 forced stops, no window lost (three passes for 0.5.1) |
+| Memory, delays, palette, command line, inputs | delivered | [Benchmarks](BENCHMARKS.md) |
+| Movement seen on the screen, WindowTabs, `mission-real`, restoration of real applications | none | **not run** for 0.5.2 |
+
+Five of the six fail in the same way with 0.5.1: the screens of this PC changed, and the main one is now at 120 dpi with another one on its left. For four of them, and for `edges`, the bench
+was wrong and was corrected. `drag-edges` also showed a defect: a group given up with `Escape` at the edge of a screen of another density came back 25 % too large. Fixed.
+Raw results: [`docs/results/0.5.2`](results/0.5.2).
+
+**Still open from 0.5.1**: the bar 199 ms late, seen once in `drag-heavy`, was not seen again (3 ms at most here). **Its cause is not established**, and it is not declared solved. The
+minimization asked twice was not seen in the pass of today, which proves nothing.
+
+0.5.1 is merged into `main` and tagged; 0.5.2 is on its branch. No release is published.
+
+## Commands and inputs (0.5.2)
+
+| Part | State |
 |---|---|
-| Format, Clippy, unit tests | passed, 128 tests |
-| Complete series, 123 scenarios | 120 passed. The three others passed when run again on the same file |
-| Endurance with Firefox, VS Code and Calculator, just opened | 3 passes out of 3, 244 actions, 9 forced stops, no window lost; one minimization had to be asked twice |
-| The same three, saved, put back, dragged in Mission Control | passed |
-| `mission-real` | not run: it writes pictures of real applications on the disk |
-| Memory, delays, movement, WindowTabs | [Benchmarks](BENCHMARKS.md) |
-
-The three scenarios: `drag-maximized` and `snap-bar` met a check of the bench that had become stricter than in 0.5.0; the bench was corrected, and `tabspace.exe`, built
-again, was the same file to the byte. `drag-heavy` saw the bar 199 ms late, once, for a limit of 30; not seen again in 4 runs (3 to 14 ms). **Its cause is not established**: other
-commands were running at that moment. Raw results: [`docs/results/0.5.1`](results/0.5.1).
-
-0.5.1 is merged into `main` and tagged `v0.5.1`; no release is published.
+| One registry for every way to start a command | done, verified (`keyboard`, `refusals`, `palette`, `command-line`, menus by the other series) |
+| Command palette, search, last and pinned commands | done, verified (`palette`, `palette-spaces`, `palette-lasting`) |
+| `tabspace-cli` | done, verified (`command-line`) |
+| Page of the shortcuts; shortcuts of a workspace, a Space, a group | done, verified (`shortcut-manager`, `shortcut-targets`, `shortcut-workspace`) |
+| Corners, wheel on an edge, gestures | done, off by default, verified with an injected mouse (`corners`, `edges`, `gestures`, `inputs-manager`). By hand, a real game, a locked computer: **not verified** |
+| Applications left alone | done, verified (`left-alone`) |
+| Drawn gestures, gestures with the right button | put off, see the [roadmap](../ROADMAP.md) |
 
 ## Tabs (0.5.1)
 
@@ -194,7 +213,7 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 9 | F11 in Firefox | not tried in a group |
 | 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
 | 25 | Real applications started by a workspace or from `+`, one of the Store included | verified with test programs only |
-| 27 | Screens of different densities | both screens here have 96 dpi; tried with altered files and a window that ignores density |
+| 27 | Screens of different densities | tried on real screens of 120 and 96 dpi since 0.5.2: two defects found and fixed. Other densities: not tried |
 | 29 | A file carried from the Explorer over a tab; a real start with Windows | verified with test programs only |
 | 11 | TabSpace **and** its guardian both killed by name during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back. Ending TabSpace with its processes no longer does this |
 | 17 | An inactive application already frozen when a drag starts cannot be moved away | it stays visible where it was, and joins the group when it responds |

@@ -161,7 +161,9 @@ pub fn carried() -> Check {
     let (x, y) = g[0].tab_point(1);
     click(x, y);
     ensure!(until(|| win::foreground() == a), "Alpha not active: {}", front());
-    click_with(&[VK_SHIFT], g[0].tab_point(2));
+    // In a narrow bar, the active tab is wider: the others are not where they were.
+    click_with(&[VK_SHIFT], one()?.tab_point(2));
+    ensure!(one()?.chosen.len() == 2, "not two chosen tabs: {:?}", one()?.chosen);
     let mut h = Hold::on(one()?.tab_point(1));
     // High enough for the whole window: lower, it would be brought back inside the screen, away from the pointer.
     let to = (700, 560);

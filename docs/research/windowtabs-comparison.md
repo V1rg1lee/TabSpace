@@ -1,6 +1,6 @@
 # WindowTabs and TabSpace, feature by feature
 
-Study made for TabSpace 0.5.1, on 27 December 2026, by reading the code. Nothing here was measured, except where a
+Study made for TabSpace 0.5.1 and 0.5.2, on 27 December 2026, by reading the code. Nothing here was measured, except where a
 measurement is named. No code was copied: TabSpace is written in Rust with its own model, and only ideas were taken.
 WindowTabs is under the MIT license (Copyright (c) 2018 Maurice Flanagan, and the WindowTabs contributors); a later
 version of TabSpace that reuses some of its code must keep that notice.
@@ -131,6 +131,86 @@ already recognise a window by its number, its process and the birth of this proc
 - **WindowTabs**: stable. A value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
 - **TabSpace**: the same value, written only when the user asks, never by default.
 
+## Commands and input (0.5.2)
+
+What each version has. *Beta* means that the feature is absent from `v2026.11.20` and present in `v2026.12.24-beta.2`. The
+fork has none of these files.
+
+| Feature | Files | First seen | Stable |
+|---|---|---|---|
+| Table of commands | `Commands.fs` | `v2026.10.25-beta.1` | yes |
+| Command palette, recent commands | `CommandPalette.fs`, `TabSearch.fs` | `v2026.10.25-beta.1` | yes |
+| Command line | `CommandLine.fs` | `v2026.10.25-beta.1` | yes |
+| Shortcuts ignored in chosen applications | `Shared/ShortcutRules.fs` | `v2026.10.25-beta.1` | yes |
+| Directional gestures with the right button | `Shared/MouseGestures.fs`, `DesktopPlugins/MouseGestureInput.fs` | `v2026.11.05-beta.1` | yes |
+| Hot corners, wheel on the edges of the screen | `Shared/MouseTriggers.fs`, `DesktopPlugins/MouseTriggerInput.fs` | commit `2ef318b`, 26 November 2026 | no, beta |
+| Drawn gestures compared with samples | `Shared/MouseGestures.fs`, `GestureTrail.fs` | December 2026 | no, beta |
+| Commands made of a program and its arguments | `Commands.fs` | commit `2ef318b` | no, beta |
+
+### Table of commands
+
+- **WindowTabs**: a record with an identifier, a text, a category, a scope, the key of its shortcut in the settings, a test
+  `enabled` on the window in front, and a function to run. The palette, the shortcuts, the gestures and the command line
+  read it. A command that cannot run is only dimmed: the user is not told why.
+- **TabSpace**: the same principle, and three separations. The description of a command is data without any function
+  (`src/model/command.rs`), so it can be read by the command line while TabSpace is not running. Whether it can run now
+  is a question with a *reason* as its answer. What it acts on is found first, then checked again just before it runs.
+
+### Command palette
+
+- **WindowTabs**: one list with the commands, the programs of the user and every setting. The eight last ones are kept as
+  identifiers. A command that needs a choice shows a second list. It acts on the window that was in front before.
+  Default shortcut: Ctrl+Alt+P.
+- **Strength**: the second list, and one place for everything. **Weakness**: settings and actions are mixed.
+- **TabSpace**: the second list and the window that was in front are taken as ideas. Commands, tabs, groups, Spaces and
+  workspaces are found together; a sign at the start limits the search to one kind. A command that cannot run is shown
+  with its reason.
+
+### Search
+
+- **WindowTabs**: `TabSearch.fs` ranks whole words, then words joined together, then initials.
+- **TabSpace**: exact text, start, start of a word, initials, inside a word, then letters in order, each always better than
+  the next one. Mission Control keeps the order it had in 0.5.1.
+
+### Command line
+
+- **WindowTabs**: `--command`, `--workspace`, `--group`, `--commands`, `--workspaces`, `--help`, through a named pipe whose
+  name holds the session number. Output goes to the console of the parent, and a wrong name gets a suggestion.
+- **TabSpace**: the noun, then the verb: `tabs next`, `spaces switch`. The message goes through the window that TabSpace
+  already has for this, which Windows closes to other sessions and to programs with fewer rights, and the answer comes
+  back the same way. A small console program carries it, so that a script waits and gets an exit code.
+
+### Shortcuts ignored in chosen applications
+
+- **WindowTabs**: a list of paths. The keys are held for the whole system all the same, and a keyboard hook decides to
+  let them through. Issue [102](https://github.com/leafOfTree/WindowTabs/issues/102) shows the need: Ctrl+Tab in a browser.
+- **TabSpace**: no keyboard hook. The shortcuts are given back to Windows while such an application is in front, and taken
+  again when it is left: the application gets the real keys.
+
+### Keyboard hooks: a warning
+
+WindowTabs reads shortcuts with a low-level keyboard hook. Three of its last commits are repairs: `45ee582` (modifier keys
+that stay down, hooks that Windows drops after a delay), `7dbc8c3` (finding the hooks again) and `2779564` (hooks moved to
+their own thread, because a busy window delayed every key). TabSpace has no keyboard hook, and 0.5.2 does not add one.
+
+### Hot corners and edges
+
+- **WindowTabs** (beta): 5 pixels per corner, a delay, and a larger zone to leave before it can start again. Borders between
+  two screens are not edges. Nothing happens in full screen or while a button is held. A mouse hook wakes a timer of 50 ms.
+  The wheel is taken by the edge, on a band of 3 pixels that becomes 12 once it is in use.
+- **TabSpace**: the same rules for the zones, without the permanent hook: a slow timer looks at the position of the pointer,
+  and only while a corner or an edge is in use. A mouse hook exists only while the pointer is on an edge that has an action.
+
+### Mouse gestures
+
+- **WindowTabs**: the press of the right button is **kept away from the application**, then sent again with `SendInput` if no
+  gesture was made. It works, at a price: every right click of every program is delayed and made again by WindowTabs, and a
+  long press becomes a press without its time.
+- **TabSpace**: no button is taken. The user holds a shortcut of their choice and moves the mouse; Windows gives this
+  shortcut to nobody else. No click can be lost, and no context menu can open. Gestures with the right button are not made.
+- **Drawn gestures** (beta there): samples drawn by the user, compared as shapes, with a minimum likeness of 70 %. Left out:
+  see `ROADMAP.md`.
+
 ### Left for later
 
 Split View exists in stable (`SplitViewChrome.fs`) and is studied for 0.5.4. The replacement of Alt+Tab is studied for 0.5.3;
@@ -146,3 +226,5 @@ issue [235](https://github.com/leafOfTree/WindowTabs/issues/235) shows that it c
 | [179](https://github.com/leafOfTree/WindowTabs/issues/179) | A group takes the size of a dialog of the application | Only real application windows can join |
 | [234](https://github.com/leafOfTree/WindowTabs/issues/234), [260](https://github.com/leafOfTree/WindowTabs/issues/260) | Several screens | The side of the bar is tested on both screens |
 | [212](https://github.com/leafOfTree/WindowTabs/issues/212) | Settings for one group only | Side, density and color can be set per group |
+| [82](https://github.com/leafOfTree/WindowTabs/issues/82) | A shortcut to restore a workspace | A shortcut can restore a given workspace |
+| [102](https://github.com/leafOfTree/WindowTabs/issues/102) | Shortcuts not wanted in some applications | Exclusions by application, for each kind of input |

@@ -268,6 +268,18 @@ fn carry(from: (i32, i32), to: (i32, i32), rest: u64) {
     pause(rest);
 }
 
+/// A place of the room without any card: large cards may fill it up to its corners, and leave only the space between them.
+fn vacant(o: &Seen) -> Result<(i32, i32), String> {
+    const AWAY: i32 = 6;
+    let free = |x: i32, y: i32| {
+        let near = |r: &Rect| Rect::new(r.l - AWAY, r.t - AWAY, r.r + AWAY, r.b + AWAY).contains(x, y);
+        !o.cards.iter().any(|c| near(&c.1))
+    };
+    let across = (o.room.l + 8..o.room.r - 7).rev().step_by(2);
+    let mut places = across.flat_map(|x| (o.room.t + 8..o.room.b - 7).rev().step_by(8).map(move |y| (x, y)));
+    places.find(|p| free(p.0, p.1)).ok_or_else(|| format!("no empty place among the cards: {o:?}"))
+}
+
 fn drop_here() {
     button(MOUSEEVENTF_LEFTUP);
 }
@@ -479,7 +491,7 @@ pub fn drag_tabs() -> Check {
     // Two windows alone make a group: Beta and Solo, taken out of its own first.
     click_on(now()?.space(s.home())?);
     let o = shows("first Space not selected", |o| o.selected == s.home() && o.cards.len() == 2)?;
-    let empty = (o.room.r - 8, o.room.b - 8);
+    let empty = vacant(&o)?;
     carry(middle(o.tab(s.solo.win)?), empty, 60);
     drop_here();
     ensure!(until(|| group_with(s.solo.win).is_none()), "Solo still in the group");
@@ -556,7 +568,7 @@ pub fn choose() -> Check {
     let o = shows("search not left", |o| o.tabs.len() == 4)?;
     experience::click_with(&[VK_CONTROL], middle(o.tab(s.b.win)?));
     experience::click_with(&[VK_CONTROL], middle(o.tab(s.c.win)?));
-    carry(middle(o.tab(s.c.win)?), (o.room.r - 8, o.room.b - 8), 60);
+    carry(middle(o.tab(s.c.win)?), vacant(&o)?, 60);
     drop_here();
     let out = || group_with(s.b.win).is_none() && group_with(s.c.win).is_none();
     ensure!(until(out), "still in the group: {:?}", mine(s.b.win));
@@ -591,7 +603,8 @@ pub fn arrange() -> Check {
     ensure!(order_of(a) == [b, c, a], "moved by a drop on its own card: {:?}", order_of(a));
     // With the keyboard: Beta goes one place to the right, and stays selected.
     shows("still open", |o| o.on != "hit")?;
-    move_to(o.room.r - 4, o.room.b - 4);
+    let aside = vacant(&o)?;
+    move_to(aside.0, aside.1);
     if now()?.on != "card" {
         keys(&[VK_TAB]);
     }
@@ -808,7 +821,7 @@ pub fn failures() -> Check {
 }
 
 /// Handles of drawing and windows held by a process.
-fn handles(pid: u32) -> (u32, u32) {
+pub fn handles(pid: u32) -> (u32, u32) {
     // SAFETY: read rights on a process of the test; handle closed by `Handle`.
     unsafe {
         let h = win::Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid));

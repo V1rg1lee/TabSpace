@@ -1,52 +1,11 @@
 //! Keyboard shortcuts, as written in the settings: `Ctrl+Alt+Right`.
 
+use crate::model::input::Held;
 use std::fmt;
-
-/// What a shortcut does. The order is that of the settings file.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Action {
-    NextTab,
-    PreviousTab,
-    MoveTabRight,
-    MoveTabLeft,
-    ListTabs,
-    NewGroup,
-    Spaces,
-    MissionControl,
-    Quit,
-    RecentTab,
-    TabMenu,
-    RenameTab,
-    PinTab,
-    ShowBar,
-}
-
-impl Action {
-    /// Every action, with its name in the settings and its shortcut by default.
-    ///
-    /// No digits: on a French keyboard, AltGr is Ctrl+Alt and types # { [ | @ ]. The last ones have none: every shortcut is
-    /// taken away from all the applications, so the user decides.
-    pub const ALL: [(Self, &str, &str); 14] = [
-        (Self::NextTab, "next-tab", "Ctrl+Alt+Right"),
-        (Self::PreviousTab, "previous-tab", "Ctrl+Alt+Left"),
-        (Self::MoveTabRight, "move-tab-right", "Ctrl+Alt+Shift+Right"),
-        (Self::MoveTabLeft, "move-tab-left", "Ctrl+Alt+Shift+Left"),
-        (Self::ListTabs, "list-tabs", "Ctrl+Alt+Down"),
-        (Self::NewGroup, "new-group", "Ctrl+Alt+G"),
-        (Self::Spaces, "spaces", "Ctrl+Alt+Up"),
-        (Self::MissionControl, "mission-control", "Ctrl+Alt+M"),
-        (Self::Quit, "quit", "Ctrl+Alt+Shift+Q"),
-        (Self::RecentTab, "recent-tab", "none"),
-        (Self::TabMenu, "tab-menu", "none"),
-        (Self::RenameTab, "rename-tab", "none"),
-        (Self::PinTab, "pin-tab", "none"),
-        (Self::ShowBar, "show-bar", "none"),
-    ];
-}
 
 /// Keys pressed together. At least one of Ctrl, Alt and Win, unless the key is a function key: a shortcut must not take
 /// an ordinary letter away from every application.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Shortcut {
     pub ctrl: bool,
     pub alt: bool,
@@ -72,6 +31,53 @@ const NAMED: [(&str, u16); 13] = [
     ("Delete", 0x2e),
 ];
 const F1: u16 = 0x70;
+
+/// Shortcuts that Windows keeps for itself, and what it does with them. Not all of them: Windows refuses the others when they
+/// are asked for.
+const KEPT: [(&str, &str); 32] = [
+    ("F12", "it is the key of the debuggers"),
+    ("Alt+F4", "they close a window"),
+    ("Alt+Space", "they open the menu of a window"),
+    ("Alt+Tab", "they go through the windows"),
+    ("Alt+Shift+Tab", "they go through the windows"),
+    ("Ctrl+Alt+Tab", "they go through the windows"),
+    ("Ctrl+Alt+Delete", "they open its security screen"),
+    ("Win+Tab", "they show the desktops"),
+    ("Win+L", "they lock the computer"),
+    ("Win+D", "they show the desktop"),
+    ("Win+M", "they minimize the windows"),
+    ("Win+E", "they open the files"),
+    ("Win+R", "they run a program"),
+    ("Win+I", "they open its settings"),
+    ("Win+S", "they search"),
+    ("Win+Q", "they search"),
+    ("Win+X", "they open a menu of Windows"),
+    ("Win+V", "they open the clipboard"),
+    ("Win+A", "they open its quick settings"),
+    ("Win+N", "they open the notifications"),
+    ("Win+P", "they choose the screens"),
+    ("Win+Space", "they change the language of the keyboard"),
+    ("Win+Left", "they place a window"),
+    ("Win+Right", "they place a window"),
+    ("Win+Up", "they place a window"),
+    ("Win+Down", "they place a window"),
+    ("Shift+Win+Left", "they move a window to another screen"),
+    ("Shift+Win+Right", "they move a window to another screen"),
+    ("Shift+Win+S", "they capture the screen"),
+    ("Ctrl+Win+Left", "they change of desktop"),
+    ("Ctrl+Win+Right", "they change of desktop"),
+    ("Ctrl+Win+D", "they create a desktop"),
+];
+
+/// What the keys pressed so far mean.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Pressed {
+    /// Only keys such as Ctrl: the rest is to come.
+    Part,
+    /// They cannot be a shortcut, for this reason.
+    Wrong(&'static str),
+    Keys(Shortcut),
+}
 
 fn key(word: &str) -> Option<u16> {
     if let Some((_, k)) = NAMED.iter().find(|(n, _)| n.eq_ignore_ascii_case(word)) {
@@ -101,7 +107,43 @@ impl Shortcut {
                 return None;
             }
         }
-        (s.ctrl || s.alt || s.win || (F1..F1 + 24).contains(&key)).then_some(s)
+        s.is_whole().then_some(s)
+    }
+
+    const fn is_function(&self) -> bool {
+        self.key >= F1 && self.key < F1 + 24
+    }
+    const fn is_whole(&self) -> bool {
+        self.ctrl || self.alt || self.win || self.is_function()
+    }
+
+    /// Reads a key and those held with it.
+    pub fn pressed(held: Held, vk: u16) -> Pressed {
+        // Shift, Ctrl, Alt and the Windows keys, with their left and right versions.
+        if matches!(vk, 0x10..=0x12 | 0x5b | 0x5c | 0xa0..=0xa5) {
+            return Pressed::Part;
+        }
+        let s = Self { ctrl: held.ctrl, alt: held.alt, shift: held.shift, win: held.win, key: vk };
+        let letter = u8::try_from(vk).is_ok_and(|c| c.is_ascii_digit() || c.is_ascii_uppercase());
+        if !letter && !s.is_function() && !NAMED.iter().any(|(_, k)| *k == vk) {
+            return Pressed::Wrong(
+                "Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.",
+            );
+        }
+        if s.is_whole() { Pressed::Keys(s) } else { Pressed::Wrong("Hold Ctrl, Alt or Windows with it.") }
+    }
+
+    /// What Windows does with these keys, if it is known to keep them.
+    pub fn kept_by_windows(&self) -> Option<&'static str> {
+        if self.win && !self.ctrl && !self.alt && !self.shift && (0x30..=0x39).contains(&self.key) {
+            return Some("they open the applications of the taskbar");
+        }
+        KEPT.iter().find(|k| Self::parse(k.0) == Some(*self)).map(|k| k.1)
+    }
+
+    /// Keys of a kind that applications use for themselves: copy, print, search, underlined letters of the menus.
+    pub const fn is_common(&self) -> bool {
+        !self.win && !(self.ctrl && self.alt)
     }
 }
 
@@ -125,25 +167,37 @@ mod tests {
     use super::*;
 
     #[test]
-    fn every_default_is_valid_different_and_written_the_same_way() {
-        let mut seen: Vec<Shortcut> = Vec::new();
-        for (i, a) in Action::ALL.into_iter().enumerate() {
-            assert_eq!(a.0 as usize, i, "the settings find a shortcut by the rank of its action");
-            if a.2 != "none" {
-                let s = Shortcut::parse(a.2).expect(a.2);
-                assert_eq!(s.to_string(), a.2);
-                assert!(!seen.contains(&s), "{} twice", a.2);
-                seen.push(s);
-            }
-        }
-        assert_eq!(seen.len(), 9, "a new action takes no shortcut by itself");
-    }
-
-    #[test]
     fn case_spaces_and_function_keys() {
         let s = Shortcut::parse("ctrl + WIN + pagedown").expect("valid");
         assert_eq!((s.to_string().as_str(), s.key), ("Ctrl+Win+PageDown", 0x22));
         assert_eq!(Shortcut::parse("f13").map(|s| (s.key, s.to_string())), Some((0x7c, "F13".into())));
+    }
+
+    #[test]
+    fn keys_are_read_as_they_are_pressed() {
+        let held = |t: &str| Held::parse(t).expect("keys");
+        let of = |h: &str, vk: u16| Shortcut::pressed(held(h), vk);
+        assert_eq!(of("Ctrl", 0x11), Pressed::Part);
+        assert_eq!(of("Ctrl+Alt", 0x47), Pressed::Keys(Shortcut::parse("Ctrl+Alt+G").expect("valid")));
+        assert_eq!(of("none", 0x74), Pressed::Keys(Shortcut::parse("F5").expect("valid")));
+        for (h, vk) in [("none", 0x47), ("Shift", 0x25), ("Ctrl", 0xba), ("Ctrl", 0x1b), ("Alt", 0x61)] {
+            assert!(matches!(of(h, vk), Pressed::Wrong(_)), "{h} {vk}");
+        }
+        for (_, k) in NAMED {
+            let Pressed::Keys(s) = of("Win", k) else { panic!("{k}") };
+            assert_eq!(Shortcut::parse(&s.to_string()), Some(s), "what is pressed can be written and read back");
+        }
+    }
+
+    #[test]
+    fn the_keys_of_windows_are_known() {
+        let kept = |t: &str| Shortcut::parse(t).expect(t).kept_by_windows().is_some();
+        assert!(KEPT.iter().all(|k| kept(k.0)), "one of them is written badly");
+        assert!(kept("Win+3") && kept("alt+f4"));
+        assert!(!kept("Ctrl+Alt+M") && !kept("Win+F6") && !kept("Ctrl+Win+3"));
+        let common = |t: &str| Shortcut::parse(t).expect(t).is_common();
+        assert!(common("Ctrl+C") && common("F5") && common("Alt+Shift+K"));
+        assert!(!common("Ctrl+Alt+C") && !common("Win+F5"));
     }
 
     #[test]

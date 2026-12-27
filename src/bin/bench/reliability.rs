@@ -649,10 +649,18 @@ fn snap_dragged(grip: fn(&GroupView) -> (i32, i32), by_bar: bool) -> Check {
         let now = steady()?;
         let whole = Rect { t: now.frame.t - scale(36, now.dpi()), ..now.frame };
         println!("    group {name}: bar included {whole:?}");
-        if by_bar && Monitor::all().iter().any(|m| m.contains(work.r, to.1)) && name == "right" {
+        let beyond = match name {
+            "left" => (to.0 - 1, to.1),
+            "right" => (to.0 + 1, to.1),
+            _ => (to.0, to.1 - 1),
+        };
+        if by_bar && Monitor::all().iter().any(|m| m.contains(beyond.0, beyond.1)) {
             println!("    {name}: edge shared with another screen");
-            let size = |g: &GroupView| (g.frame.w(), g.frame.h());
-            ensure!(size(&now) == size(&g) && !now.max, "{name}: docked on a way through: {:?}", now.frame);
+            // Dropped mostly on the other screen, the windows take the size that they have at its density.
+            let there = |v: i32| (f64::from(v) * f64::from(now.dpi()) / f64::from(g.dpi())).round() as i32;
+            let wanted = Rect::new(0, 0, there(g.frame.w()), there(g.frame.h()));
+            let same = Rect::new(0, 0, now.frame.w(), now.frame.h()).close_to(wanted, 2);
+            ensure!(same && !now.max, "{name}: docked on a way through: {:?}, from {:?}", now.frame, g.frame);
             continue;
         }
         ensure!(whole.close_to(cell, 2), "{name}: cell different from that of a single window");
@@ -790,21 +798,35 @@ pub fn shell_panel_still() -> Check {
 
 /// Win+D: the group disappears, then comes back whole.
 pub fn show_desktop() -> Check {
+    let press = |how: fn(&[u16])| {
+        how(&[VK_LWIN, b'D'.into()]);
+        Ok(())
+    };
+    desktop_shown(&|| press(native), &|| press(keys))
+}
+
+/// The same by the command of TabSpace, which asks the shell of Windows.
+pub fn show_desktop_by_command() -> Check {
+    let run = || commanding::asks(&["command", "run", "windows.show-desktop"]);
+    desktop_shown(&run, &run)
+}
+
+fn desktop_shown(away: &dyn Fn() -> Check, back: &dyn Fn() -> Check) -> Check {
     let iso = Isolated::enter()?;
     let s = trio()?;
     let f = one()?.frame;
     for turn in 0..3 {
-        native(&[VK_LWIN, b'D'.into()]);
+        away()?;
         pause(900);
         let seen = |g: &TestWindow| !g.win.minimized() && on_top(g.win);
         println!(
-            "    Win+D {turn}: minimized {:?}, bar visible {}",
+            "    desktop shown {turn}: minimized {:?}, bar visible {}",
             [&s.a, &s.b, &s.c].map(|g| g.win.minimized()),
             one()?.shown
         );
         ensure!(![&s.a, &s.b, &s.c].iter().any(|g| seen(g)), "a window is still shown");
         ensure!(!one()?.bar.is_some_and(|b| b.visible() && on_top(b)), "the bar is still shown");
-        keys(&[VK_LWIN, b'D'.into()]);
+        back()?;
         pause(1200);
         let g = steady()?;
         ensure!(g.frame.close_to(f, 1) && g.tabs.iter().all(|t| !t.0.minimized()), "return {turn}: {g:?}");

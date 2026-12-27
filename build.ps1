@@ -10,7 +10,7 @@ try {
     if (Get-Process tabspace -ErrorAction SilentlyContinue) {
         throw 'TabSpace is running: quit it (Ctrl+Alt+Shift+Q), then run this script again.'
     }
-    foreach ($name in 'tabspace', 'test-window', 'bench') {
+    foreach ($name in 'tabspace', 'tabspace-cli', 'test-window', 'bench') {
         Copy-Item (Join-Path $out "release\$name.exe") $PSScriptRoot -Force
     }
     "Ready: $(Join-Path $PSScriptRoot 'tabspace.exe')"

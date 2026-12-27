@@ -2,12 +2,17 @@
 
 pub mod app_id;
 pub mod bar;
+pub mod command;
 pub mod geom;
+pub mod input;
+pub mod line;
 pub mod look;
 pub mod overview;
 pub mod profile;
+pub mod recent;
 pub mod restore;
 pub mod rules;
+pub mod search;
 pub mod selection;
 pub mod session;
 pub mod settings;

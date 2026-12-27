@@ -105,6 +105,12 @@ impl App {
         self.reg.get(w).is_some() || self.admit(w)
     }
 
+    /// Number for a new group, that no other had: the time, and the count of the groups.
+    fn new_key(&self) -> u64 {
+        let now = std::time::UNIX_EPOCH.elapsed().map_or(0, |t| t.as_nanos() as u64);
+        (now ^ u64::from(self.next_id)).max(1)
+    }
+
     /// Name of a group for the user: its own, or that of its applications.
     pub(super) fn label(&self, g: usize) -> String {
         let gr = &self.groups[g];
@@ -188,6 +194,7 @@ impl App {
         dropping::watch(bar);
         self.groups.push(Group {
             id,
+            key: self.new_key(),
             name: String::new(),
             look,
             stance,

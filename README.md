@@ -9,7 +9,7 @@ the [MIT license](LICENSE).
 
 **Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, a group is a frame with a bar, a tab is a window.
 
-Version 0.5.1 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+Version 0.5.2 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
@@ -42,6 +42,7 @@ TabSpace, then delete this folder. TabSpace starts with Windows only if you ask 
 
 | Action | Effect |
 |---|---|
+| **`Ctrl+Alt+P`** | [command palette](#commands): type what you want to do, or where to go |
 | `Ctrl+Alt+G`, or click the icon | choose the windows to gather (arrows, Space, Enter, Escape) |
 | Click a tab, `Ctrl+Alt+→` / `Ctrl+Alt+←` | change tab |
 | Drag a tab, `Ctrl+Alt+Shift+→` / `←` | move it within the bar |
@@ -79,6 +80,17 @@ A small card follows the pointer during a drag and says what the release will do
 
 While a group is moved or resized, only the active window is on screen. The others wait outside the screens and
 come back under it when the mouse is released.
+
+## Commands
+
+| `Ctrl+Alt+P`: everything by its name | Every shortcut on one page |
+|---|---|
+| ![Command palette](docs/images/palette-light.png) | ![Page of the shortcuts](docs/images/shortcuts-light.png) |
+
+- The palette finds commands, open tabs, groups, Spaces and saved workspaces. [All the commands](docs/COMMANDS.md).
+- **Keyboard shortcuts…** in the menu of the icon: change any of them, or give one to a workspace, a Space or a group. Conflicts are told before saving.
+- **Corners, edges and gestures…**: what the mouse can start, all off at first, and the applications to leave alone. [Guide](docs/INPUTS.md).
+- From a terminal or a script, while TabSpace runs: `.\tabspace-cli.exe tabs next`. [Command line](docs/CLI.md).
 
 ## Mission Control
 
@@ -165,10 +177,12 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `mission-control-screen` | `pointer`, `active-window`: where Mission Control opens | `pointer` |
 | `animations` | `yes`, `no`; also off when Windows shows no animation | `yes` |
 | `next-tab`, `previous-tab`, `move-tab-right`, `move-tab-left`, `list-tabs`, `new-group`, `spaces`, `mission-control`, `quit` | a shortcut such as `Ctrl+Alt+Right` or `Win+F6`, or `none` | see [Use](#use) |
+| `palette` | same | `Ctrl+Alt+P` |
 | `recent-tab`, `tab-menu`, `rename-tab`, `pin-tab`, `show-bar` | same | `none` |
 | `tab-keys` | such as `Ctrl+Win`: with a digit from 1 to 9, goes to that tab; or `none` | `none` |
 | `color` | `program.exe blue`, one line per program | none |
-| `exclude` | name of a program, one line per program | none |
+| `exclude` | name of a program, one line per program: never grouped | none |
+| `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | see [Inputs](docs/INPUTS.md#in-the-settings-file) | off |
 
 Previews are drawn by Windows itself from the live window. TabSpace never receives the picture, so nothing is recorded or
 written, and it shows none for a window that forbids screen capture.
@@ -206,11 +220,11 @@ click outside its own windows.
 powershell -ExecutionPolicy Bypass -File .\run-tests.ps1 quick
 ```
 
-Run it from this folder. Other series: `tabs`, `drag`, `crashes`, `groups`, `desktops`, `all`.
+Run it from this folder. Other series: `commands`, `tabs`, `drag`, `crashes`, `groups`, `desktops`, `all`.
 
 ## Read next
 
-[Status](docs/STATUS.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
+[Status](docs/STATUS.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md) · [Inputs](docs/INPUTS.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## License

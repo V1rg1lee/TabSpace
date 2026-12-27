@@ -156,6 +156,21 @@ impl Internal {
     }
 }
 
+/// Shows the desktop itself, or its windows again, as Win+D does. Documented interface (`IShellDispatch4`), absent from
+/// `windows-sys`. A test does it only on a desktop that it made.
+fn toggle_desktop() -> bool {
+    const CLSID: GUID = GUID::from_u128(0x13709620_c279_11ce_a49e_444553540000);
+    const IID: GUID = GUID::from_u128(0xefd84b2d_4bcf_4298_be25_eb542a59fbda);
+    let here = Layout::read().map_or(0, |l| l.current());
+    if !isolation::may_change_desktop(here) {
+        return false;
+    }
+    let Some(shell) = Com::create(&CLSID, CLSCTX_INPROC_SERVER, &IID) else { return false };
+    // SAFETY: index 41 = ToggleDesktop(this), after 7 methods of IDispatch, 23 of IShellDispatch, 9 of the second version, 1
+    // of the third one, and WindowsSecurity.
+    unsafe { shell.slot::<unsafe extern "system" fn(Raw) -> i32>(41)(shell.0) >= 0 }
+}
+
 /// Access to virtual desktops, with or without the internal interfaces.
 #[derive(Debug)]
 pub struct Spaces {
@@ -357,6 +372,10 @@ impl Helper {
     pub fn switch(desktop: u128) -> bool {
         Self::done(&["switch".into(), format!("{desktop:x}")])
     }
+    /// Shows the desktop itself, or its windows again.
+    pub fn show_desktop() -> bool {
+        Self::done(&["toggle-desktop".into()])
+    }
     /// Moves windows, each to the given desktop.
     pub fn send(moves: &[(Win, u128)]) -> bool {
         let mut args = vec!["move".to_owned()];
@@ -384,7 +403,11 @@ pub fn serve(args: &[String]) -> bool {
     }
     let hex = |s: &str| u128::from_str_radix(s, 16).ok();
     let sp = Spaces::open();
-    let Some((verb, rest)) = args.split_first().filter(|a| sp.can_move() || a.0 == "locate") else { return false };
+    let Some((verb, rest)) =
+        args.split_first().filter(|a| sp.can_move() || matches!(a.0.as_str(), "locate" | "toggle-desktop"))
+    else {
+        return false;
+    };
     match verb.as_str() {
         "locate" => {
             let at = |s: &String| s.parse().map_or(0, |w| sp.desktop_of(Win(w)));
@@ -404,6 +427,7 @@ pub fn serve(args: &[String]) -> bool {
             }
             true
         }
+        "toggle-desktop" => toggle_desktop(),
         "rename" => matches!(rest, [d, name] if hex(d).is_some_and(|d| sp.rename(d, name))),
         "switch" => matches!(rest, [d] if hex(d).is_some_and(|d| sp.switch(d))),
         "move" => rest.iter().enumerate().all(|(i, s)| {

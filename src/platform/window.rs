@@ -23,8 +23,8 @@ use windows_sys::Win32::System::Threading::{
 };
 use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    GetAsyncKeyState, GetKeyState, IsWindowEnabled, VK_CONTROL, VK_LBUTTON, VK_LWIN, VK_MENU, VK_RBUTTON, VK_RWIN,
-    VK_SHIFT,
+    GetAsyncKeyState, GetKeyState, INPUT, INPUT_MOUSE, IsWindowEnabled, SendInput, VK_CONTROL, VK_LBUTTON, VK_LWIN,
+    VK_MENU, VK_RBUTTON, VK_RWIN, VK_SHIFT,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE,
@@ -211,6 +211,10 @@ impl Win {
         let Some(v) = self.visible_rect() else { return false };
         // Equal to the screen, not larger: a window may overflow for a moment when changing state.
         v.close_to(Monitor::at_rect(v).full, 2) && !(self.zoomed() && self.has_caption())
+    }
+    /// A game or a film: an application that fills the whole screen.
+    pub fn covers_screen(self) -> bool {
+        self.fullscreen() && self.is_application() && self.owner_ids().0 != std::process::id()
     }
     pub fn class(self) -> String {
         let mut b = [0u16; 128];
@@ -564,6 +568,21 @@ pub fn cursor() -> (i32, i32) {
     // SAFETY: `p` is valid for writing.
     unsafe { GetCursorPos(&mut p) };
     (p.x, p.y)
+}
+
+/// Same, or nothing if Windows does not say: the computer is locked, or asks for an administrator.
+pub fn pointer() -> Option<(i32, i32)> {
+    let mut p = POINT::default();
+    // SAFETY: `p` is valid for writing.
+    (unsafe { GetCursorPos(&mut p) } != 0).then_some((p.x, p.y))
+}
+
+/// Windows lets a program show a window in front only if it had the last input. A shortcut counts, a pointer that rests in a
+/// corner does not: this movement of nothing says that the user did ask for something.
+pub fn claim_front() {
+    let nothing = INPUT { r#type: INPUT_MOUSE, ..Default::default() };
+    // SAFETY: one complete structure, of the size given.
+    unsafe { SendInput(1, &nothing, mem::size_of::<INPUT>() as i32) };
 }
 
 /// Where the mouse was when the message being handled was produced. A busy program handles it later, when

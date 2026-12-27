@@ -1,0 +1,55 @@
+# Command line
+
+`tabspace-cli.exe` stands next to `tabspace.exe`. It asks the TabSpace that is running, prints the answer, and ends.
+
+```powershell
+.\tabspace-cli.exe command list
+.\tabspace-cli.exe tabs next
+.\tabspace-cli.exe spaces switch Work
+.\tabspace-cli.exe groups activate "My project"
+.\tabspace-cli.exe workspaces restore Development
+.\tabspace-cli.exe tabs color green --group Work
+```
+
+| Words | Answer |
+|---|---|
+| `command list [category]` | every [command](COMMANDS.md) |
+| `command help NAME` | what it does, needs and is given |
+| `command check NAME [TARGET]` | whether it could run now, and why not. Changes nothing |
+| `command run NAME [TARGET]` | runs it. `tabs next` is short for `command run tabs.next` |
+| `tabs list`, `groups list`, `spaces list`, `workspaces list` | what there is |
+
+A target is a name, a number of the list, or `id:` and an identifier of the list. A name that fits several things is refused.
+
+| Option | Effect |
+|---|---|
+| `--json` | answer for a program |
+| `--group NAME` | acts on this group instead of the one in front |
+| `--titles` | with `tabs list`: the titles of the windows too. Without it, they are never printed |
+| `--yes` | needed by the commands that close something |
+| `--` | what follows is not an option |
+
+## Results
+
+| Code | Meaning |
+|---|---|
+| 0 | done, or started for what takes time: moving to a Space, restoring |
+| 1 | refused, with the reason: nothing in front is a group, no such target… |
+| 2 | words that mean nothing. The nearest command is proposed |
+| 3 | **TabSpace is not running. It is never started by this program** |
+| 4 | no answer in time: the command may still have run |
+| 5 | `--yes` is missing |
+
+With `--json`, a command answers `{"result": "done", "message": "…"}`. `command list` and `command help` work without TabSpace.
+
+## Safety
+
+- The question is a window message, on this computer, between two programs of the **same user in the same session**. No port, no file, no network.
+- Only the commands of the list exist. There is none that runs a program with arguments, a script or a shell, and a target is only compared with names.
+- 4096 bytes at most, control characters refused.
+- Any program of the same user can do the same with the mouse and the keyboard: this gives it nothing more. `--yes` protects from a mistake, not from
+  such a program.
+
+Verified by `command-line`: every code above except 4, `--json`, damaged messages of another program, no title without `--titles`.
+
+`tabspace.exe` still understands the few words of earlier versions, such as `restore`, for the scripts that use them.
