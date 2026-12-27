@@ -1401,6 +1401,7 @@ fn main() {
         ("switcher-mouse", switching::mouse_and_closing),
         ("switcher-groups", switching::groups_in_order),
         ("switcher-spaces", switching::over_spaces),
+        ("switcher-screens", switching::over_screens),
         ("switcher-lasting", switching::lasting),
         ("alt-tab", switching::alt_tab_taken),
         ("alt-tab-left", switching::alt_tab_left),

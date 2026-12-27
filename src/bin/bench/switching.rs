@@ -330,6 +330,44 @@ pub fn over_spaces() -> Check {
     desks.restore()
 }
 
+/// Several screens, of different densities: the switcher opens on the one in use, at its density, and goes from one to the
+/// other.
+pub fn over_screens() -> Check {
+    let all: Vec<Monitor> = Monitor::all().into_iter().map(Monitor::at_rect).collect();
+    if all.len() < 2 {
+        println!("    skipped: a single screen");
+        return Ok(());
+    }
+    let on = |m: &Monitor, name: &str, x: i32| {
+        TestWindow::new(name, (m.work.l + x, m.work.t + 160, 560, 380), &[])
+    };
+    let [a, b] = [("Alpha", 100), ("Beta", 200)].map(|(n, x)| on(&all[0], n, x));
+    let d = on(&all[1], "Delta", 120);
+    let app = started_with("switcher = Ctrl+Alt+F9\n", &[&a, &b])?;
+    let mut widths = Vec::new();
+    for (i, w) in [&d, &a, &d].into_iter().enumerate() {
+        let m = &all[usize::from(i != 1)];
+        use_window(w)?;
+        let p = open()?;
+        let r = p.win.rect().ok_or("no rectangle")?;
+        ensure!(m.work.l <= r.l && r.r <= m.work.r && m.work.t <= r.t && r.b <= m.work.b, "{r:?} not on {:?}", m.work);
+        ensure!(p.items.len() == 2, "a window of the other screen is missing: {p:?}");
+        let tile = p.items[0].place.w();
+        ensure!((tile - scale(208, m.dpi)).abs() <= 2, "a tile of {tile} pixels at {} dpi", m.dpi);
+        widths.push((m.dpi, tile));
+        // The other one is chosen already: it was used just before. At first, nobody knows which tab that is.
+        let to = p.chosen().win;
+        ensure!((to == d.win) == (i == 1), "chosen at first: {p:?}");
+        keys(&[VK_RETURN]);
+        gone(to, "from one screen to the other")?;
+    }
+    println!("    densities and widths of a tile: {widths:?}");
+    // From another screen, the frame of the group did not move.
+    ensure!(one()?.aligned() && Monitor::at_rect(one()?.frame).full == all[0].full, "the group moved: {:?}", one()?);
+    drop((app, a, b, d));
+    Ok(())
+}
+
 /// Opened many times: how long it takes, and nothing left behind.
 pub fn lasting() -> Check {
     let (s, _d, _e) = five()?;
