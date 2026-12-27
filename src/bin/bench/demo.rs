@@ -92,8 +92,7 @@ pub fn demo() -> Check {
         // A tab carried to the other group.
         let all = Rect::new(100, 130, 1860, 840);
         let mut h = Hold::on(g[0].tab_point(1));
-        let r = g[1].layout().gap(1);
-        h.to((g[1].frame.l + r, g[1].frame.t - 14), 25);
+        h.to((g[1].layout().gap(1), g[1].frame.t - 14), 25);
         pause(150);
         shot(&name("move"), all)?;
         h.to((1300, 260), 10);
@@ -104,7 +103,7 @@ pub fn demo() -> Check {
         pause(80);
         h.rest();
         let mut h = Hold::on(g[1].empty_point());
-        h.to((g[0].frame.l + g[0].layout().gap(2), g[0].frame.t - 14), 25);
+        h.to((g[0].layout().gap(2), g[0].frame.t - 14), 25);
         pause(250);
         shot(&name("merge"), Rect::new(0, 130, 1100, 840))?;
         h.rest();
@@ -114,6 +113,65 @@ pub fn demo() -> Check {
         order("set bar compact");
         pause(400);
         shot(&name("compact"), near(&g, 90))?;
+    }
+    Ok(())
+}
+
+/// Pictures of what 0.5.1 adds: pins, names, colors, several tabs in hand, sides.
+pub fn demo_tabs() -> Check {
+    for theme in ["dark", "light"] {
+        let _back = TestWindow::new("Background", (-20, -60, 1960, 1200), &["plain"]);
+        let left = [
+            app("Mail", (150, 220, 800, 520), "icon=20"),
+            app("Calendar", (170, 240, 800, 520), "icon=109"),
+            app("Quarterly report", (190, 260, 800, 520), "icon=14"),
+            app("Pictures", (210, 280, 800, 520), "icon=108"),
+            app("Untitled 3", (230, 300, 800, 520), "icon=97"),
+        ];
+        let right = [
+            app("Notes", (1080, 330, 720, 460), "icon=97"),
+            app("Archive", (1100, 350, 720, 460), "icon=165"),
+            app("Music", (1120, 370, 720, 460), "icon=103"),
+        ];
+        let _p = Instance::start();
+        order(&format!("set theme {theme}"));
+        let ids = |w: &[TestWindow]| w.iter().map(|t| t.win.0.to_string()).collect::<Vec<_>>().join(" ");
+        order(&format!("group {}", ids(&left)));
+        order(&format!("group {}", ids(&right)));
+        ensure!(until(|| groups().len() == 2), "groups missing");
+        let (l, r) = (left[0].win.0, right[0].win.0);
+        order(&format!("rename {l} Work"));
+        order(&format!("look {l} color teal"));
+        order(&format!("look {l} icon work"));
+        order(&format!("pin {}", ids(&left[..2])));
+        order(&format!("name-tab {} Budget 2027", left[4].win.0));
+        order(&format!("tab-color {} orange", left[4].win.0));
+        order(&format!("tab-color {} blue", left[2].win.0));
+        pause(300);
+        let find = |w: Win| groups().into_iter().find(|g| g.tabs.iter().any(|t| t.0 == w)).ok_or("group lost");
+        let (x, y) = find(left[2].win)?.tab_point(2);
+        click(x, y);
+        pause(300);
+        let g = find(left[0].win)?;
+        let name = |s: &str| format!("{s}-{theme}");
+        shot(&name("tabs"), Rect::new(g.frame.l - 20, g.frame.t - 56, g.frame.r + 20, g.frame.t + 90))?;
+        // Two tabs in hand.
+        super::experience::click_with(&[VK_CONTROL], g.tab_point(4));
+        let mut h = Hold::on(g.tab_point(4));
+        let to = find(right[0].win)?;
+        h.to((to.layout().gap(1), to.frame.t - 14), 25);
+        pause(200);
+        shot(&name("choose"), Rect::new(100, 130, 1860, 840))?;
+        keys(&[windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE]);
+        pause(80);
+        h.rest();
+        keys(&[windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE]);
+        order(&format!("look {l} side left"));
+        order(&format!("look {r} side right"));
+        order(&format!("look {r} bar icons"));
+        move_to(1000, 900);
+        pause(600);
+        shot(&name("sides"), Rect::new(100, 130, 1860, 840))?;
     }
     Ok(())
 }

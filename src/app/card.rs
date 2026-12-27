@@ -112,6 +112,9 @@ impl Card {
     pub fn shows(&self, of: Win, note: &str, dpi: u32) -> bool {
         self.of == of && self.note == note && self.canvas.dpi == dpi
     }
+    pub fn size(&self) -> (i32, i32) {
+        (self.canvas.w, self.canvas.h)
+    }
     pub fn about(&self) -> Win {
         self.of
     }

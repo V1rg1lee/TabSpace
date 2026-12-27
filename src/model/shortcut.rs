@@ -14,13 +14,19 @@ pub enum Action {
     Spaces,
     MissionControl,
     Quit,
+    RecentTab,
+    TabMenu,
+    RenameTab,
+    PinTab,
+    ShowBar,
 }
 
 impl Action {
     /// Every action, with its name in the settings and its shortcut by default.
     ///
-    /// No digits: on a French keyboard, AltGr is Ctrl+Alt and types # { [ | @ ].
-    pub const ALL: [(Self, &str, &str); 9] = [
+    /// No digits: on a French keyboard, AltGr is Ctrl+Alt and types # { [ | @ ]. The last ones have none: every shortcut is
+    /// taken away from all the applications, so the user decides.
+    pub const ALL: [(Self, &str, &str); 14] = [
         (Self::NextTab, "next-tab", "Ctrl+Alt+Right"),
         (Self::PreviousTab, "previous-tab", "Ctrl+Alt+Left"),
         (Self::MoveTabRight, "move-tab-right", "Ctrl+Alt+Shift+Right"),
@@ -30,6 +36,11 @@ impl Action {
         (Self::Spaces, "spaces", "Ctrl+Alt+Up"),
         (Self::MissionControl, "mission-control", "Ctrl+Alt+M"),
         (Self::Quit, "quit", "Ctrl+Alt+Shift+Q"),
+        (Self::RecentTab, "recent-tab", "none"),
+        (Self::TabMenu, "tab-menu", "none"),
+        (Self::RenameTab, "rename-tab", "none"),
+        (Self::PinTab, "pin-tab", "none"),
+        (Self::ShowBar, "show-bar", "none"),
     ];
 }
 
@@ -115,12 +126,17 @@ mod tests {
 
     #[test]
     fn every_default_is_valid_different_and_written_the_same_way() {
-        let all: Vec<Shortcut> = Action::ALL.iter().map(|a| Shortcut::parse(a.2).expect(a.2)).collect();
-        for (i, (s, a)) in all.iter().zip(Action::ALL).enumerate() {
-            assert_eq!(s.to_string(), a.2);
+        let mut seen: Vec<Shortcut> = Vec::new();
+        for (i, a) in Action::ALL.into_iter().enumerate() {
             assert_eq!(a.0 as usize, i, "the settings find a shortcut by the rank of its action");
-            assert!(!all[..i].contains(s), "{} twice", a.2);
+            if a.2 != "none" {
+                let s = Shortcut::parse(a.2).expect(a.2);
+                assert_eq!(s.to_string(), a.2);
+                assert!(!seen.contains(&s), "{} twice", a.2);
+                seen.push(s);
+            }
         }
+        assert_eq!(seen.len(), 9, "a new action takes no shortcut by itself");
     }
 
     #[test]

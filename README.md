@@ -9,7 +9,7 @@ the [MIT license](LICENSE).
 
 **Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, a group is a frame with a bar, a tab is a window.
 
-Version 0.5.0 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+Version 0.5.1 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
@@ -36,7 +36,7 @@ Start, from any folder (if the project is in `Documents\TabSpace`):
 ```
 
 An icon appears near the clock. No administrator rights, nothing installed in Windows: to uninstall, quit
-TabSpace, then delete this folder. TabSpace does not start with Windows.
+TabSpace, then delete this folder. TabSpace starts with Windows only if you ask for it in its menu: turn that off first.
 
 ## Use
 
@@ -57,11 +57,17 @@ TabSpace, then delete this folder. TabSpace does not start with Windows.
 | Arrow at the end of a full bar, `Ctrl+Alt+↓` | list of all the tabs; the wheel scrolls the bar |
 | `×` or middle click | ask the application to close |
 | Drag the empty part of the bar to the top, left or right edge of the screen | maximize the group, or dock it to that half |
-| Right-click a tab | move to a group, detach, merge, name, move to another Space, exclude the application, dissolve |
+| `Ctrl`+click, `Shift`+click | choose several tabs, to move, pin or close them together |
+| Double-click a tab | give it a name |
+| Right-click `+` | open an application in the group |
+| Rest on a tab with a file in hand | shows its window, to release the file there |
+| Right-click a tab | everything else: pin, color, sort, close several, side and size of the bar, always on top, Spaces… |
 | **`Ctrl+Alt+M`**, or the menu of the icon | [Mission Control](#mission-control) |
 | `Ctrl+Alt+↑`, or the menu of the icon | list of the Spaces |
 | Right-click the icon | [workspaces and rules](#workspaces), settings, restore the last dissolved group |
 | **`Ctrl+Alt+Shift+Q`** | **put everything back and quit** |
+
+**[Tabs: the complete guide](docs/TABS.md)**.
 
 A small card follows the pointer during a drag and says what the release will do. Until then, nothing has changed.
 
@@ -91,6 +97,8 @@ tabs, and the windows that are in no group. The pictures are live.
 | Drag a tab within its card, `Ctrl+←` / `Ctrl+→` | change the order of the tabs |
 | Drag a group onto another group, or onto a window | join them |
 | `Ctrl+S`, `Ctrl+O` | save the selected Space as a [workspace](#workspaces); open the workspaces |
+| `Ctrl`+click, `Shift`+click, `Space` | choose several windows, then drag them together |
+| Right-click a tab, `Shift+F2` | the menu of the tab; give it a name |
 | `F2`, `Delete` twice | rename a Space or a group; remove a Space, only if it is empty and not on screen |
 | `Escape` | cancel the drag, then clear the search, then close: nothing has changed |
 
@@ -143,7 +151,11 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | Key | Values | Default |
 |---|---|---|
 | `theme` | `system`, `light`, `dark` | `system` |
-| `bar` | `normal` (36 px), `compact` (28 px) | `normal` |
+| `bar` | `normal` (36 px), `compact` (28 px), `icons` | `normal` |
+| `bar-side` | `top`, `bottom`, `left`, `right` | `top` |
+| `bar-hide` | `never`, `always`: a thin line shows the bar under the pointer | `never` |
+| `bar-width` | width of the bars on the left or right, 120 to 400 | `200` |
+| `close-button` | `active`, `hover`, `never` | `active` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |
@@ -153,6 +165,9 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `mission-control-screen` | `pointer`, `active-window`: where Mission Control opens | `pointer` |
 | `animations` | `yes`, `no`; also off when Windows shows no animation | `yes` |
 | `next-tab`, `previous-tab`, `move-tab-right`, `move-tab-left`, `list-tabs`, `new-group`, `spaces`, `mission-control`, `quit` | a shortcut such as `Ctrl+Alt+Right` or `Win+F6`, or `none` | see [Use](#use) |
+| `recent-tab`, `tab-menu`, `rename-tab`, `pin-tab`, `show-bar` | same | `none` |
+| `tab-keys` | such as `Ctrl+Win`: with a digit from 1 to 9, goes to that tab; or `none` | `none` |
+| `color` | `program.exe blue`, one line per program | none |
 | `exclude` | name of a program, one line per program | none |
 
 Previews are drawn by Windows itself from the live window. TabSpace never receives the picture, so nothing is recorded or

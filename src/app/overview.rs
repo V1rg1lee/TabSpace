@@ -7,7 +7,10 @@
 //! This file knows what is shown and what was asked. The picture itself is made in `overview_view.rs`.
 
 use super::*;
+use crate::model::bar::reveal;
+use crate::model::look::{Emblem, Tint};
 use crate::model::overview::{Entry, search};
+use crate::model::selection::Pick;
 use crate::model::settings::Screen;
 use crate::platform::icon::Icon;
 use errand::Goal;
@@ -19,8 +22,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread::JoinHandle;
 use windows_sys::Win32::Graphics::Dwm::DwmFlush;
+use windows_sys::Win32::System::SystemServices::{MK_CONTROL, MK_SHIFT};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    VK_BACK, VK_DELETE, VK_ESCAPE, VK_F2, VK_LEFT, VK_RETURN, VK_RIGHT, VK_TAB, VK_UP,
+    VK_BACK, VK_DELETE, VK_ESCAPE, VK_F2, VK_LEFT, VK_RETURN, VK_RIGHT, VK_SPACE, VK_TAB, VK_UP,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     SPI_GETCLIENTAREAANIMATION, SetWindowTextW, SystemParametersInfoW, WA_INACTIVE, WM_CHAR, WM_CLOSE, WS_EX_TOPMOST,
@@ -50,8 +54,19 @@ pub(super) struct Tile {
     pub win: Win,
     pub app: String,
     pub title: String,
+    /// Given by the user, empty if none.
+    pub name: String,
+    pub pinned: bool,
+    pub tint: Option<Tint>,
     /// Where it is on the desktop, `None` if minimized.
     pub at: Option<Rect>,
+}
+
+impl Tile {
+    /// Its name if it has one, else its title.
+    pub fn called(&self) -> &str {
+        if self.name.is_empty() { &self.title } else { &self.name }
+    }
 }
 
 /// A group, or a window outside any group.
@@ -61,6 +76,8 @@ pub(super) struct CardOf {
     pub name: String,
     pub tabs: Vec<Tile>,
     pub active: usize,
+    pub tint: Option<Tint>,
+    pub emblem: Option<Emblem>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -175,6 +192,8 @@ pub(super) struct Overview {
     pub hits: Vec<Hit>,
     pub hover: Spot,
     pub press: Option<Press>,
+    /// Windows chosen together, as the controller knows them.
+    pub chosen: Vec<Win>,
     /// Where the button went down: a click ends where it began, and Escape forgets it.
     down: Option<Spot>,
     pub drop: Option<Onto>,
@@ -297,6 +316,11 @@ impl Overview {
             Hit::Tab(s, c, t) => self.spaces.get(s)?.cards.get(c)?.tabs.get(t),
         }
     }
+    /// Space where a window is shown.
+    fn space_of(&self, w: Win) -> Option<u128> {
+        let has = |s: &&SpaceOf| s.cards.iter().any(|c| c.tabs.iter().any(|t| t.win == w));
+        self.spaces.iter().find(has).map(|s| s.id)
+    }
     fn focused(&self) -> Option<&Tile> {
         match self.focus {
             Focus::Card(c, t) => self.space().cards.get(c)?.tabs.get(t),
@@ -334,7 +358,9 @@ impl Overview {
                 for (t, tab) in card.tabs.iter().enumerate() {
                     all.push(Hit::Tab(s, c, t));
                     let group = if card.gid.is_some() { card.name.clone() } else { String::new() };
-                    let (app, title, space) = (tab.app.clone(), tab.title.clone(), sp.name.clone());
+                    let title =
+                        if tab.name.is_empty() { tab.title.clone() } else { format!("{} {}", tab.name, tab.title) };
+                    let (app, space) = (tab.app.clone(), sp.name.clone());
                     entries.push(Entry { app, title, group, space });
                 }
             }
@@ -438,12 +464,16 @@ impl Overview {
             Focus::Space => format!("Space {space}, {}", self.space().count()),
             Focus::Card(c, _) => {
                 let name = self.space().cards.get(c).filter(|c| c.gid.is_some()).map_or("no group", |c| &c.name);
-                self.focused().map_or_else(String::new, |t| format!("{}, {}, {name}, Space {space}", t.title, t.app))
+                self.focused().map_or_else(String::new, |t| {
+                    let pinned = if t.pinned { ", pinned" } else { "" };
+                    let chosen = if self.chosen.contains(&t.win) { ", selected" } else { "" };
+                    format!("{}{pinned}{chosen}, {}, {name}, Space {space}", t.called(), t.app)
+                })
             }
             Focus::Hit(i) => match self.hits.get(i) {
                 None => "Nothing found".to_owned(),
                 Some(&Hit::Space(s)) => format!("Space {}", self.spaces[s].name),
-                Some(&h) => self.tile(h).map_or_else(String::new, |t| format!("{}, {}", t.title, t.app)),
+                Some(&h) => self.tile(h).map_or_else(String::new, |t| format!("{}, {}", t.called(), t.app)),
             },
         };
         // SAFETY: zero-terminated text, alive during the call.
@@ -458,7 +488,7 @@ impl Overview {
         let focus = self.focused().map_or(0, |t| t.win.0);
         let _ = writeln!(
             s,
-            "overview win={} selected={:x} focus={focus} on={} query={} hits={} images={} minis={} opened={:.1} room={}",
+            "overview win={} selected={:x} focus={focus} on={} query={} hits={} images={} minis={} opened={:.1} room={} chosen={}",
             self.win.0,
             sp.id,
             match self.focus {
@@ -473,6 +503,7 @@ impl Overview {
             self.minis.len(),
             self.opened_in,
             at(v.main),
+            self.chosen.len(),
         );
         for (o, r) in self.spaces.iter().zip(&v.tiles) {
             let _ = writeln!(s, "ov-space {:x} {} cards={}", o.id, r.map_or("-".into(), at), o.cards.len());
@@ -506,6 +537,7 @@ impl App {
         self.navigator = None;
         self.end_rename(true);
         self.cancel_drag();
+        self.unselect();
         self.card = None;
         self.sweep();
         self.layout = Layout::read();
@@ -541,6 +573,7 @@ impl App {
             hits: Vec::new(),
             hover: Spot::Nothing,
             press: None,
+            chosen: Vec::new(),
             down: None,
             drop: None,
             note: None,
@@ -592,6 +625,7 @@ impl App {
     pub(super) fn close_overview(&mut self) {
         let Some(o) = self.overview.take() else { return };
         self.end_carry();
+        self.unselect();
         let (from, had_keyboard) = (o.from, win::foreground() == o.win);
         if had_keyboard && from.exists() && from.visible() && !from.cloaked() && !from.minimized() {
             from.activate();
@@ -626,11 +660,21 @@ impl App {
                     win: w,
                     app: m.map_or_else(String::new, |m| shown_name(stem(&m.exe))),
                     title: m.map_or_else(String::new, |m| m.title.clone()),
+                    name: m.map_or_else(String::new, |m| m.name.clone()),
+                    pinned: gr.tabs.is_pinned(w),
+                    tint: self.tint_of(w),
                     at: (!gr.minimized).then_some(gr.frame),
                 }
             };
             let tabs = gr.tabs.items().iter().map(tile).collect();
-            let card = CardOf { gid: Some(gr.id), name: self.label(g), tabs, active: gr.tabs.active_index() };
+            let card = CardOf {
+                gid: Some(gr.id),
+                name: self.label(g),
+                tabs,
+                active: gr.tabs.active_index(),
+                tint: gr.look.tint,
+                emblem: gr.look.emblem,
+            };
             cards.push((of(gr.space).unwrap_or(now), card));
         }
         let loose = win::applications().into_iter().map(|w| (w, now));
@@ -648,7 +692,9 @@ impl App {
             let host = stem(&exe).eq_ignore_ascii_case("ApplicationFrameHost");
             let app = if host { title.clone() } else { shown_name(stem(&exe)) };
             let name = app.clone();
-            cards.push((s, CardOf { gid: None, name, tabs: vec![Tile { win: w, app, title, at }], active: 0 }));
+            let tint = self.settings.app_tint(&exe);
+            let tile = Tile { win: w, app, title, name: String::new(), pinned: false, tint, at };
+            cards.push((s, CardOf { gid: None, name, tabs: vec![tile], active: 0, tint: None, emblem: None }));
         }
         for (s, c) in cards {
             spaces[s].cards.push(c);
@@ -678,6 +724,7 @@ impl App {
         }
         if o.icons.len() != icons || o.spaces != spaces || o.current != current {
             o.update(spaces, current);
+            o.chosen = self.selected.items().to_vec();
             let v = View::of(o);
             o.reveal(&v);
             o.draw(theme, &self.reg);
@@ -714,6 +761,7 @@ impl App {
 
     fn redraw_overview(&mut self) {
         if let Some(o) = self.overview.as_mut() {
+            o.chosen = self.selected.items().to_vec();
             o.draw(self.theme, &self.reg);
             o.canvas.copy_to(o.win);
             o.say();
@@ -730,13 +778,21 @@ impl App {
         }
     }
 
-    pub(super) fn on_overview(&mut self, m: u32, w: usize, at: (i32, i32)) {
+    pub(super) fn on_overview(&mut self, m: u32, w: usize, at: (i32, i32)) -> Option<Menu> {
+        if m == WM_RBUTTONUP {
+            return self.overview_menu(at);
+        }
+        self.overview_does(m, w, at);
+        None
+    }
+
+    fn overview_does(&mut self, m: u32, w: usize, at: (i32, i32)) {
         let Some(o) = self.overview.as_mut() else { return };
         match m {
             WM_PAINT => return o.canvas.copy_to(o.win),
             WM_CLOSE => return self.close_overview(),
-            // Its own name field takes the keyboard for a moment.
-            WM_ACTIVATE if w as u32 & 0xffff != WA_INACTIVE || self.rename.is_some() => return,
+            // Its own name field, or its own menu, takes the keyboard for a moment.
+            WM_ACTIVATE if w as u32 & 0xffff != WA_INACTIVE || self.rename.is_some() || self.menu_open => return,
             WM_ACTIVATE => return self.leave_overview(),
             WM_KEYDOWN => return self.overview_key(w as u16),
             WM_CHAR => {
@@ -766,7 +822,7 @@ impl App {
         }
         match m {
             WM_MOUSEMOVE => self.overview_moved(at),
-            WM_LBUTTONDOWN => self.overview_pressed(at),
+            WM_LBUTTONDOWN => self.overview_pressed(at, Pick::of(w as u32 & MK_CONTROL != 0, w as u32 & MK_SHIFT != 0)),
             WM_LBUTTONUP => self.overview_released(at),
             WM_CAPTURECHANGED if self.overview.as_ref().is_some_and(|o| o.press.is_some()) => {
                 self.end_carry();
@@ -780,6 +836,7 @@ impl App {
     fn leave_overview(&mut self) {
         self.end_carry();
         self.overview = None;
+        self.unselect();
     }
 
     // --- Keyboard -----------------------------------------------------------------------------
@@ -808,6 +865,11 @@ impl App {
             KEY_S if win::ctrl_held() => return self.overview_workspaces(true),
             KEY_O if win::ctrl_held() => return self.overview_workspaces(false),
             VK_ESCAPE if o.press.is_some_and(|p| p.moving) => self.end_carry(),
+            VK_ESCAPE if !self.selected.is_empty() => _ = self.selected.clear(),
+            VK_SPACE if !o.searching() => {
+                let Some(w) = o.focused().map(|t| t.win) else { return };
+                self.selected.toggle(w);
+            }
             VK_ESCAPE if o.searching() => o.typed(String::new()),
             VK_ESCAPE => return self.close_overview(),
             VK_RETURN => return self.overview_accept(),
@@ -821,7 +883,10 @@ impl App {
                 _ => o.enter_cards(),
             },
             VK_LEFT | VK_RIGHT | VK_UP | VK_DOWN => o.walk(vk, &v),
-            VK_F2 => return self.overview_rename(&v),
+            VK_F2 => {
+                let tab = o.focused().map(|t| t.win).filter(|_| win::shift_held());
+                return self.overview_rename(tab);
+            }
             VK_DELETE if o.focus == Focus::Space => self.overview_remove(doomed),
             _ => return,
         }
@@ -967,19 +1032,29 @@ impl App {
         self.refresh_overview();
     }
 
-    /// Opens the field on the name of the selected Space, or of the group under the keyboard.
-    fn overview_rename(&mut self, v: &View) {
+    /// Opens the field on the name of tab `w`, else of the selected Space, or of the group under the keyboard.
+    pub(super) fn overview_rename(&mut self, w: Option<Win>) {
         let Some(o) = self.overview.as_ref() else { return };
+        let v = View::of(o);
         let dpi = o.canvas.dpi;
         let s = |v| scale(v, dpi);
-        let (l, t) = (o.screen.l, o.screen.t);
+        let (l, t0) = (o.screen.l, o.screen.t);
         match o.focus {
             Focus::Space => {
                 let id = o.space().id;
                 let name = self.layout.iter().flat_map(Layout::desktops).find(|d| d.id == id).map(|d| d.name.clone());
                 if let (Some(r), Some(name)) = (v.tiles[o.at], name) {
-                    let at = (l + r.l, t + r.b - s(28));
+                    let at = (l + r.l, t0 + r.b - s(28));
                     self.open_field(rename::Named::Space(id), at, dpi, &name);
+                }
+            }
+            Focus::Card(c, t) if w.is_some() => {
+                let Some((w, r)) = w.zip(v.grid.place(c, o.first_row)) else { return };
+                let chip = v.chips(o, c, r).into_iter().find(|x| x.0 == t).map_or(r, |x| x.1);
+                if let Some(name) =
+                    self.reg.get(w).filter(|_| self.group_of(w).is_some()).map(|m| m.called().to_owned())
+                {
+                    self.open_field(rename::Named::Tab(w), (l + chip.l, t0 + (chip.t + chip.b) / 2), dpi, &name);
                 }
             }
             Focus::Card(c, _) => {
@@ -987,7 +1062,7 @@ impl App {
                 if let Some((r, gid)) = place
                     && let Some(g) = self.index(gid)
                 {
-                    let (at, name) = ((l + r.l + s(6), t + r.t + s(20)), self.groups[g].name.clone());
+                    let (at, name) = ((l + r.l + s(6), t0 + r.t + s(20)), self.groups[g].name.clone());
                     self.open_field(rename::Named::Group(gid), at, dpi, &name);
                 }
             }
@@ -1040,7 +1115,7 @@ impl App {
         }
     }
 
-    fn overview_pressed(&mut self, at: (i32, i32)) {
+    fn overview_pressed(&mut self, at: (i32, i32), pick: Option<Pick>) {
         let Some(o) = self.overview.as_mut() else { return };
         let on = o.space().id;
         let cards = &o.space().cards;
@@ -1050,6 +1125,19 @@ impl App {
             Spot::Card(c) => Some(cards[c].gid.map_or(Load::Window(cards[c].tabs[0].win), Load::Group)),
             _ => None,
         };
+        if let (Some(pick), Some(Load::Window(w)), Spot::Tab(c, _) | Spot::Card(c)) = (pick, load, spot) {
+            let card = &cards[c];
+            let order: Vec<Win> = card.tabs.iter().map(|t| t.win).collect();
+            match pick {
+                // Nothing here is "in use" yet: only what is pressed is chosen.
+                Pick::Toggle => self.selected.toggle(w),
+                _ => self.selected.pick(pick, &order, order[card.active], w),
+            }
+            return self.redraw_overview();
+        }
+        if !matches!(load, Some(Load::Window(w)) if self.selected.contains(w)) && self.selected.clear() {
+            o.chosen.clear();
+        }
         o.down = Some(spot);
         o.press = load.map(|load| Press { load, on, from: at, moving: false });
         if o.press.is_some() {
@@ -1105,6 +1193,12 @@ impl App {
         let Some(o) = self.overview.as_mut() else { return };
         let grouped = |w: Win| self.groups.iter().any(|g| g.tabs.position(w).is_some());
         let shown = o.space();
+        if let Load::Window(w) = p.load
+            && self.selected.len() > 1
+            && self.selected.contains(w)
+        {
+            return self.overview_carry_many(w, spot, entered);
+        }
         let lone = matches!(p.load, Load::Window(w) if !grouped(w));
         let drop = match (spot, p.load) {
             (Spot::Space(i), _) => (o.spaces[i].id != p.on).then_some(Onto::Space(o.spaces[i].id)),
@@ -1155,6 +1249,120 @@ impl App {
         }
     }
 
+    /// Same with several windows in hand.
+    fn overview_carry_many(&mut self, w: Win, spot: Spot, entered: bool) {
+        let held = self.chosen(w);
+        let Some(o) = self.overview.as_ref() else { return };
+        let (shown, n) = (o.space(), held.len());
+        // Windows of another Space first come to this one: a second drop puts them in a group.
+        let here = held.iter().all(|&w| o.space_of(w) == Some(shown.id));
+        let one_group = self.group_of(held[0]).is_some_and(|g| held.iter().all(|&w| self.group_of(w) == Some(g)));
+        let holds_all = |c: usize| held.iter().all(|&w| shown.cards[c].tabs.iter().any(|t| t.win == w));
+        let drop = match spot {
+            Spot::Space(i) if held.iter().any(|&w| o.space_of(w) != Some(o.spaces[i].id)) => {
+                Some(Onto::Space(o.spaces[i].id))
+            }
+            Spot::New if one_group => Some(Onto::NewSpace),
+            Spot::Card(c) | Spot::Tab(c, _) if here && !holds_all(c) => Some(Onto::Card(c)),
+            Spot::Room | Spot::Card(_) | Spot::Tab(..) if !here => Some(Onto::Space(shown.id)),
+            Spot::Room if held.iter().any(|&w| self.group_of(w).is_some()) => Some(Onto::Space(shown.id)),
+            _ => None,
+        };
+        let name = |id: u128| o.spaces.iter().find(|s| s.id == id).map_or("", |s| &s.name);
+        let note = match drop {
+            Some(Onto::Space(id)) if here && id == shown.id => format!("Take {n} windows out of their groups"),
+            Some(Onto::Space(id)) => format!("Move {n} windows to {}", name(id)),
+            Some(Onto::NewSpace) => format!("Move {n} windows to a new Space"),
+            Some(Onto::Card(c)) if shown.cards[c].gid.is_some() => format!("{n} windows into {}", shown.cards[c].name),
+            Some(Onto::Card(c)) => format!("New group of {n} windows with {}", shown.cards[c].name),
+            _ => format!("Drop {n} windows on a Space or a group"),
+        };
+        if entered && matches!(spot, Spot::Space(i) if i != o.at) {
+            self.arm_shared(Shared::Spring, SPRING_MS);
+        }
+        let Some(o) = self.overview.as_mut() else { return };
+        let changed = std::mem::replace(&mut o.drop, drop) != drop || entered;
+        self.carry(w, note, win::cursor(), Picture::Live);
+        if changed {
+            self.redraw_overview();
+        }
+    }
+
+    fn overview_drop_many(&mut self, w: Win, d: Onto) {
+        let held = self.chosen(w);
+        self.selected.clear();
+        let Some(o) = self.overview.as_mut() else { return };
+        o.places.retain(|w, _| !held.contains(w));
+        o.asked.retain(|w| !held.contains(w));
+        let shown = o.space().id;
+        let on: Vec<(Win, u128)> = held.iter().map(|&w| (w, o.space_of(w).unwrap_or(shown))).collect();
+        match d {
+            Onto::NewSpace => self.send_tabs(&held, Destination::New(String::new())),
+            Onto::Space(to) if on.iter().all(|x| x.1 == to) => self.detach_all(&held),
+            Onto::Space(to) => {
+                let mut left = on;
+                // The tabs of one group travel together, and stay together.
+                while let Some(&(w, from)) = left.first() {
+                    let gid = self.group_of(w).map(|g| self.groups[g].id);
+                    let same = |x: &(Win, u128)| x.0 == w || gid.is_some() && self.group_of(x.0) == self.group_of(w);
+                    let (now, later): (Vec<(Win, u128)>, _) = left.iter().copied().partition(same);
+                    let now: Vec<Win> = now.into_iter().map(|x| x.0).collect();
+                    left = later;
+                    if from == to {
+                        continue;
+                    }
+                    match gid {
+                        Some(_) => self.send_tabs(&now, Destination::Known(to)),
+                        None => self.bring(w, from, Destination::Known(to), Goal::Alone),
+                    }
+                }
+            }
+            Onto::Card(c) => {
+                let card = &o.space().cards[c];
+                match (card.gid, card.tabs[0].win) {
+                    (Some(gid), _) => self.add_all(&held, gid),
+                    (None, host) => self.pair(host, &held, w),
+                }
+            }
+            Onto::Slot(..) => {}
+        }
+        self.arm_shared(Shared::Overview, REFRESH_MS);
+    }
+
+    /// The menu of the tab under the pointer: the same as in the bars.
+    fn overview_menu(&mut self, at: (i32, i32)) -> Option<Menu> {
+        let o = self.overview.as_mut().filter(|o| !o.searching() && o.press.is_none())?;
+        let (c, t) = match View::of(o).spot(o, at) {
+            Spot::Tab(c, t) => (c, t),
+            Spot::Card(c) => (c, o.space().cards[c].active),
+            _ => return None,
+        };
+        o.focus = Focus::Card(c, t);
+        let (gid, w) = (o.space().cards[c].gid?, o.space().cards[c].tabs[t].win);
+        if !self.selected.contains(w) {
+            self.selected.clear();
+        }
+        self.redraw_overview();
+        Some(Menu::Mission(gid, w))
+    }
+
+    /// The menu is closed: the keyboard comes back, unless the choice led elsewhere.
+    pub(super) fn menu_closed_over_overview(&mut self) {
+        if self.rename.is_none()
+            && let Some(o) = &self.overview
+        {
+            if win::foreground() == self.control || win::foreground() == o.win {
+                o.win.activate();
+                self.refresh_overview();
+                self.redraw_overview();
+                // Windows that close or move take a moment.
+                self.arm_shared(Shared::Overview, REFRESH_MS);
+            } else {
+                self.leave_overview();
+            }
+        }
+    }
+
     /// The pointer rested on a Space with something in hand: shows its cards, to drop into one of them.
     pub(super) fn overview_spring(&mut self) {
         let Some(o) = self.overview.as_mut() else { return };
@@ -1180,6 +1388,11 @@ impl App {
     }
 
     fn overview_drop(&mut self, p: Press, d: Onto) {
+        if let Load::Window(w) = p.load
+            && self.chosen(w).len() > 1
+        {
+            return self.overview_drop_many(w, d);
+        }
         let Some(o) = self.overview.as_ref() else { return };
         let (shown, to) = (o.space().id, |id| Destination::Known(id));
         match (p.load, d) {

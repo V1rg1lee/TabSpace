@@ -1,6 +1,7 @@
 # Roadmap
 
-Spaces → Groups → Tabs. A step starts when the previous one holds.
+Spaces → Groups → Tabs. A step starts when the previous one holds. What follows depends on what is found on the way, and
+on the approval of the owner.
 
 ## Done
 
@@ -8,50 +9,67 @@ Spaces → Groups → Tabs. A step starts when the previous one holds.
 - **0.2**: tabs dragged between groups, detached and merged; names; bar with overflow and previews.
 - **0.3**: Spaces: groups on several desktops, moved, listed and remembered; configurable shortcuts.
 - **0.4**: Mission Control: every Space, group, tab and window on one screen, with search and drag and drop.
-- **0.5**: workspaces saved and restored, optional rules for new windows, groups and tabs arranged in Mission Control.
+- **0.5.0**: workspaces saved and restored, optional rules for new windows, groups and tabs arranged in Mission Control.
 
-## 1. Reliable foundation (in progress)
+## 0.5.1: Tab Experience Plus (in progress)
 
-Daily use of tabs: remembered groups, settings, recovery after a failure, smooth movement, evidence of
-compatibility. The step ends when the **P1** items of [docs/STATUS.md](docs/STATUS.md) are settled, and after two
-weeks of real use without a lost window or a manual repair.
+Pinned tabs, several tabs chosen together, names, closing many, order of use, sides and sizes of the bar, bars that hide,
+colors, groups that stay on top, applications opened from "+", sorting, files carried over the tabs, start with Windows.
 
-## 2. Comfort
+Deferred, with the reason:
 
-- Start with Windows, if the user wants it.
-- Each tab readable by Narrator (UI Automation). Today only the bar as a whole has a text.
-- Split view of two tabs: studied, see `docs/research/split-view.md`.
-- Clean installation and update.
+- **Stacks of tabs** (several tabs folded into one). A stack is a group inside a group: every rule about order, pins,
+  selection, saving, recovery and Mission Control would need a second level, and the same need is already served by
+  naming, coloring, pinning, sorting, and by a second group merged back when needed. To be looked at again if groups of
+  more than twenty tabs become common.
+- **Explorer folders as targets of a file released on a tab.** The bar refuses every drop on purpose: only the
+  application knows what a drop means.
 
-## 3. Mission Control
+## 0.5.2: Command System
 
-Done in 0.4, except:
+A registry of commands, a palette, a wider command line, shortcuts for workspaces, hot corners, mouse navigation.
 
-- Change the order of the Spaces. The undocumented interface has a call for it, never tried here: a wrong move would touch the desktops of the user.
+## 0.5.3: Windows Integration
+
+Alt+Tab that knows the groups, research on taskbar grouping, safe recovery of the shell properties of windows.
+
+## 0.5.4: Advanced Window Composition
+
+Split View, panes, focus, layouts remembered. The split of WindowTabs is studied first. See
+`docs/research/split-view.md`.
+
+## 0.6.0: Advanced Spaces
+
+VMs, independent Spaces on each monitor, full-screen Spaces that the user configures. Windows changes desktop on every
+screen at once, and no documented interface allows anything else: this one starts with research. See
+`docs/research/spaces-and-vms.md` and `docs/research/fullscreen-spaces.md`.
+
+## 0.7.0: Advanced Gestures
+
+Useless as long as the settings of Windows are enough. To be proven first.
+
+## 0.8.0: Public Alpha
+
+Clean installation and update.
+
+## 0.9.0: Polish
+
+Accessibility, localization, stability. Each tab and each card readable by Narrator (UI Automation): today the bar has
+one text, and only the selected element of Mission Control is read.
+
+## 1.0.0: Stable
+
+After weeks of real use without a lost window or a manual repair, and with the **P1** items of
+[docs/STATUS.md](docs/STATUS.md) settled.
+
+## Smaller things, without a date
+
+- Change the order of the Spaces. The undocumented interface has a call for it, never tried here: a wrong move would touch
+  the desktops of the user.
 - Join a group with one of another Space in a single drag. Today it takes two.
-- Each card readable by Narrator (UI Automation). Today only the selected element is read.
-
-## 4. Spaces
-
-Done in 0.3, except:
-
-- A full-screen application in its own Space, by rule: studied, see `docs/research/fullscreen-spaces.md`.
-- VMs: see `docs/research/spaces-and-vms.md`.
-
-## 5. Workspaces
-
-Done in 0.5, except:
-
-- A shortcut of its own for the list, or for one workspace.
-- A choice remembered when several windows fit. Today it is asked again at each restoration.
-- Undo after a restart of TabSpace.
+- A choice remembered when several windows fit a workspace. Today it is asked again at each restoration.
+- Undo a restoration after a restart of TabSpace.
 - Several windows of one browser told apart. Nothing stable does it without reading titles.
-
-## 6. To be studied
-
-- **Spaces per screen**: Windows changes desktop on every screen at once. No documented interface allows
-  anything else.
-- **Gestures of TabSpace itself**: useless as long as the Windows settings are enough.
 
 ## Rejected
 

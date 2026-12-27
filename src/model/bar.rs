@@ -1,0 +1,586 @@
+//! The bar of a group: the side where it stands, the room it takes, and the place of everything in it.
+//!
+//! Pure computations, without any call to Windows.
+
+use crate::model::geom::{Rect, bring_into, scale};
+
+/// Side of the windows where the bar of a group stands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Side {
+    #[default]
+    Top,
+    Bottom,
+    Left,
+    Right,
+}
+
+impl Side {
+    /// Tabs one above the other.
+    pub const fn vertical(self) -> bool {
+        matches!(self, Self::Left | Self::Right)
+    }
+}
+
+/// What a bar shows of its tabs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum BarSize {
+    #[default]
+    Normal,
+    Compact,
+    /// Icons without titles.
+    Icons,
+}
+
+/// When a bar is on screen.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Hiding {
+    #[default]
+    Never,
+    /// A thin line, until the pointer comes on it.
+    Always,
+}
+
+/// Thickness of the line left by a hidden bar, in logical pixels.
+pub const LINE: i32 = 6;
+/// Everywhere but on top, windows end with an invisible border that takes the pointer to resize them. It covers what is
+/// just beside them.
+const GRIP: i32 = 8;
+/// Width of the column of icons.
+const COLUMN: i32 = 44;
+
+impl BarSize {
+    /// Room taken beside the windows, in logical pixels. `column`: width of the columns with titles.
+    pub const fn thickness(self, side: Side, column: i32) -> i32 {
+        match (self, side.vertical()) {
+            (Self::Normal | Self::Icons, false) => 36,
+            (Self::Compact, false) => 28,
+            (Self::Icons, true) => COLUMN,
+            (_, true) => column,
+        }
+    }
+    /// Height of a tab in a column.
+    const fn row(self) -> i32 {
+        match self {
+            Self::Normal | Self::Icons => 36,
+            Self::Compact => 28,
+        }
+    }
+}
+
+/// How the bar of a group stands and shows itself.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Stance {
+    pub side: Side,
+    pub size: BarSize,
+    pub hiding: Hiding,
+    /// Width of the columns with titles, in logical pixels.
+    pub column: i32,
+}
+
+impl Stance {
+    /// Room kept free for the bar on a screen of density `dpi`. It does not change when a bar comes out: windows never move
+    /// for that.
+    pub const fn edge(self, dpi: u32) -> Edge {
+        let v = match self.hiding {
+            Hiding::Never => self.size.thickness(self.side, self.column),
+            Hiding::Always if matches!(self.side, Side::Top) => LINE,
+            Hiding::Always => GRIP + LINE,
+        };
+        Edge { side: self.side, thick: scale(v, dpi) }
+    }
+    /// The bar once it is out.
+    pub const fn out(self, dpi: u32) -> Edge {
+        let size = if self.side.vertical() { self.shown(true) } else { self.size };
+        Edge { side: self.side, thick: scale(size.thickness(self.side, self.column), dpi) }
+    }
+    /// What it shows: a column of icons gets its titles once it is out.
+    pub const fn shown(self, out: bool) -> BarSize {
+        if out && self.side.vertical() && matches!(self.size, BarSize::Icons) { BarSize::Normal } else { self.size }
+    }
+}
+
+/// Room of a bar along one side of a frame, in pixels.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Edge {
+    pub side: Side,
+    pub thick: i32,
+}
+
+impl Edge {
+    /// Frame left to the windows in `cell` once the bar has its room.
+    pub const fn inner(self, cell: Rect) -> Rect {
+        let n = self.thick;
+        match self.side {
+            Side::Top => Rect { t: cell.t + n, ..cell },
+            Side::Bottom => Rect { b: cell.b - n, ..cell },
+            Side::Left => Rect { l: cell.l + n, ..cell },
+            Side::Right => Rect { r: cell.r - n, ..cell },
+        }
+    }
+    /// The frame and its bar.
+    pub const fn outer(self, frame: Rect) -> Rect {
+        Self { thick: -self.thick, ..self }.inner(frame)
+    }
+    /// The bar alone, `under` pixels of it slipped under the windows.
+    pub const fn beside(self, frame: Rect, under: i32) -> Rect {
+        let n = self.thick;
+        match self.side {
+            Side::Top => Rect { t: frame.t - n, b: frame.t + under, ..frame },
+            Side::Bottom => Rect { t: frame.b - under, b: frame.b + n, ..frame },
+            Side::Left => Rect { l: frame.l - n, r: frame.l + under, ..frame },
+            Side::Right => Rect { l: frame.r - under, r: frame.r + n, ..frame },
+        }
+    }
+    /// The bar inside the frame, over the windows.
+    pub const fn inside(self, frame: Rect) -> Rect {
+        Self { thick: 0, ..self }.beside(frame, self.thick)
+    }
+    /// Pushes the side of the frame back if there is no room left for the bar in the work area.
+    pub fn fit(self, frame: Rect, work: Rect) -> Rect {
+        let n = self.thick;
+        let least = if self.side.vertical() { n } else { n * 2 };
+        match self.side {
+            Side::Top => {
+                let t = frame.t.max(work.t + n);
+                Rect { t, b: frame.b.max(t + least), ..frame }
+            }
+            Side::Bottom => {
+                let b = frame.b.min(work.b - n);
+                Rect { t: frame.t.min(b - least), b, ..frame }
+            }
+            Side::Left => {
+                let l = frame.l.max(work.l + n);
+                Rect { l, r: frame.r.max(l + least), ..frame }
+            }
+            Side::Right => {
+                let r = frame.r.min(work.r - n);
+                Rect { l: frame.l.min(r - least), r, ..frame }
+            }
+        }
+    }
+    /// Brings the frame back, whole, if its bar would leave the work area.
+    pub fn slide(self, frame: Rect, work: Rect) -> Rect {
+        let all = self.outer(frame);
+        let (x, y) = match self.side {
+            Side::Top | Side::Bottom => (0, (work.b - all.b).min(0).max(work.t - all.t)),
+            Side::Left | Side::Right => ((work.r - all.r).min(0).max(work.l - all.l), 0),
+        };
+        if self.side == Side::Top { frame } else { frame.offset(x, y) }
+    }
+    /// Frame of the windows once `to` replaces this bar: together, the windows and their bar stay where they are. Too
+    /// small for that, the windows keep their frame, and the bar goes around it.
+    pub fn replaced_by(self, to: Self, frame: Rect, work: Rect) -> Rect {
+        const LEAST: (i32, i32) = (320, 200);
+        let r = to.inner(self.outer(frame));
+        let enough = |now: i32, before: i32, least: i32| now >= least.min(before);
+        let fits = enough(r.w(), frame.w(), LEAST.0) && enough(r.h(), frame.h(), LEAST.1);
+        to.fit(if fits { r } else { frame }, work)
+    }
+    /// Frame of size `own` whose bar hangs from the pointer, now at `at`, by the part that was `pressed` on the bar of
+    /// `frame`.
+    pub fn hang(self, frame: Rect, pressed: (i32, i32), own: (i32, i32), at: (i32, i32), work: Rect) -> Rect {
+        let part = |v: i32, len: i32, own: i32| {
+            let part = i64::from(v) * i64::from(own) / i64::from(len.max(1));
+            (part as i32).clamp(0, (own - 1).max(0))
+        };
+        let (x, y) = (part(pressed.0 - frame.l, frame.w(), own.0), part(pressed.1 - frame.t, frame.h(), own.1));
+        let half = self.thick / 2;
+        let grip = match self.side {
+            Side::Top => (x, -half),
+            Side::Bottom => (x, own.1 + half),
+            Side::Left => (-half, y),
+            Side::Right => (own.0 + half, y),
+        };
+        let (l, t) = (at.0 - grip.0, at.1 - grip.1);
+        bring_into(Rect::new(l, t, l + own.0, t + own.1), self.inner(work))
+    }
+    /// Place of this side of `r`.
+    pub const fn of(self, r: Rect) -> i32 {
+        match self.side {
+            Side::Top => r.t,
+            Side::Bottom => r.b,
+            Side::Left => r.l,
+            Side::Right => r.r,
+        }
+    }
+}
+
+/// Places of the tabs in a bar: `count` tabs of equal, bounded width.
+pub fn tab_rects(count: usize, bar: Rect, dpi: u32) -> Vec<Rect> {
+    // The "+" button, then a handle always free to move the group.
+    let (pad, plus, grip) = (scale(6, dpi), scale(40, dpi), scale(48, dpi));
+    let free = bar.w() - 2 * pad - plus - grip;
+    let width = (free / count.max(1) as i32).clamp(scale(44, dpi), scale(240, dpi));
+    (0..count as i32).map(|i| Rect::new(bar.l + pad + i * width, bar.t, bar.l + pad + (i + 1) * width, bar.b)).collect()
+}
+
+/// Narrowest tab: its icon and some air.
+const TAB_MIN: i32 = 44;
+/// Below this width for all, the active tab keeps this one, so that its title stays readable.
+const TAB_ACTIVE: i32 = 120;
+/// Pinned tab in a row.
+const TAB_PINNED: i32 = 40;
+
+/// Places of everything in a bar.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct BarLayout {
+    pub vertical: bool,
+    /// Name of the group.
+    pub name: Option<Rect>,
+    /// Number of tabs scrolled away before the first ordinary one shown. The pinned ones stay, if there is room.
+    pub first: usize,
+    /// Tabs shown, with their index.
+    pub tabs: Vec<(usize, Rect)>,
+    /// Number of tabs that do not scroll.
+    pub fixed: usize,
+    /// Button that lists all the tabs, if some are not shown.
+    pub more: Option<Rect>,
+    pub plus: Rect,
+}
+
+impl BarLayout {
+    /// Place of tab `i`, if it is shown.
+    pub fn tab(&self, i: usize) -> Option<Rect> {
+        self.tabs.iter().find(|t| t.0 == i).map(|t| t.1)
+    }
+    pub fn tab_at(&self, x: i32, y: i32) -> Option<usize> {
+        self.tabs.iter().find(|t| t.1.contains(x, y)).map(|t| t.0)
+    }
+    /// Number of tabs on screen among those that scroll.
+    pub fn scrolled(&self) -> usize {
+        self.tabs.len() - self.fixed
+    }
+    fn before(&self, r: Rect, (x, y): (i32, i32)) -> bool {
+        if self.vertical { (r.t + r.b) / 2 < y } else { (r.l + r.r) / 2 < x }
+    }
+    /// Index where a tab dropped at a point would go, from 0 to the number of tabs.
+    pub fn gap_at(&self, at: (i32, i32)) -> usize {
+        let after = self.tabs.iter().find(|t| !self.before(t.1, at));
+        after.map(|t| t.0).or_else(|| self.tabs.last().map(|t| t.0 + 1)).unwrap_or(0)
+    }
+    /// Number of tabs, apart from those of `held`, that stay before a pointer dragging `held`.
+    pub fn slot_for(&self, at: (i32, i32), held: &[usize]) -> usize {
+        let others = || self.tabs.iter().filter(|t| !held.contains(&t.0));
+        let gap = others().find(|t| !self.before(t.1, at)).map(|t| t.0);
+        let gap = gap.or_else(|| others().next_back().map(|t| t.0 + 1)).unwrap_or(0);
+        (0..gap).filter(|i| !held.contains(i)).count()
+    }
+    /// Place of the mark of gap `i`, along the bar.
+    pub fn gap(&self, i: usize) -> i32 {
+        let ends = |r: Rect| if self.vertical { (r.t, r.b) } else { (r.l, r.r) };
+        let start = self.tab(i).map(|r| ends(r).0);
+        start.or_else(|| self.tabs.last().map(|t| ends(t.1).1)).unwrap_or_default()
+    }
+}
+
+/// What a bar has to show.
+#[derive(Debug, Clone, Copy)]
+pub struct Contents {
+    pub count: usize,
+    /// Number of pinned tabs, which are the first ones.
+    pub pinned: usize,
+    pub active: usize,
+    /// Number of tabs scrolled away.
+    pub first: usize,
+    /// Width of the name of the group.
+    pub name: Option<i32>,
+    pub vertical: bool,
+    pub size: BarSize,
+}
+
+impl Contents {
+    /// Lays a bar out in `bar`.
+    pub fn layout(self, bar: Rect, dpi: u32) -> BarLayout {
+        if self.vertical { self.column(bar, dpi) } else { self.row(bar, dpi) }
+    }
+
+    fn row(self, bar: Rect, dpi: u32) -> BarLayout {
+        let s = |v| scale(v, dpi);
+        let start = bar.l + s(6);
+        let name = self.name.map(|w| Rect::new(start, bar.t, start + w, bar.b));
+        let left = name.map_or(bar.l, |n| n.r);
+        // The "+" button, then a handle always free to move the group: as in `tab_rects`.
+        let end = bar.r - s(6) - s(40) - s(48);
+        // The pinned tabs stay in place while the others scroll, unless they would leave them no room.
+        let taken = self.pinned as i32 * s(TAB_PINNED);
+        let least = if self.count > self.pinned { s(TAB_ACTIVE) + s(36) } else { 0 };
+        let fixed = if end - left - s(6) - taken >= least { self.pinned } else { 0 };
+        let at = |i: usize| left + s(6) + i as i32 * s(TAB_PINNED);
+        let mut tabs: Vec<(usize, Rect)> = (0..fixed).map(|i| (i, Rect::new(at(i), bar.t, at(i + 1), bar.b))).collect();
+        let left = left + fixed as i32 * s(TAB_PINNED);
+        let (count, active) = (self.count - fixed, self.active.checked_sub(fixed));
+        let from = left + s(6);
+        let free = (end - from).max(s(TAB_MIN));
+        let n = count.max(1) as i32;
+        let place = |widths: &[i32]| -> Vec<Rect> {
+            let mut x = from;
+            let next = |w: &i32| {
+                x += w;
+                Rect::new(x - w, bar.t, x, bar.b)
+            };
+            widths.iter().map(next).collect()
+        };
+        let even = || tab_rects(count, Rect { l: left, ..bar }, dpi);
+        let icons = self.size == BarSize::Icons;
+        let (first, rest, more) = if icons && n * s(TAB_MIN) <= free {
+            (0, place(&vec![s(TAB_MIN); count]), false)
+        } else if !icons && free / n >= s(TAB_ACTIVE) {
+            (0, even(), false)
+        } else if !icons && (n - 1) * s(TAB_MIN) + s(TAB_ACTIVE) <= free {
+            // Room for all: the active one keeps a readable width, the others share the rest.
+            let other = if n > 1 { ((free - s(TAB_ACTIVE)) / (n - 1)).min(s(TAB_ACTIVE)) } else { 0 };
+            let widths: Vec<i32> = (0..count).map(|i| if Some(i) == active { s(TAB_ACTIVE) } else { other }).collect();
+            (0, place(&widths), false)
+        } else if count <= 1 || n * s(TAB_MIN) <= free {
+            (0, even(), false)
+        } else {
+            let room = free - s(36);
+            let widest = if icons { s(TAB_MIN) } else { s(TAB_ACTIVE) };
+            let shown = (((room - widest) / s(TAB_MIN) + 1).max(1) as usize).min(count);
+            let first = self.first.min(count - shown);
+            let seen = !icons && active.is_some_and(|a| (first..first + shown).contains(&a)) && shown > 1;
+            let other = if seen || icons { s(TAB_MIN).min(room.max(1)) } else { (room / shown as i32).max(1) };
+            let wide = room - s(TAB_MIN) * (shown as i32 - 1);
+            let widths: Vec<i32> =
+                (first..first + shown).map(|i| if seen && Some(i) == active { wide } else { other }).collect();
+            (first, place(&widths), true)
+        };
+        tabs.extend(rest.into_iter().enumerate().map(|(i, r)| (fixed + first + i, r)));
+        let after = tabs.last().map_or(from, |t| t.1.r);
+        let more = more.then(|| Rect::new(after, bar.t, after + s(36), bar.b));
+        let after = more.map_or(after, |m| m.r);
+        BarLayout {
+            vertical: false,
+            name,
+            first,
+            tabs,
+            fixed,
+            more,
+            plus: Rect::new(after, bar.t, after + s(40), bar.b),
+        }
+    }
+
+    fn column(self, bar: Rect, dpi: u32) -> BarLayout {
+        let s = |v| scale(v, dpi);
+        let (start, row) = (bar.t + s(6), s(self.size.row()));
+        let line = |t: i32, h: i32| Rect::new(bar.l, t, bar.r, t + h);
+        let name = self.name.map(|_| line(start, s(30)));
+        let from = name.map_or(start, |n| n.b);
+        // The "+" button, then a handle always free to move the group.
+        let free = bar.b - s(6) - s(36) - s(36) - from;
+        let room = (free / row).max(1) as usize;
+        let (first, fixed, shown) = if self.count <= room {
+            (0, self.pinned, self.count)
+        } else {
+            // One line for the button that lists them all.
+            let room = ((free - s(28)) / row).max(1) as usize;
+            // At least two lines scroll.
+            let fixed = if self.pinned + 2 <= room { self.pinned } else { 0 };
+            let shown = room.min(self.count);
+            (self.first.min(self.count - shown), fixed, shown)
+        };
+        let index = |k: usize| if k < fixed { k } else { k + first };
+        let tabs: Vec<(usize, Rect)> = (0..shown).map(|k| (index(k), line(from + k as i32 * row, row))).collect();
+        let after = from + shown as i32 * row;
+        let more = (shown < self.count).then(|| line(after, s(28)));
+        let after = more.map_or(after, |m| m.b);
+        BarLayout { vertical: true, name, first, tabs, fixed, more, plus: line(after, s(36)) }
+    }
+}
+
+/// Number of tabs to scroll away so that ordinary tab `active` is among the `shown` ones, moving as little as possible.
+pub fn reveal(first: usize, shown: usize, active: usize) -> usize {
+    first.clamp((active + 1).saturating_sub(shown), active)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SIDES: [Side; 4] = [Side::Top, Side::Bottom, Side::Left, Side::Right];
+
+    fn plain(count: usize, active: usize, first: usize, name: Option<i32>) -> Contents {
+        Contents { count, pinned: 0, active, first, name, vertical: false, size: BarSize::Normal }
+    }
+    fn rects(l: &BarLayout) -> Vec<Rect> {
+        l.tabs.iter().map(|t| t.1).collect()
+    }
+
+    #[test]
+    fn changing_the_side_of_a_bar_keeps_the_whole_in_place() {
+        let work = Rect::new(0, 0, 1920, 1040);
+        let edge = |side| Edge { side, thick: if side == Side::Top || side == Side::Bottom { 36 } else { 200 } };
+        let frame = Rect::new(400, 300, 1200, 800);
+        for a in SIDES {
+            for b in SIDES {
+                let r = edge(a).replaced_by(edge(b), frame, work);
+                assert_eq!(edge(b).outer(r), edge(a).outer(frame), "{a:?} to {b:?}");
+                assert_eq!(edge(b).replaced_by(edge(a), r, work), frame);
+                let full = edge(a).inner(work);
+                assert_eq!(edge(a).replaced_by(edge(b), full, work), edge(b).inner(work), "maximized");
+            }
+        }
+        let small = Rect::new(500, 300, 800, 480);
+        let r = edge(Side::Top).replaced_by(edge(Side::Left), small, work);
+        assert_eq!(r, small, "no room inside: the bar goes outside");
+    }
+
+    #[test]
+    fn a_group_pulled_away_hangs_by_the_same_part_of_its_bar() {
+        let work = Rect::new(0, 0, 1920, 1040);
+        for side in SIDES {
+            let edge = Edge { side, thick: 40 };
+            let full = edge.inner(work);
+            let bar = edge.beside(full, 0);
+            let pressed = ((bar.l + bar.r) / 2, (bar.t + bar.b) / 2);
+            let r = edge.hang(full, pressed, (800, 400), (900, 500), work);
+            assert_eq!((r.w(), r.h()), (800, 400));
+            assert!(edge.beside(r, 0).contains(900, 500), "{side:?}: {r:?}");
+            assert!(work.covers(edge.outer(edge.hang(full, pressed, (800, 500), (0, 0), work))), "{side:?}");
+        }
+    }
+
+    #[test]
+    fn a_frame_that_grew_comes_back_with_its_bar() {
+        let work = Rect::new(0, 0, 1000, 700);
+        let edge = |side| Edge { side, thick: 40 };
+        let grown = Rect::new(500, 300, 990, 690);
+        assert_eq!(edge(Side::Right).slide(grown, work), Rect::new(470, 300, 960, 690));
+        assert_eq!(edge(Side::Bottom).slide(grown, work), Rect::new(500, 270, 990, 660));
+        assert_eq!(edge(Side::Top).slide(grown, work), grown);
+    }
+
+    #[test]
+    fn every_tab_can_be_reached_whatever_their_number_and_the_room() {
+        for dpi in [96, 120, 144, 192] {
+            for length in [200, 420, 800, 1920, 3440] {
+                for (vertical, size) in [
+                    (false, BarSize::Normal),
+                    (false, BarSize::Icons),
+                    (true, BarSize::Normal),
+                    (true, BarSize::Compact),
+                    (true, BarSize::Icons),
+                ] {
+                    let bar = if vertical { Rect::new(0, 0, 200, length) } else { Rect::new(0, 0, length, 36) };
+                    for count in (1..=12).chain([25, 50, 60]) {
+                        for (name, pinned) in
+                            [(None, 0), (Some(90), 0), (None, 1), (Some(90), count / 3), (None, count)]
+                        {
+                            let mut seen = vec![false; count];
+                            for first in 0..count {
+                                let c = Contents { pinned, vertical, size, ..plain(count, count / 2, first, name) };
+                                let l = c.layout(bar, dpi);
+                                let what = format!("{c:?} in {length} at {dpi} dpi");
+                                assert_eq!(l.more.is_some(), l.tabs.len() < count, "{what}");
+                                let along = |r: Rect| if vertical { (r.t, r.b) } else { (r.l, r.r) };
+                                let mut at = l.tabs.windows(2);
+                                assert!(at.all(|p| p[0].0 < p[1].0 && along(p[0].1).1 == along(p[1].1).0), "{what}");
+                                assert!(l.tabs.iter().all(|t| t.1.w() > 0 && t.1.h() > 0), "{what}");
+                                l.tabs.iter().for_each(|t| seen[t.0] = true);
+                                let (i, r) = l.tabs[0];
+                                assert_eq!(l.tab_at(r.l, r.t), Some(i));
+                            }
+                            assert!(seen.iter().all(|&s| s), "{count} tabs, {pinned} pinned, in {length} at {dpi} dpi");
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn few_tabs_keep_the_same_place_as_before() {
+        let bar = Rect::new(0, 0, 800, 36);
+        assert_eq!(rects(&plain(3, 0, 0, None).layout(bar, 96)), tab_rects(3, bar, 96));
+    }
+
+    #[test]
+    fn pinned_tabs_are_narrow_and_do_not_scroll() {
+        let bar = Rect::new(0, 0, 700, 36);
+        for first in 0..30 {
+            let l = Contents { pinned: 3, ..plain(30, 20, first, None) }.layout(bar, 96);
+            assert_eq!(
+                (l.fixed, l.tab(0), l.tab(2)),
+                (3, Some(Rect::new(6, 0, 46, 36)), Some(Rect::new(86, 0, 126, 36)))
+            );
+            assert!(l.tab(3 + l.first).is_some());
+        }
+        // Far too many of them: they scroll like the others.
+        assert_eq!(Contents { pinned: 25, ..plain(30, 0, 0, None) }.layout(bar, 96).fixed, 0);
+    }
+
+    #[test]
+    fn a_dropped_tab_goes_to_the_nearest_gap() {
+        let l = plain(3, 0, 0, None).layout(Rect::new(0, 0, 1000, 36), 96);
+        let r = rects(&l);
+        let gap = |x| l.gap_at((x, 5));
+        assert_eq!([gap(r[0].l), gap(r[0].r - 1), gap(r[1].l + 1), gap(999)], [0, 1, 1, 3]);
+        assert_eq!((l.gap(0), l.gap(1), l.gap(3)), (r[0].l, r[1].l, r[2].r));
+        let l = Contents { vertical: true, ..plain(3, 0, 0, None) }.layout(Rect::new(0, 0, 200, 600), 96);
+        assert_eq!([l.gap_at((5, 0)), l.gap_at((5, 41)), l.gap_at((5, 599))], [0, 1, 3]);
+        assert_eq!((l.gap(1), l.gap(3)), (42, 114));
+    }
+
+    #[test]
+    fn a_tab_dragged_along_the_bar_settles_at_once() {
+        // Many tabs: the dragged one, active, is wider than the others. The place chosen must not change when the
+        // tabs are laid out again under a pointer that does not move.
+        for (count, width) in [(3, 1000), (12, 800), (5, 420)] {
+            let bar = Rect::new(0, 0, width, 36);
+            for from in 0..count {
+                for x in (0..width).step_by(7) {
+                    let slot = |i: usize| plain(count, i, 0, None).layout(bar, 96).slot_for((x, 5), &[i]);
+                    let to = slot(from);
+                    assert!(to < count, "{to} of {count}");
+                    assert_eq!(slot(to), to, "{count} {from} {x}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_active_tab_is_brought_into_view() {
+        assert_eq!(reveal(0, 5, 3), 0);
+        assert_eq!(reveal(0, 5, 7), 3);
+        assert_eq!(reveal(6, 5, 2), 2);
+    }
+
+    #[test]
+    fn a_window_at_the_edge_leaves_room_for_the_bar_and_keeps_the_other_side() {
+        let work = Rect::new(-1428, -1180, 492, -148);
+        let edge = |side| Edge { side, thick: 36 };
+        assert_eq!(edge(Side::Top).fit(work, work), Rect { t: -1144, ..work });
+        assert_eq!(edge(Side::Bottom).fit(work, work), Rect { b: -184, ..work });
+        assert_eq!(edge(Side::Left).fit(work, work), Rect { l: -1392, ..work });
+        assert_eq!(edge(Side::Right).fit(work, work), Rect { r: 456, ..work });
+        let inside = Rect::new(-900, -900, -400, -500);
+        for side in SIDES {
+            let e = edge(side);
+            assert_eq!(e.fit(work, work), e.inner(work), "maximized");
+            assert_eq!(e.fit(inside, work), inside);
+            assert_eq!(e.outer(e.inner(inside)), inside);
+            let bar = e.beside(e.inner(inside), 0);
+            assert!(inside.covers(bar) && bar.w().min(bar.h()) == 36, "{side:?}: {bar:?}");
+            assert!(inside.covers(e.inside(inside)) && !e.inner(inside).covers(e.inside(inside)));
+            // Too small for the bar and a window: it grows, on the side that has room.
+            let least = e.fit(Rect::new(work.l, work.t, work.l + 10, work.t + 10), work);
+            assert!(least.w() > 0 && least.h() > 0, "{side:?}: {least:?}");
+        }
+    }
+
+    #[test]
+    fn a_bar_that_comes_out_never_changes_the_room_of_the_windows() {
+        for side in SIDES {
+            for size in [BarSize::Normal, BarSize::Compact, BarSize::Icons] {
+                let hidden = Stance { side, size, hiding: Hiding::Always, column: 200 };
+                // The invisible border of the windows would cover the line, except on top.
+                let line = if side == Side::Top { LINE } else { GRIP + LINE };
+                assert_eq!(hidden.edge(96).thick, line);
+                assert!(hidden.out(96).thick > LINE);
+                let shown = Stance { hiding: Hiding::Never, ..hidden };
+                let grows = side.vertical() && size == BarSize::Icons;
+                assert_eq!(shown.out(96).thick > shown.edge(96).thick, grows, "{side:?} {size:?}");
+            }
+        }
+    }
+}

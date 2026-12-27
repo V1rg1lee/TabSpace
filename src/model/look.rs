@@ -1,0 +1,240 @@
+//! What the user adds to a tab or a group: names, colors, an icon, a place for the bar.
+//!
+//! Kept by TabSpace alone. The window of the application is never told, and its title never changes.
+
+use crate::model::bar::{BarSize, Hiding, Side};
+use crate::model::session::clean_name;
+
+/// Color given by the user. It never says anything about the state of a tab: the accent color of Windows does.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Tint {
+    Red,
+    Orange,
+    Yellow,
+    Green,
+    Teal,
+    Blue,
+    Purple,
+    Pink,
+}
+
+impl Tint {
+    /// Every color, with its name in the files and in the menus.
+    pub const ALL: [(&str, Self); 8] = [
+        ("red", Self::Red),
+        ("orange", Self::Orange),
+        ("yellow", Self::Yellow),
+        ("green", Self::Green),
+        ("teal", Self::Teal),
+        ("blue", Self::Blue),
+        ("purple", Self::Purple),
+        ("pink", Self::Pink),
+    ];
+    /// 0xRRGGBB, readable on a light or a dark bar.
+    pub const fn rgb(self, dark: bool) -> u32 {
+        let (on_light, on_dark) = match self {
+            Self::Red => (0xc4_2b1c, 0xff_7b72),
+            Self::Orange => (0xb7_4d00, 0xff_a657),
+            Self::Yellow => (0x8a_6a00, 0xf2_cc60),
+            Self::Green => (0x10_7c10, 0x6c_cb5f),
+            Self::Teal => (0x00_7a7c, 0x4f_d1c5),
+            Self::Blue => (0x0b_5cad, 0x6c_b6ff),
+            Self::Purple => (0x7a_3fb5, 0xc4_9bff),
+            Self::Pink => (0xb0_2a7a, 0xff_8fcf),
+        };
+        if dark { on_dark } else { on_light }
+    }
+}
+
+/// Small picture beside the name of a group, taken from the icon font of Windows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Emblem {
+    Work,
+    Code,
+    Web,
+    Mail,
+    Files,
+    Music,
+    Game,
+    Study,
+    Star,
+    Home,
+}
+
+impl Emblem {
+    pub const ALL: [(&str, Self); 10] = [
+        ("work", Self::Work),
+        ("code", Self::Code),
+        ("web", Self::Web),
+        ("mail", Self::Mail),
+        ("files", Self::Files),
+        ("music", Self::Music),
+        ("game", Self::Game),
+        ("study", Self::Study),
+        ("star", Self::Star),
+        ("home", Self::Home),
+    ];
+    pub const fn glyph(self) -> &'static str {
+        match self {
+            Self::Work => "\u{e821}",
+            Self::Code => "\u{e943}",
+            Self::Web => "\u{e774}",
+            Self::Mail => "\u{e715}",
+            Self::Files => "\u{e8b7}",
+            Self::Music => "\u{e8d6}",
+            Self::Game => "\u{e7fc}",
+            Self::Study => "\u{e7be}",
+            Self::Star => "\u{e734}",
+            Self::Home => "\u{e80f}",
+        }
+    }
+}
+
+pub const SIDES: [(&str, Side); 4] =
+    [("top", Side::Top), ("bottom", Side::Bottom), ("left", Side::Left), ("right", Side::Right)];
+pub const SIZES: [(&str, BarSize); 3] =
+    [("normal", BarSize::Normal), ("compact", BarSize::Compact), ("icons", BarSize::Icons)];
+pub const HIDINGS: [(&str, Hiding); 2] = [("never", Hiding::Never), ("always", Hiding::Always)];
+
+/// Value of a word in one of these tables.
+pub fn named<T: Copy>(table: &[(&str, T)], word: &str) -> Option<T> {
+    table.iter().find(|(n, _)| *n == word).map(|(_, v)| *v)
+}
+/// Word of a value in one of these tables.
+pub fn name_of<T: PartialEq>(table: &[(&'static str, T)], value: &T) -> &'static str {
+    table.iter().find(|(_, v)| v == value).map_or("", |(n, _)| n)
+}
+
+/// What the user gave to a tab.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Marks {
+    /// Shown instead of the title, empty if none.
+    pub name: String,
+    pub pinned: bool,
+    pub tint: Option<Tint>,
+}
+
+impl Marks {
+    /// Lines `key`, tab, `value`: nothing for a tab like any other.
+    pub fn lines(&self) -> Vec<(&'static str, String)> {
+        let mut out = Vec::new();
+        if self.pinned {
+            out.push(("pinned", "yes".to_owned()));
+        }
+        if let Some(t) = &self.tint {
+            out.push(("color", name_of(&Tint::ALL, t).to_owned()));
+        }
+        if !self.name.is_empty() {
+            out.push(("name", clean_name(&self.name)));
+        }
+        out
+    }
+    /// Takes one of these lines. False if it says nothing here; a bad value is as good as none.
+    pub fn read(&mut self, key: &str, value: &str) -> bool {
+        match key {
+            "pinned" => self.pinned = value == "yes",
+            "color" => self.tint = named(&Tint::ALL, value),
+            "name" => self.name = clean_name(value),
+            _ => return false,
+        }
+        true
+    }
+}
+
+/// What the user gave to a group, apart from its name. `None`: as in the settings.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Look {
+    pub tint: Option<Tint>,
+    pub emblem: Option<Emblem>,
+    pub side: Option<Side>,
+    pub size: Option<BarSize>,
+    pub hiding: Option<Hiding>,
+    /// Above the windows of the other applications.
+    pub on_top: bool,
+}
+
+impl Look {
+    pub fn lines(&self) -> Vec<(&'static str, &'static str)> {
+        let all = [
+            ("color", self.tint.map(|t| name_of(&Tint::ALL, &t))),
+            ("icon", self.emblem.map(|t| name_of(&Emblem::ALL, &t))),
+            ("side", self.side.map(|t| name_of(&SIDES, &t))),
+            ("bar", self.size.map(|t| name_of(&SIZES, &t))),
+            ("hide", self.hiding.map(|t| name_of(&HIDINGS, &t))),
+            ("on-top", self.on_top.then_some("yes")),
+        ];
+        all.into_iter().filter_map(|(k, v)| Some((k, v?))).collect()
+    }
+    /// Same as [`Marks::read`].
+    pub fn read(&mut self, key: &str, value: &str) -> bool {
+        match key {
+            "color" => self.tint = named(&Tint::ALL, value),
+            "icon" => self.emblem = named(&Emblem::ALL, value),
+            "side" => self.side = named(&SIDES, value),
+            "bar" => self.size = named(&SIZES, value),
+            "hide" => self.hiding = named(&HIDINGS, value),
+            "on-top" => self.on_top = value == "yes",
+            _ => return false,
+        }
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn everything_given_by_the_user_is_read_back() {
+        let marks = Marks { name: "Budget 2027".into(), pinned: true, tint: Some(Tint::Teal) };
+        let mut back = Marks::default();
+        assert!(marks.lines().iter().all(|(k, v)| back.read(k, v)));
+        assert_eq!(back, marks);
+        assert!(Marks::default().lines().is_empty() && Look::default().lines().is_empty());
+        let look = Look {
+            tint: Some(Tint::Pink),
+            emblem: Some(Emblem::Code),
+            side: Some(Side::Left),
+            size: Some(BarSize::Icons),
+            hiding: Some(Hiding::Always),
+            on_top: true,
+        };
+        let mut back = Look::default();
+        assert!(look.lines().iter().all(|(k, v)| back.read(k, v)));
+        assert_eq!(back, look);
+    }
+
+    #[test]
+    fn a_bad_value_is_as_good_as_none() {
+        let (mut m, mut l) = (Marks::default(), Look::default());
+        for (k, v) in [("color", "octarine"), ("pinned", "perhaps"), ("name", "\u{202e}\t")] {
+            assert!(m.read(k, v));
+        }
+        for (k, v) in [("side", "middle"), ("bar", ""), ("on-top", "1"), ("icon", "skull"), ("hide", "?")] {
+            assert!(l.read(k, v));
+        }
+        assert_eq!((m, l), (Marks::default(), Look::default()));
+        assert!(!Marks::default().read("later", "x") && !Look::default().read("later", "x"));
+    }
+
+    /// Contrast of two colors, as defined by WCAG.
+    fn contrast(a: u32, b: u32) -> f64 {
+        let light = |c: u32| {
+            let part = |s: u32| {
+                let v = f64::from(c >> s & 0xff) / 255.0;
+                if v <= 0.03928 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+            };
+            0.2126 * part(16) + 0.7152 * part(8) + 0.0722 * part(0) + 0.05
+        };
+        let (a, b) = (light(a), light(b));
+        a.max(b) / a.min(b)
+    }
+
+    #[test]
+    fn every_color_can_be_seen_on_both_themes() {
+        for (name, t) in Tint::ALL {
+            assert!(contrast(t.rgb(false), 0xe8_e8e8) >= 3.0, "{name} on light");
+            assert!(contrast(t.rgb(true), 0x2b_2b2b) >= 3.0, "{name} on dark");
+        }
+    }
+}

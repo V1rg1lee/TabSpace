@@ -1,31 +1,35 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [late=MS] [class=NAME]`
+//! [heavy=MS] [late=MS] [asks] [takes] [drags=FILE] [class=NAME]`
 //!
 //! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
 //! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
 
+use std::ffi::c_void;
 use std::path::Path;
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Duration;
 use std::{env, ptr};
-use tabspace::platform::window::wide;
+use tabspace::platform::dropping::{self, COPIED, Carried};
+use tabspace::platform::window::{Win, wide};
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows_sys::Win32::Graphics::Gdi::{
     BeginPaint, COLOR_WINDOW, CreateSolidBrush, EndPaint, FillRect, InvalidateRect, PAINTSTRUCT,
 };
+use windows_sys::Win32::System::Ole::OleInitialize;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
-use windows_sys::Win32::UI::Shell::ExtractIconW;
+use windows_sys::Win32::UI::Shell::{ExtractIconW, ILCreateFromPathW, ILFree, SHCreateDataObject, SHDoDragDrop};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, GetClientRect, GetMessageW, GetWindowRect,
-    HTCAPTION, HTCLIENT, IDC_ARROW, IsIconic, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage,
-    RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetTimer, SetWindowDisplayAffinity,
-    SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN,
-    WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_TIMER, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION,
-    WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
+    CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, FindWindowW, GetClientRect, GetMessageW,
+    GetWindowRect, HTCAPTION, HTCLIENT, IDC_ARROW, IDOK, IsIconic, LoadCursorW, MB_OK, MB_OKCANCEL, MINMAXINFO, MSG,
+    MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER,
+    SetForegroundWindow, SetTimer, SetWindowDisplayAffinity, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_CLOSE,
+    WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE,
+    WM_TIMER, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
 };
+use windows_sys::core::GUID;
 
 #[derive(Debug, Default)]
 struct Options {
@@ -38,6 +42,10 @@ struct Options {
     heavy: u64,
     /// Work done once minimized, before Windows can announce it.
     late: u64,
+    /// Asks a question before closing, as with an unsaved document.
+    asks: bool,
+    /// File that a press on the window carries away, as the Explorer does.
+    drags: Option<String>,
 }
 
 const HANG: u32 = WM_APP + 7;
@@ -59,7 +67,20 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
             WM_CHAR if w == usize::from(b'!') => {
                 MessageBoxW(h, wide("Dialog box of the test window").as_ptr(), wide("Dialog").as_ptr(), MB_OK);
             }
+            WM_CLOSE if o.asks => {
+                println!("asked to close");
+                if MessageBoxW(h, wide("Save the document?").as_ptr(), wide("Dialog").as_ptr(), MB_OKCANCEL) == IDOK {
+                    DestroyWindow(h);
+                }
+                return 0;
+            }
             WM_CHAR => println!("key {}", char::from_u32(w as u32).unwrap_or('?')),
+            WM_LBUTTONDOWN if o.drags.is_some() => {
+                println!("carrying");
+                // Windows runs the whole gesture here, until the release.
+                println!("released effect={}", carry(h, o.drags.as_deref().unwrap_or("")));
+                return 0;
+            }
             WM_LBUTTONDOWN => println!("click {} {}", l as i16, (l >> 16) as i16),
             WM_GETMINMAXINFO => {
                 let i = &mut *(l as *mut MINMAXINFO);
@@ -137,13 +158,44 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
     }
 }
 
+/// Carries a file as the Explorer does, and gives what was done with it: 0 for nothing, 1 for a copy.
+///
+/// # Safety
+/// `h` is a window of this thread, on which OLE is ready.
+unsafe fn carry(h: HWND, file: &str) -> u32 {
+    /// IDataObject.
+    const DATA: GUID = GUID::from_u128(0x0000010e_0000_0000_c000_000000000046);
+    type Release = unsafe extern "system" fn(*mut c_void) -> u32;
+    let (mut data, mut done) = (ptr::null_mut::<c_void>(), 0);
+    // SAFETY: the list and the object are freed once, after use. Release is at index 2 of any COM object.
+    unsafe {
+        let item = ILCreateFromPathW(wide(file).as_ptr());
+        let items = [item.cast_const()];
+        if item.is_null() || SHCreateDataObject(ptr::null(), 1, items.as_ptr(), ptr::null_mut(), &DATA, &mut data) < 0 {
+            return u32::MAX;
+        }
+        // Everything is offered, moving included: only the target decides.
+        SHDoDragDrop(h, data, ptr::null_mut(), 1 | 2 | 4, &mut done);
+        (*data.cast::<*const Release>()).add(2).read()(data);
+        ILFree(item);
+    }
+    done
+}
+
+fn hear(c: Carried) -> u32 {
+    if let Carried::Dropped(..) = c {
+        println!("received");
+    }
+    COPIED
+}
+
 fn pair(s: &str) -> Option<(i32, i32)> {
     let (a, b) = s.split_once('x')?;
     Some((a.parse().ok()?, b.parse().ok()?))
 }
 
 /// Arguments of a program started without any. `test-splash` announces itself with another window first, `test-silent`
-/// never shows anything.
+/// never shows anything, `test-single` shows its window again if it is already open, as many applications do.
 fn started(me: String) -> Vec<String> {
     let stem = Path::new(&me).file_stem().and_then(|s| s.to_str()).unwrap_or("test").to_owned();
     // Longer than any test: a last resort if the bench is killed.
@@ -154,6 +206,16 @@ fn started(me: String) -> Vec<String> {
     if stem == "test-silent" {
         std::thread::sleep(Duration::from_secs(40));
         std::process::exit(0);
+    }
+    if stem == "test-single" {
+        // SAFETY: texts alive during the calls; an absent window gives null.
+        unsafe {
+            let open = FindWindowW(wide("TabSpaceTestWindow").as_ptr(), wide("Single").as_ptr());
+            if !open.is_null() {
+                SetForegroundWindow(open);
+                std::process::exit(0);
+            }
+        }
     }
     let flag = if stem == "test-splash" { "splash" } else { "own-title" };
     [me, stem].into_iter().chain(["700", "360", "640", "400", flag].map(str::to_owned)).collect()
@@ -166,7 +228,7 @@ fn main() {
     }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [asks] [takes] [drags=FILE] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -177,6 +239,8 @@ fn main() {
         min: value("min="),
         max: value("max="),
         own_title_bar: has("own-title"),
+        asks: has("asks"),
+        drags: flags.iter().find_map(|x| x.strip_prefix("drags=")).map(str::to_owned),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
         late: flags.iter().find_map(|x| x.strip_prefix("late=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
@@ -228,6 +292,12 @@ fn main() {
             ptr::null_mut(),
             ptr::null(),
         );
+        if has("takes") {
+            dropping::listen(hear);
+            dropping::watch(Win(win as isize));
+        } else if flags.iter().any(|x| x.starts_with("drags=")) {
+            OleInitialize(ptr::null());
+        }
         println!("{}", win as isize);
         pump();
     }

@@ -1,4 +1,4 @@
-//! Name of a group, typed in its bar, of a Space, typed in the navigator, or of a workspace, typed in the manager.
+//! Name of a group or of a tab, typed in its bar, of a Space, typed in the navigator, or of a workspace, typed in the manager.
 //!
 //! The text field is the one of Windows: selection, clipboard, input methods and screen readers work in it.
 
@@ -37,6 +37,7 @@ thread_local! {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Named {
     Group(u32),
+    Tab(Win),
     Space(u128),
     /// What the workspace manager asked for.
     Workspace,
@@ -110,11 +111,27 @@ pub(super) fn verdict(m: &MSG) -> Option<bool> {
 impl App {
     /// Opens the field over the name of a group.
     pub(super) fn rename(&mut self, g: usize) {
+        self.unselect();
+        self.unfold(g);
         let gr = &self.groups[g];
         let Some(bar) = gr.bar.rect().filter(|_| gr.bar_shown) else { return };
-        let (strip, dpi) = gr.strip(self.settings.bar);
-        let at = (bar.l + scale(6, dpi), bar.t + strip.h() / 2);
+        let (strip, dpi) = gr.strip();
+        let first = gr.layout().name.unwrap_or(Rect { b: strip.b.min(strip.t + scale(36, dpi)), ..strip });
+        let at = (bar.l + strip.l + scale(6, dpi), bar.t + (first.t + first.b) / 2);
         self.open_field(Named::Group(gr.id), at, dpi, &gr.name.clone());
+    }
+
+    /// Opens the field over a tab.
+    pub(super) fn rename_tab(&mut self, w: Win) {
+        let Some(g) = self.group_of(w).filter(|&g| self.groups[g].bar_shown) else { return };
+        self.unselect();
+        self.unfold(g);
+        let gr = &self.groups[g];
+        let (Some(bar), Some(i), Some(m)) = (gr.bar.rect(), gr.tabs.position(w), self.reg.get(w)) else { return };
+        let ((strip, dpi), text) = (gr.strip(), m.called().to_owned());
+        // Scrolled away, it is renamed at the start of the bar.
+        let r = gr.layout().tab(i).unwrap_or(Rect { b: strip.b.min(strip.t + scale(36, dpi)), ..strip });
+        self.open_field(Named::Tab(w), (bar.l + r.l, bar.t + (r.t + r.b) / 2), dpi, &text);
     }
 
     /// Opens the field on this text. `at`: middle of its left side.
@@ -180,6 +197,14 @@ impl App {
                     self.groups[g].tabs.active().activate();
                 }
             }
+            Named::Tab(w) => {
+                if keep {
+                    self.name_tab(w, &name);
+                }
+                if let Some(g) = self.group_of(w).filter(|_| had_keyboard && self.overview.is_none()) {
+                    self.groups[g].tabs.active().activate();
+                }
+            }
             Named::Space(id) if keep => {
                 let name = session::clean_name(&name);
                 let same = self.layout.iter().flat_map(Layout::desktops).any(|d| d.id == id && d.name == name);
@@ -191,6 +216,22 @@ impl App {
             Named::Workspace => return self.workspace_named(&name, keep),
         }
         self.back_to_overview(had_keyboard);
+    }
+
+    /// Gives a tab a name of its own. Empty, or the title itself: the tab shows the title of its window again.
+    pub(super) fn name_tab(&mut self, w: Win, name: &str) {
+        let Some(m) = self.reg.get(w) else { return };
+        let mut marks = m.marks();
+        marks.name = session::clean_name(name);
+        if marks.name == session::clean_name(&m.title) {
+            marks.name.clear();
+        }
+        if self.reg.mark(w, &marks) {
+            if let Some(g) = self.group_of(w) {
+                self.render(g);
+            }
+            self.save_session();
+        }
     }
 
     pub(super) fn set_name(&mut self, g: usize, name: &str) {

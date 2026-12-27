@@ -6,6 +6,66 @@ Windows 11 Home build 26300, 26 and 27 December 2026. Raw output in [`results/0.
 Contents: [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
 
+## Tabs (0.5.1)
+
+27 December 2026, delivered optimized executables of both versions, one at a time, in balanced order. Raw results: `docs/results/0.5.1`.
+
+| `bench compare`, median of each run | 0.5.0, six runs | 0.5.1, six runs |
+|---|---|---|
+| Private memory | 5.8 to 5.9 MB | **6.4 MB** |
+| Working set, two runs | 26.7 and 26.8 MB | **30.7 and 30.8 MB** |
+| Processor at rest, over 15 s, two runs | 0 ms | 0 ms |
+| Click to active window | 16.4 to 17.8 ms | 16.5 to 17.6 ms |
+| Click to displayed pixels | 46.0 to 62.7 ms | 46.1 to 63.0 ms |
+| Processor per change of tab, average | 11.2 ms (8.8 to 16.1) | 11.3 ms (7.7 to 13.9) |
+| Bar behind the window during a move | 1.3 to 2.1 ms | 1.3 to 2.4 ms |
+
+**0.5.1 keeps 0.5 MB more, and 4 MB more of working set. No other difference is established.** The likely reason is the part of Windows that hears files carried over
+the bars (OLE); it was not measured apart.
+
+| One group (`bench tabs-measure`, second of two runs) | 3 windows | 10 | 25 | 50 |
+|---|---|---|---|---|
+| Formed by command | 271 ms | 345 ms | 736 ms | 851 ms |
+| Click to active window, median | 14.5 ms | 14.8 ms | 17.5 ms | 16.5 ms |
+| Half of the tabs pinned | 79 ms | 96 ms | 172 ms | 152 ms |
+| Bar taken to the left, every window at its new size | 66 ms | 110 ms | 312 ms | 436 ms |
+| Half of the tabs to a new group, and back | | 86 and 93 ms | 182 and 140 ms | 251 and 132 ms |
+| Private memory | 4.9 MB | 5.0 MB | 5.2 MB | 5.8 MB |
+| Processor at rest | 0 ms | 0 ms | 0 ms | 0 ms |
+
+Mission Control with 50 windows: 15.3 MB open, 148 ms of processor for one opening, 0 ms left open. 20 windows put back in 0.6 to 0.8 s.
+
+Movement on screen, delay of the picture behind the pointer (median, one figure per run):
+
+| | 0.5.0 | 0.5.1 |
+|---|---|---|
+| Test windows, by the title bar | 18.6 ms | 18.8 ms (one window alone: 20.8 ms) |
+| Test windows, by the bar | 15.9 ms | 17.0 ms |
+| Firefox with a 1080p video, by the bar | 35.9, 31.9 ms | 28.0, 34.4 ms |
+| Firefox with a 1080p video, by the title bar | 34.9, 40.4, 28.8 ms | 44.4, 28.3, 26.0 ms |
+
+Something trailed behind in 0 to 3 % of the frames, with either version. Not measured: a hidden bar apart, and a drag with a bar on the side.
+
+### WindowTabs
+
+WindowTabs 2026.11.20, the current stable version, official executable, limited to the test windows, same settings as [below](#windowtabs-read-with-care). Two runs, one group of three windows.
+
+| | TabSpace 0.5.1 | WindowTabs |
+|---|---|---|
+| Private memory | 6.4 MB | 40.4 and 40.6 MB |
+| Working set | 30.7 and 30.8 MB | 68.3 and 68.4 MB |
+| Processor at rest, over 15 s | 0 ms | 16 and 62 ms |
+| Click to active window, median | 16.5 to 17.6 ms | 47.4 and 55.2 ms |
+| Click to displayed pixels, median | 46.1 to 63.0 ms | 171.7 and 177.1 ms |
+| Processor per change of tab | 7.7 to 13.9 ms | 60.3 and 62.0 ms |
+| Start until the bar shows | 98 and 332 ms | 3.3 s, a delay on purpose is not excluded |
+
+These are not equivalent products: WindowTabs does more, and its .NET runtime counts in its memory.
+
+**No conclusion about movement.** Something trailed behind WindowTabs in 30 to 33 % of the frames, three runs out of three, while the measures of 0.1.1 showed nothing. We do not
+know why, so this may come from the bench. The move and resize figures of `bench compare` for WindowTabs reached the limit of the bench, and say nothing either.
+Large groups and a busy browser were not compared.
+
 ## Workspaces and rules (0.5.0)
 
 `bench workspace-measure`, 27 December 2026, test windows only. **0.5.0 was measured in a quick build** (`opt-level = 1`, no link-time optimization), while 0.4.0 was

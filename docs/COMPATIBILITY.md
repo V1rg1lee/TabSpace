@@ -75,6 +75,22 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Rules with real applications in daily use | **not verified** |
 | Import of a hostile file | verified: nothing starts, no folder outside the usual ones, no active rule |
 
+## Tabs (0.5.1)
+
+| Case | State |
+|---|---|
+| Pins, several tabs at once, names, colors, sorting, going back | verified with test windows, in the bars and in Mission Control |
+| Several windows closed, one of which asks a question or already shows one | verified with test windows. "Save?" of a real editor: **not verified**, so as not to touch a document |
+| Bar at the bottom, left, right; hidden; as icons | verified with test windows, maximized included |
+| The same on two screens of different densities | **not verified** |
+| Bar on the side of a full-screen application or a game | **not verified** |
+| Always on top, given back at the end, after a crash too | verified with test windows |
+| Application opened from `+` | verified with test programs, one that shows its only window again included. A real application, or one of the Store: **not verified** |
+| File carried over a tab | verified with a test program that carries a file as the Explorer does. The Explorer itself, a browser, a mail program: **not verified** |
+| File carried from or to a program started as administrator | does not work, by a rule of Windows |
+| Start with Windows | the value in the registry is verified, in a place of its own for tests. A real start of Windows: **not verified** |
+| Shortcut `tab-keys` taken by another program | told when TabSpace starts; the other shortcuts keep working |
+
 ## During a drag
 
 | Point | State |
@@ -97,6 +113,7 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Idea | Verdict |
 |---|---|
 | Compact bar of 28 px | **available** in the settings |
+| Bar on a side, or hidden behind a line of 6 px | **available** since 0.5.1 |
 | Bar on top of the title bar of the application | rejected by default: it would cover the tabs of Firefox, the menu of VS Code and the window buttons |
 | Bar that only appears on hover | possible, to try after the stabilization step |
 | Removing the title bar of the application | refused: it would mean modifying the window of another program |

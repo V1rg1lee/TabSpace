@@ -1,6 +1,7 @@
 //! What an application is for Windows: identifier, program, folder, and the documented ways to start it.
 
 use crate::model::app_id::{App, AppId, FOLDERS, expand, is_place, is_program, shorten};
+use crate::model::look::Marks;
 use crate::platform::window::{Handle, Win, open_process, process_path, wide};
 use crate::recovery::isolation;
 use std::ffi::c_void;
@@ -105,7 +106,7 @@ pub fn describe(w: Win) -> Option<App> {
     // Windows finds a packaged application by its identifier, and its folder changes with each version.
     let place = if id.is_packaged() { String::new() } else { shorten(&process_path(w.owner_ids().0)?, &folders()) };
     let place = if is_place(&place, &id.program) { place } else { String::new() };
-    Some(App { id, place, launch: true })
+    Some(App { id, place, launch: true, marks: Marks::default() })
 }
 
 /// The usual folders of this computer.
@@ -235,7 +236,12 @@ mod tests {
     use super::*;
 
     fn app(program: &str, place: &str) -> App {
-        App { id: AppId { program: program.into(), ..AppId::default() }, place: place.into(), launch: true }
+        App {
+            id: AppId { program: program.into(), ..AppId::default() },
+            place: place.into(),
+            launch: true,
+            marks: Marks::default(),
+        }
     }
 
     #[test]

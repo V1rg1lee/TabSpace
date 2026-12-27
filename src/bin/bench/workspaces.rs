@@ -3,7 +3,9 @@
 use super::spaces::{Desktops, PREFIX, group_with};
 use super::*;
 use std::collections::HashSet;
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_DELETE, VK_ESCAPE, VK_F2, VK_TAB};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP, VK_DELETE, VK_ESCAPE, VK_F2, VK_RETURN, VK_TAB,
+};
 
 /// The same test window under another name: another application, for TabSpace.
 fn program(name: &str) -> PathBuf {
@@ -310,6 +312,91 @@ pub fn launch() -> Check {
     pause(150);
     results(10)?;
     ensure!(started.all().len() == 2, "started twice");
+    drop(started);
+    drop(app);
+    Ok(())
+}
+
+/// Applications started from the "+" button. Only a new window joins: not an announcement, not a window that was already
+/// there, and an application that shows nothing is told.
+pub fn open_in_group() -> Check {
+    let e = open("editor", "One", (150, 220, 800, 520));
+    let s = open("splash", "Two", (420, 300, 620, 420));
+    let one = open("single", "Three", (300, 260, 700, 460));
+    let apart = open("single", "Single", (980, 260, 500, 400));
+    let q = open("silent", "Four", (980, 560, 500, 400));
+    let app = Instance::start();
+    // The silent one is known by a workspace only.
+    order(&format!("group {} {}", e.win.0, q.win.0));
+    aligned(e.win)?;
+    saved("workspace save Dev")?;
+    order(&format!("dissolve {}", e.win.0));
+    drop(q);
+    pause(400);
+    order(&format!("group {} {} {}", e.win.0, s.win.0, one.win.0));
+    let start = aligned(e.win)?;
+    let started = Started::watch();
+    let last = || dump().lines().find_map(|l| l.strip_prefix("launches ").map(str::to_owned)).unwrap_or_default();
+    let count = || group_with(e.win).map_or(0, |g| g.tabs.len());
+
+    // From the menu, as the user does: Windows then lets the new window come to the front. The first letter chooses the
+    // first application.
+    let plus = start.layout().plus;
+    move_to((plus.l + plus.r) / 2, (plus.t + plus.b) / 2);
+    button(MOUSEEVENTF_RIGHTDOWN);
+    button(MOUSEEVENTF_RIGHTUP);
+    pause(250);
+    keys(&[u16::from(b'T')]);
+    keys(&[VK_RETURN]);
+    let began = Instant::now();
+    ensure!(until(|| count() == 4), "no fourth tab: {}", last());
+    println!("    new window grouped in {} ms", began.elapsed().as_millis());
+    let v = aligned(e.win)?;
+    let new = v.tabs[3].0;
+    ensure!(started.all() == [new], "another window was taken");
+    ensure!(until(|| win::foreground() == new), "the new tab is not in front");
+    ensure!(v.id == start.id && v.frame.close_to(start.frame, 1), "the group changed: {v:?}");
+
+    // It announces itself with a window that must be left alone.
+    order(&format!("open-in {} test-splash.exe", e.win.0));
+    let t = Instant::now();
+    while count() < 5 && t.elapsed().as_secs() < 10 {
+        pause(50);
+    }
+    let v = aligned(e.win)?;
+    ensure!(v.tabs.len() == 5, "no fifth tab: {}", last());
+    ensure!(v.tabs[4].0.class() == "TabSpaceTestWindow", "the announcement was taken: {}", v.tabs[4].0.class());
+
+    // This one only shows the window it already had: it stays where the user put it.
+    let place = apart.win.rect();
+    order(&format!("open-in {} test-single.exe", e.win.0));
+    let t = Instant::now();
+    while !last().contains("already open") && t.elapsed().as_secs() < 12 {
+        pause(100);
+    }
+    ensure!(last().contains("already open"), "not told: {}", last());
+    ensure!(count() == 5 && group_with(apart.win).is_none(), "a window of the user was taken");
+    ensure!(apart.win.rect() == place, "a window of the user was moved");
+
+    // Not offered, not started.
+    order(&format!("open-in {} notepad.exe", e.win.0));
+    pause(300);
+    ensure!(last().contains("waiting=0"), "started: {}", last());
+
+    // Nothing comes. It is told once, and the group works meanwhile.
+    order(&format!("open-in {} test-silent.exe", e.win.0));
+    ensure!(until(|| last().contains("waiting=1")), "not offered: {}", last());
+    order(&format!("open-in {} test-silent.exe", e.win.0));
+    ensure!(until(|| last().contains("one thing at a time")), "started twice: {}", last());
+    let (x, y) = group_with(e.win).ok_or("group lost")?.tab_point(0);
+    click(x, y);
+    ensure!(until(|| win::foreground() == e.win), "the tabs wait for the application");
+    let t = Instant::now();
+    while last().contains("waiting=1") && t.elapsed().as_secs() < 40 {
+        pause(200);
+    }
+    ensure!(last().contains("waiting=0") && last().contains("no new window"), "not told: {}", last());
+    ensure!(count() == 5, "the group changed");
     drop(started);
     drop(app);
     Ok(())

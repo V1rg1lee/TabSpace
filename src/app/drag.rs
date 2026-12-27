@@ -5,13 +5,13 @@
 //! it was.
 
 use super::*;
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{RegisterHotKey, UnregisterHotKey, VK_ESCAPE};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
 
 /// Movement below which a press is a click, in logical pixels.
 const SLACK: i32 = 6;
 /// Part of a window, from its top, where a tab can be dropped to form a group with it.
 const TITLE: i32 = 36;
-/// Identifier of the Escape key, taken only while something is dragged.
+/// Identifier of the Escape key, taken only while something is dragged or chosen.
 pub(super) const ESCAPE: usize = 7;
 
 /// What a release would do.
@@ -52,8 +52,8 @@ impl App {
     pub(super) fn target_at(&self, (x, y): (i32, i32), skip: &[Win]) -> Target {
         let Some(top) = win::top_at(x, y, skip) else { return Target::Nowhere };
         if let Some(g) = self.groups.iter().position(|g| g.bar == top && g.bar_shown) {
-            let left = top.rect().unwrap_or_default().l;
-            return Target::Bar { g, at: self.groups[g].layout(self.settings.bar).gap_at(x - left) };
+            let bar = top.rect().unwrap_or_default();
+            return Target::Bar { g, at: self.groups[g].layout().gap_at((x - bar.l, y - bar.t)) };
         }
         let title = top.visible_rect().is_some_and(|v| y < v.t + scale(TITLE, Monitor::at_rect(v).dpi));
         if title && self.group_of(top).is_none() && top.is_application() && !top.hung() && self.welcomes(top) {
@@ -71,7 +71,7 @@ impl App {
             return;
         };
         let before = at.checked_sub(1).and_then(|i| self.groups[g].tabs.items().get(i)).and_then(|&w| self.reg.get(w));
-        let place = before.map_or_else(|| "first".into(), |m| format!("after {}", m.title));
+        let place = before.map_or_else(|| "first".into(), |m| format!("after {}", m.called()));
         self.carry(w, format!("Into {}, {place}", self.label(g)), win::cursor(), Picture::None);
     }
 
@@ -95,20 +95,34 @@ impl App {
         unsafe { SetCapture(self.control.hwnd()) };
     }
 
-    /// The keyboard belongs to the application meanwhile, so Escape is borrowed for the time of the drag.
-    fn listen_to_escape(&self) {
-        // SAFETY: call without pointer on our window. Already taken by a program: the right button still cancels.
-        unsafe { RegisterHotKey(self.control.hwnd(), ESCAPE as i32, MOD_NOREPEAT, VK_ESCAPE.into()) };
+    /// The keyboard belongs to the application in front, so Escape is borrowed from it while something is dragged or
+    /// chosen, and given back at once.
+    pub(super) fn borrow_escape(&mut self) {
+        let dragged = match self.drag {
+            Some(Drag::Tab { moving, .. }) => moving,
+            Some(Drag::Group { gid, .. }) => self.index(gid).is_some_and(|g| self.groups[g].interactive),
+            None => false,
+        };
+        let elsewhere = self.menu_open || self.overview.is_some() || self.rename.is_some();
+        let wanted = dragged || !self.selected.is_empty() && !elsewhere;
+        if mem::replace(&mut self.escape, wanted) == wanted {
+            return;
+        }
+        // SAFETY: calls without pointer on our window. Already taken by a program: the right button still cancels.
+        unsafe {
+            if wanted {
+                RegisterHotKey(self.control.hwnd(), ESCAPE as i32, MOD_NOREPEAT, VK_ESCAPE.into());
+            } else {
+                UnregisterHotKey(self.control.hwnd(), ESCAPE as i32);
+            }
+        }
     }
 
     /// Ends the drag in progress without doing anything else.
     pub(super) fn stop_drag(&mut self) -> Option<Drag> {
         let drag = self.drag.take()?;
-        // SAFETY: calls without pointer, without effect if the mouse or the key was already given back.
-        unsafe {
-            ReleaseCapture();
-            UnregisterHotKey(self.control.hwnd(), ESCAPE as i32);
-        }
+        // SAFETY: call without argument, without effect if the mouse was already given back.
+        unsafe { ReleaseCapture() };
         self.card = None;
         self.dock = None;
         self.hint(Target::Nowhere);
@@ -118,15 +132,20 @@ impl App {
     /// Everything goes back to where it was when the button was pressed.
     pub(super) fn cancel_drag(&mut self) {
         match self.stop_drag() {
-            Some(Drag::Tab { gid, win, home, .. }) => {
-                if let Some(g) = self.index(gid)
-                    && self.groups[g].tabs.reorder(win, home)
-                {
-                    self.render(g);
+            Some(Drag::Tab { gid, .. }) => {
+                if let Some(g) = self.index(gid) {
+                    self.order_as_before(g);
                 }
             }
             Some(Drag::Group { gid, home, .. }) => self.go_home(gid, &home),
             None => {}
+        }
+    }
+
+    /// The tabs take back the order they had when the button was pressed.
+    fn order_as_before(&mut self, g: usize) {
+        if self.groups[g].tabs.set_order(&self.order) {
+            self.render(g);
         }
     }
 
@@ -165,46 +184,51 @@ impl App {
     // --- Tab ----------------------------------------------------------------------------------
 
     fn drag_tab(&mut self, at: (i32, i32)) {
-        let Some(Drag::Tab { gid, win, x, y, home, moving, .. }) = self.drag else { return };
+        let Some(Drag::Tab { gid, win, x, y, moving, again, .. }) = self.drag else { return };
         let Some(g) = self.index(gid).filter(|&g| self.groups[g].tabs.position(win).is_some()) else {
             self.stop_drag();
             return;
         };
-        let (strip, dpi) = self.groups[g].strip(self.settings.bar);
+        let (strip, dpi) = self.groups[g].strip();
         let slack = scale(SLACK, dpi);
-        if !moving {
-            if (at.0 - x).abs() <= slack && (at.1 - y).abs() <= slack {
-                return;
-            }
-            self.listen_to_escape();
+        if !moving && (at.0 - x).abs() <= slack && (at.1 - y).abs() <= slack {
+            return;
         }
         let Some(bar) = self.groups[g].bar.rect() else { return };
         // The tab leaves its bar only when pulled well away from it, or once over another one.
-        let margin = strip.h();
-        let near = Rect::new(bar.l - 2 * margin, bar.t - margin, bar.r + 2 * margin, bar.t + strip.h() + margin);
+        let (strip, across) = (strip.offset(bar.l, bar.t), scale(36, dpi));
+        let (dx, dy) = if self.groups[g].stance.side.vertical() { (across, 2 * across) } else { (2 * across, across) };
+        let near = Rect::new(strip.l - dx, strip.t - dy, strip.r + dx, strip.b + dy);
         let target = self.target_at(at, &[]);
         let out = !near.contains(at.0, at.1) || matches!(target, Target::Bar { g: t, .. } if t != g);
-        self.drag = Some(Drag::Tab { gid, win, x, y, home, moving: true, out });
+        self.drag = Some(Drag::Tab { gid, win, x, y, moving: true, out, again });
+        let held = self.chosen(win);
         if !out {
             self.card = None;
             self.hint(Target::Nowhere);
-            let layout = self.groups[g].layout(self.settings.bar);
-            let to = layout.slot_for(at.0 - bar.l, self.groups[g].tabs.position(win).unwrap_or(home));
-            if self.groups[g].tabs.reorder(win, to) {
+            let gr = &mut self.groups[g];
+            let places: Vec<usize> = held.iter().filter_map(|&w| gr.tabs.position(w)).collect();
+            let before = gr.layout().slot_for((at.0 - bar.l, at.1 - bar.t), &places);
+            if gr.tabs.gather(&held, before) {
                 self.render(g);
             }
             return;
         }
         let target = if matches!(target, Target::Bar { g: t, .. } if t == g) { Target::Nowhere } else { target };
+        if let Target::Bar { g: t, .. } = target {
+            // Nothing can be aimed at in a hidden bar.
+            self.unfold(t);
+        }
         self.hint(target);
         // Its place in this bar is its own until the release.
-        if self.groups[g].tabs.reorder(win, home) {
-            self.render(g);
-        }
-        let note = match target {
-            Target::Bar { g, .. } => format!("Move to {}", self.label(g)),
-            Target::Title(w) => format!("New group with {}", app_name(w)),
-            Target::Nowhere => "Separate window".into(),
+        self.order_as_before(g);
+        let note = match (target, held.len()) {
+            (Target::Bar { g, .. }, 1) => format!("Move to {}", self.label(g)),
+            (Target::Bar { g, .. }, n) => format!("Move {n} tabs to {}", self.label(g)),
+            (Target::Title(w), _) => format!("New group with {}", app_name(w)),
+            (Target::Nowhere, 1) => "Separate window".into(),
+            (Target::Nowhere, n) if n == self.groups[g].tabs.len() => "The whole group".into(),
+            (Target::Nowhere, n) => format!("New group of {n} tabs"),
         };
         self.carry(win, note, at, Picture::Live);
     }
@@ -214,7 +238,7 @@ impl App {
         let dpi = Monitor::at_point(x, y).dpi;
         if self.card.as_ref().is_none_or(|c| !c.shows(w, &note, dpi)) {
             let (icon, title) = match self.reg.get(w) {
-                Some(m) => (m.icon.as_ref(), m.title.clone()),
+                Some(m) => (m.icon.as_ref(), m.called().to_owned()),
                 None => (None, app_name(w)),
             };
             // The old one goes only once the new one is there.
@@ -228,19 +252,27 @@ impl App {
     fn drop_tab(&mut self, at: (i32, i32)) {
         // The last move may not have been seen yet.
         self.drag_tab(at);
-        let Some(Drag::Tab { gid, win, x, moving, out, .. }) = self.stop_drag() else { return };
+        let Some(Drag::Tab { gid, win, x, moving, out, again, .. }) = self.stop_drag() else { return };
         if !moving {
+            // A click after all, not the start of a drag of all the chosen tabs.
+            self.unselect();
+            if again {
+                self.rename_tab(win);
+            }
             return;
         }
         if !out {
             return self.save_session();
         }
+        let held = self.chosen(win);
+        self.unselect();
         match self.target_at(at, &[]) {
-            Target::Bar { g, at } => self.transfer(win, self.groups[g].id, at),
-            Target::Title(w) => self.pair(w, win),
+            Target::Bar { g, at } => self.transfer_all(&held, self.groups[g].id, at),
+            Target::Title(w) => self.pair(w, &held, win),
+            Target::Nowhere if held.len() > 1 => self.pull_away(gid, &held, win, at),
             Target::Nowhere => {
                 let Some(g) = self.index(gid) else { return };
-                let (bar, frame) = (self.bar_height(self.groups[g].monitor().dpi), self.groups[g].frame);
+                let (bar, frame) = (scale(36, self.groups[g].monitor().dpi), self.groups[g].frame);
                 self.set_apart(
                     win,
                     |size, m| {
@@ -285,8 +317,7 @@ impl App {
         self.groups[g].settling = false;
         self.park(g);
         if starts {
-            self.listen_to_escape();
-            let own = self.lift(g, x, at, &home);
+            let own = self.lift(g, (x, y), at, &home);
             if own != from {
                 ((x, y), from) = (at, own);
                 self.drag = Some(Drag::Group { gid, x, y, from, home });

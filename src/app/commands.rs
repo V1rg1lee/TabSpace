@@ -1,7 +1,9 @@
 //! Orders received from another run of the program, and state dump for the tests.
 
 use super::*;
+use crate::model::look::{HIDINGS, SIDES, SIZES, Tint, name_of, named};
 use crate::model::restore::Options;
+use choosing::By;
 use pages::Page;
 use profiles::{Need, Scope};
 
@@ -76,6 +78,67 @@ impl App {
                     self.set_name(g, &rest[1..].join(" "));
                 }
             }
+            // `name-tab 0x1234 My name`, or without a name.
+            ("name-tab", Some(w)) => self.name_tab(w, &rest[1..].join(" ")),
+            ("rename-tab", Some(w)) => self.rename_tab(w),
+            ("pin" | "unpin", Some(_)) => self.pin(&wins, verb == "pin"),
+            ("detach-all", Some(_)) => self.detach_all(&wins),
+            ("split", Some(_)) => self.split(&wins),
+            // `move-all 0x1234 0x5678 to 0x9abc`: the last one says which group.
+            ("move-all", Some(_)) => {
+                if let Some(g) = wins.last().and_then(|&o| self.group_of(o)) {
+                    self.transfer_all(&wins[..wins.len() - 1], self.groups[g].id, usize::MAX);
+                }
+            }
+            ("tabs-to", Some(_)) => {
+                if let Some(id) = rest.last().and_then(|id| u128::from_str_radix(id, 16).ok()) {
+                    self.send_tabs(&wins[..wins.len() - 1], space::Destination::Known(id));
+                }
+            }
+            // Without the question asked to the user above three windows.
+            ("close-all", Some(_)) => {
+                self.to_close = wins;
+                self.close_now();
+            }
+            // `look 0x1234 side left`, `tab-color 0x1234 red`, `sort 0x1234 name down`.
+            // Only what the menu offers, never any program.
+            ("open-in", Some(w)) => {
+                if let Some(g) = self.group_of(w) {
+                    let (here, others) = self.known_apps(g);
+                    let wanted = |a: &crate::model::app_id::App| {
+                        rest.get(1).is_some_and(|p| a.id.program.eq_ignore_ascii_case(p))
+                    };
+                    match here.into_iter().chain(others).find(wanted) {
+                        Some(app) => self.open_in(self.groups[g].id, app),
+                        None => self.diary.note("open-in: this application is not offered"),
+                    }
+                }
+            }
+            ("look", Some(w)) => {
+                if let (Some(g), Some([key, value])) = (self.group_of(w), rest.get(1..3)) {
+                    self.change_look(g, |l| _ = l.read(key, value));
+                }
+            }
+            ("tab-color", Some(w)) => {
+                self.tint_tabs(&[w], rest.get(1).and_then(|t| named(&Tint::ALL, t)));
+            }
+            ("sort", Some(w)) => {
+                let by = match rest.get(1).copied() {
+                    Some("application") => By::Application,
+                    Some("use") => By::Use,
+                    _ => By::Name,
+                };
+                if let Some(g) = self.group_of(w) {
+                    self.sort(g, by, rest.get(2) == Some(&"down"));
+                }
+            }
+            ("recent", _) => self.recent_tab(),
+            ("tab", _) => {
+                if let Some(n) = first.and_then(|n| usize::try_from(n.0 - 1).ok()) {
+                    self.go_to_tab(n);
+                }
+            }
+            ("show-bar", _) => self.toggle_bar(),
             ("reform", _) => self.reform(),
             ("next", _) => self.step(Step::Next),
             ("prev", _) => self.step(Step::Previous),
@@ -83,6 +146,7 @@ impl App {
             ("dump", _) => drop(fs::write(line.trim_start_matches("dump ").trim(), self.dump())),
             ("workspace", _) => self.workspace_command(&rest),
             ("quit", _) => self.quit(),
+            ("start-with-windows", _) => self.start_with_windows(rest.first() == Some(&"on")),
             _ => {}
         }
     }
@@ -161,7 +225,7 @@ impl App {
             let f = g.frame;
             let _ = writeln!(
                 s,
-                "group {} bar={} shown={} max={} min={} full={} space={:x} moving={} frame={},{},{},{} active={} first={} name_w={} name={}",
+                "group {} bar={} shown={} max={} min={} full={} space={:x} moving={} frame={},{},{},{} active={} first={} name_w={} side={} size={} hide={} out={} pinned={} top={} chosen={} name={}",
                 g.id,
                 g.bar.0,
                 g.bar_shown,
@@ -176,12 +240,32 @@ impl App {
                 f.b,
                 g.tabs.active().0,
                 g.first,
-                g.name_width(self.settings.bar).unwrap_or(0),
+                g.name_width().unwrap_or(0),
+                name_of(&SIDES, &g.stance.side),
+                name_of(&SIZES, &g.stance.size),
+                name_of(&HIDINGS, &g.stance.hiding),
+                g.out,
+                g.tabs.pinned(),
+                g.look.on_top,
+                g.tabs.items().iter().filter(|w| self.selected.contains(**w)).count(),
                 g.name
             );
             for w in g.tabs.items() {
                 let v = w.visible_rect().unwrap_or_default();
-                let _ = writeln!(s, "tab {} {},{},{},{} rigid={}", w.0, v.l, v.t, v.r, v.b, self.reg.rigid(*w));
+                let m = self.reg.get(*w);
+                let _ = writeln!(
+                    s,
+                    "tab {} {},{},{},{} rigid={} chosen={} color={} name={}",
+                    w.0,
+                    v.l,
+                    v.t,
+                    v.r,
+                    v.b,
+                    self.reg.rigid(*w),
+                    self.selected.contains(*w),
+                    self.tint_of(*w).map_or("none", |t| name_of(&Tint::ALL, &t)),
+                    m.map_or("", |m| m.name.as_str())
+                );
             }
         }
         self.dump_draft(&mut s);
@@ -190,6 +274,7 @@ impl App {
         }
         self.dump_restoration(&mut s);
         self.dump_rules(&mut s);
+        self.launches.dump(&mut s);
         if let Some(o) = &self.overview {
             o.dump(&mut s);
         }

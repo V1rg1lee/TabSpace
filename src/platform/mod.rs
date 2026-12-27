@@ -1,9 +1,11 @@
 //! Safe wrapper around Win32.
 
+pub mod dropping;
 pub mod files;
 pub mod gfx;
 pub mod icon;
 pub mod identity;
 pub mod screens;
+pub mod startup;
 pub mod theme;
 pub mod window;

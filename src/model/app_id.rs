@@ -7,6 +7,8 @@
 //! - the class of the window, without the numbers that change from one run or one version to the next. It separates the
 //!   kinds of windows of one program.
 
+use crate::model::look::Marks;
+
 /// Shows the windows of Store applications on their behalf: its name says nothing about them.
 const FRAME_HOST: &str = "ApplicationFrameHost.exe";
 /// Folders with the same meaning on every computer, by the name written in a profile. The last ones belong to the user.
@@ -40,6 +42,8 @@ pub struct App {
     pub place: String,
     /// The user agrees to start it when it is missing.
     pub launch: bool,
+    /// What the user gave to its tab.
+    pub marks: Marks,
 }
 
 /// How much a window looks like a remembered one. The best first.

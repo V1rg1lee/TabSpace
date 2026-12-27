@@ -232,14 +232,22 @@ impl App {
         }
     }
 
+    /// The application of a tab, with what the user gave to it.
+    fn described(&self, w: Win) -> Option<Program> {
+        let mut app = identity::describe(w)?;
+        app.marks = self.reg.get(w)?.marks();
+        app.marks.pinned = self.group_of(w).is_some_and(|g| self.groups[g].tabs.is_pinned(w));
+        Some(app)
+    }
+
     fn set_of(&self, g: &Group) -> Option<Set> {
         let frame = g.maximized.map_or(g.frame, |m| m.before);
-        let known: Vec<(Win, Program)> =
-            g.tabs.items().iter().filter_map(|&w| Some((w, identity::describe(w)?))).collect();
+        let known: Vec<(Win, Program)> = g.tabs.items().iter().filter_map(|&w| Some((w, self.described(w)?))).collect();
         let active = known.iter().position(|k| k.0 == g.tabs.active()).unwrap_or(0);
         let apps: Vec<Program> = known.into_iter().map(|k| k.1).collect();
         (!apps.is_empty()).then(|| Set {
             name: g.name.clone(),
+            look: g.look.clone(),
             frame,
             screen: screens::at(g.frame),
             maximized: g.maximized.is_some(),
@@ -258,6 +266,7 @@ impl App {
         let frame = if w.minimized() || w.zoomed() { w.snapshot()?.normal } else { w.visible_rect()? };
         Some(Set {
             name: String::new(),
+            look: Look::default(),
             frame,
             screen: screens::at(if w.zoomed() { w.visible_rect()? } else { frame }),
             maximized: w.zoomed(),

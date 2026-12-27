@@ -29,6 +29,8 @@ pub struct Entry {
     pub normal: Rect,
     /// Virtual desktop to come back to while the window is being moved to another one, else 0.
     pub desktop: u128,
+    /// Kept above the other windows by TabSpace, with its group. It was not before.
+    pub raised: bool,
 }
 
 /// Complete content of the journal.
@@ -77,6 +79,9 @@ impl Journal {
                 "w {} {} {} {show} {} {} {} {} {} {} {} {} {:x}\n",
                 e.win.0, e.pid, e.born, a.l, a.t, a.r, a.b, b.l, b.t, b.r, b.b, e.desktop
             );
+            if e.raised {
+                s += &format!("t {}\n", e.win.0);
+            }
         }
         for d in &self.desktops {
             s += &format!("d {d:x}\n");
@@ -92,6 +97,10 @@ impl Journal {
             match f.as_slice() {
                 ["w", rest @ ..] => out.entries.extend(parse_entry(rest)),
                 ["p", pid, born] => out.owner = pid.parse().ok().zip(born.parse().ok()),
+                ["t", win] => {
+                    let of = |e: &&mut Entry| win.parse() == Ok(e.win.0);
+                    out.entries.iter_mut().filter(of).for_each(|e| e.raised = true);
+                }
                 ["d", id] => out.desktops.extend(u128::from_str_radix(id, 16)),
                 _ => {}
             }
@@ -141,6 +150,7 @@ fn parse_entry(f: &[&str]) -> Option<Entry> {
         rect: Rect::new(a, b, c, d),
         normal: Rect::new(e, g, h, i),
         desktop: u128::from_str_radix(desktop, 16).ok()?,
+        raised: false,
     })
 }
 
@@ -157,6 +167,7 @@ mod tests {
             rect: Rect::new(-1428, -1180, 492, -148),
             normal: Rect::new(1, 2, 3, 4),
             desktop: u128::MAX - 5,
+            raised: show == Show::Maximized,
         };
         Journal {
             owner: Some((4242, 133_000_000_001)),

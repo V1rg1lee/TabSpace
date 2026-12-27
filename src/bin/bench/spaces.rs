@@ -218,7 +218,7 @@ pub fn there_and_back() -> Check {
     ensure!(until(|| win::foreground() == s.c.win), "Gamma not active");
     order(&format!("space {} id {:x}", s.a.win.0, desks.home()));
     arrived(&desks, s.a.win, desks.home())?;
-    ensure!(until(|| win::foreground() == d.win), "the keyboard is not given to the window that stays");
+    ensure!(until(|| win::foreground() == d.win), "the keyboard is not given to the window that stays: {}", front());
     order(&format!("space {} id {there:x}", s.a.win.0));
     arrived(&desks, s.a.win, there)?;
     // Closed, Delta makes Windows choose another window here. Leaving at the same moment would bring us back.

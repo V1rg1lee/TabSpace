@@ -240,7 +240,8 @@ impl Canvas {
     /// that place and the size of the image in the same step: the screen never shows one without the other.
     pub fn present(&mut self, to: Win, at: Option<(i32, i32)>, shape: Rect, top: i32, bottom: i32) {
         let (w, h, stride) = (self.w, self.h, self.room.0);
-        let whole = shape == Rect::new(0, 0, w, h);
+        // Its corners apart, the image is entirely visible.
+        let whole = shape.l <= 0 && shape.r >= w && shape.t <= 0 && shape.b >= h;
         for (y, line) in (0..h).zip(self.pixels().chunks_exact_mut(stride as usize)) {
             let line = &mut line[..w as usize];
             if whole && y >= top && y < h - bottom {

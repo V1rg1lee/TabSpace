@@ -13,7 +13,9 @@ use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::{env, fs, mem};
-use tabspace::model::geom::{BarLayout, Rect, bar_layout, scale, tab_rects};
+use tabspace::model::bar::{BarLayout, Contents, Side, Stance, tab_rects};
+use tabspace::model::geom::{Rect, scale};
+use tabspace::model::look::{HIDINGS, SIDES, SIZES, named};
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
 use tabspace::recovery::isolation;
 use tabspace::recovery::journal::{Entry, Journal, Show, journal_path, state_dir};
@@ -49,6 +51,7 @@ macro_rules! ensure {
 mod compare;
 mod demo;
 mod dragging;
+mod experience;
 mod mission;
 mod movement;
 mod reliability;
@@ -399,6 +402,16 @@ struct GroupView {
     first: usize,
     name: String,
     name_width: i32,
+    stance: Stance,
+    /// A bar that hides is on screen.
+    out: bool,
+    pinned: usize,
+    /// Always on top.
+    top: bool,
+    /// Tabs chosen together.
+    chosen: Vec<Win>,
+    /// Names given to the tabs, and their colors.
+    marks: Vec<(String, String)>,
 }
 
 fn rect(s: &str) -> Rect {
@@ -435,11 +448,27 @@ fn groups() -> Vec<GroupView> {
                 first: get("first=").parse().unwrap_or(0),
                 name: l.split_once(" name=").map_or("", |(_, n)| n).to_owned(),
                 name_width: get("name_w=").parse().unwrap_or(0),
+                stance: Stance {
+                    side: named(&SIDES, &get("side=")).unwrap_or_default(),
+                    size: named(&SIZES, &get("size=")).unwrap_or_default(),
+                    hiding: named(&HIDINGS, &get("hide=")).unwrap_or_default(),
+                    column: 200,
+                },
+                out: get("out=") == "true",
+                pinned: get("pinned=").parse().unwrap_or(0),
+                top: get("top=") == "true",
+                chosen: Vec::new(),
+                marks: Vec::new(),
             });
         } else if let (Some(rest), Some(g)) = (l.strip_prefix("tab "), out.last_mut()) {
             let mut w = rest.split(' ');
             if let (Some(h), Some(r)) = (w.next().and_then(|h| h.parse().ok()), w.next()) {
                 g.tabs.push((Win(h), rect(r)));
+                if get("chosen=") == "true" {
+                    g.chosen.push(Win(h));
+                }
+                let name = l.split_once(" name=").map_or("", |(_, n)| n).to_owned();
+                g.marks.push((name, get("color=")));
             }
         }
     }
@@ -450,33 +479,59 @@ impl GroupView {
     fn dpi(&self) -> u32 {
         Monitor::at_rect(self.frame).dpi
     }
-    /// Places in the bar, from its top left corner.
+    /// Part of the bar that shows beside the windows, or the whole bar if it is out over them.
+    fn strip(&self) -> Rect {
+        if self.out {
+            return self.bar.and_then(|b| b.rect()).unwrap_or_default();
+        }
+        self.stance.edge(self.dpi()).beside(self.frame, 0)
+    }
+    /// Places in the bar, on screen.
     fn layout(&self) -> BarLayout {
-        let bar = Rect::new(0, 0, self.frame.w(), scale(36, self.dpi()));
-        let active = self.tabs.iter().position(|t| Some(t.0) == self.active).unwrap_or(0);
-        let name = (self.name_width > 0).then_some(self.name_width);
-        bar_layout(self.tabs.len(), active, self.first, name, bar, self.dpi())
+        Contents {
+            count: self.tabs.len(),
+            pinned: self.pinned,
+            active: self.tabs.iter().position(|t| Some(t.0) == self.active).unwrap_or(0),
+            first: self.first,
+            name: (self.name_width > 0).then_some(self.name_width),
+            vertical: self.stance.side.vertical(),
+            size: self.stance.shown(self.out),
+        }
+        .layout(self.strip(), self.dpi())
     }
     fn tab_point(&self, i: usize) -> (i32, i32) {
         let r = self.layout().tab(i).expect("tab shown in the bar");
-        let (l, t) = (self.frame.l + r.l, self.frame.t - scale(36, self.dpi()));
-        (l + scale(50, self.dpi()).min(r.w() / 2), t + r.b / 2 + 2)
+        (r.l + scale(50, self.dpi()).min(r.w() / 2), (r.t + r.b) / 2 + 2)
     }
     fn empty_point(&self) -> (i32, i32) {
-        (self.frame.r - scale(20, self.dpi()), self.frame.t - scale(18, self.dpi()))
+        let s = self.strip();
+        if self.stance.side.vertical() {
+            ((s.l + s.r) / 2, s.b - scale(20, self.dpi()))
+        } else {
+            (s.r - scale(20, self.dpi()), (s.t + s.b) / 2)
+        }
     }
     fn aligned(&self) -> bool {
         self.tabs.iter().all(|t| t.1.close_to(self.frame, 1))
     }
 }
 
-/// The bar touches the top of the frame, over its whole width, inside the screen.
+/// The bar touches its side of the frame, over its whole length, and does not leave the screen on that side.
 fn bar_ok(g: &GroupView) -> Check {
     let r = g.bar.and_then(|b| b.rect()).ok_or("no bar")?;
-    let h = scale(36, g.dpi());
+    let strip = g.strip();
     ensure!(g.shown && g.bar.is_some_and(|b| b.visible()), "bar hidden");
-    ensure!((r.l, r.t, r.r) == (g.frame.l, g.frame.t - h, g.frame.r), "bar {r:?} for a frame {:?}", g.frame);
-    ensure!(r.t >= Monitor::at_rect(g.frame).work.t, "bar off the screen: {r:?}");
+    // A few pixels more go under the windows.
+    ensure!(r.covers(strip) && r.w() * r.h() < strip.w() * strip.h() * 3, "bar {r:?} for a frame {:?}", g.frame);
+    // Along its length, the bar goes as far as the windows, which the user may leave partly off the screen.
+    let work = Monitor::at_rect(g.frame).work;
+    let inside = match g.stance.side {
+        Side::Top => r.t >= work.t,
+        Side::Bottom => r.b <= work.b,
+        Side::Left => r.l >= work.l,
+        Side::Right => r.r <= work.r,
+    };
+    ensure!(inside, "bar off the screen: {r:?}");
     let lead = g.active.ok_or("no active tab")?;
     let seen = || g.tabs.iter().all(|t| t.0 == lead || t.0.minimized() || in_front(lead, t.0));
     ensure!(until(seen), "another tab covers the active one: {g:?}");
@@ -1282,6 +1337,7 @@ fn main() {
         ("mission-drag-group", mission::drag_groups),
         ("mission-drag-tab", mission::drag_tabs),
         ("mission-arrange", mission::arrange),
+        ("mission-choose", mission::choose),
         ("mission-changes", mission::changes),
         ("mission-failures", mission::failures),
         ("mission-screens", mission::screens),
@@ -1325,10 +1381,24 @@ fn main() {
         ("preview", tabs::preview),
         ("reform", tabs::reform),
         ("shuffle", tabs::shuffle),
+        ("pinned", experience::pinned),
+        ("choose", experience::choosing),
+        ("carry", experience::carried),
+        ("tab-names", experience::tab_names),
+        ("close-many", experience::closing_many),
+        ("recent", experience::recent),
+        ("sort", experience::sorted),
+        ("sides", experience::sides),
+        ("hide", experience::hiding),
+        ("on-top", experience::on_top),
+        ("file-drag", experience::file_drag),
+        ("startup", experience::startup),
+        ("tabs-measure", experience::measured),
         ("workspace-save", workspaces::save),
         ("workspace-restore", workspaces::restore),
         ("workspace-spaces", workspaces::over_spaces),
         ("workspace-launch", workspaces::launch),
+        ("open-in", workspaces::open_in_group),
         ("workspace-cancel", workspaces::cancel),
         ("workspace-crash", workspaces::crash),
         ("workspace-manager", workspaces::managed),
@@ -1340,6 +1410,7 @@ fn main() {
         ("rules-spaces", workspaces::rules_over_spaces),
         ("rules-manager", workspaces::rules_managed),
         ("demo", demo::demo),
+        ("demo-tabs", demo::demo_tabs),
         ("demo-spaces", spaces::pictures),
         ("space-apps", spaces::applications),
         ("isolation", reliability::isolation_holds),

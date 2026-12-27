@@ -3,6 +3,7 @@
 //! No window title is kept, only the executable and the class of each window.
 
 use crate::model::geom::Rect;
+use crate::model::look::{Look, Marks};
 use crate::model::settings::Regroup;
 
 /// Remembered window.
@@ -14,6 +15,8 @@ pub struct Slot {
     pub born: u64,
     pub class: String,
     pub exe: String,
+    /// What the user gave to its tab.
+    pub marks: Marks,
 }
 
 impl Slot {
@@ -50,6 +53,7 @@ impl Space {
 pub struct SavedGroup {
     /// Name given by the user, empty if none.
     pub name: String,
+    pub look: Look,
     /// Virtual desktop where it was, if known.
     pub space: Option<Space>,
     pub active: usize,
@@ -71,10 +75,17 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
         if let Some(at) = &g.space {
             s += &format!("s\t{:x}\t{}\n", at.id, clean_name(&at.name));
         }
+        // The same goes for these: `l` about the group, `m` about the window written just before.
+        for (key, value) in g.look.lines() {
+            s += &format!("l\t{key}\t{value}\n");
+        }
         for o in &g.slots {
             // A class name can contain anything: it must not break the format.
             let class = o.class.replace(['\t', '\n', '\r'], " ");
             s += &format!("f\t{}\t{}\t{}\t{class}\t{}\n", o.handle, o.pid, o.born, o.exe);
+            for (key, value) in o.marks.lines() {
+                s += &format!("m\t{key}\t{value}\n");
+            }
         }
     }
     s
@@ -103,6 +114,7 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
                 let frame = if let [l, t, r, b] = n[..] { Rect::new(l, t, r, b) } else { Rect::default() };
                 out.push(SavedGroup {
                     name: String::new(),
+                    look: Look::default(),
                     space: None,
                     active: active.parse().unwrap_or(0),
                     frame,
@@ -119,12 +131,22 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
                     g.space = Some(Space { id, name: clean_name(name) });
                 }
             }
+            ["l", key, value] => {
+                if let Some(g) = out.last_mut() {
+                    g.look.read(key, value);
+                }
+            }
+            ["m", key, value] => {
+                if let Some(s) = out.last_mut().and_then(|g| g.slots.last_mut()) {
+                    s.marks.read(key, value);
+                }
+            }
             ["f", handle, pid, born, class, exe] => {
                 if let (Some(g), Ok(handle), Ok(pid), Ok(born)) =
                     (out.last_mut(), handle.parse(), pid.parse(), born.parse())
                 {
                     let (class, exe) = ((*class).to_owned(), (*exe).to_owned());
-                    g.slots.push(Slot { handle, pid, born, class, exe });
+                    g.slots.push(Slot { handle, pid, born, class, exe, marks: Marks::default() });
                 }
             }
             _ => {}
@@ -185,9 +207,20 @@ impl Awaited {
     pub fn missing(&self) -> Vec<Slot> {
         self.saved.slots.iter().zip(&self.found).filter(|(_, f)| f.is_none()).map(|(s, _)| s.clone()).collect()
     }
+    /// Windows that are back, with what was remembered of each.
+    pub fn found(&self) -> impl Iterator<Item = (isize, &Slot)> {
+        self.found.iter().zip(&self.saved.slots).filter_map(|(f, s)| Some(((*f)?, s)))
+    }
     pub fn saved(&self) -> &SavedGroup {
         &self.saved
     }
+}
+
+/// True if window `now` is the one remembered as `slot`: the very same one, or the only one of its application, both in what
+/// is remembered and among the open windows. Otherwise a name given to one document would go to another.
+pub fn beyond_doubt(slot: &Slot, now: &Slot, remembered: &[Slot], open: &[Slot]) -> bool {
+    let alone = |all: &[Slot]| all.iter().filter(|s| s.same_app(now)).count() == 1;
+    slot.same_window(now) || slot.same_app(now) && alone(remembered) && alone(open)
 }
 
 /// Matches the remembered groups with the open windows: first identical windows, in all groups, and only then
@@ -211,12 +244,28 @@ pub fn plan(groups: Vec<SavedGroup>, open: &[Slot], elsewhere: &[Slot], rule: Re
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::bar::Side;
+    use crate::model::look::Tint;
 
     fn slot(handle: isize, exe: &str) -> Slot {
-        Slot { handle, pid: handle as u32 * 10, born: 7, class: "Main window".into(), exe: exe.into() }
+        Slot {
+            handle,
+            pid: handle as u32 * 10,
+            born: 7,
+            class: "Main window".into(),
+            exe: exe.into(),
+            marks: Marks::default(),
+        }
     }
     fn group(slots: Vec<Slot>) -> SavedGroup {
-        SavedGroup { name: String::new(), space: None, active: 1, frame: Rect::new(-10, 20, 300, 400), slots }
+        SavedGroup {
+            name: String::new(),
+            look: Look::default(),
+            space: None,
+            active: 1,
+            frame: Rect::new(-10, 20, 300, 400),
+            slots,
+        }
     }
 
     #[test]
@@ -277,6 +326,34 @@ mod tests {
         assert_eq!(parse(&to_text(&[g.clone()])), [g]);
         assert_eq!(clean_name("  a\tb\nc  "), "a b c");
         assert_eq!(clean_name(&"x".repeat(99)).len(), 40);
+    }
+
+    #[test]
+    fn what_the_user_gave_is_kept_and_an_older_file_has_none() {
+        let mut g = group(vec![slot(1, "a.exe"), slot(2, "b.exe")]);
+        let old = to_text(std::slice::from_ref(&g));
+        assert!(!old.contains("\nl\t") && !old.contains("\nm\t"), "written as 0.5.0 did");
+        assert_eq!(parse(&old), [g.clone()]);
+        g.slots[1].marks = Marks { name: "Budget".into(), pinned: true, tint: Some(Tint::Green) };
+        g.look = Look { side: Some(Side::Left), on_top: true, ..Look::default() };
+        let text = to_text(std::slice::from_ref(&g));
+        assert_eq!(parse(&text), [g.clone()]);
+        // 0.5.0 knows a line by its letter and by its number of parts: `l` and `m` mean nothing to it.
+        assert!(text.lines().filter(|l| l.starts_with(['l', 'm'])).all(|l| l.split('\t').count() == 3));
+        let odd = text.replace("side\tleft", "side\tmiddle").replace("green", "octarine") + "m\tlater\tx\n";
+        let back = &parse(&odd)[0];
+        assert_eq!((back.look.side, back.slots[1].marks.tint, back.slots.len()), (None, None, 2));
+    }
+
+    #[test]
+    fn a_name_goes_back_only_to_a_window_that_is_known() {
+        let new = |h, exe: &str| Slot { pid: 9999, born: 50, ..slot(h, exe) };
+        let all = [slot(1, "a.exe"), slot(2, "b.exe"), slot(3, "b.exe")];
+        assert!(beyond_doubt(&all[1], &slot(2, "b.exe"), &all, &[slot(2, "b.exe"), slot(4, "b.exe")]), "itself");
+        let open = [new(7, "a.exe"), new(8, "b.exe")];
+        assert!(beyond_doubt(&all[0], &open[0], &all, &open), "the only one of its application");
+        assert!(!beyond_doubt(&all[1], &open[1], &all, &open), "two were remembered");
+        assert!(!beyond_doubt(&all[0], &open[0], &all, &[new(7, "a.exe"), new(9, "a.exe")]), "two are open");
     }
 
     #[test]

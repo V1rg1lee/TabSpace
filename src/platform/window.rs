@@ -1,6 +1,7 @@
 //! Safe access to windows: all the `unsafe` about windows of other programs goes through here.
 
 use crate::model::geom::{Margins, Rect, bring_into};
+use crate::model::shortcut::Shortcut;
 use crate::recovery::journal::{Entry, Show};
 use std::{ffi::c_void, mem, ptr, sync::OnceLock};
 use windows_sys::Win32::Foundation::{
@@ -22,19 +23,20 @@ use windows_sys::Win32::System::Threading::{
 };
 use windows_sys::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    GetAsyncKeyState, GetKeyState, VK_CONTROL, VK_LBUTTON, VK_LWIN, VK_RBUTTON, VK_RWIN,
+    GetAsyncKeyState, GetKeyState, IsWindowEnabled, VK_CONTROL, VK_LBUTTON, VK_LWIN, VK_MENU, VK_RBUTTON, VK_RWIN,
+    VK_SHIFT,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE,
     GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo,
     GetMessagePos, GetShellWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW,
-    GetWindowThreadProcessId, HICON, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed,
-    PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE,
-    SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING,
-    SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW, SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW,
-    SetWindowPlacement, SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_NULL, WM_SYSCOMMAND,
-    WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
-    WS_EX_TRANSPARENT, WS_THICKFRAME,
+    GetWindowThreadProcessId, HICON, HWND_NOTOPMOST, HWND_TOP, HWND_TOPMOST, ICON_SMALL2, IsHungAppWindow, IsIconic,
+    IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED,
+    SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER,
+    SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW, SendMessageTimeoutW, SetForegroundWindow,
+    SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_NULL,
+    WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+    WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_THICKFRAME,
 };
 
 /// Identifier of a window, possibly outdated: every call tolerates a window that is gone.
@@ -85,6 +87,8 @@ pub struct Monitor {
 pub enum ZOrder {
     Keep,
     Below(Win),
+    /// Above everything, for a window of TabSpace itself.
+    Front,
 }
 
 /// Closes a kernel handle at the end of its scope.
@@ -253,6 +257,19 @@ impl Win {
     pub fn topmost(self) -> bool {
         self.long(GWL_EXSTYLE) & WS_EX_TOPMOST != 0
     }
+    /// Puts the window among those that stay above the ordinary ones, or takes it out of there. Nothing else changes.
+    pub fn set_topmost(self, on: bool) {
+        let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | SWP_NOMOVE | SWP_NOSIZE;
+        // SAFETY: call without pointer; a failure has no effect.
+        unsafe {
+            SetWindowPos(self.hwnd(), if on { HWND_TOPMOST } else { HWND_NOTOPMOST }, 0, 0, 0, 0, flags);
+        }
+    }
+    /// False while the window waits for the answer to one of its dialogs.
+    pub fn enabled(self) -> bool {
+        // SAFETY: an invalid window gives 0.
+        unsafe { IsWindowEnabled(self.hwnd()) != 0 }
+    }
     /// True if clicks go through the window.
     fn click_through(self) -> bool {
         self.long(GWL_EXSTYLE) & WS_EX_TRANSPARENT != 0
@@ -263,6 +280,7 @@ impl Win {
         let (after, extra) = match z {
             ZOrder::Keep => (ptr::null_mut(), SWP_NOZORDER),
             ZOrder::Below(w) => (w.hwnd(), 0),
+            ZOrder::Front => (HWND_TOPMOST, 0),
         };
         let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | extra;
         // SAFETY: call without pointer; a failure (window gone) has no effect.
@@ -292,11 +310,18 @@ impl Win {
         // SAFETY: call without pointer; a failure has no effect.
         unsafe { SetWindowPos(self.hwnd(), above.hwnd(), 0, 0, 0, 0, flags) };
     }
+    /// Puts the window above those of its kind, without activating it.
+    pub fn raise(self) {
+        let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | SWP_NOMOVE | SWP_NOSIZE;
+        // SAFETY: call without pointer; a failure has no effect.
+        unsafe { SetWindowPos(self.hwnd(), HWND_TOP, 0, 0, 0, 0, flags) };
+    }
     /// Places a window of TabSpace itself, synchronously.
     pub fn place_own(self, r: Rect, z: ZOrder) {
         let (after, extra) = match z {
             ZOrder::Keep => (ptr::null_mut(), SWP_NOZORDER),
             ZOrder::Below(w) => (w.hwnd(), 0),
+            ZOrder::Front => (HWND_TOPMOST, 0),
         };
         let flags = SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING | extra;
         // SAFETY: call without pointer on a window of this thread.
@@ -369,6 +394,7 @@ impl Win {
             rect: self.rect()?,
             normal: from_win32(p.rcNormalPosition),
             desktop: 0,
+            raised: false,
         })
     }
 }
@@ -377,6 +403,9 @@ impl Win {
 pub fn restore(e: &Entry) -> bool {
     if !e.win.exists() || e.win.owner_ids().0 != e.pid || process_birth(e.pid) != Some(e.born) {
         return false;
+    }
+    if e.raised {
+        e.win.set_topmost(false);
     }
     let n = e.normal;
     let p = WINDOWPLACEMENT {
@@ -551,6 +580,15 @@ pub fn windows_key_down() -> bool {
     [VK_LWIN, VK_RWIN].iter().any(|&k| unsafe { GetAsyncKeyState(k.into()) } < 0)
 }
 
+/// True while one of the keys held for `s`, apart from its last one, is still down.
+pub fn still_held(s: Shortcut) -> bool {
+    let down = |k: u16| {
+        // SAFETY: call without pointer.
+        unsafe { GetAsyncKeyState(k.into()) < 0 }
+    };
+    s.ctrl && down(VK_CONTROL) || s.alt && down(VK_MENU) || s.shift && down(VK_SHIFT) || s.win && windows_key_down()
+}
+
 /// Window of the desktop itself, behind all the others.
 pub fn shell() -> Win {
     // SAFETY: call without arguments.
@@ -632,6 +670,11 @@ fn applications_somewhere() -> Vec<Win> {
 pub fn ctrl_held() -> bool {
     // SAFETY: call without pointer.
     unsafe { GetKeyState(i32::from(VK_CONTROL)) < 0 }
+}
+/// Same for Shift.
+pub fn shift_held() -> bool {
+    // SAFETY: call without pointer.
+    unsafe { GetKeyState(i32::from(VK_SHIFT)) < 0 }
 }
 
 /// True while a button of the mouse is held down, in any program: something is being dragged, or may soon be.

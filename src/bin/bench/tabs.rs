@@ -5,14 +5,14 @@ use super::*;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{MOUSEEVENTF_WHEEL, VK_ESCAPE};
 
 /// Two groups side by side: Alpha, Beta, Gamma, then Delta, Epsilon. Alpha is in front.
-struct Pair {
-    s: Set,
-    d: TestWindow,
-    e: TestWindow,
+pub struct Pair {
+    pub s: Set,
+    pub d: TestWindow,
+    pub e: TestWindow,
 }
 
 impl Pair {
-    fn open() -> Result<Self, String> {
+    pub fn open() -> Result<Self, String> {
         let s = trio()?;
         // The pointer often rests on a bar here: a preview is not a card left behind.
         order("set previews no");
@@ -28,11 +28,11 @@ impl Pair {
         settled(2)?;
         Ok(Self { s, d, e })
     }
-    fn all(&self) -> [&TestWindow; 5] {
+    pub fn all(&self) -> [&TestWindow; 5] {
         [&self.s.a, &self.s.b, &self.s.c, &self.d, &self.e]
     }
     /// Quits TabSpace: every window must be where it was before any group.
-    fn returned(self) -> Check {
+    pub fn returned(self) -> Check {
         order("quit");
         let back = || self.all().iter().all(|t| t.win.rect() == Some(t.start));
         let where_now = || self.all().map(|t| (t.win.rect().unwrap_or_default(), t.start));
@@ -43,7 +43,7 @@ impl Pair {
 }
 
 /// Waits for `n` groups, all aligned under their bars.
-fn settled(n: usize) -> Result<Vec<GroupView>, String> {
+pub fn settled(n: usize) -> Result<Vec<GroupView>, String> {
     pause(280);
     until(|| groups().iter().all(GroupView::aligned));
     let all = groups();
@@ -55,15 +55,14 @@ fn settled(n: usize) -> Result<Vec<GroupView>, String> {
     Ok(all)
 }
 
-fn order_of(g: &GroupView) -> Vec<Win> {
+pub fn order_of(g: &GroupView) -> Vec<Win> {
     g.tabs.iter().map(|t| t.0).collect()
 }
 
 /// Middle of the bar between tabs `at - 1` and `at`.
-fn gap(g: &GroupView, at: usize) -> (i32, i32) {
-    let l = g.layout();
-    let left = g.frame.l;
-    (left + l.gap(at), g.frame.t - scale(16, g.dpi()))
+pub fn gap(g: &GroupView, at: usize) -> (i32, i32) {
+    let (along, s) = (g.layout().gap(at), g.strip());
+    if g.stance.side.vertical() { ((s.l + s.r) / 2, along) } else { (along, (s.t + s.b) / 2 + 2) }
 }
 
 fn card() -> Option<Win> {
@@ -421,8 +420,7 @@ pub fn overflow() -> Check {
     let g = steady()?;
     let l = g.layout();
     ensure!(l.more.is_some() && l.tabs.len() < 14, "the bar is supposed to be too short: {l:?}");
-    let right = g.frame.r - g.frame.l;
-    ensure!(l.plus.r <= right, "buttons out of the bar: {:?}", l.plus);
+    ensure!(l.plus.r <= g.frame.r, "buttons out of the bar: {:?}", l.plus);
     // The last one, by the wheel then a click.
     let (x, y) = g.tab_point(0);
     move_to(x, y);
@@ -439,7 +437,7 @@ pub fn overflow() -> Check {
     // The first one, by the list: Home then Enter.
     let g = steady()?;
     let more = g.layout().more.ok_or("no button for the list")?;
-    click(g.frame.l + (more.l + more.r) / 2, g.frame.t - scale(16, g.dpi()));
+    click((more.l + more.r) / 2, g.frame.t - scale(16, g.dpi()));
     pause(250);
     key_part(VK_DOWN, true);
     key_part(VK_DOWN, false);
@@ -457,7 +455,7 @@ pub fn naming() -> Check {
     order(&format!("rename {} Old", a.win.0));
     let g = steady()?;
     let name = g.layout().name.ok_or("no name in the bar")?;
-    let at = (g.frame.l + (name.l + name.r) / 2, g.frame.t - scale(16, g.dpi()));
+    let at = ((name.l + name.r) / 2, g.frame.t - scale(16, g.dpi()));
     click(at.0, at.1);
     pause(60);
     click(at.0, at.1);

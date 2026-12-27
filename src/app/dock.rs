@@ -5,7 +5,7 @@
 //! size. Snap layouts and Snap Assist remain those of Windows, with the title bar and with Win+arrows.
 
 use super::*;
-use crate::model::geom::{Dock, under_pointer};
+use crate::model::geom::Dock;
 use windows_sys::Win32::Graphics::Dwm::{DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     LWA_ALPHA, SPI_GETDOCKMOVING, SPI_GETWINARRANGING, SW_SHOWMAXIMIZED, SetLayeredWindowAttributes,
@@ -121,16 +121,14 @@ impl App {
 
     /// A group starts being dragged by its bar. Maximized or docked, it takes its own size back, hanging from the
     /// pointer by the same part of the bar. Gives its frame from now on.
-    pub(super) fn lift(&mut self, g: usize, pressed: i32, at: (i32, i32), home: &Home) -> Rect {
+    pub(super) fn lift(&mut self, g: usize, pressed: (i32, i32), at: (i32, i32), home: &Home) -> Rect {
         let frame = home.frame;
         if !home.stretched() {
             return frame;
         }
         let (own, m) = (home.own(), Monitor::at_point(at.0, at.1));
-        let grip = i64::from(pressed - frame.l) * i64::from(own.w()) / i64::from(frame.w().max(1));
-        let bar = self.bar_height(m.dpi);
-        let to = under_pointer(at, (own.w(), own.h()), (grip as i32, -bar / 2), m.work);
         let gr = &mut self.groups[g];
+        let to = gr.stance.edge(m.dpi).hang(frame, pressed, (own.w(), own.h()), at, m.work);
         let active = gr.tabs.active();
         gr.docked = None;
         gr.frame = to;
@@ -153,7 +151,7 @@ impl App {
         match dock {
             Dock::Full => self.fill(g, m, before),
             Dock::Left | Dock::Right => {
-                let cell = filled(dock.cell(m.work), self.bar_height(m.dpi));
+                let cell = self.groups[g].stance.edge(m.dpi).inner(dock.cell(m.work));
                 self.groups[g].docked = Some(Docked { cell, before });
                 self.head_for(g, cell);
             }
