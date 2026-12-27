@@ -1,4 +1,4 @@
-# Full-screen Spaces: studied for 0.3.0, not built
+# Full-screen Spaces: studied for 0.3.0 and 0.5.0, not built
 
 Idea: an application that goes full screen gets its own Space, and leaves it when it comes back to a window, as on macOS.
 
@@ -24,6 +24,26 @@ So nothing in Windows prevents it. The question is when to do it.
    program can be started by the tests without touching those of the user.
 4. **The end is not clean.** If the application crashes, or if the user opens another window on this desktop, removing it would
    move windows that TabSpace does not know.
+
+## Looked at again for 0.5.0
+
+The rules of 0.5.0 made it possible to ask the question again: `action = fullscreen-space`, for one application. Still put off.
+
+| Kind of full screen | What a program can see from outside | Verdict |
+|---|---|---|
+| Maximized | `IsZoomed`, frame inside the work area | sure, and not concerned |
+| F11 in a browser, video in a page | the window covers the screen; both look the same | cannot be told apart without reading the page |
+| Borderless game or terminal | covers the screen, no caption | same as above |
+| Exclusive full screen | `SHQueryUserNotificationState` says so for Direct3D | changing desktop minimizes it, or worse: must be excluded. Not tried |
+| Virtual machine | covers the screen, keyboard often captured | the user leaves with a key of the virtual machine only. Not tried, no hypervisor here |
+
+- **Detection** costs nothing: the changes of place are already announced for the windows of a group. For the others, it would need a hook on every window.
+- **Debouncing**: one second, against short videos. It also means one second on the wrong desktop, then a jump of 0.2 s.
+- **Return**: when full screen ends, the window comes back, and the desktop goes only if TabSpace made it and it is empty.
+- **Recovery**: a desktop made for a full screen must be in the journal, and a crash of the application must end it too.
+
+The last two exist for moves asked by the user. Doing it alone, for an application that enters and leaves full screen at will, would create and remove desktops without
+any request: the opposite of rule 16 of [Architecture](../../ARCHITECTURE.md). **Meanwhile, no rule ever touches a full screen window.**
 
 ## If it is built
 

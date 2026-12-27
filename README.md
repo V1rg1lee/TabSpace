@@ -9,7 +9,7 @@ the [MIT license](LICENSE).
 
 **Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, a group is a frame with a bar, a tab is a window.
 
-Version 0.4.0 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+Version 0.5.0 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
@@ -60,7 +60,7 @@ TabSpace, then delete this folder. TabSpace does not start with Windows.
 | Right-click a tab | move to a group, detach, merge, name, move to another Space, exclude the application, dissolve |
 | **`Ctrl+Alt+M`**, or the menu of the icon | [Mission Control](#mission-control) |
 | `Ctrl+Alt+↑`, or the menu of the icon | list of the Spaces |
-| Right-click the icon | settings, restore the last dissolved group |
+| Right-click the icon | [workspaces and rules](#workspaces), settings, restore the last dissolved group |
 | **`Ctrl+Alt+Shift+Q`** | **put everything back and quit** |
 
 A small card follows the pointer during a drag and says what the release will do. Until then, nothing has changed.
@@ -88,6 +88,9 @@ tabs, and the windows that are in no group. The pictures are live.
 | Drag a group onto a Space, or onto `+` | move it there, or to a new Space |
 | Drag a tab or a window onto a group, a window, a Space or an empty place | join, make a group, move, or leave the group |
 | Rest on a Space during a drag | shows its cards, to drop into one of them |
+| Drag a tab within its card, `Ctrl+←` / `Ctrl+→` | change the order of the tabs |
+| Drag a group onto another group, or onto a window | join them |
+| `Ctrl+S`, `Ctrl+O` | save the selected Space as a [workspace](#workspaces); open the workspaces |
 | `F2`, `Delete` twice | rename a Space or a group; remove a Space, only if it is empty and not on screen |
 | `Escape` | cancel the drag, then clear the search, then close: nothing has changed |
 
@@ -99,6 +102,23 @@ Still pictures: [dark](docs/images/mission-control-dark.png), [light](docs/image
 
 It opens on the screen of the pointer. Closed, nothing of it runs. An application that forbids screen capture shows its icon
 instead of a picture, and opens like the others. To open it with three fingers: [Gestures](docs/GESTURES.md).
+
+## Workspaces
+
+Save a Space, several, or one group under a name, then find everything again later: which applications together, in which order, where.
+
+| What will happen is shown first | Optional rules for new windows |
+|---|---|
+| ![Preview of a restoration](docs/images/workspace-preview-light.png) | ![List of the automatic rules](docs/images/rules-light.png) |
+
+- **Workspaces…** in the menu of the icon or in Mission Control: save, restore, rename, duplicate, delete, import, export.
+- Windows that are open are reused. What is missing starts only if you ask, without any document, and nothing is ever closed.
+- A restoration can be cancelled, then undone.
+- **Automatic rules** are off until you make one: "new terminals join the group *Development*", "mail opens on the Space *Communication*". They look at a
+  window once, when it opens, and never act against you afterwards.
+- No title, document, address or command line is saved.
+
+Everything is explained in [Workspaces](docs/WORKSPACES.md); the files are described in [Format](docs/PROFILES.md).
 
 ## Spaces
 
@@ -175,7 +195,7 @@ Run it from this folder. Other series: `tabs`, `drag`, `crashes`, `groups`, `des
 
 ## Read next
 
-[Status](docs/STATUS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
+[Status](docs/STATUS.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## License

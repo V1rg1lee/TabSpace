@@ -1,4 +1,4 @@
-//! Name of a group, typed in its bar, or of a Space, typed in the navigator.
+//! Name of a group, typed in its bar, of a Space, typed in the navigator, or of a workspace, typed in the manager.
 //!
 //! The text field is the one of Windows: selection, clipboard, input methods and screen readers work in it.
 
@@ -38,6 +38,8 @@ thread_local! {
 pub(super) enum Named {
     Group(u32),
     Space(u128),
+    /// What the workspace manager asked for.
+    Workspace,
 }
 
 /// Open field, closed with its value.
@@ -186,6 +188,7 @@ impl App {
                 }
             }
             Named::Space(_) => {}
+            Named::Workspace => return self.workspace_named(&name, keep),
         }
         self.back_to_overview(had_keyboard);
     }

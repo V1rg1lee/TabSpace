@@ -11,7 +11,7 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::{env, fs, mem};
 use tabspace::model::geom::{BarLayout, Rect, bar_layout, scale, tab_rects};
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
@@ -55,6 +55,7 @@ mod reliability;
 mod spaces;
 mod tabs;
 mod thumbnails;
+mod workspaces;
 
 /// Process of the product measured by `compare`, whose windows may be clicked too.
 /// The Start menu may be open because of the test.
@@ -360,6 +361,14 @@ impl Instance {
         for f in ["groups.txt", "settings.txt", "groupes.txt", "reglages.txt"] {
             let _ = fs::remove_file(state_dir().join(f));
         }
+        // The state of a test, as `isolate` checked: the workspaces of the previous one.
+        let _ = fs::remove_file(state_dir().join("rules.txt"));
+        let _ = fs::remove_dir_all(state_dir().join("profiles"));
+        Self::again()
+    }
+    /// Without the remembered groups, but with the saved workspaces of the current test.
+    fn start_with_workspaces() -> Self {
+        let _ = fs::remove_file(state_dir().join("groups.txt"));
         Self::again()
     }
     /// Starts again with the state left by the current test.
@@ -1176,7 +1185,10 @@ fn swipe(fingers: usize, dir: i32) -> Check {
 /// Gives this run a state folder and a TabSpace of its own. Whatever the caller had set is ignored: nothing can lead a
 /// test to the state of the user.
 fn isolate() -> PathBuf {
-    let dir = env::temp_dir().join("tabspace-tests").join(std::process::id().to_string());
+    // Windows gives the number of a process again, and the guardian of an earlier run may have written a last line after its
+    // folder was removed: the time makes the name unique.
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis();
+    let dir = env::temp_dir().join("tabspace-tests").join(format!("{}-{now:x}", std::process::id()));
     if let Err(e) = isolation::prepare(&dir) {
         println!("STOP: no isolated state folder: {e}");
         std::process::exit(isolation::REFUSED);
@@ -1260,6 +1272,7 @@ fn main() {
         ("snap-bar", reliability::snap_by_bar),
         ("win-d", reliability::show_desktop),
         ("shell-panel", reliability::shell_panel),
+        ("shell-panel-still", reliability::shell_panel_still),
         ("compare", compare::compare),
         ("instruments", compare::instruments),
         ("thumbnails", thumbnails::states),
@@ -1268,10 +1281,12 @@ fn main() {
         ("mission-search", mission::searches),
         ("mission-drag-group", mission::drag_groups),
         ("mission-drag-tab", mission::drag_tabs),
+        ("mission-arrange", mission::arrange),
         ("mission-changes", mission::changes),
         ("mission-failures", mission::failures),
         ("mission-screens", mission::screens),
         ("mission-real", mission::real),
+        ("mission-real-drag", mission::real_drag),
         ("mission-lasting", mission::lasting),
         ("mission-measure", mission::measure),
         ("movement", movement::movement),
@@ -1310,6 +1325,20 @@ fn main() {
         ("preview", tabs::preview),
         ("reform", tabs::reform),
         ("shuffle", tabs::shuffle),
+        ("workspace-save", workspaces::save),
+        ("workspace-restore", workspaces::restore),
+        ("workspace-spaces", workspaces::over_spaces),
+        ("workspace-launch", workspaces::launch),
+        ("workspace-cancel", workspaces::cancel),
+        ("workspace-crash", workspaces::crash),
+        ("workspace-manager", workspaces::managed),
+        ("workspace-screens", workspaces::on_screens),
+        ("workspace-measure", workspaces::measure),
+        ("workspace-real", workspaces::real),
+        ("workspace-import", workspaces::import),
+        ("rules", workspaces::rules),
+        ("rules-spaces", workspaces::rules_over_spaces),
+        ("rules-manager", workspaces::rules_managed),
         ("demo", demo::demo),
         ("demo-spaces", spaces::pictures),
         ("space-apps", spaces::applications),
@@ -1329,6 +1358,12 @@ fn main() {
     }
     spaces::remove_leftovers();
     wait_idle();
+    // Left open by an interrupted run, it would receive the clicks of this one.
+    reliability::close_panel();
+    if reliability::panel_open() {
+        println!("NOT STARTED: the Start menu does not close");
+        std::process::exit(3);
+    }
     let mut failed = 0;
     for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "all")) {
         for attempt in 1..=3 {

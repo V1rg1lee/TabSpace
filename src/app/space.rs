@@ -7,6 +7,7 @@
 //! user asked to go to it.
 
 use super::*;
+use crate::platform::identity::Failure;
 use crate::spaces;
 use errand::Errand;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -52,6 +53,21 @@ pub(super) enum Reply {
     Returned(Errand, bool),
     /// The windows of a failed move were sent back to where they were: all of them, or not.
     Back(u32, Travel, bool),
+    /// Where the windows outside any group are, to save or restore a workspace.
+    Surveyed(profiles::Need, Option<Vec<(Win, u128)>>),
+    /// Space created for a room of a workspace.
+    Made(usize, Option<u128>),
+    /// A group of a workspace misses this application, which was started, or not.
+    Started(usize, usize, Result<(), Failure>),
+    /// Windows of the Space where a rule sends a new window, which joins a group of this name.
+    Neighbours {
+        win: Win,
+        space: u128,
+        near: Vec<Win>,
+        name: String,
+    },
+    /// File chosen by the user, to export this workspace or to import one.
+    Picked(Option<String>, Option<PathBuf>),
 }
 
 static REPLIES: Mutex<VecDeque<Reply>> = Mutex::new(VecDeque::new());
@@ -310,6 +326,9 @@ impl App {
             self.save_session();
             self.watch_spaces();
             // In Mission Control, the user is arranging: they go nowhere before they say so.
+            if self.is_restoring() {
+                return;
+            }
             if self.settings.follow && t.to != self.here() && self.overview.is_none() {
                 return self.go_to_space(t.to);
             }
@@ -357,6 +376,13 @@ impl App {
         match r {
             Reply::Switched(id, ok) if self.arrive(id, ok) => {}
             Reply::Added(id) => self.space_added(id),
+            Reply::Surveyed(need, at) => self.surveyed(need, at),
+            Reply::Picked(Some(stem), Some(path)) => self.export(&stem, &path),
+            Reply::Picked(None, Some(path)) => self.import(&path),
+            Reply::Picked(_, None) => {}
+            Reply::Neighbours { win, space, near, name } => self.neighbours(win, space, &near, name),
+            Reply::Made(room, id) => self.space_made(room, id),
+            Reply::Started(job, place, done) => self.program_started(job, place, done),
             Reply::Placed(at) => self.windows_placed(at.unwrap_or_default()),
             Reply::Removed(ok) => self.space_removed(ok),
             Reply::Lifted(e) => self.start_errand(e),

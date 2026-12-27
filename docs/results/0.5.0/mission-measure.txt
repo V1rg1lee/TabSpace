@@ -1,0 +1,106 @@
+0.5.0 in a quick build (opt-level 1, no link-time optimization), same source as the version delivered.
+== mission-measure
+    10 windows, 1 Spaces, 6 images on screen
+      from the key: seen between 169 and 207 ms, opaque between 277 and 290 ms, image in the first card between 169 and 207 ms
+      inside TabSpace, keyboard included: median 59.4 ms, 95 % 129.0 ms, max 192.9 ms (n=11)
+      from a letter to the results: between 20 and 41 ms
+      122 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.1 MB closed, 13.6 MB open
+    25 windows, 2 Spaces, 14 images on screen
+      from the key: seen between 83 and 125 ms, opaque between 149 and 192 ms, image in the first card between 133 and 146 ms
+      inside TabSpace, keyboard included: median 49.2 ms, 95 % 96.4 ms, max 145.4 ms (n=11)
+      from a letter to the results: between 25 and 32 ms
+      104 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.7 MB closed, 14.2 MB open
+    50 windows, 4 Spaces, 21 images on screen
+      from the key: seen between 117 and 181 ms, opaque later than 332 ms, image in the first card later than 332 ms
+      inside TabSpace, keyboard included: median 102.3 ms, 95 % 160.4 ms, max 219.9 ms (n=11)
+      from a letter to the results: between 15 and 39 ms
+      219 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.6 MB closed, 15.1 MB open
+OK    mission-measure (84.0 s)
+
+== balanced series, run 5, 0.4.0
+    10 windows, 1 Spaces, 6 images on screen
+      from the key: seen between 62 and 162 ms, opaque between 204 and 207 ms, image in the first card between 0 and 62 ms
+      inside TabSpace, keyboard included: median 55.5 ms, 95 % 66.1 ms, max 69.5 ms (n=11)
+      from a letter to the results: between 18 and 40 ms
+      95 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 4.9 MB closed, 13.4 MB open
+    25 windows, 2 Spaces, 14 images on screen
+      from the key: seen between 116 and 231 ms, opaque between 308 and 339 ms, image in the first card between 294 and 308 ms
+      inside TabSpace, keyboard included: median 95.0 ms, 95 % 113.3 ms, max 149.1 ms (n=11)
+      from a letter to the results: between 16 and 42 ms
+      175 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.5 MB closed, 14.0 MB open
+    50 windows, 4 Spaces, 21 images on screen
+      from the key: seen between 47 and 131 ms, opaque between 221 and 242 ms, image in the first card between 221 and 242 ms
+      inside TabSpace, keyboard included: median 56.6 ms, 95 % 79.8 ms, max 151.7 ms (n=11)
+      from a letter to the results: between 23 and 32 ms
+      146 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.4 MB closed, 14.8 MB open
+OK    mission-measure (79.4 s)
+
+== balanced series, run 6, 0.5.0
+    10 windows, 1 Spaces, 6 images on screen
+      from the key: seen between 82 and 220 ms, opaque later than 319 ms, image in the first card between 0 and 82 ms
+      inside TabSpace, keyboard included: median 81.1 ms, 95 % 104.7 ms, max 109.9 ms (n=11)
+      from a letter to the results: between 15 and 45 ms
+      114 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.1 MB closed, 13.6 MB open
+    25 windows, 2 Spaces, 14 images on screen
+      from the key: seen between 67 and 121 ms, opaque between 222 and 242 ms, image in the first card between 222 and 242 ms
+      inside TabSpace, keyboard included: median 58.6 ms, 95 % 97.3 ms, max 145.8 ms (n=11)
+      from a letter to the results: between 19 and 38 ms
+      131 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.8 MB closed, 14.2 MB open
+    50 windows, 4 Spaces, 21 images on screen
+      from the key: seen between 63 and 112 ms, opaque later than 325 ms, image in the first card between 264 and 293 ms
+      inside TabSpace, keyboard included: median 80.1 ms, 95 % 102.4 ms, max 126.2 ms (n=11)
+      from a letter to the results: between 31 and 34 ms
+      190 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.5 MB closed, 15.1 MB open
+OK    mission-measure (84.0 s)
+
+== balanced series, run 7, 0.5.0
+    10 windows, 1 Spaces, 6 images on screen
+      from the key: seen between 105 and 200 ms, opaque between 281 and 306 ms, image in the first card between 200 and 240 ms
+      inside TabSpace, keyboard included: median 75.4 ms, 95 % 132.3 ms, max 237.6 ms (n=11)
+      from a letter to the results: between 32 and 37 ms
+      114 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.1 MB closed, 13.6 MB open
+    25 windows, 2 Spaces, 14 images on screen
+      from the key: seen between 67 and 129 ms, opaque between 171 and 189 ms, image in the first card between 171 and 189 ms
+      inside TabSpace, keyboard included: median 45.6 ms, 95 % 77.2 ms, max 77.6 ms (n=11)
+      from a letter to the results: between 0 and 27 ms
+      102 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.8 MB closed, 14.2 MB open
+    50 windows, 4 Spaces, 21 images on screen
+      from the key: seen between 152 and 276 ms, opaque later than 367 ms, image in the first card between 365 and 367 ms
+      inside TabSpace, keyboard included: median 114.1 ms, 95 % 178.4 ms, max 316.2 ms (n=11)
+      from a letter to the results: between 19 and 34 ms
+      241 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.5 MB closed, 15.0 MB open
+OK    mission-measure (83.5 s)
+
+== balanced series, run 8, 0.4.0
+    10 windows, 1 Spaces, 6 images on screen
+      from the key: seen between 67 and 174 ms, opaque between 213 and 217 ms, image in the first card between 0 and 67 ms
+      inside TabSpace, keyboard included: median 54.3 ms, 95 % 64.7 ms, max 99.6 ms (n=11)
+      from a letter to the results: between 25 and 41 ms
+      104 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 4.9 MB closed, 13.4 MB open
+    25 windows, 2 Spaces, 14 images on screen
+      from the key: seen between 48 and 151 ms, opaque between 193 and 195 ms, image in the first card between 193 and 195 ms
+      inside TabSpace, keyboard included: median 53.6 ms, 95 % 63.9 ms, max 67.7 ms (n=11)
+      from a letter to the results: between 23 and 28 ms
+      122 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 5.6 MB closed, 14.0 MB open
+    50 windows, 4 Spaces, 21 images on screen
+      from the key: seen between 120 and 203 ms, opaque later than 342 ms, image in the first card later than 342 ms
+      inside TabSpace, keyboard included: median 109.7 ms, 95 % 145.7 ms, max 234.9 ms (n=11)
+      from a letter to the results: between 23 and 38 ms
+      212 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.4 MB closed, 14.8 MB open
+OK    mission-measure (80.9 s)
+

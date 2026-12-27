@@ -44,7 +44,7 @@ fn opacity(size: i32) -> Vec<u8> {
         DestroyIcon(icon);
         assert_eq!(rows, size);
     }
-    pixels.chunks_exact(4).map(|p| p[3]).collect()
+    pixels.as_chunks::<4>().0.iter().map(|p| p[3]).collect()
 }
 
 #[test]

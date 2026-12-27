@@ -110,6 +110,7 @@ impl App {
             if self.reg.get(e.win).is_some() {
                 self.diary.note(&format!("window {} moved to another desktop", e.win.0));
                 self.set_down(e.win, e.goal);
+                self.named_by_rule(e.win);
             }
             return self.watch_spaces();
         }

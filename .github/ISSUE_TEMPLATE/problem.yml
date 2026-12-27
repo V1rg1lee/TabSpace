@@ -1,0 +1,38 @@
+name: Problem
+description: Something does not work as written
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Do not paste titles of windows, names of documents or screenshots of your own work.
+        If your windows are not where they should be, press Ctrl+Alt+Shift+Q first: everything comes back.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: TabSpace (first line of the log) and Windows (Win+R, winver)
+      placeholder: TabSpace 0.5.0, Windows 11 build 26300
+    validations:
+      required: true
+  - type: input
+    id: application
+    attributes:
+      label: Application concerned, if there is one
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of state\diagnostic.log
+      description: It holds names of programs, places and times, never titles. Read it before you paste it.
+      render: text

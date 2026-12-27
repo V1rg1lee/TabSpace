@@ -1,6 +1,9 @@
 //! Orders received from another run of the program, and state dump for the tests.
 
 use super::*;
+use crate::model::restore::Options;
+use pages::Page;
+use profiles::{Need, Scope};
 
 impl App {
     /// Orders received from another run of the program: `tabspace group 0x1234 0x5678`…
@@ -38,7 +41,7 @@ impl App {
                     self.set(|s| *s = Settings::parse(&(s.to_text() + &line)));
                 }
             }
-            // `space 0x1234` or `space 0x1234 new My name`: new desktop; `space 0x1234 id 784c92f7…`: that one.
+            // `space 0x1234` or `space 0x1234 new My name`: new desktop; `space 0x1234 id ID`: that one.
             ("space", Some(w)) => {
                 let to = match rest.get(1..) {
                     Some(["id", id]) => u128::from_str_radix(id, 16).ok().map(space::Destination::Known),
@@ -78,8 +81,64 @@ impl App {
             ("prev", _) => self.step(Step::Previous),
             ("picker", _) => self.open_picker(None, &[]),
             ("dump", _) => drop(fs::write(line.trim_start_matches("dump ").trim(), self.dump())),
+            ("workspace", _) => self.workspace_command(&rest),
             ("quit", _) => self.quit(),
             _ => {}
+        }
+    }
+
+    /// `workspace save NAME`, `workspace restore launch create NAME`…: the options come before the name.
+    fn workspace_command(&mut self, words: &[&str]) {
+        let Some((&verb, rest)) = words.split_first() else { return };
+        let (mut options, mut rest) = (Options::default(), rest);
+        while let Some((word, after)) = rest.split_first().filter(|_| matches!(verb, "restore" | "preview")) {
+            match *word {
+                "launch" => options.launch = true,
+                "create" => options.create = true,
+                "regroup" => options.regroup = true,
+                _ => break,
+            }
+            rest = after;
+        }
+        let name = rest.join(" ");
+        let first_word = || rest.get(1..).unwrap_or_default().join(" ");
+        match verb {
+            "save" => self.survey(Need::Save(Scope::Spaces(vec![self.here()]), name)),
+            // `save-spaces ID,ID NAME`, in hexadecimal.
+            "save-spaces" => {
+                let ids = rest.first().unwrap_or(&"").split(',').filter_map(|i| u128::from_str_radix(i, 16).ok());
+                self.survey(Need::Save(Scope::Spaces(ids.collect()), first_word()));
+            }
+            // `save-group 0x1234 NAME`.
+            "save-group" => {
+                let w = rest.first().and_then(|w| w.parse().ok()).map(Win);
+                if let Some(g) = w.and_then(|w| self.group_of(w)) {
+                    self.survey(Need::Save(Scope::Group(self.groups[g].id), first_word()));
+                }
+            }
+            "manage" => self.open_manager(Page::List),
+            "rules" => self.open_manager(Page::Rules),
+            "close" => self.close_manager(),
+            "cancel" => self.cancel_restoration(),
+            "undo" => self.undo_restoration(),
+            "import" => self.import(Path::new(&name)),
+            // `export C:\file.tabspace NAME`.
+            "export" => {
+                if let (Some(path), Some(stem)) = (rest.first(), self.named_profile(&first_word())) {
+                    self.export(&stem, Path::new(path));
+                }
+            }
+            _ => {
+                let Some(stem) = self.named_profile(&name) else {
+                    return self.notify("There is no workspace with this name.");
+                };
+                match verb {
+                    "restore" | "preview" => self.survey(Need::Restore { stem, options, now: verb == "restore" }),
+                    "update" => self.survey(Need::Update(stem)),
+                    "duplicate" => self.duplicate(&stem),
+                    _ => {}
+                }
+            }
         }
     }
 
@@ -125,6 +184,12 @@ impl App {
                 let _ = writeln!(s, "tab {} {},{},{},{} rigid={}", w.0, v.l, v.t, v.r, v.b, self.reg.rigid(*w));
             }
         }
+        self.dump_draft(&mut s);
+        if let Some(m) = &self.manager {
+            m.dump(&mut s);
+        }
+        self.dump_restoration(&mut s);
+        self.dump_rules(&mut s);
         if let Some(o) = &self.overview {
             o.dump(&mut s);
         }

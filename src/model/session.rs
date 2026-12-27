@@ -80,9 +80,16 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
     s
 }
 
+/// Characters that nobody sees and that change how the others are read: marks of direction, spaces without width. A name
+/// that comes from a file could pass for another one.
+const fn hidden(c: char) -> bool {
+    matches!(c, '\u{200b}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{206f}' | '\u{feff}')
+}
+
 /// Name fit for the bar and for the file: one line, 40 characters at most.
 pub fn clean_name(name: &str) -> String {
-    let flat: String = name.chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
+    let visible = name.chars().filter(|c| !hidden(*c));
+    let flat: String = visible.map(|c| if c.is_control() { ' ' } else { c }).collect();
     flat.trim().chars().take(40).collect::<String>().trim_end().to_owned()
 }
 
@@ -210,6 +217,16 @@ mod tests {
     }
     fn group(slots: Vec<Slot>) -> SavedGroup {
         SavedGroup { name: String::new(), space: None, active: 1, frame: Rect::new(-10, 20, 300, 400), slots }
+    }
+
+    #[test]
+    fn a_name_holds_nothing_that_cannot_be_seen() {
+        assert_eq!(clean_name("Gift\u{202e}txt\u{200b}.exe\u{7}"), "Gifttxt.exe");
+        assert_eq!(clean_name("\u{feff}\u{2066}"), "");
+        assert_eq!(
+            clean_name(" \u{c9}t\u{e9} \u{1f468}\u{200d}\u{1f4bb} "),
+            "\u{c9}t\u{e9} \u{1f468}\u{200d}\u{1f4bb}"
+        );
     }
 
     #[test]

@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.5.0 (not released)
+
+### Workspaces
+
+- **Save** one or several Spaces, or a group: applications, groups, order of the tabs, tab in front, places, screens. No title, document or command line.
+- **Restore**: shows what will happen, reuses the open windows, puts everything back, then says what is missing and why. Nothing is closed. It can be
+  cancelled, and undone.
+- **Missing applications** start only if asked, without argument or shell, and count only once their window is there.
+- Places follow the screen by its model, and stay visible when the screen is gone.
+- **Import and export**: an imported workspace starts nothing and has no active rule.
+- A window of its own to manage them, with the mouse or the keyboard.
+
+### Automatic rules
+
+- New windows of an application can join a named group, go to a Space, or be left alone. None at first.
+- Each window is looked at once, never while the user moves something, and never brought back against the user.
+- The menu of a tab says which rule placed it. The rules can be paused.
+
+### Mission Control
+
+- Two groups joined, a window given to a group, tabs in another order, with the mouse or `Ctrl` and an arrow.
+- **Save this Space…** and **Workspaces…**.
+
+### Fixes
+
+- An empty text sent to Windows could stop TabSpace.
+- Names lose the characters that nobody sees, such as the marks that reverse the direction of a text.
+
+### Tests
+
+- A Start menu left open by a scenario no longer spoils the next ones.
+- Each test has a state folder of its own, even if Windows gives the number of a process again.
+- Format, lints, unit tests and the release build are checked on GitHub for each push.
+
 ## 0.4.0 (not released)
 
 ### Mission Control

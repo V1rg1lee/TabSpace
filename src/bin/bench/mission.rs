@@ -9,7 +9,9 @@ use tabspace::spaces::Layout;
 use windows_sys::Win32::System::Threading::{
     GR_GDIOBJECTS, GR_USEROBJECTS, GetGuiResources, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
 };
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_F2, VK_RETURN, VK_UP};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    VK_DELETE, VK_DOWN, VK_END, VK_ESCAPE, VK_F2, VK_RETURN, VK_TAB, VK_UP,
+};
 use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNOACTIVATE;
 
 /// What Mission Control says of itself.
@@ -26,6 +28,8 @@ pub struct Seen {
     pub room: Rect,
     pub spaces: Vec<(u128, Rect, usize)>,
     pub new: Rect,
+    pub save: Rect,
+    pub workspaces: Rect,
     /// Group (0 for a window alone) and place.
     pub cards: Vec<(u32, Rect)>,
     pub tabs: Vec<(isize, Rect)>,
@@ -63,6 +67,8 @@ pub fn seen() -> Option<Seen> {
                 s.spaces.push((u128::from_str_radix(id, 16).ok()?, rect(r), n));
             }
             ["ov-new", r] => s.new = rect(r),
+            ["ov-save", r] => s.save = rect(r),
+            ["ov-workspaces", r] => s.workspaces = rect(r),
             ["ov-card", g, r] => s.cards.push((g.parse().ok()?, rect(r))),
             ["ov-tab", w, r] => s.tabs.push((w.parse().ok()?, rect(r))),
             ["ov-hit", w, r] => s.found.push((w.parse().ok()?, rect(r))),
@@ -504,6 +510,90 @@ pub fn drag_tabs() -> Check {
     s.end()
 }
 
+/// Groups arranged inside Mission Control: tabs in another order, two groups joined, and the way to the workspaces.
+pub fn arrange() -> Check {
+    let s = scene("27")?;
+    let order_of =
+        |w: Win| -> Vec<Win> { group_with(w).map(|g| g.tabs.iter().map(|t| t.0).collect()).unwrap_or_default() };
+    let (a, b, c) = (s.a.win, s.b.win, s.c.win);
+    ensure!(order_of(a) == [a, b, c], "{:?}", order_of(a));
+    let frame = steady_group(a)?.frame;
+
+    // A tab takes the place of another one in its own card.
+    let o = opened()?;
+    carry(middle(o.tab(a)?), middle(o.tab(c)?), 60);
+    if env::var_os("BENCH_SHOTS").is_some() {
+        demo::shot("mission-reorder", Monitor::at_rect(s.a.start).full)?;
+    }
+    drop_here();
+    ensure!(until(|| order_of(a) == [b, c, a]), "not reordered: {:?}", order_of(a));
+    let o = shows("the card keeps the old order", |o| o.tab(b).is_ok_and(|x| o.tab(a).is_ok_and(|y| x.l < y.l)))?;
+    // Dropped elsewhere in its card, it does not move.
+    let card = o.card(steady_id(a)?)?;
+    carry(middle(o.tab(b)?), ((card.l + card.r) / 2, card.t + 20), 60);
+    drop_here();
+    pause(200);
+    ensure!(order_of(a) == [b, c, a], "moved by a drop on its own card: {:?}", order_of(a));
+    // With the keyboard: Beta goes one place to the right, and stays selected.
+    shows("still open", |o| o.on != "hit")?;
+    move_to(o.room.r - 4, o.room.b - 4);
+    if now()?.on != "card" {
+        keys(&[VK_TAB]);
+    }
+    let o = shows("no card selected", |o| o.on == "card")?;
+    let first = Win(o.focus);
+    let was = order_of(a);
+    let at = was.iter().position(|w| *w == first).ok_or("the selected tab is not in the group")?;
+    let (key, to) = if at + 1 < was.len() { (VK_RIGHT, at + 1) } else { (VK_LEFT, at - 1) };
+    keys(&[VK_CONTROL, key]);
+    ensure!(until(|| order_of(a).get(to) == Some(&first)), "Ctrl and an arrow: {:?}", order_of(a));
+    ensure!(until(|| seen().is_some_and(|o| o.focus == first.0)), "the selection was lost");
+
+    // A group takes a window alone, and does not move.
+    let gid = steady_id(a)?;
+    let o = now()?;
+    carry(middle(o.card(gid)?), middle(o.card(0)?), 60);
+    drop_here();
+    ensure!(until(|| order_of(a).contains(&s.solo.win)), "the group did not take Solo: {:?}", groups());
+    ensure!(steady_group(a)?.frame.close_to(frame, 1), "the group moved");
+
+    // The group of the other Space comes here, then joins this one.
+    click_on(now()?.space(s.there)?);
+    let o = shows("other Space not selected", |o| o.selected == s.there)?;
+    let other = steady_id(s.d.win)?;
+    carry(middle(o.card(other)?), middle(o.space(s.home())?), 60);
+    drop_here();
+    ensure!(until(|| s.desks.sp.desktop_of(s.d.win) == s.home()), "the group did not come");
+    steady_group(s.d.win)?;
+    click_on(now()?.space(s.home())?);
+    let o =
+        shows("two cards expected", |o| o.selected == s.home() && o.cards.iter().filter(|c| c.0 != 0).count() == 2)?;
+    carry(middle(o.card(steady_id(s.d.win)?)?), middle(o.card(gid)?), 60);
+    if env::var_os("BENCH_SHOTS").is_some() {
+        demo::shot("mission-join", Monitor::at_rect(s.a.start).full)?;
+    }
+    drop_here();
+    ensure!(until(|| order_of(a).len() == 6 && order_of(a).contains(&s.e.win)), "not joined: {:?}", groups());
+    let g = steady_group(a)?;
+    ensure!(g.name == "Work" && g.frame.close_to(frame, 1), "{g:?}");
+    let o = shows("closed, or two cards", |o| o.cards.len() == 1)?;
+    ensure!(win::foreground().0 == o.win, "Mission Control lost the keyboard");
+
+    // The way to the workspaces.
+    keys(&[VK_CONTROL, u16::from(b'S')]);
+    ensure!(until(|| dump().contains("title=Save a workspace") && seen().is_none()), "no page to save: {}", dump());
+    order("workspace close");
+    let o = opened()?;
+    click_on(o.workspaces);
+    ensure!(until(|| dump().lines().any(|l| l.starts_with("manager ")) && seen().is_none()), "no workspaces");
+    order("workspace close");
+    let o = opened()?;
+    click_on(o.save);
+    ensure!(until(|| dump().contains("title=Save a workspace") && seen().is_none()), "the button does not save");
+    order("workspace close");
+    s.end()
+}
+
 fn steady_id(w: Win) -> Result<u32, String> {
     group_with(w).map(|g| g.id).ok_or_else(|| "group lost".into())
 }
@@ -936,5 +1026,58 @@ pub fn real() -> Check {
     }
     drop(app);
     wins.iter().for_each(|w| w.show_async(SW_SHOWNOACTIVATE));
+    desks.restore()
+}
+
+/// Real applications dragged in Mission Control: joined, one sent to another Space, then the group after it and back.
+pub fn real_drag() -> Check {
+    let wins: Vec<Win> = env::var("BENCH_WINDOWS")
+        .unwrap_or_default()
+        .split_whitespace()
+        .filter_map(|w| w.parse().ok().map(Win))
+        .collect();
+    ensure!(wins.len() == 3, "BENCH_WINDOWS: numbers of three windows opened for this test");
+    let desks = Desktops::enter()?;
+    let there = desks.add("37")?;
+    let app = started_with(KEYS, &[])?;
+    let home = desks.home();
+    let on = |id: u128| until(|| wins.iter().all(|w| desks.sp.desktop_of(*w) == id));
+    order("mission-control");
+    let o = shows("three windows not shown", |o| o.cards.iter().filter(|c| c.0 == 0).count() == 3)?;
+    click(o.room.l - 10, o.room.b - 5);
+
+    let alone = |o: &Seen| -> Vec<Rect> { o.cards.iter().filter(|c| c.0 == 0).map(|c| c.1).collect() };
+    let cards = alone(&o);
+    carry(middle(cards[0]), middle(cards[1]), 60);
+    drop_here();
+    let o = shows("two windows did not join", |o| o.cards.len() == 2 && alone(o).len() == 1)?;
+    let gid = o.cards.iter().find(|c| c.0 != 0).ok_or("no group")?.0;
+    carry(middle(alone(&o)[0]), middle(o.card(gid)?), 60);
+    drop_here();
+    let o = shows("the third did not join", |o| o.cards.len() == 1 && o.tabs.len() == 3)?;
+    println!("    three applications joined");
+
+    carry(middle(o.tab(wins[1])?), middle(o.space(there)?), 60);
+    drop_here();
+    ensure!(until(|| desks.sp.desktop_of(wins[1]) == there), "the tab did not reach the other Space");
+    ensure!(until(|| group_with(wins[1]).is_none()), "it is still in the group");
+    println!("    one tab sent to another Space");
+
+    let o = shows("the group is not alone here", |o| o.cards.len() == 1 && o.tabs.len() == 2)?;
+    carry(middle(o.card(gid)?), middle(o.space(there)?), 60);
+    drop_here();
+    ensure!(on(there), "the group did not reach the other Space");
+    click_on(now()?.space(there)?);
+    let o = shows("both cards not shown there", |o| o.selected == there && o.cards.len() == 2)?;
+    carry(middle(o.card(gid)?), middle(o.space(home)?), 60);
+    drop_here();
+    ensure!(
+        until(|| [wins[0], wins[2]].iter().all(|w| desks.sp.desktop_of(*w) == home)),
+        "the group did not come back"
+    );
+    println!("    the group went there and came back");
+    ensure!(Layout::read().is_some_and(|l| l.current() == home), "the user was taken elsewhere");
+    drop(app);
+    ensure!(wins.iter().all(|w| w.rect().is_some()), "a window is gone");
     desks.restore()
 }

@@ -3,3 +3,4 @@ state/
 etat/
 target/
 *.exe
+*.tabspace

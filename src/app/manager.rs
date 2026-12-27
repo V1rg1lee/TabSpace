@@ -1,0 +1,637 @@
+//! Workspace manager: the window. What it shows is in `pages`.
+//!
+//! A page is a list of elements, made again after each change: the same list serves the drawing, the mouse, the keyboard
+//! and the tests. The window exists only while it is open, and is drawn only when an element changes.
+
+use super::*;
+use crate::model::profile::Profile;
+use pages::{Act, Page};
+use profiles::Stored;
+use windows_sys::Win32::UI::Accessibility::NotifyWinEvent;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    GetKeyState, VK_BACK, VK_DELETE, VK_END, VK_ESCAPE, VK_F2, VK_HOME, VK_LEFT, VK_NEXT, VK_PRIOR, VK_RETURN,
+    VK_RIGHT, VK_SHIFT, VK_SPACE, VK_TAB, VK_UP,
+};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    HTCAPTION, OBJID_CLIENT, SetWindowTextW, WM_NCLBUTTONDOWN, WS_EX_TOPMOST,
+};
+
+const WIDTH: i32 = 640;
+const HEIGHT: i32 = 620;
+/// Title and return button, always in view.
+const HEAD: i32 = 64;
+/// Main buttons, always in view.
+const FOOT: i32 = 60;
+const SIDE: i32 = 20;
+
+/// How an element looks.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Look {
+    /// Name of a part of the page.
+    Head,
+    Note,
+    /// Line of a list: symbol, text, and a detail below.
+    Row,
+    /// Line of a report.
+    Good,
+    Bad,
+    Busy,
+    Button,
+    /// The button that does what the page is for.
+    Main,
+    /// Small square with a symbol, chosen or not.
+    Symbol(bool),
+    Toggle(bool),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct Item {
+    /// Place in the page. Below [`Sheet::fixed`], it scrolls.
+    pub r: Rect,
+    pub look: Look,
+    pub text: String,
+    pub detail: String,
+    pub symbol: &'static str,
+    pub act: Option<Act>,
+    /// In the footer: it does not scroll.
+    pub foot: bool,
+}
+
+/// Elements of a page, laid out from top to bottom.
+pub(super) struct Sheet<'a> {
+    pub title: String,
+    pub detail: String,
+    pub items: Vec<Item>,
+    measure: &'a dyn Fn(&str) -> i32,
+    dpi: u32,
+    width: i32,
+    y: i32,
+    foot: i32,
+}
+
+impl<'a> Sheet<'a> {
+    fn new(canvas: &Canvas, measure: &'a dyn Fn(&str) -> i32) -> Self {
+        Self {
+            title: String::new(),
+            detail: String::new(),
+            items: Vec::new(),
+            measure,
+            dpi: canvas.dpi,
+            width: canvas.w,
+            y: 0,
+            foot: scale(SIDE, canvas.dpi),
+        }
+    }
+    const fn s(&self, v: i32) -> i32 {
+        scale(v, self.dpi)
+    }
+    fn line(&mut self, height: i32) -> Rect {
+        let r = Rect::new(self.s(SIDE), self.y, self.width - self.s(SIDE), self.y + self.s(height));
+        self.y = r.b;
+        r
+    }
+    fn push(&mut self, r: Rect, look: Look, text: &str, act: Option<Act>) -> &mut Item {
+        let (text, detail) = (text.to_owned(), String::new());
+        self.items.push(Item { r, look, text, detail, symbol: "", act, foot: false });
+        self.items.last_mut().expect("element just added")
+    }
+    fn width_of(&self, e: &Extra) -> i32 {
+        match e.look {
+            Look::Symbol(_) => self.s(32),
+            // Its box comes before the text.
+            Look::Toggle(_) => (self.measure)(e.text) + self.s(44),
+            _ => (self.measure)(e.text) + self.s(28),
+        }
+    }
+    pub fn gap(&mut self, height: i32) {
+        self.y += self.s(height);
+    }
+    pub fn head(&mut self, text: &str) {
+        self.gap(8);
+        let r = self.line(26);
+        self.push(r, Look::Head, text, None);
+    }
+    /// A text on as many lines as it takes.
+    pub fn note(&mut self, text: &str) {
+        self.wrapped(Look::Note, text);
+    }
+    /// Something not known yet.
+    pub fn pending(&mut self, text: &str) {
+        self.wrapped(Look::Busy, text);
+    }
+    pub fn report(&mut self, ok: bool, text: &str) {
+        self.wrapped(if ok { Look::Good } else { Look::Bad }, text);
+    }
+    fn wrapped(&mut self, look: Look, text: &str) {
+        let width = self.width - self.s(2 * SIDE + 24);
+        let mut line = String::new();
+        let mut lines = Vec::new();
+        for word in text.split_whitespace() {
+            let longer = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+            if !line.is_empty() && (self.measure)(&longer) > width {
+                lines.push(mem::replace(&mut line, word.to_owned()));
+            } else {
+                line = longer;
+            }
+        }
+        lines.push(line);
+        for (i, l) in lines.iter().enumerate() {
+            let r = self.line(20);
+            // The mark of a report stands before its first line only.
+            self.push(r, if i == 0 { look } else { Look::Note }, l, None);
+        }
+        self.gap(2);
+    }
+    /// Line of a list. `after`: small buttons at its right, from left to right.
+    pub fn row(&mut self, symbol: &'static str, text: &str, detail: &str, act: Option<Act>, after: Vec<Extra>) {
+        let mut r = self.line(if detail.is_empty() { 34 } else { 50 });
+        for e in after.into_iter().rev() {
+            let w = self.width_of(&e);
+            let place = Rect::new(r.r - w, r.t + (r.h() - self.s(30)) / 2, r.r, r.t + (r.h() + self.s(30)) / 2);
+            let i = self.push(place, e.look, e.text, Some(e.act));
+            i.symbol = e.symbol;
+            r.r = place.l - self.s(6);
+        }
+        let i = self.push(r, Look::Row, text, act);
+        i.symbol = symbol;
+        i.detail = detail.to_owned();
+        self.gap(4);
+    }
+    pub fn toggle(&mut self, on: bool, text: &str, detail: &str, act: Act) {
+        let r = self.line(if detail.is_empty() { 32 } else { 46 });
+        self.push(r, Look::Toggle(on), text, Some(act)).detail = detail.to_owned();
+        self.gap(2);
+    }
+    /// Small buttons side by side, on as many lines as it takes.
+    pub fn buttons(&mut self, all: Vec<Extra>) {
+        let (left, gap) = (self.s(SIDE), self.s(6));
+        let mut line = self.line(32);
+        let mut x = left;
+        for e in all {
+            let w = self.width_of(&e);
+            if x + w > self.width - left && x > left {
+                self.gap(6);
+                line = self.line(32);
+                x = left;
+            }
+            self.push(Rect::new(x, line.t, x + w, line.b), e.look, e.text, Some(e.act)).symbol = e.symbol;
+            x += w + gap;
+        }
+        self.gap(6);
+    }
+    /// Button at the bottom of the window, from the right.
+    pub fn foot(&mut self, look: Look, text: &str, act: Act) {
+        let w = (self.measure)(text) + self.s(36);
+        let r = Rect::new(self.width - self.foot - w, self.s(13), self.width - self.foot, self.s(47));
+        self.foot += w + self.s(8);
+        self.push(r, look, text, Some(act)).foot = true;
+    }
+}
+
+/// Button of a line.
+pub(super) struct Extra {
+    look: Look,
+    text: &'static str,
+    symbol: &'static str,
+    act: Act,
+}
+
+impl Extra {
+    pub fn button(text: &'static str, act: Act) -> Self {
+        Self { look: Look::Button, text, symbol: "", act }
+    }
+    pub fn toggle(on: bool, text: &'static str, act: Act) -> Self {
+        Self { look: Look::Toggle(on), text, symbol: "", act }
+    }
+    /// `text` says what the symbol does, to a screen reader and to the tests.
+    pub fn symbol(on: bool, symbol: &'static str, text: &'static str, act: Act) -> Self {
+        Self { look: Look::Symbol(on), text, symbol, act }
+    }
+}
+
+#[derive(Debug)]
+pub(super) struct Manager {
+    pub win: Win,
+    pub page: Page,
+    /// Saved workspaces, and how many files could not be read.
+    pub shelf: Vec<Stored>,
+    pub unreadable: usize,
+    title: String,
+    detail: String,
+    items: Vec<Item>,
+    /// Element that has the focus.
+    at: usize,
+    scroll: i32,
+    /// See `Navigator::pointer`.
+    pointer: (i32, i32),
+    canvas: Canvas,
+}
+
+impl Drop for Manager {
+    fn drop(&mut self) {
+        // SAFETY: window created by `open_manager`, destroyed only once.
+        unsafe { DestroyWindow(self.win.hwnd()) };
+    }
+}
+
+impl Manager {
+    fn new(win: Win, page: Page) -> Self {
+        let (x, y) = win::cursor();
+        let m = Monitor::at_point(x, y);
+        let s = |v| scale(v, m.dpi);
+        let (w, h) = (s(WIDTH).min(m.work.w()), s(HEIGHT).min(m.work.h()));
+        let (l, t) = (m.work.l + (m.work.w() - w) / 2, m.work.t + (m.work.h() - h) / 2);
+        win.place_own(Rect::new(l, t, l + w, t + h), ZOrder::Keep);
+        let canvas = Canvas::new(w, h, m.dpi);
+        let (shelf, unreadable) = profiles::shelf();
+        Self {
+            win,
+            page,
+            shelf,
+            unreadable,
+            title: String::new(),
+            detail: String::new(),
+            items: Vec::new(),
+            at: 0,
+            scroll: 0,
+            pointer: (x, y),
+            canvas,
+        }
+    }
+    pub fn stored(&self, stem: &str) -> Option<&Profile> {
+        self.shelf.iter().find(|s| s.stem == stem).map(|s| &s.profile)
+    }
+    const fn s(&self, v: i32) -> i32 {
+        scale(v, self.canvas.dpi)
+    }
+    /// Part of the window where the page scrolls.
+    fn view(&self) -> Rect {
+        Rect::new(0, self.s(HEAD), self.canvas.w, self.canvas.h - self.s(FOOT))
+    }
+    fn place(&self, i: &Item) -> Rect {
+        if i.foot { i.r.offset(0, self.view().b) } else { i.r.offset(0, self.view().t - self.scroll) }
+    }
+    fn close_button(&self) -> Rect {
+        let (s, w) = (|v| self.s(v), self.canvas.w);
+        Rect::new(w - s(44), s(12), w - s(14), s(42))
+    }
+    fn back_button(&self) -> Rect {
+        let s = |v| self.s(v);
+        Rect::new(s(14), s(14), s(44), s(44))
+    }
+    fn item_at(&self, x: i32, y: i32) -> Option<usize> {
+        let seen = |i: &Item| i.foot || self.view().contains(x, y);
+        self.items.iter().position(|i| i.act.is_some() && seen(i) && self.place(i).contains(x, y))
+    }
+    /// Longest way down the page.
+    fn depth(&self) -> i32 {
+        let bottom = self.items.iter().filter(|i| !i.foot).map(|i| i.r.b).max().unwrap_or(0);
+        (bottom + self.s(12) - self.view().h()).max(0)
+    }
+    fn reveal(&mut self) {
+        let height = self.view().h();
+        if let Some(i) = self.items.get(self.at).filter(|i| !i.foot) {
+            // The first element brings the text above it back in view.
+            let top = if self.items[..self.at].iter().all(|i| i.act.is_none()) { 0 } else { i.r.t - self.s(6) };
+            self.scroll = self.scroll.min(top).max(i.r.b + self.s(6) - height);
+        }
+        self.scroll = self.scroll.clamp(0, self.depth());
+    }
+    /// Next element that does something, in the order of the page.
+    fn next(&self, back: bool) -> usize {
+        let n = self.items.len();
+        let step = if back { n.saturating_sub(1) } else { 1 };
+        (1..=n).map(|k| (self.at + k * step) % n).find(|&i| self.items[i].act.is_some()).unwrap_or(self.at)
+    }
+    /// Closest element in a direction.
+    fn toward(&self, dx: i32, dy: i32) -> usize {
+        let Some(from) = self.items.get(self.at).map(|i| self.place(i)) else { return self.at };
+        let far = |i: &Item| {
+            let r = self.place(i);
+            let gap = |a: (i32, i32), b: (i32, i32)| (b.0 - a.1).max(a.0 - b.1).max(0);
+            let (across, down) = (gap((from.l, from.r), (r.l, r.r)), gap((from.t, from.b), (r.t, r.b)));
+            let ahead = if dx != 0 { (r.l + r.r - from.l - from.r) * dx } else { (r.t + r.b - from.t - from.b) * dy };
+            let (along, aside) = if dx != 0 { (across, down) } else { (down, across) };
+            // Two elements of the same line are never one above the other.
+            let level = dy != 0 && down == 0 && across > 0;
+            (ahead > 0 && !level).then_some(along + 3 * aside)
+        };
+        let all = self.items.iter().enumerate().filter(|(i, x)| *i != self.at && x.act.is_some());
+        all.filter_map(|(i, x)| Some((far(x)?, i))).min().map_or(self.at, |x| x.1)
+    }
+
+    fn draw(&mut self, th: Theme) {
+        let dpi = self.canvas.dpi;
+        let s = |v| scale(v, dpi);
+        let whole = Rect::new(0, 0, self.canvas.w, self.canvas.h);
+        let (view, close, back) = (self.view(), self.close_button(), self.back_button());
+        let places: Vec<Rect> = self.items.iter().map(|i| self.place(i)).collect();
+        let has_back = self.page != Page::List;
+        let long = view.h() + self.depth();
+        let c = &mut self.canvas;
+        c.fill(whole, 0, 0, th.line);
+        c.fill(Rect::new(1, 1, whole.r - 1, whole.b - 1), s(10), s(10), th.bar);
+        let shown = |r: &Rect| r.b > view.t && r.t < view.b;
+        for (n, (i, r)) in self.items.iter().zip(&places).enumerate().filter(|(_, (i, r))| !i.foot && shown(r)) {
+            paint(c, th, i, *r, n == self.at);
+        }
+        // Over what scrolls.
+        c.fill(Rect::new(1, 1, whole.r - 1, view.t), s(10), 0, th.bar);
+        c.fill(Rect::new(1, view.b, whole.r - 1, whole.b - 1), 0, s(10), th.bar);
+        c.fill(Rect::new(1, view.b, whole.r - 1, view.b + 1), 0, 0, th.line);
+        let left = if has_back { back.r + s(8) } else { s(SIDE) };
+        if has_back {
+            c.text("\u{e72b}", back, Face::Symbol, Align::Center, th.text);
+        }
+        c.text(&self.title, Rect::new(left, s(8), close.l - s(8), s(36)), Face::Title, Align::Left, th.text);
+        c.text(&self.detail, Rect::new(left, s(36), close.l - s(8), s(56)), Face::Text, Align::Left, th.dim);
+        c.text("\u{e8bb}", close, Face::Symbol, Align::Center, th.dim);
+        for (n, (i, r)) in self.items.iter().zip(&places).enumerate().filter(|(_, (i, _))| i.foot) {
+            paint(c, th, i, *r, n == self.at);
+        }
+        // How far the page is scrolled.
+        if long > view.h() {
+            let (h, t) = (view.h() * view.h() / long, view.h() * self.scroll / long);
+            let bar = Rect::new(whole.r - s(8), view.t + t, whole.r - s(4), (view.t + t + h).min(view.b));
+            c.fill(bar, s(2), s(2), th.line);
+        }
+        c.present(self.win, None, whole, s(10), s(10));
+        self.tell();
+    }
+
+    /// Says to a screen reader which element has the focus: the name of the window carries it.
+    fn tell(&self) {
+        let of = |i: &Item| {
+            let state = match i.look {
+                Look::Toggle(true) | Look::Symbol(true) => ", on",
+                Look::Toggle(false) => ", off",
+                _ => "",
+            };
+            format!("{}{state}. {}", i.text, i.detail)
+        };
+        let focus = self.items.get(self.at).filter(|i| i.act.is_some()).map(of).unwrap_or_default();
+        let name = wide(&format!("{} \u{2014} {focus}", self.title));
+        // SAFETY: text alive during the call; window of this thread.
+        unsafe {
+            SetWindowTextW(self.win.hwnd(), name.as_ptr());
+            NotifyWinEvent(EVENT_OBJECT_NAMECHANGE, self.win.hwnd(), OBJID_CLIENT, 0);
+        }
+    }
+
+    /// Elements that do something, for the tests.
+    pub fn dump(&self, out: &mut String) {
+        let at = self.win.rect().unwrap_or_default();
+        let _ = writeln!(out, "manager {} scroll={} title={}", self.win.0, self.scroll, self.title);
+        for (n, i) in self.items.iter().enumerate() {
+            let r = self.place(i).offset(at.l, at.t);
+            let kind = match i.look {
+                Look::Toggle(on) => {
+                    if on {
+                        "on"
+                    } else {
+                        "off"
+                    }
+                }
+                Look::Bad => "bad",
+                _ if i.act.is_some() => "act",
+                _ => "text",
+            };
+            let focus = if n == self.at { "*" } else { "-" };
+            let _ = writeln!(out, "item {focus} {kind} {},{},{},{} {} | {}", r.l, r.t, r.r, r.b, i.text, i.detail);
+        }
+    }
+}
+
+/// Draws an element.
+fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool) {
+    let dpi = c.dpi;
+    let s = |v| scale(v, dpi);
+    let (mid, live) = ((r.t + r.b) / 2, focus && i.act.is_some());
+    let square = |l: i32, side: i32| Rect::new(l, mid - s(side) / 2, l + s(side), mid + s(side) / 2);
+    match i.look {
+        Look::Head => c.text(&i.text, r, Face::Strong, Align::Left, th.text),
+        Look::Note | Look::Good | Look::Bad | Look::Busy => {
+            let mark = Rect::new(r.l, r.t, r.l + s(20), r.b);
+            match i.look {
+                Look::Good => c.text("\u{e73e}", mark, Face::Symbol, Align::Center, th.accent),
+                Look::Bad => c.text("\u{e7ba}", mark, Face::Symbol, Align::Center, th.text),
+                Look::Busy => c.text("\u{e712}", mark, Face::Symbol, Align::Center, th.dim),
+                _ => {}
+            }
+            let ink = if i.look == Look::Note { th.dim } else { th.text };
+            c.text(&i.text, Rect::new(r.l + s(24), r.t, r.r, r.b), Face::Text, Align::Left, ink);
+        }
+        Look::Row => {
+            c.fill(r, s(6), s(6), if live { th.tab } else { th.hover });
+            if live {
+                c.fill(Rect::new(r.l, r.t + s(8), r.l + s(3), r.b - s(8)), 0, 0, th.accent);
+            }
+            let mut left = r.l + s(12);
+            if !i.symbol.is_empty() {
+                c.text(i.symbol, square(left, 24), Face::Symbol, Align::Center, th.accent);
+                left += s(34);
+            }
+            two_lines(c, th, i, Rect::new(left, r.t, r.r - s(8), r.b));
+        }
+        Look::Toggle(on) => {
+            if live {
+                c.fill(r, s(6), s(6), th.tab);
+            }
+            let b = square(r.l + s(8), 16);
+            c.fill(b, s(3), s(3), if on { th.accent } else { th.dim });
+            if on {
+                c.text("\u{e73e}", b, Face::Symbol, Align::Center, th.on_accent);
+            } else {
+                let inner = Rect::new(b.l + 1, b.t + 1, b.r - 1, b.b - 1);
+                c.fill(inner, s(3), s(3), if live { th.tab } else { th.bar });
+            }
+            two_lines(c, th, i, Rect::new(b.r + s(10), r.t, r.r, r.b));
+        }
+        Look::Button | Look::Main | Look::Symbol(_) => {
+            let main = matches!(i.look, Look::Main | Look::Symbol(true));
+            let within = |by: i32| Rect::new(r.l + by, r.t + by, r.r - by, r.b - by);
+            c.fill(r, s(5), s(5), if live { th.accent } else { th.line });
+            if live && main {
+                // A ring apart from the button, or it could not be told from it.
+                c.fill(within(s(2)), s(4), s(4), th.bar);
+            }
+            let edge = if !live {
+                1
+            } else if main {
+                s(4)
+            } else {
+                s(2)
+            };
+            c.fill(within(edge), s(4), s(4), if main { th.accent } else { th.tab });
+            let ink = if main { th.on_accent } else { th.text };
+            if matches!(i.look, Look::Symbol(_)) {
+                c.text(i.symbol, r, Face::Symbol, Align::Center, ink);
+            } else {
+                c.text(&i.text, r, if main { Face::Strong } else { Face::Text }, Align::Center, ink);
+            }
+        }
+    }
+}
+
+fn two_lines(c: &mut Canvas, th: Theme, i: &Item, r: Rect) {
+    if i.detail.is_empty() {
+        return c.text(&i.text, r, Face::Text, Align::Left, th.text);
+    }
+    let (mid, h) = ((r.t + r.b) / 2, scale(19, c.dpi));
+    c.text(&i.text, Rect::new(r.l, mid - h, r.r, mid), Face::Strong, Align::Left, th.text);
+    c.text(&i.detail, Rect::new(r.l, mid, r.r, mid + h), Face::Text, Align::Left, th.dim);
+}
+
+impl App {
+    /// Opens the manager on a page, or brings it back in front.
+    pub(super) fn open_manager(&mut self, page: Page) {
+        self.close_picker();
+        self.navigator = None;
+        self.end_rename(true);
+        self.close_overview();
+        self.layout = Layout::read();
+        if self.manager.is_none() {
+            let w = create_window("TabSpaceManager", WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
+            self.manager = Some(Manager::new(w, page.clone()));
+        }
+        self.turn_to(page);
+        if let Some(m) = &self.manager {
+            // SAFETY: window of this thread.
+            unsafe { ShowWindow(m.win.hwnd(), SW_SHOWNOACTIVATE) };
+            m.win.activate();
+        }
+    }
+
+    pub(super) fn close_manager(&mut self) {
+        if self.manager.take().is_some() {
+            self.draft = None;
+            self.refocus();
+        }
+    }
+
+    /// Shows another page, from its top.
+    pub(super) fn turn_to(&mut self, page: Page) {
+        let Some(m) = self.manager.as_mut() else { return };
+        m.page = page;
+        (m.at, m.scroll) = (usize::MAX, 0);
+        m.items.clear();
+        self.refresh_manager();
+    }
+
+    /// Makes the page again, and draws it if something changed. The focus stays on the same action.
+    pub(super) fn refresh_manager(&mut self) {
+        let Some(m) = &self.manager else { return };
+        let measure = |t: &str| m.canvas.measure(t, Face::Strong);
+        let mut sheet = Sheet::new(&m.canvas, &measure);
+        self.fill_page(m, &mut sheet);
+        let Sheet { title, detail, items, .. } = sheet;
+        if items == m.items && title == m.title && detail == m.detail {
+            return;
+        }
+        let th = self.theme;
+        let Some(m) = self.manager.as_mut() else { return };
+        let kept = m.items.get(m.at).and_then(|i| i.act.clone());
+        let same = kept.and_then(|a| items.iter().position(|i| i.act.as_ref() == Some(&a)));
+        // On a new page, the main button is the first choice, then the first element that does something.
+        let main = || items.iter().position(|i| i.look == Look::Main);
+        let first = || items.iter().position(|i| i.act.is_some());
+        let near = Some(m.at).filter(|&at| items.get(at).is_some_and(|i| i.act.is_some()));
+        m.at = same.or(near).or_else(main).or_else(first).unwrap_or(0);
+        (m.title, m.detail, m.items) = (title, detail, items);
+        m.reveal();
+        m.draw(th);
+    }
+
+    pub(super) fn on_manager(&mut self, msg: u32, w: usize, x: i32, y: i32) {
+        let th = self.theme;
+        let Some(m) = self.manager.as_mut() else { return };
+        let before = (m.at, m.scroll);
+        match msg {
+            WM_MOUSEMOVE => {
+                if mem::replace(&mut m.pointer, win::cursor()) != win::cursor() {
+                    m.at = m.item_at(x, y).unwrap_or(m.at);
+                }
+            }
+            WM_LBUTTONDOWN if y < m.s(HEAD) => {
+                let button = m.close_button().contains(x, y) || m.page != Page::List && m.back_button().contains(x, y);
+                if !button {
+                    // By its title, the window moves as any other. Posted: Windows runs its own loop meanwhile.
+                    // SAFETY: calls without pointer on a window of this thread.
+                    unsafe {
+                        ReleaseCapture();
+                        PostMessageW(m.win.hwnd(), WM_NCLBUTTONDOWN, HTCAPTION as usize, 0);
+                    }
+                }
+            }
+            WM_LBUTTONUP => {
+                if m.close_button().contains(x, y) {
+                    return self.close_manager();
+                }
+                if m.page != Page::List && m.back_button().contains(x, y) {
+                    return self.act(Act::Back);
+                }
+                if let Some(i) = m.item_at(x, y) {
+                    m.at = i;
+                    return self.press_item(i);
+                }
+            }
+            WM_MOUSEWHEEL => {
+                let step = m.s(if (w >> 16) as i16 > 0 { -60 } else { 60 });
+                m.scroll = (m.scroll + step).clamp(0, m.depth());
+            }
+            WM_KEYDOWN => return self.manager_key(w as u16),
+            WM_CLOSE => return self.close_manager(),
+            _ => {}
+        }
+        if (m.at, m.scroll) != before {
+            m.draw(th);
+        }
+    }
+
+    fn press_item(&mut self, i: usize) {
+        if let Some(act) = self.manager.as_ref().and_then(|m| m.items.get(i)).and_then(|i| i.act.clone()) {
+            self.act(act);
+        }
+    }
+
+    fn manager_key(&mut self, vk: u16) {
+        let th = self.theme;
+        let Some(m) = self.manager.as_mut() else { return };
+        // SAFETY: call without pointer.
+        let shift = unsafe { GetKeyState(i32::from(VK_SHIFT)) } < 0;
+        let page = m.view().h() - m.s(40);
+        match vk {
+            VK_ESCAPE | VK_BACK if m.page != Page::List => return self.act(Act::Back),
+            VK_ESCAPE => return self.close_manager(),
+            VK_RETURN | VK_SPACE => {
+                let at = m.at;
+                return self.press_item(at);
+            }
+            VK_F2 | VK_DELETE => {
+                let on = m.items.get(m.at).and_then(|i| i.act.clone());
+                return self.shortcut_on(vk == VK_DELETE, on);
+            }
+            VK_TAB => m.at = m.next(shift),
+            VK_DOWN => m.at = m.toward(0, 1),
+            VK_UP => m.at = m.toward(0, -1),
+            VK_RIGHT => m.at = m.toward(1, 0),
+            VK_LEFT => m.at = m.toward(-1, 0),
+            VK_HOME => m.at = m.items.iter().position(|i| i.act.is_some()).unwrap_or(0),
+            VK_END => m.at = m.items.iter().rposition(|i| i.act.is_some()).unwrap_or(0),
+            VK_NEXT | VK_PRIOR => {
+                m.scroll = (m.scroll + if vk == VK_NEXT { page } else { -page }).clamp(0, m.depth());
+                return m.draw(th);
+            }
+            _ => return,
+        }
+        m.reveal();
+        m.draw(th);
+    }
+
+    /// Middle of the left side of the element that has the focus, on screen, to type a name there.
+    pub(super) fn manager_field(&self) -> Option<((i32, i32), u32)> {
+        let m = self.manager.as_ref()?;
+        let (r, at) = (m.place(m.items.get(m.at)?), m.win.rect()?);
+        Some(((at.l + r.l + m.s(8), at.t + (r.t + r.b) / 2), m.canvas.dpi))
+    }
+}

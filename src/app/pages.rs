@@ -1,0 +1,587 @@
+//! Workspace manager: what its pages say, and what their buttons do.
+
+use super::*;
+use crate::model::profile::{ICONS, Profile, Set};
+use crate::model::restore::{Lack, Options, Seat, Where};
+use crate::model::rules::Action as Wish;
+use crate::platform::{files, identity};
+use manager::{Extra, Look, Manager, Sheet};
+use overview::shown_name;
+use profiles::{Need, Scope};
+use rule_pages::{Change, Draft as Written};
+
+/// Page of the manager.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Page {
+    List,
+    /// A saved workspace: what it holds and its preferences.
+    Detail(String),
+    /// Asks before deleting it.
+    Delete(String),
+    /// What to save, and under which name.
+    Save {
+        name: String,
+        what: Scope,
+    },
+    /// What a restoration would do.
+    Preview,
+    /// How far it is, then its results.
+    Progress,
+    /// Automatic rules.
+    Rules,
+    /// One of them, being written.
+    Rule(Box<Written>),
+    /// Application it is about.
+    Apps(Box<Written>),
+}
+
+/// What a name typed over the manager is for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Field {
+    /// The workspace being saved.
+    New,
+    Profile(String),
+    /// Group of the rule being written.
+    Group,
+}
+
+/// Effect of an element.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Act {
+    Back,
+    Close,
+    Show(Page),
+    /// Prepares a restoration and shows it.
+    Prepare(String),
+    Import,
+    Export(String),
+    /// Types the name of the workspace to be saved.
+    Name,
+    /// Types the name of the group of a rule.
+    GroupName,
+    Rule(Change),
+    /// Adds the rules that a workspace carries to the others.
+    AddRules(String),
+    RenameProfile(String),
+    Icon(String, usize),
+    /// Offers to start what is missing.
+    Launch(String, bool),
+    Create(String, bool),
+    /// May this application be started? Space, group and rank in the group.
+    AppLaunch(String, (usize, usize, usize), bool),
+    Update(String),
+    Duplicate(String),
+    Delete(String),
+    TickSpace(u128),
+    TickGroup(u32),
+    Save,
+    Allow(Options),
+    /// Another window for this place.
+    Next(usize, usize),
+    /// Allows an application to be started, for this time.
+    AllowApp(usize, usize, bool),
+    Restore,
+    Cancel,
+    Undo,
+}
+
+fn count(n: usize, what: &str) -> String {
+    format!("{n} {what}{}", if n == 1 { "" } else { "s" })
+}
+
+fn summary(p: &Profile) -> String {
+    let spaces = p.rooms.iter().filter(|r| r.space.is_some()).count();
+    let mut parts = vec![count(p.groups(), "group"), count(p.apps(), "application")];
+    if spaces > 0 {
+        parts.insert(0, count(spaces, "Space"));
+    }
+    parts.join(", ")
+}
+
+fn title_of(set: &Set) -> String {
+    match (set.name.as_str(), set.apps.as_slice()) {
+        ("", [one]) => shown_name(&one.id.label()),
+        ("", _) => "Group without a name".into(),
+        (name, _) => format!("Group \u{201c}{name}\u{201d}"),
+    }
+}
+
+/// End of a path: the program and the folders around it matter more than the drive.
+fn end_of(path: &str) -> String {
+    let n = path.chars().count();
+    if n <= 60 { path.to_owned() } else { ['\u{2026}'].into_iter().chain(path.chars().skip(n - 59)).collect() }
+}
+
+fn short(text: &str) -> String {
+    if text.chars().count() <= 48 { text.to_owned() } else { text.chars().take(47).chain(['\u{2026}']).collect() }
+}
+
+impl App {
+    /// Fills the present page.
+    pub(super) fn fill_page(&self, m: &Manager, s: &mut Sheet<'_>) {
+        match &m.page {
+            Page::List => self.list_page(m, s),
+            Page::Detail(stem) => self.detail_page(m, stem, s),
+            Page::Delete(stem) => {
+                let name = m.stored(stem).map_or("", |p| p.name.as_str());
+                s.title = "Delete this workspace?".into();
+                s.note(&format!("\u{201c}{name}\u{201d} will be forgotten. This cannot be undone."));
+                s.note("Your windows, groups and Spaces stay as they are.");
+                s.foot(Look::Main, "Delete", Act::Delete(stem.clone()));
+                s.foot(Look::Button, "Keep it", Act::Back);
+            }
+            Page::Save { name, what } => self.save_page(name, what, s),
+            Page::Preview => self.preview_page(s),
+            Page::Progress => self.progress_page(s),
+            Page::Rules => self.rules_page(s),
+            Page::Rule(d) => self.rule_page(d, s),
+            Page::Apps(d) => self.apps_page(d, s),
+        }
+    }
+
+    fn list_page(&self, m: &Manager, s: &mut Sheet<'_>) {
+        s.title = "Workspaces".into();
+        s.detail = "Spaces, groups and applications, saved to be found again.".into();
+        if m.shelf.is_empty() {
+            s.gap(8);
+            s.note("Nothing is saved yet.");
+            s.note(
+                "Arrange your windows as you like, then save them here. TabSpace remembers the applications, their \
+                 groups and their places, never their documents or titles.",
+            );
+        }
+        let here = self.restoring.as_ref().filter(|r| !r.over).map(|r| r.name.as_str());
+        for x in &m.shelf {
+            let state = if here == Some(x.profile.name.as_str()) { " \u{b7} being restored" } else { "" };
+            s.row(
+                ICONS[x.profile.icon].1,
+                &x.profile.name,
+                &format!("{}{state}", summary(&x.profile)),
+                Some(Act::Show(Page::Detail(x.stem.clone()))),
+                vec![Extra::button("Restore\u{2026}", Act::Prepare(x.stem.clone()))],
+            );
+        }
+        if m.unreadable > 0 {
+            s.note(&format!("{} could not be read, and were left as they are.", count(m.unreadable, "file")));
+        }
+        if let Some(r) = &self.restoring {
+            s.gap(6);
+            let text = if r.over { "Results of the last restoration" } else { "A workspace is being restored" };
+            s.row("\u{e81c}", text, "", Some(Act::Show(Page::Progress)), Vec::new());
+        }
+        let on = self.auto.rules.iter().filter(|r| r.on).count();
+        let detail = match (self.auto.rules.len(), self.auto.paused) {
+            (0, _) => "None: no window is ever grouped by itself.".into(),
+            (_, true) => "Paused".into(),
+            (n, false) => format!("{on} of {n} active"),
+        };
+        s.gap(6);
+        s.row("\u{e945}", "Automatic rules", &detail, Some(Act::Show(Page::Rules)), Vec::new());
+        s.foot(Look::Main, "Save what is open\u{2026}", Act::Show(self.new_save()));
+        s.foot(Look::Button, "Import\u{2026}", Act::Import);
+    }
+
+    fn detail_page(&self, m: &Manager, stem: &str, s: &mut Sheet<'_>) {
+        let Some(p) = m.stored(stem) else { return };
+        let of = || stem.to_owned();
+        s.title.clone_from(&p.name);
+        s.detail = summary(p);
+        let icon = |(i, x): (usize, &(&str, &'static str, &'static str))| {
+            Extra::symbol(i == p.icon, x.1, x.2, Act::Icon(of(), i))
+        };
+        s.buttons(ICONS.iter().enumerate().map(icon).collect());
+        s.buttons(vec![
+            Extra::button("Rename", Act::RenameProfile(of())),
+            Extra::button("Update from what is open", Act::Update(of())),
+            Extra::button("Duplicate", Act::Duplicate(of())),
+            Extra::button("Export\u{2026}", Act::Export(of())),
+            Extra::button("Delete\u{2026}", Act::Show(Page::Delete(of()))),
+        ]);
+        s.head("When it is restored");
+        let text = "Offer to start the applications that are missing";
+        s.toggle(p.launch, text, "Only those ticked below. You see the list first.", Act::Launch(of(), !p.launch));
+        let text = "Offer to create the Spaces that are missing";
+        s.toggle(p.create_spaces, text, "", Act::Create(of(), !p.create_spaces));
+        for (r, room) in p.rooms.iter().enumerate() {
+            s.head(&room.space.as_ref().map_or_else(|| "Wherever you are".into(), |x| self.space_title(&x.name, x.id)));
+            for (g, set) in room.sets.iter().enumerate() {
+                let many = set.apps.len() > 1;
+                if many {
+                    s.note(&title_of(set));
+                }
+                for (a, app) in set.apps.iter().enumerate() {
+                    let how = match (many, a == set.active, set.maximized) {
+                        (true, true, _) => "Tab in front",
+                        (true, false, _) => "Tab",
+                        (false, _, true) => "Window alone, maximized",
+                        (false, ..) => "Window alone",
+                    };
+                    let act = Act::AppLaunch(of(), (r, g, a), !app.launch);
+                    let start = Extra::toggle(app.launch, "May be started", act);
+                    s.row("\u{e737}", &shown_name(&app.id.label()), how, None, vec![start]);
+                }
+            }
+        }
+        if !p.rules.is_empty() {
+            s.head("Automatic rules that go with it");
+            for r in &p.rules {
+                s.note(&r.sentence());
+            }
+            s.buttons(vec![Extra::button("Add them to my rules", Act::AddRules(of()))]);
+        }
+        s.foot(Look::Main, "Restore\u{2026}", Act::Prepare(of()));
+    }
+
+    /// Name of a Space that exists. A test shows only those it made.
+    pub(super) fn space_label(&self, id: u128) -> String {
+        let l = self.layout.as_ref();
+        if isolation::is_test() && !isolation::may_change_desktop(id) {
+            return l.and_then(|l| l.position(id)).map_or_else(String::new, |i| format!("Space {}", i + 1));
+        }
+        l.and_then(|l| l.label(id)).unwrap_or_default()
+    }
+
+    fn is_unnamed(&self, id: u128) -> bool {
+        self.layout.iter().flat_map(Layout::desktops).any(|d| d.id == id && d.name.is_empty())
+    }
+
+    /// The same in a sentence. `name`: as the workspace remembers it.
+    fn space_title(&self, name: &str, id: u128) -> String {
+        let label = self.space_label(id);
+        let shown = if label.is_empty() { name } else { &label };
+        match shown {
+            "" => "Space without a name".into(),
+            // Windows numbers those that have no name.
+            _ if name.is_empty() && self.is_unnamed(id) => label,
+            _ => format!("Space \u{201c}{shown}\u{201d}"),
+        }
+    }
+
+    /// Save page for the Space the user is on.
+    pub(super) fn new_save(&self) -> Page {
+        self.save_of(self.here())
+    }
+
+    /// Save page for this Space.
+    pub(super) fn save_of(&self, id: u128) -> Page {
+        let label = self.space_label(id);
+        let name = if label.is_empty() { "My workspace".into() } else { label };
+        Page::Save { name, what: Scope::Spaces(vec![id]) }
+    }
+
+    fn save_page(&self, name: &str, what: &Scope, s: &mut Sheet<'_>) {
+        s.title = "Save a workspace".into();
+        s.detail = "Your windows do not move.".into();
+        s.head("Name");
+        s.row("\u{e70f}", name, "Enter or click to change it", Some(Act::Name), Vec::new());
+        s.head("Whole Spaces");
+        let ticked = |id: u128| matches!(what, Scope::Spaces(ids) if ids.contains(&id));
+        for d in self.layout.iter().flat_map(Layout::desktops) {
+            let n = self.groups.iter().filter(|g| g.space == d.id).count();
+            let here = if d.id == self.here() { "current, " } else { "" };
+            let detail = format!("{here}{}", count(n, "group"));
+            s.toggle(ticked(d.id), &self.space_label(d.id), &detail, Act::TickSpace(d.id));
+        }
+        if !self.groups.is_empty() {
+            s.head("Or a single group");
+        }
+        for (g, gr) in self.groups.iter().enumerate() {
+            let on = *what == Scope::Group(gr.id);
+            s.toggle(on, &self.label(g), &count(gr.tabs.len(), "window"), Act::TickGroup(gr.id));
+        }
+        s.gap(6);
+        s.note("Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.");
+        if *what != Scope::Spaces(Vec::new()) {
+            s.foot(Look::Main, "Save", Act::Save);
+        }
+        s.foot(Look::Button, "Back", Act::Back);
+    }
+
+    fn preview_page(&self, s: &mut Sheet<'_>) {
+        let Some(d) = &self.draft else { return };
+        let (t, o) = (d.plan.tally(), d.options);
+        s.title = format!("Restore \u{201c}{}\u{201d}?", d.profile.name);
+        s.detail = "Nothing has moved yet.".into();
+        let mut parts = vec![format!("{} already open", t.reused)];
+        let mut add = |n: usize, text: &str| {
+            if n > 0 {
+                parts.push(format!("{n} {text}"));
+            }
+        };
+        add(t.launched, "to start");
+        add(t.missing, "missing");
+        add(t.spaces, if t.spaces == 1 { "Space to create" } else { "Spaces to create" });
+        s.head(&format!("Applications: {}", parts.join(", ")));
+        let allow = |f: &dyn Fn(&mut Options)| {
+            let mut new = o;
+            f(&mut new);
+            Act::Allow(new)
+        };
+        s.toggle(o.launch, "Start the missing applications", "", allow(&|n| n.launch = !o.launch));
+        s.toggle(o.create, "Create the missing Spaces", "", allow(&|n| n.create = !o.create));
+        s.toggle(o.regroup, "Take windows out of other groups", "", allow(&|n| n.regroup = !o.regroup));
+        for (n, target) in d.plan.targets.iter().enumerate() {
+            let set = &d.profile.rooms[target.room].sets[target.set];
+            let to = match &target.to {
+                Where::Here => "here".into(),
+                Where::Known(id) => self.space_title("", *id),
+                Where::Create(name) => format!("{} (new)", self.space_title(name, 0)),
+                Where::Missing(name) => format!("{}, which is missing", self.space_title(name, 0)),
+            };
+            s.head(&format!("{}, {to}", title_of(set)));
+            for (i, (seat, app)) in target.seats.iter().zip(&set.apps).enumerate() {
+                let mut after = Vec::new();
+                let (symbol, detail) = match seat {
+                    Seat::Open { win, others } => {
+                        if !others.is_empty() {
+                            after.push(Extra::button("Another window", Act::Next(n, i)));
+                        }
+                        ("\u{e73e}", format!("Already open: {}", short(&Win(*win).title())))
+                    }
+                    Seat::Launch => {
+                        after.push(Extra::toggle(true, "Start", Act::AllowApp(n, i, false)));
+                        let how = identity::find(app);
+                        (
+                            "\u{e768}",
+                            how.map_or_else(
+                                || "Not found on this computer".into(),
+                                |h| format!("Will start {}", end_of(&h.to_string())),
+                            ),
+                        )
+                    }
+                    Seat::Missing(l) => {
+                        if *l == Lack::Closed && !app.launch {
+                            after.push(Extra::toggle(false, "Start", Act::AllowApp(n, i, true)));
+                        }
+                        ("\u{e711}", restoring::lack(*l).to_owned())
+                    }
+                };
+                s.row(symbol, &shown_name(&app.id.label()), &detail, None, after);
+            }
+        }
+        if t.launched > 0 {
+            s.gap(4);
+            s.note("Applications start without any document, and are not closed if you undo.");
+        }
+        if t.reused + t.launched > 0 {
+            s.foot(Look::Main, "Restore", Act::Restore);
+        }
+        s.foot(Look::Button, "Back", Act::Back);
+    }
+
+    fn progress_page(&self, s: &mut Sheet<'_>) {
+        let Some(r) = &self.restoring else { return };
+        let (done, all) = r.progress();
+        let name = format!("\u{201c}{}\u{201d}", r.name);
+        let bad = r.lines.iter().filter(|l| !l.ok).count();
+        s.title = match (r.name.is_empty(), r.over) {
+            (true, false) => "Undoing\u{2026}".into(),
+            (true, true) => "Undone".into(),
+            (false, false) => format!("Restoring {name}\u{2026}"),
+            (false, true) => format!("{name} is restored"),
+        };
+        s.detail = match (r.over, bad) {
+            (false, _) => format!("{done} of {all} in place"),
+            (true, 0) => "Everything is in place.".into(),
+            (true, n) => format!("{} to know about", count(n, "thing")),
+        };
+        for l in &r.lines {
+            s.report(l.ok, &l.text);
+        }
+        if !r.over {
+            s.head("Applications");
+            for (known, text) in r.status() {
+                match known {
+                    Some(ok) => s.report(ok, &text),
+                    None => s.pending(&text),
+                }
+            }
+            s.foot(Look::Button, "Cancel", Act::Cancel);
+            return;
+        }
+        s.foot(Look::Main, "Close", Act::Close);
+        if !self.undo.is_empty() {
+            s.gap(6);
+            s.note("Undoing puts the windows back where they were. Applications that were started stay open.");
+            s.foot(Look::Button, "Undo", Act::Undo);
+        }
+    }
+
+    /// Does what an element says.
+    pub(super) fn act(&mut self, act: Act) {
+        let Some(page) = self.manager.as_ref().map(|m| m.page.clone()) else { return };
+        match act {
+            Act::Back => {
+                self.draft = None;
+                self.turn_to(match page {
+                    Page::Delete(stem) => Page::Detail(stem),
+                    Page::Rule(_) => Page::Rules,
+                    Page::Apps(d) if d.rule.id.program.is_empty() => Page::Rules,
+                    Page::Apps(d) => Page::Rule(d),
+                    _ => Page::List,
+                });
+            }
+            Act::Close => self.close_manager(),
+            Act::Show(p) => self.turn_to(p),
+            Act::Prepare(stem) => {
+                let Some(p) = self.manager.as_ref().and_then(|m| m.stored(&stem)) else { return };
+                let options = Options { launch: p.launch, create: p.create_spaces, regroup: false };
+                self.survey(Need::Restore { stem, options, now: false });
+            }
+            Act::Import => self.ask(|| space::Reply::Picked(None, files::ask(None))),
+            Act::Export(stem) => {
+                let Some(name) = self.manager.as_ref().and_then(|m| m.stored(&stem)).map(|p| p.name.clone()) else {
+                    return;
+                };
+                let name: String = name.chars().filter(|c| !r#"\/:*?"<>|"#.contains(*c)).collect();
+                self.ask(move || space::Reply::Picked(Some(stem), files::ask(Some(&name))));
+            }
+            Act::Name => self.type_name(Field::New),
+            Act::GroupName => self.type_name(Field::Group),
+            Act::RenameProfile(stem) => self.type_name(Field::Profile(stem)),
+            Act::Rule(change) => self.change_rule(change),
+            Act::AddRules(stem) => {
+                if let Some(p) = self.stored(&stem) {
+                    self.add_rules(p.rules);
+                    self.turn_to(Page::Rules);
+                }
+            }
+            Act::Icon(stem, i) => self.edit(&stem, |p| p.icon = i),
+            Act::Launch(stem, on) => self.edit(&stem, |p| p.launch = on),
+            Act::Create(stem, on) => self.edit(&stem, |p| p.create_spaces = on),
+            Act::AppLaunch(stem, (r, g, a), on) => self.edit(&stem, |p| {
+                if let Some(app) = p.rooms.get_mut(r).and_then(|r| r.sets.get_mut(g)?.apps.get_mut(a)) {
+                    app.launch = on;
+                }
+            }),
+            Act::Update(stem) => self.survey(Need::Update(stem)),
+            Act::Duplicate(stem) => self.duplicate(&stem),
+            Act::Delete(stem) => {
+                self.delete_profile(&stem);
+                self.turn_to(Page::List);
+            }
+            Act::TickSpace(id) => self.tick(|what| match what {
+                Scope::Spaces(ids) if ids.contains(&id) => ids.retain(|x| *x != id),
+                Scope::Spaces(ids) => ids.push(id),
+                Scope::Group(_) => *what = Scope::Spaces(vec![id]),
+            }),
+            Act::TickGroup(gid) => self.tick(|what| *what = Scope::Group(gid)),
+            Act::Save => {
+                if let Page::Save { name, what } = page {
+                    self.survey(Need::Save(what, name));
+                }
+            }
+            Act::Allow(options) => self.plan_again(|d| d.options = options),
+            Act::Next(t, i) => {
+                if let Some(d) = &mut self.draft {
+                    d.plan.next_choice(t, i);
+                }
+                self.refresh_manager();
+            }
+            Act::AllowApp(t, i, on) => self.plan_again(|d| {
+                let target = &d.plan.targets[t];
+                d.profile.rooms[target.room].sets[target.set].apps[i].launch = on;
+                d.options.launch |= on;
+            }),
+            Act::Restore => {
+                if let Some(d) = self.draft.take() {
+                    self.apply(d);
+                }
+            }
+            Act::Cancel => self.cancel_restoration(),
+            Act::Undo => self.undo_restoration(),
+        }
+    }
+
+    fn tick(&mut self, change: impl FnOnce(&mut Scope)) {
+        if let Some(Page::Save { what, .. }) = self.manager.as_mut().map(|m| &mut m.page) {
+            change(what);
+        }
+        self.refresh_manager();
+    }
+
+    /// Changes what is allowed, then makes the plan again.
+    fn plan_again(&mut self, change: impl FnOnce(&mut Draft)) {
+        if let Some(mut d) = self.draft.take() {
+            change(&mut d);
+            d.plan = self.planned(&d.profile, &d.open, d.options);
+            self.draft = Some(d);
+        }
+        self.refresh_manager();
+    }
+
+    /// F2 and Delete, on the workspace of the page or of the selected line.
+    pub(super) fn shortcut_on(&mut self, delete: bool, focus: Option<Act>) {
+        let Some(m) = &self.manager else { return };
+        let stem = match (&m.page, focus) {
+            (Page::Detail(stem), _) => stem.clone(),
+            (Page::List, Some(Act::Show(Page::Detail(stem)) | Act::Prepare(stem))) => stem,
+            _ => return,
+        };
+        if delete {
+            return self.turn_to(Page::Delete(stem));
+        }
+        self.type_name(Field::Profile(stem));
+    }
+
+    fn type_name(&mut self, field: Field) {
+        let m = self.manager.as_ref();
+        let text = match (&field, m.map(|m| &m.page)) {
+            (Field::New, Some(Page::Save { name, .. })) => Some(name.clone()),
+            (Field::Profile(stem), _) => m.and_then(|m| m.stored(stem)).map(|p| p.name.clone()),
+            (Field::Group, Some(Page::Rule(d))) => match &d.rule.action {
+                Wish::Group(name) => Some(name.clone()),
+                _ => None,
+            },
+            _ => None,
+        };
+        let (Some(text), Some((at, dpi))) = (text, self.manager_field()) else { return };
+        self.naming = Some(field);
+        self.open_field(rename::Named::Workspace, at, dpi, &text);
+    }
+
+    /// A name was typed over the manager.
+    pub(super) fn workspace_named(&mut self, name: &str, keep: bool) {
+        let name = session::clean_name(name);
+        let field = self.naming.take().filter(|_| keep && !name.is_empty());
+        match (field, self.manager.as_mut().map(|m| &mut m.page)) {
+            (Some(Field::Profile(stem)), _) => self.edit(&stem, |p| p.name = name),
+            (Some(Field::New), Some(Page::Save { name: old, .. })) => *old = name,
+            (Some(Field::Group), _) => self.change_rule(Change::Wish(Wish::Group(name))),
+            _ => {}
+        }
+        self.refresh_manager();
+        if let Some(m) = &self.manager {
+            m.win.activate();
+        }
+    }
+
+    /// The saved workspaces changed. `stem`: the one just written, `new` if it did not exist.
+    pub(super) fn shelf_changed(&mut self, stem: Option<&str>, new: bool) {
+        let Some(m) = self.manager.as_mut() else { return };
+        (m.shelf, m.unreadable) = profiles::shelf();
+        match stem {
+            Some(stem) if new => self.turn_to(Page::Detail(stem.to_owned())),
+            _ => self.refresh_manager(),
+        }
+    }
+
+    /// Shows a plan before anything is done.
+    pub(super) fn show_draft(&mut self, d: Draft) {
+        self.draft = Some(d);
+        if self.manager.is_some() {
+            self.turn_to(Page::Preview);
+        } else {
+            self.open_manager(Page::Preview);
+        }
+    }
+
+    /// A restoration advanced.
+    pub(super) fn restoration_moved(&mut self) {
+        match self.manager.as_ref().map(|m| &m.page) {
+            Some(Page::Preview) => self.turn_to(Page::Progress),
+            Some(_) => self.refresh_manager(),
+            None => {}
+        }
+    }
+}

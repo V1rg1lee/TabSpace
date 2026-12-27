@@ -748,7 +748,7 @@ pub fn go_without_helper() -> Check {
 }
 
 /// Gives a window of the bench the look of a video or of a game in full screen, or takes it back.
-fn set_fullscreen(w: &TestWindow, on: bool) {
+pub fn set_fullscreen(w: &TestWindow, on: bool) {
     let frame = (WS_CAPTION | WS_THICKFRAME) as isize;
     let r = if on { Monitor::at_rect(w.start).full } else { w.start };
     // SAFETY: window of our own test program; no pointer is given.

@@ -122,6 +122,7 @@ impl App {
         if self.card.as_ref().is_some_and(|c| c.about() == w) {
             self.card = None;
         }
+        self.auto.settle(w);
         self.reg.remove(w);
         self.journal.entries.retain(|e| e.win != w);
         self.save_journal();
@@ -200,7 +201,7 @@ impl App {
         let g = self.groups.len() - 1;
         self.diary.note(&format!("group {id} created with {} windows", self.groups[g].tabs.len()));
         let lead = self.groups[g].tabs.active();
-        if !lead.cloaked() && self.overview.is_none() {
+        if !lead.cloaked() && self.overview.is_none() && !self.is_restoring() {
             lead.activate();
         }
         // The bar first: the inactive windows are stacked under it. Still hidden, it can be behind every other
@@ -233,7 +234,8 @@ impl App {
             self.groups[g].unzooming = Some(w);
         }
         // Mission Control keeps the keyboard, and activating a window of another Space would take the user there.
-        if self.overview.is_none() && !self.groups[g].tabs.active().cloaked() {
+        // A restoration has its own order, and activates once.
+        if self.overview.is_none() && !self.is_restoring() && !self.groups[g].tabs.active().cloaked() {
             self.select(g, w);
         }
         self.align(g);
@@ -297,7 +299,10 @@ impl App {
         if gr.name.is_empty() {
             gr.name = old.name;
         }
-        let (frame, bar, active) = (gr.frame, gr.bar, old.tabs.active());
+        // In Mission Control, which keeps the keyboard, the group keeps its tab in front.
+        let quiet = self.overview.is_some();
+        let (frame, bar) = (gr.frame, gr.bar);
+        let active = if quiet { gr.tabs.active() } else { old.tabs.active() };
         for (i, &w) in old.tabs.items().iter().enumerate() {
             gr.tabs.insert(w, at.saturating_add(i));
         }
@@ -311,11 +316,13 @@ impl App {
             // The active one stays on top: it has the keyboard already, so nothing would raise it again.
             w.place(frame, if w == active { ZOrder::Keep } else { ZOrder::Below(bar) });
         }
-        if active.zoomed() {
+        if active.zoomed() && !quiet {
             self.groups[d].unzooming = Some(active);
         }
         self.await_together(from, to);
-        self.select(d, active);
+        if !quiet {
+            self.select(d, active);
+        }
         self.align(d);
         self.arm(d, Timer::Verify, SETTLE_MS);
         self.save_session();
@@ -326,6 +333,12 @@ impl App {
         let Some(g) = self.group_of(w) else { return };
         self.note_departure(w, why);
         self.forget_dragged(w);
+        if why == Why::Detached {
+            // The last word is the user's: no rule brings it back.
+            self.auto.set_apart(w);
+        } else {
+            self.auto.forget(w);
+        }
         let gid = self.groups[g].id;
         if why == Why::Hidden {
             self.expect_back(g, w);
@@ -411,6 +424,9 @@ impl App {
     }
 
     pub(super) fn dissolve(&mut self, g: usize, why: Why) {
+        if why == Why::Dissolved {
+            self.groups[g].tabs.items().to_vec().into_iter().for_each(|w| self.auto.set_apart(w));
+        }
         let gid = self.groups[g].id;
         if why == Why::Dissolved {
             self.dissolved = Some(self.saved(&self.groups[g]));
