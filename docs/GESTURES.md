@@ -1,6 +1,8 @@
 # Touchpad: three fingers for tabs and Mission Control, four for Spaces
 
-TabSpace reads no gesture and changes no touchpad setting. Windows recognizes the fingers, then either changes desktop by
+This page is about the touchpad. For the mouse: [corners, edges and gestures](INPUTS.md).
+
+TabSpace reads no gesture of the touchpad and changes no touchpad setting. Windows recognizes the fingers, then either changes desktop by
 itself or presses a keyboard shortcut that TabSpace knows. You need a **precision touchpad**: if the pages below do not show
 the "Three-finger gestures" part, your touchpad is not one, and only the keyboard shortcuts are available.
 
