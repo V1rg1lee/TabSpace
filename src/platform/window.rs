@@ -27,16 +27,16 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     VK_MENU, VK_RBUTTON, VK_RWIN, VK_SHIFT,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE,
-    GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow, GetGUIThreadInfo,
-    GetMessagePos, GetShellWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW,
-    GetWindowThreadProcessId, HICON, HWND_NOTOPMOST, HWND_TOP, HWND_TOPMOST, ICON_SMALL2, IsHungAppWindow, IsIconic,
-    IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED,
-    SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER,
-    SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW, SendMessageTimeoutW, SetForegroundWindow,
-    SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync, WINDOWPLACEMENT, WM_GETICON, WM_NULL,
-    WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
-    WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_THICKFRAME,
+    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_ENABLEDPOPUP, GW_HWNDPREV,
+    GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow,
+    GetGUIThreadInfo, GetMessagePos, GetShellWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect,
+    GetWindowTextW, GetWindowThreadProcessId, HICON, HWND_NOTOPMOST, HWND_TOP, HWND_TOPMOST, ICON_SMALL2,
+    IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG,
+    SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE,
+    SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW,
+    SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync,
+    WINDOWPLACEMENT, WM_GETICON, WM_NULL, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW,
+    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_THICKFRAME,
 };
 
 /// Identifier of a window, possibly outdated: every call tolerates a window that is gone.
@@ -353,9 +353,21 @@ impl Win {
     pub fn unminimize(self) {
         self.show_async(SW_SHOWNOACTIVATE);
     }
+    /// The dialog box that keeps this window from answering, or the window itself.
+    ///
+    /// Windows goes there after a click on a disabled window, but not when a program asks for that window: the keyboard
+    /// would stay with a window that listens to nothing.
+    pub fn answering(self) -> Self {
+        if self.enabled() {
+            return self;
+        }
+        // SAFETY: query without pointer.
+        let popup = Self::from_hwnd(unsafe { GetWindow(self.hwnd(), GW_ENABLEDPOPUP) });
+        if popup.0 != 0 && popup.visible() { popup } else { self }
+    }
     pub fn activate(self) -> bool {
         // SAFETY: call without pointer.
-        unsafe { SetForegroundWindow(self.hwnd()) != 0 }
+        unsafe { SetForegroundWindow(self.answering().hwnd()) != 0 }
     }
     /// Same as the "close" button: the application keeps control and may ask for confirmation.
     pub fn request_close(self) {

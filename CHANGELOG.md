@@ -21,6 +21,7 @@
 ### Fixes
 
 - The command *Size of the tabs* said "Done" and changed nothing.
+- A tab whose application asks a question gives the keyboard to the question, not to the window behind it. When several windows were closed together, `Enter` could do nothing.
 
 ### Files
 
