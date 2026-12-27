@@ -7,6 +7,7 @@
 //! user asked to go to it.
 
 use super::*;
+use crate::model::app_id::AppId;
 use crate::platform::identity::Failure;
 use crate::spaces;
 use errand::Errand;
@@ -59,6 +60,10 @@ pub(super) enum Reply {
     Made(usize, Option<u128>),
     /// A group of a workspace misses this application, which was started, or not.
     Started(usize, usize, Result<(), Failure>),
+    /// Program chosen by the user, to open in this group.
+    Program(u32, Option<PathBuf>),
+    /// The application started for a group, and whether Windows accepted.
+    Opened(AppId, Result<(), Failure>),
     /// Windows of the Space where a rule sends a new window, which joins a group of this name.
     Neighbours {
         win: Win,
@@ -383,6 +388,9 @@ impl App {
             Reply::Neighbours { win, space, near, name } => self.neighbours(win, space, &near, name),
             Reply::Made(room, id) => self.space_made(room, id),
             Reply::Started(job, place, done) => self.program_started(job, place, done),
+            Reply::Program(gid, Some(path)) => self.program_chosen(gid, &path),
+            Reply::Program(_, None) => {}
+            Reply::Opened(id, done) => self.program_opened(&id, done),
             Reply::Placed(at) => self.windows_placed(at.unwrap_or_default()),
             Reply::Removed(ok) => self.space_removed(ok),
             Reply::Lifted(e) => self.start_errand(e),

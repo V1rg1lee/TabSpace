@@ -7,7 +7,9 @@
 //! it, and what it would start is switched off.
 
 use crate::model::app_id::{App, AppId, is_place, is_program, portable_place};
+use crate::model::bar::Edge;
 use crate::model::geom::{Rect, bring_into};
+use crate::model::look::Look;
 use crate::model::rules::{self, Rule};
 use crate::model::session::{Space, clean_name};
 use std::fmt::{self, Write as _};
@@ -59,6 +61,7 @@ pub struct Screen {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Set {
     pub name: String,
+    pub look: Look,
     pub frame: Rect,
     pub screen: Screen,
     pub maximized: bool,
@@ -151,6 +154,8 @@ impl Profile {
                 set.screen.model.clear();
                 for app in &mut set.apps {
                     app.place = portable_place(&app.place);
+                    // Often the name of a document, or of a person.
+                    app.marks.name.clear();
                 }
             }
         }
@@ -178,6 +183,9 @@ impl Profile {
                 if !set.name.is_empty() {
                     let _ = writeln!(s, "name = {}", clean_name(&set.name));
                 }
+                for (key, value) in set.look.lines() {
+                    let _ = writeln!(s, "{key} = {value}");
+                }
                 let sc = &set.screen;
                 let _ = writeln!(s, "active = {}", set.active);
                 let _ = writeln!(s, "maximized = {}", yes(set.maximized));
@@ -196,6 +204,9 @@ impl Profile {
                         let _ = writeln!(s, "place = {}", a.place);
                     }
                     let _ = writeln!(s, "launch = {}", yes(a.launch));
+                    for (key, value) in a.marks.lines() {
+                        let _ = writeln!(s, "{key} = {value}");
+                    }
                 }
             }
         }
@@ -305,7 +316,9 @@ impl Profile {
                     "model" if value.len() <= 32 && value.bytes().all(|b| b.is_ascii_alphanumeric()) => {
                         value.clone_into(&mut set.screen.model);
                     }
-                    _ => {}
+                    _ => {
+                        set.look.read(key, value);
+                    }
                 }
             }
             "app" => {
@@ -314,6 +327,7 @@ impl Profile {
                     "place" => value.clone_into(&mut app.place),
                     // Someone else does not decide what starts here.
                     "launch" => app.launch = on && origin == Origin::Local,
+                    _ if app.marks.read(key, value) => {}
                     _ => app.id.read(key, value),
                 }
             }
@@ -396,8 +410,8 @@ pub fn matching_screen(saved: &Screen, now: &[Screen]) -> Option<(usize, bool)> 
     best(&|s| s.primary).or_else(|| best(&|_| true)).map(|i| (i, false))
 }
 
-/// Frame of a group saved on `from`, for the work area `work` of the screen that replaces it. `bar`: height kept free above.
-pub fn fit_frame(frame: Rect, from: &Screen, work: Rect, bar: i32) -> Rect {
+/// Frame of a group saved on `from`, for the work area `work` of the screen that replaces it. `bar`: room kept free beside it.
+pub fn fit_frame(frame: Rect, from: &Screen, work: Rect, bar: Option<Edge>) -> Rect {
     let old = if from.work.w() > 0 && from.work.h() > 0 { from.work } else { work };
     let r = if (old.w(), old.h()) == (work.w(), work.h()) {
         frame.offset(work.l - old.l, work.t - old.t)
@@ -407,7 +421,7 @@ pub fn fit_frame(frame: Rect, from: &Screen, work: Rect, bar: i32) -> Rect {
         let y = |v: i32| work.t + (i64::from(v - old.t) * i64::from(work.h()) / i64::from(old.h())) as i32;
         Rect::new(x(frame.l), y(frame.t), x(frame.r), y(frame.b))
     };
-    let free = Rect { t: (work.t + bar).min(work.b - 1), ..work };
+    let free = bar.map(|b| b.inner(work)).filter(|f| f.w() > 0 && f.h() > 0).unwrap_or(work);
     // Usable, even if the saved one was tiny or came from a much larger screen.
     let (w, h) = (r.w().max(free.w().min(200)), r.h().max(free.h().min(150)));
     bring_into(Rect::new(r.l, r.t, r.l + w, r.t + h), free)
@@ -437,12 +451,15 @@ pub fn file_stem(name: &str, taken: impl Fn(&str) -> bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::bar::Side;
+    use crate::model::look::{Marks, Tint};
 
     fn app(program: &str, model: &str) -> App {
         App {
             id: AppId { program: program.into(), model: model.into(), class: "Window".into() },
             place: format!(r"%ProgramFiles%\Some app\{program}"),
             launch: true,
+            marks: Marks::default(),
         }
     }
     fn screen(model: &str, l: i32, w: i32, h: i32, primary: bool) -> Screen {
@@ -452,6 +469,7 @@ mod tests {
     fn sample() -> Profile {
         let set = |name: &str, apps| Set {
             name: name.into(),
+            look: Look { side: (name == "Web").then_some(Side::Left), ..Look::default() },
             frame: Rect::new(-1900, 60, -40, 1000),
             screen: screen("SAM1047", -1920, 1920, 1080, false),
             maximized: name == "Web",
@@ -554,6 +572,16 @@ mod tests {
     }
 
     #[test]
+    fn what_the_user_gave_to_a_tab_is_kept_but_its_name_does_not_leave() {
+        let mut p = sample();
+        p.rooms[0].sets[0].apps[1].marks = Marks { name: "Client X".into(), pinned: true, tint: Some(Tint::Red) };
+        assert_eq!(Profile::parse(&p.to_text(), Origin::Local), Ok(p.clone()));
+        let out = Profile::parse(&p.for_export().to_text(), Origin::Imported).expect("valid");
+        let want = Marks { name: String::new(), pinned: true, tint: Some(Tint::Red) };
+        assert_eq!(out.rooms[0].sets[0].apps[1].marks, want);
+    }
+
+    #[test]
     fn an_export_carries_no_mark_of_this_computer() {
         let mut p = sample();
         p.rooms[0].sets[0].apps[1].place = r"%UserProfile%\Clients\Secret\b.exe".into();
@@ -564,7 +592,7 @@ mod tests {
 
     #[test]
     fn a_later_minor_addition_does_not_prevent_reading() {
-        let t = sample().to_text().replace("[app]\n", "[app]\ncolor = red\n")
+        let t = sample().to_text().replace("[app]\n", "[app]\nshadow = red\n")
             + "\n[sound]\nname = loud\nlaunch = no\nicon = game\n";
         assert_eq!(Profile::parse(&t, Origin::Local), Ok(sample()));
     }
@@ -588,16 +616,20 @@ mod tests {
         let from = screen("", 1920, 3440, 1440, false);
         let half = Rect::new(1920, 36, 1920 + 1720, 1392);
         let small = Rect::new(0, 0, 1280, 672);
-        let got = fit_frame(half, &from, small, 36);
+        let bar = |side| Some(Edge { side, thick: 36 });
+        let top = bar(Side::Top);
+        let got = fit_frame(half, &from, small, top);
         assert!((got.w() - 640).abs() <= 1, "half stays half: {got:?}");
-        assert_eq!(fit_frame(half, &from, from.work, 36), half, "same screen, same place");
+        assert_eq!(fit_frame(half, &from, from.work, top), half, "same screen, same place");
         for work in [small, Rect::new(-2560, -400, 0, 1040), Rect::new(0, 0, 320, 200)] {
             for f in [half, Rect::new(-9000, -9000, -8999, -8999), Rect::new(0, 0, FAR, FAR), Rect::default()] {
-                let r = fit_frame(f, &from, work, 36);
+                let r = fit_frame(f, &from, work, top);
                 assert!(work.covers(r) && r.w() > 0 && r.h() > 0 && r.t >= work.t + 36, "{f:?} in {work:?}: {r:?}");
+                let r = fit_frame(f, &from, work, bar(Side::Right));
+                assert!(work.covers(r) && r.r <= work.r - 36, "{f:?} in {work:?}: {r:?}");
             }
         }
-        assert!(small.covers(fit_frame(half, &Screen::default(), small, 36)), "damaged description of the screen");
+        assert!(small.covers(fit_frame(half, &Screen::default(), small, top)), "damaged description of the screen");
     }
 
     #[test]

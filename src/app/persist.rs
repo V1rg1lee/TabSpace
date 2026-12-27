@@ -33,7 +33,7 @@ pub(super) fn load_settings(diary: &Diary) -> Settings {
 
 fn slot(w: Win) -> Option<Slot> {
     let Identity { pid, born, .. } = Identity::of(w)?;
-    Some(Slot { handle: w.0, pid, born, class: w.class(), exe: win::process_path(pid)? })
+    Some(Slot { handle: w.0, pid, born, class: w.class(), exe: win::process_path(pid)?, marks: Marks::default() })
 }
 
 /// Time before a change of active tab is written.
@@ -48,13 +48,19 @@ impl App {
     }
 
     pub(super) fn saved(&self, g: &Group) -> SavedGroup {
-        let mut slots: Vec<Slot> = g.tabs.items().iter().filter_map(|&w| self.reg.get(w)).map(Member::slot).collect();
+        let slot = |&w: &Win| {
+            let mut s = self.reg.get(w)?.slot();
+            s.marks.pinned = g.tabs.is_pinned(w);
+            Some(s)
+        };
+        let mut slots: Vec<Slot> = g.tabs.items().iter().filter_map(slot).collect();
         if let Some(a) = self.waiting.iter().find(|a| a.gid == Some(g.id)) {
             slots.extend(a.missing());
         }
         // A maximized group will come back to its previous size.
         SavedGroup {
             name: g.name.clone(),
+            look: g.look.clone(),
             space: self
                 .layout
                 .iter()
@@ -83,10 +89,7 @@ impl App {
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
         all.extend(self.waiting.iter().filter(|a| a.gid.is_none()).map(|a| a.saved().clone()));
         let same = all.len() == self.written.len()
-            && all
-                .iter()
-                .zip(&self.written)
-                .all(|(a, b)| (a.frame, &a.name, &a.space, &a.slots) == (b.frame, &b.name, &b.space, &b.slots));
+            && all.iter().zip(&self.written).all(|(a, b)| SavedGroup { active: b.active, ..a.clone() } == *b);
         if same {
             // Written a little later, once for many changes: after a crash, the right tab comes back in front.
             if all.iter().zip(&self.written).any(|(a, b)| a.active != b.active) {
@@ -134,16 +137,41 @@ impl App {
         let wins: Vec<Win> = a.members().into_iter().map(Win).filter(|w| w.is_application_somewhere()).collect();
         if a.gid.is_none() && wins.len() > 1 {
             let (active, frame) = (a.active().map(Win), a.frame());
-            let (name, space) = (a.saved().name.clone(), a.saved().space.clone());
+            let (name, space, look) = (a.saved().name.clone(), a.saved().space.clone(), a.saved().look.clone());
             let frame = bring_into(frame, Monitor::at_rect(frame).work);
-            let gid = self.form(&wins, active, Some(frame));
+            let gid = self.form(&wins, active, Some(frame), look);
             if let Some(g) = gid.and_then(|id| self.index(id)) {
                 self.groups[g].name = name;
-                self.render(g);
+                self.give_back(i, g, &wins);
                 self.back_to_space(g, space.as_ref());
             }
             self.waiting[i].gid = gid;
         }
+    }
+
+    /// Gives back what the user had given to the tabs of awaited group `i`, now group `g`. A name or a color says something
+    /// about one window: it goes back only to a window recognized beyond doubt. A pin belongs to the place in the group.
+    fn give_back(&mut self, i: usize, g: usize, wins: &[Win]) {
+        let marked: Vec<(Win, Slot)> = self.waiting[i]
+            .found()
+            .filter(|(h, s)| wins.contains(&Win(*h)) && s.marks != Marks::default())
+            .map(|(h, s)| (Win(h), s.clone()))
+            .collect();
+        if marked.iter().any(|(_, s)| !s.marks.name.is_empty() || s.marks.tint.is_some()) {
+            let remembered: Vec<Slot> = self.waiting.iter().flat_map(|a| a.saved().slots.clone()).collect();
+            let all = win::applications().into_iter().chain(win::applications_elsewhere());
+            let open: Vec<Slot> = all.filter_map(slot).collect();
+            for (w, s) in &marked {
+                let sure = slot(*w).is_some_and(|now| session::beyond_doubt(s, &now, &remembered, &open));
+                if sure && self.reg.get(*w).is_some_and(|m| m.marks() == Marks::default()) {
+                    self.reg.mark(*w, &s.marks);
+                }
+            }
+        }
+        for (w, _) in marked.iter().filter(|m| m.1.marks.pinned) {
+            self.groups[g].tabs.pin(*w, true);
+        }
+        self.render(g);
     }
 
     /// A window hidden by its application (notification area) will take its place back when it returns.
@@ -203,7 +231,11 @@ impl App {
         let Some((i, at)) = found else { return };
         self.diary.note(&format!("awaited window is back: window {} {}", w.0, stem(&s.exe)));
         if let Some(g) = self.waiting[i].gid.and_then(|id| self.index(id)) {
+            let gid = self.groups[g].id;
             self.join_at(g, w, at);
+            if let Some(g) = self.group_of(w).filter(|&g| self.groups[g].id == gid) {
+                self.give_back(i, g, &[w]);
+            }
         } else {
             self.gather(i);
         }

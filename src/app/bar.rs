@@ -1,58 +1,115 @@
-//! Tab bar: layout, drawing, clicks and previews. Drag and drop is in [`drag`](super::drag).
+//! Tab bar: layout, drawing, clicks and previews. Drag and drop is in [`drag`](super::drag), bars that hide in
+//! [`hiding`](super::hiding).
 
 use super::*;
+use crate::model::bar::{Contents, LINE, reveal};
+use crate::model::look::{Emblem, Tint};
+use crate::model::selection::Pick;
+use crate::model::settings::CloseButton;
+use crate::platform::gfx::mix;
+use windows_sys::Win32::System::SystemServices::{MK_CONTROL, MK_SHIFT};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetDoubleClickTime;
 use windows_sys::Win32::UI::WindowsAndMessaging::SetWindowTextW;
 
 /// Time the pointer rests on a tab before its preview appears.
 const PREVIEW_MS: u32 = 450;
 
+/// What the bar shows of a window.
+#[derive(Debug, PartialEq)]
+struct TabFace {
+    win: Win,
+    look: Option<registry::Shown>,
+    tint: Option<Tint>,
+    chosen: bool,
+}
+
 /// Everything the drawing of the bar depends on. Same as before: nothing to redraw.
 #[derive(Debug, PartialEq)]
 pub(super) struct Drawn {
     size: (i32, i32, u32),
     theme: Theme,
-    bar: BarSize,
+    stance: Stance,
+    out: bool,
+    close: CloseButton,
     square: bool,
     name: String,
+    look: Look,
     first: usize,
     mark: Option<usize>,
-    /// Tab being carried away.
-    lifted: Option<Win>,
+    /// Tabs being carried away.
+    lifted: bool,
     hover: Option<Hit>,
     active: usize,
-    tabs: Vec<(Win, Option<(String, Instant)>)>,
+    pinned: usize,
+    tabs: Vec<TabFace>,
 }
 
 impl Group {
     pub(super) fn monitor(&self) -> Monitor {
         Monitor::at_rect(self.frame)
     }
+    /// True while a thin line stands for the bar.
+    pub(super) fn folded(&self) -> bool {
+        self.stance.hiding == Hiding::Always && !self.out
+    }
+    /// Window under which the inactive ones of the group go.
+    pub(super) fn floor(&self) -> Win {
+        if self.out { self.tabs.active() } else { self.bar }
+    }
     /// Clickable part of the bar, in its own coordinates.
-    pub(super) fn strip(&self, bar: BarSize) -> (Rect, u32) {
-        let dpi = self.monitor().dpi;
-        let w = self.canvas.as_ref().map_or(0, |c| c.w);
-        (Rect::new(0, 0, w, scale(bar.height(), dpi)), dpi)
+    pub(super) fn strip(&self) -> (Rect, u32) {
+        let m = self.monitor();
+        let (w, h) = self.canvas.as_ref().map_or((0, 0), |c| (c.w, c.h));
+        let all = Rect::new(0, 0, w, h);
+        if self.out {
+            return (all, m.dpi);
+        }
+        let n = self.stance.edge(m.dpi).thick;
+        let part = match self.stance.side {
+            Side::Top => Rect { b: n.min(h), ..all },
+            Side::Bottom => Rect { t: (h - n).max(0), ..all },
+            Side::Left => Rect { r: n.min(w), ..all },
+            Side::Right => Rect { l: (w - n).max(0), ..all },
+        };
+        (part, m.dpi)
     }
-    /// Width taken by the name, if the group has one.
-    pub(super) fn name_width(&self, bar: BarSize) -> Option<i32> {
-        let (strip, dpi) = self.strip(bar);
-        let c = self.canvas.as_ref().filter(|_| !self.name.is_empty())?;
-        Some((c.measure(&self.name, Face::Strong) + scale(20, dpi)).min(strip.w() / 4))
+    /// Width taken by the name and the icon, if the group has one of them.
+    pub(super) fn name_width(&self) -> Option<i32> {
+        let (strip, dpi) = self.strip();
+        let c = self.canvas.as_ref().filter(|_| !self.name.is_empty() || self.look.emblem.is_some())?;
+        let icon = if self.look.emblem.is_some() { scale(18, dpi) } else { 0 };
+        Some((c.measure(&self.name, Face::Strong) + icon + scale(20, dpi)).min(strip.w() / 4))
     }
-    pub(super) fn layout(&self, bar: BarSize) -> BarLayout {
-        let (strip, dpi) = self.strip(bar);
-        bar_layout(self.tabs.len(), self.tabs.active_index(), self.first, self.name_width(bar), strip, dpi)
+    pub(super) fn layout(&self) -> BarLayout {
+        let (strip, dpi) = self.strip();
+        if self.folded() {
+            return BarLayout::default();
+        }
+        Contents {
+            count: self.tabs.len(),
+            pinned: self.tabs.pinned(),
+            active: self.tabs.active_index(),
+            first: self.first,
+            name: self.name_width(),
+            vertical: self.stance.side.vertical(),
+            size: self.stance.shown(self.out),
+        }
+        .layout(strip, dpi)
     }
-    pub(super) fn hit(&self, bar: BarSize, x: i32, y: i32) -> Option<Hit> {
-        let (strip, dpi) = self.strip(bar);
+    /// True if tab `i`, shown at `r`, has room for a close button beside its icon and a part of its title.
+    fn closable(&self, i: usize, r: Rect, dpi: u32) -> bool {
+        r.w() > scale(80, dpi) && i >= self.tabs.pinned()
+    }
+    pub(super) fn hit(&self, x: i32, y: i32, close: CloseButton) -> Option<Hit> {
+        let (strip, dpi) = self.strip();
         if !strip.contains(x, y) {
             return None;
         }
-        let l = self.layout(bar);
+        let l = self.layout();
         let inside = |r: Option<Rect>| r.is_some_and(|r| r.contains(x, y));
         Some(if let Some((i, r)) = l.tab_at(x, y).and_then(|i| Some((i, l.tab(i)?))) {
-            if closable(r, dpi) && x >= r.r - scale(28, dpi) { Hit::Close(i) } else { Hit::Tab(i) }
+            let cross = close != CloseButton::Never && self.closable(i, r, dpi) && x >= r.r - scale(28, dpi);
+            if cross { Hit::Close(i) } else { Hit::Tab(i) }
         } else if inside(l.name) {
             Hit::Name
         } else if inside(l.more) {
@@ -63,11 +120,23 @@ impl Group {
             Hit::Empty
         })
     }
-}
-
-/// True if a tab has room for a close button beside its icon and a part of its title.
-fn closable(tab: Rect, dpi: u32) -> bool {
-    tab.w() > scale(80, dpi)
+    /// Place of the bar around the windows, which show at `under`.
+    fn bar_place(&self, under: Rect) -> Rect {
+        let m = self.monitor();
+        let edge = self.stance.edge(m.dpi);
+        if !self.out {
+            return edge.beside(under, scale(TUCK, m.dpi));
+        }
+        let out = self.stance.out(m.dpi);
+        let beside = out.beside(under, 0);
+        // Beside the windows if the screen has room there: over them, it would hide their own buttons. A column of icons
+        // stays where it is, so that nothing slides under the pointer.
+        if self.stance.hiding == Hiding::Always && m.work.covers(beside) {
+            beside
+        } else {
+            out.inside(edge.outer(under))
+        }
+    }
 }
 
 impl App {
@@ -83,8 +152,11 @@ impl App {
         let bar = self.groups[g].bar;
         if shown {
             self.refresh(g);
-        } else if self.drag.is_none() {
-            self.card = None;
+        } else {
+            self.groups[g].out = false;
+            if self.drag.is_none() {
+                self.card = None;
+            }
         }
         // SAFETY: window of this thread.
         unsafe { ShowWindow(bar.hwnd(), if shown { SW_SHOWNOACTIVATE } else { SW_HIDE }) };
@@ -107,8 +179,8 @@ impl App {
             under = v;
         }
         let dpi = gr.monitor().dpi;
-        let r = Rect::new(under.l, under.t - self.bar_height(dpi), under.r, under.t + scale(TUCK, dpi));
-        let bar = gr.bar;
+        let r = gr.bar_place(under);
+        let (bar, out) = (gr.bar, gr.out);
         let resized = gr.canvas.as_ref().is_none_or(|c| (c.w, c.h, c.dpi) != (r.w(), r.h(), dpi));
         if resized {
             match self.groups[g].canvas.as_mut().filter(|c| c.dpi == dpi) {
@@ -118,7 +190,7 @@ impl App {
         }
         // Resized, the bar takes its new place with its new image, then only its rank may change.
         self.draw(g, resized.then_some((r.l, r.t)));
-        bar.place_own(r, ZOrder::Below(active));
+        bar.place_own(r, if out { ZOrder::Front } else { ZOrder::Below(active) });
     }
 
     /// Keeps the neighbouring tab just under the active one: if the active application goes away, Windows
@@ -126,7 +198,7 @@ impl App {
     pub(super) fn stack_heir(&self, g: usize) {
         let gr = &self.groups[g];
         if let Some(w) = gr.tabs.heir().filter(|w| gr.bar_shown && !w.minimized()) {
-            w.stack_below(gr.bar);
+            w.stack_below(gr.floor());
         }
     }
 
@@ -134,111 +206,89 @@ impl App {
         self.draw(g, None);
     }
 
+    /// Color of a tab: its own, or that of its application.
+    pub(super) fn tint_of(&self, w: Win) -> Option<Tint> {
+        let m = self.reg.get(w)?;
+        m.tint.or_else(|| self.settings.app_tint(&m.exe))
+    }
+
     /// Draws the bar if it looks different from last time, and places it at `at` in the same step.
     fn draw(&mut self, g: usize, at: Option<(i32, i32)>) {
         let th = self.theme;
-        let lifted = match self.drag {
-            Some(Drag::Tab { win, out: true, .. }) => Some(win),
-            _ => None,
-        };
+        let lifted = matches!(self.drag, Some(Drag::Tab { win, out: true, .. })
+            if self.groups[g].tabs.position(win).is_some());
+        let tabs: Vec<TabFace> = self.groups[g]
+            .tabs
+            .items()
+            .iter()
+            .map(|&win| TabFace {
+                win,
+                look: self.reg.get(win).map(Member::shown),
+                tint: self.tint_of(win),
+                chosen: self.selected.contains(win),
+            })
+            .collect();
         let gr = &mut self.groups[g];
-        let (strip, dpi) = gr.strip(self.settings.bar);
-        let s = |v| scale(v, dpi);
-        // In a compact bar, the space above the tabs shrinks first.
-        let gap = if self.settings.bar == BarSize::Compact { 2 } else { 5 };
-        let square = gr.maximized.is_some();
+        let (strip, dpi) = gr.strip();
         let active = gr.tabs.active_index();
         let Some(size) = gr.canvas.as_ref().map(|c| (c.w, c.h, dpi)) else { return };
+        let mut layout = gr.layout();
         // The active tab is brought into view when it changes, not when the user scrolls away from it.
-        if gr.drawn.as_ref().is_none_or(|d| (d.active, d.tabs.len(), d.size) != (active, gr.tabs.len(), size)) {
-            gr.first = reveal(gr.first, gr.layout(self.settings.bar).tabs.len(), active);
+        if !gr.folded()
+            && active >= layout.fixed
+            && gr.drawn.as_ref().is_none_or(|d| (d.active, d.tabs.len(), d.size) != (active, tabs.len(), size))
+        {
+            gr.first = reveal(gr.first, layout.scrolled(), active - layout.fixed);
+            layout = gr.layout();
         }
-        let layout = gr.layout(self.settings.bar);
-        gr.first = layout.first;
+        if !gr.folded() {
+            gr.first = layout.first;
+        }
         let face = Drawn {
             size,
             theme: th,
-            bar: self.settings.bar,
-            square,
+            stance: gr.stance,
+            out: gr.out,
+            close: self.settings.close_button,
+            square: gr.maximized.is_some(),
             name: gr.name.clone(),
+            look: gr.look.clone(),
             first: gr.first,
             mark: gr.mark,
-            lifted: lifted.filter(|&w| gr.tabs.position(w).is_some()),
+            lifted,
             hover: gr.hover,
             active,
-            tabs: gr.tabs.items().iter().map(|w| (*w, self.reg.get(*w).map(Member::look))).collect(),
+            pinned: gr.tabs.pinned(),
+            tabs,
         };
         if at.is_none() && gr.drawn.as_ref() == Some(&face) {
             return;
         }
-        let lifted = face.lifted;
-        gr.drawn = Some(face);
         self.stats.renders += 1;
+        let icons: Vec<Option<&icon::Icon>> =
+            face.tabs.iter().map(|t| self.reg.get(t.win).and_then(|m| m.icon.as_ref())).collect();
         let Some(c) = gr.canvas.as_mut() else { return };
-        let whole = Rect::new(0, 0, c.w, c.h);
-        c.fill(whole, 0, 0, th.bar);
-        // Everything is centered in the part of the tabs, not in the whole bar.
-        let mid = s(gap) + (strip.h() - s(gap)) / 2;
-        let button = |r: Rect| Rect::new(r.l + s(6), mid - s(12), r.r - s(6), mid + s(12));
-        if let Some(r) = layout.name {
-            if gr.hover == Some(Hit::Name) {
-                c.fill(Rect::new(r.l, mid - s(12), r.r, mid + s(12)), s(5), s(5), th.hover);
-            }
-            let inner = Rect::new(r.l + s(10), r.t + s(gap), r.r - s(6), r.b);
-            c.text(&gr.name, inner, Face::Strong, Align::Left, th.text);
+        let mut pen = Pen { c, th, dpi, strip, face: &face };
+        if gr.stance.hiding == Hiding::Always && !gr.out {
+            pen.line();
+        } else {
+            pen.bar(&layout, &icons);
         }
-        for (i, r) in layout.tabs.iter().enumerate().map(|(i, r)| (i + layout.first, *r)) {
-            let w = gr.tabs.items()[i];
-            let hover = matches!(gr.hover, Some(Hit::Tab(h) | Hit::Close(h)) if h == i);
-            if i == active {
-                c.fill(Rect::new(r.l, r.t + s(gap), r.r, c.h), s(8), 0, th.tab);
-            } else if hover {
-                c.fill(Rect::new(r.l + s(2), r.t + s(gap + 1), r.r - s(2), r.b - s(3)), s(6), s(6), th.hover);
-            } else if i + 1 != active {
-                c.fill(Rect::new(r.r - 1, mid - s(8), r.r, mid + s(8)), 0, 0, th.line);
-            }
-            let Some(look) = self.reg.get(w) else { continue };
-            if i == active {
-                // Same mark as in the lists of Windows 11: a short line in the accent color.
-                c.fill(Rect::new(r.l + s(4), mid - s(7), r.l + s(7), mid + s(7)), 1, 1, th.accent);
-            }
-            let wide = closable(r, dpi);
-            // A tab reduced to its icon has it in the middle.
-            let left = if r.w() < s(56) { r.l + (r.w() - s(16)) / 2 } else { r.l + s(12) };
-            c.icon(look.icon.as_ref(), left, mid - s(8), s(16));
-            let cross = wide && (hover || i == active);
-            let end = if cross { r.r - s(28) } else { r.r - s(8) };
-            let ink = if i == active && lifted != Some(w) { th.text } else { th.dim };
-            c.text(&look.title, Rect::new(r.l + s(36), r.t + s(gap), end, r.b), Face::Text, Align::Left, ink);
-            if cross {
-                let x = Rect::new(r.r - s(26), mid - s(10), r.r - s(6), mid + s(10));
-                if gr.hover == Some(Hit::Close(i)) {
-                    c.fill(x, s(4), s(4), th.line);
-                }
-                c.text("\u{e711}", x, Face::Symbol, Align::Center, ink);
-            }
-        }
-        for (r, hit, glyph) in [(layout.more, Hit::More, "\u{e70d}"), (Some(layout.plus), Hit::Plus, "\u{e710}")] {
-            let Some(r) = r.map(button) else { continue };
-            if gr.hover == Some(hit) {
-                c.fill(r, s(5), s(5), th.hover);
-            }
-            c.text(glyph, r, Face::Symbol, Align::Center, th.dim);
-        }
-        if let Some(i) = gr.mark {
-            let x = layout.gap(i).clamp(s(2), c.w - s(2));
-            c.fill(Rect::new(x - s(2), s(gap), x + s(2), strip.b - s(2)), s(2), s(2), th.accent);
-        }
-        c.present(gr.bar, at, whole, if square { 0 } else { s(8) }, 0);
+        pen.present(gr.bar, at);
+        gr.drawn = Some(face);
         self.speak(g);
     }
 
     /// Gives the bar a text that screen readers find: they cannot read a drawing.
     fn speak(&mut self, g: usize) {
         let gr = &self.groups[g];
-        let title = self.reg.get(gr.tabs.active()).map_or("", |m| &m.title);
+        let active = gr.tabs.active();
+        let title = self.reg.get(active).map_or("", Member::called);
         let (i, n) = (gr.tabs.active_index() + 1, gr.tabs.len());
-        let text = format!("TabSpace, {}: tab {i} of {n}, {title}", self.label(g));
+        let pinned = if gr.tabs.is_pinned(active) { ", pinned" } else { "" };
+        let chosen = gr.tabs.items().iter().filter(|w| self.selected.contains(**w)).count();
+        let chosen = if chosen == 0 { String::new() } else { format!(", {chosen} selected") };
+        let text = format!("TabSpace, {}: tab {i} of {n}{pinned}{chosen}, {title}", self.label(g));
         if gr.spoken != text {
             // SAFETY: zero-terminated text, window of this thread.
             unsafe { SetWindowTextW(gr.bar.hwnd(), wide(&text).as_ptr()) };
@@ -248,9 +298,20 @@ impl App {
 
     // --- Mouse -------------------------------------------------------------------------------
 
-    pub(super) fn on_bar(&mut self, m: u32, bar: Win, (x, y): (i32, i32), (cx, cy): (i32, i32)) -> Option<Menu> {
+    /// `held`: keys and buttons held, as Windows gives them with the message.
+    pub(super) fn on_bar(
+        &mut self,
+        m: u32,
+        bar: Win,
+        (x, y): (i32, i32),
+        (cx, cy): (i32, i32),
+        held: u32,
+    ) -> Option<Menu> {
         let g = self.groups.iter().position(|g| g.bar == bar)?;
-        let hit = self.groups[g].hit(self.settings.bar, x, y);
+        if self.pointer_on_bar(g, m) {
+            return None;
+        }
+        let hit = self.groups[g].hit(x, y, self.settings.close_button);
         let gid = self.groups[g].id;
         if matches!(m, WM_LBUTTONDOWN | WM_MBUTTONDOWN | WM_RBUTTONUP) {
             self.pressed = None;
@@ -260,11 +321,19 @@ impl App {
             unsafe { KillTimer(self.control.hwnd(), Shared::Preview as usize) };
             self.end_rename(true);
         }
+        let pick = Pick::of(held & MK_CONTROL != 0, held & MK_SHIFT != 0);
+        if m == WM_LBUTTONDOWN && (pick.is_some() || !matches!(hit, Some(Hit::Tab(_) | Hit::Name))) {
+            self.named = None;
+        }
         let tab = |i: usize| self.groups[g].tabs.items()[i];
         match (m, hit) {
             (WM_MOUSEMOVE | WM_MOUSELEAVE, _) => {
                 bar.allow_activation(m == WM_MOUSEMOVE && shell_panel_in_front());
                 self.hover(g, if m == WM_MOUSELEAVE { None } else { hit });
+            }
+            (WM_LBUTTONDOWN, Some(Hit::Tab(i) | Hit::Close(i))) if pick.is_some() => {
+                let w = tab(i);
+                pick.into_iter().for_each(|p| self.choose(w, p));
             }
             // As everywhere in Windows, the close button acts on release, and only if the press
             // started on it: a tab that slides under the pointer must not be closed.
@@ -276,22 +345,25 @@ impl App {
                 }
             }
             (WM_LBUTTONDOWN, Some(Hit::Plus)) => self.open_picker(Some(gid), &[]),
+            (WM_RBUTTONUP, Some(Hit::Plus)) => return Some(Menu::Plus(gid)),
             (WM_LBUTTONDOWN, Some(Hit::More)) => return Some(Menu::Tabs(gid)),
             (WM_LBUTTONDOWN, Some(Hit::Tab(i))) => {
                 let win = tab(i);
+                // Twice on a tab in use. If another window came to the front in between, the user is coming back to this one.
+                let again = self.pressed_twice(win) && win::foreground() == win;
+                // Pressed again, one of the chosen tabs may be about to take the others along.
+                if !self.selected.contains(win) {
+                    self.unselect();
+                }
                 self.select(g, win);
-                self.start_drag(Drag::Tab { gid, win, x: cx, y: cy, home: i, moving: false, out: false });
+                self.order = self.groups[g].tabs.items().to_vec();
+                self.start_drag(Drag::Tab { gid, win, x: cx, y: cy, moving: false, out: false, again });
             }
             (WM_LBUTTONDOWN, Some(h)) => {
-                // SAFETY: call without argument.
-                let quick = Duration::from_millis(unsafe { GetDoubleClickTime() }.into());
-                let again = self.named.take().is_some_and(|(b, t)| b == bar && t.elapsed() < quick);
-                if h == Hit::Name {
-                    if again {
-                        self.rename(g);
-                        return None;
-                    }
-                    self.named = Some((bar, Instant::now()));
+                self.unselect();
+                if h == Hit::Name && self.pressed_twice(bar) {
+                    self.rename(g);
+                    return None;
                 }
                 let active = self.groups[g].tabs.active();
                 self.select(g, active);
@@ -306,15 +378,33 @@ impl App {
             (WM_MBUTTONDOWN, Some(Hit::Tab(i) | Hit::Close(i))) => self.pressed = Some(tab(i)),
             (WM_MBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => {
                 let w = tab(i);
-                if self.pressed.take() == Some(w) {
+                // Too easy to press by mistake for a tab the user wants to keep.
+                if self.pressed.take() == Some(w) && !self.groups[g].tabs.is_pinned(w) {
                     self.reg.close(w, Asked::MiddleClick);
                 }
             }
-            (WM_RBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => return Some(Menu::Tab(gid, tab(i))),
+            (WM_RBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => {
+                let w = tab(i);
+                if !self.selected.contains(w) {
+                    self.unselect();
+                }
+                return Some(Menu::Tab(gid, w));
+            }
             (WM_RBUTTONUP, _) => return Some(Menu::Tab(gid, self.groups[g].tabs.active())),
             _ => {}
         }
         None
+    }
+
+    /// True if `what`, a tab or the name of a bar, was already pressed a moment ago.
+    fn pressed_twice(&mut self, what: Win) -> bool {
+        // SAFETY: call without argument.
+        let quick = Duration::from_millis(unsafe { GetDoubleClickTime() }.into());
+        let again = self.named.take().is_some_and(|(b, t)| b == what && t.elapsed() < quick);
+        if !again {
+            self.named = Some((what, Instant::now()));
+        }
+        again
     }
 
     fn hover(&mut self, g: usize, hover: Option<Hit>) {
@@ -324,10 +414,8 @@ impl App {
             return;
         }
         if before.is_none() {
-            let size = mem::size_of::<TRACKMOUSEEVENT>() as u32;
-            let mut t = TRACKMOUSEEVENT { cbSize: size, dwFlags: TME_LEAVE, hwndTrack: gr.bar.hwnd(), dwHoverTime: 0 };
-            // SAFETY: complete structure, window of this thread.
-            unsafe { TrackMouseEvent(&mut t) };
+            let bar = gr.bar;
+            track_leave(bar);
         }
         self.render(g);
         match self.previewed(g) {
@@ -346,7 +434,7 @@ impl App {
         (self.settings.previews && self.drag.is_none() && w != gr.tabs.active()).then_some((i, w))
     }
 
-    /// The pointer has rested on a tab: shows its window in a card under the bar.
+    /// The pointer has rested on a tab: shows its window in a card beside the bar.
     pub(super) fn preview(&mut self) {
         let Some((g, i, w)) = (0..self.groups.len()).find_map(|g| self.previewed(g).map(|(i, w)| (g, i, w))) else {
             return;
@@ -355,13 +443,20 @@ impl App {
             return;
         }
         let gr = &self.groups[g];
-        let (strip, dpi) = gr.strip(self.settings.bar);
-        let (Some(bar), Some(r), Some(m)) = (gr.bar.rect(), gr.layout(self.settings.bar).tab(i), self.reg.get(w))
-        else {
-            return;
+        let (strip, dpi) = gr.strip();
+        let (Some(bar), Some(r), Some(m)) = (gr.bar.rect(), gr.layout().tab(i), self.reg.get(w)) else { return };
+        // The own title of a window named by the user is never lost.
+        let note = if m.name.is_empty() { "" } else { &m.title };
+        let card = Card::new(w, (m.icon.as_ref(), m.called()), note, dpi, self.theme, Picture::Live);
+        let (strip, r, (cw, ch)) = (strip.offset(bar.l, bar.t), r.offset(bar.l, bar.t), card.size());
+        let gap = scale(6, dpi);
+        let (x, y) = match gr.stance.side {
+            Side::Top => (r.l, strip.b + gap),
+            Side::Bottom => (r.l, strip.t - gap - ch),
+            Side::Left => (strip.r + gap, r.t),
+            Side::Right => (strip.l - gap - cw, r.t),
         };
-        let card = Card::new(w, (m.icon.as_ref(), &m.title), "", dpi, self.theme, Picture::Live);
-        card.place(bar.l + r.l, bar.t + strip.h() + scale(6, dpi));
+        card.place(x, y);
         self.card = Some(card);
     }
 
@@ -369,15 +464,277 @@ impl App {
     pub(super) fn scroll(&mut self, bar: Win, up: i32) {
         let Some(g) = self.groups.iter().position(|g| g.bar == bar) else { return };
         let gr = &mut self.groups[g];
-        let last = gr.tabs.len() - gr.layout(self.settings.bar).tabs.len();
+        if gr.folded() {
+            return;
+        }
+        let last = gr.tabs.len() - gr.layout().tabs.len();
         gr.first = if up > 0 { gr.first.saturating_sub(1) } else { (gr.first + 1).min(last) };
         self.card = None;
         self.render(g);
     }
 
+    /// Group in use, for the keyboard: never one that is not on screen.
+    pub(super) fn front_group(&self) -> Option<usize> {
+        let front = root_owner(win::foreground());
+        self.group_of(front).filter(|_| !front.cloaked())
+    }
+
     /// The list of all the tabs of the group in use, for the keyboard.
     pub(super) fn list_tabs(&self) -> Option<Menu> {
-        let g = self.group_of(root_owner(win::foreground()))?;
-        Some(Menu::Tabs(self.groups[g].id))
+        Some(Menu::Tabs(self.groups[self.front_group()?].id))
+    }
+}
+
+/// Asks Windows to say when the pointer leaves a bar.
+pub(super) fn track_leave(bar: Win) {
+    let size = mem::size_of::<TRACKMOUSEEVENT>() as u32;
+    let mut t = TRACKMOUSEEVENT { cbSize: size, dwFlags: TME_LEAVE, hwndTrack: bar.hwnd(), dwHoverTime: 0 };
+    // SAFETY: complete structure, window of this thread.
+    unsafe { TrackMouseEvent(&mut t) };
+}
+
+/// Draws one bar.
+struct Pen<'a> {
+    c: &'a mut Canvas,
+    th: Theme,
+    dpi: u32,
+    strip: Rect,
+    face: &'a Drawn,
+}
+
+impl Pen<'_> {
+    fn s(&self, v: i32) -> i32 {
+        scale(v, self.dpi)
+    }
+    fn whole(&self) -> Rect {
+        Rect::new(0, 0, self.c.w, self.c.h)
+    }
+    /// A color chosen by the user, as it is seen best on this theme.
+    fn ink(&self, t: Tint) -> u32 {
+        t.rgb(self.th.is_dark())
+    }
+
+    /// Hidden bar.
+    fn line(&mut self) {
+        let color = self.face.look.tint.map_or(self.th.dim, |t| self.ink(t));
+        self.c.fill(self.whole(), 0, 0, self.th.bar);
+        // The part that feels the pointer.
+        let all = Edge { side: self.face.stance.side, thick: self.s(LINE) }.inside(self.strip);
+        let two = self.s(2);
+        let inner = if self.face.stance.side.vertical() {
+            Rect::new(all.l + two, all.t, all.r - two, all.b)
+        } else {
+            Rect::new(all.l, all.t + two, all.r, all.b - two)
+        };
+        self.c.fill(inner, 0, 0, color);
+    }
+
+    /// Part of `r` left once the air along the outer side of the bar is taken away.
+    fn cell(&self, r: Rect) -> Rect {
+        // In a compact bar, the space around the tabs shrinks first.
+        let gap = self.s(if self.face.stance.size == BarSize::Compact { 2 } else { 5 });
+        let (four, one) = (self.s(4), self.s(1));
+        match self.face.stance.side {
+            Side::Top => Rect { t: r.t + gap, ..r },
+            Side::Bottom => Rect { b: r.b - gap, ..r },
+            Side::Left => Rect::new(r.l + four, r.t + one, r.r, r.b - one),
+            Side::Right => Rect::new(r.l, r.t + one, r.r - four, r.b - one),
+        }
+    }
+
+    fn bar(&mut self, layout: &BarLayout, icons: &[Option<&icon::Icon>]) {
+        let (th, face) = (self.th, self.face);
+        self.c.fill(self.whole(), 0, 0, th.bar);
+        if let Some(t) = face.look.tint {
+            // The whole outer side: the group is seen from far, whatever its name.
+            let edge = Edge { side: face.stance.side, thick: self.s(2) };
+            let ink = self.ink(t);
+            self.c.fill(edge.inside(self.strip), 0, 0, ink);
+        }
+        if let Some(r) = layout.name {
+            self.name(r);
+        }
+        for &(i, r) in &layout.tabs {
+            self.tab(i, r, icons.get(i).copied().flatten());
+        }
+        if layout.fixed > 0 && layout.fixed < face.tabs.len() {
+            // End of the pinned tabs.
+            let at = layout.tab(layout.fixed - 1).unwrap_or_default();
+            let r = if layout.vertical {
+                Rect::new(at.l + self.s(8), at.b - 1, at.r - self.s(8), at.b + 1)
+            } else {
+                let cell = self.cell(at);
+                Rect::new(at.r - 1, cell.t + self.s(4), at.r + 1, cell.b - self.s(4))
+            };
+            self.c.fill(r, 0, 0, th.dim);
+        }
+        for (r, hit, glyph) in [(layout.more, Hit::More, "\u{e70d}"), (Some(layout.plus), Hit::Plus, "\u{e710}")] {
+            let Some(r) = r.map(|r| self.button(r)) else { continue };
+            if face.hover == Some(hit) {
+                let five = self.s(5);
+                self.c.fill(r, five, five, th.hover);
+            }
+            self.c.text(glyph, r, Face::Symbol, Align::Center, th.dim);
+        }
+        if face.look.on_top {
+            let (p, n) = (layout.plus, self.s(24));
+            let r = if layout.vertical { Rect { t: p.b, b: p.b + n, ..p } } else { Rect { l: p.r, r: p.r + n, ..p } };
+            let r = self.button(r);
+            self.c.text("\u{e74a}", r, Face::Symbol, Align::Center, th.dim);
+        }
+        if let Some(i) = face.mark {
+            let (at, two, strip) = (layout.gap(i), self.s(2), self.strip);
+            let r = if layout.vertical {
+                let y = at.clamp(strip.t + two, strip.b - two);
+                Rect::new(strip.l + self.s(4), y - two, strip.r - self.s(4), y + two)
+            } else {
+                let (x, cell) = (at.clamp(strip.l + two, strip.r - two), self.cell(strip));
+                Rect::new(x - two, cell.t, x + two, cell.b - two)
+            };
+            self.c.fill(r, two, two, th.accent);
+        }
+    }
+
+    /// Everything is centered in the part of the tabs, not in the whole bar.
+    fn button(&self, r: Rect) -> Rect {
+        let (cell, six, half) = (self.cell(r), self.s(6), self.s(12));
+        let mid = (cell.t + cell.b) / 2;
+        Rect::new(r.l + six, mid - half, r.r - six, mid + half)
+    }
+
+    fn name(&mut self, r: Rect) {
+        let (th, face) = (self.th, self.face);
+        if face.hover == Some(Hit::Name) {
+            let (cell, five, half) = (self.cell(r), self.s(5), self.s(12));
+            let mid = (cell.t + cell.b) / 2;
+            self.c.fill(Rect::new(r.l, mid - half, r.r, mid + half), five, five, th.hover);
+        }
+        let ink = face.look.tint.map_or(th.text, |t| self.ink(t));
+        let cell = self.cell(r);
+        if r.w() < self.s(60) && face.stance.side.vertical() {
+            // No room for a name: its icon, or its first letter.
+            return match (face.look.emblem.map(Emblem::glyph), face.name.chars().next()) {
+                (Some(g), _) => self.c.text(g, cell, Face::Symbol, Align::Center, ink),
+                (None, Some(c)) => self.c.text(&c.to_uppercase().to_string(), cell, Face::Strong, Align::Center, ink),
+                _ => {}
+            };
+        }
+        let mut inner = Rect::new(cell.l + self.s(10), cell.t, cell.r - self.s(6), cell.b);
+        if let Some(e) = face.look.emblem {
+            let w = self.s(14);
+            self.c.text(e.glyph(), Rect { r: inner.l + w, ..inner }, Face::Symbol, Align::Center, ink);
+            inner.l += self.s(18);
+        }
+        self.c.text(&face.name, inner, Face::Strong, Align::Left, ink);
+    }
+
+    fn tab(&mut self, i: usize, r: Rect, icon: Option<&icon::Icon>) {
+        let (th, face, dpi) = (self.th, self.face, self.dpi);
+        let s = |v| scale(v, dpi);
+        let t = &face.tabs[i];
+        let (cell, vertical) = (self.cell(r), face.stance.side.vertical());
+        let mid = (cell.t + cell.b) / 2;
+        let (active, pinned) = (i == face.active, i < face.pinned);
+        let hover = matches!(face.hover, Some(Hit::Tab(h) | Hit::Close(h)) if h == i);
+        // The active tab goes on into its window.
+        let (shape, top, bottom) = match face.stance.side {
+            _ if !active => {
+                let inner =
+                    if vertical { cell } else { Rect::new(r.l + s(2), cell.t + s(1), r.r - s(2), cell.b - s(3)) };
+                (inner, s(6), s(6))
+            }
+            Side::Top => (Rect { b: self.c.h, ..cell }, s(8), 0),
+            Side::Bottom => (Rect { t: 0, ..cell }, 0, s(8)),
+            Side::Left => (Rect { r: self.c.w + s(8), ..cell }, s(6), s(6)),
+            Side::Right => (Rect { l: -s(8), ..cell }, s(6), s(6)),
+        };
+        let back = if active { th.tab } else { th.hover };
+        if t.chosen {
+            // Its outline cannot be taken for the active tab nor for the one under the pointer.
+            self.c.fill(shape, top, bottom, th.accent);
+            let n = s(1).max(1);
+            let inner = Rect::new(shape.l + n, shape.t + n, shape.r - n, shape.b - n);
+            self.c.fill(inner, (top - n).max(0), (bottom - n).max(0), mix(back, th.accent, 40));
+        } else if active || hover {
+            self.c.fill(shape, top, bottom, back);
+        } else if !vertical && i + 1 != face.active {
+            self.c.fill(Rect::new(r.r - 1, mid - s(8), r.r, mid + s(8)), 0, 0, th.line);
+        }
+        if let Some(tint) = t.tint {
+            // Along the outer side, where the mark of the active tab never is.
+            let line = Edge { side: face.stance.side, thick: s(3) }.inside(cell);
+            let line = if vertical {
+                Rect { t: line.t + s(6), b: line.b - s(6), ..line }
+            } else {
+                Rect { l: line.l + s(8), r: line.r - s(8), ..line }
+            };
+            let ink = self.ink(tint);
+            self.c.fill(line, 1, 1, ink);
+        }
+        let Some(look) = &t.look else { return };
+        if active {
+            // Same mark as in the lists of Windows 11: a short line in the accent color.
+            self.c.fill(Rect::new(cell.l + s(4), mid - s(7), cell.l + s(7), mid + s(7)), 1, 1, th.accent);
+        }
+        // A tab reduced to its icon has it in the middle.
+        let narrow = r.w() < s(56);
+        let left = if narrow { cell.l + (cell.w() - s(16)) / 2 } else { cell.l + s(12) };
+        self.c.icon(icon, left, mid - s(8), s(16));
+        let ink = if active && !face.lifted { th.text } else { th.dim };
+        if pinned {
+            let at = if narrow {
+                Rect::new(left + s(9), mid + s(1), left + s(21), mid + s(13))
+            } else {
+                Rect::new(cell.r - s(26), mid - s(10), cell.r - s(6), mid + s(10))
+            };
+            self.c.text("\u{e840}", at, Face::Symbol, Align::Center, ink);
+        }
+        if narrow {
+            return;
+        }
+        let wide = !pinned && r.w() > s(80);
+        let cross = wide
+            && match face.close {
+                CloseButton::Active => hover || active,
+                CloseButton::Hover => hover,
+                CloseButton::Never => false,
+            };
+        let end = if cross || pinned { r.r - s(28) } else { r.r - s(8) };
+        let text = Rect::new(cell.l + s(36), cell.t, end, cell.b);
+        if look.name.is_empty() {
+            self.c.text(&look.title, text, Face::Text, Align::Left, ink);
+        } else {
+            self.c.text(&look.name, text, Face::Strong, Align::Left, ink);
+            // The own title of the window follows if there is room: nobody forgets what is behind a name.
+            let after = text.l + self.c.measure(&look.name, Face::Strong) + s(8);
+            if text.r - after > s(48) {
+                self.c.text(&look.title, Rect { l: after, ..text }, Face::Text, Align::Left, mix(back, th.dim, 200));
+            }
+        }
+        if cross {
+            let x = Rect::new(r.r - s(26), mid - s(10), r.r - s(6), mid + s(10));
+            if face.hover == Some(Hit::Close(i)) {
+                self.c.fill(x, s(4), s(4), th.line);
+            }
+            self.c.text("\u{e711}", x, Face::Symbol, Align::Center, ink);
+        }
+    }
+
+    fn present(&mut self, bar: Win, at: Option<(i32, i32)>) {
+        let (all, n, face) = (self.whole(), self.s(8), self.face);
+        if face.square || self.strip.w().min(self.strip.h()) <= n {
+            return self.c.present(bar, at, all, 0, 0);
+        }
+        if face.out {
+            return self.c.present(bar, at, all, n, n);
+        }
+        let (shape, top, bottom) = match face.stance.side {
+            Side::Top => (all, n, 0),
+            Side::Bottom => (all, 0, n),
+            // Round on the outer side only: the other one goes under the windows.
+            Side::Left => (Rect { r: all.r + n, ..all }, n, n),
+            Side::Right => (Rect { l: all.l - n, ..all }, n, n),
+        };
+        self.c.present(bar, at, shape, top, bottom);
     }
 }

@@ -17,6 +17,10 @@ impl App {
         } else if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
             w.place(frame, ZOrder::Keep);
         }
+        // Another tab than the chosen ones: they were chosen for nothing.
+        if !self.selected.contains(w) {
+            self.unselect();
+        }
         let done = w.activate();
         self.groups[g].bar.allow_activation(false);
         if !done && win::foreground() != w {
@@ -163,7 +167,7 @@ impl App {
                 frame
             };
             if away || w.visible_rect() != Some(target) {
-                w.place(target, if w == active { ZOrder::Keep } else { ZOrder::Below(gr.bar) });
+                w.place(target, if w == active { ZOrder::Keep } else { ZOrder::Below(gr.floor()) });
             }
         }
         self.refresh(g);
@@ -213,7 +217,7 @@ impl App {
         } else {
             v
         };
-        let (now, bar, resized) = (gr.frame, gr.bar, (gr.frame.w(), gr.frame.h()) != (old.w(), old.h()));
+        let (now, floor, resized) = (gr.frame, gr.floor(), (gr.frame.w(), gr.frame.h()) != (old.w(), old.h()));
         if now != old {
             if gr.parked.is_some() {
                 // Nothing to bring along: `align` places the others at the end.
@@ -224,7 +228,7 @@ impl App {
             } else {
                 for &w in self.groups[g].tabs.items() {
                     if w != active && !w.hung() && !self.reg.rigid(w) {
-                        w.place(now, ZOrder::Below(bar));
+                        w.place(now, ZOrder::Below(floor));
                         self.stats.moves.requests += 1;
                     }
                 }
@@ -282,8 +286,8 @@ impl App {
         let gr = &self.groups[g];
         let Some(v) = active.visible_rect() else { return };
         let m = Monitor::at_rect(v);
-        let (bar, zoomed) = (self.bar_height(m.dpi), active.zoomed());
-        let full = filled(m.work, bar);
+        let (bar, zoomed) = (gr.stance.edge(m.dpi), active.zoomed());
+        let full = bar.inner(m.work);
         let mut leaving = None;
         let (maximized, frame) = match gr.maximized {
             None if zoomed => {
@@ -304,10 +308,9 @@ impl App {
             Some(x) if x.owner != Some(active) && v.close_to(full, 1) => (Some(x), full),
             _ if self.reg.rigid(active) => (None, gr.frame),
             _ if gr.settling => (None, gr.frame),
-            // Window just snapped: the bar fits inside the cell, without overflowing onto the one
-            // above.
-            _ if snapped && v.t != gr.settled.t => (None, Rect { t: v.t + bar, ..v }),
-            _ => (None, fit_below_bar(v, m.work, bar)),
+            // Window just snapped: the bar fits inside the cell, without overflowing onto the next one.
+            _ if snapped && bar.of(v) != bar.of(gr.settled) => (None, bar.inner(v)),
+            _ => (None, bar.fit(v, m.work)),
         };
         let gr = &mut self.groups[g];
         gr.settled = frame;
@@ -326,7 +329,7 @@ impl App {
     fn uncover(&self, g: usize) {
         let gr = &self.groups[g];
         for w in win::above(gr.tabs.active()).filter(|&w| gr.tabs.position(w).is_some()).collect::<Vec<_>>() {
-            w.stack_below(gr.bar);
+            w.stack_below(gr.floor());
         }
     }
 
@@ -403,7 +406,9 @@ impl App {
             4 if gr.maximized.is_none() => {
                 let w = off.iter().map(|o| o.1.w()).fold(frame.w(), i32::max);
                 let h = off.iter().map(|o| o.1.h()).fold(frame.h(), i32::max);
-                gr.frame = Rect::new(frame.l, frame.t, frame.l + w, frame.t + h);
+                let m = Monitor::at_rect(frame);
+                let grown = Rect::new(frame.l, frame.t, frame.l + w, frame.t + h);
+                gr.frame = gr.stance.edge(m.dpi).slide(grown, m.work);
             }
             // Size capped by the application: stop insisting.
             5.. if gr.maximized.is_none() => {
@@ -463,13 +468,9 @@ impl App {
         let active = gr.tabs.active();
         let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen) else { return };
         let m = Monitor::at_rect(v);
-        let bar = self.bar_height(m.dpi);
         let gr = &mut self.groups[g];
-        gr.frame = if gr.maximized.is_some() {
-            filled(m.work, bar)
-        } else {
-            fit_below_bar(bring_into(v, m.work), m.work, bar)
-        };
+        let bar = gr.stance.edge(m.dpi);
+        gr.frame = if gr.maximized.is_some() { bar.inner(m.work) } else { bar.fit(bring_into(v, m.work), m.work) };
         gr.settled = gr.frame;
         gr.interactive = false;
         gr.tries = 0;
@@ -514,6 +515,12 @@ impl App {
             x if x == Shared::Spring as usize => return self.overview_spring(),
             x if x == Shared::Restore as usize => return self.step_restoration(),
             x if x == Shared::Rules as usize => return self.apply_rules(),
+            x if x == Shared::Reveal as usize => return self.reveal_bar(),
+            x if x == Shared::Fold as usize => return self.fold_bars(),
+            x if x == Shared::Walk as usize => return self.end_walk(),
+            x if x == Shared::Asking as usize => return self.show_question(),
+            x if x == Shared::Launch as usize => return self.step_launches(),
+            x if x == Shared::Rest as usize => return self.carried_rested(),
             _ => {}
         }
         let Some(g) = self.index((id >> 2) as u32) else { return };

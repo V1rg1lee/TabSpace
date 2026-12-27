@@ -75,7 +75,8 @@ fn convert(old: &Path, new: &Path, text: impl Fn(&str) -> String) -> io::Result<
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::model::settings::{BarSize, Regroup, ThemeChoice};
+    use crate::model::bar::BarSize;
+    use crate::model::settings::{Regroup, ThemeChoice};
 
     const OLD_SETTINGS: &str = "\u{feff}# Réglages de TabSpace.\ntheme = sombre\nbarre = compacte\n\
         regrouper = memes-fenetres\nraccourcis = non\nexclure = jeu.exe\nfutur = 3\n";

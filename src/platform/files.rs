@@ -11,13 +11,23 @@ use windows_sys::Win32::UI::Controls::Dialogs::{
 /// Extension of an exported workspace.
 const EXTENSION: &str = "tabspace";
 
+/// Asks the user for a program to start. `None` if they give up.
+///
+/// Returns when the dialog closes: never call it from the thread that draws.
+pub fn program() -> Option<PathBuf> {
+    dialog("Program (*.exe)\0*.exe\0", "exe", "Choose a program", None)
+}
+
 /// Asks the user for a workspace to open, or for a place to write one under the name `save`. `None` if they give up.
 ///
 /// Returns when the dialog closes: never call it from the thread that draws.
 pub fn ask(save: Option<&str>) -> Option<PathBuf> {
-    let filter = wide(&format!("TabSpace workspace (*.{EXTENSION})\0*.{EXTENSION}\0"));
-    let (extension, title) =
-        (wide(EXTENSION), wide(if save.is_some() { "Export a workspace" } else { "Import a workspace" }));
+    let title = if save.is_some() { "Export a workspace" } else { "Import a workspace" };
+    dialog(&format!("TabSpace workspace (*.{EXTENSION})\0*.{EXTENSION}\0"), EXTENSION, title, save)
+}
+
+fn dialog(filter: &str, extension: &str, title: &str, save: Option<&str>) -> Option<PathBuf> {
+    let (filter, extension, title) = (wide(filter), wide(extension), wide(title));
     let mut path = [0u16; 1024];
     // The last one stays zero.
     let room = path.len() - 1;

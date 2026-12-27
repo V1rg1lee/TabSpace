@@ -138,6 +138,11 @@ impl Theme {
         Self { bar: accent, hover: mix(accent, ink, 30), dim: ink, line: mix(accent, ink, 70), ..t }
     }
 
+    /// Light text on a dark bar.
+    pub fn is_dark(&self) -> bool {
+        luminance(self.bar) < 0.18
+    }
+
     fn from_system_colors() -> Self {
         // SAFETY: call without pointer.
         let c = |i| swap(unsafe { GetSysColor(i) });

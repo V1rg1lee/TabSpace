@@ -1,5 +1,7 @@
 //! Settings: a `key = value` text file, readable and editable by hand.
 
+use crate::model::bar::{BarSize, Hiding, Side, Stance};
+use crate::model::look::{HIDINGS, Look, SIDES, SIZES, Tint, name_of as name, named};
 use crate::model::shortcut::{Action, Shortcut};
 use crate::model::tabs::Ends;
 
@@ -12,23 +14,19 @@ pub enum ThemeChoice {
     Dark,
 }
 
-/// Height of the tab bar.
+/// Where the cross that closes a tab is shown.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum BarSize {
+pub enum CloseButton {
+    /// On the active tab, and on the one under the pointer.
     #[default]
-    Normal,
-    Compact,
+    Active,
+    /// Only on the tab under the pointer.
+    Hover,
+    Never,
 }
 
-impl BarSize {
-    /// Visible height, in logical pixels.
-    pub const fn height(self) -> i32 {
-        match self {
-            Self::Normal => 36,
-            Self::Compact => 28,
-        }
-    }
-}
+/// Width of a bar on the side, in logical pixels.
+const COLUMN: std::ops::RangeInclusive<i32> = 120..=400;
 
 /// What becomes of a remembered group when TabSpace starts again.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -56,10 +54,18 @@ pub enum Screen {
 pub struct Settings {
     pub theme: ThemeChoice,
     pub bar: BarSize,
+    /// Where the bars stand, unless their group says otherwise.
+    pub side: Side,
+    pub hiding: Hiding,
+    /// Width of the bars on the sides, in logical pixels.
+    pub column: i32,
+    pub close_button: CloseButton,
     pub regroup: Regroup,
     pub hotkeys: bool,
     /// Shortcut of each action of [`Action::ALL`], in the same order.
     shortcuts: [Option<Shortcut>; Action::ALL.len()],
+    /// Keys that, held with a digit from 1 to 9, go to that tab. Kept as the shortcut of tab 1.
+    tab_keys: Option<Shortcut>,
     /// What the next tab is, once at the last one.
     pub ends: Ends,
     /// Go to the other Space with a group that is moved there.
@@ -73,6 +79,8 @@ pub struct Settings {
     pub animations: bool,
     /// Names of executables in lower case, sorted.
     excluded: Vec<String>,
+    /// Colors of the tabs of an application, by name of executable in lower case, sorted.
+    tints: Vec<(String, Tint)>,
     unknown: Vec<String>,
 }
 
@@ -81,9 +89,14 @@ impl Default for Settings {
         Self {
             theme: ThemeChoice::default(),
             bar: BarSize::default(),
+            side: Side::default(),
+            hiding: Hiding::default(),
+            column: 200,
+            close_button: CloseButton::default(),
             regroup: Regroup::default(),
             hotkeys: true,
             shortcuts: Action::ALL.map(|a| Shortcut::parse(a.2)),
+            tab_keys: None,
             ends: Ends::default(),
             follow: false,
             to_spaces: false,
@@ -91,6 +104,7 @@ impl Default for Settings {
             screen: Screen::default(),
             animations: true,
             excluded: Vec::new(),
+            tints: Vec::new(),
             unknown: Vec::new(),
         }
     }
@@ -103,7 +117,8 @@ fn exe_name(path: &str) -> String {
 
 const THEMES: [(&str, ThemeChoice); 3] =
     [("system", ThemeChoice::System), ("light", ThemeChoice::Light), ("dark", ThemeChoice::Dark)];
-const BARS: [(&str, BarSize); 2] = [("normal", BarSize::Normal), ("compact", BarSize::Compact)];
+const CLOSE_BUTTONS: [(&str, CloseButton); 3] =
+    [("active", CloseButton::Active), ("hover", CloseButton::Hover), ("never", CloseButton::Never)];
 const REGROUPS: [(&str, Regroup); 3] =
     [("applications", Regroup::Applications), ("same-windows", Regroup::SameWindows), ("no", Regroup::Never)];
 const ENDS: [(&str, Ends); 2] = [("yes", Ends::Wrap), ("no", Ends::Stop)];
@@ -130,15 +145,11 @@ fn current<'a>(table: &[(&str, &'static str)], word: &'a str) -> &'a str {
 }
 
 fn read<T: Copy>(table: &[(&str, T)], word: &str, into: &mut T) -> bool {
-    let found = table.iter().find(|(n, _)| *n == word);
-    if let Some((_, v)) = found {
-        *into = *v;
+    let found = named(table, word);
+    if let Some(v) = found {
+        *into = v;
     }
     found.is_some()
-}
-
-fn name<T: PartialEq>(table: &[(&'static str, T)], value: &T) -> &'static str {
-    table.iter().find(|(_, v)| v == value).map_or("", |(n, _)| n)
 }
 
 impl Settings {
@@ -153,7 +164,29 @@ impl Settings {
             let word = current(&OLD_WORDS, &word);
             let known = match current(&OLD_KEYS, &key) {
                 "theme" => read(&THEMES, word, &mut s.theme),
-                "bar" => read(&BARS, word, &mut s.bar),
+                "bar" => read(&SIZES, word, &mut s.bar),
+                "bar-side" => read(&SIDES, word, &mut s.side),
+                "bar-hide" => read(&HIDINGS, word, &mut s.hiding),
+                "bar-width" => {
+                    let width = word.parse().ok().filter(|w| COLUMN.contains(w));
+                    s.column = width.unwrap_or(s.column);
+                    width.is_some()
+                }
+                "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
+                "tab-keys" => {
+                    let keys = Shortcut::parse(&format!("{word}+1"));
+                    if keys.is_some() || word == "none" {
+                        s.tab_keys = keys;
+                    }
+                    keys.is_some() || word == "none"
+                }
+                "color" => match value.rsplit_once(' ').map(|(app, t)| (app, named(&Tint::ALL, &t.to_lowercase()))) {
+                    Some((app, Some(t))) => {
+                        s.set_app_tint(app, Some(t));
+                        true
+                    }
+                    _ => false,
+                },
                 "regroup" => read(&REGROUPS, word, &mut s.regroup),
                 "hotkeys" => read(&SWITCH, word, &mut s.hotkeys),
                 "previews" => read(&SWITCH, word, &mut s.previews),
@@ -179,7 +212,11 @@ impl Settings {
         let mut t = format!(
             "# TabSpace settings. Read at startup.\n\
              # theme: system, light, dark\ntheme = {}\n\
-             # bar: normal, compact\nbar = {}\n\
+             # bar: normal, compact, icons\nbar = {}\n\
+             # bar-side: top, bottom, left, right. A group may have its own\nbar-side = {}\n\
+             # bar-hide: never, always. Hidden, a bar leaves a thin line that shows it under the pointer\nbar-hide = {}\n\
+             # bar-width of the bars on the left or on the right, from 120 to 400\nbar-width = {}\n\
+             # close-button on the tabs: active (and under the pointer), hover, never\nclose-button = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\
              # wrap: the first tab comes after the last one\nwrap = {}\n\
@@ -191,9 +228,15 @@ impl Settings {
              # animations in Mission Control: yes, no\nanimations = {}\n\
              # Shortcuts, such as Ctrl+Alt+Right or Win+F6, or none. They need Ctrl, Alt or Win, or a key from F1 to F24.\n\
              {}\
+             # tab-keys, such as Ctrl+Win: held with a digit from 1 to 9, they go to that tab. Or none\ntab-keys = {}\n\
+             # One line `color = program.exe blue` per application whose tabs have a color.\n\
              # One line `exclude = program.exe` per application never to be grouped.\n",
             name(&THEMES, &self.theme),
-            name(&BARS, &self.bar),
+            name(&SIZES, &self.bar),
+            name(&SIDES, &self.side),
+            name(&HIDINGS, &self.hiding),
+            self.column,
+            name(&CLOSE_BUTTONS, &self.close_button),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
             name(&ENDS, &self.ends),
@@ -203,7 +246,11 @@ impl Settings {
             name(&SCREENS, &self.screen),
             name(&SWITCH, &self.animations),
             Action::ALL.map(|a| format!("{} = {}\n", a.1, self.keys(a.0))).concat(),
+            self.tab_keys.map_or_else(|| "none".to_owned(), |k| k.to_string().trim_end_matches("+1").to_owned()),
         );
+        for (app, tint) in &self.tints {
+            t += &format!("color = {app} {}\n", name(&Tint::ALL, tint));
+        }
         for e in &self.excluded {
             t += &format!("exclude = {e}\n");
         }
@@ -227,6 +274,37 @@ impl Settings {
             self.shortcuts[i] = new;
         }
         new.is_some() || word == "none"
+    }
+
+    /// Shortcut of tab `n`, from 1 to 9.
+    pub fn tab_shortcut(&self, n: u16) -> Option<Shortcut> {
+        self.tab_keys.map(|k| Shortcut { key: k.key + n - 1, ..k })
+    }
+
+    /// How the bar of a group with this look stands.
+    pub fn stance(&self, look: &Look) -> Stance {
+        Stance {
+            side: look.side.unwrap_or(self.side),
+            size: look.size.unwrap_or(self.bar),
+            hiding: look.hiding.unwrap_or(self.hiding),
+            column: self.column,
+        }
+    }
+
+    pub fn app_tint(&self, path: &str) -> Option<Tint> {
+        if self.tints.is_empty() {
+            return None;
+        }
+        let n = exe_name(path);
+        self.tints.iter().find(|(app, _)| *app == n).map(|(_, t)| *t)
+    }
+    pub fn set_app_tint(&mut self, path: &str, tint: Option<Tint>) {
+        let n = exe_name(path);
+        self.tints.retain(|(app, _)| *app != n);
+        if let Some(t) = tint.filter(|_| !n.is_empty()) {
+            let at = self.tints.partition_point(|(app, _)| *app < n);
+            self.tints.insert(at, (n, t));
+        }
     }
 
     pub fn excluded(&self) -> &[String] {
@@ -299,6 +377,48 @@ mod tests {
         let s = Settings::parse("mission-control-screen = active-window\nanimations = no\n");
         assert_eq!((s.screen, s.animations), (Screen::Active, false));
         assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+
+    #[test]
+    fn a_file_of_0_5_0_keeps_its_bar_on_top_and_takes_no_new_key() {
+        let s = Settings::parse("bar = compact\nhotkeys = yes\nwrap = no\n");
+        let look = Look::default();
+        let want = Stance { side: Side::Top, size: BarSize::Compact, hiding: Hiding::Never, column: 200 };
+        assert_eq!((s.stance(&look), s.close_button), (want, CloseButton::Active));
+        assert_eq!((s.tab_shortcut(1), s.shortcut(Action::RecentTab), s.app_tint("a.exe")), (None, None, None));
+        assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+
+    #[test]
+    fn a_group_may_differ_from_the_settings() {
+        let s = Settings::parse("bar-side = left\nbar-hide = always\nbar-width = 260\nbar = icons\n");
+        assert_eq!(s.stance(&Look::default()).side, Side::Left);
+        let own = Look { side: Some(Side::Bottom), hiding: Some(Hiding::Never), ..Look::default() };
+        let want = Stance { side: Side::Bottom, size: BarSize::Icons, hiding: Hiding::Never, column: 260 };
+        assert_eq!(s.stance(&own), want);
+        assert_eq!(Settings::parse(&s.to_text()), s);
+        let bad = Settings::parse("bar-width = 4000\nbar-side = middle\n");
+        assert_eq!((bad.column, bad.side), (200, Side::Top));
+        assert!(bad.to_text().contains("bar-side = middle"), "kept for the user to see");
+    }
+
+    #[test]
+    fn nine_tabs_share_the_same_keys() {
+        let s = Settings::parse("tab-keys = ctrl+win\n");
+        assert_eq!(s.tab_shortcut(9).map(|k| k.to_string()), Some("Ctrl+Win+9".into()));
+        assert!(s.to_text().contains("tab-keys = Ctrl+Win\n"));
+        assert_eq!(Settings::parse(&s.to_text()), s);
+        assert_eq!(Settings::parse("tab-keys = shift\n").tab_shortcut(1), None, "shift alone types ! \" #");
+    }
+
+    #[test]
+    fn an_application_has_one_color() {
+        let mut s = Settings::parse("color = My App.exe blue\ncolor = a.exe pink\ncolor = b.exe mauve\n");
+        assert_eq!((s.app_tint(r"C:\x\MY APP.exe"), s.app_tint("b.exe")), (Some(Tint::Blue), None));
+        s.set_app_tint("a.exe", Some(Tint::Red));
+        assert_eq!(Settings::parse(&s.to_text()), s);
+        s.set_app_tint("a.exe", None);
+        assert_eq!(s.app_tint("a.exe"), None);
     }
 
     #[test]

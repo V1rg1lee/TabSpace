@@ -137,6 +137,7 @@ pub fn stale_journal() -> Check {
         rect: Rect::new(10, 10, 300, 200),
         normal: Rect::new(10, 10, 300, 200),
         desktop: 0,
+        raised: false,
     };
     for (case, e) in [("other process", entry(pid + 4, born)), ("other date", entry(pid, born - 1))] {
         let j = Journal { entries: vec![e], owner: Some((1, 1)), ..Journal::default() };

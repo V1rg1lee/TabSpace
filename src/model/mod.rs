@@ -1,11 +1,14 @@
 //! Pure rules and data: no call to Windows, so testable without a window.
 
 pub mod app_id;
+pub mod bar;
 pub mod geom;
+pub mod look;
 pub mod overview;
 pub mod profile;
 pub mod restore;
 pub mod rules;
+pub mod selection;
 pub mod session;
 pub mod settings;
 pub mod shortcut;

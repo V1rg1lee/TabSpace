@@ -131,6 +131,8 @@ impl App {
         let busy = self.drag.is_some()
             || self.overview.is_some()
             || self.is_restoring()
+            // The window that just opened may be for a group.
+            || !self.launches.is_empty()
             || self.groups.iter().any(|g| g.interactive || g.travel.is_some())
             || win::mouse_held()
             || win::foreground().in_move_loop();
@@ -226,7 +228,7 @@ impl App {
         if let Some(host) = self.partner(w, name, &near) {
             self.explain(w, rule);
             self.explain(host, rule);
-            self.pair(host, w);
+            self.pair(host, &[w], w);
             if let Some(g) = self.group_of(w) {
                 self.set_name(g, name);
             }

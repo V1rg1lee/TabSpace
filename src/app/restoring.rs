@@ -69,8 +69,13 @@ struct Job {
     active: usize,
     frame: Rect,
     maximized: bool,
+    /// Everything goes back to what it was.
+    undoing: bool,
     /// Exact state to give back to a window alone, when undoing.
     exact: Option<Entry>,
+    look: Look,
+    /// What to give to each window.
+    marks: Vec<Marks>,
     gid: Option<u32>,
     step: Step,
     since: Instant,
@@ -178,6 +183,12 @@ impl App {
             return self.notify("A workspace is being restored. Wait for the end, or cancel it.");
         }
         let now = screens::all();
+        let twins = |app: &Program| d.profile.sets().flat_map(|s| &s.apps).filter(|a| a.id == app.id).count() > 1;
+        // A name says something about one document: not to be given to its neighbour.
+        let marks = |app: &Program| {
+            let bare = Marks { pinned: app.marks.pinned, ..Marks::default() };
+            if twins(app) { bare } else { app.marks.clone() }
+        };
         let jobs: Vec<Job> =
             d.plan
                 .targets
@@ -205,7 +216,10 @@ impl App {
                         active: set.active,
                         frame: self.frame_for(set, &now),
                         maximized: set.maximized,
+                        undoing: false,
                         exact: None,
+                        look: set.look.clone(),
+                        marks: set.apps.iter().map(marks).collect(),
                         gid: None,
                         step: Step::Gather,
                         since: Instant::now(),
@@ -237,7 +251,7 @@ impl App {
     /// Place of a group on the screens there are now.
     fn frame_for(&self, set: &Set, now: &[Screen]) -> Rect {
         let at = matching_screen(&set.screen, now).map_or_else(|| screens::at(set.frame), |(i, _)| now[i].clone());
-        let bar = if set.apps.len() > 1 { self.bar_height(at.dpi) } else { 0 };
+        let bar = (set.apps.len() > 1).then(|| self.settings.stance(&set.look).edge(at.dpi));
         fit_frame(set.frame, &set.screen, at.work, bar)
     }
 
@@ -253,6 +267,8 @@ impl App {
             frame: g.maximized.map_or(g.frame, |m| m.before),
             maximized: g.maximized.is_some(),
             exact: None,
+            look: g.look.clone(),
+            marks: self.saved(g).slots.into_iter().map(|s| s.marks).collect(),
         });
         let alone = wins.iter().filter(|w| self.group_of(**w).is_none()).filter_map(|&w| {
             Some(Before {
@@ -263,6 +279,8 @@ impl App {
                 frame: w.visible_rect()?,
                 maximized: w.zoomed(),
                 exact: Some(w.snapshot()?),
+                look: Look::default(),
+                marks: Vec::new(),
             })
         });
         groups.chain(alone).collect()
@@ -287,7 +305,10 @@ impl App {
             active: b.active,
             frame: b.frame,
             maximized: b.maximized,
+            undoing: true,
             exact: b.exact,
+            look: b.look,
+            marks: b.marks,
             gid: None,
             step: Step::Gather,
             since: Instant::now(),
@@ -556,19 +577,28 @@ impl App {
             }
             gid
         } else {
-            self.regroup(wins, Some(active), Some(j.frame));
+            self.regroup(wins, Some(active), Some(j.frame), j.look.clone());
             let g = self.group_of(active).or_else(|| wins.iter().find_map(|&w| self.group_of(w)))?;
             self.groups[g].id
         };
         let g = self.index(gid)?;
+        for ((_, p), m) in j.places.iter().zip(&j.marks) {
+            if let Place::Ready(id) = p
+                && self.groups[g].tabs.position(id.win).is_some()
+            {
+                self.groups[g].tabs.pin(id.win, m.pinned);
+                // Undoing gives everything back. A profile adds, and takes nothing away.
+                let had = self.reg.get(id.win).map(Member::marks).unwrap_or_default();
+                if j.undoing || had == Marks::default() {
+                    self.reg.mark(id.win, m);
+                }
+            }
+        }
         let gr = &mut self.groups[g];
         // Tabs added by the user since the profile was saved stay, after the others.
-        for (i, &w) in
-            wins.iter().filter(|w| gr.tabs.position(**w).is_some()).collect::<Vec<_>>().into_iter().enumerate()
-        {
-            gr.tabs.reorder(w, i);
-        }
+        gr.tabs.set_order(wins);
         gr.tabs.activate(active);
+        self.change_look(g, |l| *l = j.look.clone());
         self.set_name(g, &j.name);
         let here = self.here();
         let gr = &self.groups[g];
@@ -610,8 +640,8 @@ impl App {
             return;
         };
         let m = Monitor::at_rect(j.frame);
-        let bar = self.bar_height(m.dpi);
         let gr = &mut self.groups[g];
+        let bar = gr.stance.edge(m.dpi);
         let active = gr.tabs.active();
         if gr.minimized {
             // The group follows when Windows announces it.
@@ -620,7 +650,7 @@ impl App {
         // Stretched rather than maximized: maximizing activates, and would take the user to another Space.
         let owner = Some(active).filter(|w| w.zoomed());
         gr.maximized = j.maximized.then_some(Maximized { owner, before: j.frame });
-        gr.frame = if j.maximized { filled(m.work, bar) } else { fit_below_bar(j.frame, m.work, bar) };
+        gr.frame = if j.maximized { bar.inner(m.work) } else { bar.fit(j.frame, m.work) };
         gr.settled = gr.frame;
         gr.docked = None;
         gr.tries = 0;
@@ -699,4 +729,6 @@ pub(super) struct Before {
     frame: Rect,
     maximized: bool,
     exact: Option<Entry>,
+    look: Look,
+    marks: Vec<Marks>,
 }

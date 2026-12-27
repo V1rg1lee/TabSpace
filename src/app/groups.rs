@@ -5,6 +5,9 @@ use crate::platform::window::Identity;
 use crate::recovery::journal::Show;
 use registry::Presence;
 
+/// Number of windows outside any group whose name is remembered.
+const KEPT: usize = 64;
+
 /// Why a window cannot join a group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Refusal {
@@ -56,7 +59,10 @@ impl App {
         if !isolation::may_touch(w) {
             return Err(Refusal::NotForTests);
         }
-        let member = Member::read(Identity::of(w).ok_or(Refusal::Gone)?);
+        let mut member = Member::read(Identity::of(w).ok_or(Refusal::Gone)?);
+        if let Some(i) = self.kept.iter().position(|k| k.0 == member.id) {
+            (member.name, member.tint) = self.kept.remove(i).map(|k| (k.1.name, k.1.tint)).unwrap_or_default();
+        }
         if self.settings.excludes(&member.exe) {
             return Err(Refusal::Excluded);
         }
@@ -123,7 +129,17 @@ impl App {
             self.card = None;
         }
         self.auto.settle(w);
-        self.reg.remove(w);
+        self.lower(w);
+        self.selected.retain(|o| o != w);
+        // Taken into another group, it finds its name again.
+        if let Some(m) = self.reg.remove(w)
+            && m.marks() != Marks::default()
+        {
+            if self.kept.len() == KEPT {
+                self.kept.pop_front();
+            }
+            self.kept.push_back((m.id, m.marks()));
+        }
         self.journal.entries.retain(|e| e.win != w);
         self.save_journal();
     }
@@ -136,11 +152,11 @@ impl App {
     }
 
     pub(super) fn create(&mut self, wins: &[Win]) {
-        self.regroup(wins, None, None);
+        self.regroup(wins, None, None, Look::default());
     }
 
-    /// Creates a group of at least two windows. `frame` and `active` come from a remembered group.
-    pub(super) fn form(&mut self, wins: &[Win], active: Option<Win>, frame: Option<Rect>) -> Option<u32> {
+    /// Creates a group of at least two windows. `frame`, `active` and `look` may come from a remembered group.
+    pub(super) fn form(&mut self, wins: &[Win], active: Option<Win>, frame: Option<Rect>, look: Look) -> Option<u32> {
         let taken: Vec<Win> = wins.iter().copied().filter(|&w| self.known_or_admitted(w)).collect();
         let mut tabs = match Tabs::new(&taken) {
             Some(t) if t.len() > 1 => t,
@@ -166,15 +182,21 @@ impl App {
         let m = Monitor::at_rect(frame);
         let id = self.next_id;
         self.next_id += 1;
-        let frame = fit_below_bar(frame, m.work, self.bar_height(m.dpi));
+        let stance = self.settings.stance(&look);
+        let frame = stance.edge(m.dpi).fit(frame, m.work);
+        let bar = create_window("TabSpaceBar", WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW);
+        dropping::watch(bar);
         self.groups.push(Group {
             id,
             name: String::new(),
+            look,
+            stance,
+            out: false,
             space: if tabs.active().cloaked() { 0 } else { self.here() },
             travel: None,
             tabs,
             first: 0,
-            bar: create_window("TabSpaceBar", WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW),
+            bar,
             canvas: None,
             drawn: None,
             frame,
@@ -207,6 +229,7 @@ impl App {
         // The bar first: the inactive windows are stacked under it. Still hidden, it can be behind every other
         // application, and would take them there.
         self.show_bar(g, true);
+        self.level(g);
         self.align(g);
         self.arm(g, Timer::Verify, SETTLE_MS);
         // Its windows may come from several desktops.
@@ -229,6 +252,12 @@ impl App {
     /// Gives a known window, in no group, the place `at` in a group, and shows it.
     pub(super) fn take_in(&mut self, g: usize, w: Win, at: usize) {
         self.groups[g].tabs.insert(w, at);
+        self.level(g);
+        self.settle_in(g, w);
+    }
+
+    /// Shows a window that has just been given a place in a group.
+    fn settle_in(&mut self, g: usize, w: Win) {
         if w.zoomed() {
             // Its own maximized state does not decide for the group.
             self.groups[g].unzooming = Some(w);
@@ -245,45 +274,124 @@ impl App {
     /// Moves a tab to another group, at gap `at`. Its original state stays in the journal all along: wherever TabSpace
     /// stops, the window comes back.
     pub(super) fn transfer(&mut self, w: Win, to: u32, at: usize) {
-        let Some(g) = self.group_of(w).filter(|&g| self.groups[g].id != to && self.index(to).is_some()) else { return };
-        let gid = self.groups[g].id;
-        self.diary.note(&format!("moved: window {} from group {gid} to group {to}", w.0));
-        self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.remove(w.0));
-        self.unlink(g, w, true);
-        if let Some(d) = self.index(to) {
-            self.take_in(d, w, at);
+        self.transfer_all(&[w], to, at);
+    }
+
+    /// Moves these tabs to another group, together and in order. They stay pinned if they were. One that disappears on the
+    /// way changes nothing for the others.
+    pub(super) fn transfer_all(&mut self, wins: &[Win], to: u32, mut at: usize) {
+        let mut lead = None;
+        for &w in wins {
+            let Some(g) = self.group_of(w).filter(|&g| self.groups[g].id != to && self.index(to).is_some()) else {
+                continue;
+            };
+            let (gid, tabs) = (self.groups[g].id, &self.groups[g].tabs);
+            if tabs.len() > 1 && tabs.items().iter().all(|o| wins.contains(o)) {
+                // One group may not lose all its tabs one by one: the last one would be let go.
+                let n = tabs.len();
+                self.merge(gid, to, at);
+                at = at.saturating_add(n);
+                continue;
+            }
+            let pinned = tabs.is_pinned(w);
+            if lead.is_none() || tabs.active() == w {
+                lead = Some(w);
+            }
+            self.diary.note(&format!("moved: window {} from group {gid} to group {to}", w.0));
+            self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.remove(w.0));
+            self.unlink(g, w, true);
+            let Some(d) = self.index(to) else { continue };
+            self.groups[d].tabs.insert(w, at);
+            if pinned {
+                self.groups[d].tabs.pin(w, true);
+            }
+            if w.zoomed() && wins.len() > 1 {
+                self.reg.unzoom(w);
+            }
+            at = at.saturating_add(1);
+        }
+        if let Some((d, lead)) = self.index(to).zip(lead) {
+            self.level(d);
+            self.settle_in(d, lead);
         }
         self.save_session();
     }
 
-    /// Forms a group with the tab `w` and `host`, a window outside any group, which keeps its place.
-    pub(super) fn pair(&mut self, host: Win, w: Win) {
-        // Refused, `host` changes nothing: `w` stays in its group.
+    /// Puts these windows, tabs of other groups or not, at the end of group `to`.
+    pub(super) fn add_all(&mut self, wins: &[Win], to: u32) {
+        self.transfer_all(wins, to, usize::MAX);
+        for &w in wins {
+            if self.group_of(w).is_none()
+                && self.known_or_admitted(w)
+                && let Some(g) = self.index(to)
+            {
+                self.take_in(g, w, usize::MAX);
+            }
+        }
+        self.save_session();
+    }
+
+    /// Forms a group with these tabs, `lead` in front, and `host`, a window outside any group, which keeps its place.
+    pub(super) fn pair(&mut self, host: Win, tabs: &[Win], lead: Win) {
+        // Refused, `host` changes nothing: the tabs stay in their group.
         if self.admit(host) {
             let frame = host.visible_rect().filter(|_| !host.zoomed());
-            self.regroup(&[host, w], Some(w), frame);
+            let all: Vec<Win> = [host].iter().chain(tabs).copied().collect();
+            self.regroup(&all, Some(lead), frame, Look::default());
         }
     }
 
     /// Forms a group with these windows, taken out of the groups they are in.
-    pub(super) fn regroup(&mut self, wins: &[Win], active: Option<Win>, frame: Option<Rect>) {
+    pub(super) fn regroup(
+        &mut self,
+        wins: &[Win],
+        active: Option<Win>,
+        frame: Option<Rect>,
+        look: Look,
+    ) -> Option<u32> {
         let fit: Vec<Win> =
             wins.iter().copied().filter(|&w| self.group_of(w).is_some() || self.known_or_admitted(w)).collect();
         if fit.len() < 2 {
             for w in fit.into_iter().filter(|&w| self.group_of(w).is_none()).collect::<Vec<_>>() {
                 self.release(w);
             }
-            return;
+            return None;
         }
+        // A group may not lose all its tabs one by one, as the last one would be let go: it stays, and takes the others.
+        let whole = |g: &&Group| g.tabs.items().iter().all(|w| fit.contains(w));
+        if let Some(gid) = self.groups.iter().find(whole).map(|g| g.id) {
+            let others: Vec<Win> = fit.iter().copied().filter(|&w| self.group_of(w) != self.index(gid)).collect();
+            self.add_all(&others, gid);
+            let g = self.index(gid)?;
+            self.groups[g].tabs.set_order(&fit);
+            if let Some(f) = frame {
+                self.put(g, f);
+            }
+            if let Some(w) = active.filter(|_| self.overview.is_none()) {
+                self.select(g, w);
+            }
+            self.render(g);
+            self.save_session();
+            return Some(gid);
+        }
+        let mut pinned = Vec::new();
         for &w in &fit {
             if let Some(g) = self.group_of(w) {
+                pinned.extend(Some(w).filter(|&w| self.groups[g].tabs.is_pinned(w)));
                 let gid = self.groups[g].id;
                 self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.remove(w.0));
                 self.unlink(g, w, true);
             }
         }
-        self.form(&fit, active, frame);
+        let gid = self.form(&fit, active, frame, look);
+        if let Some(g) = gid.and_then(|gid| self.index(gid)) {
+            for w in pinned {
+                self.groups[g].tabs.pin(w, true);
+            }
+            self.render(g);
+        }
         self.save_session();
+        gid
     }
 
     /// Puts all the tabs of group `from` into group `to`, in order, at gap `at`. The tab that was in use stays so.
@@ -291,8 +399,7 @@ impl App {
         let (Some(s), Some(_)) = (self.index(from), self.index(to).filter(|_| from != to)) else { return };
         self.diary.note(&format!("group {from} merged into group {to}"));
         let old = self.groups.remove(s);
-        // SAFETY: bar created by `form`, destroyed only once.
-        unsafe { DestroyWindow(old.bar.hwnd()) };
+        hovering::end_bar(old.bar);
         self.steer = None;
         let Some(d) = self.index(to) else { return };
         let gr = &mut self.groups[d];
@@ -301,10 +408,13 @@ impl App {
         }
         // In Mission Control, which keeps the keyboard, the group keeps its tab in front.
         let quiet = self.overview.is_some();
-        let (frame, bar) = (gr.frame, gr.bar);
+        let (frame, floor) = (gr.frame, gr.floor());
         let active = if quiet { gr.tabs.active() } else { old.tabs.active() };
         for (i, &w) in old.tabs.items().iter().enumerate() {
             gr.tabs.insert(w, at.saturating_add(i));
+            if old.tabs.is_pinned(w) {
+                gr.tabs.pin(w, true);
+            }
         }
         for &w in old.tabs.items() {
             if w.zoomed() {
@@ -314,8 +424,9 @@ impl App {
             }
             // Those that waited off-screen must come back, even if their move away is still in their queue.
             // The active one stays on top: it has the keyboard already, so nothing would raise it again.
-            w.place(frame, if w == active { ZOrder::Keep } else { ZOrder::Below(bar) });
+            w.place(frame, if w == active { ZOrder::Keep } else { ZOrder::Below(floor) });
         }
+        self.level(d);
         if active.zoomed() && !quiet {
             self.groups[d].unzooming = Some(active);
         }
@@ -352,6 +463,8 @@ impl App {
 
     /// Takes a window out of the tabs of its group. The window itself is still known, and in no group.
     fn unlink(&mut self, g: usize, w: Win, alive: bool) {
+        self.lower(w);
+        self.selected.retain(|o| o != w);
         let gid = self.groups[g].id;
         let was_active = self.groups[g].tabs.active() == w;
         let (frame, lead) = (self.groups[g].frame, self.groups[g].parked);
@@ -371,8 +484,7 @@ impl App {
                 self.stop_drag();
             }
             let gone = self.groups.remove(g);
-            // SAFETY: bar created by `form`, destroyed only once.
-            unsafe { DestroyWindow(gone.bar.hwnd()) };
+            hovering::end_bar(gone.bar);
             self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.gid = None);
         } else {
             self.groups[g].tabs.remove(w);
@@ -480,7 +592,7 @@ impl App {
     }
 
     /// Size a window had before joining, for the density of screen `m`.
-    fn own_size(&self, w: Win, m: Monitor, frame: Rect) -> (i32, i32) {
+    pub(super) fn own_size(&self, w: Win, m: Monitor, frame: Rect) -> (i32, i32) {
         self.journal.entries.iter().find(|e| e.win == w).map_or((frame.w(), frame.h()), |e| {
             // Maximized or minimized, it still knows its normal size.
             let full = if e.show == Show::Normal { e.rect } else { e.normal };
@@ -549,8 +661,7 @@ impl App {
         self.save_session_for_good();
         self.ending = true;
         for g in self.groups.drain(..) {
-            // SAFETY: bar of this thread, destroyed only once.
-            unsafe { DestroyWindow(g.bar.hwnd()) };
+            hovering::end_bar(g.bar);
         }
         self.end_moves();
         recovery::recover(&self.journal, &self.diary);

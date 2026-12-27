@@ -7,12 +7,16 @@
 mod automatic;
 mod bar;
 mod card;
+mod choosing;
 mod commands;
 mod dock;
 mod drag;
 mod errand;
 mod groups;
 pub mod guard;
+mod hiding;
+mod hovering;
+mod launching;
 mod manager;
 mod menu;
 mod navigator;
@@ -31,13 +35,16 @@ mod space;
 mod steer;
 mod watch;
 
-use crate::model::geom::{
-    BarLayout, Rect, bar_layout, bring_into, filled, fit_below_bar, parking_spot, reveal, scale, under_pointer,
-};
+use crate::model::bar::{BarLayout, BarSize, Edge, Hiding, Side, Stance};
+use crate::model::geom::{Rect, bring_into, parking_spot, scale, under_pointer};
+use crate::model::look::{Look, Marks};
+use crate::model::selection::Selection;
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
-use crate::model::settings::{BarSize, Regroup, Settings, ThemeChoice};
+use crate::model::settings::{Regroup, Settings, ThemeChoice};
 use crate::model::shortcut::Action;
 use crate::model::tabs::{Step, Tabs};
+use crate::platform::dropping;
+use crate::platform::files;
 use crate::platform::gfx::{Align, Canvas, Face};
 use crate::platform::icon;
 use crate::platform::theme::Theme;
@@ -119,6 +126,8 @@ const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
 /// Identifier of the first shortcut of the settings. Those before are taken for a moment, such as Escape.
 const FIRST_KEY: usize = 16;
+/// Identifier of the shortcut of tab 1. The eight next ones follow.
+const FIRST_DIGIT: usize = 48;
 /// Class of the window that receives the orders of the command line.
 pub fn control_class() -> String {
     instance_name("TabSpaceControl")
@@ -158,6 +167,18 @@ enum Shared {
     Restore = 8,
     /// New windows to look at.
     Rules = 9,
+    /// The pointer rests on a hidden bar.
+    Reveal = 10,
+    /// The pointer left a bar that hides.
+    Fold = 11,
+    /// The user goes back through the tabs, with the keys still held.
+    Walk = 12,
+    /// Several windows were asked to close: one of them may ask a question.
+    Asking = 13,
+    /// An application was started, and its window is awaited.
+    Launch = 14,
+    /// Something carried by another program rests on a tab.
+    Rest = 15,
 }
 
 #[derive(Debug)]
@@ -166,12 +187,14 @@ enum Event {
     Win(u32, Win, u32),
     /// The order of the windows on the desktop changed.
     Reordered,
-    /// Mouse message of a bar: place in the bar, then on screen, at the time of the message.
-    Bar(u32, Win, (i32, i32), (i32, i32)),
+    /// Mouse message of a bar: place in the bar, then on screen, at the time of the message, and the keys held.
+    Bar(u32, Win, (i32, i32), (i32, i32), u32),
     Captured(u32, (i32, i32)),
     Timer(usize),
     Hotkey(usize),
     Command(String),
+    /// Another program carries something over the bars.
+    Carried(dropping::Carried),
     /// Wakes the queue up without asking for anything else.
     Nothing,
     /// The dragged window has moved.
@@ -218,9 +241,9 @@ enum Hit {
 
 #[derive(Debug, Clone, Copy)]
 enum Drag {
-    /// Button pressed on a tab, which was at index `home`. `moving` once the pointer really moved, `out` once it is
-    /// away from the bar.
-    Tab { gid: u32, win: Win, x: i32, y: i32, home: usize, moving: bool, out: bool },
+    /// Button pressed on a tab, which takes along the ones chosen with it. `moving` once the pointer really moved, `out`
+    /// once it is away from the bar. `again`: second press in a row, released without moving to name the tab.
+    Tab { gid: u32, win: Win, x: i32, y: i32, moving: bool, out: bool, again: bool },
     /// Empty part of the bar: the whole group follows the pointer.
     /// It was at `from` when the pointer was at (x, y).
     Group { gid: u32, x: i32, y: i32, from: Rect, home: Home },
@@ -246,11 +269,16 @@ struct Group {
     id: u32,
     /// Given by the user, empty if none.
     name: String,
+    look: Look,
+    /// How its bar stands: its look, completed by the settings.
+    stance: Stance,
+    /// A bar that hides is entirely shown, over the windows if there is no room beside them.
+    out: bool,
     /// Virtual desktop of its windows, 0 if unknown, or if they are shown on all desktops.
     space: u128,
     travel: Option<space::Travel>,
     tabs: Tabs<Win>,
-    /// First tab shown, when the bar is too short for all.
+    /// Number of tabs scrolled away, when the bar is too short for all.
     first: usize,
     bar: Win,
     canvas: Option<Canvas>,
@@ -350,6 +378,26 @@ struct App {
     /// False after a failure of the helper: the commands that need it are then greyed out.
     spaces_ok: bool,
     drag: Option<Drag>,
+    /// Order of the tabs when the button was pressed on one of them.
+    order: Vec<Win>,
+    /// Tabs chosen together: in one group at most, or anywhere in Mission Control.
+    selected: Selection<Win>,
+    /// Escape is borrowed from the application in front.
+    escape: bool,
+    /// Windows runs a menu of TabSpace.
+    menu_open: bool,
+    /// Group whose bar was brought out by the keyboard: it stays until the user is done with it.
+    held: Option<u32>,
+    /// Group whose hidden bar has the pointer on it.
+    reveal: Option<u32>,
+    /// Applications started from the "+" button.
+    launches: launching::Launches,
+    /// Where something carried by another program is.
+    aim: Option<hovering::Aim>,
+    /// Windows that the user is asked about before closing them, then those that were asked to close.
+    to_close: Vec<Win>,
+    /// Names and colors of the windows that left their group, the last one at the end.
+    kept: VecDeque<(win::Identity, Marks)>,
     /// Window moved by `drag`, at the pace of its application.
     steer: Option<Steer>,
     picker: Option<Picker>,
@@ -405,7 +453,11 @@ fn dispatch(ev: Event) {
             let Ok(mut app) = cell.try_borrow_mut() else { return None };
             let app = app.as_mut()?;
             while let Some(ev) = QUEUE.with(|q| q.borrow_mut().pop_front()) {
-                if let Some(menu) = app.handle(ev) {
+                // A menu stays alone.
+                let menu = app.handle(ev).filter(|_| !app.menu_open);
+                app.menu_open |= menu.is_some();
+                app.borrow_escape();
+                if let Some(menu) = menu {
                     return Some((menu, app.menu_items(menu), app.menu_place(menu), app.control));
                 }
             }
@@ -440,7 +492,7 @@ unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRE
         }
         WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_MBUTTONDOWN | WM_MBUTTONUP | WM_RBUTTONUP | WM_MOUSELEAVE => {
             let (x, y) = low(l);
-            dispatch(Event::Bar(m, Win::from_hwnd(h), (x, y), win::message_cursor()));
+            dispatch(Event::Bar(m, Win::from_hwnd(h), (x, y), win::message_cursor(), w as u32 & 0xffff));
             return 0;
         }
         WM_MOUSEWHEEL => {
@@ -507,8 +559,8 @@ unsafe extern "system" fn overview_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -
             dispatch(Event::Overview(m, w, (0, 0)));
             return 0;
         }
-        WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL | WM_ACTIVATE
-        | WM_CAPTURECHANGED | WM_CLOSE => {
+        WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_RBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL
+        | WM_ACTIVATE | WM_CAPTURECHANGED | WM_CLOSE => {
             dispatch(Event::Overview(m, w, low(l)));
             return 0;
         }
@@ -675,10 +727,13 @@ impl App {
                 }
             }
             Event::Reordered => self.arm_shared(Shared::Front, FRONT_MS),
-            Event::Bar(m, bar, at, screen) => return self.on_bar(m, bar, at, screen),
+            Event::Bar(m, bar, at, screen, held) => return self.on_bar(m, bar, at, screen, held),
             Event::Captured(m, at) => self.on_captured(m, at),
             Event::Timer(id) => self.on_timer(id),
-            Event::Hotkey(drag::ESCAPE) => self.cancel_drag(),
+            Event::Carried(c) => self.on_carried(c),
+            Event::Hotkey(drag::ESCAPE) if self.drag.is_some() => self.cancel_drag(),
+            Event::Hotkey(drag::ESCAPE) => self.unselect(),
+            Event::Hotkey(id) if id >= FIRST_DIGIT => self.go_to_tab(id - FIRST_DIGIT),
             Event::Hotkey(id) => match Action::ALL.get(id.wrapping_sub(FIRST_KEY)).map(|a| a.0) {
                 Some(Action::NextTab) => self.step(Step::Next),
                 Some(Action::PreviousTab) => self.step(Step::Previous),
@@ -689,6 +744,20 @@ impl App {
                 Some(Action::Spaces) => self.open_navigator(),
                 Some(Action::MissionControl) => self.open_overview(),
                 Some(Action::Quit) => self.quit(),
+                Some(Action::RecentTab) => self.recent_tab(),
+                Some(Action::TabMenu) => return self.tab_menu(),
+                Some(Action::RenameTab) => {
+                    if let Some(g) = self.front_group() {
+                        self.rename_tab(self.groups[g].tabs.active());
+                    }
+                }
+                Some(Action::PinTab) => {
+                    if let Some(g) = self.front_group() {
+                        let w = self.groups[g].tabs.active();
+                        self.pin(&self.chosen(w), !self.groups[g].tabs.is_pinned(w));
+                    }
+                }
+                Some(Action::ShowBar) => self.toggle_bar(),
                 None => {}
             },
             Event::Command(c) => self.command(&c),
@@ -745,32 +814,34 @@ impl App {
             Event::Picker(m, w, x, y) => self.on_picker(m, w, x, y),
             Event::Navigator(m, w, x, y) => self.on_navigator(m, w, x, y),
             Event::Manager(m, w, x, y) => self.on_manager(m, w, x, y),
-            Event::Overview(m, w, at) => self.on_overview(m, w, at),
+            Event::Overview(m, w, at) => return self.on_overview(m, w, at),
             Event::Around(ev, w) => self.around(ev, w),
             Event::PaintCard => self.card.iter().for_each(Card::paint),
             Event::Rename(keep) => self.end_rename(keep),
             Event::Wheel(bar, up) => self.scroll(bar, up),
-            Event::Chosen(menu, choice) => self.on_choice(menu, choice),
+            Event::Chosen(menu, choice) => {
+                self.menu_open = false;
+                return self.on_choice(menu, choice);
+            }
         }
         None
-    }
-
-    /// Visible height of the bar on a screen of density `dpi`.
-    fn bar_height(&self, dpi: u32) -> i32 {
-        scale(self.settings.bar.height(), dpi)
     }
 
     /// Takes or gives back the keyboard shortcuts, depending on the setting.
     fn bind_keys(&self) {
         let mut taken = Vec::new();
-        for (i, (action, ..)) in Action::ALL.into_iter().enumerate() {
-            let id = (FIRST_KEY + i) as i32;
+        // Kept pressed, the keys go through the tabs. Everything else happens once.
+        let again = [Action::NextTab, Action::PreviousTab, Action::MoveTabRight, Action::MoveTabLeft];
+        let actions = Action::ALL
+            .into_iter()
+            .enumerate()
+            .map(|(i, (a, ..))| (FIRST_KEY + i, self.settings.shortcut(a), again.contains(&a)));
+        let digits = (0..9u16).map(|n| (FIRST_DIGIT + usize::from(n), self.settings.tab_shortcut(n + 1), false));
+        for (id, keys, repeats) in actions.chain(digits) {
+            let id = id as i32;
             // SAFETY: call without pointer on our window.
             unsafe { UnregisterHotKey(self.control.hwnd(), id) };
-            let Some(s) = self.settings.shortcut(action).filter(|_| self.settings.hotkeys) else { continue };
-            // Kept pressed, the keys go through the tabs. Everything else happens once.
-            let repeats =
-                matches!(action, Action::NextTab | Action::PreviousTab | Action::MoveTabRight | Action::MoveTabLeft);
+            let Some(s) = keys.filter(|_| self.settings.hotkeys) else { continue };
             let held = [
                 (s.ctrl, MOD_CONTROL),
                 (s.alt, MOD_ALT),
@@ -833,6 +904,7 @@ impl App {
                 self.end_rename(true);
             }
             let w = root_owner(w);
+            self.left_behind(self.group_of(w));
             if let Some((_, t)) = self.pending.take_if(|p| p.0 == w) {
                 if self.stats.switches.len() < 1000 {
                     self.stats.switches.push(t.elapsed().as_secs_f64() * 1000.0);
@@ -1020,6 +1092,7 @@ pub fn run() {
     let control = create_window(&control_class, WS_EX_TOOLWINDOW);
     let diary = Diary::new(state_dir());
     diary.note(&format!("TabSpace {} starting", env!("CARGO_PKG_VERSION")));
+    hovering::prepare(&diary);
     let settings = persist::load_settings(&diary);
     let me = std::process::id();
     let mut app = App {
@@ -1037,6 +1110,16 @@ pub fn run() {
         layout: Layout::read(),
         spaces_ok: true,
         drag: None,
+        order: Vec::new(),
+        selected: Selection::default(),
+        escape: false,
+        menu_open: false,
+        held: None,
+        reveal: None,
+        launches: launching::Launches::default(),
+        aim: None,
+        to_close: Vec::new(),
+        kept: VecDeque::new(),
         steer: None,
         picker: None,
         navigator: None,

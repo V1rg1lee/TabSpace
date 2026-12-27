@@ -3,6 +3,7 @@
 //! A small window made when it is asked for and destroyed when it loses the keyboard: closed, it costs nothing.
 
 use super::*;
+use crate::model::bar::reveal;
 use space::Destination;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F2, VK_RETURN, VK_UP};
 use windows_sys::Win32::UI::WindowsAndMessaging::{WA_INACTIVE, WS_EX_TOPMOST};

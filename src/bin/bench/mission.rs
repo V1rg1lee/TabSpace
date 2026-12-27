@@ -23,6 +23,8 @@ pub struct Seen {
     pub focus: isize,
     pub on: String,
     pub hits: usize,
+    /// Number of windows chosen together.
+    pub chosen: usize,
     pub images: usize,
     pub opened: f64,
     pub room: Rect,
@@ -58,6 +60,7 @@ pub fn seen() -> Option<Seen> {
                 s.focus = get("focus").parse().ok()?;
                 s.on = get("on").into();
                 s.hits = get("hits").parse().ok()?;
+                s.chosen = get("chosen").parse().ok()?;
                 s.images = get("images").parse().ok()?;
                 s.opened = get("opened").parse().ok()?;
                 s.room = rect(get("room"));
@@ -507,6 +510,58 @@ pub fn drag_tabs() -> Check {
     keys(&[VK_ESCAPE]);
     ensure!(until(|| seen().is_none()), "still open");
     ensure!(until(|| groups().iter().all(|g| !g.shown || g.aligned())), "not aligned: {:?}", groups());
+    s.end()
+}
+
+/// Several windows chosen in Mission Control go together: to another Space, into a group, out of it. Pins and names show
+/// and are found.
+pub fn choose() -> Check {
+    let s = scene("31")?;
+    let mine = |w: Win| group_with(w).map(|g| (g.tabs.iter().map(|t| t.0).collect::<Vec<_>>(), g.pinned, g.moving));
+    order(&format!("pin {}", s.b.win.0));
+    order(&format!("name-tab {} Ledger", s.c.win.0));
+    let o = opened()?;
+    experience::click_with(&[VK_CONTROL], middle(o.tab(s.b.win)?));
+    experience::click_with(&[VK_CONTROL], middle(o.tab(s.c.win)?));
+    ensure!(until(|| now().is_ok_and(|o| o.chosen == 2)), "not chosen: {}", now()?.chosen);
+    // Escape forgets the choice, and Mission Control stays.
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| now().is_ok_and(|o| o.chosen == 0)), "still chosen after Escape");
+    // Together to the other Space, where they make a group of their own.
+    experience::click_with(&[VK_CONTROL], middle(o.tab(s.b.win)?));
+    experience::click_with(&[VK_CONTROL], middle(o.tab(s.c.win)?));
+    carry(middle(o.tab(s.c.win)?), middle(o.space(s.there)?), 60);
+    drop_here();
+    let desk = |w: Win, id: u128| until(|| s.desks.sp.desktop_of(w) == id);
+    ensure!(desk(s.b.win, s.there) && desk(s.c.win, s.there), "not on the other Space");
+    let together = || mine(s.b.win) == Some((vec![s.b.win, s.c.win], 1, false));
+    ensure!(until(together), "not together, or no longer pinned: {:?}", mine(s.b.win));
+    // Alpha is left alone, and lives on.
+    ensure!(until(|| group_with(s.a.win).is_none()) && s.a.win.visible(), "Alpha: {:?}", mine(s.a.win));
+    // There, both go into the group of Delta: the whole group, so nothing of it is left.
+    click_on(now()?.space(s.there)?);
+    let o = shows("other Space not selected", |o| o.selected == s.there && o.tabs.len() == 4)?;
+    experience::click_with(&[VK_CONTROL], middle(o.tab(s.b.win)?));
+    experience::click_with(&[VK_CONTROL], middle(o.tab(s.c.win)?));
+    carry(middle(o.tab(s.b.win)?), middle(o.card(steady_id(s.d.win)?)?), 60);
+    drop_here();
+    let all = vec![s.b.win, s.d.win, s.e.win, s.c.win];
+    ensure!(until(|| mine(s.d.win) == Some((all.clone(), 1, false))), "not joined: {:?}", mine(s.d.win));
+    // Found by the name given to the tab, which its application does not know.
+    write("ledger");
+    let o = shows("not found by its name", |o| o.hits == 1)?;
+    ensure!(o.focus == s.c.win.0, "another window was found");
+    keys(&[VK_ESCAPE]);
+    // Out of the group, both at once.
+    let o = shows("search not left", |o| o.tabs.len() == 4)?;
+    experience::click_with(&[VK_CONTROL], middle(o.tab(s.b.win)?));
+    experience::click_with(&[VK_CONTROL], middle(o.tab(s.c.win)?));
+    carry(middle(o.tab(s.c.win)?), (o.room.r - 8, o.room.b - 8), 60);
+    drop_here();
+    let out = || group_with(s.b.win).is_none() && group_with(s.c.win).is_none();
+    ensure!(until(out), "still in the group: {:?}", mine(s.b.win));
+    ensure!(until(|| mine(s.d.win).is_some_and(|g| g.0 == [s.d.win, s.e.win])), "Delta: {:?}", mine(s.d.win));
+    ensure!(Layout::read().is_some_and(|l| l.current() == s.home()), "the user was taken elsewhere");
     s.end()
 }
 

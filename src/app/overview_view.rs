@@ -2,6 +2,7 @@
 
 use super::overview::{CardOf, FADE, Focus, Hit, Onto, Overview, Spot, Tile};
 use super::*;
+use crate::model::bar::reveal;
 use crate::model::overview::{Grid, fit, miniature, strip};
 use crate::platform::gfx::mix;
 use windows_sys::Win32::Foundation::{RECT, SIZE};
@@ -409,6 +410,12 @@ impl Overview {
             wanted.push((front.win, stage));
             for (t, chip) in v.chips(self, i, r) {
                 let tab = &card.tabs[t];
+                if self.chosen.contains(&tab.win) {
+                    let n = s(2);
+                    let around = Rect::new(chip.l - n, chip.t - n, chip.r + n, chip.b + n);
+                    c.fill(around, s(6), s(6), th.accent);
+                    c.fill(chip, s(5), s(5), mix(th.hover, th.accent, 60));
+                }
                 let (on, used) = (self.focus == Focus::Card(i, t), t == card.active);
                 if on || used {
                     c.fill(chip, s(5), s(5), if on { th.accent } else { th.line });
@@ -419,7 +426,18 @@ impl Overview {
                 c.icon(self.icon_of(tab.win, reg), x, chip.t + s(6), s(16));
                 if wide {
                     let room = Rect::new(chip.l + s(28), chip.t, chip.r - s(6), chip.b);
-                    c.text(&tab.title, room, Face::Text, Align::Left, ink);
+                    let room = Rect { r: if tab.pinned { room.r - s(16) } else { room.r }, ..room };
+                    let face = if tab.name.is_empty() { Face::Text } else { Face::Strong };
+                    c.text(tab.called(), room, face, Align::Left, ink);
+                }
+                if tab.pinned {
+                    let l = if wide { chip.r - s(20) } else { x + s(9) };
+                    let at = Rect::new(l, chip.b - s(17), l + s(14), chip.b - s(3));
+                    c.text("\u{e840}", at, Face::Symbol, Align::Center, ink);
+                }
+                if let Some(t) = tab.tint {
+                    let line = Rect::new(chip.l + s(6), chip.b - s(2), chip.r - s(6), chip.b);
+                    c.fill(line, 0, 0, t.rgb(th.is_dark()));
                 }
                 if self.drop == Some(Onto::Slot(i, t)) {
                     // On the side where the tab will slip in.
@@ -438,11 +456,21 @@ impl Overview {
         let s = |x| scale(x, v.dpi);
         let line = Rect::new(r.l + s(14), r.t + s(8), r.r - s(14), r.t + s(36));
         let (name, side, l) = if card.gid.is_some() {
-            (card.name.as_str(), format!("{} tabs", card.tabs.len()), line.l)
+            let mut l = line.l;
+            if let Some(e) = card.emblem {
+                let ink = card.tint.map_or(th.text, |t| t.rgb(th.is_dark()));
+                c.text(e.glyph(), Rect { r: l + s(16), ..line }, Face::Symbol, Align::Center, ink);
+                l += s(24);
+            }
+            (card.name.as_str(), format!("{} tabs", card.tabs.len()), l)
         } else {
             c.icon(self.icon_of(front.win, reg), line.l, line.t + s(6), s(16));
-            (front.title.as_str(), front.app.clone(), line.l + s(24))
+            (front.called(), front.app.clone(), line.l + s(24))
         };
+        if let Some(t) = card.tint {
+            // The whole width: a Space with many groups is read at a glance.
+            c.fill(Rect::new(r.l + s(14), r.t + s(3), r.r - s(14), r.t + s(6)), 0, 0, t.rgb(th.is_dark()));
+        }
         let w = c.measure(&side, Face::Text).min(line.w() / 3);
         c.text(name, Rect { l, r: line.r - w - s(10), ..line }, Face::Strong, Align::Left, th.text);
         c.text(&side, Rect { l: line.r - w, ..line }, Face::Text, Align::Left, th.dim);
@@ -495,7 +523,7 @@ impl Overview {
                     c.icon(self.icon_of(t.win, reg), r.l + s(16), r.t + s(12), s(24));
                     let card = &self.spaces[k].cards[card];
                     let group = if card.gid.is_some() { format!("{} \u{b7} ", card.name) } else { String::new() };
-                    (format!("{} \u{2014} {}", t.app, t.title), format!("{group}{}", self.spaces[k].name))
+                    (format!("{} \u{2014} {}", t.app, t.called()), format!("{group}{}", self.spaces[k].name))
                 }
             };
             c.text(&name, line(5, 25), Face::Strong, Align::Left, th.text);

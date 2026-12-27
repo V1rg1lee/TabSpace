@@ -1,6 +1,7 @@
 //! Registry of the grouped windows: identity, event hooks, look, peculiarities.
 
 use super::*;
+use crate::model::look::Tint;
 use crate::platform::icon::Icon;
 use crate::platform::window::Identity;
 
@@ -30,6 +31,16 @@ pub(super) enum Asked {
     Cross,
     MiddleClick,
     Menu,
+    /// With others.
+    Together,
+}
+
+/// What the bar shows of a window.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct Shown {
+    pub name: String,
+    pub title: String,
+    icon_read: Instant,
 }
 
 #[derive(Debug)]
@@ -38,6 +49,9 @@ pub(super) struct Member {
     pub exe: String,
     pub class: String,
     pub title: String,
+    /// Given by the user to its tab, empty if none. Never told to the application, nor written in the diagnostic log.
+    pub name: String,
+    pub tint: Option<Tint>,
     pub icon: Option<Icon>,
     icon_read: Instant,
     /// Fixed size: only its position is followed.
@@ -61,9 +75,12 @@ fn pending(t: Option<Instant>) -> bool {
 }
 
 impl Member {
-    /// What the bar shows of this window: its title and when its icon was read.
-    pub fn look(&self) -> (String, Instant) {
-        (self.title.clone(), self.icon_read)
+    pub fn shown(&self) -> Shown {
+        Shown { name: self.name.clone(), title: self.title.clone(), icon_read: self.icon_read }
+    }
+    /// Its name if it has one, else its title.
+    pub fn called(&self) -> &str {
+        if self.name.is_empty() { &self.title } else { &self.name }
     }
     pub fn read(id: Identity) -> Self {
         let w = id.win;
@@ -72,6 +89,8 @@ impl Member {
             exe: win::process_path(id.pid).unwrap_or_default(),
             class: w.class(),
             title: w.title(),
+            name: String::new(),
+            tint: None,
             icon: Icon::of(w),
             icon_read: Instant::now(),
             rigid: !w.resizable(),
@@ -96,9 +115,13 @@ impl Member {
         }
         true
     }
+    /// What the user gave to it. Its group knows whether it is pinned.
+    pub fn marks(&self) -> Marks {
+        Marks { name: self.name.clone(), pinned: false, tint: self.tint }
+    }
     pub fn slot(&self) -> Slot {
         let Identity { win, pid, born, .. } = self.id;
-        Slot { handle: win.0, pid, born, class: self.class.clone(), exe: self.exe.clone() }
+        Slot { handle: win.0, pid, born, class: self.class.clone(), exe: self.exe.clone(), marks: self.marks() }
     }
     /// "window 0x… program.exe": enough to investigate, without title or folder.
     pub fn label(&self) -> String {
@@ -163,6 +186,12 @@ impl Registry {
     }
     pub fn get(&self, w: Win) -> Option<&Member> {
         self.members.get(&w)
+    }
+    /// Gives a window the name and the color of `m`. True if they were others.
+    pub fn mark(&mut self, w: Win, m: &Marks) -> bool {
+        let Some(o) = self.members.get_mut(&w).filter(|o| (&o.name, o.tint) != (&m.name, m.tint)) else { return false };
+        (o.name, o.tint) = (m.name.clone(), m.tint);
+        true
     }
     pub fn hook_sets(&self) -> usize {
         self.hooks.len()

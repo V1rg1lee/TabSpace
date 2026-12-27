@@ -281,10 +281,11 @@ impl Seat {
 mod tests {
     use super::*;
     use crate::model::geom::Rect;
+    use crate::model::look::Marks;
     use crate::model::profile::{Room, Set};
 
     fn app(program: &str) -> App {
-        App { id: id(program), place: String::new(), launch: true }
+        App { id: id(program), place: String::new(), launch: true, marks: Marks::default() }
     }
     fn id(program: &str) -> AppId {
         AppId { program: format!("{program}.exe"), model: String::new(), class: "W".into() }
