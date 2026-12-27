@@ -10,8 +10,7 @@ bench stopped `shell-panel` before a click (item 16), which left the Start menu 
 `thumbnails`, `mission-navigate`. All four passed right after, one by one, and the bench now closes that menu. Endurance with
 real applications, just opened: 3 passes out of 3, 9 forced stops, no window lost.
 
-0.4.0 is on the branch `feat/mission-control`: not merged, no tag. 0.3.0 is merged into `main` and tagged `v0.3.0`. No release is
-published.
+0.4.0 is merged into `main` and tagged `v0.4.0`; no release is published.
 
 ## Mission Control (0.4.0)
 
