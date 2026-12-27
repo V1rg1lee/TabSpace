@@ -7,6 +7,7 @@
 //! The desktops of the user are protected the same way. A test, and the TabSpace it starts, may rename or remove only
 //! the desktops written in a list when a test created them. Their identifier decides, never their name.
 
+use crate::platform::identity::Start;
 use crate::platform::window::Win;
 use crate::recovery::journal::state_dir;
 use std::io::Write as _;
@@ -101,6 +102,12 @@ fn accepts(test: bool, class: &str, number: isize, guests: &str) -> bool {
 /// True if this instance may touch the window: always in daily use, only test windows in a test.
 pub fn may_touch(w: Win) -> bool {
     accepts(is_test(), &w.class(), w.0, &env::var(GUESTS).unwrap_or_default())
+}
+
+/// True if this instance may start a program: always in daily use, only those standing next to it in a test.
+pub fn may_start(how: &Start) -> bool {
+    let next_to_us = |p: &Path| env::current_exe().is_ok_and(|me| me.parent().is_some() && me.parent() == p.parent());
+    !is_test() || matches!(how, Start::Program(p) if next_to_us(p))
 }
 
 #[cfg(test)]

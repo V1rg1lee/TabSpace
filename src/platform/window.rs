@@ -438,7 +438,7 @@ pub fn process_birth(pid: u32) -> Option<u64> {
     ok.then(|| u64::from(t[0].dwHighDateTime) << 32 | u64::from(t[0].dwLowDateTime))
 }
 
-fn open_process(pid: u32) -> Option<Handle> {
+pub(super) fn open_process(pid: u32) -> Option<Handle> {
     // SAFETY: limited read right; the handle is closed by `Handle`.
     let h = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
     (!h.is_null()).then_some(Handle(h))
