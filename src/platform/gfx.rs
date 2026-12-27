@@ -5,6 +5,7 @@
 use crate::model::geom::{Rect, scale};
 use crate::platform::icon::Icon;
 use crate::platform::window::{Win, wide};
+use std::cell::Cell;
 use std::{mem, ptr, slice};
 use windows_sys::Win32::Foundation::{POINT, RECT, SIZE};
 use windows_sys::Win32::Graphics::Gdi::{
@@ -25,6 +26,8 @@ pub enum Face {
     Text,
     Strong,
     Symbol,
+    /// Titles of Mission Control.
+    Title,
 }
 
 /// Horizontal alignment of the text.
@@ -46,7 +49,8 @@ pub struct Canvas {
     pub w: i32,
     pub h: i32,
     pub dpi: u32,
-    fonts: [HFONT; 3],
+    /// Made at their first use, null before.
+    fonts: [Cell<HFONT>; 4],
 }
 
 /// Room is added by this many pixels, so that a window being stretched rarely needs a new bitmap.
@@ -63,8 +67,8 @@ impl Drop for Canvas {
             SelectObject(self.dc, self.old);
             DeleteObject(self.bitmap);
             DeleteDC(self.dc);
-            for f in self.fonts {
-                DeleteObject(f);
+            for f in &self.fonts {
+                DeleteObject(f.get());
             }
         }
     }
@@ -72,48 +76,30 @@ impl Drop for Canvas {
 
 impl Canvas {
     pub fn new(w: i32, h: i32, dpi: u32) -> Self {
-        let font = |name: &str, px: i32, weight: u32| {
-            let name = wide(name);
-            // SAFETY: the name is zero-terminated and alive during the call.
-            unsafe {
-                CreateFontW(
-                    -scale(px, dpi),
-                    0,
-                    0,
-                    0,
-                    weight as i32,
-                    0,
-                    0,
-                    0,
-                    1,
-                    0,
-                    0,
-                    ANTIALIASED_QUALITY as u32,
-                    0,
-                    name.as_ptr(),
-                )
-            }
-        };
-        let fonts = [
-            font("Segoe UI Variable Text", 12, FW_NORMAL),
-            font("Segoe UI Variable Text", 12, FW_SEMIBOLD),
-            font("Segoe Fluent Icons", 10, FW_NORMAL),
-        ];
+        Self::try_new(w, h, dpi).unwrap_or_else(|| panic!("image of {w} x {h} pixels refused by Windows"))
+    }
+
+    /// `None` if Windows has no room left for such an image.
+    pub fn try_new(w: i32, h: i32, dpi: u32) -> Option<Self> {
         let (w, h) = (w.clamp(1, 16_384), h.clamp(1, 16_384));
         let room = (roomy(w), h);
         // SAFETY: the context and the bitmap are freed by `drop`, the text mode has no pointer.
         let (dc, (bitmap, bits), old) = unsafe {
             let dc = CreateCompatibleDC(ptr::null_mut());
-            let image = Self::bitmap(dc, room);
+            let Some(image) = Self::bitmap(dc, room) else {
+                DeleteDC(dc);
+                return None;
+            };
             let old = SelectObject(dc, image.0);
             SetBkMode(dc, TRANSPARENT as i32);
             (dc, image, old)
         };
-        Self { dc, bitmap, old, bits, room, w, h, dpi, fonts }
+        let fonts = [const { Cell::new(ptr::null_mut()) }; 4];
+        Some(Self { dc, bitmap, old, bits, room, w, h, dpi, fonts })
     }
 
     /// New bitmap of `room` pixels.
-    fn bitmap(dc: HDC, room: (i32, i32)) -> (HBITMAP, *mut u32) {
+    fn bitmap(dc: HDC, room: (i32, i32)) -> Option<(HBITMAP, *mut u32)> {
         let info = BITMAPINFO {
             bmiHeader: BITMAPINFOHEADER {
                 biSize: mem::size_of::<BITMAPINFOHEADER>() as u32,
@@ -129,8 +115,7 @@ impl Canvas {
         let mut bits = ptr::null_mut();
         // SAFETY: complete header; Windows allocates the pixels and sets `bits`.
         let bitmap = unsafe { CreateDIBSection(dc, &info, DIB_RGB_COLORS, &mut bits, ptr::null_mut(), 0) };
-        assert!(!bits.is_null(), "image of {} x {} pixels refused by Windows", room.0, room.1);
-        (bitmap, bits.cast())
+        (!bits.is_null()).then_some((bitmap, bits.cast()))
     }
 
     /// Changes the size of the image, which must then be drawn again entirely.
@@ -140,7 +125,9 @@ impl Canvas {
             return;
         }
         self.room = (roomy(self.w), self.h);
-        let (bitmap, bits) = Self::bitmap(self.dc, self.room);
+        let (w, h) = self.room;
+        let image = Self::bitmap(self.dc, self.room);
+        let (bitmap, bits) = image.unwrap_or_else(|| panic!("image of {w} x {h} pixels refused by Windows"));
         // SAFETY: the new bitmap takes the place of the old one in the context before that one is freed.
         unsafe {
             SelectObject(self.dc, bitmap);
@@ -168,13 +155,19 @@ impl Canvas {
         let px = self.pixels();
         for y in r.t.max(0)..r.b.min(h) {
             let line = &mut px[(y * stride + left) as usize..(y * stride + right) as usize];
-            if y >= r.t + top && y < r.b - bottom {
-                line.fill(color);
-                continue;
-            }
-            for (x, p) in (left..).zip(line) {
-                *p = mix(*p, color, coverage(r, top, bottom, x, y));
-            }
+            // Only the corners need a computation, not what is between them.
+            let round = if y < r.t + top { top } else { 0 }.max(if y >= r.b - bottom { bottom } else { 0 });
+            let from = (r.l + round).clamp(left, right);
+            let to = (r.r - round).clamp(from, right);
+            let mut edge = |xs: std::ops::Range<i32>| {
+                for x in xs {
+                    let p = &mut line[(x - left) as usize];
+                    *p = mix(*p, color, coverage(r, top, bottom, x, y));
+                }
+            };
+            edge(left..from);
+            edge(to..right);
+            line[(from - left) as usize..(to - left) as usize].fill(color);
         }
     }
 
@@ -187,7 +180,7 @@ impl Canvas {
         // SAFETY: the length of the text is given; DT_END_ELLIPSIS without MODIFYSTRING does not
         // write into it.
         unsafe {
-            SelectObject(self.dc, self.fonts[face as usize]);
+            SelectObject(self.dc, self.font(face));
             SetTextColor(self.dc, bgr);
             DrawTextW(self.dc, s.as_ptr(), s.len() as i32, &mut rc, flags);
         }
@@ -195,14 +188,26 @@ impl Canvas {
 
     /// Font of this density, which lives as long as the image.
     pub fn font(&self, face: Face) -> HFONT {
-        self.fonts[face as usize]
+        let kept = &self.fonts[face as usize];
+        if kept.get().is_null() {
+            let (name, px, weight) = match face {
+                Face::Text => ("Segoe UI Variable Text", 12, FW_NORMAL),
+                Face::Strong => ("Segoe UI Variable Text", 12, FW_SEMIBOLD),
+                Face::Symbol => ("Segoe Fluent Icons", 10, FW_NORMAL),
+                Face::Title => ("Segoe UI Variable Display", 18, FW_SEMIBOLD),
+            };
+            let (name, px, smooth) = (wide(name), -scale(px, self.dpi), ANTIALIASED_QUALITY as u32);
+            // SAFETY: the name is zero-terminated and alive during the call; freed by `drop`.
+            kept.set(unsafe { CreateFontW(px, 0, 0, 0, weight as i32, 0, 0, 0, 1, 0, 0, smooth, 0, name.as_ptr()) });
+        }
+        kept.get()
     }
     /// Width of a text on one line.
     pub fn measure(&self, s: &str, face: Face) -> i32 {
         let (mut rc, s) = (RECT::default(), s.encode_utf16().collect::<Vec<u16>>());
         // SAFETY: the length of the text is given; DT_CALCRECT only fills `rc`.
         unsafe {
-            SelectObject(self.dc, self.fonts[face as usize]);
+            SelectObject(self.dc, self.font(face));
             DrawTextW(self.dc, s.as_ptr(), s.len() as i32, &mut rc, DT_SINGLELINE | DT_NOPREFIX | DT_CALCRECT);
         }
         rc.right
@@ -306,6 +311,29 @@ mod tests {
             assert_eq!(draw(&mut c), draw(&mut Canvas::new(w, h, 96)), "{w} x {h}");
         }
         assert_eq!(draw(&mut c), first);
+    }
+
+    #[test]
+    fn a_filled_shape_is_the_one_computed_point_by_point() {
+        // Larger than the image, narrower than its corners, or with corners on one side only.
+        for (r, top, bottom) in [
+            (Rect::new(4, 3, 60, 30), 9, 5),
+            (Rect::new(-6, -4, 90, 44), 12, 12),
+            (Rect::new(10, 8, 18, 30), 7, 7),
+            (Rect::new(5, 5, 50, 20), 0, 9),
+        ] {
+            let mut c = Canvas::new(80, 40, 96);
+            c.fill(Rect::new(0, 0, 80, 40), 0, 0, 0x10_2030);
+            c.fill(r, top, bottom, 0xf0_e0d0);
+            let stride = c.room.0;
+            for y in 0..40 {
+                for x in 0..80 {
+                    let want = mix(0x10_2030, 0xf0_e0d0, coverage(r, top, bottom, x, y));
+                    let got = c.pixels()[(y * stride + x) as usize];
+                    assert_eq!(got & 0xff_ffff, want & 0xff_ffff, "{r:?} at {x}, {y}");
+                }
+            }
+        }
     }
 
     #[test]
