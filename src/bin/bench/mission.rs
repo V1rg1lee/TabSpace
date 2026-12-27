@@ -489,6 +489,15 @@ pub fn drag_tabs() -> Check {
     ensure!(desk(s.far.win, s.home()), "Faraway did not change Space");
     ensure!(s.far.win.rect() == was && group_with(s.far.win).is_none(), "Faraway was changed on the way");
 
+    // Dropped on the last tile, it gets a Space of its own.
+    click_on(now()?.space(s.home())?);
+    let o = shows("Faraway not shown here", |o| o.selected == s.home() && o.cards.iter().any(|c| c.0 == 0))?;
+    carry(middle(o.card(0)?), middle(o.new), 60);
+    drop_here();
+    let elsewhere = || ![s.home(), s.there].contains(&s.desks.sp.desktop_of(s.far.win));
+    ensure!(until(|| elsewhere() && s.far.win.cloaked()), "no Space of its own for Faraway");
+    ensure!(s.far.win.rect() == was, "Faraway was changed on the way to its Space");
+
     keys(&[VK_ESCAPE]);
     ensure!(until(|| seen().is_none()), "still open");
     ensure!(until(|| groups().iter().all(|g| !g.shown || g.aligned())), "not aligned: {:?}", groups());
@@ -840,7 +849,7 @@ pub fn screens() -> Check {
     ensure!(until(|| seen().is_none()), "still open after a change of screens");
     ensure!(until(|| one().is_ok_and(|g| g.aligned())), "not aligned: {:?}", groups());
     drop(s);
-    let s = trio_on(all[0], "mission-control-screen = active-window\n")?;
+    let s = trio_on(all[0], "mission-control-screen = active-window\nanimations = no\n")?;
     let m = all[all.len() - 1];
     move_to((m.work.l + m.work.r) / 2, m.work.b - 60);
     pause(100);
