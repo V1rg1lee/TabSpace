@@ -29,10 +29,13 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 | Snap with the keyboard (Win+arrows) | verified: left, right, corners and back; the group, bar included, takes the same cell as a single window |
 | Snap with the mouse by the title bar, left, right and top edges | verified: same cell as a single window, and the size comes back afterwards |
 | Bar dragged to the left, right or top edge | verified: same place as a single window snapped there; Escape, another tab in front, size given back by the bar and by the title bar. Not Windows Snap: no corners, no layouts, no assistant |
+| Bar dragged to an edge shared with another screen | not docked, by design: it is a way through. Windows itself docks a window there when the pointer stops on the edge (seen with two screens side by side) |
 | Same, with snapping turned off in Windows, or a taskbar elsewhere than at the bottom | programmed, **not verified** |
 | Snap from the menu of the maximize button | **not verified** |
 | Tabs dragged between groups, detached, merged | verified with test windows, also from one screen to another, and with Firefox and VS Code (mostly by command) |
-| Preview of a tab | verified with test windows. A window that forbids screen capture has none: programmed, **not verified** |
+| Preview of a tab | verified with test windows; a window that forbids screen capture has none |
+| Live images in Mission Control | verified on screen with test windows: covered, minimized, inactive tab, other desktop, frozen. With VS Code, Firefox (WebGL page), RustyFiles and Calculator: here, on another Space, minimized. A window protected against capture shows its icon. Protected video in a real player: **not verified** |
+| Mission Control on several screens | verified: 1920×1080 and 3440×1440, screen of the pointer or of the active window, closed by a change of screens (simulated) |
 | Snap assistant | also offers the other tabs of the group: annoying, not fixed |
 | Several screens | verified: from one screen to the other, screens of the same density |
 | Different densities from one screen to another | **not verified**: both screens are at 96 dpi |

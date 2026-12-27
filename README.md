@@ -5,11 +5,11 @@
 Workspace manager for Windows 11: tabs that gather the windows of any applications. Free and open source, under
 the [MIT license](LICENSE).
 
-![A tab carried from one group to another](docs/images/move-dark.png)
+![Mission Control: the Spaces at the top, the groups and windows of the selected one below](docs/images/mission-control.gif)
 
 **Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, a group is a frame with a bar, a tab is a window.
 
-Version 0.3.0 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+Version 0.4.0 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
@@ -58,11 +58,14 @@ TabSpace, then delete this folder. TabSpace does not start with Windows.
 | `×` or middle click | ask the application to close |
 | Drag the empty part of the bar to the top, left or right edge of the screen | maximize the group, or dock it to that half |
 | Right-click a tab | move to a group, detach, merge, name, move to another Space, exclude the application, dissolve |
+| **`Ctrl+Alt+M`**, or the menu of the icon | [Mission Control](#mission-control) |
 | `Ctrl+Alt+↑`, or the menu of the icon | list of the Spaces |
 | Right-click the icon | settings, restore the last dissolved group |
 | **`Ctrl+Alt+Shift+Q`** | **put everything back and quit** |
 
 A small card follows the pointer during a drag and says what the release will do. Until then, nothing has changed.
+
+![A tab carried from one group to another](docs/images/move-dark.png)
 
 | Drop it away from any bar | Join two groups |
 |---|---|
@@ -70,6 +73,32 @@ A small card follows the pointer during a drag and says what the release will do
 
 While a group is moved or resized, only the active window is on screen. The others wait outside the screens and
 come back under it when the mouse is released.
+
+## Mission Control
+
+`Ctrl+Alt+M` shows everything on one screen: the Spaces at the top, and below them the groups of the selected Space, their
+tabs, and the windows that are in no group. The pictures are live.
+
+| Action | Effect |
+|---|---|
+| Type | search in every Space, by application, title, group or Space; `Enter` goes to the first result |
+| Arrows, `Tab`, `Enter` | choose a Space, a card or a tab, then go there |
+| Click a Space | look at what it holds, without going there; a second click goes there |
+| Click a card or a tab | go to that window, on its Space |
+| Drag a group onto a Space, or onto `+` | move it there, or to a new Space |
+| Drag a tab or a window onto a group, a window, a Space or an empty place | join, make a group, move, or leave the group |
+| Rest on a Space during a drag | shows its cards, to drop into one of them |
+| `F2`, `Delete` twice | rename a Space or a group; remove a Space, only if it is empty and not on screen |
+| `Escape` | cancel the drag, then clear the search, then close: nothing has changed |
+
+| Search | A group on its way to another Space |
+|---|---|
+| ![Search results with a large preview](docs/images/mission-control-search-light.png) | ![A group dropped on a Space](docs/images/mission-control-drag-dark.png) |
+
+Still pictures: [dark](docs/images/mission-control-dark.png), [light](docs/images/mission-control-light.png).
+
+It opens on the screen of the pointer. Closed, nothing of it runs. An application that forbids screen capture shows its icon
+instead of a picture, and opens like the others. To open it with three fingers: [Gestures](docs/GESTURES.md).
 
 ## Spaces
 
@@ -84,7 +113,7 @@ A group that moves keeps its windows, its name, its place and the tab in use, an
 (`follow-moved-group` changes that). A window taken elsewhere from the Task View leaves its group. A window shown on all
 desktops cannot follow, and leaves the group too.
 
-TabSpace creates, renames or leaves desktops only when you ask, and never removes one that you use. This part relies on
+TabSpace creates, renames or leaves desktops only when you ask, and removes one only from Mission Control, when it is empty. This part relies on
 undocumented interfaces of Windows: if an update breaks them, moving and creating stop, tabs go on.
 
 ## Settings
@@ -101,7 +130,9 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `wrap` | `yes`: the first tab comes after the last one; `no` | `yes` |
 | `follow-moved-group` | `yes`: go to the Space where a group is moved; `no` | `no` |
 | `restore-spaces` | `yes`: at startup, a group found on another Space goes back to its own; `no` | `no` |
-| `next-tab`, `previous-tab`, `move-tab-right`, `move-tab-left`, `list-tabs`, `new-group`, `spaces`, `quit` | a shortcut such as `Ctrl+Alt+Right` or `Win+F6`, or `none` | see [Use](#use) |
+| `mission-control-screen` | `pointer`, `active-window`: where Mission Control opens | `pointer` |
+| `animations` | `yes`, `no`; also off when Windows shows no animation | `yes` |
+| `next-tab`, `previous-tab`, `move-tab-right`, `move-tab-left`, `list-tabs`, `new-group`, `spaces`, `mission-control`, `quit` | a shortcut such as `Ctrl+Alt+Right` or `Win+F6`, or `none` | see [Use](#use) |
 | `exclude` | name of a program, one line per program | none |
 
 Previews are drawn by Windows itself from the live window. TabSpace never receives the picture, so nothing is recorded or

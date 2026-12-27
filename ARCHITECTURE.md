@@ -29,6 +29,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/geom` | Rectangles, place of the bar, parking place, density | none |
 | `model/tabs` | Order of the tabs, active tab, heir | none |
 | `model/session` | Remembered groups, matching with the open windows | none |
+| `model/overview` | Mission Control: places of the cards, proportions, search | none |
 | `model/settings`, `model/shortcut` | Settings, exclusions, keyboard shortcuts as text | none |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
 | `platform/gfx`, `icon`, `theme` | Drawing, owned icons, colors of Windows | gdi32, shell32 |
@@ -43,6 +44,8 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
 | `app/space` | Which group is where, move of a group to another Space | |
 | `app/navigator` | List of the Spaces, made on request | |
+| `app/overview`, `overview_view` | Mission Control: what is shown and asked, then its picture | user32, dwmapi |
+| `app/errand` | One window taken to another Space, group or window | |
 | `app/dock` | Edges of the screen, for a group dragged by its bar | user32, DWM |
 | `app/steer` | Moves a window after the pointer, one request at a time | user32 |
 | `app/bar`, `menu`, `picker`, `rename` | Bar, menus, picker, field for the name of a group | |
@@ -69,7 +72,7 @@ calls `spaces` to bring a window back to its original desktop.
 ## Events
 
 No periodic polling at rest. Three global WinEvent hooks (foreground, move, minimize) and three per thread of
-grouped application. Timers fire once:
+grouped application. One more, open with Mission Control only, tells which other windows appear and go. Timers fire once:
 
 | Timer | Delay | Use |
 |---|---|---|
@@ -80,6 +83,9 @@ grouped application. Timers fire once:
 | `Preview` | 450 ms | the pointer rests on an inactive tab |
 | `Loose` | 120 ms, then 240 ms | check the size of a detached window |
 | `Active` | 5 s | remember which tab is active |
+| `Overview` | 40 ms | Mission Control: read everything once after a burst of events |
+| `Frame` | 10 ms | Mission Control: next step of a transition, or next live images; stops with them |
+| `Spring` | 450 ms | something in hand rests on a Space |
 
 ## Moving a group
 
@@ -137,6 +143,34 @@ follows. If only some windows did, those leave the group, with their own size. T
 **The keyboard.** When a group leaves the current desktop, the next window there gets it, or the desktop itself. Giving it to a
 window of another desktop would take the user there.
 
+**Moving one window** (`app/errand`) follows the same steps, with one more at the end: the window joins a group, makes one or
+stays alone only once it has arrived. Until then it belongs to its old group and to the journal.
+
+## Mission Control
+
+An ordinary window over the whole screen, made when it is asked for and destroyed when it loses the keyboard. TabSpace draws the
+cards with the same software image as the bar; DWM composes the live images over them.
+
+**Why DWM thumbnails.** Checked by reading the screen (`thumbnails`): they show windows that are covered, minimized, inactive in a
+group, on another desktop, frozen, or drawn by the graphics processor. The application is not asked for anything, no desktop is
+changed, no window moves, and TabSpace never receives a pixel.
+
+| Solution | Why not |
+|---|---|
+| Windows Graphics Capture, Direct3D 11 | gives the pixels to TabSpace, a session for each window, a yellow border on some versions; nothing for minimized windows |
+| `PrintWindow` | asks the application to draw: slow or empty with a frozen one |
+| Direct2D, DirectWrite, DirectComposition | useful to animate many layers. Here one image is drawn again in 15 to 25 ms, only when something changes |
+
+- **Data.** Groups come from the model, other windows from Windows, their desktop from the helper. After a burst of events
+  everything is read once, and drawn only if it differs. No index, no cache after closing.
+- **Never late because of a picture.** The window is shown with icons first. Live images are placed for 30 ms at most at a time.
+- **The fade has its own thread**: taking the keyboard makes the main one wait for the application that had it. It ends with
+  the fade.
+- **Going to a window of another Space**: Windows changes desktop first, then the right tab is activated, then Mission Control
+  goes. It covers the screen meanwhile, so no other tab is seen. If the change of desktop fails, activating the window is
+  enough: Windows goes there.
+- **If it cannot be drawn**, the list of Spaces opens instead. Tabs do not depend on it.
+
 ## Dragging tabs and groups
 
 **Nothing changes before the release.** A carried tab stays in its group; only a card and a mark in the target bar show
@@ -191,9 +225,12 @@ thumbnail with the card.
     windows placed under it would go there too.
 14. **Inactive windows go where the active one is, never where it should be.** It may be slow, or frozen.
 15. **Never activate a window of another desktop** without a request to go there: Windows would change desktop.
-16. **A desktop is removed only if TabSpace created it for a move that failed.**
+16. **A desktop is removed only if TabSpace created it for a move that failed**, or if the user asks twice in Mission Control
+    and it is empty.
 17. **A pointer that appears is not a pointer that moves.** Windows announces a movement when a window opens under the mouse:
     compare the positions before changing a selection.
+18. **A window minimized without a request of TabSpace was minimized by the user**, even if nothing was announced yet. Windows
+    says so only once the application has handled every message of the change: 40 ms to several hundred. Wait, do not align.
 
 ## Data of version 0.1.0
 
@@ -234,8 +271,6 @@ they are: too small, or too large.
 ## Prepared, not built
 
 - **Split view**: see [docs/research/split-view.md](docs/research/split-view.md).
-- **Overview**: DWM thumbnails are already used for previews. It will read the groups without changing
-  their model.
 - **Spaces for full-screen applications and VMs**: see
   [docs/research/fullscreen-spaces.md](docs/research/fullscreen-spaces.md).
 - **Spaces per screen**: Windows changes desktop on every screen at once. No documented solution.

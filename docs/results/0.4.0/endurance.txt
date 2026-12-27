@@ -1,0 +1,11 @@
+Firefox, VS Code and Calculator, opened a moment before, final correction included:
+    75 actions on 3 windows, 3 forced stops, 2 minimization retry(ies)
+OK    endurance (53.1 s)
+    79 actions on 3 windows, 3 forced stops, 2 minimization retry(ies)
+OK    endurance (53.5 s)
+    77 actions on 3 windows, 3 forced stops, 1 minimization retry(ies)
+OK    endurance (52.6 s)
+
+Random moves of tabs (shuffle), same applications, build before this correction:
+    2 tabs carried by hand, 20 by command, 11 added, 11 detached, 4 merges, 17 new groups, 3 forced stops
+OK    shuffle (54.0 s)
