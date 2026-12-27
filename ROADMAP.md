@@ -2,6 +2,11 @@
 
 Spaces → Groups → Tabs. A step starts when the previous one holds.
 
+## Done
+
+- **0.1**: tabs, remembered groups, recovery, smooth movement.
+- **0.2**: tabs dragged between groups, detached and merged; names; bar with overflow and previews.
+
 ## 1. Reliable foundation (in progress)
 
 Daily use of tabs: remembered groups, settings, recovery after a failure, smooth movement, evidence of
@@ -11,8 +16,8 @@ weeks of real use without a lost window or a manual repair.
 ## 2. Comfort
 
 - Start with Windows, if the user wants it.
-- Bar readable by Narrator (UI Automation).
-- Preview of a tab on hover (DWM thumbnails).
+- Each tab readable by Narrator (UI Automation). Today only the bar as a whole has a text.
+- Split view of two tabs: studied, see `docs/research/split-view.md`.
 - Rules such as "this application always joins this group".
 - Clean installation and update.
 

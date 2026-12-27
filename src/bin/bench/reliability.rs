@@ -1,5 +1,6 @@
 //! Reliability scenarios: failures, window identity, remembered groups, settings, Snap and Win+D.
 
+use super::dragging::Hold;
 use super::*;
 use tabspace::model::settings::Settings;
 use tabspace::platform::window::process_birth;
@@ -57,8 +58,19 @@ pub fn guard_of(main: u32) -> Option<u32> {
     String::from_utf8_lossy(&out.stdout).split_whitespace().next()?.parse().ok()
 }
 
+/// Refuses to kill anything but a program that stands next to the bench.
+fn only_our_process(pid: u32) {
+    let folder = |p: PathBuf| p.parent().map(|d| d.to_string_lossy().to_lowercase());
+    let theirs = win::process_path(pid).map(PathBuf::from).and_then(folder);
+    if theirs.is_none() || theirs != env::current_exe().ok().and_then(folder) {
+        println!("STOP: process {pid} does not belong to the bench");
+        std::process::exit(4);
+    }
+}
+
 /// Kills a TabSpace started by this bench with every process it started, as the Task Manager can do.
 pub fn kill_tree(pid: u32) -> bool {
+    only_our_process(pid);
     Command::new("taskkill")
         .args(["/F", "/T", "/PID", &pid.to_string()])
         .stdout(Stdio::null())
@@ -68,6 +80,7 @@ pub fn kill_tree(pid: u32) -> bool {
 
 /// Kills a TabSpace started by this bench.
 fn kill(pid: u32) -> bool {
+    only_our_process(pid);
     Command::new("taskkill")
         .args(["/F", "/PID", &pid.to_string()])
         .stdout(Stdio::null())
@@ -596,6 +609,50 @@ pub fn snap() -> Check {
     iso.untouched()
 }
 
+/// Dragged by its title bar to an edge of the screen: the group takes the same cell as a single window.
+pub fn snap_by_mouse() -> Check {
+    let iso = Isolated::enter()?;
+    let dropped = |w: Win, to: (i32, i32)| {
+        let v = w.visible_rect().unwrap_or_default();
+        let mut h = Hold::on((v.l + 300, v.t + 14));
+        h.to(to, 40);
+        // Windows shows the cell before the release.
+        pause(500);
+        h.rest();
+        pause(700);
+        if !win::foreground().class().starts_with("TabSpaceTestWindow") {
+            keys(&[VK_LWIN, VK_ESCAPE]);
+            pause(300);
+        }
+        w.visible_rect().ok_or("window lost")
+    };
+    for (name, to) in [("left", (0, 500)), ("top", (900, 0))] {
+        let w = TestWindow::new("Witness", (300, 250, 800, 520), &[]);
+        let v = w.win.visible_rect().unwrap_or_default();
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+        let cell = dropped(w.win, to)?;
+        let held = (w.win.arranged(), w.win.zoomed());
+        println!("    witness {name}: {cell:?}, snapped={} maximized={}", held.0, held.1);
+        ensure!(held.0 || held.1, "Windows did not snap a single window: nothing to compare with");
+        drop(w);
+        let s = trio()?;
+        let g = steady()?;
+        dropped(s.a.win, to)?;
+        let now = steady()?;
+        let whole = Rect { t: now.frame.t - scale(36, now.dpi()), ..now.frame };
+        println!("    group {name}: bar included {whole:?}");
+        ensure!(whole.close_to(cell, 2), "{name}: cell different from that of a single window");
+        // Pulled away from there, it finds its size again.
+        let mut h = Hold::on((now.frame.l + 300, now.frame.t + 14));
+        h.to((700, 460), 30);
+        h.rest();
+        let back = steady()?;
+        let size = |g: &GroupView| (g.frame.w(), g.frame.h());
+        ensure!(size(&back) == size(&g), "{name}: size {:?} instead of {:?}", size(&back), size(&g));
+    }
+    iso.untouched()
+}
+
 /// A Windows panel (Start menu, notification) has the keyboard: a click on a tab activates it anyway.
 pub fn shell_panel() -> Check {
     /// Never leaves on screen a panel that the test opened.
@@ -791,6 +848,33 @@ pub fn endurance() -> Check {
     Ok(())
 }
 
+/// The program itself refuses to test on a real state folder, and to touch a window that is not a test window.
+pub fn isolation_holds() -> Check {
+    let real = env::temp_dir().join(format!("tabspace-like-real-{}", std::process::id()));
+    fs::create_dir_all(&real).map_err(|e| e.to_string())?;
+    let kept = "tabspace-groups 1\n";
+    fs::write(real.join("groups.txt"), kept).map_err(|e| e.to_string())?;
+    let run = |c: &mut Command| c.stderr(Stdio::null()).status().ok().and_then(|s| s.code());
+    let unmarked = run(Command::new(exe("tabspace.exe")).env("TABSPACE_DIR", &real));
+    let missing = run(Command::new(exe("tabspace.exe")).env_remove("TABSPACE_DIR"));
+    let same = fs::read_to_string(real.join("groups.txt")).is_ok_and(|t| t == kept);
+    let only = fs::read_dir(&real).map_or(0, Iterator::count) == 1;
+    let _ = fs::remove_dir_all(&real);
+    let refused = Some(isolation::REFUSED);
+    ensure!(unmarked == refused && missing == refused, "started on a real folder: {unmarked:?}, {missing:?}");
+    ensure!(same && only, "the real folder was touched");
+
+    let a = TestWindow::new("Alpha", (300, 220, 700, 480), &[]);
+    // A window of the bench whose class is not that of a test window stands for a window of the user.
+    let stranger = TestWindow::new("Stranger", (420, 300, 620, 420), &["class=SomeoneElse"]);
+    let _p = Instance::start();
+    order(&format!("group {} {}", a.win.0, stranger.win.0));
+    pause(500);
+    ensure!(groups().is_empty(), "a window of the user was grouped by a test");
+    ensure!(stranger.win.rect() == Some(stranger.start), "a window of the user was moved by a test");
+    Ok(())
+}
+
 /// Version 0.1.0 is killed with a group open, then replaced by this one in the same folder: the windows come
 /// back, the settings and the groups are adopted. `BENCH_OLD` names the executable of version 0.1.0.
 pub fn upgrade() -> Check {
@@ -801,6 +885,8 @@ pub fn upgrade() -> Check {
     let io = |e: std::io::Error| e.to_string();
     fs::create_dir_all(dir.join("etat")).map_err(io)?;
     fs::copy(old, &program).map_err(io)?;
+    // This run uses the folder next to the program, as an ordinary installation does.
+    isolation::prepare(&dir.join("state")).map_err(io)?;
     fs::write(dir.join("etat/reglages.txt"), "theme = sombre\nexclure = jeu.exe\n").map_err(io)?;
     let launch = || Command::new(&program).env_remove("TABSPACE_DIR").env("TABSPACE_PANNE", "sans-gardien").spawn();
 

@@ -1,0 +1,166 @@
+//! Name of a group, typed in its bar.
+//!
+//! The text field is the one of Windows: selection, clipboard, input methods and screen readers work in it.
+
+use super::*;
+use std::cell::Cell;
+use windows_sys::Win32::Foundation::RECT;
+use windows_sys::Win32::Graphics::Gdi::{
+    CreateSolidBrush, DeleteObject, FillRect, GetStockObject, HBRUSH, HDC, NULL_BRUSH, SetBkColor, SetTextColor,
+};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{SetFocus, VK_ESCAPE, VK_RETURN};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    ES_AUTOHSCROLL, GetClientRect, GetWindowTextW, SendMessageW, WM_CTLCOLOREDIT, WM_SETFONT, WS_CHILD, WS_EX_TOPMOST,
+    WS_VISIBLE,
+};
+
+const WIDTH: i32 = 180;
+/// EM_SETSEL and EM_LIMITTEXT.
+const SELECT: u32 = 0x00b1;
+const LIMIT: u32 = 0x00c5;
+
+/// Colors of the open field: text, background, border.
+#[derive(Debug, Clone, Copy)]
+struct Paint {
+    text: u32,
+    back: u32,
+    brush: HBRUSH,
+    border: HBRUSH,
+}
+
+thread_local! {
+    static PAINT: Cell<Option<Paint>> = const { Cell::new(None) };
+    static FIELD: Cell<HWND> = const { Cell::new(ptr::null_mut()) };
+}
+
+/// Open field, closed with its value.
+#[derive(Debug)]
+pub(super) struct Rename {
+    gid: u32,
+    frame: Win,
+    field: Win,
+    /// Holds the font of the field.
+    _font: Canvas,
+}
+
+impl Drop for Rename {
+    fn drop(&mut self) {
+        FIELD.set(ptr::null_mut());
+        // SAFETY: window and brushes created by `rename`, freed only once, the window first.
+        unsafe {
+            DestroyWindow(self.frame.hwnd());
+            if let Some(p) = PAINT.take() {
+                DeleteObject(p.brush);
+                DeleteObject(p.border);
+            }
+        }
+    }
+}
+
+pub(super) unsafe extern "system" fn frame_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    // SAFETY: contexts and arguments come from Windows; the brushes live as long as the window.
+    unsafe {
+        match (m, PAINT.get()) {
+            (WM_CTLCOLOREDIT, Some(p)) => {
+                SetTextColor(w as HDC, p.text);
+                SetBkColor(w as HDC, p.back);
+                p.brush as LRESULT
+            }
+            (WM_ERASEBKGND, Some(p)) => {
+                let mut r = RECT::default();
+                GetClientRect(h, &mut r);
+                FillRect(w as HDC, &r, p.border);
+                let inner = RECT { left: 1, top: 1, right: r.right - 1, bottom: r.bottom - 1 };
+                FillRect(w as HDC, &inner, p.brush);
+                1
+            }
+            (WM_ERASEBKGND, None) => GetStockObject(NULL_BRUSH) as LRESULT & 1,
+            _ => DefWindowProcW(h, m, w, l),
+        }
+    }
+}
+
+/// What a key pressed in the field decides: keep the name (Enter, Tab), or not (Escape).
+pub(super) fn verdict(m: &MSG) -> Option<bool> {
+    if m.message != WM_KEYDOWN || m.hwnd.is_null() || m.hwnd != FIELD.get() {
+        return None;
+    }
+    match m.wParam as u16 {
+        VK_RETURN => Some(true),
+        VK_ESCAPE => Some(false),
+        _ => None,
+    }
+}
+
+impl App {
+    /// Opens the field over the name of a group.
+    pub(super) fn rename(&mut self, g: usize) {
+        self.end_rename(false);
+        let gr = &self.groups[g];
+        let Some(bar) = gr.bar.rect().filter(|_| gr.bar_shown) else { return };
+        let (strip, dpi) = gr.strip(self.settings.bar);
+        let (s, th) = (|v| scale(v, dpi), self.theme);
+        let swap = |c: u32| (c & 0xff) << 16 | (c & 0xff00) | (c >> 16 & 0xff);
+        // SAFETY: calls without pointer.
+        let (brush, border) = unsafe { (CreateSolidBrush(swap(th.tab)), CreateSolidBrush(swap(th.accent))) };
+        PAINT.set(Some(Paint { text: swap(th.text), back: swap(th.tab), brush, border }));
+        let frame = create_window("TabSpaceRename", WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
+        let (l, h) = (bar.l + s(6), s(26));
+        let t = bar.t + (strip.h() - h) / 2;
+        frame.place_own(Rect::new(l, t, l + s(WIDTH), t + h), ZOrder::Keep);
+        let font = Canvas::new(1, 1, dpi);
+        let style = WS_CHILD | WS_VISIBLE | ES_AUTOHSCROLL as u32;
+        let (class, text) = (wide("EDIT"), wide(&gr.name));
+        // SAFETY: strings alive during the calls, windows of this thread.
+        let field = unsafe {
+            let field = CreateWindowExW(
+                0,
+                class.as_ptr(),
+                text.as_ptr(),
+                style,
+                s(8),
+                s(5),
+                s(WIDTH) - s(16),
+                h - s(9),
+                frame.hwnd(),
+                ptr::null_mut(),
+                GetModuleHandleW(ptr::null()),
+                ptr::null(),
+            );
+            SendMessageW(field, WM_SETFONT, font.font(Face::Strong) as usize, 0);
+            SendMessageW(field, LIMIT, 40, 0);
+            SendMessageW(field, SELECT, 0, -1);
+            ShowWindow(frame.hwnd(), SW_SHOWNOACTIVATE);
+            Win::from_hwnd(field)
+        };
+        FIELD.set(field.hwnd());
+        frame.activate();
+        // SAFETY: window of this thread.
+        unsafe { SetFocus(field.hwnd()) };
+        self.rename = Some(Rename { gid: gr.id, frame, field, _font: font });
+    }
+
+    /// Closes the field, if it is open, and gives the keyboard back to the application.
+    pub(super) fn end_rename(&mut self, keep: bool) {
+        let Some(r) = self.rename.take() else { return };
+        let mut text = [0u16; 64];
+        // SAFETY: the length given is that of the buffer.
+        let n = unsafe { GetWindowTextW(r.field.hwnd(), text.as_mut_ptr(), text.len() as i32) };
+        let had_keyboard = win::foreground() == r.frame;
+        let gid = r.gid;
+        drop(r);
+        let Some(g) = self.index(gid) else { return };
+        if keep {
+            self.set_name(g, &String::from_utf16_lossy(&text[..n.max(0) as usize]));
+        }
+        if had_keyboard {
+            self.groups[g].tabs.active().activate();
+        }
+    }
+
+    pub(super) fn set_name(&mut self, g: usize, name: &str) {
+        self.groups[g].name = session::clean_name(name);
+        self.render(g);
+        self.save_session();
+    }
+}

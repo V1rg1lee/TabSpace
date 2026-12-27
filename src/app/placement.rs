@@ -252,7 +252,10 @@ impl App {
             // It responds again, perhaps from another place: the group goes there.
             gr.froze = None;
             gr.settling = false;
-            self.follow(g);
+            // Unless the drag has just maximized or restored it: `follow` would send that case back here, for ever.
+            if active.zoomed() == gr.maximized.is_some_and(|m| m.owner == Some(active)) {
+                self.follow(g);
+            }
         }
         let gr = &self.groups[g];
         if gr.minimized || gr.interactive || active.minimized() || active.fullscreen() {
@@ -279,7 +282,8 @@ impl App {
                     leaving = Some(active);
                     self.reg.unzoom(active);
                 }
-                (Some(Maximized { owner, before: gr.frame }), full)
+                // Maximized at the end of a drag, it comes back to where the drag started, as for a single window.
+                (Some(Maximized { owner, before: gr.settled }), full)
             }
             // Another tab gets maximized while the group already is: the button is used to come
             // back.
@@ -304,6 +308,15 @@ impl App {
         }
         self.align(g);
         self.arm(g, Timer::Verify, SETTLE_MS);
+    }
+
+    /// Puts back under the bar the tabs that stand above the active one: Windows may give the keyboard to a window
+    /// without raising it, or a frozen application may wake up in front.
+    fn uncover(&self, g: usize) {
+        let gr = &self.groups[g];
+        for w in win::above(gr.tabs.active()).filter(|&w| gr.tabs.position(w).is_some()).collect::<Vec<_>>() {
+            w.stack_below(gr.bar);
+        }
     }
 
     /// Checks the result once: some applications refuse a size or react to the DPI.
@@ -349,6 +362,7 @@ impl App {
         if off.is_empty() {
             gr.tries = 0;
             self.refresh(g);
+            self.uncover(g);
             self.save_session();
             return self.stack_heir(g);
         }
@@ -466,6 +480,12 @@ impl App {
     pub(super) fn on_timer(&mut self, id: usize) {
         // SAFETY: timer set by `arm` on this window.
         unsafe { KillTimer(self.control.hwnd(), id) };
+        match id {
+            x if x == Shared::Loose as usize => return self.check_loose(),
+            x if x == Shared::Preview as usize => return self.preview(),
+            x if x == Shared::Active as usize => return self.save_session_for_good(),
+            _ => {}
+        }
         let Some(g) = self.index((id >> 2) as u32) else { return };
         match id & 3 {
             x if x == Timer::Settle as usize => {

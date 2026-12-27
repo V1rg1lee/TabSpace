@@ -72,6 +72,14 @@ impl<T: Copy + PartialEq> Tabs<T> {
             self.items.push(item);
         }
     }
+    /// Adds `item` at index `at`, or at the end, without changing the active tab.
+    pub fn insert(&mut self, item: T, at: usize) {
+        if self.position(item).is_none() {
+            let at = at.min(self.items.len());
+            self.items.insert(at, item);
+            self.active += usize::from(at <= self.active);
+        }
+    }
     /// Removes `item`. The active tab stays the same, or passes to the right neighbour, then to the left
     /// one.
     pub fn remove(&mut self, item: T) -> bool {
@@ -105,6 +113,20 @@ mod tests {
     fn duplicates_are_dropped_and_empty_groups_refused() {
         assert_eq!(Tabs::new(&[1, 2, 1]).expect("not empty").items(), [1, 2]);
         assert!(Tabs::<i32>::new(&[]).is_none());
+    }
+
+    #[test]
+    fn inserting_a_tab_anywhere_keeps_the_active_one() {
+        for active in 1..=3 {
+            for at in 0..=5 {
+                let mut t = Tabs::new(&[1, 2, 3]).expect("not empty");
+                t.activate(active);
+                t.insert(9, at);
+                assert_eq!((t.active(), t.position(9)), (active, Some(at.min(3))));
+                t.insert(9, 0);
+                assert_eq!(t.len(), 4);
+            }
+        }
     }
 
     #[test]

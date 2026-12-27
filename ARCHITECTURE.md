@@ -41,7 +41,10 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/placement` | Align, park, follow, maximize, minimize, verify, screen change | |
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
 | `app/steer` | Moves a window after the pointer, one request at a time | user32 |
-| `app/bar`, `menu`, `picker` | Bar, menus, picker | |
+| `app/bar`, `menu`, `picker`, `rename` | Bar, menus, picker, field for the name of a group | |
+| `app/drag` | Everything dropped on a bar or away from it: tab, group, lone window | user32 |
+| `app/card` | Card beside the pointer, preview of a tab | dwmapi |
+| `recovery/isolation` | Stops a test that could reach the data of the user | files |
 | `app/persist` | Reading and writing groups and settings | files |
 | `app/guard` | Starts the guardian and replaces it if it dies | |
 | `app/commands` | Command line orders, state dump for the tests | |
@@ -69,6 +72,9 @@ grouped application. Timers fire once:
 | `Verify` | 120 ms, then longer | check the result, ask a slow application again |
 | `Follow` | 40 ms | pace of the other windows when a move has no visible start |
 | `Display` | 700 ms | after a screen change |
+| `Preview` | 450 ms | the pointer rests on an inactive tab |
+| `Loose` | 120 ms, then 240 ms | check the size of a detached window |
+| `Active` | 5 s | remember which tab is active |
 
 ## Moving a group
 
@@ -102,6 +108,30 @@ tab brings that one back at once. When the application responds again, the group
 
 Crash in the middle: the journal was written when the windows joined, so guardian or next start bring them back.
 
+## Dragging tabs and groups
+
+**Nothing changes before the release.** A carried tab stays in its group; only a card and a mark in the target bar show
+what would happen. So Escape, a crash, a lost mouse or an application that closes has nothing to undo.
+
+| Dropped on | A tab | A group | A lone window |
+|---|---|---|---|
+| a bar | `transfer` | `merge` | `join_at` |
+| the title bar of a lone window | `pair`: new group | moves | moves |
+| anything else | `set_apart`: separate window | moves | moves |
+
+- A press becomes a drag after 6 pixels. A tab leaves its bar only one bar height away, or over another bar.
+- Escape is a global shortcut taken **only during a drag** by a bar: the application keeps the keyboard meanwhile.
+- The journal does not change during a transfer or a merge. It holds the place each window had before any group, so a stop
+  at any moment brings every window back there.
+- A detached window takes the size written in the journal, adapted to the density of the screen where it is dropped.
+- A lone window dragged by its own title bar joins only if it really moved: resized, snapped, maximized or brought back by
+  Escape, it stays out.
+- In a merge, the active window keeps its place in the stacking order. It already has the keyboard, so Windows would not
+  raise it again.
+
+**Previews** use DWM thumbnails. Windows composes the picture; TabSpace gets no pixel, stores none, and frees the
+thumbnail with the card.
+
 ## Rules that must hold
 
 1. **Journal first.** If the journal cannot be written, no window is touched.
@@ -121,7 +151,9 @@ Crash in the middle: the journal was written when the windows joined, so guardia
     application.
 12. **Never more than one move request waiting in an application.** The pointer moves faster than a busy application can
     follow. Requests that pile up make it late, then deaf, then frozen.
-13. **Inactive windows go where the active one is, never where it should be.** It may be slow, or frozen.
+13. **Show the bar before stacking anything under it.** Still hidden, it may be behind every other application, and the
+    windows placed under it would go there too.
+14. **Inactive windows go where the active one is, never where it should be.** It may be slow, or frozen.
 
 ## Data of version 0.1.0
 
@@ -160,7 +192,8 @@ they are: too small, or too large.
 
 ## Prepared, not built
 
-- **Overview**: DWM thumbnails (`DwmRegisterThumbnail`) are documented. It will read the groups without changing
+- **Split view**: see [docs/research/split-view.md](docs/research/split-view.md).
+- **Overview**: DWM thumbnails are already used for previews. It will read the groups without changing
   their model.
 - **Spaces for full-screen applications and VMs**: `Group` already carries the full-screen state; `spaces` is the only
   module to extend.

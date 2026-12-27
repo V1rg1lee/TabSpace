@@ -45,25 +45,15 @@ pub(super) struct Steer {
     serial: usize,
     /// From the corner of the window to its visible corner.
     inset: (i32, i32),
-    watch: Option<watch::Watch>,
 }
 
 impl Steer {
     pub fn new(win: Win) -> Option<Self> {
         let v = win.visible_rect()?;
-        let mut it = Self { win, goal: (v.l, v.t), asked: None, serial: 0, inset: (0, 0), watch: None };
+        let mut it = Self { win, goal: (v.l, v.t), asked: None, serial: 0, inset: (0, 0) };
         it.place()?;
         Some(it)
     }
-    /// Reports the moves of the window even if it is in no group.
-    pub fn watched(mut self, control: Win) -> Self {
-        self.watch = Some(watch::Watch::start(self.win, control));
-        self
-    }
-    pub fn seen(&self) {
-        self.watch.iter().for_each(watch::Watch::seen);
-    }
-
     /// Visible corner. Refreshes the inset, unless the window moved between the two reads.
     fn place(&mut self) -> Option<(i32, i32)> {
         let (before, v, after) = (self.win.rect()?, self.win.visible_rect()?, self.win.rect()?);

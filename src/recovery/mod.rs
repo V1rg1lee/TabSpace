@@ -1,6 +1,7 @@
 //! Recovery: journal written before any change, windows put back after an abnormal end.
 
 pub mod diary;
+pub mod isolation;
 pub mod journal;
 pub mod legacy;
 

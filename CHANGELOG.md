@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.2.0 (not released)
+
+### Tabs and groups
+
+- **A tab can be dropped on another group**, at the place shown by a mark, or on the title bar of a lone window to form a
+  new group with it. Dropped anywhere else, it becomes a separate window again **at its original size**, even if it was
+  maximized. In 0.1.2 it kept the size of the group.
+- **Two groups merge** when one is dropped on the bar of the other, by its own bar or by the title bar of its application.
+  Order and tab in use are kept.
+- A lone window dropped on a bar goes where the mark shows, no longer at the end.
+- Nothing changes before the release, and `Escape` gives up. A card beside the pointer says what will happen.
+- **Groups have a name**, shown in the bar and remembered. Right-click, or double-click on the name.
+- The same moves exist in the menu of a tab: move to a group, new group, merge into.
+- The last dissolved group can be restored from the icon near the clock.
+- The tab in use is remembered without waiting for another change.
+
+### Bar
+
+- **Full bars**: tabs keep a readable width. The others are reached by a list (arrow button, `Ctrl+Alt+↓`) or the wheel.
+- **Preview** of an inactive tab under the pointer, drawn by Windows. Can be turned off (`previews`).
+- The bar has a text for screen readers: group, tab in use, title.
+
+### Fixed
+
+- **TabSpace crashed when a group was maximized by dragging it to the top of the screen** (since 0.1.2). The guardian put
+  the windows back, but the groups were gone until the next start. The group now also comes back to where the drag
+  started.
+- A group made while another application was in use could have its windows behind that application, and its bar missing
+  for a moment after a click.
+
+### Tests
+
+- **A test can no longer reach the data of the user.** Programs refuse to run in a test without a folder made for it, and
+  group only test windows (`src/recovery/isolation.rs`).
+- 17 more scenarios: tabs (series `tabs`), snapping with the mouse, isolation.
+
 ## 0.1.2 (not released)
 
 ### Movement

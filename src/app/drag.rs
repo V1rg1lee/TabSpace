@@ -1,0 +1,377 @@
+//! Drag and drop: a tab, a whole group or a window outside any group, let go on a bar or anywhere else.
+//!
+//! Nothing is decided before the button is released: until then a dragged tab stays in its group, and only a card and
+//! an insertion mark show what would happen. Escape, a right click or an application that closes leaves everything as
+//! it was.
+
+use super::*;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{RegisterHotKey, UnregisterHotKey, VK_ESCAPE};
+
+/// Movement below which a press is a click, in logical pixels.
+const SLACK: i32 = 6;
+/// Part of a window, from its top, where a tab can be dropped to form a group with it.
+const TITLE: i32 = 36;
+/// Identifier of the Escape key, taken only while something is dragged.
+pub(super) const ESCAPE: usize = 7;
+
+/// What a release would do.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Target {
+    /// Bar of group `g`, at gap `at`.
+    Bar {
+        g: usize,
+        at: usize,
+    },
+    /// Title bar of a window outside any group.
+    Title(Win),
+    Nowhere,
+}
+
+/// Window outside any group, dragged by its own title bar.
+#[derive(Debug)]
+pub(super) struct Guest {
+    win: Win,
+    from: Rect,
+    moves: HWINEVENTHOOK,
+}
+
+impl Drop for Guest {
+    fn drop(&mut self) {
+        // SAFETY: hook set by `guest_starts` on this thread, removed only once.
+        unsafe { UnhookWinEvent(self.moves) };
+    }
+}
+
+/// True if a window went from `a` to `b` by being moved, not resized, and really ended elsewhere.
+fn moved(a: Rect, b: Rect) -> bool {
+    let same_size = (a.w(), a.h()) == (b.w(), b.h());
+    a != b && (same_size || Monitor::at_rect(a).dpi != Monitor::at_rect(b).dpi)
+}
+
+impl App {
+    pub(super) fn target_at(&self, (x, y): (i32, i32), skip: &[Win]) -> Target {
+        let Some(top) = win::top_at(x, y, skip) else { return Target::Nowhere };
+        if let Some(g) = self.groups.iter().position(|g| g.bar == top && g.bar_shown) {
+            let left = top.rect().unwrap_or_default().l;
+            return Target::Bar { g, at: self.groups[g].layout(self.settings.bar).gap_at(x - left) };
+        }
+        let title = top.visible_rect().is_some_and(|v| y < v.t + scale(TITLE, Monitor::at_rect(v).dpi));
+        if title && self.group_of(top).is_none() && top.is_application() && !top.hung() && self.welcomes(top) {
+            return Target::Title(top);
+        }
+        Target::Nowhere
+    }
+
+    /// Shows where `w`, or the whole group it leads, would be inserted. The dragged window often covers the mark in the
+    /// bar: a small card says the same thing beside the pointer.
+    fn announce(&mut self, w: Win, target: Target) {
+        self.hint(target);
+        let Target::Bar { g, at } = target else {
+            self.card = None;
+            return;
+        };
+        let before = at.checked_sub(1).and_then(|i| self.groups[g].tabs.items().get(i)).and_then(|&w| self.reg.get(w));
+        let place = before.map_or_else(|| "first".into(), |m| format!("after {}", m.title));
+        self.carry(w, format!("Into {}, {place}", self.label(g)), win::cursor(), Picture::None);
+    }
+
+    /// Shows where a drop would insert something, in the bar of one group at most.
+    pub(super) fn hint(&mut self, target: Target) {
+        for g in 0..self.groups.len() {
+            let mark = match target {
+                Target::Bar { g: t, at } if t == g => Some(at),
+                _ => None,
+            };
+            if self.groups[g].mark != mark {
+                self.groups[g].mark = mark;
+                self.render(g);
+            }
+        }
+    }
+
+    pub(super) fn start_drag(&mut self, drag: Drag) {
+        self.drag = Some(drag);
+        // SAFETY: window of this thread; it receives the mouse until the release.
+        unsafe { SetCapture(self.control.hwnd()) };
+    }
+
+    /// The keyboard belongs to the application meanwhile, so Escape is borrowed for the time of the drag.
+    fn listen_to_escape(&self) {
+        // SAFETY: call without pointer on our window. Already taken by a program: the right button still cancels.
+        unsafe { RegisterHotKey(self.control.hwnd(), ESCAPE as i32, MOD_NOREPEAT, VK_ESCAPE.into()) };
+    }
+
+    /// Ends the drag in progress without doing anything else.
+    pub(super) fn stop_drag(&mut self) -> Option<Drag> {
+        let drag = self.drag.take()?;
+        // SAFETY: calls without pointer, without effect if the mouse or the key was already given back.
+        unsafe {
+            ReleaseCapture();
+            UnregisterHotKey(self.control.hwnd(), ESCAPE as i32);
+        }
+        self.card = None;
+        self.hint(Target::Nowhere);
+        Some(drag)
+    }
+
+    /// Everything goes back to where it was when the button was pressed.
+    pub(super) fn cancel_drag(&mut self) {
+        match self.stop_drag() {
+            Some(Drag::Tab { gid, win, home, .. }) => {
+                if let Some(g) = self.index(gid)
+                    && self.groups[g].tabs.reorder(win, home)
+                {
+                    self.render(g);
+                }
+            }
+            Some(Drag::Group { gid, from, .. }) => self.let_go(gid, (from.l, from.t)),
+            None => {}
+        }
+    }
+
+    /// A window is about to leave its group by itself: a drag of its tab has no object any more.
+    pub(super) fn forget_dragged(&mut self, w: Win) {
+        if matches!(self.drag, Some(Drag::Tab { win, .. }) if win == w) {
+            self.stop_drag();
+        }
+    }
+
+    pub(super) fn on_captured(&mut self, m: u32, at: (i32, i32)) {
+        match (m, self.drag) {
+            (_, None) => {}
+            (WM_MOUSEMOVE, Some(Drag::Tab { .. })) => self.drag_tab(at),
+            (WM_MOUSEMOVE, Some(Drag::Group { .. })) => self.drag_group(at),
+            (WM_LBUTTONUP, Some(Drag::Tab { .. })) => self.drop_tab(at),
+            (WM_LBUTTONUP, Some(Drag::Group { gid, x, y, from })) => {
+                let target = self.under_group(gid, at);
+                self.stop_drag();
+                match target {
+                    Target::Bar { g, at } => self.merge(gid, self.groups[g].id, at),
+                    _ => self.let_go(gid, (from.l + at.0 - x, from.t + at.1 - y)),
+                }
+            }
+            (WM_CAPTURECHANGED, Some(Drag::Group { gid, x, y, from })) => {
+                // Taken away by Windows, not by the user: the group stays where it is.
+                self.stop_drag();
+                self.let_go(gid, (from.l + at.0 - x, from.t + at.1 - y));
+            }
+            _ => self.cancel_drag(),
+        }
+    }
+
+    // --- Tab ----------------------------------------------------------------------------------
+
+    fn drag_tab(&mut self, at: (i32, i32)) {
+        let Some(Drag::Tab { gid, win, x, y, home, moving, .. }) = self.drag else { return };
+        let Some(g) = self.index(gid).filter(|&g| self.groups[g].tabs.position(win).is_some()) else {
+            self.stop_drag();
+            return;
+        };
+        let (strip, dpi) = self.groups[g].strip(self.settings.bar);
+        let slack = scale(SLACK, dpi);
+        if !moving {
+            if (at.0 - x).abs() <= slack && (at.1 - y).abs() <= slack {
+                return;
+            }
+            self.listen_to_escape();
+        }
+        let Some(bar) = self.groups[g].bar.rect() else { return };
+        // The tab leaves its bar only when pulled well away from it, or once over another one.
+        let margin = strip.h();
+        let near = Rect::new(bar.l - 2 * margin, bar.t - margin, bar.r + 2 * margin, bar.t + strip.h() + margin);
+        let target = self.target_at(at, &[]);
+        let out = !near.contains(at.0, at.1) || matches!(target, Target::Bar { g: t, .. } if t != g);
+        self.drag = Some(Drag::Tab { gid, win, x, y, home, moving: true, out });
+        if !out {
+            self.card = None;
+            self.hint(Target::Nowhere);
+            let layout = self.groups[g].layout(self.settings.bar);
+            let to = layout.slot_for(at.0 - bar.l, self.groups[g].tabs.position(win).unwrap_or(home));
+            if self.groups[g].tabs.reorder(win, to) {
+                self.render(g);
+            }
+            return;
+        }
+        let target = if matches!(target, Target::Bar { g: t, .. } if t == g) { Target::Nowhere } else { target };
+        self.hint(target);
+        // Its place in this bar is its own until the release.
+        if self.groups[g].tabs.reorder(win, home) {
+            self.render(g);
+        }
+        let note = match target {
+            Target::Bar { g, .. } => format!("Move to {}", self.label(g)),
+            Target::Title(w) => format!("New group with {}", app_name(w)),
+            Target::Nowhere => "Separate window".into(),
+        };
+        self.carry(win, note, at, Picture::Live);
+    }
+
+    /// Keeps the card of the dragged tab beside the pointer.
+    fn carry(&mut self, w: Win, note: String, (x, y): (i32, i32), picture: Picture) {
+        let dpi = Monitor::at_point(x, y).dpi;
+        if self.card.as_ref().is_none_or(|c| !c.shows(w, &note, dpi)) {
+            let (icon, title) = match self.reg.get(w) {
+                Some(m) => (m.icon.as_ref(), m.title.clone()),
+                None => (None, app_name(w)),
+            };
+            // The old one goes only once the new one is there.
+            self.card = Some(Card::new(w, (icon, &title), &note, dpi, self.theme, picture));
+        }
+        if let Some(c) = &self.card {
+            c.place(x + scale(14, dpi), y + scale(18, dpi));
+        }
+    }
+
+    fn drop_tab(&mut self, at: (i32, i32)) {
+        // The last move may not have been seen yet.
+        self.drag_tab(at);
+        let Some(Drag::Tab { gid, win, x, moving, out, .. }) = self.stop_drag() else { return };
+        if !moving {
+            return;
+        }
+        if !out {
+            return self.save_session();
+        }
+        match self.target_at(at, &[]) {
+            Target::Bar { g, at } => self.transfer(win, self.groups[g].id, at),
+            Target::Title(w) => self.pair(w, win),
+            Target::Nowhere => {
+                let Some(g) = self.index(gid) else { return };
+                let (bar, frame) = (self.bar_height(self.groups[g].monitor().dpi), self.groups[g].frame);
+                self.set_apart(
+                    win,
+                    |size, m| {
+                        // Held by the same part of its title bar as the tab was of the bar.
+                        let grip = i64::from(x - frame.l) * i64::from(size.0) / i64::from(frame.w().max(1));
+                        under_pointer(at, size, (grip as i32, bar / 2), m.work)
+                    },
+                    Monitor::at_point(at.0, at.1),
+                );
+            }
+        }
+    }
+
+    // --- Group --------------------------------------------------------------------------------
+
+    /// What is under the pointer, apart from the dragged group itself.
+    fn under_group(&self, gid: u32, at: (i32, i32)) -> Target {
+        let Some(g) = self.index(gid).filter(|&g| self.groups.len() > 1 && self.groups[g].interactive) else {
+            return Target::Nowhere;
+        };
+        let mut own = self.groups[g].tabs.items().to_vec();
+        own.push(self.groups[g].bar);
+        match self.target_at(at, &own) {
+            t @ Target::Bar { .. } => t,
+            _ => Target::Nowhere,
+        }
+    }
+
+    fn drag_group(&mut self, at: (i32, i32)) {
+        let Some(Drag::Group { gid, x, y, from }) = self.drag else { return };
+        let Some(g) = self.index(gid) else {
+            self.stop_drag();
+            return;
+        };
+        let slack = scale(SLACK, self.groups[g].monitor().dpi) / 2;
+        let still = (at.0 - x).abs() <= slack && (at.1 - y).abs() <= slack;
+        if self.groups[g].maximized.is_some() || still && !self.groups[g].interactive {
+            return;
+        }
+        if !self.groups[g].interactive {
+            self.listen_to_escape();
+        }
+        self.groups[g].interactive = true;
+        self.groups[g].settling = false;
+        self.park(g);
+        // Only the active window is told. The bar follows what it really does, so that the two never come
+        // apart, even if the application is slow.
+        let active = self.groups[g].tabs.active();
+        if self.steer.as_ref().is_none_or(|s| s.win != active) {
+            self.steer = Steer::new(active);
+        }
+        if let Some(s) = self.steer.as_mut() {
+            self.stats.moves.requests += u64::from(s.aim((from.l + at.0 - x, from.t + at.1 - y)));
+        }
+        self.announce(active, self.under_group(gid, at));
+    }
+
+    /// The bar was released: the group goes to its last place.
+    fn let_go(&mut self, gid: u32, to: (i32, i32)) {
+        if let Some(g) = self.index(gid).filter(|&g| self.groups[g].interactive) {
+            if let Some(s) = self.steer.as_mut() {
+                s.finish(to);
+            }
+            self.groups[g].interactive = false;
+            self.groups[g].landing = Some(Instant::now());
+            self.land(g);
+        }
+    }
+
+    /// A group is dragged by the title bar of its active window: shows the bar under the pointer, if any.
+    pub(super) fn hint_for_group(&mut self, g: usize) {
+        if self.drag.is_none() && self.groups.len() > 1 {
+            self.announce(self.groups[g].tabs.active(), self.under_group(self.groups[g].id, win::cursor()));
+        }
+    }
+
+    /// End of a drag by the title bar. True if the group was dropped on another one, and is now part of it.
+    pub(super) fn dropped_by_title(&mut self, g: usize, w: Win) -> bool {
+        let (gid, from) = (self.groups[g].id, self.groups[g].settled);
+        let target = self.under_group(gid, win::cursor());
+        self.announce(w, Target::Nowhere);
+        // Escape brings the window back to where it was; at the edge of the screen, Windows snaps it.
+        let kept = w.zoomed() || w.arranged() || w.visible_rect().is_none_or(|v| !moved(from, v));
+        match target {
+            Target::Bar { g, at } if !kept => {
+                self.merge(gid, self.groups[g].id, at);
+                true
+            }
+            _ => false,
+        }
+    }
+
+    // --- Window outside any group ----------------------------------------------------------------
+
+    /// A window outside any group starts being moved by the user.
+    pub(super) fn guest_starts(&mut self, w: Win) {
+        self.guest = None;
+        if !self.groups.is_empty()
+            && w.is_application()
+            && self.welcomes(w)
+            && let Some(from) = w.visible_rect()
+        {
+            let (pid, tid) = w.owner_ids();
+            let moves = hook(EVENT_OBJECT_LOCATIONCHANGE, EVENT_OBJECT_LOCATIONCHANGE, pid, tid);
+            self.guest = Some(Guest { win: w, from, moves });
+        }
+    }
+    pub(super) fn guest_moves(&mut self, w: Win) {
+        if self.guest.as_ref().is_some_and(|g| g.win == w) {
+            self.announce(w, self.target_at(win::cursor(), &[w]));
+        }
+    }
+    pub(super) fn guest_ends(&mut self, w: Win) {
+        let Some(guest) = self.guest.take().filter(|g| g.win == w) else { return };
+        self.announce(w, Target::Nowhere);
+        // Resized, snapped, maximized or brought back by Escape: the user did not drop it here.
+        let kept = w.zoomed() || w.arranged() || w.visible_rect().is_none_or(|v| !moved(guest.from, v));
+        if let Target::Bar { g, at } = self.target_at(win::cursor(), &[w])
+            && !kept
+        {
+            self.join_at(g, w, at);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_real_move_counts_as_a_drop() {
+        let a = Rect::new(100, 100, 500, 400);
+        assert!(!moved(a, a), "brought back by Escape");
+        assert!(moved(a, a.offset(30, -20)));
+        assert!(!moved(a, Rect { b: 460, ..a }), "resized");
+    }
+}

@@ -1,7 +1,7 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS]`
+//! [heavy=MS] [class=NAME]`
 
 use std::{env, ptr, sync::OnceLock};
 use tabspace::platform::window::wide;
@@ -10,12 +10,13 @@ use windows_sys::Win32::Graphics::Gdi::{
     BeginPaint, COLOR_WINDOW, CreateSolidBrush, EndPaint, FillRect, InvalidateRect, PAINTSTRUCT,
 };
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
+use windows_sys::Win32::UI::Shell::ExtractIconW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, IDC_ARROW, LoadCursorW, MB_OK,
-    MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE,
-    SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO,
-    WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_PAINT, WM_SIZE, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX,
-    WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
+    CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, GetWindowRect, HTCAPTION, HTCLIENT,
+    IDC_ARROW, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED,
+    SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY,
+    WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE,
+    WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
 };
 
 #[derive(Debug, Default)]
@@ -62,6 +63,14 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 DefWindowProcW(h, m, w, l);
                 r.top = top;
                 return 0;
+            }
+            // Such applications tell Windows where that bar is, or the window could not be moved.
+            WM_NCHITTEST if o.own_title_bar => {
+                let mut r = RECT::default();
+                GetWindowRect(h, &mut r);
+                let hit = DefWindowProcW(h, m, w, l);
+                let y = i32::from((l >> 16) as i16) - r.top;
+                return if hit == HTCLIENT as LRESULT && y < 30 { HTCAPTION as LRESULT } else { hit };
             }
             WM_DPICHANGED => {
                 let r = &*(l as *const RECT);
@@ -111,7 +120,7 @@ fn main() {
     let a: Vec<String> = env::args().collect();
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -124,11 +133,12 @@ fn main() {
         own_title_bar: has("own-title"),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
-        color: seed & 0x7f_7f7f | 0x40_4040,
+        color: if has("plain") { 0x5c_4a3e } else { seed & 0x7f_7f7f | 0x40_4040 },
     };
     OPTIONS.set(options).expect("options set only once");
     let n: Vec<i32> = [x, y, w, h].iter().map(|v| v.parse().expect("integer position")).collect();
-    let (class, title) = (wide("TabSpaceTestWindow"), wide(title));
+    let class = flags.iter().find_map(|x| x.strip_prefix("class=")).unwrap_or("TabSpaceTestWindow");
+    let (class, title) = (wide(class), wide(title));
     // SAFETY: class and texts alive during the calls; standard message loop.
     unsafe {
         if !has("dpi-unaware") {
@@ -137,6 +147,10 @@ fn main() {
         let c = WNDCLASSW {
             lpfnWndProc: Some(proc),
             hCursor: LoadCursorW(ptr::null_mut(), IDC_ARROW),
+            hIcon: match flags.iter().find_map(|x| x.strip_prefix("icon=")?.parse().ok()) {
+                Some(i) => ExtractIconW(ptr::null_mut(), wide("imageres.dll").as_ptr(), i),
+                None => ptr::null_mut(),
+            },
             hbrBackground: (COLOR_WINDOW as usize + 1) as _,
             lpszClassName: class.as_ptr(),
             ..Default::default()

@@ -7,7 +7,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 /// Mouse button held on a title bar, released with its value even if a check fails.
-struct Hold {
+pub struct Hold {
     at: (i32, i32),
 }
 
@@ -18,7 +18,7 @@ impl Drop for Hold {
 }
 
 impl Hold {
-    fn on(at: (i32, i32)) -> Self {
+    pub fn on(at: (i32, i32)) -> Self {
         move_to(at.0, at.1);
         pause(30);
         press(at.0, at.1);
@@ -30,10 +30,14 @@ impl Hold {
     }
     /// Lets the application catch up, as a hand does. Released within a few milliseconds of the last step,
     /// Windows itself may lose that step, with or without TabSpace.
-    fn rest(self) {
+    pub fn rest(self) {
         pause(200);
     }
-    fn by(&mut self, dx: i32, dy: i32, steps: i32) {
+    /// Goes to a place of the screen.
+    pub fn to(&mut self, (x, y): (i32, i32), steps: i32) {
+        self.by(x - self.at.0, y - self.at.1, steps);
+    }
+    pub fn by(&mut self, dx: i32, dy: i32, steps: i32) {
         let from = self.at;
         for i in 1..=steps {
             move_to(from.0 + dx * i / steps, from.1 + dy * i / steps);

@@ -79,8 +79,10 @@ Never remove, weaken, skip or bend a test to save time.
 
 - The bench starts its own TabSpace (`TABSPACE_INSTANCE`): the one in daily use can keep running, except for `upgrade`.
 - Never run two series, or a compilation, at the same time as a measurement.
-- The bench keeps its state in a folder of its own (`TABSPACE_DIR`). Never point it at `state/`: the owner's windows would
-  join the test.
+- Isolation is enforced by the programs, not by scripts (`src/recovery/isolation.rs`, scenario `isolation`). A test instance
+  stops at once unless its state folder carries the marker that only the bench writes, in an empty folder; it groups only
+  windows of class `TabSpaceTest…`, or those listed in `BENCH_WINDOWS`, opened on purpose. The bench chooses its folder
+  itself, kills only programs standing next to it, and Windows closes its test windows with it. Never weaken this.
 - Scenarios share the mouse and the screen: **one at a time**.
 - A group created by command does not always get the foreground, so `trio()` clicks every tab.
 - `DISTURBED`: someone used the mouse during the test; the bench tries again.

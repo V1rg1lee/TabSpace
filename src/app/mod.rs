@@ -5,7 +5,9 @@
 //! inside. During a drag, the inactive ones wait off-screen.
 
 mod bar;
+mod card;
 mod commands;
+mod drag;
 mod groups;
 pub mod guard;
 mod menu;
@@ -13,10 +15,13 @@ mod persist;
 mod picker;
 mod placement;
 mod registry;
+mod rename;
 mod steer;
 mod watch;
 
-use crate::model::geom::{Rect, bring_into, filled, fit_below_bar, parking_spot, scale, tab_rects};
+use crate::model::geom::{
+    BarLayout, Rect, bar_layout, bring_into, filled, fit_below_bar, parking_spot, reveal, scale, under_pointer,
+};
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
 use crate::model::settings::{BarSize, Regroup, Settings, ThemeChoice};
 use crate::model::tabs::{Step, Tabs};
@@ -26,12 +31,16 @@ use crate::platform::theme::Theme;
 use crate::platform::window::{self as win, Monitor, Win, ZOrder, wide};
 use crate::recovery;
 use crate::recovery::diary::Diary;
+use crate::recovery::isolation;
 use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
 use crate::spaces::Helper;
+use card::{Card, Picture};
+use drag::Guest;
 use groups::Why;
 use menu::{Choice, Menu};
 use picker::Picker;
 use registry::{Asked, Member, Registry};
+use rename::Rename;
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::fmt::Write as _;
@@ -41,6 +50,7 @@ use std::time::{Duration, Instant};
 use std::{fs, mem, ptr};
 use steer::Steer;
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+use windows_sys::Win32::Graphics::Gdi::ValidateRect;
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
@@ -49,7 +59,7 @@ use windows_sys::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, Unho
 use windows_sys::Win32::UI::Controls::WM_MOUSELEAVE;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     MOD_ALT, MOD_CONTROL, MOD_NOREPEAT, MOD_SHIFT, RegisterHotKey, ReleaseCapture, SetCapture, TME_LEAVE,
-    TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VK_LEFT, VK_RIGHT,
+    TRACKMOUSEEVENT, TrackMouseEvent, UnregisterHotKey, VK_DOWN, VK_LEFT, VK_RIGHT,
 };
 use windows_sys::Win32::UI::Shell::{
     NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW, Shell_NotifyIconW,
@@ -57,15 +67,16 @@ use windows_sys::Win32::UI::Shell::{
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CREATESTRUCTW, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow,
     DispatchMessageW, EVENT_OBJECT_CLOAKED, EVENT_OBJECT_DESTROY, EVENT_OBJECT_HIDE, EVENT_OBJECT_LOCATIONCHANGE,
-    EVENT_OBJECT_NAMECHANGE, EVENT_OBJECT_UNCLOAKED, EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_MINIMIZEEND,
-    EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MOVESIZEEND, EVENT_SYSTEM_MOVESIZESTART, GA_ROOTOWNER, GetAncestor,
-    GetMessageW, IDC_ARROW, KillTimer, LoadCursorW, MA_ACTIVATE, MA_NOACTIVATE, MSG, PostMessageW, PostQuitMessage,
-    RegisterClassW, RegisterWindowMessageW, SW_HIDE, SW_SHOWNOACTIVATE, SetTimer, ShowWindow, TPM_NONOTIFY,
-    TPM_RETURNCMD, TrackPopupMenu, TranslateMessage, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE,
-    WM_APP, WM_CAPTURECHANGED, WM_COPYDATA, WM_DISPLAYCHANGE, WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_HOTKEY,
-    WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE,
-    WM_MOUSEWHEEL, WM_QUERYENDSESSION, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCOLORCHANGE, WM_TIMER, WNDCLASSW,
-    WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
+    EVENT_OBJECT_NAMECHANGE, EVENT_OBJECT_SHOW, EVENT_OBJECT_UNCLOAKED, EVENT_SYSTEM_FOREGROUND,
+    EVENT_SYSTEM_MINIMIZEEND, EVENT_SYSTEM_MINIMIZESTART, EVENT_SYSTEM_MOVESIZEEND, EVENT_SYSTEM_MOVESIZESTART,
+    GA_ROOTOWNER, GetAncestor, GetMessageW, IDC_ARROW, KillTimer, LoadCursorW, MA_ACTIVATE, MA_NOACTIVATE, MSG,
+    PostMessageW, PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SW_HIDE, SW_SHOWNOACTIVATE, SetTimer,
+    ShowWindow, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, TranslateMessage, WINEVENT_OUTOFCONTEXT,
+    WINEVENT_SKIPOWNPROCESS, WM_ACTIVATE, WM_APP, WM_CAPTURECHANGED, WM_COPYDATA, WM_DISPLAYCHANGE,
+    WM_DWMCOLORIZATIONCOLORCHANGED, WM_ENDSESSION, WM_ERASEBKGND, WM_HOTKEY, WM_KEYDOWN, WM_LBUTTONDOWN, WM_LBUTTONUP,
+    WM_MBUTTONDOWN, WM_MBUTTONUP, WM_MOUSEACTIVATE, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_PAINT, WM_QUERYENDSESSION,
+    WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SETTINGCHANGE, WM_SYSCOLORCHANGE, WM_TIMER, WNDCLASSW, WS_EX_LAYERED,
+    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_POPUP,
 };
 
 /// Part of the bar slipped under the window, to fill its rounded corners.
@@ -97,6 +108,17 @@ enum Timer {
     Display = 3,
 }
 
+/// Timers that belong to no group. Groups are numbered from 1: their timers start after these.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Shared {
+    /// Place of a window just detached.
+    Loose = 0,
+    /// The pointer rests on a tab.
+    Preview = 1,
+    /// The active tabs are worth writing down.
+    Active = 2,
+}
+
 #[derive(Debug)]
 enum Event {
     /// Event, window, and the tick count when Windows raised it.
@@ -117,6 +139,12 @@ enum Event {
     TaskbarCreated,
     Theme,
     Picker(u32, usize, i32, i32),
+    /// Windows wants the card drawn again.
+    PaintCard,
+    /// End of the edition of a name, kept or not.
+    Rename(bool),
+    /// Mouse wheel over a bar: up or down.
+    Wheel(Win, i32),
     Chosen(Menu, Option<Choice>),
     Display,
     Guard(guard::News),
@@ -128,18 +156,29 @@ enum Event {
 enum Hit {
     Tab(usize),
     Close(usize),
+    /// Name of the group.
+    Name,
+    /// List of all the tabs.
+    More,
     Plus,
     Empty,
 }
 
 #[derive(Debug, Clone, Copy)]
 enum Drag {
-    /// Button pressed on a tab, still inside the bar.
-    Tab { gid: u32, win: Win, x: i32, y: i32 },
-    /// Tab pulled out of the bar: the window follows the pointer.
-    Torn { win: Win, dx: i32, dy: i32 },
+    /// Button pressed on a tab, which was at index `home`. `moving` once the pointer really moved, `out` once it is
+    /// away from the bar.
+    Tab { gid: u32, win: Win, x: i32, y: i32, home: usize, moving: bool, out: bool },
     /// Empty part of the bar: the whole group follows the pointer.
     Group { gid: u32, x: i32, y: i32, from: Rect },
+}
+
+/// Window just detached, on its way to its place.
+#[derive(Debug, Clone, Copy)]
+struct Loose {
+    win: Win,
+    to: Rect,
+    tries: u8,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -152,7 +191,11 @@ struct Maximized {
 #[derive(Debug)]
 struct Group {
     id: u32,
+    /// Given by the user, empty if none.
+    name: String,
     tabs: Tabs<Win>,
+    /// First tab shown, when the bar is too short for all.
+    first: usize,
     bar: Win,
     canvas: Option<Canvas>,
     drawn: Option<bar::Drawn>,
@@ -180,7 +223,10 @@ struct Group {
     bar_shown: bool,
     tries: u8,
     hover: Option<Hit>,
-    drop_hint: bool,
+    /// Text given to screen readers.
+    spoken: String,
+    /// Where something would be inserted if it were dropped now.
+    mark: Option<usize>,
 }
 
 /// Counters shown to the bench.
@@ -246,6 +292,16 @@ struct App {
     /// Window moved by `drag`, at the pace of its application.
     steer: Option<Steer>,
     picker: Option<Picker>,
+    /// Window outside any group being moved by the user.
+    guest: Option<Guest>,
+    /// Card of the dragged tab, or preview of the tab under the pointer.
+    card: Option<Card>,
+    loose: Option<Loose>,
+    rename: Option<Rename>,
+    /// Last group dissolved, in case it was a mistake.
+    dissolved: Option<SavedGroup>,
+    /// Bar whose name was last pressed, and when: two presses in a row rename the group.
+    named: Option<(Win, Instant)>,
     pending: Option<(Win, Instant)>,
     /// Tab whose close button was just clicked.
     closing: Option<Win>,
@@ -271,13 +327,13 @@ fn dispatch(ev: Event) {
             let app = app.as_mut()?;
             while let Some(ev) = QUEUE.with(|q| q.borrow_mut().pop_front()) {
                 if let Some(menu) = app.handle(ev) {
-                    return Some((menu, app.menu_items(menu), app.control));
+                    return Some((menu, app.menu_items(menu), app.menu_place(menu), app.control));
                 }
             }
             None
         });
-        let Some((menu, items, control)) = menu else { return };
-        let choice = menu::open(&items, control);
+        let Some((menu, items, at, control)) = menu else { return };
+        let choice = menu::open(&items, at, control);
         QUEUE.with(|q| q.borrow_mut().push_back(Event::Chosen(menu, choice)));
     }
 }
@@ -301,6 +357,26 @@ unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRE
         WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_MBUTTONDOWN | WM_MBUTTONUP | WM_RBUTTONUP | WM_MOUSELEAVE => {
             let (x, y) = low(l);
             dispatch(Event::Bar(m, Win::from_hwnd(h), (x, y), win::message_cursor()));
+            return 0;
+        }
+        WM_MOUSEWHEEL => {
+            dispatch(Event::Wheel(Win::from_hwnd(h), (w >> 16) as i16 as i32));
+            return 0;
+        }
+        _ => {}
+    }
+    // SAFETY: arguments received as they are from Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
+unsafe extern "system" fn card_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    match m {
+        WM_ERASEBKGND => return 1,
+        WM_PAINT => {
+            // Said to be done at once: if the controller is busy, the drawing waits in its queue.
+            // SAFETY: call without rectangle on a window of this thread.
+            unsafe { ValidateRect(h, ptr::null()) };
+            dispatch(Event::PaintCard);
             return 0;
         }
         _ => {}
@@ -328,7 +404,9 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         unsafe { RegisterWindowMessageW(wide("TaskbarCreated").as_ptr()) }
     });
     match m {
-        WM_MOUSEMOVE | WM_LBUTTONUP | WM_CAPTURECHANGED => dispatch(Event::Captured(m, win::message_cursor())),
+        WM_MOUSEMOVE | WM_LBUTTONUP | WM_RBUTTONDOWN | WM_CAPTURECHANGED => {
+            dispatch(Event::Captured(m, win::message_cursor()))
+        }
         WM_TIMER => dispatch(Event::Timer(w)),
         WM_HOTKEY => dispatch(Event::Hotkey(w)),
         WM_SETTINGCHANGE | WM_SYSCOLORCHANGE | WM_DWMCOLORIZATIONCOLORCHANGED => dispatch(Event::Theme),
@@ -403,6 +481,11 @@ fn root_owner(w: Win) -> Win {
     Win::from_hwnd(unsafe { GetAncestor(w.hwnd(), GA_ROOTOWNER) })
 }
 
+/// Name of the application of a window, for the user.
+fn app_name(w: Win) -> String {
+    win::process_path(w.owner_ids().0).as_deref().map_or("this window", stem).to_owned()
+}
+
 fn stem(path: &str) -> &str {
     Path::new(path).file_stem().and_then(|s| s.to_str()).unwrap_or("?")
 }
@@ -451,14 +534,16 @@ impl App {
             Event::Hotkey(id) => match id {
                 1 => self.step(Step::Next),
                 2 => self.step(Step::Previous),
-                3 => self.open_picker(None),
+                3 => self.open_picker(None, &[]),
                 4 => self.quit(),
                 5 => self.shift(Step::Next),
+                drag::ESCAPE => self.cancel_drag(),
+                8 => return self.list_tabs(),
                 _ => self.shift(Step::Previous),
             },
             Event::Command(c) => self.command(&c),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
-            Event::Tray(m) if m == WM_LBUTTONUP => self.open_picker(None),
+            Event::Tray(m) if m == WM_LBUTTONUP => self.open_picker(None, &[]),
             Event::Tray(_) | Event::Nothing => {}
             Event::TaskbarCreated => {
                 self.tray(NIM_ADD);
@@ -470,7 +555,6 @@ impl App {
                     self.follow(g);
                 }
                 if let Some(s) = self.steer.as_mut() {
-                    s.seen();
                     self.stats.moves.requests += u64::from(s.push());
                 }
             }
@@ -479,7 +563,7 @@ impl App {
                     s.answered(serial);
                     // Moves of the mouse may still wait behind this answer: ask for where it is now.
                     match self.drag {
-                        Some(Drag::Group { .. } | Drag::Torn { .. }) => self.on_captured(WM_MOUSEMOVE, win::cursor()),
+                        Some(Drag::Group { .. }) => self.on_captured(WM_MOUSEMOVE, win::cursor()),
                         _ => self.stats.moves.requests += u64::from(s.push()),
                     }
                 }
@@ -503,6 +587,9 @@ impl App {
                 (0..self.groups.len()).for_each(|g| self.arm(g, Timer::Settle, SETTLE_MS));
             }
             Event::Picker(m, w, x, y) => self.on_picker(m, w, x, y),
+            Event::PaintCard => self.card.iter().for_each(Card::paint),
+            Event::Rename(keep) => self.end_rename(keep),
+            Event::Wheel(bar, up) => self.scroll(bar, up),
             Event::Chosen(menu, choice) => self.on_choice(menu, choice),
         }
         None
@@ -524,6 +611,7 @@ impl App {
             (4, mods | MOD_SHIFT | MOD_NOREPEAT, b'Q'.into(), "Ctrl+Alt+Shift+Q"),
             (5, mods | MOD_SHIFT, VK_RIGHT, "Ctrl+Alt+Shift+Right"),
             (6, mods | MOD_SHIFT, VK_LEFT, "Ctrl+Alt+Shift+Left"),
+            (8, mods | MOD_NOREPEAT, VK_DOWN, "Ctrl+Alt+Down"),
         ];
         let mut taken = Vec::new();
         for (id, mods, key, name) in keys {
@@ -539,7 +627,7 @@ impl App {
             let text = format!("Shortcuts already taken by another program: {}.", taken.join(", "));
             self.diary.note(&text);
             // A second instance, for tests, always finds them taken.
-            if std::env::var_os("TABSPACE_INSTANCE").is_none() {
+            if !isolation::is_test() {
                 self.notify(&text);
             }
         }
@@ -558,11 +646,17 @@ impl App {
         unsafe { SetTimer(self.control.hwnd(), id, ms, None) };
     }
 
+    fn arm_shared(&self, t: Shared, ms: u32) {
+        // SAFETY: timer attached to our control window.
+        unsafe { SetTimer(self.control.hwnd(), t as usize, ms, None) };
+    }
+
     // --- Events ------------------------------------------------------------------------------
 
     fn on_window(&mut self, ev: u32, w: Win) {
         if ev == EVENT_SYSTEM_FOREGROUND {
             self.sweep();
+            self.end_rename(true);
             let w = root_owner(w);
             if let Some((_, t)) = self.pending.take_if(|p| p.0 == w) {
                 if self.stats.switches.len() < 1000 {
@@ -597,11 +691,11 @@ impl App {
             return;
         }
         let Some(g) = self.group_of(w) else {
-            if ev == EVENT_SYSTEM_MOVESIZEEND && w.is_application() {
-                let (x, y) = win::cursor();
-                if let Some(g) = self.bar_at(x, y) {
-                    self.join(g, w);
-                }
+            match ev {
+                EVENT_SYSTEM_MOVESIZESTART => self.guest_starts(w),
+                EVENT_OBJECT_LOCATIONCHANGE => self.guest_moves(w),
+                EVENT_SYSTEM_MOVESIZEEND => self.guest_ends(w),
+                _ => {}
             }
             return;
         };
@@ -631,8 +725,13 @@ impl App {
                 self.sweep();
                 self.on_freeze(w);
             }
+            // A frozen application wakes up: Windows shows it again in front of the tab chosen meanwhile.
+            EVENT_OBJECT_SHOW => self.arm(g, Timer::Verify, SETTLE_MS),
             EVENT_OBJECT_LOCATIONCHANGE if active => {
                 self.follow(g);
+                if self.groups[g].interactive {
+                    self.hint_for_group(g);
+                }
                 if let Some(s) = self.steer.as_mut().filter(|s| s.win == w) {
                     self.stats.moves.requests += u64::from(s.push());
                 }
@@ -654,6 +753,7 @@ impl App {
                 self.groups[g].settling = false;
                 self.park(g);
             }
+            EVENT_SYSTEM_MOVESIZEEND if active && self.dropped_by_title(g, w) => {}
             // The active tab may have changed during the drag.
             EVENT_SYSTEM_MOVESIZEEND if active || self.groups[g].interactive => self.drop_group(g),
             EVENT_SYSTEM_MINIMIZESTART if !self.groups[g].minimized => {
@@ -674,8 +774,9 @@ impl App {
                     m.owner = m.owner.filter(|&o| o == w && w.zoomed());
                 }
                 gr.tabs.activate(w);
-                self.align(g);
+                // In this order: see `form`.
                 self.show_bar(g, true);
+                self.align(g);
                 self.arm(g, Timer::Verify, SETTLE_MS);
             }
             _ => {}
@@ -693,8 +794,13 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 3] =
-        [("TabSpaceBar", bar_proc), ("TabSpacePicker", picker_proc), (&control_class, control_proc)];
+    let classes: [(&str, Proc); 5] = [
+        ("TabSpaceBar", bar_proc),
+        ("TabSpaceCard", card_proc),
+        ("TabSpacePicker", picker_proc),
+        ("TabSpaceRename", rename::frame_proc),
+        (&control_class, control_proc),
+    ];
     for (name, proc) in classes {
         let name = wide(name);
         // SAFETY: complete structure, name alive during the call.
@@ -730,6 +836,12 @@ pub fn run() {
         drag: None,
         steer: None,
         picker: None,
+        guest: None,
+        card: None,
+        loose: None,
+        rename: None,
+        dissolved: None,
+        named: None,
         pending: None,
         closing: None,
         pressed: None,
@@ -756,6 +868,10 @@ pub fn run() {
     // SAFETY: standard message loop; `m` is valid for writing.
     unsafe {
         while GetMessageW(&mut m, ptr::null_mut(), 0, 0) > 0 {
+            if let Some(keep) = rename::verdict(&m) {
+                dispatch(Event::Rename(keep));
+                continue;
+            }
             TranslateMessage(&m);
             DispatchMessageW(&m);
         }

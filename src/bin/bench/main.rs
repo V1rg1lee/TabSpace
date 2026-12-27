@@ -3,19 +3,26 @@
 //! `bench <scenario>…`. Stops if someone moves the mouse.
 
 use std::io::{BufRead, BufReader};
+use std::os::windows::io::AsRawHandle;
 use std::os::windows::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Child, ChildStdout, Command, Stdio};
+use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
 use std::time::{Duration, Instant};
 use std::{env, fs, mem};
-use tabspace::model::geom::{Rect, scale, tab_rects};
+use tabspace::model::geom::{BarLayout, Rect, bar_layout, scale, tab_rects};
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
+use tabspace::recovery::isolation;
 use tabspace::recovery::journal::{Entry, Journal, Show, journal_path, state_dir};
 use tabspace::spaces::Spaces;
-use windows_sys::Win32::Foundation::POINT;
+use windows_sys::Win32::Foundation::{HANDLE, POINT};
+use windows_sys::Win32::System::JobObjects::{
+    AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject,
+};
 use windows_sys::Win32::System::SystemInformation::GetTickCount;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
@@ -25,11 +32,11 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     VK_LEFT, VK_LWIN, VK_MENU, VK_RETURN, VK_RIGHT, VK_SPACE, VK_UP,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetSystemMetrics, GetWindow,
-    HWND_NOTOPMOST, HWND_TOPMOST, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PostMessageW,
-    SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE,
-    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetCursorPos, SetWindowPos, SetWindowsHookExW, WH_KEYBOARD_LL, WH_MOUSE_LL,
-    WM_CHAR, WindowFromPoint,
+    CallNextHookEx, FindWindowW, GA_ROOT, GW_HWNDNEXT, GetAncestor, GetMessageW, GetSystemMetrics, GetTopWindow,
+    GetWindow, HWND_NOTOPMOST, HWND_TOPMOST, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT,
+    PostMessageW, SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SW_MAXIMIZE,
+    SW_MINIMIZE, SW_RESTORE, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetCursorPos, SetWindowPos, SetWindowsHookExW,
+    WH_KEYBOARD_LL, WH_MOUSE_LL, WM_CHAR, WindowFromPoint,
 };
 
 type Check = Result<(), String>;
@@ -40,9 +47,11 @@ macro_rules! ensure {
 }
 
 mod compare;
+mod demo;
 mod dragging;
 mod movement;
 mod reliability;
+mod tabs;
 
 /// Process of the product measured by `compare`, whose windows may be clicked too.
 static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
@@ -162,12 +171,39 @@ fn only_ours(w: Win, what: &str) {
     let test = class.starts_with("TabSpaceTest") || class.starts_with("TabSpaceBench");
     let product = class.starts_with("TabSpace") && pid == reliability::control().owner_ids().0;
     if !test && !product && pid != PRODUCT.load(Ordering::Relaxed) {
-        println!("STOP: {what} would have reached a \"{class}\" window ({}) foreign to the bench", w.0);
+        let human = HUMAN.load(Ordering::Relaxed);
+        println!(
+            "STOP: {what} at {:?} would have reached a \"{class}\" window ({}) foreign to the bench, after {human} \
+             input(s) of the user",
+            win::cursor(),
+            w.0
+        );
+        println!("      {}; windows from the top: {}", front(), stack().join(", "));
         button(MOUSEEVENTF_LEFTUP);
         order("quit");
         reliability::remove_leftover_desktop();
         std::process::exit(4);
     }
+}
+
+/// Classes and places of the first visible windows, from the top.
+fn stack() -> Vec<String> {
+    let mut w = Win(0);
+    let mut out = Vec::new();
+    // SAFETY: calls without pointer; a null window gives the topmost one.
+    while out.len() < 9 && {
+        w = Win::from_hwnd(unsafe {
+            if w.0 == 0 { GetTopWindow(std::ptr::null_mut()) } else { GetWindow(w.hwnd(), GW_HWNDNEXT) }
+        });
+        w.0 != 0
+    } {
+        // Windows always on top cannot explain who is over whom below them.
+        if w.visible() && !w.cloaked() && !w.topmost() {
+            let r = w.rect().unwrap_or_default();
+            out.push(format!("{} {},{},{},{}", w.class(), r.l, r.t, r.r, r.b));
+        }
+    }
+    out
 }
 
 fn press(x: i32, y: i32) {
@@ -228,6 +264,26 @@ impl Drop for TestWindow {
     }
 }
 
+/// Ties a test program to the bench: Windows ends it with the bench, however that happens. TabSpace itself stays out,
+/// since its guardian must outlive it.
+fn close_with_bench(child: &Child) {
+    static JOB: OnceLock<isize> = OnceLock::new();
+    let job = *JOB.get_or_init(|| {
+        let mut limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        let size = mem::size_of_val(&limits) as u32;
+        // SAFETY: complete structure of the size given. The handle stays open until the bench ends, on purpose.
+        unsafe {
+            let job = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+            SetInformationJobObject(job, JobObjectExtendedLimitInformation, (&raw const limits).cast(), size);
+            job as isize
+        }
+    });
+    // SAFETY: both handles are valid during the call.
+    let tied = unsafe { AssignProcessToJobObject(job as HANDLE, child.as_raw_handle()) } != 0;
+    assert!(tied, "test program not tied to the bench: it could be left behind");
+}
+
 impl TestWindow {
     fn new(title: &str, r: (i32, i32, i32, i32), flags: &[&str]) -> Self {
         Self::with(&exe("test-window.exe"), title, r, flags)
@@ -242,6 +298,7 @@ impl TestWindow {
             .creation_flags(0x0800_0000)
             .spawn()
             .expect("test-window.exe next to bench.exe");
+        close_with_bench(&child);
         let mut out = BufReader::new(child.stdout.take().expect("redirected output"));
         let mut line = String::new();
         out.read_line(&mut line).expect("window number");
@@ -317,6 +374,10 @@ struct GroupView {
     frame: Rect,
     active: Option<Win>,
     tabs: Vec<(Win, Rect)>,
+    /// First tab shown in the bar.
+    first: usize,
+    name: String,
+    name_width: i32,
 }
 
 fn rect(s: &str) -> Rect {
@@ -347,6 +408,9 @@ fn groups() -> Vec<GroupView> {
                 frame: rect(&get("frame=")),
                 active: get("active=").parse().ok().map(Win),
                 tabs: Vec::new(),
+                first: get("first=").parse().unwrap_or(0),
+                name: l.split_once(" name=").map_or("", |(_, n)| n).to_owned(),
+                name_width: get("name_w=").parse().unwrap_or(0),
             });
         } else if let (Some(rest), Some(g)) = (l.strip_prefix("tab "), out.last_mut()) {
             let mut w = rest.split(' ');
@@ -362,11 +426,17 @@ impl GroupView {
     fn dpi(&self) -> u32 {
         Monitor::at_rect(self.frame).dpi
     }
+    /// Places in the bar, from its top left corner.
+    fn layout(&self) -> BarLayout {
+        let bar = Rect::new(0, 0, self.frame.w(), scale(36, self.dpi()));
+        let active = self.tabs.iter().position(|t| Some(t.0) == self.active).unwrap_or(0);
+        let name = (self.name_width > 0).then_some(self.name_width);
+        bar_layout(self.tabs.len(), active, self.first, name, bar, self.dpi())
+    }
     fn tab_point(&self, i: usize) -> (i32, i32) {
-        let h = scale(36, self.dpi());
-        let bar = Rect::new(self.frame.l, self.frame.t - h, self.frame.r, self.frame.t);
-        let r = tab_rects(self.tabs.len(), bar, self.dpi())[i];
-        (r.l + scale(50, self.dpi()).min(r.w() / 2), (r.t + r.b) / 2 + 2)
+        let r = self.layout().tab(i).expect("tab shown in the bar");
+        let (l, t) = (self.frame.l + r.l, self.frame.t - scale(36, self.dpi()));
+        (l + scale(50, self.dpi()).min(r.w() / 2), t + r.b / 2 + 2)
     }
     fn empty_point(&self) -> (i32, i32) {
         (self.frame.r - scale(20, self.dpi()), self.frame.t - scale(18, self.dpi()))
@@ -383,6 +453,9 @@ fn bar_ok(g: &GroupView) -> Check {
     ensure!(g.shown && g.bar.is_some_and(|b| b.visible()), "bar hidden");
     ensure!((r.l, r.t, r.r) == (g.frame.l, g.frame.t - h, g.frame.r), "bar {r:?} for a frame {:?}", g.frame);
     ensure!(r.t >= Monitor::at_rect(g.frame).work.t, "bar off the screen: {r:?}");
+    let lead = g.active.ok_or("no active tab")?;
+    let seen = || g.tabs.iter().all(|t| t.0 == lead || t.0.minimized() || in_front(lead, t.0));
+    ensure!(until(seen), "another tab covers the active one: {g:?}");
     Ok(())
 }
 
@@ -698,6 +771,19 @@ fn directly_below(low: Win, high: Win) -> bool {
             return false;
         }
     }
+}
+
+/// True if `a` is above `b`.
+fn in_front(a: Win, b: Win) -> bool {
+    let mut w = a;
+    while w.0 != 0 {
+        // SAFETY: read-only walk; null at the end.
+        w = Win::from_hwnd(unsafe { GetWindow(w.hwnd(), GW_HWNDNEXT) });
+        if w == b {
+            return true;
+        }
+    }
+    false
 }
 
 /// Normal closing, by the close button of the tab, then by the application itself.
@@ -1196,18 +1282,40 @@ fn crash_with_spaces() -> Check {
     Ok(())
 }
 
+/// Gives this run a state folder and a TabSpace of its own. Whatever the caller had set is ignored: nothing can lead a
+/// test to the state of the user.
+fn isolate() -> PathBuf {
+    let dir = env::temp_dir().join("tabspace-tests").join(std::process::id().to_string());
+    if let Err(e) = isolation::prepare(&dir) {
+        println!("STOP: no isolated state folder: {e}");
+        std::process::exit(isolation::REFUSED);
+    }
+    let guests = env::var("BENCH_WINDOWS").unwrap_or_default();
+    // SAFETY: no other thread yet; inherited by every TabSpace started or called from here.
+    unsafe {
+        env::set_var("TABSPACE_INSTANCE", "bench");
+        env::set_var("TABSPACE_DIR", &dir);
+        env::set_var(isolation::GUESTS, guests);
+    }
+    if let Err(why) = isolation::check() {
+        println!("STOP: {why}");
+        std::process::exit(isolation::REFUSED);
+    }
+    // Left by a bench that was killed: it would answer in place of the TabSpace of this run.
+    if reliability::control().exists() {
+        order("quit");
+        if !until(|| !reliability::control().exists()) {
+            println!("STOP: the TabSpace of another run does not stop");
+            std::process::exit(isolation::REFUSED);
+        }
+    }
+    dir
+}
+
 fn main() {
     // SAFETY: called before any computation of coordinates.
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
-    if env::var_os("TABSPACE_INSTANCE").is_none() {
-        // SAFETY: no other thread yet; inherited by every TabSpace started or called from here.
-        unsafe { env::set_var("TABSPACE_INSTANCE", "bench") };
-    }
-    if env::var_os("TABSPACE_DIR").is_none() {
-        // The state of the TabSpace in daily use would bring its groups, so windows of the user, into the test.
-        // SAFETY: as above.
-        unsafe { env::set_var("TABSPACE_DIR", env::temp_dir().join("tabspace-tests")) };
-    }
+    let state = isolate();
     let all: &[Scenario] = &[
         ("tabs", group_and_click),
         ("move", move_and_resize),
@@ -1247,6 +1355,7 @@ fn main() {
         ("keyboard", reliability::keyboard),
         ("display-change", reliability::display_change),
         ("snap", reliability::snap),
+        ("snap-mouse", reliability::snap_by_mouse),
         ("win-d", reliability::show_desktop),
         ("shell-panel", reliability::shell_panel),
         ("compare", compare::compare),
@@ -1269,6 +1378,23 @@ fn main() {
         ("drag-heavy", dragging::drag_heavy),
         ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", reliability::endurance),
+        ("stacking", tabs::stacking),
+        ("tab-move", tabs::move_between),
+        ("tab-cancel", tabs::move_cancelled),
+        ("tab-detach", tabs::detach_sizes),
+        ("tab-guest", tabs::guest_kept_out),
+        ("tab-pair", tabs::new_pair),
+        ("tab-merge", tabs::merge),
+        ("tab-app-dies", tabs::move_and_die),
+        ("tab-crash", tabs::move_and_crash),
+        ("tab-screens", tabs::move_across_screens),
+        ("overflow", tabs::overflow),
+        ("name", tabs::naming),
+        ("preview", tabs::preview),
+        ("reform", tabs::reform),
+        ("shuffle", tabs::shuffle),
+        ("demo", demo::demo),
+        ("isolation", reliability::isolation_holds),
         ("clean-desktops", reliability::remove_empty_desktops),
     ];
     let want: Vec<String> = env::args().skip(1).collect();
@@ -1303,6 +1429,12 @@ fn main() {
             break;
         }
         pause(300);
+    }
+    if failed == 0 {
+        // Created empty by `isolate` for this run alone.
+        let _ = fs::remove_dir_all(state);
+    } else {
+        println!("state kept in {}", state.file_name().unwrap_or_default().display());
     }
     std::process::exit(failed);
 }
