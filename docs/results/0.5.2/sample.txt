@@ -1,0 +1,40 @@
+Sample on the delivered executable, 27 December 2026. The complete series was not run again on it, by decision of the owner.
+tabspace.exe  sha256 1abc2eb81b23636c4b3e904b33486bbbb9e43c18b532e94a8c69c986ce1413f9
+
+Changed since the first executable: the size of a group brought back from a screen of another density (src/app/dock.rs, src/app/placement.rs).
+19 scenarios out of 19 passed: the six that had failed, those that drag a group by its bar, forced stops and screens.
+
+OK    carry (8.3 s)
+    guardian: windows returned in 20 ms
+OK    crash (3.0 s)
+OK    double-crash (3.1 s)
+OK    drag-bar (4.1 s)
+OK    drag-cancel (5.8 s)
+    windows returned in 32 ms
+OK    drag-crash (2.2 s)
+    windows returned in 624 ms
+OK    drag-double-crash (3.2 s)
+OK    drag-edges (9.0 s)
+OK    drag-hung-bar (12.4 s)
+OK    drag-maximized (6.0 s)
+OK    drag-two-groups (5.5 s)
+OK    edges (4.6 s)
+OK    mission-arrange (9.1 s)
+OK    mission-choose (7.3 s)
+OK    mission-drag-tab (8.2 s)
+    screens: 1920 x 1080 at 120 dpi; 1280 x 1024 at 96 dpi; 1920 x 1080 at 120 dpi
+OK    screens (8.3 s)
+    witness left: Rect { l: 0, t: 0, r: 960, b: 1020 }, snapped=true maximized=false
+    group left: bar included Rect { l: -759, t: 487, r: -133, b: 932 }
+    left: edge shared with another screen
+    witness top: Rect { l: 0, t: 0, r: 1920, b: 1020 }, snapped=false maximized=true
+    group top: bar included Rect { l: 0, t: 0, r: 1920, b: 1020 }
+    witness right: Rect { l: 960, t: 0, r: 1920, b: 1020 }, snapped=true maximized=false
+    group right: bar included Rect { l: 960, t: 0, r: 1920, b: 1020 }
+OK    snap-bar (28.1 s)
+OK    tab-merge (12.3 s)
+OK    tab-screens (6.7 s)
+
+Endurance with Firefox, VS Code and Calculator, opened for the test, one pass:
+    86 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (53.0 s)

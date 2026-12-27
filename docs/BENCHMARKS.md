@@ -1,10 +1,43 @@
 # Benchmarks
 
-Windows 11 Home build 26300, 26 and 27 December 2026. Raw output in [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
+Windows 11 Home build 26300, 26 and 27 December 2026. Raw output in [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
 [`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
-Contents: [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
+Contents: [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
+
+## Commands and inputs (0.5.2)
+
+27 December 2026, delivered optimized executables, main screen at 120 dpi. Raw results: `docs/results/0.5.2`. **The screens changed since the figures of 0.5.1 below**, so 0.5.1 was measured again.
+
+| `bench compare`, in the order of the runs | 0.5.2 | 0.5.1 | 0.5.1 | 0.5.2 |
+|---|---|---|---|---|
+| Private memory | 6.7 MB | 6.7 MB | 6.8 MB | 6.8 MB |
+| Working set | 31.2 MB | 31.1 MB | 31.2 MB | 31.2 MB |
+| Processor at rest, over 15 s | 0 ms | 0 ms | 16 ms | 0 ms |
+| Click to active window, median | 7.2 ms | 7.4 ms | 11.7 ms | 10.7 ms |
+| Click to displayed pixels, median | 43.8 ms | 42.7 ms | 45.4 ms | 60.9 ms |
+| Processor per change of tab | 8.8 ms | 11.2 ms | 8.9 ms | 13.9 ms |
+| Bar behind the window during a move, median | 1.6 ms | 1.3 ms | 1.2 ms | 1.8 ms |
+
+**No difference is established**: two runs of the same version differ as much as the two versions.
+
+| | |
+|---|---|
+| Palette, from the shortcut to the list, 40 times | median 39 ms, slowest 64 ms |
+| Palette, one more letter | median 10 ms, slowest 23 ms |
+| After 40 openings | no drawing object, window or memory left; 0 ms of processor in 8 s closed |
+| `tabspace-cli`, its own start included, 30 times | median 38 ms, slowest 63 ms |
+| From a corner to the tab in front (quick build) | 437 ms, 350 of which are the rest that was asked for |
+| 31 shortcuts registered, then given back | 59 ms and 45 ms, once at the start |
+
+| Left alone for 8 s | Processor | Looks at the pointer |
+|---|---|---|
+| Everything off | 0 ms | none |
+| Corners; corners and edges; gestures too | 0 ms | 4 each second |
+| The same, the pointer in movement all the time | 31 ms | 10 each second |
+
+Processor times come in steps of about 16 ms: "0 ms" means less than one step. Not measured for 0.5.2: movement seen on the screen, large groups, WindowTabs.
 
 ## Tabs (0.5.1)
 
