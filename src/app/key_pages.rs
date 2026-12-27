@@ -5,7 +5,7 @@
 
 use super::*;
 use crate::model::command::{ALL, Care, Category, Command, Takes};
-use crate::model::input::{Held, Trigger};
+use crate::model::input::{Held, Kind, Trigger};
 use crate::model::search::{self, Entry};
 use crate::model::shortcut::Pressed;
 use crate::platform::keyboard;
@@ -209,6 +209,9 @@ impl App {
             choice(Only::Without, "Without"),
             choice(Only::Wrong, &wrong_ones),
         ]);
+        if self.is_spared(Kind::Shortcuts) {
+            s.report(false, "None of them works now: the application in front is left alone.");
+        }
         let fits = |&i: &usize| match only {
             Only::All => true,
             Only::With => !keys[i].is_empty(),

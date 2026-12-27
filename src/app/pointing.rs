@@ -4,10 +4,10 @@
 //! stays on the mouse: see [`crate::platform::edge`]. The rules are in [`crate::model::input`].
 
 use super::*;
-use crate::model::input::{Corner, Dwell, Notches, Roll, Trigger, Way, corner_at, edge_at, way};
+use crate::model::input::{Corner, Dwell, Kind, Notches, Quiet, Roll, Trigger, Way, corner_at, edge_at, way};
 use crate::model::settings::Screens;
 use crate::platform::edge::{EdgeWheel, Wanted};
-use crate::platform::keyboard;
+use crate::platform::{identity, keyboard};
 use run::Context;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
 
@@ -63,6 +63,8 @@ pub(super) struct Pointing {
     at: Option<(i32, i32)>,
     moved: Option<Instant>,
     gesture: Option<Gesture>,
+    /// The application in front is left alone by some of this.
+    spared: Option<Quiet>,
     /// Shown to the bench.
     looks: u64,
 }
@@ -94,6 +96,32 @@ fn strip(side: Side, s: Rect) -> Rect {
 }
 
 impl App {
+    /// What the application of this window must not receive, if the user said so.
+    fn quiet_of(&self, w: Win) -> Option<&Quiet> {
+        // Nothing to ask Windows for most people.
+        if self.settings.quiet().is_empty() {
+            return None;
+        }
+        let app = identity::app_of(root_owner(w))?.key()?;
+        self.settings.quiet().iter().find(|q| q.app == app)
+    }
+
+    /// Whether the shortcuts, or the gestures, are taken from the application in front.
+    pub(super) fn is_spared(&self, kind: Kind) -> bool {
+        self.pointing.spared.as_ref().is_some_and(|q| q.has(kind))
+    }
+
+    /// Another application is in front, or the list changed. Windows gets the shortcuts back while an application must be
+    /// left alone: this is the only way for the application to receive these keys itself.
+    pub(super) fn mind_front(&mut self) {
+        let kinds = [Kind::Shortcuts, Kind::Gestures];
+        let before = kinds.map(|k| self.is_spared(k));
+        self.pointing.spared = self.quiet_of(self.front).cloned();
+        if kinds.map(|k| self.is_spared(k)) != before {
+            self.bind_keys();
+        }
+    }
+
     /// True if a corner, an edge or a gesture can start something, apart from a pause.
     pub(super) fn has_inputs(&self) -> bool {
         self.looks_at_pointer() || self.settings.inputs.gesture_keys.is_some()
@@ -130,7 +158,7 @@ impl App {
     }
 
     /// Something else is going on: a corner or an edge would be an accident.
-    fn is_occupied(&self, (x, y): (i32, i32)) -> bool {
+    fn is_occupied(&self, (x, y): (i32, i32), kind: Kind) -> bool {
         let front = win::foreground();
         // Nothing is in front while the computer is locked.
         front.0 == 0
@@ -138,7 +166,9 @@ impl App {
             || self.menu_open
             || key_pages::listening()
             || front.covers_screen()
-            || win::top_at(x, y, &[]).is_some_and(Win::covers_screen)
+            || self.quiet_of(front).is_some_and(|q| q.has(kind))
+            || win::top_at(x, y, &[])
+                .is_some_and(|w| w.covers_screen() || self.quiet_of(w).is_some_and(|q| q.has(kind)))
     }
 
     pub(super) fn look_at_pointer(&mut self) -> Option<Menu> {
@@ -183,7 +213,7 @@ impl App {
             .filter(|_| i.corners)
             .and_then(|at| corner_at(at, &p.screens, p.dwell.reach(CORNER)))
             .filter(|c| self.settings.started_by(Trigger::Corner(c.1)).is_some());
-        let free = place.is_none() || at.is_some_and(|at| !self.is_occupied(at));
+        let free = place.is_none() || at.is_some_and(|at| !self.is_occupied(at, Kind::Corners));
         let ready = place.is_some() && keyboard::held_now() == keys;
         let fired = self.pointing.dwell.step(now, place, ready, free, delay);
         if let Some(c) = fired {
@@ -219,7 +249,7 @@ impl App {
         let found = here.filter(|_| i.edges).and_then(|(at, s)| {
             let side = edge_at(at, &self.pointing.screens, CORNER_LENGTH)?;
             let (up, down) = (started(side, Roll::Up), started(side, Roll::Down));
-            ((up || down) && !self.is_occupied(at)).then_some((side, s, up, down))
+            ((up || down) && !self.is_occupied(at, Kind::Edges)).then_some((side, s, up, down))
         });
         let Some((side, s, up, down)) = found else {
             self.pointing.edge = None;

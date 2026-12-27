@@ -45,6 +45,7 @@ mod watch;
 use crate::model::bar::{BarLayout, BarSize, Edge, Hiding, Side, Stance};
 use crate::model::command::{Arg, Call, Id};
 use crate::model::geom::{Rect, bring_into, parking_spot, scale, under_pointer};
+use crate::model::input::Kind;
 use crate::model::look::{Look, Marks, Tint, named};
 use crate::model::selection::Selection;
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
@@ -899,7 +900,8 @@ impl App {
         }
         let (mut taken, mut twice) = (Vec::new(), Vec::new());
         for (keys, what) in self.settings.every_shortcut() {
-            if what == Use::Gestures && self.pointing.paused {
+            let kind = if what == Use::Gestures { Kind::Gestures } else { Kind::Shortcuts };
+            if self.is_spared(kind) || kind == Kind::Gestures && self.pointing.paused {
                 continue;
             }
             // Two commands for the same keys: the first one wins, and the user is told.
@@ -981,6 +983,7 @@ impl App {
     fn on_window(&mut self, ev: u32, w: Win) {
         if ev == EVENT_SYSTEM_FOREGROUND {
             self.front = w;
+            self.mind_front();
             self.sweep();
             // An event may be late: another window had the keyboard just before the field opened.
             if self.rename.as_ref().is_some_and(|r| !r.has_keyboard()) {
@@ -1240,6 +1243,7 @@ pub fn run() {
     crate::spaces::watch(control, space::CHANGED);
     app.tray(NIM_ADD);
     app.bind_keys();
+    app.mind_front();
     app.watch_pointer();
     // SAFETY: call without pointer. Asks to be told about the end of the session before other programs:
     // otherwise remembered groups would empty as the applications leave.

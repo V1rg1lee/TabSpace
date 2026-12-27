@@ -2,9 +2,11 @@
 
 use super::*;
 use crate::model::command::{ALL, Takes};
-use crate::model::input::{Binding, Corner, Held, Roll, Trigger, Way};
+use crate::model::input::{Binding, Corner, Held, Kind, Quiet, Roll, Trigger, Way};
 use crate::model::settings::Screens;
+use crate::platform::identity;
 use manager::{Extra, Look, Sheet};
+use overview::shown_name;
 use pages::{Act, Page};
 use palette::symbol;
 
@@ -23,6 +25,8 @@ pub(super) enum Change {
     Distance(i32),
     /// What starts from there, or nothing.
     Bind(Trigger, Option<Call>),
+    /// This application is left alone by this kind of input, or not any more.
+    Quiet(String, Kind, bool),
     Resume,
 }
 
@@ -35,6 +39,13 @@ const KEYS: [(&str, Held); 5] = [
     ("Alt", Held { ctrl: false, alt: true, shift: false, win: false }),
     ("Shift", Held { ctrl: false, alt: false, shift: true, win: false }),
     ("Ctrl+Alt", Held { ctrl: true, alt: true, shift: false, win: false }),
+];
+
+const KINDS: [(Kind, &str, &str); 4] = [
+    (Kind::Shortcuts, "Shortcuts", "While it is in front, it receives all the keys itself."),
+    (Kind::Corners, "Corners", "They do nothing while it is in front or under the pointer."),
+    (Kind::Edges, "Edges", "It keeps the wheel for itself."),
+    (Kind::Gestures, "Gestures", "It receives the keys of the gestures itself."),
 ];
 
 /// Corner, edge or gesture, as its line says it.
@@ -130,7 +141,48 @@ impl App {
             let own = format!("{} pixels", i.gesture_distance);
             s.buttons(choices(&DISTANCES, i.gesture_distance, own, Change::Distance));
         }
+        s.head("Applications");
+        let n = self.settings.quiet().len();
+        let detail = if n == 0 { "None is left alone.".into() } else { format!("{n} left alone by some of this") };
+        s.row("\u{e737}", "Applications left alone", &detail, Some(Act::Show(Page::Alone)), Vec::new());
         s.foot(Look::Button, "Keyboard shortcuts\u{2026}", Act::Show(Page::Keys));
+    }
+
+    /// Those that have a window, and those already chosen.
+    pub(super) fn alone_page(&self, s: &mut Sheet<'_>) {
+        s.title = "Applications left alone".into();
+        s.detail = "By the shortcuts, corners, edges and gestures. Their windows can still be grouped.".into();
+        let label = |key: &str| shown_name(key.strip_suffix(".exe").unwrap_or(key));
+        let mut all: Vec<(String, String)> =
+            self.settings.quiet().iter().map(|q| (label(&q.app), q.app.clone())).collect();
+        for w in win::applications().into_iter().filter(|w| isolation::may_touch(*w)) {
+            let Some(id) = identity::app_of(w) else { continue };
+            let Some(key) = id.key().filter(|k| !all.iter().any(|a| a.1 == *k)) else { continue };
+            all.push((shown_name(&id.label()), key));
+        }
+        all.sort_by_cached_key(|a| a.0.to_lowercase());
+        s.gap(6);
+        for (name, key) in all {
+            let q = self.settings.quiet().iter().find(|q| q.app == key);
+            let by: Vec<&str> = KINDS.iter().filter(|k| q.is_some_and(|q| q.has(k.0))).map(|k| k.1).collect();
+            let detail =
+                if by.is_empty() { "Receives everything".into() } else { format!("Without: {}", by.join(", ")) };
+            let symbol = if by.is_empty() { "\u{e737}" } else { "\u{e73e}" };
+            s.row(symbol, &name, &detail, Some(Act::Show(Page::Quiet(key))), Vec::new());
+        }
+        s.note("Open an application first if it is not in the list.");
+        s.foot(Look::Button, "Back", Act::Back);
+    }
+
+    pub(super) fn quiet_page(&self, app: &str, s: &mut Sheet<'_>) {
+        s.title = shown_name(app.strip_suffix(".exe").unwrap_or(app));
+        s.detail = "Leave this application alone by:".into();
+        s.gap(6);
+        for (kind, text, detail) in KINDS {
+            let on = self.settings.is_quiet(app, kind);
+            s.toggle(on, text, detail, Act::Input(Change::Quiet(app.to_owned(), kind, !on)));
+        }
+        s.foot(Look::Button, "Back", Act::Back);
     }
 
     /// What a corner, an edge or a gesture starts.
@@ -176,6 +228,11 @@ impl App {
                 self.turn_to(Page::Inputs);
                 return self.focus_on(&Act::Show(Page::Start(t)));
             }
+            Change::Quiet(app, kind, on) => self.set(|s| {
+                let mut q = s.quiet().iter().find(|q| q.app == app).cloned().unwrap_or_else(|| Quiet::new(&app, &[]));
+                q.set(kind, on);
+                s.set_quiet(q);
+            }),
             Change::Resume => return self.pause_inputs(false),
         }
         self.refresh_manager();

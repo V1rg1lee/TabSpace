@@ -603,6 +603,9 @@ impl App {
         if keys(&self.settings) != keys(&before) {
             self.bind_keys();
         }
+        if self.settings.quiet() != before.quiet() {
+            self.mind_front();
+        }
         if self.settings.inputs != before.inputs || self.settings.bindings() != before.bindings() {
             self.watch_pointer();
         }

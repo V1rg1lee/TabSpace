@@ -46,6 +46,10 @@ pub(super) enum Page {
     Inputs,
     /// What one of them starts.
     Start(Trigger),
+    /// Applications, and what they are left alone by.
+    Alone,
+    /// One of them.
+    Quiet(String),
 }
 
 impl Page {
@@ -164,6 +168,8 @@ impl App {
             Page::Targets(id, t) => self.targets_page(*id, *t, s),
             Page::Inputs => self.inputs_page(s),
             Page::Start(t) => self.start_page(*t, s),
+            Page::Alone => self.alone_page(s),
+            Page::Quiet(app) => self.quiet_page(app, s),
         }
     }
 
@@ -456,7 +462,8 @@ impl App {
                     Page::Apps(d) => Page::Rule(d),
                     Page::Key(d) if d.what == Use::Gestures => Page::Inputs,
                     Page::Key(_) | Page::KeysReset => Page::Keys,
-                    Page::Start(_) => Page::Inputs,
+                    Page::Start(_) | Page::Alone => Page::Inputs,
+                    Page::Quiet(_) => Page::Alone,
                     Page::Targets(_, Some(t)) => Page::Start(t),
                     Page::Targets(id, None) => Page::Key(Box::new(key_pages::Draft::of(Use::Command(id.into())))),
                     _ => Page::List,

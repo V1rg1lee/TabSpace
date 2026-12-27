@@ -7,6 +7,7 @@ use super::*;
 use tabspace::spaces::Layout;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     MOD_ALT, MOD_CONTROL, RegisterHotKey, UnregisterHotKey, VK_BACK, VK_ESCAPE, VK_F4, VK_F7, VK_F8, VK_F9, VK_RETURN,
+    VK_TAB,
 };
 
 /// Opens the list of the shortcuts. Its title is clicked: see `workspaces::manage`.
@@ -14,10 +15,28 @@ pub fn list() -> Check {
     order("set hotkeys yes");
     commanding::asks(&["settings", "shortcuts"])?;
     ensure!(until(|| titled("Keyboard shortcuts") && manager().is_some_and(Win::visible)), "no list of shortcuts");
+    take_keyboard()
+}
+
+/// Clicks the title of the manager.
+pub fn take_keyboard() -> Check {
     let r = manager().and_then(Win::rect).ok_or("no manager")?;
     click((r.l + r.r) / 2, r.t + 16);
     ensure!(until(|| Some(win::foreground()) == manager()), "the manager does not have the keyboard: {}", front());
     Ok(())
+}
+
+/// Goes down to an element with the keyboard, wherever the page is scrolled, and presses it.
+pub fn reach(text: &str) -> Check {
+    for _ in 0..80 {
+        if items().iter().any(|i| i.focus && i.text == text) {
+            keys(&[VK_RETURN]);
+            return Ok(());
+        }
+        keys(&[VK_TAB]);
+        pause(15);
+    }
+    Err(format!("{text} cannot be reached with the keyboard"))
 }
 
 /// Looks for a command by typing, and gives its line.

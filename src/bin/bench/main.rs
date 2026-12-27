@@ -1402,6 +1402,7 @@ fn main() {
         ("edges", pointing::edges),
         ("gestures", pointing::gestures),
         ("inputs-manager", pointing::inputs_managed),
+        ("left-alone", pointing::left_alone),
         ("sort", experience::sorted),
         ("sides", experience::sides),
         ("hide", experience::hiding),

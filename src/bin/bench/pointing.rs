@@ -4,7 +4,7 @@
 //! never reaches another program.
 
 use super::commanding::{asks, hint};
-use super::shortcuts::says;
+use super::shortcuts::{reach, says, take_keyboard};
 use super::spaces::{set_fullscreen, started_with};
 use super::tabs::wheel;
 use super::workspaces::{items, manager, picture, press_on, titled};
@@ -399,5 +399,80 @@ pub fn inputs_managed() -> Check {
     ensure!(until(|| win::foreground() == b.win), "the corner chosen in the page does nothing: {}", front());
     move_to(p.inside.0, p.inside.1);
     drop((app, a, b));
+    Ok(())
+}
+
+/// An application left alone receives the keys, the corners and the wheel do nothing over it, and the others get everything
+/// back.
+pub fn left_alone() -> Check {
+    let text = "corners = yes\ncorner-delay = 200\nedges = yes\ngesture-keys = Ctrl+Alt+F9\npalette = Ctrl+K\n\
+                bind = corner-top-right tabs.next\nbind = wheel-right-down tabs.next\nbind = gesture-right tabs.next\n";
+    let (p, a, b, app) = covered(text)?;
+    let e = workspaces::open("editor", "Editor", (p.s.r - 700, 180, 760, 500));
+    let front_of = |w: &TestWindow| -> Check {
+        raise(w.win);
+        let r = w.win.rect().ok_or("window lost")?;
+        click(r.l + 80, r.b - 60);
+        ensure!(until(|| win::foreground() == w.win), "not in front: {}", front());
+        pause(150);
+        Ok(())
+    };
+    let ctrl_k = |w: &TestWindow| {
+        w.heard();
+        keys(&[VK_CONTROL, b'K'.into()]);
+        pause(250);
+        w.heard().iter().any(|l| l.starts_with("key \u{b}"))
+    };
+    // Nothing is left alone yet.
+    front_of(&e)?;
+    ensure!(!ctrl_k(&e), "a shortcut of TabSpace went to the application");
+    ensure!(until(|| commanding::palette().is_some()), "no palette");
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| commanding::palette().is_none()), "the palette stays");
+
+    // Chosen in the page.
+    asks(&["settings", "inputs"])?;
+    ensure!(until(|| manager().is_some_and(Win::visible)), "no page");
+    take_keyboard()?;
+    reach("Applications left alone")?;
+    ensure!(until(|| titled("Applications left alone")), "no list of applications");
+    press_on("Test-editor")?;
+    picture("inputs-alone")?;
+    for kind in ["Shortcuts", "Corners", "Edges", "Gestures"] {
+        press_on(kind)?;
+        ensure!(until(|| items().iter().any(|i| i.text == kind && i.kind == "on")), "{kind} not chosen");
+    }
+    order("workspace close");
+    ensure!(until(|| manager().is_none()), "still open");
+
+    front_of(&e)?;
+    ensure!(ctrl_k(&e) && commanding::palette().is_none(), "the application does not receive its keys");
+    hover(p.edge, &[&e])?;
+    pause(400);
+    ensure!(state("hook") == "false", "the wheel is watched over it");
+    wheel(-120);
+    ensure!(until(|| e.heard().iter().any(|l| l == "wheel -120")), "its wheel was taken");
+    move_to(p.top.0, p.top.1);
+    pause(900);
+    ensure!(hint().is_empty() && win::foreground() == e.win, "a corner while it is in front");
+    move_to(p.inside.0, p.inside.1);
+
+    // The others have everything back, and it is left alone again each time it comes back.
+    for _ in 0..3 {
+        activate(a.win)?;
+        ensure!(!ctrl_k(&a), "the shortcuts did not come back");
+        ensure!(until(|| commanding::palette().is_some()), "the shortcuts did not come back: no palette");
+        keys(&[VK_ESCAPE]);
+        ensure!(until(|| commanding::palette().is_none() && win::foreground() == a.win), "the palette stays");
+        front_of(&e)?;
+        ensure!(ctrl_k(&e) && commanding::palette().is_none(), "the application is not left alone any more");
+    }
+    activate(a.win)?;
+    raise(a.win);
+    hover(p.edge, &[&a, &b])?;
+    ensure!(until(|| state("hook") == "true"), "the wheel is not watched any more");
+    wheel(-120);
+    ensure!(until(|| win::foreground() == b.win), "the edge does nothing any more: {}", front());
+    drop((app, a, b, e));
     Ok(())
 }
