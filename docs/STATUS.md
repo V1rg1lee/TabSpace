@@ -27,7 +27,7 @@ Raw results: [`docs/results/0.5.2`](results/0.5.2).
 **Still open from 0.5.1**: the bar 199 ms late, seen once in `drag-heavy`, was not seen again (3 ms at most here). **Its cause is not established**, and it is not declared solved. The
 minimization asked twice was not seen in the pass of today, which proves nothing.
 
-0.5.1 is merged into `main` and tagged; 0.5.2 is on its branch. No release is published.
+0.5.2 is merged into `main` and tagged `v0.5.2`. No release is published.
 
 ## Commands and inputs (0.5.2)
 
