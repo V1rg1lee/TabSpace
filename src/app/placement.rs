@@ -252,7 +252,10 @@ impl App {
             // It responds again, perhaps from another place: the group goes there.
             gr.froze = None;
             gr.settling = false;
-            self.follow(g);
+            // Unless the drag has just maximized or restored it: `follow` would send that case back here, for ever.
+            if active.zoomed() == gr.maximized.is_some_and(|m| m.owner == Some(active)) {
+                self.follow(g);
+            }
         }
         let gr = &self.groups[g];
         if gr.minimized || gr.interactive || active.minimized() || active.fullscreen() {
@@ -279,7 +282,8 @@ impl App {
                     leaving = Some(active);
                     self.reg.unzoom(active);
                 }
-                (Some(Maximized { owner, before: gr.frame }), full)
+                // Maximized at the end of a drag, it comes back to where the drag started, as for a single window.
+                (Some(Maximized { owner, before: gr.settled }), full)
             }
             // Another tab gets maximized while the group already is: the button is used to come
             // back.

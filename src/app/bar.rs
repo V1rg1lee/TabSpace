@@ -253,6 +253,9 @@ impl App {
         if matches!(m, WM_LBUTTONDOWN | WM_MBUTTONDOWN | WM_RBUTTONUP) {
             self.pressed = None;
             self.card = None;
+            // Otherwise a preview still expected would cover the menu that opens.
+            // SAFETY: timer of our control window; without effect if it is not running.
+            unsafe { KillTimer(self.control.hwnd(), Shared::Preview as usize) };
             self.end_rename(true);
         }
         let tab = |i: usize| self.groups[g].tabs.items()[i];
