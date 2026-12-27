@@ -1,0 +1,11 @@
+== 1
+    80 actions on 3 windows, 3 forced stops, 1 minimization retry(ies)
+OK    endurance (53.2 s)
+
+== 2
+    83 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.9 s)
+
+== 3
+    73 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.3 s)

@@ -1,0 +1,11 @@
+Firefox and VS Code with empty profiles, Calculator, opened for the test.
+    three applications joined
+    one tab sent to another Space
+    the group went there and came back
+OK    mission-real-drag (4.2 s)
+    3 windows
+    program = firefox.exe, Code.exe, ApplicationFrameHost.exe
+    model = (screen)
+    class = MozillaWindowClass, Chrome_WidgetWin_, ApplicationFrameWindow
+    417 ms: ok Real: in place
+OK    workspace-real (1.9 s)

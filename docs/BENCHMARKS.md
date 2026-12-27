@@ -1,10 +1,55 @@
 # Benchmarks
 
-Windows 11 Home build 26300, 26 and 27 December 2026. Raw output in [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
+Windows 11 Home build 26300, 26 and 27 December 2026. Raw output in [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
 [`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
 Contents: [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
+
+## Workspaces and rules (0.5.0)
+
+`bench workspace-measure`, 27 December 2026, test windows only.
+
+| | 0 rules | 20 rules |
+|---|---|---|
+| Private memory | 1.9 MB | 1.9 MB |
+| Processor in 6 s at rest | 0 ms | 0 ms |
+| Processor for each new window | 0 to 1.3 ms | 2.6 ms |
+
+| 20 windows in 5 groups | |
+|---|---|
+| Save | 275 and 341 ms, seen from another program |
+| Put back, windows already open and scattered | 1.1 to 1.5 s, six restorations |
+| Processor for one restoration | 745 and 823 ms |
+| Memory before and after three restorations | 5.1 and 5.2 MB |
+| Window of the workspaces, opened 20 times | 24 ms of processor each time, no memory kept, then 0 ms in 6 s |
+
+A window joins its group about 0.46 s after it opens: 0.35 s are waited on purpose, so that it is complete.
+
+### Same measures as before
+
+0.4.0 and 0.5.0 on the same evening. **The computer was busier than for 0.4.0**: a web page of the user kept two thirds of a core. The absolute times are
+therefore not comparable with those below, only the two versions with each other. A first series, always 0.4.0 then 0.5.0, showed more processor for 0.5.0 each time: the
+times simply grew from run to run. The balanced order below removes this trap.
+
+| `bench compare`, in the order of the runs | 0.5.0 | 0.4.0 | 0.4.0 | 0.5.0 |
+|---|---|---|---|---|
+| Private memory | 5.8 MB | 5.5 MB | 5.5 MB | 5.8 MB |
+| Processor at rest, over 15 s | 0 ms | 0 ms | 0 ms | 0 ms |
+| Click to active window, median | 18.9 ms | 30.0 ms | 38.1 ms | 34.0 ms |
+| Click to displayed pixels, median | 57.7 ms | 66.5 ms | 101.5 ms | 103.6 ms |
+| Processor per change of tab | 10.9 ms | 12.7 ms | 15.3 ms | 20.2 ms |
+| Bar behind the window during a move, median | 1.9 ms | 1.8 ms | 1.8 ms | 2.0 ms |
+
+| `bench mission-measure`, in the order of the runs | 0.4.0 | 0.5.0 | 0.5.0 | 0.4.0 |
+|---|---|---|---|---|
+| 25 windows, from the shortcut to something on screen | 116 to 231 ms | 67 to 121 ms | 67 to 129 ms | 48 to 151 ms |
+| 50 windows, same | 47 to 131 ms | 63 to 112 ms | 152 to 276 ms | 120 to 203 ms |
+| 50 windows, processor for one opening | 146 ms | 190 ms | 241 ms | 212 ms |
+| 50 windows, private memory open | 14.8 MB | 15.1 MB | 15.0 MB | 14.8 MB |
+
+**0.5.0 keeps 0.2 to 0.3 MB more. No other difference is established.** The 45 to 47 ms of 0.4.0 between a click and the pixels were not seen again that evening, with either version. The
+movement on screen (`bench movement`) was not measured.
 
 ## Mission Control (0.4.0)
 

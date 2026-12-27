@@ -1,16 +1,30 @@
-# Status on 27 December 2026, version 0.4.0
+# Status on 27 December 2026, version 0.5.0
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. Mission Control shows every Space, group, tab and window on
-one screen, finds them, opens them and moves them.
+TabSpace can be **tried daily**, keeping the P1 items below in mind. New: working environments saved and restored, and optional rules for
+new windows. Guide: [Workspaces](WORKSPACES.md). What is missing before a public alpha: [Ready for an alpha?](READINESS.md).
 
-On the final build, 91 scenarios out of 95 passed in the series, `keyboard` and `upgrade` included in the 95. The guard of the
-bench stopped `shell-panel` before a click (item 16), which left the Start menu open and made the next three fail: `keyboard`,
-`thumbnails`, `mission-navigate`. All four passed right after, one by one, and the bench now closes that menu. Endurance with
-real applications, just opened: 3 passes out of 3, 9 forced stops, no window lost.
+On the final build, **109 scenarios out of 109 passed in one series**, `keyboard` and `upgrade` included, without a second try. The series before it did
+not: `shell-panel-still` was stopped by the guard of the bench, because the Start menu came over the bar between its check and its click, and the 24
+scenarios after it left no readable result. They are not counted as passed. The scenario now checks right before it clicks, and each one has a
+result file of its own.
 
-0.4.0 is merged into `main` and tagged `v0.4.0`; no release is published.
+Endurance with Firefox, VS Code and Calculator, just opened: 3 passes out of 3, 236 actions, 9 forced stops, no window lost.
+Unit tests: 107 passed. The same checks, without the scenarios, pass on GitHub for each push.
+
+0.5.0 is on the branch `feat/smart-workspaces`. Nothing is merged, tagged or released.
+
+## Workspaces and rules (0.5.0)
+
+- **Verified with test windows**: save, restore on one or several Spaces, missing applications (slow, silent, with a first window that does not stay), cancel, undo,
+  stop in the middle, altered screens, hostile imports, rules and their limits, the window that manages them, with the mouse and the keyboard.
+- **Verified with real applications**: Firefox, VS Code and Calculator, saved and put back, 0.4 and 0.8 s for the three. The same three dragged in
+  Mission Control: joined, one tab sent to another Space, the group sent there and back (`mission-real-drag`).
+- **Not verified**: the start of real applications, rules in daily use, Explorer windows, a real change of screens.
+- Two windows of one browser cannot be told apart without reading titles, which TabSpace refuses to do. The preview says when there is a doubt.
+- The order of the Spaces is not changed from Mission Control: the undocumented call was not tried on the desktops of the user.
+- Full-screen Spaces: looked at again and put off, see [the study](research/fullscreen-spaces.md).
 
 ## Mission Control (0.4.0)
 
@@ -158,6 +172,8 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 8 | If the active application crashes, Windows chooses the window that gets the keyboard | intended: forcing it would separate picture and keyboard |
 | 9 | F11 in Firefox | not tried in a group |
 | 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
+| 25 | Real applications started by a workspace, one of the Store included | verified with test programs only |
+| 27 | Screens of different densities | both screens here have 96 dpi; tried with altered files and a window that ignores density |
 | 11 | TabSpace **and** its guardian both killed by name during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back. Ending TabSpace with its processes no longer does this |
 | 17 | An inactive application already frozen when a drag starts cannot be moved away | it stays visible where it was, and joins the group when it responds |
 | 18 | Stretching Firefox fast shows empty areas for a moment | comes from Firefox, same without TabSpace |

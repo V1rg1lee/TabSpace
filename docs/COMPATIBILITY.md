@@ -64,6 +64,7 @@ Test equipment: Windows 11 Home 26300, screens of 1920×1080 and 3440×1440 (the
 |---|---|
 | Firefox, VS Code, Calculator: recognized, saved, put back with their order and place | verified with `workspace-real`, new windows with empty profiles |
 | Windows Terminal, Edge, other browsers, web applications, Explorer | identity read and compared only; restoration **not verified** |
+| The same three, dragged in Mission Control: joined, sent to another Space, back | verified with `mission-real-drag` |
 | Several windows of one application | verified with test windows: predictable choice, told in the preview. Which page each browser window shows is not known |
 | Start of a missing application | verified with test programs: slow, with a first window that does not stay, silent. A real application, and one of the Store: **not verified** |
 | Application that starts through another program (launcher, update) | its window is recognized if the program has the right name; otherwise reported as missing. **Not verified** |

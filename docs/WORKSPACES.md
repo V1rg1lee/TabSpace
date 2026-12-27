@@ -66,7 +66,7 @@ Without a rule, TabSpace never groups a window by itself. There is none at first
 | Leave it alone, on a Space | goes to this Space, in no group |
 | Never touch this application | wins over every other rule |
 
-- A rule may name a **Space**. If it does not exist, the window stays where it is, unless **Create this Space** is ticked. You are never taken there.
+- A rule may name a **Space**. If it does not exist, the window stays where it is, unless **Create this Space if it is missing** is ticked. You are never taken there.
 - **Only for this kind of window** limits the rule to one class of window, for the applications that have several kinds.
 - The first rule that fits wins; the arrow moves a rule up. The list says when two rules are about the same windows.
 - To know why a window is in a group, right-click its tab: *Placed by the rule "…"*.
@@ -79,7 +79,7 @@ What a rule never does:
 - touch a full screen window, a dialog box, a window that cannot be resized, or an excluded application.
 
 A window is looked at about a third of a second after it first comes to the front. One that opens behind the others waits until you go to it.
-**Pause all the rules** is in the list and in the menu of the icon. It ends when TabSpace restarts.
+**Pause all the rules until TabSpace restarts** is in the list, and also in the menu of the icon.
 
 ## Import and export
 
