@@ -1230,6 +1230,7 @@ fn main() {
         ("space-navigator", spaces::navigator),
         ("space-saved", spaces::saved),
         ("space-no-helper", spaces::go_without_helper),
+        ("space-fullscreen", spaces::fullscreen),
         ("tab-shortcuts", spaces::shortcuts),
         ("guardian", reliability::guard_relaunched),
         ("late-guardian", reliability::late_guard),
@@ -1286,6 +1287,8 @@ fn main() {
         ("reform", tabs::reform),
         ("shuffle", tabs::shuffle),
         ("demo", demo::demo),
+        ("demo-spaces", spaces::pictures),
+        ("space-apps", spaces::applications),
         ("isolation", reliability::isolation_holds),
         ("clean-desktops", reliability::remove_empty_desktops),
     ];

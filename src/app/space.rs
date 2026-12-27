@@ -8,7 +8,9 @@
 
 use super::*;
 use crate::spaces;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Mutex, PoisonError};
+use std::time::Duration;
 
 /// The desktops changed.
 pub(super) const CHANGED: u32 = WM_APP + 20;
@@ -43,6 +45,10 @@ pub(super) enum Reply {
 }
 
 static REPLIES: Mutex<VecDeque<Reply>> = Mutex::new(VecDeque::new());
+/// Requests whose answer is not in [`REPLIES`] yet.
+static PENDING: AtomicUsize = AtomicUsize::new(0);
+/// Longest wait for them at the end: a little more than one helper that does not answer.
+const LAST_WAIT: Duration = Duration::from_secs(3);
 
 pub(super) fn next_reply() -> Option<Reply> {
     REPLIES.lock().unwrap_or_else(PoisonError::into_inner).pop_front()
@@ -78,12 +84,28 @@ impl App {
     /// Runs `work` in another thread, then handles its answer here.
     pub(super) fn ask(&self, work: impl FnOnce() -> Reply + Send + 'static) {
         let to = self.control;
+        PENDING.fetch_add(1, Ordering::AcqRel);
         std::thread::spawn(move || {
             let r = work();
             REPLIES.lock().unwrap_or_else(PoisonError::into_inner).push_back(r);
+            PENDING.fetch_sub(1, Ordering::AcqRel);
             // SAFETY: message without pointer.
             unsafe { PostMessageW(to.hwnd(), REPLY, 0, 0) };
         });
+    }
+
+    /// Before the end: waits for the moves under way, so that none takes a window away after its return, and gives the
+    /// journal the desktop that one of them may just have created.
+    pub(super) fn end_moves(&mut self) {
+        let began = Instant::now();
+        while PENDING.load(Ordering::Acquire) > 0 && began.elapsed() < LAST_WAIT {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        while let Some(r) = next_reply() {
+            if let Reply::Ready { to: Some(id), fresh: true, .. } = r {
+                self.journal.desktops.push(id);
+            }
+        }
     }
 
     /// Desktop on screen, 0 if unknown.

@@ -3,13 +3,17 @@
 //! The desktops of the user are written down first and compared at the end. A test creates its own, whose names start
 //! with [`PREFIX`], and only those are ever removed: at the end of the test, or by the next run if this one is killed.
 
+use super::demo::{app, shot};
 use super::reliability::{kill_tree, write_settings};
 use super::*;
 use tabspace::model::settings::Settings;
 use tabspace::spaces::{Desktop, Layout};
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_DOWN, VK_END, VK_ESCAPE, VK_F2, VK_MENU, VK_RETURN};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP, VK_DOWN, VK_END, VK_ESCAPE, VK_F2, VK_MENU, VK_RETURN,
+};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    FindWindowExW, PostMessageW, SMTO_ABORTIFHUNG, SendMessageTimeoutW, WM_GETTEXT,
+    FindWindowExW, GWL_STYLE, GetWindowLongPtrW, PostMessageW, SMTO_ABORTIFHUNG, SWP_FRAMECHANGED, SWP_NOZORDER,
+    SendMessageTimeoutW, SetWindowLongPtrW, WM_GETTEXT, WS_CAPTION, WS_THICKFRAME,
 };
 
 pub const PREFIX: &str = "TabSpace test";
@@ -332,7 +336,7 @@ pub fn move_fails() -> Check {
     desks.restore()
 }
 
-/// TabSpace dies after a move, then in the middle of another.
+/// TabSpace dies after a move, then in the middle of another, and quits at the start of a third one.
 pub fn crash() -> Check {
     let desks = Desktops::enter()?;
     let there = desks.add("7")?;
@@ -348,7 +352,8 @@ pub fn crash() -> Check {
     ensure!(all(&s, there), "windows not returned to their places on the desktop where the user put them");
     drop(s);
 
-    for tree in [false, true] {
+    // Killed, killed with the processes it started, then asked to quit.
+    for end in ["kill", "kill the tree", "quit"] {
         let _ = fs::remove_file(state_dir().join("fault-1"));
         // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
         unsafe { env::set_var("TABSPACE_FAULT", "slow-move:1") };
@@ -358,16 +363,27 @@ pub fn crash() -> Check {
         order(&format!("space {} new {PREFIX} 8", s.a.win.0));
         let gone = || [&s.a, &s.b, &s.c].iter().filter(|w| w.win.cloaked()).count();
         ensure!(until(|| gone() == 1), "{} window(s) moved, expected a stop after the first", gone());
-        if tree {
-            ensure!(kill_tree(s.app.0.id()), "TabSpace not killed");
-        } else {
-            s.app.0.kill().map_err(|e| e.to_string())?;
+        match end {
+            "kill" => s.app.0.kill().map_err(|e| e.to_string())?,
+            "quit" => drop(order("quit")),
+            _ => ensure!(kill_tree(s.app.0.id()), "TabSpace not killed"),
         }
-        ensure!(all(&s, desks.home()), "crash in the middle of a move (tree: {tree}): windows not brought back");
-        ensure!(until(|| find("8").is_none()), "the desktop of the unfinished move stays (tree: {tree})");
+        ensure!(all(&s, desks.home()), "{end} in the middle of a move: windows not brought back");
+        ensure!(until(|| find("8").is_none()), "{end}: the desktop of the unfinished move stays");
         // The helper must not finish the move of a TabSpace that is dead.
         pause(1800);
         ensure!(gone() == 0, "a window left after the recovery");
+        drop(s);
+    }
+    // Asked to quit right after the request, while the desktop is being created: it would stay without an owner.
+    for wait in [0, 15, 30, 60] {
+        let s = trio()?;
+        order(&format!("space {} new {PREFIX} 9", s.a.win.0));
+        pause(wait);
+        order("quit");
+        ensure!(all(&s, desks.home()), "quit after {wait} ms: windows not brought back");
+        pause(300);
+        ensure!(until(|| find("9").is_none()), "quit after {wait} ms: the new desktop stays");
         drop(s);
     }
     desks.restore()
@@ -694,5 +710,141 @@ pub fn go_without_helper() -> Check {
     steady()?;
     desks.go(desks.home())?;
     drop((app, a, b, d));
+    desks.restore()
+}
+
+/// Gives a window of the bench the look of a video or of a game in full screen, or takes it back.
+fn set_fullscreen(w: &TestWindow, on: bool) {
+    let frame = (WS_CAPTION | WS_THICKFRAME) as isize;
+    let r = if on { Monitor::at_rect(w.start).full } else { w.start };
+    // SAFETY: window of our own test program; no pointer is given.
+    unsafe {
+        let style = GetWindowLongPtrW(w.win.hwnd(), GWL_STYLE);
+        SetWindowLongPtrW(w.win.hwnd(), GWL_STYLE, if on { style & !frame } else { style | frame });
+        let flags = SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED;
+        SetWindowPos(w.win.hwnd(), std::ptr::null_mut(), r.l, r.t, r.w(), r.h(), flags);
+    }
+}
+
+/// A group whose active window is in full screen goes to its own Space and comes back, still in full screen.
+pub fn fullscreen() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("16")?;
+    let s = trio()?;
+    order("set follow-moved-group yes");
+    let whole = Monitor::at_rect(s.a.start).full;
+    set_fullscreen(&s.a, true);
+    let covers = || s.a.win.rect() == Some(whole);
+    let settled = until(|| covers() && one().is_ok_and(|g| !g.bar.is_some_and(Win::visible)));
+    ensure!(settled, "not in full screen: {:?} instead of {whole:?}, {:?}", s.a.win.rect(), one());
+    for to in [there, desks.home()] {
+        let t = Instant::now();
+        order(&format!("space {} id {to:x}", s.a.win.0));
+        ensure!(until(|| Layout::read().is_some_and(|l| l.current() == to) && !s.a.win.cloaked()), "not gone along");
+        println!("    in full screen on the other desktop after {} ms", t.elapsed().as_millis());
+        ensure!(until(|| one().is_ok_and(|g| !g.moving && g.space == to)), "move not finished: {:?}", one());
+        pause(400);
+        ensure!(covers(), "full screen lost: {:?} instead of {whole:?}", s.a.win.rect());
+        ensure!(win::foreground() == s.a.win, "the keyboard is elsewhere");
+        ensure!(!one()?.bar.is_some_and(Win::visible), "bar over the full screen");
+        ensure!([&s.b, &s.c].iter().all(|w| desks.sp.desktop_of(w.win) == to), "a tab stayed behind");
+    }
+    set_fullscreen(&s.a, false);
+    ensure!(until(|| one().is_ok_and(|g| g.shown && g.aligned())), "group not back after the full screen: {:?}", one());
+    steady()?;
+    drop(s);
+    desks.restore()
+}
+
+/// Pictures of the navigator and of the menu, on desktops of the test.
+pub fn pictures() -> Check {
+    let desks = Desktops::enter()?;
+    let (work, web) = (desks.add("Development")?, desks.add("Research")?);
+    for theme in ["dark", "light"] {
+        let _back = TestWindow::new("Background", (-20, -60, 1960, 1200), &["plain"]);
+        let wins = [
+            app("Quarterly report", (150, 220, 800, 520), "icon=14"),
+            app("Pictures", (170, 240, 800, 520), "icon=108"),
+            app("Settings", (210, 280, 800, 520), "icon=109"),
+            app("Notes", (1080, 330, 720, 460), "icon=97"),
+            app("Archive", (1100, 350, 720, 460), "icon=165"),
+            app("Music", (300, 350, 720, 460), "icon=103"),
+            app("Drawings", (320, 350, 720, 460), "icon=70"),
+        ];
+        let _p = started_with(&format!("{KEYS}theme = {theme}\n"), &[&wins[0], &wins[1], &wins[2]])?;
+        order(&format!("rename {} Planning", wins[0].win.0));
+        for (pair, name, to) in [(&wins[3..5], "Editor", work), (&wins[5..7], "Reading", web)] {
+            order(&format!("group {} {}", pair[0].win.0, pair[1].win.0));
+            pause(300);
+            order(&format!("rename {} {name}", pair[0].win.0));
+            order(&format!("space {} id {to:x}", pair[0].win.0));
+            arrived(&desks, pair[0].win, to)?;
+        }
+        let g = group_with(wins[0].win).ok_or("group lost")?;
+        let (x, y) = g.tab_point(0);
+        click(x, y);
+        pause(400);
+        let r = opened()?;
+        keys(&[VK_DOWN]);
+        pause(150);
+        shot(&format!("navigator-{theme}"), Rect::new(r.l - 24, r.t - 24, r.r + 24, r.b + 24))?;
+        keys(&[VK_ESCAPE]);
+        pause(200);
+        move_to(x, y);
+        button(MOUSEEVENTF_RIGHTDOWN);
+        button(MOUSEEVENTF_RIGHTUP);
+        pause(400);
+        // Sixth line: "Move the group to Space".
+        for _ in 0..6 {
+            keys(&[VK_DOWN]);
+        }
+        keys(&[VK_RIGHT]);
+        pause(500);
+        shot(&format!("menu-{theme}"), Rect::new(100, 180, 1000, 620))?;
+        keys(&[VK_ESCAPE]);
+        keys(&[VK_ESCAPE]);
+        pause(200);
+    }
+    desks.restore()
+}
+
+/// Real applications opened on purpose (`BENCH_WINDOWS`, their numbers), as a group: to a Space and back, three times,
+/// alternately followed and left alone.
+pub fn applications() -> Check {
+    let desks = Desktops::enter()?;
+    let wins: Vec<Win> = env::var("BENCH_WINDOWS")
+        .unwrap_or_default()
+        .split([' ', ','])
+        .filter_map(|w| w.parse().ok())
+        .map(Win)
+        .filter(|w| w.exists())
+        .collect();
+    ensure!(wins.len() > 1, "BENCH_WINDOWS: numbers of at least two windows");
+    let there = desks.add("17")?;
+    let app = Instance::start();
+    let ids: Vec<String> = wins.iter().map(|w| w.0.to_string()).collect();
+    order(&format!("group {}", ids.join(" ")));
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == wins.len())), "not grouped: {:?}", groups());
+    pause(800);
+    let first = one()?.active.ok_or("no active tab")?;
+    let before = one()?;
+    for round in 0..3 {
+        let follow = round % 2 == 1;
+        order(&format!("set follow-moved-group {}", if follow { "yes" } else { "no" }));
+        for to in [there, desks.home()] {
+            let t = Instant::now();
+            order(&format!("space {} id {to:x}", first.0));
+            let g = arrived(&desks, first, to)?;
+            println!("    round {round}: {} windows moved in {} ms at most", g.tabs.len(), t.elapsed().as_millis());
+            desks.go(to)?;
+            ensure!(until(|| wins.iter().all(|w| !w.cloaked())), "a window stays hidden on its own desktop");
+            pause(500);
+            let g = one()?;
+            ensure!(g.active == before.active && g.tabs.len() == wins.len(), "round {round}: {g:?}");
+            ensure!(until(|| one().is_ok_and(|g| g.aligned() && g.shown)), "round {round}: not aligned, {:?}", one());
+        }
+    }
+    drop(app);
+    ensure!(wins.iter().all(|w| w.exists() && w.visible() && !w.cloaked()), "a window is lost");
     desks.restore()
 }

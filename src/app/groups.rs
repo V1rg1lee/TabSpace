@@ -532,6 +532,7 @@ impl App {
             // SAFETY: bar of this thread, destroyed only once.
             unsafe { DestroyWindow(g.bar.hwnd()) };
         }
+        self.end_moves();
         recovery::recover(&self.journal, &self.diary);
         self.journal = Journal::default();
         self.save_journal();

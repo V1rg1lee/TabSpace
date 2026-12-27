@@ -10,7 +10,7 @@ use windows_sys::Win32::Graphics::Gdi::{
 };
 
 /// Saves a part of the screen.
-fn shot(name: &str, r: Rect) -> Check {
+pub fn shot(name: &str, r: Rect) -> Check {
     let folder = PathBuf::from(env::var("BENCH_SHOTS").map_err(|_| "BENCH_SHOTS: folder for the pictures")?);
     let (w, h) = (r.w(), r.h());
     let size = w as usize * h as usize * 4;
@@ -50,7 +50,7 @@ fn shot(name: &str, r: Rect) -> Check {
     std::fs::write(folder.join(format!("{name}.bmp")), out).map_err(|e| e.to_string())
 }
 
-fn app(title: &str, at: (i32, i32, i32, i32), icon: &str) -> TestWindow {
+pub fn app(title: &str, at: (i32, i32, i32, i32), icon: &str) -> TestWindow {
     TestWindow::new(title, at, &[icon])
 }
 
