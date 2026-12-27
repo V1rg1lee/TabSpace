@@ -1,7 +1,7 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [class=NAME]`
+//! [heavy=MS] [late=MS] [class=NAME]`
 
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU32, Ordering};
@@ -15,10 +15,11 @@ use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, 
 use windows_sys::Win32::UI::Shell::ExtractIconW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect, GetMessageW, GetWindowRect, HTCAPTION, HTCLIENT,
-    IDC_ARROW, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED,
-    SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowDisplayAffinity, SetWindowPos, TranslateMessage, WM_APP,
-    WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT,
-    WM_SIZE, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_VISIBLE,
+    IDC_ARROW, IsIconic, LoadCursorW, MB_OK, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW,
+    SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowDisplayAffinity, SetWindowPos,
+    TranslateMessage, WM_APP, WM_CHAR, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_NCCALCSIZE,
+    WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW,
+    WS_SYSMENU, WS_VISIBLE,
 };
 
 #[derive(Debug, Default)]
@@ -30,6 +31,8 @@ struct Options {
     slow: u64,
     /// Milliseconds spent on every move, as a busy application does.
     heavy: u64,
+    /// Work done once minimized, before Windows can announce it.
+    late: u64,
 }
 
 const HANG: u32 = WM_APP + 7;
@@ -98,6 +101,9 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 }
                 InvalidateRect(h, ptr::null(), 0);
             }
+            WM_WINDOWPOSCHANGED if o.late > 0 && IsIconic(h) != 0 => {
+                std::thread::sleep(std::time::Duration::from_millis(o.late));
+            }
             WM_WINDOWPOSCHANGED if o.heavy > 0 => {
                 std::thread::sleep(std::time::Duration::from_millis(o.heavy));
             }
@@ -132,7 +138,7 @@ fn main() {
     let a: Vec<String> = env::args().collect();
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -144,6 +150,7 @@ fn main() {
         max: value("max="),
         own_title_bar: has("own-title"),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
+        late: flags.iter().find_map(|x| x.strip_prefix("late=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
     };
     PAPER.store(if has("plain") { 0x5c_4a3e } else { seed & 0x7f_7f7f | 0x40_4040 }, Ordering::Relaxed);

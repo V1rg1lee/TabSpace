@@ -327,6 +327,42 @@ pub fn close_cross() -> Check {
     Ok(())
 }
 
+/// A busy application is minimized just when TabSpace checks the group: Windows announces it only once the application has
+/// handled the change. It must not be called back, nor minimized again when the user wants it.
+pub fn minimize_unannounced() -> Check {
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &["late=200"]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+    let p = Instance::start();
+    let all = [a.win, b.win, c.win];
+    order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
+    steady()?;
+    for ms in (20..=140).step_by(20) {
+        let g = steady()?;
+        let place = |w: Win| g.tabs.iter().position(|t| t.0 == w).ok_or("tab lost");
+        for w in [b.win, a.win] {
+            let (x, y) = g.tab_point(place(w)?);
+            click(x, y);
+            ensure!(until(|| win::foreground() == w), "{ms} ms: tab not in use");
+        }
+        pause(ms);
+        a.win.show_async(SW_MINIMIZE);
+        ensure!(until(|| a.win.minimized()), "{ms} ms: not minimized");
+        ensure!(!dragging::until_ms(600, || !a.win.minimized()), "{ms} ms: called back");
+        ensure!(all.iter().all(|w| w.minimized()), "{ms} ms: only one minimized");
+        a.win.show_async(SW_RESTORE);
+        ensure!(until(|| all.iter().all(|w| !w.minimized())), "{ms} ms: incomplete return");
+        pause(500);
+        ensure!(all.iter().all(|w| !w.minimized()), "{ms} ms: minimized again");
+        // Restored by another program, it may come back behind a window of the user.
+        raise(a.win);
+        let v = a.win.visible_rect().unwrap_or_default();
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+    }
+    drop(p);
+    Ok(())
+}
+
 /// Minimizations at any moment, with a slow application: none stays on screen.
 pub fn minimize_storm() -> Check {
     let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);

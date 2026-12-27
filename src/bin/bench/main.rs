@@ -1245,6 +1245,7 @@ fn main() {
         ("exclusion", reliability::excluded),
         ("close-button", reliability::close_cross),
         ("minimize-storm", reliability::minimize_storm),
+        ("minimize-unannounced", reliability::minimize_unannounced),
         ("compact", reliability::compact_bar),
         ("keyboard", reliability::keyboard),
         ("display-change", reliability::display_change),

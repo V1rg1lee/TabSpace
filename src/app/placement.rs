@@ -349,6 +349,16 @@ impl App {
         if gr.interactive || gr.fullscreen {
             return;
         }
+        if gr.tabs.items().iter().any(|&w| self.reg.put_down(w)) {
+            // Called back now, it would show again under the eyes of the user, and its next return would be taken for
+            // the effect of this request. Past this delay, nothing was announced: the group stays whole.
+            if gr.tries < 4 {
+                gr.tries += 1;
+                let tries = gr.tries;
+                return self.arm(g, Timer::Verify, SETTLE_MS << tries.min(3));
+            }
+            gr.tries = 0;
+        }
         // The real foreground is the authority if an event was lost.
         let front = root_owner(win::foreground());
         if gr.tabs.activate(front) {
@@ -482,7 +492,9 @@ impl App {
     /// A window chosen with Alt+Tab or the taskbar takes the frame of the group back.
     pub(super) fn follow_if_moved(&mut self, g: usize, w: Win) {
         let gr = &self.groups[g];
-        if !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.frame) {
+        // A minimized window has not moved: the user has just put it away.
+        let away = gr.tabs.items().iter().any(|&w| self.reg.put_down(w));
+        if !away && !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.frame) {
             self.align(g);
             self.arm(g, Timer::Verify, SETTLE_MS);
         }
