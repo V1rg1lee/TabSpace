@@ -8,7 +8,7 @@ use std::os::windows::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Child, ChildStdout, Command, Stdio};
 use std::sync::OnceLock;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
 use std::time::{Duration, Instant};
@@ -57,6 +57,8 @@ mod tabs;
 mod thumbnails;
 
 /// Process of the product measured by `compare`, whose windows may be clicked too.
+/// The Start menu may be open because of the test.
+pub static PANEL: AtomicBool = AtomicBool::new(false);
 static PRODUCT: AtomicU32 = AtomicU32::new(u32::MAX);
 
 /// Input coming from the user, not from the bench.
@@ -183,6 +185,10 @@ fn only_ours(w: Win, what: &str) {
         );
         println!("      {}; windows from the top: {}", front(), stack().join(", "));
         button(MOUSEEVENTF_LEFTUP);
+        if PANEL.swap(false, Ordering::Relaxed) {
+            // Left open, it would stop the next scenarios too.
+            reliability::close_panel();
+        }
         order("quit");
         spaces::remove_leftovers();
         std::process::exit(4);

@@ -666,22 +666,30 @@ fn snap_dragged(grip: fn(&GroupView) -> (i32, i32), by_bar: bool) -> Check {
     iso.untouched()
 }
 
+fn panel() -> bool {
+    win::foreground().class() == "Windows.UI.Core.CoreWindow"
+}
+
+/// Closes the Start menu that a test opened: the Windows key does it.
+pub fn close_panel() {
+    if panel() {
+        keys(&[VK_LWIN]);
+        until(|| !panel());
+    }
+}
+
 /// A Windows panel (Start menu, notification) has the keyboard: a click on a tab activates it anyway.
 pub fn shell_panel() -> Check {
     /// Never leaves on screen a panel that the test opened.
     struct Closed;
     impl Drop for Closed {
         fn drop(&mut self) {
-            if panel() {
-                keys(&[VK_LWIN]);
-                until(|| !panel());
-            }
+            close_panel();
+            PANEL.store(false, Ordering::Relaxed);
         }
     }
-    fn panel() -> bool {
-        win::foreground().class() == "Windows.UI.Core.CoreWindow"
-    }
     let _closed = Closed;
+    PANEL.store(true, Ordering::Relaxed);
     if panel() {
         // Menu left open: the Windows key closes it.
         keys(&[VK_LWIN]);

@@ -744,6 +744,12 @@ pub fn measure() -> Check {
             }
         }
         pause(800);
+        // The shortcut must not reach a window of the user.
+        let top = wins.iter().rev().map(|w| w.win).find(|w| !w.cloaked()).ok_or("no window here")?;
+        raise(top);
+        let v = top.visible_rect().ok_or("window lost")?;
+        click((v.l + v.r) / 2, (v.t + v.b) / 2);
+        ensure!(until(|| win::foreground() == top), "test window not in front");
         // Where the image of the first card must appear, and its color there.
         let o = opened()?;
         pause(400);
