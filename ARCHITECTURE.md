@@ -27,7 +27,10 @@ calls `spaces` to bring a window back to its original desktop.
 | Module | Role | Calls to Windows |
 |---|---|---|
 | `model/geom` | Rectangles, place of the bar, parking place, density | none |
-| `model/tabs` | Order of the tabs, active tab, heir | none |
+| `model/tabs` | Order of the tabs, how many are pinned, order of use, active tab, heir | none |
+| `model/bar` | Side, size and thickness of the bar, places of its tabs, room left to the windows | none |
+| `model/look` | Colors, icon and bar of a group; name, pin and color of a tab; as words of the files | none |
+| `model/selection` | Tabs chosen together: the only selection of the program | none |
 | `model/session` | Remembered groups, matching with the open windows | none |
 | `model/overview` | Mission Control: places of the cards, proportions, search | none |
 | `model/settings`, `model/shortcut` | Settings, exclusions, keyboard shortcuts as text | none |
@@ -36,6 +39,8 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/restore` | Plan of a restoration: which window takes which place, what is missing | none |
 | `platform/identity` | Identifier of an application, place of its program, start of a missing one | shell32, packages |
 | `platform/screens`, `platform/files` | Description of the screens; dialogs to choose a file | user32, comdlg32 |
+| `platform/dropping` | Hears what another program carries over the bars. Reads nothing, accepts nothing | ole32 |
+| `platform/startup` | Start with Windows, when the user asks for it | registry |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
 | `platform/gfx`, `icon`, `theme` | Drawing, owned icons, colors of Windows | gdi32, shell32 |
 | `recovery/journal` | Original state, written **before** any change | files |
@@ -46,6 +51,10 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/registry` | Grouped windows: identity, hooks, peculiarities | WinEvent |
 | `app/groups` | Create, join, leave, dissolve, exclude | |
 | `app/placement` | Align, park, follow, maximize, minimize, verify, screen change | |
+| `app/choosing` | What is done to one tab or several: move, pin, close, sort, color, go back; look of a group | |
+| `app/hiding` | Bars that hide or unfold | |
+| `app/hovering` | Something carried rests on a tab: its window comes up, without the keyboard | |
+| `app/launching` | Applications started from "+", and which window is theirs | |
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
 | `app/space` | Which group is where, move of a group to another Space | |
 | `app/navigator` | List of the Spaces, made on request | |
@@ -289,15 +298,28 @@ run together, and the new program can give orders to a running 0.1.0. The format
 19. **A profile describes, it does not order.** It never holds the number of a window, a title, an argument or a document. What it asks for is shown before it is done.
 20. **What the user does wins over a rule.** A window is looked at once; moved, taken out or dissolved by the user, it is never taken again.
 
+21. **One selection, one way to move several tabs.** Bars and Mission Control share `App.selected` and `transfer_all`. A group that gives all its
+    tabs is merged whole: taken one by one, its last tab would be let go.
+22. **A bar that comes out never changes the room of the windows.** Hidden, it keeps the room of its line; out, it passes over them.
+23. **A name follows a window, not an application.** After a restart it is given back only beyond doubt.
+24. **What was not done by the user is not done.** The state "on top" of a window is in the journal before it changes, and comes back.
+25. **Nothing is dropped on a bar.** It answers "refused" to everything, and brings a window up without taking the keyboard from the program that
+    carries.
+26. **A program that starts is not a window that opens.** Only a window that was not there before, of the same application, joins a group. One that
+    was already open belongs to the user.
+
 ## Dependencies
 
-One: `windows-sys`, declarations without code. Parts of it added in 0.5.0, each for one need:
+One: `windows-sys`, declarations without code. Parts of it added since 0.5.0, each for one need:
 
 | Feature | Reason |
 |---|---|
 | `Win32_Storage_Packaging_Appx` | identifier of an application of the Store, from its process |
 | `Win32_UI_Shell_PropertiesSystem` | identifier that a window gives to the taskbar: tells a web application from its browser |
 | `Win32_UI_Controls_Dialogs` | the dialogs of Windows to open and save a file |
+| `Win32_System_SystemServices` | keys held during a mouse message: Ctrl+click and Shift+click |
+| `Win32_System_Ole` | hears a file carried over the bars (`RegisterDragDrop`) |
+| `Win32_UI_Shell_Common` | lets the test window carry a file as the Explorer does. Not used by `tabspace.exe` |
 
 ## Undocumented interfaces
 
@@ -320,6 +342,17 @@ nothing to install. The drawing touches the edges: a margin makes it look small 
 At 100 %, the icons near the clock of Windows 11 have 20 pixels. One of 32 is reduced to 20, but 16 and 24 stay as
 they are: too small, or too large.
 `platform/icon` therefore asks for 1.25 times the usual "small icon". Measured at 100 % only.
+
+## Tabs in 0.5.1
+
+- `Tabs` holds the order, the number of pinned tabs (always the first ones) and the order of use. No second list can disagree with it.
+- `Look` (group) and `Marks` (tab) are written with the same words in the session, in the workspaces and in the commands of the tests. Unknown
+  words are ignored, a value that makes no sense gives the default.
+- `Stance` is what a bar really does: the look of the group where it says something, the settings elsewhere. `Edge` turns it into rectangles, for the
+  four sides with the same code.
+- Closing several windows sends the ordinary request to each, then looks once, after 700 ms, for one that shows a question.
+- Going back through the tabs looks at the modifier keys every 40 ms, only while they are held. There is no keyboard hook.
+- The timers shared by the program are the numbers below 16, all taken: the next one needs `FIRST_GROUP` to grow.
 
 ## Prepared, not built
 

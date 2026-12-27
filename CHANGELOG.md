@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.5.1 (not released)
+
+### Tabs
+
+- **Pinned tabs**: at the start of the bar, as icons, left out of the closing of several windows.
+- **Several tabs at once**: `Ctrl`+click and `Shift`+click, then move, detach, pin, color or close them together.
+- **A name for one tab**: double-click. The window keeps its own title.
+- **Close several windows**: the others, before, after, same application. Always the ordinary request; the one that asks a question comes to the front.
+- **Go back** to the last tabs used, **go straight** to tab 1 to 9: shortcuts to choose, none at first.
+- **Sort** by application, name or last use, only when asked.
+- **Open an application in the group**, from a right click on `+` or the menu of a tab.
+- **Carry a file** onto a tab: its window comes up, to release it there.
+
+### Bar
+
+- On the **top, bottom, left or right**, for all the groups or for one.
+- Icons only, or **hidden** until the pointer rests on its line.
+- Colors for tabs, applications and groups, icons for groups, choice for the `×`.
+- **Always on top**, for one group.
+
+### Mission Control
+
+- Pins, names, colors and icons are shown, and names are searched.
+- Several windows chosen across groups and Spaces, then dragged together. The menu of the tabs works there too.
+
+### Windows
+
+- **Start with Windows**, off until asked for.
+
+### Fixes
+
+- A group whose windows were all taken to make another one no longer loses the last of them on the way.
+
+### Files
+
+- `groups.txt` and the workspaces have new optional lines. Those of 0.5.0 are read as before.
+
 ## 0.5.0 (not released)
 
 ### Workspaces

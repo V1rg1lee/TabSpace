@@ -1,6 +1,7 @@
 # Format of the workspaces
 
-Version 1, written by TabSpace 0.5.0. Text in UTF-8, one `key = value` per line, made to be read by a human.
+Version 1, written by TabSpace since 0.5.0. 0.5.1 adds the optional keys marked so: older files are read as before, and 0.5.0 ignores
+what it does not know. Text in UTF-8, one `key = value` per line, made to be read by a human.
 
 | File | Holds |
 |---|---|
@@ -8,7 +9,8 @@ Version 1, written by TabSpace 0.5.0. Text in UTF-8, one `key = value` per line,
 | `state\rules.txt` | the active rules |
 | `*.tabspace` | an exported workspace: the same format, with less in it |
 
-The files of the previous versions (`groups.txt`, `settings.txt`) do not change.
+`groups.txt` and `settings.txt` keep their format too. In `groups.txt`, 0.5.1 adds lines starting with `l` (look of the group) and `m` (what was
+given to the tab above), with the keys below. An older version ignores them, and drops them when it writes the file again.
 
 ## Example
 
@@ -67,11 +69,13 @@ A `[group]` belongs to the `[space]` above it, an `[app]` to the `[group]` above
 | `[group]` | `name`, `active`, `maximized` | `active` counts from 0 |
 | | `frame` | left, top, right, bottom of the windows, in pixels |
 | | `screen`, `work`, `dpi`, `primary`, `model` | the screen it was on |
+| | `color`, `icon`, `side`, `bar`, `hide`, `on-top` | 0.5.1. Look of the group; absent, the general settings apply |
 | `[app]` | `program` | file name, never a folder |
 | | `id` | AppUserModelID, if the application has a stable one |
 | | `class` | class of the window, without the numbers that change |
 | | `place` | where the program was; absent for an application of the Store |
 | | `launch` | the user agrees to start it |
+| | `pinned`, `color`, `name` | 0.5.1. What the user gave to the tab |
 | `[rule]` | `name`, `on`, `program`, `id`, `class` | an empty `id` or `class` accepts any |
 | | `action` | `group`, `alone`, `ignore` |
 | | `group`, `space`, `create-space` | |
@@ -92,7 +96,7 @@ A `[group]` belongs to the `[space]` above it, an `[app]` to the `[group]` above
 **From someone else** (Import), also: `launch` and `on` are off everywhere, `id` of the desktops is ignored, and `place` is kept only under the folders common to
 every computer or `%LocalAppData%\Programs`.
 
-**Exported**, a workspace loses `id` of the desktops, `model` of the screens, and every `place` in a folder of the user.
+**Exported**, a workspace loses the `name` given to its tabs, often that of a document or a person, `id` of the desktops, `model` of the screens, and every `place` in a folder of the user.
 
 ## Identity of an application
 
