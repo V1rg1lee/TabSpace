@@ -52,11 +52,13 @@ try {
             $full = [IO.Path]::GetFullPath((Join-Path (Join-Path $out $folder) $path))
             if (Test-Path -LiteralPath $full) { return $m.Value }
             $inside = $full.Substring($out.Length + 1) -replace '\\', '/'
-            $end = if ($inside -match '\.(png|gif|svg)$') { '?raw=true' } elseif ($anchor) { "#$anchor" } else { '' }
+            $end = if ($inside -match '\.(png|gif|svg|mp4)$') { '?raw=true' } elseif ($anchor) { "#$anchor" } else { '' }
             $m.Groups[1].Value + $web + $inside + $end + $m.Groups[3].Value
         }
         $target = Join-Path $out $d
         $text = [IO.File]::ReadAllText($target, $utf8)
+        # What is only true until the version is published.
+        $text = [regex]::Replace($text, '(?s)<!-- before the release -->.*?<!-- end -->\r?\n(\r?\n)?', '')
         $text = [regex]::Replace($text, '(\]\()([^)\s]+)(\))', [Text.RegularExpressions.MatchEvaluator]$change)
         $text = [regex]::Replace($text, '(src=")([^"]+)(")', [Text.RegularExpressions.MatchEvaluator]$change)
         [IO.File]::WriteAllText($target, $text, $utf8)

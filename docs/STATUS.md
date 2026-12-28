@@ -28,6 +28,8 @@ the text. The delivered one only corrects it, and passed the chosen scenarios be
   clicks, as a user does.
 - `space-navigator`: at its end, the scenario could not name the Space just made. Twice right again on the same executable, and once on the delivered one. Cause not established.
 
+After this validation, only documents, pictures, tests and tools changed: README, animation, quick start, list and task of the translations. The executables are the same.
+
 **Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
 time in three on quick builds, with the engine of 0.5.3 too). Both passed here. Their causes are not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.
 

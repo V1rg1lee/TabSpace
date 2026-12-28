@@ -7,8 +7,8 @@ weeks of daily use without a lost window and one real restart of Windows are sti
 
 | Subject | State |
 |---|---|
-| README, screenshots | ready, in English, pictures made with test windows only. Quick start, user guide, recovery, known issues |
-| Languages | English. Others are added without compiling, see [TRANSLATING.md](../TRANSLATING.md). None is translated yet |
+| README, screenshots | ready, in English. Pictures of test windows, and of VS Code, gitk and a terminal opened with empty profiles on invented content |
+| Languages | English. Others are added without compiling, see [TRANSLATING.md](../TRANSLATING.md). None is translated yet; [the list and the task](i18n/MANIFEST.md) are ready |
 | Documentation | use, workspaces and rules, format, architecture, compatibility, measurements, limits |
 | License of the project | MIT, chosen by the owner |
 | Dependencies | one: `windows-sys`, with `windows-link`. MIT or Apache-2.0, both compatible |
@@ -47,7 +47,7 @@ path there: an export leaves it out.
 The tree and the whole history (all branches), by patterns: tokens and private keys, folders of the user, addresses, state files, logs, executables.
 
 - No secret, no executable, no state file, no log of a real use.
-- The binary files are the icon and pictures of test windows.
+- The binary files are the icon and pictures of test windows, or of applications opened with an empty profile.
 - One test held the identifier of a real virtual desktop, a random number without meaning elsewhere. Replaced by an invented one.
 - `docs/results` holds raw measurements, with the size of the screens and the build of Windows.
 

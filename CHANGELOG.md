@@ -23,6 +23,12 @@ First version meant to be given to others, as a portable archive.
 - Nothing to install first: the C runtime is inside the executables. Until 0.6.0 they needed `VCRUNTIME140.dll`, which a new Windows does not have.
 - [Quick start](docs/QUICKSTART.md), [user guide](docs/USER_GUIDE.md), [known issues](docs/KNOWN-ISSUES.md), [notices](THIRD-PARTY-NOTICES.txt) of the components of others.
 
+### Documentation
+
+- New README, with a recording of TabSpace at work, and a quick start for people who never used such a program.
+- The guides say plainly that the windows behind a tab wait outside the screens, and what brings them back.
+- [List of what to translate](docs/i18n/MANIFEST.md), planned languages, and a check that says which translated page is behind.
+
 ### Files
 
 - New optional line `language` in `settings.txt`, new folder `locales`. 0.6.0 ignores both.
