@@ -1,6 +1,7 @@
 # Recovery
 
-TabSpace moves windows; it never closes them and never holds them. Whatever happens to it, your applications go on. This page says how to see all of them again.
+To show one tab, TabSpace moves the other windows of the group just outside the screens. They stay ordinary windows of their applications, which go on if TabSpace stops. But a window left
+there cannot be seen until it is brought back. TabSpace does it when it quits, and a second process, the guardian, when it crashes. This page says what to do when that is not enough.
 
 ## Try in this order
 

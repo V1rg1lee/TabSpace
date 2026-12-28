@@ -1,7 +1,7 @@
 # Tabs: the complete guide
 
-Everything here works with the mouse from the bar, and most of it from the menu of a tab (right click). Nothing is on by
-itself: a new group looks and behaves as in 0.5.0.
+Everything here works with the mouse from the bar, and most of it from the menu of a tab (right click). A new group is
+plain: what follows is there when you ask for it.
 
 ## Pinned tabs
 

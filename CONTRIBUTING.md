@@ -33,6 +33,9 @@ The scenarios move real test windows, so they cannot run on GitHub. They use the
 .\run-tests.ps1 quick
 ```
 
+Other series: `integration`, `commands`, `tabs`, `drag`, `crashes`, `groups`, `desktops`, `mission`, `workspaces`, `split`, `screens`, `languages`, `all`. The bench really clicks: it
+waits until the computer is unused, and refuses to click outside its own windows.
+
 You do not have to run everything: run what your change can break, one series at a time, and say in the pull request what you ran and what you did not. If you cannot run the scenarios, say so.
 The tests only touch windows that they opened themselves. Never weaken this protection, and never remove or relax a test to make it pass.
 
@@ -47,6 +50,18 @@ The tests only touch windows that they opened themselves. Never weaken this prot
 - Write "fixed" or "compatible" only with a test. Otherwise write "not verified" in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 `CLAUDE.md` holds the detailed guide used with Claude Code. Parts of it concern the computer of the owner only.
+
+## Documents and pictures
+
+`cargo test --test locales` checks the links between documents, their headings, and that each new document is in the [list of what is translated](docs/i18n/MANIFEST.md) or not.
+
+The animation of the README is a recording, never a montage of still pictures, and shows invented content only. On a computer with VS Code and Git for Windows, from an ordinary terminal:
+
+1. `tests\real-apps.ps1 -demo` opens the applications, each with an empty profile, on the content of `tests\demo-content.ps1`, and gives `BENCH_WINDOWS`;
+2. `bench.exe film`, with `BENCH_SHOTS` set to an empty folder, records the scenes with the real TabSpace;
+3. `assets\make-film.ps1 -scenes <that folder> -to docs\images` cuts them, writes the captions, and makes the GIF, the MP4 and the pictures `real-*.png`.
+
+Look at the result, picture by picture, before it is committed.
 
 ## Branches, commits, pull requests
 
