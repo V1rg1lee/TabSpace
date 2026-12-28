@@ -17,8 +17,7 @@ Each step that others can see needs the explicit approval of the owner: the merg
 8. **Approval**, then: tag `v<version>` on this commit. A pushed tag can no longer be moved.
 9. **Approval**, then: release on GitHub from this tag, marked **pre-release** for an alpha, with the notes of this folder, the installer, the portable archive and `SHA256SUMS.txt`.
 10. Download both from GitHub and compare their SHA-256. Open the links of its `README.md`: they lead to the tag.
-11. Remove "candidate, not released" in `CHANGELOG.md`, the word "Draft" in the notes, the blocks `before the release` in every `README.md` and `QUICKSTART.md` (then `acknowledge --document` for each translated one, since its English page changed), and "No executable is
-    published yet" in `SECURITY.md`.
+11. Remove "candidate, not released" in `CHANGELOG.md`, the word "Draft" in the notes, the blocks `before the release` in every `README.md` and `QUICKSTART.md` (then `acknowledge --document` for each translated one, since its English page changed).
+    Bring `ROADMAP.md`, `docs/STATUS.md` and `docs/READINESS.md` up to date.
 
-Before the first one, the owner also decides: whether the address of the author in the public history is acceptable as it is, since only a rewritten history would change it; whether
-the unsigned program is acceptable for an alpha.
+For 0.6.1-alpha.1, the owner accepted the older commits with a personal address, since only a rewritten history would change them, and a program that is not signed.

@@ -15,8 +15,9 @@ on the approval of the owner.
 - **0.5.3**: a switcher of groups, Alt+Tab and taskbar on request, icons of groups, see below.
 - **0.5.4**: several tabs of a group visible at once, see below.
 - **0.6.0**: Spaces of each screen, full screens with their own Space, see below.
+- **0.6.1-alpha.1**: first public alpha, with an installer and ten languages, see below.
 
-Now: **0.6.1**, which leads to the first public alpha, see below.
+Now: what the first public alpha teaches, which leads to **0.6.1**, see below.
 
 ## 0.5.1: Tab Experience Plus (done)
 
@@ -84,7 +85,7 @@ No large function is added. The steps come one after the other, and 0.6.1 itself
    anything to install first.
 2. **0.6.1-alpha.0, ready for languages** (step inside the project, not published): every text in one file, languages added without compiling, a check for translators, guides that
    can be translated. [How](TRANSLATING.md).
-3. **0.6.1-alpha.1, first public alpha** (candidate): an installer and a portable archive, a quick start, a recovery guide, known issues, notices of licenses. In English and nine other languages.
+3. **0.6.1-alpha.1, first public alpha** ([published](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1) on 28 December 2026): an installer and a portable archive, a quick start, a recovery guide, known issues, notices of licenses. In English and nine other languages.
 4. **0.6.1**: after what the alphas teach.
 
 Left for later: an interface mirrored for languages written from right to left, names of keys in the language of the user, translations read by native speakers, more languages.
