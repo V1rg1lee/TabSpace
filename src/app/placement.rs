@@ -71,9 +71,11 @@ impl App {
     pub(super) fn drop_group(&mut self, g: usize) {
         self.groups[g].interactive = false;
         self.follow(g);
-        self.groups[g].grip = None;
         self.end_movement(g);
         self.settle(g);
+        // Not before: on another density, Windows and the group may round a pane to sizes one pixel apart, and `settle`
+        // would take this pixel for a new size.
+        self.groups[g].grip = None;
         // `settle` may have to wait, for example for the user to release the Windows key.
         if self.groups[g].parked.is_some() {
             self.align(g);

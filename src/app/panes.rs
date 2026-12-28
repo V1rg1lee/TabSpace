@@ -205,7 +205,8 @@ impl Group {
 
 /// `n`, read on a screen of density `from`, for one of density `to`.
 fn dense(n: i32, from: u32, to: u32) -> i32 {
-    (i64::from(n) * i64::from(to) / i64::from(from.max(1))) as i32
+    let from = i64::from(from.max(1));
+    ((2 * i64::from(n) * i64::from(to) + from).div_euclid(2 * from)) as i32
 }
 
 /// What the user is told when tabs cannot be shown together.
@@ -967,4 +968,25 @@ fn draw(win: Win, f: Face, at: (i32, i32)) {
         c.fill(edge(first), 0, 0, th.accent);
     }
     c.present(win, Some(at), whole, 0, 0);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::dense;
+
+    /// From one screen to the other and back, as often as one likes: at most one pixel, once.
+    #[test]
+    fn a_size_does_not_wear_away_between_two_densities() {
+        for (a, b) in [(120, 96), (96, 120), (144, 96), (168, 120), (192, 96), (216, 144)] {
+            for n in 0..2000 {
+                let mut now = n;
+                for _ in 0..20 {
+                    now = dense(dense(now, a, b), b, a);
+                    assert!((now - n).abs() <= 1, "{n} becomes {now} between {a} and {b} dpi");
+                }
+            }
+        }
+        assert_eq!(dense(783, 120, 96), 626);
+        assert_eq!(dense(-10, 120, 96), -8);
+    }
 }
