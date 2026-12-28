@@ -1353,6 +1353,7 @@ fn main() {
         ("mission-measure", mission::measure),
         ("movement", movement::movement),
         ("resize", movement::resizing::resize),
+        ("composition", movement::composition::composition),
         ("drag-switch", dragging::drag_and_switch),
         ("drag-cancel", dragging::drag_cancelled),
         ("drag-change", dragging::drag_and_change),

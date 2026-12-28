@@ -29,6 +29,8 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 
 #[path = "camera.rs"]
 mod camera;
+#[path = "composition.rs"]
+pub mod composition;
 #[path = "lab.rs"]
 mod lab;
 #[path = "resizing.rs"]

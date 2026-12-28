@@ -213,7 +213,7 @@ their own thread, because a busy window delayed every key). TabSpace has no keyb
 
 ### Left for later
 
-Split View exists in stable (`SplitViewChrome.fs`) and is studied for 0.5.4. The replacement of Alt+Tab is studied for 0.5.3;
+Split View exists in stable since v2026.11.20 and is studied in [split-view.md](split-view.md) for 0.5.4. The replacement of Alt+Tab is studied for 0.5.3;
 issue [235](https://github.com/leafOfTree/WindowTabs/issues/235) shows that it can open by accident.
 
 ## Integration with Windows (0.5.3)

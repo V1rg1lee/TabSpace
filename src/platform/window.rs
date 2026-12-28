@@ -179,7 +179,8 @@ impl Win {
         };
         if hr >= 0 { Some(from_win32(r)) } else { self.rect() }
     }
-    fn margins(self) -> Margins {
+    /// Invisible borders. To be read while the window is still: it reads two rectangles, one after the other.
+    pub fn margins(self) -> Margins {
         match (self.rect(), self.visible_rect()) {
             (Some(w), Some(v)) => Margins::between(w, v),
             _ => Margins::default(),
