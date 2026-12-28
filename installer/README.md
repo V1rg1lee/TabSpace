@@ -16,7 +16,8 @@ installer; the users of TabSpace need nothing.
 scripts\package-release.ps1 -From <folder of the validated executables> -To <empty folder>
 ```
 
-This makes the archive, the installer and `SHA256SUMS.txt`. **It never compiles TabSpace**: both hold the executables of `-From`. `build-installer.ps1` then takes them out of the installer again (`/EXTRACT=<folder>`,
+This makes the archive, the installer and `SHA256SUMS.txt`. **It never compiles TabSpace**: both hold the executables of `-From`. It first runs the check of the translations, a small tool of the project that needs Rust, and stops if a complete language
+is behind English. `build-installer.ps1` then takes them out of the installer again (`/EXTRACT=<folder>`,
 which installs nothing) and compares them. Without Inno Setup, `-PortableOnly` makes the archive alone.
 
 Another version of Inno Setup is refused. To change it: read its history, change the number in `tabspace.iss` and here, the address and the SHA-256 in `.github/workflows/installer.yml`, take

@@ -1,5 +1,6 @@
 # Makes the portable archive and the installer from the executables that stand in a folder, without building them: what was
 # tested is what is packed, the same in both. Example: scripts\package-release.ps1 -From . -To C:\releases
+# A language that says it is complete and is behind English stops it: see TRANSLATING.md.
 # The installer needs Inno Setup: see installer/README.md. Without it, -PortableOnly.
 param(
     [Parameter(Mandatory)][string]$From,
@@ -14,6 +15,10 @@ $To = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($T
 $zip = Join-Path $To "$name-portable.zip"
 $setup = Join-Path $To "$name-setup.exe"
 foreach ($f in $zip, $setup) { if (Test-Path $f) { throw "$f is already there: what was made is never replaced." } }
+
+# Reads the texts only: this tool is not in what is delivered, and the executables are not built again.
+cargo run --quiet --locked --manifest-path "$root\Cargo.toml" --example i18n -- check --release | Out-Host
+if ($LASTEXITCODE) { throw 'The translations are not ready for a release: cargo run --example i18n -- check --release' }
 
 $programs = 'tabspace.exe', 'tabspace-cli.exe'
 foreach ($p in $programs) {

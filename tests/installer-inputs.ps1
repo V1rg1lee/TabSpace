@@ -1,10 +1,30 @@
 ﻿# What tests/installer.ps1 needs: the archive and the installer as they are delivered, the same under a later version, and one
-# with an invented text for every planned language. Installs nothing.
+# with an invented text for every planned language. Installs nothing. English may be ahead of its translations between two releases:
+# the languages that are behind are then left out of this trial, never of a check.
 param([Parameter(Mandatory)][string]$Built, [Parameter(Mandatory)][string]$To)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $utf8 = New-Object Text.UTF8Encoding $false
-& "$root\scripts\package-release.ps1" -From $Built -To "$To\real"
+$Built = (Resolve-Path $Built).Path
+$said = cargo run --quiet --locked --manifest-path "$root\Cargo.toml" --example i18n -- status --json | Out-String | ConvertFrom-Json
+$behind = @($said.languages | Where-Object { -not $_.ready } | ForEach-Object language)
+$project = $root
+if ($behind) {
+    "Left out of this trial, since they are not ready for a release: $($behind -join ', ')"
+    $project = "$To\project"
+    foreach ($f in git -C $root -c core.quotepath=off ls-files) {
+        New-Item -ItemType Directory -Force (Split-Path "$project\$f") | Out-Null
+        Copy-Item -LiteralPath "$root\$f" "$project\$f"
+    }
+    foreach ($code in $behind) {
+        "locales\$code.lang", "locales\reviewed\$code.txt", "installer\languages\$code.isl", "docs\i18n\$code" | ForEach-Object { "$project\$_" } |
+            Where-Object { Test-Path $_ } | Remove-Item -Recurse
+    }
+    $readme = [IO.File]::ReadAllText("$project\README.md", $utf8)
+    $readme = [regex]::Replace($readme, '(?s)(<!-- languages.*?-->).*?(<!-- end of the languages -->)', "`$1`n`$2")
+    [IO.File]::WriteAllText("$project\README.md", $readme, $utf8)
+}
+& "$project\scripts\package-release.ps1" -From $Built -To "$To\real"
 Expand-Archive "$To\real\*-portable.zip" "$To\stage"
 $stage = (Get-ChildItem "$To\stage" -Directory)[0].FullName
 & "$root\scripts\build-installer.ps1" -Stage $stage -Version '0.6.2-later' -To "$To\next"
