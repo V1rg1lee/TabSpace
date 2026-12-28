@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.1-alpha.1 (candidate, not released)
+
+First version meant to be given to others, as a portable archive.
+
+### Languages
+
+- **The interface can be translated without compiling**: one text file for each language, in the folder `locales`. Icon > **Language…** applies it at once. English is the only
+  language today. [How to translate](TRANSLATING.md).
+- What a file lacks or says wrongly stays in English, and no file can prevent the start.
+- `tabspace-cli language list`, `language new` and `language check`: a template and a check for translators.
+- The palette finds a command by its words in the chosen language and in English. With `--json`, the answers stay in English.
+- Buttons and texts stay inside the pages when they are longer than in English.
+
+### Getting out of it
+
+- **Show every window of the Spaces** in the menu of the icon, when the screens have their own Spaces.
+- `restore-windows.cmd` in the archive: puts everything back with a double-click. [Recovery guide](docs/RECOVERY.md).
+
+### Distribution
+
+- Nothing to install first: the C runtime is inside the executables. Until 0.6.0 they needed `VCRUNTIME140.dll`, which a new Windows does not have.
+- [Quick start](docs/QUICKSTART.md), [user guide](docs/USER_GUIDE.md), [known issues](docs/KNOWN-ISSUES.md), [notices](THIRD-PARTY-NOTICES.txt) of the components of others.
+
+### Files
+
+- New optional line `language` in `settings.txt`, new folder `locales`. 0.6.0 ignores both.
+
+### Tests
+
+- The real applications of the tests write in empty folders of their own. Until 0.6.0, VS Code also opened the storage that its windows share, which belongs to the user.
+
 ## 0.6.0 (not released)
 
 ### Spaces of the screens
