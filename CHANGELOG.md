@@ -6,20 +6,15 @@ First version meant to be given to others, with an installer or as a portable ar
 
 ### Languages
 
-- Traditional Chinese (Taiwan) is available in the interface, the installer and the six introductory guides.
-- Dutch is available in the interface, the installer and the six introductory guides.
-- Korean is available in the interface, the installer and the six introductory guides.
-- Brazilian Portuguese is available in the interface, the installer and the six introductory guides.
-- Spanish is available in the interface, the installer and the six introductory guides.
-- German is available in the interface, the installer and the six introductory guides.
-- Japanese is available in the interface, the installer and the six introductory guides.
-- Simplified Chinese is available in the interface, the installer and the six introductory guides.
-- French is available in the interface, the installer and the six introductory guides.
+- **Ten languages**: English, French, Simplified and Traditional Chinese, Japanese, German, Spanish, Brazilian Portuguese, Korean and Dutch, in the interface, the installer and the six
+  introductory guides. Checked by programs and looked at on one computer, not read by native speakers yet.
 - **The interface can be translated without compiling**: one text file for each language, in the folder `locales`. Icon > **Language…** applies it at once. [How to translate](TRANSLATING.md).
 - What a file lacks or says wrongly stays in English, and no file can prevent the start.
 - `tabspace-cli language list`, `language new` and `language check`: a template and a check for translators.
 - The palette finds a command by its words in the chosen language and in English. With `--json`, the answers stay in English.
 - Buttons and texts stay inside the pages when they are longer than in English.
+- A description too long for its place beside the title of a page is written whole at the top of the page, instead of being cut.
+- Chinese has its own fonts, and lines of Chinese and Japanese break where they should.
 
 ### Getting out of it
 
@@ -51,6 +46,7 @@ First version meant to be given to others, with an installer or as a portable ar
 
 ### Tests
 
+- `language-real`: every page, menu and screen with the real translations, with pictures to look at.
 - `local-browser`: a window that behaves in full screen as those of Chromium do.
 - The real applications of the tests write in empty folders of their own. Until 0.6.0, VS Code also opened the storage that its windows share, which belongs to the user.
 

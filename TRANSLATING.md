@@ -241,10 +241,13 @@ In the installer, go through each page and the removal: the options and the mess
 Then check that scripts did not change: `tabspace-cli command list --json` gives the same answer in every language.
 
 The scenario `.\bench.exe language` checks the choice, the change without a restart, damaged and incomplete files, and the answers for programs, with an invented language that is
-never delivered. `.\bench.exe language-long` makes pictures of the pages with it. Both need the [conditions of the tests](CONTRIBUTING.md).
+never delivered. `.\bench.exe language-long` makes pictures of the pages with it. `.\bench.exe language-real` does it with real translations: `BENCH_LOCALES` is the folder of the files,
+`BENCH_LANGUAGE` the codes separated by commas, `BENCH_SHOTS` an existing folder for the pictures. It also finds commands by their translated names, and compares the answers for
+programs. Someone must still look at the pictures. All need the [conditions of the tests](CONTRIBUTING.md).
 
 ## Limits
 
 - **Languages written from right to left** can be loaded, and Windows draws their words correctly, but the interface is not mirrored: lists, buttons and arrows keep their English places. Not tried with a reader of such a language.
-- Other alphabets use the fonts that Windows chooses in place of Segoe UI. Seen with accents, Greek, Cyrillic and Japanese signs in invented texts, **not with a real translation**.
+- Other alphabets use the fonts that Windows chooses in place of Segoe UI. Chinese has its own, simplified or traditional.
+  Seen with the nine translations, on a Windows in another language than Chinese, Japanese or Korean. Greek and Cyrillic: with invented texts only.
 - The language of Windows decides the texts of its own dialogs, such as the choice of a file.

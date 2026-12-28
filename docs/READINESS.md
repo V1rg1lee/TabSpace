@@ -7,8 +7,8 @@ weeks of daily use without a lost window and one real restart of Windows are sti
 
 | Subject | State |
 |---|---|
-| README, screenshots | ready, in English. Pictures of test windows, and of VS Code, gitk and a terminal opened with empty profiles on invented content |
-| Languages | English. Others are added without compiling, see [TRANSLATING.md](../TRANSLATING.md). None is translated yet; [the list and the task](i18n/MANIFEST.md) are ready |
+| README, screenshots | ready, in ten languages; the screenshots are in English. Pictures of test windows, and of VS Code, gitk and a terminal opened with empty profiles on invented content |
+| Languages | English and nine translations: interface, installer, six guides. Files checked by programs, pages looked at on one computer, **not read by native speakers**. Others are added without compiling, see [TRANSLATING.md](../TRANSLATING.md) |
 | Documentation | use, workspaces and rules, format, architecture, compatibility, measurements, limits |
 | License of the project | MIT, chosen by the owner |
 | Dependencies | one: `windows-sys`, with `windows-link`. MIT or Apache-2.0, both compatible |
