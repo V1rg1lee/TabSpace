@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # 0.6.1-alpha.1 の既知の問題
 
 まだ利用者の少ないアルファ版です。テストしたのは **1 台の PC**（Windows 11 ビルド 26300、120 dpi と 96 dpi の 2 画面）だけです。[復旧手順](RECOVERY.md)を覚えておき、普段どおり作業内容を保存してください。
@@ -9,7 +9,7 @@
 |---|---|
 | プログラムが未署名 | インストーラーも TabSpace 本体も証明書がありません。初回起動時に SmartScreen が警告を表示したり、スマート アプリ コントロールが実行を拒否したりすることがあります |
 | 管理者として実行しているアプリ | Windows が TabSpace に移動を許可しないため対象外です |
-| インストーラー | GitHub のマシン（Windows Server 2025、1 画面）でテスト用ウィンドウを使って検証済みです。Windows 11 での手動テストは未実施です |
+| インストーラー | GitHub のマシン（Windows Server 2025、1 画面）でテスト用ウィンドウを使って検証済みです。Windows 11 での手動テストは 1 人が実施しました |
 | Windows 10、ARM、他の Windows 11 ビルド | 未検証です |
 | 実際に Windows を再起動してグループを再作成 | 未検証です |
 | Windows の更新 | 別のスペースへのグループ移動には Windows の非公開インターフェイスを使います。変更されると移動できなくなる場合があります。タブは引き続き使えます |

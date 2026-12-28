@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
+<!-- Translation of README.md, version 6ae3c6ff185c. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-Logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -36,10 +36,6 @@ Zehn Fenster offen und immer das falsche im Vordergrund? TabSpace bündelt verwa
 ## TabSpace beziehen
 
 Sie benötigen Windows 11 (64 Bit). Administratorrechte oder zusätzliche Komponenten sind nicht erforderlich.
-
-<!-- before the release -->
-> **Noch nicht veröffentlicht.** Die erste Version 0.6.1-alpha.1 ist in Vorbereitung. Bis dahin können Sie TabSpace wie unten beschrieben aus dem Quellcode erstellen.
-<!-- end -->
 
 Auf der [Releaseseite](https://github.com/V1rg1lee/TabSpace/releases) stehen zwei Dateien zur Wahl. Beide enthalten dieselben Programme.
 

@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
+<!-- Translation of README.md, version 6ae3c6ff185c. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace のロゴ" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -36,10 +36,6 @@
 ## 入手方法
 
 64 ビット版 Windows 11 が必要です。管理者権限や追加のコンポーネントは不要です。
-
-<!-- before the release -->
-> **まだ公開されていません。** 初回リリースの 0.6.1-alpha.1 を準備中です。それまでは以下の手順でソースからビルドしてください。
-<!-- end -->
 
 [リリースページ](https://github.com/V1rg1lee/TabSpace/releases)で次のいずれかをダウンロードします。どちらにも同じプログラムが入っています。
 

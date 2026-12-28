@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version a413ebbe21b1. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
 # クイックスタート
 
 ダウンロードから最初のグループ作成まで約 10 分です。プログラミングの知識は必要ありません。
@@ -11,10 +11,6 @@
 TabSpace は **1 台の PC でのみテストしたアルファ版**です。初めて使う前に作業内容を保存し、[既知の問題](KNOWN-ISSUES.md)をお読みください。
 
 ## 1. ダウンロード
-
-<!-- before the release -->
-> **まだ公開されていません。** 初回リリースは次のページで公開する予定です。それまでは[ソースからビルド](README.md#入手方法)してご利用ください。
-<!-- end -->
 
 1. [リリースページ](https://github.com/V1rg1lee/TabSpace/releases)を開きます。プロジェクトがファイルを公開するのはこのページだけです。`SHA256SUMS.txt` と、次のどちらか一方をダウンロードします。どちらにも同じプログラムが入っています。
    - `TabSpace-<version>-win-x64-setup.exe` は通常の利用に適した**インストーラー**です。

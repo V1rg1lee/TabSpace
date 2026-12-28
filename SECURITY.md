@@ -10,7 +10,7 @@ One person maintains the project in their free time. There is no promised delay 
 
 ## Versions
 
-Only the latest version, on `main`, gets fixes. No executable is published yet: a download that claims to be TabSpace does not come from here.
+Only the latest version, on `main`, gets fixes. Executables are published only on the [releases](https://github.com/V1rg1lee/TabSpace/releases) of this repository, with their SHA-256: a download from elsewhere does not come from here.
 
 ## What matters most
 

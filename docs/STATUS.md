@@ -3,12 +3,12 @@
 ## In short
 
 TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Spaces of the screens](SCREEN-SPACES.md), off by default. Guides: [Virtual machines](VIRTUAL-MACHINES.md),
-[Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
-[Ready for an alpha?](READINESS.md).
+[Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
+[Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
 
-**0.6.1-alpha.1, 28 December 2026, final candidate for the first public alpha.** Built from `0a87177`. `tabspace.exe`, SHA-256
+**0.6.1-alpha.1, 28 December 2026, first public alpha, [published](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1) as a pre-release.** Tag `v0.6.1-alpha.1`, on `f6d5a26`. Built from `0a87177`, whose source is the same. `tabspace.exe`, SHA-256
 `f7cd77d6d94cfdbfbe1dd8c701bd2656e1e79568779ec4de807b60de7b350251`; `tabspace-cli.exe`, SHA-256
-`bc44a0630641b7f0df020d22ddcd3582ae7557fe4bdffbb80b846e28ea191660`. Nothing is published.
+`bc44a0630641b7f0df020d22ddcd3582ae7557fe4bdffbb80b846e28ea191660`. The published files were downloaded again: same SHA-256 as the tested ones.
 
 **The complete series did not run on these executables.** Three were tested, in this order:
 
@@ -25,7 +25,8 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 | 69 chosen scenarios: every crash and recovery, dragging, the Spaces of the screens, full screens, languages, commands | **final** | **69 passed**, each at its only run |
 | Nine real translations: every page, menu, palette, switcher, Mission Control (`language-real`) | the same source but for the weight of the Chinese titles, then **final** for French and Japanese | passed, and the pictures were looked at |
 | The archive extracted in an empty folder, started, two windows grouped, given back, quit | **final** | passed, without the tools of development in the path. **Not tried on another computer** |
-| The installer: installation, update with grouped windows, TabSpace that does not answer, crash of both processes, removal, portable copy beside, account without rights, every page in ten languages | the same source, **built on a machine of GitHub**, Windows Server 2025, one screen | passed. Not tried by a person on Windows 11 |
+| The installer: installation, update with grouped windows, TabSpace that does not answer, crash of both processes, removal, portable copy beside, account without rights, every page in ten languages | the same source, **built on a machine of GitHub**, Windows Server 2025, one screen | passed |
+| The delivered installer and the application, by hand on Windows 11 | **final** | done by the owner, who then approved the publication |
 | The programs taken out of the installer made here | **final** | same SHA-256 |
 | VS Code in full screen with a video, in the film of the README | the correction of the full screen, before that of the display | passed |
 | Complete series, 188 scenarios, screens of 120 and 96 dpi | A only | **185 passed, 3 failed**: `local-page` (the defect, corrected), `local-machine` and `space-navigator`, see below |
@@ -42,7 +43,7 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 **Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
 time in three on quick builds, with the engine of 0.5.3 too). Both passed here. Their causes are not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.
 
-0.6.0 is merged into `main` and tagged `v0.6.0` ([its results](results/0.6.0)): 186 scenarios out of 187 the first time, on the delivered executables. No release is published. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
+0.6.0 is merged into `main` and tagged `v0.6.0` ([its results](results/0.6.0)): 186 scenarios out of 187 the first time, on the delivered executables. 0.6.0 has no release. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
 delivered one, which passed 13 scenarios chosen for the last correction.
 
 ## Spaces of the screens (0.6.0)

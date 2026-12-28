@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.1-alpha.1 (candidate, not released)
+## 0.6.1-alpha.1 (28 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1))
 
 First version meant to be given to others, with an installer or as a portable archive.
 

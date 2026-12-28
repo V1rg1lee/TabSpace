@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # 0.6.1-alpha.1의 알려진 문제
 
 이 알파 버전은 **컴퓨터 한 대**(Windows 11 빌드 26300, 120dpi와 96dpi 모니터 각 한 대)에서 테스트했으며 사용자가 아직 적습니다. [복구 방법](RECOVERY.md)을 기억하고 평소처럼 작업 내용을 저장하세요.
@@ -9,7 +9,7 @@
 |---|---|
 | 서명되지 않은 프로그램 | 설치 프로그램과 TabSpace에는 인증서가 없습니다. 처음 실행할 때 SmartScreen이 경고를 표시하거나 스마트 앱 컨트롤이 실행을 차단할 수 있습니다. |
 | 관리자 권한으로 실행 중인 앱 | Windows에서 TabSpace가 이런 창을 옮기지 못하도록 제한하므로 제외됩니다. |
-| 설치 프로그램 | GitHub의 컴퓨터(Windows Server 2025, 모니터 한 대)에서 테스트용 창으로 확인했습니다. Windows 11에서 사람이 직접 테스트하지는 않았습니다. |
+| 설치 프로그램 | GitHub의 컴퓨터(Windows Server 2025, 모니터 한 대)에서 테스트용 창으로 확인했습니다. Windows 11에서는 한 사람이 직접 테스트했습니다. |
 | Windows 10, ARM, 다른 Windows 11 빌드 | 테스트하지 않았습니다. |
 | Windows를 실제로 다시 시작한 후 그룹 재구성 | 테스트하지 않았습니다. |
 | Windows 업데이트 | 그룹을 다른 공간으로 옮길 때 문서화되지 않은 Windows 기능을 사용합니다. 이 기능이 바뀌면 그룹 이동이 작동하지 않을 수 있습니다. 탭은 계속 사용할 수 있습니다. |

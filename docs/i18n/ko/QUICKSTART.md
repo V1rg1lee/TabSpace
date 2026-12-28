@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version a413ebbe21b1. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
 # 빠른 시작
 
 다운로드부터 첫 그룹 만들기까지 약 10분이면 됩니다. 프로그래밍을 몰라도 괜찮습니다.
@@ -11,10 +11,6 @@
 TabSpace는 **컴퓨터 한 대에서만 테스트한 알파 버전**입니다. 처음 사용하기 전에 작업 내용을 저장하고 [알려진 문제](KNOWN-ISSUES.md)를 읽어 보세요.
 
 ## 1. 다운로드
-
-<!-- before the release -->
-> **아직 공개되지 않았습니다.** 첫 버전은 아래 페이지에 게시할 예정입니다. 그전까지는 [소스에서 직접 빌드](README.md#다운로드)해야 합니다.
-<!-- end -->
 
 1. [릴리스 페이지](https://github.com/V1rg1lee/TabSpace/releases)를 여세요. 프로젝트 파일은 이곳에서만 배포합니다. `SHA256SUMS.txt` 파일과 아래 두 파일 중 하나를 받으세요. 두 파일에는 같은 프로그램이 들어 있습니다.
    - `TabSpace-<version>-win-x64-setup.exe`는 대부분의 사용자에게 적합한 **설치 프로그램**입니다.

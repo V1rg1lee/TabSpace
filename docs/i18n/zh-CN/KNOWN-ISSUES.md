@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # 0.6.1-alpha.1 已知问题
 
 这是 Alpha 版，仅在**一台计算机**上测试过（Windows 11 内部版本 26300，两块屏幕分别为 120 和 96 dpi），用户还很少。请记住[如何恢复窗口](RECOVERY.md)，并像往常一样保存工作。
@@ -9,7 +9,7 @@
 |---|---|
 | 程序未签名 | 安装程序和 TabSpace 均无证书。首次运行时 SmartScreen 可能会发出警告，智能应用控制可能会阻止运行 |
 | 以管理员身份运行的应用 | Windows 不允许 TabSpace 移动这些窗口，因此会将其排除 |
-| 安装程序 | 已在 GitHub 的计算机上使用测试窗口验证（Windows Server 2025，单屏），尚未由用户在 Windows 11 上手动测试 |
+| 安装程序 | 已在 GitHub 的计算机上使用测试窗口验证（Windows Server 2025，单屏），并由一人在 Windows 11 上手动测试 |
 | Windows 10、ARM、其他 Windows 11 内部版本 | 尚未测试 |
 | 实际重启 Windows 后重新组成窗口组 | 尚未测试 |
 | Windows 更新 | 将窗口组移到其他空间依赖 Windows 未公开的接口。接口变化可能导致该功能失效，标签页仍可使用 |

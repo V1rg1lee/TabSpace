@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # Problemas conhecidos da versão 0.6.1-alpha.1
 
 Esta versão alfa é usada por poucas pessoas e foi testada em **um único computador** (Windows 11, compilação 26300, dois monitores com 120 e 96 dpi). Lembre-se de [como recuperar as janelas](RECOVERY.md) e salve seu trabalho como de costume.
@@ -9,7 +9,7 @@ Esta versão alfa é usada por poucas pessoas e foi testada em **um único compu
 |---|---|
 | Programa sem assinatura digital | O instalador e o TabSpace não têm certificado. O SmartScreen pode exibir um aviso na primeira execução e o Controle Inteligente de Aplicativos pode bloquear a abertura. |
 | Aplicativos executados como administrador | O Windows não permite que o TabSpace mova essas janelas, por isso elas ficam de fora. |
-| Instalador | Verificado em máquinas do GitHub (Windows Server 2025, um monitor) com janelas de teste. Ainda falta o teste manual no Windows 11. |
+| Instalador | Verificado em máquinas do GitHub (Windows Server 2025, um monitor) com janelas de teste. Apenas uma pessoa o testou manualmente no Windows 11. |
 | Windows 10, ARM e outras compilações do Windows 11 | Sem testes. |
 | Recriação dos grupos após uma reinicialização real do Windows | Sem testes. |
 | Atualização do Windows | Mover um grupo para outro Espaço depende de funções não documentadas do Windows. Se elas mudarem, o recurso poderá parar de funcionar. As guias continuarão funcionando. |

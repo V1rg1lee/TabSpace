@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
+<!-- Translation of README.md, version 6ae3c6ff185c. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -36,10 +36,6 @@
 ## 다운로드
 
 Windows 11 64비트가 필요합니다. 관리자 권한이나 추가 구성 요소는 필요 없습니다.
-
-<!-- before the release -->
-> **아직 공개되지 않았습니다.** 첫 버전인 0.6.1-alpha.1을 준비 중입니다. 공개 전까지는 아래 안내에 따라 소스에서 빌드하세요.
-<!-- end -->
 
 [릴리스 페이지](https://github.com/V1rg1lee/TabSpace/releases)에서 다음 두 파일 중 하나를 받으세요. 둘 다 같은 프로그램이 들어 있습니다.
 

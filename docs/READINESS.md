@@ -1,6 +1,6 @@
 # Ready for a public alpha?
 
-Assessment of 28 December 2026, version 0.6.1-alpha.1. A candidate exists; nothing was published.
+Assessment of 28 December 2026, version 0.6.1-alpha.1. [Published](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1) that day as a pre-release.
 
 **In short: an alpha can be offered to people who accept one**, with its [known issues](KNOWN-ISSUES.md) said first and a [way back](RECOVERY.md) in one gesture. Not to others: two
 weeks of daily use without a lost window and one real restart of Windows are still missing, and nobody has run it on another computer.
@@ -18,7 +18,7 @@ weeks of daily use without a lost window and one real restart of Windows are sti
 | Needed first | nothing: the C runtime is inside the executables since 0.6.1-alpha.1. Before, `VCRUNTIME140.dll` was needed. Not tried on a Windows just installed |
 | Portable use | `tabspace.exe`, `tabspace-cli.exe` for scripts only, and its `state` folder beside it. Elsewhere, only the value `TabSpace` in `Run` of the registry of the user, if they ask for the start with Windows |
 | Signature | none: SmartScreen will warn. A certificate costs money or needs an application to a program for open source |
-| Install, update, remove | an installer for one user and a portable archive, with the same programs: [both](INSTALL.md). Tried on machines of GitHub, not yet by a person on Windows 11 |
+| Install, update, remove | an installer for one user and a portable archive, with the same programs: [both](INSTALL.md). Tried by tests on machines of GitHub, and by hand on Windows 11 |
 | Windows back in place | `Ctrl+Alt+Shift+Q`, `tabspace.exe restore`, automatic after a crash |
 | Reporting a problem | form on GitHub, which asks not to paste titles or personal screenshots |
 | Privacy | no network code, no account, no telemetry. See below |
@@ -61,10 +61,10 @@ the old ones: a decision of the owner.
 `scripts/package-release.ps1` takes named files only, the same for both: the two executables, `restore-windows.cmd`, the user documents, the license, the notices, the complete languages. It refuses an executable that holds
 a path of the computer, needs the C runtime or is of another version. No test program, no state, no log.
 
-## Before the first alpha is published
+## Accepted by the owner for this alpha
 
-1. The approval of the owner for each public step, see the [checklist](releases/CHECKLIST.md).
-2. Accepting that the program is not signed.
+A program that is not signed, the older commits with a personal address, one computer, translations not read by native speakers, and the intermittent failures of the
+[status](STATUS.md). The next versions follow the [checklist](releases/CHECKLIST.md).
 
 ## Before a version for everyone
 

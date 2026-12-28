@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # Bekannte Probleme in 0.6.1-alpha.1
 
 Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem Computer** getestet (Windows 11 Build 26300, zwei Bildschirme mit 120 und 96 dpi). Merken Sie sich die [Schritte zur Wiederherstellung](RECOVERY.md) und speichern Sie Ihre Arbeit wie gewohnt.
@@ -9,7 +9,7 @@ Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem 
 |---|---|
 | Fehlende Signatur | Weder das Installationsprogramm noch TabSpace verfügen über ein Zertifikat. SmartScreen kann beim ersten Start warnen, Smart App Control kann den Start verhindern. |
 | Als Administrator ausgeführte Apps | Windows erlaubt TabSpace nicht, ihre Fenster zu verschieben. Sie bleiben daher ausgenommen. |
-| Installationsprogramm | Mit Testfenstern auf GitHub-Rechnern (Windows Server 2025, ein Bildschirm) geprüft. Ein manueller Test unter Windows 11 steht noch aus. |
+| Installationsprogramm | Mit Testfenstern auf GitHub-Rechnern (Windows Server 2025, ein Bildschirm) geprüft und von einer Person unter Windows 11 manuell getestet. |
 | Windows 10, ARM und andere Builds von Windows 11 | Nicht getestet. |
 | Echter Windows-Neustart mit anschließender Wiederherstellung der Gruppen | Nicht getestet. |
 | Windows-Update | Das Verschieben von Gruppen in andere Räume nutzt undokumentierte Windows-Funktionen. Bei Änderungen kann es ausfallen. Tabs funktionieren weiterhin. |
