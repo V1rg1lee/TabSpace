@@ -7,7 +7,7 @@ TabSpace is a workspace manager for Windows 11, in Rust, with one dependency. It
 ## Always
 
 - **English** in everything that is written in the project: code, comments, commits, pull requests, documents. Exceptions: `locales/<code>.lang` and `docs/i18n/<code>/`.
-- A branch (`docs/…`, `fix/…`, `feat/…`) from `origin/main`. Atomic Conventional Commits.
+- A branch (`docs/…`, `fix/…`, `feat/…`) from `origin/main`, or from the branch the owner names. Atomic Conventional Commits.
 - Without an explicit approval of the owner: no merge into `main`, no force-push, no rewritten history, no tag, no release, no published file.
 - The repository is **public**: no personal data, name of an account, path of a computer, title of a window or picture of a real desktop.
 - Say what was run and what was not. Never claim a test that did not happen.
@@ -20,11 +20,12 @@ TabSpace is a workspace manager for Windows 11, in Rust, with one dependency. It
 
 ## Translations
 
-Follow [TRANSLATING.md](TRANSLATING.md), the [glossary](docs/i18n/GLOSSARY.md) and [the task](docs/i18n/TRANSLATION_TASK.md). In short:
+Follow [the task](docs/i18n/TRANSLATION_TASK.md), step by step: it leads to [TRANSLATING.md](TRANSLATING.md), the [glossary](docs/i18n/GLOSSARY.md) and the [list of what to translate](docs/i18n/MANIFEST.md). In short:
 
 - one file `locales/<code>.lang` for each language, made with `cargo run --bin tabspace-cli -- language new …`;
 - keys, `{names}`, names of commands and of settings are never translated;
 - **Space** and **Workspace** are two different things;
+- a language is linked from the README only when its first files are complete;
 - nothing in `src/` changes for a translation.
 
 These commands only read files and are safe to run:

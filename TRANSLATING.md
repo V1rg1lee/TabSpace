@@ -7,6 +7,7 @@ A language is **one text file**. No compilation, no code: write it, put it in th
 | Texts of the program | [`locales/en.lang`](locales/en.lang), the only English source. Never translate this file itself |
 | A translation | `locales/<code>.lang`, such as `fr.lang`, `nl.lang`, `pt-BR.lang` |
 | Translated guides | `docs/i18n/<code>/` |
+| What to translate, in which order, languages planned | [List](docs/i18n/MANIFEST.md) |
 | Words to keep the same everywhere | [Glossary](docs/i18n/GLOSSARY.md) |
 | A task ready to give to someone or to a coding agent | [TRANSLATION_TASK.md](docs/i18n/TRANSLATION_TASK.md) |
 
@@ -113,8 +114,8 @@ TabSpace starts in all these cases. `language list` shows the same from a termin
 ## Adding it to the project
 
 1. `locales/<code>.lang`.
-2. The guides, in this order of use: `docs/i18n/<code>/README.md`, `QUICKSTART.md`, `RECOVERY.md`, `USER_GUIDE.md`. Translate a whole file or leave it out: no empty page.
-   - Start each one with `<!-- Translation of docs/QUICKSTART.md at commit <short hash>. The English page prevails. -->`. An update is then `git diff <hash> -- docs/QUICKSTART.md`.
+2. The guides, in `docs/i18n/<code>/`, in the order of the [list](docs/i18n/MANIFEST.md). Translate a whole file or leave it out: no empty page.
+   - Start each one with the line that names its English version: [how](docs/i18n/MANIFEST.md#kept-up-to-date). The check then says when the English page has changed since.
    - Pictures are not copied: `../../images/palette-light.png`. Those that show English texts can stay.
    - Links go to the translated page if it exists, else to the English one. Names of menus and buttons are those of your `.lang` file, word for word.
    - Commands, keys of settings and code blocks stay as they are.
@@ -125,7 +126,7 @@ TabSpace starts in all these cases. `language list` shows the same from a termin
    cargo test --test locales
    ```
 
-   They refuse a wrong line in any file, a missing text in a file that says it is `complete`, and a broken link between documents. A `draft` may lack texts: it can be merged, and shows as a draft in the program.
+   They refuse a wrong line in any file, a missing text in a file that says it is `complete`, a broken link between documents or to a heading, and a translated page without its first line. A `draft` may lack texts: it can be merged, and shows as a draft in the program.
 5. One line in `CHANGELOG.md`. A pull request, as [CONTRIBUTING.md](CONTRIBUTING.md) says. The engine that moves windows (`src/app`, `src/platform`, `src/recovery`, `src/spaces`) has no reason to change.
 
 The archive of a release takes every file of `locales` that says `@state = complete`.
@@ -137,7 +138,8 @@ a sentence gives it another key. To see the rest: `git log -p -- locales/en.lang
 
 ## Looking at the result
 
-With your language chosen, go through: the menu of the icon, the menu of a tab, each page (workspaces, rules, shortcuts, inputs, integration, Spaces of the screens), the palette, the
+**A translation needs eyes.** The checks count texts; they do not see one that is cut, that overlaps, or that has no glyph in the font. Before a language is announced as tried, with your
+language chosen, go through: the menu of the icon, the menu of a tab, each page (workspaces, rules, shortcuts, inputs, integration, Spaces of the screens), the palette, the
 switcher, Mission Control, and the message of a refused command. Look for a cut button and a sentence that does not fit its place.
 
 Then check that scripts did not change: `tabspace-cli command list --json` gives the same answer in every language.

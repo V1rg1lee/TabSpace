@@ -182,9 +182,8 @@ fn every_language_of_the_project_is_ready_for_what_it_says() {
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
-/// Links between the documents lead to a file, translated guides included.
-#[test]
-fn no_link_of_the_documents_is_broken() {
+/// Every document of the project: those of the root, and all of `docs`.
+fn documents() -> Vec<(String, String)> {
     let mut all: Vec<PathBuf> = fs::read_dir(root())
         .expect("the project")
         .flatten()
@@ -192,18 +191,157 @@ fn no_link_of_the_documents_is_broken() {
         .filter(|p| p.extension().is_some_and(|e| e == "md"))
         .collect();
     files(&root().join("docs"), "md", &mut all);
+    all.into_iter()
+        .map(|p| {
+            let name = p.strip_prefix(root()).expect("inside the project").to_string_lossy().replace('\\', "/");
+            (name, fs::read_to_string(&p).expect("a document").replace("\r\n", "\n"))
+        })
+        .collect()
+}
+
+/// What GitHub makes of a heading, for the part of a link after `#`.
+fn anchor(heading: &str) -> String {
+    let mut plain = String::new();
+    let mut rest = heading;
+    // Of a link, only its words count.
+    while let Some((before, after)) = rest.split_once("](") {
+        plain.push_str(before);
+        rest = after.split_once(')').map_or("", |p| p.1);
+    }
+    plain.push_str(rest);
+    plain
+        .trim()
+        .to_lowercase()
+        .chars()
+        .filter(|c| c.is_alphanumeric() || matches!(c, ' ' | '-' | '_'))
+        .map(|c| if c == ' ' { '-' } else { c })
+        .collect()
+}
+
+fn anchors(text: &str) -> BTreeSet<String> {
+    let mut code = false;
+    let mut all = BTreeSet::new();
+    for l in text.lines() {
+        if l.trim_start().starts_with("```") {
+            code = !code;
+        } else if !code && l.starts_with('#') {
+            let name = anchor(l.trim_start_matches('#'));
+            let again = (1..).map(|n| format!("{name}-{n}")).find(|n| !all.contains(n)).filter(|_| all.contains(&name));
+            all.insert(again.unwrap_or(name));
+        }
+    }
+    all
+}
+
+#[test]
+fn headings_become_the_anchors_of_github() {
+    assert_eq!(anchor(" What was tried"), "what-was-tried");
+    assert_eq!(anchor(" `Alt+Tab`, if you want it"), "alttab-if-you-want-it");
+    assert_eq!(anchor(" 0.5.1: Tab (done)"), "051-tab-done");
+    assert_eq!(anchor(" Démarrage rapide"), "démarrage-rapide");
+    assert_eq!(anchor(" See [the guide](a.md) now"), "see-the-guide-now");
+    let twice = anchors("# A\n## B\n```\n# no\n```\n## B\n");
+    assert_eq!(twice.into_iter().collect::<Vec<_>>(), ["a", "b", "b-1"]);
+}
+
+/// Links between the documents lead to a file, and to a heading that it has. Translated guides included.
+#[test]
+fn no_link_of_the_documents_is_broken() {
     let mut wrong = Vec::new();
-    for p in all {
-        let text = fs::read_to_string(&p).expect("a document");
-        for (_, rest) in text.match_indices("](").map(|(i, _)| (i, &text[i + 2..])) {
-            let Some((link, _)) = rest.split_once(')') else { continue };
-            let link = link.split('#').next().unwrap_or_default();
-            if link.is_empty() || link.contains("://") || link.contains(' ') || link.starts_with("mailto:") {
+    for (name, text) in documents() {
+        let here = root().join(&name);
+        // What is between backquotes is an example.
+        let text: String = text.split('`').step_by(2).collect();
+        let links = text.split("](").skip(1).filter_map(|r| r.split_once(')')).map(|p| p.0);
+        let html = ["href=\"", "src=\""]
+            .into_iter()
+            .flat_map(|a| text.split(a).skip(1))
+            .filter_map(|r| r.split_once('"'))
+            .map(|p| p.0);
+        for link in links.chain(html) {
+            if link.contains("://") || link.contains(' ') || link.starts_with("mailto:") {
                 continue;
             }
-            if !p.parent().is_some_and(|d| d.join(link).exists()) {
-                wrong.push(format!("{}: {link}", p.strip_prefix(root()).unwrap_or(&p).display()));
+            let (file, part) = link.split_once('#').unwrap_or((link, ""));
+            let target = if file.is_empty() { here.clone() } else { here.parent().expect("a folder").join(file) };
+            if !target.exists() {
+                wrong.push(format!("{name}: {link}"));
+            } else if !part.is_empty() && target.extension().is_some_and(|e| e == "md") {
+                let there = fs::read_to_string(&target).expect("a document");
+                if !anchors(&there).contains(part) {
+                    wrong.push(format!("{name}: {link}, no such heading"));
+                }
             }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// The two tables of `docs/i18n/MANIFEST.md`: what is translated, and what is not (a folder ends with `/`).
+fn manifest() -> (BTreeSet<String>, BTreeSet<String>) {
+    let text = fs::read_to_string(root().join("docs/i18n/MANIFEST.md")).expect("the list of what to translate");
+    let (first, rest) = text.split_once("## Only in English").expect("two tables");
+    let second = rest.split("\n## ").next().unwrap_or_default();
+    let cells = |part: &str| -> BTreeSet<String> {
+        let rows = part.lines().filter(|l| l.starts_with("| `")).filter_map(|l| l.split('|').nth(1));
+        rows.flat_map(|c| c.split('`').skip(1).step_by(2).map(str::to_owned).collect::<Vec<_>>()).collect()
+    };
+    (cells(first), cells(second))
+}
+
+/// What git calls this version of a document, whatever the ends of its lines here.
+fn version(document: &str) -> Option<String> {
+    let out =
+        std::process::Command::new("git").current_dir(root()).args(["hash-object", "--", document]).output().ok()?;
+    out.status.success().then(|| String::from_utf8_lossy(&out.stdout).trim().to_owned())
+}
+
+/// The English document and the version that the first line of a translated page names.
+fn origin(text: &str) -> Option<(&str, &str)> {
+    let line = text.lines().next()?.strip_prefix("<!-- Translation of ")?;
+    let (document, rest) = line.split_once(", version ")?;
+    let version = rest.strip_suffix(". The English page prevails. -->")?;
+    (version.len() >= 7 && version.chars().all(|c| c.is_ascii_hexdigit())).then_some((document, version))
+}
+
+/// A page that is behind is only reported: a correction of the English text must not wait for eight languages.
+#[test]
+fn translated_pages_say_which_english_text_they_follow() {
+    let (translated, english) = manifest();
+    let mut wrong = Vec::new();
+    for name in translated.iter().chain(&english).filter(|n| !root().join(n).exists()) {
+        wrong.push(format!("docs/i18n/MANIFEST.md: {name} does not exist"));
+    }
+    let readme = fs::read_to_string(root().join("README.md")).expect("the README");
+    for (name, text) in documents() {
+        let page = name.strip_prefix("docs/i18n/").and_then(|p| p.split_once('/'));
+        let Some((code, page)) = page else {
+            if !translated.contains(&name)
+                && !english.iter().any(|e| *e == name || e.ends_with('/') && name.starts_with(e))
+            {
+                wrong.push(format!("{name} is not in docs/i18n/MANIFEST.md"));
+            }
+            continue;
+        };
+        let source = if page == "README.md" { page.to_owned() } else { format!("docs/{page}") };
+        if !translated.contains(&source) {
+            wrong.push(format!("{name}: {source} is not a document to translate"));
+        }
+        match origin(&text) {
+            Some((of, from)) if of == source => match version(of) {
+                Some(now) if now.starts_with(from) => println!("{name}: up to date"),
+                Some(now) => println!("{name}: behind {of}, now {}. See: git diff {from} HEAD:{of}", &now[..12]),
+                None => println!("{name}: git did not answer"),
+            },
+            _ => wrong.push(format!(
+                "{name}: the first line must be <!-- Translation of {source}, version …. The English page prevails. -->"
+            )),
+        }
+        if !root().join(format!("locales/{code}.lang")).exists() {
+            wrong.push(format!("{name}: there is no locales/{code}.lang"));
+        }
+        if page == "README.md" && !readme.contains(&name) {
+            wrong.push(format!("{name} is not linked from README.md"));
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
