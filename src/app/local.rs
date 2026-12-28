@@ -487,7 +487,7 @@ impl App {
         let all = Monitor::all();
         for a in alone {
             if !a.asleep {
-                a.win.move_to(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
+                a.win.send_out(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
             }
             if let Some(l) = self.local.as_mut() {
                 l.back.retain(|b| b.win != a.win);
@@ -520,7 +520,7 @@ impl App {
             let Some(r) = w.rect() else { continue };
             // Where it is now may be a place of passage.
             let r = Rect::new(gr.frame.l, gr.frame.t, gr.frame.l + r.w(), gr.frame.t + r.h());
-            w.move_to(parking_spot(r, screen, &all));
+            w.send_out(parking_spot(r, screen, &all));
         }
     }
 
@@ -653,7 +653,7 @@ impl App {
         let all = Monitor::all();
         for a in l.away.iter().filter(|a| seen(a.win)) {
             again = true;
-            a.win.move_to(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
+            a.win.send_out(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
         }
         let stray: Vec<usize> = (0..self.groups.len())
             .filter(|&g| self.groups[g].away && self.groups[g].tabs.items().iter().any(|&w| seen(w)))
@@ -674,6 +674,21 @@ impl App {
             self.arm_shared(Shared::Local, OBEY_MS * 8);
         } else if again && !last {
             self.arm_shared(Shared::Local, OBEY_MS * 2);
+        }
+    }
+
+    /// A window that waits is on a screen again, just after it left: a browser in full screen comes back by itself when
+    /// another window takes the front. Sent out at once, not at the next look, or it would be seen behind the others.
+    /// Later, it is left to [`Self::check_local`], which gives up in the end.
+    pub(super) fn turn_back(&mut self, w: Win) {
+        let Some(l) = self.local.as_ref().filter(|l| l.tries == 0) else { return };
+        if w.minimized() || !w.rect().is_some_and(Monitor::shows) {
+            return;
+        }
+        if let Some(a) = l.away.iter().find(|a| a.win == w) {
+            w.send_out(parking_spot(a.home, Monitor::at_rect(a.home).full, &Monitor::all()));
+        } else if let Some(g) = self.group_of(w).filter(|&g| self.groups[g].away) {
+            self.send_out(g);
         }
     }
 
@@ -704,7 +719,7 @@ impl App {
         }
         let all = Monitor::all();
         for (a, _) in found {
-            a.win.move_to(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
+            a.win.send_out(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
             self.local.iter_mut().for_each(|l| l.away.push(a));
         }
     }
@@ -863,7 +878,7 @@ impl App {
                 l.board.assign(Member::Window(w), space);
                 l.away.push(Away { win: w, home, of: Member::Window(w), onto: None, asleep: false });
             }
-            w.move_to(parking_spot(home, m.full, &Monitor::all()));
+            w.send_out(parking_spot(home, m.full, &Monitor::all()));
         }
         self.save_journal();
     }
@@ -894,7 +909,7 @@ impl App {
         // What waits outside the screens may be in front of a new one.
         let (all, away) = (Monitor::all(), l.away.clone());
         for a in away {
-            a.win.move_to(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
+            a.win.send_out(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
         }
         for g in (0..self.groups.len()).filter(|&g| self.groups[g].away).collect::<Vec<_>>() {
             self.send_out(g);

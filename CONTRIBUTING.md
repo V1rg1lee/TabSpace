@@ -61,9 +61,11 @@ To change an English text, keep its key: [the translations are told by themselve
 
 The animation of the README is a recording, never a montage of still pictures, and shows invented content only. On a computer with VS Code and Git for Windows, from an ordinary terminal:
 
-1. `tests\real-apps.ps1 -demo` opens the applications, each with an empty profile, on the content of `tests\demo-content.ps1`, and gives `BENCH_WINDOWS`;
+1. `tests\real-apps.ps1 -demo` opens the applications, each with an empty profile, on the content of `tests\demo-content.ps1`, and gives `BENCH_WINDOWS`. The video of the film is drawn
+   there by `tests\demo-video.cs`: nothing is downloaded;
 2. `bench.exe film`, with `BENCH_SHOTS` set to an empty folder, records the scenes with the real TabSpace;
-3. `assets\make-film.ps1 -scenes <that folder> -to docs\images` cuts them, writes the captions, and makes the GIF, the MP4 and the pictures `real-*.png`.
+3. `assets\make-film.ps1 -scenes <that folder> -to docs\images` makes the GIF, the MP4 and the pictures `real-*.png`. `assets\montage.cs` puts the
+   windows on the background, with the titles and the keys; what is in the windows is never drawn or accelerated. `-only look` first: one picture of all the film.
 
 Look at the result, picture by picture, before it is committed.
 

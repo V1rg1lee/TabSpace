@@ -10,9 +10,12 @@ use std::io::{BufWriter, Write};
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::thread::JoinHandle;
+use tabspace::model::input::Binding;
 use tabspace::platform::screens::known;
 use windows_sys::Win32::Graphics::Gdi::*;
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_CONTROL, VK_ESCAPE, VK_F2, VK_RETURN};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    VK_CONTROL, VK_ESCAPE, VK_F2, VK_F9, VK_F11, VK_RETURN, VK_SHIFT,
+};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CURSOR_SHOWING, CURSORINFO, DI_NORMAL, DrawIconEx, GetCursorInfo, GetIconInfo, ICONINFO,
 };
@@ -219,7 +222,7 @@ pub fn film() -> Check {
             .ok_or(format!("no window {what}: real-apps.ps1 open -demo"))
     };
     let (code, notes, news, plan) = (named("server")?, named("Reading")?, named("Announcement")?, named("Roadmap")?);
-    let (terminal, history) = (named("Terminal")?, named("atlas-history")?);
+    let (terminal, history, talk) = (named("Terminal")?, named("atlas-history")?, named("Atlas talk")?);
 
     // A little larger than the screen, whose corners and borders would show.
     let back = |m: &Monitor| {
@@ -244,15 +247,17 @@ pub fn film() -> Check {
             put(terminal, &m, 1270, 400, 500, 430);
         }
     };
+    // Behind the notes, in the same Space.
+    put(talk, &m, 460, 190, 1000, 640);
     put(notes, &m, 330, 130, 1260, 800);
     put(news, &n, 140, 110, 1000, 740);
     put(plan, &n, 140, 110, 1000, 740);
     // Without their list of files.
-    for w in [code, notes, news, plan] {
+    for w in [code, talk, notes, news, plan] {
         raise(w);
         let r = w.visible_rect().ok_or("window closed")?;
         click(r.l + 300, r.t + 14);
-        pause(400);
+        pause(900);
         if until(|| win::foreground() == w) {
             keys(&[VK_CONTROL, u16::from(b'B')]);
             pause(500);
@@ -263,11 +268,16 @@ pub fn film() -> Check {
 
     let both =
         Rect::new(m.full.l.min(n.full.l), m.full.t.min(n.full.t), m.full.r.max(n.full.r), m.full.b.max(n.full.b));
-    let app = super::screens::start(|s| s.theme = tabspace::model::settings::ThemeChoice::Dark);
+    let app = super::screens::start(|s| {
+        s.theme = tabspace::model::settings::ThemeChoice::Dark;
+        s.screens.give_full("code.exe", true);
+        s.bind(Binding::parse("Ctrl+Alt+F9 screen-spaces.toggle-full").expect("a shortcut of the film"));
+    });
     let first = |m: &Monitor| super::screens::second_space(m);
     let (a, b) = first(&m)?;
     let (c, d) = first(&n)?;
     super::screens::send(plan, d);
+    super::screens::send(talk, b);
     super::screens::send(notes, b);
     for (id, other, name) in [(a, b, "Development"), (b, a, "Research"), (c, d, "News"), (d, c, "Planning")] {
         name_room(id, other, name)?;
@@ -343,6 +353,35 @@ pub fn film() -> Check {
         go(c)?;
         pause(700);
     }
+    super::screens::send(talk, a);
+    pause(500);
+    raise(talk);
+    let t = talk.visible_rect().ok_or("no video")?;
+    click(t.l + 300, t.t + 14);
+    ensure!(until(|| win::foreground() == talk), "the video is not in front: {}", front());
+    // Beside the video, which shows its buttons when the pointer moves over it. Then the name of the last Space goes away.
+    move_to(m.full.l + 4, (m.full.t + m.full.b) / 2);
+    pause(1800);
+    {
+        // Without the taskbar: the full screen covers it, but not what comes between.
+        let _film = Film::roll("5-full", m.work)?;
+        let there_and_back = [VK_CONTROL, VK_MENU, VK_F9];
+        pause(900);
+        keys(&[VK_F11]);
+        ensure!(until(|| talk.covers_screen()), "the video is not in full screen");
+        ensure!(until(|| super::screens::out(code)), "the full screen has no Space of its own");
+        pause(1300);
+        keys(&there_and_back);
+        ensure!(until(|| super::screens::out(talk) && !super::screens::out(code)), "the rest is not back");
+        pause(1500);
+        keys(&there_and_back);
+        ensure!(until(|| talk.covers_screen() && super::screens::out(code)), "the video is not back");
+        pause(1700);
+    }
+    keys(&[VK_F11]);
+    ensure!(until(|| !talk.covers_screen() && !super::screens::out(code)), "the full screen did not end");
+    pause(500);
+    super::screens::send(talk, b);
     order(&format!("dissolve {}", code.0));
     pause(500);
     main_places(true);
@@ -354,7 +393,7 @@ pub fn film() -> Check {
     glide((m.work.l + 1500, m.work.b - 30), 200);
     pause(500);
     {
-        let _film = Film::roll("5-palette", m.work)?;
+        let _film = Film::roll("6-palette", m.work)?;
         pause(500);
         asks(&["palette", "open"])?;
         ensure!(until(|| win::foreground().class() == "TabSpacePalette"), "no palette: {}", front());
@@ -373,6 +412,23 @@ pub fn film() -> Check {
         pause(1100);
         order("workspace close");
         pause(1700);
+    }
+    go(b)?;
+    // TabSpace looks once more at where they came back.
+    pause(900);
+    put(talk, &m, 1230, 60, 620, 420);
+    put(notes, &m, 60, 60, 620, 460);
+    pause(300);
+    go(a)?;
+    order(&format!("select {}", code.0));
+    pause(1800);
+    {
+        let _film = Film::roll("7-quit", m.work)?;
+        pause(1100);
+        keys(&[VK_CONTROL, VK_MENU, VK_SHIFT, u16::from(b'Q')]);
+        let home = until(|| groups().is_empty() && guests.iter().all(|w| !super::screens::out(*w)));
+        println!("    every window back: {home}");
+        pause(1900);
     }
     drop(app);
     Ok(())

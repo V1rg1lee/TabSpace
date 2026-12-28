@@ -19,7 +19,7 @@ $all = [ordered]@{
     workspaces = 'workspace-save', 'workspace-restore', 'workspace-spaces', 'workspace-launch', 'workspace-cancel', 'workspace-crash', 'workspace-manager', 'workspace-screens', 'workspace-import', 'rules', 'rules-spaces', 'rules-manager'
     split      = 'split', 'split-separator', 'split-move', 'split-states', 'split-changes', 'split-sizes', 'split-frozen', 'split-commands', 'split-seen', 'split-spaces', 'split-merge', 'split-dialog', 'split-drop', 'split-crash', 'split-space-crash', 'split-remembered', 'split-workspace', 'split-screens'
     languages  = 'language'
-    screens    = 'local-switch', 'local-groups', 'local-awkward', 'local-crash', 'local-screens', 'local-mission', 'local-workspace', 'local-full', 'local-machine', 'local-kinds', 'local-faults', 'local-page'
+    screens    = 'local-switch', 'local-groups', 'local-awkward', 'local-crash', 'local-screens', 'local-mission', 'local-workspace', 'local-full', 'local-browser', 'local-machine', 'local-kinds', 'local-faults', 'local-page'
 }
 # The upgrade scenario needs the executable of version 0.1.0.
 if ($env:BENCH_OLD) { $all.crashes += 'upgrade' }
