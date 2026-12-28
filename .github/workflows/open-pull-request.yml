@@ -1,7 +1,8 @@
 # Lets Claude open a pull request under its own name, from a branch that is already pushed.
 # Started by hand only: Actions > Open a pull request, or
 #   gh workflow run open-pull-request.yml -f branch=feat/my-branch
-# Needs the Claude GitHub App on this repository and the secret CLAUDE_CODE_OAUTH_TOKEN.
+# Needs the Claude GitHub App on this repository, and the secret CLAUDE_CODE_OAUTH_TOKEN in the environment `claude`.
+# This environment is open to `main` only: a workflow changed on another branch cannot read the secret.
 # The app refuses to work if this file differs from the one on the default branch.
 name: Open a pull request
 
@@ -25,6 +26,7 @@ permissions:
 jobs:
   open:
     runs-on: ubuntu-latest
+    environment: claude
     timeout-minutes: 10
     env:
       BRANCH: ${{ inputs.branch }}
