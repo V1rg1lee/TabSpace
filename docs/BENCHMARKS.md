@@ -1,10 +1,45 @@
 # Benchmarks
 
-Windows 11 Home build 26300, 26 and 27 December 2026. Raw output in [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
+Windows 11 Home build 26300, 26 to 28 December 2026. Raw output in [`results/0.5.3/`](results/0.5.3/), [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
 [`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
-Contents: [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
+Contents: [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
+
+## Integration with Windows (0.5.3)
+
+28 December 2026, delivered executables, main screen at 120 dpi, one group of three test windows. In the order of the runs: 0.5.3, 0.5.2, WindowTabs, WindowTabs, 0.5.2, 0.5.3.
+
+| `bench compare` | 0.5.3 | 0.5.2 | WindowTabs |
+|---|---|---|---|
+| Private memory | 6.9 / 6.7 MB | 6.8 / 6.8 MB | 39.4 / 39.7 MB |
+| Processor at rest, over 15 s | 0 / 0 ms | 0 / 0 ms | 47 / 0 ms |
+| Click to active window, median | 7.3 / 7.7 ms | 7.4 / 6.9 ms | 56.4 / 52.6 ms |
+| Click to displayed pixels, median | 37.5 / 36.6 ms | 36.4 / 47.9 ms | 154.9 / 156.1 ms |
+| Processor per change of tab | 10.5 / 9.8 ms | 7.7 / 10.3 ms | 58.0 / 57.8 ms |
+| Bar behind the window during a move, median | 1.5 / 1.5 ms | 1.3 / 1.5 ms | see [read with care](#windowtabs-read-with-care) |
+| Three groups: private memory, at rest | 7.2 MB, 0 ms | 7.4 MB, 0 ms | not measured |
+
+**No difference is established between 0.5.3 and 0.5.2.** WindowTabs does more things, and its .NET runtime counts in its memory.
+
+| | |
+|---|---|
+| Switcher, from the shortcut to its window, 40 times | median 38 ms, slowest 68 ms |
+| After 40 openings | no drawing object or window left, 0.2 MB more; 0 ms of processor in 8 s closed |
+| Alt+Tab, from the keys to the switcher | 99 ms, 70 of them waited on purpose: a short press shows nothing |
+| Taskbar button of a group, at rest for 5 s | 0 ms of processor |
+| New name shown by three windows, start of the program included | median 39 ms |
+| Palette, `tabspace-cli` | median 27 ms, 32 ms |
+
+What the options cost, quick build, two rounds of off, on, off:
+
+| | Off | Alt+Tab and taskbar on |
+|---|---|---|
+| Processor at rest, over 10 s | 0 ms | 0 ms |
+| Private memory | 5.3 MB | 5.3 and 5.4 MB |
+| A letter typed reaches its application, median | 1.2 to 2.0 ms | 1.7 ms |
+
+**Not measured**: the movement as the screen shows it, and a busy Firefox with a video. The capture of Windows gave only black pictures that day, with 0.5.2 and WindowTabs too.
 
 ## Commands and inputs (0.5.2)
 

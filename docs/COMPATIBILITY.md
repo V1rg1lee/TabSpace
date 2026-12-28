@@ -75,7 +75,7 @@ and 1280×1024 at 96 dpi.
 | Application that starts through another program (launcher, update) | its window is recognized if the program has the right name; otherwise reported as missing. **Not verified** |
 | Two screens of 3440×1440 and 1920×1080, 96 dpi both | verified, places exact to the pixel |
 | Screen gone, other resolution, other density, impossible numbers | verified with altered files: always inside a real work area. No screen was unplugged |
-| Mixed densities | verified on real screens of 120 and 96 dpi (`workspace-screens`), after a defect fixed in 0.5.2 |
+| Mixed densities | verified on real screens of 120 and 96 dpi (`workspace-screens`, `drag-density`), also with an application slow to follow, after defects fixed in 0.5.2 and 0.5.3 |
 | DisplayLink, laptop screen alone | **not verified** |
 | Rules: group, Space, new Space, full screen, window held by the mouse, detached, dissolved | verified with test windows |
 | Rules with real applications in daily use | **not verified** |
