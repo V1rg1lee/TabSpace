@@ -10,6 +10,8 @@ use std::fmt;
 pub enum Category {
     Tabs,
     Groups,
+    /// Several tabs of a group visible at once.
+    Layout,
     Spaces,
     Workspaces,
     Navigation,
@@ -20,9 +22,10 @@ pub enum Category {
 }
 
 impl Category {
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 10] = [
         Self::Tabs,
         Self::Groups,
+        Self::Layout,
         Self::Spaces,
         Self::Workspaces,
         Self::Navigation,
@@ -35,6 +38,7 @@ impl Category {
         match self {
             Self::Tabs => "Tabs",
             Self::Groups => "Groups",
+            Self::Layout => "Layout",
             Self::Spaces => "Spaces",
             Self::Workspaces => "Workspaces",
             Self::Navigation => "Navigation",
@@ -154,6 +158,17 @@ ids!(
     GroupIcon,
     Dissolve,
     Reform,
+    SplitAcross,
+    SplitDown,
+    AddPane,
+    RemovePane,
+    CloseSplit,
+    SwapPanes,
+    EqualPanes,
+    RotatePanes,
+    NextPane,
+    PreviousPane,
+    ExpandPane,
     NextSpace,
     PreviousSpace,
     SwitchSpace,
@@ -400,6 +415,29 @@ pub const ALL: &[Command] = &{
         .words("ungroup separate").needs(Needs::Group).undone_by(Id::Reform),
     new(Id::Reform, "groups.restore-dissolved", Groups, "Restore the last dissolved group", "Puts together again the windows that are still open.")
         .words("undo reform"),
+
+    new(Id::SplitAcross, "layout.split-left-right", Layout, "Show two tabs side by side", "The tab in use on the left, the last used one on the right, or the chosen tabs.")
+        .words("split view pane columns vertical tile").needs(Needs::Group),
+    new(Id::SplitDown, "layout.split-top-bottom", Layout, "Show two tabs one above the other", "The tab in use on top, the last used one below, or the chosen tabs.")
+        .words("split view pane rows horizontal tile").needs(Needs::Group),
+    new(Id::AddPane, "layout.add-pane", Layout, "Show another tab beside", "Chooses the tab to show beside the visible ones.")
+        .words("split view pane companion second").takes(Takes::Place).needs(Needs::Group),
+    new(Id::RemovePane, "layout.remove-pane", Layout, "Hide this pane", "The tab stays in the group, and the others take its room.")
+        .words("split view remove").needs(Needs::Group),
+    new(Id::CloseSplit, "layout.close-split", Layout, "Show one tab at a time", "Closes the split view. Every tab stays in the group.")
+        .words("split view pane end single unsplit").needs(Needs::Group),
+    new(Id::SwapPanes, "layout.swap-panes", Layout, "Swap the panes", "The pane in use changes places with the next one.")
+        .words("split view exchange").needs(Needs::Group),
+    new(Id::EqualPanes, "layout.equalize", Layout, "Give the panes the same size", "As a double click on a separator does.")
+        .words("split view equal balance half").needs(Needs::Group),
+    new(Id::RotatePanes, "layout.rotate", Layout, "Turn the split view", "From side by side to one above the other, and back.")
+        .words("pane orientation direction flip").needs(Needs::Group),
+    new(Id::NextPane, "layout.focus-next", Layout, "Next pane", "Gives the keyboard to the next visible tab.")
+        .words("split view focus switch").needs(Needs::Group).repeats(),
+    new(Id::PreviousPane, "layout.focus-previous", Layout, "Previous pane", "Gives the keyboard to the previous visible tab.")
+        .words("split view focus switch").needs(Needs::Group).repeats(),
+    new(Id::ExpandPane, "layout.toggle-expanded", Layout, "Expand the pane, or restore the split view", "The pane in use takes the whole group for a while.")
+        .words("zoom full maximize focus").needs(Needs::Group),
 
     new(Id::NextSpace, "spaces.next", Spaces, "Next Space", "Goes to the Space on the right.")
         .words("desktop virtual switch").needs(Needs::Spaces).later(),

@@ -8,6 +8,7 @@
 use super::*;
 use crate::model::command::{Arg, Call, GroupRef, Id, Needs, Takes};
 use crate::model::restore::Options;
+use crate::model::split::Axis;
 use crate::model::switcher::Go;
 use crate::platform::identity;
 use crate::platform::window::Identity;
@@ -150,6 +151,27 @@ impl App {
             Id::LastGroup | Id::NextGroup | Id::PreviousGroup if self.last_group().is_none() => {
                 "There is no other group here."
             }
+            Id::RemovePane
+                if t.as_ref().is_some_and(|t| self.groups[t.g].split.as_ref().is_some_and(|s| !s.holds(t.w))) =>
+            {
+                "This tab is not visible."
+            }
+            Id::RemovePane
+            | Id::CloseSplit
+            | Id::SwapPanes
+            | Id::EqualPanes
+            | Id::RotatePanes
+            | Id::NextPane
+            | Id::PreviousPane
+            | Id::ExpandPane
+                if g.is_some_and(|g| self.groups[g].split.is_none()) =>
+            {
+                panes::ONE
+            }
+            Id::SplitAcross | Id::SplitDown | Id::AddPane if g.is_some_and(|g| self.groups[g].tabs.len() < 2) => {
+                "This group has only one tab."
+            }
+            Id::AddPane if g.is_some_and(|g| self.candidate(g).is_none()) => "Every tab that can be shown is visible.",
             Id::HoldInputs if !self.has_inputs() => "No corner, edge or gesture is in use.",
             _ => return Ok(()),
         };
@@ -410,6 +432,43 @@ impl App {
             Id::Dissolve => self.dissolve(target?.g, Why::Dissolved),
             Id::Reform => self.reform(),
 
+            // --- Layout
+            Id::SplitAcross | Id::SplitDown => {
+                let axis = if call.id == Id::SplitAcross { Axis::Row } else { Axis::Column };
+                let t = target?;
+                if t.wins.len() > 1 {
+                    self.show_together(t.g, axis, &t.wins)?;
+                } else {
+                    self.show_beside(t.g, axis, Some(t.w))?;
+                }
+            }
+            Id::AddPane => {
+                let Some(Arg::Place(n)) = arg else { return no("The number of a tab must be given.") };
+                let g = target?.g;
+                let Some(&w) = self.groups[g].tabs.items().get(usize::from(*n) - 1) else {
+                    return Err(format!("This group has no tab number {n}."));
+                };
+                if self.groups[g].shows(w) {
+                    return no("This tab is visible already.");
+                }
+                self.add_pane(g, Some(w))?;
+            }
+            Id::RemovePane => {
+                let t = target?;
+                self.remove_pane(t.g, t.w)?;
+            }
+            Id::CloseSplit => self.close_split(target?.g)?,
+            Id::SwapPanes => self.swap_panes(target?.g)?,
+            Id::EqualPanes => self.equalize(target?.g)?,
+            Id::RotatePanes => self.rotate(target?.g)?,
+            Id::NextPane => self.focus_pane(target?.g, true)?,
+            Id::PreviousPane => self.focus_pane(target?.g, false)?,
+            Id::ExpandPane => {
+                let g = target?.g;
+                let on = self.groups[g].split.as_ref().is_some_and(|s| !s.is_expanded());
+                self.expand_pane(g, on)?;
+            }
+
             // --- Spaces
             Id::NextSpace => self.space_beside(1).into_iter().for_each(|id| self.go_to_space(id)),
             Id::PreviousSpace => self.space_beside(-1).into_iter().for_each(|id| self.go_to_space(id)),
@@ -447,6 +506,10 @@ impl App {
                 match max {
                     Some(m) if !active.zoomed() => self.put(g, m.before),
                     Some(_) => active.show_async(SW_RESTORE),
+                    None if self.groups[g].split.is_some() => {
+                        let (m, before) = (self.groups[g].monitor(), self.groups[g].frame);
+                        self.fill(g, m, before);
+                    }
                     None => active.show_async(SW_MAXIMIZE),
                 }
             }

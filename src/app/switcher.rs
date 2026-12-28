@@ -17,7 +17,7 @@ use crate::platform::icon::Icon;
 use crate::platform::keyboard;
 use crate::platform::window::Identity;
 use overview::{CardOf, Tile};
-use overview_view::{Shot, framed};
+use overview_view::{Shot, counted, framed};
 use run::{Outcome, Ran};
 use space::{Reply, precise};
 use std::collections::{HashSet, VecDeque};
@@ -132,6 +132,13 @@ impl Switcher {
         self.spot.tab.filter(|_| self.spot.item == i).unwrap_or(active)
     }
 
+    /// Pictures of tile `i` drawn in `r`: the tabs visible together, or the one that is chosen.
+    fn panes(&self, i: usize, r: Rect) -> Vec<(usize, Rect)> {
+        let low = self.s(if self.items[i].away.is_some() { 20 } else { 8 });
+        let stage = Rect::new(r.l + self.s(8), r.t + self.s(HEAD), r.r - self.s(8), r.b - low);
+        self.items[i].card.stages(self.front(i), stage, self.s(4))
+    }
+
     /// Gives the panel the size of its contents, in the middle of its screen.
     fn measure(&mut self) {
         let (w, h) = self.board().size();
@@ -174,7 +181,12 @@ impl Switcher {
         if let Some((t, _)) = self.chips().into_iter().find(|c| hit(c.1)) {
             return Under::Tab(t);
         }
-        (0..self.items.len()).find(|&i| self.tile(i).is_some_and(hit)).map_or(Under::Nothing, Under::Tile)
+        let Some(i) = (0..self.items.len()).find(|&i| self.tile(i).is_some_and(hit)) else { return Under::Nothing };
+        // In the picture of the chosen group, each pane can be chosen.
+        let panes =
+            if i == self.spot.item { self.tile(i).map_or_else(Vec::new, |r| self.panes(i, r)) } else { Vec::new() };
+        let pane = panes.iter().find(|p| panes.len() > 1 && hit(p.1));
+        pane.map_or(Under::Tile(i), |p| Under::Tab(p.0))
     }
 
     fn icon_of<'a>(&'a self, w: Win, reg: &'a Registry) -> Option<&'a Icon> {
@@ -250,15 +262,22 @@ impl Switcher {
             c.fill(badge, s(9), s(9), th.line);
             c.text(&count, badge, Face::Strong, Align::Center, th.text);
         }
-        let low = if item.away.is_some() { s(20) } else { s(8) };
-        let stage = Rect::new(r.l + s(8), r.t + s(HEAD), r.r - s(8), r.b - low);
-        let (x, y) = ((stage.l + stage.r) / 2, (stage.t + stage.b) / 2);
-        c.icon(self.icon_of(front.win, reg), x - s(16), y - s(16), s(32));
+        let panes = self.panes(i, r);
+        let several = panes.len() > 1;
+        for (t, stage) in panes {
+            if several {
+                let n = s(1).max(1);
+                let around = Rect::new(stage.l - n, stage.t - n, stage.r + n, stage.b + n);
+                framed(c, around, s(3), if t == self.front(i) { th.accent } else { th.line }, th.hover, n);
+            }
+            let (x, y) = ((stage.l + stage.r) / 2, (stage.t + stage.b) / 2);
+            c.icon(self.icon_of(card.tabs[t].win, reg), x - s(16), y - s(16), s(32));
+            wanted.push((card.tabs[t].win, stage));
+        }
         if let Some(name) = &item.away {
-            let at = Rect::new(stage.l, stage.b, stage.r, r.b - s(1));
+            let at = Rect::new(r.l + s(8), r.b - s(20), r.r - s(8), r.b - s(1));
             c.text(name, at, Face::Text, Align::Center, th.dim);
         }
-        wanted.push((front.win, stage));
     }
 
     /// The tabs of the chosen group, or the title of the chosen window, and what the keys do.
@@ -342,7 +361,7 @@ impl Switcher {
                 let space = i.away.as_ref().map(|s| format!(", in {s}")).unwrap_or_default();
                 match (i.card.gid, self.spot.tab) {
                     (Some(_), Some(k)) => format!("{}, tab {} of {}", t.called(), k + 1, i.card.tabs.len()),
-                    (Some(_), None) => format!("group {}, {} tabs{space}", i.card.name, i.card.tabs.len()),
+                    (Some(_), None) => format!("group {}, {}{space}", i.card.name, counted(&i.card)),
                     _ => format!("{}, {}{space}", t.app, t.called()),
                 }
             },
@@ -410,6 +429,10 @@ impl Switcher {
                 item.card.tabs.len(),
                 item.away.is_some()
             );
+            for (t, p) in self.tile(i).map_or_else(Vec::new, |p| self.panes(i, p)) {
+                let p = p.offset(r.l, r.t);
+                let _ = writeln!(out, "sw-pane {} {},{},{},{}", item.card.tabs[t].win.0, p.l, p.t, p.r, p.b);
+            }
         }
         for (k, p) in self.chips() {
             let p = p.offset(r.l, r.t);

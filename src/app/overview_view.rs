@@ -144,6 +144,18 @@ impl View {
         Rect::new(r.l + s(10), r.t + s(42), r.r - s(10), bottom)
     }
 
+    /// Pictures of card `i` drawn in `r`: the tabs visible together, or the one that is chosen.
+    pub fn panes(&self, o: &Overview, i: usize, r: Rect) -> Vec<(usize, Rect)> {
+        let card = &o.space().cards[i];
+        card.stages(o.front(i), self.stage(card, r), scale(4, self.dpi))
+    }
+
+    /// Tab whose picture is there, for a card that shows several.
+    pub fn pane(&self, o: &Overview, i: usize, (x, y): (i32, i32)) -> Option<usize> {
+        let all = self.panes(o, i, self.grid.place(i, o.first_row)?);
+        all.into_iter().find(|p| p.1.contains(x, y)).map(|p| p.0).filter(|_| o.space().cards[i].layout.is_some())
+    }
+
     /// Results on screen, from the one that keeps the selection visible.
     pub fn hits(&self, o: &Overview) -> Vec<(usize, Rect)> {
         let row = scale(ROW, self.dpi);
@@ -252,8 +264,10 @@ impl Overview {
             let pad = scale(3, v.dpi);
             let p = v.picture(*tile);
             let into = Rect::new(p.l + pad, p.t + pad, p.r - pad, p.b - pad);
-            let front = |c: &CardOf| c.tabs[c.active].at.map(|at| (c.tabs[c.active].win, at));
-            let mut all: Vec<(Win, Rect)> = space.cards.iter().filter_map(front).take(MINIS).collect();
+            let shown = |c: &CardOf| -> Vec<(Win, Rect)> {
+                c.visible().into_iter().filter_map(|t| Some((c.tabs[t].win, c.tabs[t].at?))).collect()
+            };
+            let mut all: Vec<(Win, Rect)> = space.cards.iter().flat_map(shown).take(MINIS).collect();
             // Windows of the present Space are known from the top to the bottom, after the groups.
             all.reverse();
             let mini = |(w, at): (Win, Rect)| Some((w, miniature(at, Monitor::at_rect(at).full, into)?));
@@ -405,9 +419,18 @@ impl Overview {
             framed(c, r, s(10), edge, if focused || target { th.tab } else { th.hover }, width);
             let front = &card.tabs[self.front(i)];
             self.draw_title(c, v, th, reg, card, front, r);
-            let stage = v.stage(card, r);
-            self.draw_stand_in(c, v, th, reg, front, stage);
-            wanted.push((front.win, stage));
+            let panes = v.panes(self, i, r);
+            let several = panes.len() > 1;
+            for (t, stage) in panes {
+                if several {
+                    // The pane in use has a border: the keyboard goes there.
+                    let n = s(2);
+                    let around = Rect::new(stage.l - n, stage.t - n, stage.r + n, stage.b + n);
+                    framed(c, around, s(4), if t == self.front(i) { th.accent } else { th.line }, th.hover, n);
+                }
+                self.draw_stand_in(c, v, th, reg, &card.tabs[t], stage);
+                wanted.push((card.tabs[t].win, stage));
+            }
             for (t, chip) in v.chips(self, i, r) {
                 let tab = &card.tabs[t];
                 if self.chosen.contains(&tab.win) {
@@ -419,6 +442,10 @@ impl Overview {
                 let (on, used) = (self.focus == Focus::Card(i, t), t == card.active);
                 if on || used {
                     c.fill(chip, s(5), s(5), if on { th.accent } else { th.line });
+                }
+                if card.layout.is_some() && card.shows(t) {
+                    // Visible in the group, with others.
+                    c.fill(Rect::new(chip.l + s(6), chip.t, chip.r - s(6), chip.t + s(2)), 0, 0, th.accent);
                 }
                 let ink = if on { th.on_accent } else { th.text };
                 let wide = chip.w() >= s(72);
@@ -462,7 +489,7 @@ impl Overview {
                 sign.draw(c, reg, Rect { r: l + s(16), ..line }, s(16), ink);
                 l += s(24);
             }
-            (card.name.as_str(), format!("{} tabs", card.tabs.len()), l)
+            (card.name.as_str(), counted(card), l)
         } else {
             c.icon(self.icon_of(front.win, reg), line.l, line.t + s(6), s(16));
             (front.called(), front.app.clone(), line.l + s(24))
@@ -538,6 +565,14 @@ impl Overview {
             self.draw_stand_in(c, v, th, reg, t, stage);
             wanted.push((t.win, stage));
         }
+    }
+}
+
+/// "3 tabs", or "3 tabs, 2 visible".
+pub(super) fn counted(card: &CardOf) -> String {
+    match card.visible().len() {
+        1 => format!("{} tabs", card.tabs.len()),
+        n => format!("{} tabs, {n} visible", card.tabs.len()),
     }
 }
 
