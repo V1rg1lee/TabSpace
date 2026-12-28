@@ -20,12 +20,17 @@ and a test for it.
 
 - Remote: `https://github.com/V1rg1lee/TabSpace`. **It is public**, history, pull requests and workflow logs included:
   no personal data, local path or window title in anything pushed. MIT license.
-- Never work on `main`; use `fix/…`, `feat/…`, `docs/…`.
+- Never work on `main`; use `fix/…`, `feat/…`, `docs/…`. GitHub enforces it, for the owner too: `main` changes only by a pull request
+  that is up to date and whose check `checks` passed. A merged branch is deleted on GitHub: start the next one from `origin/main`.
+- A pushed `v*` tag can no longer be moved or deleted: check the commit before pushing it.
 - Atomic commits, Conventional Commits, in English. Push validated work to the development branch.
 - Without the owner's explicit approval: no merge into `main`, force-push, history rewrite, tag or release.
 - Pull requests are opened by Claude's own account: push the branch, then
-  `gh workflow run open-pull-request.yml -f branch=<branch>`.
+  `gh workflow run open-pull-request.yml -f branch=<branch>`. The secret it needs is in the environment `claude`, open to `main` only.
+  Read the description afterwards, and correct it if it says something wrong.
 - Never commit local state (`state/`, `etat/`), logs, recovery journals, executables or personal data.
+- Before anyone else gets write access: one approval required on `main`, and a `CODEOWNERS` file that asks for the owner on `.github`.
+  Without it, a change of the workflow merged into `main` could read the secret.
 
 ## Commands
 
