@@ -3,6 +3,18 @@
 25 December 2026. Partly done on the owner's PC, without installing a hypervisor or building the application.
 Translated from French on 26 December 2026.
 
+**What became of it in 0.6.0.** The two ways are described in the [guide](../VIRTUAL-MACHINES.md): a desktop of Windows with four fingers, which needed nothing new, and a
+[Space of the screen](../SCREEN-SPACES.md) for the full screen of the machine. No real hypervisor was tried since, so everything marked [H] below still is.
+
+| Question | Decision |
+|---|---|
+| A shortcut that works during the capture | not built. A hypervisor takes the keys first; getting them back would mean fighting its hook, or a driver. The user presses the release key, which the program tells |
+| Recognizing the machines | by the name of the executable, for the name of the Space and the keys to press. No interface of a hypervisor is called |
+| A native gesture made by TabSpace | not built. The one of Windows goes through the capture already |
+| First hypervisor to try | VirtualBox: free, no account, works on Windows Home, one release key. The list of checks is in the guide |
+
+Simulated with `local-machine`: a window that swallows every key and holds the pointer. Captured, the shortcut reaches the guest and not TabSpace; released, 10 changes out of 10.
+
 **Reading the evidence**
 - **[T]**: tested on this PC that day.
 - **[D]**: documented by the vendor, link given.

@@ -7,9 +7,9 @@ the [MIT license](LICENSE).
 
 ![Mission Control: the Spaces at the top, the groups and windows of the selected one below](docs/images/mission-control.gif)
 
-**Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, a group is a frame with a bar, a tab is a window.
+**Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, or on request a [Space of one screen](docs/SCREEN-SPACES.md); a group is a frame with a bar, a tab is a window.
 
-Version 0.5.4 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+Version 0.6.0 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
@@ -180,6 +180,19 @@ desktops cannot follow, and leaves the group too.
 TabSpace creates, renames or leaves desktops only when you ask, and removes one only from Mission Control, when it is empty. This part relies on
 undocumented interfaces of Windows: if an update breaks them, moving and creating stop, tabs go on.
 
+### A Space for each screen
+
+Windows changes desktop on every screen at once. With this option, off by default, **each screen goes from one Space to another alone**: icon > **Spaces of the screens…**
+
+![The Spaces of two screens in Mission Control](docs/images/screen-spaces-dark.png)
+
+These Spaces are made by TabSpace, not by Windows: they work beside the desktops of Windows and replace nothing. The windows of the others wait outside the
+screens, and come back whatever happens. The taskbar and Alt+Tab of Windows still list them: choosing one goes to its Space.
+
+An application in full screen can get its own Space, a virtual machine too: one shortcut between it and the rest, without leaving the full screen.
+
+[Guide, with the limits](docs/SCREEN-SPACES.md) · [Virtual machines and remote sessions](docs/VIRTUAL-MACHINES.md)
+
 ## Settings
 
 Right-click the icon, or edit `state\settings.txt`, read at startup:
@@ -207,6 +220,7 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `color` | `program.exe blue`, one line per program | none |
 | `exclude` | name of a program, one line per program: never grouped | none |
 | `switcher`, `alt-tab`, `taskbar-groups`… | see [Integration](docs/INTEGRATION.md#in-the-settings-file) | off, but the switcher |
+| `screen-spaces`… | see [Spaces of the screens](docs/SCREEN-SPACES.md#in-the-settings-file) | off |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | see [Inputs](docs/INPUTS.md#in-the-settings-file) | off |
 
 Previews are drawn by Windows itself from the live window. TabSpace never receives the picture, so nothing is recorded or
@@ -249,7 +263,7 @@ Run it from this folder. Other series: `integration`, `commands`, `tabs`, `drag`
 
 ## Read next
 
-[Status](docs/STATUS.md) · [Split view](docs/LAYOUTS.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md) · [Inputs](docs/INPUTS.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
+[Status](docs/STATUS.md) · [Spaces of the screens](docs/SCREEN-SPACES.md) · [Virtual machines](docs/VIRTUAL-MACHINES.md) · [Split view](docs/LAYOUTS.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md) · [Inputs](docs/INPUTS.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## Take part

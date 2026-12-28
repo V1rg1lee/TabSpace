@@ -140,6 +140,9 @@ reconfigured by the tests. The model is tested with screens that come and go; Wi
 
 ## In the product
 
+**Built and tested in 0.6.0**, scenarios `local-*`: ordinary and split groups, dialogs, frozen applications, 120 and 96 dpi, a screen that goes away (simulated), Mission Control,
+workspaces, full screens, every process killed. [Guide](../SCREEN-SPACES.md), [measures](../BENCHMARKS.md), [what is not verified](../COMPATIBILITY.md#spaces-of-the-screens-060).
+
 See `ARCHITECTURE.md`. In short: `model/board.rs` alone says who belongs where and what each screen shows; `app/local.rs`
 applies it; a group of a hidden Space is parked by the code that already parks it during a drag; a window outside any group
 is taken only if the user puts it in a Space, or asks for all of them.

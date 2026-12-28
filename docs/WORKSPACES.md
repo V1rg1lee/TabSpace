@@ -52,6 +52,12 @@ It does not close the applications that were started, and it is forgotten when T
 
 If TabSpace stops in the middle, every window comes back to where it was before any group, as after any other stop.
 
+### Spaces of the screens
+
+With [this option](SCREEN-SPACES.md) on, a workspace also remembers in which Space of its screen each group was, and which one was shown. The restoration makes the Spaces
+that are missing and shows the same ones again; undoing it gives the previous ones back. With the option off, everything opens on screen, and the preview says so. The Space of a
+full screen is not saved.
+
 ## Automatic rules
 
 Without a rule, TabSpace never groups a window by itself. There is none at first.

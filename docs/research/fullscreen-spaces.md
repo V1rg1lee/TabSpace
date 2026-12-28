@@ -1,4 +1,25 @@
-# Full-screen Spaces: studied for 0.3.0 and 0.5.0, not built
+# Full-screen Spaces: studied for 0.3.0 and 0.5.0, built in 0.6.0
+
+## Decision of 0.6.0
+
+Built, off by default, one application at a time, **without any desktop of Windows**. The [Spaces of the screens](independent-spaces.md) removed the four reasons not to do it:
+
+| Reason of before | With a Space of the screen |
+|---|---|
+| Windows does not say why a window covers the screen | the user names the applications; the others never change anything |
+| The desktop comes after the full screen, with a jump of 0.2 s | the window does not move: the others leave around it |
+| Exclusive full screen may be lost | left alone, as soon as Windows says that there is one (`SHQueryUserNotificationState`). Not tried with a real game |
+| The end is not clean: removing a desktop moves unknown windows | what the Space holds is known, and goes back where the application was |
+
+- **Entering**: in front, covering its screen, and still for one second. Each move starts the second again, so an application that hesitates changes nothing.
+- **Leaving**: 250 ms after the window no longer covers the screen, or when it closes, even while its Space is away.
+- **Listening**: one hook on the process of the chosen application, from its first time in front to its end. Nothing for the others, nothing polled.
+- **Recovery**: the journal of the Spaces of the screens. A line in their file says which Space was made for a full screen, so that the next start can end it.
+- **AutoSpaces** (GPL-3) gives each full screen a desktop of Windows; its delays for windows that hesitate or live briefly were read, no code was taken.
+
+Verified with test windows: `local-full`. A video in a browser, a presentation, a game: **not verified**.
+
+What follows is the study of before, kept as it was.
 
 Idea: an application that goes full screen gets its own Space, and leaves it when it comes back to a window, as on macOS.
 

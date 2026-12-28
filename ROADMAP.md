@@ -14,6 +14,7 @@ on the approval of the owner.
 - **0.5.2**: one registry of commands for every way to start them, see below.
 - **0.5.3**: a switcher of groups, Alt+Tab and taskbar on request, icons of groups, see below.
 - **0.5.4**: several tabs of a group visible at once, see below.
+- **0.6.0**: Spaces of each screen, full screens with their own Space, see below.
 
 ## 0.5.1: Tab Experience Plus (done)
 
@@ -61,15 +62,22 @@ Split view with two to four tabs, separators, commands, a tab dropped inside its
 [the guide](docs/LAYOUTS.md) and `docs/research/split-view.md`. Left for later: panes inside panes, layouts saved by name,
 a size for each tab.
 
-## 0.6.0: Advanced Spaces
+## 0.6.0: Advanced Spaces (done, real virtual machines aside)
 
-VMs, independent Spaces on each monitor, full-screen Spaces that the user configures. Windows changes desktop on every
-screen at once, and no documented interface allows anything else: this one starts with research. See
-`docs/research/spaces-and-vms.md` and `docs/research/fullscreen-spaces.md`.
+Windows changes desktop on every screen at once, and no documented interface allows anything else. TabSpace therefore has Spaces of its own, one set for each screen, on
+request. Full screens get theirs in the same way. [Guide](docs/SCREEN-SPACES.md), [study and measures](docs/research/independent-spaces.md).
+
+Left for later:
+
+- **A real virtual machine**: [what to check](docs/VIRTUAL-MACHINES.md#to-be-tried-with-a-real-one). Nothing is claimed before.
+- **An animation between two Spaces.** The windows change at once. Moving them step by step would ask every application to follow, the slow ones included.
+- **The taskbar without the windows of the other Spaces.** It would take a call that removes buttons one by one, and gives them back the same way: after a crash, someone would have to. Not tried.
+- **A machine spread over several screens** as one Space.
 
 ## 0.7.0: Advanced Gestures
 
-Useless as long as the settings of Windows are enough. To be proven first.
+Tabs or Spaces that follow the fingers. A swipe recorded in Windows runs a command once, at its end: following the fingers needs their positions, for which Windows has no
+documented way outside the window in front. To be proven first.
 
 ## 0.8.0: Public Alpha
 
@@ -77,7 +85,7 @@ Clean installation and update.
 
 ## 0.9.0: Polish
 
-Accessibility, localization, stability. Each tab and each card readable by Narrator (UI Automation): today the bar has
+Accessibility, localization, distribution, stability. Each tab and each card readable by Narrator (UI Automation): today the bar has
 one text, and only the selected element of Mission Control is read.
 
 ## 1.0.0: Stable

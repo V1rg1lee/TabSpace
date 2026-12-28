@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.0 (not released)
+
+### Spaces of the screens
+
+- **Each screen can have its own Spaces and change alone**, which the desktops of Windows cannot do. Off by default: icon > **Spaces of the screens…**
+  [Guide](docs/SCREEN-SPACES.md).
+- Groups, split views and lone windows go with their Space, keep their place, and return after a crash, an exit or a screen that goes away.
+- Mission Control, the switcher, `tabspace-cli` and the workspaces know them. New commands `screen-spaces.*`, without a shortcut at first.
+- Choosing a window of another Space in the taskbar or with Alt+Tab takes its screen there.
+
+### Full screens and virtual machines
+
+- **An application of your choice gets its own Space when it goes full screen**, and one command goes there and back. Off by default.
+- Virtual machines and remote sessions are recognized by their program: TabSpace says which keys give the keyboard back. Tried with a simulated machine only.
+  [Guide](docs/VIRTUAL-MACHINES.md).
+
+### Files
+
+- New file `screen-spaces.txt`, new optional lines `screen-spaces…` in `settings.txt`, and `screen-space` in the workspaces. Those of 0.5.4 are read as before, and
+  0.5.4 ignores what it does not know.
+
 ## 0.5.4 (not released)
 
 ### Split view

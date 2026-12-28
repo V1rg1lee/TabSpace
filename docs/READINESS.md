@@ -1,6 +1,6 @@
 # Ready for a public alpha?
 
-Assessment of 28 December 2026, version 0.5.4. The versions are tagged, but no release and no executable were published.
+Assessment of 28 December 2026, version 0.6.0. The versions are tagged, but no release and no executable were published.
 
 **In short: the source can be shown, an executable should not be offered yet.** Two weeks of daily use without a lost window and one real restart of Windows
 are still missing, and nobody has run it on another computer.
@@ -30,6 +30,7 @@ All of it in `state\`, never sent anywhere.
 | File | Holds |
 |---|---|
 | `settings.txt`, `rules.txt`, `profiles\` | what you chose, names of programs, their folders |
+| `screen-spaces.txt` | Spaces of the screens, if this option is on: their names, the identifiers of the screens, and which windows and groups are in them, by number |
 | `groups.txt` | groups to form again: programs, places, names you gave to groups and tabs |
 | `commands.txt` | names of the commands last used in the palette, and how many times. No title, no target |
 | recovery journal | original places of the grouped windows, and what they said to the taskbar if this option is on; deleted on a normal exit |

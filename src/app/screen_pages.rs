@@ -27,7 +27,7 @@ impl App {
         s.title = "Spaces of the screens".into();
         s.detail = "Each screen goes from one Space to another alone.".into();
         s.gap(6);
-        s.toggle(set.on, "Each screen has its own Spaces", "Off, nothing changes from Windows.", {
+        s.toggle(set.on, "Each screen has its own Spaces", "When off, nothing changes from Windows.", {
             act(Change::On(!set.on))
         });
         s.note(

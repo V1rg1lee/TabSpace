@@ -13,6 +13,14 @@ follows the fingers. A Space of TabSpace *is* a desktop of Windows, so groups an
 
 To check: Settings > Bluetooth & devices > Touchpad > Four-finger gestures > Swipes: "Switch desktops and show desktop".
 
+[Spaces of the screens](SCREEN-SPACES.md), the option of 0.6.0, are not desktops of Windows: four fingers do not go through them. Two ways to give them a gesture:
+
+- **a swipe of your own.** In **Advanced gestures**, record your shortcut for *Next Space of the screen* on a swipe of three or four fingers, as below. Given to four fingers, it
+  replaces the change of desktop. The change is made once, at the end of the swipe: nothing follows the fingers. **Not verified**: it needs a change of the global settings;
+- **a gesture of the mouse** with keys held, the wheel on an edge, or a corner: [Inputs](INPUTS.md). Nothing to change in Windows.
+
+A recorded swipe is a shortcut for Windows: a [virtual machine](VIRTUAL-MACHINES.md) that holds the keyboard may keep it. The swipe that changes desktop is not one, and goes through.
+
 ## Three fingers: change tab
 
 By default, three fingers change application. To give them to the tabs:

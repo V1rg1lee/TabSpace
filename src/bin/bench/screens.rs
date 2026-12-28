@@ -9,7 +9,7 @@ use super::thumbnails::{COLOR, FREEZE, tell};
 use super::*;
 use tabspace::model::geom::Rect;
 use tabspace::model::input::Binding;
-use tabspace::model::settings::Settings;
+use tabspace::model::settings::{Settings, ThemeChoice};
 use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, WM_CHAR, WM_DISPLAYCHANGE};
 
 /// A Space as the TabSpace under test describes it.
@@ -1048,5 +1048,338 @@ pub fn faults() -> Check {
             if guard { "guardian" } else { "`restore` alone" }
         );
     }
+    Ok(())
+}
+
+/// The page of the option and its two lists, with the mouse: what it says first, on, off, an application chosen.
+pub fn page() -> Check {
+    use super::workspaces::{find, items, manager, open, picture, press_on, titled};
+    let [m, _] = two_screens()?;
+    let r = |dx: i32| (m.work.l + dx, m.work.t + 130, 380, 300);
+    let w = [open("film", "Film", r(40)), open("virtualboxvm", "Guest", r(120))];
+    for theme in ["light", "dark"] {
+        let app = start(|s| {
+            s.screens.on = false;
+            s.screens.every_window = false;
+            s.theme = Some(theme).filter(|t| *t == "dark").map_or(ThemeChoice::Light, |_| ThemeChoice::Dark);
+        });
+        let said = |text: &str| items().iter().any(|i| i.text.contains(text) || i.detail.contains(text));
+        asks(&["settings", "screen-spaces"])?;
+        ensure!(until(|| titled("Spaces of the screens") && manager().is_some_and(Win::visible)), "no page");
+        // Windows refuses the keyboard to a window opened by a command: a click on its title gives it.
+        let at = manager().and_then(Win::rect).ok_or("no page")?;
+        click((at.l + at.r) / 2, at.t + 16);
+        ensure!(
+            until(|| said("0 groups, and no other window")),
+            "the page does not say what is concerned: {:?}",
+            items()
+        );
+        press_on("Every window")?;
+        ensure!(until(|| said("0 groups and 2 windows")), "windows not counted: {:?}", items());
+        ensure!(rooms().is_empty(), "turned on by a look");
+        press_on("Each screen has its own Spaces")?;
+        ensure!(until(|| rooms().len() == 2), "not turned on");
+        picture(&format!("screen-page-{theme}"))?;
+        press_on("Full screens with their own Space")?;
+        ensure!(until(|| titled("Full screens")), "no list");
+        press_on("VirtualBox")?;
+        let line = find("VirtualBox")?;
+        ensure!(line.detail.contains("Host key"), "nothing about the keyboard: {}", line.detail);
+        picture(&format!("full-screens-{theme}"))?;
+        press_on("Back")?;
+        ensure!(until(|| said("1 application")), "the choice is not kept: {:?}", items());
+        let kept = fs::read_to_string(state_dir().join("settings.txt")).unwrap_or_default();
+        ensure!(kept.contains("screen-spaces-full = test-virtualboxvm.exe"), "not written");
+        press_on("Each screen has its own Spaces")?;
+        ensure!(until(|| rooms().is_empty()), "not turned off");
+        ensure!(w.iter().all(|w| at_all(std::slice::from_ref(w), |w| w.start)), "a window moved");
+        drop(app);
+    }
+    println!("    what is concerned is said first; on, off, and an application chosen, with the mouse");
+    Ok(())
+}
+
+/// Pictures for the documentation, in both themes. Windows of the bench only.
+pub fn pictures() -> Check {
+    use super::demo::{app as shown, shot};
+    use super::mission::{click_on, seen};
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F2, VK_RETURN};
+    let [m, n] = two_screens()?;
+    let at = |m: &Monitor, dx: i32, dy: i32, w: i32, h: i32| (m.work.l + dx, m.work.t + dy, w, h);
+    for theme in ["dark", "light"] {
+        let w = [
+            shown("Quarterly report", at(&m, 150, 200, 800, 520), "icon=14"),
+            shown("Pictures", at(&m, 170, 220, 800, 520), "icon=108"),
+            shown("Notes", at(&m, 1080, 300, 720, 460), "icon=97"),
+            shown("Drawings", at(&m, 300, 260, 860, 560), "icon=70"),
+            shown("Music", at(&m, 1200, 200, 520, 460), "icon=103"),
+            shown("Mail", at(&n, 120, 160, 760, 560), "icon=20"),
+            shown("Calculator", at(&n, 700, 300, 420, 520), "icon=15"),
+        ];
+        let app =
+            start(|s| s.theme = Some(theme).filter(|t| *t == "dark").map_or(ThemeChoice::Light, |_| ThemeChoice::Dark));
+        order(&format!("group {} {}", w[0].win.0, w[1].win.0));
+        ensure!(until(|| one().is_ok_and(|g| g.aligned())), "no group");
+        order(&format!("rename {} Planning", w[0].win.0));
+        let (a, b) = second_space(&m)?;
+        let (c, d) = second_space(&n)?;
+        send(w[3].win, b);
+        send(w[4].win, b);
+        send(w[6].win, d);
+        move_to(m.work.l + 40, m.work.b - 40);
+        let mark = |id: u32| move |s: &&(u128, Rect, usize)| s.0 >> 96 != 0 && s.0 as u32 == id;
+        for (id, name) in [(a, "Work"), (b, "Studio"), (c, "Mail"), (d, "Tools")] {
+            let o = look()?;
+            // A click on the selected one would go there: from another one.
+            let from = if id == a { b } else { a };
+            for to in [from, id] {
+                if seen().is_some_and(|o| o.selected as u32 != to) {
+                    click_on(o.spaces.iter().find(mark(to)).ok_or("no such Space")?.1);
+                    pause(150);
+                }
+            }
+            keys(&[VK_F2]);
+            ensure!(until(|| win::foreground().class() == "TabSpaceRename"), "no field");
+            super::commanding::write(name);
+            keys(&[VK_RETURN]);
+            pause(150);
+            keys(&[VK_ESCAPE]);
+            pause(150);
+            if seen().is_some() {
+                keys(&[VK_ESCAPE]);
+            }
+            ensure!(until(|| seen().is_none()), "still open");
+        }
+        let o = look()?;
+        pause(500);
+        shot(&format!("screen-spaces-{theme}"), Win(o.win).rect().ok_or("closed")?)?;
+        keys(&[VK_ESCAPE]);
+        ensure!(until(|| seen().is_none()), "still open");
+        drop(app);
+    }
+    Ok(())
+}
+
+/// Memory, processor and delays of the option, off then on. Not a check: figures for `BENCHMARKS.md`.
+pub fn cost() -> Check {
+    use super::compare::usage;
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
+    let [m, n] = two_screens()?;
+    for on in [false, true] {
+        let w: Vec<TestWindow> = (0..10)
+            .map(|i| {
+                window(
+                    &format!("Room {i}"),
+                    if i < 6 { &m } else { &n },
+                    60 + 90 * (i % 4),
+                    80 + 40 * (i % 4),
+                    i as usize % 2,
+                )
+            })
+            .collect();
+        let app = start(|s| {
+            s.screens.on = on;
+            s.bind(Binding::parse("Ctrl+Alt+F10 mission-control.open").expect("a shortcut of the test"));
+        });
+        order(&format!("group {} {}", w[0].win.0, w[1].win.0));
+        ensure!(until(|| one().is_ok_and(|g| g.aligned())), "no group");
+        let mut rooms = None;
+        if on {
+            let (a, b) = second_space(&m)?;
+            let (_, d) = second_space(&n)?;
+            for (i, to) in [(2, b), (3, b), (6, d), (7, d)] {
+                send(w[i].win, to);
+            }
+            ensure!(until(|| out(w[7].win)), "not away");
+            rooms = Some((a, b, d));
+        }
+        let mut pids = vec![app.0.id()];
+        pids.extend(super::reliability::guard_of(app.0.id()));
+        // Mission Control once: its memory is part of an ordinary day.
+        pause(1000);
+        let mut opened: Vec<f64> = Vec::new();
+        for _ in 0..8 {
+            opened.push(super::mission::opened()?.opened);
+            keys(&[VK_ESCAPE]);
+            ensure!(until(|| super::mission::seen().is_none()), "still open");
+        }
+        opened.sort_by(f64::total_cmp);
+        pause(3000);
+        let before = usage(&pids);
+        pause(20_000);
+        println!(
+            "    {}: private {:.1} MB, working set {:.1} MB, processor {:.0} ms in 20 s, Mission Control {:.0} ms (worst {:.0})",
+            if on { "on " } else { "off" },
+            before.1,
+            before.2,
+            usage(&pids).0 - before.0,
+            opened[4],
+            opened[7]
+        );
+        if let Some((a, b, d)) = rooms {
+            let cpu = usage(&pids).0;
+            for i in 0..50 {
+                order(&format!("show-screen-space {}", if i % 2 == 0 { b } else { a }));
+                pause(60);
+            }
+            pause(600);
+            println!("    50 changes: processor {:.1} ms each", (usage(&pids).0 - cpu) / 50.0);
+            // To the Space on the other screen that is shown, and back: until the window is seen there.
+            let mut took: Vec<f64> = Vec::new();
+            order(&format!("show-screen-space {d}"));
+            pause(500);
+            for i in 0..10 {
+                let (to, screen) = if i % 2 == 0 { (d, &n) } else { (a, &m) };
+                let t = Instant::now();
+                send(w[4].win, to);
+                let there = |r: Rect| Monitor::at_rect(r).full == screen.full && Monitor::shows(r);
+                ensure!(until(|| w[4].win.rect().is_some_and(there)), "the window did not cross");
+                took.push(t.elapsed().as_secs_f64() * 1000.0);
+                pause(400);
+            }
+            took.sort_by(f64::total_cmp);
+            println!("    to the other screen: {:.0} ms (worst {:.0}), start of the order included", took[5], took[9]);
+        }
+        drop(app);
+    }
+    for (what, flags) in [("busy, 25 ms for each move", "heavy=25"), ("ordinary", "heavy=0")] {
+        let mut w: Vec<TestWindow> = (0..6)
+            .map(|i| {
+                TestWindow::new(
+                    &format!("Room {i}"),
+                    (m.work.l + 80 + 440 * (i % 2), m.work.t + 120, 420, 340),
+                    &[flags],
+                )
+            })
+            .collect();
+        w.iter().enumerate().for_each(|(i, w)| tell(w, COLOR, colour(i % 2)));
+        let frozen = window("Frozen", &m, 1000, 500, 0);
+        let app = start(|_| {});
+        let (a, b) = second_space(&m)?;
+        [1, 3, 5].iter().for_each(|&i| send(w[i as usize].win, b));
+        ensure!(until(|| out(w[5].win)), "not away");
+        pause(500);
+        let homes = [w[4].start, w[5].start];
+        for hung in [false, true] {
+            if hung {
+                tell(&frozen, FREEZE, 60_000);
+            }
+            let mut took: Vec<f64> = Vec::new();
+            for i in 0..10 {
+                let k = usize::from(i % 2 == 0);
+                let t = Instant::now();
+                order(&format!("show-screen-space {}", if k == 1 { b } else { a }));
+                while !(seen_at(homes[k], colour(k)) && !seen_at(homes[1 - k], colour(1 - k))) {
+                    ensure!(t.elapsed().as_millis() < 5000, "a change never ended");
+                }
+                took.push(t.elapsed().as_secs_f64() * 1000.0);
+                pause(400);
+            }
+            took.sort_by(f64::total_cmp);
+            let beside = if hung { ", beside a frozen one" } else { "" };
+            println!("    6 windows, {what}{beside}: {:.0} ms (worst {:.0})", took[5], took[9]);
+        }
+        drop(app);
+        w.clear();
+    }
+    Ok(())
+}
+
+/// Real applications (`BENCH_WINDOWS`, opened for this test) in the Spaces of two screens for 50 s: changes, moves to the
+/// other screen, windows chosen while away, minimized, forced stops. After each step, every window is where its Space says.
+pub fn endurance() -> Check {
+    let [m, n] = two_screens()?;
+    let given = env::var("BENCH_WINDOWS").unwrap_or_default();
+    let wins: Vec<Win> =
+        given.split_whitespace().filter_map(|v| v.parse().ok()).map(Win).filter(|w| w.exists()).collect();
+    ensure!(wins.len() > 2, "BENCH_WINDOWS: numbers of at least three windows opened for this test");
+    // They may have been left on top of each other, anywhere.
+    let mut app = Some(start(|_| {}));
+    order(&format!("group {} {}", wins[0].0, wins[1].0));
+    ensure!(until(|| one().is_ok_and(|g| g.aligned())), "no group");
+    let (a, b) = second_space(&m)?;
+    let (c, d) = second_space(&n)?;
+    let all = [a, b, c, d];
+    let settled = |after: &str| -> Check {
+        let wrong = || {
+            let g = one().ok();
+            rooms().iter().find_map(|r| {
+                r.members.iter().find_map(|&id| {
+                    let w = match &g {
+                        Some(g) if g.id as isize == id => g.active?,
+                        _ => *wins.iter().find(|w| w.0 == id)?,
+                    };
+                    (!w.minimized() && out(w) == r.shown)
+                        .then(|| format!("{} of Space {} (shown {})", w.0, r.id, r.shown))
+                })
+            })
+        };
+        ensure!(until(|| wrong().is_none()), "after \"{after}\": {:?}", wrong());
+        ensure!(wins.iter().all(|w| w.exists()), "after \"{after}\": a window disappeared");
+        Ok(())
+    };
+    let log = super::reliability::diary_len();
+    let (began, mut seed, mut turns, mut kills, mut changes) = (Instant::now(), 2026_u32, 0, 0, 0);
+    while began.elapsed().as_secs() < 50 {
+        seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+        let r = (seed >> 16) as usize;
+        let to = all[(r >> 3) % 4];
+        let w = wins[(r >> 5) % wins.len()];
+        turns += 1;
+        let did = match r % 8 {
+            0..=2 => {
+                go(to)?;
+                changes += 1;
+                "change of Space"
+            }
+            3 => {
+                send(wins[2], to);
+                "window sent"
+            }
+            4 => {
+                send(wins[0], to);
+                "group sent"
+            }
+            5 => {
+                // As the taskbar does.
+                win::claim_front();
+                w.activate();
+                ensure!(until(|| !out(w)), "a window chosen while away stays away");
+                "window chosen"
+            }
+            6 => {
+                w.show_async(SW_MINIMIZE);
+                ensure!(until(|| w.minimized()), "not minimized");
+                pause(300);
+                w.show_async(SW_RESTORE);
+                ensure!(until(|| !w.minimized()), "not restored");
+                "minimized and restored"
+            }
+            _ if kills < 3 => {
+                kills += 1;
+                if let Some(p) = app.as_mut() {
+                    p.0.kill().map_err(|e| e.to_string())?;
+                }
+                ensure!(until(|| wins.iter().all(|&w| w.minimized() || !out(w))), "killed: a window is still outside");
+                ensure!(until(|| !journal_path().exists()), "the guardian did nothing");
+                app = Some(Instance::again());
+                ensure!(until(|| rooms().len() == 4 && one().is_ok()), "the Spaces or the group did not come back");
+                "killed and started again"
+            }
+            _ => "pause",
+        };
+        settled(did)?;
+        pause(250);
+    }
+    drop(app);
+    ensure!(
+        until(|| wins.iter().all(|&w| w.exists() && w.visible() && !out(w))),
+        "a window did not come back\n{}",
+        super::reliability::diary(log)
+    );
+    println!(
+        "    {turns} actions on {} windows, {changes} changes of Space, {kills} forced stops, no window lost",
+        wins.len()
+    );
     Ok(())
 }

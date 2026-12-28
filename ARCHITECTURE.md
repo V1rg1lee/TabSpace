@@ -13,12 +13,13 @@ is to give them their place back.
 ## Model
 
 ```
-Space                a virtual desktop of Windows, later a full-screen application or a VM
+Space                a virtual desktop of Windows, or a Space of one screen (option)
  └─ Group             a frame on screen, a bar
      └─ Tab           a window of an application
 ```
 
-TabSpace owns no Space: Windows does. A group only remembers the identifier of the desktop where its windows are.
+The desktops belong to Windows: a group only remembers the identifier of the one where its windows are. The [Spaces of the screens](#spaces-of-the-screens) belong to
+TabSpace, and exist only if the user asks for them.
 
 ## Modules
 
@@ -38,6 +39,8 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/settings`, `model/shortcut` | Settings, exclusions, keyboard shortcuts as text | none |
 | `model/app_id` | What an application is, whatever its window, version or folder | none |
 | `model/profile`, `model/rules` | Workspaces and rules as text, screens, limits | none |
+| `model/board` | **Spaces of the screens**: which screen has which Space, which one it shows, who belongs where. The only authority on it | none |
+| `model/vm` | Programs that show another computer, and the keys that give the keyboard back | none |
 | `model/restore` | Plan of a restoration: which window takes which place, what is missing | none |
 | `model/command` | **The registry**: every command, its name, what it needs and is given | none |
 | `model/search`, `model/recent` | Search shared by the palette and the pages; pinned and last commands | none |
@@ -74,6 +77,9 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/panes` | Split view: layouts, separators, panes, drop of a tab inside its group | user32, GDI |
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
 | `app/space` | Which group is where, move of a group to another Space | |
+| `app/local` | Spaces of the screens: sends windows out of the screens and brings them back, screens that come and go, their file | |
+| `app/full` | Full screens with their own Space | WinEvent |
+| `app/screen_pages` | Pages of this option | |
 | `app/navigator` | List of the Spaces, made on request | |
 | `app/overview`, `overview_view` | Mission Control: what is shown and asked, then its picture | user32, dwmapi |
 | `app/errand` | One window taken to another Space, group or window | |
@@ -211,6 +217,35 @@ window of another desktop would take the user there.
 
 **Moving one window** (`app/errand`) follows the same steps, with one more at the end: the window joins a group, makes one or
 stays alone only once it has arrived. Until then it belongs to its old group and to the journal.
+
+## Spaces of the screens
+
+An option, off by default. [Guide](docs/SCREEN-SPACES.md), [study, prototypes and decision](docs/research/independent-spaces.md).
+
+**One authority.** `model/board` holds everything: the screens in order, their Spaces, the one each shows, the members of each (a group, or a window alone). It calls
+nothing and is tested alone. `app/local` compares it with what is on screen, and makes the difference go away. A member belongs to one Space only; a group, whole,
+split view included.
+
+**Hiding.** The windows go just outside every screen, by `SetWindowPos`, the way inactive tabs already do during a drag. Five ways were measured: this one is documented, needs no
+cooperation of the application, and whoever kills TabSpace leaves windows that a move brings back. Hiding or cloaking them would leave nothing to click.
+
+**A change**, in this order:
+
+1. The place of every window that leaves is in the journal. Not written: nothing moves.
+2. The windows that arrive are asked to come, the active one of each group first in the pile.
+3. Those that leave are asked to go. No answer is waited for.
+4. The keyboard goes to the window that had it there. If the Space is empty, to the desktop.
+5. 250 ms later, once: who did not obey is asked again, a few times, then left alone. One request at most waits in an application.
+
+**Identity of a screen**: the path given by `DisplayConfigGetDeviceInfo`; if it is unknown, the only absent screen of the same model. Two that fit: neither is chosen.
+A screen that goes away gives its Spaces to the main one, and they remember where they come from.
+
+**Activation.** A window of a hidden Space that gets the foreground (taskbar, Alt+Tab, another program) takes its screen to its Space. TabSpace never goes against it.
+
+**Full screens** (`app/full`): one second in front and over the whole screen, then `board` gets a Space beside the shown one, with this window alone. The window does not move. It ends when the
+window does not cover the screen any more, or closes. Exclusive full screens are left alone.
+
+**With the desktops of Windows**: a window is out of sight if one of the two says so. The Spaces of the screens never call the helper process.
 
 ## Mission Control
 
@@ -438,6 +473,11 @@ run together, and the new program can give orders to a running 0.1.0. The format
 30. **No title and no target in a history or a log.** Names of commands only.
 31. **What is written on the window of another program is in the journal first, and its record stays until the window was read again.** Not only until the request was accepted.
 32. **Windows keeps what it had unless the user says otherwise.** Alt+Tab and the taskbar are off by default, and one command gives both back.
+33. **A place read outside the screens is never the place of a window.** Neither remembered, nor written in a workspace, nor given back.
+34. **A window minimized when its Space leaves is known as away.** Opened later, it takes its screen to its Space, not itself to the wrong one.
+35. **The end of a full screen wins over a return.** The whole screen is not a place to go back to.
+36. **Only `model/board` says who belongs to which Space of a screen.** Mission Control, the switcher and the workspaces ask it, and keep no copy.
+37. **What is emulated has another name than what Windows does**, in the interface as in the documents.
 
 ## Dependencies
 
@@ -487,6 +527,5 @@ they are: too small, or too large.
 
 ## Prepared, not built
 
-- **Spaces for full-screen applications and VMs**: see
-  [docs/research/fullscreen-spaces.md](docs/research/fullscreen-spaces.md).
+- **A change that follows the fingers**: `app/local` changes at once, in one step. See the [roadmap](ROADMAP.md).
 - **Spaces per screen**: Windows changes desktop on every screen at once. No documented solution.

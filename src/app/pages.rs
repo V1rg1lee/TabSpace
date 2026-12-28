@@ -501,6 +501,7 @@ impl App {
                     Page::Key(_) | Page::KeysReset => Page::Keys,
                     Page::Start(_) | Page::Alone => Page::Inputs,
                     Page::Quiet(_) => Page::Alone,
+                    Page::Staying | Page::FullScreens => Page::Screens,
                     Page::Targets(_, Some(t)) => Page::Start(t),
                     Page::Targets(id, None) => Page::Key(Box::new(key_pages::Draft::of(Use::Command(id.into())))),
                     _ => Page::List,

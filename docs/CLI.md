@@ -31,6 +31,9 @@ A target is a name, a number of the list, or `id:` and an identifier of the list
 | `--yes` | needed by the commands that close something |
 | `--` | what follows is not an option |
 
+The Spaces of the screens, once the option is on: `screen-spaces next`, `screen-spaces switch 2`, `screen-spaces switch Mail`, `screen-spaces toggle-full`. The
+screen is the one that [the option](SCREEN-SPACES.md#use) says.
+
 ## Results
 
 | Code | Meaning |

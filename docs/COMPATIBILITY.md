@@ -63,6 +63,28 @@ and 1280×1024 at 96 dpi.
 | Real restart of Windows | **not verified**; simulated by ending the session and replacing the windows |
 | Restart of Explorer | **not verified**, and not to be done on this PC (see below) |
 
+## Spaces of the screens (0.6.0)
+
+Two real screens, 120 and 96 dpi. Windows of the bench only.
+
+| Case | State |
+|---|---|
+| One screen changes, the other does not; both linked | verified (`local-switch`) |
+| Ordinary group, split view, on top, maximized, pinned, named, bar on each side, taskbar button | verified: the same after three round trips (`local-groups`, `local-kinds`) |
+| Minimized window or group, opened while its Space is away | verified: its screen goes to its Space |
+| Dialog, frozen application, window that comes back by itself, window that closes | verified (`local-awkward`) |
+| Window sent to the other screen, of another density | verified (`local-screens`) |
+| Screen that goes away and returns | **simulated**: Windows announces a change, TabSpace is told that a screen is missing. Real unplugging: **not verified** |
+| Two identical screens, three screens or more | unit tests only: **not verified** on real ones |
+| TabSpace killed, its guardian too, during a change or a move between screens; journal impossible to write; helper dead | verified (`local-crash`, `local-faults`) |
+| Desktops of Windows used at the same time | verified: there and back (`local-faults`) |
+| Mission Control, workspaces, option page | verified (`local-mission`, `local-workspace`, `local-page`) |
+| Taskbar and Alt+Tab of Windows | they list the windows of every Space, by design. Choosing one goes there: verified through the foreground, by hand on the real taskbar **not verified** |
+| Real applications (Firefox, VS Code, Calculator) | verified: changes of Space, moves between two screens, windows chosen while away, minimized, TabSpace killed (`local-endurance`) |
+| Full screen with its own Space | verified with a test window without border (`local-full`). Browser video, presentation, exclusive full screen of a game: **not verified** |
+| Virtual machine, remote session | **simulated** by a window that keeps every key and holds the pointer (`local-machine`). VirtualBox, VMware, Hyper-V, QEMU, Remote Desktop: **not verified**, [what remains](VIRTUAL-MACHINES.md#to-be-tried-with-a-real-one) |
+| Change by a swipe recorded in Windows | **not verified**: global setting |
+
 ## Workspaces and rules (0.5.0)
 
 | Case | State |
