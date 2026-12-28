@@ -171,6 +171,15 @@ pub fn desktop() -> Check {
     hiding(How::Desktop)
 }
 
+/// Runs the script named by `BENCH_LOOK`, if any, for what only another program can read: the taskbar.
+fn aside(when: &str) {
+    if let Ok(script) = std::env::var("BENCH_LOOK") {
+        println!("    {when}, seen by the script:");
+        let _ =
+            Command::new("powershell").args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", &script]).status();
+    }
+}
+
 /// Looks at one way, state by state.
 fn hiding(how: How) -> Check {
     let desks = Desktops::enter()?;
@@ -195,6 +204,7 @@ fn hiding(how: How) -> Check {
         stay.win.activate();
         pause(200);
         ensure!(win::foreground() == stay.win, "the window that stays is not in front");
+        aside("before");
         for _ in 0..12 {
             away.put(&wins, true);
             out.extend(wait(&wins, false));
@@ -217,6 +227,7 @@ fn hiding(how: How) -> Check {
         pause(600);
         let alt_tab = win::applications().iter().filter(|a| wins.iter().any(|w| w.0 == **a)).count();
         println!("    while away: {alt_tab} of {} in the list of Windows", wins.len());
+        aside("away");
         tell(&mine[0], COLOR, 0x90_3020);
         pause(200);
         let new = look(&Host::new(), mine[0].win, 0x90_3020).after.is_some();

@@ -70,7 +70,8 @@ Milliseconds until the screen itself shows the change, median and worst of 12. *
 | Back | 35 (58) | 128 (128) | 25 (59) | 17 (26) | 21 (65) |
 | Place kept after 12 round trips | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 |
 | Other screen: windows and keyboard | untouched | **keyboard lost** | untouched | untouched | untouched |
-| Still in the list of Windows (Alt+Tab, taskbar) | **yes** | yes | no | no | no |
+| Still listed by Alt+Tab | **yes** | yes | no | no | no |
+| Buttons left in the taskbar, of 9 windows with 8 put away | 9 | 9 | 1 | **9** | 1 |
 | Picture of the window, content changed since | as it was | as it was | as it was | up to date | up to date |
 | Brought to the front by Windows while away | in front, still outside | in front, still minimized | in front, invisible | shown by Explorer | **every screen changes desktop** |
 | Application busy or frozen | stays until it answers | stays | stays | leaves | leaves |
