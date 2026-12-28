@@ -110,6 +110,8 @@ pub(super) struct SpaceOf {
     pub name: String,
     /// The groups first.
     pub cards: Vec<CardOf>,
+    /// A Space of a screen, on that screen now.
+    pub shown: bool,
 }
 
 impl SpaceOf {
@@ -341,7 +343,7 @@ impl Overview {
         }
     }
     /// Space where a window is shown.
-    fn space_of(&self, w: Win) -> Option<u128> {
+    pub(super) fn space_of(&self, w: Win) -> Option<u128> {
         let has = |s: &&SpaceOf| s.cards.iter().any(|c| c.tabs.iter().any(|t| t.win == w));
         self.spaces.iter().find(has).map(|s| s.id)
     }
@@ -354,7 +356,7 @@ impl Overview {
     }
 
     /// Shows the contents of another Space. Nothing moves on the desktop.
-    fn select(&mut self, at: usize) {
+    pub(super) fn select(&mut self, at: usize) {
         if at != self.at && at < self.spaces.len() {
             self.at = at;
             self.first_row = 0;
@@ -584,7 +586,7 @@ impl App {
             self.diary.note("Mission Control could not be drawn: the navigator takes its place");
             return self.open_navigator();
         };
-        let (spaces, current) = self.spaces_of(&HashMap::new());
+        let (spaces, current) = self.rooms_of(&HashMap::new(), m.full);
         let w = create_window("TabSpaceOverview", WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
         w.place_own(m.full, ZOrder::Keep);
         let at = spaces.iter().position(|s| s.id == current).unwrap_or(0);
@@ -669,13 +671,16 @@ impl App {
         // Without the list of the desktops, one Space holds what is on screen.
         let here = self.here();
         let mut spaces: Vec<SpaceOf> = self.layout.as_ref().map_or_else(
-            || vec![SpaceOf { id: 0, name: "This desktop".into(), cards: Vec::new() }],
+            || vec![SpaceOf { id: 0, name: "This desktop".into(), cards: Vec::new(), shown: false }],
             |l| {
                 // In a test, the names given by the user stay out of the pictures.
                 let shown = |id| !isolation::is_test() || isolation::may_change_desktop(id);
                 let plain = |id| format!("Desktop {}", l.position(id).map_or(0, |p| p + 1));
                 let name = |id| l.label(id).filter(|_| shown(id)).unwrap_or_else(|| plain(id));
-                l.desktops().iter().map(|d| SpaceOf { id: d.id, name: name(d.id), cards: Vec::new() }).collect()
+                l.desktops()
+                    .iter()
+                    .map(|d| SpaceOf { id: d.id, name: name(d.id), cards: Vec::new(), shown: false })
+                    .collect()
             },
         );
         let of = |id: u128| spaces.iter().position(|s| s.id == id);
@@ -744,8 +749,8 @@ impl App {
             let known = |w: &Win| self.reg.get(*w).is_some() || !isolation::may_touch(*w);
             win::applications_elsewhere().into_iter().filter(|w| !known(w)).collect()
         };
-        let places = self.overview.as_ref().map(|o| o.places.clone()).unwrap_or_default();
-        let (spaces, current) = self.spaces_of(&places);
+        let (places, screen) = self.overview.as_ref().map(|o| (o.places.clone(), o.screen)).unwrap_or_default();
+        let (spaces, current) = self.rooms_of(&places, screen);
         let theme = self.theme;
         let Some(o) = self.overview.as_mut() else { return };
         o.stale = false;
@@ -883,6 +888,10 @@ impl App {
             o.note = None;
         }
         match vk {
+            VK_LEFT | VK_RIGHT if win::ctrl_held() && o.focus == Focus::Space => {
+                let id = o.space().id;
+                return self.overview_shift(id, vk == VK_RIGHT);
+            }
             VK_LEFT | VK_RIGHT if win::ctrl_held() => {
                 if let Focus::Card(c, t) = o.focus {
                     let to = if vk == VK_LEFT { t.checked_sub(1) } else { Some(t + 1) };
@@ -955,6 +964,13 @@ impl App {
     /// tab and no other desktop is seen on the way.
     fn overview_go(&mut self, to: Heading) {
         let here = self.here();
+        if let Heading::Space(id) = to
+            && let Some(id) = local::screen_space(id)
+        {
+            return self.overview_to_local(id);
+        }
+        // The windows of the Spaces of the screens are all on this desktop.
+        let to = if let Heading::Window(w, id) = to { Heading::Window(w, self.desktop_of(id)) } else { to };
         let (id, gone) = match to {
             Heading::Space(id) => (id, false),
             Heading::Window(w, id) => (id, !w.exists()),
@@ -1000,6 +1016,10 @@ impl App {
                 self.go_by_a_window(id);
             }
             Heading::Window(w, _) => {
+                // Behind Mission Control: nothing is seen on the way.
+                if self.is_away(w) {
+                    self.reveal(w);
+                }
                 match self.group_of(w) {
                     Some(g) => self.select(g, w),
                     None => {
@@ -1025,6 +1045,9 @@ impl App {
 
     /// Makes a Space without going there.
     fn add_space(&mut self) {
+        if let Some(id) = self.overview.as_ref().and_then(|o| local::screen_space(o.space().id)) {
+            return self.add_local(id);
+        }
         if !self.spaces_ok {
             return self.notify("Virtual desktops do not respond. The Task View (Win+Tab) can make one.");
         }
@@ -1047,6 +1070,15 @@ impl App {
     /// Removes the selected Space if nothing is on it, at the second press.
     fn overview_remove(&mut self, doomed: Option<u128>) {
         let (here, ok) = (self.here(), self.spaces_ok);
+        if let Some(id) = self.overview.as_ref().and_then(|o| local::screen_space(o.space().id)) {
+            // Empty, and as easy to make again: nothing to confirm.
+            if let Err(why) = self.remove_local(id)
+                && let Some(o) = self.overview.as_mut()
+            {
+                o.note = Some(why);
+            }
+            return;
+        }
         let Some(o) = self.overview.as_mut() else { return };
         let (id, name) = (o.space().id, o.space().name.clone());
         let why = if !ok {
@@ -1083,6 +1115,10 @@ impl App {
         match o.focus {
             Focus::Space => {
                 let id = o.space().id;
+                if let (Some(r), Some(id)) = (v.tiles[o.at], local::screen_space(id)) {
+                    let name = self.local_name(id);
+                    return self.open_field(rename::Named::Local(id), (l + r.l, t0 + r.b - s(28)), dpi, &name);
+                }
                 let name = self.layout.iter().flat_map(Layout::desktops).find(|d| d.id == id).map(|d| d.name.clone());
                 if let (Some(r), Some(name)) = (v.tiles[o.at], name) {
                     let at = (l + r.l, t0 + r.b - s(28));
@@ -1335,11 +1371,16 @@ impl App {
     fn overview_drop_many(&mut self, w: Win, d: Onto) {
         let held = self.chosen(w);
         self.selected.clear();
+        if self.drop_on_screen(&held, d) {
+            return self.arm_shared(Shared::Overview, REFRESH_MS);
+        }
         let Some(o) = self.overview.as_mut() else { return };
         o.places.retain(|w, _| !held.contains(w));
         o.asked.retain(|w| !held.contains(w));
         let shown = o.space().id;
         let on: Vec<(Win, u128)> = held.iter().map(|&w| (w, o.space_of(w).unwrap_or(shown))).collect();
+        let on: Vec<(Win, u128)> = on.into_iter().map(|(w, id)| (w, self.desktop_of(id))).collect();
+        let Some(o) = self.overview.as_ref() else { return };
         match d {
             Onto::NewSpace => self.send_tabs(&held, Destination::New(String::new())),
             Onto::Space(to) if on.iter().all(|x| x.1 == to) => self.detach_all(&held),
@@ -1438,8 +1479,16 @@ impl App {
         {
             return self.overview_drop_many(w, d);
         }
+        let held = match p.load {
+            Load::Group(gid) => self.index(gid).map_or_else(Vec::new, |g| self.groups[g].tabs.items().to_vec()),
+            Load::Window(w) => vec![w],
+        };
+        if self.drop_on_screen(&held, d) {
+            return self.arm_shared(Shared::Overview, REFRESH_MS);
+        }
         let Some(o) = self.overview.as_ref() else { return };
-        let (shown, to) = (o.space().id, |id| Destination::Known(id));
+        let (shown, to) = (self.desktop_of(o.space().id), |id| Destination::Known(id));
+        let p = Press { on: self.desktop_of(p.on), ..p };
         match (p.load, d) {
             (Load::Group(gid), Onto::Space(id)) => self.overview_send(gid, to(id)),
             (Load::Group(gid), Onto::NewSpace) => self.overview_send(gid, Destination::New(String::new())),
@@ -1482,10 +1531,19 @@ impl App {
         }
     }
 
+    /// The selected Space of a screen changes places with its neighbour.
+    fn overview_shift(&mut self, id: u128, right: bool) {
+        match local::screen_space(id) {
+            Some(id) if self.shift_local(id, right) => self.refresh_overview(),
+            Some(_) => {}
+            None => self.overview_says("The desktops of Windows are put in order in the Task View (Win+Tab).".into()),
+        }
+    }
+
     /// Leaves for the workspaces: to save the selected Space, or to see them all.
     fn overview_workspaces(&mut self, save: bool) {
         let Some(id) = self.overview.as_ref().map(|o| o.space().id) else { return };
-        let page = if save { self.save_of(id) } else { Page::List };
+        let page = if save { self.save_of(self.desktop_of(id)) } else { Page::List };
         self.close_overview();
         self.open_manager(page);
     }

@@ -222,7 +222,11 @@ pub fn switch() -> Check {
     // Turned off: everything is back, and TabSpace remembers.
     go(b)?;
     asks(&["screen-spaces", "disable"])?;
-    ensure!(until(|| (0..5).all(|i| at(w[i].win, home[i]))), "turned off, a window is missing");
+    ensure!(
+        until(|| (0..5).all(|i| at(w[i].win, home[i]))),
+        "turned off, a window is missing: {:?}, {home:?}",
+        w.iter().map(|w| w.win.rect()).collect::<Vec<_>>()
+    );
     asks(&["screen-spaces", "enable"])?;
     ensure!(until(|| out(w[0].win) && at(w[2].win, home[2])), "turned on again, forgotten: {:?}", rooms());
     drop(app);
@@ -354,6 +358,19 @@ pub fn crash() -> Check {
         ensure!(until(|| missing() == 0), "{what}, guardian {guard}: {} windows not returned", missing());
         println!("    killed {what}, {}: 6 of 6 windows returned", if guard { "guardian" } else { "`restore` alone" });
     }
+    // Sent to a hidden Space of the other screen: that is where it goes.
+    let w = window("Room 0", &m, 80, 120, 0);
+    let mut app = start(|_| {});
+    let (_, d) = second_space(&n)?;
+    send(w.win, d);
+    ensure!(until(|| out(w.win)), "not away");
+    let _ = app.0.kill();
+    let _ = app.0.wait();
+    let want = (420 * n.dpi as i32 / m.dpi as i32, 340 * n.dpi as i32 / m.dpi as i32);
+    let right =
+        |r: Rect| Monitor::at_rect(r).full == n.full && (r.w() - want.0).abs() < 12 && (r.h() - want.1).abs() < 12;
+    ensure!(until(|| w.win.rect().is_some_and(right)), "not on its new screen: {:?}, {want:?} wanted", w.win.rect());
+    println!("    killed after a move to a hidden Space of the other screen: there, same logical size");
     Ok(())
 }
 
@@ -510,4 +527,115 @@ pub fn measure() -> Check {
         drop(app);
     }
     Ok(())
+}
+
+/// Mission Control: the Spaces of both screens, a window dropped on one of them, going there, and what is never seen.
+pub fn mission_control() -> Check {
+    use super::mission::{carry, click_on, drop_here, middle, seen, shows};
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+        VK_CONTROL, VK_DELETE, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT,
+    };
+    let [m, n] = two_screens()?;
+    let w: Vec<TestWindow> = vec![
+        window("Room 0", &m, 60, 120, 0),
+        window("Room 1", &m, 560, 120, 1),
+        window("Room 2", &m, 660, 220, 2),
+        window("Room 3", &n, 60, 120, 3),
+    ];
+    let app = start(|s| s.animations = false);
+    order(&format!("group {} {}", w[1].win.0, w[2].win.0));
+    ensure!(until(|| one().is_ok_and(|g| g.aligned())), "no group");
+    let gid = one()?.id;
+    let (a, b) = second_space(&m)?;
+    let (c, d) = second_space(&n)?;
+    let home = w[0].win.rect().unwrap_or_default();
+    move_to(m.work.l + 40, m.work.b - 40);
+    let mark = |id: u32| move |s: &(u128, Rect, usize)| s.0 >> 96 != 0 && s.0 as u32 == id;
+    let o = look()?;
+    let tile = |o: &super::mission::Seen, id: u32| o.spaces.iter().find(|s| mark(id)(s)).copied();
+    for (id, cards) in [(a, 2), (b, 0), (c, 1), (d, 0)] {
+        let t = tile(&o, id).ok_or_else(|| format!("Space {id} is not in Mission Control: {:?}", o.spaces))?;
+        ensure!(t.2 == cards, "Space {id}: {} cards instead of {cards}", t.2);
+    }
+    ensure!(o.selected as u32 == a, "not opened on the Space of this screen");
+    // The group is dropped on the hidden Space, then the window on the other screen, on a hidden Space too.
+    let card = |o: &super::mission::Seen, g: u32| o.cards.iter().find(|c| c.0 == g).map(|c| c.1).ok_or("no card");
+    let grip = |r: Rect| (r.l + 30, r.t + 14);
+    carry(grip(card(&o, gid)?), middle(tile(&o, b).ok_or("gone")?.1), 120);
+    drop_here();
+    shows("group dropped on a hidden Space", |o| {
+        tile(o, b).is_some_and(|t| t.2 == 1) && tile(o, a).is_some_and(|t| t.2 == 1)
+    })?;
+    ensure!(until(|| out(w[1].win) && out(w[2].win)), "dropped on a hidden Space, still on screen");
+    let o = seen().ok_or("Mission Control closed")?;
+    if tile(&o, a).map(|t| t.0) != Some(o.selected) {
+        click_on(tile(&o, a).ok_or("gone")?.1);
+        pause(200);
+    }
+    let o = seen().ok_or("Mission Control closed")?;
+    carry(grip(card(&o, 0)?), middle(tile(&o, d).ok_or("gone")?.1), 120);
+    drop_here();
+    let o = shows("window dropped on the other screen", |o| tile(o, d).is_some_and(|t| t.2 == 1))?;
+    ensure!(until(|| out(w[0].win)), "dropped on a hidden Space of the other screen, still on screen");
+    println!("    a group and a window dropped on hidden Spaces of both screens");
+
+    // A new Space beside the selected one, moved, then removed.
+    click_on(o.new);
+    let o = shows("new Space", |o| o.spaces.len() == 5 + desktops_besides(o))?;
+    let made = o.selected;
+    let at = |o: &super::mission::Seen| o.spaces.iter().position(|s| s.0 == made);
+    let was = at(&o);
+    keys(&[VK_CONTROL, VK_LEFT]);
+    let o = shows("moved to the left", |o| at(o) < was)?;
+    ensure!(o.selected == made, "another Space is selected");
+    keys(&[VK_CONTROL, VK_RIGHT]);
+    shows("moved to the right", |o| at(o) == was)?;
+    keys(&[VK_DELETE]);
+    let o = shows("removed", |o| at(o).is_none())?;
+    println!("    made, moved and removed");
+
+    // To the hidden Space of the other screen, by its picture.
+    click_on(tile(&o, d).ok_or("gone")?.1);
+    shows("selected", |o| o.selected as u32 == d)?;
+    keys(&[VK_RETURN]);
+    ensure!(until(|| seen().is_none() && room(d).is_ok_and(|r| r.shown)), "Enter did not go there");
+    ensure!(until(|| win::foreground() == w[0].win), "the window there has no keyboard: {}", front());
+    ensure!(w[0].win.rect().is_some_and(|r| Monitor::at_rect(r).full == n.full), "not on the other screen");
+    ensure!(room(a)?.shown, "the first screen changed too");
+    // A window of a hidden Space, by a click on its card.
+    let o = look()?;
+    click_on(tile(&o, b).ok_or("gone")?.1);
+    let o = shows("selected", |o| o.selected as u32 == b)?;
+    let r = card(&o, gid)?;
+    let (x, y) = middle(r);
+    click(x, y);
+    ensure!(until(|| seen().is_none() && room(b).is_ok_and(|r| r.shown)), "a click did not go there");
+    let g = one()?;
+    ensure!(until(|| g.active == Some(win::foreground())), "the group has no keyboard: {}", front());
+    println!("    to a Space and to a window, with the keyboard");
+    look()?;
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| seen().is_none()), "Escape does not close");
+    drop(app);
+    ensure!(until(|| at_all(&w[1..], |w| w.start)), "quit: a window is not where it was");
+    let r = w[0].win.rect().unwrap_or_default();
+    ensure!(Monitor::shows(r) && (r.w() - home.w() * n.dpi as i32 / m.dpi as i32).abs() <= 24, "{r:?}, was {home:?}");
+    Ok(())
+}
+
+fn look() -> Result<super::mission::Seen, String> {
+    use super::mission::seen;
+    order("mission-control");
+    ensure!(until(|| seen().is_some_and(|s| win::foreground().0 == s.win)), "Mission Control does not open");
+    pause(150);
+    seen().ok_or_else(|| "closed at once".into())
+}
+
+fn at_all(w: &[TestWindow], place: impl Fn(&TestWindow) -> Rect) -> bool {
+    w.iter().all(|w| at(w.win, place(w)))
+}
+
+/// Desktops of Windows among the entries.
+fn desktops_besides(o: &super::mission::Seen) -> usize {
+    o.spaces.iter().filter(|s| s.0 & !0xffff_ffff != 0x7ab5_ace0_0000_0000_0000_0000_u128 << 32).count()
 }

@@ -492,7 +492,11 @@ impl App {
                 let Some(w) = card.tabs.get(card.active).map(|t| t.win) else { continue };
                 let window = || Identity::of(w).map(Place::Window);
                 let Some(place) = card.gid.map(Place::Group).or_else(window) else { continue };
-                let away = (s.id != here && !alone).then(|| s.name.clone());
+                if !all && self.is_away(w) {
+                    continue;
+                }
+                let room = self.away_in(w);
+                let away = (s.id != here && !alone).then(|| s.name.clone()).or(room);
                 // Never used since TabSpace started: as they are on screen, from the front to the back.
                 let depth = front.iter().position(|f| *f == w).unwrap_or(usize::MAX);
                 out.push((self.history.rank(place), depth, Item { place, card, away }));

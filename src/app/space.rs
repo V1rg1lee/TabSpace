@@ -246,6 +246,7 @@ impl App {
             return;
         }
         let (gid, wins) = (gr.id, gr.tabs.items().to_vec());
+        self.come_out(wins[0]);
         self.groups[g].travel = Some(Travel { to: 0, fresh: false, from: Vec::new() });
         self.ask(move || {
             let at = located(wins);

@@ -54,6 +54,7 @@ impl App {
         if !self.spaces_ok {
             return self.notify("Virtual desktops do not respond. Nothing was moved.");
         }
+        self.come_out(w);
         let gid = g.map(|g| self.groups[g].id);
         match g {
             Some(g) => self.groups[g].travel = Some(Travel::default()),

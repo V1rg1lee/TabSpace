@@ -14,6 +14,7 @@ use crate::model::tabs::Ends;
 use crate::platform::screens::{self, Known};
 use crate::platform::window::Identity;
 use crate::recovery::journal::Entry;
+use overview::{Onto, SpaceOf};
 use run::{Outcome, Ran};
 use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWMAXIMIZED;
 
@@ -25,6 +26,18 @@ const MOST_TRIES: u8 = 6;
 const CLOSED: Duration = Duration::from_millis(400);
 
 const OFF: &str = "The screens have no Spaces of their own. Turn them on first.";
+
+/// A Space of a screen, among the desktops of Mission Control. None of them has such an identifier.
+const MARK: u128 = 0x7ab5_ace0_0000_0000_0000_0000 << 32;
+
+const fn marked(id: SpaceId) -> u128 {
+    MARK | id as u128
+}
+
+/// Space of a screen that this entry of Mission Control stands for, unless it is a desktop of Windows.
+pub(super) const fn screen_space(id: u128) -> Option<SpaceId> {
+    if id & !0xffff_ffff == MARK { Some(id as SpaceId) } else { None }
+}
 
 /// What a Space holds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -47,6 +60,8 @@ struct Away {
     win: Win,
     home: Rect,
     of: Member,
+    /// Its visible part on another screen, where it goes instead.
+    onto: Option<Rect>,
 }
 
 #[derive(Debug)]
@@ -418,7 +433,7 @@ impl App {
             for w in win::belongings(&wins).into_iter().chain(own).filter(|w| !w.minimized()) {
                 let on_its_way = self.local.iter().flat_map(|l| &l.back).find(|b| b.win == w).map(|b| b.home);
                 let Some(home) = on_its_way.or_else(|| w.rect().filter(|&r| Monitor::shows(r))) else { continue };
-                alone.push(Away { win: w, home, of: m });
+                alone.push(Away { win: w, home, of: m, onto: None });
             }
         }
         let known = |e: &[Entry], w: Win| e.iter().any(|e| e.win == w);
@@ -502,10 +517,16 @@ impl App {
             }
             let edges = a.win.margins();
             let there = onto(edges.within(a.home));
-            let home = if there == edges.within(a.home) { a.home } else { relocate(a.win, there) };
-            a.win.move_to((home.l, home.t));
+            let onto = (there != edges.within(a.home)).then_some(there);
+            let home = match onto {
+                Some(to) => relocate(a.win, to),
+                None => {
+                    a.win.move_to((a.home.l, a.home.t));
+                    a.home
+                }
+            };
             l.back.retain(|b| b.win != a.win);
-            l.back.push(Away { home, ..a });
+            l.back.push(Away { home, onto, ..a });
         }
         self.arm_shared(Shared::Local, OBEY_MS);
     }
@@ -562,13 +583,22 @@ impl App {
                 continue;
             }
             // A maximized window that changes screens decides of its own place.
-            let there = b.win.rect().is_some_and(|r| Monitor::shows(r) && (b.win.zoomed() || r.close_to(b.home, 2)));
+            let there = match b.onto {
+                Some(to) if b.win.zoomed() => {
+                    b.win.rect().is_some_and(|r| Monitor::at_rect(r).full == Monitor::at_rect(to).full)
+                }
+                Some(to) => b.win.visible_rect().is_some_and(|r| r.close_to(to, 2)),
+                None => b.win.rect().is_some_and(|r| Monitor::shows(r) && (b.win.zoomed() || r.close_to(b.home, 2))),
+            };
             // One that does not answer has the request in its queue, and stays in the journal until it reads it.
             if there || last && !b.win.hung() {
                 continue;
             }
             if !b.win.hung() {
-                b.win.move_to((b.home.l, b.home.t));
+                match b.onto {
+                    Some(to) => b.win.place(to, ZOrder::Keep),
+                    None => b.win.move_to((b.home.l, b.home.t)),
+                }
             }
             l.back.push(b);
         }
@@ -620,7 +650,7 @@ impl App {
                     continue;
                 }
                 if let (Some(home), Some(e)) = (w.rect().filter(|&r| Monitor::shows(r)), w.snapshot()) {
-                    found.push((Away { win: w, home, of: m }, e));
+                    found.push((Away { win: w, home, of: m, onto: None }, e));
                 }
             }
         }
@@ -724,8 +754,7 @@ impl App {
         }
         let Some(l) = self.local.as_mut() else { return false };
         // Minimized with its Space away, it comes back at the place it had there.
-        if let Some(i) = l.back.iter().position(|b| b.win == w) {
-            let b = l.back[i];
+        if let Some(b) = l.back.iter().find(|b| b.win == w && b.onto.is_none()) {
             w.move_to((b.home.l, b.home.t));
         }
         let m = self.member_of(w);
@@ -745,7 +774,9 @@ impl App {
 
     /// A window that opens outside the screens, beside another one that waits there, comes where the user is.
     fn fetch(&mut self, w: Win) {
-        let lost = !w.minimized() && !w.zoomed() && w.rect().is_some_and(|r| !Monitor::shows(r));
+        // Windows keeps the minimized windows far away, and one that is being opened is still there for a moment.
+        const FAR: i32 = -20_000;
+        let lost = !w.minimized() && !w.zoomed() && w.rect().is_some_and(|r| r.l > FAR && !Monitor::shows(r));
         let on_its_way = self.local.iter().flat_map(|l| &l.back).any(|b| b.win == w);
         if lost
             && !on_its_way
@@ -753,7 +784,8 @@ impl App {
         {
             let (x, y) = win::cursor();
             let m = Monitor::at_point(x, y);
-            w.place(bring_into(v, m.work), ZOrder::Keep);
+            let r = w.margins().around(bring_into(v, m.work));
+            w.move_to((r.l, r.t));
             if self.settings.screens.every_window
                 && self.may_belong(w)
                 && let Some(l) = self.local.as_mut()
@@ -783,8 +815,9 @@ impl App {
             if let Some(l) = self.local.as_mut() {
                 l.windows.push(id);
                 l.board.assign(Member::Window(w), space);
-                l.away.push(Away { win: w, home, of: Member::Window(w) });
+                l.away.push(Away { win: w, home, of: Member::Window(w), onto: None });
             }
+            w.move_to(parking_spot(home, m.full, &Monitor::all()));
         }
         self.save_journal();
     }
@@ -886,6 +919,160 @@ impl App {
         }
         self.take_stock();
         self.arrange();
+    }
+
+    // --- Mission Control and the switcher ------------------------------------------------------
+
+    /// Same as [`App::spaces_of`], with the Spaces of the screens in place of the desktop where they are. `screen`: the one
+    /// where Mission Control is.
+    pub(super) fn rooms_of(&self, places: &HashMap<Win, u128>, screen: Rect) -> (Vec<SpaceOf>, u128) {
+        let (mut spaces, here) = self.spaces_of(places);
+        let Some(l) = &self.local else { return (spaces, here) };
+        let at = spaces.iter().position(|s| s.id == here).unwrap_or(0);
+        let mut rooms: Vec<SpaceOf> = Vec::new();
+        for s in l.board.displays().flat_map(|d| &d.spaces) {
+            let (id, name, shown) = (marked(s.id), l.title(s.id), l.board.is_shown(s.id));
+            rooms.push(SpaceOf { id, name, cards: Vec::new(), shown });
+        }
+        for mut card in mem::take(&mut spaces[at].cards) {
+            let w = card.tabs[card.active].win;
+            let m = card.gid.map_or(Member::Window(w), Member::Group);
+            if let (Member::Window(_), Some(a)) = (m, l.away.iter().find(|a| a.win == w)) {
+                card.tabs[0].at = Some(a.home).filter(|_| !w.minimized());
+            }
+            let r = self.place_of(m).or(card.tabs[card.active].at);
+            let there = l.board.space_of(m).or_else(|| r.and_then(|r| l.shown_at(r)));
+            let there = there.and_then(|s| rooms.iter().position(|x| x.id == marked(s)));
+            if let Some(room) = rooms.get_mut(there.unwrap_or(0)) {
+                room.cards.push(card);
+            }
+        }
+        let current = l.shown_at(screen).map_or(here, marked);
+        spaces.splice(at..=at, rooms);
+        (spaces, current)
+    }
+
+    /// Desktop of Windows of an entry of Mission Control.
+    pub(super) fn desktop_of(&self, id: u128) -> u128 {
+        if screen_space(id).is_some() { self.here() } else { id }
+    }
+
+    /// Goes from Mission Control to a Space: it changes behind it, and nothing is seen on the way.
+    pub(super) fn overview_to_local(&mut self, id: SpaceId) {
+        let key = self.local.as_ref().and_then(|l| l.board.display_of(id)).map(|d| d.key.clone());
+        match self.show_local(id) {
+            Ok(_) => {
+                self.overview = None;
+                self.hold_front(&key.unwrap_or_default(), Win(0));
+            }
+            Err(why) => self.overview_says(why),
+        }
+    }
+
+    /// Makes a Space beside this one, without going there.
+    pub(super) fn add_local(&mut self, beside: SpaceId) {
+        let Some(l) = self.local.as_mut() else { return };
+        let Some(key) = l.board.display_of(beside).map(|d| d.key.clone()) else { return };
+        let made = l.board.create(&key, "");
+        self.keep_local();
+        self.refresh_overview();
+        let Some(made) = made else { return self.overview_says("This screen has too many Spaces already.".into()) };
+        if let Some(o) = self.overview.as_mut()
+            && let Some(at) = o.spaces.iter().position(|s| s.id == marked(made))
+        {
+            o.select(at);
+        }
+        self.overview_says("New Space. Press F2 to name it, Enter to go there.".into());
+    }
+
+    pub(super) fn shift_local(&mut self, id: SpaceId, right: bool) -> bool {
+        let moved = self.local.as_mut().is_some_and(|l| l.board.shift(id, right));
+        self.keep_local();
+        moved
+    }
+
+    pub(super) fn local_name(&self, id: SpaceId) -> String {
+        self.local.as_ref().and_then(|l| l.board.space(id)).map(|s| s.name.clone()).unwrap_or_default()
+    }
+
+    /// Windows let go in Mission Control over a Space of a screen. False if this is not about one.
+    pub(super) fn drop_on_screen(&mut self, held: &[Win], d: Onto) -> bool {
+        let Some(o) = self.overview.as_ref() else { return false };
+        let from = held.first().and_then(|&w| o.space_of(w)).unwrap_or(o.space().id);
+        let to = match d {
+            Onto::Space(to) => screen_space(to),
+            Onto::NewSpace => {
+                let beside = screen_space(from);
+                let key = beside.and_then(|s| self.local.as_ref()?.board.display_of(s)).map(|d| d.key.clone());
+                key.and_then(|k| self.local.as_mut()?.board.create(&k, ""))
+            }
+            _ => None,
+        };
+        let Some(to) = to else { return false };
+        if screen_space(from).is_none() {
+            // From another desktop of Windows, it comes to this one first.
+            let here = self.here();
+            let whole = self.group_of(held[0]).filter(|&g| self.whole(g, held));
+            match whole {
+                Some(g) => self.send_to_space(g, space::Destination::Known(here)),
+                None => self.bring(held[0], from, space::Destination::Known(here), errand::Goal::Alone),
+            }
+            self.overview_says(
+                "It comes to this desktop, in the Space on screen. Drop it again to choose another.".into(),
+            );
+            return true;
+        }
+        let mut ran = Ok(Outcome::Done);
+        let mut left = held.to_vec();
+        while let Some(&w) = left.first() {
+            let mates: Vec<Win> = match self.group_of(w) {
+                Some(g) => left.iter().copied().filter(|&x| self.group_of(x) == Some(g)).collect(),
+                None => vec![w],
+            };
+            left.retain(|x| !mates.contains(x));
+            let same = from == marked(to);
+            let m = match self.group_of(w) {
+                // Let go in its own Space: out of its group.
+                Some(_) if same => {
+                    mates.iter().for_each(|&w| self.part(w, Why::Detached));
+                    continue;
+                }
+                Some(g) if self.whole(g, &mates) => Some(Member::Group(self.groups[g].id)),
+                Some(g) if mates.len() > 1 => {
+                    let frame = self.groups[g].maximized.map_or(self.groups[g].frame, |x| x.before);
+                    self.split_off(&mates, w, frame).map(Member::Group)
+                }
+                Some(_) => {
+                    self.part(w, Why::Detached);
+                    Some(Member::Window(w))
+                }
+                None => Some(Member::Window(w)),
+            };
+            if let Some(m) = m.filter(|_| !same) {
+                ran = self.send_local(m, to);
+            }
+        }
+        if let Err(why) = ran {
+            self.overview_says(why);
+        }
+        true
+    }
+
+    /// Before a window goes to another desktop of Windows: it leaves the Spaces of the screens.
+    pub(super) fn come_out(&mut self, w: Win) {
+        let m = self.member_of(w);
+        if self.is_member_away(m) {
+            self.fetch_back(m);
+        }
+        if let Some(l) = self.local.as_mut() {
+            l.board.forget(m);
+        }
+    }
+
+    /// Name of the Space where this window waits, if it does.
+    pub(super) fn away_in(&self, w: Win) -> Option<String> {
+        let l = self.local.as_ref().filter(|_| self.is_away(w))?;
+        l.board.space_of(self.member_of(w)).map(|s| l.title(s))
     }
 
     // --- Commands -----------------------------------------------------------------------------
@@ -1073,7 +1260,7 @@ impl App {
                 && l.away.iter().chain(&l.back).all(|a| a.win != w)
                 && let Some(home) = w.rect().filter(|&r| Monitor::shows(r))
             {
-                l.away.push(Away { win: w, home, of: m });
+                l.away.push(Away { win: w, home, of: m, onto: None });
             }
         }
         l.everywhere.retain(|&e| e != m);
@@ -1081,8 +1268,9 @@ impl App {
             return Err("This Space does not exist any more.".into());
         }
         self.arrange();
+        self.redirect(m, to);
         if let Some(key) = from.filter(|_| self.is_member_away(m)) {
-            if self.settings.follow {
+            if self.settings.follow && self.overview.is_none() {
                 return self.go_to_local(to);
             }
             self.hold_front(&key, front);
@@ -1090,6 +1278,24 @@ impl App {
         self.keep_local();
         self.refresh_overview();
         Ok(Outcome::Done)
+    }
+
+    /// A window that waits for another screen: wherever TabSpace stops, it goes to that one.
+    fn redirect(&mut self, m: Member, to: SpaceId) {
+        let Some(l) = &self.local else { return };
+        let (Some(a), Some(screen)) = (l.away.iter().find(|a| Member::Window(a.win) == m), l.monitor_of(to)) else {
+            return;
+        };
+        let from = Monitor::at_rect(a.home);
+        if from.full == screen.full {
+            return;
+        }
+        let r = carry_over(a.home, (from.work, from.dpi), (screen.work, screen.dpi));
+        let normal = r.offset(screen.full.l - screen.work.l, screen.full.t - screen.work.t);
+        for e in self.journal.entries.iter_mut().filter(|e| e.win == a.win) {
+            (e.rect, e.normal) = (r, normal);
+        }
+        self.save_journal();
     }
 
     fn toggle_everywhere(&mut self, m: Member) {
@@ -1185,6 +1391,8 @@ fn relocate(w: Win, to: Rect) -> Rect {
         let edges = w.margins();
         return edges.around(Monitor::at_rect(to).work);
     }
+    // The first request changes its density, and then its size, if the screens differ. The second one has the last word.
+    w.place(to, ZOrder::Keep);
     w.place(to, ZOrder::Keep);
     w.margins().around(to)
 }

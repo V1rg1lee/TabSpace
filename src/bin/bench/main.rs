@@ -1495,6 +1495,7 @@ fn main() {
         ("local-crash", screens::crash),
         ("local-screens", screens::screen_lost),
         ("local-awkward", screens::awkward),
+        ("local-mission", screens::mission_control),
         ("local-measure", screens::measure),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),

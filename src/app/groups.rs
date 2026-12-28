@@ -463,10 +463,13 @@ impl App {
             match why {
                 Why::Destroyed => {}
                 Why::Hidden => w.place(self.groups[g].frame, ZOrder::Keep),
-                Why::Detached | Why::Dissolved | Why::Excluded | Why::Elsewhere => self.reveal(w),
+                // It waits in the same Space, alone: see below.
+                Why::Detached | Why::Dissolved => {}
+                Why::Excluded | Why::Elsewhere => self.reveal(w),
             }
         }
         let Some(g) = self.group_of(w) else { return };
+        let left_there = self.groups[g].away && matches!(why, Why::Detached | Why::Dissolved);
         self.note_departure(w, why);
         self.forget_dragged(w);
         if why == Why::Detached {
@@ -481,8 +484,12 @@ impl App {
         } else if let Some(a) = self.waiting.iter_mut().find(|a| a.gid == Some(gid)) {
             a.remove(w.0);
         }
+        let frame = self.groups[g].frame;
         self.unlink(g, w, why != Why::Destroyed);
         self.release(w);
+        if left_there {
+            self.orphans(gid, frame, &[w]);
+        }
         self.save_session();
     }
 
