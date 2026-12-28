@@ -1361,6 +1361,7 @@ fn main() {
         ("resize", movement::resizing::resize),
         ("composition", movement::composition::composition),
         ("split-measure", movement::composition::split_cost),
+        ("compare-split", movement::composition::compare_split),
         ("drag-switch", dragging::drag_and_switch),
         ("drag-cancel", dragging::drag_cancelled),
         ("drag-change", dragging::drag_and_change),

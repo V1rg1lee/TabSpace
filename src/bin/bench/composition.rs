@@ -740,23 +740,46 @@ pub fn split_cost() -> Check {
 
 fn swept(name: &str, wins: &[Win], seam: bool, pid: u32) -> Check {
     let g = one()?;
-    let area = Monitor::at_rect(g.frame);
     // The bar may be under its window, and must stay in front of the backdrop.
     let ours: Vec<Win> = wins.iter().copied().chain(g.bar).collect();
-    let _backdrop = Backdrop::behind(lowest(&ours), area.work);
-    pause(400);
     let grip = if seam {
         let r = g.split.as_ref().and_then(|s| s.dividers.first()?.rect()).ok_or("no separator")?;
         ((r.l + r.r) / 2, (r.t + r.b) / 2 - 60)
     } else {
         g.empty_point()
     };
-    let line = g.frame.t + 90;
+    let there = || {
+        one().is_ok_and(|g| match &g.split {
+            Some(v) => wins.iter().all(|&w| {
+                let to = v.split.place_of(w, g.frame, v.gap).unwrap_or_default();
+                w.visible_rect().is_some_and(|r| r.close_to(to, 1))
+            }),
+            None => g.aligned(),
+        })
+    };
+    sweep(name, grip, &ours, g.frame, seam, &[pid], there)
+}
+
+/// Holds `grip`, sweeps it from left to right for four seconds, and says what the screen showed of `ours`, which cover
+/// `frame`. `there` tells when everything is in place after the release.
+fn sweep(
+    name: &str,
+    grip: (i32, i32),
+    ours: &[Win],
+    frame: Rect,
+    seam: bool,
+    pids: &[u32],
+    there: impl Fn() -> bool,
+) -> Check {
+    let area = Monitor::at_rect(frame);
+    let _backdrop = Backdrop::behind(lowest(ours), area.work);
+    pause(400);
+    let line = frame.t + 90;
     let mut glance = Glance::open(Rect::new(area.full.l, line, area.full.r, line + 1))?;
     let rest = glance.span().ok_or("nothing on the row")?;
     let width = rest.1 - rest.0;
-    ensure!((width - g.frame.w()).abs() <= 6, "not ready: {width} pixels instead of {}", g.frame.w());
-    let before = compare::usage(&[pid]);
+    ensure!((width - frame.w()).abs() <= 6, "not ready: {width} pixels instead of {}", frame.w());
+    let before = compare::usage(pids);
     let mut hold = dragging::Hold::on(grip);
     hold.by(12, 0, 3);
     let trail: Arc<Mutex<Trail>> = Arc::default();
@@ -795,34 +818,79 @@ fn swept(name: &str, wins: &[Win], seam: bool, pid: u32) -> Check {
     ensure!(seam || most - least > 300, "the group did not follow: {} pixels", most - least);
     let released = Instant::now();
     drop(hold);
-    let there = || {
-        one().is_ok_and(|g| match &g.split {
-            Some(v) => wins.iter().all(|&w| {
-                let to = v.split.place_of(w, g.frame, v.gap).unwrap_or_default();
-                w.visible_rect().is_some_and(|r| r.close_to(to, 1))
-            }),
-            None => g.aligned(),
-        })
-    };
     while !there() {
-        ensure!(released.elapsed().as_secs() < 12, "never in place: {:?}", one());
+        ensure!(released.elapsed().as_secs() < 12, "never in place");
         pause(2);
     }
     let settled = released.elapsed().as_millis();
-    let after = compare::usage(&[pid]);
+    let after = compare::usage(pids);
     println!("    {name}: {} frames, with a hole in {holes}", frames.len());
     println!("      width wrong by (px, middle / 95 % / worst): {}", three(&mut apart));
     if !late.is_empty() {
         println!("      behind the pointer (ms): {}", three(&mut late));
     }
     println!(
-        "      between frames (ms): {}; processor of TabSpace {:.0} ms, {:.1} MB; in place {settled} ms after the release",
+        "      between frames (ms): {}; processor of the product {:.0} ms, {:.1} MB; in place {settled} ms after the release",
         three(frames.get_mut(1..).unwrap_or_default()),
         after.0 - before.0,
         after.1
     );
     pause(500);
     Ok(())
+}
+
+/// The split view of TabSpace and the one of WindowTabs, with the same windows, the same hand and the same instruments:
+/// `BENCH_PRODUCT` and `BENCH_WINDOWTABS` as in `compare`. A tab is held on the right of its group, then the title bar of a
+/// pane is swept, then the separator. Nothing here reads the state of TabSpace, except to form the group.
+pub fn compare_split() -> Check {
+    let is_tabspace = env::var("BENCH_PRODUCT").as_deref() != Ok("windowtabs");
+    let dir = env::temp_dir().join("tabspace-compare");
+    let _ = fs::create_dir_all(&dir);
+    let path = dir.join("test-window0.exe");
+    fs::copy(exe("test-window.exe"), &path).map_err(|e| e.to_string())?;
+    let made: Vec<TestWindow> =
+        ["Alpha", "Beta"].iter().map(|n| TestWindow::with(&path, n, (318, 240, 1284, 560), &[])).collect();
+    let wins: Vec<Win> = made.iter().map(|w| w.win).collect();
+    let p = compare::launch(is_tabspace, &[path])?;
+    PRODUCT.store(p.main.id(), Ordering::Relaxed);
+    if is_tabspace {
+        ensure!(until(|| reliability::control().exists()), "TabSpace did not start");
+        pause(500);
+        order(&format!("group {} {}", wins[0].0, wins[1].0));
+    }
+    pause(3000);
+    let front = if win::foreground() == wins[1] { wins[1] } else { wins[0] };
+    raise(front);
+    pause(500);
+    let (bar, at) = compare::strip(&p.pids, front).ok_or("bar not found")?;
+    let whole = front.visible_rect().ok_or("window lost")?;
+    println!("    bar {at:?}, windows {whole:?}");
+    // The first tab of both products is on the left of the bar.
+    let mut h = dragging::Hold::on((at.l + 90, (at.t + at.b) / 2));
+    h.to((whole.r - 30, (whole.t + whole.b) / 2), 25);
+    pause(900);
+    h.rest();
+    pause(1200);
+    let seen = || -> Option<(Rect, Rect)> {
+        let (a, b) = (wins[0].visible_rect()?, wins[1].visible_rect()?);
+        Some(if a.l < b.l { (a, b) } else { (b, a) })
+    };
+    let (l, r) = seen().ok_or("window lost")?;
+    ensure!(l.r <= r.l && r.l - l.r < 60, "no split view: {l:?} and {r:?}");
+    println!("    side by side, {} px between them", r.l - l.r);
+    let ours: Vec<Win> = wins.iter().copied().chain([bar]).collect();
+    let still = || {
+        // In place once nothing moves for 100 ms, side by side.
+        let Some(a) = seen() else { return false };
+        pause(100);
+        seen() == Some(a) && a.0.t == a.1.t && a.1.l - a.0.r == r.l - l.r
+    };
+    let frame = |(a, b): (Rect, Rect)| Rect::new(a.l, a.t, b.r, a.b);
+    let (a, b) = seen().ok_or("window lost")?;
+    sweep("title bar of the right pane", (b.l + 160, b.t + 14), &ours, frame((a, b)), false, &p.pids, still)?;
+    let (a, b) = seen().ok_or("window lost")?;
+    let seam = ((a.r + b.l) / 2, (a.t + a.b) / 2);
+    sweep("separator", seam, &ours, frame((a, b)), true, &p.pids, still)
 }
 
 pub fn composition() -> Check {

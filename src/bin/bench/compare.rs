@@ -128,6 +128,10 @@ pub fn launch(is_tabspace: bool, guinea: &[PathBuf]) -> Result<Product, String> 
         Command::new(&path).current_dir(dir).spawn()
     }
     .map_err(|e| e.to_string())?;
+    if !is_tabspace {
+        // Left behind by a run that stops, it would take the windows of the next one.
+        close_with_bench(&main);
+    }
     Ok(Product { pids: vec![main.id()], main, is_tabspace })
 }
 

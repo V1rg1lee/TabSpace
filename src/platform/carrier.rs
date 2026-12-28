@@ -17,8 +17,8 @@ use std::time::{Duration, Instant};
 use std::{mem, ptr};
 use windows_sys::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_HIGHEST};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    BeginDeferWindowPos, DeferWindowPos, EndDeferWindowPos, PostMessageW, SWP_NOACTIVATE, SWP_NOOWNERZORDER,
-    SWP_NOZORDER, SetWindowPos,
+    BeginDeferWindowPos, DeferWindowPos, EndDeferWindowPos, PostMessageW, SET_WINDOW_POS_FLAGS, SWP_NOACTIVATE,
+    SWP_NOOWNERZORDER, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos,
 };
 
 /// Longest wait for a common step. Slow applications answer well within it; it is seen once when one is frozen.
@@ -234,6 +234,12 @@ fn urgent() {
 const FLAGS: u32 = SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOZORDER;
 
 /// Waits until every application has moved its window.
+/// A window that keeps its size is not even asked about it: it has less to do before it moves.
+fn flags_for(w: Win, to: Rect) -> SET_WINDOW_POS_FLAGS {
+    let same = w.rect().is_some_and(|r| (r.w(), r.h()) == (to.w(), to.h()));
+    if same { FLAGS | SWP_NOSIZE } else { FLAGS }
+}
+
 fn together(places: &[Place]) {
     // A closed window would make Windows refuse the whole step.
     let there = || places.iter().filter(|(w, _)| w.exists());
@@ -242,7 +248,7 @@ fn together(places: &[Place]) {
         let mut h = BeginDeferWindowPos(places.len() as i32);
         for (w, r) in there() {
             if !h.is_null() {
-                h = DeferWindowPos(h, w.hwnd(), ptr::null_mut(), r.l, r.t, r.w(), r.h(), FLAGS);
+                h = DeferWindowPos(h, w.hwnd(), ptr::null_mut(), r.l, r.t, r.w(), r.h(), flags_for(*w, *r));
             }
         }
         !h.is_null() && EndDeferWindowPos(h) != 0
