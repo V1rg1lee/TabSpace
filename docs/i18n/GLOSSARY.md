@@ -117,3 +117,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | 画面の端 |
 | Draft | 下書き |
 | Complete | 翻訳済み |
+
+## German (de)
+
+| English | Deutsch |
+|---|---|
+| Space | Raum |
+| Workspace | Arbeitsprofil |
+| Group | Gruppe |
+| Tab | Tab |
+| Bar | Tableiste |
+| Split view | Geteilte Ansicht |
+| Pane | Teilfenster |
+| Layout | Anordnung |
+| Command palette | Befehlspalette |
+| Command | Befehl |
+| Switcher | Fensterwechsler |
+| Preview | Vorschau |
+| Rule | Regel |
+| Restore | Wiederherstellen |
+| Guardian | Überwachungsprozess |
+| Independent Spaces | Unabhängige Räume |
+| Spaces of the screens | Räume pro Bildschirm |
+| Pin | Anheften |
+| Hidden bar | Ausgeblendete Tableiste |
+| Hot corner | Aktive Ecke |
+| Edge | Bildschirmrand |
+| Draft | Entwurf |
+| Complete | Vollständig |

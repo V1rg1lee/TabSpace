@@ -1,0 +1,40 @@
+<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+# Bekannte Probleme in 0.6.1-alpha.1
+
+Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem Computer** getestet (Windows 11 Build 26300, zwei Bildschirme mit 120 und 96 dpi). Merken Sie sich die [Schritte zur Wiederherstellung](RECOVERY.md) und speichern Sie Ihre Arbeit wie gewohnt.
+
+## Mögliche Probleme
+
+|  |  |
+|---|---|
+| Fehlende Signatur | Weder das Installationsprogramm noch TabSpace verfügen über ein Zertifikat. SmartScreen kann beim ersten Start warnen, Smart App Control kann den Start verhindern. |
+| Als Administrator ausgeführte Apps | Windows erlaubt TabSpace nicht, ihre Fenster zu verschieben. Sie bleiben daher ausgenommen. |
+| Installationsprogramm | Mit Testfenstern auf GitHub-Rechnern (Windows Server 2025, ein Bildschirm) geprüft. Ein manueller Test unter Windows 11 steht noch aus. |
+| Windows 10, ARM und andere Builds von Windows 11 | Nicht getestet. |
+| Echter Windows-Neustart mit anschließender Wiederherstellung der Gruppen | Nicht getestet. |
+| Windows-Update | Das Verschieben von Gruppen in andere Räume nutzt undokumentierte Windows-Funktionen. Bei Änderungen kann es ausfallen. Tabs funktionieren weiterhin. |
+| TabSpace und Überwachungsprozess enden gleichzeitig | Fenster können bis zur Ausführung von `restore-windows.cmd` oder bis zum nächsten Start außerhalb des sichtbaren Bereichs bleiben. |
+| Unmittelbar nach dem Öffnen des Startmenüs | Ein Klick auf einen Tab innerhalb der ersten Zehntelsekunde kann beim Menü landen. |
+| `Win+→` unmittelbar nach `Win+←` bei einer Gruppe | Manchmal bleibt die Gruppe links. In Tests beobachtet, Ursache unbekannt. Drücken Sie die Tastenkombination erneut. |
+| App über `+` in einer Gruppe öffnen | Bei einem Test öffnete sich das Fenster einmal außerhalb der Gruppe. Ursache unbekannt. |
+| Tableiste reagiert 0,2 s verzögert | Einmal beobachtet, seither nicht mehr. Ursache unbekannt. |
+| Schnelle Größenänderung in der geteilten Ansicht mit vier Teilfenstern | An den Trennlinien ist kurz der Hintergrund zu sehen. Bei Apps mit langsamer Bildschirmausgabe entstehen leere Flächen. |
+| Spiele im Vollbild | Bleiben unberührt. Spiele mit Anti-Cheat-Schutz wurden nicht getestet. |
+| Windows-Sprachausgabe und andere Screenreader | Die Tableiste wird als ein Text vorgelesen, in Mission Control nur das ausgewählte Element. |
+
+## Standardmäßig deaktivierte Funktionen
+
+Diese Funktionen ändern das Verhalten von Windows oder wurden weniger ausgiebig getestet. Sie bleiben aus, bis Sie sie aktivieren. Sie können [jede einzeln wieder abschalten](RECOVERY.md#windows-standard-wiederherstellen).
+
+- **Räume pro Bildschirm** und **eigene Räume für Vollbild-Apps** sind experimentell. Da Windows solche Räume nicht anbietet, bildet TabSpace sie durch Verschieben der Fenster aus dem sichtbaren Bereich nach. Die Taskleiste und Alt+Tab von Windows zeigen weiterhin alle Fenster. Das Trennen eines Bildschirms wurde nur simuliert, das Kabel blieb angeschlossen.
+- **Virtuelle Maschinen** erkennt TabSpace am Programmnamen. **Tests mit echten VirtualBox-, VMware-, Hyper-V- oder Remotesitzungen stehen aus.**
+- **Alt+Tab** über TabSpace und **eine Schaltfläche pro Gruppe** in der Taskleiste.
+- Ecken, Ränder, Gesten, automatische Regeln und Start mit Windows.
+
+## Sprachen
+
+Die Ausgangsversion war nur auf Englisch verfügbar. Die Benutzeroberfläche unterstützt [Übersetzungen](../../../TRANSLATING.md). Für Sprachen mit Schreibrichtung von rechts nach links wird die Anordnung nicht gespiegelt.
+
+## Weitere Informationen
+
+[Kompatibilität nach App](../../COMPATIBILITY.md) · [Status und Prioritäten](../../STATUS.md) · [Messwerte](../../BENCHMARKS.md)
