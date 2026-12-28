@@ -71,7 +71,7 @@ impl Drop for Desktops {
     }
 }
 
-fn find(name: &str) -> Option<Desktop> {
+pub fn find(name: &str) -> Option<Desktop> {
     let full = format!("{PREFIX} {name}");
     Layout::read()?.desktops().iter().find(|d| d.name == full).cloned()
 }

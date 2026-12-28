@@ -3,7 +3,7 @@
 use super::commanding::{asks, cli};
 use super::dragging::Hold;
 use super::reliability::{PanelAllowed, panel, uncovered};
-use super::spaces::{Desktops, PREFIX, arrived};
+use super::spaces::{Desktops, PREFIX, arrived, find};
 use super::*;
 use tabspace::model::split::{Axis, Split};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
@@ -571,6 +571,34 @@ pub fn seen_elsewhere() -> Check {
     asks(&["layout", "close-split"])?;
     ensure!(steady()?.split.is_none(), "still split: {:?}", one());
     Ok(())
+}
+
+/// TabSpace dies halfway through the move of a split group to another Space: every window comes back, where it was before
+/// TabSpace, and neither the bar nor a separator stays.
+pub fn space_crash() -> Check {
+    let desks = Desktops::enter()?;
+    // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
+    unsafe { env::set_var("TABSPACE_FAULT", "slow-move:1") };
+    let s = halves("row");
+    // SAFETY: same as above.
+    unsafe { env::remove_var("TABSPACE_FAULT") };
+    let mut s = s?;
+    let g = one()?;
+    let ours: Vec<Win> = view(&g)?.dividers.iter().copied().chain(g.bar).collect();
+    order(&format!("space {} new {PREFIX} 8", s.a.win.0));
+    let gone = |s: &Set| [&s.a, &s.b, &s.c].iter().filter(|w| w.win.cloaked()).count();
+    ensure!(until(|| gone(&s) == 1), "{} window(s) moved, expected a stop after the first", gone(&s));
+    s.app.0.kill().map_err(|e| e.to_string())?;
+    let _ = s.app.0.wait();
+    let home = desks.home();
+    let back = |w: &TestWindow| w.win.rect() == Some(w.start) && desks.sp.desktop_of(w.win) == home;
+    ensure!(until(|| [&s.a, &s.b, &s.c].into_iter().all(back)), "windows not brought back");
+    ensure!(until(|| ours.iter().all(|w| !w.exists())), "a bar or a separator stayed on the screen");
+    ensure!(until(|| find("8").is_none()), "the desktop of the unfinished move stays");
+    pause(1800);
+    ensure!(gone(&s) == 0, "a window left after the recovery");
+    drop(s);
+    desks.restore()
 }
 
 /// The group goes to another Space and comes back with its layout, even when Windows refuses the move halfway.
