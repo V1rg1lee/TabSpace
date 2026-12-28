@@ -1,0 +1,513 @@
+//! Spaces of each screen, made by TabSpace: what the screens show, the keyboard, the moves, the failures and the way back.
+//!
+//! Only windows of the bench, in a TabSpace of the bench. A screen that goes away is simulated: none is unplugged.
+
+use super::commanding::{asks, cli};
+use super::movement::composition::Glance;
+use super::reliability::write_settings;
+use super::thumbnails::{COLOR, FREEZE, tell};
+use super::*;
+use tabspace::model::geom::Rect;
+use tabspace::model::settings::Settings;
+use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, WM_CHAR, WM_DISPLAYCHANGE};
+
+/// A Space as the TabSpace under test describes it.
+#[derive(Debug, Clone, Default)]
+struct Room {
+    id: u32,
+    screen: Rect,
+    shown: bool,
+    home: bool,
+    /// Number of the window or of the group.
+    members: Vec<isize>,
+}
+
+fn rooms() -> Vec<Room> {
+    let mut out: Vec<Room> = Vec::new();
+    let (mut screen, mut shown) = (Rect::default(), 0);
+    for l in dump().lines() {
+        let get = |k: &str| l.split(' ').find_map(|w| w.strip_prefix(k)).unwrap_or("").to_owned();
+        let word = |n: usize| l.split(' ').nth(n).unwrap_or("").to_owned();
+        if l.starts_with("screen ") {
+            (screen, shown) = (rect(&word(1)), get("shown=").parse().unwrap_or(0));
+        } else if l.starts_with("screen-space ") {
+            let id = word(1).parse().unwrap_or(0);
+            out.push(Room { id, screen, shown: id == shown, home: get("home=") == "true", members: Vec::new() });
+        } else if let (true, Some(r)) = (l.starts_with("screen-member "), out.last_mut()) {
+            r.members.push(word(2).parse().unwrap_or(0));
+        }
+    }
+    out
+}
+
+fn room(id: u32) -> Result<Room, String> {
+    rooms().into_iter().find(|r| r.id == id).ok_or_else(|| format!("no Space {id}"))
+}
+
+/// Spaces of this screen, in order.
+fn on_screen(m: &Monitor) -> Vec<Room> {
+    rooms().into_iter().filter(|r| r.screen == m.full).collect()
+}
+
+fn go(id: u32) -> Check {
+    asks(&["screen-spaces", "switch", &format!("id:{id}")])
+}
+
+fn send(w: Win, to: u32) {
+    order(&format!("to-screen-space {} {to}", w.0));
+}
+
+/// Adds a Space to this screen, and goes back to the first one.
+fn second_space(m: &Monitor) -> Result<(u32, u32), String> {
+    let work = m.work;
+    move_to((work.l + work.r) / 2, work.b - 30);
+    let first = on_screen(m).first().ok_or("the screen has no Space")?.id;
+    asks(&["screen-spaces", "create"])?;
+    let all = on_screen(m);
+    ensure!(all.len() == 2 && all[1].shown, "no new Space: {all:?}");
+    go(first)?;
+    Ok((first, all[1].id))
+}
+
+fn two_screens() -> Result<[Monitor; 2], String> {
+    // The main one first, as TabSpace names them.
+    let all: Vec<Monitor> = tabspace::platform::screens::known().iter().map(|k| k.monitor).collect();
+    match all[..] {
+        [a, b, ..] => Ok([a, b]),
+        _ => Err("two screens are needed".into()),
+    }
+}
+
+fn start(change: impl FnOnce(&mut Settings)) -> Instance {
+    for f in ["groups.txt", "commands.txt", "rules.txt", "screen-spaces.txt", "only-screens"] {
+        let _ = fs::remove_file(state_dir().join(f));
+    }
+    write_settings(|s| {
+        s.screens.on = true;
+        s.screens.every_window = true;
+        change(s);
+    });
+    Instance::again()
+}
+
+fn colour(i: usize) -> u32 {
+    0x20_30c0 + (i as u32) * 0x16_0d00
+}
+
+/// Is the window visible at the middle of this place?
+fn seen_at(r: Rect, c: u32) -> bool {
+    let (x, y) = ((r.l + r.r) / 2, (r.t + r.b) / 2);
+    Glance::open(Rect::new(x, y, x + 1, y + 1)).is_ok_and(|mut g| {
+        let p = g.row()[0] & 0xff_ffff;
+        p == (c & 0xff) << 16 | c & 0xff00 | c >> 16
+    })
+}
+
+fn out(w: Win) -> bool {
+    w.rect().is_some_and(|r| !Monitor::shows(r))
+}
+
+fn at(w: Win, r: Rect) -> bool {
+    w.rect() == Some(r)
+}
+
+/// A window of this colour at a place of a screen.
+fn window(name: &str, m: &Monitor, dx: i32, dy: i32, i: usize) -> TestWindow {
+    let w = TestWindow::new(name, (m.work.l + dx, m.work.t + dy, 420, 340), &[]);
+    tell(&w, COLOR, colour(i));
+    w
+}
+
+/// Each screen changes alone, the keyboard goes where the user is, and choosing a window goes to its Space.
+pub fn switch() -> Check {
+    let [m, n] = two_screens()?;
+    let w: Vec<TestWindow> = vec![
+        window("Room 0", &m, 60, 120, 0),
+        window("Room 1", &m, 560, 120, 1),
+        window("Room 2", &m, 60, 520, 2),
+        window("Room 3", &n, 60, 120, 3),
+        window("Room 4", &n, 60, 520, 4),
+    ];
+    let app = start(|_| {});
+    let (a, b) = second_space(&m)?;
+    let (c, d) = second_space(&n)?;
+    let home: Vec<Rect> = w.iter().map(|w| w.win.rect().unwrap_or_default()).collect();
+    let sees = |i: usize| seen_at(home[i], colour(i));
+    let on = |list: &[usize]| until(|| (0..5).all(|i| sees(i) == list.contains(&i)));
+    send(w[2].win, b);
+    send(w[4].win, d);
+    ensure!(on(&[0, 1, 3]), "sent to other Spaces, still visible: {:?}", rooms());
+    ensure!(out(w[2].win) && out(w[4].win) && w[2].win.visible() && !w[2].win.minimized(), "not put outside");
+
+    click(home[3].l + 150, home[3].t + 200);
+    ensure!(until(|| win::foreground() == w[3].win), "no keyboard on the second screen");
+    go(b)?;
+    ensure!(on(&[2, 3]), "the first screen did not change alone");
+    ensure!(win::foreground() == w[3].win, "the other screen lost the keyboard");
+    go(d)?;
+    ensure!(on(&[2, 4]), "the second screen did not change alone");
+    ensure!(until(|| win::foreground() == w[4].win), "the keyboard did not go to the Space shown: {}", front());
+    go(c)?;
+    ensure!(until(|| win::foreground() == w[3].win), "the last used window has no keyboard: {}", front());
+    go(a)?;
+    ensure!(on(&[0, 1, 3]), "not back");
+    ensure!((0..4).filter(|&i| i != 2).all(|i| at(w[i].win, home[i])), "a window drifted");
+    println!("    each screen alone, keyboard kept and given back");
+
+    // Next and previous, on the screen of the pointer.
+    move_to(m.work.l + 30, m.work.b - 30);
+    asks(&["screen-spaces", "next"])?;
+    ensure!(on(&[2, 3]), "next: {:?}", rooms());
+    asks(&["screen-spaces", "previous"])?;
+    ensure!(on(&[0, 1, 3]), "previous: {:?}", rooms());
+
+    // A window of a hidden Space is chosen, as Alt+Tab or the taskbar would do.
+    win::claim_front();
+    w[4].win.activate();
+    ensure!(on(&[0, 1, 4]), "choosing a window did not go to its Space");
+    ensure!(until(|| win::foreground() == w[4].win), "chosen, without the keyboard: {}", front());
+    pause(700);
+    ensure!(room(a)?.shown && room(d)?.shown, "the Spaces changed again alone: {:?}", rooms());
+    println!("    choosing a window goes to its Space, once");
+
+    // The window in front closes: Windows chooses another one, and no Space changes.
+    go(c)?;
+    let gone = window("Room 5", &m, 560, 520, 5);
+    ensure!(
+        until(|| win::foreground() == gone.win) || {
+            click(m.work.l + 700, m.work.t + 700);
+            true
+        },
+        ""
+    );
+    ensure!(until(|| win::foreground() == gone.win), "the new window has no keyboard");
+    ensure!(until(|| room(a).is_ok_and(|r| r.members.contains(&gone.win.0))), "new window left out");
+    gone.win.request_close();
+    ensure!(until(|| !gone.win.exists()), "it does not close");
+    pause(500);
+    ensure!(room(a)?.shown && room(c)?.shown, "closing a window changed the Space: {:?}", rooms());
+    go(a)?;
+    ensure!(!room(a)?.members.contains(&gone.win.0), "a closed window is still there");
+    println!("    a closed window changes no Space");
+
+    // Minimized: it stays so, and comes back at its place.
+    w[0].win.minimize();
+    ensure!(until(|| w[0].win.minimized()), "not minimized");
+    go(b)?;
+    go(a)?;
+    pause(300);
+    ensure!(w[0].win.minimized(), "a minimized window was opened");
+    w[0].win.unminimize();
+    ensure!(until(|| at(w[0].win, home[0])), "minimized, then elsewhere");
+    // A dialog leaves and comes back with its window.
+    // SAFETY: message understood by our own test window.
+    unsafe { PostMessageW(w[0].win.hwnd(), WM_CHAR, usize::from(b'!'), 0) };
+    let title = win::wide("Dialog");
+    let dialog = || {
+        // SAFETY: zero-terminated name.
+        let d = Win::from_hwnd(unsafe { FindWindowW(std::ptr::null(), title.as_ptr()) });
+        (d.exists() && d.owner() == Some(w[0].win)).then_some(d)
+    };
+    ensure!(until(|| dialog().is_some_and(Win::visible)), "no dialog");
+    let d0 = dialog().ok_or("no dialog")?;
+    let there = d0.rect().unwrap_or_default();
+    go(b)?;
+    ensure!(until(|| out(d0) && out(w[0].win)), "the dialog stayed without its window");
+    go(a)?;
+    ensure!(until(|| at(d0, there)), "the dialog did not come back");
+    d0.request_close();
+    ensure!(until(|| !d0.exists()), "the dialog does not close");
+    println!("    minimized window and dialog follow");
+
+    // Turned off: everything is back, and TabSpace remembers.
+    go(b)?;
+    asks(&["screen-spaces", "disable"])?;
+    ensure!(until(|| (0..5).all(|i| at(w[i].win, home[i]))), "turned off, a window is missing");
+    asks(&["screen-spaces", "enable"])?;
+    ensure!(until(|| out(w[0].win) && at(w[2].win, home[2])), "turned on again, forgotten: {:?}", rooms());
+    drop(app);
+    ensure!(until(|| (0..5).all(|i| at(w[i].win, home[i]))), "quit, a window is missing");
+    let app = Instance::again();
+    ensure!(until(|| out(w[0].win) && at(w[2].win, home[2])), "started again, forgotten: {:?}", rooms());
+    drop(app);
+    ensure!(until(|| (0..5).all(|i| at(w[i].win, home[i]))), "quit again, a window is missing");
+    println!("    off, on, quit and started again: every window at its place");
+    Ok(())
+}
+
+/// Groups, one of them in split view, leave and come back whole, go to the other screen and change while they are away.
+pub fn groups_move() -> Check {
+    let [m, n] = two_screens()?;
+    let w: Vec<TestWindow> = (0..5).map(|i| window(&format!("Room {i}"), &m, 80 + 40 * i, 120, i as usize)).collect();
+    let app = start(|s| s.screens.every_window = false);
+    order(&format!("group {} {} {}", w[0].win.0, w[1].win.0, w[2].win.0));
+    order(&format!("group {} {}", w[3].win.0, w[4].win.0));
+    let of = |w: Win| groups().into_iter().find(|g| g.tabs.iter().any(|t| t.0 == w));
+    ensure!(until(|| groups().len() == 2 && groups().iter().all(GroupView::aligned)), "no groups");
+    order(&format!("select {}", w[0].win.0));
+    pause(300);
+    order(&format!("pane show {} row", w[1].win.0));
+    ensure!(until(|| of(w[0].win).is_some_and(|g| g.split.is_some())), "no split view");
+    pause(400);
+    let places = |list: &[usize]| list.iter().map(|&i| w[i].win.rect().unwrap_or_default()).collect::<Vec<_>>();
+    let (a, b) = second_space(&m)?;
+    let (c, _) = second_space(&n)?;
+    let home = places(&[0, 1, 2]);
+    for round in 0..3 {
+        go(b)?;
+        ensure!(until(|| (0..5).all(|i| out(w[i].win))), "round {round}: a window stayed");
+        let g = of(w[0].win).ok_or("no group")?;
+        ensure!(g.bar.is_some_and(|b| !b.visible()), "the bar stayed");
+        go(a)?;
+        ensure!(until(|| places(&[0, 1]) == home[..2]), "round {round}: {:?} instead of {home:?}", places(&[0, 1]));
+    }
+    ensure!(until(|| of(w[0].win).is_some_and(|g| g.shown)), "no bar");
+    println!("    split view and group: 3 round trips, same places");
+
+    // To the hidden Space, then to the other screen and back: the logical size does not change.
+    send(w[3].win, b);
+    ensure!(until(|| out(w[3].win) && out(w[4].win) && !out(w[0].win)), "the group did not leave alone");
+    go(b)?;
+    ensure!(until(|| !out(w[3].win) && out(w[0].win)), "the group sent there is not seen");
+    pause(500);
+    let first = w[3].win.visible_rect().unwrap_or_default();
+    for round in 0..3 {
+        send(w[3].win, c);
+        ensure!(
+            until(|| of(w[3].win).is_some_and(|g| Monitor::at_rect(g.frame).full == n.full)),
+            "not on the other screen"
+        );
+        pause(500);
+        let r = w[3].win.visible_rect().unwrap_or_default();
+        let want = (first.w() * n.dpi as i32 / m.dpi as i32, first.h() * n.dpi as i32 / m.dpi as i32);
+        ensure!((r.w() - want.0).abs() <= 2 && (r.h() - want.1).abs() <= 2, "round {round}: {r:?} instead of {want:?}");
+        ensure!(of(w[3].win).is_some_and(|g| g.aligned() && g.shown), "round {round}: group not whole");
+        send(w[3].win, b);
+        ensure!(until(|| of(w[3].win).is_some_and(|g| Monitor::at_rect(g.frame).full == m.full)), "not back");
+        pause(500);
+        let r = w[3].win.visible_rect().unwrap_or_default();
+        ensure!(
+            (r.w() - first.w()).abs() <= 2 && (r.h() - first.h()).abs() <= 2,
+            "round {round}: {r:?}, was {first:?}"
+        );
+    }
+    println!("    3 round trips between {} and {} dpi, same size", m.dpi, n.dpi);
+
+    // While away: a tab closes, another one is chosen, the group is dissolved by the end of its application.
+    go(b)?;
+    order(&format!("select {}", w[2].win.0));
+    ensure!(until(|| room(a).is_ok_and(|r| r.shown) && !out(w[2].win)), "choosing a tab did not go to its Space");
+    go(b)?;
+    let mut w = w;
+    w[2].child.kill().map_err(|e| e.to_string())?;
+    pause(400);
+    go(a)?;
+    ensure!(until(|| of(w[0].win).is_some_and(|g| g.tabs.len() == 2 && g.shown) && !out(w[0].win)), "group lost");
+    go(b)?;
+    w[1].child.kill().map_err(|e| e.to_string())?;
+    ensure!(until(|| of(w[0].win).is_none()), "a group of one");
+    pause(300);
+    go(a)?;
+    ensure!(until(|| !out(w[0].win)), "the last window of a group that ended is lost: {:?}", rooms());
+    println!("    changes while away: nothing lost");
+    drop(app);
+    ensure!(until(|| [3, 4].iter().all(|&i: &usize| at(w[i].win, w[i].start))), "quit: a window is not where it was");
+    // Its group ended: as without these Spaces, it keeps the place it had there.
+    ensure!(w[0].win.rect().is_some_and(Monitor::shows), "quit: the window left alone is lost");
+    Ok(())
+}
+
+/// TabSpace is killed with windows away. Its guardian, or `restore` alone, gives them back.
+pub fn crash() -> Check {
+    let [m, n] = two_screens()?;
+    for (what, guard) in [("at rest", true), ("in the middle of a switch", true), ("at rest", false)] {
+        let w: Vec<TestWindow> = (0..6)
+            .map(|i| window(&format!("Room {i}"), if i < 4 { &m } else { &n }, 80 + 60 * (i % 4), 120, i as usize))
+            .collect();
+        if !guard {
+            // SAFETY: only one thread of the bench reads the environment; read by the next TabSpace.
+            unsafe { env::set_var("TABSPACE_FAULT", "no-guardian") };
+        }
+        let mut app = start(|_| {});
+        // SAFETY: same as above.
+        unsafe { env::remove_var("TABSPACE_FAULT") };
+        order(&format!("group {} {}", w[0].win.0, w[1].win.0));
+        ensure!(until(|| one().is_ok_and(|g| g.aligned())), "no group");
+        let (a, b) = second_space(&m)?;
+        let (_, d) = second_space(&n)?;
+        go(b)?;
+        go(d)?;
+        ensure!(until(|| w.iter().all(|w| out(w.win))), "{what}: not all away: {:?}", rooms());
+        if what != "at rest" {
+            tell(&w[2], FREEZE, 600);
+            let _ = cli(&["screen-spaces", "switch", &format!("id:{a}")]);
+        }
+        let _ = app.0.kill();
+        let _ = app.0.wait();
+        if !guard {
+            pause(300);
+            ensure!(w.iter().any(|w| out(w.win)), "something else gave the windows back");
+            let ok = Command::new(exe("tabspace.exe")).arg("restore").status().is_ok_and(|s| s.success());
+            ensure!(ok, "the recovery command failed");
+        }
+        let missing = || w.iter().filter(|w| !at(w.win, w.start)).count();
+        ensure!(until(|| missing() == 0), "{what}, guardian {guard}: {} windows not returned", missing());
+        println!("    killed {what}, {}: 6 of 6 windows returned", if guard { "guardian" } else { "`restore` alone" });
+    }
+    Ok(())
+}
+
+/// A screen goes away, then comes back. Simulated: the bench says which screens are to be believed.
+pub fn screen_lost() -> Check {
+    let [m, n] = two_screens()?;
+    let w = [window("Room 0", &m, 80, 120, 0), window("Room 1", &n, 80, 120, 1), window("Room 2", &n, 80, 520, 2)];
+    for go_back in [false, true] {
+        let app = start(|s| s.screens.go_back = go_back);
+        let (_, _) = second_space(&m)?;
+        let (c, d) = second_space(&n)?;
+        asks(&["screen-spaces", "rename"])?;
+        keys(&[windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE]);
+        send(w[2].win, d);
+        ensure!(until(|| out(w[2].win)), "not away");
+        let believe = |which: &str| {
+            fs::write(state_dir().join("only-screens"), which).map_err(|e| e.to_string())?;
+            super::reliability::tell(WM_DISPLAYCHANGE, 32);
+            pause(1300);
+            Ok::<_, String>(())
+        };
+        believe("1")?;
+        let all = rooms();
+        ensure!(
+            all.iter().all(|r| r.screen == m.full) && all.len() == 4,
+            "the Spaces are not on the screen left: {all:?}"
+        );
+        ensure!(all.iter().filter(|r| r.home).count() == 2, "their screen is forgotten: {all:?}");
+        // The window that was away can still be reached.
+        go(d)?;
+        ensure!(
+            until(|| w[2].win.rect().is_some_and(|r| Monitor::at_rect(r).full == m.full && Monitor::shows(r))),
+            "lost"
+        );
+        believe("12")?;
+        if !go_back {
+            ensure!(rooms().iter().filter(|r| r.home).count() == 2, "moved without asking: {:?}", rooms());
+            asks(&["screen-spaces", "go-back"])?;
+        }
+        ensure!(
+            until(|| [c, d].iter().all(|&s| room(s).is_ok_and(|r| r.screen == n.full && !r.home))),
+            "not back: {:?}",
+            rooms()
+        );
+        go(d)?;
+        ensure!(
+            until(|| w[2].win.rect().is_some_and(|r| Monitor::at_rect(r).full == n.full && Monitor::shows(r))),
+            "not back"
+        );
+        println!("    screen lost and found, Spaces back {}", if go_back { "alone, as set" } else { "on request" });
+        drop(app);
+    }
+    let _ = fs::remove_file(state_dir().join("only-screens"));
+    Ok(())
+}
+
+/// Applications that do not answer, close or open windows at the worst time.
+pub fn awkward() -> Check {
+    let [m, _] = two_screens()?;
+    let mut w: Vec<TestWindow> =
+        (0..4).map(|i| window(&format!("Room {i}"), &m, 80 + 440 * (i % 2), 120 + 380 * (i / 2), i as usize)).collect();
+    let app = start(|_| {});
+    let (a, b) = second_space(&m)?;
+    send(w[2].win, b);
+    send(w[3].win, b);
+    let home: Vec<Rect> = w.iter().map(|w| w.start).collect();
+    ensure!(until(|| out(w[2].win) && out(w[3].win)), "not away");
+    // Busy: it follows once it answers, and nobody waits for it.
+    tell(&w[0], FREEZE, 1500);
+    pause(100);
+    let t = Instant::now();
+    go(b)?;
+    ensure!(until(|| at(w[2].win, home[2])) && t.elapsed().as_millis() < 900, "a busy application delays the others");
+    ensure!(until(|| out(w[0].win)), "it never left");
+    go(a)?;
+    ensure!(until(|| at(w[0].win, home[0])), "it did not come back");
+    // Frozen while it is away, at the time of the return.
+    go(b)?;
+    ensure!(until(|| out(w[1].win)), "not away");
+    tell(&w[1], FREEZE, 2500);
+    pause(100);
+    go(a)?;
+    ensure!(until(|| at(w[1].win, home[1])), "busy at the return, then lost: {:?}", w[1].win.rect());
+    println!("    busy when leaving, busy when returning: follows");
+    // A burst.
+    for n in 0..9 {
+        go(if n % 2 == 0 { b } else { a })?;
+    }
+    ensure!(
+        until(|| at(w[2].win, home[2]) && at(w[3].win, home[3]) && out(w[0].win) && out(w[1].win)),
+        "lost in a burst"
+    );
+    // A window that opens beside another one that is away comes where the user is.
+    let r = w[0].win.rect().unwrap_or_default();
+    let late = TestWindow::new("Late", (r.l, r.t, 400, 300), &[]);
+    win::claim_front();
+    late.win.activate();
+    ensure!(until(|| late.win.rect().is_some_and(Monitor::shows)), "a new window stays outside the screens");
+    ensure!(until(|| room(b).is_ok_and(|x| x.members.contains(&late.win.0))), "not in the Space on screen");
+    // One closes while its Space is away.
+    w[0].child.kill().map_err(|e| e.to_string())?;
+    pause(300);
+    go(a)?;
+    ensure!(until(|| at(w[1].win, home[1])), "the other one did not come");
+    ensure!(!rooms().iter().any(|x| x.members.contains(&w[0].win.0)), "a closed window is remembered");
+    // Every window at once, whatever happens.
+    asks(&["screen-spaces", "show-all"])?;
+    ensure!(
+        until(|| [&w[1], &w[2], &w[3], &late].iter().all(|w| w.win.rect().is_some_and(Monitor::shows))),
+        "show-all left one"
+    );
+    println!("    burst, new window, closed window, everything shown");
+    // An unreadable file: a fresh start, and the old one is kept.
+    drop(app);
+    fs::write(state_dir().join("screen-spaces.txt"), [0xff, 0xfe, 0x00, 0xd8]).map_err(|e| e.to_string())?;
+    let app = Instance::again();
+    ensure!(until(|| !rooms().is_empty()), "no Space after a damaged file");
+    ensure!(state_dir().join("screen-spaces.unreadable").exists(), "the damaged file was thrown away");
+    let _ = fs::remove_file(state_dir().join("screen-spaces.unreadable"));
+    drop(app);
+    Ok(())
+}
+
+/// Time until the screen shows the other Space, with several numbers of windows. Not a check: figures for `BENCHMARKS.md`.
+pub fn measure() -> Check {
+    let [m, _] = two_screens()?;
+    for count in [2_usize, 10, 26, 50] {
+        // The two that are looked at come last, over the others.
+        let w: Vec<TestWindow> =
+            (0..count).map(|i| window(&format!("Room {i}"), &m, 80 + 440 * (i as i32 % 2), 120, i % 2)).collect();
+        let app = start(|_| {});
+        let (a, b) = second_space(&m)?;
+        let last = [count - 2, count - 1];
+        let home = last.map(|i| w[i].start);
+        for i in (1..count).step_by(2) {
+            send(w[i].win, b);
+        }
+        ensure!(until(|| out(w[last[1]].win)), "not away");
+        pause(400);
+        let mut took: Vec<f64> = Vec::new();
+        for n in 0..20 {
+            let shown = usize::from(n % 2 == 0);
+            let to = if shown == 1 { b } else { a };
+            let t = Instant::now();
+            order(&format!("show-screen-space {to}"));
+            while !(seen_at(home[shown], colour(shown)) && !seen_at(home[1 - shown], colour(1 - shown))) {
+                ensure!(t.elapsed().as_millis() < 3000, "a switch never ended");
+            }
+            took.push(t.elapsed().as_secs_f64() * 1000.0);
+            pause(60);
+        }
+        took.sort_by(f64::total_cmp);
+        println!("    {count:2} windows: {:.0} ms (worst {:.0}), start of the order included", took[10], took[19]);
+        drop(app);
+    }
+    Ok(())
+}

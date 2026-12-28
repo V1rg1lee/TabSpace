@@ -58,6 +58,7 @@ mod mission;
 mod movement;
 mod pointing;
 mod reliability;
+mod screens;
 mod shortcuts;
 mod spaces;
 mod splitting;
@@ -1489,6 +1490,12 @@ fn main() {
         ("away-hide", hiding::hide),
         ("away-cloak", hiding::cloak),
         ("away-desktop", hiding::desktop),
+        ("local-switch", screens::switch),
+        ("local-groups", screens::groups_move),
+        ("local-crash", screens::crash),
+        ("local-screens", screens::screen_lost),
+        ("local-awkward", screens::awkward),
+        ("local-measure", screens::measure),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),
     ];
@@ -1498,7 +1505,7 @@ fn main() {
         println!("FAIL  {w}: no scenario with this name");
         std::process::exit(5);
     }
-    let timing = want.iter().any(|w| ["latency", "compare", "instruments"].contains(&w.as_str()));
+    let timing = want.iter().any(|w| ["latency", "compare", "instruments", "local-measure"].contains(&w.as_str()));
     if !timing {
         // The hook delays every click a little: not during a latency measurement.
         watch_user();
