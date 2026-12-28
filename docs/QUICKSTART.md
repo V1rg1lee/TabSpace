@@ -11,10 +11,6 @@ TabSpace is an **alpha, tried on one computer**. Save your work before the first
 
 ## 1. Download
 
-<!-- before the release -->
-> **Not published yet.** The first version will be on the page below. Until then, TabSpace can only be [built from its source](../README.md#get-it).
-<!-- end -->
-
 1. Open the [releases](https://github.com/V1rg1lee/TabSpace/releases). The project publishes its files nowhere else. Take `SHA256SUMS.txt` and one of these, with the same programs inside:
    - `TabSpace-<version>-win-x64-setup.exe`, the **installer**, for most people;
    - `TabSpace-<version>-win-x64-portable.zip`, the **portable** edition, which installs nothing. [Which one?](INSTALL.md)

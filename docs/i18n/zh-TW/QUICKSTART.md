@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version a413ebbe21b1. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
 # 快速入門
 
 從下載到建立第一個群組，大約只要十分鐘，不需要程式設計經驗。
@@ -11,10 +11,6 @@
 TabSpace 目前是 **Alpha 測試版，只在一部電腦上測試過**。第一次試用前，請先儲存工作進度並閱讀[已知問題](KNOWN-ISSUES.md)。
 
 ## 1. 下載
-
-<!-- before the release -->
-> **尚未發布。** 首個版本將在下方的頁面發布。在此之前，只能[從原始程式碼建置](README.md#取得-tabspace) TabSpace。
-<!-- end -->
 
 1. 開啟[版本發布頁面](https://github.com/V1rg1lee/TabSpace/releases)。本專案只在這裡發布檔案。請下載 `SHA256SUMS.txt`，再從下列兩個檔案中選一個，兩者包含相同的程式。
    - `TabSpace-<version>-win-x64-setup.exe` 是**安裝版**，適合大多數使用者。

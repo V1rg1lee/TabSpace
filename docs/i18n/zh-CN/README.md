@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
+<!-- Translation of README.md, version 6ae3c6ff185c. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 徽标" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -36,10 +36,6 @@
 ## 获取 TabSpace
 
 需要 64 位 Windows 11，无需管理员权限或其他组件。
-
-<!-- before the release -->
-> **尚未发布。** 首个版本 0.6.1-alpha.1 正在准备中。在此之前，请按下方说明从源代码构建。
-<!-- end -->
 
 在[版本发布页](https://github.com/V1rg1lee/TabSpace/releases)任选一个文件。两者包含相同的程序。
 

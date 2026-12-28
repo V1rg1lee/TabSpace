@@ -38,10 +38,6 @@ its documentation move, resize and change Space as one. You then find any of the
 
 You need Windows 11, 64 bits. No administrator rights and no other component.
 
-<!-- before the release -->
-> **Not published yet.** The first version, 0.6.1-alpha.1, is being prepared. Until then, build it from the source, below.
-<!-- end -->
-
 From the [releases](https://github.com/V1rg1lee/TabSpace/releases), one of two files, with the same programs inside:
 
 - **Installer**, `TabSpace-<version>-win-x64-setup.exe`: for you only, with shortcuts, the options you choose, updates that keep your settings, and a clean removal.

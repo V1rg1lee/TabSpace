@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
+<!-- Translation of README.md, version 6ae3c6ff185c. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo do TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -36,10 +36,6 @@ Dez janelas abertas e a que você precisa nunca está na frente. O TabSpace reú
 ## Como obter
 
 É preciso ter o Windows 11 de 64 bits. Não são necessários componentes adicionais nem permissões de administrador.
-
-<!-- before the release -->
-> **Ainda não foi publicado.** A primeira versão, 0.6.1-alpha.1, está em preparação. Até lá, compile o programa a partir do código-fonte conforme as instruções abaixo.
-<!-- end -->
 
 Na [página de versões](https://github.com/V1rg1lee/TabSpace/releases), escolha um dos dois arquivos. Ambos contêm os mesmos programas.
 

@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # Problemas conocidos de la versión 0.6.1-alpha.1
 
 Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (Windows 11, compilación 26300, dos pantallas de 120 y 96 ppp). Recuerda [cómo recuperar las ventanas](RECOVERY.md) y guarda tu trabajo como de costumbre.
@@ -9,7 +9,7 @@ Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (W
 |---|---|
 | Programa sin firmar | Ni el instalador ni TabSpace tienen certificado. SmartScreen puede mostrar un aviso al iniciarlos por primera vez y el Control inteligente de aplicaciones puede bloquearlos. |
 | Aplicaciones que se ejecutan como administrador | Windows no permite a TabSpace mover sus ventanas, por lo que quedan excluidas. |
-| Instalador | Verificado con ventanas de prueba en equipos de GitHub (Windows Server 2025, una pantalla). Falta probarlo manualmente en Windows 11. |
+| Instalador | Verificado con ventanas de prueba en equipos de GitHub (Windows Server 2025, una pantalla). Una sola persona lo ha probado manualmente en Windows 11. |
 | Windows 10, ARM y otras compilaciones de Windows 11 | Sin probar. |
 | Restauración de grupos tras un reinicio real de Windows | Sin probar. |
 | Actualización de Windows | Mover un grupo a otro Espacio depende de funciones no documentadas de Windows. Si cambian, podría dejar de funcionar. Las pestañas seguirían funcionando. |

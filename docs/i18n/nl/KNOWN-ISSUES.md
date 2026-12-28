@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # Bekende problemen in 0.6.1-alpha.1
 
 Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **één computer** (Windows 11 build 26300, twee schermen met 120 en 96 dpi). Onthoud [hoe je je vensters terughaalt](RECOVERY.md) en sla je werk zoals gewoonlijk op.
@@ -9,7 +9,7 @@ Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **éé
 |---|---|
 | Niet-ondertekend programma | Het installatieprogramma en TabSpace zelf hebben geen certificaat. SmartScreen kan bij de eerste start waarschuwen en Smart App Control kan beide programma’s blokkeren. |
 | Apps die als administrator worden uitgevoerd | Windows laat TabSpace deze vensters niet verplaatsen. Ze worden overgeslagen. |
-| Installatieprogramma | Gecontroleerd met testvensters op computers van GitHub (Windows Server 2025, één scherm). Nog niet handmatig getest op Windows 11. |
+| Installatieprogramma | Gecontroleerd met testvensters op computers van GitHub (Windows Server 2025, één scherm). Door één persoon handmatig getest op Windows 11. |
 | Windows 10, ARM en andere builds van Windows 11 | Niet getest. |
 | Groepen opnieuw vormen na een echte herstart van Windows | Niet getest. |
 | Een update van Windows | Voor het verplaatsen van groepen naar een andere Ruimte gebruikt TabSpace ongedocumenteerde onderdelen van Windows. Na een wijziging kan het verplaatsen van groepen mislukken. Tabbladen blijven werken. |

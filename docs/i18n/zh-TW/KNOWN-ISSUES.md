@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # 0.6.1-alpha.1 的已知問題
 
 這是 Alpha 測試版，目前只有少數人使用，且只在**一部電腦**上測試過（Windows 11 組建 26300，兩個螢幕分別為 120 和 96 dpi）。請記住[如何還原視窗並結束程式](RECOVERY.md)，並照常儲存工作進度。
@@ -9,7 +9,7 @@
 |---|---|
 | 程式尚未簽署 | 安裝程式和 TabSpace 本身都沒有簽章憑證。首次啟動時，SmartScreen 可能會顯示警告，智慧型應用程式控制也可能會阻擋程式執行 |
 | 以系統管理員身分執行的應用程式 | Windows 不允許 TabSpace 移動這些程式的視窗，因此會略過 |
-| 安裝程式 | 已在 GitHub 的電腦上以測試視窗驗證（Windows Server 2025，單一螢幕），尚未在 Windows 11 上由使用者實際操作測試 |
+| 安裝程式 | 已在 GitHub 的電腦上以測試視窗驗證（Windows Server 2025，單一螢幕），並由一人在 Windows 11 上實際操作測試 |
 | Windows 10、ARM、其他 Windows 11 組建 | 尚未測試 |
 | 實際重新啟動 Windows 後重新組成群組 | 尚未測試 |
 | Windows 更新 | 將群組移至其他空間的功能仰賴 Windows 未公開的介面。介面變更時，此功能可能失效，但分頁仍可使用 |

@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version a413ebbe21b1. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
 # Snelstartgids
 
 In tien minuten van de download naar je eerste groep. Je hoeft niet te kunnen programmeren.
@@ -11,10 +11,6 @@ In tien minuten van de download naar je eerste groep. Je hoeft niet te kunnen pr
 TabSpace is een **alfaversie die op één computer is getest**. Sla je werk op voordat je het programma voor het eerst probeert en lees de [bekende problemen](KNOWN-ISSUES.md).
 
 ## 1. Downloaden
-
-<!-- before the release -->
-> **Nog niet gepubliceerd.** De eerste versie komt op de pagina hieronder. Tot die tijd kun je TabSpace alleen [zelf bouwen met de broncode](README.md#downloaden).
-<!-- end -->
 
 1. Open de [releasepagina](https://github.com/V1rg1lee/TabSpace/releases). Dit is de enige plek waar het project bestanden publiceert. Download `SHA256SUMS.txt` en een van de volgende bestanden. Beide bevatten dezelfde programma’s.
    - `TabSpace-<version>-win-x64-setup.exe` is het **installatieprogramma**, geschikt voor de meeste mensen.

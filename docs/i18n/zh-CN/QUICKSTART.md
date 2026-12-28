@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version a413ebbe21b1. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
 # 快速入门
 
 从下载到创建第一个窗口组只需十分钟，无需编程知识。
@@ -11,10 +11,6 @@
 TabSpace 目前是 **Alpha 版，仅在一台计算机上测试过**。首次试用前请保存工作，并阅读[已知问题](KNOWN-ISSUES.md)。
 
 ## 1. 下载
-
-<!-- before the release -->
-> **尚未发布。** 首个版本将在下方页面发布。在此之前，只能[从源代码构建 TabSpace](README.md#获取-tabspace)。
-<!-- end -->
 
 1. 打开[版本发布页](https://github.com/V1rg1lee/TabSpace/releases)。项目只在此处发布文件。请下载 `SHA256SUMS.txt` 以及以下两个文件中的一个，两者包含相同的程序。
    - `TabSpace-<version>-win-x64-setup.exe` 是**安装程序**，适合大多数用户。

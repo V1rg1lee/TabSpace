@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version a413ebbe21b1. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
 # Início rápido
 
 Do download ao primeiro grupo, você leva cerca de dez minutos. Não precisa saber programar.
@@ -11,10 +11,6 @@ Do download ao primeiro grupo, você leva cerca de dez minutos. Não precisa sab
 O TabSpace é uma **versão alfa testada em um único computador**. Antes de experimentar, salve seu trabalho e leia os [problemas conhecidos](KNOWN-ISSUES.md).
 
 ## 1. Baixar
-
-<!-- before the release -->
-> **Ainda não foi publicado.** A primeira versão estará na página indicada abaixo. Até lá, só é possível [compilar o TabSpace a partir do código-fonte](README.md#como-obter).
-<!-- end -->
 
 1. Abra a [página de versões](https://github.com/V1rg1lee/TabSpace/releases). É o único local onde o projeto publica seus arquivos. Baixe `SHA256SUMS.txt` e um dos dois arquivos a seguir. Ambos contêm os mesmos programas.
    - `TabSpace-<version>-win-x64-setup.exe` é o **instalador**, indicado para a maioria das pessoas.

@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
+<!-- Translation of README.md, version 6ae3c6ff185c. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -36,10 +36,6 @@ Tien vensters open en altijd het verkeerde vooraan? TabSpace zet vensters die bi
 ## Downloaden
 
 Je hebt Windows 11 (64-bits) nodig. Administratorrechten en extra onderdelen zijn niet nodig.
-
-<!-- before the release -->
-> **Nog niet gepubliceerd.** De eerste versie, 0.6.1-alpha.1, is in voorbereiding. Tot die tijd kun je het programma zelf bouwen met de broncode, zoals hieronder beschreven.
-<!-- end -->
 
 Kies op de [releasepagina](https://github.com/V1rg1lee/TabSpace/releases) een van deze twee bestanden. Beide bevatten dezelfde programma’s.
 

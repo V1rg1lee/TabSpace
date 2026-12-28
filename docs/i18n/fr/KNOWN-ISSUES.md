@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
 # Problèmes connus de la version 0.6.1-alpha.1
 
 Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build 26300, deux écrans à 120 et 96 ppp) et compte peu d’utilisateurs. Gardez à l’esprit la [procédure de récupération](RECOVERY.md) et enregistrez votre travail comme d’habitude.
@@ -9,7 +9,7 @@ Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build
 |---|---|
 | Programme non signé | Le programme d’installation et TabSpace n’ont pas de certificat. SmartScreen peut afficher un avertissement au premier lancement et Smart App Control peut bloquer leur exécution. |
 | Applications exécutées en tant qu’administrateur | Windows empêche TabSpace de déplacer leurs fenêtres. Elles sont donc exclues. |
-| Programme d’installation | Testé sur des machines de GitHub (Windows Server 2025, un écran) avec des fenêtres de test. Personne ne l’a encore essayé sous Windows 11. |
+| Programme d’installation | Testé sur des machines de GitHub (Windows Server 2025, un écran) avec des fenêtres de test, puis à la main sous Windows 11 par une seule personne. |
 | Windows 10, ARM et autres builds de Windows 11 | Aucun essai |
 | Redémarrage réel de Windows avec des groupes à reformer | Aucun essai |
 | Mise à jour de Windows | Le déplacement d’un groupe vers un autre Espace dépend d’interfaces non documentées de Windows. Si elles changent, cette fonction peut cesser de fonctionner. Les onglets restent utilisables. |
