@@ -65,6 +65,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `recovery/dressed` | What a window said to the taskbar before, and what must go back | none |
 | `recovery/legacy` | Data of version 0.1.0 | files |
 | `recovery/diary` | Diagnostic log, without window titles | files |
+| `model/text`, `app/locales`, `app/language_page` | Texts of the interface, language files, choice of the language | files |
 | `spaces` | Virtual desktops, in a **helper process** | COM, partly undocumented |
 | `spaces/layout` | List, names and current desktop, and the announcement of their changes | registry |
 | `app/registry` | Grouped windows: identity, hooks, peculiarities | WinEvent |
@@ -411,6 +412,23 @@ what would happen. So Escape, a crash, a lost mouse or an application that close
 **Previews** use DWM thumbnails. Windows composes the picture; TabSpace gets no pixel, stores none, and frees the
 thumbnail with the card.
 
+## Languages
+
+`model/text.rs` holds the texts, `app/locales.rs` finds the files. Everything shown to a person is asked for by key: `tr!("key")`, `tr!("key", name = value)`, `trn!("key", number)`.
+
+- **English is `locales/en.lang`, inside the executable.** It is the reference for the keys, the names between braces and the plurals. Titles and words of the commands are there too.
+- **Another language is a file read at run time**, from `state\locales`, then `locales` beside the program. It is only data: 512 KB at most, UTF-8, read line by line. A wrong line
+  is left out alone, a wrong head refuses the file, and English fills what is missing. The path is made from a checked code, never from a text of a file.
+- **The format is our own, `key = text`.** Fluent and gettext would each bring a dependency, or a parser larger than the need; JSON and TOML have neither comments kept above each
+  text nor errors told by line without a parser of their own. A line for each text is easy to read, to compare in a pull request and to check. Eleven ways of counting are built in.
+- **What programs read does not change**: names of commands, keys of the settings, formats, logs. For `--json`, the sentences said during the request are remembered with their
+  English (`text::record`), and the answer gives the English one.
+- A loaded language stays in memory until the end, so that a text can be kept anywhere: each choice of a language costs the size of its texts.
+- `text::pseudo` makes an invented language, longer and with other alphabets, for the tests only.
+
+`tests/locales.rs` refuses a key that does not exist or is never used, values that do not match, a wrong line in any language, a file that says it is complete and is not, and a broken
+link between documents.
+
 ## Rules that must hold
 
 1. **Journal first.** If the journal cannot be written, no window is touched.
@@ -478,6 +496,8 @@ run together, and the new program can give orders to a running 0.1.0. The format
 35. **The end of a full screen wins over a return.** The whole screen is not a place to go back to.
 36. **Only `model/board` says who belongs to which Space of a screen.** Mission Control, the switcher and the workspaces ask it, and keep no copy.
 37. **What is emulated has another name than what Windows does**, in the interface as in the documents.
+38. **A text of the interface is a whole sentence under a key of `en.lang`**, never pieces put together, and never read again by the program: no decision depends on what is shown.
+39. **No language file can prevent the start**, start something or name a path.
 
 ## Dependencies
 

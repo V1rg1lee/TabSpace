@@ -1,0 +1,35 @@
+# Glossary
+
+One word for one thing, in the program and in the guides. Choose the word of your language once, write it at the end of this page, and keep it everywhere.
+
+| English | What it is | Translate? |
+|---|---|---|
+| **Space** | a virtual desktop of Windows, or a Space of one screen made by TabSpace: a **place** where windows are now | yes. Prefer the word for a place, not the one Windows uses for its desktops. Capital letter if your language allows it |
+| **Workspace** | a **saved description** of applications and their places, kept under a name, restored later. It is not a place, and it holds no window | yes, with a word **clearly different from Space**. This is the most common mistake |
+| **Group** | a frame that gathers windows under one bar | yes |
+| **Tab** | one window of a group, or its place in the bar | yes, with the word that browsers use |
+| **Bar** | the strip that holds the tabs | yes |
+| **Split view** | several tabs of a group visible at once | yes |
+| **Pane** | one of the parts of a split view | yes |
+| **Layout** | how the panes are arranged | yes |
+| **Mission Control** | the screen that shows every Space, group and window | **no**, product name |
+| **Command palette** | the field where the name of a command is typed | yes |
+| **Command** | something TabSpace can do. It has a name for programs (`tabs.next`, never translated) and a title (translated) | the title only |
+| **Switcher** | list of groups and windows, the last used first | yes |
+| **Preview** | small live picture of a window; or, for a workspace, what a restoration would do | yes, two words if your language needs them |
+| **Rule** | what to do with a new window | yes |
+| **Restore** | put a workspace, a group or windows back | yes |
+| **Guardian** | the second process that puts windows back after a crash | yes, or keep it: rarely shown |
+| **Independent Spaces**, **Spaces of the screens** | the option that gives each screen its own Spaces | yes |
+| **Pin** | keep a tab at the start of the bar; not the taskbar | yes, with the word that browsers use |
+| **Hidden bar** | a bar shown under the pointer only | yes |
+| **Hot corner**, **edge** | parts of the screen that start a command | yes |
+| **Draft**, **complete** | states of a translation | yes |
+
+Kept as they are: TabSpace, Windows, Mission Control, Alt+Tab, Explorer, SmartScreen, VirtualBox, VMware, Hyper-V, GitHub, names of keys, of commands and of files.
+
+Tone: short sentences that say what happens, without blame, exclamation marks or technical words. Speak to the user as Windows does in your language, always in the same way.
+
+## Words chosen
+
+One section for each language, once it exists: Space, Workspace, Group, Tab, Split view, Pane, Command palette, Switcher, Rule.

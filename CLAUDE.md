@@ -10,7 +10,10 @@ names (variables, functions, types, modules, files), comments, documentation, te
 configuration keys, logs, error messages, user interface text, commit messages, branch names, pull requests,
 GitHub Actions workflows, release notes. English is the application's default language.
 
-The only French is the conversation with the owner: explanations, summaries, questions and reports to them are
+Exceptions: the translations, `locales/<code>.lang` and `docs/i18n/<code>/`, see `TRANSLATING.md`. A new text of the interface goes in `locales/en.lang` and is asked for with
+`tr!` or `trn!`; `cargo test --test locales` checks both.
+
+The only French otherwise is the conversation with the owner: explanations, summaries, questions and reports to them are
 always in French.
 
 Renaming a configuration key or a persisted file requires a migration that keeps existing installations working,
@@ -38,6 +41,7 @@ and a test for it.
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
+cargo test --test locales   # languages and links between documents
 .\build.ps1            # optimized build, executables copied here
 .\run-tests.ps1 quick  # scenarios on real windows; do not touch the mouse
 ```
