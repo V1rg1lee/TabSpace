@@ -1,205 +1,176 @@
-<img src="assets/tabspace.svg" alt="" width="96">
+<p align="center"><img src="assets/tabspace.svg" alt="TabSpace logo" width="104"></p>
 
-# TabSpace
+<h1 align="center">TabSpace</h1>
 
-Lightweight workspace manager for Windows 11: it gathers the windows of any applications in groups with tabs, and arranges them on your Spaces. Free and open source, under
-the [MIT license](LICENSE).
+<p align="center"><b>Bring order to your Windows desktop.</b><br>
+Tabs for any window, split view, Mission Control and Spaces for each screen, in one small native program.</p>
 
-![Mission Control: the Spaces at the top, the groups and windows of the selected one below](docs/images/mission-control.gif)
+<p align="center">
+<a href="docs/QUICKSTART.md#what-you-need"><img alt="Windows 11, 64 bits" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
+<a href="ARCHITECTURE.md"><img alt="Written in Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
+<a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
+<a href="docs/KNOWN-ISSUES.md"><img alt="State: alpha" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
+</p>
 
-**Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, or on request a [Space of one screen](docs/SCREEN-SPACES.md); a group is a frame with a bar, a tab is a window.
+<p align="center">
+<a href="#get-it"><b>Get it</b></a> · <a href="docs/QUICKSTART.md"><b>Quick start</b></a> · <a href="docs/USER_GUIDE.md"><b>User guide</b></a> · <a href="docs/KNOWN-ISSUES.md">Known issues</a> · <a href="#read-next">All the guides</a>
+</p>
 
-Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
-applications stay open and go back to their place.
+<!-- Languages: a line "English · Français…" goes here, only for the translated README that exist. See docs/i18n/TRANSLATION_TASK.md, "Links". -->
 
-> **Alpha.** Version 0.6.1-alpha.1 was tried on one computer only. Read the [known issues](docs/KNOWN-ISSUES.md), and learn the way out first: **`Ctrl+Alt+Shift+Q`** puts
-> every window back and quits. [Recovery](docs/RECOVERY.md).
+![Demonstration: a terminal dropped on a group becomes a tab, two tabs shown side by side, a window dragged to another Space in Mission Control, each of two screens changing Space alone, a saved workspace put back from the command palette](docs/images/tabspace.gif)
+
+*The real program, on two screens, at its real speed. [As a video](docs/images/tabspace.mp4).*
+
+Ten windows open, and always the wrong one in front. TabSpace puts the windows that belong together under one bar, **whatever the application**: your editor, its terminal and
+its documentation move, resize and change Space as one. You then find any of them by its name, or see everything on one screen.
+
+- **Your windows stay ordinary windows.** Nothing is injected into them, attached to another program, or run as administrator. Quit TabSpace, and they go back to their place.
+- **It is light.** One Rust program of 2 MB, about 7 MB of private memory with a group, and no measurable work at rest. [Figures](#light-with-figures).
+- **It keeps to itself.** No installation, no account, no network code, no telemetry.
+
+> **Alpha.** Tried on one computer only. Learn the way out first: **`Ctrl+Alt+Shift+Q`** puts every window back and quits.
+> Then read the [known issues](docs/KNOWN-ISSUES.md).
+
+## Get it
+
+You need Windows 11, 64 bits. No administrator rights and no other component.
+
+<!-- before the release -->
+> **Not published yet.** The first archive, 0.6.1-alpha.1, is being prepared. Until then, build it from the source, below.
+<!-- end -->
+
+**Archive.** Take `TabSpace-<version>-win-x64.zip` from the [releases](https://github.com/V1rg1lee/TabSpace/releases), extract it in a folder of your own, and start `tabspace.exe`.
+The [quick start](docs/QUICKSTART.md) goes through each step, with the check of the file and the warning of Windows about programs that are not signed.
+
+**Source.** With Git, Rust 1.88 or later and the C++ tools of Visual Studio:
+
+```powershell
+git clone https://github.com/V1rg1lee/TabSpace.git
+cd TabSpace
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+.\tabspace.exe
+```
+
+An icon appears near the clock. To remove TabSpace, quit it and delete its folder.
 
 ## What it does
 
+### Tabs for any window
+
+`Ctrl+Alt+G` gathers windows under one bar. Drop a window on the bar to add it, drag a tab away to take it out. Pin, name, color and sort the tabs, rest on one to preview it, choose
+several to move them together. [Tabs](docs/TABS.md)
+
+![A terminal dropped on the bar of a group that holds an editor and a history: a card says where it will go](docs/images/real-tabs.png)
+
+### Split view
+
+Two to four tabs of a group visible at once, in a row or a column, with separators to drag. The group still moves as one. [Split view](docs/LAYOUTS.md)
+
+![An editor and a terminal side by side under the same bar](docs/images/real-split.png)
+
+### Mission Control
+
+`Ctrl+Alt+M`: every Space, group and window on one screen, with live pictures. Type to search, drag a group to another Space. [What it can do](docs/USER_GUIDE.md#mission-control)
+
+| Everything on one screen | From one Space to another |
+|---|---|
+| ![Mission Control: the Spaces at the top, a group and a window below](docs/images/real-mission.png) | ![A window on its way to another Space, with a card that says where it will go](docs/images/real-mission-drag.png) |
+
+### A set of Spaces for each screen
+
+Windows changes desktop on every screen at once. With this option, **one screen goes to another Space while the other keeps its own**. Off at first, and experimental.
+[Guide and limits](docs/SCREEN-SPACES.md)
+
+![Two screens: the main one went to the Space "Research", the other did not change](docs/images/real-screens.png)
+
+| | Desktops of Windows | Spaces of the screens |
+|---|---|---|
+| Made by | Windows; TabSpace moves groups between them | TabSpace, beside the desktops of Windows |
+| Changes | all the screens together | one screen alone, or all if you link them |
+| Go there with | four fingers, `Win+Ctrl+arrows`, Task View | Mission Control, the palette, shortcuts or gestures of your choice |
+| Taskbar, Alt+Tab of Windows | list the windows of the present desktop | list every window. Choosing one goes to its Space |
+
+### Workspaces
+
+Save the groups, places and layouts of a project under a name, and put them back another day. TabSpace shows first what will move. It starts a missing application only if you ask,
+closes nothing, and can undo. [Workspaces](docs/WORKSPACES.md)
+
+![What a restoration will do, shown before anything moves](docs/images/real-workspace.png)
+
+### Everything from the keyboard
+
+`Ctrl+Alt+P` finds commands, tabs, groups, Spaces and workspaces by their name. `Ctrl+Alt+S` switches between groups and windows. Every shortcut can be changed, and scripts have a
+[command line](docs/CLI.md). [Commands](docs/COMMANDS.md)
+
+| Command palette | Shortcuts |
+|---|---|
+| ![Command palette, with a saved workspace found by its name](docs/images/real-palette.png) | ![Page where every shortcut can be changed](docs/images/shortcuts-light.png) |
+
+### On request
+
+Off until you turn them on, each with a button to go back:
+
+- **`Alt+Tab` by group** and **one taskbar button for each group**. [Guide](docs/INTEGRATION.md)
+- **Corners and edges of the screen, gestures of the mouse**. [Inputs](docs/INPUTS.md), [touchpad](docs/GESTURES.md)
+- **Rules** for new windows: "terminals join the group *Development*". [Rules](docs/WORKSPACES.md)
+- **A Space for a full screen**, meant for virtual machines too. **No real virtual machine was tried**: only a simulated one. [Details](docs/VIRTUAL-MACHINES.md)
+
+## Four words
+
 | | |
 |---|---|
-| [Tabs](docs/TABS.md) | windows of any applications under one bar: dragged, pinned, named, colored, sorted, previewed |
-| [Split view](docs/LAYOUTS.md) | two to four tabs of a group visible at once |
-| [Mission Control](#mission-control) | every Space, group and window on one screen, with search and drag and drop |
-| [Workspaces](#workspaces) | applications and their places saved under a name, and put back later |
-| [Command palette](#commands), [command line](docs/CLI.md) | everything by its name, or from a script |
-| [Switcher, Alt+Tab, taskbar](#switcher) | groups known by both, on request |
-| [Spaces of the screens](#a-space-for-each-screen) | each screen changes alone, and full screens get a Space, on request. Experimental |
-| [Languages](TRANSLATING.md) | English today. A language is one text file, added without compiling |
-
-## Install
-
-**From an archive**: `TabSpace-<version>-win-x64.zip` on the page of the [releases](https://github.com/V1rg1lee/TabSpace/releases), if there is one already. Extract it in a folder of
-your own and start `tabspace.exe`. Then follow the [quick start](docs/QUICKSTART.md).
-
-**From the source**, with Git, Rust 1.88 or later and the C++ tools of Visual Studio:
-
-```powershell
-git clone https://github.com/V1rg1lee/TabSpace.git "$env:USERPROFILE\Documents\TabSpace"
-```
-
-Build, from that folder:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-Start, from any folder (if the project is in `Documents\TabSpace`):
-
-```powershell
-& "$env:USERPROFILE\Documents\TabSpace\tabspace.exe"
-```
-
-An icon appears near the clock. No administrator rights, nothing installed in Windows: to uninstall, quit
-TabSpace, then delete this folder. TabSpace starts with Windows only if you ask for it in its menu: turn that off first.
-
-## Use
-
-| Action | Effect |
-|---|---|
-| `Ctrl+Alt+G`, or click the icon | choose the windows to gather (arrows, Space, Enter, Escape) |
-| Click a tab, `Ctrl+Alt+→` / `Ctrl+Alt+←` | change tab |
-| Drop a tab on **another bar** | move it to that group |
-| Hold a tab over its own window, near a side | [split view](#split-view): several tabs visible at once |
-| Drop a tab **anywhere else** | separate window again, at its original size |
-| Drag the title bar of the window, or the empty part of the bar | move the whole group |
-| Drop a window on a bar, or `+` | add it to the group, where the mark shows |
-| **`Ctrl+Alt+P`** | [command palette](#commands): type what you want to do, or where to go |
-| **`Ctrl+Alt+M`**, or the menu of the icon | [Mission Control](#mission-control) |
-| **`Ctrl+Alt+S`** | [switcher](#switcher): groups and windows, the last used first |
-| Right-click the icon | [workspaces and rules](#workspaces), settings, restore the last dissolved group |
-| **`Ctrl+Alt+Shift+Q`** | **put everything back and quit** |
-
-**[User guide](docs/USER_GUIDE.md)**: every action, shortcut and setting.
-
-![A tab carried from one group to another](docs/images/move-dark.png)
-
-| Drop it away from any bar | Join two groups |
-|---|---|
-| ![A detached tab](docs/images/detach-light.png) | ![Two groups about to be merged](docs/images/merge-dark.png) |
-
-## Split view
-
-Two to four tabs of a group visible at once, side by side or one above the other. They move, resize, minimize and change Space
-as one group, and the layout is remembered. Right-click a tab > **Split view**, or hold a tab near a side of its window.
-
-![A tab dropped on the right of its group, the separator, three tabs, one above the other](docs/images/split.gif)
-
-**[Split view: the complete guide](docs/LAYOUTS.md)**.
-
-## Commands
-
-| `Ctrl+Alt+P`: everything by its name | Every shortcut on one page |
-|---|---|
-| ![Command palette](docs/images/palette-light.png) | ![Page of the shortcuts](docs/images/shortcuts-light.png) |
-
-- The palette finds commands, open tabs, groups, Spaces and saved workspaces. [All the commands](docs/COMMANDS.md).
-- **Keyboard shortcuts…** in the menu of the icon: change any of them, or give one to a workspace, a Space or a group. Conflicts are told before saving.
-- **Corners, edges and gestures…**: what the mouse can start, all off at first, and the applications to leave alone. [Guide](docs/INPUTS.md).
-- From a terminal or a script, while TabSpace runs: `.\tabspace-cli.exe tabs next`. [Command line](docs/CLI.md).
-
-## Switcher
-
-`Ctrl+Alt+S`: one tile for each group, one for each other window, the last used first. Arrows go into the tabs, `Enter` goes there, `Escape` changes nothing.
-
-![The switcher, open on the tabs of a group](docs/images/switcher-light.png)
-
-Two options, **off until you ask for them** in **Switcher and Windows…**:
-
-- `Alt+Tab` opens this switcher instead of the one of Windows;
-- a group has **one button in the taskbar**, with its name and its icon. Windows does the grouping; what it allows and what it does not is in the guide.
-
-One button gives both back to Windows. A group can also have an icon. [Guide](docs/INTEGRATION.md).
-
-## Mission Control
-
-`Ctrl+Alt+M` shows everything on one screen: the Spaces at the top, and below them the groups of the selected Space, their
-tabs, and the windows that are in no group. The pictures are live.
-
-| Search | A group on its way to another Space |
-|---|---|
-| ![Search results with a large preview](docs/images/mission-control-search-light.png) | ![A group dropped on a Space](docs/images/mission-control-drag-dark.png) |
-
-Still pictures: [dark](docs/images/mission-control-dark.png), [light](docs/images/mission-control-light.png).
-
-[What the mouse and the keyboard do there](docs/USER_GUIDE.md#mission-control).
-
-## Workspaces
-
-Save a Space, several, or one group under a name, then find everything again later: which applications together, in which order, where.
-
-| What will happen is shown first | Optional rules for new windows |
-|---|---|
-| ![Preview of a restoration](docs/images/workspace-preview-light.png) | ![List of the automatic rules](docs/images/rules-light.png) |
-
-- **Workspaces…** in the menu of the icon or in Mission Control: save, restore, rename, duplicate, delete, import, export.
-- Windows that are open are reused. What is missing starts only if you ask, without any document, and nothing is ever closed.
-- A restoration can be cancelled, then undone.
-- **Automatic rules** are off until you make one: "new terminals join the group *Development*", "mail opens on the Space *Communication*". They look at a
-  window once, when it opens, and never act against you afterwards.
-- No title, document, address or command line is saved.
-
-Everything is explained in [Workspaces](docs/WORKSPACES.md); the files are described in [Format](docs/PROFILES.md).
-
-## Spaces
-
-| Move a group | Go from one Space to another |
-|---|---|
-| ![Menu of a tab, open on the list of Spaces](docs/images/space-menu-dark.png) | ![List of the Spaces with their groups](docs/images/navigator-dark.png) |
-
-Four fingers, `Win+Ctrl+arrows` and the Task View work as usual: groups and bars follow. This part relies on undocumented interfaces of Windows: if an update breaks them, moving
-and creating stop, tabs go on. [More](docs/USER_GUIDE.md#spaces).
-
-### A Space for each screen
-
-Windows changes desktop on every screen at once. With this option, off by default, **each screen goes from one Space to another alone**: icon > **Spaces of the screens…**
-
-![The Spaces of two screens in Mission Control](docs/images/screen-spaces-dark.png)
-
-These Spaces are made by TabSpace, not by Windows: they work beside the desktops of Windows and replace nothing. The windows of the others wait outside the
-screens, and come back whatever happens. The taskbar and Alt+Tab of Windows still list them: choosing one goes to its Space.
-
-An application in full screen can get its own Space, a virtual machine too: one shortcut between it and the rest, without leaving the full screen.
-
-[Guide, with the limits](docs/SCREEN-SPACES.md) · [Virtual machines and remote sessions](docs/VIRTUAL-MACHINES.md)
-
-No real virtual machine was tried yet: only a simulated one.
+| **Tab** | one window, seen in a bar |
+| **Group** | windows under one bar, which move together |
+| **Space** | where groups and windows are: a desktop of Windows, or a [Space of one screen](docs/SCREEN-SPACES.md) |
+| **Workspace** | what you saved under a name, to put it back later: a file, not a place |
 
 ## If something goes wrong
 
-If TabSpace crashes, a second process, the guardian, puts the windows back. If both stop, the next start does it.
-To return everything by hand:
+To show one tab, TabSpace keeps the other windows of the group **just outside the screens**. They are not closed, minimized or hidden. That is why the way back matters:
 
-```powershell
-.\tabspace.exe restore
-```
+| | |
+|---|---|
+| You quit, or press `Ctrl+Alt+Shift+Q` | every window comes back |
+| TabSpace crashes | a second process, the guardian, puts the windows back within a few seconds |
+| Both stop at the same instant | windows can stay out of sight **until** you double-click `restore-windows.cmd` or start TabSpace again |
 
-or double-click `restore-windows.cmd` in the archive. The [recovery guide](docs/RECOVERY.md) goes from the simplest to the last resort.
+These cases are tested with windows made for it, on one computer. No program can promise more than that: save your work as usual. [Recovery, step by step](docs/RECOVERY.md)
 
-`state\diagnostic.log` tells the life of the grouped windows, without their title. If a window disappears, keep
-this file: it says whether TabSpace had asked it to close.
+## Light, with figures
 
-## Test
+One group of three windows, on one computer, on 28 December 2026. Two runs each, in turn.
 
-The bench really clicks: do not touch the mouse or the keyboard. It waits until the PC is unused and refuses to
-click outside its own windows.
+| | TabSpace 0.5.4 | WindowTabs 2026.11.20 |
+|---|---|---|
+| Private memory | 6.7 / 6.8 MB | 39.1 / 39.4 MB |
+| Click on a tab to the window active, median | 9.5 / 9.0 ms | 25.7 / 26.0 ms |
+| Click on a tab to the pixels on the screen, median | 45.7 / 45.7 ms | 177 / 175 ms |
+| Split view, moved by the title bar of a pane: distance between them, 95 % | 22 / 22 px | **14 / 14 px** |
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run-tests.ps1 quick
-```
-
-Run it from this folder. Other series: `integration`, `commands`, `tabs`, `drag`, `crashes`, `groups`, `desktops`, `mission`, `workspaces`, `integration`, `split`, `screens`, `all`.
+Read them with care. They come from an earlier version, not from 0.6.1-alpha.1, which was measured [against 0.6.0 only](docs/BENCHMARKS.md#languages-061-alpha1) (7.0 MB, 47.5 and
+48.3 ms to the pixels). [WindowTabs](https://github.com/leafOfTree/WindowTabs) has functions that TabSpace does not, and its .NET runtime counts in its memory. Another computer will give other figures.
+[Method and every result](docs/BENCHMARKS.md)
 
 ## Read next
 
-**To use it**: [Quick start](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Recovery](docs/RECOVERY.md) · [Known issues](docs/KNOWN-ISSUES.md) · [Tabs](docs/TABS.md) · [Split view](docs/LAYOUTS.md) · [Workspaces](docs/WORKSPACES.md) · [Spaces of the screens](docs/SCREEN-SPACES.md) · [Virtual machines](docs/VIRTUAL-MACHINES.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Inputs](docs/INPUTS.md) · [Gestures](docs/GESTURES.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md)
+| To use it | |
+|---|---|
+| Begin | [Quick start](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Recovery](docs/RECOVERY.md) · [Known issues](docs/KNOWN-ISSUES.md) |
+| Arrange | [Tabs](docs/TABS.md) · [Split view](docs/LAYOUTS.md) · [Workspaces and rules](docs/WORKSPACES.md) · [Spaces of the screens](docs/SCREEN-SPACES.md) · [Virtual machines](docs/VIRTUAL-MACHINES.md) |
+| Control | [Commands](docs/COMMANDS.md) · [Shortcuts, corners, edges](docs/INPUTS.md) · [Touchpad](docs/GESTURES.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Command line](docs/CLI.md) |
 
-**About the project**: [Status](docs/STATUS.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measurements](docs/BENCHMARKS.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Ready for an alpha?](docs/READINESS.md)
+| About the project | |
+|---|---|
+| State | [Status](docs/STATUS.md) · [Compatibility](docs/COMPATIBILITY.md) · [Measurements](docs/BENCHMARKS.md) · [Ready for an alpha?](docs/READINESS.md) |
+| Inside | [Architecture](ARCHITECTURE.md) · [Format of the workspaces](docs/PROFILES.md) |
+| Time | [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) |
 
 ## Take part
 
-[How to contribute](CONTRIBUTING.md) · [Translate](TRANSLATING.md) · [Report a security problem](SECURITY.md) · [Open an issue](https://github.com/V1rg1lee/TabSpace/issues/new/choose)
+[Report a problem or an idea](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Contribute, build and test](CONTRIBUTING.md) · [Report a security problem](SECURITY.md)
+
+**Translate it**: the interface is English today, and a language is one text file, added without compiling. [How to translate](TRANSLATING.md)
 
 ## License
 

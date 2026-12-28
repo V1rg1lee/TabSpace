@@ -36,15 +36,30 @@ Everything the mouse, the keyboard and the settings can do. To begin: [Quick sta
 
 **[Tabs: the complete guide](TABS.md)** · [Split view](LAYOUTS.md)
 
+| Rest on a tab: a preview | Drop a tab on another bar |
+|---|---|
+| ![The preview of a tab that is behind](images/preview-dark.png) | ![A tab carried from one group to another, with a card that says where it will go](images/move-dark.png) |
+
 A small card follows the pointer during a drag and says what the release will do. Until then, nothing has changed.
 
 While a group is moved or resized, only the active window is on screen. The others wait outside the screens and
 come back under it when the mouse is released.
 
+## Words
+
+| | |
+|---|---|
+| **Tab** | one window, seen in a bar |
+| **Group** | windows under one bar, which move together |
+| **Space** | where groups and windows are: a virtual desktop of Windows or, with [an option](SCREEN-SPACES.md), a set of Spaces that TabSpace makes for each screen |
+| **Workspace** | what you saved under a name, to [put it back later](WORKSPACES.md): a file, not a place |
+
 ## Mission Control
 
 `Ctrl+Alt+M` shows everything on one screen: the Spaces at the top, and below them the groups of the selected Space, their
 tabs, and the windows that are in no group. The pictures are live.
+
+![Mission Control: the Spaces at the top, a group with two visible tabs and a window below](images/real-mission.png)
 
 | Action | Effect |
 |---|---|
@@ -62,6 +77,10 @@ tabs, and the windows that are in no group. The pictures are live.
 | Right-click a tab, `Shift+F2` | the menu of the tab; give it a name |
 | `F2`, `Delete` twice | rename a Space or a group; remove a Space, only if it is empty and not on screen |
 | `Escape` | cancel the drag, then clear the search, then close: nothing has changed |
+
+| Carry a window to another Space | Join two groups |
+|---|---|
+| ![A window on its way to another Space, with a card that says where it will go](images/real-mission-drag.png) | ![A group carried onto another one](images/mission-control-join-light.png) |
 
 It opens on the screen of the pointer. Closed, nothing of it runs. An application that forbids screen capture shows its icon
 instead of a picture, and opens like the others. To open it with three fingers: [Gestures](GESTURES.md).
