@@ -18,7 +18,7 @@
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · 日本語 · <a href="../de/README.md">Deutsch</a></p>
+<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · 日本語 · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a></p>
 <!-- end of the languages -->
 
 ![操作例。ターミナルをグループにドロップしてタブにし、2 つのタブを左右に表示。Mission Control でウィンドウを別のスペースに移し、2 画面のスペースを個別に切り替えてから、コマンドパレットで保存済みの作業プロファイルを復元します。](../../images/tabspace.gif)

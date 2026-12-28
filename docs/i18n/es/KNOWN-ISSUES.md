@@ -1,0 +1,40 @@
+<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+# Problemas conocidos de la versión 0.6.1-alpha.1
+
+Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (Windows 11, compilación 26300, dos pantallas de 120 y 96 ppp). Recuerda [cómo recuperar las ventanas](RECOVERY.md) y guarda tu trabajo como de costumbre.
+
+## Qué puede salir mal
+
+|  |  |
+|---|---|
+| Programa sin firmar | Ni el instalador ni TabSpace tienen certificado. SmartScreen puede mostrar un aviso al iniciarlos por primera vez y el Control inteligente de aplicaciones puede bloquearlos. |
+| Aplicaciones que se ejecutan como administrador | Windows no permite a TabSpace mover sus ventanas, por lo que quedan excluidas. |
+| Instalador | Verificado con ventanas de prueba en equipos de GitHub (Windows Server 2025, una pantalla). Falta probarlo manualmente en Windows 11. |
+| Windows 10, ARM y otras compilaciones de Windows 11 | Sin probar. |
+| Restauración de grupos tras un reinicio real de Windows | Sin probar. |
+| Actualización de Windows | Mover un grupo a otro Espacio depende de funciones no documentadas de Windows. Si cambian, podría dejar de funcionar. Las pestañas seguirían funcionando. |
+| TabSpace y su proceso de protección se detienen a la vez | Las ventanas pueden quedar fuera de la pantalla hasta que ejecutes `restore-windows.cmd` o vuelvas a iniciar TabSpace. |
+| Justo después de abrir el menú Inicio | Si haces clic en una pestaña en la primera décima de segundo, el menú puede recibir el clic. |
+| `Win+→` justo después de `Win+←` en un grupo | A veces el grupo se queda a la izquierda. Se ha observado en las pruebas y se desconoce la causa. Vuelve a pulsar el atajo. |
+| Abrir una aplicación en un grupo desde `+` | En una prueba, la ventana se abrió fuera del grupo. Se desconoce la causa. |
+| Retraso de 0,2 s en la barra de pestañas | Se observó una vez y no ha vuelto a ocurrir. Se desconoce la causa. |
+| Cambio rápido de tamaño en la vista dividida con cuatro paneles | El fondo se ve un instante junto a los separadores. Las aplicaciones que tardan en dibujar su contenido muestran zonas vacías. |
+| Juegos a pantalla completa | Quedan al margen. No se han probado juegos con sistemas antitrampas. |
+| Narrador y otros lectores de pantalla | La barra de pestañas se lee como un único texto. En Mission Control solo se lee el elemento seleccionado. |
+
+## Funciones desactivadas de forma predeterminada
+
+Estas funciones cambian el comportamiento de Windows o se han probado menos. Permanecen desactivadas hasta que las actives y [puedes desactivarlas por separado](RECOVERY.md#restaurar-las-funciones-de-windows).
+
+- Los **Espacios por pantalla** y los **Espacios propios para pantalla completa** son experimentales. Windows no ofrece estas funciones. TabSpace las simula moviendo las ventanas fuera de la pantalla. La barra de tareas y Alt+Tab de Windows siguen mostrando todas las ventanas. La desconexión de una pantalla solo se ha simulado, sin desenchufarla.
+- TabSpace reconoce las **máquinas virtuales** por el nombre del programa. **No se ha probado con sesiones reales de VirtualBox, VMware, Hyper-V ni con sesiones remotas reales.**
+- **Alt+Tab** gestionado por TabSpace y **un botón por grupo** en la barra de tareas.
+- Esquinas, bordes, gestos, reglas automáticas e inicio con Windows.
+
+## Idiomas
+
+La versión de referencia solo estaba disponible en inglés. La interfaz admite [traducciones](../../../TRANSLATING.md). La distribución no se invierte en idiomas que se escriben de derecha a izquierda.
+
+## Más información
+
+[Compatibilidad por aplicación](../../COMPATIBILITY.md) · [Estado y prioridades](../../STATUS.md) · [Mediciones](../../BENCHMARKS.md)

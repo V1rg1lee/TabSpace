@@ -145,3 +145,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | Bildschirmrand |
 | Draft | Entwurf |
 | Complete | Vollständig |
+
+## Spanish (es)
+
+| English | Español |
+|---|---|
+| Space | Espacio |
+| Workspace | perfil de trabajo |
+| Group | grupo |
+| Tab | pestaña |
+| Bar | barra de pestañas |
+| Split view | vista dividida |
+| Pane | panel |
+| Layout | distribución |
+| Command palette | paleta de comandos |
+| Command | comando |
+| Switcher | selector de ventanas |
+| Preview | vista previa |
+| Rule | regla |
+| Restore | restaurar |
+| Guardian | proceso de protección |
+| Independent Spaces | Espacios independientes |
+| Spaces of the screens | Espacios por pantalla |
+| Pin | anclar |
+| Hidden bar | barra de pestañas oculta |
+| Hot corner | esquina activa |
+| Edge | borde de la pantalla |
+| Draft | borrador |
+| Complete | completa |
