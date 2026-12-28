@@ -22,10 +22,10 @@ pub fn hex(bytes: &[u8]) -> String {
         all.push(0);
     }
     all.extend((bytes.len() as u64 * 8).to_be_bytes());
-    for block in all.chunks_exact(64) {
+    for block in all.as_chunks::<64>().0 {
         let mut w = [0u32; 64];
-        for (w, b) in w.iter_mut().zip(block.chunks_exact(4)) {
-            *w = u32::from_be_bytes([b[0], b[1], b[2], b[3]]);
+        for (w, b) in w.iter_mut().zip(block.as_chunks::<4>().0) {
+            *w = u32::from_be_bytes(*b);
         }
         for i in 16..64 {
             let a = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
