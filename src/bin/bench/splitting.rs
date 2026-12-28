@@ -2,10 +2,12 @@
 
 use super::commanding::{asks, cli};
 use super::dragging::Hold;
+use super::reliability::{PanelAllowed, panel, uncovered};
+use super::spaces::{Desktops, PREFIX, arrived};
 use super::*;
 use tabspace::model::split::{Axis, Split};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
-use windows_sys::Win32::UI::WindowsAndMessaging::WM_APP;
+use windows_sys::Win32::UI::WindowsAndMessaging::{WM_APP, WM_CHAR};
 
 /// What TabSpace says of the layout of a group.
 #[derive(Debug, Clone)]
@@ -568,6 +570,145 @@ pub fn seen_elsewhere() -> Check {
     laid()?;
     asks(&["layout", "close-split"])?;
     ensure!(steady()?.split.is_none(), "still split: {:?}", one());
+    Ok(())
+}
+
+/// The group goes to another Space and comes back with its layout, even when Windows refuses the move halfway.
+pub fn over_spaces() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("7")?;
+    let s = halves("row")?;
+    let mut h = Hold::on(on_separator(&one()?, 0)?);
+    h.by(-60, 0, 10);
+    h.rest();
+    let home = laid()?;
+    let same = |g: &GroupView| {
+        g.frame == home.frame
+            && g.active == home.active
+            && view(g).is_ok_and(|v| Ok(&v.split) == view(&home).map(|v| &v.split))
+    };
+    order(&format!("space {} id {there:x}", s.a.win.0));
+    let g = arrived(&desks, s.a.win, there)?;
+    ensure!(same(&g), "changed on the way: {g:?}");
+    ensure!(view(&g)?.dividers.iter().all(|d| !d.visible()), "a separator stayed behind");
+    desks.go(there)?;
+    ensure!(until(|| one().is_ok_and(|g| g.shown)), "no bar on the other Space");
+    let g = laid()?;
+    ensure!(same(&g), "changed after the switch: {g:?}");
+    let (x, y) = middle(s.b.win);
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.b.win), "the pane does not answer there: {}", front());
+    laid()?;
+    order(&format!("space {} id {:x}", s.a.win.0, desks.home()));
+    arrived(&desks, s.a.win, desks.home())?;
+    desks.go(desks.home())?;
+    ensure!(until(|| one().is_ok_and(|g| g.shown)), "no bar back home");
+    let g = laid()?;
+    ensure!(g.active == Some(s.b.win) && view(&g)?.split == view(&home)?.split, "changed on the way back: {g:?}");
+    drop(s);
+    desks.restore()?;
+
+    // Refused twice in the middle: everything comes back, visible and in place.
+    for n in 1..=2 {
+        let _ = fs::remove_file(state_dir().join(format!("fault-{n}")));
+    }
+    // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
+    unsafe { env::set_var("TABSPACE_FAULT", "half-move:2") };
+    let s = halves("column");
+    // SAFETY: same as above.
+    unsafe { env::remove_var("TABSPACE_FAULT") };
+    let s = s?;
+    let before = one()?;
+    order(&format!("space {} new {PREFIX} 8", s.a.win.0));
+    pause(300);
+    ensure!(until(|| one().is_ok_and(|g| !g.moving)), "the move did not end");
+    pause(400);
+    let g = laid()?;
+    ensure!(g.space == desks.home() && !g.tabs.iter().any(|t| t.0.cloaked()), "after the failure: {g:?}");
+    ensure!(g.frame == before.frame && view(&g)?.split == view(&before)?.split, "the layout changed: {g:?}");
+    drop(s);
+    desks.restore()
+}
+
+/// Two groups become one: the one that stays keeps its layout, and the tabs that arrive are hidden. A pinned tab has a pane
+/// like any other.
+pub fn merged() -> Check {
+    let s = halves("row")?;
+    let d = TestWindow::new("Delta", (700, 500, 500, 320), &[]);
+    let e = TestWindow::new("Epsilon", (720, 520, 500, 320), &[]);
+    let other = || groups().into_iter().find(|g| g.tabs.iter().any(|t| t.0 == d.win));
+    let gather = || {
+        order(&format!("group {} {}", d.win.0, e.win.0));
+        ensure!(until(|| other().is_some_and(|g| g.tabs.len() == 2 && g.aligned())), "second group: {:?}", groups());
+        Ok(())
+    };
+    gather()?;
+    let panes = |g: &GroupView| view(g).map(|v| v.split.panes().collect::<Vec<Win>>());
+    order(&format!("merge {} {}", d.win.0, s.a.win.0));
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 5)), "not merged: {:?}", groups());
+    order(&format!("select {}", s.a.win.0));
+    let g = laid()?;
+    ensure!(panes(&g)? == [s.a.win, s.b.win], "the layout changed: {g:?}");
+    // The other way: the group with a layout goes into an ordinary one, which stays as it is.
+    for w in [&d, &e] {
+        order(&format!("detach {}", w.win.0));
+    }
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "not detached: {:?}", groups());
+    gather()?;
+    order(&format!("merge {} {}", s.a.win.0, d.win.0));
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 5)), "not merged back: {:?}", groups());
+    order(&format!("select {}", d.win.0));
+    let g = steady()?;
+    ensure!(g.split.is_none(), "a layout came with the tabs: {g:?}");
+    order(&format!("pin {}", s.c.win.0));
+    order(&format!("pane show {} row", s.c.win.0));
+    let g = laid()?;
+    ensure!(panes(&g)? == [d.win, s.c.win], "a pinned tab beside another: {g:?}");
+    order(&format!("dissolve {}", d.win.0));
+    ensure!(until(|| groups().is_empty()), "the group should disappear");
+    ensure!([&s.a, &s.b, &s.c, &d, &e].iter().all(|w| w.win.visible() && !w.win.minimized()), "a window is hidden");
+    Ok(())
+}
+
+/// A dialog box of a visible tab: the keyboard goes to it and not to the window that it blocks, the rest still works.
+pub fn dialog() -> Check {
+    let s = halves("row")?;
+    let (x, y) = middle(s.b.win);
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.b.win), "Beta not in use: {}", front());
+    // SAFETY: message understood by our test windows only.
+    unsafe { PostMessageW(s.b.win.hwnd(), WM_CHAR, usize::from(b'!'), 0) };
+    let is_box = |w: Win| w.class() == "#32770" && w.owner_ids().0 == s.b.win.owner_ids().0;
+    ensure!(until(|| is_box(win::foreground())), "no dialog box: {}", front());
+    let dialog = win::foreground();
+    let g = laid()?;
+    ensure!(in_front(dialog, s.a.win) && in_front(dialog, s.b.win), "the dialog box is covered: {g:?}");
+    // To the other pane and back, by the tabs then by the panes.
+    let (x, y) = g.tab_point(0);
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.a.win), "Alpha not in use: {}", front());
+    let (x, y) = one()?.tab_point(1);
+    click(x, y);
+    ensure!(until(|| win::foreground() == dialog), "by its tab, the keyboard is not in the dialog box: {}", front());
+    order(&format!("pane next {}", s.a.win.0));
+    ensure!(until(|| win::foreground() == s.a.win), "next pane: {}", front());
+    order(&format!("pane next {}", s.a.win.0));
+    ensure!(until(|| win::foreground() == dialog), "by its pane, the keyboard is not in the dialog box: {}", front());
+    dialog.request_close();
+    ensure!(until(|| !dialog.exists() && win::foreground() == s.b.win), "after the dialog box: {}", front());
+    laid()?;
+    // Start takes the keyboard. A tab gives it back to its pane, and nothing moves.
+    let before = one()?;
+    let _closed = PanelAllowed::new();
+    keys(&[VK_LWIN]);
+    ensure!(until(panel), "the Start menu did not open: {}", front());
+    pause(400);
+    let (x, y) = before.tab_point(0);
+    uncovered(before.bar, (x, y))?;
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.a.win), "after Start: {}", front());
+    let g = laid()?;
+    ensure!(g.frame == before.frame && view(&g)?.split == view(&before)?.split, "Start changed the layout: {g:?}");
     Ok(())
 }
 
