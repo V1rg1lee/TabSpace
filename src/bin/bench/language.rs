@@ -2,11 +2,12 @@
 
 use super::commanding::{ask, asks, cli, palette};
 use super::shortcuts::{reach, says, take_keyboard};
-use super::spaces::started_with;
+use super::spaces::{chord, started_with};
 use super::workspaces::{items, manager, open, picture, press_on, titled};
 use super::*;
 use tabspace::model::text::{self, Catalog, english};
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP, VK_END, VK_ESCAPE};
+use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowExW, FindWindowW, PostMessageW, WM_APP, WM_RBUTTONUP};
 
 /// What the language of the tests says for this key.
 fn other(c: &Catalog, key: &str) -> String {
@@ -180,5 +181,175 @@ pub fn long_texts() -> Check {
     keys(&[VK_ESCAPE]);
     drop(app);
     ensure!(pseudo.head.complete, "the language of the tests is not whole");
+    Ok(())
+}
+
+/// Menus of Windows on screen, as one rectangle.
+fn menus() -> Option<Rect> {
+    let (mut all, mut last) = (None::<Rect>, std::ptr::null_mut());
+    loop {
+        // SAFETY: zero-terminated class; a window that is gone ends the list.
+        last = unsafe { FindWindowExW(std::ptr::null_mut(), last, win::wide("#32768").as_ptr(), std::ptr::null()) };
+        if last.is_null() {
+            return all;
+        }
+        let w = Win(last as isize);
+        if let Some(r) = w.rect().filter(|_| w.visible()) {
+            all = Some(all.map_or(r, |a| Rect::new(a.l.min(r.l), a.t.min(r.t), a.r.max(r.r), a.b.max(r.b))));
+        }
+    }
+}
+
+fn menu_picture(name: &str) -> Check {
+    ensure!(until(|| menus().is_some()), "no menu for {name}");
+    pause(350);
+    demo::shot(name, menus().ok_or("the menu is gone")?)?;
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| menus().is_none()), "the menu stays");
+    Ok(())
+}
+
+/// Every page, menu and panel in the languages that are delivered, for the eyes: `BENCH_LOCALES` is the folder of their
+/// files, `BENCH_LANGUAGE` their codes, `BENCH_SHOTS` the folder of the pictures. It also checks what a program can: the
+/// commands are found by their translated name, the answers for programs do not change, and nothing leaves the pages.
+pub fn real() -> Check {
+    let from = |name: &str| env::var(name).map_err(|_| format!("{name} is needed"));
+    let (folder, codes) = (PathBuf::from(from("BENCH_LOCALES")?), from("BENCH_LANGUAGE")?);
+    let plain = cli(&["command", "list", "--json"]);
+    ensure!(plain.0 == 0 && plain.1.contains("Mission Control"), "no list: {}", plain.1);
+    for code in codes.split(',') {
+        one_language(&folder, code, &plain).map_err(|e| format!("{code}: {e}"))?;
+        println!("    {code}: seen");
+    }
+    Ok(())
+}
+
+fn one_language(folder: &std::path::Path, code: &str, plain: &(i32, String)) -> Check {
+    let file = format!("{code}.lang");
+    let bytes = fs::read(folder.join(&file)).map_err(|e| e.to_string())?;
+    put(&file, &bytes)?;
+    let (c, wrong) = text::read(&String::from_utf8_lossy(&bytes), english()).map_err(|e| e.clone())?;
+    ensure!(c.head.complete && wrong.missing.is_empty() && wrong.wrong.is_empty(), "not complete: {wrong:?}");
+    let say = |key: &str| other(&c, key);
+    let shot = |name: &str| format!("{code}-{name}");
+    let look = |name: &str| -> Check {
+        inside()?;
+        picture(&shot(name))
+    };
+    let _back = TestWindow::new("Background", (-20, -60, 1960, 1200), &["plain"]);
+    let names = [("editor", "Report"), ("terminal", "Shell"), ("mail", "Inbox"), ("notes", "Ideas")];
+    let [a, b, d, e] = names.map(|(n, title)| open(n, title, (200, 200, 900, 560)));
+    let shortcuts = "palette = Ctrl+Alt+F9\nswitcher = Ctrl+Alt+F8\nmission-control = Ctrl+Alt+F10";
+    let app = started_with(&format!("{shortcuts}\nlanguage = {code}"), &[&a, &b, &d])?;
+    ensure!(cli(&["command", "list", "--json"]) == *plain, "the answers for programs follow the language");
+
+    click_title(&a);
+    for id in ["tabs.pin", "mission-control.open", "workspaces.save", "settings.language"] {
+        let title = say(&format!("command.{id}.title"));
+        let p = ask(&title)?;
+        ensure!(p.entries.iter().any(|e| e.title == title), "{title:?} does not find {id}: {:?}", p.entries);
+        keys(&[VK_ESCAPE]);
+        ensure!(until(|| palette().is_none()), "the palette stays");
+    }
+    ask("")?;
+    pause(200);
+    demo::shot(&shot("palette"), palette().and_then(|p| p.win.rect()).ok_or("no palette")?)?;
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| palette().is_none()), "the palette stays");
+
+    // The menu of a tab, then the one of the icon, asked for as the notification area does.
+    let (x, y) = one()?.tab_point(0);
+    move_to(x, y);
+    button(MOUSEEVENTF_RIGHTDOWN);
+    button(MOUSEEVENTF_RIGHTUP);
+    menu_picture(&shot("menu-tab"))?;
+    move_to(1300, 300);
+    // SAFETY: zero-terminated class; the message goes to the TabSpace of this test, and holds no pointer.
+    unsafe {
+        let control = FindWindowW(win::wide(&tabspace::app::control_class()).as_ptr(), std::ptr::null());
+        PostMessageW(control, WM_APP + 1, 0, WM_RBUTTONUP as isize);
+    }
+    menu_picture(&shot("menu-icon"))?;
+
+    click_title(&a);
+    chord(0x77);
+    ensure!(until(|| win::foreground().class() == "TabSpaceSwitcher"), "no switcher: {}", front());
+    pause(300);
+    demo::shot(&shot("switcher"), win::foreground().rect().ok_or("no switcher")?)?;
+    keys(&[VK_ESCAPE]);
+    let s = super::mission::opened()?;
+    pause(400);
+    demo::shot(&shot("mission"), Win(s.win).rect().ok_or("closed")?)?;
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| super::mission::seen().is_none()), "Mission Control stays");
+
+    let open_page = |group: &str, page: &str| -> Check {
+        asks(&[group, page])?;
+        ensure!(until(|| manager().is_some_and(Win::visible) && !items().is_empty()), "no page {page}");
+        take_keyboard()
+    };
+    let pages = [
+        ("workspaces", "manage"),
+        ("workspaces", "rules"),
+        ("settings", "shortcuts"),
+        ("settings", "inputs"),
+        ("settings", "integration"),
+        ("settings", "screen-spaces"),
+        ("settings", "language"),
+    ];
+    for (group, page) in pages {
+        open_page(group, page)?;
+        look(page)?;
+        if !["manage", "rules", "language"].contains(&page) {
+            keys(&[VK_END]);
+            look(&format!("{page}-end"))?;
+        }
+    }
+    // What is behind these pages.
+    open_page("workspaces", "rules")?;
+    press_on(&say("rules.new-dots"))?;
+    press_on("Test-terminal")?;
+    ensure!(until(|| titled(&say("rules.new"))), "no rule");
+    look("rule")?;
+    open_page("settings", "shortcuts")?;
+    reach(&say("command.tabs.next.title"))?;
+    ensure!(until(|| titled(&say("command.tabs.next.title"))), "no page of a shortcut");
+    look("shortcut")?;
+    open_page("settings", "inputs")?;
+    reach(&say("quiet.open"))?;
+    ensure!(until(|| titled(&say("quiet.title"))), "no page of the applications left alone");
+    look("quiet")?;
+    open_page("settings", "screen-spaces")?;
+    reach(&say("full-screens.title"))?;
+    look("full-screens")?;
+    open_page("workspaces", "manage")?;
+    press_on(&say("workspaces.save-dots"))?;
+    ensure!(until(|| titled(&say("workspaces.save.title"))), "no page to save");
+    look("save")?;
+    super::workspaces::saved("workspace save Atlas")?;
+    open_page("workspaces", "manage")?;
+    press_on("Atlas")?;
+    ensure!(until(|| titled("Atlas")), "not on its page");
+    look("workspace")?;
+    press_on(&say("workspaces.restore-dots"))?;
+    pause(400);
+    look("preview")?;
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| items().iter().any(|i| i.text == say("workspaces.save-dots"))), "not back on the list");
+    press_on("Atlas")?;
+    press_on(&say("workspaces.delete-dots"))?;
+    ensure!(until(|| titled(&say("workspaces.delete.title"))), "does not ask before deleting");
+    look("delete")?;
+    drop(app);
+
+    // Kept after a restart, with the Spaces of the screens on: their page says more.
+    let app = started_with(&format!("{shortcuts}\nlanguage = {code}\nscreen-spaces = yes"), &[&a, &b])?;
+    open_page("settings", "screen-spaces")?;
+    ensure!(titled(&say("screen-spaces.title")), "another language after a restart");
+    look("screen-spaces-on")?;
+    keys(&[VK_END]);
+    look("screen-spaces-on-end")?;
+    drop((app, e));
+    let _ = fs::remove_dir_all(state_dir().join("profiles"));
     Ok(())
 }

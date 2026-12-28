@@ -1534,6 +1534,7 @@ fn main() {
         ("local-endurance", screens::endurance),
         ("language", language::languages),
         ("language-long", language::long_texts),
+        ("language-real", language::real),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),
     ];
