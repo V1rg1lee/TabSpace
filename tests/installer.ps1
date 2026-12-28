@@ -286,7 +286,7 @@ $p = Start-Process "$home1\unins000.exe" -PassThru
 [void](Wait-For { Get-Button '#32770' 'Yes' }); Save-Screen 'uninstall-1-sure'
 Check 'asks before TabSpace is stopped' ((Get-Running).Count -ge 2)
 Push-Button '#32770' 'Yes'; [void](Wait-For { Get-Button '#32770' 'No' }); Start-Sleep 1; Save-Screen 'uninstall-2-settings'
-Push-Button '#32770' 'No'; [void](Wait-For { Get-Button '#32770' 'OK' }); Save-Screen 'uninstall-3-done'
+Push-Button '#32770' 'No'; [void](Wait-For { Get-Button '#32770' 'OK' }); Start-Sleep 1; Save-Screen 'uninstall-3-done'
 Push-Button '#32770' 'OK'
 Check 'removed, settings kept' (-not (Test-Path "$home1\tabspace.exe") -and (Test-Path "$home1\state\settings.txt") -and -not (Get-Running))
 Remove-Item $home1 -Recurse -Force
