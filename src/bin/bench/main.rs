@@ -1475,6 +1475,7 @@ fn main() {
         ("split-workspace", splitting::in_workspace),
         ("demo", demo::demo),
         ("demo-tabs", demo::demo_tabs),
+        ("demo-split", demo::demo_split),
         ("integration-cost", switching::integration_cost),
         ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),

@@ -175,3 +175,71 @@ pub fn demo_tabs() -> Check {
     }
     Ok(())
 }
+
+/// Several tabs visible at once, in both themes, then the steps of a short animation.
+pub fn demo_split() -> Check {
+    for theme in ["light", "dark"] {
+        let _back = TestWindow::new("Background", (-20, -60, 1960, 1200), &["plain"]);
+        let at = (360, 260, 1200, 640);
+        let wins = [
+            app("Report", at, "icon=14"),
+            app("Figures", at, "icon=165"),
+            app("Notes", at, "icon=97"),
+            app("Mail", at, "icon=20"),
+        ];
+        let _p = Instance::start();
+        order(&format!("set theme {theme}"));
+        let first = wins[0].win.0;
+        order(&format!("group {}", wins.iter().map(|w| w.win.0.to_string()).collect::<Vec<_>>().join(" ")));
+        ensure!(until(|| groups().len() == 1), "group missing");
+        order(&format!("rename {first} Work"));
+        order(&format!("look {first} color teal"));
+        order(&format!("look {first} icon work"));
+        order(&format!("select {first}"));
+        pause(600);
+        let area = Rect::new(280, 160, 1660, 960);
+        let name = |s: &str| format!("split-{s}-{theme}");
+        let mut step = 0;
+        let mut frame = || {
+            step += 1;
+            if theme == "light" { shot(&format!("split-step-{step}"), area) } else { Ok(()) }
+        };
+        let f = one()?.frame;
+        move_to(f.l + 300, f.b + 30);
+        frame()?;
+        // The second tab, to the right of its group.
+        let mut h = Hold::on(one()?.tab_point(1));
+        h.to((f.r - 90, (f.t + f.b) / 2), 20);
+        pause(600);
+        shot(&name("drop"), area)?;
+        frame()?;
+        h.rest();
+        pause(300);
+        move_to(f.l + 300, f.b + 30);
+        pause(200);
+        shot(&name("row"), area)?;
+        frame()?;
+        let seam = || -> Result<(i32, i32), String> {
+            let r = one()?.split.and_then(|s| s.dividers.first()?.rect()).ok_or("no separator")?;
+            Ok(((r.l + r.r) / 2, (r.t + r.b) / 2))
+        };
+        let mut h = Hold::on(seam()?);
+        h.by(170, 0, 20);
+        pause(200);
+        shot(&name("separator"), area)?;
+        frame()?;
+        h.rest();
+        order(&format!("pane add {}", wins[2].win.0));
+        pause(500);
+        shot(&name("three"), area)?;
+        frame()?;
+        order(&format!("pane show {} column", wins[1].win.0));
+        pause(500);
+        shot(&name("column"), area)?;
+        frame()?;
+        order(&format!("pane close {first}"));
+        pause(400);
+        frame()?;
+    }
+    Ok(())
+}
