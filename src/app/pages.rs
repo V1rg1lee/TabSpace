@@ -399,6 +399,9 @@ impl App {
                 Where::Missing(name) => format!("{}, which is missing", self.space_title(name, 0)),
             };
             s.head(&format!("{}, {to}", title_of(set)));
+            if let Some(text) = self.on_screen_sentence(set) {
+                s.note(&text);
+            }
             if let Some(v) = &set.split {
                 let there = |i: usize| target.seats.get(i).is_some_and(|x| !matches!(x, Seat::Missing(_)));
                 s.note(&layout_sentence(v, &there));

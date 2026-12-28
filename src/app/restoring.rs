@@ -8,7 +8,7 @@
 
 use super::*;
 use crate::model::app_id::{App as Program, Fit};
-use crate::model::profile::{Screen, Set, fit_frame, matching_screen};
+use crate::model::profile::{OnScreen, Screen, Set, fit_frame, matching_screen};
 use crate::model::restore::{Candidate, Lack, Seat, Where};
 use crate::platform::identity::{self, Failure};
 use crate::platform::screens;
@@ -70,6 +70,8 @@ struct Job {
     /// Visible tabs, by their place in `places`.
     split: Option<Split<usize>>,
     frame: Rect,
+    /// Space of its screen.
+    room: Option<OnScreen>,
     maximized: bool,
     /// Everything goes back to what it was.
     undoing: bool,
@@ -244,6 +246,7 @@ impl App {
                         active: set.active,
                         split: set.split.clone(),
                         frame: self.frame_for(set, &now),
+                        room: set.on_screen.clone(),
                         maximized: set.maximized,
                         undoing: false,
                         exact: None,
@@ -275,6 +278,9 @@ impl App {
             over: false,
         });
         self.close_overview();
+        // Those that wait with a Space come back first: nothing is put in place out of sight.
+        let wins: Vec<Win> = self.restoring.iter().flat_map(|r| &r.jobs).flat_map(Job::windows).collect();
+        self.come_back(&wins);
         self.step_restoration();
     }
 
@@ -296,6 +302,7 @@ impl App {
             active: g.tabs.active_index(),
             split: self.saved(g).split,
             frame: g.maximized.map_or(g.frame, |m| m.before),
+            room: self.on_screen(local::Member::Group(g.id)),
             maximized: g.maximized.is_some(),
             exact: None,
             look: g.look.clone(),
@@ -308,9 +315,10 @@ impl App {
                 wins: vec![Identity::of(w)?],
                 active: 0,
                 split: None,
-                frame: w.visible_rect()?,
+                frame: self.home_of(w).map_or_else(|| w.visible_rect(), |home| Some(w.margins().within(home)))?,
+                room: self.on_screen(local::Member::Window(w)),
                 maximized: w.zoomed(),
-                exact: Some(w.snapshot()?),
+                exact: Some(self.entry_of(w)?),
                 look: Look::default(),
                 marks: Vec::new(),
             })
@@ -337,6 +345,7 @@ impl App {
             active: b.active,
             split: b.split,
             frame: b.frame,
+            room: b.room,
             maximized: b.maximized,
             undoing: true,
             exact: b.exact,
@@ -732,15 +741,22 @@ impl App {
         self.save_session();
         self.watch_spaces();
         self.known_to_rules();
+        let rooms: Vec<(Win, Rect, OnScreen)> = self
+            .restoring
+            .iter()
+            .flat_map(|r| &r.jobs)
+            .filter_map(|j| Some((j.front()?.0, j.frame, j.room.clone()?)))
+            .collect();
+        self.to_their_rooms(rooms);
         // The user looks at the first group of the workspace. Undoing, they stay where they are.
         let here = self.here();
         // While the windows were moving, the one in front may have taken the place of the active tab of its group.
-        for &(w, _) in goals.iter().filter(|x| x.1 == here) {
+        for &(w, _) in goals.iter().filter(|x| x.1 == here && !self.is_away(x.0)).collect::<Vec<_>>() {
             if let Some(g) = self.group_of(w).filter(|&g| self.groups[g].tabs.active() != w) {
                 self.select(g, w);
             }
         }
-        match goals.iter().find(|x| x.1 == here).or(goals.first()) {
+        match goals.iter().find(|x| x.1 == here && !self.is_away(x.0)).or(goals.first()) {
             Some(&(w, on)) if !undoing && on == here => match self.group_of(w) {
                 Some(g) => self.select(g, w),
                 None => drop(w.activate()),
@@ -770,6 +786,7 @@ pub(super) struct Before {
     active: usize,
     split: Option<Split<usize>>,
     frame: Rect,
+    room: Option<OnScreen>,
     maximized: bool,
     exact: Option<Entry>,
     look: Look,

@@ -639,3 +639,69 @@ fn at_all(w: &[TestWindow], place: impl Fn(&TestWindow) -> Rect) -> bool {
 fn desktops_besides(o: &super::mission::Seen) -> usize {
     o.spaces.iter().filter(|s| s.0 & !0xffff_ffff != 0x7ab5_ace0_0000_0000_0000_0000_u128 << 32).count()
 }
+
+/// A workspace saved with Spaces on both screens, restored where nothing of it is left, undone, then without these Spaces.
+pub fn in_workspace() -> Check {
+    use super::workspaces::{open, results, saved};
+    let [m, n] = two_screens()?;
+    let r = |m: &Monitor, dx: i32| (m.work.l + dx, m.work.t + 130, 480, 380);
+    let w = [
+        open("editor", "One", r(&m, 80)),
+        open("terminal", "Two", r(&m, 140)),
+        open("browser", "Three", r(&m, 600)),
+        open("notes", "Four", r(&n, 80)),
+    ];
+    let app = start(|_| {});
+    order(&format!("group {} {}", w[0].win.0, w[1].win.0));
+    ensure!(until(|| one().is_ok_and(|g| g.aligned())), "no group");
+    let (a, b) = second_space(&m)?;
+    let (_, d) = second_space(&n)?;
+    send(w[0].win, b);
+    send(w[3].win, d);
+    go(b)?;
+    // The group is on screen in the second Space, the browser waits in the first, the notes in the second of the other.
+    ensure!(until(|| !out(w[0].win) && out(w[2].win) && out(w[3].win)), "not arranged: {:?}", rooms());
+    let frame = one()?.frame;
+    let file = saved("workspace save Dev")?;
+    let lines: Vec<&str> = file.lines().filter(|l| l.starts_with("screen-space")).collect();
+    ensure!(lines.len() == 3 && file.contains("2 shown") && file.contains("1 hidden") && file.contains("2 hidden"), "{lines:?}");
+    ensure!(!file.contains("\nframe = -3") && !file.contains("DISPLAY"), "a place outside the screens, or a screen named: {file}");
+    drop(app);
+    pause(500);
+
+    let _ = fs::remove_file(state_dir().join("screen-spaces.txt"));
+    let app = Instance::start_with_workspaces();
+    ensure!(until(|| rooms().len() == 2), "not a fresh start: {:?}", rooms());
+    order("workspace restore Dev");
+    pause(150);
+    let lines = results(15)?;
+    ensure!(lines.iter().all(|l| l.starts_with("ok")), "{lines:?}");
+    ensure!(until(|| !out(w[0].win) && out(w[2].win) && out(w[3].win)), "not as saved: {:?}", rooms());
+    let (one_, two) = (on_screen(&m), on_screen(&n));
+    ensure!(one_.len() == 2 && one_[1].shown && two.len() == 2 && two[0].shown, "Spaces: {one_:?} {two:?}");
+    ensure!(one()?.frame.close_to(frame, 2), "the group: {:?} instead of {frame:?}", one()?.frame);
+    go(one_[0].id)?;
+    ensure!(until(|| at(w[2].win, w[2].start)), "the browser is not at its place: {:?}", w[2].win.rect());
+    println!("    saved with 3 Spaces of 2 screens, restored from nothing");
+
+    // Undone: everything on screen, as before.
+    order("workspace undo");
+    pause(150);
+    results(15)?;
+    ensure!(until(|| w.iter().all(|w| !out(w.win))), "undone, still away: {:?}", rooms());
+    println!("    undone");
+    drop(app);
+
+    // Turned off: nothing waits anywhere.
+    write_settings(|_| {});
+    let app = Instance::start_with_workspaces();
+    order("workspace restore Dev");
+    pause(150);
+    let lines = results(15)?;
+    ensure!(lines.iter().all(|l| l.starts_with("ok")) && w.iter().all(|w| !out(w.win)), "{lines:?}");
+    ensure!(rooms().is_empty(), "turned on by a workspace");
+    println!("    with these Spaces off: everything stays on screen");
+    drop(app);
+    let _ = a;
+    Ok(())
+}

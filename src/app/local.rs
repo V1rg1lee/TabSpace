@@ -10,10 +10,11 @@ use super::*;
 use crate::model::board::{Board, Kept, SpaceId};
 use crate::model::geom::carry_over;
 use crate::model::settings::Aimed;
+use crate::model::profile::{OnScreen, Set};
 use crate::model::tabs::Ends;
 use crate::platform::screens::{self, Known};
 use crate::platform::window::Identity;
-use crate::recovery::journal::Entry;
+use crate::recovery::journal::{Entry, Show};
 use overview::{Onto, SpaceOf};
 use run::{Outcome, Ran};
 use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWMAXIMIZED;
@@ -374,7 +375,13 @@ impl App {
     /// Something to be said when a window is being moved: its place is unknown until it is released.
     fn idle(&self) -> Result<(), String> {
         let held = self.drag.is_some() || self.guest.is_some() || (0..self.groups.len()).any(|g| self.is_busy(g));
-        if held { Err("A window is being moved.".into()) } else { Ok(()) }
+        if held {
+            Err("A window is being moved.".into())
+        } else if self.is_restoring() {
+            Err("A workspace is being restored.".into())
+        } else {
+            Ok(())
+        }
     }
 
     // --- Going to a Space ---------------------------------------------------------------------
@@ -919,6 +926,101 @@ impl App {
         }
         self.take_stock();
         self.arrange();
+    }
+
+    // --- Workspaces ---------------------------------------------------------------------------
+
+    /// Space where a member is, as a workspace describes it.
+    pub(super) fn on_screen(&self, m: Member) -> Option<OnScreen> {
+        let l = self.local.as_ref()?;
+        let id = l.board.space_of(m)?;
+        let d = l.board.display_of(id)?;
+        let place = d.spaces.iter().position(|s| s.id == id)? + 1;
+        Some(OnScreen { place, shown: d.shown == id, name: d.spaces[place - 1].name.clone() })
+    }
+
+    /// What the preview of a workspace says about it.
+    pub(super) fn on_screen_sentence(&self, set: &Set) -> Option<String> {
+        let o = set.on_screen.as_ref()?;
+        let name = if o.name.is_empty() { format!("Space {}", o.place) } else { format!("\u{201c}{}\u{201d}", o.name) };
+        Some(match (&self.local, o.shown) {
+            (None, _) => format!("Saved in {name} of its screen. These Spaces are off: it stays on screen."),
+            (Some(_), true) => format!("In {name} of its screen, which will show it."),
+            (Some(_), false) => format!("In {name} of its screen, out of sight until you go there."),
+        })
+    }
+
+    /// Place of a window outside any group that waits with its Space.
+    pub(super) fn home_of(&self, w: Win) -> Option<Rect> {
+        self.local.as_ref()?.away.iter().find(|a| a.win == w).map(|a| a.home)
+    }
+
+    /// State of a window, as if its Space were on screen.
+    pub(super) fn entry_of(&self, w: Win) -> Option<Entry> {
+        let mut e = w.snapshot()?;
+        if let Some(home) = self.home_of(w) {
+            let m = Monitor::at_rect(home);
+            e.rect = home;
+            if e.show == Show::Normal {
+                e.normal = home.offset(m.full.l - m.work.l, m.full.t - m.work.t);
+            }
+        }
+        Some(e)
+    }
+
+    pub(super) fn come_back(&mut self, wins: &[Win]) {
+        for &w in wins {
+            let m = self.member_of(w);
+            if self.is_member_away(m) {
+                self.fetch_back(m);
+            }
+        }
+    }
+
+    /// A workspace is in place: each of its groups and windows goes to its Space, made if it is missing, and the screens
+    /// show those that they showed.
+    pub(super) fn to_their_rooms(&mut self, rooms: Vec<(Win, Rect, OnScreen)>) {
+        if self.local.is_none() || rooms.is_empty() {
+            return;
+        }
+        self.take_stock();
+        let mut show: Vec<SpaceId> = Vec::new();
+        for (w, frame, o) in rooms {
+            let m = self.member_of(w);
+            let Some(l) = self.local.as_mut() else { return };
+            let Some(key) = l.key_at(frame).map(str::to_owned) else { continue };
+            let named = |l: &Local| {
+                let d = l.board.display(&key)?;
+                let same = d.spaces.iter().find(|s| !o.name.is_empty() && s.name == o.name);
+                same.or_else(|| d.spaces.get(o.place - 1).filter(|s| o.name.is_empty() || s.name.is_empty())).map(|s| s.id)
+            };
+            let mut id = named(l);
+            while id.is_none() {
+                // Those before it are made too, without a name: it keeps its place.
+                let last = l.board.display(&key).map_or(0, |d| d.spaces.len()) + 1 >= o.place;
+                let Some(made) = l.board.create(&key, if last { &o.name } else { "" }) else { break };
+                id = last.then_some(made);
+            }
+            let Some(id) = id else { continue };
+            if let (Member::Window(_), Some(i)) = (m, Identity::of(w)) {
+                l.windows.push(i);
+            }
+            l.everywhere.retain(|&e| e != m);
+            l.board.assign(m, id);
+            if !o.name.is_empty() {
+                l.board.rename(id, &o.name);
+            }
+            if o.shown && !show.contains(&id) {
+                show.push(id);
+            }
+        }
+        let linked = self.local.as_mut().map(|l| mem::replace(&mut l.board.linked, false));
+        for id in show {
+            self.local.iter_mut().for_each(|l| drop(l.board.show(id)));
+        }
+        self.local.iter_mut().for_each(|l| l.board.linked = linked.unwrap_or(false));
+        self.arrange();
+        self.keep_local();
     }
 
     // --- Mission Control and the switcher ------------------------------------------------------
