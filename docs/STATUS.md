@@ -28,7 +28,7 @@ written, and a full screen asked from outside the application, which Windows ign
 **Still open from before**: the bar 199 ms late, seen once in `drag-heavy` of 0.5.1, was not seen again. The minimization asked twice was not seen in the three passes. Neither is declared solved.
 Raw results: [`docs/results/0.5.3`](results/0.5.3).
 
-0.5.3 is on the branch `feat/windows-integration`: not merged, not tagged, not released. 0.5.2 is on `main`, tagged `v0.5.2`; 119 of its scenarios had not been run on its delivered executable.
+0.5.3 is merged into `main` and tagged `v0.5.3`. No release is published. For 0.5.2, tagged `v0.5.2`, 119 scenarios had not been run on its delivered executable.
 
 ## Integration with Windows (0.5.3)
 
