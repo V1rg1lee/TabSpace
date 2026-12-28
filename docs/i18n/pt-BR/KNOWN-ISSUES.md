@@ -1,0 +1,40 @@
+<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+# Problemas conhecidos da versão 0.6.1-alpha.1
+
+Esta versão alfa é usada por poucas pessoas e foi testada em **um único computador** (Windows 11, compilação 26300, dois monitores com 120 e 96 dpi). Lembre-se de [como recuperar as janelas](RECOVERY.md) e salve seu trabalho como de costume.
+
+## O que pode dar errado
+
+|  |  |
+|---|---|
+| Programa sem assinatura digital | O instalador e o TabSpace não têm certificado. O SmartScreen pode exibir um aviso na primeira execução e o Controle Inteligente de Aplicativos pode bloquear a abertura. |
+| Aplicativos executados como administrador | O Windows não permite que o TabSpace mova essas janelas, por isso elas ficam de fora. |
+| Instalador | Verificado em máquinas do GitHub (Windows Server 2025, um monitor) com janelas de teste. Ainda falta o teste manual no Windows 11. |
+| Windows 10, ARM e outras compilações do Windows 11 | Sem testes. |
+| Recriação dos grupos após uma reinicialização real do Windows | Sem testes. |
+| Atualização do Windows | Mover um grupo para outro Espaço depende de funções não documentadas do Windows. Se elas mudarem, o recurso poderá parar de funcionar. As guias continuarão funcionando. |
+| TabSpace e processo de proteção encerrados ao mesmo tempo | As janelas podem ficar fora da tela até você executar `restore-windows.cmd` ou iniciar o TabSpace novamente. |
+| Logo após abrir o menu Iniciar | Se você clicar em uma guia em menos de um décimo de segundo, o clique poderá ir para o menu. |
+| `Win+→` logo após `Win+←` em um grupo | Às vezes, o grupo fica à esquerda. Isso ocorreu em testes e a causa é desconhecida. Pressione o atalho de novo. |
+| Abrir um aplicativo em um grupo pelo `+` | Em um teste, a janela abriu fora do grupo. A causa é desconhecida. |
+| Barra de guias com atraso de 0,2 s | Ocorreu uma única vez e não se repetiu. A causa é desconhecida. |
+| Redimensionamento rápido da exibição dividida com quatro painéis | O fundo aparece por um instante perto dos divisores e aplicativos que demoram a redesenhar o conteúdo exibem áreas em branco. |
+| Jogos em tela cheia | Ficam de fora. Jogos com proteção contra trapaças não foram testados. |
+| Narrador e outros leitores de tela | A barra de guias é lida como um único texto. No Mission Control, só o item selecionado é lido. |
+
+## Recursos desativados por padrão
+
+Esses recursos mudam o comportamento do Windows ou passaram por menos testes. Só são ativados se você quiser e [podem ser desativados separadamente](RECOVERY.md#restaurar-o-padrão-do-windows).
+
+- **Espaços por monitor** e **Espaços próprios para tela cheia** são experimentais. Como o Windows não oferece esses recursos, o TabSpace os simula movendo as janelas para fora da tela. A barra de tarefas e o Alt+Tab do Windows continuam mostrando todas as janelas. A desconexão de um monitor só foi simulada, sem desconectar o cabo.
+- O TabSpace identifica **máquinas virtuais** pelo nome do programa. **Não houve testes com sessões reais do VirtualBox, VMware ou Hyper-V nem com sessões remotas reais.**
+- **Alt+Tab** controlado pelo TabSpace e **um botão por grupo** na barra de tarefas.
+- Cantos, bordas, gestos, regras automáticas e inicialização com o Windows.
+
+## Idiomas
+
+A versão de referência estava disponível apenas em inglês. A interface aceita [traduções](../../../TRANSLATING.md). O layout não é espelhado para idiomas escritos da direita para a esquerda.
+
+## Saiba mais
+
+[Compatibilidade por aplicativo](../../COMPATIBILITY.md) · [Status e prioridades](../../STATUS.md) · [Medições](../../BENCHMARKS.md)

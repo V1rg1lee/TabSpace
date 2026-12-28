@@ -18,7 +18,7 @@ App-übergreifende Tabs, geteilte Ansicht, Mission Control und eigene Räume fü
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · Deutsch · <a href="../es/README.md">Español</a></p>
+<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · Deutsch · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a></p>
 <!-- end of the languages -->
 
 ![Vorführung mit einem Terminal, das beim Ablegen auf einer Gruppe zum Tab wird, zwei Tabs nebeneinander, einem Raumwechsel per Ziehen in Mission Control, unabhängigen Raumwechseln auf zwei Bildschirmen und der Wiederherstellung eines Arbeitsprofils über die Befehlspalette](../../images/tabspace.gif)
