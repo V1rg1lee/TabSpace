@@ -31,7 +31,7 @@ passed three times. `split-states` now uses the right edge when another screen t
 time in three on quick builds, with the engine of 0.5.3 too). Both passed in this series. Their causes are not established. The bar 199 ms late,
 seen once in 0.5.1, was not seen again.
 
-0.5.3 is merged into `main` and tagged `v0.5.3`: [its results](results/0.5.3), 155 of 156 scenarios. No release is published.
+0.5.4 is merged into `main` and tagged `v0.5.4`; so is 0.5.3, `v0.5.3`: [its results](results/0.5.3), 155 of 156 scenarios. No release is published.
 
 ## Split view (0.5.4)
 
