@@ -29,7 +29,7 @@ and a test for it.
   `gh workflow run open-pull-request.yml -f branch=<branch>`. The secret it needs is in the environment `claude`, open to `main` only.
   Read the description afterwards, and correct it if it says something wrong.
 - Never commit local state (`state/`, `etat/`), logs, recovery journals, executables or personal data.
-- Before anyone else gets write access: one approval required on `main`, and a `CODEOWNERS` file that asks for the owner on `.github`.
+- Before anyone else gets write access: in the rule of `main`, one approval and the review of code owners (`.github/CODEOWNERS`).
   Without it, a change of the workflow merged into `main` could read the secret.
 
 ## Commands
