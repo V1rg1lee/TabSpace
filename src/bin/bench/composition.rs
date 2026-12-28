@@ -672,6 +672,159 @@ fn once(name: &str, way: Way) -> Check {
     Ok(())
 }
 
+/// The real thing: a group of TabSpace held by its bar, or by a separator, and swept from left to right for four seconds.
+/// `BENCH_COUNT`, `BENCH_SLOW` and `BENCH_WINDOWS` as above.
+pub fn split_cost() -> Check {
+    let most = env::var("BENCH_COUNT").ok().and_then(|v| v.parse::<usize>().ok()).unwrap_or(2).clamp(2, 4);
+    let slow = env::var("BENCH_SLOW").unwrap_or_default();
+    let given = env::var("BENCH_WINDOWS").unwrap_or_default();
+    let given: Vec<Win> = given.split_whitespace().filter_map(|h| h.parse().ok().map(Win)).collect();
+    let made: Vec<TestWindow> = (given.len()..most)
+        .map(|i| {
+            let flags: Vec<&str> = if i + 1 == most { slow.split_whitespace().collect() } else { Vec::new() };
+            TestWindow::new(&format!("Pane{i}"), (310 + 20 * i as i32, 240, 1300, 560), &flags)
+        })
+        .collect();
+    let wins: Vec<Win> = given.into_iter().chain(made.iter().map(|w| w.win)).take(most).collect();
+    for &w in &wins {
+        w.place(Rect::new(318, 240, 1602, 792), ZOrder::Keep);
+        pause(100);
+        raise(w);
+    }
+    pause(300);
+    let _p = Instance::start();
+    let all: Vec<String> = wins.iter().map(|w| w.0.to_string()).collect();
+    order(&format!("group {}", all.join(" ")));
+    order(&format!("select {}", wins[0].0));
+    pause(1500);
+    let pid = reliability::control().owner_ids().0;
+    let rest = |what: &str| {
+        let before = compare::usage(&[pid]);
+        pause(4000);
+        let after = compare::usage(&[pid]);
+        println!("    {what}, at rest for 4 s: {:.0} ms of processor, {:.1} MB", after.0 - before.0, after.1);
+    };
+    rest("one visible tab");
+    swept("one visible tab, by the bar", &wins[..1], false, pid)?;
+    for w in &wins[1..] {
+        order(&format!("pane add {}", w.0));
+        pause(400);
+    }
+    let split = one()?.split.ok_or("no split view")?;
+    ensure!(split.split.len() == most, "not all visible: {split:?}");
+    rest(&format!("{most} visible tabs"));
+    swept(&format!("{most} visible tabs, by the bar"), &wins, false, pid)?;
+    swept(&format!("{most} visible tabs, by a separator"), &wins, true, pid)?;
+    if made.len() < most {
+        // The bench clicks in its own windows only.
+        return Ok(());
+    }
+    let mut times = Vec::new();
+    for i in 0..20 {
+        let to = wins[(i + 1) % 2];
+        let r = to.visible_rect().ok_or("window lost")?;
+        let at = ((r.l + r.r) / 2, r.t + 200);
+        move_to(at.0, at.1);
+        pause(60);
+        let t = Instant::now();
+        click(at.0, at.1);
+        while win::foreground() != to || one().is_ok_and(|g| g.active != Some(to)) {
+            ensure!(t.elapsed().as_secs() < 3, "the pane does not get the keyboard");
+        }
+        times.push(t.elapsed().as_secs_f64() * 1000.0);
+        pause(100);
+    }
+    println!("    from a pane to the other, click and question to TabSpace included (ms): {}", three(&mut times));
+    Ok(())
+}
+
+fn swept(name: &str, wins: &[Win], seam: bool, pid: u32) -> Check {
+    let g = one()?;
+    let area = Monitor::at_rect(g.frame);
+    // The bar may be under its window, and must stay in front of the backdrop.
+    let ours: Vec<Win> = wins.iter().copied().chain(g.bar).collect();
+    let _backdrop = Backdrop::behind(lowest(&ours), area.work);
+    pause(400);
+    let grip = if seam {
+        let r = g.split.as_ref().and_then(|s| s.dividers.first()?.rect()).ok_or("no separator")?;
+        ((r.l + r.r) / 2, (r.t + r.b) / 2 - 60)
+    } else {
+        g.empty_point()
+    };
+    let line = g.frame.t + 90;
+    let mut glance = Glance::open(Rect::new(area.full.l, line, area.full.r, line + 1))?;
+    let rest = glance.span().ok_or("nothing on the row")?;
+    let width = rest.1 - rest.0;
+    ensure!((width - g.frame.w()).abs() <= 6, "not ready: {width} pixels instead of {}", g.frame.w());
+    let before = compare::usage(&[pid]);
+    let mut hold = dragging::Hold::on(grip);
+    hold.by(12, 0, 3);
+    let trail: Arc<Mutex<Trail>> = Arc::default();
+    let start = Instant::now();
+    let now = move || start.elapsed().as_secs_f64() * 1000.0;
+    let kept = trail.clone();
+    let reach = if seam { 120.0 } else { 220.0 };
+    let hand = spawn(move || {
+        urgent();
+        while now() < LENGTH * 1000.0 {
+            let dx = (reach * (now() / 1000.0 * std::f64::consts::TAU).sin()) as i32;
+            kept.lock().expect("no panic while held").push((now(), dx, 0));
+            move_to(grip.0 + dx, grip.1);
+            pause(4);
+        }
+        move_to(grip.0 - 60, grip.1);
+    });
+    let (mut apart, mut late, mut frames, mut holes, mut last) = (Vec::new(), Vec::new(), Vec::new(), 0, 0.0);
+    let (mut least, mut most) = (rest.0, rest.0);
+    while now() < LENGTH * 1000.0 {
+        let Some((l, r, hole)) = glance.span() else { continue };
+        let ms = now();
+        frames.push(ms - last);
+        last = ms;
+        (least, most) = (least.min(l), most.max(l));
+        // By a separator, the outer borders must not move at all.
+        apart.push(f64::from((r - l - width).abs()));
+        holes += u32::from(hole > rest.2 + 8);
+        let trail = trail.lock().expect("no panic while held");
+        if let Some((d, _)) = behind(&trail, 0, l - rest.0, ms).filter(|_| ms > 100.0 && !seam) {
+            late.push(d);
+        }
+    }
+    hand.join().map_err(|_| "the hand stopped")?;
+    // A group that does not move would give perfect results.
+    ensure!(seam || most - least > 300, "the group did not follow: {} pixels", most - least);
+    let released = Instant::now();
+    drop(hold);
+    let there = || {
+        one().is_ok_and(|g| match &g.split {
+            Some(v) => wins.iter().all(|&w| {
+                let to = v.split.place_of(w, g.frame, v.gap).unwrap_or_default();
+                w.visible_rect().is_some_and(|r| r.close_to(to, 1))
+            }),
+            None => g.aligned(),
+        })
+    };
+    while !there() {
+        ensure!(released.elapsed().as_secs() < 12, "never in place: {:?}", one());
+        pause(2);
+    }
+    let settled = released.elapsed().as_millis();
+    let after = compare::usage(&[pid]);
+    println!("    {name}: {} frames, with a hole in {holes}", frames.len());
+    println!("      width wrong by (px, middle / 95 % / worst): {}", three(&mut apart));
+    if !late.is_empty() {
+        println!("      behind the pointer (ms): {}", three(&mut late));
+    }
+    println!(
+        "      between frames (ms): {}; processor of TabSpace {:.0} ms, {:.1} MB; in place {settled} ms after the release",
+        three(frames.get_mut(1..).unwrap_or_default()),
+        after.0 - before.0,
+        after.1
+    );
+    pause(500);
+    Ok(())
+}
+
 pub fn composition() -> Check {
     let only = env::var("BENCH_WAY").ok();
     for (name, way) in WAYS.into_iter().filter(|(n, _)| only.as_deref().is_none_or(|o| o.split('+').any(|x| x == *n))) {
