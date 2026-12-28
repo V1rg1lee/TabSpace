@@ -1,0 +1,356 @@
+TabSpace 0.6.0, 28 December 2026, delivered executables. tabspace.exe 99559ce0ce58a703ddc750bb26d0027ffe34bf7a137ee79d4c2a67adda78a1bd, tabspace-cli.exe 42215656ae08985e16d42596fff6bb812c7f988d164042cac4eb083e57225348, bench.exe 27581d3113d7dc3ed8a6f840d99f2b2efe72fb2393590415e9054548e9f5c2d5, test-window.exe 138e0d217e9167dfe879f997c7a9a20caf4cb7c581c1a8f3c1f4501f22a740ef
+
+Complete series, one pass, screens of 1920x1080 at 120 dpi and 1280x1024 at 96 dpi:
+
+OK    isolation (1.5 s)
+OK    isolation-desktops (0.6 s)
+OK    tabs (4.7 s)
+OK    move (4.3 s)
+OK    maximize (4.5 s)
+OK    minimize (4.3 s)
+OK    quick-return (20.7 s)
+OK    detach (4.5 s)
+OK    close (3.1 s)
+OK    close-button (4.0 s)
+OK    keyboard (2.9 s)
+OK    compact (3.8 s)
+    bar behind its window for 3 ms (median), 6 ms at most
+OK    stacking (11.8 s)
+    bar behind its window for 2 ms (median), 4 ms at most
+OK    stacking-silent (11.8 s)
+OK    tab-move (5.6 s)
+OK    tab-cancel (6.8 s)
+OK    tab-detach (6.3 s)
+OK    tab-guest (4.0 s)
+OK    tab-pair (4.3 s)
+OK    tab-merge (10.0 s)
+OK    tab-app-dies (4.8 s)
+OK    tab-crash (11.6 s)
+OK    tab-screens (5.9 s)
+OK    overflow (5.7 s)
+OK    name (4.0 s)
+OK    preview (5.1 s)
+OK    reform (2.8 s)
+    2 tabs carried by hand, 23 by command, 14 added, 12 detached, 5 merges, 19 new groups, 3 forced stops
+OK    shuffle (52.8 s)
+OK    maximized-under (6.4 s)
+OK    split (9.5 s)
+OK    split-separator (10.8 s)
+OK    split-move (7.2 s)
+OK    split-states (6.0 s)
+OK    split-changes (6.5 s)
+OK    split-sizes (5.9 s)
+    the other one frozen: the others in place 382 ms after the start
+    a hidden one frozen: the others in place 324 ms after the start
+    the one in use frozen: the others in place 370 ms after the start
+OK    split-frozen (9.6 s)
+OK    split-commands (7.5 s)
+OK    split-seen (6.7 s)
+OK    split-spaces (9.3 s)
+OK    split-merge (4.8 s)
+OK    split-dialog (7.7 s)
+OK    split-drop (6.8 s)
+OK    split-crash (24.4 s)
+OK    split-space-crash (4.3 s)
+OK    split-remembered (9.6 s)
+OK    split-workspace (6.2 s)
+OK    drag-switch (5.6 s)
+OK    drag-cancel (6.5 s)
+OK    drag-edges (8.8 s)
+OK    drag-density (19.8 s)
+OK    drag-change (4.6 s)
+OK    drag-app-dies (4.1 s)
+    windows returned in 68 ms
+OK    drag-crash (2.0 s)
+    windows returned in 618 ms
+OK    drag-double-crash (2.9 s)
+    windows returned in 373 ms
+OK    drag-tree-kill (2.5 s)
+OK    drag-hung (4.1 s)
+OK    drag-hung-bar (12.5 s)
+OK    drag-hung-title (12.4 s)
+    other tab shown in 44 ms while the first one is frozen
+OK    grab-frozen (14.7 s)
+OK    frozen (10.1 s)
+OK    drag-maximized (5.5 s)
+OK    drag-bar (3.7 s)
+    bar apart from the window for 4 ms at most, over 62 moves
+OK    drag-heavy (5.0 s)
+OK    drag-two-groups (5.2 s)
+    guardian: windows returned in 31 ms
+OK    crash (2.8 s)
+OK    double-crash (2.6 s)
+OK    guardian (4.2 s)
+OK    late-guardian (2.6 s)
+OK    stale-journal (2.6 s)
+OK    app-killed (2.6 s)
+OK    hidden (3.3 s)
+    18 minimizations, the longest 509 ms, 0 retry(ies) needed
+OK    minimize-storm (24.4 s)
+OK    minimize-unannounced (12.6 s)
+OK    quit (3.4 s)
+OK    remembered (6.0 s)
+OK    session-end (2.1 s)
+OK    exclusion (3.5 s)
+OK    covered (9.3 s)
+OK    awkward (3.3 s)
+    screens: 1920 x 1080 at 120 dpi; 1280 x 1024 at 96 dpi; 1920 x 1080 at 120 dpi
+OK    screens (7.6 s)
+OK    display-change (5.4 s)
+OK    rapid (6.7 s)
+OK    click-and-leave (4.9 s)
+    click to active window: median 4.0 ms, 95 % 15.3 ms, max 16.3 ms
+    resize: bar up to date in 13.0 ms on average over 100 steps, largest gap between hidden windows 0 px
+OK    latency (9.8 s)
+OK    picker (2.3 s)
+OK    dialogs (3.5 s)
+OK    helper (12.2 s)
+OK    desktops (9.3 s)
+OK    crash-desktops (24.4 s)
+    group moved in 396 ms at most
+OK    space-move (6.1 s)
+OK    space-taken (5.6 s)
+OK    space-pinned (3.9 s)
+OK    space-failure (10.4 s)
+OK    space-navigator (6.0 s)
+OK    space-saved (5.5 s)
+OK    space-no-helper (3.0 s)
+    in full screen on the other desktop after 323 ms
+    in full screen on the other desktop after 338 ms
+OK    space-fullscreen (4.3 s)
+OK    tab-shortcuts (3.7 s)
+    3 times forth (9 swipes) and 3 back (9) over Some(4) desktops
+OK    gesture (18.1 s)
+    witness left: Rect { l: 0, t: 0, r: 960, b: 1020 }, snapped=true
+    witness right: Rect { l: 960, t: 0, r: 1920, b: 1020 }, snapped=true
+    witness left up: Rect { l: 0, t: 0, r: 960, b: 510 }, snapped=true
+    witness right down: Rect { l: 960, t: 510, r: 1920, b: 1020 }, snapped=true
+    witness left right: Rect { l: 308, t: 250, r: 1092, b: 762 }, snapped=false
+    group left: bar included Rect { l: 0, t: 0, r: 960, b: 1020 }
+    group right: bar included Rect { l: 960, t: 0, r: 1920, b: 1020 }
+    group left up: bar included Rect { l: 0, t: 0, r: 960, b: 510 }
+    group right down: bar included Rect { l: 960, t: 510, r: 1920, b: 1020 }
+    group left right: bar included Rect { l: 158, t: 175, r: 942, b: 732 }
+OK    snap (42.0 s)
+    witness left: Rect { l: 0, t: 0, r: 960, b: 1020 }, snapped=true maximized=false
+    group left: bar included Rect { l: 0, t: 0, r: 960, b: 1020 }
+    witness top: Rect { l: 0, t: 0, r: 1920, b: 1020 }, snapped=false maximized=true
+    group top: bar included Rect { l: 0, t: 0, r: 1920, b: 1020 }
+    witness right: Rect { l: 960, t: 0, r: 1920, b: 1020 }, snapped=true maximized=false
+    group right: bar included Rect { l: 960, t: 0, r: 1920, b: 1020 }
+OK    snap-mouse (31.7 s)
+    witness left: Rect { l: 0, t: 0, r: 960, b: 1020 }, snapped=true maximized=false
+    group left: bar included Rect { l: -759, t: 487, r: -133, b: 932 }
+    left: edge shared with another screen
+    witness top: Rect { l: 0, t: 0, r: 1920, b: 1020 }, snapped=false maximized=true
+    group top: bar included Rect { l: 0, t: 0, r: 1920, b: 1020 }
+    witness right: Rect { l: 960, t: 0, r: 1920, b: 1020 }, snapped=true maximized=false
+    group right: bar included Rect { l: 960, t: 0, r: 1920, b: 1020 }
+OK    snap-bar (31.4 s)
+    desktop shown 0: minimized [true, true, true], bar visible false
+    desktop shown 1: minimized [true, true, true], bar visible false
+    desktop shown 2: minimized [true, true, true], bar visible false
+OK    win-d (18.2 s)
+STOP: a click at (229, 199) would have reached a window of another program, foreign to the bench, after 0 input(s) of the user
+OK    shell-panel-still (8.8 s)
+    visible: shown in 18 ms, source 784 x 512
+    covered: shown in 50 ms, source 784 x 512
+    covered, content changed since: shown in 11 ms, source 784 x 512
+    minimized: shown in 9 ms, source 784 x 512
+    inactive tab: shown in 17 ms, source 784 x 512
+    inactive tab, other desktop: shown in 12 ms, source 784 x 512
+    other desktop, content changed since: shown in 10 ms, source 784 x 512
+    other desktop, minimized: shown in 11 ms, source 784 x 512
+    opened on the other desktop: shown in 16 ms, source 684 x 452
+    frozen: shown in 18 ms, source 784 x 512
+    Windows calls it frozen: true
+    frozen for 5 s: shown in 12 ms, source 784 x 512
+    shown on a monitor only: not shown, source 784 x 512
+    left out of captures: not shown, source 784 x 512
+OK    thumbnails (14.7 s)
+OK    mission-navigate (7.1 s)
+OK    mission-search (8.0 s)
+    group moved 658 ms after the start of the drag
+OK    mission-drag-group (7.3 s)
+OK    mission-drag-tab (8.1 s)
+OK    mission-arrange (7.9 s)
+OK    mission-changes (6.2 s)
+    move given up after 576 ms
+OK    mission-failures (11.7 s)
+    2 screens
+OK    mission-screens (4.6 s)
+    40 times: drawing 71 -> 71, windows 44 -> 41
+    private memory 6.0 -> 6.0 MB, processor 153 ms a time
+    closed, for 8 s: 0 ms of processor
+OK    mission-lasting (23.0 s)
+OK    workspace-save (2.2 s)
+    restored in 764 ms: ok Development: in place; ok Test-mail: in place
+OK    workspace-restore (4.8 s)
+    ok Test-mail: in place; ok Test-editor: in place; ok Test-notes: in place
+OK    workspace-spaces (7.0 s)
+    two applications started and grouped in 3046 ms
+OK    workspace-launch (34.1 s)
+OK    workspace-cancel (2.9 s)
+OK    workspace-crash (3.1 s)
+OK    workspace-manager (6.8 s)
+    screen 0 (1920x1080 at 120 dpi): same places
+    screen 1 (1280x1024 at 96 dpi): same places
+OK    workspace-screens (14.8 s)
+OK    workspace-import (1.8 s)
+    grouped 458 ms after it opened
+OK    rules (11.9 s)
+OK    rules-spaces (7.0 s)
+OK    rules-manager (6.5 s)
+OK    pinned (7.2 s)
+OK    choose (5.3 s)
+OK    carry (7.4 s)
+OK    tab-names (3.7 s)
+OK    close-many (3.3 s)
+OK    recent (3.3 s)
+OK    sort (2.5 s)
+OK    sides (26.9 s)
+OK    hide (15.1 s)
+OK    on-top (14.7 s)
+OK    file-drag (5.4 s)
+    new window grouped in 1077 ms
+OK    open-in (44.4 s)
+OK    startup (0.7 s)
+OK    mission-choose (6.3 s)
+OK    refusals (4.8 s)
+OK    palette (4.9 s)
+OK    palette-spaces (3.0 s)
+    opened: median 23.7 ms, slowest 44.0 ms
+    one more letter: median 7.1 ms, slowest 44.1 ms
+    40 times: drawing 60 -> 60, windows 33 -> 33
+    private memory 5.8 -> 5.9 MB
+    closed, for 8 s: 0 ms of processor
+OK    palette-lasting (19.1 s)
+    question and answer, with the start of the program: median 50.2 ms, slowest 66.4 ms
+OK    command-line (7.3 s)
+OK    shortcut-targets (9.8 s)
+OK    shortcut-workspace (5.2 s)
+      from the corner to the tab: 460 ms, of which 350 of rest
+OK    corners (15.5 s)
+OK    edges (4.6 s)
+OK    gestures (5.2 s)
+OK    inputs-manager (2.3 s)
+OK    left-alone (9.1 s)
+    everything off: 0 ms of processor in 8 s, looks 0 -> 0, private 5.2 MB
+    corners: 0 ms of processor in 8 s, looks 18 -> 51, private 5.2 MB
+    corners and edges: 0 ms of processor in 8 s, looks 18 -> 50, private 5.3 MB
+    corners, edges and gestures: 0 ms of processor in 8 s, looks 19 -> 51, private 5.2 MB
+    the same, pointer in movement: 31 ms of processor in 8 s, looks 18 -> 103, private 5.3 MB
+    31 shortcuts given by Windows in 10.88 ms, given back in 1.87 ms
+OK    inputs-cost (53.5 s)
+    desktop shown 0: minimized [true, true, true], bar visible false
+    desktop shown 1: minimized [true, true, true], bar visible false
+    desktop shown 2: minimized [true, true, true], bar visible false
+OK    show-desktop (17.5 s)
+OK    switcher (4.2 s)
+OK    switcher-mouse (4.4 s)
+OK    switcher-groups (4.7 s)
+OK    switcher-spaces (4.5 s)
+    densities and widths of a tile: [(96, 208), (120, 260), (96, 208)]
+OK    switcher-screens (2.1 s)
+    opened: median 33.9 ms, slowest 51.4 ms
+    40 times: drawing 60 -> 60, windows 33 -> 34
+    private memory 5.7 -> 5.7 MB
+    closed, for 8 s: 0 ms of processor
+OK    switcher-lasting (19.4 s)
+    on screen 115 ms after the keys, the wait for a short press included
+OK    alt-tab (4.9 s)
+OK    alt-tab-left (5.2 s)
+OK    alt-tab-crash (6.2 s)
+OK    taskbar (4.9 s)
+OK    taskbar-merge (2.5 s)
+OK    taskbar-crash (3.3 s)
+OK    taskbar-refused (2.0 s)
+    returned in 68 ms with an application that does not answer
+OK    taskbar-others (3.1 s)
+OK    taskbar-spaces (2.3 s)
+    at rest, for 5 s: 0 ms of processor, 5.3 MB
+    a new name on three windows, start of the program included: median 57 ms
+OK    taskbar-cost (8.3 s)
+OK    group-icon (3.6 s)
+    each screen alone, keyboard kept and given back
+    choosing a window goes to its Space, once
+    a closed window changes no Space
+    minimized window and dialog follow
+    off, on, quit and started again: every window at its place
+OK    local-switch (5.6 s)
+    split view and group: 3 round trips, same places
+    3 round trips between 120 and 96 dpi, same size
+    changes while away: nothing lost
+OK    local-groups (7.9 s)
+    busy when leaving, busy when returning: follows
+    burst, new window, closed window, everything shown
+OK    local-awkward (6.6 s)
+    killed at rest, guardian: 6 of 6 windows returned
+    killed in the middle of a switch, guardian: 6 of 6 windows returned
+6 window(s) returned
+    killed at rest, `restore` alone: 6 of 6 windows returned
+    killed after a move to a hidden Space of the other screen: there, same logical size
+OK    local-crash (8.8 s)
+    screen lost and found, Spaces back on request
+    screen lost and found, Spaces back alone, as set
+OK    local-screens (9.4 s)
+    a group and a window dropped on hidden Spaces of both screens
+    made, moved and removed
+    to a Space and to a window, with the keyboard
+OK    local-mission (5.1 s)
+    saved with 3 Spaces of 2 screens, restored from nothing
+    undone
+    with these Spaces off: everything stays on screen
+OK    local-workspace (5.8 s)
+    a short full screen changes nothing
+    its own Space after 1035 ms
+    there and back three times, still in full screen
+    killed while it is away: the full screen is back on its screen
+    over: its Space goes away, everything at its place
+    closed in full screen: what was opened there is not lost
+OK    local-full (10.5 s)
+    keyboard captured: the shortcut goes to the guest, as expected
+    released, then the shortcut: 10 changes, 35 ms in the middle, 49 ms at worst
+    the command line works during the capture, which ends with it
+OK    local-machine (3.5 s)
+    sides, on top, taskbar button, maximized, pinned and named: the same after 3 round trips
+    a minimized group opens in its Space
+OK    local-kinds (7.7 s)
+    journal that cannot be written: nothing leaves, and it works again afterwards
+    another desktop of Windows and back: the Spaces of the screens are as they were
+    without the helper: the same
+    killed while a split group changes screens, guardian: 5 of 5 seen
+4 window(s) returned
+    killed while a split group changes screens, `restore` alone: 5 of 5 seen
+OK    local-faults (13.6 s)
+    what is concerned is said first; on, off, and an application chosen, with the mouse
+OK    local-page (4.8 s)
+    from 120 dpi to 96 dpi
+    sizes: [(784, 513), (627, 410), (784, 513), (627, 410), (784, 513), (627, 410), (784, 513), (627, 410), (784, 513)]
+OK    split-screens (18.4 s)
+OK    shortcut-manager (7.5 s)
+OK    upgrade (3.2 s)
+
+Run again after the series, same executables, because the bench had refused to click while the Start menu covered the tab:
+OK    shell-panel (7.2 s)
+
+Real applications opened for the test (Firefox, VS Code, Calculator, empty profiles):
+    94 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.6 s)
+    94 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.4 s)
+    92 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.2 s)
+    116 actions on 3 windows, 48 changes of Space, 3 forced stops, no window lost
+OK    local-endurance (51.4 s)
+    122 actions on 3 windows, 50 changes of Space, 3 forced stops, no window lost
+OK    local-endurance (51.2 s)
+    125 actions on 3 windows, 51 changes of Space, 3 forced stops, no window lost
+OK    local-endurance (51.1 s)
+    round 0: 3 windows moved in 462 ms at most
+    round 0: 3 windows moved in 1484 ms at most
+    round 1: 3 windows moved in 708 ms at most
+    round 1: 3 windows moved in 1245 ms at most
+    round 2: 3 windows moved in 551 ms at most
+    round 2: 3 windows moved in 1136 ms at most
+OK    space-apps (11.2 s)
