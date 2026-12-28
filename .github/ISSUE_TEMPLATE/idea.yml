@@ -1,0 +1,31 @@
+name: Idea
+description: Something TabSpace could do, or do better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Do not paste titles of windows, names of documents or screenshots of your own work.
+        The [roadmap](https://github.com/V1rg1lee/TabSpace/blob/main/ROADMAP.md) says what is already planned.
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do, and what is in the way today?
+      description: The need first. There may be more than one way to answer it.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would it work?
+  - type: textarea
+    id: others
+    attributes:
+      label: What do you use meanwhile?
+      description: Another program, another system, a habit.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I could write it, or try it on my computer
