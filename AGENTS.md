@@ -6,7 +6,7 @@ TabSpace is a workspace manager for Windows 11, in Rust, with one dependency. It
 
 ## Always
 
-- **English** in everything that is written in the project: code, comments, commits, pull requests, documents. Exceptions: `locales/<code>.lang` and `docs/i18n/<code>/`.
+- **English** in everything that is written in the project: code, comments, commits, pull requests, documents. Exceptions: `locales/<code>.lang`, `installer/languages/<code>.isl` and `docs/i18n/<code>/`.
 - A branch (`docs/…`, `fix/…`, `feat/…`) from `origin/main`, or from the branch the owner names. Atomic Conventional Commits.
 - Without an explicit approval of the owner: no merge into `main`, no force-push, no rewritten history, no tag, no release, no published file.
 - The repository is **public**: no personal data, name of an account, path of a computer, title of a window or picture of a real desktop.
@@ -15,13 +15,14 @@ TabSpace is a workspace manager for Windows 11, in Rust, with one dependency. It
 ## Never on the computer of the user
 
 - Read, change or delete a folder `state` or `etat`, wherever it is: these are the groups and workspaces of the user.
-- Start `tabspace.exe`, `bench.exe` or `run-tests.ps1` without being asked: they move windows and take the mouse.
+- Start `tabspace.exe`, `bench.exe`, `run-tests.ps1` or an installer of TabSpace without being asked: they move windows and take the mouse.
 - Stop a TabSpace that is running, restart Explorer, change a setting of Windows.
 
 ## Translations
 
 Follow [the task](docs/i18n/TRANSLATION_TASK.md), step by step: it leads to [TRANSLATING.md](TRANSLATING.md), the [glossary](docs/i18n/GLOSSARY.md) and the [list of what to translate](docs/i18n/MANIFEST.md). In short:
 
+- one file `installer/languages/<code>.isl` for each language, copied from `en.isl`;
 - one file `locales/<code>.lang` for each language, made with `cargo run --bin tabspace-cli -- language new …`;
 - keys, `{names}`, names of commands and of settings are never translated;
 - **Space** and **Workspace** are two different things;

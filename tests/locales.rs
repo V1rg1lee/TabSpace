@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use tabspace::model::command::{ALL, Takes};
+use tabspace::model::settings::Settings;
 use tabspace::model::text::{self, ENGLISH};
 
 fn root() -> &'static Path {
@@ -345,4 +346,85 @@ fn translated_pages_say_which_english_text_they_follow() {
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// The texts of a file of `installer/languages` made for TabSpace, by name.
+fn installer_texts(name: &str) -> BTreeMap<String, String> {
+    let text = fs::read_to_string(root().join("installer/languages").join(name)).expect("UTF-8");
+    let (_, texts) = text.split_once("[CustomMessages]").expect("the part [CustomMessages]");
+    let lines = texts.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';'));
+    lines.filter_map(|l| l.split_once('=')).map(|(k, v)| (k.to_owned(), v.to_owned())).collect()
+}
+
+/// `%1`, `%2`: what the installer puts in a text.
+fn marks(text: &str) -> BTreeSet<char> {
+    text.split('%').skip(1).filter_map(|p| p.chars().next()).filter(char::is_ascii_digit).collect()
+}
+
+#[test]
+fn the_installer_speaks_every_complete_language() {
+    let script = fs::read_to_string(root().join("installer/tabspace.iss")).expect("the script of the installer");
+    let english = installer_texts("en.isl");
+    let mut wrong = Vec::new();
+    for key in english.keys().filter(|k| !script.contains(&format!("'{k}'")) && !script.contains(&format!("cm:{k}}}")))
+    {
+        wrong.push(format!("en.isl: {key} is not used by the installer"));
+    }
+    let mut all = Vec::new();
+    files(&root().join("installer/languages"), "isl", &mut all);
+    let names: BTreeSet<String> = all.iter().filter_map(|p| Some(p.file_name()?.to_str()?.to_owned())).collect();
+    // This one comes from the authors of Inno Setup, whose compiler checks it.
+    for name in names.iter().filter(|n| *n != "ChineseSimplified.isl") {
+        let code = name.trim_end_matches(".isl");
+        if !script.contains(&format!("Lang(\"{code}\"")) {
+            wrong.push(format!("{name}: tabspace.iss does not know this language"));
+        }
+        if !root().join(format!("locales/{code}.lang")).exists() {
+            wrong.push(format!("{name}: there is no locales/{code}.lang"));
+        }
+        let texts = installer_texts(name);
+        for (key, reference) in &english {
+            match texts.get(key) {
+                None => wrong.push(format!("{name}: {key} is missing")),
+                Some(t) if t.is_empty() => wrong.push(format!("{name}: {key} is empty")),
+                Some(t) if marks(t) != marks(reference) => wrong.push(format!("{name}: {key} must keep %1")),
+                _ => {}
+            }
+        }
+        wrong.extend(texts.keys().filter(|k| !english.contains_key(*k)).map(|k| format!("{name}: {k} is not known")));
+        println!("{name}: {} of {} texts", texts.len(), english.len());
+    }
+    let mut languages = Vec::new();
+    files(&root().join("locales"), "lang", &mut languages);
+    for p in languages {
+        let complete = fs::read_to_string(&p).is_ok_and(|t| t.lines().any(|l| l == "@state = complete"));
+        let code = p.file_stem().and_then(|s| s.to_str()).expect("a plain name");
+        if complete && !names.contains(&format!("{code}.isl")) {
+            wrong.push(format!("{code} is complete, but installer/languages/{code}.isl is missing"));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// The installer finds TabSpace by these names, and writes its first settings: both must stay those of the program.
+#[test]
+fn the_installer_and_the_program_agree() {
+    let script = fs::read_to_string(root().join("installer/tabspace.iss")).expect("the script of the installer");
+    let read = |p: &str| fs::read_to_string(root().join(p)).expect("a source file");
+    for (constant, file) in [
+        ("TabSpaceControl", "src/app/mod.rs"),
+        ("TabSpaceUnique", "src/main.rs"),
+        ("journal.txt", "src/recovery/journal.rs"),
+    ] {
+        assert!(script.contains(constant) && read(file).contains(constant), "{constant}");
+    }
+    // Windows knows the installed version by it: another one would install a second TabSpace beside the first.
+    assert_eq!(script.matches("{8E0C6A52-6B1D-4D0B-9C57-1F6B2C7D9A34}").count(), 2);
+    let written: Vec<&str> =
+        script.split("Lines + '").skip(1).filter_map(|p| p.split_once('\'')).map(|p| p.0).collect();
+    assert_eq!(written, ["language = ", "alt-tab = yes", "taskbar-groups = yes", "screen-spaces = yes"]);
+    let s = Settings::parse(&written.join("\n").replace("language = ", "language = pt-BR"));
+    assert!(s.alt_tab && s.taskbar && s.screens.on);
+    assert_eq!(s.to_text(), Settings::parse(&s.to_text()).to_text());
+    assert!(s.to_text().contains("language = pt-BR"));
 }

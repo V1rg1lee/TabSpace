@@ -10,8 +10,10 @@ In this order. **First** is the least for a language to be linked from the [READ
 | English | Translation | When |
 |---|---|---|
 | `locales/en.lang` | `locales/<code>.lang` | first |
+| `installer/languages/en.isl` | `installer/languages/<code>.isl` | first |
 | `README.md` | `docs/i18n/<code>/README.md` | first |
 | `docs/QUICKSTART.md` | `docs/i18n/<code>/QUICKSTART.md` | first |
+| `docs/INSTALL.md` | `docs/i18n/<code>/INSTALL.md` | first |
 | `docs/RECOVERY.md` | `docs/i18n/<code>/RECOVERY.md` | first |
 | `docs/USER_GUIDE.md` | `docs/i18n/<code>/USER_GUIDE.md` | first |
 | `docs/KNOWN-ISSUES.md` | `docs/i18n/<code>/KNOWN-ISSUES.md` | first |
@@ -35,6 +37,7 @@ For those who work on the project, or because their exact words matter.
 | `ARCHITECTURE.md`, `ROADMAP.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `TRANSLATING.md`, `AGENTS.md`, `CLAUDE.md` | project |
 | `docs/STATUS.md`, `docs/COMPATIBILITY.md`, `docs/BENCHMARKS.md`, `docs/READINESS.md`, `docs/PROFILES.md` | state, measurements, formats |
 | `docs/i18n/`, `docs/releases/`, `docs/research/`, `docs/results/` | whole folders |
+| `installer/README.md`, `installer/languages/ChineseSimplified.isl` | making the installer; the second comes from Inno Setup and is not changed |
 | `LICENSE`, `THIRD-PARTY-NOTICES.txt` | their text is the one that counts |
 
 ## Languages planned
@@ -54,7 +57,7 @@ capitals included.
 | Korean | `ko same 한국어` | another font; particles that depend on the word before `{name}`: write around them |
 | Dutch | `nl one Nederlands` | long words |
 
-None exists yet. A language is announced, in the README or elsewhere, only once its first six files are there and complete.
+None exists yet. A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 
 ## Kept up to date
 

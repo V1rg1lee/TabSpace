@@ -6,6 +6,7 @@ A language is **one text file**. No compilation, no code: write it, put it in th
 |---|---|
 | Texts of the program | [`locales/en.lang`](locales/en.lang), the only English source. Never translate this file itself |
 | A translation | `locales/<code>.lang`, such as `fr.lang`, `nl.lang`, `pt-BR.lang` |
+| Texts of the installer | [`installer/languages/en.isl`](installer/languages/en.isl), then `<code>.isl` |
 | Translated guides | `docs/i18n/<code>/` |
 | What to translate, in which order, languages planned | [List](docs/i18n/MANIFEST.md) |
 | Words to keep the same everywhere | [Glossary](docs/i18n/GLOSSARY.md) |
@@ -89,6 +90,17 @@ Another family needs a few lines in `src/model/text.rs`, with their test.
 `command.<name>.title` is its name in the menus and the palette, `.about` one sentence about it, `.words` other words that a person could type to find it, separated by spaces. Choose
 words of your language for `.words`: they need not follow the English ones. The English names and words always find the command too.
 
+## The installer
+
+The buttons and the usual pages of the installer are translated by Inno Setup. What is ours, about 40 lines, is in `installer/languages/en.isl`:
+
+1. Copy it to `installer/languages/<code>.isl`, the same code as your `.lang` file, in UTF-8.
+2. Translate what is on the right of each `=`. Keep the names on the left, `%1` (a folder or a program) and `%n` (a new line).
+3. Use the words of your `.lang` file, and those of Windows in your language for *Start menu*, *taskbar*, *Desktop*.
+
+Keep the options to one line of about 70 letters. The languages offered are found by the presence of the file: `tabspace.iss` already knows those of the [list](docs/i18n/MANIFEST.md#languages-planned); another one needs a line
+there. `cargo test --test locales` refuses a missing text, a lost `%1`, and a complete language without its installer. The language of the installer is proposed for TabSpace, and can be changed there.
+
 ## What is never translated
 
 - the keys, the lines `@format` and `@code`, the names between `{ }`;
@@ -129,7 +141,7 @@ TabSpace starts in all these cases. `language list` shows the same from a termin
    They refuse a wrong line in any file, a missing text in a file that says it is `complete`, a broken link between documents or to a heading, and a translated page without its first line. A `draft` may lack texts: it can be merged, and shows as a draft in the program.
 5. One line in `CHANGELOG.md`. A pull request, as [CONTRIBUTING.md](CONTRIBUTING.md) says. The engine that moves windows (`src/app`, `src/platform`, `src/recovery`, `src/spaces`) has no reason to change.
 
-The archive of a release takes every file of `locales` that says `@state = complete`.
+The archive and the installer of a release take every file of `locales` that says `@state = complete`.
 
 ### Later changes of English
 
@@ -141,6 +153,8 @@ a sentence gives it another key. To see the rest: `git log -p -- locales/en.lang
 **A translation needs eyes.** The checks count texts; they do not see one that is cut, that overlaps, or that has no glyph in the font. Before a language is announced as tried, with your
 language chosen, go through: the menu of the icon, the menu of a tab, each page (workspaces, rules, shortcuts, inputs, integration, Spaces of the screens), the palette, the
 switcher, Mission Control, and the message of a refused command. Look for a cut button and a sentence that does not fit its place.
+
+In the installer, go through each page and the removal: the options and the messages are the longest texts.
 
 Then check that scripts did not change: `tabspace-cli command list --json` gives the same answer in every language.
 
