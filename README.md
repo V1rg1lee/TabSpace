@@ -3,7 +3,7 @@
 <h1 align="center">TabSpace</h1>
 
 <p align="center"><b>Bring order to your Windows desktop.</b><br>
-Tabs for any window, split view, Mission Control and Spaces for each screen, in one small native program.</p>
+Tabs across applications, split view, Mission Control and Spaces for each screen, in one small native program.</p>
 
 <p align="center">
 <a href="docs/QUICKSTART.md#what-you-need"><img alt="Windows 11, 64 bits" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
@@ -22,7 +22,7 @@ Tabs for any window, split view, Mission Control and Spaces for each screen, in 
 
 *The real program, on two screens, at its real speed. [As a video](docs/images/tabspace.mp4).*
 
-Ten windows open, and always the wrong one in front. TabSpace puts the windows that belong together under one bar, **whatever the application**: your editor, its terminal and
+Ten windows open, and always the wrong one in front. TabSpace puts the windows that belong together under one bar, **even from different applications**: your editor, its terminal and
 its documentation move, resize and change Space as one. You then find any of them by its name, or see everything on one screen.
 
 - **Your windows stay ordinary windows.** Nothing is injected into them, attached to another program, or run as administrator. Quit TabSpace, and they go back to their place.
@@ -56,10 +56,10 @@ An icon appears near the clock. To remove TabSpace, quit it and delete its folde
 
 ## What it does
 
-### Tabs for any window
+### Tabs across applications
 
 `Ctrl+Alt+G` gathers windows under one bar. Drop a window on the bar to add it, drag a tab away to take it out. Pin, name, color and sort the tabs, rest on one to preview it, choose
-several to move them together. [Tabs](docs/TABS.md)
+several to move them together. Applications run as administrator are left out. [Tabs](docs/TABS.md)
 
 ![A terminal dropped on the bar of a group that holds an editor and a history: a card says where it will go](docs/images/real-tabs.png)
 
