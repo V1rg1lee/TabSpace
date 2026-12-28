@@ -1,0 +1,54 @@
+Full screen of the windows of Chromium, 28 December 2026, screens of 1920x1080 at 120 dpi and 1280x1024 at 96 dpi.
+Bench and test windows: quick build for local-browser and the scenarios. The programs under test are optimized.
+
+1. tabspace.exe 04affb0912232b25f432b7844f2316a1541c91dbe3457486cacc47522eab087a, before the correction:
+FAIL  local-browser (4.3 s) screen 0, refits, grouped false: the film stays: Some(Rect { l: 0, t: 0, r: 1920, b: 1080 })
+
+2. tabspace.exe ab09628837d04acbf271d9634386151669ad6096fce03953ca4317d972922105, corrected:
+    screen 0, refits, grouped false: away three times, last seen after [0, 0, 0] ms
+    screen 0, refits, grouped true: away three times, last seen after [0, 0, 0] ms
+    screen 0, refits: back after a crash, and at its place at the end
+    screen 0, refits and returns, grouped false: away three times, last seen after [71, 72, 0] ms
+    screen 0, refits and returns, grouped true: away three times, last seen after [73, 61, 57] ms
+    screen 0, refits and returns: back after a crash, and at its place at the end
+    screen 1, refits, grouped false: away three times, last seen after [0, 0, 0] ms
+    screen 1, refits, grouped true: away three times, last seen after [0, 0, 0] ms
+    screen 1, refits: back after a crash, and at its place at the end
+    screen 1, refits and returns, grouped false: away three times, last seen after [0, 0, 0] ms
+    screen 1, refits and returns, grouped true: away three times, last seen after [0, 0, 0] ms
+    screen 1, refits and returns: back after a crash, and at its place at the end
+OK    local-browser (68.2 s)
+OK    local-full (10.9 s)
+OK    local-switch (7.6 s)
+OK    local-groups (10.0 s)
+OK    local-awkward (7.2 s)
+OK    local-crash (9.1 s)
+OK    local-screens (8.1 s)
+OK    local-machine (3.5 s)
+OK    local-kinds (6.2 s)
+OK    local-faults (13.1 s)
+OK    crash (2.8 s)
+OK    double-crash (2.9 s)
+OK    quit (3.9 s)
+OK    drag-switch (5.9 s)
+OK    drag-cancel (6.2 s)
+OK    drag-edges (9.2 s)
+OK    drag-density (20.3 s)
+OK    drag-change (4.7 s)
+OK    drag-app-dies (4.0 s)
+OK    drag-crash (2.2 s)
+OK    drag-double-crash (2.9 s)
+OK    drag-tree-kill (2.5 s)
+OK    drag-hung (3.9 s)
+OK    drag-hung-bar (12.2 s)
+OK    drag-hung-title (12.2 s)
+OK    frozen (10.4 s)
+OK    drag-maximized (6.2 s)
+OK    drag-bar (4.3 s)
+OK    drag-heavy (4.9 s)
+OK    drag-two-groups (4.9 s)
+OK    space-fullscreen (4.3 s)
+OK    maximize (4.3 s)
+
+3. The film of the README on this same program, with a video in VS Code 1.151:
+OK    film (72.6 s)

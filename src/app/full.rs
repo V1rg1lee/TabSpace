@@ -89,6 +89,9 @@ impl App {
     pub(super) fn full_moved(&mut self, w: Win) {
         let Some(l) = &self.local else { return };
         let own = l.board.space_of(self.member_of(w)).is_some_and(|s| l.own.iter().any(|o| o.space == s));
+        if own && self.is_away(w) {
+            self.turn_back(w);
+        }
         if own && w.rect().is_some_and(Monitor::shows) && !w.covers_screen() && !self.is_away(w) {
             // It ended its full screen on its way back: the whole screen is no longer its place.
             self.local.iter_mut().for_each(|l| l.back.retain(|b| b.win != w));

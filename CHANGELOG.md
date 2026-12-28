@@ -18,6 +18,11 @@ First version meant to be given to others, with an installer or as a portable ar
 - **Show every window of the Spaces** in the menu of the icon, when the screens have their own Spaces.
 - `restore-windows.cmd` in the archive: puts everything back with a double-click. [Recovery guide](docs/RECOVERY.md).
 
+### Fixes
+
+- **A video in full screen in VS Code did not leave its screen** when another Space was shown: it stayed behind the other windows. The windows of Chromium cancel a move that comes
+  without their size, and come back when another one takes the front. Browsers made with Chromium should be concerned too: not tried.
+
 ### Distribution
 
 - **An installer**, for one user and without administrator rights: folder, starting point (Standard or Enhanced), shortcuts, start with Windows. An update keeps the settings and asks nothing again; a removal
@@ -28,7 +33,7 @@ First version meant to be given to others, with an installer or as a portable ar
 
 ### Documentation
 
-- New README, with a recording of TabSpace at work, and a quick start for people who never used such a program.
+- New README, with a recording of TabSpace at work, a video in full screen included, and a quick start for people who never used such a program.
 - The guides say plainly that the windows behind a tab wait outside the screens, and what brings them back.
 - [List of what to translate](docs/i18n/MANIFEST.md), planned languages, and a tool that says which translated text or page is behind English: [how](TRANSLATING.md#following-the-english-texts).
 
@@ -38,6 +43,7 @@ First version meant to be given to others, with an installer or as a portable ar
 
 ### Tests
 
+- `local-browser`: a window that behaves in full screen as those of Chromium do.
 - The real applications of the tests write in empty folders of their own. Until 0.6.0, VS Code also opened the storage that its windows share, which belongs to the user.
 
 ## 0.6.0 (not released)

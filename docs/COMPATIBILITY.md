@@ -81,7 +81,10 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | Mission Control, workspaces, option page | verified (`local-mission`, `local-workspace`, `local-page`) |
 | Taskbar and Alt+Tab of Windows | they list the windows of every Space, by design. Choosing one goes there: verified through the foreground, by hand on the real taskbar **not verified** |
 | Real applications (Firefox, VS Code, Calculator) | verified: changes of Space, moves between two screens, windows chosen while away, minimized, TabSpace killed (`local-endurance`) |
-| Full screen with its own Space | verified with a test window without border (`local-full`). Browser video, presentation, exclusive full screen of a game: **not verified** |
+| Full screen with its own Space | verified with a test window without border (`local-full`) |
+| Video in full screen in VS Code 1.151, which is made with Chromium | verified: away and back, during the recording of the README. Until 28 December 2026 it stayed on its screen |
+| Window that behaves in full screen as those of Chromium: moves refused, comes back when it loses the front | verified with a test window: two screens, alone and in a group, crash (`local-browser`). Seen for 73 ms at most after the change, on a quick build of the bench |
+| Video in Chrome, Edge or Firefox, presentation, exclusive full screen of a game | **not verified** |
 | Virtual machine, remote session | **simulated** by a window that keeps every key and holds the pointer (`local-machine`). VirtualBox, VMware, Hyper-V, QEMU, Remote Desktop: **not verified**, [what remains](VIRTUAL-MACHINES.md#to-be-tried-with-a-real-one) |
 | Change by a swipe recorded in Windows | **not verified**: global setting |
 

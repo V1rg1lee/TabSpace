@@ -30,7 +30,11 @@ the text. The delivered one only corrects it, and passed the chosen scenarios be
   clicks, as a user does.
 - `space-navigator`: at its end, the scenario could not name the Space just made. Twice right again on the same executable, and once on the delivered one. Cause not established.
 
-After this validation, only documents, pictures, tests, tools and the installer changed. The executables are the same.
+After this validation, only documents, pictures, tests, tools and the installer changed, until the correction below.
+
+**Corrected since, so the executables above are no longer those of the source.** In full screen, VS Code did not leave its screen when another Space was shown. A new build of this
+source passed the unit tests (284), `local-browser`, which fails with the executable above, and 31 chosen scenarios: the Spaces of the screens, dragging, full screens, crashes. [Raw results](results/0.6.1-alpha.1/full-screen.txt). The
+complete series, the endurance and the measures were **not run** on it: it is an incompletely validated candidate, and the final one is still to be built.
 
 **Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
 time in three on quick builds, with the engine of 0.5.3 too). Both passed here. Their causes are not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.
@@ -48,7 +52,7 @@ delivered one, which passed 13 scenarios chosen for the last correction.
 | Groups of every kind, windows alone, dialogs, minimized or frozen windows | done, verified |
 | Mission Control, switcher, workspaces, commands, `tabspace-cli` | done, verified |
 | Screens recognized, gone and back | done, verified by simulation |
-| Full screens with their own Space | done, off by default, verified with a test window |
+| Full screens with their own Space | done, off by default, verified with test windows and with a video in VS Code. Browsers: not verified |
 | Virtual machines and remote sessions | recognized, their release keys shown, full screen as above: **simulated only**. [What remains](VIRTUAL-MACHINES.md#to-be-tried-with-a-real-one) |
 | A swipe of the touchpad for these Spaces | [explained](GESTURES.md), **not verified**: global setting |
 | Animation of a change; taskbar without the windows of the other Spaces | not done, [why](../ROADMAP.md) |

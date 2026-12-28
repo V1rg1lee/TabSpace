@@ -1524,6 +1524,7 @@ fn main() {
         ("local-mission", screens::mission_control),
         ("local-workspace", screens::in_workspace),
         ("local-full", screens::full_screen),
+        ("local-browser", screens::browser),
         ("local-machine", screens::machine),
         ("local-page", screens::page),
         ("local-kinds", screens::kinds),
