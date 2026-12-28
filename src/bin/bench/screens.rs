@@ -14,7 +14,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, WM_CHAR, WM_DISPL
 
 /// A Space as the TabSpace under test describes it.
 #[derive(Debug, Clone, Default)]
-struct Room {
+pub struct Room {
     id: u32,
     screen: Rect,
     shown: bool,
@@ -57,12 +57,12 @@ fn go(id: u32) -> Check {
     asks(&["screen-spaces", "switch", &format!("id:{id}")])
 }
 
-fn send(w: Win, to: u32) {
+pub fn send(w: Win, to: u32) {
     order(&format!("to-screen-space {} {to}", w.0));
 }
 
 /// Adds a Space to this screen, and goes back to the first one.
-fn second_space(m: &Monitor) -> Result<(u32, u32), String> {
+pub fn second_space(m: &Monitor) -> Result<(u32, u32), String> {
     let work = m.work;
     move_to((work.l + work.r) / 2, work.b - 30);
     let first = on_screen(m).first().ok_or("the screen has no Space")?.id;
@@ -82,7 +82,7 @@ fn two_screens() -> Result<[Monitor; 2], String> {
     }
 }
 
-fn start(change: impl FnOnce(&mut Settings)) -> Instance {
+pub fn start(change: impl FnOnce(&mut Settings)) -> Instance {
     for f in ["groups.txt", "commands.txt", "rules.txt", "screen-spaces.txt", "only-screens"] {
         let _ = fs::remove_file(state_dir().join(f));
     }
@@ -107,7 +107,7 @@ fn seen_at(r: Rect, c: u32) -> bool {
     })
 }
 
-fn out(w: Win) -> bool {
+pub fn out(w: Win) -> bool {
     w.rect().is_some_and(|r| !Monitor::shows(r))
 }
 

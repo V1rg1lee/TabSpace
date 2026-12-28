@@ -53,6 +53,7 @@ mod compare;
 mod demo;
 mod dragging;
 mod experience;
+mod film;
 mod hiding;
 mod language;
 mod mission;
@@ -188,7 +189,9 @@ fn only_ours(w: Win, what: &str) {
     // The TabSpace of daily use has the same classes as the one of the bench: only the process differs.
     let test = class.starts_with("TabSpaceTest") || class.starts_with("TabSpaceBench");
     let product = class.starts_with("TabSpace") && pid == reliability::control().owner_ids().0;
-    if !test && !product && pid != PRODUCT.load(Ordering::Relaxed) {
+    // Opened by `tests/real-apps.ps1` and checked at the start: they belong to the bench too.
+    let guest = env::var(isolation::GUESTS).is_ok_and(|g| g.split([' ', ',']).any(|n| n.parse() == Ok(w.0)));
+    if !test && !product && !guest && pid != PRODUCT.load(Ordering::Relaxed) {
         let human = HUMAN.load(Ordering::Relaxed);
         println!(
             "STOP: {what} at {:?} would have reached a \"{class}\" window ({}) foreign to the bench, after {human} \
@@ -1501,6 +1504,7 @@ fn main() {
         ("demo", demo::demo),
         ("demo-tabs", demo::demo_tabs),
         ("demo-split", demo::demo_split),
+        ("film", film::film),
         ("integration-cost", switching::integration_cost),
         ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),

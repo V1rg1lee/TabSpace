@@ -2,10 +2,11 @@
 #
 #   .\tests\real-apps.ps1 open    writes real-apps.txt beside bench.exe, then set BENCH_WINDOWS to the numbers it prints
 #   .\tests\real-apps.ps1 close
+#   .\tests\real-apps.ps1 open -demo   the windows of the film of the README (`bench film`), with invented content
 #
 # Only applications whose whole storage can be moved are here. An application of the Store (Calculator, Terminal, often
 # Firefox) keeps a storage of its package, always the one of the user: a test does not open it.
-param([Parameter(Mandatory)][ValidateSet('open', 'close')][string]$action, [string]$bench = (Split-Path $PSScriptRoot))
+param([Parameter(Mandatory)][ValidateSet('open', 'close')][string]$action, [string]$bench = (Split-Path $PSScriptRoot), [switch]$demo)
 $ErrorActionPreference = 'Stop'
 $list = Join-Path $bench 'real-apps.txt'
 Add-Type -Namespace RealApps -Name User -MemberDefinition @'
@@ -18,11 +19,13 @@ function Get-Owner([long]$window) { $id = 0; [void][RealApps.User]::GetWindowThr
 # What belongs to the user and must not move: dates only, nothing is read.
 function Get-Stamps {
     $places = "$env:USERPROFILE\.vscode-shared", "$env:USERPROFILE\.vscode", "$env:APPDATA\Code",
-        "$env:APPDATA\mintty", "$env:USERPROFILE\.minttyrc"
+        "$env:APPDATA\mintty", "$env:USERPROFILE\.minttyrc", "$env:USERPROFILE\.gitconfig",
+        "$env:USERPROFILE\.gitk", "$env:USERPROFILE\.config\git"
     foreach ($p in $places) {
         if (Test-Path $p) {
-            $last = Get-ChildItem $p -Recurse -Force -File -Depth 2 -ErrorAction SilentlyContinue |
-                Sort-Object LastWriteTimeUtc | Select-Object -Last 1
+            # Asked to go through a file, Get-ChildItem looks for its name in the whole folder around it.
+            $last = if (Test-Path $p -PathType Leaf) { Get-Item $p -Force } else { Get-ChildItem $p -Recurse -Force -File -Depth 2 -ErrorAction SilentlyContinue |
+                Sort-Object LastWriteTimeUtc | Select-Object -Last 1 }
             "$(Split-Path $p -Leaf) $($last.LastWriteTimeUtc.Ticks)"
         } else { "$(Split-Path $p -Leaf) absent" }
     }
@@ -65,28 +68,43 @@ $began = Get-Date
 
 $code = "$env:LOCALAPPDATA\Programs\Microsoft VS Code\Code.exe"
 $mintty = "$env:ProgramFiles\Git\usr\bin\mintty.exe"
-$own = @{ HOME = $root; APPDATA = "$root\roaming" }
-if (Test-Path $mintty) {
-    $saved = $env:HOME, $env:APPDATA
-    $env:HOME, $env:APPDATA = $own.HOME, $own.APPDATA
-    Start-Process $mintty '-o ConfirmExit=no -t Terminal /usr/bin/sleep 7200'
-    $env:HOME, $env:APPDATA = $saved
+$git = "$env:ProgramFiles\Git\cmd\git.exe"
+$saved = $env:HOME, $env:APPDATA, $env:USERPROFILE
+# Starts a program whose storage is the empty folder.
+function Start-Apart([string]$program, [string]$arguments, [string]$in = $root) {
+    if (-not (Test-Path $program)) { return }
+    $env:HOME, $env:APPDATA, $env:USERPROFILE = $root, "$root\roaming", $root
+    try { Start-Process $program $arguments -WorkingDirectory $in } finally { $env:HOME, $env:APPDATA, $env:USERPROFILE = $saved }
 }
-foreach ($n in 1, 2) {
-    if (Test-Path $code) {
-        # --user-data-dir alone is not enough: the shared storage would still be the one of the user. VSCODE_PORTABLE moves everything.
-        $at = "$root\code$n"
-        $env:VSCODE_PORTABLE = $at
-        Start-Process $code "--user-data-dir `"$at\user-data`" --extensions-dir `"$at\extensions`" --shared-data-dir `"$at\shared-data`" --disable-updates --disable-extensions --skip-welcome --disable-workspace-trust --new-window" -RedirectStandardOutput "$at.txt" -RedirectStandardError "$at-errors.txt"
+function Start-Code([string]$at, [string]$what) {
+    if (-not (Test-Path $code)) { return }
+    # Each of these moves a part: --user-data-dir alone leaves the shared storage of the user, and only another home moves
+    # ~\.vscode\argv.json, which VS Code writes when the reports of crashes are off.
+    $env:HOME, $env:APPDATA, $env:USERPROFILE, $env:VSCODE_PORTABLE = $root, "$root\roaming", $root, $at
+    # With an empty folder of extensions, this only adds a message, which has no place in the film.
+    $quiet = if ($demo) { '' } else { '--disable-extensions' }
+    $out = "$root\$([guid]::NewGuid().ToString('N').Substring(0, 6))"
+    try {
+        Start-Process $code "--user-data-dir `"$at\user-data`" --extensions-dir `"$at\extensions`" --shared-data-dir `"$at\shared-data`" --disable-updates $quiet --skip-welcome --disable-workspace-trust --new-window $what" -RedirectStandardOutput "$out.txt" -RedirectStandardError "$out-errors.txt"
+    } finally {
+        $env:HOME, $env:APPDATA, $env:USERPROFILE = $saved
         Remove-Item Env:VSCODE_PORTABLE
     }
+}
+if ($demo) {
+    . (Join-Path $PSScriptRoot 'demo-content.ps1')
+} else {
+    Start-Apart $mintty '-o ConfirmExit=no -t Terminal /usr/bin/sleep 7200'
+    Start-Code "$root\code1"
+    Start-Code "$root\code2"
 }
 Start-Sleep 20
 $found = @(Get-Windows | Where-Object { $_ -notin $known } | ForEach-Object {
     $id = Get-Owner $_
     $p = Get-Process -Id $id
     # Only programs started above, after this script began.
-    if ($p.Name -in 'Code', 'mintty' -and $p.StartTime -gt $began) { "window $_ $id" }
+    if ($p.Name -in 'Code', 'mintty', 'wish' -and $p.StartTime -gt $began) { "window $_ $id" }
 })
 @("root $root") + $found + ($stamps | ForEach-Object { "stamp $_" }) | Out-File $list -Encoding ascii
+if (@(Compare-Object $stamps @(Get-Stamps)).Count) { throw 'Storage of the user written at the opening: close, and look for the cause.' }
 ($found | ForEach-Object { ($_ -split ' ')[1] }) -join ' '
