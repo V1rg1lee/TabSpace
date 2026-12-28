@@ -887,3 +887,166 @@ pub fn machine() -> Check {
     drop(app);
     Ok(())
 }
+
+/// Every kind of group leaves with its Space and comes back the same: bar on a side, below, on top of the others, one
+/// button in the taskbar, maximized, minimized, pinned and named.
+pub fn kinds() -> Check {
+    use super::taskbars::says;
+    let [m, n] = two_screens()?;
+    let w: Vec<TestWindow> = (0..9)
+        .map(|i| {
+            window(&format!("Kind {i}"), if i < 6 { &m } else { &n }, 80 + 40 * (i % 3), 130 + 60 * (i / 3), i as usize)
+        })
+        .collect();
+    let app = start(|s| s.taskbar = true);
+    for (i, side) in [(0, "left"), (2, "bottom"), (4, "right"), (6, "top")] {
+        order(&format!("group {} {}", w[i].win.0, w[i + 1].win.0));
+        order(&format!("look {} side {side}", w[i].win.0));
+    }
+    order(&format!("look {} on-top yes", w[2].win.0));
+    order(&format!("look {} color teal", w[0].win.0));
+    order(&format!("rename {} Papers", w[0].win.0));
+    order(&format!("pin {}", w[1].win.0));
+    let of = |w: Win| groups().into_iter().find(|g| g.tabs.iter().any(|t| t.0 == w));
+    ensure!(
+        until(|| groups().len() == 4 && groups().iter().all(GroupView::aligned)),
+        "groups not made: {:?}",
+        groups()
+    );
+    order(&format!("maximize {}", w[4].win.0));
+    pause(600);
+    let (a, b) = second_space(&m)?;
+    let (c, d) = second_space(&n)?;
+    pause(500);
+    let state = |i: usize| {
+        of(w[i].win)
+            .map(|g| (g.frame, g.name, g.stance, g.pinned, g.top, g.max, g.tabs.len(), g.bar.and_then(Win::rect)))
+    };
+    let buttons = || (0..8).map(|i| says(w[i].win)).collect::<Vec<_>>();
+    let (before, shell) = ([0, 2, 4, 6].map(state), buttons());
+    for round in 0..3 {
+        go(b)?;
+        go(d)?;
+        ensure!(until(|| (0..9).all(|i| out(w[i].win))), "round {round}: a window stayed: {:?}", rooms());
+        ensure!(groups().iter().all(|g| !g.bar.is_some_and(Win::visible)), "round {round}: a bar stayed");
+        ensure!(buttons() == shell, "round {round}: the buttons of the taskbar changed");
+        go(a)?;
+        go(c)?;
+        ensure!(
+            until(|| [0, 2, 4, 6].map(state) == before),
+            "round {round}: {:?}\n  instead of {before:?}",
+            [0, 2, 4, 6].map(state)
+        );
+        ensure!(until(|| groups().iter().all(|g| g.bar.is_some_and(Win::visible))), "round {round}: a bar is missing");
+    }
+    ensure!(w[2].win.topmost() && !w[0].win.topmost(), "on top of the others: lost, or given to another group");
+    println!("    sides, on top, taskbar button, maximized, pinned and named: the same after 3 round trips");
+
+    // Minimized before its Space leaves, opened after: that is where its screen goes.
+    w[0].win.minimize();
+    w[1].win.minimize();
+    ensure!(until(|| of(w[0].win).is_some_and(|g| g.min)), "not minimized");
+    go(b)?;
+    pause(300);
+    let lead = of(w[0].win).and_then(|g| g.active).ok_or("no active tab")?;
+    ensure!(lead.minimized(), "opened by the change of Space");
+    lead.unminimize();
+    win::claim_front();
+    lead.activate();
+    ensure!(until(|| room(a).is_ok_and(|r| r.shown)), "a minimized group was opened out of its Space");
+    ensure!(
+        until(|| of(w[0].win).is_some_and(|g| !g.min && Some(g.frame) == before[0].as_ref().map(|b| b.0))),
+        "not at its place"
+    );
+    println!("    a minimized group opens in its Space");
+    drop(app);
+    ensure!(until(|| w.iter().all(|w| !out(w.win))), "a window stayed away after the end");
+    Ok(())
+}
+
+/// What can go wrong around a change of Space: the journal, the helper, a move cut in the middle, another desktop.
+pub fn faults() -> Check {
+    use super::spaces::Desktops;
+    use super::taskbars::with_fault;
+    let [m, n] = two_screens()?;
+    let make = || -> Vec<TestWindow> {
+        (0..5)
+            .map(|i| window(&format!("Fault {i}"), if i < 4 { &m } else { &n }, 80 + 130 * i, 130 + 40 * i, i as usize))
+            .collect()
+    };
+    let at_home = |w: &[TestWindow]| w.iter().all(|w| at(w.win, w.start));
+
+    // The way back cannot be written down: nothing leaves.
+    let w = make();
+    let app = start(|_| {});
+    let (a, b) = second_space(&m)?;
+    let journal = state_dir().join("journal.txt");
+    ensure!(until(|| !journal.exists()), "the journal is not empty");
+    fs::create_dir_all(journal.join("in-the-way")).map_err(|e| e.to_string())?;
+    go(b)?;
+    pause(700);
+    ensure!(at_home(&w), "a window left without a way back");
+    fs::remove_dir_all(&journal).map_err(|e| e.to_string())?;
+    go(a)?;
+    go(b)?;
+    ensure!(until(|| (0..4).all(|i| out(w[i].win))), "does not work again afterwards");
+    println!("    journal that cannot be written: nothing leaves, and it works again afterwards");
+
+    // Another desktop of Windows and back, with a Space away.
+    let desks = Desktops::enter()?;
+    let there = desks.add("local")?;
+    desks.go(there)?;
+    pause(700);
+    ensure!((0..4).all(|i| out(w[i].win)), "the change of desktop brought a window back");
+    desks.go(desks.home())?;
+    pause(500);
+    go(a)?;
+    ensure!(until(|| at_home(&w)), "not back after a change of desktop");
+    desks.restore()?;
+    drop(desks);
+    println!("    another desktop of Windows and back: the Spaces of the screens are as they were");
+    drop(app);
+    drop(w);
+
+    // The helper for the desktops of Windows dies: these Spaces do not need it.
+    let w = make();
+    let app = with_fault("crash", || start(|_| {}));
+    let (a, b) = second_space(&m)?;
+    go(b)?;
+    ensure!(until(|| (0..4).all(|i| out(w[i].win))), "nothing without the helper");
+    go(a)?;
+    ensure!(until(|| at_home(&w)), "not back without the helper");
+    println!("    without the helper: the same");
+    drop(app);
+    drop(w);
+
+    // Killed in the middle of a group that goes to the other screen, with a frozen window, a guardian or not.
+    for guard in [true, false] {
+        let w = make();
+        let begin = || start(|_| {});
+        let mut app = if guard { begin() } else { with_fault("no-guardian", begin) };
+        order(&format!("group {} {} {}", w[0].win.0, w[1].win.0, w[2].win.0));
+        ensure!(until(|| one().is_ok_and(|g| g.aligned())), "no group");
+        order(&format!("pane show {} row", w[1].win.0));
+        pause(500);
+        let (_, d) = second_space(&n)?;
+        tell(&w[1], FREEZE, 700);
+        send(w[0].win, d);
+        let _ = app.0.kill();
+        let _ = app.0.wait();
+        if !guard {
+            let ok = Command::new(exe("tabspace.exe")).arg("restore").status().is_ok_and(|s| s.success());
+            ensure!(ok, "the recovery command failed");
+        }
+        // They were promised to another screen: seen on one of them, with their size, is what counts.
+        let seen = |w: &TestWindow| w.win.rect().is_some_and(Monitor::shows) && w.win.visible() && !w.win.minimized();
+        ensure!(until(|| w.iter().all(seen)), "guardian {guard}: a window is out of reach");
+        pause(900);
+        ensure!(w.iter().all(seen), "guardian {guard}: a window left afterwards");
+        println!(
+            "    killed while a split group changes screens, {}: 5 of 5 seen",
+            if guard { "guardian" } else { "`restore` alone" }
+        );
+    }
+    Ok(())
+}

@@ -122,6 +122,7 @@ This part is written from the program itself, and a test fails when it is out of
 | `screen-spaces.toggle-everywhere` | Keep the window whatever the Space, or not. The window in use, or its group, stays when its screen changes |  |  |  |
 | `screen-spaces.toggle-linked` | Link the screens, or not. Linked, all the screens go to the Space of the same place together |  |  |  |
 | `screen-spaces.go-back` | Take the Spaces back to their screen. For a screen that is plugged in again: its Spaces waited on the main one |  |  |  |
+| `screen-spaces.toggle-full` | Between the full screen and the rest. Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there |  |  |  |
 | `screen-spaces.show-all` | Show every window of the Spaces. Brings back all that waits in another Space, until a screen changes again |  |  |  |
 
 ### Workspaces

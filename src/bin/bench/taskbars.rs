@@ -9,7 +9,7 @@ use tabspace::platform::taskbar;
 use tabspace::recovery::dressed::{Dressed, Held, ICON, MODEL, NAME, NO_PIN, Values};
 use windows_sys::Win32::System::Threading::{OpenThread, ResumeThread, SuspendThread, THREAD_SUSPEND_RESUME};
 
-fn says(w: Win) -> Values {
+pub fn says(w: Win) -> Values {
     taskbar::said(w).unwrap_or_default()
 }
 fn text(t: &str) -> Held {
@@ -105,7 +105,7 @@ pub fn restore() -> Check {
 }
 
 /// Starts something with a fault, which only this TabSpace has.
-fn with_fault<T>(name: &str, f: impl FnOnce() -> T) -> T {
+pub fn with_fault<T>(name: &str, f: impl FnOnce() -> T) -> T {
     // SAFETY: only one thread of the bench is active at this moment; read by the programs started meanwhile.
     unsafe { env::set_var("TABSPACE_FAULT", name) };
     let out = f();

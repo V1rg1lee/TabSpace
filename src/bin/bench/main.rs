@@ -1499,6 +1499,8 @@ fn main() {
         ("local-workspace", screens::in_workspace),
         ("local-full", screens::full_screen),
         ("local-machine", screens::machine),
+        ("local-kinds", screens::kinds),
+        ("local-faults", screens::faults),
         ("local-measure", screens::measure),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),
