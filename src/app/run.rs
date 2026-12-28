@@ -123,6 +123,11 @@ impl App {
         if c.needs == Needs::ChosenTabs && t.as_ref().is_some_and(|t| t.wins.len() < 2) {
             return no("Choose several tabs first: Ctrl or Shift, and a click.");
         }
+        if c.name.starts_with("screen-spaces.")
+            && let Some(why) = self.local_trouble(id)
+        {
+            return no(why);
+        }
         let g = t.as_ref().map(|t| t.g);
         let alone = |g: usize| !(0..self.groups.len()).any(|o| o != g && self.same_space(o, g));
         let step = |by: isize| self.space_beside(by).is_none();
@@ -479,6 +484,23 @@ impl App {
             Id::NewSpace => self.new_space(String::new()),
             Id::Navigator => self.open_navigator(),
 
+            Id::EnableScreenSpaces
+            | Id::DisableScreenSpaces
+            | Id::NextScreenSpace
+            | Id::PreviousScreenSpace
+            | Id::SwitchScreenSpace
+            | Id::NewScreenSpace
+            | Id::RenameScreenSpace
+            | Id::RemoveScreenSpace
+            | Id::ScreenSpaceRight
+            | Id::ScreenSpaceLeft
+            | Id::GroupToScreenSpace
+            | Id::WindowToScreenSpace
+            | Id::Everywhere
+            | Id::LinkScreens
+            | Id::SpacesGoBack
+            | Id::ShowAllWindows => return self.run_local(call.id, arg, ctx.gid),
+
             // --- Workspaces
             Id::Workspaces => self.open_manager(Page::List),
             Id::SaveWorkspace => self.open_manager(self.new_save()),
@@ -554,6 +576,7 @@ impl App {
                 self.open_switcher(keys.map_or(Hold::No, Hold::Keys), false);
             }
             Id::ForgetRecent => self.forget_recent(),
+            Id::ScreenSpaces => self.open_manager(Page::Screens),
             Id::Integration => self.open_manager(Page::Integration),
             Id::ToggleTaskbar => {
                 self.set(|s| s.taskbar = !s.taskbar);
@@ -566,7 +589,7 @@ impl App {
             }
             Id::NoIntegration => {
                 self.change_integration(integration::Change::Nothing);
-                self.say("Alt+Tab and the taskbar are the ones of Windows again.");
+                self.say("Alt+Tab, the taskbar and the Spaces are the ones of Windows again.");
             }
             Id::ToggleAltTab => {
                 self.set(|s| s.alt_tab = !s.alt_tab);
@@ -618,6 +641,9 @@ impl App {
     }
 
     fn show_window(&mut self, w: Win) {
+        if self.is_away(w) {
+            self.reveal(w);
+        }
         if let Some(g) = self.group_of(w) {
             return self.select(g, w);
         }

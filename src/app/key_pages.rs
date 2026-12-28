@@ -111,6 +111,7 @@ impl App {
                 Err(_) if name.is_empty() => "a Space that is gone".into(),
                 Err(_) => name.clone(),
             },
+            Arg::ScreenSpace(id) => self.local_title(*id).unwrap_or_else(|| "a Space that is gone".into()),
             Arg::Group(r) => group(r),
             Arg::Tab { group: r, app: key, name } => {
                 format!("{} in {}", if name.is_empty() { app(key) } else { name.clone() }, group(r))
@@ -150,6 +151,9 @@ impl App {
         match arg {
             Arg::Workspace(stem) if !profiles::exists(stem) => Some((true, "This workspace was deleted".into())),
             Arg::Space { id, name } => self.find_space(*id, name).err().map(|why| (true, why)),
+            Arg::ScreenSpace(id) if self.local.is_some() && self.local_title(*id).is_none() => {
+                Some((true, "This Space was removed".into()))
+            }
             // It may be open again tomorrow.
             Arg::Group(r) => self.find_group(r).err().map(|why| (false, why)),
             _ => None,

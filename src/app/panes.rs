@@ -248,7 +248,7 @@ impl App {
     /// True if a tab that is not the active one left its place by itself: a visible one, or any that someone maximized.
     pub(super) fn strayed(&self, g: usize, w: Win) -> bool {
         let gr = &self.groups[g];
-        let quiet = !gr.settling && !gr.minimized && !gr.fullscreen && !self.is_busy(g);
+        let quiet = !gr.settling && !gr.away && !gr.minimized && !gr.fullscreen && !self.is_busy(g);
         let maximized = || w.zoomed() && gr.maximized.and_then(|m| m.owner) != Some(w);
         let moved = || w.visible_rect().is_some_and(|v| !v.close_to(gr.slot(w), 1));
         quiet && (maximized() || gr.split.is_some() && gr.shows(w) && !self.reg.rigid(w) && moved())

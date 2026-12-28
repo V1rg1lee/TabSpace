@@ -220,7 +220,7 @@ impl App {
         }
         for g in 0..self.groups.len() {
             let gr = &self.groups[g];
-            let shown = !gr.minimized && !gr.fullscreen && !gr.tabs.active().cloaked();
+            let shown = !gr.minimized && !gr.fullscreen && !gr.away && !gr.tabs.active().cloaked();
             if gr.bar_shown != shown {
                 self.show_bar(g, shown);
             }
@@ -377,7 +377,8 @@ impl App {
             return;
         }
         // Without any window left, the desktop itself, as when the last one is closed.
-        let next = win::applications().into_iter().find(|w| !w.minimized() && isolation::may_touch(*w));
+        let next =
+            win::applications().into_iter().find(|w| !w.minimized() && isolation::may_touch(*w) && !self.is_away(*w));
         next.unwrap_or_else(win::shell).activate();
     }
 

@@ -59,6 +59,18 @@ impl App {
                     self.go_to_space(id);
                 }
             }
+            // `to-screen-space 0x1234 3`, `show-screen-space 3`: a Space of a screen, by its number.
+            ("to-screen-space", Some(w)) => {
+                if let Some(to) = rest.get(1).and_then(|n| n.parse().ok()) {
+                    let m = self.member_of(w);
+                    self.tell_local(|app| app.send_local(m, to));
+                }
+            }
+            ("show-screen-space", _) => {
+                if let Some(to) = rest.first().and_then(|n| n.parse().ok()) {
+                    self.tell_local(|app| app.show_local(to));
+                }
+            }
             ("new-space", _) => self.new_space(rest.join(" ")),
             ("spaces", _) => self.obey(Id::Navigator.into()),
             ("mission-control", _) => self.obey(Id::MissionControl.into()),
@@ -289,6 +301,7 @@ impl App {
                 );
             }
         }
+        self.dump_local(&mut s);
         self.dump_draft(&mut s);
         self.dump_taskbar(&mut s);
         if let Some(m) = &self.manager {

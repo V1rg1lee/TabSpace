@@ -79,6 +79,7 @@ impl App {
     pub(super) fn save_session_for_good(&mut self) {
         self.written.clear();
         self.save_session();
+        self.keep_local();
     }
 
     /// Remembers the groups if their members or their place changed. A change of active tab, or of visible tabs, is written

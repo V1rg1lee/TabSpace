@@ -69,7 +69,8 @@ impl App {
         if win::is_elevated(member.id.pid) {
             return Err(Refusal::Elevated);
         }
-        let entry = w.snapshot().ok_or(Refusal::Gone)?;
+        // Away with its Space, it is not where it says.
+        let entry = self.claim(w).or_else(|| w.snapshot()).ok_or(Refusal::Gone)?;
         self.journal.entries.retain(|e| e.win != w);
         self.journal.entries.push(entry);
         if let Err(e) = self.journal.save(&journal_path()) {
@@ -199,6 +200,8 @@ impl App {
             look,
             stance,
             out: false,
+            away: false,
+            returning: false,
             space: if tabs.active().cloaked() { 0 } else { self.here() },
             travel: None,
             tabs,
@@ -455,6 +458,15 @@ impl App {
     /// Takes a window out of its group and lets it live. A group with a single window disappears.
     pub(super) fn leave(&mut self, w: Win, why: Why) {
         let Some(g) = self.group_of(w) else { return };
+        // Taken out by the user, it is not left out of sight. Hidden by its application, it will show again anywhere.
+        if self.groups[g].away {
+            match why {
+                Why::Destroyed => {}
+                Why::Hidden => w.place(self.groups[g].frame, ZOrder::Keep),
+                Why::Detached | Why::Dissolved | Why::Excluded | Why::Elsewhere => self.reveal(w),
+            }
+        }
+        let Some(g) = self.group_of(w) else { return };
         self.note_departure(w, why);
         self.forget_dragged(w);
         if why == Why::Detached {
@@ -492,6 +504,9 @@ impl App {
                     o.place(frame, ZOrder::Keep);
                 }
                 self.release(o);
+            }
+            if self.groups[g].away {
+                self.orphans(gid, frame, &others);
             }
             if matches!(self.drag, Some(
                 Drag::Tab { gid: d, .. } | Drag::Group { gid: d, .. } | Drag::Separator { gid: d, .. }

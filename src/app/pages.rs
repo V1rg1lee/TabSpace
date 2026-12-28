@@ -47,6 +47,10 @@ pub(super) enum Page {
     Inputs,
     /// The switcher, and what TabSpace takes over from Windows.
     Integration,
+    /// Spaces of each screen.
+    Screens,
+    /// Applications whose windows stay whatever the Space.
+    Staying,
     /// What one of them starts.
     Start(Trigger),
     /// Applications, and what they are left alone by.
@@ -58,7 +62,7 @@ pub(super) enum Page {
 impl Page {
     /// Nothing comes before it.
     pub(super) const fn is_first(&self) -> bool {
-        matches!(self, Self::List | Self::Keys | Self::Inputs | Self::Integration)
+        matches!(self, Self::List | Self::Keys | Self::Inputs | Self::Integration | Self::Screens)
     }
 }
 
@@ -90,6 +94,7 @@ pub(super) enum Act {
     Key(key_pages::Change),
     Input(input_pages::Change),
     Integration(integration::Change),
+    Screens(screen_pages::Change),
     /// Adds the rules that a workspace carries to the others.
     AddRules(String),
     RenameProfile(String),
@@ -186,6 +191,8 @@ impl App {
             Page::Targets(id, t) => self.targets_page(*id, *t, s),
             Page::Inputs => self.inputs_page(s),
             Page::Integration => self.integration_page(s),
+            Page::Screens => self.screens_page(s),
+            Page::Staying => self.staying_page(s),
             Page::Start(t) => self.start_page(*t, s),
             Page::Alone => self.alone_page(s),
             Page::Quiet(app) => self.quiet_page(app, s),
@@ -512,6 +519,7 @@ impl App {
             Act::Key(change) => self.change_keys(change),
             Act::Input(change) => self.change_inputs(change),
             Act::Integration(change) => self.change_integration(change),
+            Act::Screens(change) => self.change_screens(change),
             Act::AddRules(stem) => {
                 if let Some(p) = self.stored(&stem) {
                     self.add_rules(p.rules);

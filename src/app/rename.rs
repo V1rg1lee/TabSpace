@@ -39,6 +39,8 @@ pub(super) enum Named {
     Group(u32),
     Tab(Win),
     Space(u128),
+    /// Space of a screen.
+    Local(u32),
     /// What the workspace manager asked for.
     Workspace,
 }
@@ -213,6 +215,14 @@ impl App {
                 }
             }
             Named::Space(_) => {}
+            Named::Local(id) => {
+                if keep {
+                    self.name_local(id, &name);
+                }
+                if had_keyboard && self.overview.is_none() {
+                    self.refocus();
+                }
+            }
             Named::Workspace => return self.workspace_named(&name, keep),
         }
         self.back_to_overview(had_keyboard);

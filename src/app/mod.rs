@@ -22,6 +22,7 @@ mod integration;
 mod key_pages;
 mod launching;
 mod line;
+mod local;
 mod manager;
 mod menu;
 mod navigator;
@@ -41,6 +42,7 @@ mod rename;
 mod restoring;
 mod rule_pages;
 mod run;
+mod screen_pages;
 mod space;
 mod steer;
 mod switcher;
@@ -214,6 +216,10 @@ enum Shared {
     Switch = 19,
     /// A tab in hand rests near a side of its group.
     Zone = 20,
+    /// The windows of a Space of a screen were asked to come or to leave.
+    Local = 21,
+    /// The screens changed: Windows is moving windows.
+    Screens = 22,
 }
 
 #[derive(Debug)]
@@ -337,6 +343,10 @@ struct Group {
     stance: Stance,
     /// A bar that hides is entirely shown, over the windows if there is no room beside them.
     out: bool,
+    /// Its Space is not on its screen: the windows wait outside the screens, and `frame` is where they come back.
+    away: bool,
+    /// Coming back: the places read are old ones, and every window is asked to take its own.
+    returning: bool,
     /// Virtual desktop of its windows, 0 if unknown, or if they are shown on all desktops.
     space: u128,
     travel: Option<space::Travel>,
@@ -449,6 +459,8 @@ struct App {
     layout: Option<Layout>,
     /// False after a failure of the helper: the commands that need it are then greyed out.
     spaces_ok: bool,
+    /// Spaces of each screen, if the user wants them.
+    local: Option<local::Local>,
     drag: Option<Drag>,
     /// Order of the tabs when the button was pressed on one of them.
     order: Vec<Win>,
@@ -859,6 +871,7 @@ impl App {
         if self.trace.is_some() {
             self.note(&format!("{ev:x?}"));
         }
+        self.note_ours();
         // Its own messages say what they change. A burst of the others is read once.
         if let Some(o) = self.overview.as_mut()
             && !matches!(ev, Event::Overview(..) | Event::Timer(_) | Event::Command(_) | Event::Around(..))
@@ -932,6 +945,9 @@ impl App {
             Event::Display => {
                 self.close_overview();
                 self.on_display();
+                if self.local.is_some() {
+                    self.arm_shared(Shared::Screens, DISPLAY_MS);
+                }
                 self.watch_pointer();
             }
             Event::Guard(news) => self.on_guard(news),
@@ -942,6 +958,7 @@ impl App {
                     self.save_session_for_good();
                 }
                 self.ending = on;
+                self.local_ends(on);
                 self.diary.note(if on { "Windows session ending" } else { "end of session cancelled" });
             }
             Event::Theme => {
@@ -1067,9 +1084,12 @@ impl App {
 
     fn on_window(&mut self, ev: u32, w: Win) {
         if ev == EVENT_SYSTEM_FOREGROUND {
-            self.front = w;
+            let before = mem::replace(&mut self.front, w);
             self.mind_front();
             self.sweep();
+            if self.front_moved(w, before) {
+                return;
+            }
             // An event may be late: another window had the keyboard just before the field opened.
             if self.rename.as_ref().is_some_and(|r| !r.has_keyboard()) {
                 self.end_rename(true);
@@ -1299,6 +1319,7 @@ pub fn run() {
         ending: false,
         layout: Layout::read(),
         spaces_ok: true,
+        local: None,
         drag: None,
         order: Vec::new(),
         selected: Selection::default(),
@@ -1360,6 +1381,7 @@ pub fn run() {
     // otherwise remembered groups would empty as the applications leave.
     unsafe { SetProcessShutdownParameters(0x3ff, 0) };
     app.recall();
+    app.mind_screens();
     app.known_to_rules();
     APP.with(|a| *a.borrow_mut() = Some(app));
     // Handles the orders received while the groups were being restored.

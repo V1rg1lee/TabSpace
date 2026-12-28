@@ -171,6 +171,7 @@ impl App {
             with_keys(Id::MissionControl, "Mission Control…"),
             with_keys(Id::Switcher, "Switcher…"),
             with_keys(Id::Navigator, "Spaces…"),
+            with_keys(Id::ScreenSpaces, "Spaces of the screens…"),
             with_keys(Id::Workspaces, "Workspaces…"),
             with_keys(Id::Rules, "Automatic rules…"),
             with_keys(Id::Shortcuts, "Keyboard shortcuts…"),

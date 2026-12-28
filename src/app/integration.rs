@@ -65,6 +65,13 @@ impl App {
         if !self.undressable.is_empty() {
             s.report(false, "Some windows refused, and keep their own button.");
         }
+        s.row(
+            "\u{e7f4}",
+            "Spaces of the screens",
+            if set.screens.on { "Each screen has its own" } else { "Off" },
+            Some(Act::Show(Page::Screens)),
+            Vec::new(),
+        );
         s.foot(Look::Button, "Give everything back to Windows", act(Change::Nothing));
         s.foot(Look::Button, "Applications left alone\u{2026}", Act::Show(Page::Alone));
     }
@@ -79,7 +86,8 @@ impl App {
                 self.set(|s| s.taskbar = on);
             }
             Change::Nothing => {
-                self.set(|s| (s.alt_tab, s.taskbar) = (false, false));
+                self.set(|s| (s.alt_tab, s.taskbar, s.screens.on) = (false, false, false));
+                self.mind_screens();
                 for g in 0..self.groups.len() {
                     if self.groups[g].look.taskbar == Some(true) {
                         self.change_look(g, |l| l.taskbar = None);
