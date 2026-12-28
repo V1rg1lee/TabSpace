@@ -13,6 +13,7 @@ on the approval of the owner.
 - **0.5.1**: more for the tabs, see below.
 - **0.5.2**: one registry of commands for every way to start them, see below.
 - **0.5.3**: a switcher of groups, Alt+Tab and taskbar on request, icons of groups, see below.
+- **0.5.4**: several tabs of a group visible at once, see below.
 
 ## 0.5.1: Tab Experience Plus (done)
 
