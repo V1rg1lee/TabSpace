@@ -89,3 +89,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | 边缘 |
 | Draft | 草稿 |
 | Complete | 完整 |
+
+## Japanese (ja)
+
+| English | 日本語 |
+|---|---|
+| Space | スペース |
+| Workspace | 作業プロファイル |
+| Group | グループ |
+| Tab | タブ |
+| Bar | タブバー |
+| Split view | 分割表示 |
+| Pane | ペイン |
+| Layout | レイアウト |
+| Command palette | コマンドパレット |
+| Command | コマンド |
+| Switcher | 切り替えパネル |
+| Preview | プレビュー |
+| Rule | ルール |
+| Restore | 復元 |
+| Guardian | 監視プロセス |
+| Independent Spaces | 独立したスペース |
+| Spaces of the screens | 画面ごとのスペース |
+| Pin | ピン留め |
+| Hidden bar | 非表示のタブバー |
+| Hot corner | ホットコーナー |
+| Edge | 画面の端 |
+| Draft | 下書き |
+| Complete | 翻訳済み |
