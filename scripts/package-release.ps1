@@ -1,15 +1,19 @@
-# Makes the portable archive of the executables that stand in a folder, without building anything: what was tested is
-# what is packed. Example: .\pack.ps1 -From . -To C:\releases
+# Makes the portable archive and the installer from the executables that stand in a folder, without building them: what was
+# tested is what is packed, the same in both. Example: scripts\package-release.ps1 -From . -To C:\releases
+# The installer needs Inno Setup: see installer/README.md. Without it, -PortableOnly.
 param(
     [Parameter(Mandatory)][string]$From,
-    [Parameter(Mandatory)][string]$To
+    [Parameter(Mandatory)][string]$To,
+    [switch]$PortableOnly
 )
 $ErrorActionPreference = 'Stop'
-$root = $PSScriptRoot
+$root = Split-Path $PSScriptRoot
 $version = [regex]::Match((Get-Content "$root\Cargo.toml" -Raw), '(?m)^version = "([^"]+)"').Groups[1].Value
 $name = "TabSpace-$version-win-x64"
-$zip = Join-Path $To "$name.zip"
-if (Test-Path $zip) { throw "$zip is already there: an archive is never replaced." }
+$To = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($To)
+$zip = Join-Path $To "$name-portable.zip"
+$setup = Join-Path $To "$name-setup.exe"
+foreach ($f in $zip, $setup) { if (Test-Path $f) { throw "$f is already there: what was made is never replaced." } }
 
 $programs = 'tabspace.exe', 'tabspace-cli.exe'
 foreach ($p in $programs) {
@@ -20,7 +24,7 @@ foreach ($p in $programs) {
 }
 if ((& (Join-Path $From 'tabspace-cli.exe') '--version') -ne "TabSpace $version") { throw "The executables are not those of $version." }
 
-$documents = 'README.md', 'TRANSLATING.md', 'docs/QUICKSTART.md', 'docs/USER_GUIDE.md', 'docs/RECOVERY.md', 'docs/KNOWN-ISSUES.md', 'docs/i18n/GLOSSARY.md'
+$documents = 'README.md', 'TRANSLATING.md', 'docs/QUICKSTART.md', 'docs/INSTALL.md', 'docs/USER_GUIDE.md', 'docs/RECOVERY.md', 'docs/KNOWN-ISSUES.md', 'docs/i18n/GLOSSARY.md'
 $complete = Get-ChildItem "$root\locales\*.lang" | Where-Object { $_.Name -eq 'en.lang' -or (Select-String -Path $_ -Pattern '^@state = complete$' -Quiet) }
 foreach ($l in $complete) {
     $guides = "docs/i18n/$($l.BaseName)"
@@ -67,13 +71,14 @@ try {
     $extra = Get-ChildItem $out -Recurse -File | Where-Object { $_.Extension -notin '.exe', '.cmd', '.md', '.txt', '.lang' -and $_.Name -ne 'LICENSE' }
     if ($extra) { throw "Not expected in the archive: $($extra.Name -join ', ')" }
     Compress-Archive -Path $out -DestinationPath $zip -CompressionLevel Optimal
+    if (-not $PortableOnly) { & "$PSScriptRoot\build-installer.ps1" -Stage $out -Version $version -To $To }
 
-    $sums = @($zip) + ($programs | ForEach-Object { Join-Path $out $_ }) | ForEach-Object {
+    $sums = @($zip, $setup | Where-Object { Test-Path $_ }) + ($programs | ForEach-Object { Join-Path $out $_ }) | ForEach-Object {
         '{0}  {1}' -f (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower(), (Split-Path $_ -Leaf)
     }
     [IO.File]::WriteAllText((Join-Path $To 'SHA256SUMS.txt'), ($sums -join "`n") + "`n", $utf8)
     $sums
-    "Ready: $zip"
+    "Ready: $To"
 } finally {
     if (Test-Path $work) { Remove-Item $work -Recurse -Force -Confirm:$false }
 }

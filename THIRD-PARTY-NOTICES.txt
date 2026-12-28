@@ -119,3 +119,12 @@ authorization of the copyright holder.
 
 Linked inside the executables as object code, as the license terms of Microsoft Visual Studio allow.
 Copyright (c) Microsoft Corporation. All rights reserved.
+
+
+The installer
+-------------
+
+The installer and the uninstaller of TabSpace are made with Inno Setup, https://jrsoftware.org/
+    Copyright (C) 1997-2026 Jordan Russell. Portions Copyright (C) 2000-2026 Martijn Laan.
+    Used under the Inno Setup License, https://jrsoftware.org/files/is/license.txt
+Neither is part of tabspace.exe, of tabspace-cli.exe or of the portable archive.
