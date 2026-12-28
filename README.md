@@ -242,6 +242,10 @@ Run it from this folder. Other series: `integration`, `commands`, `tabs`, `drag`
 [Status](docs/STATUS.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md) · [Inputs](docs/INPUTS.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
+## Take part
+
+[How to contribute](CONTRIBUTING.md) · [Report a security problem](SECURITY.md) · [Open an issue](https://github.com/V1rg1lee/TabSpace/issues/new/choose)
+
 ## License
 
 [MIT](LICENSE): use, change and share it freely, keep the copyright notice. There is no warranty.

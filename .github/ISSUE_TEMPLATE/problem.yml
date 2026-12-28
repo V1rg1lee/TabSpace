@@ -1,5 +1,6 @@
 name: Problem
 description: Something does not work as written
+labels: [bug]
 body:
   - type: markdown
     attributes:
