@@ -1,0 +1,40 @@
+<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+# Bekende problemen in 0.6.1-alpha.1
+
+Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **één computer** (Windows 11 build 26300, twee schermen met 120 en 96 dpi). Onthoud [hoe je je vensters terughaalt](RECOVERY.md) en sla je werk zoals gewoonlijk op.
+
+## Wat er mis kan gaan
+
+|  |  |
+|---|---|
+| Niet-ondertekend programma | Het installatieprogramma en TabSpace zelf hebben geen certificaat. SmartScreen kan bij de eerste start waarschuwen en Smart App Control kan beide programma’s blokkeren. |
+| Apps die als administrator worden uitgevoerd | Windows laat TabSpace deze vensters niet verplaatsen. Ze worden overgeslagen. |
+| Installatieprogramma | Gecontroleerd met testvensters op computers van GitHub (Windows Server 2025, één scherm). Nog niet handmatig getest op Windows 11. |
+| Windows 10, ARM en andere builds van Windows 11 | Niet getest. |
+| Groepen opnieuw vormen na een echte herstart van Windows | Niet getest. |
+| Een update van Windows | Voor het verplaatsen van groepen naar een andere Ruimte gebruikt TabSpace ongedocumenteerde onderdelen van Windows. Na een wijziging kan het verplaatsen van groepen mislukken. Tabbladen blijven werken. |
+| TabSpace en het bewakingsproces stoppen op precies hetzelfde moment | Vensters kunnen buiten beeld blijven totdat je `restore-windows.cmd` uitvoert of TabSpace opnieuw start. |
+| Meteen na het openen van het startmenu | Klik je binnen een tiende seconde op een tabblad, dan kan die klik bij het menu terechtkomen. |
+| `Win+→` direct na `Win+←` bij een groep | De groep blijft soms links staan. Dit gebeurde tijdens tests. De oorzaak is onbekend. Druk nogmaals op de sneltoets. |
+| Via `+` een app openen in een groep | Tijdens een test ging het venster één keer buiten de groep open. De oorzaak is onbekend. |
+| Tabbladbalk 0,2 seconde te laat | Eén keer gezien en daarna niet meer. De oorzaak is onbekend. |
+| Snel de grootte wijzigen in gesplitste weergave met vier deelvensters | Bij de scheidingslijnen is heel even de achtergrond zichtbaar. Bij apps die het beeld langzaam verversen, zie je lege vlakken. |
+| Een game op volledig scherm | TabSpace grijpt niet in. Games met anticheatsoftware zijn niet getest. |
+| Verteller en andere schermlezers | De balk wordt als één tekst voorgelezen. In Mission Control wordt alleen het geselecteerde onderdeel voorgelezen. |
+
+## Standaard uitgeschakeld
+
+Deze functies veranderen hoe Windows werkt of zijn minder uitgebreid getest. Je moet ze zelf inschakelen en [je kunt ze elk weer uitschakelen](RECOVERY.md#windows-weer-alles-laten-regelen).
+
+- **Ruimten per scherm** en **eigen Ruimten op volledig scherm** zijn experimenteel. Windows biedt deze functies niet. TabSpace bootst ze na door vensters buiten beeld te zetten. De taakbalk en Alt+Tab van Windows tonen nog steeds alle vensters. Het loskoppelen van een scherm is alleen gesimuleerd, niet fysiek getest.
+- **Virtuele machines** worden herkend aan de programmanaam. **Er is niet getest met echte sessies van VirtualBox, VMware of Hyper-V of met een externe sessie.**
+- **Alt+Tab** via TabSpace en **één knop per groep** op de taakbalk.
+- Hoeken, randen, gebaren, automatische regels en starten met Windows.
+
+## Talen
+
+De referentieversie was alleen in het Engels beschikbaar. De interface ondersteunt [vertalingen](../../../TRANSLATING.md). Voor talen die van rechts naar links worden geschreven, wordt de indeling niet gespiegeld.
+
+## Meer informatie
+
+[Compatibiliteit per app](../../COMPATIBILITY.md) · [Status en prioriteiten](../../STATUS.md) · [Metingen](../../BENCHMARKS.md)

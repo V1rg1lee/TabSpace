@@ -6,6 +6,7 @@ First version meant to be given to others, with an installer or as a portable ar
 
 ### Languages
 
+- Dutch is available in the interface, the installer and the six introductory guides.
 - Korean is available in the interface, the installer and the six introductory guides.
 - Brazilian Portuguese is available in the interface, the installer and the six introductory guides.
 - Spanish is available in the interface, the installer and the six introductory guides.

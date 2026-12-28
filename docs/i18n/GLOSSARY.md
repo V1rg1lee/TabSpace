@@ -229,3 +229,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | 가장자리 |
 | Draft | 초안 |
 | Complete | 완료 |
+
+## Dutch (nl)
+
+| English | Nederlands |
+|---|---|
+| Space | Ruimte |
+| Workspace | werkprofiel |
+| Group | groep |
+| Tab | tabblad |
+| Bar | tabbladbalk |
+| Split view | gesplitste weergave |
+| Pane | deelvenster |
+| Layout | indeling |
+| Command palette | opdrachtpalet |
+| Command | opdracht |
+| Switcher | vensterwisselaar |
+| Preview | voorbeeld |
+| Rule | regel |
+| Restore | herstellen |
+| Guardian | bewakingsproces |
+| Independent Spaces | onafhankelijke Ruimten |
+| Spaces of the screens | Ruimten per scherm |
+| Pin | vastmaken |
+| Hidden bar | verborgen tabbladbalk |
+| Hot corner | actieve hoek |
+| Edge | rand |
+| Draft | concept |
+| Complete | volledig |
