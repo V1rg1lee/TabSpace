@@ -19,6 +19,10 @@ const GAP: i32 = 8;
 const SMALLEST: i32 = 160;
 /// Movement below which a press on a separator is a click, in pixels.
 const SLACK: i32 = 2;
+/// A tab in hand is offered a pane near a side of its group: at most this part of it, and at least so many logical pixels.
+const NEAR: (i32, i32) = (5, 36);
+/// It must stay there this long: a tab that only goes through is on its way out of the group.
+const REST_MS: u32 = 300;
 /// The windows carried together reached their last places.
 pub(super) const CARRIED: u32 = WM_APP + 6;
 
@@ -55,6 +59,29 @@ pub(super) struct Grip {
     at: Rect,
     pub frame: Rect,
     split: Split<Win>,
+}
+
+/// Side of a group where a tab of this group is held, to be shown beside the others.
+#[derive(Debug)]
+pub(super) struct Zone {
+    axis: Axis,
+    /// On the left or on top, and not at the other end.
+    first: bool,
+    since: Instant,
+}
+
+impl Zone {
+    pub fn is_offered(&self) -> bool {
+        self.since.elapsed() >= Duration::from_millis(REST_MS.into())
+    }
+    const fn note(&self) -> &'static str {
+        match (self.axis, self.first) {
+            (Axis::Row, true) => "Show on the left",
+            (Axis::Row, false) => "Show on the right",
+            (Axis::Column, true) => "Show on top",
+            (Axis::Column, false) => "Show at the bottom",
+        }
+    }
 }
 
 /// Everything the drawing of a separator depends on.
@@ -491,6 +518,93 @@ impl App {
         }
         if let Some(s) = self.groups[g].split.clone().filter(|s| !s.is_expanded()) {
             self.give_room(g, s);
+        }
+    }
+
+    // --- A tab dropped inside its group -----------------------------------------------------------
+
+    /// Side of group `g` near the pointer, if nothing else covers it there.
+    fn side_at(&self, g: usize, at: (i32, i32)) -> Option<(Axis, bool)> {
+        let (gr, (x, y)) = (&self.groups[g], at);
+        if gr.tabs.len() < 2 || !gr.frame.contains(x, y) {
+            return None;
+        }
+        let shown = self.dock.as_ref().map(dock::Preview::win);
+        let own = |&w: &Win| self.group_of(w) == Some(g) || gr.dividers.iter().any(|d| d.win == w);
+        win::top_at(x, y, shown.as_slice()).filter(own)?;
+        let (f, least) = (gr.frame, scale(NEAR.1, gr.monitor().dpi));
+        let near = |d: i32, size: i32| Some(d).filter(|&d| d < (size / NEAR.0).max(least));
+        [
+            (near(x - f.l, f.w()), (Axis::Row, true)),
+            (near(f.r - x, f.w()), (Axis::Row, false)),
+            (near(y - f.t, f.h()), (Axis::Column, true)),
+            (near(f.b - y, f.h()), (Axis::Column, false)),
+        ]
+        .into_iter()
+        .filter_map(|(d, side)| Some((d?, side)))
+        .min_by_key(|s| s.0)
+        .map(|s| s.1)
+    }
+
+    /// Layout with `w` at this end. It starts from the one of the moment when the button was pressed: the press alone may
+    /// have given a pane to `w`, in the place of another tab.
+    fn layout_with(&self, g: usize, w: Win, axis: Axis, first: bool) -> Option<Split<Win>> {
+        let gr = &self.groups[g];
+        let there = |w: Win| gr.tabs.position(w).is_some().then_some(w);
+        let Some(mut s) = self.parted.as_ref().and_then(|s| s.map(there)) else {
+            let active = gr.tabs.active();
+            let other = if active == w { self.candidate(g)? } else { active };
+            return Split::new(axis, &if first { [w, other] } else { [other, w] });
+        };
+        s.expand(false);
+        s.turn(axis);
+        if s.holds(w) {
+            let others = s.panes().filter(|&p| p != w);
+            let all: Vec<Win> =
+                if first { std::iter::once(w).chain(others).collect() } else { others.chain([w]).collect() };
+            return if s.panes().eq(all.iter().copied()) { Some(s) } else { Split::new(axis, &all) };
+        }
+        s.add(w, if first { 0 } else { s.len() }).then_some(s)
+    }
+
+    /// Follows the tab in hand over its own group. Gives what a release would do, once it is offered.
+    pub(super) fn aim_zone(&mut self, g: usize, w: Win, at: (i32, i32)) -> Option<&'static str> {
+        let found =
+            self.side_at(g, at).and_then(|(axis, first)| Some((axis, first, self.layout_with(g, w, axis, first)?)));
+        let Some((axis, first, s)) = found else {
+            self.zone = None;
+            return None;
+        };
+        if self.zone.as_ref().is_none_or(|z| (z.axis, z.first) != (axis, first)) {
+            self.zone = Some(Zone { axis, first, since: Instant::now() });
+            // A little more than the time asked for: a timer may come early.
+            self.arm_shared(Shared::Zone, REST_MS + 20);
+        }
+        let note = self.zone.as_ref().filter(|z| z.is_offered())?.note();
+        let gr = &self.groups[g];
+        self.preview_pane(g, s.place_of(w, gr.frame, gr.gap()));
+        Some(note)
+    }
+
+    /// The tab in hand went back to its bar, or away.
+    pub(super) fn leave_zone(&mut self, g: usize) {
+        self.zone = None;
+        self.preview_pane(g, None);
+    }
+
+    /// The tab in hand stayed there long enough.
+    pub(super) fn zone_rested(&mut self) {
+        if self.zone.is_some() && self.drag.is_some() {
+            self.on_captured(WM_MOUSEMOVE, win::cursor());
+        }
+    }
+
+    pub(super) fn drop_in_zone(&mut self, gid: u32, w: Win, zone: Option<Zone>) {
+        let Some((g, z)) = self.index(gid).zip(zone) else { return };
+        let Some(s) = self.layout_with(g, w, z.axis, z.first) else { return };
+        let done = self.compose(g, s);
+        if let Err(why) = self.arranged(g, done) {
+            self.say(&why);
         }
     }
 

@@ -5,6 +5,7 @@
 //! it was.
 
 use super::*;
+use panes::Zone;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
 
 /// Movement below which a press is a click, in logical pixels.
@@ -126,6 +127,7 @@ impl App {
         unsafe { ReleaseCapture() };
         self.card = None;
         self.dock = None;
+        self.zone = None;
         self.hint(Target::Nowhere);
         Some(drag)
     }
@@ -222,6 +224,7 @@ impl App {
         let held = self.chosen(win);
         if !out {
             self.card = None;
+            self.leave_zone(g);
             self.hint(Target::Nowhere);
             let gr = &mut self.groups[g];
             let places: Vec<usize> = held.iter().filter_map(|&w| gr.tabs.position(w)).collect();
@@ -239,7 +242,15 @@ impl App {
         self.hint(target);
         // Its place in this bar is its own until the release.
         self.order_as_before(g);
+        let beside = if target == Target::Nowhere && held.len() == 1 { self.aim_zone(g, win, at) } else { None };
+        if beside.is_none() {
+            self.preview_pane(g, None);
+        }
+        if target != Target::Nowhere || held.len() > 1 {
+            self.zone = None;
+        }
         let note = match (target, held.len()) {
+            _ if beside.is_some() => beside.unwrap_or_default().into(),
             (Target::Bar { g, .. }, 1) => format!("Move to {}", self.label(g)),
             (Target::Bar { g, .. }, n) => format!("Move {n} tabs to {}", self.label(g)),
             (Target::Title(w), _) => format!("New group with {}", app_name(w)),
@@ -269,6 +280,7 @@ impl App {
     fn drop_tab(&mut self, at: (i32, i32)) {
         // The last move may not have been seen yet.
         self.drag_tab(at);
+        let zone = self.zone.take();
         let Some(Drag::Tab { gid, win, x, moving, out, again, .. }) = self.stop_drag() else { return };
         if !moving {
             // A click after all, not the start of a drag of all the chosen tabs.
@@ -286,6 +298,7 @@ impl App {
         match self.target_at(at, &[]) {
             Target::Bar { g, at } => self.transfer_all(&held, self.groups[g].id, at),
             Target::Title(w) => self.pair(w, &held, win),
+            Target::Nowhere if zone.as_ref().is_some_and(Zone::is_offered) => self.drop_in_zone(gid, win, zone),
             Target::Nowhere if held.len() > 1 => self.pull_away(gid, &held, win, at),
             Target::Nowhere => {
                 let Some(g) = self.index(gid) else { return };

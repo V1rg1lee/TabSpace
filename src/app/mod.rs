@@ -212,6 +212,8 @@ enum Shared {
     Gesture = 18,
     /// Next look at the keys held for the switcher, and at what it shows.
     Switch = 19,
+    /// A tab in hand rests near a side of its group.
+    Zone = 20,
 }
 
 #[derive(Debug)]
@@ -474,6 +476,10 @@ struct App {
     carry: Option<Carry>,
     /// Layout of the group when a separator was pressed.
     slid: Option<Split<Win>>,
+    /// Layout of the group when the button was pressed on one of its tabs.
+    parted: Option<Split<Win>>,
+    /// Side of its own group where the tab in hand is.
+    zone: Option<panes::Zone>,
     picker: Option<Picker>,
     navigator: Option<Navigator>,
     palette: Option<Palette>,
@@ -1307,6 +1313,8 @@ pub fn run() {
         steer: None,
         carry: None,
         slid: None,
+        parted: None,
+        zone: None,
         picker: None,
         navigator: None,
         palette: None,

@@ -1145,9 +1145,10 @@ impl App {
         } else {
             match spot {
                 Spot::Tab(c, t) => o.focus = Focus::Card(c, t),
-                Spot::Card(c) if let Some(t) = v.pane(o, c, at) => o.focus = Focus::Card(c, t),
-                Spot::Card(c) if !matches!(o.focus, Focus::Card(f, _) if f == c) => {
-                    o.focus = Focus::Card(c, o.space().cards[c].active);
+                Spot::Card(c) => {
+                    let known = matches!(o.focus, Focus::Card(f, _) if f == c);
+                    let active = (!known).then(|| o.space().cards[c].active);
+                    o.focus = v.pane(o, c, at).or(active).map_or(o.focus, |t| Focus::Card(c, t));
                 }
                 Spot::Hit(i) => o.focus = Focus::Hit(i),
                 _ => {}

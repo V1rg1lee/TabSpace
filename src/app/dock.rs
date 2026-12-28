@@ -86,7 +86,10 @@ impl Drop for Preview {
 }
 
 impl Preview {
-    fn new(place: Rect, below: Win) -> Self {
+    pub const fn win(&self) -> Win {
+        self.win
+    }
+    fn new(place: Rect, order: ZOrder) -> Self {
         let win =
             create_window("TabSpaceDock", WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT);
         // SAFETY: window of this thread, attribute of the announced size.
@@ -94,7 +97,7 @@ impl Preview {
             let round = DWMWCP_ROUND;
             DwmSetWindowAttribute(win.hwnd(), DWMWA_WINDOW_CORNER_PREFERENCE as u32, (&raw const round).cast(), 4);
             SetLayeredWindowAttributes(win.hwnd(), 0, 80, LWA_ALPHA);
-            win.place_own(place, ZOrder::Below(below));
+            win.place_own(place, order);
             ShowWindow(win.hwnd(), SW_SHOWNOACTIVATE);
         }
         Self { win, place }
@@ -128,7 +131,14 @@ impl App {
             Rect::new(c.l + gap, c.t + gap, c.r - gap, c.b - gap)
         });
         if self.dock.as_ref().map(|d| d.place) != place {
-            self.dock = place.map(|p| Preview::new(p, self.groups[g].bar));
+            self.dock = place.map(|p| Preview::new(p, ZOrder::Below(self.groups[g].bar)));
+        }
+    }
+
+    /// Shows the place that a tab of group `g` would take inside it, or nothing any more.
+    pub(super) fn preview_pane(&mut self, g: usize, place: Option<Rect>) {
+        if self.dock.as_ref().map(|d| d.place) != place {
+            self.dock = place.map(|p| Preview::new(p, ZOrder::Above(self.groups[g].tabs.active())));
         }
     }
 

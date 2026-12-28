@@ -373,6 +373,7 @@ impl App {
                 if !self.selected.contains(win) {
                     self.unselect();
                 }
+                self.parted = self.groups[g].split.clone();
                 self.select(g, win);
                 self.order = self.groups[g].tabs.items().to_vec();
                 self.start_drag(Drag::Tab { gid, win, x: cx, y: cy, moving: false, out: false, again });

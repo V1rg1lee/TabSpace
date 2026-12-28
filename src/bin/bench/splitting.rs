@@ -7,7 +7,7 @@ use super::spaces::{Desktops, PREFIX, arrived};
 use super::*;
 use tabspace::model::split::{Axis, Split};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
-use windows_sys::Win32::UI::WindowsAndMessaging::{WM_APP, WM_CHAR};
+use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, WM_APP, WM_CHAR};
 
 /// What TabSpace says of the layout of a group.
 #[derive(Debug, Clone)]
@@ -712,9 +712,74 @@ pub fn dialog() -> Check {
     Ok(())
 }
 
-/// TabSpace is killed at rest, with a separator in hand, then with the whole group in hand, alone or with its guardian.
+/// A tab dropped near a side of its own group is shown there, once it has rested. Quicker, or in the middle, it leaves the
+/// group as before. Escape changes nothing.
+pub fn dropped() -> Check {
+    let s = trio()?;
+    order(&format!("select {}", s.a.win.0));
+    let g = steady()?;
+    let f = g.frame;
+    // SAFETY: search without side effect, name alive during the call.
+    let preview = || unsafe { !FindWindowW(win::wide("TabSpaceDock").as_ptr(), std::ptr::null()).is_null() };
+    let panes = |g: &GroupView| view(g).map(|v| v.split.panes().collect::<Vec<Win>>());
+    let right = (f.r - 40, (f.t + f.b) / 2);
+    // Beta to the right: the tab used before it takes the other half.
+    let mut h = Hold::on(g.tab_point(1));
+    h.to(right, 16);
+    ensure!(until(preview), "nothing announced on the right");
+    h.rest();
+    let g = laid()?;
+    ensure!(panes(&g)? == [s.a.win, s.b.win] && view(&g)?.split.axis() == Axis::Row, "on the right: {g:?}");
+    ensure!(g.active == Some(s.b.win) && g.frame == f, "Beta should be in use: {g:?}");
+    // Gamma at the bottom, then Escape: the press gave it the pane in use, nothing more.
+    let mut h = Hold::on(g.tab_point(2));
+    h.to(((f.l + f.r) / 2, f.b - 40), 16);
+    ensure!(until(preview), "nothing announced at the bottom");
+    keys(&[VK_ESCAPE]);
+    pause(100);
+    ensure!(!preview(), "the place announced stays after Escape");
+    drop(h);
+    let g = laid()?;
+    ensure!(panes(&g)? == [s.a.win, s.c.win] && view(&g)?.split.axis() == Axis::Row, "after Escape: {g:?}");
+    // Beta on the left of the two others.
+    let mut h = Hold::on(g.tab_point(1));
+    h.to((f.l + 40, (f.t + f.b) / 2), 16);
+    ensure!(until(preview), "nothing announced on the left");
+    h.rest();
+    let g = laid()?;
+    ensure!(panes(&g)? == [s.b.win, s.a.win, s.c.win], "on the left of the two others: {g:?}");
+    // A visible tab goes to the other end.
+    let mut h = Hold::on(g.tab_point(1));
+    h.to(right, 16);
+    ensure!(until(preview), "nothing announced on the right, for a visible tab");
+    h.rest();
+    let g = laid()?;
+    ensure!(panes(&g)? == [s.a.win, s.c.win, s.b.win], "to the other end: {g:?}");
+    // Not held there long enough: out of the group.
+    let mut h = Hold::on(g.tab_point(1));
+    h.to(right, 16);
+    drop(h);
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "Beta should leave the group: {:?}", one());
+    order(&format!("select {}", s.a.win.0));
+    let g = laid()?;
+    ensure!(panes(&g)? == [s.a.win, s.c.win], "the others: {g:?}");
+    Ok(())
+}
+
+/// TabSpace is killed at rest, with a separator in hand, with the whole group in hand, while a hidden tab takes a pane or
+/// while a tab in hand is offered one. Alone, its guardian does the rest; with its guardian, the next start or `restore`.
 pub fn crash() -> Check {
-    for (what, alone) in [("rest", true), ("separator", true), ("bar", true), ("title", true), ("bar", false)] {
+    let cases = [
+        ("rest", true),
+        ("separator", true),
+        ("bar", true),
+        ("title", true),
+        ("replacement", true),
+        ("offer", true),
+        ("bar", false),
+        ("separator", false),
+    ];
+    for (what, alone) in cases {
         if !alone {
             // SAFETY: only one thread of the bench reads the environment; read by the next TabSpace.
             unsafe { env::set_var("TABSPACE_FAULT", "no-guardian") };
@@ -730,20 +795,33 @@ pub fn crash() -> Check {
             "separator" => Some(on_separator(&g, 0)?),
             "bar" => Some(g.empty_point()),
             "title" => Some((r.l + 120, r.t + 14)),
+            "offer" => Some(g.tab_point(0)),
             _ => None,
         };
         let hold = hold.map(|at| {
             let mut h = Hold::on(at);
-            h.by(80, 60, 10);
+            if what == "offer" {
+                h.to((g.frame.r - 40, (g.frame.t + g.frame.b) / 2), 12);
+                pause(400);
+            } else {
+                h.by(80, 60, 10);
+            }
             h
         });
+        if what == "replacement" {
+            order(&format!("select {}", s.c.win.0));
+        }
         let _ = s.app.0.kill();
         let _ = s.app.0.wait();
         drop(hold);
         ensure!(until(|| ours.iter().all(|w| !w.exists())), "{what}: a bar or a separator stayed on the screen");
         if !alone {
             pause(300);
-            s.app = Instance::start();
+            if what == "separator" {
+                super::taskbars::restore()?;
+            } else {
+                s.app = Instance::start();
+            }
         }
         let all = [&s.a, &s.b, &s.c];
         ensure!(

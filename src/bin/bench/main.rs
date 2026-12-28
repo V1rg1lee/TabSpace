@@ -1467,6 +1467,7 @@ fn main() {
         ("split-spaces", splitting::over_spaces),
         ("split-merge", splitting::merged),
         ("split-dialog", splitting::dialog),
+        ("split-drop", splitting::dropped),
         ("split-crash", splitting::crash),
         ("split-remembered", splitting::remembered),
         ("split-workspace", splitting::in_workspace),
