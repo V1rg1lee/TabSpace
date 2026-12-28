@@ -6,6 +6,7 @@ First version meant to be given to others, with an installer or as a portable ar
 
 ### Languages
 
+- Simplified Chinese is available in the interface, the installer and the six introductory guides.
 - French is available in the interface, the installer and the six introductory guides.
 - **The interface can be translated without compiling**: one text file for each language, in the folder `locales`. Icon > **Language…** applies it at once. [How to translate](TRANSLATING.md).
 - What a file lacks or says wrongly stays in English, and no file can prevent the start.

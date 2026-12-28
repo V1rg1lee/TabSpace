@@ -18,7 +18,7 @@ Réunissez plusieurs applications sous une même barre d’onglets. Profitez de 
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · Français</p>
+<p align="center"><a href="../../../README.md">English</a> · Français · <a href="../zh-CN/README.md">简体中文</a></p>
 <!-- end of the languages -->
 
 ![Un terminal déposé sur un groupe devient un onglet. Deux onglets s’affichent côte à côte. Dans Mission Control, une fenêtre change d’Espace. Deux écrans changent d’Espace indépendamment. La palette de commandes permet de restaurer un profil de travail.](../../images/tabspace.gif)

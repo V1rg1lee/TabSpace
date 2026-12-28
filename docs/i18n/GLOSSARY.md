@@ -61,3 +61,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | bord |
 | Draft | brouillon |
 | Complete | complète |
+
+## Simplified Chinese (zh-CN)
+
+| English | 简体中文 |
+|---|---|
+| Space | 空间 |
+| Workspace | 工作方案 |
+| Group | 窗口组 |
+| Tab | 标签页 |
+| Bar | 标签栏 |
+| Split view | 拆分视图 |
+| Pane | 窗格 |
+| Layout | 布局 |
+| Command palette | 命令面板 |
+| Command | 命令 |
+| Switcher | 切换器 |
+| Preview | 预览 |
+| Rule | 规则 |
+| Restore | 还原 |
+| Guardian | 守护进程 |
+| Independent Spaces | 独立空间 |
+| Spaces of the screens | 每屏独立空间 |
+| Pin | 固定 |
+| Hidden bar | 隐藏的标签栏 |
+| Hot corner | 触发角 |
+| Edge | 边缘 |
+| Draft | 草稿 |
+| Complete | 完整 |
