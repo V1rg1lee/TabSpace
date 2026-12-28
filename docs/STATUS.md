@@ -27,7 +27,7 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 time in three on quick builds, with the engine of 0.5.3 too). Both passed in this series. Their causes are not established. The bar 199 ms late,
 seen once in 0.5.1, was not seen again.
 
-0.6.0 is on the branch `feat/advanced-spaces`, not merged and not tagged. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
+0.6.0 is merged into `main` and tagged `v0.6.0`. No release is published. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
 delivered one, which passed 13 scenarios chosen for the last correction.
 
 ## Spaces of the screens (0.6.0)
