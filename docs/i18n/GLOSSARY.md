@@ -201,3 +201,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | borda |
 | Draft | rascunho |
 | Complete | completa |
+
+## Korean (ko)
+
+| English | 한국어 |
+|---|---|
+| Space | 공간 |
+| Workspace | 작업 프로필 |
+| Group | 그룹 |
+| Tab | 탭 |
+| Bar | 탭 표시줄 |
+| Split view | 분할 보기 |
+| Pane | 창 영역 |
+| Layout | 레이아웃 |
+| Command palette | 명령 팔레트 |
+| Command | 명령 |
+| Switcher | 창 전환기 |
+| Preview | 미리 보기 |
+| Rule | 규칙 |
+| Restore | 복원 |
+| Guardian | 보호 프로세스 |
+| Independent Spaces | 독립 공간 |
+| Spaces of the screens | 모니터별 공간 |
+| Pin | 고정 |
+| Hidden bar | 숨겨진 탭 표시줄 |
+| Hot corner | 핫 코너 |
+| Edge | 가장자리 |
+| Draft | 초안 |
+| Complete | 완료 |
