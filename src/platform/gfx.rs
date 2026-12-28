@@ -3,6 +3,7 @@
 //! Nothing is redrawn continuously: the image is produced on a change, then Windows keeps it.
 
 use crate::model::geom::{Rect, scale};
+use crate::model::text;
 use crate::platform::icon::Icon;
 use crate::platform::window::{Win, wide};
 use std::cell::Cell;
@@ -11,9 +12,9 @@ use windows_sys::Win32::Foundation::{POINT, RECT, SIZE};
 use windows_sys::Win32::Graphics::Gdi::{
     AC_SRC_ALPHA, AC_SRC_OVER, ANTIALIASED_QUALITY, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION, BitBlt,
     CreateCompatibleDC, CreateDIBSection, CreateFontW, DIB_RGB_COLORS, DT_CALCRECT, DT_CENTER, DT_END_ELLIPSIS,
-    DT_LEFT, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DeleteDC, DeleteObject, DrawTextW, FW_NORMAL, FW_SEMIBOLD,
-    GdiFlush, GetDC, HBITMAP, HDC, HFONT, HGDIOBJ, ReleaseDC, SRCCOPY, SelectObject, SetBkMode, SetTextColor,
-    TRANSPARENT,
+    DT_LEFT, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DeleteDC, DeleteObject, DrawTextW, FW_BOLD, FW_NORMAL,
+    FW_SEMIBOLD, GdiFlush, GetDC, HBITMAP, HDC, HFONT, HGDIOBJ, ReleaseDC, SRCCOPY, SelectObject, SetBkMode,
+    SetTextColor, TRANSPARENT,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{DI_NORMAL, DrawIconEx, ULW_ALPHA, UpdateLayeredWindow};
 
@@ -37,6 +38,25 @@ pub enum Align {
     Center,
 }
 
+/// Fonts for the texts of a language. Chinese has its own: where Windows completes the usual one by itself, on a computer
+/// set to another language, it takes the signs of a same word from several fonts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Script {
+    Usual,
+    Simplified,
+    Traditional,
+}
+
+impl Script {
+    fn of(code: &str) -> Self {
+        match code {
+            "zh-CN" => Self::Simplified,
+            "zh-TW" => Self::Traditional,
+            _ => Self::Usual,
+        }
+    }
+}
+
 /// 32-bit image in memory, with the fonts of its density.
 #[derive(Debug)]
 pub struct Canvas {
@@ -49,8 +69,8 @@ pub struct Canvas {
     pub w: i32,
     pub h: i32,
     pub dpi: u32,
-    /// Made at their first use, null before.
-    fonts: [Cell<HFONT>; 4],
+    /// Made at their first use, null before. One set for each [`Script`]: the language can change meanwhile.
+    fonts: [[Cell<HFONT>; 4]; 3],
 }
 
 /// Room is added by this many pixels, so that a window being stretched rarely needs a new bitmap.
@@ -67,7 +87,7 @@ impl Drop for Canvas {
             SelectObject(self.dc, self.old);
             DeleteObject(self.bitmap);
             DeleteDC(self.dc);
-            for f in &self.fonts {
+            for f in self.fonts.as_flattened() {
                 DeleteObject(f.get());
             }
         }
@@ -94,7 +114,7 @@ impl Canvas {
             SetBkMode(dc, TRANSPARENT as i32);
             (dc, image, old)
         };
-        let fonts = [const { Cell::new(ptr::null_mut()) }; 4];
+        let fonts = [const { [const { Cell::new(ptr::null_mut()) }; 4] }; 3];
         Some(Self { dc, bitmap, old, bits, room, w, h, dpi, fonts })
     }
 
@@ -198,7 +218,8 @@ impl Canvas {
 
     /// Font of this density, which lives as long as the image.
     pub fn font(&self, face: Face) -> HFONT {
-        let kept = &self.fonts[face as usize];
+        let script = Script::of(text::code());
+        let kept = &self.fonts[script as usize][face as usize];
         if kept.get().is_null() {
             let (name, px, weight) = match face {
                 Face::Text => ("Segoe UI Variable Text", 12, FW_NORMAL),
@@ -206,6 +227,13 @@ impl Canvas {
                 Face::Symbol => ("Segoe Fluent Icons", 10, FW_NORMAL),
                 Face::Title => ("Segoe UI Variable Display", 18, FW_SEMIBOLD),
             };
+            let name = match script {
+                Script::Simplified if face != Face::Symbol => "Microsoft YaHei UI",
+                Script::Traditional if face != Face::Symbol => "Microsoft JhengHei UI",
+                _ => name,
+            };
+            // They have no weight between the two: Windows would sometimes take the thin one.
+            let weight = if script != Script::Usual && weight == FW_SEMIBOLD { FW_BOLD } else { weight };
             let (name, px, smooth) = (wide(name), -scale(px, self.dpi), ANTIALIASED_QUALITY as u32);
             // SAFETY: the name is zero-terminated and alive during the call; freed by `drop`.
             kept.set(unsafe { CreateFontW(px, 0, 0, 0, weight as i32, 0, 0, 0, 1, 0, 0, smooth, 0, name.as_ptr()) });
