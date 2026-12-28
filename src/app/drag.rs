@@ -72,8 +72,8 @@ impl App {
             return;
         };
         let before = at.checked_sub(1).and_then(|i| self.groups[g].tabs.items().get(i)).and_then(|&w| self.reg.get(w));
-        let place = before.map_or_else(|| "first".into(), |m| format!("after {}", m.called()));
-        self.carry(w, format!("Into {}, {place}", self.label(g)), win::cursor(), Picture::None);
+        let place = before.map_or_else(|| "first".into(), |m| tr!("drag.after", tab = m.called()));
+        self.carry(w, tr!("drag.into", group = self.label(g), place = place), win::cursor(), Picture::None);
     }
 
     /// Shows where a drop would insert something, in the bar of one group at most.
@@ -251,12 +251,12 @@ impl App {
         }
         let note = match (target, held.len()) {
             _ if beside.is_some() => beside.unwrap_or_default().into(),
-            (Target::Bar { g, .. }, 1) => format!("Move to {}", self.label(g)),
-            (Target::Bar { g, .. }, n) => format!("Move {n} tabs to {}", self.label(g)),
-            (Target::Title(w), _) => format!("New group with {}", app_name(w)),
-            (Target::Nowhere, 1) => "Separate window".into(),
-            (Target::Nowhere, n) if n == self.groups[g].tabs.len() => "The whole group".into(),
-            (Target::Nowhere, n) => format!("New group of {n} tabs"),
+            (Target::Bar { g, .. }, 1) => tr!("drag.move-to", space = self.label(g)),
+            (Target::Bar { g, .. }, n) => trn!("drag.move-many-to", n, space = self.label(g)),
+            (Target::Title(w), _) => tr!("drag.new-group-with", window = app_name(w)),
+            (Target::Nowhere, 1) => tr!("drag.separate-window").into(),
+            (Target::Nowhere, n) if n == self.groups[g].tabs.len() => tr!("drag.whole-group").into(),
+            (Target::Nowhere, n) => trn!("drag.new-group-of", n),
         };
         self.carry(win, note, at, Picture::Live);
     }

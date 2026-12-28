@@ -45,7 +45,7 @@ pub fn known() -> Vec<Known> {
         let device = || String::from_utf16_lossy(&i.szDevice).trim_end_matches('\0').to_owned();
         // Two screens never share a name, whatever a driver says: they would share their Spaces.
         let key = path(&i.szDevice).filter(|k| out.iter().all(|o| o.seen.key != *k)).unwrap_or_else(device);
-        let name = if main(&i) { "Main screen".to_owned() } else { format!("Screen {}", n + 1) };
+        let name = if main(&i) { tr!("screens.main").to_owned() } else { tr!("screens.numbered", number = n + 1) };
         out.push(Known { seen: Seen { key, name, primary: main(&i) }, monitor: Monitor::at_rect(r) });
     }
     out

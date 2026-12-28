@@ -32,9 +32,9 @@ fn table() -> String {
             };
             let yes = if c.care == Care::Deliberate { ". Asks for `--yes`" } else { "" };
             let keys = if c.shortcut == "none" { String::new() } else { format!("`{}`", c.shortcut) };
-            let about = c.about.trim_end_matches('.');
+            let about = c.about().trim_end_matches('.');
             let about = if about.is_empty() { String::new() } else { format!(". {about}") };
-            let title = c.title.trim_end_matches('\u{2026}');
+            let title = c.title().trim_end_matches('\u{2026}');
             let _ = writeln!(out, "| `{}` | {title}{about}{yes} | {given} | {needs} | {keys} |", c.name);
         }
     }

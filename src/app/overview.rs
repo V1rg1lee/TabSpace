@@ -13,6 +13,7 @@ use crate::model::overview::{Entry, fit, search};
 use crate::model::selection::Pick;
 use crate::model::settings::Screen;
 use crate::model::split::Split;
+use crate::model::text;
 use crate::platform::icon::Icon;
 use errand::Goal;
 use overview_view::{self as view, Shot, View};
@@ -117,12 +118,11 @@ pub(super) struct SpaceOf {
 impl SpaceOf {
     /// "2 groups, 5 windows"
     pub fn count(&self) -> String {
-        let some = |n: usize, what: &str| format!("{n} {what}{}", if n == 1 { "" } else { "s" });
         let (groups, wins) = (self.groups(), self.cards.iter().map(|c| c.tabs.len()).sum());
         match (groups, wins) {
-            (_, 0) => "Empty".into(),
-            (0, _) => some(wins, "window"),
-            _ => format!("{}, {}", some(groups, "group"), some(wins, "window")),
+            (_, 0) => tr!("mission-control.empty").into(),
+            (0, _) => trn!("count.windows", wins),
+            _ => text::list(&[trn!("count.groups", groups), trn!("count.windows", wins)]),
         }
     }
     fn groups(&self) -> usize {
@@ -486,19 +486,28 @@ impl Overview {
     fn say(&self) {
         let space = &self.space().name;
         let text = match self.focus {
-            Focus::New => "New Space".to_owned(),
-            Focus::Space => format!("Space {space}, {}", self.space().count()),
+            Focus::New => tr!("spaces.new").to_owned(),
+            Focus::Space => tr!("mission-control.spoken.space", space = space, content = self.space().count()),
             Focus::Card(c, _) => {
-                let name = self.space().cards.get(c).filter(|c| c.gid.is_some()).map_or("no group", |c| &c.name);
+                let name = self
+                    .space()
+                    .cards
+                    .get(c)
+                    .filter(|c| c.gid.is_some())
+                    .map_or(tr!("mission-control.spoken.no-group"), |c| &c.name);
                 self.focused().map_or_else(String::new, |t| {
-                    let pinned = if t.pinned { ", pinned" } else { "" };
-                    let chosen = if self.chosen.contains(&t.win) { ", selected" } else { "" };
-                    format!("{}{pinned}{chosen}, {}, {name}, Space {space}", t.called(), t.app)
+                    let mut parts = vec![t.called().to_owned()];
+                    parts.extend(t.pinned.then(|| tr!("tabs.spoken.pinned").to_owned()));
+                    parts.extend(
+                        self.chosen.contains(&t.win).then(|| tr!("mission-control.spoken.selected").to_owned()),
+                    );
+                    parts.push(tr!("mission-control.spoken.place", application = t.app, group = name, space = space));
+                    text::list(&parts)
                 })
             }
             Focus::Hit(i) => match self.hits.get(i) {
-                None => "Nothing found".to_owned(),
-                Some(&Hit::Space(s)) => format!("Space {}", self.spaces[s].name),
+                None => tr!("common.nothing-found").to_owned(),
+                Some(&Hit::Space(s)) => tr!("mission-control.spoken.one-space", space = self.spaces[s].name),
                 Some(&h) => self.tile(h).map_or_else(String::new, |t| format!("{}, {}", t.called(), t.app)),
             },
         };
@@ -671,11 +680,11 @@ impl App {
         // Without the list of the desktops, one Space holds what is on screen.
         let here = self.here();
         let mut spaces: Vec<SpaceOf> = self.layout.as_ref().map_or_else(
-            || vec![SpaceOf { id: 0, name: "This desktop".into(), cards: Vec::new(), shown: false }],
+            || vec![SpaceOf { id: 0, name: tr!("spaces.this-desktop").into(), cards: Vec::new(), shown: false }],
             |l| {
                 // In a test, the names given by the user stay out of the pictures.
                 let shown = |id| !isolation::is_test() || isolation::may_change_desktop(id);
-                let plain = |id| format!("Desktop {}", l.position(id).map_or(0, |p| p + 1));
+                let plain = |id| tr!("spaces.desktop-numbered", number = l.position(id).map_or(0, |p| p + 1));
                 let name = |id| l.label(id).filter(|_| shown(id)).unwrap_or_else(|| plain(id));
                 l.desktops()
                     .iter()
@@ -984,7 +993,7 @@ impl App {
         let name = self.layout.as_ref().and_then(|l| l.label(id)).unwrap_or_default();
         let Some(o) = self.overview.as_mut() else { return };
         if o.heading.replace(to).is_none() {
-            o.note = Some(format!("Going to {name}\u{2026}"));
+            o.note = Some(tr!("mission-control.going-to", name = name));
             self.ask(move || Reply::Switched(id, Helper::switch(id)));
             self.redraw_overview();
         }
@@ -1049,7 +1058,7 @@ impl App {
             return self.add_local(id);
         }
         if !self.spaces_ok {
-            return self.notify("Virtual desktops do not respond. The Task View (Win+Tab) can make one.");
+            return self.notify(tr!("mission-control.cannot-create"));
         }
         self.ask(|| Reply::Added(Helper::create("")));
     }
@@ -1062,7 +1071,7 @@ impl App {
             && let Some(at) = o.spaces.iter().position(|s| s.id == id)
         {
             o.select(at);
-            o.note = Some("New Space. Press F2 to name it, Enter to go there.".into());
+            o.note = Some(tr!("spaces.new-hint").into());
             self.redraw_overview();
         }
     }
@@ -1082,14 +1091,14 @@ impl App {
         let Some(o) = self.overview.as_mut() else { return };
         let (id, name) = (o.space().id, o.space().name.clone());
         let why = if !ok {
-            "Virtual desktops do not respond."
+            tr!("spaces.no-answer")
         } else if !o.space().cards.is_empty() {
-            "Only an empty Space can be removed here."
+            tr!("mission-control.only-empty")
         } else if id == here || id == 0 {
-            "The Space on screen cannot be removed here."
+            tr!("mission-control.not-on-screen")
         } else if doomed != Some(id) {
             o.doomed = Some(id);
-            o.note = Some(format!("Press Delete again to remove {name}. A window left there would come here."));
+            o.note = Some(tr!("mission-control.delete-again", name = name));
             return;
         } else {
             return self.ask(move || Reply::Removed(Helper::remove(&[id], here)));
@@ -1099,7 +1108,7 @@ impl App {
 
     pub(super) fn space_removed(&mut self, ok: bool) {
         if !ok {
-            self.notify("The Space could not be removed. The Task View (Win+Tab) can do it.");
+            self.notify(tr!("mission-control.not-removed"));
         }
         self.layout = Layout::read();
         self.refresh_overview();
@@ -1300,14 +1309,18 @@ impl App {
         };
         let name = |id: u128| o.spaces.iter().find(|s| s.id == id).map_or("", |s| &s.name);
         let note = match drop {
-            Some(Onto::Space(id)) if id == p.on => "Take out of its group".to_owned(),
-            Some(Onto::Space(id)) => format!("Move to {}", name(id)),
-            Some(Onto::NewSpace) => "Move to a new Space".to_owned(),
+            Some(Onto::Space(id)) if id == p.on => tr!("mission-control.drop.take-out").to_owned(),
+            Some(Onto::Space(id)) => tr!("mission-control.drop.move-to", space = name(id)),
+            Some(Onto::NewSpace) => tr!("mission-control.drop.move-to-new").to_owned(),
             Some(Onto::Slot(..)) => String::new(),
-            Some(Onto::Card(c)) if matches!(p.load, Load::Group(_)) => format!("Join with {}", shown.cards[c].name),
-            Some(Onto::Card(c)) if shown.cards[c].gid.is_some() => format!("Into {}", shown.cards[c].name),
-            Some(Onto::Card(c)) => format!("New group with {}", shown.cards[c].name),
-            None => String::from("Drop on a Space or a group"),
+            Some(Onto::Card(c)) if matches!(p.load, Load::Group(_)) => {
+                tr!("mission-control.drop.join", window = shown.cards[c].name)
+            }
+            Some(Onto::Card(c)) if shown.cards[c].gid.is_some() => {
+                tr!("mission-control.drop.into", group = shown.cards[c].name)
+            }
+            Some(Onto::Card(c)) => tr!("mission-control.drop.new-group", window = shown.cards[c].name),
+            None => String::from(tr!("mission-control.drop.nowhere")),
         };
         if entered && matches!(spot, Spot::Space(i) if i != o.at) {
             self.arm_shared(Shared::Spring, SPRING_MS);
@@ -1350,12 +1363,14 @@ impl App {
         };
         let name = |id: u128| o.spaces.iter().find(|s| s.id == id).map_or("", |s| &s.name);
         let note = match drop {
-            Some(Onto::Space(id)) if here && id == shown.id => format!("Take {n} windows out of their groups"),
-            Some(Onto::Space(id)) => format!("Move {n} windows to {}", name(id)),
-            Some(Onto::NewSpace) => format!("Move {n} windows to a new Space"),
-            Some(Onto::Card(c)) if shown.cards[c].gid.is_some() => format!("{n} windows into {}", shown.cards[c].name),
-            Some(Onto::Card(c)) => format!("New group of {n} windows with {}", shown.cards[c].name),
-            _ => format!("Drop {n} windows on a Space or a group"),
+            Some(Onto::Space(id)) if here && id == shown.id => trn!("mission-control.drop.many.take-out", n),
+            Some(Onto::Space(id)) => trn!("mission-control.drop.many.move-to", n, space = name(id)),
+            Some(Onto::NewSpace) => trn!("mission-control.drop.many.move-to-new", n),
+            Some(Onto::Card(c)) if shown.cards[c].gid.is_some() => {
+                trn!("mission-control.drop.many.into", n, group = shown.cards[c].name)
+            }
+            Some(Onto::Card(c)) => trn!("mission-control.drop.many.new-group", n, window = shown.cards[c].name),
+            _ => trn!("mission-control.drop.many.nowhere", n),
         };
         if entered && matches!(spot, Spot::Space(i) if i != o.at) {
             self.arm_shared(Shared::Spring, SPRING_MS);
@@ -1536,7 +1551,7 @@ impl App {
         match local::screen_space(id) {
             Some(id) if self.shift_local(id, right) => self.refresh_overview(),
             Some(_) => {}
-            None => self.overview_says("The desktops of Windows are put in order in the Task View (Win+Tab).".into()),
+            None => self.overview_says(tr!("mission-control.order-is-windows").into()),
         }
     }
 

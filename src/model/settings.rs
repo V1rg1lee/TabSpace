@@ -6,6 +6,7 @@ use crate::model::input::{Binding, Held, Kind, Quiet, Trigger};
 use crate::model::look::{HIDINGS, Look, SIDES, SIZES, Tint, name_of as name, named};
 use crate::model::shortcut::Shortcut;
 use crate::model::tabs::Ends;
+use crate::model::text::is_code;
 
 /// Colors of the interface.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -197,6 +198,8 @@ pub struct Settings {
     pub taskbar: bool,
     /// Names of executables in lower case, sorted.
     excluded: Vec<String>,
+    /// `en`, `system`, or the code of a language file.
+    pub language: String,
     /// Colors of the tabs of an application, by name of executable in lower case, sorted.
     tints: Vec<(String, Tint)>,
     unknown: Vec<String>,
@@ -239,6 +242,7 @@ impl Default for Settings {
             alt_tab: false,
             taskbar: false,
             excluded: Vec::new(),
+            language: "en".into(),
             tints: Vec::new(),
             unknown: Vec::new(),
         }
@@ -321,6 +325,13 @@ impl Settings {
             let word = current(&OLD_WORDS, &word);
             let known = match current(&OLD_KEYS, &key) {
                 "theme" => read(&THEMES, word, &mut s.theme),
+                "language" => {
+                    let ok = value == "system" || is_code(value);
+                    if ok {
+                        value.clone_into(&mut s.language);
+                    }
+                    ok
+                }
                 "bar" => read(&SIZES, word, &mut s.bar),
                 "bar-side" => read(&SIDES, word, &mut s.side),
                 "bar-hide" => read(&HIDINGS, word, &mut s.hiding),
@@ -410,6 +421,7 @@ impl Settings {
         let i = &self.inputs;
         let mut t = format!(
             "# TabSpace settings. Read at startup.\n\
+             # language: en, system, or the name of a file of the folder locales, such as fr\nlanguage = {}\n\
              # theme: system, light, dark\ntheme = {}\n\
              # bar: normal, compact, icons\nbar = {}\n\
              # bar-side: top, bottom, left, right. A group may have its own\nbar-side = {}\n\
@@ -451,6 +463,7 @@ impl Settings {
              # One line `quiet = program.exe shortcuts corners edges gestures` per application left alone by some of them.\n\
              # One line `color = program.exe blue` per application whose tabs have a color.\n\
              # One line `exclude = program.exe` per application never to be grouped.\n",
+            self.language,
             name(&THEMES, &self.theme),
             name(&SIZES, &self.bar),
             name(&SIDES, &self.side),

@@ -9,6 +9,7 @@
 use super::*;
 use crate::model::geom::Margins;
 use crate::model::split::{Axis, MOST, Split};
+use crate::model::text;
 use crate::platform::carrier::{Carrier, Told};
 use crate::platform::gfx::mix;
 use windows_sys::Win32::UI::WindowsAndMessaging::{IDC_SIZENS, IDC_SIZEWE, SetCursor, WM_SETCURSOR};
@@ -74,12 +75,12 @@ impl Zone {
     pub fn is_offered(&self) -> bool {
         self.since.elapsed() >= Duration::from_millis(REST_MS.into())
     }
-    const fn note(&self) -> &'static str {
+    fn note(&self) -> &'static str {
         match (self.axis, self.first) {
-            (Axis::Row, true) => "Show on the left",
-            (Axis::Row, false) => "Show on the right",
-            (Axis::Column, true) => "Show on top",
-            (Axis::Column, false) => "Show at the bottom",
+            (Axis::Row, true) => tr!("panes.drop.left"),
+            (Axis::Row, false) => tr!("panes.drop.right"),
+            (Axis::Column, true) => tr!("panes.drop.top"),
+            (Axis::Column, false) => tr!("panes.drop.bottom"),
         }
     }
 }
@@ -213,7 +214,9 @@ fn dense(n: i32, from: u32, to: u32) -> i32 {
 type Refused = String;
 
 /// Said when a command about panes finds none.
-pub(super) const ONE: &str = "This group shows one tab at a time.";
+pub(super) fn one() -> &'static str {
+    tr!("panes.one-tab")
+}
 
 impl App {
     /// Smallest size that a window accepts: the only one it has, for a window of fixed size.
@@ -296,15 +299,15 @@ impl App {
     fn compose(&mut self, g: usize, mut s: Split<Win>) -> Result<(), Refused> {
         let gr = &self.groups[g];
         if gr.fullscreen || self.is_busy(g) {
-            return Err("The group is busy: try again in a moment.".into());
+            return Err(tr!("panes.busy").into());
         }
         for w in s.panes().filter(|w| gr.split.as_ref().is_none_or(|old| !old.holds(*w))).collect::<Vec<_>>() {
             let name = self.reg.get(w).map(|m| stem(&m.exe).to_owned()).unwrap_or_default();
             if w.hung() {
-                return Err(format!("{name} does not respond."));
+                return Err(tr!("panes.no-answer", name = name));
             }
             if !w.resizable() || self.reg.rigid(w) {
-                return Err(format!("{name} has a fixed size: it cannot be shown beside another tab."));
+                return Err(tr!("panes.fixed-size", name = name));
             }
             self.reg.measure(w);
         }
@@ -341,11 +344,13 @@ impl App {
             let most = edge.inner(m.work);
             if gr.maximized.is_some() || w > most.w() || h > most.h() {
                 let names: Vec<&str> = s.panes().filter_map(|w| self.reg.get(w)).map(|m| stem(&m.exe)).collect();
-                return Err(format!(
-                    "Not enough room for {}: together they need {w} x {h} pixels, and the screen has {} x {}.",
-                    names.join(" and "),
-                    most.w(),
-                    most.h()
+                return Err(tr!(
+                    "panes.no-room",
+                    applications = text::list(&names),
+                    width = w,
+                    height = h,
+                    screen_width = most.w(),
+                    screen_height = most.h(),
                 ));
             }
             let grown = Rect::new(frame.l, frame.t, frame.l + frame.w().max(w), frame.t + frame.h().max(h));
@@ -377,7 +382,7 @@ impl App {
         let active = gr.tabs.active();
         let wanted = w.filter(|&w| !gr.shows(w)).or_else(|| if gr.split.is_none() { self.candidate(g) } else { None });
         let made = match (gr.split.clone(), wanted) {
-            (None, None) => Err("No other tab can be shown beside this one.".into()),
+            (None, None) => Err(tr!("panes.no-other").into()),
             (None, Some(w)) => Split::new(axis, &[active, w]).ok_or_else(String::new),
             (Some(mut s), None) => {
                 // Everything asked for is visible: only the direction may change.
@@ -388,7 +393,7 @@ impl App {
             (Some(mut s), Some(w)) => {
                 s.turn(axis);
                 let at = s.position(active).map_or(s.len(), |i| i + 1);
-                if s.add(w, at) { Ok(s) } else { Err(format!("A group shows {MOST} tabs at most.")) }
+                if s.add(w, at) { Ok(s) } else { Err(tr!("panes.at-most", most = MOST)) }
             }
         };
         let done = made.and_then(|s| self.compose(g, s));
@@ -400,7 +405,7 @@ impl App {
         // In the order of the bar, whatever the order they were chosen in.
         let tabs = self.groups[g].tabs.items().iter().copied();
         let wins: Vec<Win> = tabs.filter(|w| wins.contains(w)).collect();
-        let made = Split::new(axis, &wins).ok_or_else(|| format!("A group shows 2 to {MOST} tabs at once."));
+        let made = Split::new(axis, &wins).ok_or_else(|| tr!("panes.between", most = MOST));
         let done = made.and_then(|s| self.compose(g, s));
         self.arranged(g, done)
     }
@@ -420,7 +425,7 @@ impl App {
     pub(super) fn add_pane(&mut self, g: usize, w: Option<Win>) -> Result<(), Refused> {
         let axis = self.groups[g].split.as_ref().map_or_else(Axis::default, Split::axis);
         let Some(w) = w.or_else(|| self.candidate(g)) else {
-            return Err("Every tab that can be shown is visible.".into());
+            return Err(tr!("panes.all-visible").into());
         };
         self.show_beside(g, axis, Some(w))
     }
@@ -428,7 +433,7 @@ impl App {
     /// Changes the layout of a group that has one. `change` says if anything moved.
     fn alter(&mut self, g: usize, change: impl FnOnce(&mut Split<Win>, Win) -> bool) -> Result<(), Refused> {
         let gr = &self.groups[g];
-        let Some(mut s) = gr.split.clone() else { return Err(ONE.into()) };
+        let Some(mut s) = gr.split.clone() else { return Err(one().into()) };
         if !change(&mut s, gr.tabs.active()) {
             return Ok(());
         }
@@ -440,7 +445,7 @@ impl App {
     pub(super) fn remove_pane(&mut self, g: usize, w: Win) -> Result<(), Refused> {
         let gr = &self.groups[g];
         let Some(mut s) = gr.split.clone().filter(|s| s.holds(w)) else {
-            return Err("This tab is not visible.".into());
+            return Err(tr!("panes.not-visible").into());
         };
         let next = if gr.tabs.active() == w { s.beside(w, false) } else { None };
         if s.remove(w) {
@@ -459,7 +464,7 @@ impl App {
     /// Back to one visible tab: the active one.
     pub(super) fn close_split(&mut self, g: usize) -> Result<(), Refused> {
         if self.groups[g].split.take().is_none() {
-            return Err(ONE.into());
+            return Err(one().into());
         }
         self.rearranged(g);
         self.uncover(g);
@@ -496,7 +501,7 @@ impl App {
     pub(super) fn focus_pane(&mut self, g: usize, forward: bool) -> Result<(), Refused> {
         let gr = &self.groups[g];
         let next = gr.split.as_ref().and_then(|s| s.beside(gr.tabs.active(), forward));
-        self.select(g, next.ok_or(ONE)?);
+        self.select(g, next.ok_or(one())?);
         Ok(())
     }
 
@@ -801,14 +806,16 @@ impl App {
     }
 
     /// The visible tabs, for a screen reader.
-    pub(super) fn spoken_split(&self, g: usize) -> String {
-        let Some(s) = &self.groups[g].split else { return String::new() };
+    pub(super) fn spoken_split(&self, g: usize) -> Option<String> {
+        let Some(s) = &self.groups[g].split else { return None };
         if s.is_expanded() {
-            return ", split view expanded".into();
+            return Some(tr!("panes.spoken.expanded").into());
         }
-        let how = if s.axis() == Axis::Row { "side by side" } else { "one above another" };
         let at = s.position(self.groups[g].tabs.active()).map_or(0, |i| i + 1);
-        format!(", {} tabs {how}, pane {at}", s.len())
+        Some(match s.axis() {
+            Axis::Row => tr!("panes.spoken.row", count = s.len(), place = at),
+            Axis::Column => tr!("panes.spoken.column", count = s.len(), place = at),
+        })
     }
 
     // --- Separators ------------------------------------------------------------------------------

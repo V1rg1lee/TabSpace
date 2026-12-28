@@ -5,6 +5,7 @@
 
 use super::*;
 use crate::model::profile::Profile;
+use crate::model::text;
 use pages::{Act, Page};
 use profiles::Stored;
 use windows_sys::Win32::UI::Accessibility::NotifyWinEvent;
@@ -388,11 +389,12 @@ impl Manager {
     fn tell(&self) {
         let of = |i: &Item| {
             let state = match i.look {
-                Look::Toggle(true) | Look::Symbol(true) => ", on",
-                Look::Toggle(false) => ", off",
-                _ => "",
+                Look::Toggle(true) | Look::Symbol(true) => Some(tr!("common.spoken.on")),
+                Look::Toggle(false) => Some(tr!("common.spoken.off")),
+                _ => None,
             };
-            format!("{}{state}. {} {}", i.text, i.keys, i.detail)
+            let text = state.map_or_else(|| i.text.clone(), |s| text::list(&[i.text.as_str(), s]));
+            format!("{text}. {} {}", i.keys, i.detail)
         };
         let focus = self.items.get(self.at).filter(|i| i.act.is_some()).map(of).unwrap_or_default();
         let name = wide(&format!("{} \u{2014} {focus}", self.title));

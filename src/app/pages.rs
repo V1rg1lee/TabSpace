@@ -6,6 +6,7 @@ use crate::model::profile::{ICONS, Profile, Set};
 use crate::model::restore::{Lack, Options, Seat, Where};
 use crate::model::rules::Action as Wish;
 use crate::model::split::Axis;
+use crate::model::text;
 use crate::platform::{files, identity};
 use manager::{Extra, Look, Manager, Sheet};
 use overview::shown_name;
@@ -47,6 +48,7 @@ pub(super) enum Page {
     Inputs,
     /// The switcher, and what TabSpace takes over from Windows.
     Integration,
+    Language,
     /// Spaces of each screen.
     Screens,
     /// Applications whose windows stay whatever the Space.
@@ -63,7 +65,7 @@ pub(super) enum Page {
 impl Page {
     /// Nothing comes before it.
     pub(super) const fn is_first(&self) -> bool {
-        matches!(self, Self::List | Self::Keys | Self::Inputs | Self::Integration | Self::Screens)
+        matches!(self, Self::List | Self::Keys | Self::Inputs | Self::Integration | Self::Language | Self::Screens)
     }
 }
 
@@ -95,6 +97,7 @@ pub(super) enum Act {
     Key(key_pages::Change),
     Input(input_pages::Change),
     Integration(integration::Change),
+    Language(String),
     Screens(screen_pages::Change),
     /// Adds the rules that a workspace carries to the others.
     AddRules(String),
@@ -121,38 +124,33 @@ pub(super) enum Act {
     Undo,
 }
 
-fn count(n: usize, what: &str) -> String {
-    format!("{n} {what}{}", if n == 1 { "" } else { "s" })
-}
-
 fn summary(p: &Profile) -> String {
     let spaces = p.rooms.iter().filter(|r| r.space.is_some()).count();
-    let mut parts = vec![count(p.groups(), "group"), count(p.apps(), "application")];
+    let mut parts = vec![trn!("count.groups", p.groups()), trn!("count.applications", p.apps())];
     if spaces > 0 {
-        parts.insert(0, count(spaces, "Space"));
+        parts.insert(0, trn!("count.spaces", spaces));
     }
-    parts.join(", ")
+    text::list(&parts)
 }
 
 /// What will be visible of a split view, once the applications that are missing are left out.
 fn layout_sentence(s: &Split<usize>, there: &dyn Fn(usize) -> bool) -> String {
-    let how = match s.axis() {
-        Axis::Row => "side by side",
-        Axis::Column => "one above the other",
-    };
+    let row = s.axis() == Axis::Row;
     let (all, left) = (s.len(), s.panes().filter(|&i| there(i)).count());
     match left {
-        _ if left == all => format!("Split view: {all} tabs {how}."),
-        0 | 1 => "Split view: too many of its applications are missing, a single tab will be visible.".into(),
-        _ => format!("Split view: {left} tabs {how}, instead of {all}. The others are missing."),
+        _ if left == all && row => tr!("workspaces.split.row", count = all),
+        _ if left == all => tr!("workspaces.split.column", count = all),
+        0 | 1 => tr!("workspaces.split.too-few").into(),
+        _ if row => tr!("workspaces.split.row-fewer", count = left, all = all),
+        _ => tr!("workspaces.split.column-fewer", count = left, all = all),
     }
 }
 
 fn title_of(set: &Set) -> String {
     match (set.name.as_str(), set.apps.as_slice()) {
         ("", [one]) => shown_name(&one.id.label()),
-        ("", _) => "Group without a name".into(),
-        (name, _) => format!("Group \u{201c}{name}\u{201d}"),
+        ("", _) => tr!("workspaces.group.unnamed").into(),
+        (name, _) => tr!("workspaces.group.named", name = name),
     }
 }
 
@@ -174,11 +172,11 @@ impl App {
             Page::Detail(stem) => self.detail_page(m, stem, s),
             Page::Delete(stem) => {
                 let name = m.stored(stem).map_or("", |p| p.name.as_str());
-                s.title = "Delete this workspace?".into();
-                s.note(&format!("\u{201c}{name}\u{201d} will be forgotten. This cannot be undone."));
-                s.note("Your windows, groups and Spaces stay as they are.");
-                s.foot(Look::Main, "Delete", Act::Delete(stem.clone()));
-                s.foot(Look::Button, "Keep it", Act::Back);
+                s.title = tr!("workspaces.delete.title").into();
+                s.note(&tr!("workspaces.delete.note", name = name));
+                s.note(tr!("workspaces.delete.stay"));
+                s.foot(Look::Main, tr!("workspaces.delete.do"), Act::Delete(stem.clone()));
+                s.foot(Look::Button, tr!("workspaces.delete.keep"), Act::Back);
             }
             Page::Save { name, what } => self.save_page(name, what, s),
             Page::Preview => self.preview_page(s),
@@ -192,6 +190,7 @@ impl App {
             Page::Targets(id, t) => self.targets_page(*id, *t, s),
             Page::Inputs => self.inputs_page(s),
             Page::Integration => self.integration_page(s),
+            Page::Language => self.language_page(s),
             Page::Screens => self.screens_page(s),
             Page::Staying => self.staying_page(s),
             Page::FullScreens => self.full_page(s),
@@ -202,45 +201,45 @@ impl App {
     }
 
     fn list_page(&self, m: &Manager, s: &mut Sheet<'_>) {
-        s.title = "Workspaces".into();
-        s.detail = "Spaces, groups and applications, saved to be found again.".into();
+        s.title = tr!("workspaces.title").into();
+        s.detail = tr!("workspaces.detail").into();
         if m.shelf.is_empty() {
             s.gap(8);
-            s.note("Nothing is saved yet.");
-            s.note(
-                "Arrange your windows as you like, then save them here. TabSpace remembers the applications, their \
-                 groups and their places, never their documents or titles.",
-            );
+            s.note(tr!("workspaces.none-yet"));
+            s.note(tr!("workspaces.none-yet.note"));
         }
         let here = self.restoring.as_ref().filter(|r| !r.over).map(|r| r.name.as_str());
         for x in &m.shelf {
-            let state = if here == Some(x.profile.name.as_str()) { " \u{b7} being restored" } else { "" };
+            let mut detail = summary(&x.profile);
+            if here == Some(x.profile.name.as_str()) {
+                detail = tr!("workspaces.is-restored", content = detail);
+            }
             s.row(
                 ICONS[x.profile.icon].1,
                 &x.profile.name,
-                &format!("{}{state}", summary(&x.profile)),
+                &detail,
                 Some(Act::Show(Page::Detail(x.stem.clone()))),
-                vec![Extra::button("Restore\u{2026}", Act::Prepare(x.stem.clone()))],
+                vec![Extra::button(tr!("workspaces.restore-dots"), Act::Prepare(x.stem.clone()))],
             );
         }
         if m.unreadable > 0 {
-            s.note(&format!("{} could not be read, and were left as they are.", count(m.unreadable, "file")));
+            s.note(&trn!("workspaces.unreadable-files", m.unreadable));
         }
         if let Some(r) = &self.restoring {
             s.gap(6);
-            let text = if r.over { "Results of the last restoration" } else { "A workspace is being restored" };
+            let text = if r.over { tr!("workspaces.last-results") } else { tr!("workspaces.one-is-restored") };
             s.row("\u{e81c}", text, "", Some(Act::Show(Page::Progress)), Vec::new());
         }
         let on = self.auto.rules.iter().filter(|r| r.on).count();
         let detail = match (self.auto.rules.len(), self.auto.paused) {
-            (0, _) => "None: no window is ever grouped by itself.".into(),
-            (_, true) => "Paused".into(),
-            (n, false) => format!("{on} of {n} active"),
+            (0, _) => tr!("workspaces.rules.none").into(),
+            (_, true) => tr!("workspaces.rules.paused").into(),
+            (n, false) => tr!("workspaces.rules.active", count = on, all = n),
         };
         s.gap(6);
-        s.row("\u{e945}", "Automatic rules", &detail, Some(Act::Show(Page::Rules)), Vec::new());
-        s.foot(Look::Main, "Save what is open\u{2026}", Act::Show(self.new_save()));
-        s.foot(Look::Button, "Import\u{2026}", Act::Import);
+        s.row("\u{e945}", tr!("rules.title"), &detail, Some(Act::Show(Page::Rules)), Vec::new());
+        s.foot(Look::Main, tr!("workspaces.save-dots"), Act::Show(self.new_save()));
+        s.foot(Look::Button, tr!("workspaces.import"), Act::Import);
     }
 
     fn detail_page(&self, m: &Manager, stem: &str, s: &mut Sheet<'_>) {
@@ -249,31 +248,36 @@ impl App {
         s.title.clone_from(&p.name);
         s.detail = summary(p);
         let icon = |(i, x): (usize, &(&str, &'static str, &'static str))| {
-            Extra::symbol(i == p.icon, x.1, x.2, Act::Icon(of(), i))
+            Extra::symbol(i == p.icon, x.1, text::text(x.2), Act::Icon(of(), i))
         };
         s.buttons(ICONS.iter().enumerate().map(icon).collect());
         s.buttons(vec![
-            Extra::button("Rename", Act::RenameProfile(of())),
-            Extra::button("Update from what is open", Act::Update(of())),
-            Extra::button("Duplicate", Act::Duplicate(of())),
-            Extra::button("Export\u{2026}", Act::Export(of())),
-            Extra::button("Delete\u{2026}", Act::Show(Page::Delete(of()))),
+            Extra::button(tr!("workspaces.rename"), Act::RenameProfile(of())),
+            Extra::button(tr!("workspaces.update"), Act::Update(of())),
+            Extra::button(tr!("workspaces.duplicate"), Act::Duplicate(of())),
+            Extra::button(tr!("workspaces.export"), Act::Export(of())),
+            Extra::button(tr!("workspaces.delete-dots"), Act::Show(Page::Delete(of()))),
         ]);
-        s.head("Shortcuts");
+        s.head(tr!("workspaces.shortcuts"));
         let keys = |s: &mut Sheet<'_>, id: Id, text: &str, detail: &str| {
             let what = Use::Command(Call::with(id, Arg::Workspace(of())));
             let keys = self.keys_text(&what);
             s.row("\u{e765}", text, detail, Some(key_pages::edit(what)), Vec::new()).keys = keys;
         };
-        keys(s, Id::PreviewWorkspace, "Open it", "Shows what would move, start and be created, and asks.");
-        keys(s, Id::RestoreWorkspace, "Put its windows back at once", "Only those that are open. Starts nothing.");
-        s.head("When it is restored");
-        let text = "Offer to start the applications that are missing";
-        s.toggle(p.launch, text, "Only those ticked below. You see the list first.", Act::Launch(of(), !p.launch));
-        let text = "Offer to create the Spaces that are missing";
+        keys(s, Id::PreviewWorkspace, tr!("workspaces.shortcut.open"), tr!("workspaces.shortcut.open.detail"));
+        keys(s, Id::RestoreWorkspace, tr!("workspaces.shortcut.back"), tr!("workspaces.shortcut.back.detail"));
+        s.head(tr!("workspaces.options"));
+        let text = tr!("workspaces.option.start");
+        s.toggle(p.launch, text, tr!("workspaces.option.start.detail"), Act::Launch(of(), !p.launch));
+        let text = tr!("workspaces.option.create");
         s.toggle(p.create_spaces, text, "", Act::Create(of(), !p.create_spaces));
         for (r, room) in p.rooms.iter().enumerate() {
-            s.head(&room.space.as_ref().map_or_else(|| "Wherever you are".into(), |x| self.space_title(&x.name, x.id)));
+            s.head(
+                &room
+                    .space
+                    .as_ref()
+                    .map_or_else(|| tr!("workspaces.wherever").into(), |x| self.space_title(&x.name, x.id)),
+            );
             for (g, set) in room.sets.iter().enumerate() {
                 let many = set.apps.len() > 1;
                 if many {
@@ -282,33 +286,33 @@ impl App {
                 for (a, app) in set.apps.iter().enumerate() {
                     let beside = set.split.as_ref().is_some_and(|s| s.holds(a));
                     let how = match (many, a == set.active, set.maximized) {
-                        (true, true, _) => "Tab in front",
-                        (true, false, _) if beside => "Tab, visible beside the one in front",
-                        (true, false, _) => "Tab",
-                        (false, _, true) => "Window alone, maximized",
-                        (false, ..) => "Window alone",
+                        (true, true, _) => tr!("workspaces.tab.active"),
+                        (true, false, _) if beside => tr!("workspaces.tab.visible"),
+                        (true, false, _) => tr!("workspaces.tab"),
+                        (false, _, true) => tr!("workspaces.window.maximized"),
+                        (false, ..) => tr!("workspaces.window"),
                     };
                     let act = Act::AppLaunch(of(), (r, g, a), !app.launch);
-                    let start = Extra::toggle(app.launch, "May be started", act);
+                    let start = Extra::toggle(app.launch, tr!("workspaces.may-start"), act);
                     s.row("\u{e737}", &shown_name(&app.id.label()), how, None, vec![start]);
                 }
             }
         }
         if !p.rules.is_empty() {
-            s.head("Automatic rules that go with it");
+            s.head(tr!("workspaces.own-rules"));
             for r in &p.rules {
                 s.note(&r.sentence());
             }
-            s.buttons(vec![Extra::button("Add them to my rules", Act::AddRules(of()))]);
+            s.buttons(vec![Extra::button(tr!("workspaces.own-rules.add"), Act::AddRules(of()))]);
         }
-        s.foot(Look::Main, "Restore\u{2026}", Act::Prepare(of()));
+        s.foot(Look::Main, tr!("workspaces.restore-dots"), Act::Prepare(of()));
     }
 
     /// Name of a Space that exists. A test shows only those it made.
     pub(super) fn space_label(&self, id: u128) -> String {
         let l = self.layout.as_ref();
         if isolation::is_test() && !isolation::may_change_desktop(id) {
-            return l.and_then(|l| l.position(id)).map_or_else(String::new, |i| format!("Space {}", i + 1));
+            return l.and_then(|l| l.position(id)).map_or_else(String::new, |i| tr!("spaces.numbered", number = i + 1));
         }
         l.and_then(|l| l.label(id)).unwrap_or_default()
     }
@@ -322,10 +326,10 @@ impl App {
         let label = self.space_label(id);
         let shown = if label.is_empty() { name } else { &label };
         match shown {
-            "" => "Space without a name".into(),
+            "" => tr!("workspaces.space.unnamed").into(),
             // Windows numbers those that have no name.
             _ if name.is_empty() && self.is_unnamed(id) => label,
-            _ => format!("Space \u{201c}{shown}\u{201d}"),
+            _ => tr!("workspaces.space.named", name = shown),
         }
     }
 
@@ -337,70 +341,65 @@ impl App {
     /// Save page for this Space.
     pub(super) fn save_of(&self, id: u128) -> Page {
         let label = self.space_label(id);
-        let name = if label.is_empty() { "My workspace".into() } else { label };
+        let name = if label.is_empty() { tr!("workspaces.default-name").into() } else { label };
         Page::Save { name, what: Scope::Spaces(vec![id]) }
     }
 
     fn save_page(&self, name: &str, what: &Scope, s: &mut Sheet<'_>) {
-        s.title = "Save a workspace".into();
-        s.detail = "Your windows do not move.".into();
-        s.head("Name");
-        s.row("\u{e70f}", name, "Enter or click to change it", Some(Act::Name), Vec::new());
-        s.head("Whole Spaces");
+        s.title = tr!("workspaces.save.title").into();
+        s.detail = tr!("workspaces.save.detail").into();
+        s.head(tr!("common.name"));
+        s.row("\u{e70f}", name, tr!("common.click-to-change"), Some(Act::Name), Vec::new());
+        s.head(tr!("workspaces.save.spaces"));
         let ticked = |id: u128| matches!(what, Scope::Spaces(ids) if ids.contains(&id));
         for d in self.layout.iter().flat_map(Layout::desktops) {
             let n = self.groups.iter().filter(|g| g.space == d.id).count();
-            let here = if d.id == self.here() { "current, " } else { "" };
-            let detail = format!("{here}{}", count(n, "group"));
+            let groups = trn!("count.groups", n);
+            let detail = if d.id == self.here() { tr!("workspaces.save.current", content = groups) } else { groups };
             s.toggle(ticked(d.id), &self.space_label(d.id), &detail, Act::TickSpace(d.id));
         }
         if !self.groups.is_empty() {
-            s.head("Or a single group");
+            s.head(tr!("workspaces.save.group"));
         }
         for (g, gr) in self.groups.iter().enumerate() {
             let on = *what == Scope::Group(gr.id);
-            s.toggle(on, &self.label(g), &count(gr.tabs.len(), "window"), Act::TickGroup(gr.id));
+            s.toggle(on, &self.label(g), &trn!("count.windows", gr.tabs.len()), Act::TickGroup(gr.id));
         }
         s.gap(6);
-        s.note("Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.");
+        s.note(tr!("workspaces.save.note"));
         if *what != Scope::Spaces(Vec::new()) {
-            s.foot(Look::Main, "Save", Act::Save);
+            s.foot(Look::Main, tr!("workspaces.save.do"), Act::Save);
         }
-        s.foot(Look::Button, "Back", Act::Back);
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
     }
 
     fn preview_page(&self, s: &mut Sheet<'_>) {
         let Some(d) = &self.draft else { return };
         let (t, o) = (d.plan.tally(), d.options);
-        s.title = format!("Restore \u{201c}{}\u{201d}?", d.profile.name);
-        s.detail = "Nothing has moved yet.".into();
-        let mut parts = vec![format!("{} already open", t.reused)];
-        let mut add = |n: usize, text: &str| {
-            if n > 0 {
-                parts.push(format!("{n} {text}"));
-            }
-        };
-        add(t.launched, "to start");
-        add(t.missing, "missing");
-        add(t.spaces, if t.spaces == 1 { "Space to create" } else { "Spaces to create" });
-        s.head(&format!("Applications: {}", parts.join(", ")));
+        s.title = tr!("workspaces.preview.title", name = d.profile.name);
+        s.detail = tr!("workspaces.preview.nothing-moved").into();
+        let mut parts = vec![trn!("workspaces.preview.open-already", t.reused)];
+        parts.extend((t.launched > 0).then(|| trn!("workspaces.preview.to-start", t.launched)));
+        parts.extend((t.missing > 0).then(|| trn!("workspaces.preview.missing", t.missing)));
+        parts.extend((t.spaces > 0).then(|| trn!("workspaces.preview.spaces", t.spaces)));
+        s.head(&tr!("workspaces.preview.applications", list = text::list(&parts)));
         let allow = |f: &dyn Fn(&mut Options)| {
             let mut new = o;
             f(&mut new);
             Act::Allow(new)
         };
-        s.toggle(o.launch, "Start the missing applications", "", allow(&|n| n.launch = !o.launch));
-        s.toggle(o.create, "Create the missing Spaces", "", allow(&|n| n.create = !o.create));
-        s.toggle(o.regroup, "Take windows out of other groups", "", allow(&|n| n.regroup = !o.regroup));
+        s.toggle(o.launch, tr!("workspaces.preview.start"), "", allow(&|n| n.launch = !o.launch));
+        s.toggle(o.create, tr!("workspaces.preview.create"), "", allow(&|n| n.create = !o.create));
+        s.toggle(o.regroup, tr!("workspaces.preview.regroup"), "", allow(&|n| n.regroup = !o.regroup));
         for (n, target) in d.plan.targets.iter().enumerate() {
             let set = &d.profile.rooms[target.room].sets[target.set];
             let to = match &target.to {
-                Where::Here => "here".into(),
+                Where::Here => tr!("workspaces.preview.here").into(),
                 Where::Known(id) => self.space_title("", *id),
-                Where::Create(name) => format!("{} (new)", self.space_title(name, 0)),
-                Where::Missing(name) => format!("{}, which is missing", self.space_title(name, 0)),
+                Where::Create(name) => tr!("workspaces.preview.space-new", space = self.space_title(name, 0)),
+                Where::Missing(name) => tr!("workspaces.preview.space-missing", space = self.space_title(name, 0)),
             };
-            s.head(&format!("{}, {to}", title_of(set)));
+            s.head(&text::list(&[title_of(set), to]));
             if let Some(text) = self.on_screen_sentence(set) {
                 s.note(&text);
             }
@@ -413,24 +412,32 @@ impl App {
                 let (symbol, detail) = match seat {
                     Seat::Open { win, others } => {
                         if !others.is_empty() {
-                            after.push(Extra::button("Another window", Act::Next(n, i)));
+                            after.push(Extra::button(tr!("workspaces.preview.another-window"), Act::Next(n, i)));
                         }
-                        ("\u{e73e}", format!("Already open: {}", short(&Win(*win).title())))
+                        ("\u{e73e}", tr!("workspaces.preview.open", window = short(&Win(*win).title())))
                     }
                     Seat::Launch => {
-                        after.push(Extra::toggle(true, "Start", Act::AllowApp(n, i, false)));
+                        after.push(Extra::toggle(
+                            true,
+                            tr!("workspaces.preview.start-one"),
+                            Act::AllowApp(n, i, false),
+                        ));
                         let how = identity::find(app);
                         (
                             "\u{e768}",
                             how.map_or_else(
-                                || "Not found on this computer".into(),
-                                |h| format!("Will start {}", end_of(&h.to_string())),
+                                || tr!("workspaces.preview.not-found").into(),
+                                |h| tr!("workspaces.preview.will-start", application = end_of(&h.to_string())),
                             ),
                         )
                     }
                     Seat::Missing(l) => {
                         if *l == Lack::Closed && !app.launch {
-                            after.push(Extra::toggle(false, "Start", Act::AllowApp(n, i, true)));
+                            after.push(Extra::toggle(
+                                false,
+                                tr!("workspaces.preview.start-one"),
+                                Act::AllowApp(n, i, true),
+                            ));
                         }
                         ("\u{e711}", restoring::lack(*l).to_owned())
                     }
@@ -440,12 +447,12 @@ impl App {
         }
         if t.launched > 0 {
             s.gap(4);
-            s.note("Applications start without any document, and are not closed if you undo.");
+            s.note(tr!("workspaces.preview.note"));
         }
         if t.reused + t.launched > 0 {
-            s.foot(Look::Main, "Restore", Act::Restore);
+            s.foot(Look::Main, tr!("workspaces.preview.restore"), Act::Restore);
         }
-        s.foot(Look::Button, "Back", Act::Back);
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
     }
 
     fn progress_page(&self, s: &mut Sheet<'_>) {
@@ -454,35 +461,35 @@ impl App {
         let name = format!("\u{201c}{}\u{201d}", r.name);
         let bad = r.lines.iter().filter(|l| !l.ok).count();
         s.title = match (r.name.is_empty(), r.over) {
-            (true, false) => "Undoing\u{2026}".into(),
-            (true, true) => "Undone".into(),
-            (false, false) => format!("Restoring {name}\u{2026}"),
-            (false, true) => format!("{name} is restored"),
+            (true, false) => tr!("workspaces.progress.undoing").into(),
+            (true, true) => tr!("workspaces.progress.undone").into(),
+            (false, false) => tr!("workspaces.progress.restoring", name = name),
+            (false, true) => tr!("workspaces.progress.restored", name = name),
         };
         s.detail = match (r.over, bad) {
-            (false, _) => format!("{done} of {all} in place"),
-            (true, 0) => "Everything is in place.".into(),
-            (true, n) => format!("{} to know about", count(n, "thing")),
+            (false, _) => tr!("workspaces.progress.count", done = done, all = all),
+            (true, 0) => tr!("workspaces.progress.all-in-place").into(),
+            (true, n) => trn!("workspaces.progress.problems", n),
         };
         for l in &r.lines {
             s.report(l.ok, &l.text);
         }
         if !r.over {
-            s.head("Applications");
+            s.head(tr!("workspaces.progress.applications"));
             for (known, text) in r.status() {
                 match known {
                     Some(ok) => s.report(ok, &text),
                     None => s.pending(&text),
                 }
             }
-            s.foot(Look::Button, "Cancel", Act::Cancel);
+            s.foot(Look::Button, tr!("common.cancel"), Act::Cancel);
             return;
         }
-        s.foot(Look::Main, "Close", Act::Close);
+        s.foot(Look::Main, tr!("common.close"), Act::Close);
         if !self.undo.is_empty() {
             s.gap(6);
-            s.note("Undoing puts the windows back where they were. Applications that were started stay open.");
-            s.foot(Look::Button, "Undo", Act::Undo);
+            s.note(tr!("workspaces.progress.undo-note"));
+            s.foot(Look::Button, tr!("workspaces.progress.undo"), Act::Undo);
         }
     }
 
@@ -525,6 +532,7 @@ impl App {
             Act::Key(change) => self.change_keys(change),
             Act::Input(change) => self.change_inputs(change),
             Act::Integration(change) => self.change_integration(change),
+            Act::Language(choice) => self.choose_language(choice),
             Act::Screens(change) => self.change_screens(change),
             Act::AddRules(stem) => {
                 if let Some(p) = self.stored(&stem) {

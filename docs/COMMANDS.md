@@ -179,6 +179,7 @@ This part is written from the program itself, and a test fails when it is out of
 | `settings.toggle-alt-tab` | Give Alt+Tab to TabSpace, or back to Windows. With TabSpace, Alt+Tab goes through the groups |  |  |  |
 | `settings.toggle-taskbar` | One taskbar button per group, or per window. Applies to every group that has no choice of its own |  |  |  |
 | `settings.reset-integration` | Give everything back to Windows. Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay |  |  |  |
+| `settings.language` | Language. Chooses the language of TabSpace |  |  |  |
 
 ### Application
 

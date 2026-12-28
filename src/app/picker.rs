@@ -142,15 +142,9 @@ impl Picker {
         let c = &mut self.canvas;
         c.fill(whole, 0, 0, th.line);
         c.fill(Rect::new(1, 1, whole.r - 1, whole.b - 1), s(10), s(10), th.bar);
-        let head = if self.target.is_some() { "Add windows to the group" } else { "Group windows into tabs" };
+        let head = if self.target.is_some() { tr!("picker.add.title") } else { tr!("picker.title") };
         c.text(head, Rect::new(s(20), s(8), whole.r, s(34)), Face::Strong, Align::Left, th.text);
-        c.text(
-            "Click, or use the arrows and Space, in the order you want. Enter to confirm.",
-            Rect::new(s(20), s(30), whole.r, s(54)),
-            Face::Text,
-            Align::Left,
-            th.dim,
-        );
+        c.text(tr!("picker.help"), Rect::new(s(20), s(30), whole.r, s(54)), Face::Text, Align::Left, th.dim);
         for (r, (i, row)) in rects.iter().zip(self.rows.iter().enumerate().skip(self.first)) {
             let order = self.picked.iter().position(|&w| w == row.win);
             if order.is_some() || self.hover == Some(i) {
@@ -175,7 +169,7 @@ impl Picker {
             c.text(&sub, Rect::new(r.l + s(76), r.t + s(22), r.r - s(8), r.t + s(41)), Face::Text, Align::Left, th.dim);
         }
         c.fill(button, s(5), s(5), if ready { th.accent } else { th.line });
-        let label = format!("Group ({})", self.picked.len());
+        let label = tr!("picker.group", count = self.picked.len());
         c.text(&label, button, Face::Strong, Align::Center, if ready { th.on_accent } else { th.dim });
         c.present(self.win, None, whole, s(10), s(10));
     }
@@ -194,9 +188,9 @@ impl App {
                 let path = win::process_path(pid);
                 let app = path.as_deref().map_or("?", stem).to_owned();
                 let refused = if win::is_elevated(pid) {
-                    Some("administrator: not supported")
+                    Some(tr!("picker.administrator"))
                 } else if path.is_some_and(|p| self.settings.excludes(&p)) {
-                    Some("excluded application")
+                    Some(tr!("picker.excluded"))
                 } else {
                     None
                 };

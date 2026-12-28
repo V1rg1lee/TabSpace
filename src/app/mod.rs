@@ -21,9 +21,11 @@ mod hovering;
 mod input_pages;
 mod integration;
 mod key_pages;
+mod language_page;
 mod launching;
 mod line;
 mod local;
+pub mod locales;
 mod manager;
 mod menu;
 mod navigator;
@@ -452,6 +454,8 @@ struct App {
     journal: Journal,
     /// Windows that refused to share the button of their group in the taskbar. Not asked again.
     undressable: Vec<Identity>,
+    /// Languages shown by the page that chooses one.
+    languages: Vec<language_page::Offered>,
     diary: Diary,
     settings: Settings,
     /// Remembered groups that still miss some windows.
@@ -1021,7 +1025,7 @@ impl App {
             self.bound.push(Bound { keys, what, ours });
         }
         let mut problems = Vec::new();
-        for (keys, why) in [(taken, "Shortcuts already taken by another program"), (twice, "Shortcuts given twice")] {
+        for (keys, why) in [(taken, tr!("shortcuts.warn.taken")), (twice, tr!("shortcuts.warn.twice"))] {
             if keys.is_empty() {
                 continue;
             }
@@ -1304,6 +1308,9 @@ pub fn run() {
     diary.note(&format!("TabSpace {} starting", env!("CARGO_PKG_VERSION")));
     hovering::prepare(&diary);
     let settings = persist::load_settings(&diary);
+    if let Err(why) = locales::apply(&settings.language) {
+        diary.note(&format!("the interface stays in English: {why}"));
+    }
     let me = std::process::id();
     let mut app = App {
         control,
@@ -1317,6 +1324,7 @@ pub fn run() {
             ..Journal::default()
         },
         undressable: Vec::new(),
+        languages: Vec::new(),
         diary,
         theme: Theme::current(settings.theme),
         settings,

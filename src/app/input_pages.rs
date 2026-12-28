@@ -4,6 +4,7 @@ use super::*;
 use crate::model::command::{ALL, Takes};
 use crate::model::input::{Binding, Corner, Held, Kind, Quiet, Roll, Trigger, Way};
 use crate::model::settings::Screens;
+use crate::model::text;
 use crate::platform::identity;
 use manager::{Extra, Look, Sheet};
 use overview::shown_name;
@@ -30,11 +31,17 @@ pub(super) enum Change {
     Resume,
 }
 
-const DELAYS: [(&str, u32); 4] = [("Short", 250), ("Normal", 400), ("Long", 700), ("Very long", 1200)];
-const DISTANCES: [(&str, i32); 3] = [("Short", 50), ("Normal", 80), ("Long", 160)];
+const DELAYS: [(&str, u32); 4] = [
+    ("inputs.delay.short", 250),
+    ("inputs.delay.normal", 400),
+    ("inputs.delay.long", 700),
+    ("inputs.delay.very-long", 1200),
+];
+const DISTANCES: [(&str, i32); 3] =
+    [("inputs.distance.short", 50), ("inputs.distance.normal", 80), ("inputs.distance.long", 160)];
 /// Keys to hold that a hand does without looking.
 const KEYS: [(&str, Held); 5] = [
-    ("Nothing", Held { ctrl: false, alt: false, shift: false, win: false }),
+    ("inputs.hold.nothing", Held { ctrl: false, alt: false, shift: false, win: false }),
     ("Ctrl", Held { ctrl: true, alt: false, shift: false, win: false }),
     ("Alt", Held { ctrl: false, alt: true, shift: false, win: false }),
     ("Shift", Held { ctrl: false, alt: false, shift: true, win: false }),
@@ -42,43 +49,54 @@ const KEYS: [(&str, Held); 5] = [
 ];
 
 const KINDS: [(Kind, &str, &str); 4] = [
-    (Kind::Shortcuts, "Shortcuts", "While it is in front, it receives all the keys itself."),
-    (Kind::Corners, "Corners", "They do nothing while it is in front or under the pointer."),
-    (Kind::Edges, "Edges", "It keeps the wheel for itself."),
-    (Kind::Gestures, "Gestures", "It receives the keys of the gestures itself."),
+    (Kind::Shortcuts, "quiet.shortcuts.name", "quiet.shortcuts.about"),
+    (Kind::Corners, "quiet.corners.name", "quiet.corners.about"),
+    (Kind::Edges, "quiet.edges.name", "quiet.edges.about"),
+    (Kind::Gestures, "quiet.gestures.name", "quiet.gestures.about"),
 ];
 
 /// Corner, edge or gesture, as its line says it.
 fn trigger_title(t: Trigger) -> String {
     match t {
         Trigger::Keys(k) => k.to_string(),
-        Trigger::Corner(Corner::TopLeft) => "Top left corner".into(),
-        Trigger::Corner(Corner::TopRight) => "Top right corner".into(),
-        Trigger::Corner(Corner::BottomLeft) => "Bottom left corner".into(),
-        Trigger::Corner(Corner::BottomRight) => "Bottom right corner".into(),
+        Trigger::Corner(Corner::TopLeft) => tr!("inputs.corner.top-left").into(),
+        Trigger::Corner(Corner::TopRight) => tr!("inputs.corner.top-right").into(),
+        Trigger::Corner(Corner::BottomLeft) => tr!("inputs.corner.bottom-left").into(),
+        Trigger::Corner(Corner::BottomRight) => tr!("inputs.corner.bottom-right").into(),
         Trigger::Wheel(side, roll) => {
-            let side = match side {
-                Side::Top => "Top",
-                Side::Bottom => "Bottom",
-                Side::Left => "Left",
-                Side::Right => "Right",
-            };
-            format!("{side} edge, wheel {}", if roll == Roll::Up { "up" } else { "down" })
+            let up = roll == Roll::Up;
+            match side {
+                Side::Top if up => tr!("inputs.wheel.top-up"),
+                Side::Top => tr!("inputs.wheel.top-down"),
+                Side::Bottom if up => tr!("inputs.wheel.bottom-up"),
+                Side::Bottom => tr!("inputs.wheel.bottom-down"),
+                Side::Left if up => tr!("inputs.wheel.left-up"),
+                Side::Left => tr!("inputs.wheel.left-down"),
+                Side::Right if up => tr!("inputs.wheel.right-up"),
+                Side::Right => tr!("inputs.wheel.right-down"),
+            }
+            .into()
         }
         Trigger::Gesture(w) => match w {
-            Way::Left => "Move left",
-            Way::Right => "Move right",
-            Way::Up => "Move up",
-            Way::Down => "Move down",
+            Way::Left => tr!("inputs.gesture.left"),
+            Way::Right => tr!("inputs.gesture.right"),
+            Way::Up => tr!("inputs.gesture.up"),
+            Way::Down => tr!("inputs.gesture.down"),
         }
         .into(),
     }
 }
 
 /// Buttons of which one is chosen. A value written by hand is shown too.
-fn choices<T: Copy + PartialEq>(all: &[(&str, T)], now: T, own: String, act: impl Fn(T) -> Change) -> Vec<Extra> {
-    let mut out: Vec<Extra> =
-        all.iter().map(|(text, v)| Extra::toggle(*v == now, *text, Act::Input(act(*v)))).collect();
+fn choices<T: Copy + PartialEq>(
+    all: &[(&'static str, T)],
+    now: T,
+    own: String,
+    act: impl Fn(T) -> Change,
+) -> Vec<Extra> {
+    // The names of the keys of the keyboard are no texts.
+    let said = |t: &'static str| if t.starts_with("inputs.") { text::text(t) } else { t };
+    let mut out: Vec<Extra> = all.iter().map(|(t, v)| Extra::toggle(*v == now, said(t), Act::Input(act(*v)))).collect();
     if !all.iter().any(|a| a.1 == now) {
         out.push(Extra::toggle(true, own, Act::Input(act(now))));
     }
@@ -88,70 +106,71 @@ fn choices<T: Copy + PartialEq>(all: &[(&str, T)], now: T, own: String, act: imp
 impl App {
     fn trigger_row(&self, t: Trigger, s: &mut Sheet<'_>) {
         let call = self.settings.started_by(t).cloned();
-        let text = call.map_or_else(|| "Nothing".to_owned(), |c| self.use_title(&Use::Command(c)));
+        let text = call.map_or_else(|| tr!("inputs.starts-nothing").to_owned(), |c| self.use_title(&Use::Command(c)));
         s.row(MOUSE, &trigger_title(t), &text, Some(Act::Show(Page::Start(t))), Vec::new());
     }
 
     pub(super) fn inputs_page(&self, s: &mut Sheet<'_>) {
         let i = &self.settings.inputs;
-        s.title = "Corners, edges and gestures".into();
-        s.detail = "What the mouse can start. All of it is off until you turn it on.".into();
+        s.title = tr!("inputs.title").into();
+        s.detail = tr!("inputs.detail").into();
         if self.pointing.paused {
-            s.report(false, "Everything here is paused.");
-            s.buttons(vec![Extra::button("Resume", Act::Input(Change::Resume))]);
+            s.report(false, tr!("inputs.paused"));
+            s.buttons(vec![Extra::button(tr!("inputs.resume"), Act::Input(Change::Resume))]);
         }
-        s.head("Corners of the screen");
-        let text = "The pointer rests in a corner";
-        s.toggle(i.corners, text, "Never while something is dragged, nor over a game or a film.", {
-            Act::Input(Change::Corners(!i.corners))
-        });
+        s.head(tr!("inputs.corners.head"));
+        let text = tr!("inputs.corners.toggle");
+        s.toggle(i.corners, text, tr!("inputs.corners.detail"), Act::Input(Change::Corners(!i.corners)));
         if i.corners {
             Corner::ALL.iter().for_each(|c| self.trigger_row(Trigger::Corner(c.1), s));
-            s.note("Time to rest there:");
-            s.buttons(choices(&DELAYS, i.corner_delay, format!("{} ms", i.corner_delay), Change::Delay));
-            s.note("Keys to hold:");
+            s.note(tr!("inputs.corners.delay"));
+            s.buttons(choices(
+                &DELAYS,
+                i.corner_delay,
+                tr!("inputs.milliseconds", count = i.corner_delay),
+                Change::Delay,
+            ));
+            s.note(tr!("inputs.keys-to-hold"));
             s.buttons(choices(&KEYS, i.corner_keys, i.corner_keys.to_string(), Change::CornerKeys));
         }
-        s.head("Edges of the screen");
-        let text = "The wheel turns with the pointer against an edge";
-        s.toggle(i.edges, text, "The window under the pointer does not scroll then.", {
-            Act::Input(Change::Edges(!i.edges))
-        });
+        s.head(tr!("inputs.edges.head"));
+        let text = tr!("inputs.edges.toggle");
+        s.toggle(i.edges, text, tr!("inputs.edges.detail"), Act::Input(Change::Edges(!i.edges)));
         if i.edges {
             for side in [Side::Left, Side::Right, Side::Top, Side::Bottom] {
                 Roll::ALL.iter().for_each(|r| self.trigger_row(Trigger::Wheel(side, r.1), s));
             }
-            s.note("Keys to hold:");
+            s.note(tr!("inputs.keys-to-hold"));
             s.buttons(choices(&KEYS, i.edge_keys, i.edge_keys.to_string(), Change::EdgeKeys));
         }
         if i.corners || i.edges {
-            s.head("Screens");
-            let all = [("All of them", Screens::All), ("Only the main one", Screens::Main)];
+            s.head(tr!("inputs.screens.head"));
+            let all = [(tr!("inputs.screens.all"), Screens::All), (tr!("inputs.screens.main"), Screens::Main)];
             s.buttons(choices(&all, i.screens, String::new(), Change::Screens));
-            s.note("Where two screens touch, the pointer goes through: this is neither an edge nor a corner.");
+            s.note(tr!("inputs.screens.note"));
         }
-        s.head("Gestures");
+        s.head(tr!("inputs.gestures.head"));
         let keys = self.keys_text(&Use::Gestures);
-        let detail = "Hold them, move the mouse, release them. Esc cancels.";
-        let text = if keys.is_empty() { "Choose the keys to hold\u{2026}" } else { "Keys to hold" };
+        let detail = tr!("inputs.gestures.detail");
+        let text = if keys.is_empty() { tr!("inputs.gestures.choose-keys") } else { tr!("inputs.gestures.keys") };
         s.row("\u{e765}", text, detail, Some(key_pages::edit(Use::Gestures)), Vec::new()).keys = keys;
         if i.gesture_keys.is_some() {
             Way::ALL.iter().for_each(|w| self.trigger_row(Trigger::Gesture(w.1), s));
-            s.note("Length of the movement:");
-            let own = format!("{} pixels", i.gesture_distance);
+            s.note(tr!("inputs.gestures.length"));
+            let own = tr!("inputs.pixels", count = i.gesture_distance);
             s.buttons(choices(&DISTANCES, i.gesture_distance, own, Change::Distance));
         }
-        s.head("Applications");
+        s.head(tr!("quiet.head"));
         let n = self.settings.quiet().len();
-        let detail = if n == 0 { "None is left alone.".into() } else { format!("{n} left alone by some of this") };
-        s.row("\u{e737}", "Applications left alone", &detail, Some(Act::Show(Page::Alone)), Vec::new());
-        s.foot(Look::Button, "Keyboard shortcuts\u{2026}", Act::Show(Page::Keys));
+        let detail = if n == 0 { tr!("quiet.none").into() } else { trn!("quiet.count", n) };
+        s.row("\u{e737}", tr!("quiet.open"), &detail, Some(Act::Show(Page::Alone)), Vec::new());
+        s.foot(Look::Button, tr!("inputs.open-shortcuts"), Act::Show(Page::Keys));
     }
 
     /// Those that have a window, and those already chosen.
     pub(super) fn alone_page(&self, s: &mut Sheet<'_>) {
-        s.title = "Applications left alone".into();
-        s.detail = "By the shortcuts, corners, edges and gestures. Their windows can still be grouped.".into();
+        s.title = tr!("quiet.title").into();
+        s.detail = tr!("quiet.detail").into();
         let label = |key: &str| shown_name(key.strip_suffix(".exe").unwrap_or(key));
         let mut all: Vec<(String, String)> =
             self.settings.quiet().iter().map(|q| (label(&q.app), q.app.clone())).collect();
@@ -164,34 +183,39 @@ impl App {
         s.gap(6);
         for (name, key) in all {
             let q = self.settings.quiet().iter().find(|q| q.app == key);
-            let by: Vec<&str> = KINDS.iter().filter(|k| q.is_some_and(|q| q.has(k.0))).map(|k| k.1).collect();
-            let detail =
-                if by.is_empty() { "Receives everything".into() } else { format!("Without: {}", by.join(", ")) };
+            let by: Vec<&str> =
+                KINDS.iter().filter(|k| q.is_some_and(|q| q.has(k.0))).map(|k| text::text(k.1)).collect();
+            let detail = if by.is_empty() {
+                tr!("quiet.receives-everything").into()
+            } else {
+                tr!("quiet.without", list = text::list(&by))
+            };
             let symbol = if by.is_empty() { "\u{e737}" } else { "\u{e73e}" };
             s.row(symbol, &name, &detail, Some(Act::Show(Page::Quiet(key))), Vec::new());
         }
-        s.note("Open an application first if it is not in the list.");
-        s.foot(Look::Button, "Back", Act::Back);
+        s.note(tr!("common.open-first"));
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
     }
 
     pub(super) fn quiet_page(&self, app: &str, s: &mut Sheet<'_>) {
         s.title = shown_name(app.strip_suffix(".exe").unwrap_or(app));
-        s.detail = "Leave this application alone by:".into();
+        s.detail = tr!("quiet.leave-alone-by").into();
         s.gap(6);
-        for (kind, text, detail) in KINDS {
+        for (kind, text, detail) in KINDS.map(|k| (k.0, text::text(k.1), text::text(k.2))) {
             let on = self.settings.is_quiet(app, kind);
             s.toggle(on, text, detail, Act::Input(Change::Quiet(app.to_owned(), kind, !on)));
         }
-        s.foot(Look::Button, "Back", Act::Back);
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
     }
 
     /// What a corner, an edge or a gesture starts.
     pub(super) fn start_page(&self, t: Trigger, s: &mut Sheet<'_>) {
         let now = self.settings.started_by(t);
         s.title = trigger_title(t);
-        s.detail = now.map_or_else(|| "Starts nothing.".into(), |c| self.use_title(&Use::Command(c.clone())));
+        s.detail = now
+            .map_or_else(|| tr!("inputs.starts-nothing-detail").into(), |c| self.use_title(&Use::Command(c.clone())));
         s.gap(6);
-        s.row("\u{e711}", "Nothing", "", Some(Act::Input(Change::Bind(t, None))), Vec::new());
+        s.row("\u{e711}", tr!("inputs.starts-nothing"), "", Some(Act::Input(Change::Bind(t, None))), Vec::new());
         let mut part = None;
         // What closes something never starts by accident.
         for c in ALL.iter().filter(|c| c.takes != Takes::Application && Binding::new(t, c.id.into()).is_some()) {
@@ -203,12 +227,12 @@ impl App {
             } else {
                 Act::Show(Page::Targets(c.id, Some(t)))
             };
-            let row = s.row(symbol(c.category), key_pages::title_of(c), c.about, Some(act), Vec::new());
+            let row = s.row(symbol(c.category), key_pages::title_of(c), c.about(), Some(act), Vec::new());
             if now.is_some_and(|n| n.id == c.id) {
-                row.keys = "Now".into();
+                row.keys = tr!("inputs.now").into();
             }
         }
-        s.foot(Look::Button, "Back", Act::Back);
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
     }
 
     pub(super) fn change_inputs(&mut self, change: Change) {

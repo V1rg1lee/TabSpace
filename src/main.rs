@@ -9,7 +9,7 @@ use tabspace::platform::window::{self as win, Handle, wide};
 use tabspace::recovery::isolation;
 use tabspace::recovery::journal::instance_name;
 use tabspace::spaces::{self, Helper};
-use tabspace::{app, recovery};
+use tabspace::{app, recovery, trn};
 use windows_sys::Win32::Foundation::WAIT_TIMEOUT;
 use windows_sys::Win32::System::DataExchange::COPYDATASTRUCT;
 use windows_sys::Win32::System::Threading::{
@@ -68,7 +68,10 @@ fn main() {
         [Helper::ARG, ..] => std::process::exit(i32::from(!spaces::serve(&args[1..]))),
         // While running, TabSpace returns the windows itself when it stops.
         ["restore"] if send("quit") => {}
-        ["restore"] => println!("{} window(s) returned", recovery::replay_all()),
+        ["restore"] => {
+            app::locales::apply_settings();
+            println!("{}", trn!("recovery.returned", recovery::replay_all()));
+        }
         ["list"] => {
             for w in win::applications() {
                 let app = win::process_path(w.owner_ids().0).unwrap_or_default();

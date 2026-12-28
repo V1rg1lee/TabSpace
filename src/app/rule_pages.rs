@@ -36,53 +36,46 @@ pub(super) enum Change {
 
 impl App {
     pub(super) fn rules_page(&self, s: &mut Sheet<'_>) {
-        s.title = "Automatic rules".into();
-        s.detail = "They apply once, to windows that have just opened.".into();
+        s.title = tr!("rules.title").into();
+        s.detail = tr!("rules.detail").into();
         let all = &self.auto.rules;
         if all.is_empty() {
             s.gap(8);
-            s.note("There is no rule: TabSpace never groups a window by itself.");
-            s.note(
-                "A rule can put the new windows of an application in a named group, open them on a Space, or keep an \
-                 application out of all the others. Full screen windows and dialog boxes are always left alone.",
-            );
+            s.note(tr!("rules.none"));
+            s.note(tr!("rules.none.note"));
         } else {
-            let text = "Pause all the rules until TabSpace restarts";
+            let text = tr!("rules.pause");
             s.toggle(self.auto.paused, text, "", Act::Rule(Change::Pause(!self.auto.paused)));
             s.gap(4);
         }
         for (i, r) in all.iter().enumerate() {
             let name = if r.name.is_empty() { shown_name(&r.id.label()) } else { r.name.clone() };
-            let mut after = vec![Extra::toggle(r.on, "On", Act::Rule(Change::On(i, !r.on)))];
+            let mut after = vec![Extra::toggle(r.on, tr!("rules.on"), Act::Rule(Change::On(i, !r.on)))];
             if i > 0 {
-                after.push(Extra::symbol(false, "\u{e70e}", "Apply before the previous one", Act::Rule(Change::Up(i))));
+                after.push(Extra::symbol(false, "\u{e70e}", tr!("rules.before"), Act::Rule(Change::Up(i))));
             }
             let class = if r.id.class.is_empty() { String::new() } else { r.id.class.clone() };
             let draft = Draft { index: Some(i), rule: r.clone(), class };
             s.row("\u{e945}", &name, &r.sentence(), Some(Act::Show(Page::Rule(Box::new(draft)))), after);
             if let Some(o) = rules::conflict(all, i) {
                 let at = all.iter().position(|x| std::ptr::eq(x, o)).unwrap_or(0);
-                let which = if at < i { "above" } else { "below" };
                 // A rule that leaves an application alone wins, wherever it is.
                 let wins = r.action == Wish::Ignore || o.action != Wish::Ignore && i < at;
                 if wins {
-                    s.report(true, &format!("Wins over the rule {which}, about the same windows."));
+                    s.report(true, if at < i { tr!("rules.wins-above") } else { tr!("rules.wins-below") });
                 } else {
-                    s.report(false, &format!("The rule {which} wins for the same windows."));
+                    s.report(false, if at < i { tr!("rules.loses-above") } else { tr!("rules.loses-below") });
                 }
             }
             if r.on && !r.space.is_empty() && !r.create && !self.has_space(&r.space) {
-                s.report(
-                    false,
-                    &format!("There is no Space \u{201c}{}\u{201d} now: the windows stay where they open.", r.space),
-                );
+                s.report(false, &tr!("rules.no-space", space = r.space));
             }
         }
         if all.len() > 1 {
-            s.note("The first rule that fits wins. A rule that leaves an application alone always wins.");
+            s.note(tr!("rules.first-wins"));
         }
-        s.foot(Look::Main, "New rule\u{2026}", Act::Show(Page::Apps(Box::default())));
-        s.foot(Look::Button, "Back", Act::Back);
+        s.foot(Look::Main, tr!("rules.new-dots"), Act::Show(Page::Apps(Box::default())));
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
     }
 
     fn has_space(&self, name: &str) -> bool {
@@ -92,8 +85,8 @@ impl App {
 
     /// Applications that are open, to choose the one a rule is about.
     pub(super) fn apps_page(&self, d: &Draft, s: &mut Sheet<'_>) {
-        s.title = "Which application?".into();
-        s.detail = "Open it first if it is not in the list.".into();
+        s.title = tr!("rules.which-application").into();
+        s.detail = tr!("rules.open-first").into();
         let mut seen: Vec<AppId> = Vec::new();
         for w in win::applications().into_iter().chain(self.groups.iter().flat_map(|g| g.tabs.items().to_vec())) {
             let Some(id) = identity::app_of(w).filter(|id| id.is_usable() && isolation::may_touch(w)) else { continue };
@@ -107,53 +100,47 @@ impl App {
             let symbol = if id.program == d.rule.id.program { "\u{e73e}" } else { "\u{e737}" };
             s.row(symbol, &shown_name(&id.label()), &id.program.clone(), Some(Act::Rule(Change::App(id))), Vec::new());
         }
-        s.foot(Look::Button, "Back", Act::Back);
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
     }
 
     pub(super) fn rule_page(&self, d: &Draft, s: &mut Sheet<'_>) {
         let r = &d.rule;
         let app = shown_name(&r.id.label());
-        s.title = if d.index.is_some() { "Edit a rule".into() } else { "New rule".into() };
-        s.detail = if r.is_usable() { r.sentence() } else { "Say what it does.".into() };
-        s.head("When a window opens in");
+        s.title = if d.index.is_some() { tr!("rules.edit").into() } else { tr!("rules.new").into() };
+        s.detail = if r.is_usable() { r.sentence() } else { tr!("rules.say").into() };
+        s.head(tr!("rules.when"));
         s.row(
             "\u{e737}",
             &app,
-            "Enter or click to choose another application",
+            tr!("rules.choose-application"),
             Some(Act::Show(Page::Apps(Box::new(d.clone())))),
             Vec::new(),
         );
         if !d.class.is_empty() {
             let only = !r.id.class.is_empty();
-            let text = "Only for this kind of window";
-            s.toggle(only, text, &format!("Class {}", d.class), Act::Rule(Change::OnlyClass(!only)));
+            let text = tr!("rules.only-class");
+            s.toggle(only, text, &tr!("rules.class", name = d.class), Act::Rule(Change::OnlyClass(!only)));
         }
-        s.head("Then");
+        s.head(tr!("rules.then"));
         let group = if let Wish::Group(g) = &r.action { g.clone() } else { app };
         let grouped = matches!(r.action, Wish::Group(_));
         let wish = |w: Wish| Act::Rule(Change::Wish(w));
-        s.toggle(grouped, "Put it in a group", "", wish(Wish::Group(group.clone())));
-        s.toggle(r.action == Wish::Alone, "Leave it alone, on a Space", "", wish(Wish::Alone));
+        s.toggle(grouped, tr!("rules.action.group"), "", wish(Wish::Group(group.clone())));
+        s.toggle(r.action == Wish::Alone, tr!("rules.action.alone"), "", wish(Wish::Alone));
         s.toggle(
             r.action == Wish::Ignore,
-            "Never touch this application",
-            "Wins over the other rules.",
+            tr!("rules.action.ignore"),
+            tr!("rules.action.ignore.detail"),
             wish(Wish::Ignore),
         );
         if grouped {
-            s.head("Name of the group");
-            s.row(
-                "\u{e70f}",
-                &group,
-                "Enter or click to change it. The group is made with the second window.",
-                Some(Act::GroupName),
-                Vec::new(),
-            );
+            s.head(tr!("rules.group-name"));
+            s.row("\u{e70f}", &group, tr!("rules.group-name.detail"), Some(Act::GroupName), Vec::new());
         }
         if r.action != Wish::Ignore {
-            s.head("On the Space");
+            s.head(tr!("rules.on-space"));
             if grouped {
-                s.toggle(r.space.is_empty(), "Where it opens", "", Act::Rule(Change::Space(String::new())));
+                s.toggle(r.space.is_empty(), tr!("rules.where-it-opens"), "", Act::Rule(Change::Space(String::new())));
             }
             let mut names: Vec<(String, String)> = Vec::new();
             for x in self.layout.iter().flat_map(Layout::desktops) {
@@ -168,16 +155,16 @@ impl App {
                 s.toggle(on, &shown, "", Act::Rule(Change::Space(name)));
             }
             if !r.space.is_empty() {
-                let text = "Create this Space if it is missing";
+                let text = tr!("rules.create-space");
                 s.toggle(r.create, text, "", Act::Rule(Change::Create(!r.create)));
             }
         }
         if r.is_usable() {
-            s.foot(Look::Main, "Save the rule", Act::Rule(Change::Keep));
+            s.foot(Look::Main, tr!("rules.save"), Act::Rule(Change::Keep));
         }
-        s.foot(Look::Button, "Back", Act::Back);
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
         if d.index.is_some() {
-            s.foot(Look::Button, "Delete", Act::Rule(Change::Remove));
+            s.foot(Look::Button, tr!("rules.delete"), Act::Rule(Change::Remove));
         }
     }
 

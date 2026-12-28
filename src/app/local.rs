@@ -27,7 +27,9 @@ const MOST_TRIES: u8 = 6;
 /// A window that Windows brings to the front so soon after one of ours was closed was not chosen by the user.
 const CLOSED: Duration = Duration::from_millis(400);
 
-pub(super) const OFF: &str = "The screens have no Spaces of their own. Turn them on first.";
+pub(super) fn off() -> &'static str {
+    tr!("screen-spaces.off")
+}
 
 /// A Space of a screen, among the desktops of Mission Control. None of them has such an identifier.
 const MARK: u128 = 0x7ab5_ace0_0000_0000_0000_0000 << 32;
@@ -227,13 +229,13 @@ impl App {
 
     fn turn_screens(&mut self, on: bool) -> Ran {
         if self.settings.screens.on == on {
-            return Err(if on { "Each screen has its own Spaces already.".into() } else { OFF.into() });
+            return Err(if on { tr!("screen-spaces.on-already").into() } else { off().into() });
         }
         self.idle()?;
         self.set(|s| s.screens.on = on);
         self.mind_screens();
         self.refresh_manager();
-        self.say(if on { "Each screen has its own Spaces now." } else { "Every window is back." });
+        self.say(if on { tr!("screen-spaces.on-now") } else { tr!("screen-spaces.every-window-back") });
         Ok(Outcome::Done)
     }
 
@@ -393,9 +395,9 @@ impl App {
     pub(super) fn idle(&self) -> Result<(), String> {
         let held = self.drag.is_some() || self.guest.is_some() || (0..self.groups.len()).any(|g| self.is_busy(g));
         if held {
-            Err("A window is being moved.".into())
+            Err(tr!("screen-spaces.window-moving").into())
         } else if self.is_restoring() {
-            Err("A workspace is being restored.".into())
+            Err(tr!("workspaces.being-restored").into())
         } else {
             Ok(())
         }
@@ -408,9 +410,9 @@ impl App {
         self.idle()?;
         self.take_stock();
         let front = win::foreground().root_owner();
-        let Some(l) = self.local.as_mut() else { return Err(OFF.into()) };
+        let Some(l) = self.local.as_mut() else { return Err(off().into()) };
         let Some(key) = l.board.display_of(space).map(|d| d.key.clone()) else {
-            return Err("This Space does not exist any more.".into());
+            return Err(tr!("spaces.gone").into());
         };
         l.board.show(space);
         if l.is_own(space) {
@@ -477,7 +479,7 @@ impl App {
         self.journal.entries.extend(new);
         if self.journal.entries.len() > before && self.journal.save(&journal_path()).is_err() {
             self.journal.entries.truncate(before);
-            self.notify("The recovery journal could not be written: some windows stay visible.");
+            self.notify(tr!("recovery.journal-refused-windows-stay"));
             alone.clear();
         }
         // One that cannot be written down stays where it is.
@@ -903,9 +905,7 @@ impl App {
                 if self.settings.screens.go_back {
                     _ = self.spaces_go_back();
                 } else {
-                    self.notify(
-                        "A screen is back. \u{201c}Take the Spaces back to their screen\u{201d} returns its Spaces.",
-                    );
+                    self.notify(tr!("screen-spaces.screen-back"));
                 }
             }
             self.keep_local();
@@ -920,11 +920,11 @@ impl App {
     fn spaces_go_back(&mut self) -> Ran {
         self.idle()?;
         self.take_stock();
-        let Some(l) = self.local.as_mut() else { return Err(OFF.into()) };
+        let Some(l) = self.local.as_mut() else { return Err(off().into()) };
         let keys: Vec<String> = l.board.displays().map(|d| d.key.clone()).collect();
         let moved: usize = keys.iter().map(|k| l.board.send_home(k).len()).sum();
         if moved == 0 {
-            return Err("No Space waits for its screen.".into());
+            return Err(tr!("screen-spaces.none-waits").into());
         }
         self.arrange();
         self.keep_local();
@@ -986,11 +986,15 @@ impl App {
     /// What the preview of a workspace says about it.
     pub(super) fn on_screen_sentence(&self, set: &Set) -> Option<String> {
         let o = set.on_screen.as_ref()?;
-        let name = if o.name.is_empty() { format!("Space {}", o.place) } else { format!("\u{201c}{}\u{201d}", o.name) };
+        let name = if o.name.is_empty() {
+            tr!("spaces.numbered", number = o.place)
+        } else {
+            format!("\u{201c}{}\u{201d}", o.name)
+        };
         Some(match (&self.local, o.shown) {
-            (None, _) => format!("Saved in {name} of its screen. These Spaces are off: it stays on screen."),
-            (Some(_), true) => format!("In {name} of its screen, which will show it."),
-            (Some(_), false) => format!("In {name} of its screen, out of sight until you go there."),
+            (None, _) => tr!("workspaces.place.off", space = name),
+            (Some(_), true) => tr!("workspaces.place.shown", space = name),
+            (Some(_), false) => tr!("workspaces.place.hidden", space = name),
         })
     }
 
@@ -1123,13 +1127,13 @@ impl App {
         let made = l.board.create(&key, "");
         self.keep_local();
         self.refresh_overview();
-        let Some(made) = made else { return self.overview_says("This screen has too many Spaces already.".into()) };
+        let Some(made) = made else { return self.overview_says(tr!("screen-spaces.too-many").into()) };
         if let Some(o) = self.overview.as_mut()
             && let Some(at) = o.spaces.iter().position(|s| s.id == marked(made))
         {
             o.select(at);
         }
-        self.overview_says("New Space. Press F2 to name it, Enter to go there.".into());
+        self.overview_says(tr!("spaces.new-hint").into());
     }
 
     pub(super) fn shift_local(&mut self, id: SpaceId, right: bool) -> bool {
@@ -1164,9 +1168,7 @@ impl App {
                 Some(g) => self.send_to_space(g, space::Destination::Known(here)),
                 None => self.bring(held[0], from, space::Destination::Known(here), errand::Goal::Alone),
             }
-            self.overview_says(
-                "It comes to this desktop, in the Space on screen. Drop it again to choose another.".into(),
-            );
+            self.overview_says(tr!("mission-control.comes-here").into());
             return true;
         }
         let mut ran = Ok(Outcome::Done);
@@ -1244,9 +1246,9 @@ impl App {
     pub(super) fn local_trouble(&self, id: Id) -> Option<&'static str> {
         let on = self.local.is_some();
         match id {
-            Id::EnableScreenSpaces => on.then_some("Each screen has its own Spaces already."),
+            Id::EnableScreenSpaces => on.then_some(tr!("screen-spaces.on-already")),
             Id::ScreenSpaces => None,
-            _ => (!on).then_some(OFF),
+            _ => (!on).then_some(off()),
         }
     }
 
@@ -1257,20 +1259,20 @@ impl App {
         let last = self.local.as_ref().and_then(|l| l.last).filter(Identity::verified).map(|i| i.win);
         let ours = front.owner_ids().0 == std::process::id();
         let w = Some(front).filter(|&w| !ours && !is_shell(w) && of(w)).or(last.filter(|&w| ours && of(w)));
-        let Some(w) = w else { return Err("No window is in use.".into()) };
+        let Some(w) = w else { return Err(tr!("windows.none-in-use").into()) };
         let m = self.member_of(w);
         if matches!(m, Member::Window(_)) && !self.welcomes(w) {
-            return Err("This window cannot be moved: it is excluded, or runs as administrator.".into());
+            return Err(tr!("screen-spaces.window-cannot-move").into());
         }
         Ok(m)
     }
 
     fn local_arg(&self, arg: Option<&Arg>) -> Result<SpaceId, String> {
         match (arg, &self.local) {
-            (_, None) => Err(OFF.into()),
+            (_, None) => Err(off().into()),
             (Some(Arg::ScreenSpace(id)), Some(l)) if l.board.display_of(*id).is_some() => Ok(*id),
-            (Some(_), _) => Err("This Space does not exist any more.".into()),
-            (None, _) => Err("A Space must be chosen first.".into()),
+            (Some(_), _) => Err(tr!("spaces.gone").into()),
+            (None, _) => Err(tr!("choose.space-first").into()),
         }
     }
 
@@ -1281,14 +1283,13 @@ impl App {
         self.take_stock();
         let key = self.aimed();
         let ends = self.settings.ends == Ends::Wrap;
-        let Some((l, key)) = self.local.as_mut().zip(key) else { return Err(OFF.into()) };
+        let Some((l, key)) = self.local.as_mut().zip(key) else { return Err(off().into()) };
         let shown = l.board.display(&key).map_or(0, |d| d.shown);
         match id {
             Id::NextScreenSpace | Id::PreviousScreenSpace => {
                 let forward = id == Id::NextScreenSpace;
                 let Some(to) = l.board.beside(&key, forward, ends) else {
-                    let which = if forward { "last" } else { "first" };
-                    return Err(format!("This is the {which} Space of this screen."));
+                    return Err(if forward { tr!("screen-spaces.last") } else { tr!("screen-spaces.first") }.into());
                 };
                 self.go_to_local(to)
             }
@@ -1298,10 +1299,10 @@ impl App {
             }
             Id::NewScreenSpace => {
                 self.idle()?;
-                let Some(l) = self.local.as_mut() else { return Err(OFF.into()) };
+                let Some(l) = self.local.as_mut() else { return Err(off().into()) };
                 match l.board.create(&key, "") {
                     Some(to) => self.go_to_local(to),
-                    None => Err("This screen has too many Spaces already.".into()),
+                    None => Err(tr!("screen-spaces.too-many").into()),
                 }
             }
             Id::RemoveScreenSpace => {
@@ -1319,7 +1320,7 @@ impl App {
             }
             Id::ScreenSpaceRight | Id::ScreenSpaceLeft => {
                 if !l.board.shift(shown, id == Id::ScreenSpaceRight) {
-                    return Err("There is no other Space on this side.".into());
+                    return Err(tr!("screen-spaces.none-on-this-side").into());
                 }
                 self.keep_local();
                 self.refresh_overview();
@@ -1342,7 +1343,7 @@ impl App {
                 l.board.linked = !l.board.linked;
                 let on = l.board.linked;
                 self.keep_local();
-                self.say(if on { "The screens change together." } else { "Each screen changes alone." });
+                self.say(if on { tr!("screen-spaces.linked") } else { tr!("screen-spaces.not-linked") });
                 Ok(Outcome::Done)
             }
             Id::SpacesGoBack => self.spaces_go_back(),
@@ -1352,7 +1353,7 @@ impl App {
                 self.show_all();
                 Ok(Outcome::Done)
             }
-            _ => Err(OFF.into()),
+            _ => Err(off().into()),
         }
     }
 
@@ -1369,7 +1370,7 @@ impl App {
     pub(super) fn remove_local(&mut self, of: SpaceId) -> Ran {
         self.idle()?;
         self.take_stock();
-        let Some(l) = self.local.as_mut() else { return Err(OFF.into()) };
+        let Some(l) = self.local.as_mut() else { return Err(off().into()) };
         match l.board.remove(of) {
             Ok(()) => {
                 self.arrange();
@@ -1377,9 +1378,9 @@ impl App {
                 self.refresh_overview();
                 Ok(Outcome::Done)
             }
-            Err(Kept::Unknown) => Err("This Space does not exist any more.".into()),
-            Err(Kept::Last) => Err("A screen keeps at least one Space.".into()),
-            Err(Kept::NotEmpty) => Err("This Space is not empty: move what it holds first.".into()),
+            Err(Kept::Unknown) => Err(tr!("spaces.gone").into()),
+            Err(Kept::Last) => Err(tr!("screen-spaces.keep-one").into()),
+            Err(Kept::NotEmpty) => Err(tr!("screen-spaces.not-empty").into()),
         }
     }
 
@@ -1396,10 +1397,10 @@ impl App {
         self.idle()?;
         self.take_stock();
         let front = win::foreground().root_owner();
-        let Some(l) = self.local.as_mut() else { return Err(OFF.into()) };
+        let Some(l) = self.local.as_mut() else { return Err(off().into()) };
         let from = l.board.space_of(m).and_then(|s| l.board.display_of(s)).map(|d| d.key.clone());
         if l.board.space_of(m) == Some(to) {
-            return Err("It is already there.".into());
+            return Err(tr!("screen-spaces.already-there").into());
         }
         if let Member::Window(w) = m {
             l.windows.extend(Identity::of(w));
@@ -1413,7 +1414,7 @@ impl App {
         }
         l.everywhere.retain(|&e| e != m);
         if !l.board.assign(m, to) {
-            return Err("This Space does not exist any more.".into());
+            return Err(tr!("spaces.gone").into());
         }
         self.arrange();
         self.redirect(m, to);
@@ -1460,7 +1461,7 @@ impl App {
         self.take_stock();
         self.arrange();
         self.keep_local();
-        self.say(if on { "It stays whatever the Space." } else { "It belongs to one Space again." });
+        self.say(if on { tr!("screen-spaces.everywhere-on") } else { tr!("screen-spaces.everywhere-off") });
     }
 
     /// An order that has nobody to answer to: a refusal goes to the log.
@@ -1476,12 +1477,8 @@ impl App {
         let not = group.filter(|_| id == Id::GroupToScreenSpace).and_then(|gid| l.board.space_of(Member::Group(gid)));
         let of = |s: SpaceId| {
             let n = l.board.members_of(s).count();
-            let shown = if l.board.is_shown(s) { " \u{b7} on screen" } else { "" };
-            let detail = match n {
-                0 => format!("Empty{shown}"),
-                1 => format!("1 group or window{shown}"),
-                n => format!("{n} groups and windows{shown}"),
-            };
+            let what = if n == 0 { tr!("mission-control.empty").to_owned() } else { trn!("screen-spaces.holds", n) };
+            let detail = if l.board.is_shown(s) { tr!("screen-spaces.on-screen", content = what) } else { what };
             palette::Offer { title: l.title(s), detail, arg: Arg::ScreenSpace(s), win: None, sign: None }
         };
         let all = l.board.displays().flat_map(|d| &d.spaces).map(|s| s.id);

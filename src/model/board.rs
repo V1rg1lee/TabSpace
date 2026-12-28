@@ -111,7 +111,7 @@ impl<M: Copy + PartialEq> Board<M> {
             return s.name.clone();
         }
         let at = self.displays.iter().find_map(|d| d.spaces.iter().position(|s| s.id == id)).unwrap_or(0);
-        format!("Space {}", at + 1)
+        tr!("spaces.numbered", number = at + 1)
     }
 
     pub fn is_shown(&self, space: SpaceId) -> bool {

@@ -29,14 +29,14 @@ const FAR: i32 = 100_000;
 
 /// Pictures offered for a profile: name in the file, character of the symbol font of Windows, name shown.
 pub const ICONS: [(&str, &str, &str); 8] = [
-    ("work", "\u{e821}", "Work"),
-    ("code", "\u{e943}", "Code"),
-    ("study", "\u{e7be}", "Study"),
-    ("research", "\u{e721}", "Research"),
-    ("game", "\u{e7fc}", "Games"),
-    ("chat", "\u{e8bd}", "Communication"),
-    ("media", "\u{e768}", "Media"),
-    ("home", "\u{e80f}", "Home"),
+    ("work", "\u{e821}", "workspaces.icon.work"),
+    ("code", "\u{e943}", "workspaces.icon.code"),
+    ("study", "\u{e7be}", "workspaces.icon.study"),
+    ("research", "\u{e721}", "workspaces.icon.research"),
+    ("game", "\u{e7fc}", "workspaces.icon.games"),
+    ("chat", "\u{e8bd}", "workspaces.icon.communication"),
+    ("media", "\u{e768}", "workspaces.icon.media"),
+    ("home", "\u{e80f}", "workspaces.icon.home"),
 ];
 
 /// Where a profile comes from decides what is believed.
@@ -141,10 +141,10 @@ pub enum Fault {
 impl fmt::Display for Fault {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
-            Self::NotAProfile => "this file is not a TabSpace workspace",
-            Self::TooLarge => "this file is too large to be a workspace",
-            Self::Newer => "this workspace was made by a later version of TabSpace",
-            Self::Empty => "this workspace holds no application",
+            Self::NotAProfile => tr!("workspaces.fault.not-one"),
+            Self::TooLarge => tr!("workspaces.fault.too-large"),
+            Self::Newer => tr!("workspaces.fault.later"),
+            Self::Empty => tr!("workspaces.fault.empty"),
         })
     }
 }
@@ -481,7 +481,8 @@ pub fn fit_frame(frame: Rect, from: &Screen, work: Rect, bar: Option<Edge>) -> R
 
 /// Name not used yet among `taken`: `Work`, then `Work 2`…
 pub fn free_name(name: &str, taken: &[&str]) -> String {
-    let base = Some(clean_name(name)).filter(|n| !n.is_empty()).unwrap_or_else(|| "Workspace".into());
+    let base =
+        Some(clean_name(name)).filter(|n| !n.is_empty()).unwrap_or_else(|| tr!("workspaces.imported-name").into());
     let used = |n: &str| taken.iter().any(|t| t.eq_ignore_ascii_case(n));
     if !used(&base) {
         return base;

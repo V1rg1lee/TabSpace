@@ -163,8 +163,8 @@ impl Restoring {
     pub fn status(&self) -> Vec<(Option<bool>, String)> {
         let of = |(name, p): &(String, Place)| match p {
             Place::Ready(_) => (Some(true), name.clone()),
-            Place::Queued(_) => (None, format!("{name}: waiting to be started")),
-            Place::Starting(..) => (None, format!("{name}: starting\u{2026}")),
+            Place::Queued(_) => (None, tr!("restoring.waiting-to-start", name = name)),
+            Place::Starting(..) => (None, tr!("restoring.starting", name = name)),
             Place::Lost(why) => (Some(false), format!("{name}: {why}")),
         };
         self.jobs.iter().flat_map(|j| j.places.iter().map(of)).collect()
@@ -174,13 +174,13 @@ impl Restoring {
     }
 }
 
-pub(super) const fn lack(l: Lack) -> &'static str {
+pub(super) fn lack(l: Lack) -> &'static str {
     match l {
-        Lack::Closed => "not open",
+        Lack::Closed => tr!("restoring.lost.not-open"),
         Lack::Blocked(b) => b.reason(),
-        Lack::OtherGroup => "already in another group",
-        Lack::NoSpace => "its Space does not exist",
-        Lack::Skipped => "left out",
+        Lack::OtherGroup => tr!("restoring.lost.other-group"),
+        Lack::NoSpace => tr!("restoring.lost.no-space"),
+        Lack::Skipped => tr!("restoring.lost.left-out"),
     }
 }
 
@@ -210,7 +210,7 @@ impl App {
     /// Carries out a plan.
     pub(super) fn apply(&mut self, d: Draft) {
         if self.is_restoring() {
-            return self.notify("A workspace is being restored. Wait for the end, or cancel it.");
+            return self.notify(tr!("restoring.busy"));
         }
         let now = screens::all();
         let twins = |app: &Program| d.profile.sets().flat_map(|s| &s.apps).filter(|a| a.id == app.id).count() > 1;
@@ -219,46 +219,46 @@ impl App {
             let bare = Marks { pinned: app.marks.pinned, ..Marks::default() };
             if twins(app) { bare } else { app.marks.clone() }
         };
-        let jobs: Vec<Job> =
-            d.plan
-                .targets
-                .iter()
-                .map(|t| {
-                    let set = &d.profile.rooms[t.room].sets[t.set];
-                    let place = |(seat, app): (&Seat, &Program)| {
-                        let p = match seat {
-                            Seat::Open { win, .. } => Identity::of(Win(*win))
-                                .map_or_else(|| Place::Lost("closed meanwhile".into()), Place::Ready),
-                            Seat::Launch => Place::Queued(app.clone()),
-                            Seat::Missing(l) => Place::Lost(lack(*l).into()),
-                        };
-                        (shown_name(&app.id.label()), p)
+        let jobs: Vec<Job> = d
+            .plan
+            .targets
+            .iter()
+            .map(|t| {
+                let set = &d.profile.rooms[t.room].sets[t.set];
+                let place = |(seat, app): (&Seat, &Program)| {
+                    let p = match seat {
+                        Seat::Open { win, .. } => Identity::of(Win(*win))
+                            .map_or_else(|| Place::Lost(tr!("restoring.lost.closed").into()), Place::Ready),
+                        Seat::Launch => Place::Queued(app.clone()),
+                        Seat::Missing(l) => Place::Lost(lack(*l).into()),
                     };
-                    Job {
-                        name: set.name.clone(),
-                        goal: match &t.to {
-                            Where::Here => Goal::On(self.here()),
-                            Where::Known(id) => Goal::On(*id),
-                            Where::Create(name) => Goal::New(t.room, name.clone()),
-                            Where::Missing(name) => Goal::Nowhere(name.clone()),
-                        },
-                        places: t.seats.iter().zip(&set.apps).map(place).collect(),
-                        active: set.active,
-                        split: set.split.clone(),
-                        frame: self.frame_for(set, &now),
-                        room: set.on_screen.clone(),
-                        maximized: set.maximized,
-                        undoing: false,
-                        exact: None,
-                        look: set.look.clone(),
-                        marks: set.apps.iter().map(marks).collect(),
-                        gid: None,
-                        step: Step::Gather,
-                        tries: 0,
-                        since: Instant::now(),
-                    }
-                })
-                .collect();
+                    (shown_name(&app.id.label()), p)
+                };
+                Job {
+                    name: set.name.clone(),
+                    goal: match &t.to {
+                        Where::Here => Goal::On(self.here()),
+                        Where::Known(id) => Goal::On(*id),
+                        Where::Create(name) => Goal::New(t.room, name.clone()),
+                        Where::Missing(name) => Goal::Nowhere(name.clone()),
+                    },
+                    places: t.seats.iter().zip(&set.apps).map(place).collect(),
+                    active: set.active,
+                    split: set.split.clone(),
+                    frame: self.frame_for(set, &now),
+                    room: set.on_screen.clone(),
+                    maximized: set.maximized,
+                    undoing: false,
+                    exact: None,
+                    look: set.look.clone(),
+                    marks: set.apps.iter().map(marks).collect(),
+                    gid: None,
+                    step: Step::Gather,
+                    tries: 0,
+                    since: Instant::now(),
+                }
+            })
+            .collect();
         self.draft = None;
         self.undo = self.present_state(&jobs, &d.open);
         self.diary.note(&format!("restoring a workspace: {} group(s) or window(s)", jobs.len()));
@@ -338,7 +338,8 @@ impl App {
                 .wins
                 .into_iter()
                 .map(|id| {
-                    let p = if id.verified() { Place::Ready(id) } else { Place::Lost("closed meanwhile".into()) };
+                    let p =
+                        if id.verified() { Place::Ready(id) } else { Place::Lost(tr!("restoring.lost.closed").into()) };
                     (shown_name(&app_name(id.win)), p)
                 })
                 .collect(),
@@ -369,7 +370,7 @@ impl App {
             for (_, p) in &mut j.places {
                 match p {
                     Place::Queued(_) => *p = Place::Lost("cancelled".into()),
-                    Place::Starting(..) => *p = Place::Lost("cancelled, its window may still open".into()),
+                    Place::Starting(..) => *p = Place::Lost(tr!("restoring.lost.cancelled").into()),
                     _ => {}
                 }
             }
@@ -377,7 +378,7 @@ impl App {
                 j.go(Step::Done);
             }
         }
-        r.say(false, "Cancelled.".into());
+        r.say(false, tr!("restoring.cancelled").into());
         self.step_restoration();
     }
 
@@ -434,7 +435,7 @@ impl App {
         r.creating = None;
         for j in &mut r.jobs {
             if matches!(&j.goal, Goal::New(n, _) if *n == room) {
-                j.goal = id.map_or_else(|| Goal::Nowhere("could not be created".into()), Goal::On);
+                j.goal = id.map_or_else(|| Goal::Nowhere(tr!("restoring.lost.not-created").into()), Goal::On);
             }
         }
         self.step_restoration();
@@ -458,7 +459,7 @@ impl App {
                     continue;
                 }
                 let Some(how) = identity::find(app) else {
-                    *p = Place::Lost("not found on this computer".into());
+                    *p = Place::Lost(tr!("restoring.lost.not-found").into());
                     continue;
                 };
                 self.diary.note(&format!("starting {}", app.id.program));
@@ -475,9 +476,9 @@ impl App {
         if let (Place::Starting(..), Err(why)) = (&p.1, done) {
             p.1 = Place::Lost(
                 match why {
-                    Failure::NeedsAdministrator => "needs administrator rights: start it yourself",
-                    Failure::Refused => "Windows could not start it",
-                    Failure::NotForTests => "not started by a test",
+                    Failure::NeedsAdministrator => tr!("restoring.lost.administrator"),
+                    Failure::Refused => tr!("restoring.lost.refused"),
+                    Failure::NotForTests => tr!("restoring.lost.test"),
                 }
                 .into(),
             );
@@ -510,7 +511,7 @@ impl App {
                 taken.insert(id.win);
                 *p = Place::Ready(id);
             } else if since.elapsed() > START {
-                *p = Place::Lost("started, but no new window in 30 seconds".into());
+                *p = Place::Lost(tr!("restoring.lost.no-window").into());
             }
         }
     }
@@ -520,7 +521,7 @@ impl App {
         let failed = |j: &Job, text: &str| Some(Line { ok: false, text: format!("{}: {text}", j.label()) });
         for (_, p) in &mut j.places {
             if matches!(p, Place::Ready(id) if !id.win.exists() || !id.holds()) {
-                *p = Place::Lost("closed meanwhile".into());
+                *p = Place::Lost(tr!("restoring.lost.closed").into());
             }
         }
         let late = j.since.elapsed() > STEP;
@@ -532,11 +533,11 @@ impl App {
                     Goal::New(..) => return (j, None),
                     Goal::Nowhere(why) => {
                         let text = if why.is_empty() {
-                            "its Space".to_owned()
+                            tr!("restoring.own-space-missing").to_owned()
                         } else {
-                            format!("Space \u{201c}{why}\u{201d}")
+                            tr!("restoring.space-missing", space = why)
                         };
-                        let line = failed(&j, &format!("{text} is missing"));
+                        let line = failed(&j, &text);
                         j.go(Step::Done);
                         return (j, line);
                     }
@@ -717,9 +718,9 @@ impl App {
         let to = if let Goal::On(id) = j.goal { id } else { 0 };
         let elsewhere = to != 0 && wins.iter().any(|w| w.cloaked() == (to == self.here()));
         let problem = if wins.len() > 1 && !g.is_some_and(|g| wins.iter().all(|w| g.tabs.position(*w).is_some())) {
-            Some("some windows could not be grouped".to_owned())
+            Some(tr!("restoring.not-grouped").to_owned())
         } else if elsewhere {
-            Some("Windows did not move it to its Space".to_owned())
+            Some(tr!("restoring.not-moved").to_owned())
         } else if lost.is_empty() {
             None
         } else {
@@ -727,7 +728,7 @@ impl App {
         };
         match problem {
             Some(p) => Line { ok: false, text: format!("{}: {p}", j.label()) },
-            None => Line { ok: true, text: format!("{}: in place", j.label()) },
+            None => Line { ok: true, text: tr!("restoring.in-place", name = j.label()) },
         }
     }
 

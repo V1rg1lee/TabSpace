@@ -7,6 +7,7 @@ use crate::model::look::{Emblem, Picture, SIDES, SIZES, name_of};
 use crate::model::settings::{CloseButton, Screen};
 use crate::model::split::Axis;
 use crate::model::tabs::Ends;
+use crate::model::text;
 use crate::platform::startup::{self, Startup};
 use choosing::Which;
 use overview::shown_name;
@@ -167,92 +168,89 @@ impl App {
             Item::Do(Choice::Run(id.into()), keys.map_or_else(|| text.to_owned(), |k| format!("{text}\t{k}")))
         };
         let mut items = vec![
-            with_keys(Id::NewGroup, "New group…"),
-            with_keys(Id::MissionControl, "Mission Control…"),
-            with_keys(Id::Switcher, "Switcher…"),
-            with_keys(Id::Navigator, "Spaces…"),
-            with_keys(Id::ScreenSpaces, "Spaces of the screens…"),
-            with_keys(Id::Workspaces, "Workspaces…"),
-            with_keys(Id::Rules, "Automatic rules…"),
-            with_keys(Id::Shortcuts, "Keyboard shortcuts…"),
-            with_keys(Id::Inputs, "Corners, edges and gestures…"),
-            with_keys(Id::Integration, "Switcher and Windows…"),
+            with_keys(Id::NewGroup, tr!("menu.new-group")),
+            with_keys(Id::MissionControl, tr!("menu.mission-control")),
+            with_keys(Id::Switcher, tr!("menu.switcher")),
+            with_keys(Id::Navigator, tr!("menu.spaces")),
+            with_keys(Id::ScreenSpaces, tr!("menu.screen-spaces")),
+            with_keys(Id::Workspaces, tr!("menu.workspaces")),
+            with_keys(Id::Rules, tr!("menu.rules")),
+            with_keys(Id::Shortcuts, tr!("menu.shortcuts")),
+            with_keys(Id::Inputs, tr!("menu.inputs")),
+            with_keys(Id::Integration, tr!("menu.integration")),
+            with_keys(Id::Language, tr!("menu.language")),
         ];
         if self.auto.rules.iter().any(|r| r.on) {
             let pause = Choice::Run(Id::PauseRules.into());
-            items.push(Item::Option(pause, "Pause the automatic rules".into(), self.auto.paused));
+            items.push(Item::Option(pause, tr!("menu.pause-rules").into(), self.auto.paused));
         }
         if self.waiting.iter().any(|a| !a.missing().is_empty()) {
-            items.push(act(Choice::ForgetWaiting, "Stop waiting for missing windows"));
+            items.push(act(Choice::ForgetWaiting, tr!("menu.stop-waiting")));
         }
         if self.dissolved.is_some() {
-            items.push(with_keys(Id::Reform, "Restore the last dissolved group"));
+            items.push(with_keys(Id::Reform, tr!("menu.restore-dissolved")));
         }
         let theme =
             |t, text| Item::Option(with_word(Id::ThemeOf, name_of(&THEMES, &t)), String::from(text), s.theme == t);
         let regroup = |r, text| Item::Option(Choice::Regroup(r), String::from(text), s.regroup == r);
         let screen = |w, text| Item::Option(Choice::Screen(w), String::from(text), s.screen == w);
         let excluded: Vec<Item> = if s.excluded().is_empty() {
-            vec![Item::Off("None. Right-click a tab to add one.")]
+            vec![Item::Off(tr!("menu.excluded-none"))]
         } else {
-            let undo = |e: &String| Item::Do(Choice::Include(e.clone()), format!("Allow {e} again"));
+            let undo = |e: &String| Item::Do(Choice::Include(e.clone()), tr!("menu.allow-again", application = e));
             s.excluded().iter().map(undo).collect()
         };
         let themes = vec![
-            theme(ThemeChoice::System, "Same as Windows"),
-            theme(ThemeChoice::Light, "Light"),
-            theme(ThemeChoice::Dark, "Dark"),
+            theme(ThemeChoice::System, tr!("menu.theme.system")),
+            theme(ThemeChoice::Light, tr!("menu.theme.light")),
+            theme(ThemeChoice::Dark, tr!("menu.theme.dark")),
         ];
         let regroups = vec![
-            regroup(Regroup::Applications, "With the same applications"),
-            regroup(Regroup::SameWindows, "Only if the windows are still open"),
-            regroup(Regroup::Never, "Never"),
+            regroup(Regroup::Applications, tr!("menu.regroup.applications")),
+            regroup(Regroup::SameWindows, tr!("menu.regroup.same-windows")),
+            regroup(Regroup::Never, tr!("menu.regroup.never")),
         ];
         items.extend([
             Item::Line,
-            sub("Theme", themes),
-            sub("Tab bars", self.bars_items()),
-            sub("At startup, restore groups", regroups),
+            sub(tr!("menu.theme"), themes),
+            sub(tr!("menu.bars"), self.bars_items()),
+            sub(tr!("menu.regroup"), regroups),
             sub(
-                "Spaces",
+                tr!("menu.spaces-options"),
                 vec![
-                    Item::Option(Choice::Follow(!s.follow), "Go with a group moved to another Space".into(), s.follow),
-                    Item::Option(
-                        Choice::ToSpaces(!s.to_spaces),
-                        "At startup, send groups back to their Space".into(),
-                        s.to_spaces,
-                    ),
+                    Item::Option(Choice::Follow(!s.follow), tr!("menu.follow-group").into(), s.follow),
+                    Item::Option(Choice::ToSpaces(!s.to_spaces), tr!("menu.back-to-spaces").into(), s.to_spaces),
                 ],
             ),
             sub(
-                "Mission Control",
+                tr!("menu.mission-control-options"),
                 vec![
-                    screen(Screen::Pointer, "On the screen of the pointer"),
-                    screen(Screen::Active, "On the screen of the active window"),
+                    screen(Screen::Pointer, tr!("menu.screen.pointer")),
+                    screen(Screen::Active, tr!("menu.screen.active")),
                     Item::Line,
-                    Item::Option(Choice::Animations(!s.animations), "Animations".into(), s.animations),
+                    Item::Option(Choice::Animations(!s.animations), tr!("menu.animations").into(), s.animations),
                 ],
             ),
-            sub("Excluded applications", excluded),
-            Item::Option(Choice::Hotkeys(!s.hotkeys), "Use the keyboard shortcuts".into(), s.hotkeys),
+            sub(tr!("menu.excluded"), excluded),
+            Item::Option(Choice::Hotkeys(!s.hotkeys), tr!("menu.use-shortcuts").into(), s.hotkeys),
             Item::Option(
                 Choice::Ends(if s.ends == Ends::Wrap { Ends::Stop } else { Ends::Wrap }),
-                "After the last tab, go to the first".into(),
+                tr!("menu.wrap").into(),
                 s.ends == Ends::Wrap,
             ),
-            Item::Option(Choice::Previews(!s.previews), "Preview tabs under the pointer".into(), s.previews),
+            Item::Option(Choice::Previews(!s.previews), tr!("menu.previews").into(), s.previews),
             match startup::state() {
-                Startup::Blocked => Item::Off("Start with Windows: turned off in the settings of Windows"),
+                Startup::Blocked => Item::Off(tr!("menu.startup-blocked")),
                 now => {
-                    Item::Option(Choice::Startup(now == Startup::Off), "Start with Windows".into(), now == Startup::On)
+                    Item::Option(Choice::Startup(now == Startup::Off), tr!("menu.startup").into(), now == Startup::On)
                 }
             },
             Item::Line,
         ]);
         if self.local.is_some() {
-            items.push(with_keys(Id::ShowAllWindows, "Show every window of the Spaces"));
+            items.push(with_keys(Id::ShowAllWindows, tr!("menu.show-every-window")));
         }
-        items.push(with_keys(Id::Quit, "Restore everything and quit"));
+        items.push(with_keys(Id::Quit, tr!("menu.quit")));
         items
     }
 
@@ -264,22 +262,22 @@ impl App {
         let cross = |v, text: &str| Item::Option(Choice::CloseButton(v), text.into(), s.close_button == v);
         let hides = s.hiding == Hiding::Always;
         vec![
-            side(Side::Top, "On top"),
-            side(Side::Bottom, "At the bottom"),
-            side(Side::Left, "On the left"),
-            side(Side::Right, "On the right"),
+            side(Side::Top, tr!("look.side.top")),
+            side(Side::Bottom, tr!("look.side.bottom")),
+            side(Side::Left, tr!("look.side.left")),
+            side(Side::Right, tr!("look.side.right")),
             Item::Line,
-            size(BarSize::Normal, "Normal"),
-            size(BarSize::Compact, "Compact"),
-            size(BarSize::Icons, "Icons only"),
+            size(BarSize::Normal, tr!("look.size.normal")),
+            size(BarSize::Compact, tr!("look.size.compact")),
+            size(BarSize::Icons, tr!("look.size.icons")),
             Item::Line,
-            Item::Option(Choice::Hiding(other(hides)), "Hide until the pointer comes".into(), hides),
+            Item::Option(Choice::Hiding(other(hides)), tr!("look.hide-until-pointer").into(), hides),
             sub(
-                "Close button",
+                tr!("look.cross"),
                 vec![
-                    cross(CloseButton::Active, "On the active tab and under the pointer"),
-                    cross(CloseButton::Hover, "Under the pointer only"),
-                    cross(CloseButton::Never, "Never"),
+                    cross(CloseButton::Active, tr!("look.cross.active")),
+                    cross(CloseButton::Hover, tr!("look.cross.hover")),
+                    cross(CloseButton::Never, tr!("look.cross.never")),
                 ],
             ),
         ]
@@ -302,8 +300,8 @@ impl App {
             Item::Option(Choice::Picture(v), text, on)
         };
         let mut pictures = vec![
-            picture(None, "None".into()),
-            picture(Some(Picture::Active), "The application in front".into()),
+            picture(None, tr!("look.icon.none").into()),
+            picture(Some(Picture::Active), tr!("look.icon.active").into()),
             picture(Some(Picture::TabSpace), "TabSpace".into()),
             Item::Line,
         ];
@@ -318,44 +316,44 @@ impl App {
         pictures.extend(Emblem::ALL.map(|(name, e)| picture(Some(Picture::Emblem(e)), capital(name))));
         pictures.push(Item::Line);
         let file = matches!(look.picture, Some(Picture::File(_)));
-        pictures.push(Item::Option(Choice::PictureFile, "Choose a file\u{2026}".into(), file));
-        const SAME: &str = "Same as the other bars";
+        pictures.push(Item::Option(Choice::PictureFile, tr!("look.icon.file").into(), file));
+        let same = tr!("look.same");
         vec![
-            sub("Color", tints(look.tint, |t| with_word(Id::ColorGroup, tint_word(t)))),
-            sub("Icon", pictures),
+            sub(tr!("look.color"), tints(look.tint, |t| with_word(Id::ColorGroup, tint_word(t)))),
+            sub(tr!("look.icon"), pictures),
             sub(
-                "Place of the bar",
+                tr!("look.side"),
                 vec![
-                    side(None, SAME),
+                    side(None, same),
                     Item::Line,
-                    side(Some(Side::Top), "On top"),
-                    side(Some(Side::Bottom), "At the bottom"),
-                    side(Some(Side::Left), "On the left"),
-                    side(Some(Side::Right), "On the right"),
+                    side(Some(Side::Top), tr!("look.side.top")),
+                    side(Some(Side::Bottom), tr!("look.side.bottom")),
+                    side(Some(Side::Left), tr!("look.side.left")),
+                    side(Some(Side::Right), tr!("look.side.right")),
                 ],
             ),
             sub(
-                "Size of the bar",
+                tr!("look.size"),
                 vec![
-                    size(None, SAME),
+                    size(None, same),
                     Item::Line,
-                    size(Some(BarSize::Normal), "Normal"),
-                    size(Some(BarSize::Compact), "Compact"),
-                    size(Some(BarSize::Icons), "Icons only"),
+                    size(Some(BarSize::Normal), tr!("look.size.normal")),
+                    size(Some(BarSize::Compact), tr!("look.size.compact")),
+                    size(Some(BarSize::Icons), tr!("look.size.icons")),
                 ],
             ),
             sub(
-                "Hide the bar",
+                tr!("look.hide"),
                 vec![
-                    hide(None, SAME),
+                    hide(None, same),
                     Item::Line,
-                    hide(Some(Hiding::Never), "Never"),
-                    hide(Some(Hiding::Always), "Until the pointer comes"),
+                    hide(Some(Hiding::Never), tr!("look.hide.never")),
+                    hide(Some(Hiding::Always), tr!("look.hide.always")),
                 ],
             ),
             Item::Option(
                 Choice::Run(Id::TaskbarGroup.into()),
-                "One button in the taskbar".into(),
+                tr!("menu.one-taskbar-button").into(),
                 self.has_one_button(g),
             ),
         ]
@@ -363,8 +361,8 @@ impl App {
 
     fn plus_items(&self, g: usize) -> Vec<Item> {
         let mut items =
-            vec![Item::Do(Choice::Run(Id::AddWindows.into()), "Add open windows\u{2026}".into()), Item::Line];
-        items.push(Item::Say("Open a new window of".into()));
+            vec![Item::Do(Choice::Run(Id::AddWindows.into()), tr!("menu.add-open-windows").into()), Item::Line];
+        items.push(Item::Say(tr!("menu.open-new-window-of").into()));
         items.extend(self.opening_items(g));
         items
     }
@@ -379,19 +377,19 @@ impl App {
         let mut items: Vec<Item> = here.into_iter().map(open).collect();
         items.push(Item::Line);
         if !others.is_empty() {
-            items.push(sub("Applications of the workspaces", others.into_iter().map(open).collect()));
+            items.push(sub(tr!("menu.workspace-applications"), others.into_iter().map(open).collect()));
         }
-        items.push(Item::Do(Choice::OpenOther, "A program\u{2026}".into()));
+        items.push(Item::Do(Choice::OpenOther, tr!("menu.a-program").into()));
         items
     }
 
     fn confirm_items(&self) -> Vec<Item> {
         let n = self.to_close.len();
         vec![
-            Item::Say(format!("{n} windows will be asked to close. Each one may offer to save.")),
+            Item::Say(trn!("close.question", n)),
             Item::Line,
-            Item::Do(Choice::CloseThem, format!("Close {n} windows")),
-            Item::Do(Choice::Nothing, "Cancel".into()),
+            Item::Do(Choice::CloseThem, trn!("close.many", n)),
+            Item::Do(Choice::Nothing, tr!("common.cancel").into()),
         ]
     }
 
@@ -400,10 +398,9 @@ impl App {
         let act = |c, text: &str| Item::Do(c, text.to_owned());
         let run = |id: Id, text: &str| Item::Do(Choice::Run(id.into()), text.to_owned());
         let (gr, m) = (&self.groups[g], self.reg.get(w));
-        let app = m.map_or("this application", |m| stem(&m.exe));
+        let app = m.map_or(tr!("menu.this-application"), |m| stem(&m.exe));
         let wins = self.chosen(w);
         let n = wins.len();
-        let what = |one: &str, many: &str| if n == 1 { one.to_owned() } else { many.replace('#', &n.to_string()) };
         // Windows of two desktops cannot share a frame: only the groups shown here are on offer.
         let others = |id: Id| -> Vec<Item> {
             let to = |o: usize| {
@@ -418,58 +415,45 @@ impl App {
             moves.push(Item::Line);
         }
         if n > 1 && n < gr.tabs.len() {
-            moves.push(run(Id::SplitTabs, "New group"));
+            moves.push(run(Id::SplitTabs, tr!("menu.move.new-group")));
         }
-        moves.push(act(Choice::NewWith, "New group with other windows\u{2026}"));
-        moves.push(sub("Space", self.space_items(g, Id::TabsToSpace, Id::TabsToNewSpace)));
+        moves.push(act(Choice::NewWith, tr!("menu.move.new-group-with")));
+        moves.push(sub(tr!("menu.move.space"), self.space_items(g, Id::TabsToSpace, Id::TabsToNewSpace)));
 
         let mut items = Vec::new();
         if n == 1 {
-            items.push(run(Id::RenameTab, "Name this tab\u{2026}"));
+            items.push(run(Id::RenameTab, tr!("menu.tab.name")));
             if m.is_some_and(|m| !m.name.is_empty()) {
-                items.push(act(Choice::OwnTitle, "Show the title of the window again"));
+                items.push(act(Choice::OwnTitle, tr!("menu.tab.own-title")));
             }
         }
         let pinned = wins.iter().all(|&w| gr.tabs.is_pinned(w));
-        items.push(run(
-            Id::PinTab,
-            &if pinned {
-                what("Unpin this tab", "Unpin these # tabs")
-            } else {
-                what("Pin this tab", "Pin these # tabs")
-            },
-        ));
+        items.push(run(Id::PinTab, &if pinned { trn!("menu.tab.unpin", n) } else { trn!("menu.tab.pin", n) }));
         let mut colors = tints(m.and_then(|m| m.tint), |t| with_word(Id::ColorTab, tint_word(t)));
         if n == 1 {
             let tint = m.and_then(|m| self.settings.app_tint(&m.exe));
-            colors
-                .extend([Item::Line, sub(&format!("All the tabs of {}", escaped(app)), tints(tint, Choice::AppTint))]);
+            colors.extend([
+                Item::Line,
+                sub(&tr!("menu.tabs-of", application = escaped(app)), tints(tint, Choice::AppTint)),
+            ]);
         }
         let panes = self.pane_items(g, w, n);
         if !panes.is_empty() {
-            items.push(sub("Split view", panes));
+            items.push(sub(tr!("menu.split"), panes));
         }
         items.extend([
-            sub("Color", colors),
-            sub(&what("Move this tab to", "Move these # tabs to"), moves),
-            run(Id::DetachTab, &what("Detach this window", "Detach these # windows")),
-            run(
-                if n == 1 { Id::CloseTab } else { Id::CloseChosen },
-                &what("Close this window", "Close these # windows"),
-            ),
+            sub(tr!("look.color"), colors),
+            sub(&trn!("menu.tab.move-to", n), moves),
+            run(Id::DetachTab, &trn!("menu.tab.detach", n)),
+            run(if n == 1 { Id::CloseTab } else { Id::CloseChosen }, &trn!("menu.tab.close", n)),
         ]);
         if n == 1 {
+            let upright = gr.stance.side.vertical();
             let many = [
-                (Which::Others, "The other tabs".to_owned()),
-                (
-                    Which::After,
-                    if gr.stance.side.vertical() { "The tabs below" } else { "The tabs to the right" }.into(),
-                ),
-                (
-                    Which::Before,
-                    if gr.stance.side.vertical() { "The tabs above" } else { "The tabs to the left" }.into(),
-                ),
-                (Which::Application, format!("All the tabs of {}", escaped(app))),
+                (Which::Others, tr!("menu.close.others").to_owned()),
+                (Which::After, if upright { tr!("menu.close.below") } else { tr!("menu.close.right") }.into()),
+                (Which::Before, if upright { tr!("menu.close.above") } else { tr!("menu.close.left") }.into()),
+                (Which::Application, tr!("menu.tabs-of", application = escaped(app))),
             ];
             let close = many.into_iter().filter_map(|(which, text)| {
                 let n = self.meant(which, w).len();
@@ -479,38 +463,35 @@ impl App {
             });
             let close: Vec<Item> = close.collect();
             if !close.is_empty() {
-                items.push(sub("Close several windows", close));
+                items.push(sub(tr!("menu.close-several"), close));
             }
         }
         items.extend([
             Item::Line,
-            run(
-                Id::RenameGroup,
-                if gr.name.is_empty() { "Name the group\u{2026}" } else { "Rename the group\u{2026}" },
-            ),
-            run(Id::AddWindows, "Add windows to the group\u{2026}"),
-            sub("Open in the group", self.opening_items(g)),
-            sub("Look of the group", self.look_items(g)),
+            run(Id::RenameGroup, if gr.name.is_empty() { tr!("menu.group.name") } else { tr!("menu.group.rename") }),
+            run(Id::AddWindows, tr!("menu.group.add-windows")),
+            sub(tr!("menu.group.open-in"), self.opening_items(g)),
+            sub(tr!("menu.group.look"), self.look_items(g)),
             sub(
-                "Sort the tabs",
+                tr!("menu.group.sort"),
                 match Id::SortTabs.get().takes {
                     Takes::Word(all) => {
-                        all.iter().map(|w| Item::Do(with_word(Id::SortTabs, w.0), w.1.to_owned())).collect()
+                        all.iter().map(|w| Item::Do(with_word(Id::SortTabs, w.0), text::text(w.1).to_owned())).collect()
                     }
                     _ => Vec::new(),
                 },
             ),
-            Item::Option(Choice::Run(Id::OnTop.into()), "Keep the group on top".into(), gr.look.on_top),
+            Item::Option(Choice::Run(Id::OnTop.into()), tr!("menu.group.on-top").into(), gr.look.on_top),
         ]);
         let mergeable = others(Id::MergeGroup);
         if !mergeable.is_empty() {
-            items.push(sub("Merge the group into", mergeable));
+            items.push(sub(tr!("menu.group.merge"), mergeable));
         }
         items.extend([
-            sub("Move the group to Space", self.space_items(g, Id::GroupToSpace, Id::GroupToNewSpace)),
-            run(Id::Dissolve, "Dissolve the group"),
+            sub(tr!("menu.group.to-space"), self.space_items(g, Id::GroupToSpace, Id::GroupToNewSpace)),
+            run(Id::Dissolve, tr!("menu.group.dissolve")),
             Item::Line,
-            act(Choice::Exclude, &format!("Never group {}", escaped(app))),
+            act(Choice::Exclude, &tr!("menu.never-group", application = escaped(app))),
         ]);
         if let Some(why) = self.auto.why(w) {
             items.extend([Item::Line, Item::Say(escaped(why))]);
@@ -527,8 +508,8 @@ impl App {
         }
         if n > 1 {
             return vec![
-                run(Id::SplitAcross, &format!("Show these {n} tabs side by side")),
-                run(Id::SplitDown, &format!("Show these {n} tabs one above another")),
+                run(Id::SplitAcross, &trn!("menu.split.these-across", n)),
+                run(Id::SplitDown, &trn!("menu.split.these-down", n)),
             ];
         }
         let called = |w: Win| {
@@ -543,41 +524,45 @@ impl App {
             .collect::<Vec<Item>>()
         };
         let Some(s) = &gr.split else {
-            let mut items = vec![run(Id::SplitAcross, "Side by side"), run(Id::SplitDown, "One above the other")];
+            let mut items =
+                vec![run(Id::SplitAcross, tr!("menu.split.across")), run(Id::SplitDown, tr!("menu.split.down"))];
             if w == gr.tabs.active() {
-                items.push(sub("Side by side with", others()));
+                items.push(sub(tr!("menu.split.across-with"), others()));
             } else {
-                items.insert(0, Item::Say(format!("With {}:", escaped(&called(gr.tabs.active())))));
+                items.insert(0, Item::Say(tr!("menu.split.with", tab = escaped(&called(gr.tabs.active())))));
             }
             return items;
         };
         let mut items = Vec::new();
         if gr.shows(w) {
-            items.push(run(Id::RemovePane, "Hide this pane"));
+            items.push(run(Id::RemovePane, tr!("menu.split.hide-pane")));
         } else {
             let at = gr.tabs.position(w).map_or(1, |i| i.min(98) as u8 + 1);
-            items.push(Item::Do(Choice::Run(Call::with(Id::AddPane, Arg::Place(at))), "Show this tab too".into()));
+            items.push(Item::Do(
+                Choice::Run(Call::with(Id::AddPane, Arg::Place(at))),
+                tr!("menu.split.show-too").into(),
+            ));
         }
         let more = others();
         if !more.is_empty() && gr.shows(w) {
-            items.push(sub("Show another tab beside", more));
+            items.push(sub(tr!("menu.split.show-beside"), more));
         }
         items.extend([
             Item::Line,
-            run(Id::SwapPanes, "Swap the panes"),
-            run(Id::EqualPanes, "Same size for all"),
-            run(Id::RotatePanes, if s.axis() == Axis::Row { "One above the other" } else { "Side by side" }),
-            Item::Option(Choice::Run(Id::ExpandPane.into()), "Expand the pane in use".into(), s.is_expanded()),
+            run(Id::SwapPanes, tr!("menu.split.swap")),
+            run(Id::EqualPanes, tr!("menu.split.equal")),
+            run(Id::RotatePanes, if s.axis() == Axis::Row { tr!("menu.split.down") } else { tr!("menu.split.across") }),
+            Item::Option(Choice::Run(Id::ExpandPane.into()), tr!("menu.split.expand").into(), s.is_expanded()),
             Item::Line,
-            run(Id::CloseSplit, "Show one tab at a time"),
+            run(Id::CloseSplit, tr!("menu.split.close")),
         ]);
         items
     }
 
     fn space_items(&self, g: usize, known: Id, new: Id) -> Vec<Item> {
         if !self.spaces_ok {
-            let retry = Item::Do(Choice::RetrySpaces, "Try again".into());
-            return vec![Item::Off("Virtual desktops do not respond"), retry];
+            let retry = Item::Do(Choice::RetrySpaces, tr!("common.try-again").into());
+            return vec![Item::Off(tr!("menu.no-answer")), retry];
         }
         let mut items = Vec::new();
         for d in self.layout.iter().flat_map(Layout::desktops) {
@@ -588,7 +573,7 @@ impl App {
         if !items.is_empty() {
             items.push(Item::Line);
         }
-        items.push(Item::Do(Choice::Run(new.into()), "New Space".into()));
+        items.push(Item::Do(Choice::Run(new.into()), tr!("menu.move.new-space").into()));
         items
     }
 
@@ -710,6 +695,9 @@ impl App {
         if self.settings.inputs != before.inputs || self.settings.bindings() != before.bindings() {
             self.watch_pointer();
         }
+        if self.settings.language != before.language {
+            self.change_language();
+        }
         self.theme = Theme::current(self.settings.theme);
         for g in 0..self.groups.len() {
             self.restance(g);
@@ -723,7 +711,7 @@ impl App {
             Ok(()) => self.diary.note(if on { "starts with Windows" } else { "no longer starts with Windows" }),
             Err(e) => {
                 self.diary.note(&format!("start with Windows not changed: {e}"));
-                self.notify("Windows refused to change what starts with it.");
+                self.notify(tr!("menu.startup-refused"));
             }
         }
     }
@@ -739,7 +727,7 @@ impl App {
             ..Default::default()
         };
         let here = self.layout.as_ref().filter(|l| l.desktops().len() > 1).and_then(|l| l.label(l.current()));
-        fill(&mut d.szTip, &here.map_or_else(|| "TabSpace".to_owned(), |h| format!("TabSpace: {h}")));
+        fill(&mut d.szTip, &here.map_or_else(|| "TabSpace".to_owned(), |h| tr!("menu.tray-tip", hint = h)));
         d
     }
 
@@ -781,7 +769,7 @@ fn tint_word(t: Option<Tint>) -> &'static str {
 
 /// Every color, and none.
 fn tints(now: Option<Tint>, choice: fn(Option<Tint>) -> Choice) -> Vec<Item> {
-    let mut items = vec![Item::Option(choice(None), "None".into(), now.is_none()), Item::Line];
+    let mut items = vec![Item::Option(choice(None), tr!("look.color.none").into(), now.is_none()), Item::Line];
     items.extend(Tint::ALL.map(|(name, t)| Item::Option(choice(Some(t)), capital(name), now == Some(t))));
     items
 }

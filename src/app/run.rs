@@ -10,6 +10,7 @@ use crate::model::command::{Arg, Call, GroupRef, Id, Needs, Takes};
 use crate::model::restore::Options;
 use crate::model::split::Axis;
 use crate::model::switcher::Go;
+use crate::model::text;
 use crate::platform::identity;
 use crate::platform::window::Identity;
 use choosing::{By, Which};
@@ -75,7 +76,7 @@ fn no<T>(why: &str) -> Result<T, String> {
 fn word(arg: Option<&Arg>) -> Result<&str, String> {
     match arg {
         Some(Arg::Word(w)) => Ok(w),
-        _ => no("Something must be chosen first."),
+        _ => no(tr!("choose.something-first")),
     }
 }
 
@@ -101,10 +102,10 @@ impl App {
     }
 
     fn target(&self, ctx: &Context) -> Result<Target, String> {
-        let Some(gid) = ctx.gid else { return no("The window in front is not in a group.") };
-        let Some(g) = self.index(gid) else { return no("This group is gone.") };
+        let Some(gid) = ctx.gid else { return no(tr!("groups.not-in-one")) };
+        let Some(g) = self.index(gid) else { return no(tr!("groups.gone")) };
         let there = |i: &Identity| i.verified() && self.group_of(i.win) == Some(g);
-        let Some(tab) = ctx.tab.filter(there) else { return no("This tab is gone.") };
+        let Some(tab) = ctx.tab.filter(there) else { return no(tr!("tabs.gone")) };
         // In Mission Control, tabs of several groups may be chosen together.
         let too = |i: &&Identity| there(i) || self.overview.is_some() && i.verified();
         let wins = ctx.chosen.iter().filter(too).map(|i| i.win).collect();
@@ -113,15 +114,17 @@ impl App {
 
     /// Whether a command could run now, or why not, in words for the user. Changes nothing.
     pub(super) fn can(&self, id: Id, ctx: &Context) -> Result<(), String> {
-        const NO_SPACES: &str = "Windows does not answer about its virtual desktops.";
+        fn no_spaces() -> &'static str {
+            tr!("spaces.windows-silent")
+        }
         let c = id.get();
         let group = matches!(c.needs, Needs::Group | Needs::GroupAndSpaces | Needs::ChosenTabs);
         let t = if group { Some(self.target(ctx)?) } else { None };
         if matches!(c.needs, Needs::Spaces | Needs::GroupAndSpaces) && (!self.spaces_ok || self.layout.is_none()) {
-            return no(NO_SPACES);
+            return no(no_spaces());
         }
         if c.needs == Needs::ChosenTabs && t.as_ref().is_some_and(|t| t.wins.len() < 2) {
-            return no("Choose several tabs first: Ctrl or Shift, and a click.");
+            return no(tr!("tabs.choose-several"));
         }
         if c.name.starts_with("screen-spaces.")
             && let Some(why) = self.local_trouble(id)
@@ -133,33 +136,33 @@ impl App {
         let step = |by: isize| self.space_beside(by).is_none();
         let why = match id {
             Id::SplitTabs if t.as_ref().is_some_and(|t| self.whole(t.g, &t.wins)) => {
-                "All the tabs are chosen: nothing would change."
+                tr!("tabs.all-chosen")
             }
             Id::CloseOthers if t.as_ref().is_some_and(|t| self.meant(Which::Others, t.w).is_empty()) => {
-                "There is no other tab, apart from the pinned ones."
+                tr!("tabs.no-other")
             }
-            Id::TabsToGroup | Id::MergeGroup if g.is_some_and(alone) => "There is no other group in this Space.",
+            Id::TabsToGroup | Id::MergeGroup if g.is_some_and(alone) => tr!("groups.no-other-in-space"),
             Id::GroupToSpace | Id::GroupToNewSpace | Id::TabsToSpace | Id::TabsToNewSpace
                 if g.is_some_and(|g| self.is_busy(g)) =>
             {
-                "This group is still moving."
+                tr!("groups.moving")
             }
-            Id::ShowBar if g.is_some_and(|g| !self.groups[g].unfolds()) => "The tabs of this group do not hide.",
-            Id::Reform if self.dissolved.is_none() => "No group was dissolved since TabSpace started.",
-            Id::ActivateGroup if self.groups.is_empty() => "There is no group.",
-            Id::NextSpace if step(1) => "This is the last Space.",
-            Id::PreviousSpace if step(-1) => "This is the first Space.",
-            Id::RestoreWorkspace | Id::PreviewWorkspace if self.is_restoring() => "A workspace is being restored.",
-            Id::CancelRestoration if !self.is_restoring() => "No workspace is being restored.",
-            Id::UndoRestoration if self.undo.is_empty() || self.is_restoring() => "There is no restoration to undo.",
-            Id::PauseRules if !self.auto.rules.iter().any(|r| r.on) => "There is no active rule.",
+            Id::ShowBar if g.is_some_and(|g| !self.groups[g].unfolds()) => tr!("groups.bar-not-hidden"),
+            Id::Reform if self.dissolved.is_none() => tr!("groups.none-dissolved"),
+            Id::ActivateGroup if self.groups.is_empty() => tr!("groups.none"),
+            Id::NextSpace if step(1) => tr!("spaces.last"),
+            Id::PreviousSpace if step(-1) => tr!("spaces.first"),
+            Id::RestoreWorkspace | Id::PreviewWorkspace if self.is_restoring() => tr!("workspaces.being-restored"),
+            Id::CancelRestoration if !self.is_restoring() => tr!("workspaces.none-being-restored"),
+            Id::UndoRestoration if self.undo.is_empty() || self.is_restoring() => tr!("workspaces.nothing-to-undo"),
+            Id::PauseRules if !self.auto.rules.iter().any(|r| r.on) => tr!("rules.none-active"),
             Id::LastGroup | Id::NextGroup | Id::PreviousGroup if self.last_group().is_none() => {
-                "There is no other group here."
+                tr!("groups.no-other")
             }
             Id::RemovePane
                 if t.as_ref().is_some_and(|t| self.groups[t.g].split.as_ref().is_some_and(|s| !s.holds(t.w))) =>
             {
-                "This tab is not visible."
+                tr!("panes.not-visible")
             }
             Id::RemovePane
             | Id::CloseSplit
@@ -171,13 +174,13 @@ impl App {
             | Id::ExpandPane
                 if g.is_some_and(|g| self.groups[g].split.is_none()) =>
             {
-                panes::ONE
+                panes::one()
             }
             Id::SplitAcross | Id::SplitDown | Id::AddPane if g.is_some_and(|g| self.groups[g].tabs.len() < 2) => {
-                "This group has only one tab."
+                tr!("panes.only-one-tab")
             }
-            Id::AddPane if g.is_some_and(|g| self.candidate(g).is_none()) => "Every tab that can be shown is visible.",
-            Id::HoldInputs if !self.has_inputs() => "No corner, edge or gesture is in use.",
+            Id::AddPane if g.is_some_and(|g| self.candidate(g).is_none()) => tr!("panes.all-visible"),
+            Id::HoldInputs if !self.has_inputs() => tr!("inputs.none-in-use"),
             _ => return Ok(()),
         };
         no(why)
@@ -201,9 +204,9 @@ impl App {
         let all: Vec<usize> = (0..self.groups.len()).collect();
         match all.iter().filter(named).collect::<Vec<_>>()[..] {
             [g] => Ok(*g),
-            [] if r.name.is_empty() => no("This group is not open any more."),
-            [] => Err(format!("The group \u{201c}{}\u{201d} is not open.", r.name)),
-            _ => Err(format!("Several groups are named \u{201c}{}\u{201d}.", r.name)),
+            [] if r.name.is_empty() => no(tr!("groups.not-open")),
+            [] => Err(tr!("groups.named-not-open", name = r.name)),
+            _ => Err(tr!("groups.several-named", name = r.name)),
         }
     }
 
@@ -211,11 +214,7 @@ impl App {
         let all: Vec<(u128, &str)> =
             self.layout.iter().flat_map(Layout::desktops).map(|d| (d.id, d.name.as_str())).collect();
         session::Space { id, name: name.to_owned() }.find(&all).ok_or_else(|| {
-            if name.is_empty() {
-                "This Space does not exist any more.".into()
-            } else {
-                format!("The Space \u{201c}{name}\u{201d} does not exist any more.")
-            }
+            if name.is_empty() { tr!("spaces.gone").into() } else { tr!("spaces.named-gone", name = name) }
         })
     }
 
@@ -230,28 +229,28 @@ impl App {
             all.retain(called);
         }
         let found = all.iter().find(|w| tabs.is_pinned(**w)).or(all.first()).copied();
-        found.ok_or_else(|| "This tab is not open in its group.".into())
+        found.ok_or_else(|| tr!("tabs.not-open").into())
     }
 
     fn space_arg(&self, arg: Option<&Arg>) -> Result<u128, String> {
         match arg {
             Some(Arg::Space { id, name }) => self.find_space(*id, name),
-            _ => no("A Space must be chosen first."),
+            _ => no(tr!("choose.space-first")),
         }
     }
 
     fn group_arg(&self, arg: Option<&Arg>) -> Result<usize, String> {
         match arg {
             Some(Arg::Group(r)) => self.find_group(r),
-            _ => no("A group must be chosen first."),
+            _ => no(tr!("choose.group-first")),
         }
     }
 
     /// Another group that can share a frame with group `g`.
     fn other_group(&self, arg: Option<&Arg>, g: usize) -> Result<u32, String> {
         match self.group_arg(arg)? {
-            o if o == g => no("This is the same group."),
-            o if !self.same_space(o, g) => no("This group is on another Space."),
+            o if o == g => no(tr!("groups.same")),
+            o if !self.same_space(o, g) => no(tr!("groups.other-space")),
             o => Ok(self.groups[o].id),
         }
     }
@@ -259,8 +258,8 @@ impl App {
     fn workspace_arg(arg: Option<&Arg>) -> Result<String, String> {
         match arg {
             Some(Arg::Workspace(stem)) if profiles::exists(stem) => Ok(stem.clone()),
-            Some(_) => no("This workspace was deleted."),
-            None => no("A workspace must be chosen first."),
+            Some(_) => no(tr!("workspaces.deleted")),
+            None => no(tr!("choose.workspace-first")),
         }
     }
 
@@ -306,7 +305,7 @@ impl App {
                 self.open_palette(Some(call.id), Some(ctx.clone()));
                 return Ok(Outcome::Started);
             }
-            return Err(format!("A {} must be chosen first.", c.takes.title()));
+            return Err(text::of("choose.first", c.takes.kind()).into());
         }
         let ran = self.perform(call, ctx);
         self.note(&format!("command {} by {by:?}: {}", call.id, if ran.is_ok() { "done" } else { "refused" }));
@@ -322,15 +321,15 @@ impl App {
             Id::PreviousTab => self.step(target?.g, Step::Previous),
             Id::LastTab => self.recent_tab(target?.g),
             Id::GoToTab => {
-                let Some(Arg::Place(n)) = arg else { return no("The number of a tab must be given.") };
+                let Some(Arg::Place(n)) = arg else { return no(tr!("choose.tab-number")) };
                 let g = target?.g;
                 let Some(&w) = self.groups[g].tabs.items().get(usize::from(*n) - 1) else {
-                    return Err(format!("This group has no tab number {n}."));
+                    return Err(tr!("tabs.no-number", number = n));
                 };
                 self.select(g, w);
             }
             Id::ActivateTab => {
-                let Some(Arg::Tab { group, app, name }) = arg else { return no("A tab must be chosen first.") };
+                let Some(Arg::Tab { group, app, name }) = arg else { return no(tr!("choose.tab-first")) };
                 let w = self.find_tab(group, app, name)?;
                 return self.go_to_window(w);
             }
@@ -404,10 +403,10 @@ impl App {
             Id::AddWindows => self.open_picker(Some(self.groups[target?.g].id), &[]),
             Id::OpenInGroup => {
                 let g = target?.g;
-                let Some(Arg::Application(key)) = arg else { return no("An application must be chosen first.") };
+                let Some(Arg::Application(key)) = arg else { return no(tr!("choose.application-first")) };
                 let (here, others) = self.known_apps(g);
                 let known = here.into_iter().chain(others).find(|a| a.id.key().as_ref() == Some(key));
-                let Some(app) = known else { return no("This application is not one of those offered.") };
+                let Some(app) = known else { return no(tr!("choose.application-not-offered")) };
                 self.open_in(self.groups[g].id, app);
             }
             Id::RenameGroup if self.overview.is_some() => self.overview_rename(None),
@@ -420,7 +419,7 @@ impl App {
             Id::GroupToSpace => {
                 let (g, to) = (target?.g, self.space_arg(arg)?);
                 if self.groups[g].space == to {
-                    return no("The group is already there.");
+                    return no(tr!("groups.already-there"));
                 }
                 self.send_to_space(g, Destination::Known(to));
             }
@@ -448,13 +447,13 @@ impl App {
                 }
             }
             Id::AddPane => {
-                let Some(Arg::Place(n)) = arg else { return no("The number of a tab must be given.") };
+                let Some(Arg::Place(n)) = arg else { return no(tr!("choose.tab-number")) };
                 let g = target?.g;
                 let Some(&w) = self.groups[g].tabs.items().get(usize::from(*n) - 1) else {
-                    return Err(format!("This group has no tab number {n}."));
+                    return Err(tr!("tabs.no-number", number = n));
                 };
                 if self.groups[g].shows(w) {
-                    return no("This tab is visible already.");
+                    return no(tr!("panes.visible-already"));
                 }
                 self.add_pane(g, Some(w))?;
             }
@@ -579,37 +578,37 @@ impl App {
             Id::ForgetRecent => self.forget_recent(),
             Id::ScreenSpaces => self.open_manager(Page::Screens),
             Id::Integration => self.open_manager(Page::Integration),
+            Id::Language => {
+                self.languages = language_page::offered();
+                self.open_manager(Page::Language);
+            }
             Id::ToggleTaskbar => {
                 self.set(|s| s.taskbar = !s.taskbar);
                 self.refresh_manager();
                 self.say(if self.settings.taskbar {
-                    "Each group has one button in the taskbar."
+                    tr!("integration.said.taskbar-on")
                 } else {
-                    "Each window has its own button in the taskbar again."
+                    tr!("integration.said.taskbar-off")
                 });
             }
             Id::NoIntegration => {
                 self.change_integration(integration::Change::Nothing);
-                self.say("Alt+Tab, the taskbar and the Spaces are the ones of Windows again.");
+                self.say(tr!("integration.said.all-back"));
             }
             Id::ToggleAltTab => {
                 self.set(|s| s.alt_tab = !s.alt_tab);
                 self.refresh_manager();
                 self.say(match (self.settings.alt_tab, self.alt_tab.is_some()) {
-                    (true, true) => "Alt+Tab now goes through the groups.",
-                    (true, false) => "Windows refused: Alt+Tab is still its own.",
-                    _ => "Alt+Tab is the one of Windows again.",
+                    (true, true) => tr!("integration.said.alt-tab-on"),
+                    (true, false) => tr!("integration.alt-tab.refused"),
+                    _ => tr!("integration.said.alt-tab-off"),
                 });
             }
             Id::Shortcuts => self.open_manager(Page::Keys),
             Id::Inputs => self.open_manager(Page::Inputs),
             Id::HoldInputs => {
                 self.pause_inputs(!self.pointing.paused);
-                let said = if self.pointing.paused {
-                    "The corners, edges and gestures are paused."
-                } else {
-                    "The corners, edges and gestures work again."
-                };
+                let said = if self.pointing.paused { tr!("inputs.said.paused") } else { tr!("inputs.said.resumed") };
                 self.say(said);
             }
         }
@@ -618,7 +617,7 @@ impl App {
 
     /// Brings a window to the front, with its group, wherever it is.
     pub(super) fn go_to_window(&mut self, w: Win) -> Ran {
-        let Some(id) = Identity::of(w) else { return no("This window is gone.") };
+        let Some(id) = Identity::of(w) else { return no(tr!("windows.gone")) };
         let space = self.group_of(w).map_or(0, |g| self.groups[g].space);
         if space != 0 && space != self.here() && self.spaces_ok {
             // First the Space, then the window: Windows would go there too, but with whatever was last in front.

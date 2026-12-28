@@ -226,7 +226,7 @@ impl App {
             }
             _ => {
                 let Some(stem) = self.named_profile(&name) else {
-                    return self.notify("There is no workspace with this name.");
+                    return self.notify(tr!("workspaces.no-such-name"));
                 };
                 match verb {
                     "restore" | "preview" => self.survey(Need::Restore { stem, options, now: verb == "restore" }),

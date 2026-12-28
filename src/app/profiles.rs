@@ -147,7 +147,7 @@ impl App {
         match read_file(&path_of(stem), Origin::Local) {
             Ok(p) => Some(p),
             Err(e) => {
-                self.notify(&format!("This workspace could not be read: {e}."));
+                self.notify(&tr!("workspaces.unreadable", why = e));
                 None
             }
         }
@@ -156,7 +156,7 @@ impl App {
     /// Writes a profile, in its own file or in a new one with a name that no other has.
     pub(super) fn keep(&mut self, stem: Option<&str>, mut p: Profile) {
         if p.apps() == 0 {
-            return self.notify("There is no window to save here.");
+            return self.notify(tr!("workspaces.nothing-to-save"));
         }
         let (all, _) = shelf();
         let others: Vec<&str> =
@@ -171,7 +171,7 @@ impl App {
             }
             Err(e) => {
                 self.diary.note(&format!("workspace cannot be saved: {e}"));
-                self.notify("The workspace could not be saved.");
+                self.notify(tr!("workspaces.not-saved"));
             }
         }
     }
@@ -194,7 +194,7 @@ impl App {
     pub(super) fn delete_profile(&mut self, stem: &str) {
         if let Err(e) = fs::remove_file(path_of(stem)) {
             self.diary.note(&format!("workspace cannot be deleted: {e}"));
-            self.notify("The workspace could not be deleted.");
+            self.notify(tr!("workspaces.not-deleted"));
         }
         if !exists(stem) {
             // Its shortcuts go with it: the next workspace of this name is another one.
@@ -213,7 +213,7 @@ impl App {
     pub(super) fn import(&mut self, path: &Path) {
         match read_file(path, Origin::Imported) {
             Ok(p) => self.keep(None, p),
-            Err(e) => self.notify(&format!("Nothing was imported: {e}.")),
+            Err(e) => self.notify(&tr!("workspaces.not-imported", why = e)),
         }
     }
 
@@ -221,7 +221,7 @@ impl App {
         let Some(p) = self.stored(stem) else { return };
         if let Err(e) = fs::write(to, p.for_export().to_text()) {
             self.diary.note(&format!("workspace cannot be exported: {:?}", e.kind()));
-            self.notify("The workspace could not be exported there.");
+            self.notify(tr!("workspaces.not-exported"));
         }
     }
 
@@ -328,7 +328,7 @@ impl App {
             }
         }
         if found == 0 {
-            return self.notify("Nothing of this workspace is open: it stays as it was.");
+            return self.notify(tr!("workspaces.nothing-open"));
         }
         // The user had said not to start these.
         for a in p.rooms.iter_mut().flat_map(|r| &mut r.sets).flat_map(|s| &mut s.apps) {

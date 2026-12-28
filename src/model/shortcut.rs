@@ -35,38 +35,38 @@ const F1: u16 = 0x70;
 /// Shortcuts that Windows keeps for itself, and what it does with them. Not all of them: Windows refuses the others when they
 /// are asked for.
 const KEPT: [(&str, &str); 32] = [
-    ("F12", "it is the key of the debuggers"),
-    ("Alt+F4", "they close a window"),
-    ("Alt+Space", "they open the menu of a window"),
-    ("Alt+Tab", "they go through the windows"),
-    ("Alt+Shift+Tab", "they go through the windows"),
-    ("Ctrl+Alt+Tab", "they go through the windows"),
-    ("Ctrl+Alt+Delete", "they open its security screen"),
-    ("Win+Tab", "they show the desktops"),
-    ("Win+L", "they lock the computer"),
-    ("Win+D", "they show the desktop"),
-    ("Win+M", "they minimize the windows"),
-    ("Win+E", "they open the files"),
-    ("Win+R", "they run a program"),
-    ("Win+I", "they open its settings"),
-    ("Win+S", "they search"),
-    ("Win+Q", "they search"),
-    ("Win+X", "they open a menu of Windows"),
-    ("Win+V", "they open the clipboard"),
-    ("Win+A", "they open its quick settings"),
-    ("Win+N", "they open the notifications"),
-    ("Win+P", "they choose the screens"),
-    ("Win+Space", "they change the language of the keyboard"),
-    ("Win+Left", "they place a window"),
-    ("Win+Right", "they place a window"),
-    ("Win+Up", "they place a window"),
-    ("Win+Down", "they place a window"),
-    ("Shift+Win+Left", "they move a window to another screen"),
-    ("Shift+Win+Right", "they move a window to another screen"),
-    ("Shift+Win+S", "they capture the screen"),
-    ("Ctrl+Win+Left", "they change of desktop"),
-    ("Ctrl+Win+Right", "they change of desktop"),
-    ("Ctrl+Win+D", "they create a desktop"),
+    ("F12", "shortcuts.windows.debuggers"),
+    ("Alt+F4", "shortcuts.windows.close"),
+    ("Alt+Space", "shortcuts.windows.window-menu"),
+    ("Alt+Tab", "shortcuts.windows.go-through"),
+    ("Alt+Shift+Tab", "shortcuts.windows.go-through"),
+    ("Ctrl+Alt+Tab", "shortcuts.windows.go-through"),
+    ("Ctrl+Alt+Delete", "shortcuts.windows.security"),
+    ("Win+Tab", "shortcuts.windows.desktops"),
+    ("Win+L", "shortcuts.windows.lock"),
+    ("Win+D", "shortcuts.windows.show-desktop"),
+    ("Win+M", "shortcuts.windows.minimize"),
+    ("Win+E", "shortcuts.windows.files"),
+    ("Win+R", "shortcuts.windows.run"),
+    ("Win+I", "shortcuts.windows.settings"),
+    ("Win+S", "shortcuts.windows.search"),
+    ("Win+Q", "shortcuts.windows.search"),
+    ("Win+X", "shortcuts.windows.menu"),
+    ("Win+V", "shortcuts.windows.clipboard"),
+    ("Win+A", "shortcuts.windows.quick-settings"),
+    ("Win+N", "shortcuts.windows.notifications"),
+    ("Win+P", "shortcuts.windows.screens"),
+    ("Win+Space", "shortcuts.windows.keyboard"),
+    ("Win+Left", "shortcuts.windows.place"),
+    ("Win+Right", "shortcuts.windows.place"),
+    ("Win+Up", "shortcuts.windows.place"),
+    ("Win+Down", "shortcuts.windows.place"),
+    ("Shift+Win+Left", "shortcuts.windows.other-screen"),
+    ("Shift+Win+Right", "shortcuts.windows.other-screen"),
+    ("Shift+Win+S", "shortcuts.windows.capture"),
+    ("Ctrl+Win+Left", "shortcuts.windows.change-desktop"),
+    ("Ctrl+Win+Right", "shortcuts.windows.change-desktop"),
+    ("Ctrl+Win+D", "shortcuts.windows.new-desktop"),
 ];
 
 /// What the keys pressed so far mean.
@@ -126,19 +126,17 @@ impl Shortcut {
         let s = Self { ctrl: held.ctrl, alt: held.alt, shift: held.shift, win: held.win, key: vk };
         let letter = u8::try_from(vk).is_ok_and(|c| c.is_ascii_digit() || c.is_ascii_uppercase());
         if !letter && !s.is_function() && !NAMED.iter().any(|(_, k)| *k == vk) {
-            return Pressed::Wrong(
-                "Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.",
-            );
+            return Pressed::Wrong(tr!("shortcuts.fault.key"));
         }
-        if s.is_whole() { Pressed::Keys(s) } else { Pressed::Wrong("Hold Ctrl, Alt or Windows with it.") }
+        if s.is_whole() { Pressed::Keys(s) } else { Pressed::Wrong(tr!("shortcuts.fault.modifier")) }
     }
 
     /// What Windows does with these keys, if it is known to keep them.
     pub fn kept_by_windows(&self) -> Option<&'static str> {
         if self.win && !self.ctrl && !self.alt && !self.shift && (0x30..=0x39).contains(&self.key) {
-            return Some("they open the applications of the taskbar");
+            return Some(tr!("shortcuts.windows.taskbar"));
         }
-        KEPT.iter().find(|k| Self::parse(k.0) == Some(*self)).map(|k| k.1)
+        KEPT.iter().find(|k| Self::parse(k.0) == Some(*self)).map(|k| super::text::text(k.1))
     }
 
     /// Keys of a kind that applications use for themselves: copy, print, search, underlined letters of the menus.

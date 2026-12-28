@@ -3,6 +3,7 @@
 use super::*;
 use crate::model::command::{Care, Takes};
 use crate::model::line::{self, Cell, Code, List, Request, What};
+use crate::model::text;
 use crate::platform::ask;
 use overview::shown_name;
 use run::{Context, Outcome};
@@ -16,7 +17,12 @@ impl App {
         }
         let words: Vec<String> = text.split(line::SPLIT).map(str::to_owned).collect();
         let (code, text, menu) = match line::parse(&words) {
-            Ok(request) => self.answered(&request),
+            Ok(request) => {
+                text::record(request.json);
+                let answer = self.answered(&request);
+                text::record(false);
+                answer
+            }
             Err(why) => (Code::Usage, why, None),
         };
         ask::answer(from, code, &text);
@@ -27,7 +33,9 @@ impl App {
         let (id, target, only) = match &r.what {
             What::Commands(of) => return (Code::Done, line::commands(*of, r.json), None),
             What::Help(id) => return (Code::Done, line::help(*id, r.json), None),
-            What::Version | What::Usage => return (Code::Done, line::USAGE.into(), None),
+            What::Version | What::Usage | What::Languages | What::CheckLanguage(_) | What::NewLanguage(..) => {
+                return (Code::Done, line::usage(), None);
+            }
             What::List(list) => {
                 self.sweep();
                 self.layout = Layout::read();
@@ -36,9 +44,12 @@ impl App {
             What::Check(id, target) => (*id, target, true),
             What::Run(id, target) => (*id, target, false),
         };
-        let said = |code, what: &str, text: &str, menu| (code, line::result(r.json, what, text), menu);
+        let said = |code, what: &str, text: &str, menu| {
+            let text = if r.json { text::english_of(text) } else { text.to_owned() };
+            (code, line::result(r.json, what, &text), menu)
+        };
         if id.get().care == Care::Deliberate && !r.yes && !only {
-            return said(Code::Unconfirmed, "unconfirmed", "This closes something: add --yes to confirm.", None);
+            return said(Code::Unconfirmed, "unconfirmed", tr!("cli.unconfirmed"), None);
         }
         self.sweep();
         self.layout = Layout::read();
@@ -49,18 +60,18 @@ impl App {
         });
         if only {
             return match call {
-                Ok(_) => said(Code::Done, "available", "It can run now.", None),
+                Ok(_) => said(Code::Done, "available", tr!("cli.available"), None),
                 Err(why) => said(Code::Refused, "refused", &why, None),
             };
         }
         match call.and_then(|(call, ctx)| self.run(&call, &ctx, Source::Line)) {
             Ok(Outcome::Done) if matches!(id, Id::ActivateGroup | Id::ActivateTab) && self.front_group().is_none() => {
                 // Windows lets a program do it only on behalf of the one in use.
-                said(Code::Done, "done", "Done, but Windows kept another window in front.", None)
+                said(Code::Done, "done", tr!("cli.done-behind"), None)
             }
-            Ok(Outcome::Done) => said(Code::Done, "done", "Done.", None),
-            Ok(Outcome::Started) => said(Code::Done, "started", "Started. It goes on by itself.", None),
-            Ok(Outcome::Ask(menu)) => said(Code::Done, "asking", "TabSpace asks a question on the screen.", Some(menu)),
+            Ok(Outcome::Done) => said(Code::Done, "done", tr!("cli.done"), None),
+            Ok(Outcome::Started) => said(Code::Done, "started", tr!("cli.started"), None),
+            Ok(Outcome::Ask(menu)) => said(Code::Done, "asking", tr!("cli.asking"), Some(menu)),
             Err(why) => said(Code::Refused, "refused", &why, None),
         }
     }
@@ -81,7 +92,7 @@ impl App {
         let takes = id.get().takes;
         let from = match takes {
             Takes::Nothing | Takes::Place | Takes::Word(_) => {
-                return Arg::parse(takes, text).ok_or_else(|| "This is not one of the choices.".into());
+                return Arg::parse(takes, text).ok_or_else(|| tr!("cli.not-a-choice").into());
             }
             Takes::Space => {
                 let all: Vec<_> = self.layout.iter().flat_map(Layout::desktops).collect();
@@ -177,7 +188,7 @@ impl App {
             }
         };
         if rows.is_empty() && !r.json {
-            return "There is none.".into();
+            return tr!("common.there-is-none").into();
         }
         line::table(&heads, &rows, r.json)
     }

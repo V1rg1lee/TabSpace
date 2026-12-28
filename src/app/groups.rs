@@ -26,9 +26,9 @@ pub(super) enum Refusal {
 impl Refusal {
     fn message(self) -> Option<&'static str> {
         match self {
-            Self::Elevated => Some("This application runs as administrator: Windows does not allow moving it."),
-            Self::Excluded => Some("This application is in the list of excluded applications."),
-            Self::NoJournal => Some("The recovery journal could not be written: no window was changed."),
+            Self::Elevated => Some(tr!("windows.is-administrator")),
+            Self::Excluded => Some(tr!("windows.is-excluded")),
+            Self::NoJournal => Some(tr!("recovery.journal-refused-nothing-changed")),
             Self::Gone | Self::NotAWindow | Self::AlreadyGrouped | Self::NotForTests => None,
         }
     }
@@ -126,7 +126,7 @@ impl App {
         }
         match apps.len() {
             0..=2 => apps.join(", "),
-            n => format!("{} and {} more", apps[..2].join(", "), n - 2),
+            n => tr!("groups.applications-and-more", applications = apps[..2].join(", "), count = n - 2),
         }
     }
 
