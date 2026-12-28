@@ -26,15 +26,16 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetAsyncKeyState, GetKeyState, INPUT, INPUT_MOUSE, IsWindowEnabled, SendInput, VK_CONTROL, VK_LBUTTON, VK_LWIN,
     VK_MENU, VK_RBUTTON, VK_RWIN, VK_SHIFT,
 };
+use windows_sys::Win32::UI::Shell::{QUNS_RUNNING_D3D_FULL_SCREEN, SHQueryUserNotificationState};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_ENABLEDPOPUP, GW_HWNDPREV,
-    GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow,
-    GetGUIThreadInfo, GetMessagePos, GetShellWindow, GetSystemMetrics, GetWindow, GetWindowLongPtrW,
-    GetWindowPlacement, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON, HWND_NOTOPMOST, HWND_TOP,
-    HWND_TOPMOST, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, MINMAXINFO,
-    PostMessageW, SC_CLOSE, SM_CXMAXTRACK, SM_CXMINTRACK, SM_CYMAXTRACK, SM_CYMINTRACK, SMTO_ABORTIFHUNG,
-    SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE,
-    SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW,
+    EnumWindows, GA_ROOT, GA_ROOTOWNER, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_ENABLEDPOPUP,
+    GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos,
+    GetForegroundWindow, GetGUIThreadInfo, GetMessagePos, GetShellWindow, GetSystemMetrics, GetWindow,
+    GetWindowLongPtrW, GetWindowPlacement, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON,
+    HWND_NOTOPMOST, HWND_TOP, HWND_TOPMOST, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible,
+    IsZoomed, MINMAXINFO, PostMessageW, SC_CLOSE, SM_CXMAXTRACK, SM_CXMINTRACK, SM_CYMAXTRACK, SM_CYMINTRACK,
+    SMTO_ABORTIFHUNG, SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW,
     SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync,
     WINDOWPLACEMENT, WM_GETICON, WM_GETMINMAXINFO, WM_NULL, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION,
     WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_THICKFRAME,
@@ -391,6 +392,11 @@ impl Win {
     pub fn unminimize(self) {
         self.show_async(SW_SHOWNOACTIVATE);
     }
+    /// The window that this one belongs to in the end, or itself.
+    pub fn root_owner(self) -> Self {
+        // SAFETY: an invalid window gives null.
+        Self::from_hwnd(unsafe { GetAncestor(self.hwnd(), GA_ROOTOWNER) })
+    }
     /// The dialog box that keeps this window from answering, or the window itself.
     ///
     /// Windows goes there after a click on a disabled window, but not when a program asks for that window: the keyboard
@@ -560,6 +566,14 @@ fn integrity(process: HANDLE) -> Option<u32> {
         let last = u32::from(*GetSidSubAuthorityCount(sid)).checked_sub(1)?;
         Some(*GetSidSubAuthority(sid, last))
     }
+}
+
+/// True while a game has a screen for itself alone. Windows does not say which window it is.
+pub fn exclusive_full_screen() -> bool {
+    let mut state = 0;
+    // SAFETY: Windows only writes one number into a variable of ours.
+    let read = unsafe { SHQueryUserNotificationState(&mut state) } >= 0;
+    read && state == QUNS_RUNNING_D3D_FULL_SCREEN
 }
 
 /// True if the process has more rights than we do: Windows will not let us move its windows.
@@ -738,6 +752,24 @@ fn applications_somewhere() -> Vec<Win> {
     unsafe { EnumWindows(Some(each), (&raw mut out) as LPARAM) };
     let me = std::process::id();
     out.retain(|w| w.owner_ids().0 != me);
+    out
+}
+
+/// Visible windows that belong to one of these without being one of them: dialogs, palettes of tools.
+pub fn belongings(of: &[Win]) -> Vec<Win> {
+    unsafe extern "system" fn each(h: HWND, out: LPARAM) -> i32 {
+        // SAFETY: `out` is the Vec given to EnumWindows below, alive during the whole call.
+        let out = unsafe { &mut *(out as *mut Vec<Win>) };
+        let w = Win::from_hwnd(h);
+        if w.visible() && w.owner().is_some() {
+            out.push(w);
+        }
+        1
+    }
+    let mut out: Vec<Win> = Vec::new();
+    // SAFETY: EnumWindows is synchronous, `out` outlives the call.
+    unsafe { EnumWindows(Some(each), (&raw mut out) as LPARAM) };
+    out.retain(|w| !of.contains(w) && of.contains(&w.root_owner()));
     out
 }
 

@@ -53,10 +53,12 @@ mod compare;
 mod demo;
 mod dragging;
 mod experience;
+mod hiding;
 mod mission;
 mod movement;
 mod pointing;
 mod reliability;
+mod screens;
 mod shortcuts;
 mod spaces;
 mod splitting;
@@ -1481,7 +1483,29 @@ fn main() {
         ("integration-cost", switching::integration_cost),
         ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),
+        ("demo-screens", screens::pictures),
         ("space-apps", spaces::applications),
+        ("away-park", hiding::park),
+        ("away-rooms", hiding::rooms),
+        ("away-minimize", hiding::minimize),
+        ("away-hide", hiding::hide),
+        ("away-cloak", hiding::cloak),
+        ("away-desktop", hiding::desktop),
+        ("local-switch", screens::switch),
+        ("local-groups", screens::groups_move),
+        ("local-crash", screens::crash),
+        ("local-screens", screens::screen_lost),
+        ("local-awkward", screens::awkward),
+        ("local-mission", screens::mission_control),
+        ("local-workspace", screens::in_workspace),
+        ("local-full", screens::full_screen),
+        ("local-machine", screens::machine),
+        ("local-page", screens::page),
+        ("local-kinds", screens::kinds),
+        ("local-faults", screens::faults),
+        ("local-measure", screens::measure),
+        ("local-cost", screens::cost),
+        ("local-endurance", screens::endurance),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),
     ];
@@ -1491,7 +1515,7 @@ fn main() {
         println!("FAIL  {w}: no scenario with this name");
         std::process::exit(5);
     }
-    let timing = want.iter().any(|w| ["latency", "compare", "instruments"].contains(&w.as_str()));
+    let timing = want.iter().any(|w| ["latency", "compare", "instruments", "local-measure"].contains(&w.as_str()));
     if !timing {
         // The hook delays every click a little: not during a latency measurement.
         watch_user();

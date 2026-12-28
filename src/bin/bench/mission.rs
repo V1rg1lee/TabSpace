@@ -38,7 +38,7 @@ pub struct Seen {
     pub found: Vec<(isize, Rect)>,
 }
 
-fn middle(r: Rect) -> (i32, i32) {
+pub fn middle(r: Rect) -> (i32, i32) {
     ((r.l + r.r) / 2, (r.t + r.b) / 2)
 }
 
@@ -239,12 +239,12 @@ fn now() -> Result<Seen, String> {
 }
 
 /// Waits until what is shown meets `ok`.
-fn shows(what: &str, ok: impl Fn(&Seen) -> bool) -> Result<Seen, String> {
+pub fn shows(what: &str, ok: impl Fn(&Seen) -> bool) -> Result<Seen, String> {
     ensure!(until(|| seen().is_some_and(|s| ok(&s))), "{what}: {:?}", seen());
     now()
 }
 
-fn click_on(r: Rect) {
+pub fn click_on(r: Rect) {
     let (x, y) = middle(r);
     click(x, y);
 }
@@ -257,7 +257,7 @@ fn write(text: &str) {
 }
 
 /// Takes something from one place to another in small steps. `rest`: time spent there before the release.
-fn carry(from: (i32, i32), to: (i32, i32), rest: u64) {
+pub fn carry(from: (i32, i32), to: (i32, i32), rest: u64) {
     move_to(from.0, from.1);
     pause(40);
     press(from.0, from.1);
@@ -280,7 +280,7 @@ fn vacant(o: &Seen) -> Result<(i32, i32), String> {
     places.find(|p| free(p.0, p.1)).ok_or_else(|| format!("no empty place among the cards: {o:?}"))
 }
 
-fn drop_here() {
+pub fn drop_here() {
     button(MOUSEEVENTF_LEFTUP);
 }
 

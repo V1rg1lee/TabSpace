@@ -23,6 +23,7 @@ pub const MAX_BYTES: usize = 256 * 1024;
 const MAX_SPACES: usize = 32;
 const MAX_SETS: usize = 64;
 const MAX_APPS: usize = 32;
+const MAX_ON_SCREEN: usize = 32;
 /// No screen is larger, and no position is further.
 const FAR: i32 = 100_000;
 
@@ -58,6 +59,37 @@ pub struct Screen {
     pub primary: bool,
 }
 
+/// Space of a screen, made by TabSpace: see `model/board`.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct OnScreen {
+    /// From 1, among those of its screen.
+    pub place: usize,
+    /// It was the one on screen.
+    pub shown: bool,
+    /// Empty if the user gave none.
+    pub name: String,
+}
+
+impl OnScreen {
+    fn read(value: &str) -> Option<Self> {
+        let mut f = value.splitn(3, ' ');
+        let place = f.next()?.parse().ok().filter(|n| (1..=MAX_ON_SCREEN).contains(n))?;
+        let shown = match f.next()? {
+            "shown" => true,
+            "hidden" => false,
+            _ => return None,
+        };
+        Some(Self { place, shown, name: clean_name(f.next().unwrap_or("")) })
+    }
+}
+
+impl fmt::Display for OnScreen {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let text = format!("{} {} {}", self.place, if self.shown { "shown" } else { "hidden" }, clean_name(&self.name));
+        f.write_str(text.trim_end())
+    }
+}
+
 /// A group, or a window of its own when there is a single application.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Set {
@@ -65,6 +97,8 @@ pub struct Set {
     pub look: Look,
     pub frame: Rect,
     pub screen: Screen,
+    /// `None`: saved without them, by an earlier version for instance. It stays on screen.
+    pub on_screen: Option<OnScreen>,
     pub maximized: bool,
     pub active: usize,
     /// Tabs shown at once, by their place in `apps`. `None`: only the active one.
@@ -204,6 +238,10 @@ impl Profile {
                 if !sc.model.is_empty() {
                     let _ = writeln!(s, "model = {}", sc.model);
                 }
+                // Versions before 0.6.0 ignore this line: everything stays on screen.
+                if let Some(o) = &set.on_screen {
+                    let _ = writeln!(s, "screen-space = {o}");
+                }
                 for a in &set.apps {
                     s += "[app]\n";
                     s += &a.id.to_lines();
@@ -321,6 +359,7 @@ impl Profile {
                     "work" => set.screen.work = rect(value).unwrap_or_default(),
                     "dpi" => set.screen.dpi = value.parse().ok().filter(|d| (48..=960).contains(d)).unwrap_or(96),
                     "primary" => set.screen.primary = on,
+                    "screen-space" => set.on_screen = OnScreen::read(value),
                     "model" if value.len() <= 32 && value.bytes().all(|b| b.is_ascii_alphanumeric()) => {
                         value.clone_into(&mut set.screen.model);
                     }
@@ -485,6 +524,7 @@ mod tests {
             look: Look { side: (name == "Web").then_some(Side::Left), ..Look::default() },
             frame: Rect::new(-1900, 60, -40, 1000),
             screen: screen("SAM1047", -1920, 1920, 1080, false),
+            on_screen: (name == "Web").then(|| OnScreen { place: 2, shown: false, name: "Mail and chat".into() }),
             maximized: name == "Web",
             active: 1,
             split: (name == "Editor").then(|| Split::read("column 1:6000 0:4000")).flatten(),
@@ -515,6 +555,20 @@ mod tests {
     fn text_round_trip() {
         let p = sample();
         assert_eq!(Profile::parse(&p.to_text(), Origin::Local), Ok(p));
+    }
+
+    #[test]
+    fn a_space_of_a_screen_is_read_only_if_it_makes_sense() {
+        let of = |text: &str| OnScreen::read(text);
+        assert_eq!(of("1 shown"), Some(OnScreen { place: 1, shown: true, name: String::new() }));
+        assert_eq!(of("3 hidden Mail and chat").map(|o| o.name), Some("Mail and chat".into()));
+        for bad in ["", "0 shown", "2", "2 maybe", "-1 shown", "99999 shown", "x hidden Mail"] {
+            assert_eq!(of(bad), None, "{bad:?}");
+        }
+        // A file of 0.5.4 has no such line.
+        let old = sample().to_text().lines().filter(|l| !l.starts_with("screen-space")).collect::<Vec<_>>().join("\n");
+        let old = Profile::parse(&old, Origin::Local).expect("valid");
+        assert!(old.sets().all(|s| s.on_screen.is_none()) && old.apps() == sample().apps());
     }
 
     #[test]

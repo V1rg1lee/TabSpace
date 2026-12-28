@@ -33,7 +33,7 @@ const LENGTH: f64 = 4.0;
 
 /// One row of the screen, read through GDI. Used because the duplication of the desktop gives black pictures on some
 /// computers. The way [`Way::One`] says what this measure is worth: a single window cannot be apart from itself.
-struct Glance {
+pub struct Glance {
     screen: HDC,
     memory: HDC,
     bitmap: *mut std::ffi::c_void,
@@ -42,7 +42,7 @@ struct Glance {
 }
 
 impl Glance {
-    fn open(at: Rect) -> Result<Self, String> {
+    pub fn open(at: Rect) -> Result<Self, String> {
         let info = BITMAPINFO {
             bmiHeader: BITMAPINFOHEADER {
                 biSize: size_of::<BITMAPINFOHEADER>() as u32,
@@ -68,7 +68,7 @@ impl Glance {
             Ok(Self { screen, memory, bitmap, pixels: bits.cast(), at })
         }
     }
-    fn row(&mut self) -> &[u32] {
+    pub fn row(&mut self) -> &[u32] {
         // SAFETY: both contexts live as long as `self`; the bitmap holds exactly `at.w() * at.h()` pixels.
         unsafe {
             BitBlt(self.memory, 0, 0, self.at.w(), self.at.h(), self.screen, self.at.l, self.at.t, SRCCOPY);

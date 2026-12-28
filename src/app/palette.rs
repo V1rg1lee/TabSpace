@@ -34,8 +34,8 @@ pub(super) struct Offer {
     pub detail: String,
     pub arg: Arg,
     /// Window whose icon stands for it, unless there is a sign.
-    win: Option<Win>,
-    sign: Option<Sign>,
+    pub win: Option<Win>,
+    pub sign: Option<Sign>,
 }
 
 impl Offer {
@@ -492,6 +492,14 @@ impl App {
             let l = simple(Kind::Place, symbol(Category::Spaces), o.title, format!("Space \u{b7} {}", o.detail), goal);
             out.push((keyed(l), "space desktop".into()));
         }
+        for o in self.offers(Id::SwitchScreenSpace, ctx) {
+            let goal = Goal::Run(Call::with(Id::SwitchScreenSpace, o.arg));
+            let detail = format!("Space of a screen \u{b7} {}", o.detail);
+            out.push((
+                keyed(simple(Kind::Place, symbol(Category::Spaces), o.title, detail, goal)),
+                "space monitor".into(),
+            ));
+        }
         for o in self.offers(Id::PreviewWorkspace, ctx) {
             let goal = Goal::Run(Call::with(Id::PreviewWorkspace, o.arg));
             let detail = "Workspace \u{b7} Shows what would move before anything is done.".into();
@@ -561,6 +569,7 @@ impl App {
                 })
                 .collect()
             }
+            Takes::ScreenSpace => self.local_offers(id, ctx.group()),
             Takes::Workspace => {
                 let all = profiles::shelf().0.into_iter();
                 all.map(|s| Offer {

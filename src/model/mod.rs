@@ -3,6 +3,7 @@
 pub mod alt_tab;
 pub mod app_id;
 pub mod bar;
+pub mod board;
 pub mod command;
 pub mod geom;
 pub mod history;
@@ -23,3 +24,4 @@ pub mod shortcut;
 pub mod split;
 pub mod switcher;
 pub mod tabs;
+pub mod vm;

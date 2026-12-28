@@ -148,7 +148,7 @@ impl App {
 
     /// Shows or hides a bar. Bars exist on all desktops: this one is never shown without its active window.
     pub(super) fn show_bar(&mut self, g: usize, shown: bool) {
-        let shown = shown && !self.groups[g].tabs.active().cloaked();
+        let shown = shown && !self.groups[g].away && !self.groups[g].tabs.active().cloaked();
         if shown && !self.groups[g].bar_shown {
             self.groups[g].drawn = None;
         }

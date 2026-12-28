@@ -352,7 +352,7 @@ impl Overview {
                 let x = l + k as i32 * s(24) + s(4);
                 c.icon(self.icon_of(w, reg), x, (p.t + p.b) / 2 - s(8), s(16));
             }
-            let here = space.id == self.current;
+            let here = space.id == self.current || space.shown;
             let name = Rect::new(r.l, p.b + s(4), r.r, p.b + s(24));
             let mut label = space.name.clone();
             if here {
@@ -373,7 +373,13 @@ impl Overview {
     fn draw_cards(&self, c: &mut Canvas, v: &View, th: Theme, reg: &Registry, wanted: &mut Vec<(Win, Rect)>) {
         let s = |x| scale(x, v.dpi);
         let space = self.space();
-        let here = if space.id == self.current { " \u{b7} current Space" } else { "" };
+        let here = if space.shown {
+            " \u{b7} on its screen"
+        } else if space.id == self.current {
+            " \u{b7} current Space"
+        } else {
+            ""
+        };
         c.text(&space.name, v.head, Face::Title, Align::Left, th.text);
         let x = v.head.l + c.measure(&space.name, Face::Title) + s(14);
         let (hidden, sub) = (v.grid.rows().saturating_sub(v.grid.shown), Rect { l: x, t: v.head.t + s(5), ..v.head });

@@ -1,37 +1,49 @@
-# Status on 28 December 2026, version 0.5.4
+# Status on 28 December 2026, version 0.6.0
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. New: several tabs of a group [visible at once](LAYOUTS.md). Guides: [Split view](LAYOUTS.md),
-[Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
+TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Spaces of the screens](SCREEN-SPACES.md), off by default. Guides: [Virtual machines](VIRTUAL-MACHINES.md),
+[Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
 [Ready for an alpha?](READINESS.md).
 
-**0.5.4, 28 December 2026.** `tabspace.exe`, 1,578,496 bytes, SHA-256 `dac47a4682972613ad41a81864cd67ddb7885d479ee35c31b812ba0d191d5f0c`;
-`tabspace-cli.exe`, SHA-256 `4b9ebca8ae27f9eeb2a12b6a283e5cbecf807df9b49502dac21a5fd1a0bf61a7`. Built from `6f2bb1b`.
+**0.6.0, 28 December 2026.** Built from `0217cba`. `tabspace.exe`, 1,722,368 bytes, SHA-256 `99559ce0ce58a703ddc750bb26d0027ffe34bf7a137ee79d4c2a67adda78a1bd`;
+`tabspace-cli.exe`, SHA-256 `42215656ae08985e16d42596fff6bb812c7f988d164042cac4eb083e57225348`.
 
-**The complete series ran on the build before this one** (`0003327`, SHA-256 `e7f6fa27…1657a9742`). Between the two, one correction: a split group
-keeps its size and its separators between two densities. The delivered executables passed the 13 scenarios it could affect: `split-screens`, `split-move`,
-`split-separator`, `split-states`, `split-sizes`, `split-crash`, `move`, `snap`, `drag-density`, `drag-edges`, `screens`, `crash`, `double-crash`.
-Not run again on them: the rest of the series, endurance and the measures.
+**Everything below ran on these very files**, whose SHA-256 was the same at the end. [Raw results](results/0.6.0).
 
-| Check, on the build before | Result |
+| Check | Result |
 |---|---|
-| Format, Clippy, unit tests | passed on the final source: 219 tests and the reference of the commands |
-| Series of 174 scenarios | **174 passed**. 166 in one series; the 5 that need the TabSpace of daily use to be closed (`keyboard`, `shortcut-targets`, `shortcut-workspace`, `shortcut-manager`, `upgrade`) and the 3 that need a second screen (`tab-screens`, `switcher-screens`, `drag-density`) afterwards, once that was the case |
-| Endurance with Firefox, VS Code and Calculator | 3 passes out of 3, 296 actions, 9 forced stops: no window lost. Ordinary group: endurance does not use the split view |
-| The same three applications visible together, moved and resized | 3 passes out of 3, [Benchmarks](BENCHMARKS.md#split-view-054) |
-| Memory, delays, switcher, palette, command line, WindowTabs | done |
-| Two screens, 120 and 96 dpi | passed: `screens`, `mission-screens`, `workspace-screens`, `display-change`, and `split-screens`, written after that build: it showed the defect corrected since |
-| `mission-real`, `space-apps`, restoration of real applications | **not run** for 0.5.4 |
-
-After the build, only the bench changed: a fairer measure (the group no longer leaves the screen), the comparison, and one more check in `split-merge`,
-passed three times. `split-states` now uses the right edge when another screen touches the left one: a shared edge does not dock, by design.
+| Format, Clippy, unit tests | passed on the final source: 239 tests, the reference of the commands and the icon |
+| Series of 187 scenarios, two screens of 120 and 96 dpi | **186 passed the first time. One stopped**: in `shell-panel`, the Start menu covered the tab and the bench refused to click, the known item 16. Run again after the series: passed |
+| Recovery: TabSpace, its guardian or both killed, journal impossible to write, helper dead | passed, in this series |
+| Endurance with Firefox, VS Code and Calculator, as before | 3 passes out of 3, 280 actions, 9 forced stops: no window lost |
+| The same three applications in the Spaces of two screens | 3 passes out of 3, 363 actions, 149 changes, 9 forced stops: no window lost (`local-endurance`) |
+| The same three, from one desktop of Windows to another | passed (`space-apps`) |
+| Measures against 0.5.4 | [no difference established](BENCHMARKS.md#spaces-of-the-screens-060) |
+| Virtual machine, screen unplugged | **simulated only** |
+| `mission-real`, `workspace-real`, measures of the switcher, the palette and WindowTabs | **not run** for 0.6.0 |
 
 **Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
 time in three on quick builds, with the engine of 0.5.3 too). Both passed in this series. Their causes are not established. The bar 199 ms late,
 seen once in 0.5.1, was not seen again.
 
-0.5.4 is merged into `main` and tagged `v0.5.4`; so is 0.5.3, `v0.5.3`: [its results](results/0.5.3), 155 of 156 scenarios. No release is published.
+0.6.0 is merged into `main` and tagged `v0.6.0`. No release is published. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
+delivered one, which passed 13 scenarios chosen for the last correction.
+
+## Spaces of the screens (0.6.0)
+
+[Guide](SCREEN-SPACES.md), [compatibility](COMPATIBILITY.md#spaces-of-the-screens-060), [study and decision](research/independent-spaces.md).
+
+| Part | State |
+|---|---|
+| Each screen changes alone, or together with the others on request | done, verified on two screens |
+| Groups of every kind, windows alone, dialogs, minimized or frozen windows | done, verified |
+| Mission Control, switcher, workspaces, commands, `tabspace-cli` | done, verified |
+| Screens recognized, gone and back | done, verified by simulation |
+| Full screens with their own Space | done, off by default, verified with a test window |
+| Virtual machines and remote sessions | recognized, their release keys shown, full screen as above: **simulated only**. [What remains](VIRTUAL-MACHINES.md#to-be-tried-with-a-real-one) |
+| A swipe of the touchpad for these Spaces | [explained](GESTURES.md), **not verified**: global setting |
+| Animation of a change; taskbar without the windows of the other Spaces | not done, [why](../ROADMAP.md) |
 
 ## Split view (0.5.4)
 
@@ -231,6 +243,7 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 2 | Real restart of Windows with remembered groups | not tried |
 | 3 | Application run as administrator | refusal programmed, not tried |
 | 4 | One incomplete minimization in ten passes | very probably a defect of the test, corrected, see above |
+| 38 | Spaces of the screens with a real virtual machine, and with a screen really unplugged | simulated only |
 
 **P2: annoying, workaround possible**
 
@@ -258,6 +271,8 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 31 | "Close all windows" in the menu of the taskbar asks pinned tabs to close too | Windows does not ask TabSpace |
 | 32 | A click on a tab without effect just after an application was started from `+` | seen once, not explained |
 | 33 | `Win+←` then `Win+→`: the group sometimes stays on the left | about one time in three on quick builds, 0.5.3 included; not explained |
+| 36 | The taskbar, Alt+Tab and the Task View of Windows list the windows of every Space of the screens | by design: these Spaces are not known to Windows. Choosing one goes there |
+| 37 | A machine or an application in full screen over several screens: only the window in use gets a Space | not handled |
 | 34 | A pane dragged by its title bar: the others follow one frame late, more often than in WindowTabs | drag the bar instead, everything moves in the same frame |
 | 35 | A program that maximizes a visible tab without the keyboard, and gives it the keyboard in the same call: TabSpace puts the tab back | a click on its button works |
 | 20 | The name of a dissolved group is forgotten when TabSpace stops | the restore command only covers the last one |

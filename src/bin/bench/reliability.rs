@@ -16,12 +16,12 @@ fn session_text() -> String {
 }
 
 /// Diagnostic log written since `from`.
-fn diary(from: usize) -> String {
+pub fn diary(from: usize) -> String {
     let all = fs::read_to_string(state_dir().join("diagnostic.log")).unwrap_or_default();
     all.get(from..).unwrap_or(&all).to_owned()
 }
 
-fn diary_len() -> usize {
+pub fn diary_len() -> usize {
     fs::metadata(state_dir().join("diagnostic.log")).map_or(0, |m| m.len() as usize)
 }
 

@@ -6,6 +6,55 @@ Windows 11 Home build 26300, 26 to 28 December 2026. Raw output in [`results/0.5
 Contents: [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
 
+## Spaces of the screens (0.6.0)
+
+28 December 2026, delivered executables, screens of 1920×1080 at 120 dpi and 1280×1024 at 96 dpi, windows of the bench. [Raw figures](results/0.6.0/measures.txt). The computer was in
+ordinary use, with a browser and an editor open: small differences mean nothing.
+
+**A change of Space** (`local-measure`, `local-cost`): from the start of the order, a whole program to launch included, to the pixels on the screen: the window that comes is
+seen and the one that leaves is not. Median and worst of 20 changes, then of 10.
+
+| Windows, half of them in each Space | Median | Worst |
+|---|---|---|
+| 2 | 76 ms | 126 ms |
+| 10 | 86 ms | 110 ms |
+| 26 | 133 ms | 181 ms |
+| 50 | 224 ms | 280 ms |
+| 6, each needs 25 ms for a move | 95 ms | 107 ms |
+| 6, and a frozen window beside them | 54 ms | 79 ms |
+
+By a shortcut, without the program to launch, the simulated machine in full screen took 28 ms, 38 at worst (quick build). A window sent to the other screen is there after 30 ms, 36 at worst.
+
+**What the option costs**, 10 windows, one group, two Spaces on each screen:
+
+| | Off | On |
+|---|---|---|
+| Private memory, guardian included | 7.1 MB | 7.2 MB |
+| Working set | 34.7 MB | 34.8 MB |
+| Processor at rest, 20 s | 0 ms | 0 ms |
+| Mission Control, median / worst of 8 | 80 / 173 ms | 59 / 80 ms |
+| Processor for one change | - | 5.0 ms |
+
+At most one request of movement waits in an application: a rule of the code, not a figure of these runs. **Not measured**: the load of the graphics card; the time of the restoration of a
+workspace with these Spaces; three screens.
+
+### Against 0.5.4, option off
+
+In turn, on the same day. `bench compare` with one group: five runs of each, medians below, extremes between brackets. The others: one or two runs.
+
+| | 0.6.0 | 0.5.4 |
+|---|---|---|
+| Private memory, one group / three | 6.8 and 6.7 / 7.3 MB | 6.7 and 6.7 / 7.3 MB |
+| Processor at rest, 15 s | 0 / 0 ms | 0 / 0 ms |
+| Click to active window | 6.8 ms (6.8 to 6.9) | 7.2 ms (6.8 to 7.6) |
+| Click to displayed pixels | 46.9 ms (38.8 to 49.1) | 45.0 ms (36.4 to 47.8) |
+| Processor per change of tab | 9.4 ms (6.4 to 11.9) | 8.8 ms (6.7 to 9.7) |
+| Bar behind the window during a move, median | 1.1 / 1.4 ms | 1.1 / 1.6 ms |
+| Mission Control with 10, 25, 50 windows, median | 39, 45, 37 / 33, 45, 50 ms | 45, 48, 54 / 33, 45, 50 ms |
+| Split view by the bar, 2 tabs: width wrong, middle / worst | 0 / 0 px | 0 / 0 px |
+
+**No difference is established between 0.6.0 and 0.5.4**: the runs of one version differ more between themselves than the two versions do.
+
 ## Split view (0.5.4)
 
 28 December 2026, build `0003327`, one correction before the delivered one, one screen, 1920×1080 at 120 dpi. `bench split-measure`: the group is held and swept from left to right, 220 px each way,

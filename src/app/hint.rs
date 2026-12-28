@@ -68,6 +68,13 @@ impl App {
         self.arm_shared(Shared::Hint, STAY_MS);
     }
 
+    /// Says something that matters even over a full screen.
+    pub(super) fn warn(&mut self, text: &str, ms: u32) {
+        self.diary.note("a warning was shown over a full screen");
+        self.hint = Some(Hint::new(text, self.screen_in_use(), self.theme, None));
+        self.arm_shared(Shared::Hint, ms);
+    }
+
     /// Says what the corner under the pointer is about to do.
     pub(super) fn say_in(&mut self, c: Corner, text: &str) {
         let (x, y) = win::cursor();

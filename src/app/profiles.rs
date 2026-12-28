@@ -268,6 +268,7 @@ impl App {
             look: g.look.clone(),
             frame,
             screen: screens::at(g.frame),
+            on_screen: self.on_screen(local::Member::Group(g.id)),
             maximized: g.maximized.is_some(),
             active,
             split,
@@ -281,13 +282,23 @@ impl App {
         if self.settings.excludes(&win::process_path(pid)?) || win::is_elevated(pid) || w.fullscreen() {
             return None;
         }
+        if self.is_full_space(local::Member::Window(w)) {
+            return None;
+        }
         // Minimized or maximized, it still knows its normal place.
-        let frame = if w.minimized() || w.zoomed() { w.snapshot()?.normal } else { w.visible_rect()? };
+        let frame = if w.minimized() || w.zoomed() {
+            w.snapshot()?.normal
+        } else {
+            // Away with its Space, it still has a place on its screen.
+            self.home_of(w).map_or_else(|| w.visible_rect(), |home| Some(w.margins().within(home)))?
+        };
+        let zoomed_at = self.home_of(w).or_else(|| w.visible_rect())?;
         Some(Set {
             name: String::new(),
             look: Look::default(),
             frame,
-            screen: screens::at(if w.zoomed() { w.visible_rect()? } else { frame }),
+            screen: screens::at(if w.zoomed() { zoomed_at } else { frame }),
+            on_screen: self.on_screen(local::Member::Window(w)),
             maximized: w.zoomed(),
             active: 0,
             split: None,

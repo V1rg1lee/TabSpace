@@ -10,6 +10,10 @@ impl App {
     // --- Placement ---------------------------------------------------------------------------
 
     pub(super) fn select(&mut self, g: usize, w: Win) {
+        if self.groups[g].away {
+            // The user follows the group to its Space.
+            self.reveal(w);
+        }
         let before = self.groups[g].tabs.active();
         if self.groups[g].activate(w) || win::foreground() != w {
             self.pending = Some((w, Instant::now()));
@@ -50,7 +54,7 @@ impl App {
     pub(super) fn park(&mut self, g: usize) {
         let gr = &mut self.groups[g];
         let lead = gr.tabs.active();
-        if gr.parked.is_some() || gr.minimized || gr.fullscreen {
+        if gr.parked.is_some() || gr.minimized || gr.fullscreen || gr.away {
             return;
         }
         gr.parked = Some(lead);
@@ -177,6 +181,10 @@ impl App {
 
     /// Puts all the windows of the group on its frame, under the bar.
     pub(super) fn align(&mut self, g: usize) {
+        if self.groups[g].away {
+            // Its frame, its tabs or its layout may change meanwhile: all is put in place when it comes back.
+            return self.arm_shared(Shared::Local, SETTLE_MS);
+        }
         if self.holds_back(g) {
             self.arm(g, Timer::Settle, FROZEN_MS);
             return self.refresh(g);
@@ -191,11 +199,11 @@ impl App {
         }
         let lead = gr.parked.take();
         gr.watch = None;
-        let gr = &self.groups[g];
+        let (gr, returning) = (&self.groups[g], self.groups[g].returning);
         for &w in gr.tabs.items() {
             // The request to leave may still be waiting in the application's queue: its present position
             // proves nothing. The request to come back is queued behind it, even if it does not respond.
-            let away = lead.is_some_and(|lead| lead != w);
+            let away = returning || lead.is_some_and(|lead| lead != w);
             if w.hung() && !away {
                 continue;
             }
@@ -227,7 +235,7 @@ impl App {
     /// Reacts to a movement of the active window: the bar and the other windows follow.
     pub(super) fn follow(&mut self, g: usize) {
         let active = self.groups[g].tabs.active();
-        if active.minimized() || self.groups[g].minimized {
+        if active.minimized() || self.groups[g].minimized || self.groups[g].away {
             return;
         }
         let Some(v) = active.visible_rect() else { return };
@@ -320,6 +328,9 @@ impl App {
 
     /// End of a movement: maximizing, room for the bar, alignment.
     pub(super) fn settle(&mut self, g: usize) {
+        if self.groups[g].away {
+            return;
+        }
         if self.groups[g].landing.is_some() {
             return self.land(g);
         }
@@ -417,6 +428,9 @@ impl App {
         gr.settling = false;
         if gr.minimized {
             return self.finish_minimizing(g);
+        }
+        if gr.away {
+            return;
         }
         let lead = gr.tabs.active();
         if gr.landing.is_some() || gr.parked.is_some() && !gr.interactive {
@@ -558,7 +572,7 @@ impl App {
     fn adapt_to_display(&mut self, g: usize) {
         let gr = &self.groups[g];
         let active = gr.tabs.active();
-        let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen) else { return };
+        let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen && !gr.away) else { return };
         // Windows moved each visible tab by itself: the group goes where the active one is.
         let slot = gr.slot(active);
         let v = if gr.split.is_some() { gr.frame.offset(v.l - slot.l, v.t - slot.t) } else { v };
@@ -588,7 +602,7 @@ impl App {
         let gr = &self.groups[g];
         // A minimized window has not moved: the user has just put it away.
         let away = gr.tabs.items().iter().any(|&w| self.reg.put_down(w));
-        if !away && !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.slot(w)) {
+        if !away && !gr.away && !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.slot(w)) {
             self.align(g);
             self.arm(g, Timer::Verify, SETTLE_MS);
         }
@@ -616,6 +630,9 @@ impl App {
             x if x == Shared::Rest as usize => return self.carried_rested(),
             x if x == Shared::Switch as usize => return self.step_switcher(),
             x if x == Shared::Zone as usize => return self.zone_rested(),
+            x if x == Shared::Local as usize => return self.check_local(),
+            x if x == Shared::Screens as usize => return self.screens_changed(),
+            x if x == Shared::Full as usize => return self.check_full(),
             x if x == Shared::Hint as usize => return self.hint = None,
             _ => {}
         }

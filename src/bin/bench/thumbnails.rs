@@ -13,17 +13,17 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP, WS_VISIBLE,
 };
 
-const FREEZE: u32 = WM_APP + 7;
-const COLOR: u32 = WM_APP + 8;
+pub const FREEZE: u32 = WM_APP + 7;
+pub const COLOR: u32 = WM_APP + 8;
 const PROTECT: u32 = WM_APP + 9;
 /// Place of the image on the screen.
 const AT: Rect = Rect::new(1300, 120, 1700, 420);
 
 /// Window of the bench where DWM draws the images.
-struct Host(Win);
+pub struct Host(Win);
 
 impl Host {
-    fn new() -> Self {
+    pub fn new() -> Self {
         let ex = WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
         let null = std::ptr::null_mut();
         // SAFETY: class of Windows, zero-terminated; no pointer is kept.
@@ -42,14 +42,14 @@ impl Drop for Host {
     }
 }
 
-struct Seen {
+pub struct Seen {
     size: (i32, i32),
     /// Milliseconds before the expected color was on screen, `None` if it never came.
-    after: Option<f64>,
+    pub after: Option<f64>,
 }
 
 /// Registers an image of `w` as an overview would, and waits for `color` in its middle.
-fn look(host: &Host, w: Win, color: u32) -> Seen {
+pub fn look(host: &Host, w: Win, color: u32) -> Seen {
     let (mut id, mut size, t) = (0isize, SIZE::default(), Instant::now());
     // SAFETY: windows alive during the calls, structures complete; the image is given back below.
     unsafe {
@@ -74,7 +74,7 @@ fn look(host: &Host, w: Win, color: u32) -> Seen {
     Seen { size: (size.cx, size.cy), after }
 }
 
-fn tell(w: &TestWindow, message: u32, value: u32) {
+pub fn tell(w: &TestWindow, message: u32, value: u32) {
     // SAFETY: message understood by our own test windows only.
     unsafe { PostMessageW(w.win.hwnd(), message, value as usize, 0) };
 }

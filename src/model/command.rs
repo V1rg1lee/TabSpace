@@ -62,6 +62,8 @@ pub enum Takes {
     /// An open group other than the one in use.
     OtherGroup,
     Space,
+    /// A Space of one screen, made by TabSpace.
+    ScreenSpace,
     Workspace,
     /// One of the applications that the "+" button offers.
     Application,
@@ -77,7 +79,7 @@ impl Takes {
             Self::Place => "tab number",
             Self::Tab => "tab",
             Self::Group | Self::OtherGroup => "group",
-            Self::Space => "Space",
+            Self::Space | Self::ScreenSpace => "Space",
             Self::Workspace => "workspace",
             Self::Application => "application",
             Self::Word(_) => "choice",
@@ -174,6 +176,24 @@ ids!(
     SwitchSpace,
     NewSpace,
     Navigator,
+    EnableScreenSpaces,
+    DisableScreenSpaces,
+    NextScreenSpace,
+    PreviousScreenSpace,
+    SwitchScreenSpace,
+    NewScreenSpace,
+    RenameScreenSpace,
+    RemoveScreenSpace,
+    ScreenSpaceRight,
+    ScreenSpaceLeft,
+    GroupToScreenSpace,
+    WindowToScreenSpace,
+    Everywhere,
+    LinkScreens,
+    SpacesGoBack,
+    ToggleFull,
+    ShowAllWindows,
+    ScreenSpaces,
     Workspaces,
     SaveWorkspace,
     PreviewWorkspace,
@@ -450,6 +470,43 @@ pub const ALL: &[Command] = &{
     new(Id::Navigator, "spaces.navigator", Spaces, "Navigate the Spaces", "Opens the small list of the Spaces and their groups.")
         .words("desktop virtual list").key("spaces", "Ctrl+Alt+Up"),
 
+    new(Id::EnableScreenSpaces, "screen-spaces.enable", Spaces, "Give each screen its own Spaces", "Each screen changes alone. The virtual desktops of Windows stay as they are.")
+        .words("independent monitor display").undone_by(Id::DisableScreenSpaces),
+    new(Id::DisableScreenSpaces, "screen-spaces.disable", Spaces, "Turn the Spaces of the screens off", "Every window comes back. The Spaces and what they hold are remembered.")
+        .words("independent monitor display native").undone_by(Id::EnableScreenSpaces),
+    new(Id::NextScreenSpace, "screen-spaces.next", Spaces, "Next Space of the screen", "Only this screen changes, unless the screens are linked.")
+        .words("independent monitor display switch right"),
+    new(Id::PreviousScreenSpace, "screen-spaces.previous", Spaces, "Previous Space of the screen", "Only this screen changes, unless the screens are linked.")
+        .words("independent monitor display switch left"),
+    new(Id::SwitchScreenSpace, "screen-spaces.switch", Spaces, "Go to a Space of a screen", "The screen of this Space shows it. The others do not change.")
+        .words("independent monitor display").takes(Takes::ScreenSpace),
+    new(Id::NewScreenSpace, "screen-spaces.create", Spaces, "New Space on the screen", "Adds a Space to this screen and shows it.")
+        .words("independent monitor display add"),
+    new(Id::RenameScreenSpace, "screen-spaces.rename", Spaces, "Name the Space of the screen", "Gives a name to the Space that this screen shows.")
+        .words("independent monitor display title label"),
+    new(Id::RemoveScreenSpace, "screen-spaces.remove", Spaces, "Remove a Space of a screen", "Only an empty Space can be removed, and a screen keeps at least one.")
+        .words("independent monitor display delete close").takes(Takes::ScreenSpace),
+    new(Id::ScreenSpaceRight, "screen-spaces.move-right", Spaces, "Move the Space of the screen right", "Exchanges the Space that this screen shows with the next one.")
+        .words("independent monitor display reorder"),
+    new(Id::ScreenSpaceLeft, "screen-spaces.move-left", Spaces, "Move the Space of the screen left", "Exchanges the Space that this screen shows with the previous one.")
+        .words("independent monitor display reorder"),
+    new(Id::GroupToScreenSpace, "screen-spaces.move-group", Spaces, "Move the group to a Space of a screen", "The whole group goes there, with its layout.")
+        .words("independent monitor display send transfer").takes(Takes::ScreenSpace).needs(Needs::Group),
+    new(Id::WindowToScreenSpace, "screen-spaces.move-window", Spaces, "Move the window to a Space of a screen", "The window in use goes there, with its group if it has one.")
+        .words("independent monitor display send transfer application").takes(Takes::ScreenSpace),
+    new(Id::Everywhere, "screen-spaces.toggle-everywhere", Spaces, "Keep the window whatever the Space, or not", "The window in use, or its group, stays when its screen changes.")
+        .words("independent monitor display sticky all always visible"),
+    new(Id::LinkScreens, "screen-spaces.toggle-linked", Spaces, "Link the screens, or not", "Linked, all the screens go to the Space of the same place together.")
+        .words("independent monitor display together"),
+    new(Id::SpacesGoBack, "screen-spaces.go-back", Spaces, "Take the Spaces back to their screen", "For a screen that is plugged in again: its Spaces waited on the main one.")
+        .words("independent monitor display reconnect restore"),
+    new(Id::ToggleFull, "screen-spaces.toggle-full", Spaces, "Between the full screen and the rest", "Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.")
+        .words("independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen"),
+    new(Id::ShowAllWindows, "screen-spaces.show-all", Spaces, "Show every window of the Spaces", "Brings back all that waits in another Space, until a screen changes again.")
+        .words("independent monitor display emergency lost recover"),
+    new(Id::ScreenSpaces, "settings.screen-spaces", Settings, "Spaces of the screens", "What belongs to them, and which screen the commands are for.")
+        .words("independent monitor display options preferences"),
+
     new(Id::Workspaces, "workspaces.manage", Workspaces, "Workspaces", "Opens the list of the saved workspaces.")
         .words("manager profiles"),
     new(Id::SaveWorkspace, "workspaces.save", Workspaces, "Save a workspace", "Chooses what to save: this Space, or several.")
@@ -506,7 +563,7 @@ pub const ALL: &[Command] = &{
         .words("switcher keyboard replace"),
     new(Id::ToggleTaskbar, "settings.toggle-taskbar", Settings, "One taskbar button per group, or per window", "Applies to every group that has no choice of its own.")
         .words("explorer grouping combine"),
-    new(Id::NoIntegration, "settings.reset-integration", Settings, "Give everything back to Windows", "Alt+Tab and the taskbar are as without TabSpace. Groups and workspaces stay.")
+    new(Id::NoIntegration, "settings.reset-integration", Settings, "Give everything back to Windows", "Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.")
         .words("disable stop taskbar alt tab"),
 
     new(Id::ForgetRecent, "application.forget-recent", Application, "Forget the recent commands", "Empties the list of the commands last used in the palette.")
@@ -567,6 +624,8 @@ pub enum Arg {
         id: u128,
         name: String,
     },
+    /// Its number is never given twice, so its name is not needed.
+    ScreenSpace(u32),
     Group(GroupRef),
     /// An application of a group. `name`: the one that the user gave to the tab, or nothing.
     Tab {
@@ -608,6 +667,7 @@ impl Arg {
             Takes::Nothing => return None,
             Takes::Place => Self::Place(first.parse().ok().filter(|n| (1..=99).contains(n))?),
             Takes::Space => Self::Space { id: u128::from_str_radix(first, 16).ok()?, name: next() },
+            Takes::ScreenSpace => Self::ScreenSpace(first.parse().ok().filter(|&n| n != 0)?),
             Takes::Group | Takes::OtherGroup => Self::Group(group(next())?),
             Takes::Tab => Self::Tab { group: group(next())?, app: next(), name: next() },
             Takes::Workspace => {
@@ -630,6 +690,7 @@ impl fmt::Display for Arg {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Place(n) => write!(f, "{n}"),
+            Self::ScreenSpace(n) => write!(f, "{n}"),
             Self::Space { id, name } => write!(f, "{id:x}{BAR}{}", flat(name)),
             Self::Group(g) => write!(f, "{:x}{BAR}{}", g.key, flat(&g.name)),
             Self::Tab { group, app, name } => {
@@ -731,6 +792,7 @@ mod tests {
             Call::with(Id::GoToTab, Arg::Place(3)),
             Call::with(Id::SwitchSpace, Arg::Space { id: u128::MAX - 5, name: "Été 2027".into() }),
             Call::with(Id::SwitchSpace, Arg::Space { id: 12, name: String::new() }),
+            Call::with(Id::SwitchScreenSpace, Arg::ScreenSpace(7)),
             Call::with(Id::RestoreWorkspace, Arg::Workspace("coding-1".into())),
             Call::with(Id::ColorGroup, Arg::Word("teal".into())),
             Call::with(Id::OpenInGroup, Arg::Application("my app.exe".into())),
@@ -753,6 +815,7 @@ mod tests {
             "tabs.next 3",
             "tabs.go-to 0",
             "tabs.go-to first",
+            "screen-spaces.switch 0",
             "tabs.go-to 3|4",
             "spaces.switch Work",
             "workspaces.restore ..\\secret",

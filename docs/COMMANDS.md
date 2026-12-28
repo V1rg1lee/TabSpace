@@ -107,6 +107,23 @@ This part is written from the program itself, and a test fails when it is out of
 | `spaces.switch` | Go to a Space. Goes to one Space | Space | virtual desktops |  |
 | `spaces.create` | New Space. Creates a Space and goes there |  | virtual desktops |  |
 | `spaces.navigator` | Navigate the Spaces. Opens the small list of the Spaces and their groups |  |  | `Ctrl+Alt+Up` |
+| `screen-spaces.enable` | Give each screen its own Spaces. Each screen changes alone. The virtual desktops of Windows stay as they are |  |  |  |
+| `screen-spaces.disable` | Turn the Spaces of the screens off. Every window comes back. The Spaces and what they hold are remembered |  |  |  |
+| `screen-spaces.next` | Next Space of the screen. Only this screen changes, unless the screens are linked |  |  |  |
+| `screen-spaces.previous` | Previous Space of the screen. Only this screen changes, unless the screens are linked |  |  |  |
+| `screen-spaces.switch` | Go to a Space of a screen. The screen of this Space shows it. The others do not change | Space |  |  |
+| `screen-spaces.create` | New Space on the screen. Adds a Space to this screen and shows it |  |  |  |
+| `screen-spaces.rename` | Name the Space of the screen. Gives a name to the Space that this screen shows |  |  |  |
+| `screen-spaces.remove` | Remove a Space of a screen. Only an empty Space can be removed, and a screen keeps at least one | Space |  |  |
+| `screen-spaces.move-right` | Move the Space of the screen right. Exchanges the Space that this screen shows with the next one |  |  |  |
+| `screen-spaces.move-left` | Move the Space of the screen left. Exchanges the Space that this screen shows with the previous one |  |  |  |
+| `screen-spaces.move-group` | Move the group to a Space of a screen. The whole group goes there, with its layout | Space | a group in front |  |
+| `screen-spaces.move-window` | Move the window to a Space of a screen. The window in use goes there, with its group if it has one | Space |  |  |
+| `screen-spaces.toggle-everywhere` | Keep the window whatever the Space, or not. The window in use, or its group, stays when its screen changes |  |  |  |
+| `screen-spaces.toggle-linked` | Link the screens, or not. Linked, all the screens go to the Space of the same place together |  |  |  |
+| `screen-spaces.go-back` | Take the Spaces back to their screen. For a screen that is plugged in again: its Spaces waited on the main one |  |  |  |
+| `screen-spaces.toggle-full` | Between the full screen and the rest. Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there |  |  |  |
+| `screen-spaces.show-all` | Show every window of the Spaces. Brings back all that waits in another Space, until a screen changes again |  |  |  |
 
 ### Workspaces
 
@@ -154,13 +171,14 @@ This part is written from the program itself, and a test fails when it is out of
 
 | Command | What it does | Given | Needs | Keys |
 |---|---|---|---|---|
+| `settings.screen-spaces` | Spaces of the screens. What belongs to them, and which screen the commands are for |  |  |  |
 | `settings.shortcuts` | Keyboard shortcuts. Lists every command with its shortcut, and changes them |  |  |  |
 | `settings.inputs` | Corners, edges and gestures. Chooses what the mouse can start |  |  |  |
 | `settings.pause-inputs` | Pause or resume corners, edges and gestures. They do nothing until you resume them, or restart TabSpace |  |  |  |
 | `settings.integration` | Switcher and Windows. Settings of the switcher, and what TabSpace takes over from Windows |  |  |  |
 | `settings.toggle-alt-tab` | Give Alt+Tab to TabSpace, or back to Windows. With TabSpace, Alt+Tab goes through the groups |  |  |  |
 | `settings.toggle-taskbar` | One taskbar button per group, or per window. Applies to every group that has no choice of its own |  |  |  |
-| `settings.reset-integration` | Give everything back to Windows. Alt+Tab and the taskbar are as without TabSpace. Groups and workspaces stay |  |  |  |
+| `settings.reset-integration` | Give everything back to Windows. Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay |  |  |  |
 
 ### Application
 

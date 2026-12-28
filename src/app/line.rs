@@ -92,6 +92,8 @@ impl App {
             // Every group has its number of the list. The command says itself which ones do not fit.
             Takes::Group | Takes::OtherGroup => Id::ActivateGroup,
             Takes::Tab | Takes::Workspace | Takes::Application => id,
+            // All of them, so that the numbers of the list do not depend on what is on screen.
+            Takes::ScreenSpace => Id::WindowToScreenSpace,
         };
         let mut offers = self.offers(from, ctx);
         let names: Vec<_> = offers
