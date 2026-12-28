@@ -33,7 +33,7 @@ Copy-Item "$root\installer" "$To\installer" -Recurse
 New-Item -ItemType Directory "$To\assets" | Out-Null
 Copy-Item "$root\assets\tabspace.ico" "$To\assets"
 $english = [IO.File]::ReadAllText("$root\installer\languages\en.isl", $utf8)
-$names = [ordered]@{ fr = 'Français'; 'zh-CN' = '简体中文'; ja = '日本語'; de = 'Deutsch'; es = 'Español'; 'pt-BR' = 'Português (Brasil)'; ko = '한국어'; nl = 'Nederlands' }
+$names = [ordered]@{ fr = 'Français'; 'zh-CN' = '简体中文'; ja = '日本語'; de = 'Deutsch'; es = 'Español'; 'pt-BR' = 'Português (Brasil)'; ko = '한국어'; nl = 'Nederlands'; 'zh-TW' = '繁體中文' }
 foreach ($code in $names.Keys) {
     # A third longer than English, with the letters of the language.
     $text = [regex]::Replace($english, '(?m)^(\w+)=(.*?)(\r?)$', { param($m) $v = $m.Groups[2].Value; "$($m.Groups[1].Value)=$v $($names[$code] * [Math]::Max(1, [int]($v.Length / 3 / $names[$code].Length)))$($m.Groups[3].Value)" })

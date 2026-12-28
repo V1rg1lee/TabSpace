@@ -1,0 +1,2600 @@
+# 繁體中文. How to translate: TRANSLATING.md
+@format = 1
+@code = zh-TW
+@name = 繁體中文
+@plural = same
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = 返回
+# Cancel
+common.cancel = 取消
+# Enter or click to change it
+common.click-to-change = 按 Enter 或按一下即可變更
+# Close
+common.close = 關閉
+# {list}, {next}
+common.list = {list}、{next}
+# Name
+common.name = 名稱
+# None
+common.none = 無
+# Nothing found
+common.nothing-found = 找不到結果
+# Nothing matches.
+common.nothing-matches = 沒有符合的項目。
+# Off
+common.off = 關閉
+# Open an application first if it is not in the list.
+common.open-first = 如果清單中沒有您要的應用程式，請先開啟該程式。
+# off
+common.spoken.off = 關閉
+# on
+common.spoken.on = 開啟
+# There is none.
+common.there-is-none = 目前沒有任何項目。
+# Try again
+common.try-again = 重試
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = 選擇程式…
+# Add open windows…
+menu.add-open-windows = 加入已開啟的視窗…
+# Allow {application} again
+menu.allow-again = 重新允許將 {application} 加入群組
+# Animations
+menu.animations = 動畫效果
+# At startup, send groups back to their Space
+menu.back-to-spaces = 啟動時將群組移回原來的空間
+# Tab bars
+menu.bars = 分頁列
+# Close several windows
+menu.close-several = 關閉多個視窗
+# The tabs above
+menu.close.above = 上方的分頁
+# The tabs below
+menu.close.below = 下方的分頁
+# The tabs to the left
+menu.close.left = 左側的分頁
+# The other tabs
+menu.close.others = 其他分頁
+# The tabs to the right
+menu.close.right = 右側的分頁
+# Excluded applications
+menu.excluded = 排除的應用程式
+# None. Right-click a tab to add one.
+menu.excluded-none = 目前沒有。以滑鼠右鍵按一下分頁即可新增。
+# Go with a group moved to another Space
+menu.follow-group = 將群組移至其他空間時一併切換
+# Add windows to the group…
+menu.group.add-windows = 將視窗加入群組…
+# Dissolve the group
+menu.group.dissolve = 解散群組
+# Look of the group
+menu.group.look = 群組外觀
+# Merge the group into
+menu.group.merge = 將群組合併至
+# Name the group…
+menu.group.name = 為群組命名…
+# Keep the group on top
+menu.group.on-top = 群組一律顯示在最上層
+# Open in the group
+menu.group.open-in = 在群組中開啟
+# Rename the group…
+menu.group.rename = 重新命名群組…
+# Sort the tabs
+menu.group.sort = 排序分頁
+# Move the group to Space
+menu.group.to-space = 將群組移至空間
+# Corners, edges and gestures…
+menu.inputs = 角落、邊緣與手勢…
+# Switcher and Windows…
+menu.integration = 切換器與 Windows…
+# Language…
+menu.language = 語言…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = 新增群組
+# New group with other windows…
+menu.move.new-group-with = 與其他視窗組成新群組…
+# New Space
+menu.move.new-space = 新增空間
+# Space
+menu.move.space = 空間
+# Never group {application}
+menu.never-group = 永不將 {application} 加入群組
+# New group…
+menu.new-group = 新增群組…
+# Virtual desktops do not respond
+menu.no-answer = 虛擬桌面沒有回應
+# One button in the taskbar
+menu.one-taskbar-button = 在工作列上顯示為單一按鈕
+# Open a new window of
+menu.open-new-window-of = 開啟下列應用程式的新視窗
+# Pause the automatic rules
+menu.pause-rules = 暫停自動規則
+# Preview tabs under the pointer
+menu.previews = 將指標移到分頁上時顯示預覽
+# Restore everything and quit
+menu.quit = 全部還原並結束
+# At startup, restore groups
+menu.regroup = 啟動時還原群組
+# With the same applications
+menu.regroup.applications = 以相同應用程式的視窗還原
+# Never
+menu.regroup.never = 永不
+# Only if the windows are still open
+menu.regroup.same-windows = 僅在視窗仍開啟時還原
+# Restore the last dissolved group
+menu.restore-dissolved = 還原上次解散的群組
+# Automatic rules…
+menu.rules = 自動規則…
+# Spaces of the screens…
+menu.screen-spaces = 各螢幕的空間…
+# On the screen of the active window
+menu.screen.active = 在作用中視窗所在的螢幕
+# On the screen of the pointer
+menu.screen.pointer = 在指標所在的螢幕
+# Keyboard shortcuts…
+menu.shortcuts = 鍵盤快速鍵…
+# Show every window of the Spaces
+menu.show-every-window = 顯示所有空間的所有視窗
+# Spaces…
+menu.spaces = 空間…
+# Spaces
+menu.spaces-options = 空間
+# Split view
+menu.split = 分割檢視
+# Side by side
+menu.split.across = 左右並排
+# Side by side with
+menu.split.across-with = 與下列分頁左右並排
+# Show one tab at a time
+menu.split.close = 一次顯示一個分頁
+# One above the other
+menu.split.down = 上下排列
+# Same size for all
+menu.split.equal = 統一大小
+# Expand the pane in use
+menu.split.expand = 展開使用中的窗格
+# Hide this pane
+menu.split.hide-pane = 隱藏此窗格
+# Show another tab beside
+menu.split.show-beside = 在旁邊顯示另一個分頁
+# Show this tab too
+menu.split.show-too = 同時顯示此分頁
+# Swap the panes
+menu.split.swap = 交換窗格
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[other] = 左右並排顯示這 {n} 個分頁
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[other] = 上下排列這 {n} 個分頁
+# With {tab}:
+menu.split.with = 與「{tab}」一起顯示：
+# Start with Windows
+menu.startup = 隨 Windows 啟動
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = 隨 Windows 啟動：已在 Windows 設定中關閉
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows 不允許變更啟動應用程式。
+# Stop waiting for missing windows
+menu.stop-waiting = 停止等候尚未開啟的視窗
+# Switcher…
+menu.switcher = 切換器…
+# Close this window
+# Close these {n} windows
+menu.tab.close[other] = 關閉這 {n} 個視窗
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[other] = 分離這 {n} 個視窗
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[other] = 將這 {n} 個分頁移至
+# Name this tab…
+menu.tab.name = 為此分頁命名…
+# Show the title of the window again
+menu.tab.own-title = 重新顯示視窗標題
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[other] = 釘選這 {n} 個分頁
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[other] = 取消釘選這 {n} 個分頁
+# All the tabs of {application}
+menu.tabs-of = {application} 的所有分頁
+# Theme
+menu.theme = 佈景主題
+# Dark
+menu.theme.dark = 深色
+# Light
+menu.theme.light = 淺色
+# Same as Windows
+menu.theme.system = 跟隨 Windows
+# this application
+menu.this-application = 此應用程式
+# TabSpace: {hint}
+menu.tray-tip = TabSpace：{hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = 啟用鍵盤快速鍵
+# Applications of the workspaces
+menu.workspace-applications = 工作設定檔中的應用程式
+# Workspaces…
+menu.workspaces = 工作設定檔…
+# After the last tab, go to the first
+menu.wrap = 從最後一個分頁回到第一個
+
+# Look of the tab bars.
+# Color
+look.color = 色彩
+# None
+look.color.none = 無
+# Close button
+look.cross = 關閉按鈕
+# On the active tab and under the pointer
+look.cross.active = 顯示在作用中分頁及指標所在的分頁
+# Under the pointer only
+look.cross.hover = 僅顯示在指標所在的分頁
+# Never
+look.cross.never = 永不顯示
+# Hide the bar
+look.hide = 隱藏分頁列
+# Hide until the pointer comes
+look.hide-until-pointer = 隱藏，直到指標移入
+# Until the pointer comes
+look.hide.always = 直到指標移入
+# Never
+look.hide.never = 永不隱藏
+# Icon
+look.icon = 圖示
+# The application in front
+look.icon.active = 最前方的應用程式
+# Choose a file…
+look.icon.file = 選擇檔案…
+# None
+look.icon.none = 無
+# Same as the other bars
+look.same = 與其他分頁列相同
+# Place of the bar
+look.side = 分頁列位置
+# At the bottom
+look.side.bottom = 下方
+# On the left
+look.side.left = 左側
+# On the right
+look.side.right = 右側
+# On top
+look.side.top = 上方
+# Size of the bar
+look.size = 分頁列大小
+# Compact
+look.size.compact = 精簡
+# Icons only
+look.size.icons = 只顯示圖示
+# Normal
+look.size.normal = 一般
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = 下一個分頁
+# Goes to the tab on the right, or below.
+command.tabs.next.about = 切換至右側或下方的分頁。
+# switch forward
+command.tabs.next.words = 切換 往後
+# Previous tab
+command.tabs.previous.title = 上一個分頁
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = 切換至左側或上方的分頁。
+# switch back
+command.tabs.previous.words = 切換 往前
+# Last used tab
+command.tabs.last-used.title = 上次使用的分頁
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = 切回剛才使用的分頁。
+# recent toggle
+command.tabs.last-used.words = 最近 切換 返回
+# Go to tab number
+command.tabs.go-to.title = 依編號切換分頁
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = 依分頁在群組中的位置切換。
+# index position
+command.tabs.go-to.words = 索引 位置 順序
+# Go to a tab
+command.tabs.activate.title = 切換至分頁
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = 切換至任一空間、任一群組中的分頁。
+# find window switch
+command.tabs.activate.words = 尋找 視窗 搜尋
+# Move the tab right
+command.tabs.move-right.title = 向右移動分頁
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = 與下一個分頁交換位置。
+# reorder down
+command.tabs.move-right.words = 重新排序 下移
+# Move the tab left
+command.tabs.move-left.title = 向左移動分頁
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = 與上一個分頁交換位置。
+# reorder up
+command.tabs.move-left.words = 重新排序 上移
+# List the tabs
+command.tabs.show-list.title = 列出分頁
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = 開啟此群組的分頁清單。
+# menu all
+command.tabs.show-list.words = 功能表 全部
+# Menu of the tab
+command.tabs.show-menu.title = 分頁功能表
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = 開啟使用中分頁的功能表。
+# context
+command.tabs.show-menu.words = 右鍵 快顯功能表
+# Name the tab
+command.tabs.rename.title = 為分頁命名
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = 自訂分頁名稱，保留原本的視窗標題。
+# title label rename
+command.tabs.rename.words = 標題 標籤 重新命名
+# Pin or unpin the tab
+command.tabs.pin.title = 釘選或取消釘選分頁
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = 釘選的分頁會固定在最前面，僅顯示圖示。
+# keep unpin
+command.tabs.pin.words = 固定 解除釘選
+# Color the tab
+command.tabs.color.title = 設定分頁色彩
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = 為目前或選取的分頁指定色彩。
+# tint
+command.tabs.color.words = 顏色 配色
+# Sort the tabs
+command.tabs.sort.title = 排序分頁
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = 將此群組的分頁排序一次。釘選的分頁仍在最前面。
+# order arrange
+command.tabs.sort.words = 順序 排列
+# New group with the chosen tabs
+command.tabs.new-group.title = 將選取的分頁組成新群組
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = 將選取的分頁一起移出此群組。
+# split selected extract
+command.tabs.new-group.words = 分割 選取 抽出
+# Move the tab to a group
+command.tabs.move-to-group.title = 將分頁移至群組
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = 將目前或選取的分頁移至同一空間的其他群組。
+# transfer send selected
+command.tabs.move-to-group.words = 轉移 傳送 選取
+# Move the tab to a Space
+command.tabs.move-to-space.title = 將分頁移至空間
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = 將目前或選取的分頁移至其他空間。
+# transfer send selected desktop
+command.tabs.move-to-space.words = 轉移 傳送 選取 桌面
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = 將分頁移至新空間
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = 建立空間，並將目前或選取的分頁移至該空間。
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = 轉移 傳送 選取 桌面 建立
+# Detach the tab
+command.tabs.detach.title = 分離分頁
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = 讓目前或選取的分頁恢復為獨立視窗。
+# ungroup remove selected
+command.tabs.detach.words = 取消群組 移除 選取
+# Close the window
+command.tabs.close.title = 關閉視窗
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = 要求應用程式關閉此視窗。程式可能會詢問是否儲存。
+# exit
+command.tabs.close.words = 結束 離開
+# Close the chosen tabs
+command.tabs.close-selected.title = 關閉選取的分頁
+# Asks each chosen window to close.
+command.tabs.close-selected.about = 要求關閉每個選取的視窗。
+# exit
+command.tabs.close-selected.words = 結束 離開
+# Close the other tabs
+command.tabs.close-others.title = 關閉其他分頁
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = 要求關閉此群組中的其他視窗，釘選的分頁除外。
+# exit only
+command.tabs.close-others.words = 結束 只保留
+# New group
+command.groups.new.title = 新增群組
+# Opens the list of the windows that can be put together.
+command.groups.new.about = 開啟可組成群組的視窗清單。
+# create merge windows picker
+command.groups.new.words = 建立 合併 視窗 挑選
+# Go to a group
+command.groups.activate.title = 切換至群組
+# Brings a group to the front, in any Space.
+command.groups.activate.about = 將任一空間的群組移到最前方。
+# switch find
+command.groups.activate.words = 切換 尋找
+# Go to the last group
+command.groups.last-used.title = 切回上次使用的群組
+# Goes back to the group in use before this one.
+command.groups.last-used.about = 切回剛才使用的群組。
+# previous recent back toggle
+command.groups.last-used.words = 上一個 最近 返回 切換
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = 工作列按鈕依群組或視窗顯示
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = 僅套用至此群組，優先於一般設定。
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer 合併
+# Next group
+command.switcher.next-group.title = 下一個群組
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = 依固定順序逐一切換群組。
+# cycle forward
+command.switcher.next-group.words = 循環 往後
+# Previous group
+command.switcher.previous-group.title = 上一個群組
+# Goes through the groups the other way.
+command.switcher.previous-group.about = 依相反順序逐一切換群組。
+# cycle back
+command.switcher.previous-group.words = 循環 往前
+# Add windows to the group
+command.groups.add-windows.title = 將視窗加入群組
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = 開啟可加入此群組的視窗清單。
+# picker
+command.groups.add-windows.words = 選擇 挑選
+# Open an application in the group
+command.groups.open-application.title = 在群組中開啟應用程式
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = 啟動應用程式，將其視窗加入為分頁。
+# launch start new plus
+command.groups.open-application.words = 執行 啟動 新增 加號
+# Name the group
+command.groups.rename.title = 為群組命名
+# Gives this group a name.
+command.groups.rename.about = 為此群組指定名稱。
+# title label rename
+command.groups.rename.words = 標題 標籤 重新命名
+# Merge the group into another
+command.groups.merge.title = 將群組合併至其他群組
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = 將此群組的所有分頁移至同一空間的其他群組。
+# join combine
+command.groups.merge.words = 加入 結合
+# Move the group to a Space
+command.groups.move-to-space.title = 將群組移至空間
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = 將整個群組移至其他空間。只要有一個視窗無法移動，就會全部移回。
+# transfer send desktop
+command.groups.move-to-space.words = 轉移 傳送 桌面
+# Move the group to a new Space
+command.groups.move-to-new-space.title = 將群組移至新空間
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = 建立空間，並將此群組移至該空間。
+# transfer send desktop create
+command.groups.move-to-new-space.words = 轉移 傳送 桌面 建立
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = 切換群組置頂狀態
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = 讓此群組保持在其他應用程式的視窗上方。
+# always pin above topmost
+command.groups.toggle-topmost.words = 一律 釘選 最上層 固定
+# Color the group
+command.groups.color.title = 設定群組色彩
+# Gives a color to this group.
+command.groups.color.about = 為此群組指定色彩。
+# tint
+command.groups.color.words = 顏色 配色
+# Icon of the group
+command.groups.set-icon.title = 群組圖示
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = 顯示在分頁列、切換器、Mission Control、命令選擇區和工作列中。
+# picture emblem logo
+command.groups.set-icon.words = 圖片 標誌 圖案
+# Dissolve the group
+command.groups.dissolve.title = 解散群組
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = 所有分頁都會恢復為獨立視窗，視窗會保持開啟。
+# ungroup separate
+command.groups.dissolve.words = 取消群組 分開
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = 還原上次解散的群組
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = 將仍開啟的視窗重新組成群組。
+# undo reform
+command.groups.restore-dissolved.words = 復原 重組
+# Show two tabs side by side
+command.layout.split-left-right.title = 左右並排顯示兩個分頁
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = 左側顯示使用中的分頁，右側顯示上次使用的分頁。也可以自行選取分頁。
+# split view pane columns vertical tile
+command.layout.split-left-right.words = 分割檢視 窗格 直欄 垂直 並排
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = 上下排列兩個分頁
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = 上方顯示使用中的分頁，下方顯示上次使用的分頁。也可以自行選取分頁。
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = 分割檢視 窗格 橫列 水平 並排
+# Show another tab beside
+command.layout.add-pane.title = 在旁邊顯示另一個分頁
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = 選擇要在目前可見的分頁旁顯示的分頁。
+# split view pane companion second
+command.layout.add-pane.words = 分割檢視 窗格 並排 第二個
+# Hide this pane
+command.layout.remove-pane.title = 隱藏此窗格
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = 分頁仍保留在群組中，其他窗格會填滿空出的位置。
+# split view remove
+command.layout.remove-pane.words = 分割檢視 移除
+# Show one tab at a time
+command.layout.close-split.title = 一次顯示一個分頁
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = 結束分割檢視，所有分頁仍保留在群組中。
+# split view pane end single unsplit
+command.layout.close-split.words = 分割檢視 窗格 結束 單一 取消分割
+# Swap the panes
+command.layout.swap-panes.title = 交換窗格
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = 將使用中的窗格與下一個窗格交換位置。
+# split view exchange
+command.layout.swap-panes.words = 分割檢視 對調
+# Give the panes the same size
+command.layout.equalize.title = 統一窗格大小
+# As a double click on a separator does.
+command.layout.equalize.about = 效果與按兩下分隔線相同。
+# split view equal balance half
+command.layout.equalize.words = 分割檢視 平均 平分 等分
+# Turn the split view
+command.layout.rotate.title = 變更分割方向
+# From side by side to one above the other, and back.
+command.layout.rotate.about = 在左右並排與上下排列之間切換。
+# pane orientation direction flip
+command.layout.rotate.words = 窗格 方向 旋轉
+# Next pane
+command.layout.focus-next.title = 下一個窗格
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = 將鍵盤焦點移至下一個可見的分頁。
+# split view focus switch
+command.layout.focus-next.words = 分割檢視 焦點 切換
+# Previous pane
+command.layout.focus-previous.title = 上一個窗格
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = 將鍵盤焦點移至上一個可見的分頁。
+# split view focus switch
+command.layout.focus-previous.words = 分割檢視 焦點 切換
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = 展開窗格或還原分割檢視
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = 讓使用中的窗格暫時占滿整個群組。
+# zoom full maximize focus
+command.layout.toggle-expanded.words = 縮放 全螢幕 最大化 焦點
+# Next Space
+command.spaces.next.title = 下一個空間
+# Goes to the Space on the right.
+command.spaces.next.about = 切換至右側的空間。
+# desktop virtual switch
+command.spaces.next.words = 虛擬桌面 切換
+# Previous Space
+command.spaces.previous.title = 上一個空間
+# Goes to the Space on the left.
+command.spaces.previous.about = 切換至左側的空間。
+# desktop virtual switch
+command.spaces.previous.words = 虛擬桌面 切換
+# Go to a Space
+command.spaces.switch.title = 切換至空間
+# Goes to one Space.
+command.spaces.switch.about = 切換至指定的空間。
+# desktop virtual
+command.spaces.switch.words = 虛擬桌面
+# New Space
+command.spaces.create.title = 新增空間
+# Creates a Space and goes there.
+command.spaces.create.about = 建立空間並切換過去。
+# desktop virtual add
+command.spaces.create.words = 虛擬桌面 新增
+# Navigate the Spaces
+command.spaces.navigator.title = 瀏覽空間
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = 開啟簡短清單，查看各空間及其群組。
+# desktop virtual list
+command.spaces.navigator.words = 虛擬桌面 清單
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = 為各螢幕啟用獨立空間
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = 各螢幕可獨立切換空間，Windows 虛擬桌面維持原狀。
+# independent monitor display
+command.screen-spaces.enable.words = 獨立 螢幕 顯示器
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = 關閉各螢幕的空間
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = 所有視窗都會重新顯示，並保留各空間及其內容的記錄。
+# independent monitor display native
+command.screen-spaces.disable.words = 獨立 螢幕 顯示器 內建
+# Next Space of the screen
+command.screen-spaces.next.title = 此螢幕的下一個空間
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = 只切換此螢幕，已連動的螢幕則會一起切換。
+# independent monitor display switch right
+command.screen-spaces.next.words = 獨立 螢幕 顯示器 切換 向右
+# Previous Space of the screen
+command.screen-spaces.previous.title = 此螢幕的上一個空間
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = 只切換此螢幕，已連動的螢幕則會一起切換。
+# independent monitor display switch left
+command.screen-spaces.previous.words = 獨立 螢幕 顯示器 切換 向左
+# Go to a Space of a screen
+command.screen-spaces.switch.title = 切換至指定螢幕的空間
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = 在所屬螢幕上顯示該空間，其他螢幕維持原狀。
+# independent monitor display
+command.screen-spaces.switch.words = 獨立 螢幕 顯示器
+# New Space on the screen
+command.screen-spaces.create.title = 在此螢幕新增空間
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = 在此螢幕新增空間並切換過去。
+# independent monitor display add
+command.screen-spaces.create.words = 獨立 螢幕 顯示器 新增
+# Name the Space of the screen
+command.screen-spaces.rename.title = 為此螢幕的空間命名
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = 為此螢幕目前顯示的空間指定名稱。
+# independent monitor display title label
+command.screen-spaces.rename.words = 獨立 螢幕 顯示器 標題 標籤
+# Remove a Space of a screen
+command.screen-spaces.remove.title = 移除螢幕上的空間
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = 只能移除空的空間，每個螢幕至少須保留一個空間。
+# independent monitor display delete close
+command.screen-spaces.remove.words = 獨立 螢幕 顯示器 刪除 關閉
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = 將此螢幕的空間向右移
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = 將此螢幕目前顯示的空間與下一個空間交換位置。
+# independent monitor display reorder
+command.screen-spaces.move-right.words = 獨立 螢幕 顯示器 重新排序
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = 將此螢幕的空間向左移
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = 將此螢幕目前顯示的空間與上一個空間交換位置。
+# independent monitor display reorder
+command.screen-spaces.move-left.words = 獨立 螢幕 顯示器 重新排序
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = 將群組移至指定螢幕的空間
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = 移動整個群組，並保留版面配置。
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = 獨立 螢幕 顯示器 傳送 轉移
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = 將視窗移至指定螢幕的空間
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = 移動使用中的視窗。若屬於群組，則一併移動整個群組。
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = 獨立 螢幕 顯示器 傳送 轉移 應用程式
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = 切換是否在所有空間顯示視窗
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = 螢幕切換空間時，繼續顯示使用中的視窗或其所屬群組。
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = 獨立 螢幕 顯示器 固定 所有 一律 顯示
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = 切換螢幕連動
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = 連動時，所有螢幕會一起切換至相同位置的空間。
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = 獨立 螢幕 顯示器 同步
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = 將空間移回原螢幕
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = 螢幕重新接上後，將暫放在主螢幕的空間移回去。
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = 獨立 螢幕 顯示器 重新連接 還原
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = 在全螢幕與原空間之間切換
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = 切換至全螢幕應用程式（例如虛擬機器）所在的空間，或切回原來的畫面。
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = 獨立 螢幕 顯示器 虛擬機器 VM 主機 客體 虛擬機器監視器 遠端 電影 影片 全螢幕
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = 顯示所有空間的所有視窗
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = 暫時顯示其他空間的所有視窗，直到任一螢幕再次切換空間。
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = 獨立 螢幕 顯示器 緊急 遺失 復原
+# Spaces of the screens
+command.settings.screen-spaces.title = 各螢幕的空間
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = 查看各空間的內容，並選擇命令要套用的螢幕。
+# independent monitor display options preferences
+command.settings.screen-spaces.words = 獨立 螢幕 顯示器 選項 偏好設定
+# Workspaces
+command.workspaces.manage.title = 工作設定檔
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = 開啟已儲存的工作設定檔清單。
+# manager profiles
+command.workspaces.manage.words = 管理 設定檔
+# Save a workspace
+command.workspaces.save.title = 儲存工作設定檔
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = 選擇要儲存目前空間或多個空間。
+# profile store remember
+command.workspaces.save.words = 設定檔 儲存 記住
+# Open a workspace…
+command.workspaces.preview.title = 開啟工作設定檔…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = 預覽將移動的視窗、要啟動的程式及要建立的項目。確認後才會執行。
+# profile launch start
+command.workspaces.preview.words = 設定檔 執行 啟動
+# Restore a workspace
+command.workspaces.restore.title = 還原工作設定檔
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = 立即將已開啟的視窗移回原位，不啟動應用程式，也不建立空間。
+# profile regroup
+command.workspaces.restore.words = 設定檔 重新分組
+# Stop the restoration
+command.workspaces.cancel.title = 停止還原
+# Stops the restoration under way.
+command.workspaces.cancel.about = 停止正在進行的還原作業。
+# abort
+command.workspaces.cancel.words = 中止 取消
+# Undo the last restoration
+command.workspaces.undo.title = 復原上次的還原作業
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = 將視窗移回還原前的位置。
+# back revert
+command.workspaces.undo.words = 返回 復原
+# Automatic rules
+command.workspaces.rules.title = 自動規則
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = 開啟新視窗的自動分類規則。
+# automation
+command.workspaces.rules.words = 自動化
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = 暫停或繼續套用自動規則
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = 暫停期間不處理新視窗。
+# automation stop
+command.workspaces.pause-rules.words = 自動化 停止
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = 顯示所有空間、群組和視窗。
+# overview expose search
+command.mission-control.open.words = 總覽 展開 搜尋
+# Command palette
+command.palette.open.title = 命令選擇區
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = 尋找命令、分頁、群組、空間和工作設定檔。
+# search find run
+command.palette.open.words = 搜尋 尋找 執行
+# Switcher
+command.switcher.open.title = 切換器
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = 切換至群組或視窗，最近使用的排在最前面。
+# alt tab recent windows
+command.switcher.open.words = Alt Tab 最近 視窗
+# Minimize the group
+command.windows.minimize-group.title = 最小化群組
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = 將群組及其中的所有分頁最小化。
+# hide
+command.windows.minimize-group.words = 隱藏
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = 最大化或還原群組
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = 讓群組填滿螢幕，或恢復原本的大小。
+# full size
+command.windows.toggle-maximized.words = 全螢幕 大小
+# Show the desktop
+command.windows.show-desktop.title = 顯示桌面
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = 效果與 Win+D 相同。再執行一次即可重新顯示視窗。
+# minimize all
+command.windows.show-desktop.words = 全部最小化
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = 切換垂直分頁
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = 將此群組的分頁移至左側，或移回原來的一側。
+# side column
+command.appearance.toggle-vertical-tabs.words = 側邊 直欄
+# Side of the tabs
+command.appearance.bar-side.title = 分頁位置
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = 選擇要在此群組的哪一側顯示分頁。
+# position vertical
+command.appearance.bar-side.words = 位置 垂直
+# Size of the tabs
+command.appearance.bar-size.title = 分頁大小
+# Size of the tabs of this group.
+command.appearance.bar-size.about = 設定此群組的分頁大小。
+# density compact
+command.appearance.bar-size.words = 密度 精簡
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = 切換自動隱藏分頁
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = 隱藏此群組的分頁，直到指標移入。
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = 自動隱藏
+# Show the hidden tabs
+command.appearance.show-tabs.title = 顯示隱藏的分頁
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = 暫時顯示自動隱藏的分頁，直到您操作完畢。
+# reveal bar
+command.appearance.show-tabs.words = 顯示 分頁列
+# Theme
+command.appearance.theme.title = 佈景主題
+# Colors of TabSpace.
+command.appearance.theme.about = 設定 TabSpace 的色彩。
+# dark light mode
+command.appearance.theme.words = 深色 淺色 模式
+# Keyboard shortcuts
+command.settings.shortcuts.title = 鍵盤快速鍵
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = 列出每個命令及其快速鍵，並可變更快速鍵。
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = 按鍵 熱鍵 繫結 選項 偏好設定
+# Corners, edges and gestures
+command.settings.inputs.title = 角落、邊緣與手勢
+# Chooses what the mouse can start.
+command.settings.inputs.about = 選擇可用滑鼠執行的命令。
+# mouse hot options preferences
+command.settings.inputs.words = 滑鼠 熱點 選項 偏好設定
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = 暫停或恢復角落、邊緣與手勢
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = 暫停後，直到您恢復使用或重新啟動 TabSpace 才會生效。
+# mouse stop suspend
+command.settings.pause-inputs.words = 滑鼠 停止 暫停
+# Switcher and Windows
+command.settings.integration.title = 切換器與 Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = 設定切換器，並選擇要交由 TabSpace 處理的 Windows 功能。
+# alt tab taskbar options preferences
+command.settings.integration.words = Alt Tab 工作列 選項 偏好設定
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = 將 Alt+Tab 交給 TabSpace 或 Windows
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = 由 TabSpace 處理時，按 Alt+Tab 可在群組間切換。
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = 切換器 鍵盤 取代
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = 工作列按鈕依群組或視窗顯示
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = 套用至所有未個別設定的群組。
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer 分組 合併
+# Give everything back to Windows
+command.settings.reset-integration.title = 全部交回 Windows 處理
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = 讓 Alt+Tab、工作列和空間恢復 Windows 原有的運作方式，並保留群組和工作設定檔。
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = 停用 停止 工作列 Alt Tab
+# Forget the recent commands
+command.application.forget-recent.title = 清除最近使用的命令
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = 清空命令選擇區中最近使用的命令清單。
+# clear history privacy
+command.application.forget-recent.words = 清除 歷程記錄 隱私權
+# Restore everything and quit
+command.application.quit.title = 全部還原並結束
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = 將每個視窗移回原位，所有視窗都會保持開啟。
+# exit stop
+command.application.quit.words = 結束 停止
+# Language
+command.settings.language.title = 語言
+# Chooses the language of TabSpace.
+command.settings.language.about = 選擇 TabSpace 的顯示語言。
+# translation locale english options preferences
+command.settings.language.words = 翻譯 地區 英文 中文 選項 偏好設定
+
+# Categories of the commands.
+# Appearance
+category.appearance = 外觀
+# Application
+category.application = 應用程式
+# Groups
+category.groups = 群組
+# Layout
+category.layout = 版面配置
+# Navigation
+category.navigation = 導覽
+# Settings
+category.settings = 設定
+# Spaces
+category.spaces = 空間
+# Tabs
+category.tabs = 分頁
+# Windows
+category.windows = 視窗
+# Workspaces
+category.workspaces = 工作設定檔
+
+# Choices given by a command.
+# Blue
+choice.color.blue = 藍色
+# Green
+choice.color.green = 綠色
+# No color
+choice.color.none = 無色彩
+# Orange
+choice.color.orange = 橙色
+# Pink
+choice.color.pink = 粉紅色
+# Purple
+choice.color.purple = 紫色
+# Red
+choice.color.red = 紅色
+# Teal
+choice.color.teal = 藍綠色
+# Yellow
+choice.color.yellow = 黃色
+# The application in front
+choice.icon.active = 最前方的應用程式
+# The present application, whichever is in front
+choice.icon.application = 一律使用最前方應用程式的圖示
+# Code
+choice.icon.code = 程式碼
+# An icon file…
+choice.icon.file = 圖示檔…
+# Files
+choice.icon.files = 檔案
+# Game
+choice.icon.game = 遊戲
+# Home
+choice.icon.home = 住家
+# Mail
+choice.icon.mail = 郵件
+# Music
+choice.icon.music = 音樂
+# No icon
+choice.icon.none = 無圖示
+# Star
+choice.icon.star = 星號
+# Study
+choice.icon.study = 學習
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = 網頁
+# Work
+choice.icon.work = 工作
+# At the bottom
+choice.side.bottom = 下方
+# Same as the other bars
+choice.side.default = 與其他分頁列相同
+# On the left
+choice.side.left = 左側
+# On the right
+choice.side.right = 右側
+# On top
+choice.side.top = 上方
+# Compact
+choice.size.compact = 精簡
+# Same as the other bars
+choice.size.default = 與其他分頁列相同
+# Icons only
+choice.size.icons = 只顯示圖示
+# Normal
+choice.size.normal = 一般
+# By application
+choice.sort.application = 依應用程式排序
+# By application, from Z to A
+choice.sort.application-down = 依應用程式反向排序
+# By name
+choice.sort.name = 依名稱排序
+# By name, from Z to A
+choice.sort.name-down = 依名稱反向排序
+# Last used first
+choice.sort.use = 最近使用的排在最前面
+# Last used last
+choice.sort.use-down = 最近使用的排在最後面
+# Dark
+choice.theme.dark = 深色
+# Light
+choice.theme.light = 淺色
+# Same as Windows
+choice.theme.system = 跟隨 Windows
+
+# What a command acts on.
+# application
+target.application = 應用程式
+# choice
+target.choice = 選項
+# group
+target.group = 群組
+# tab number
+target.place = 分頁編號
+# Space
+target.space = 空間
+# tab
+target.tab = 分頁
+# workspace
+target.workspace = 工作設定檔
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = 請先選擇應用程式。
+# This application is not one of those offered.
+choose.application-not-offered = 此應用程式不在可選的清單中。
+# An application must be chosen first.
+choose.first.application = 請先選擇應用程式。
+# A choice must be chosen first.
+choose.first.choice = 請先選擇一個選項。
+# A group must be chosen first.
+choose.first.group = 請先選擇群組。
+# A tab number must be chosen first.
+choose.first.place = 請先選擇分頁編號。
+# A Space must be chosen first.
+choose.first.space = 請先選擇空間。
+# A tab must be chosen first.
+choose.first.tab = 請先選擇分頁。
+# A workspace must be chosen first.
+choose.first.workspace = 請先選擇工作設定檔。
+# A group must be chosen first.
+choose.group-first = 請先選擇群組。
+# Something must be chosen first.
+choose.something-first = 請先選擇一個項目。
+# A Space must be chosen first.
+choose.space-first = 請先選擇空間。
+# A tab must be chosen first.
+choose.tab-first = 請先選擇分頁。
+# The number of a tab must be given.
+choose.tab-number = 請提供分頁編號。
+# Which application?
+choose.which.application = 要使用哪個應用程式？
+# Which choice?
+choose.which.choice = 要使用哪個選項？
+# Which group?
+choose.which.group = 要使用哪個群組？
+# Which tab number?
+choose.which.place = 要使用哪個分頁編號？
+# Which Space?
+choose.which.space = 要使用哪個空間？
+# Which tab?
+choose.which.tab = 要使用哪個分頁？
+# Which workspace?
+choose.which.workspace = 要使用哪個工作設定檔？
+# A workspace must be chosen first.
+choose.workspace-first = 請先選擇工作設定檔。
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[other] = {n} 個應用程式
+# {n} group
+# {n} groups
+count.groups[other] = {n} 個群組
+# {n} Space
+# {n} Spaces
+count.spaces[other] = {n} 個空間
+# {n} tab
+# {n} tabs
+count.tabs[other] = {n} 個分頁
+# {n} window
+# {n} windows
+count.windows[other] = {n} 個視窗
+
+# Command palette.
+# Group · {content}
+palette.group = 群組 · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter 執行 · Ctrl+P 釘選 · > 命令 · @ 視窗與群組 · # 空間與工作設定檔
+# Enter to choose · Esc to go back
+palette.help.choose = Enter 選擇 · Esc 返回
+# There is nothing to choose from.
+palette.nothing-to-choose = 沒有可選的項目。
+# Space of a screen · {content}
+palette.screen-space = 螢幕上的空間 · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = 輸入命令、分頁、群組、空間或工作設定檔的名稱
+# Space · {content}
+palette.space = 空間 · {content}
+# Command palette — {choice}
+palette.spoken = 命令選擇區 — {choice}
+# Tab · {application} · {group}
+palette.tab = 分頁 · {application} · {group}
+# unavailable: {why}
+palette.unavailable = 無法使用：{why}
+# Window · {application}
+palette.window = 視窗 · {application}
+# group
+palette.words.group = 群組
+# space monitor screen
+palette.words.screen-space = 空間 螢幕 顯示器
+# space desktop
+palette.words.space = 空間 桌面
+# tab
+palette.words.tab = 分頁
+# window
+palette.words.window = 視窗
+# workspace profile
+palette.words.workspace = 工作設定檔 設定檔
+# Workspace · Shows what would move before anything is done.
+palette.workspace = 工作設定檔 · 執行前先預覽將移動的項目。
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = 虛擬桌面沒有回應。您可以在「工作檢視」中建立桌面 (Win+Tab)。
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = 項目會移至此桌面上目前顯示的空間。若要選擇其他空間，請再拖放一次。
+# current Space
+mission-control.current-space = 目前的空間
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = 再按一次 Delete 即可移除「{name}」。留在該空間的視窗會移至這裡。
+# Into {group}
+mission-control.drop.into = 加入「{group}」
+# Join with {window}
+mission-control.drop.join = 與「{window}」組成群組
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[other] = 將 {n} 個視窗加入「{group}」
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[other] = 將 {n} 個視窗移至新空間
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[other] = 將 {n} 個視窗移至「{space}」
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[other] = 將 {n} 個視窗與「{window}」組成新群組
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[other] = 將 {n} 個視窗拖放到空間或群組
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[other] = 將 {n} 個視窗移出所屬群組
+# Move to {space}
+mission-control.drop.move-to = 移至「{space}」
+# Move to a new Space
+mission-control.drop.move-to-new = 移至新空間
+# New group with {window}
+mission-control.drop.new-group = 與「{window}」組成新群組
+# Drop on a Space or a group
+mission-control.drop.nowhere = 拖放到空間或群組
+# Take out of its group
+mission-control.drop.take-out = 移出群組
+# Empty
+mission-control.empty = 空白
+# Going to {name}…
+mission-control.going-to = 正在切換至「{name}」…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = 輸入文字搜尋 · 方向鍵選取，Enter 開啟 · 將群組或分頁拖到空間、群組或其他位置 · F2 重新命名 · Ctrl+S 儲存空間 · Esc 關閉
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter 前往 · 方向鍵選取 · Esc 清除
+# This application hides its content
+mission-control.hides-content = 此應用程式已隱藏內容
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = 無法在這裡移除目前顯示的空間。
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = 無法移除空間。請在「工作檢視」中移除 (Win+Tab)。
+# Nothing is open here
+mission-control.nothing-open = 這裡沒有開啟的視窗
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = 將群組或視窗拖放到這裡，或按 Enter 切換至此空間。
+# on its screen
+mission-control.on-its-screen = 在所屬螢幕上
+# Only an empty Space can be removed here.
+mission-control.only-empty = 這裡只能移除空的空間。
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = 請在「工作檢視」中調整 Windows 桌面的順序 (Win+Tab)。
+# Space · {content}
+mission-control.result.space = 空間 · {content}
+# {n} result
+# {n} results
+mission-control.results[other] = {n} 筆結果
+# rows {first} to {last} of {all}
+mission-control.rows = 第 {first} 至 {last} 列，共 {all} 列
+# Save this Space…
+mission-control.save = 儲存此空間…
+# Search windows, groups and Spaces
+mission-control.search = 搜尋視窗、群組和空間
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = 請試著輸入應用程式、視窗、群組或空間的名稱。
+# no group
+mission-control.spoken.no-group = 無群組
+# Space {space}
+mission-control.spoken.one-space = 空間 {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}，{group}，空間 {space}
+# selected
+mission-control.spoken.selected = 已選取
+# Space {space}, {content}
+mission-control.spoken.space = 空間 {space}，{content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = 共 {count} 個分頁，顯示 {visible} 個
+# Workspaces…
+mission-control.workspaces = 工作設定檔…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = 所有空間
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  下一項    ↓  群組中的分頁    Space  所有空間或目前空間    Esc  取消
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  選擇分頁    ↑  返回群組    1…9  切換至分頁
+# There is no window here.
+switcher.no-window = 這裡沒有視窗。
+# Switcher — {what}
+switcher.spoken = 切換器 — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}，位於「{space}」
+# group {group}, {content}
+switcher.spoken.group = 群組「{group}」，{content}
+# nothing
+switcher.spoken.nothing = 無
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}，第 {place} 個分頁，共 {count} 個
+# This Space
+switcher.this-space = 此空間
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = 按 Enter 前往，按 F2 重新命名，按 1 到 9 切換至前九個空間。
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = 虛擬桌面沒有回應。請按 Win+Ctrl+方向鍵切換至此桌面。
+# No group
+navigator.no-group = 無群組
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows 尚未提供虛擬桌面資訊。請先開啟一次「工作檢視」(Win+Tab)。
+# Spaces
+navigator.title = 空間
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = 已選取所有分頁，無需變更。
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = 請先按住 Ctrl 或 Shift，再按一下分頁以選取多個分頁。
+# This tab is gone.
+tabs.gone = 此分頁已不存在。
+# This group has no tab number {number}.
+tabs.no-number = 此群組沒有編號為 {number} 的分頁。
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = 除了釘選的分頁外，沒有其他分頁。
+# This tab is not open in its group.
+tabs.not-open = 此分頁未在所屬群組中開啟。
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace，{group}：第 {place} 個分頁，共 {count} 個
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[other] = 已選取 {n} 個
+# pinned
+tabs.spoken.pinned = 已釘選
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = 群組已在該處。
+# {applications} and {count} more
+groups.applications-and-more = {applications} 等，另有 {count} 個
+# The tabs of this group do not hide.
+groups.bar-not-hidden = 此群組的分頁不會自動隱藏。
+# This group is gone.
+groups.gone = 此群組已不存在。
+# This group is still moving.
+groups.moving = 此群組仍在移動中。
+# The group “{name}” is not open.
+groups.named-not-open = 群組「{name}」尚未開啟。
+# There is no other group here.
+groups.no-other = 這裡沒有其他群組。
+# There is no other group in this Space.
+groups.no-other-in-space = 此空間沒有其他群組。
+# There is no group.
+groups.none = 目前沒有群組。
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = 自 TabSpace 啟動以來，尚未解散任何群組。
+# The window in front is not in a group.
+groups.not-in-one = 最前方的視窗不屬於任何群組。
+# This group is not open any more.
+groups.not-open = 此群組已關閉。
+# This group is on another Space.
+groups.other-space = 此群組位於其他空間。
+# This is the same group.
+groups.same = 這是同一個群組。
+# Several groups are named “{name}”.
+groups.several-named = 有多個群組名為「{name}」。
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = 無法寫入復原記錄，群組將無法維持在最上層。
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = 此視窗已不存在。
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = 此應用程式正以系統管理員身分執行，Windows 不允許移動其視窗。
+# This application is in the list of excluded applications.
+windows.is-excluded = 此應用程式已列入排除清單。
+# No window is in use.
+windows.none-in-use = 沒有使用中的視窗。
+# runs as administrator
+windows.why.administrator = 以系統管理員身分執行
+# shown on all desktops
+windows.why.all-desktops = 顯示在所有桌面上
+# excluded application
+windows.why.excluded = 已排除的應用程式
+# full screen
+windows.why.full-screen = 全螢幕
+# not responding
+windows.why.not-responding = 沒有回應
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = 已顯示所有可顯示的分頁。
+# A group shows {most} tabs at most.
+panes.at-most = 每個群組最多可同時顯示 {most} 個分頁。
+# A group shows 2 to {most} tabs at once.
+panes.between = 每個群組可同時顯示 2 到 {most} 個分頁。
+# The group is busy: try again in a moment.
+panes.busy = 群組忙碌中，請稍後再試。
+# Show at the bottom
+panes.drop.bottom = 顯示在下方
+# Show on the left
+panes.drop.left = 顯示在左側
+# Show on the right
+panes.drop.right = 顯示在右側
+# Show on top
+panes.drop.top = 顯示在上方
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = 「{name}」的視窗大小固定，無法與其他分頁並排顯示。
+# {name} does not respond.
+panes.no-answer = 「{name}」沒有回應。
+# No other tab can be shown beside this one.
+panes.no-other = 沒有其他分頁可與此分頁並排顯示。
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = 螢幕空間不足。{applications} 合計需要 {width} x {height} 像素，螢幕只有 {screen_width} x {screen_height} 像素。
+# This tab is not visible.
+panes.not-visible = 此分頁目前未顯示。
+# This group shows one tab at a time.
+panes.one-tab = 此群組一次只顯示一個分頁。
+# This group has only one tab.
+panes.only-one-tab = 此群組只有一個分頁。
+# {count} tabs one above another, pane {place}
+panes.spoken.column = {count} 個分頁上下排列，第 {place} 個窗格
+# split view expanded
+panes.spoken.expanded = 分割檢視已展開
+# {count} tabs side by side, pane {place}
+panes.spoken.row = {count} 個分頁左右並排，第 {place} 個窗格
+# This tab is visible already.
+panes.visible-already = 此分頁已顯示。
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = 在「{tab}」之後
+# Into {group}, {place}
+drag.into = 加入「{group}」，{place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[other] = 將 {n} 個分頁移至「{space}」
+# Move to {space}
+drag.move-to = 移至「{space}」
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[other] = 將 {n} 個分頁組成新群組
+# New group with {window}
+drag.new-group-with = 與「{window}」組成新群組
+# Separate window
+drag.separate-window = 獨立視窗
+# The whole group
+drag.whole-group = 整個群組
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[other] = 關閉 {n} 個視窗
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[other] = 即將要求關閉 {n} 個視窗。每個視窗都可能會詢問是否儲存。
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = 將視窗加入群組
+# administrator: not supported
+picker.administrator = 不支援以系統管理員身分執行的程式
+# excluded application
+picker.excluded = 已排除的應用程式
+# Group ({count})
+picker.group = 組成群組 ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = 依您想要的順序按一下各項目，或用方向鍵和 Space 選取。按 Enter 確認。
+# Group windows into tabs
+picker.title = 將視窗組成分頁群組
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = 匯出工作設定檔
+# Choose an icon for the group
+files.icon = 選擇群組圖示
+# Import a workspace
+files.import = 匯入工作設定檔
+# Choose a program
+files.program = 選擇程式
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = 無法複製此圖示。
+# This file cannot be read.
+icon-file.cannot-read = 無法讀取此檔案。
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace 無法使用此圖示。請選擇不超過 1 MB 的 .ico 檔案。
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = 桌面 {number}
+# This is the first Space.
+spaces.first = 這是第一個空間。
+# This Space does not exist any more.
+spaces.gone = 此空間已不存在。
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = 無法將群組移至其他桌面。群組會留在原位。
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = 此群組的視窗已顯示在所有桌面上，無需移動。
+# This is the last Space.
+spaces.last = 這是最後一個空間。
+# The Space “{name}” does not exist any more.
+spaces.named-gone = 空間「{name}」已不存在。
+# New Space
+spaces.new = 新增空間
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = 新空間。按 F2 命名，按 Enter 前往。
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = 已建立新空間，但 Windows 未切換過去。
+# Virtual desktops do not respond
+spaces.no-answer = 虛擬桌面沒有回應
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = 虛擬桌面沒有回應。未移動任何項目。
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = 虛擬桌面沒有回應。您仍可使用分頁。
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = 無法重新命名空間。請在「工作檢視」中重新命名 (Win+Tab)。
+# Windows did not show the desktop.
+spaces.not-shown = Windows 未顯示桌面。
+# Space {number}
+spaces.numbered = 空間 {number}
+# This desktop
+spaces.this-desktop = 此桌面
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = 無法將此視窗移至其他空間。視窗會留在原位。
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = 查詢虛擬桌面時，Windows 沒有回應。
+
+# Names of the screens.
+# Main screen
+screens.main = 主螢幕
+# Screen {number}
+screens.numbered = 螢幕 {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = 使用中的視窗
+# Always the main one
+screen-spaces.aim.main = 一律使用主螢幕
+# The commands are for the screen of:
+screen-spaces.aim.note = 依下列項目所在的位置決定命令套用的螢幕：
+# The pointer
+screen-spaces.aim.pointer = 指標
+# It is already there.
+screen-spaces.already-there = 已在該處。
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = 各螢幕可獨立切換空間。
+# Every window is back.
+screen-spaces.every-window-back = 已重新顯示所有視窗。
+# It belongs to one Space again.
+screen-spaces.everywhere-off = 已恢復為只屬於一個空間。
+# It stays whatever the Space.
+screen-spaces.everywhere-on = 切換空間時仍會顯示。
+# This is the first Space of this screen.
+screen-spaces.first = 這是此螢幕的第一個空間。
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = 重新接上螢幕時自動移回原有空間
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = 關閉後，TabSpace 會詢問是否移回。在此之前，這些空間會留在主螢幕。
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[other] = 群組與視窗共 {n} 個
+# A screen keeps at least one Space.
+screen-spaces.keep-one = 每個螢幕至少須保留一個空間。
+# This is the last Space of this screen.
+screen-spaces.last = 這是此螢幕的最後一個空間。
+# The screens change together
+screen-spaces.link = 所有螢幕同步切換
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = 所有螢幕會一起切換至相同位置的空間。
+# The screens change together.
+screen-spaces.linked = 所有螢幕會同步切換。
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = 這一側沒有其他空間。
+# No Space waits for its screen.
+screen-spaces.none-waits = 目前沒有等待移回原螢幕的空間。
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = 此空間仍有內容，請先將內容移出。
+# Each screen changes alone.
+screen-spaces.not-linked = 各螢幕會獨立切換。
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = 這些空間由 TabSpace 建立，Windows 無法辨識。切換 Windows 虛擬桌面時，所有螢幕仍會一起切換。其他空間的視窗會暫時移到螢幕外，但仍會出現在 Alt+Tab 和工作列中。選取視窗即可切換至其所在的空間。
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = 各螢幕尚未啟用獨立空間。請先啟用。
+# Each screen has its own Spaces already.
+screen-spaces.on-already = 各螢幕已經有自己的獨立空間。
+# Each screen has its own Spaces now.
+screen-spaces.on-now = 已為各螢幕啟用獨立空間。
+# {content} · on screen
+screen-spaces.on-screen = {content} · 顯示中
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = 鍵盤快速鍵…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = 已重新接上螢幕。請執行「將空間移回原螢幕」以移回該螢幕的空間。
+# Screens
+screen-spaces.screens.head = 螢幕
+# Applications that stay
+screen-spaces.staying = 一律顯示的應用程式
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = 切換空間時仍會顯示這些程式的視窗。加入群組後，視窗會隨群組切換。
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = 隨所屬空間切換
+# Stays
+screen-spaces.staying.on = 一律顯示
+# Spaces of the screens
+screen-spaces.title = 各螢幕的空間
+# Each screen has its own Spaces
+screen-spaces.toggle = 各螢幕使用獨立空間
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = 關閉時，維持 Windows 原有的運作方式。
+# This screen has too many Spaces already.
+screen-spaces.too-many = 此螢幕的空間數量已達上限。
+# Every window
+screen-spaces.what.all = 所有視窗
+# Groups, and what I put there
+screen-spaces.what.chosen = 群組與我手動移入的項目
+# What belongs to them
+screen-spaces.what.head = 納入空間的項目
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = 現已啟用：{groups}、{windows}。
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = 現已啟用：{groups}，沒有其他視窗。
+# Now: {groups} and {windows}.
+screen-spaces.what.now = 目前有{groups}、{windows}。
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = 無法移動此視窗。其應用程式已排除，或正以系統管理員身分執行。
+# A window is being moved.
+screen-spaces.window-moving = 正在移動視窗。
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = 應用程式進入全螢幕模式一秒後，會在其他空間旁取得專屬空間。離開全螢幕模式時，該空間會一併移除。
+# Another computer. It may hold the keyboard
+full-screens.machine = 另一部電腦，可能會攔截鍵盤輸入
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = 另一部電腦。若鍵盤輸入遭攔截，請按 {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = 目前沒有應用程式使用全螢幕專屬空間。
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = 若清單中沒有您要的應用程式，請先開啟該程式。TabSpace 不會處理使用獨佔全螢幕模式的遊戲。
+# Stays where it is in full screen
+full-screens.off = 全螢幕時留在原處
+# Has its own Space in full screen
+full-screens.on = 全螢幕時使用專屬空間
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break（也會離開全螢幕模式）
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+向左鍵
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = Host 鍵（預設為右側 Ctrl）
+# Full screens with their own Space
+full-screens.title = 使用專屬空間的全螢幕應用程式
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = 「{name}」已有專屬空間。該程式可能會攔截所有鍵盤輸入，包括快速鍵。
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = 「{name}」已有專屬空間。該程式可能會攔截所有鍵盤輸入，包括快速鍵。若要取回鍵盤控制權，請按 {keys}。
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = 正在還原工作設定檔。
+# My workspace
+workspaces.default-name = 我的工作設定檔
+# Delete…
+workspaces.delete-dots = 刪除…
+# Delete
+workspaces.delete.do = 刪除
+# Keep it
+workspaces.delete.keep = 保留
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = 即將刪除「{name}」。此動作無法復原。
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = 您的視窗、群組和空間都會維持原狀。
+# Delete this workspace?
+workspaces.delete.title = 要刪除此工作設定檔嗎？
+# This workspace was deleted.
+workspaces.deleted = 已刪除此工作設定檔。
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = 儲存空間、群組和應用程式，方便日後還原。
+# Duplicate
+workspaces.duplicate = 建立複本
+# Export…
+workspaces.export = 匯出…
+# this workspace holds no application
+workspaces.fault.empty = 此工作設定檔沒有應用程式
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = 此工作設定檔是以較新版的 TabSpace 建立的
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = 此檔案不是 TabSpace 工作設定檔
+# this file is too large to be a workspace
+workspaces.fault.too-large = 此檔案過大，無法作為工作設定檔
+# Group “{name}”
+workspaces.group.named = 群組「{name}」
+# Group without a name
+workspaces.group.unnamed = 未命名的群組
+# Code
+workspaces.icon.code = 程式設計
+# Communication
+workspaces.icon.communication = 通訊
+# Games
+workspaces.icon.games = 遊戲
+# Home
+workspaces.icon.home = 居家
+# Media
+workspaces.icon.media = 多媒體
+# Research
+workspaces.icon.research = 研究
+# Study
+workspaces.icon.study = 學習
+# Work
+workspaces.icon.work = 工作
+# Import…
+workspaces.import = 匯入…
+# Workspace
+workspaces.imported-name = 工作設定檔
+# {content} · being restored
+workspaces.is-restored = {content} · 還原中
+# Results of the last restoration
+workspaces.last-results = 上次的還原結果
+# May be started
+workspaces.may-start = 允許啟動
+# There is no workspace with this name.
+workspaces.no-such-name = 找不到此名稱的工作設定檔。
+# No workspace is being restored.
+workspaces.none-being-restored = 目前沒有正在還原的工作設定檔。
+# Nothing is saved yet.
+workspaces.none-yet = 尚未儲存任何項目。
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = 依您的喜好排列視窗，再到這裡儲存。TabSpace 只會記住應用程式、所屬群組和位置，不會記錄文件或視窗標題。
+# The workspace could not be deleted.
+workspaces.not-deleted = 無法刪除工作設定檔。
+# The workspace could not be exported there.
+workspaces.not-exported = 無法將工作設定檔匯出至該位置。
+# Nothing was imported: {why}.
+workspaces.not-imported = 未匯入任何項目：{why}。
+# The workspace could not be saved.
+workspaces.not-saved = 無法儲存工作設定檔。
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = 此工作設定檔中的項目都未開啟，因此保留原有內容。
+# There is no window to save here.
+workspaces.nothing-to-save = 這裡沒有可儲存的視窗。
+# There is no restoration to undo.
+workspaces.nothing-to-undo = 沒有可復原的還原作業。
+# A workspace is being restored
+workspaces.one-is-restored = 正在還原工作設定檔
+# Offer to create the Spaces that are missing
+workspaces.option.create = 詢問是否建立缺少的空間
+# Offer to start the applications that are missing
+workspaces.option.start = 詢問是否啟動尚未開啟的應用程式
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = 僅限下方勾選的項目。啟動前會先列出清單。
+# When it is restored
+workspaces.options = 還原時
+# Automatic rules that go with it
+workspaces.own-rules = 隨附的自動規則
+# Add them to my rules
+workspaces.own-rules.add = 加入我的規則
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = 位於所屬螢幕的「{space}」，切換至該空間後才會顯示。
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = 儲存時位於所屬螢幕的「{space}」。各螢幕的空間已關閉，因此會留在畫面上。
+# In {space} of its screen, which will show it.
+workspaces.place.shown = 位於所屬螢幕的「{space}」，將在該螢幕上顯示。
+# Another window
+workspaces.preview.another-window = 其他視窗
+# Applications: {list}
+workspaces.preview.applications = 應用程式：{list}
+# Create the missing Spaces
+workspaces.preview.create = 建立缺少的空間
+# here
+workspaces.preview.here = 這裡
+# {n} missing
+# {n} missing
+workspaces.preview.missing[other] = 缺少 {n} 個
+# Not found on this computer
+workspaces.preview.not-found = 在這部電腦上找不到
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = 啟動應用程式時不會開啟任何文件。即使復原，這些程式仍會保持開啟。
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = 尚未移動任何項目。
+# Already open: {window}
+workspaces.preview.open = 已開啟：{window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[other] = 已開啟 {n} 個
+# Take windows out of other groups
+workspaces.preview.regroup = 將視窗移出其他群組
+# Restore
+workspaces.preview.restore = 還原
+# {space}, which is missing
+workspaces.preview.space-missing = {space}（缺少）
+# {space} (new)
+workspaces.preview.space-new = {space}（新增）
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[other] = 將建立 {n} 個空間
+# Start the missing applications
+workspaces.preview.start = 啟動尚未開啟的應用程式
+# Start
+workspaces.preview.start-one = 啟動
+# Restore “{name}”?
+workspaces.preview.title = 要還原「{name}」嗎？
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[other] = 將啟動 {n} 個
+# Will start {application}
+workspaces.preview.will-start = 即將啟動 {application}
+# Everything is in place.
+workspaces.progress.all-in-place = 所有項目均已就位。
+# Applications
+workspaces.progress.applications = 應用程式
+# {done} of {all} in place
+workspaces.progress.count = 已就位 {done} 個，共 {all} 個
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[other] = 有 {n} 件事需要留意
+# {name} is restored
+workspaces.progress.restored = 已還原「{name}」
+# Restoring {name}…
+workspaces.progress.restoring = 正在還原「{name}」…
+# Undo
+workspaces.progress.undo = 復原
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = 復原會將視窗移回原位。已啟動的應用程式仍會保持開啟。
+# Undoing…
+workspaces.progress.undoing = 正在復原…
+# Undone
+workspaces.progress.undone = 已復原
+# Rename
+workspaces.rename = 重新命名
+# Restore…
+workspaces.restore-dots = 還原…
+# {count} of {all} active
+workspaces.rules.active = 已啟用 {count} 條，共 {all} 條
+# None: no window is ever grouped by itself.
+workspaces.rules.none = 沒有規則。視窗不會自動加入群組。
+# Paused
+workspaces.rules.paused = 已暫停
+# Save what is open…
+workspaces.save-dots = 儲存已開啟的項目…
+# current, {content}
+workspaces.save.current = 目前使用中，{content}
+# Your windows do not move.
+workspaces.save.detail = 您的視窗不會移動。
+# Save
+workspaces.save.do = 儲存
+# Or a single group
+workspaces.save.group = 或選擇單一群組
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = 儲存應用程式、群組、分頁順序和位置。不儲存標題、文件或網址。
+# Whole Spaces
+workspaces.save.spaces = 整個空間
+# Save a workspace
+workspaces.save.title = 儲存工作設定檔
+# Put its windows back at once
+workspaces.shortcut.back = 立即將視窗移回原位
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = 只移動已開啟的視窗，不啟動任何程式。
+# Open it
+workspaces.shortcut.open = 開啟工作設定檔
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = 預覽將移動的視窗、要啟動的程式及要建立的項目，並請您確認。
+# Shortcuts
+workspaces.shortcuts = 快速鍵
+# Space “{name}”
+workspaces.space.named = 空間「{name}」
+# Space without a name
+workspaces.space.unnamed = 未命名的空間
+# Split view: {count} tabs one above the other.
+workspaces.split.column = 分割檢視：{count} 個分頁上下排列。
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = 分割檢視：原有 {all} 個分頁，目前只有 {count} 個可上下排列，其餘分頁缺少。
+# Split view: {count} tabs side by side.
+workspaces.split.row = 分割檢視：{count} 個分頁左右並排。
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = 分割檢視：原有 {all} 個分頁，目前只有 {count} 個可左右並排，其餘分頁缺少。
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = 分割檢視：缺少太多應用程式，只會顯示一個分頁。
+# Tab
+workspaces.tab = 分頁
+# Tab in front
+workspaces.tab.active = 最前方的分頁
+# Tab, visible beside the one in front
+workspaces.tab.visible = 在最前方分頁旁顯示的分頁
+# Workspaces
+workspaces.title = 工作設定檔
+# This workspace could not be read: {why}.
+workspaces.unreadable = 無法讀取此工作設定檔：{why}。
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[other] = 有 {n} 個檔案無法讀取，已保留原狀。
+# Update from what is open
+workspaces.update = 依目前開啟的項目更新
+# Wherever you are
+workspaces.wherever = 在任何位置
+# Window alone
+workspaces.window = 獨立視窗
+# Window alone, maximized
+workspaces.window.maximized = 獨立視窗，已最大化
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = 正在還原工作設定檔。請等候還原完成，或取消還原。
+# Cancelled.
+restoring.cancelled = 已取消。
+# {name}: in place
+restoring.in-place = {name}：已就位
+# needs administrator rights: start it yourself
+restoring.lost.administrator = 需要系統管理員權限，請自行啟動
+# cancelled, its window may still open
+restoring.lost.cancelled = 已取消，視窗仍可能開啟
+# closed meanwhile
+restoring.lost.closed = 視窗已在此期間關閉
+# left out
+restoring.lost.left-out = 已略過
+# its Space does not exist
+restoring.lost.no-space = 所屬空間不存在
+# started, but no new window in 30 seconds
+restoring.lost.no-window = 已啟動，但 30 秒內未出現新視窗
+# could not be created
+restoring.lost.not-created = 無法建立
+# not found on this computer
+restoring.lost.not-found = 在這部電腦上找不到
+# not open
+restoring.lost.not-open = 尚未開啟
+# already in another group
+restoring.lost.other-group = 已在其他群組中
+# Windows could not start it
+restoring.lost.refused = Windows 無法啟動此程式
+# not started by a test
+restoring.lost.test = 測試期間不會啟動
+# some windows could not be grouped
+restoring.not-grouped = 部分視窗無法組成群組
+# Windows did not move it to its Space
+restoring.not-moved = Windows 未將視窗移至所屬空間
+# its Space is missing
+restoring.own-space-missing = 缺少所屬空間
+# Space “{space}” is missing
+restoring.space-missing = 缺少空間「{space}」
+# {name}: starting…
+restoring.starting = {name}：正在啟動…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}：等候啟動
+
+# Starting an application.
+# {name} joined
+launch.joined = {name} 已加入
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = {name} 需要系統管理員權限，請自行啟動
+# {name} opened no new window
+launch.no-window = {name} 未開啟新視窗
+# {name} is not started by a test
+launch.not-by-a-test = 測試期間不會啟動 {name}
+# {name} was not found on this computer
+launch.not-found = 在這部電腦上找不到 {name}
+# {name} is not started: one thing at a time
+launch.one-at-a-time = 尚未啟動 {name}，一次只能處理一項作業
+# Windows could not start {name}
+launch.refused = Windows 無法啟動 {name}
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name} 顯示了原本就開啟的視窗。您可以使用「加入已開啟的視窗」將它移到這裡
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = 在指定空間中保留為獨立視窗
+# Put it in a group
+rules.action.group = 加入群組
+# Never touch this application
+rules.action.ignore = 一律略過此應用程式
+# Wins over the other rules.
+rules.action.ignore.detail = 優先於其他規則。
+# Apply before the previous one
+rules.before = 移到上一條規則之前套用
+# Enter or click to choose another application
+rules.choose-application = 按 Enter 或按一下即可改選其他應用程式
+# Class {name}
+rules.class = 類別 {name}
+# Create this Space if it is missing
+rules.create-space = 若此空間不存在，則建立空間
+# Delete
+rules.delete = 刪除
+# They apply once, to windows that have just opened.
+rules.detail = 只會在視窗剛開啟時套用一次。
+# Edit a rule
+rules.edit = 編輯規則
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = 套用第一條符合的規則。若有略過該應用程式的規則，一律優先套用。
+# Name of the group
+rules.group-name = 群組名稱
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = 按 Enter 或按一下即可變更。第二個視窗開啟時才會建立群組。
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = 這些規則是以較新版的 TabSpace 儲存的，已保留原狀。
+# The rule above wins for the same windows.
+rules.loses-above = 若符合相同的視窗，會優先套用上一條規則。
+# The rule below wins for the same windows.
+rules.loses-below = 若符合相同的視窗，會優先套用下一條規則。
+# New rule
+rules.new = 新增規則
+# New rule…
+rules.new-dots = 新增規則…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = 目前沒有名為「{space}」的空間。視窗會留在開啟時的位置。
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = 尚未設定規則，TabSpace 不會自動將視窗加入群組。
+# There is no active rule.
+rules.none-active = 目前沒有啟用的規則。
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = 您可以建立規則，將應用程式的新視窗加入指定的群組、在指定空間開啟，或讓該程式不受其他規則影響。TabSpace 一律略過全螢幕視窗和對話方塊。
+# The rules could not be saved.
+rules.not-saved = 無法儲存規則。
+# On
+rules.on = 啟用
+# On the Space
+rules.on-space = 指定空間
+# Only for this kind of window
+rules.only-class = 僅套用至此類視窗
+# Open it first if it is not in the list.
+rules.open-first = 如果清單中沒有您要的項目，請先開啟它。
+# Pause all the rules until TabSpace restarts
+rules.pause = 暫停所有規則，直到 TabSpace 重新啟動
+# Placed by the rule “{name}”
+rules.placed-by = 由規則「{name}」安排位置
+# Save the rule
+rules.save = 儲存規則
+# Say what it does.
+rules.say = 請說明規則的用途。
+# New {application} windows open
+rules.sentence.alone = 開啟 {application} 的新視窗
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = 在空間「{space}」開啟 {application} 的新視窗
+# New {application} windows join the group “{group}”
+rules.sentence.group = 將 {application} 的新視窗加入群組「{group}」
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = 將 {application} 的新視窗加入空間「{space}」中的群組「{group}」
+# {application} windows are left alone
+rules.sentence.ignore = 略過 {application} 的視窗
+# Then
+rules.then = 執行動作
+# Automatic rules
+rules.title = 自動規則
+# When a window opens in
+rules.when = 當下列應用程式開啟視窗時
+# Where it opens
+rules.where-it-opens = 視窗開啟的位置
+# Which application?
+rules.which-application = 要使用哪個應用程式？
+# Wins over the rule above, about the same windows.
+rules.wins-above = 若符合相同的視窗，這條規則優先於上一條規則。
+# Wins over the rule below, about the same windows.
+rules.wins-below = 若符合相同的視窗，這條規則優先於下一條規則。
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = 左下角
+# Bottom right corner
+inputs.corner.bottom-right = 右下角
+# Top left corner
+inputs.corner.top-left = 左上角
+# Top right corner
+inputs.corner.top-right = 右上角
+# Time to rest there:
+inputs.corners.delay = 停留時間：
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = 拖曳時或指標在遊戲或影片上時不會觸發。
+# Corners of the screen
+inputs.corners.head = 螢幕角落
+# The pointer rests in a corner
+inputs.corners.toggle = 指標停留在角落時
+# Long
+inputs.delay.long = 長
+# Normal
+inputs.delay.normal = 一般
+# Short
+inputs.delay.short = 短
+# Very long
+inputs.delay.very-long = 很長
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = 選擇可用滑鼠執行的命令。所有功能預設為關閉。
+# This direction does nothing.
+inputs.direction-free = 此方向未設定動作。
+# Long
+inputs.distance.long = 長
+# Normal
+inputs.distance.normal = 一般
+# Short
+inputs.distance.short = 短
+# The window under the pointer does not scroll then.
+inputs.edges.detail = 此時不會捲動指標下方的視窗。
+# Edges of the screen
+inputs.edges.head = 螢幕邊緣
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = 指標貼齊邊緣時轉動滾輪
+# Move down
+inputs.gesture.down = 向下移動
+# Move left
+inputs.gesture.left = 向左移動
+# Move right
+inputs.gesture.right = 向右移動
+# Move up
+inputs.gesture.up = 向上移動
+# Choose the keys to hold…
+inputs.gestures.choose-keys = 選擇要按住的按鍵…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = 按住按鍵，移動滑鼠後放開按鍵。按 Esc 取消。
+# Gestures
+inputs.gestures.head = 手勢
+# Keys to hold
+inputs.gestures.keys = 要按住的按鍵
+# Length of the movement:
+inputs.gestures.length = 移動距離：
+# Nothing
+inputs.hold.nothing = 無
+# Keys to hold:
+inputs.keys-to-hold = 要按住的按鍵：
+# {count} ms
+inputs.milliseconds = {count} 毫秒
+# No corner, edge or gesture is in use.
+inputs.none-in-use = 未使用任何角落、邊緣或手勢。
+# Now
+inputs.now = 目前
+# Keyboard shortcuts…
+inputs.open-shortcuts = 鍵盤快速鍵…
+# Everything here is paused.
+inputs.paused = 這裡的所有功能均已暫停。
+# {count} pixels
+inputs.pixels = {count} 像素
+# Resume
+inputs.resume = 繼續
+# The corners, edges and gestures are paused.
+inputs.said.paused = 已暫停角落、邊緣與手勢。
+# The corners, edges and gestures work again.
+inputs.said.resumed = 已恢復角落、邊緣與手勢。
+# All of them
+inputs.screens.all = 全部
+# Screens
+inputs.screens.head = 螢幕
+# Only the main one
+inputs.screens.main = 僅限主螢幕
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = 指標可穿過兩個螢幕的相接處，該處不算邊緣或角落。
+# Nothing
+inputs.starts-nothing = 無
+# Starts nothing.
+inputs.starts-nothing-detail = 不執行任何動作。
+# Corners, edges and gestures
+inputs.title = 角落、邊緣與手勢
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = 下緣，滾輪向下
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = 下緣，滾輪向上
+# Left edge, wheel down
+inputs.wheel.left-down = 左緣，滾輪向下
+# Left edge, wheel up
+inputs.wheel.left-up = 左緣，滾輪向上
+# Right edge, wheel down
+inputs.wheel.right-down = 右緣，滾輪向下
+# Right edge, wheel up
+inputs.wheel.right-up = 右緣，滾輪向上
+# Top edge, wheel down
+inputs.wheel.top-down = 上緣，滾輪向下
+# Top edge, wheel up
+inputs.wheel.top-up = 上緣，滾輪向上
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = 當此應用程式位於最前方或指標下方時，角落不會觸發動作。
+# Corners
+quiet.corners.name = 角落
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[other] = 有 {n} 個應用程式排除了部分功能
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = 以下設定只影響快速鍵、角落、邊緣與手勢。這些應用程式的視窗仍可加入群組。
+# It keeps the wheel for itself.
+quiet.edges.about = 由此應用程式自行處理滾輪輸入。
+# Edges
+quiet.edges.name = 邊緣
+# It receives the keys of the gestures itself.
+quiet.gestures.about = 由此應用程式自行接收手勢按鍵。
+# Gestures
+quiet.gestures.name = 手勢
+# Applications
+quiet.head = 應用程式
+# Leave this application alone by:
+quiet.leave-alone-by = 對此應用程式停用下列功能：
+# None is left alone.
+quiet.none = 沒有略過任何應用程式。
+# Applications left alone
+quiet.open = 略過的應用程式
+# Receives everything
+quiet.receives-everything = 接收所有輸入
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = 此應用程式位於最前方時，所有按鍵輸入都會直接送至該程式。
+# Shortcuts
+quiet.shortcuts.name = 快速鍵
+# Applications left alone
+quiet.title = 略過的應用程式
+# Without: {list}
+quiet.without = 停用：{list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = 全部已關閉。
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = 最前方的應用程式已設為略過，目前所有快速鍵均無效。
+# Ask each time
+shortcuts.ask-each-time = 每次詢問
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = 開啟命令選擇區供您選擇
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = 上方的快速鍵會詢問要使用哪個應用程式。您可另設快速鍵直接指定應用程式。
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = 上方的快速鍵會詢問要使用哪個選項。您可另設快速鍵直接指定選項。
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = 上方的快速鍵會詢問要使用哪個群組。您可另設快速鍵直接指定群組。
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = 上方的快速鍵會詢問要使用哪個分頁編號。您可另設快速鍵直接指定編號。
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = 上方的快速鍵會詢問要使用哪個空間。您可另設快速鍵直接指定空間。
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = 上方的快速鍵會詢問要使用哪個分頁。您可另設快速鍵直接指定分頁。
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = 上方的快速鍵會詢問要使用哪個工作設定檔。您可另設快速鍵直接指定工作設定檔。
+# Choose an application…
+shortcuts.choose.application = 選擇應用程式…
+# Choose a choice…
+shortcuts.choose.choice = 選擇選項…
+# Choose a group…
+shortcuts.choose.group = 選擇群組…
+# Choose a tab number…
+shortcuts.choose.place = 選擇分頁編號…
+# Choose a Space…
+shortcuts.choose.space = 選擇空間…
+# Choose a tab…
+shortcuts.choose.tab = 選擇分頁…
+# Choose a workspace…
+shortcuts.choose.workspace = 選擇工作設定檔…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = 此命令會關閉項目，請選擇不易誤按的按鍵組合。
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = 只能使用字母鍵、數字鍵、方向鍵、F1 到 F24、Tab、Space、Enter 及方向鍵上方的按鍵。
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = 請同時按住 Ctrl、Alt 或 Windows 鍵。
+# All
+shortcuts.filter.all = 全部
+# Problems ({count})
+shortcuts.filter.problems = 有問題 ({count})
+# With keys
+shortcuts.filter.with = 已設定快速鍵
+# Without
+shortcuts.filter.without = 未設定
+# For one application only
+shortcuts.for-one.application = 指定應用程式
+# For one choice only
+shortcuts.for-one.choice = 指定選項
+# For one group only
+shortcuts.for-one.group = 指定群組
+# For one tab number only
+shortcuts.for-one.place = 指定分頁編號
+# For one Space only
+shortcuts.for-one.space = 指定空間
+# For one tab only
+shortcuts.for-one.tab = 指定分頁
+# For one workspace only
+shortcuts.for-one.workspace = 指定工作設定檔
+# Hold for a mouse gesture
+shortcuts.gesture-hold = 按住以使用滑鼠手勢
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = 按住這些按鍵並移動滑鼠即可使用手勢。
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[other] = 已設定 {n} 組，其中 {bad} 組無法使用。
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = 重新啟動後，只要群組已還原，即使改過名稱也能找到。
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[other] = 有 {n} 組快速鍵可在整個 Windows 中使用。
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = 鍵盤輸入遭其他程式攔截。這組按鍵可能由 Windows 保留。
+# Nothing else has them.
+shortcuts.new.free = 這組按鍵尚未被占用。
+# New keys: {keys}
+shortcuts.new.keys = 新的按鍵組合：{keys}
+# Give them to this one
+shortcuts.new.move = 改指派給此命令
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = 許多應用程式會使用這類按鍵。指派後，這些程式將無法收到這組按鍵。
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = 其他程式正在使用這組按鍵。等該程式釋出後，才能在這裡使用。
+# These are the present ones.
+shortcuts.new.same = 這是目前的按鍵組合。
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = 「{name}」目前使用這組按鍵，重新指派後將失去快速鍵。
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = 此鍵盤使用 AltGr 搭配此鍵輸入「{character}」。設定後將無法輸入這個字元。
+# Use these keys
+shortcuts.new.use = 使用這組按鍵
+# Use them anyway
+shortcuts.new.use-anyway = 仍要使用
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = 這組按鍵由 Windows 保留，因為{why}。請選擇其他按鍵。
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows 偶爾會新增使用 Windows 鍵的快速鍵。這組快速鍵日後可能會失效。
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = 目前沒有可選的項目。
+# Enter or click to press new keys
+shortcuts.one.change = 按 Enter 或按一下，再按新的按鍵組合
+# Default: {keys}
+shortcuts.one.default = 預設值：{keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = 按 Esc 保留目前的按鍵組合。
+# Shortcut
+shortcuts.one.head = 快速鍵
+# None
+shortcuts.one.none = 無
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = 快速鍵在所有應用程式中都有效，原本使用這組按鍵的程式將無法再使用。TabSpace 無法偵測各應用程式內部的快速鍵。
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = 如果這裡沒有反應，表示 Windows 或其他程式已占用這組按鍵。
+# Press the new keys
+shortcuts.one.press = 請按下新的按鍵組合
+# Press the keys with a digit
+shortcuts.one.press-with-digit = 請同時按下按鍵組合和數字鍵
+# Remove
+shortcuts.one.remove = 移除
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = 只移動已開啟的視窗。若要啟動應用程式，請使用「{command}」。
+# Corners, edges, gestures…
+shortcuts.open-inputs = 角落、邊緣與手勢…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = 請同時按下按鍵組合和 1 到 9 的任一數字鍵。
+# “{name}” has the same keys
+shortcuts.problem.same-keys = 「{name}」使用相同的按鍵組合
+# This Space was removed
+shortcuts.problem.space-removed = 此空間已移除
+# Another program has these keys
+shortcuts.problem.taken = 其他程式已占用這組按鍵
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = 此工作設定檔已刪除
+# What you changed for the commands is lost.
+shortcuts.reset.detail = 您對命令快速鍵所做的變更將會遺失。
+# Restore the defaults
+shortcuts.reset.do = 還原預設值
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = 指定空間、群組、分頁或工作設定檔的快速鍵會維持原狀。
+# Every command already has its default.
+shortcuts.reset.nothing = 所有命令都已使用預設快速鍵。
+# Restore the default shortcuts?
+shortcuts.reset.title = 要還原預設快速鍵嗎？
+# Restore the defaults…
+shortcuts.restore-defaults = 還原預設值…
+# Type to find a command or keys
+shortcuts.search = 輸入文字以尋找命令或按鍵
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = 切換至第 1 到 9 個分頁
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = 按住這些按鍵並按數字鍵，即可切換至對應編號的分頁。
+# a group that is not open
+shortcuts.target.closed-group = 未開啟的群組
+# a Space that is gone
+shortcuts.target.gone-space = 已不存在的空間
+# tab {number}
+shortcuts.target.tab = 分頁 {number}
+# {tab} in {group}
+shortcuts.target.tab-in = 「{group}」中的「{tab}」
+# Tab {number}
+shortcuts.target.tab-title = 分頁 {number}
+# Keyboard shortcuts
+shortcuts.title = 鍵盤快速鍵
+# Shortcuts work
+shortcuts.toggle = 啟用快速鍵
+# Shortcuts already taken by another program
+shortcuts.warn.taken = 其他程式已占用的快速鍵
+# Shortcuts given twice
+shortcuts.warn.twice = 重複指派的快速鍵
+# they capture the screen
+shortcuts.windows.capture = 這組按鍵用來擷取螢幕畫面
+# they change of desktop
+shortcuts.windows.change-desktop = 這組按鍵用來切換桌面
+# they open the clipboard
+shortcuts.windows.clipboard = 這組按鍵用來開啟剪貼簿
+# they close a window
+shortcuts.windows.close = 這組按鍵用來關閉視窗
+# it is the key of the debuggers
+shortcuts.windows.debuggers = 此鍵供偵錯工具使用
+# they show the desktops
+shortcuts.windows.desktops = 這組按鍵用來顯示所有桌面
+# they open the files
+shortcuts.windows.files = 這組按鍵用來開啟檔案總管
+# they go through the windows
+shortcuts.windows.go-through = 這組按鍵用來切換視窗
+# they change the language of the keyboard
+shortcuts.windows.keyboard = 這組按鍵用來切換鍵盤輸入語言
+# they lock the computer
+shortcuts.windows.lock = 這組按鍵用來鎖定電腦
+# they open a menu of Windows
+shortcuts.windows.menu = 這組按鍵用來開啟 Windows 功能表
+# they minimize the windows
+shortcuts.windows.minimize = 這組按鍵用來最小化視窗
+# they create a desktop
+shortcuts.windows.new-desktop = 這組按鍵用來新增桌面
+# they open the notifications
+shortcuts.windows.notifications = 這組按鍵用來開啟通知
+# they move a window to another screen
+shortcuts.windows.other-screen = 這組按鍵用來將視窗移至其他螢幕
+# they place a window
+shortcuts.windows.place = 這組按鍵用來排列視窗
+# they open its quick settings
+shortcuts.windows.quick-settings = 這組按鍵用來開啟快速設定
+# they run a program
+shortcuts.windows.run = 這組按鍵用來執行程式
+# they choose the screens
+shortcuts.windows.screens = 這組按鍵用來選擇螢幕
+# they search
+shortcuts.windows.search = 這組按鍵用來搜尋
+# they open its security screen
+shortcuts.windows.security = 這組按鍵用來開啟 Windows 安全性畫面
+# they open its settings
+shortcuts.windows.settings = 這組按鍵用來開啟 Windows 設定
+# they show the desktop
+shortcuts.windows.show-desktop = 這組按鍵用來顯示桌面
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = 這組按鍵用來開啟工作列上的應用程式
+# they open the menu of a window
+shortcuts.windows.window-menu = 這組按鍵用來開啟視窗功能表
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = 使用遊戲、影片、另一部電腦或權限高於 TabSpace 的程式時，Alt+Tab 仍由 Windows 處理。
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = 關閉時，Alt+Tab 由 Windows 處理。
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows 不允許變更，Alt+Tab 仍由 Windows 處理。
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = 按 Alt+Tab 開啟 TabSpace 切換器
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = 選擇如何切換群組，以及要交由 TabSpace 處理的 Windows 功能。
+# Give everything back to Windows
+integration.give-back = 全部交回 Windows 處理
+# Applications left alone…
+integration.open-quiet = 略過的應用程式…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Alt+Tab、工作列和空間已交回 Windows 處理。
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Alt+Tab 已交回 Windows 處理。
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = 現在按 Alt+Tab 可在群組間切換。
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = 工作列已恢復為每個視窗各有一個按鈕。
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = 工作列上每個群組各有一個按鈕。
+# Spaces of the screens
+integration.screens.head = 各螢幕的空間
+# Each screen has its own
+integration.screens.on = 各螢幕使用獨立空間
+# Every Space
+integration.switcher.every-space = 所有空間
+# Switcher
+integration.switcher.head = 切換器
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = 依最近使用的順序列出群組和視窗。無論下方如何設定，都能使用切換器。
+# Live previews
+integration.switcher.previews = 即時預覽
+# Off, only the icons are shown.
+integration.switcher.previews-detail = 關閉時只顯示圖示。
+# Shortcut of the switcher
+integration.switcher.shortcut = 切換器快速鍵
+# Show the groups and windows of:
+integration.switcher.show = 顯示下列範圍內的群組和視窗：
+# This Space
+integration.switcher.this-space = 此空間
+# Taskbar
+integration.taskbar.head = 工作列
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows 會將群組中的視窗合併為一個按鈕。按一下即可顯示所有視窗供您選擇。已釘選的按鈕維持不變。您可在分頁功能表中個別設定群組。
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = 關閉時，依照 Windows 原有的方式，每個視窗各有一個按鈕。
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = 部分視窗無法合併，仍會保留各自的按鈕。
+# One button for each group
+integration.taskbar.toggle = 每個群組一個按鈕
+# Switcher and Windows
+integration.title = 切換器與 Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = 立即套用。尚未翻譯的內容會以英文顯示。
+# Draft
+language.draft = 草稿
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = 語言檔位於程式旁的「locales」資料夾。若要新增語言，請參閱 TRANSLATING.md。
+# {percent} % translated
+language.incomplete = 已翻譯 {percent}%
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[other] = 有 {n} 行錯誤，改以英文顯示
+# Look for languages again
+language.reload = 重新搜尋語言
+# Same as Windows
+language.system = 跟隨 Windows
+# Now: {name}
+language.system.detail = 目前使用：{name}
+# Language
+language.title = 語言
+# Cannot be used: {why}
+language.unusable = 無法使用：{why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = 無法儲存設定。
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = 當機防護已關閉。請重新啟動 TabSpace。
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = 無法寫入復原記錄，未移動群組。
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = 無法寫入復原記錄，未變更任何視窗。
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = 無法寫入復原記錄，部分視窗仍會顯示。
+# {n} window returned
+# {n} windows returned
+recovery.returned[other] = 已將 {n} 個視窗移回原位
+
+# Names of applications.
+# Store application
+applications.store = Microsoft Store 應用程式
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace 正在畫面上等候您回覆。
+# It can run now.
+cli.available = 現在可以執行。
+# Done.
+cli.done = 已完成。
+# Done, but Windows kept another window in front.
+cli.done-behind = 已完成，但 Windows 仍將其他視窗保留在最前方。
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = command 後須接子命令：list、help NAME、check NAME、run NAME。
+# --group needs the name of a group.
+cli.error.group-name = --group 後須接群組名稱。
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = language 後須接子命令：list、check FILE、new CODE FORMS NAME。請參閱 TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = {noun} list 不接受其他引數。
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = {command} 需要指定{target}，請提供名稱或清單中的編號。
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = {noun} 後須接子命令：{verbs}。
+# There is no category {of}. There are: {name}.
+cli.error.no-category = 沒有 {of} 這個類別。可用的類別：{name}。
+# Nothing has this identifier.
+cli.error.no-identifier = 沒有項目使用此識別碼。
+# There is no option {option}.
+cli.error.no-option = 沒有 {option} 這個選項。
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = 這裡沒有名為「{given}」的項目。請查看清單。
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = 未指定命令。請參閱 tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = {command} 需要一個從 1 開始的編號。
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = 有 {count} 個項目名為「{given}」。請提供清單中的編號或 id。
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = {command} 不接受引數，請移除「{given}」。
+# --titles goes with: tabs list.
+cli.error.titles = --titles 適用於 tabs list。
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = 沒有 {name} 這個命令。請參閱 tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = 沒有 {name} 這個命令。您是指 {near} 嗎？請參閱 tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = 輸入內容包含無法鍵入的字元。
+# {command} takes one of these words: {words}.
+cli.error.words = {command} 只接受下列其中一個值：{words}。
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = 「{code}」不是有效的語言代碼。請使用 fr 或 pt-BR 之類的代碼。
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = 「{forms}」不是有效的複數規則。可用的規則：{all}。
+# {done} texts out of {all}, {percent} %.
+cli.language.done = 已翻譯 {done} 則，共 {all} 則，完成 {percent}%。
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = 所有訊息均已翻譯。複查完畢後，請設定 @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = {file} 已存在，已保留原狀。
+# line {line}: {problem}
+cli.language.line = 第 {line} 行：{problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[other] = 缺少 {n} 則訊息，改以英文顯示。
+# The file says it is complete, and is not.
+cli.language.not-complete = 檔案標示為已完成，但仍有缺漏。
+# Nothing is wrong.
+cli.language.nothing-wrong = 未發現問題。
+# {file} is ready to be translated.
+cli.language.written = {file} 已可開始翻譯。
+# a group in use
+cli.needs.group = 使用中的群組
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = 使用中的群組和 Windows 虛擬桌面
+# the virtual desktops of Windows
+cli.needs.spaces = Windows 虛擬桌面
+# several tabs chosen in the group in use
+cli.needs.tabs = 使用中的群組內已選取多個分頁
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace 沒有回應。要求的動作仍可能執行。
+# This is not one of the choices.
+cli.not-a-choice = 這不是可用的選項。
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace 未執行。請先啟動 TabSpace。
+# Started. It goes on by itself.
+cli.started = 已啟動，作業會自動繼續。
+# This is too long.
+cli.too-long = 內容過長。
+# This closes something: add --yes to confirm.
+cli.unconfirmed = 此動作會關閉項目。請加上 --yes 以確認。
+# Usage: {example}
+cli.usage = 用法：{example}
+# whether it could run now, and why not
+cli.usage.command-check = 檢查目前能否執行，並說明無法執行的原因
+# one command: what it does, needs and is given
+cli.usage.command-help = 顯示單一命令的用途、執行條件與引數
+# every command
+cli.usage.command-list = 列出所有命令
+# runs it
+cli.usage.command-run = 執行命令
+# acts on this group instead of the one in use
+cli.usage.group = 對指定群組執行，取代使用中的群組
+# groups of every Space
+cli.usage.groups-list = 列出所有空間的群組
+# answer for a program
+cli.usage.json = 輸出供程式讀取的結果
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = 檢查語言檔中的錯誤和缺漏。請參閱 TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = 列出找到的介面語言
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = 建立待翻譯的檔案，例如 language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = 此程式不會啟動 TabSpace。
+# Options
+cli.usage.options = 選項
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = 結果：0 已完成，1 遭拒，2 語法錯誤，3 TabSpace 未執行，4 沒有回應，5 缺少 --yes。
+# short for: {command}
+cli.usage.short-for = 下列命令的簡寫：{command}
+# Spaces of this screen
+cli.usage.spaces-list = 此螢幕的空間
+# tabs of every group
+cli.usage.tabs-list = 各群組的分頁
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = 目標可以是名稱、清單中的編號，或在 id: 後接清單中的識別碼。
+# with tabs list: titles of the windows too
+cli.usage.titles = 搭配 tabs list 使用時，一併顯示視窗標題
+# saved workspaces
+cli.usage.workspaces-list = 已儲存的工作設定檔
+# confirms a command that closes something
+cli.usage.yes = 確認執行會關閉項目的命令

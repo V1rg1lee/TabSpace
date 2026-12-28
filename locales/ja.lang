@@ -1,0 +1,2600 @@
+# 日本語. How to translate: TRANSLATING.md
+@format = 1
+@code = ja
+@name = 日本語
+@plural = same
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = 戻る
+# Cancel
+common.cancel = キャンセル
+# Enter or click to change it
+common.click-to-change = Enter キーまたはクリックで変更
+# Close
+common.close = 閉じる
+# {list}, {next}
+common.list = {list}、{next}
+# Name
+common.name = 名前
+# None
+common.none = なし
+# Nothing found
+common.nothing-found = 見つかりませんでした
+# Nothing matches.
+common.nothing-matches = 一致する項目がありません。
+# Off
+common.off = オフ
+# Open an application first if it is not in the list.
+common.open-first = 一覧にないアプリは先に開いてください。
+# off
+common.spoken.off = オフ
+# on
+common.spoken.on = オン
+# There is none.
+common.there-is-none = 該当する項目はありません。
+# Try again
+common.try-again = 再試行
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = プログラムを選択…
+# Add open windows…
+menu.add-open-windows = 開いているウィンドウを追加…
+# Allow {application} again
+menu.allow-again = {application} を再び許可
+# Animations
+menu.animations = アニメーション
+# At startup, send groups back to their Space
+menu.back-to-spaces = 起動時にグループを元のスペースに戻す
+# Tab bars
+menu.bars = タブバー
+# Close several windows
+menu.close-several = 複数のウィンドウを閉じる
+# The tabs above
+menu.close.above = 上のタブ
+# The tabs below
+menu.close.below = 下のタブ
+# The tabs to the left
+menu.close.left = 左側のタブ
+# The other tabs
+menu.close.others = 他のタブ
+# The tabs to the right
+menu.close.right = 右側のタブ
+# Excluded applications
+menu.excluded = 除外したアプリ
+# None. Right-click a tab to add one.
+menu.excluded-none = ありません。タブを右クリックして追加できます。
+# Go with a group moved to another Space
+menu.follow-group = グループの移動先にスペースを切り替える
+# Add windows to the group…
+menu.group.add-windows = グループにウィンドウを追加…
+# Dissolve the group
+menu.group.dissolve = グループを解除
+# Look of the group
+menu.group.look = グループの外観
+# Merge the group into
+menu.group.merge = グループの結合先
+# Name the group…
+menu.group.name = グループに名前を付ける…
+# Keep the group on top
+menu.group.on-top = グループを常に手前に表示
+# Open in the group
+menu.group.open-in = グループ内で開く
+# Rename the group…
+menu.group.rename = グループ名を変更…
+# Sort the tabs
+menu.group.sort = タブを並べ替え
+# Move the group to Space
+menu.group.to-space = グループの移動先スペース
+# Corners, edges and gestures…
+menu.inputs = ホットコーナー、画面の端、ジェスチャ…
+# Switcher and Windows…
+menu.integration = 切り替えパネルと Windows…
+# Language…
+menu.language = 言語…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = 新しいグループ
+# New group with other windows…
+menu.move.new-group-with = 他のウィンドウとグループを作成…
+# New Space
+menu.move.new-space = 新しいスペース
+# Space
+menu.move.space = スペース
+# Never group {application}
+menu.never-group = {application} をグループに含めない
+# New group…
+menu.new-group = 新しいグループ…
+# Virtual desktops do not respond
+menu.no-answer = 仮想デスクトップが応答しません
+# One button in the taskbar
+menu.one-taskbar-button = タスクバーのボタンを 1 つにまとめる
+# Open a new window of
+menu.open-new-window-of = 新しいウィンドウを開くアプリ
+# Pause the automatic rules
+menu.pause-rules = 自動ルールを一時停止
+# Preview tabs under the pointer
+menu.previews = タブにポインターを合わせてプレビュー
+# Restore everything and quit
+menu.quit = すべて復元して終了
+# At startup, restore groups
+menu.regroup = 起動時にグループを復元
+# With the same applications
+menu.regroup.applications = 同じアプリで復元
+# Never
+menu.regroup.never = 復元しない
+# Only if the windows are still open
+menu.regroup.same-windows = 同じウィンドウが開いている場合のみ
+# Restore the last dissolved group
+menu.restore-dissolved = 最後に解除したグループを復元
+# Automatic rules…
+menu.rules = 自動ルール…
+# Spaces of the screens…
+menu.screen-spaces = 画面ごとのスペース…
+# On the screen of the active window
+menu.screen.active = アクティブなウィンドウがある画面
+# On the screen of the pointer
+menu.screen.pointer = ポインターがある画面
+# Keyboard shortcuts…
+menu.shortcuts = キーボード ショートカット…
+# Show every window of the Spaces
+menu.show-every-window = 全スペースのウィンドウを表示
+# Spaces…
+menu.spaces = スペース…
+# Spaces
+menu.spaces-options = スペース
+# Split view
+menu.split = 分割表示
+# Side by side
+menu.split.across = 左右に並べる
+# Side by side with
+menu.split.across-with = 左右に並べる相手を選択
+# Show one tab at a time
+menu.split.close = タブを 1 つずつ表示
+# One above the other
+menu.split.down = 上下に並べる
+# Same size for all
+menu.split.equal = ペインを同じサイズにする
+# Expand the pane in use
+menu.split.expand = 現在のペインを広げる
+# Hide this pane
+menu.split.hide-pane = このペインを隠す
+# Show another tab beside
+menu.split.show-beside = 横に別のタブを表示
+# Show this tab too
+menu.split.show-too = このタブも表示
+# Swap the panes
+menu.split.swap = ペインを入れ替える
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[other] = 選択したタブ（{n} 個）を横に並べて表示
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[other] = 選択したタブ（{n} 個）を縦に並べて表示
+# With {tab}:
+menu.split.with = 「{tab}」と一緒に表示：
+# Start with Windows
+menu.startup = Windows と同時に起動
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Windows の設定で自動起動が無効になっています
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows でスタートアップの変更が拒否されました。
+# Stop waiting for missing windows
+menu.stop-waiting = 不足しているウィンドウの待機を終了
+# Switcher…
+menu.switcher = 切り替えパネル…
+# Close this window
+# Close these {n} windows
+menu.tab.close[other] = {n} 個のウィンドウを閉じる
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[other] = {n} 個のウィンドウを切り離す
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[other] = {n} 個のタブの移動先
+# Name this tab…
+menu.tab.name = このタブに名前を付ける…
+# Show the title of the window again
+menu.tab.own-title = ウィンドウのタイトルに戻す
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[other] = {n} 個のタブをピン留め
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[other] = {n} 個のタブのピン留めを外す
+# All the tabs of {application}
+menu.tabs-of = {application} のすべてのタブ
+# Theme
+menu.theme = テーマ
+# Dark
+menu.theme.dark = ダーク
+# Light
+menu.theme.light = ライト
+# Same as Windows
+menu.theme.system = Windows に合わせる
+# this application
+menu.this-application = このアプリ
+# TabSpace: {hint}
+menu.tray-tip = TabSpace：{hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = キーボード ショートカットを使う
+# Applications of the workspaces
+menu.workspace-applications = 作業プロファイルのアプリ
+# Workspaces…
+menu.workspaces = 作業プロファイル…
+# After the last tab, go to the first
+menu.wrap = 最後のタブの次は先頭に戻る
+
+# Look of the tab bars.
+# Color
+look.color = 色
+# None
+look.color.none = なし
+# Close button
+look.cross = 閉じるボタン
+# On the active tab and under the pointer
+look.cross.active = アクティブなタブとポインターの下のタブ
+# Under the pointer only
+look.cross.hover = ポインターを合わせたときのみ
+# Never
+look.cross.never = 表示しない
+# Hide the bar
+look.hide = タブバーを隠す
+# Hide until the pointer comes
+look.hide-until-pointer = ポインターを合わせるまで隠す
+# Until the pointer comes
+look.hide.always = ポインターを合わせるまで
+# Never
+look.hide.never = 隠さない
+# Icon
+look.icon = アイコン
+# The application in front
+look.icon.active = 最前面のアプリ
+# Choose a file…
+look.icon.file = ファイルを選択…
+# None
+look.icon.none = なし
+# Same as the other bars
+look.same = 他のタブバーと同じ
+# Place of the bar
+look.side = タブバーの位置
+# At the bottom
+look.side.bottom = 下
+# On the left
+look.side.left = 左
+# On the right
+look.side.right = 右
+# On top
+look.side.top = 上
+# Size of the bar
+look.size = タブバーのサイズ
+# Compact
+look.size.compact = コンパクト
+# Icons only
+look.size.icons = アイコンのみ
+# Normal
+look.size.normal = 標準
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = 次のタブ
+# Goes to the tab on the right, or below.
+command.tabs.next.about = 右または下のタブに切り替えます。
+# switch forward
+command.tabs.next.words = 切り替え 進む
+# Previous tab
+command.tabs.previous.title = 前のタブ
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = 左または上のタブに切り替えます。
+# switch back
+command.tabs.previous.words = 切り替え 戻る
+# Last used tab
+command.tabs.last-used.title = 直前のタブ
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = 直前に使っていたタブに戻ります。
+# recent toggle
+command.tabs.last-used.words = 最近 切り替え 履歴
+# Go to tab number
+command.tabs.go-to.title = 番号でタブに移動
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = このグループ内のタブを位置で指定して移動します。
+# index position
+command.tabs.go-to.words = 番号 順番 位置
+# Go to a tab
+command.tabs.activate.title = タブに移動
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = どのスペースのどのグループにあるタブにも移動できます。
+# find window switch
+command.tabs.activate.words = 検索 ウィンドウ 切り替え
+# Move the tab right
+command.tabs.move-right.title = タブを右に移動
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = 次のタブと位置を入れ替えます。
+# reorder down
+command.tabs.move-right.words = 並べ替え 下へ
+# Move the tab left
+command.tabs.move-left.title = タブを左に移動
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = 前のタブと位置を入れ替えます。
+# reorder up
+command.tabs.move-left.words = 並べ替え 上へ
+# List the tabs
+command.tabs.show-list.title = タブの一覧
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = このグループのタブを一覧表示します。
+# menu all
+command.tabs.show-list.words = メニュー すべて
+# Menu of the tab
+command.tabs.show-menu.title = タブのメニュー
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = 現在のタブのメニューを開きます。
+# context
+command.tabs.show-menu.words = 右クリック コンテキスト
+# Name the tab
+command.tabs.rename.title = タブに名前を付ける
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = ウィンドウのタイトルは変えずにタブに名前を付けます。
+# title label rename
+command.tabs.rename.words = タイトル ラベル 名前変更
+# Pin or unpin the tab
+command.tabs.pin.title = タブのピン留めと解除
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = ピン留めしたタブは先頭に固定され、アイコンだけが表示されます。
+# keep unpin
+command.tabs.pin.words = 固定 外す
+# Color the tab
+command.tabs.color.title = タブの色を設定
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = 現在のタブまたは選択したタブに色を付けます。
+# tint
+command.tabs.color.words = 色分け 着色
+# Sort the tabs
+command.tabs.sort.title = タブを並べ替え
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = このグループのタブを一度だけ並べ替えます。ピン留めしたタブは先頭に残ります。
+# order arrange
+command.tabs.sort.words = 順序 整理 ソート
+# New group with the chosen tabs
+command.tabs.new-group.title = 選択したタブでグループを作成
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = 選択したタブをまとめてこのグループから取り出します。
+# split selected extract
+command.tabs.new-group.words = 分離 選択 切り離す
+# Move the tab to a group
+command.tabs.move-to-group.title = タブを別のグループに移動
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = 現在のタブまたは選択したタブを、このスペースの別のグループに移します。
+# transfer send selected
+command.tabs.move-to-group.words = 転送 送る 選択
+# Move the tab to a Space
+command.tabs.move-to-space.title = タブを別のスペースに移動
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = 現在のタブまたは選択したタブを別のスペースに移します。
+# transfer send selected desktop
+command.tabs.move-to-space.words = 転送 送る 選択 デスクトップ
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = タブを新しいスペースに移動
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = スペースを作成し、現在のタブまたは選択したタブをそこに移します。
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = 転送 送る 選択 デスクトップ 作成
+# Detach the tab
+command.tabs.detach.title = タブを切り離す
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = 現在のタブまたは選択したタブを独立したウィンドウに戻します。
+# ungroup remove selected
+command.tabs.detach.words = グループ解除 取り外す 選択
+# Close the window
+command.tabs.close.title = ウィンドウを閉じる
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = このウィンドウを閉じるようアプリに要求します。保存を求められることがあります。
+# exit
+command.tabs.close.words = 終了
+# Close the chosen tabs
+command.tabs.close-selected.title = 選択したタブを閉じる
+# Asks each chosen window to close.
+command.tabs.close-selected.about = 選択したウィンドウを閉じるよう各アプリに要求します。
+# exit
+command.tabs.close-selected.words = 終了
+# Close the other tabs
+command.tabs.close-others.title = 他のタブを閉じる
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = ピン留めしたタブを除き、このグループの他のウィンドウを閉じるよう各アプリに要求します。
+# exit only
+command.tabs.close-others.words = 終了 残す
+# New group
+command.groups.new.title = 新しいグループ
+# Opens the list of the windows that can be put together.
+command.groups.new.about = グループにまとめられるウィンドウを一覧表示します。
+# create merge windows picker
+command.groups.new.words = 作成 結合 ウィンドウ 選択
+# Go to a group
+command.groups.activate.title = グループに移動
+# Brings a group to the front, in any Space.
+command.groups.activate.about = どのスペースにあるグループでも最前面に表示します。
+# switch find
+command.groups.activate.words = 切り替え 検索
+# Go to the last group
+command.groups.last-used.title = 直前のグループに戻る
+# Goes back to the group in use before this one.
+command.groups.last-used.about = 直前に使っていたグループに戻ります。
+# previous recent back toggle
+command.groups.last-used.words = 前 最近 戻る 切り替え
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = このグループのタスクバーボタンを結合／分離
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = 全体の設定にかかわらず、このグループだけに適用します。
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer 結合
+# Next group
+command.switcher.next-group.title = 次のグループ
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = 決まった順序でグループを切り替えます。
+# cycle forward
+command.switcher.next-group.words = 巡回 進む
+# Previous group
+command.switcher.previous-group.title = 前のグループ
+# Goes through the groups the other way.
+command.switcher.previous-group.about = 逆の順序でグループを切り替えます。
+# cycle back
+command.switcher.previous-group.words = 巡回 戻る
+# Add windows to the group
+command.groups.add-windows.title = グループにウィンドウを追加
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = このグループに追加できるウィンドウを一覧表示します。
+# picker
+command.groups.add-windows.words = 選択
+# Open an application in the group
+command.groups.open-application.title = グループ内でアプリを開く
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = アプリを起動し、そのウィンドウをタブとして開きます。
+# launch start new plus
+command.groups.open-application.words = 起動 開始 新規 プラス
+# Name the group
+command.groups.rename.title = グループに名前を付ける
+# Gives this group a name.
+command.groups.rename.about = このグループに名前を付けます。
+# title label rename
+command.groups.rename.words = タイトル ラベル 名前変更
+# Merge the group into another
+command.groups.merge.title = 別のグループに結合
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = このグループのタブをすべて、同じスペースの別のグループに移します。
+# join combine
+command.groups.merge.words = 統合 まとめる
+# Move the group to a Space
+command.groups.move-to-space.title = グループを別のスペースに移動
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = グループ全体を別のスペースに移します。移動できないウィンドウがあれば、すべて元に戻します。
+# transfer send desktop
+command.groups.move-to-space.words = 転送 送る デスクトップ
+# Move the group to a new Space
+command.groups.move-to-new-space.title = グループを新しいスペースに移動
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = スペースを作成し、このグループをそこに移します。
+# transfer send desktop create
+command.groups.move-to-new-space.words = 転送 送る デスクトップ 作成
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = グループの最前面表示を切り替え
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = 他のアプリのウィンドウより手前にグループを表示します。
+# always pin above topmost
+command.groups.toggle-topmost.words = 常に 固定 手前 最前面
+# Color the group
+command.groups.color.title = グループの色を設定
+# Gives a color to this group.
+command.groups.color.about = このグループに色を付けます。
+# tint
+command.groups.color.words = 着色 色分け
+# Icon of the group
+command.groups.set-icon.title = グループのアイコン
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = タブバー、切り替えパネル、Mission Control、コマンドパレット、タスクバーに表示されます。
+# picture emblem logo
+command.groups.set-icon.words = 画像 マーク ロゴ
+# Dissolve the group
+command.groups.dissolve.title = グループを解除
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = すべてのタブを独立したウィンドウに戻します。ウィンドウは閉じません。
+# ungroup separate
+command.groups.dissolve.words = 分離 分ける
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = 最後に解除したグループを復元
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = まだ開いているウィンドウを再びグループにまとめます。
+# undo reform
+command.groups.restore-dissolved.words = 元に戻す 再作成
+# Show two tabs side by side
+command.layout.split-left-right.title = タブを 2 つ左右に並べる
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = 現在のタブを左、直前のタブを右に表示します。選択したタブも並べられます。
+# split view pane columns vertical tile
+command.layout.split-left-right.words = 分割 表示 ペイン 列 縦 並べる
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = タブを 2 つ上下に並べる
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = 現在のタブを上、直前のタブを下に表示します。選択したタブも並べられます。
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = 分割 表示 ペイン 行 横 並べる
+# Show another tab beside
+command.layout.add-pane.title = 横に別のタブを表示
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = 表示中のタブの横に並べるタブを選びます。
+# split view pane companion second
+command.layout.add-pane.words = 分割 表示 ペイン 追加 2番目
+# Hide this pane
+command.layout.remove-pane.title = このペインを隠す
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = タブはグループに残り、空いた部分に他のペインが広がります。
+# split view remove
+command.layout.remove-pane.words = 分割 表示 取り除く
+# Show one tab at a time
+command.layout.close-split.title = タブを 1 つずつ表示
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = 分割表示を終了します。タブはすべてグループに残ります。
+# split view pane end single unsplit
+command.layout.close-split.words = 分割 表示 ペイン 終了 単一 解除
+# Swap the panes
+command.layout.swap-panes.title = ペインを入れ替える
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = 現在のペインと次のペインの位置を入れ替えます。
+# split view exchange
+command.layout.swap-panes.words = 分割 表示 交換
+# Give the panes the same size
+command.layout.equalize.title = ペインを同じサイズにする
+# As a double click on a separator does.
+command.layout.equalize.about = 仕切りをダブルクリックしたときと同じ動作です。
+# split view equal balance half
+command.layout.equalize.words = 分割 表示 均等 等分 半分
+# Turn the split view
+command.layout.rotate.title = 分割方向を切り替え
+# From side by side to one above the other, and back.
+command.layout.rotate.about = 左右に並べる表示と上下に並べる表示を切り替えます。
+# pane orientation direction flip
+command.layout.rotate.words = ペイン 向き 方向 回転
+# Next pane
+command.layout.focus-next.title = 次のペイン
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = 表示中のタブのうち、次のタブに入力先を移します。
+# split view focus switch
+command.layout.focus-next.words = 分割 表示 フォーカス 切り替え
+# Previous pane
+command.layout.focus-previous.title = 前のペイン
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = 表示中のタブのうち、前のタブに入力先を移します。
+# split view focus switch
+command.layout.focus-previous.words = 分割 表示 フォーカス 切り替え
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = ペインを広げる、または分割表示に戻す
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = 現在のペインを一時的にグループ全体に広げます。
+# zoom full maximize focus
+command.layout.toggle-expanded.words = ズーム 全画面 最大化 フォーカス
+# Next Space
+command.spaces.next.title = 次のスペース
+# Goes to the Space on the right.
+command.spaces.next.about = 右のスペースに移動します。
+# desktop virtual switch
+command.spaces.next.words = 仮想 デスクトップ 切り替え
+# Previous Space
+command.spaces.previous.title = 前のスペース
+# Goes to the Space on the left.
+command.spaces.previous.about = 左のスペースに移動します。
+# desktop virtual switch
+command.spaces.previous.words = 仮想 デスクトップ 切り替え
+# Go to a Space
+command.spaces.switch.title = スペースに移動
+# Goes to one Space.
+command.spaces.switch.about = 指定したスペースに移動します。
+# desktop virtual
+command.spaces.switch.words = 仮想 デスクトップ
+# New Space
+command.spaces.create.title = 新しいスペース
+# Creates a Space and goes there.
+command.spaces.create.about = スペースを作成して移動します。
+# desktop virtual add
+command.spaces.create.words = 仮想 デスクトップ 追加
+# Navigate the Spaces
+command.spaces.navigator.title = スペースを一覧表示
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = スペースとその中のグループをコンパクトな一覧で表示します。
+# desktop virtual list
+command.spaces.navigator.words = 仮想 デスクトップ 一覧
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = 画面ごとのスペースを有効にする
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = 画面ごとに独立して切り替えます。Windows の仮想デスクトップは変わりません。
+# independent monitor display
+command.screen-spaces.enable.words = 独立 モニター ディスプレイ
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = 画面ごとのスペースを無効にする
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = すべてのウィンドウが戻ります。スペースとその内容は記憶されます。
+# independent monitor display native
+command.screen-spaces.disable.words = 独立 モニター ディスプレイ 標準
+# Next Space of the screen
+command.screen-spaces.next.title = この画面の次のスペース
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = 画面を連動させていなければ、この画面だけが切り替わります。
+# independent monitor display switch right
+command.screen-spaces.next.words = 独立 モニター ディスプレイ 切り替え 右
+# Previous Space of the screen
+command.screen-spaces.previous.title = この画面の前のスペース
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = 画面を連動させていなければ、この画面だけが切り替わります。
+# independent monitor display switch left
+command.screen-spaces.previous.words = 独立 モニター ディスプレイ 切り替え 左
+# Go to a Space of a screen
+command.screen-spaces.switch.title = 指定した画面のスペースに移動
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = そのスペースがある画面だけを切り替えます。他の画面は変わりません。
+# independent monitor display
+command.screen-spaces.switch.words = 独立 モニター ディスプレイ
+# New Space on the screen
+command.screen-spaces.create.title = この画面にスペースを作成
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = この画面にスペースを追加して表示します。
+# independent monitor display add
+command.screen-spaces.create.words = 独立 モニター ディスプレイ 追加
+# Name the Space of the screen
+command.screen-spaces.rename.title = この画面のスペースに名前を付ける
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = この画面に表示中のスペースに名前を付けます。
+# independent monitor display title label
+command.screen-spaces.rename.words = 独立 モニター ディスプレイ タイトル 名前
+# Remove a Space of a screen
+command.screen-spaces.remove.title = 画面のスペースを削除
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = 削除できるのは空のスペースだけです。各画面に少なくとも 1 つは残してください。
+# independent monitor display delete close
+command.screen-spaces.remove.words = 独立 モニター ディスプレイ 削除 閉じる
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = この画面のスペースを右に移動
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = 表示中のスペースと次のスペースの位置を入れ替えます。
+# independent monitor display reorder
+command.screen-spaces.move-right.words = 独立 モニター ディスプレイ 並べ替え
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = この画面のスペースを左に移動
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = 表示中のスペースと前のスペースの位置を入れ替えます。
+# independent monitor display reorder
+command.screen-spaces.move-left.words = 独立 モニター ディスプレイ 並べ替え
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = 指定した画面のスペースにグループを移動
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = レイアウトを保ったままグループ全体を移します。
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = 独立 モニター ディスプレイ 送る 転送
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = 指定した画面のスペースにウィンドウを移動
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = 現在のウィンドウを移します。グループに属している場合はグループごと移します。
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = 独立 モニター ディスプレイ 送る 転送 アプリ
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = 全スペースでのウィンドウ表示を切り替え
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = 画面のスペースを切り替えても、現在のウィンドウまたはグループを表示し続けます。
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = 独立 モニター ディスプレイ 固定 すべて 常に 表示
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = 画面の連動を切り替え
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = 連動中はすべての画面が同じ順番のスペースに同時に切り替わります。
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = 独立 モニター ディスプレイ 同時
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = スペースを元の画面に戻す
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = 画面を再接続したときに、メイン画面に一時的に移したスペースを戻します。
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = 独立 モニター ディスプレイ 再接続 復元
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = 全画面表示と元のスペースを切り替え
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = 仮想マシンなど全画面表示のアプリのスペースに移動するか、元のスペースに戻ります。
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = 独立 モニター ディスプレイ 仮想マシン vm ホスト ゲスト ハイパーバイザー リモート 映画 動画 フルスクリーン
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = 全スペースのウィンドウを表示
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = 次にいずれかの画面でスペースを切り替えるまで、他のスペースのウィンドウをすべて画面に戻します。
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = 独立 モニター ディスプレイ 緊急 紛失 復旧
+# Spaces of the screens
+command.settings.screen-spaces.title = 画面ごとのスペース
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = 対象のウィンドウと、コマンドを実行する画面を指定します。
+# independent monitor display options preferences
+command.settings.screen-spaces.words = 独立 モニター ディスプレイ 設定 オプション
+# Workspaces
+command.workspaces.manage.title = 作業プロファイル
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = 保存済みの作業プロファイルを一覧表示します。
+# manager profiles
+command.workspaces.manage.words = 管理 プロファイル
+# Save a workspace
+command.workspaces.save.title = 作業プロファイルを保存
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = このスペースだけを保存するか、複数のスペースを保存するかを選びます。
+# profile store remember
+command.workspaces.save.words = プロファイル 記録 記憶
+# Open a workspace…
+command.workspaces.preview.title = 作業プロファイルを開く…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = 移動、起動、作成の対象を表示します。確認するまでは何も変更しません。
+# profile launch start
+command.workspaces.preview.words = プロファイル 起動 開始
+# Restore a workspace
+command.workspaces.restore.title = 作業プロファイルを復元
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = 開いているウィンドウをすぐに元の位置に戻します。アプリの起動やスペースの作成は行いません。
+# profile regroup
+command.workspaces.restore.words = プロファイル 再グループ化
+# Stop the restoration
+command.workspaces.cancel.title = 復元を停止
+# Stops the restoration under way.
+command.workspaces.cancel.about = 進行中の復元を停止します。
+# abort
+command.workspaces.cancel.words = 中止
+# Undo the last restoration
+command.workspaces.undo.title = 前回の復元を元に戻す
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = ウィンドウを復元前の位置に戻します。
+# back revert
+command.workspaces.undo.words = 戻る 取り消す
+# Automatic rules
+command.workspaces.rules.title = 自動ルール
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = 新しいウィンドウを振り分けるルールを開きます。
+# automation
+command.workspaces.rules.words = 自動化
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = 自動ルールを一時停止または再開
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = 一時停止中は新しいウィンドウにルールを適用しません。
+# automation stop
+command.workspaces.pause-rules.words = 自動化 停止
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = すべてのスペース、グループ、ウィンドウを表示します。
+# overview expose search
+command.mission-control.open.words = 一覧 全体 検索
+# Command palette
+command.palette.open.title = コマンドパレット
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = コマンド、タブ、グループ、スペース、作業プロファイルを検索します。
+# search find run
+command.palette.open.words = 検索 探す 実行
+# Switcher
+command.switcher.open.title = 切り替えパネル
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = 最近使った順にグループやウィンドウを切り替えます。
+# alt tab recent windows
+command.switcher.open.words = alt tab 最近 ウィンドウ
+# Minimize the group
+command.windows.minimize-group.title = グループを最小化
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = グループとすべてのタブをまとめて最小化します。
+# hide
+command.windows.minimize-group.words = 隠す
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = グループを最大化または元のサイズに戻す
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = グループを画面いっぱいに広げるか、元の大きさに戻します。
+# full size
+command.windows.toggle-maximized.words = 全画面 サイズ
+# Show the desktop
+command.windows.show-desktop.title = デスクトップを表示
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Win+D と同じ動作です。もう一度実行するとウィンドウが戻ります。
+# minimize all
+command.windows.show-desktop.words = 最小化 すべて
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = 縦型タブのオンとオフを切り替え
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = このグループのタブを左側に移すか、通常の位置に戻します。
+# side column
+command.appearance.toggle-vertical-tabs.words = 側面 列
+# Side of the tabs
+command.appearance.bar-side.title = タブの位置
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = このグループのどの辺にタブを表示するかを選びます。
+# position vertical
+command.appearance.bar-side.words = 位置 縦
+# Size of the tabs
+command.appearance.bar-size.title = タブのサイズ
+# Size of the tabs of this group.
+command.appearance.bar-size.about = このグループのタブの大きさを選びます。
+# density compact
+command.appearance.bar-size.words = 密度 コンパクト
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = タブの自動非表示を切り替え
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = ポインターを合わせるまで、このグループのタブを隠します。
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = 自動 隠す
+# Show the hidden tabs
+command.appearance.show-tabs.title = 非表示のタブを表示
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = 操作が終わるまで、隠れているタブを表示します。
+# reveal bar
+command.appearance.show-tabs.words = 表示 タブバー
+# Theme
+command.appearance.theme.title = テーマ
+# Colors of TabSpace.
+command.appearance.theme.about = TabSpace の配色を設定します。
+# dark light mode
+command.appearance.theme.words = ダーク ライト モード
+# Keyboard shortcuts
+command.settings.shortcuts.title = キーボード ショートカット
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = すべてのコマンドとショートカットを一覧表示し、割り当てを変更できます。
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = キー ホットキー 割り当て オプション 設定
+# Corners, edges and gestures
+command.settings.inputs.title = ホットコーナー、画面の端、ジェスチャ
+# Chooses what the mouse can start.
+command.settings.inputs.about = マウスで実行するコマンドを選びます。
+# mouse hot options preferences
+command.settings.inputs.words = マウス ホット オプション 設定
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = 画面の隅・端とジェスチャの一時停止／再開
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = ホットコーナー、画面の端、ジェスチャの操作は、再開するか TabSpace を再起動するまで無効になります。
+# mouse stop suspend
+command.settings.pause-inputs.words = マウス 停止 中断 ホットコーナー 画面の端
+# Switcher and Windows
+command.settings.integration.title = 切り替えパネルと Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = 切り替えパネルと、TabSpace が Windows に代わって処理する機能を設定します。
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab タスクバー オプション 設定
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Alt+Tab の処理を切り替え
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = TabSpace に任せるとグループを切り替えられます。Windows 標準の Alt+Tab にも戻せます。
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = 切り替えパネル キーボード 置き換え
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = タスクバーボタンの結合方法を切り替え
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = グループごとにまとめるか、ウィンドウごとに表示します。個別設定のあるグループは除きます。
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer グループ化 結合
+# Give everything back to Windows
+command.settings.reset-integration.title = Windows 標準の動作に戻す
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab、タスクバー、スペースを Windows 標準の動作に戻します。グループと作業プロファイルは残ります。
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = 無効 停止 タスクバー alt tab
+# Forget the recent commands
+command.application.forget-recent.title = 最近使ったコマンドを消去
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = コマンドパレットで最近使ったコマンドの一覧を空にします。
+# clear history privacy
+command.application.forget-recent.words = クリア 履歴 プライバシー
+# Restore everything and quit
+command.application.quit.title = すべて復元して終了
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = すべてのウィンドウを元の位置に戻します。ウィンドウは閉じません。
+# exit stop
+command.application.quit.words = 終了 停止
+# Language
+command.settings.language.title = 言語
+# Chooses the language of TabSpace.
+command.settings.language.about = TabSpace の表示言語を選びます。
+# translation locale english options preferences
+command.settings.language.words = 翻訳 言語 英語 日本語 オプション 設定
+
+# Categories of the commands.
+# Appearance
+category.appearance = 外観
+# Application
+category.application = アプリ
+# Groups
+category.groups = グループ
+# Layout
+category.layout = レイアウト
+# Navigation
+category.navigation = 移動
+# Settings
+category.settings = 設定
+# Spaces
+category.spaces = スペース
+# Tabs
+category.tabs = タブ
+# Windows
+category.windows = ウィンドウ
+# Workspaces
+category.workspaces = 作業プロファイル
+
+# Choices given by a command.
+# Blue
+choice.color.blue = 青
+# Green
+choice.color.green = 緑
+# No color
+choice.color.none = 色なし
+# Orange
+choice.color.orange = オレンジ
+# Pink
+choice.color.pink = ピンク
+# Purple
+choice.color.purple = 紫
+# Red
+choice.color.red = 赤
+# Teal
+choice.color.teal = 青緑
+# Yellow
+choice.color.yellow = 黄
+# The application in front
+choice.icon.active = 最前面のアプリ
+# The present application, whichever is in front
+choice.icon.application = 最前面が変わっても現在のアプリを使用
+# Code
+choice.icon.code = コード
+# An icon file…
+choice.icon.file = アイコンファイル…
+# Files
+choice.icon.files = ファイル
+# Game
+choice.icon.game = ゲーム
+# Home
+choice.icon.home = ホーム
+# Mail
+choice.icon.mail = メール
+# Music
+choice.icon.music = 音楽
+# No icon
+choice.icon.none = アイコンなし
+# Star
+choice.icon.star = 星
+# Study
+choice.icon.study = 学習
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = ウェブ
+# Work
+choice.icon.work = 仕事
+# At the bottom
+choice.side.bottom = 下
+# Same as the other bars
+choice.side.default = 他のタブバーと同じ
+# On the left
+choice.side.left = 左
+# On the right
+choice.side.right = 右
+# On top
+choice.side.top = 上
+# Compact
+choice.size.compact = コンパクト
+# Same as the other bars
+choice.size.default = 他のタブバーと同じ
+# Icons only
+choice.size.icons = アイコンのみ
+# Normal
+choice.size.normal = 標準
+# By application
+choice.sort.application = アプリ順
+# By application, from Z to A
+choice.sort.application-down = アプリ順（降順）
+# By name
+choice.sort.name = 名前順
+# By name, from Z to A
+choice.sort.name-down = 名前順（降順）
+# Last used first
+choice.sort.use = 最近使った順
+# Last used last
+choice.sort.use-down = 使った日時が古い順
+# Dark
+choice.theme.dark = ダーク
+# Light
+choice.theme.light = ライト
+# Same as Windows
+choice.theme.system = Windows に合わせる
+
+# What a command acts on.
+# application
+target.application = アプリ
+# choice
+target.choice = 選択肢
+# group
+target.group = グループ
+# tab number
+target.place = タブ番号
+# Space
+target.space = スペース
+# tab
+target.tab = タブ
+# workspace
+target.workspace = 作業プロファイル
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = 先にアプリを選択してください。
+# This application is not one of those offered.
+choose.application-not-offered = このアプリは選択肢にありません。
+# An application must be chosen first.
+choose.first.application = 先にアプリを選択してください。
+# A choice must be chosen first.
+choose.first.choice = 先に項目を選択してください。
+# A group must be chosen first.
+choose.first.group = 先にグループを選択してください。
+# A tab number must be chosen first.
+choose.first.place = 先にタブ番号を選択してください。
+# A Space must be chosen first.
+choose.first.space = 先にスペースを選択してください。
+# A tab must be chosen first.
+choose.first.tab = 先にタブを選択してください。
+# A workspace must be chosen first.
+choose.first.workspace = 先に作業プロファイルを選択してください。
+# A group must be chosen first.
+choose.group-first = 先にグループを選択してください。
+# Something must be chosen first.
+choose.something-first = 先に対象を選択してください。
+# A Space must be chosen first.
+choose.space-first = 先にスペースを選択してください。
+# A tab must be chosen first.
+choose.tab-first = 先にタブを選択してください。
+# The number of a tab must be given.
+choose.tab-number = タブ番号を指定してください。
+# Which application?
+choose.which.application = どのアプリですか？
+# Which choice?
+choose.which.choice = どの項目ですか？
+# Which group?
+choose.which.group = どのグループですか？
+# Which tab number?
+choose.which.place = 何番のタブですか？
+# Which Space?
+choose.which.space = どのスペースですか？
+# Which tab?
+choose.which.tab = どのタブですか？
+# Which workspace?
+choose.which.workspace = どの作業プロファイルですか？
+# A workspace must be chosen first.
+choose.workspace-first = 先に作業プロファイルを選択してください。
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[other] = アプリ {n} 個
+# {n} group
+# {n} groups
+count.groups[other] = グループ {n} 個
+# {n} Space
+# {n} Spaces
+count.spaces[other] = スペース {n} 個
+# {n} tab
+# {n} tabs
+count.tabs[other] = タブ {n} 個
+# {n} window
+# {n} windows
+count.windows[other] = ウィンドウ {n} 個
+
+# Command palette.
+# Group · {content}
+palette.group = グループ · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter で実行 · Ctrl+P でピン留め · > コマンド · @ ウィンドウとグループ · # スペースと作業プロファイル
+# Enter to choose · Esc to go back
+palette.help.choose = Enter で選択 · Esc で戻る
+# There is nothing to choose from.
+palette.nothing-to-choose = 選べる項目がありません。
+# Space of a screen · {content}
+palette.screen-space = 画面ごとのスペース · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = コマンド、タブ、グループ、スペース、作業プロファイルの名前を入力
+# Space · {content}
+palette.space = スペース · {content}
+# Command palette — {choice}
+palette.spoken = コマンドパレット — {choice}
+# Tab · {application} · {group}
+palette.tab = タブ · {application} · {group}
+# unavailable: {why}
+palette.unavailable = 利用できません：{why}
+# Window · {application}
+palette.window = ウィンドウ · {application}
+# group
+palette.words.group = グループ
+# space monitor screen
+palette.words.screen-space = スペース モニター 画面
+# space desktop
+palette.words.space = スペース デスクトップ
+# tab
+palette.words.tab = タブ
+# window
+palette.words.window = ウィンドウ
+# workspace profile
+palette.words.workspace = 作業プロファイル プロファイル
+# Workspace · Shows what would move before anything is done.
+palette.workspace = 作業プロファイル · 実行前に移動するウィンドウを確認できます。
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = 仮想デスクトップが応答しません。タスク ビュー（Win+Tab）で作成できます。
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = このデスクトップの表示中のスペースに移ります。別のスペースを選ぶにはもう一度ドロップしてください。
+# current Space
+mission-control.current-space = 現在のスペース
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = もう一度 Delete キーを押すと「{name}」を削除します。残っているウィンドウはここに移ります。
+# Into {group}
+mission-control.drop.into = 「{group}」に追加
+# Join with {window}
+mission-control.drop.join = 「{window}」とグループにする
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[other] = {n} 個のウィンドウを「{group}」に追加
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[other] = {n} 個のウィンドウを新しいスペースに移動
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[other] = {n} 個のウィンドウを「{space}」に移動
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[other] = {n} 個のウィンドウと「{window}」でグループを作成
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[other] = {n} 個のウィンドウをスペースかグループにドロップ
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[other] = {n} 個のウィンドウをグループから外す
+# Move to {space}
+mission-control.drop.move-to = 「{space}」に移動
+# Move to a new Space
+mission-control.drop.move-to-new = 新しいスペースに移動
+# New group with {window}
+mission-control.drop.new-group = 「{window}」とグループを作成
+# Drop on a Space or a group
+mission-control.drop.nowhere = スペースかグループにドロップ
+# Take out of its group
+mission-control.drop.take-out = グループから外す
+# Empty
+mission-control.empty = 空
+# Going to {name}…
+mission-control.going-to = 「{name}」に移動中…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = 入力して検索 · 方向キーと Enter で開く · グループやタブをスペース、グループ、その他の場所にドラッグ · F2 で名前変更 · Ctrl+S でスペースを保存 · Esc で閉じる
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter で移動 · 方向キーで選択 · Esc で消去
+# This application hides its content
+mission-control.hides-content = このアプリは内容を非表示にしています
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = 表示中のスペースはここでは削除できません。
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = スペースを削除できませんでした。タスク ビュー（Win+Tab）を使ってください。
+# Nothing is open here
+mission-control.nothing-open = 何も開いていません
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = ここにグループやウィンドウをドロップするか、Enter キーでこのスペースに移動してください。
+# on its screen
+mission-control.on-its-screen = 元の画面上
+# Only an empty Space can be removed here.
+mission-control.only-empty = ここで削除できるのは空のスペースだけです。
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Windows のデスクトップはタスク ビュー（Win+Tab）で並べ替えられます。
+# Space · {content}
+mission-control.result.space = スペース · {content}
+# {n} result
+# {n} results
+mission-control.results[other] = 検索結果 {n} 件
+# rows {first} to {last} of {all}
+mission-control.rows = 全 {all} 行中 {first}～{last} 行
+# Save this Space…
+mission-control.save = このスペースを保存…
+# Search windows, groups and Spaces
+mission-control.search = ウィンドウ、グループ、スペースを検索
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = アプリ、ウィンドウ、グループ、スペースの名前で検索してください。
+# no group
+mission-control.spoken.no-group = グループなし
+# Space {space}
+mission-control.spoken.one-space = スペース {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}、{group}、スペース {space}
+# selected
+mission-control.spoken.selected = 選択済み
+# Space {space}, {content}
+mission-control.spoken.space = スペース {space}、{content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = タブ {count} 個中 {visible} 個を表示
+# Workspaces…
+mission-control.workspaces = 作業プロファイル…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = すべてのスペース
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  次へ    ↓  グループ内のタブ    Space  すべて／現在のスペース    Esc  キャンセル
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  タブ    ↑  グループに戻る    1…9  タブに移動
+# There is no window here.
+switcher.no-window = ここにはウィンドウがありません。
+# Switcher — {what}
+switcher.spoken = 切り替えパネル — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}（{space}）
+# group {group}, {content}
+switcher.spoken.group = グループ「{group}」、{content}
+# nothing
+switcher.spoken.nothing = なし
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}、全 {count} タブ中 {place} 番目
+# This Space
+switcher.this-space = 現在のスペース
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter で移動、F2 で名前変更、1～9 で先頭から 9 番目までのスペースを選択できます。
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = 仮想デスクトップが応答しません。Win+Ctrl+arrows でこのデスクトップに移動してください。
+# No group
+navigator.no-group = グループなし
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows から仮想デスクトップの情報をまだ取得できません。タスク ビュー（Win+Tab）を一度開いてください。
+# Spaces
+navigator.title = スペース
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = すべてのタブが選択されているため、何も変わりません。
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = 先に Ctrl キーまたは Shift キーを押しながらクリックして複数のタブを選んでください。
+# This tab is gone.
+tabs.gone = このタブはもうありません。
+# This group has no tab number {number}.
+tabs.no-number = このグループに {number} 番のタブはありません。
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = ピン留めしたタブを除くと、他にタブはありません。
+# This tab is not open in its group.
+tabs.not-open = このタブはグループ内で開いていません。
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace、{group}：全 {count} タブ中 {place} 番目
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[other] = {n} 個選択中
+# pinned
+tabs.spoken.pinned = ピン留め済み
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = グループはすでにそこにあります。
+# {applications} and {count} more
+groups.applications-and-more = {applications}、他 {count} 個
+# The tabs of this group do not hide.
+groups.bar-not-hidden = このグループのタブは自動的に隠れません。
+# This group is gone.
+groups.gone = このグループはもうありません。
+# This group is still moving.
+groups.moving = グループはまだ移動中です。
+# The group “{name}” is not open.
+groups.named-not-open = グループ「{name}」は開いていません。
+# There is no other group here.
+groups.no-other = ここには他のグループがありません。
+# There is no other group in this Space.
+groups.no-other-in-space = このスペースには他のグループがありません。
+# There is no group.
+groups.none = グループがありません。
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = TabSpace の起動後に解除したグループはありません。
+# The window in front is not in a group.
+groups.not-in-one = 最前面のウィンドウはグループに属していません。
+# This group is not open any more.
+groups.not-open = このグループはすでに閉じています。
+# This group is on another Space.
+groups.other-space = このグループは別のスペースにあります。
+# This is the same group.
+groups.same = 同じグループです。
+# Several groups are named “{name}”.
+groups.several-named = 「{name}」というグループが複数あります。
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = 復旧用ジャーナルに書き込めなかったため、グループを最前面に固定できません。
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = このウィンドウはもうありません。
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = このアプリは管理者として実行されているため、Windows がウィンドウの移動を許可していません。
+# This application is in the list of excluded applications.
+windows.is-excluded = このアプリは除外リストにあります。
+# No window is in use.
+windows.none-in-use = アクティブなウィンドウがありません。
+# runs as administrator
+windows.why.administrator = 管理者として実行中
+# shown on all desktops
+windows.why.all-desktops = すべてのデスクトップに表示
+# excluded application
+windows.why.excluded = 除外したアプリ
+# full screen
+windows.why.full-screen = 全画面表示
+# not responding
+windows.why.not-responding = 応答なし
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = 表示できるタブはすべて表示されています。
+# A group shows {most} tabs at most.
+panes.at-most = グループに表示できるタブは最大 {most} 個です。
+# A group shows 2 to {most} tabs at once.
+panes.between = グループには一度に 2～{most} 個のタブを表示できます。
+# The group is busy: try again in a moment.
+panes.busy = グループが処理中です。少し待ってからもう一度お試しください。
+# Show at the bottom
+panes.drop.bottom = 下に表示
+# Show on the left
+panes.drop.left = 左に表示
+# Show on the right
+panes.drop.right = 右に表示
+# Show on top
+panes.drop.top = 上に表示
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = 「{name}」はサイズが固定されているため、他のタブと並べて表示できません。
+# {name} does not respond.
+panes.no-answer = 「{name}」が応答しません。
+# No other tab can be shown beside this one.
+panes.no-other = このタブと並べて表示できるタブがありません。
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = {applications} を並べるには {width} × {height} ピクセル必要ですが、画面は {screen_width} × {screen_height} ピクセルです。
+# This tab is not visible.
+panes.not-visible = このタブは表示されていません。
+# This group shows one tab at a time.
+panes.one-tab = このグループではタブを 1 つずつ表示します。
+# This group has only one tab.
+panes.only-one-tab = このグループにはタブが 1 つしかありません。
+# {count} tabs one above another, pane {place}
+panes.spoken.column = タブ {count} 個を上下に表示、ペイン {place}
+# split view expanded
+panes.spoken.expanded = 分割表示のペインを拡大中
+# {count} tabs side by side, pane {place}
+panes.spoken.row = タブ {count} 個を左右に表示、ペイン {place}
+# This tab is visible already.
+panes.visible-already = このタブはすでに表示されています。
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = 「{tab}」の後
+# Into {group}, {place}
+drag.into = 「{group}」に追加、{place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[other] = タブ {n} 個を「{space}」に移動
+# Move to {space}
+drag.move-to = 「{space}」に移動
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[other] = タブ {n} 個でグループを作成
+# New group with {window}
+drag.new-group-with = 「{window}」とグループを作成
+# Separate window
+drag.separate-window = 独立したウィンドウ
+# The whole group
+drag.whole-group = グループ全体
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[other] = {n} 個のウィンドウを閉じる
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[other] = {n} 個のウィンドウを閉じるようアプリに要求します。各ウィンドウで保存を求められることがあります。
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = グループにウィンドウを追加
+# administrator: not supported
+picker.administrator = 管理者として実行中のため対象外
+# excluded application
+picker.excluded = 除外したアプリ
+# Group ({count})
+picker.group = グループ化（{count}）
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = 希望の順にクリックするか、方向キーと Space キーで選んでください。Enter キーで確定します。
+# Group windows into tabs
+picker.title = ウィンドウをタブにまとめる
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = 作業プロファイルをエクスポート
+# Choose an icon for the group
+files.icon = グループのアイコンを選択
+# Import a workspace
+files.import = 作業プロファイルをインポート
+# Choose a program
+files.program = プログラムを選択
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = このアイコンをコピーできません。
+# This file cannot be read.
+icon-file.cannot-read = このファイルを読み取れません。
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = このファイルは TabSpace のアイコンに使えません。1 MB 以下の .ico ファイルを選んでください。
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = デスクトップ {number}
+# This is the first Space.
+spaces.first = 先頭のスペースです。
+# This Space does not exist any more.
+spaces.gone = このスペースはもうありません。
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = グループを別のデスクトップに移動できませんでした。元の位置に残ります。
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = このグループのウィンドウはすべてのデスクトップに表示されているため、移動する必要はありません。
+# This is the last Space.
+spaces.last = 最後のスペースです。
+# The Space “{name}” does not exist any more.
+spaces.named-gone = スペース「{name}」はもうありません。
+# New Space
+spaces.new = 新しいスペース
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = スペースを作成しました。F2 で名前を付け、Enter で移動できます。
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = スペースを作成しましたが、Windows は表示を切り替えませんでした。
+# Virtual desktops do not respond
+spaces.no-answer = 仮想デスクトップが応答しません
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = 仮想デスクトップが応答しません。何も移動していません。
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = 仮想デスクトップが応答しません。タブは引き続き使えます。
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = スペース名を変更できませんでした。タスク ビュー（Win+Tab）を使ってください。
+# Windows did not show the desktop.
+spaces.not-shown = Windows がデスクトップを表示しませんでした。
+# Space {number}
+spaces.numbered = スペース {number}
+# This desktop
+spaces.this-desktop = このデスクトップ
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = このウィンドウを別のスペースに移動できませんでした。元の位置に残ります。
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = 仮想デスクトップに関する問い合わせに Windows が応答しません。
+
+# Names of the screens.
+# Main screen
+screens.main = メイン画面
+# Screen {number}
+screens.numbered = 画面 {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = アクティブなウィンドウがある画面
+# Always the main one
+screen-spaces.aim.main = 常にメイン画面
+# The commands are for the screen of:
+screen-spaces.aim.note = コマンドの対象画面：
+# The pointer
+screen-spaces.aim.pointer = ポインターがある画面
+# It is already there.
+screen-spaces.already-there = すでにそこにあります。
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = 画面ごとにスペースが切り替わります。
+# Every window is back.
+screen-spaces.every-window-back = すべてのウィンドウが戻りました。
+# It belongs to one Space again.
+screen-spaces.everywhere-off = 再び 1 つのスペースだけに表示します。
+# It stays whatever the Space.
+screen-spaces.everywhere-on = どのスペースでも表示します。
+# This is the first Space of this screen.
+screen-spaces.first = この画面の先頭のスペースです。
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = 画面の再接続時にスペースを自動で戻す
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = オフの場合は戻すかどうかを確認します。それまではメイン画面に残ります。
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[other] = グループとウィンドウの合計：{n}
+# A screen keeps at least one Space.
+screen-spaces.keep-one = 各画面に少なくとも 1 つのスペースが必要です。
+# This is the last Space of this screen.
+screen-spaces.last = この画面の最後のスペースです。
+# The screens change together
+screen-spaces.link = すべての画面を連動させる
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = 各画面で同じ順番のスペースに切り替えます。
+# The screens change together.
+screen-spaces.linked = すべての画面が連動します。
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = こちら側には他のスペースがありません。
+# No Space waits for its screen.
+screen-spaces.none-waits = 画面の再接続を待っているスペースはありません。
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = このスペースは空ではありません。先に中のウィンドウを移してください。
+# Each screen changes alone.
+screen-spaces.not-linked = 画面ごとに切り替わります。
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = TabSpace が作成するスペースは Windows には認識されません。Windows の仮想デスクトップは引き続きすべての画面で同時に切り替わります。他のスペースのウィンドウは画面外にありますが、Alt+Tab やタスクバーには表示されます。選ぶとそのスペースに移動します。
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = 先に画面ごとのスペースを有効にしてください。
+# Each screen has its own Spaces already.
+screen-spaces.on-already = 画面ごとのスペースはすでに有効です。
+# Each screen has its own Spaces now.
+screen-spaces.on-now = 画面ごとのスペースを有効にしました。
+# {content} · on screen
+screen-spaces.on-screen = {content} · 表示中
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = キーボード ショートカット…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = 画面が再接続されました。「スペースを元の画面に戻す」でスペースを戻せます。
+# Screens
+screen-spaces.screens.head = 画面
+# Applications that stay
+screen-spaces.staying = 常に表示するアプリ
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = スペースを切り替えてもウィンドウを表示します。グループ内のウィンドウはグループに従います。
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = 所属するスペースと一緒に切り替える
+# Stays
+screen-spaces.staying.on = 常に表示
+# Spaces of the screens
+screen-spaces.title = 画面ごとのスペース
+# Each screen has its own Spaces
+screen-spaces.toggle = 画面ごとに独立したスペースを使う
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = オフの場合は Windows 標準の動作のままです。
+# This screen has too many Spaces already.
+screen-spaces.too-many = この画面にはこれ以上スペースを追加できません。
+# Every window
+screen-spaces.what.all = すべてのウィンドウ
+# Groups, and what I put there
+screen-spaces.what.chosen = グループと手動で追加したウィンドウ
+# What belongs to them
+screen-spaces.what.head = スペースに含める対象
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = 有効にしました：{groups}、{windows}。
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = 有効にしました：{groups}、他のウィンドウはありません。
+# Now: {groups} and {windows}.
+screen-spaces.what.now = 現在：{groups}、{windows}。
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = このウィンドウは除外されているか、管理者として実行されているため移動できません。
+# A window is being moved.
+screen-spaces.window-moving = ウィンドウを移動中です。
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = 全画面表示が 1 秒続くと、他のスペースの隣にアプリ専用のスペースができます。全画面表示を終了すると消えます。
+# Another computer. It may hold the keyboard
+full-screens.machine = リモート PC または仮想マシンがキー入力を取得することがあります
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = リモート PC または仮想マシンからキー入力を取り戻すには：{keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = 現在、全画面表示専用のスペースを使っているアプリはありません。
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = 一覧にないアプリは先に開いてください。排他フルスクリーンのゲームは対象外です。
+# Stays where it is in full screen
+full-screens.off = 全画面表示でも元の位置に残す
+# Has its own Space in full screen
+full-screens.on = 全画面表示で専用スペースを使う
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break（全画面表示も終了します）
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = Host キー（既定では右 Ctrl）
+# Full screens with their own Space
+full-screens.title = 全画面表示専用のスペース
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = 「{name}」に専用スペースができました。ショートカットを含むすべてのキー入力がアプリに渡ることがあります。
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = 「{name}」に専用スペースができました。ショートカットを含むすべてのキー入力がアプリに渡ることがあります。キー入力を取り戻すには {keys} を押してください。
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = 作業プロファイルを復元中です。
+# My workspace
+workspaces.default-name = 自分の作業プロファイル
+# Delete…
+workspaces.delete-dots = 削除…
+# Delete
+workspaces.delete.do = 削除
+# Keep it
+workspaces.delete.keep = 残す
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = 「{name}」を削除します。この操作は元に戻せません。
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = ウィンドウ、グループ、スペースは変わりません。
+# Delete this workspace?
+workspaces.delete.title = この作業プロファイルを削除しますか？
+# This workspace was deleted.
+workspaces.deleted = 作業プロファイルを削除しました。
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = スペース、グループ、アプリを保存し、後から復元できます。
+# Duplicate
+workspaces.duplicate = 複製
+# Export…
+workspaces.export = エクスポート…
+# this workspace holds no application
+workspaces.fault.empty = この作業プロファイルにアプリがありません
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = この作業プロファイルは新しいバージョンの TabSpace で作成されています
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = このファイルは TabSpace の作業プロファイルではありません
+# this file is too large to be a workspace
+workspaces.fault.too-large = 作業プロファイルとしてはファイルが大きすぎます
+# Group “{name}”
+workspaces.group.named = グループ「{name}」
+# Group without a name
+workspaces.group.unnamed = 名前のないグループ
+# Code
+workspaces.icon.code = 開発
+# Communication
+workspaces.icon.communication = コミュニケーション
+# Games
+workspaces.icon.games = ゲーム
+# Home
+workspaces.icon.home = 自宅
+# Media
+workspaces.icon.media = メディア
+# Research
+workspaces.icon.research = 調査
+# Study
+workspaces.icon.study = 学習
+# Work
+workspaces.icon.work = 仕事
+# Import…
+workspaces.import = インポート…
+# Workspace
+workspaces.imported-name = 作業プロファイル
+# {content} · being restored
+workspaces.is-restored = {content} · 復元中
+# Results of the last restoration
+workspaces.last-results = 前回の復元結果
+# May be started
+workspaces.may-start = 起動を許可
+# There is no workspace with this name.
+workspaces.no-such-name = この名前の作業プロファイルはありません。
+# No workspace is being restored.
+workspaces.none-being-restored = 復元中の作業プロファイルはありません。
+# Nothing is saved yet.
+workspaces.none-yet = まだ保存されていません。
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = ウィンドウを好きなように並べて、ここで保存してください。TabSpace はアプリ、グループ、位置を記憶します。文書やタイトルは記憶しません。
+# The workspace could not be deleted.
+workspaces.not-deleted = 作業プロファイルを削除できませんでした。
+# The workspace could not be exported there.
+workspaces.not-exported = 指定の場所に作業プロファイルをエクスポートできませんでした。
+# Nothing was imported: {why}.
+workspaces.not-imported = 何もインポートしていません：{why}。
+# The workspace could not be saved.
+workspaces.not-saved = 作業プロファイルを保存できませんでした。
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = この作業プロファイルのウィンドウが開いていないため、変更していません。
+# There is no window to save here.
+workspaces.nothing-to-save = ここには保存できるウィンドウがありません。
+# There is no restoration to undo.
+workspaces.nothing-to-undo = 元に戻せる復元操作がありません。
+# A workspace is being restored
+workspaces.one-is-restored = 作業プロファイルを復元中
+# Offer to create the Spaces that are missing
+workspaces.option.create = 不足しているスペースを作成するか確認する
+# Offer to start the applications that are missing
+workspaces.option.start = 不足しているアプリを起動するか確認する
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = 下でチェックしたアプリだけが対象です。先に一覧を表示します。
+# When it is restored
+workspaces.options = 復元時の動作
+# Automatic rules that go with it
+workspaces.own-rules = 関連する自動ルール
+# Add them to my rules
+workspaces.own-rules.add = 自分のルールに追加
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = 元の画面の「{space}」に配置します。そのスペースに移動するまで表示されません。
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = 元の画面の「{space}」に保存されています。画面ごとのスペースがオフのため、そのまま表示します。
+# In {space} of its screen, which will show it.
+workspaces.place.shown = 元の画面の「{space}」に配置し、その画面をこのスペースに切り替えます。
+# Another window
+workspaces.preview.another-window = 別のウィンドウ
+# Applications: {list}
+workspaces.preview.applications = アプリ：{list}
+# Create the missing Spaces
+workspaces.preview.create = 不足しているスペースを作成
+# here
+workspaces.preview.here = ここ
+# {n} missing
+# {n} missing
+workspaces.preview.missing[other] = 不足：{n} 個
+# Not found on this computer
+workspaces.preview.not-found = この PC に見つかりません
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = アプリは文書を開かずに起動します。復元を元に戻してもアプリは閉じません。
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = まだ何も移動していません。
+# Already open: {window}
+workspaces.preview.open = 開いています：{window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[other] = {n} 個は開いています
+# Take windows out of other groups
+workspaces.preview.regroup = 他のグループからウィンドウを取り出す
+# Restore
+workspaces.preview.restore = 復元
+# {space}, which is missing
+workspaces.preview.space-missing = {space}（見つかりません）
+# {space} (new)
+workspaces.preview.space-new = {space}（新規）
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[other] = 作成するスペース：{n} 個
+# Start the missing applications
+workspaces.preview.start = 不足しているアプリを起動
+# Start
+workspaces.preview.start-one = 起動
+# Restore “{name}”?
+workspaces.preview.title = 「{name}」を復元しますか？
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[other] = 起動予定：{n} 個
+# Will start {application}
+workspaces.preview.will-start = {application} を起動します
+# Everything is in place.
+workspaces.progress.all-in-place = すべて配置しました。
+# Applications
+workspaces.progress.applications = アプリ
+# {done} of {all} in place
+workspaces.progress.count = {all} 個中 {done} 個を配置済み
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[other] = 確認事項が {n} 件あります
+# {name} is restored
+workspaces.progress.restored = 「{name}」を復元しました
+# Restoring {name}…
+workspaces.progress.restoring = 「{name}」を復元中…
+# Undo
+workspaces.progress.undo = 元に戻す
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = ウィンドウを復元前の位置に戻します。起動したアプリは開いたままです。
+# Undoing…
+workspaces.progress.undoing = 元に戻しています…
+# Undone
+workspaces.progress.undone = 元に戻しました
+# Rename
+workspaces.rename = 名前の変更
+# Restore…
+workspaces.restore-dots = 復元…
+# {count} of {all} active
+workspaces.rules.active = {all} 件中 {count} 件が有効
+# None: no window is ever grouped by itself.
+workspaces.rules.none = ルールがないため、自動でグループ化されることはありません。
+# Paused
+workspaces.rules.paused = 一時停止中
+# Save what is open…
+workspaces.save-dots = 開いているウィンドウを保存…
+# current, {content}
+workspaces.save.current = 現在のスペース、{content}
+# Your windows do not move.
+workspaces.save.detail = ウィンドウは移動しません。
+# Save
+workspaces.save.do = 保存
+# Or a single group
+workspaces.save.group = または 1 つのグループ
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = アプリ、グループ、タブの順序、位置を保存します。タイトル、文書、アドレスは保存しません。
+# Whole Spaces
+workspaces.save.spaces = スペース全体
+# Save a workspace
+workspaces.save.title = 作業プロファイルを保存
+# Put its windows back at once
+workspaces.shortcut.back = ウィンドウをすぐに元に戻す
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = 開いているウィンドウだけを対象とし、何も起動しません。
+# Open it
+workspaces.shortcut.open = 開く
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = 移動、起動、作成の対象を表示し、確認を求めます。
+# Shortcuts
+workspaces.shortcuts = ショートカット
+# Space “{name}”
+workspaces.space.named = スペース「{name}」
+# Space without a name
+workspaces.space.unnamed = 名前のないスペース
+# Split view: {count} tabs one above the other.
+workspaces.split.column = 分割表示：タブ {count} 個を上下に表示します。
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = 分割表示：全 {all} 個のうち {count} 個のタブを上下に表示します。残りは見つかりません。
+# Split view: {count} tabs side by side.
+workspaces.split.row = 分割表示：タブ {count} 個を左右に表示します。
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = 分割表示：全 {all} 個のうち {count} 個のタブを左右に表示します。残りは見つかりません。
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = 分割表示に必要なアプリが足りません。タブを 1 つだけ表示します。
+# Tab
+workspaces.tab = タブ
+# Tab in front
+workspaces.tab.active = 最前面のタブ
+# Tab, visible beside the one in front
+workspaces.tab.visible = 最前面のタブと並べて表示するタブ
+# Workspaces
+workspaces.title = 作業プロファイル
+# This workspace could not be read: {why}.
+workspaces.unreadable = 作業プロファイルを読み取れませんでした：{why}。
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[other] = {n} 個のファイルを読み取れなかったため、そのまま残しました。
+# Update from what is open
+workspaces.update = 開いているウィンドウに合わせて更新
+# Wherever you are
+workspaces.wherever = どのスペースでも
+# Window alone
+workspaces.window = 独立したウィンドウ
+# Window alone, maximized
+workspaces.window.maximized = 独立したウィンドウ（最大化）
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = 作業プロファイルを復元中です。完了まで待つか、復元をキャンセルしてください。
+# Cancelled.
+restoring.cancelled = キャンセルしました。
+# {name}: in place
+restoring.in-place = {name}：配置済み
+# needs administrator rights: start it yourself
+restoring.lost.administrator = 管理者権限が必要です。手動で起動してください
+# cancelled, its window may still open
+restoring.lost.cancelled = キャンセルしましたが、ウィンドウが開く場合があります
+# closed meanwhile
+restoring.lost.closed = 処理中に閉じられました
+# left out
+restoring.lost.left-out = 対象外
+# its Space does not exist
+restoring.lost.no-space = 元のスペースが存在しません
+# started, but no new window in 30 seconds
+restoring.lost.no-window = 起動しましたが、30 秒以内に新しいウィンドウが開きませんでした
+# could not be created
+restoring.lost.not-created = 作成できませんでした
+# not found on this computer
+restoring.lost.not-found = この PC に見つかりません
+# not open
+restoring.lost.not-open = 開いていません
+# already in another group
+restoring.lost.other-group = すでに他のグループに属しています
+# Windows could not start it
+restoring.lost.refused = Windows がアプリを起動できませんでした
+# not started by a test
+restoring.lost.test = テストでは起動しません
+# some windows could not be grouped
+restoring.not-grouped = 一部のウィンドウをグループ化できませんでした
+# Windows did not move it to its Space
+restoring.not-moved = Windows が元のスペースに移動できませんでした
+# its Space is missing
+restoring.own-space-missing = 元のスペースが見つかりません
+# Space “{space}” is missing
+restoring.space-missing = スペース「{space}」が見つかりません
+# {name}: starting…
+restoring.starting = {name}：起動中…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}：起動待ち
+
+# Starting an application.
+# {name} joined
+launch.joined = {name} がグループに加わりました
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = {name} には管理者権限が必要です。手動で起動してください
+# {name} opened no new window
+launch.no-window = {name} は新しいウィンドウを開きませんでした
+# {name} is not started by a test
+launch.not-by-a-test = テストでは {name} を起動しません
+# {name} was not found on this computer
+launch.not-found = この PC に {name} が見つかりません
+# {name} is not started: one thing at a time
+launch.one-at-a-time = {name} は起動していません。一度に実行できる操作は 1 つです
+# Windows could not start {name}
+launch.refused = Windows が {name} を起動できませんでした
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name} はすでに開いているウィンドウを表示しました。「開いているウィンドウを追加…」でここに移せます
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = 指定のスペースに単独で配置
+# Put it in a group
+rules.action.group = グループに追加
+# Never touch this application
+rules.action.ignore = このアプリを常に対象外にする
+# Wins over the other rules.
+rules.action.ignore.detail = 他のルールより優先されます。
+# Apply before the previous one
+rules.before = 前のルールより先に適用
+# Enter or click to choose another application
+rules.choose-application = Enter キーまたはクリックで別のアプリを選択
+# Class {name}
+rules.class = クラス {name}
+# Create this Space if it is missing
+rules.create-space = このスペースがなければ作成
+# Delete
+rules.delete = 削除
+# They apply once, to windows that have just opened.
+rules.detail = ルールはウィンドウが開いた直後に一度だけ適用されます。
+# Edit a rule
+rules.edit = ルールを編集
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = 最初に一致したルールが適用されます。アプリを対象外にするルールが最優先です。
+# Name of the group
+rules.group-name = グループ名
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Enter キーまたはクリックで変更します。2 つ目のウィンドウが開くとグループができます。
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = ルールは新しいバージョンの TabSpace で作成されているため、変更していません。
+# The rule above wins for the same windows.
+rules.loses-above = 同じウィンドウには上のルールが優先されます。
+# The rule below wins for the same windows.
+rules.loses-below = 同じウィンドウには下のルールが優先されます。
+# New rule
+rules.new = 新しいルール
+# New rule…
+rules.new-dots = 新しいルール…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = 現在、スペース「{space}」はありません。ウィンドウは開いた位置に残ります。
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = ルールがないため、TabSpace はウィンドウを自動でグループ化しません。
+# There is no active rule.
+rules.none-active = 有効なルールはありません。
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = アプリの新しいウィンドウを指定した名前のグループに追加したり、特定のスペースで開いたりできます。アプリを他のルールの対象外にすることもできます。全画面表示のウィンドウとダイアログは常に対象外です。
+# The rules could not be saved.
+rules.not-saved = ルールを保存できませんでした。
+# On
+rules.on = オン
+# On the Space
+rules.on-space = スペースを指定
+# Only for this kind of window
+rules.only-class = この種類のウィンドウのみ
+# Open it first if it is not in the list.
+rules.open-first = 一覧にないアプリは先に開いてください。
+# Pause all the rules until TabSpace restarts
+rules.pause = TabSpace の再起動まで全ルールを一時停止
+# Placed by the rule “{name}”
+rules.placed-by = ルール「{name}」で配置
+# Save the rule
+rules.save = ルールを保存
+# Say what it does.
+rules.say = ルールの動作を入力してください。
+# New {application} windows open
+rules.sentence.alone = {application} の新しいウィンドウを開く
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = {application} の新しいウィンドウをスペース「{space}」で開く
+# New {application} windows join the group “{group}”
+rules.sentence.group = {application} の新しいウィンドウをグループ「{group}」に追加
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = {application} の新しいウィンドウをスペース「{space}」のグループ「{group}」に追加
+# {application} windows are left alone
+rules.sentence.ignore = {application} のウィンドウは対象外
+# Then
+rules.then = 実行する操作
+# Automatic rules
+rules.title = 自動ルール
+# When a window opens in
+rules.when = ウィンドウを開くアプリ
+# Where it opens
+rules.where-it-opens = ウィンドウが開いた場所
+# Which application?
+rules.which-application = どのアプリですか？
+# Wins over the rule above, about the same windows.
+rules.wins-above = 同じウィンドウには上のルールよりも優先して適用されます。
+# Wins over the rule below, about the same windows.
+rules.wins-below = 同じウィンドウには下のルールよりも優先して適用されます。
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = 左下隅
+# Bottom right corner
+inputs.corner.bottom-right = 右下隅
+# Top left corner
+inputs.corner.top-left = 左上隅
+# Top right corner
+inputs.corner.top-right = 右上隅
+# Time to rest there:
+inputs.corners.delay = ポインターを置く時間：
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = ドラッグ中やゲーム・動画の表示中は動作しません。
+# Corners of the screen
+inputs.corners.head = ホットコーナー
+# The pointer rests in a corner
+inputs.corners.toggle = 画面の隅にポインターを置く
+# Long
+inputs.delay.long = 長い
+# Normal
+inputs.delay.normal = 標準
+# Short
+inputs.delay.short = 短い
+# Very long
+inputs.delay.very-long = とても長い
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = マウスで実行できる操作です。初期設定ではすべてオフです。
+# This direction does nothing.
+inputs.direction-free = この方向には操作が割り当てられていません。
+# Long
+inputs.distance.long = 長い
+# Normal
+inputs.distance.normal = 標準
+# Short
+inputs.distance.short = 短い
+# The window under the pointer does not scroll then.
+inputs.edges.detail = このときポインターの下のウィンドウはスクロールしません。
+# Edges of the screen
+inputs.edges.head = 画面の端
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = 画面の端にポインターを合わせてホイールを回す
+# Move down
+inputs.gesture.down = 下に移動
+# Move left
+inputs.gesture.left = 左に移動
+# Move right
+inputs.gesture.right = 右に移動
+# Move up
+inputs.gesture.up = 上に移動
+# Choose the keys to hold…
+inputs.gestures.choose-keys = 押し続けるキーを選択…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = キーを押しながらマウスを動かし、キーを離します。Esc でキャンセルします。
+# Gestures
+inputs.gestures.head = ジェスチャ
+# Keys to hold
+inputs.gestures.keys = 押し続けるキー
+# Length of the movement:
+inputs.gestures.length = 移動距離：
+# Nothing
+inputs.hold.nothing = なし
+# Keys to hold:
+inputs.keys-to-hold = 押し続けるキー：
+# {count} ms
+inputs.milliseconds = {count} ミリ秒
+# No corner, edge or gesture is in use.
+inputs.none-in-use = ホットコーナー、画面の端、ジェスチャはどれも使われていません。
+# Now
+inputs.now = 現在
+# Keyboard shortcuts…
+inputs.open-shortcuts = キーボード ショートカット…
+# Everything here is paused.
+inputs.paused = ここにある操作はすべて一時停止中です。
+# {count} pixels
+inputs.pixels = {count} ピクセル
+# Resume
+inputs.resume = 再開
+# The corners, edges and gestures are paused.
+inputs.said.paused = ホットコーナー、画面の端、ジェスチャを一時停止しました。
+# The corners, edges and gestures work again.
+inputs.said.resumed = ホットコーナー、画面の端、ジェスチャを再開しました。
+# All of them
+inputs.screens.all = すべての画面
+# Screens
+inputs.screens.head = 画面
+# Only the main one
+inputs.screens.main = メイン画面のみ
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = 画面の境目はポインターが通り抜けるため、端や隅として扱いません。
+# Nothing
+inputs.starts-nothing = なし
+# Starts nothing.
+inputs.starts-nothing-detail = 何も実行しません。
+# Corners, edges and gestures
+inputs.title = ホットコーナー、画面の端、ジェスチャ
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = 下端でホイールを下に回す
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = 下端でホイールを上に回す
+# Left edge, wheel down
+inputs.wheel.left-down = 左端でホイールを下に回す
+# Left edge, wheel up
+inputs.wheel.left-up = 左端でホイールを上に回す
+# Right edge, wheel down
+inputs.wheel.right-down = 右端でホイールを下に回す
+# Right edge, wheel up
+inputs.wheel.right-up = 右端でホイールを上に回す
+# Top edge, wheel down
+inputs.wheel.top-down = 上端でホイールを下に回す
+# Top edge, wheel up
+inputs.wheel.top-up = 上端でホイールを上に回す
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = アプリが最前面またはポインターの下にある間は動作しません。
+# Corners
+quiet.corners.name = ホットコーナー
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[other] = 一部の操作を無効にしたアプリ：{n} 個
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = ショートカット、ホットコーナー、画面の端、ジェスチャの対象外にするアプリです。ウィンドウはグループ化できます。
+# It keeps the wheel for itself.
+quiet.edges.about = ホイール操作はアプリが受け取ります。
+# Edges
+quiet.edges.name = 画面の端
+# It receives the keys of the gestures itself.
+quiet.gestures.about = ジェスチャ用のキー入力はアプリが受け取ります。
+# Gestures
+quiet.gestures.name = ジェスチャ
+# Applications
+quiet.head = アプリ
+# Leave this application alone by:
+quiet.leave-alone-by = このアプリで無効にする操作：
+# None is left alone.
+quiet.none = 対象外のアプリはありません。
+# Applications left alone
+quiet.open = 操作の対象外にするアプリ
+# Receives everything
+quiet.receives-everything = すべての入力を受け取る
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = 最前面にある間は、すべてのキー入力をアプリが受け取ります。
+# Shortcuts
+quiet.shortcuts.name = ショートカット
+# Applications left alone
+quiet.title = 操作の対象外にするアプリ
+# Without: {list}
+quiet.without = 無効：{list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = ショートカットはすべてオフです。
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = 最前面のアプリが対象外のため、現在はどのショートカットも使えません。
+# Ask each time
+shortcuts.ask-each-time = 毎回確認
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = コマンドパレットを開いて選択
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = 上のショートカットでは毎回アプリを選びます。別のショートカットでアプリを直接指定できます。
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = 上のショートカットでは毎回項目を選びます。別のショートカットで項目を直接指定できます。
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = 上のショートカットでは毎回グループを選びます。別のショートカットでグループを直接指定できます。
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = 上のショートカットでは毎回タブ番号を選びます。別のショートカットでタブ番号を直接指定できます。
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = 上のショートカットでは毎回スペースを選びます。別のショートカットでスペースを直接指定できます。
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = 上のショートカットでは毎回タブを選びます。別のショートカットでタブを直接指定できます。
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = 上のショートカットでは毎回作業プロファイルを選びます。別のショートカットで作業プロファイルを直接指定できます。
+# Choose an application…
+shortcuts.choose.application = アプリを選択…
+# Choose a choice…
+shortcuts.choose.choice = 項目を選択…
+# Choose a group…
+shortcuts.choose.group = グループを選択…
+# Choose a tab number…
+shortcuts.choose.place = タブ番号を選択…
+# Choose a Space…
+shortcuts.choose.space = スペースを選択…
+# Choose a tab…
+shortcuts.choose.tab = タブを選択…
+# Choose a workspace…
+shortcuts.choose.workspace = 作業プロファイルを選択…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = 閉じる操作を実行するコマンドです。誤って押しにくい組み合わせを選んでください。
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = 使えるのは英字、数字、方向キー、F1～F24、Tab、Space、Enter、方向キーの上にあるキーだけです。
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Ctrl、Alt、Windows のいずれかのキーと一緒に押してください。
+# All
+shortcuts.filter.all = すべて
+# Problems ({count})
+shortcuts.filter.problems = 問題あり（{count}）
+# With keys
+shortcuts.filter.with = 割り当てあり
+# Without
+shortcuts.filter.without = 未割り当て
+# For one application only
+shortcuts.for-one.application = 特定のアプリのみ
+# For one choice only
+shortcuts.for-one.choice = 特定の項目のみ
+# For one group only
+shortcuts.for-one.group = 特定のグループのみ
+# For one tab number only
+shortcuts.for-one.place = 特定のタブ番号のみ
+# For one Space only
+shortcuts.for-one.space = 特定のスペースのみ
+# For one tab only
+shortcuts.for-one.tab = 特定のタブのみ
+# For one workspace only
+shortcuts.for-one.workspace = 特定の作業プロファイルのみ
+# Hold for a mouse gesture
+shortcuts.gesture-hold = マウスジェスチャ中に押すキー
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = このキーを押しながらマウスを動かすとジェスチャになります。
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[other] = {n} 件の割り当てのうち {bad} 件は使えません。
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = 再起動後にグループが復元されれば、名前が変わっていても見つけられます。
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[other] = Windows 全体で {n} 件が有効です。
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = キー入力の受け取り先が変わりました。Windows がこのキーを予約している可能性があります。
+# Nothing else has them.
+shortcuts.new.free = この組み合わせは空いています。
+# New keys: {keys}
+shortcuts.new.keys = 新しいキー：{keys}
+# Give them to this one
+shortcuts.new.move = このコマンドに割り当てる
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = 多くのアプリがこの組み合わせを使います。割り当てると、アプリにはこのキー入力が届かなくなります。
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = 別のプログラムがこの組み合わせを使っています。解放されるまでここでは使えません。
+# These are the present ones.
+shortcuts.new.same = 現在と同じ組み合わせです。
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = 現在は「{name}」に割り当てられています。変更すると、このコマンドにショートカットがなくなります。
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = このキーボードでは AltGr とこのキーで「{character}」を入力します。割り当てると入力できなくなります。
+# Use these keys
+shortcuts.new.use = このキーを使う
+# Use them anyway
+shortcuts.new.use-anyway = そのまま使う
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = この組み合わせは Windows が使います（{why}）。別の組み合わせを選んでください。
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows キーを使うショートカットは Windows に追加されることがあり、この組み合わせが使えなくなる場合があります。
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = 現在、選べる項目はありません。
+# Enter or click to press new keys
+shortcuts.one.change = Enter キーまたはクリックで新しいキーを入力
+# Default: {keys}
+shortcuts.one.default = 既定：{keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Esc で現在の組み合わせを維持します。
+# Shortcut
+shortcuts.one.head = ショートカット
+# None
+shortcuts.one.none = なし
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = ショートカットはすべてのアプリで有効になり、各アプリにはそのキー入力が届かなくなります。TabSpace はアプリ独自のショートカットを検出できません。
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = ここで反応がない場合は、Windows または別のプログラムがこのキーを使っています。
+# Press the new keys
+shortcuts.one.press = 新しいキーを押してください
+# Press the keys with a digit
+shortcuts.one.press-with-digit = 数字キーと一緒に押してください
+# Remove
+shortcuts.one.remove = 削除
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = 開いているウィンドウだけを移動します。アプリを起動するには「{command}」を使ってください。
+# Corners, edges, gestures…
+shortcuts.open-inputs = ホットコーナー、画面の端、ジェスチャ…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = 1～9 の数字キーと一緒に押してください。
+# “{name}” has the same keys
+shortcuts.problem.same-keys = 「{name}」と同じ組み合わせです
+# This Space was removed
+shortcuts.problem.space-removed = このスペースは削除されました
+# Another program has these keys
+shortcuts.problem.taken = 別のプログラムがこのキーを使っています
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = この作業プロファイルは削除されました
+# What you changed for the commands is lost.
+shortcuts.reset.detail = コマンドのショートカットに加えた変更が失われます。
+# Restore the defaults
+shortcuts.reset.do = 既定値に戻す
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = 特定のスペース、グループ、タブ、作業プロファイルへのショートカットは変わりません。
+# Every command already has its default.
+shortcuts.reset.nothing = すべてのコマンドがすでに既定の設定です。
+# Restore the default shortcuts?
+shortcuts.reset.title = ショートカットを既定値に戻しますか？
+# Restore the defaults…
+shortcuts.restore-defaults = 既定値に戻す…
+# Type to find a command or keys
+shortcuts.search = コマンドまたはキーを入力して検索
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = 1～9 番目のタブに移動
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = このキーを押しながら数字キーを押すと、対応する番号のタブに移動します。
+# a group that is not open
+shortcuts.target.closed-group = 開いていないグループ
+# a Space that is gone
+shortcuts.target.gone-space = 削除されたスペース
+# tab {number}
+shortcuts.target.tab = タブ {number}
+# {tab} in {group}
+shortcuts.target.tab-in = 「{group}」の「{tab}」
+# Tab {number}
+shortcuts.target.tab-title = タブ {number}
+# Keyboard shortcuts
+shortcuts.title = キーボード ショートカット
+# Shortcuts work
+shortcuts.toggle = ショートカットを有効にする
+# Shortcuts already taken by another program
+shortcuts.warn.taken = 別のプログラムが使用中のショートカット
+# Shortcuts given twice
+shortcuts.warn.twice = 割り当てが重複したショートカット
+# they capture the screen
+shortcuts.windows.capture = 画面をキャプチャするため
+# they change of desktop
+shortcuts.windows.change-desktop = デスクトップを切り替えるため
+# they open the clipboard
+shortcuts.windows.clipboard = クリップボードを開くため
+# they close a window
+shortcuts.windows.close = ウィンドウを閉じるため
+# it is the key of the debuggers
+shortcuts.windows.debuggers = デバッガー用のキーのため
+# they show the desktops
+shortcuts.windows.desktops = デスクトップの一覧を表示するため
+# they open the files
+shortcuts.windows.files = ファイルを開くため
+# they go through the windows
+shortcuts.windows.go-through = ウィンドウを切り替えるため
+# they change the language of the keyboard
+shortcuts.windows.keyboard = キーボードの言語を切り替えるため
+# they lock the computer
+shortcuts.windows.lock = PC をロックするため
+# they open a menu of Windows
+shortcuts.windows.menu = Windows のメニューを開くため
+# they minimize the windows
+shortcuts.windows.minimize = ウィンドウを最小化するため
+# they create a desktop
+shortcuts.windows.new-desktop = デスクトップを作成するため
+# they open the notifications
+shortcuts.windows.notifications = 通知を開くため
+# they move a window to another screen
+shortcuts.windows.other-screen = ウィンドウを別の画面に移すため
+# they place a window
+shortcuts.windows.place = ウィンドウを配置するため
+# they open its quick settings
+shortcuts.windows.quick-settings = クイック設定を開くため
+# they run a program
+shortcuts.windows.run = プログラムを実行するため
+# they choose the screens
+shortcuts.windows.screens = 画面を選ぶため
+# they search
+shortcuts.windows.search = 検索に使うため
+# they open its security screen
+shortcuts.windows.security = セキュリティ画面を開くため
+# they open its settings
+shortcuts.windows.settings = 設定を開くため
+# they show the desktop
+shortcuts.windows.show-desktop = デスクトップを表示するため
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = タスクバーのアプリを開くため
+# they open the menu of a window
+shortcuts.windows.window-menu = ウィンドウのメニューを開くため
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = ゲーム、動画、リモート PC、仮想マシン、TabSpace より権限の高いプログラムでは Windows が処理します。
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = オフの場合は Windows 標準の Alt+Tab になります。
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = 変更が拒否されたため、Alt+Tab は引き続き Windows が処理します。
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab で TabSpace の切り替えパネルを開く
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = グループの切り替え方法と、TabSpace が Windows に代わって処理する機能を設定します。
+# Give everything back to Windows
+integration.give-back = Windows 標準の動作に戻す
+# Applications left alone…
+integration.open-quiet = 操作の対象外にするアプリ…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Alt+Tab、タスクバー、スペースを Windows 標準の動作に戻しました。
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Alt+Tab を Windows 標準の動作に戻しました。
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Alt+Tab でグループを切り替えられるようになりました。
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = ウィンドウごとにタスクバーのボタンを表示する設定に戻しました。
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = タスクバーのボタンをグループごとにまとめました。
+# Spaces of the screens
+integration.screens.head = 画面ごとのスペース
+# Each screen has its own
+integration.screens.on = 画面ごとに独立したスペースを使う
+# Every Space
+integration.switcher.every-space = すべてのスペース
+# Switcher
+integration.switcher.head = 切り替えパネル
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = グループとウィンドウを最近使った順に表示します。以下の設定に関係なく使えます。
+# Live previews
+integration.switcher.previews = ライブプレビュー
+# Off, only the icons are shown.
+integration.switcher.previews-detail = オフの場合はアイコンだけを表示します。
+# Shortcut of the switcher
+integration.switcher.shortcut = 切り替えパネルのショートカット
+# Show the groups and windows of:
+integration.switcher.show = グループとウィンドウの表示範囲：
+# This Space
+integration.switcher.this-space = 現在のスペース
+# Taskbar
+integration.taskbar.head = タスクバー
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows がグループ内のウィンドウを 1 つのボタンにまとめます。クリックすると一覧から選べます。ピン留めしたボタンは変わりません。タブのメニューでグループ別に設定できます。
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = オフの場合は Windows 標準の動作になり、ウィンドウごとにボタンが表示されます。
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = 一部のウィンドウはまとめられなかったため、個別のボタンが残っています。
+# One button for each group
+integration.taskbar.toggle = グループごとにボタンを 1 つにまとめる
+# Switcher and Windows
+integration.title = 切り替えパネルと Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = すぐに反映されます。未翻訳の部分は英語で表示されます。
+# Draft
+language.draft = 下書き
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = 言語ファイルはプログラムと同じ場所にある「locales」フォルダーにあります。追加方法は TRANSLATING.md をご覧ください。
+# {percent} % translated
+language.incomplete = 翻訳済み {percent}%
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[other] = {n} 行に誤りがあるため英語で表示します
+# Look for languages again
+language.reload = 言語を再検索
+# Same as Windows
+language.system = Windows に合わせる
+# Now: {name}
+language.system.detail = 現在の言語：{name}
+# Language
+language.title = 言語
+# Cannot be used: {why}
+language.unusable = 使用できません：{why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = 設定を保存できませんでした。
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = クラッシュ時の保護が無効です。TabSpace を再起動してください。
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = 復旧用ジャーナルに書き込めなかったため、グループを移動していません。
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = 復旧用ジャーナルに書き込めなかったため、ウィンドウを変更していません。
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = 復旧用ジャーナルに書き込めなかったため、一部のウィンドウは表示されたままです。
+# {n} window returned
+# {n} windows returned
+recovery.returned[other] = ウィンドウを {n} 個復元しました
+
+# Names of applications.
+# Store application
+applications.store = ストア アプリ
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = 画面に TabSpace の確認メッセージが表示されています。
+# It can run now.
+cli.available = 今すぐ実行できます。
+# Done.
+cli.done = 完了しました。
+# Done, but Windows kept another window in front.
+cli.done-behind = 完了しましたが、Windows は別のウィンドウを最前面に残しました。
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = command の後に操作を指定してください：list、help NAME、check NAME、run NAME。
+# --group needs the name of a group.
+cli.error.group-name = --group にはグループ名が必要です。
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = language の後に操作を指定してください：list、check FILE、new CODE FORMS NAME。TRANSLATING.md を参照してください。
+# {noun} list takes nothing more.
+cli.error.list-alone = {noun} list に追加の引数は指定できません。
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = {command} の対象（{target}）を名前または一覧の番号で指定してください。
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = {noun} の後に操作を指定してください：{verbs}。
+# There is no category {of}. There are: {name}.
+cli.error.no-category = カテゴリ {of} はありません。指定できるカテゴリ：{name}。
+# Nothing has this identifier.
+cli.error.no-identifier = この識別子に該当する項目がありません。
+# There is no option {option}.
+cli.error.no-option = オプション {option} はありません。
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = 「{given}」という項目はありません。一覧を確認してください。
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = 操作が指定されていません。tabspace-cli --help を参照してください。
+# {command} takes a number, from 1.
+cli.error.number = {command} には 1 以上の番号を指定してください。
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = 「{given}」という項目が {count} 件あります。一覧の番号か ID を指定してください。
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = {command} は引数を取りません。「{given}」は何に使いますか？
+# --titles goes with: tabs list.
+cli.error.titles = --titles は tabs list と一緒に使います。
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = コマンド {name} はありません。tabspace-cli command list を参照してください。
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = コマンド {name} はありません。{near} のことですか？ tabspace-cli command list を参照してください。
+# A word holds a character that cannot be typed.
+cli.error.untypeable = 入力できない文字が含まれています。
+# {command} takes one of these words: {words}.
+cli.error.words = {command} には次のいずれかを指定してください：{words}。
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = 「{code}」は fr や pt-BR などの言語コードではありません。
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = 「{forms}」は有効な複数形の規則ではありません。指定できる規則：{all}。
+# {done} texts out of {all}, {percent} %.
+cli.language.done = 全 {all} 件中 {done} 件を翻訳済み（{percent}%）。
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = すべてのテキストがそろいました。再確認後に @state = complete と設定してください。
+# {file} is already there: it was left as it is.
+cli.language.exists = {file} はすでに存在するため変更していません。
+# line {line}: {problem}
+cli.language.line = {line} 行目：{problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[other] = {n} 件の翻訳がないため、英語で表示します。
+# The file says it is complete, and is not.
+cli.language.not-complete = ファイルは翻訳済みとされていますが、未翻訳の項目があります。
+# Nothing is wrong.
+cli.language.nothing-wrong = 問題はありません。
+# {file} is ready to be translated.
+cli.language.written = {file} の翻訳を開始できます。
+# a group in use
+cli.needs.group = 使用中のグループ
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = 使用中のグループと Windows の仮想デスクトップ
+# the virtual desktops of Windows
+cli.needs.spaces = Windows の仮想デスクトップ
+# several tabs chosen in the group in use
+cli.needs.tabs = 使用中のグループで複数のタブを選択
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace が応答しません。後から操作が実行されることがあります。
+# This is not one of the choices.
+cli.not-a-choice = 選択肢にない項目です。
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace が起動していません。先に起動してください。
+# Started. It goes on by itself.
+cli.started = 開始しました。自動的に続行します。
+# This is too long.
+cli.too-long = 長すぎます。
+# This closes something: add --yes to confirm.
+cli.unconfirmed = 閉じる操作です。確認のため --yes を追加してください。
+# Usage: {example}
+cli.usage = 使い方：{example}
+# whether it could run now, and why not
+cli.usage.command-check = 今すぐ実行できるかを確認し、できない場合は理由を表示
+# one command: what it does, needs and is given
+cli.usage.command-help = コマンドの機能、必要な条件、引数を表示
+# every command
+cli.usage.command-list = すべてのコマンドを表示
+# runs it
+cli.usage.command-run = コマンドを実行
+# acts on this group instead of the one in use
+cli.usage.group = 使用中のグループの代わりにこのグループを操作
+# groups of every Space
+cli.usage.groups-list = 全スペースのグループ
+# answer for a program
+cli.usage.json = プログラム用の応答
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = 言語ファイルの誤りや不足を確認。TRANSLATING.md を参照
+# languages of the interface that were found
+cli.usage.language-list = 検出された表示言語
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = 翻訳用ファイルを作成。例：language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = このプログラムが TabSpace を起動することはありません。
+# Options
+cli.usage.options = オプション
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = 終了コード：0 完了、1 拒否、2 構文エラー、3 TabSpace 未起動、4 応答なし、5 --yes の指定なし。
+# short for: {command}
+cli.usage.short-for = {command} の省略形
+# Spaces of this screen
+cli.usage.spaces-list = この画面のスペース
+# tabs of every group
+cli.usage.tabs-list = 全グループのタブ
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = 対象は名前、一覧の番号、または id: に一覧の識別子を続けて指定します。
+# with tabs list: titles of the windows too
+cli.usage.titles = tabs list でウィンドウのタイトルも表示
+# saved workspaces
+cli.usage.workspaces-list = 保存済みの作業プロファイル
+# confirms a command that closes something
+cli.usage.yes = 閉じる操作を伴うコマンドの実行を確認

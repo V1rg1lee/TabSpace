@@ -247,20 +247,28 @@ function Select-Enhanced {
         Start-Sleep -Milliseconds 300
     }
 }
+# With several languages, the installer asks for its own first: English is the one of this machine. It then has a page more, for TabSpace.
+function Open-Wizard {
+    [void](Wait-For { (Get-Window 'TSelectLanguageForm') -or (Get-Window 'TWizardForm') }); Start-Sleep 1
+    $script:several = [bool](Get-Window 'TSelectLanguageForm')
+    if ($script:several) { Push-Button 'TSelectLanguageForm' 'OK' }
+    [bool](Wait-For { Get-Window 'TWizardForm' }); Start-Sleep 1
+}
 $p = Start-Process $Setup "/LOG=$Out\cancelled.log" -PassThru
-Check 'opens' (Wait-For { Get-Window 'TWizardForm' }); Start-Sleep 1
+Check 'opens' (Open-Wizard)
 Save-Screen 'wizard-1-welcome'
-foreach ($page in '2-folder', '3-preset', '4-options', '5-ready') { Push-Button 'TWizardForm' 'Next'; Save-Screen "wizard-$page" }
+foreach ($page in @('2-folder', '3-preset') + @(if ($several) { '3-language' }) + @('4-options', '5-ready')) { Push-Button 'TWizardForm' 'Next'; Save-Screen "wizard-$page" }
 Push-Button 'TWizardForm' 'Cancel'
 Save-Screen 'wizard-6-cancel'
 Push-Button '#32770' 'Yes'
 Check 'cancelled: ends, and nothing was installed' ($p.WaitForExit(15000) -and $p.ExitCode -ne 0 -and -not (Test-Path $home1) -and -not (Get-Entry) -and -not (Test-Path $menu))
 
 $p = Start-Process $Setup "/LOG=$Out\enhanced.log" -PassThru
-[void](Wait-For { Get-Window 'TWizardForm' }); Start-Sleep 1
+[void](Open-Wizard)
 Push-Button 'TWizardForm' 'Next'; Push-Button 'TWizardForm' 'Next'
 Select-Enhanced
 Save-Screen 'enhanced-3-preset'
+if ($several) { Push-Button 'TWizardForm' 'Next'; Save-Screen 'enhanced-3-language' }
 Push-Button 'TWizardForm' 'Next'; Save-Screen 'enhanced-4-options'
 Push-Button 'TWizardForm' 'Next'; Save-Screen 'enhanced-5-ready'
 Push-Button 'TWizardForm' 'Install'
@@ -269,7 +277,7 @@ Push-Button 'TWizardForm' 'Finish'
 Check 'Enhanced: Alt+Tab and the taskbar, not the experimental Spaces' (((Get-Content "$home1\state\settings.txt" -ErrorAction SilentlyContinue | Where-Object { $_ -match '^(alt-tab|taskbar-groups|screen-spaces) =' } | Select-Object -Unique) -join ';') -match '^alt-tab = yes;taskbar-groups = yes(;screen-spaces = no)?$')
 Check 'TabSpace was started at the end' (Wait-For { (Get-Running).Count -ge 2 })
 $p = Start-Process $Next "/LOG=$Out\update.log" -PassThru
-[void](Wait-For { Get-Window 'TWizardForm' }); Start-Sleep 1
+[void](Open-Wizard)
 Push-Button 'TWizardForm' 'Next'; Save-Screen 'update-1-ready'
 Check 'an update asks nothing again: the page after the first one is the last' (Get-Button 'TWizardForm' 'Install')
 Push-Button 'TWizardForm' 'Cancel'; Push-Button '#32770' 'Yes'
@@ -287,7 +295,7 @@ Remove-Item $home1 -Recurse -Force
 $p = Start-Process $Speaking "/LOG=$Out\speaking.log" -PassThru
 Check 'asks for the language' (Wait-For { Get-Window 'TSelectLanguageForm' }); Start-Sleep 1; Save-Screen 'languages-0-choice'
 $p.Kill(); Start-Sleep 1; Get-Process | Where-Object { $_.ProcessName -like '*setup*' -and $_.Path -like "$env:TEMP*" } | ForEach-Object { $_.Kill() }
-foreach ($code in 'de', 'ja', 'zh_CN', 'pt_BR') {
+foreach ($code in 'de', 'ja', 'zh_CN', 'zh_TW', 'pt_BR') {
     $p = Start-Process $Speaking "/LANG=$code `"/LOG=$Out\speaking-$code.log`"" -PassThru
     Check "${code}: opens" (Wait-For { Get-Window 'TWizardForm' }); Start-Sleep 1
     foreach ($page in '1-folder', '2-preset', '3-language', '4-options', '5-ready') {
