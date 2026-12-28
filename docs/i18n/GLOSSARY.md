@@ -257,3 +257,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | rand |
 | Draft | concept |
 | Complete | volledig |
+
+## Traditional Chinese (Taiwan) (zh-TW)
+
+| English | 繁體中文 |
+|---|---|
+| Space | 空間 |
+| Workspace | 工作設定檔 |
+| Group | 群組 |
+| Tab | 分頁 |
+| Bar | 分頁列 |
+| Split view | 分割檢視 |
+| Pane | 窗格 |
+| Layout | 版面配置 |
+| Command palette | 命令選擇區 |
+| Command | 命令 |
+| Switcher | 切換器 |
+| Preview | 預覽 |
+| Rule | 規則 |
+| Restore | 還原 |
+| Guardian | 守護程式 |
+| Independent Spaces | 獨立空間 |
+| Spaces of the screens | 各螢幕的空間 |
+| Pin | 釘選 |
+| Hidden bar | 隱藏式分頁列 |
+| Hot corner | 熱點角落 |
+| Edge | 邊緣 |
+| Draft | 草稿 |
+| Complete | 完成 |

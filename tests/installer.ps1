@@ -287,7 +287,7 @@ Remove-Item $home1 -Recurse -Force
 $p = Start-Process $Speaking "/LOG=$Out\speaking.log" -PassThru
 Check 'asks for the language' (Wait-For { Get-Window 'TSelectLanguageForm' }); Start-Sleep 1; Save-Screen 'languages-0-choice'
 $p.Kill(); Start-Sleep 1; Get-Process | Where-Object { $_.ProcessName -like '*setup*' -and $_.Path -like "$env:TEMP*" } | ForEach-Object { $_.Kill() }
-foreach ($code in 'de', 'ja', 'zh_CN', 'pt_BR') {
+foreach ($code in 'de', 'ja', 'zh_CN', 'zh_TW', 'pt_BR') {
     $p = Start-Process $Speaking "/LANG=$code `"/LOG=$Out\speaking-$code.log`"" -PassThru
     Check "${code}: opens" (Wait-For { Get-Window 'TWizardForm' }); Start-Sleep 1
     foreach ($page in '1-folder', '2-preset', '3-language', '4-options', '5-ready') {

@@ -42,7 +42,7 @@ For those who work on the project, or because their exact words matter.
 
 ## Languages planned
 
-The code is the one of Windows (BCP 47), with a region only where it changes the words: `pt-BR`, `zh-CN`. The name of the file, `@code` and the folder of the guides are the same,
+The code is the one of Windows (BCP 47), with a region only where it changes the words: `pt-BR`, `zh-CN`, `zh-TW`. The name of the file, `@code` and the folder of the guides are the same,
 capitals included.
 
 | Language | `language new` | Look at |
@@ -56,8 +56,9 @@ capitals included.
 | Brazilian Portuguese | `pt-BR zero-one "Português (Brasil)"` | 0 is singular |
 | Korean | `ko same 한국어` | another font; particles that depend on the word before `{name}`: write around them |
 | Dutch | `nl one Nederlands` | long words |
+| Traditional Chinese (Taiwan) | `zh-TW same 繁體中文` | Windows terminology in Taiwan, full-width punctuation, font fallback |
 
-None exists yet. A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
+A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 
 ## Kept up to date
 

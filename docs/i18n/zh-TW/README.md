@@ -1,0 +1,177 @@
+<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="104"></p>
+
+<h1 align="center">TabSpace</h1>
+
+<p align="center"><b>讓 Windows 桌面井然有序。</b><br>
+一個輕巧的原生程式，整合跨應用程式分頁、分割檢視、Mission Control 和各螢幕的獨立空間。</p>
+
+<p align="center">
+<a href="QUICKSTART.md#系統需求"><img alt="Windows 11，64 位元" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
+<a href="../../../ARCHITECTURE.md"><img alt="以 Rust 撰寫" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
+<a href="../../../LICENSE"><img alt="MIT 授權" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
+<a href="KNOWN-ISSUES.md"><img alt="狀態：Alpha 測試版" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
+</p>
+
+<p align="center">
+<a href="#取得-tabspace"><b>取得 TabSpace</b></a> · <a href="QUICKSTART.md"><b>快速入門</b></a> · <a href="USER_GUIDE.md"><b>使用手冊</b></a> · <a href="KNOWN-ISSUES.md">已知問題</a> · <a href="#延伸閱讀">所有指南</a>
+</p>
+
+<!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
+<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · 繁體中文</p>
+<!-- end of the languages -->
+
+![操作示範：將終端機拖放到群組中變成分頁、左右並排顯示兩個分頁、在 Mission Control 將視窗拖到另一個空間、讓兩個螢幕各自切換空間，以及從命令選擇區還原已儲存的工作設定檔](../../images/tabspace.gif)
+
+*在雙螢幕上實際操作，原速播放。[觀看影片](../../images/tabspace.mp4)。*
+
+開了十個視窗，想用的那個卻總是被擋住。TabSpace 能把相關的視窗放到同一個分頁列，**即使來自不同的應用程式也可以**。編輯器、終端機和說明文件可以一起移動、調整大小、切換空間。您可以依名稱找到任一視窗，也可以在同一個畫面上一覽全貌。
+
+- **視窗照常運作。** TabSpace 不會將程式碼注入視窗或附加至其他程式，也不會以系統管理員身分執行。結束 TabSpace 後，視窗就會回到原位。
+- **輕巧省資源。** 以 Rust 撰寫，程式大小僅 2 MB。使用一個群組時，約占用 7 MB 私用記憶體，閒置時測不到運算負載。[實測數據](#資源用量與效能實測)
+- **保障隱私。** 不需要系統管理員權限或帳戶，沒有網路連線程式碼，也不收集遙測資料。另有免安裝版。
+
+> **Alpha 測試版。** 目前只在一部電腦上測試過。請先記住如何結束程式。按 **`Ctrl+Alt+Shift+Q`** 即可將所有視窗移回原位並結束。
+> 接著請閱讀[已知問題](KNOWN-ISSUES.md)。
+
+## 取得 TabSpace
+
+需要 64 位元的 Windows 11。無須系統管理員權限或其他元件。
+
+<!-- before the release -->
+> **尚未發布。** 首個版本 0.6.1-alpha.1 正在準備中。發布前，請依下方說明從原始程式碼建置。
+<!-- end -->
+
+前往[版本發布頁面](https://github.com/V1rg1lee/TabSpace/releases)，下載下列其中一個檔案。兩者包含相同的程式。
+
+- **安裝版** `TabSpace-<version>-win-x64-setup.exe` 僅為目前的使用者安裝，可建立捷徑、自訂選項、更新時保留設定，也能完整解除安裝。
+- **免安裝版** `TabSpace-<version>-win-x64-portable.zip` 解壓縮到您自己的資料夾後，執行 `tabspace.exe` 即可。
+
+兩個版本都尚未簽署，Windows 可能會顯示發行者不明的警告。[快速入門](QUICKSTART.md)會逐步說明操作方式，包括如何驗證檔案。[選擇版本、更新與移除](INSTALL.md)
+
+**從原始程式碼建置。** 請先備妥 Git、Rust 1.88 或更新版本，以及 Visual Studio 的 C++ 工具，再執行下列命令。
+
+```powershell
+git clone https://github.com/V1rg1lee/TabSpace.git
+cd TabSpace
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+.\tabspace.exe
+```
+
+時鐘旁會出現 TabSpace 圖示。
+
+## 功能介紹
+
+### 跨應用程式分頁
+
+按 `Ctrl+Alt+G` 將視窗集中到同一個分頁列。將視窗拖放到分頁列即可加入群組，將分頁拖離分頁列即可分離。您可以釘選分頁、為分頁命名、設定色彩和排序，將指標停在分頁上查看預覽，或選取多個分頁一起移動。以系統管理員身分執行的應用程式無法加入群組。[分頁](../../TABS.md)
+
+![將終端機拖放到已有編輯器和歷程記錄的群組分頁列上，提示卡會顯示即將加入的位置](../../images/real-tabs.png)
+
+### 分割檢視
+
+同時顯示群組中的兩到四個分頁，可左右並排或上下排列，拖曳分隔線即可調整大小。整個群組仍可一起移動。[分割檢視](../../LAYOUTS.md)
+
+![編輯器和終端機在同一個分頁列下左右並排](../../images/real-split.png)
+
+### Mission Control
+
+按 `Ctrl+Alt+M` 即可在同一個畫面上即時預覽所有空間、群組和視窗。輸入文字即可搜尋，也能將群組拖到其他空間。[功能說明](USER_GUIDE.md#mission-control)
+
+| 一覽所有項目 | 移至其他空間 |
+|---|---|
+| ![Mission Control 畫面上方是空間，下方是群組和視窗](../../images/real-mission.png) | ![正在將視窗移至其他空間，提示卡會顯示目的地](../../images/real-mission-drag.png) |
+
+### 各螢幕使用獨立空間
+
+Windows 會同時切換所有螢幕的桌面。開啟這個選項後，**可以只切換一個螢幕的空間，另一個螢幕維持原狀**。這是實驗性功能，預設為關閉。[使用方式與限制](../../SCREEN-SPACES.md)
+
+![兩個螢幕中，主螢幕已切換至「Research」空間，另一個螢幕維持原狀](../../images/real-screens.png)
+
+|  | Windows 桌面 | 各螢幕的空間 |
+|---|---|---|
+| 建立方式 | 由 Windows 建立，TabSpace 可在桌面間移動群組 | 由 TabSpace 建立，與 Windows 桌面並存 |
+| 切換方式 | 所有螢幕一起切換 | 各螢幕獨立切換，也可設定為連動 |
+| 操作方式 | 四指手勢、`Win+Ctrl+arrows`、工作檢視 | Mission Control、命令選擇區、自訂快速鍵或手勢 |
+| 工作列與 Windows 的 Alt+Tab | 列出目前桌面的視窗 | 列出所有視窗，選取視窗就會切換至其所在的空間 |
+
+### 工作設定檔
+
+為專案的群組、位置和版面配置取個名稱並儲存，日後就能還原。TabSpace 會先讓您預覽哪些視窗會移動。只有在您要求時，才會啟動尚未開啟的應用程式。還原時不會關閉任何視窗，也可以復原。[工作設定檔](../../WORKSPACES.md)
+
+![移動任何視窗之前，先預覽還原結果](../../images/real-workspace.png)
+
+### 全程使用鍵盤操作
+
+按 `Ctrl+Alt+P` 即可依名稱尋找命令、分頁、群組、空間和工作設定檔。按 `Ctrl+Alt+S` 可在群組和視窗間切換。所有快速鍵都能變更，也提供[命令列](../../CLI.md)供指令碼使用。[命令](../../COMMANDS.md)
+
+| 命令選擇區 | 快速鍵 |
+|---|---|
+| ![在命令選擇區依名稱找到已儲存的工作設定檔](../../images/real-palette.png) | ![可變更所有快速鍵的設定頁面](../../images/shortcuts-light.png) |
+
+### 視需要啟用
+
+下列功能預設為關閉，啟用後也能隨時按一下按鈕還原。
+
+- **以 `Alt+Tab` 切換群組**，並在**工作列上為每個群組顯示一個按鈕**。[使用指南](../../INTEGRATION.md)
+- **螢幕角落、邊緣與滑鼠手勢**。[輸入方式](../../INPUTS.md)、[觸控板](../../GESTURES.md)
+- 新視窗的**自動規則**，例如「將終端機加入 *Development* 群組」。[規則](../../WORKSPACES.md)
+- **全螢幕專屬空間**，也為虛擬機器設計。**尚未以真正的虛擬機器測試**，僅做過模擬測試。[詳細說明](../../VIRTUAL-MACHINES.md)
+
+## 四個常用名詞
+
+|  |  |
+|---|---|
+| **分頁** | 分頁列中的一個視窗 |
+| **群組** | 共用同一個分頁列、可一起移動的視窗 |
+| **空間** | 群組和視窗所在的位置，可以是 Windows 桌面或[單一螢幕的空間](../../SCREEN-SPACES.md) |
+| **工作設定檔** | 您命名並儲存的檔案，記錄視窗配置以供日後還原，本身不容納視窗 |
+
+## 發生問題時
+
+為了顯示其中一個分頁，TabSpace 會把群組中的其他視窗移到**螢幕邊界外側**。這些視窗都沒有關閉、最小化或隱藏。請記住如何讓它們回到畫面上。
+
+|  |  |
+|---|---|
+| 結束程式或按 `Ctrl+Alt+Shift+Q` | 所有視窗都會回到原位 |
+| TabSpace 當機 | 另一個處理程序（守護程式）會在幾秒內將視窗移回原位 |
+| 兩個處理程序同時停止 | 視窗可能會一直留在螢幕外，**直到**您按兩下 `restore-windows.cmd` 或重新啟動 TabSpace |
+
+以上情況已在一部電腦上使用專為測試建立的視窗驗證過。沒有任何程式能保證更多，請照常儲存工作進度。[逐步復原指南](RECOVERY.md)
+
+## 資源用量與效能實測
+
+2026 年 12 月 28 日，在同一部電腦上使用一個包含三個視窗的群組，兩款程式輪流各測兩次。
+
+|  | TabSpace 0.5.4 | WindowTabs 2026.11.20 |
+|---|---|---|
+| 私用記憶體 | 6.7 / 6.8 MB | 39.1 / 39.4 MB |
+| 從按一下分頁到視窗成為作用中視窗的時間中位數 | 9.5 / 9.0 ms | 25.7 / 26.0 ms |
+| 從按一下分頁到畫面更新的時間中位數 | 45.7 / 45.7 ms | 177 / 175 ms |
+| 分割檢視中拖曳窗格標題列時，窗格間距的第 95 百分位數 | 22 / 22 px | **14 / 14 px** |
+
+解讀時請留意，以上是舊版的測量結果。0.6.1-alpha.1 [只與 0.6.0 比較過](../../BENCHMARKS.md#languages-061-alpha1)，占用 7.0 MB 記憶體，畫面更新時間為 47.5 和 48.3 ms。[WindowTabs](https://github.com/leafOfTree/WindowTabs) 有些功能是 TabSpace 沒有的，而且記憶體用量包含 .NET 執行階段。換一部電腦，結果也會不同。[測試方法與完整結果](../../BENCHMARKS.md)
+
+## 延伸閱讀
+
+| 使用指南 |  |
+|---|---|
+| 入門 | [快速入門](QUICKSTART.md) · [安裝、更新與移除](INSTALL.md) · [使用手冊](USER_GUIDE.md) · [復原](RECOVERY.md) · [已知問題](KNOWN-ISSUES.md) |
+| 整理視窗 | [分頁](../../TABS.md) · [分割檢視](../../LAYOUTS.md) · [工作設定檔與規則](../../WORKSPACES.md) · [各螢幕的空間](../../SCREEN-SPACES.md) · [虛擬機器](../../VIRTUAL-MACHINES.md) |
+| 操作方式 | [命令](../../COMMANDS.md) · [快速鍵、角落與邊緣](../../INPUTS.md) · [觸控板](../../GESTURES.md) · [切換器、Alt+Tab 與工作列](../../INTEGRATION.md) · [命令列](../../CLI.md) |
+
+| 關於專案 |  |
+|---|---|
+| 現況 | [目前狀態](../../STATUS.md) · [相容性](../../COMPATIBILITY.md) · [測量結果](../../BENCHMARKS.md) · [準備好推出 Alpha 版了嗎？](../../READINESS.md) |
+| 內部設計 | [架構](../../../ARCHITECTURE.md) · [工作設定檔格式](../../PROFILES.md) |
+| 開發歷程 | [開發藍圖](../../../ROADMAP.md) · [變更記錄](../../../CHANGELOG.md) |
+
+## 參與專案
+
+[回報問題或提出建議](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [參與開發、建置與測試](../../../CONTRIBUTING.md) · [回報安全性問題](../../../SECURITY.md)
+
+**協助翻譯。** 介面以英文為準，每種語言只需一個文字檔，不必重新編譯就能新增。[翻譯方法](../../../TRANSLATING.md)
+
+## 授權
+
+[MIT](../../../LICENSE) 授權允許您自由使用、修改及分享，請保留著作權聲明。本程式不提供任何擔保。執行檔內含的第三方元件請參閱[相關聲明](../../../THIRD-PARTY-NOTICES.txt)。
