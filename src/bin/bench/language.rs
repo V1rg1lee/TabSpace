@@ -114,6 +114,10 @@ fn inside() -> Check {
     let r = manager().and_then(Win::rect).ok_or("no manager")?;
     let out = items().into_iter().find(|i| i.r.l < r.l || i.r.r > r.r || i.r.w() < 20);
     ensure!(out.is_none(), "out of the page: {out:?}");
+    // The name of a text must never be shown in place of the text.
+    let keys: Vec<&str> = english().entries().map(|e| e.0).filter(|k| k.contains('.')).collect();
+    let raw = items().into_iter().find(|i| keys.iter().any(|k| i.text.contains(k) || i.detail.contains(k)));
+    ensure!(raw.is_none(), "the name of a text is shown: {raw:?}");
     Ok(())
 }
 
@@ -146,6 +150,15 @@ pub fn long_texts() -> Check {
         inside()?;
         picture(&format!("long-{name}"))?;
     }
+    // A page of a page, with a program that TabSpace knows.
+    let guest = open("virtualboxvm", "Guest", (300, 300, 500, 400));
+    asks(&["settings", "screen-spaces"])?;
+    take_keyboard()?;
+    press_on(&other(&pseudo, "full-screens.title"))?;
+    ensure!(until(|| items().iter().any(|i| i.text == "VirtualBox")), "the machine is not in the list");
+    inside()?;
+    picture("long-full-screens")?;
+    drop(guest);
     // The page of a saved workspace has the most buttons.
     super::workspaces::saved("workspace save Long")?;
     asks(&["workspaces", "manage"])?;

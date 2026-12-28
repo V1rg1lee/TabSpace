@@ -2,14 +2,23 @@
 //!
 //! Known by the name of their program only. What runs inside is never looked at.
 
+use super::text;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Guest {
     /// Executable, in lower case.
     program: &'static str,
     /// For the user, and for the Space made for it.
     pub name: &'static str,
-    /// Key of the text that says what gives the keyboard back to Windows, as its vendor documents it. `None`: not known for sure.
-    pub release: Option<&'static str>,
+    /// Key of [`Guest::release`].
+    release: Option<&'static str>,
+}
+
+impl Guest {
+    /// What gives the keyboard back to Windows, as its vendor documents it. `None`: not known for sure.
+    pub fn release(&self) -> Option<&'static str> {
+        self.release.map(text::text)
+    }
 }
 
 const fn guest(program: &'static str, name: &'static str, release: Option<&'static str>) -> Guest {

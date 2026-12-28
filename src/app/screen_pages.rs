@@ -115,7 +115,7 @@ impl App {
             let guest = full::guest_of(&exe);
             let name = guest.map_or_else(|| shown_name(stem(&exe)), |g| g.name.to_owned());
             let detail = match guest {
-                Some(g) => match g.release {
+                Some(g) => match g.release() {
                     Some(k) => tr!("full-screens.machine.keys", keys = k),
                     None => tr!("full-screens.machine").to_owned(),
                 },

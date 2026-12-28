@@ -8,7 +8,6 @@
 
 use super::*;
 use crate::model::board::SpaceId;
-use crate::model::text;
 use crate::model::vm::{self, Guest};
 use local::Member;
 use overview::shown_name;
@@ -171,8 +170,8 @@ impl App {
     fn warn_about(&mut self, g: &'static Guest) {
         let Some(l) = self.local.as_mut().filter(|l| !l.followed.warned.contains(&g.name)) else { return };
         l.followed.warned.push(g.name);
-        let text = match g.release {
-            Some(k) => tr!("full-screens.warning.keys", name = g.name, keys = text::text(k)),
+        let text = match g.release() {
+            Some(k) => tr!("full-screens.warning.keys", name = g.name, keys = k),
             None => tr!("full-screens.warning", name = g.name),
         };
         self.warn(&text, WARN_MS);
