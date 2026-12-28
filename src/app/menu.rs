@@ -5,6 +5,7 @@ use crate::model::app_id::App as Known;
 use crate::model::command::{GroupRef, Takes};
 use crate::model::look::{Emblem, Picture, SIDES, SIZES, name_of};
 use crate::model::settings::{CloseButton, Screen};
+use crate::model::split::Axis;
 use crate::model::tabs::Ends;
 use crate::platform::startup::{self, Startup};
 use choosing::Which;
@@ -440,6 +441,10 @@ impl App {
             colors
                 .extend([Item::Line, sub(&format!("All the tabs of {}", escaped(app)), tints(tint, Choice::AppTint))]);
         }
+        let panes = self.pane_items(g, w, n);
+        if !panes.is_empty() {
+            items.push(sub("Split view", panes));
+        }
         items.extend([
             sub("Color", colors),
             sub(&what("Move this tab to", "Move these # tabs to"), moves),
@@ -506,6 +511,62 @@ impl App {
         if let Some(why) = self.auto.why(w) {
             items.extend([Item::Line, Item::Say(escaped(why))]);
         }
+        items
+    }
+
+    /// Tabs shown together: this one with others, the chosen ones, or changes of the present layout.
+    fn pane_items(&self, g: usize, w: Win, n: usize) -> Vec<Item> {
+        let run = |id: Id, text: &str| Item::Do(Choice::Run(id.into()), text.to_owned());
+        let gr = &self.groups[g];
+        if gr.tabs.len() < 2 {
+            return Vec::new();
+        }
+        if n > 1 {
+            return vec![
+                run(Id::SplitAcross, &format!("Show these {n} tabs side by side")),
+                run(Id::SplitDown, &format!("Show these {n} tabs one above another")),
+            ];
+        }
+        let called = |w: Win| {
+            let name = |m: &registry::Member| if m.name.is_empty() { m.title.clone() } else { m.name.clone() };
+            shortened(&self.reg.get(w).map_or_else(String::new, name))
+        };
+        let others = || {
+            let all = gr.tabs.items().iter().enumerate().take(99).filter(|t| !gr.shows(*t.1));
+            all.map(|(i, &o)| {
+                Item::Do(Choice::Run(Call::with(Id::AddPane, Arg::Place(i as u8 + 1))), escaped(&called(o)))
+            })
+            .collect::<Vec<Item>>()
+        };
+        let Some(s) = &gr.split else {
+            let mut items = vec![run(Id::SplitAcross, "Side by side"), run(Id::SplitDown, "One above the other")];
+            if w == gr.tabs.active() {
+                items.push(sub("Side by side with", others()));
+            } else {
+                items.insert(0, Item::Say(format!("With {}:", escaped(&called(gr.tabs.active())))));
+            }
+            return items;
+        };
+        let mut items = Vec::new();
+        if gr.shows(w) {
+            items.push(run(Id::RemovePane, "Hide this pane"));
+        } else {
+            let at = gr.tabs.position(w).map_or(1, |i| i.min(98) as u8 + 1);
+            items.push(Item::Do(Choice::Run(Call::with(Id::AddPane, Arg::Place(at))), "Show this tab too".into()));
+        }
+        let more = others();
+        if !more.is_empty() && gr.shows(w) {
+            items.push(sub("Show another tab beside", more));
+        }
+        items.extend([
+            Item::Line,
+            run(Id::SwapPanes, "Swap the panes"),
+            run(Id::EqualPanes, "Same size for all"),
+            run(Id::RotatePanes, if s.axis() == Axis::Row { "One above the other" } else { "Side by side" }),
+            Item::Option(Choice::Run(Id::ExpandPane.into()), "Expand the pane in use".into(), s.is_expanded()),
+            Item::Line,
+            run(Id::CloseSplit, "Show one tab at a time"),
+        ]);
         items
     }
 

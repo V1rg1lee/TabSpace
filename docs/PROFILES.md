@@ -70,6 +70,7 @@ A `[group]` belongs to the `[space]` above it, an `[app]` to the `[group]` above
 | | `frame` | left, top, right, bottom of the windows, in pixels |
 | | `screen`, `work`, `dpi`, `primary`, `model` | the screen it was on |
 | | `color`, `icon`, `side`, `bar`, `hide`, `on-top` | 0.5.1. Look of the group; absent, the general settings apply |
+| | `layout` | 0.5.4. Tabs visible together: `row` (side by side) or `column`, then `tab:share` for each pane, counted from 0, shares of 10,000, then `expanded` if one pane takes the whole group. Example: `row 0:5000 1:5000`. Absent, one tab is visible. A damaged pane loses only itself; older versions ignore the line |
 | `[app]` | `program` | file name, never a folder |
 | | `id` | AppUserModelID, if the application has a stable one |
 | | `class` | class of the window, without the numbers that change |

@@ -59,6 +59,7 @@ mod pointing;
 mod reliability;
 mod shortcuts;
 mod spaces;
+mod splitting;
 mod switching;
 mod tabs;
 mod taskbars;
@@ -417,6 +418,7 @@ struct GroupView {
     chosen: Vec<Win>,
     /// Names given to the tabs, and their colors.
     marks: Vec<(String, String)>,
+    split: Option<splitting::SplitView>,
 }
 
 fn rect(s: &str) -> Rect {
@@ -464,7 +466,10 @@ fn groups() -> Vec<GroupView> {
                 top: get("top=") == "true",
                 chosen: Vec::new(),
                 marks: Vec::new(),
+                split: None,
             });
+        } else if let (true, Some(g)) = (l.starts_with("split "), out.last_mut()) {
+            g.split = splitting::SplitView::read(l);
         } else if let (Some(rest), Some(g)) = (l.strip_prefix("tab "), out.last_mut()) {
             let mut w = rest.split(' ');
             if let (Some(h), Some(r)) = (w.next().and_then(|h| h.parse().ok()), w.next()) {
@@ -1323,6 +1328,7 @@ fn main() {
         ("exclusion", reliability::excluded),
         ("close-button", reliability::close_cross),
         ("minimize-storm", reliability::minimize_storm),
+        ("maximized-under", reliability::maximized_under),
         ("minimize-unannounced", reliability::minimize_unannounced),
         ("compact", reliability::compact_bar),
         ("keyboard", reliability::keyboard),
@@ -1353,6 +1359,9 @@ fn main() {
         ("mission-measure", mission::measure),
         ("movement", movement::movement),
         ("resize", movement::resizing::resize),
+        ("composition", movement::composition::composition),
+        ("split-measure", movement::composition::split_cost),
+        ("compare-split", movement::composition::compare_split),
         ("drag-switch", dragging::drag_and_switch),
         ("drag-cancel", dragging::drag_cancelled),
         ("drag-change", dragging::drag_and_change),
@@ -1448,8 +1457,27 @@ fn main() {
         ("rules", workspaces::rules),
         ("rules-spaces", workspaces::rules_over_spaces),
         ("rules-manager", workspaces::rules_managed),
+        ("split", splitting::two_panes),
+        ("split-separator", splitting::separator),
+        ("split-move", splitting::moved),
+        ("split-states", splitting::states),
+        ("split-changes", splitting::changes),
+        ("split-sizes", splitting::sizes),
+        ("split-frozen", splitting::frozen),
+        ("split-commands", splitting::commands),
+        ("split-seen", splitting::seen_elsewhere),
+        ("split-spaces", splitting::over_spaces),
+        ("split-merge", splitting::merged),
+        ("split-dialog", splitting::dialog),
+        ("split-drop", splitting::dropped),
+        ("split-screens", splitting::across_screens),
+        ("split-crash", splitting::crash),
+        ("split-space-crash", splitting::space_crash),
+        ("split-remembered", splitting::remembered),
+        ("split-workspace", splitting::in_workspace),
         ("demo", demo::demo),
         ("demo-tabs", demo::demo_tabs),
+        ("demo-split", demo::demo_split),
         ("integration-cost", switching::integration_cost),
         ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),

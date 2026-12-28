@@ -36,6 +36,8 @@ set `hotkeys = no` for that moment.
 - One swipe changes one tab, at the end of the gesture. **The tabs do not follow the fingers**: Windows sends a shortcut, not
   the movement.
 - Only the group in use on the current desktop changes. If the window in front is in no group, nothing happens.
+- In [split view](LAYOUTS.md), it goes through all the tabs of the bar: a visible one gets the keyboard, a hidden one takes the place of the
+  pane in use. To go only from pane to pane, record a shortcut of your own for the command *Next pane*.
 - After the last tab comes the first one. `wrap = no` in the settings stops at the last one.
 - Other keys can be chosen, for example if another program already uses these: see the `next-tab` and `previous-tab` lines of
   `state\settings.txt`, then record the same keys in Windows. When a shortcut is taken, TabSpace says so at startup.

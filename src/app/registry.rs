@@ -59,6 +59,8 @@ pub(super) struct Member {
     /// Application (mostly Electron) that refuses to leave room for the bar once maximized: it fills the
     /// screen as a normal window.
     pub stubborn: bool,
+    /// Smallest visible size, as the application said it, or as it was seen to refuse less.
+    pub least: (i32, i32),
     asked: Option<(Asked, Instant)>,
     /// First time the window was seen hidden.
     hidden: Option<Instant>,
@@ -95,6 +97,7 @@ impl Member {
             icon_read: Instant::now(),
             rigid: !w.resizable(),
             stubborn: false,
+            least: (0, 0),
             asked: None,
             hidden: None,
             minimizing: None,
@@ -199,6 +202,23 @@ impl Registry {
     pub fn rigid(&self, w: Win) -> bool {
         self.members.get(&w).is_some_and(|m| m.rigid)
     }
+    pub fn least(&self, w: Win) -> (i32, i32) {
+        self.members.get(&w).map_or((0, 0), |m| m.least)
+    }
+    /// Asks an application for its smallest size. A slow one keeps the last one known.
+    pub fn measure(&mut self, w: Win) {
+        if let Some(m) = self.members.get_mut(&w).filter(|_| !w.hung())
+            && let Some(least) = w.least_size()
+        {
+            m.least = least;
+        }
+    }
+    /// The application was asked for less, and stayed at this size.
+    pub fn refused_less(&mut self, w: Win, (width, height): (Option<i32>, Option<i32>)) {
+        if let Some(m) = self.members.get_mut(&w) {
+            m.least = (width.unwrap_or(m.least.0), height.unwrap_or(m.least.1));
+        }
+    }
     pub fn stubborn(&self, w: Win) -> bool {
         self.members.get(&w).is_some_and(|m| m.stubborn)
     }
@@ -249,11 +269,9 @@ impl Registry {
         }
         w.unminimize();
     }
-    /// The window is shown at its normal size: the request was carried out.
-    pub fn unzoomed(&mut self, w: Win) {
-        if let Some(m) = self.members.get_mut(&w) {
-            m.unzooming = None;
-        }
+    /// The window is shown at its normal size. True if that answers a request.
+    pub fn unzoomed(&mut self, w: Win) -> bool {
+        self.members.get_mut(&w).is_some_and(|m| m.unzooming.take().is_some())
     }
     /// True if the announced minimization answers our request.
     pub fn expected_minimize(&mut self, w: Win) -> bool {

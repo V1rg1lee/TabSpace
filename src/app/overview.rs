@@ -9,9 +9,10 @@
 use super::*;
 use crate::model::bar::reveal;
 use crate::model::look::Tint;
-use crate::model::overview::{Entry, search};
+use crate::model::overview::{Entry, fit, search};
 use crate::model::selection::Pick;
 use crate::model::settings::Screen;
+use crate::model::split::Split;
 use crate::platform::icon::Icon;
 use errand::Goal;
 use overview_view::{self as view, Shot, View};
@@ -78,6 +79,29 @@ pub(super) struct CardOf {
     pub active: usize,
     pub tint: Option<Tint>,
     pub sign: Option<Sign>,
+    /// Tabs visible together, by their index, and the size of the group they share.
+    pub layout: Option<(Split<usize>, (i32, i32))>,
+}
+
+impl CardOf {
+    /// Tabs on the screen, the active one first.
+    pub fn visible(&self) -> Vec<usize> {
+        let split = self.layout.iter().filter(|l| !l.0.is_expanded()).flat_map(|l| l.0.panes());
+        std::iter::once(self.active).chain(split.filter(|&t| t != self.active)).collect()
+    }
+    pub fn shows(&self, t: usize) -> bool {
+        self.visible().contains(&t)
+    }
+    /// Where to draw what the group shows, in the room of its picture: every pane at its place, or tab `front` alone.
+    pub fn stages(&self, front: usize, room: Rect, gap: i32) -> Vec<(usize, Rect)> {
+        match &self.layout {
+            Some((s, size)) if !s.is_expanded() && s.holds(front) => {
+                // As large as the room allows: `fit` never makes anything larger than it is.
+                s.places(fit(*size, room), gap)
+            }
+            _ => vec![(front, room)],
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -518,6 +542,9 @@ impl Overview {
             for (t, r) in v.chips(self, i, r) {
                 let _ = writeln!(s, "ov-tab {} {}", c.tabs[t].win.0, at(r));
             }
+            for (t, r) in v.panes(self, i, r) {
+                let _ = writeln!(s, "ov-pane {} {}", c.tabs[t].win.0, at(r));
+            }
         }
         for (i, r) in v.hits(self) {
             let w = self.tile(self.hits[i]).map_or(0, |t| t.win.0);
@@ -664,10 +691,11 @@ impl App {
                     name: m.map_or_else(String::new, |m| m.name.clone()),
                     pinned: gr.tabs.is_pinned(w),
                     tint: self.tint_of(w),
-                    at: (!gr.minimized).then_some(gr.frame),
+                    at: (!gr.minimized).then(|| gr.slot(w)),
                 }
             };
             let tabs = gr.tabs.items().iter().map(tile).collect();
+            let layout = gr.split.as_ref().and_then(|s| s.map(|w| gr.tabs.position(w)));
             let card = CardOf {
                 gid: Some(gr.id),
                 name: self.label(g),
@@ -675,6 +703,7 @@ impl App {
                 active: gr.tabs.active_index(),
                 tint: gr.look.tint,
                 sign: self.sign_of(g),
+                layout: layout.map(|s| (s, (gr.frame.w(), gr.frame.h()))),
             };
             cards.push((of(gr.space).unwrap_or(now), card));
         }
@@ -695,7 +724,10 @@ impl App {
             let name = app.clone();
             let tint = self.settings.app_tint(&exe);
             let tile = Tile { win: w, app, title, name: String::new(), pinned: false, tint, at };
-            cards.push((s, CardOf { gid: None, name, tabs: vec![tile], active: 0, tint: None, sign: None }));
+            cards.push((
+                s,
+                CardOf { gid: None, name, tabs: vec![tile], active: 0, tint: None, sign: None, layout: None },
+            ));
         }
         for (s, c) in cards {
             spaces[s].cards.push(c);
@@ -1099,7 +1131,8 @@ impl App {
         if std::mem::replace(&mut o.pointer, win::cursor()) == o.pointer && o.press.is_none() {
             return;
         }
-        let spot = View::of(o).spot(o, at);
+        let v = View::of(o);
+        let spot = v.spot(o, at);
         let before = (o.hover, o.focus, o.drop);
         let entered = std::mem::replace(&mut o.hover, spot) != spot;
         if let Some(mut p) = o.press {
@@ -1112,8 +1145,10 @@ impl App {
         } else {
             match spot {
                 Spot::Tab(c, t) => o.focus = Focus::Card(c, t),
-                Spot::Card(c) if !matches!(o.focus, Focus::Card(f, _) if f == c) => {
-                    o.focus = Focus::Card(c, o.space().cards[c].active);
+                Spot::Card(c) => {
+                    let known = matches!(o.focus, Focus::Card(f, _) if f == c);
+                    let active = (!known).then(|| o.space().cards[c].active);
+                    o.focus = v.pane(o, c, at).or(active).map_or(o.focus, |t| Focus::Card(c, t));
                 }
                 Spot::Hit(i) => o.focus = Focus::Hit(i),
                 _ => {}
@@ -1183,7 +1218,7 @@ impl App {
             Spot::Card(_) | Spot::Tab(..) if press.is_some() => {
                 let (c, t) = match spot {
                     Spot::Tab(c, t) => (c, t),
-                    Spot::Card(c) => (c, o.front(c)),
+                    Spot::Card(c) => (c, View::of(o).pane(o, c, at).unwrap_or_else(|| o.front(c))),
                     _ => return,
                 };
                 o.focus = Focus::Card(c, t);
@@ -1341,9 +1376,10 @@ impl App {
     /// The menu of the tab under the pointer: the same as in the bars.
     fn overview_menu(&mut self, at: (i32, i32)) -> Option<Menu> {
         let o = self.overview.as_mut().filter(|o| !o.searching() && o.press.is_none())?;
-        let (c, t) = match View::of(o).spot(o, at) {
+        let v = View::of(o);
+        let (c, t) = match v.spot(o, at) {
             Spot::Tab(c, t) => (c, t),
-            Spot::Card(c) => (c, o.space().cards[c].active),
+            Spot::Card(c) => (c, v.pane(o, c, at).unwrap_or(o.space().cards[c].active)),
             _ => return None,
         };
         o.focus = Focus::Card(c, t);

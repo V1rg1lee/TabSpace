@@ -677,7 +677,7 @@ fn snap_dragged(grip: fn(&GroupView) -> (i32, i32), by_bar: bool) -> Check {
     iso.untouched()
 }
 
-fn panel() -> bool {
+pub fn panel() -> bool {
     win::foreground().class() == "Windows.UI.Core.CoreWindow"
 }
 
@@ -698,6 +698,23 @@ pub fn panel_open() -> bool {
         })
 }
 
+/// The test may open a panel of Windows, which never stays on screen after it.
+pub struct PanelAllowed(());
+
+impl PanelAllowed {
+    pub fn new() -> Self {
+        PANEL.store(true, Ordering::Relaxed);
+        Self(())
+    }
+}
+
+impl Drop for PanelAllowed {
+    fn drop(&mut self) {
+        close_panel();
+        PANEL.store(false, Ordering::Relaxed);
+    }
+}
+
 /// Closes the Start menu that a test opened: the Windows key does it. It may stay on screen without the keyboard, and
 /// would then receive the clicks of the next scenarios.
 pub fn close_panel() {
@@ -712,7 +729,7 @@ pub fn close_panel() {
 
 /// Waits until nothing covers this point of the bar. The Start menu covers the whole screen for a moment while it opens and
 /// closes: free once is not enough.
-fn uncovered(bar: Option<Win>, (x, y): (i32, i32)) -> Check {
+pub fn uncovered(bar: Option<Win>, (x, y): (i32, i32)) -> Check {
     // SAFETY: call without pointer.
     let under = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
     let free = until(|| (0..15).all(|_| (Some(under()) == bar, pause(10)).0));
@@ -722,16 +739,7 @@ fn uncovered(bar: Option<Win>, (x, y): (i32, i32)) -> Check {
 
 /// A Windows panel (Start menu, notification) has the keyboard: a click on a tab activates it anyway.
 pub fn shell_panel() -> Check {
-    /// Never leaves on screen a panel that the test opened.
-    struct Closed;
-    impl Drop for Closed {
-        fn drop(&mut self) {
-            close_panel();
-            PANEL.store(false, Ordering::Relaxed);
-        }
-    }
-    let _closed = Closed;
-    PANEL.store(true, Ordering::Relaxed);
+    let _closed = PanelAllowed::new();
     let _s = trio()?;
     for i in 0..3 {
         keys(&[VK_LWIN]);
@@ -1030,4 +1038,44 @@ pub fn upgrade() -> Check {
     ensure!(dir.join("etat/reglages.txt").exists(), "the old settings were removed");
     let _ = fs::remove_dir_all(&dir);
     Ok(())
+}
+
+/// A hidden tab that is maximized again and again is not a window of fixed size: once it is left alone, it takes the frame
+/// of the group back. Up to 0.5.3, it stayed maximized under the others for ever.
+pub fn maximized_under() -> Check {
+    let s = trio()?;
+    let g = steady()?;
+    let t = Instant::now();
+    let mut i = 0;
+    while t.elapsed() < Duration::from_secs(4) {
+        // Something must happen in the group for TabSpace to look at its windows.
+        if i % 12 == 0 {
+            let (x, y) = g.tab_point(if i % 24 == 0 { 2 } else { 0 });
+            click(x, y);
+        }
+        i += 1;
+        s.b.win.show_async(SW_MAXIMIZE);
+        pause(40);
+    }
+    s.b.win.show_async(SW_MAXIMIZE);
+    pause(200);
+    let (x, y) = g.tab_point(0);
+    click(x, y);
+    ensure!(until_aligned(6), "Beta stayed at {:?}: {:?}", s.b.win.rect(), one());
+    let frame = one()?.frame;
+    ensure!(Monitor::at_rect(frame).full.covers(frame), "the group grew out of the screen: {frame:?}");
+    let rigid = dump().lines().any(|l| l.starts_with(&format!("tab {} ", s.b.win.0)) && l.contains("rigid=true"));
+    ensure!(!rigid, "Beta is taken for a window of fixed size");
+    Ok(())
+}
+
+fn until_aligned(seconds: u64) -> bool {
+    let t = Instant::now();
+    while t.elapsed().as_secs() < seconds {
+        if one().is_ok_and(|g| g.aligned()) {
+            return true;
+        }
+        pause(50);
+    }
+    false
 }

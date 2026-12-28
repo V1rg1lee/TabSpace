@@ -1,6 +1,6 @@
 # Ready for a public alpha?
 
-Assessment of 27 December 2026, version 0.5.3. The versions are tagged, but no release and no executable were published.
+Assessment of 28 December 2026, version 0.5.4. The versions are tagged, but no release and no executable were published.
 
 **In short: the source can be shown, an executable should not be offered yet.** Two weeks of daily use without a lost window and one real restart of Windows
 are still missing, and nobody has run it on another computer.

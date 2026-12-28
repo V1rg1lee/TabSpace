@@ -9,7 +9,7 @@ the [MIT license](LICENSE).
 
 **Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, a group is a frame with a bar, a tab is a window.
 
-Version 0.5.3 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+Version 0.5.4 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
@@ -48,6 +48,7 @@ TabSpace, then delete this folder. TabSpace starts with Windows only if you ask 
 | Drag a tab, `Ctrl+Alt+Shift+→` / `←` | move it within the bar |
 | Drop a tab on **another bar** | move it to that group |
 | Drop a tab on the **title bar of a lone window** | new group with that window |
+| Hold a tab over its own window, near a side | [split view](#split-view): several tabs visible at once |
 | Drop a tab **anywhere else** | separate window again, at its original size |
 | Drag the title bar of the window, or the empty part of the bar | move the whole group |
 | Drop a group on another bar | merge both groups |
@@ -81,6 +82,15 @@ A small card follows the pointer during a drag and says what the release will do
 
 While a group is moved or resized, only the active window is on screen. The others wait outside the screens and
 come back under it when the mouse is released.
+
+## Split view
+
+Two to four tabs of a group visible at once, side by side or one above the other. They move, resize, minimize and change Space
+as one group, and the layout is remembered. Right-click a tab > **Split view**, or hold a tab near a side of its window.
+
+![A tab dropped on the right of its group, the separator, three tabs, one above the other](docs/images/split.gif)
+
+**[Split view: the complete guide](docs/LAYOUTS.md)**.
 
 ## Commands
 
@@ -239,7 +249,7 @@ Run it from this folder. Other series: `integration`, `commands`, `tabs`, `drag`
 
 ## Read next
 
-[Status](docs/STATUS.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md) · [Inputs](docs/INPUTS.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
+[Status](docs/STATUS.md) · [Split view](docs/LAYOUTS.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md) · [Inputs](docs/INPUTS.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## Take part

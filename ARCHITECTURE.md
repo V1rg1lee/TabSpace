@@ -32,6 +32,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/bar` | Side, size and thickness of the bar, places of its tabs, room left to the windows | none |
 | `model/look` | Colors, icon and bar of a group; name, pin and color of a tab; as words of the files | none |
 | `model/selection` | Tabs chosen together: the only selection of the program | none |
+| `model/split` | Layout of a group that shows several tabs: shares, places, minimum sizes, text form | none |
 | `model/session` | Remembered groups, matching with the open windows | none |
 | `model/overview` | Mission Control: places of the cards, proportions, search | none |
 | `model/settings`, `model/shortcut` | Settings, exclusions, keyboard shortcuts as text | none |
@@ -54,6 +55,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `platform/taskbar` | What a window tells the taskbar: read, written, put back | shell32 |
 | `platform/ask` | Question of `tabspace-cli` to the running TabSpace, and its answer | `WM_COPYDATA` |
 | `platform/startup` | Start with Windows, when the user asks for it | registry |
+| `platform/carrier` | Moves several windows of other programs in one step, on its own thread | user32 |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
 | `platform/gfx`, `icon`, `theme` | Drawing, owned icons, colors of Windows | gdi32, shell32 |
 | `recovery/journal` | Original state, written **before** any change | files |
@@ -69,6 +71,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/hiding` | Bars that hide or unfold | |
 | `app/hovering` | Something carried rests on a tab: its window comes up, without the keyboard | |
 | `app/launching` | Applications started from "+", and which window is theirs | |
+| `app/panes` | Split view: layouts, separators, panes, drop of a tab inside its group | user32, GDI |
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
 | `app/space` | Which group is where, move of a group to another Space | |
 | `app/navigator` | List of the Spaces, made on request | |
@@ -162,6 +165,26 @@ tab brings that one back at once. When the application responds again, the group
 
 Crash in the middle: the journal was written when the windows joined, so guardian or next start bring them back.
 
+## Split view
+
+Group → tabs → layout → visible panes. `Group::split` is `None` for an ordinary group, and everything above holds for it unchanged.
+With `Some(Split)`, a group has a *slot* for each visible tab, computed from its frame: nothing else decides where a pane is. A
+single tab is the case where the slot is the frame.
+
+- **By the bar or a separator**, no application moves by itself. All the visible windows, the bar and the separators go in
+  one step (`DeferWindowPos`), so the screen never shows one without the others. The step waits for every application, so it runs on a
+  thread of `platform/carrier`. One step at a time, and only the latest places count.
+- **An application that does not answer** would hold that step. After 150 ms it is left behind, and each window gets its own thread: only
+  the frozen one stays behind.
+- **By the title bar of a pane**, Windows moves that window, `watch` reads its place, and the others follow in the next step. They can be
+  one frame late.
+- Hidden tabs wait outside the screens during the movement, as in an ordinary group.
+- **Places are asked, then checked.** `verify` compares each window with its slot and asks again, a limited number of times.
+- The recovery is the one of every group: same journal, same guardian. A layout adds nothing to undo.
+
+The research, the prototypes and their measures: [docs/research/split-view.md](docs/research/split-view.md). Behaviour in each case:
+[docs/LAYOUTS.md](docs/LAYOUTS.md).
+
 ## Spaces
 
 **Reading** needs no undocumented interface. Explorer writes the list, the names and the current desktop in the registry
@@ -234,7 +257,7 @@ shortcut   menu   palette   tabspace-cli   corner   edge   gesture
 - **`Source`** changes only how a refusal or a missing target is told, never what the command does. The exceptions are about safety: `tabspace-cli` needs `--yes` to
   close something, and a corner, an edge or a gesture cannot be given such a command.
 - **To add one**: a line in `ALL`, a branch in `App::run`, then `UPDATE_DOCS=1 cargo test --test commands`. It is then found, listed, bound and called
-  everywhere. Split View and the others to come go through here.
+  everywhere. The commands of the split view go through here too.
 - **Targets** are kept by an identifier: file of the workspace, GUID of the Space, name of the group. Never by title.
 
 **Command line.** `tabspace-cli` finds the control window of the running program and sends one `WM_COPYDATA`; the answer comes back the same way. The receiver
@@ -464,7 +487,6 @@ they are: too small, or too large.
 
 ## Prepared, not built
 
-- **Split view**: see [docs/research/split-view.md](docs/research/split-view.md).
 - **Spaces for full-screen applications and VMs**: see
   [docs/research/fullscreen-spaces.md](docs/research/fullscreen-spaces.md).
 - **Spaces per screen**: Windows changes desktop on every screen at once. No documented solution.

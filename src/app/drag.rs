@@ -5,6 +5,7 @@
 //! it was.
 
 use super::*;
+use panes::Zone;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE;
 
 /// Movement below which a press is a click, in logical pixels.
@@ -101,6 +102,7 @@ impl App {
         let dragged = match self.drag {
             Some(Drag::Tab { moving, .. }) => moving,
             Some(Drag::Group { gid, .. }) => self.index(gid).is_some_and(|g| self.groups[g].interactive),
+            Some(Drag::Separator { .. }) => true,
             None => false,
         };
         let elsewhere = self.menu_open || self.overview.is_some() || self.rename.is_some();
@@ -125,6 +127,7 @@ impl App {
         unsafe { ReleaseCapture() };
         self.card = None;
         self.dock = None;
+        self.zone = None;
         self.hint(Target::Nowhere);
         Some(drag)
     }
@@ -138,6 +141,10 @@ impl App {
                 }
             }
             Some(Drag::Group { gid, home, .. }) => self.go_home(gid, &home),
+            Some(Drag::Separator { gid, .. }) => {
+                let home = self.slid.take();
+                self.drop_separator(gid, home);
+            }
             None => {}
         }
     }
@@ -161,8 +168,20 @@ impl App {
             (_, None) => {}
             (WM_MOUSEMOVE, Some(Drag::Tab { .. })) => self.drag_tab(at),
             (WM_MOUSEMOVE, Some(Drag::Group { .. })) => self.drag_group(at),
+            (WM_MOUSEMOVE, Some(Drag::Separator { .. })) => self.drag_separator(at),
+            (WM_LBUTTONUP, Some(Drag::Separator { gid, .. })) => {
+                self.drag_separator(at);
+                // The last move may have ended the drag.
+                if self.stop_drag().is_some() {
+                    self.drop_separator(gid, None);
+                }
+            }
             (WM_LBUTTONUP, Some(Drag::Tab { .. })) => self.drop_tab(at),
             (WM_LBUTTONUP, Some(Drag::Group { gid, x, y, from, home })) => {
+                if self.index(gid).is_some_and(|g| self.groups[g].split.is_some()) {
+                    // The last move may not have been seen yet.
+                    self.drag_group(at);
+                }
                 let target = self.under_group(gid, at);
                 let edge = self.index(gid).and_then(|g| self.dock_at(g, at));
                 self.stop_drag();
@@ -205,6 +224,7 @@ impl App {
         let held = self.chosen(win);
         if !out {
             self.card = None;
+            self.leave_zone(g);
             self.hint(Target::Nowhere);
             let gr = &mut self.groups[g];
             let places: Vec<usize> = held.iter().filter_map(|&w| gr.tabs.position(w)).collect();
@@ -222,7 +242,15 @@ impl App {
         self.hint(target);
         // Its place in this bar is its own until the release.
         self.order_as_before(g);
+        let beside = if target == Target::Nowhere && held.len() == 1 { self.aim_zone(g, win, at) } else { None };
+        if beside.is_none() {
+            self.preview_pane(g, None);
+        }
+        if target != Target::Nowhere || held.len() > 1 {
+            self.zone = None;
+        }
         let note = match (target, held.len()) {
+            _ if beside.is_some() => beside.unwrap_or_default().into(),
             (Target::Bar { g, .. }, 1) => format!("Move to {}", self.label(g)),
             (Target::Bar { g, .. }, n) => format!("Move {n} tabs to {}", self.label(g)),
             (Target::Title(w), _) => format!("New group with {}", app_name(w)),
@@ -252,6 +280,7 @@ impl App {
     fn drop_tab(&mut self, at: (i32, i32)) {
         // The last move may not have been seen yet.
         self.drag_tab(at);
+        let zone = self.zone.take();
         let Some(Drag::Tab { gid, win, x, moving, out, again, .. }) = self.stop_drag() else { return };
         if !moving {
             // A click after all, not the start of a drag of all the chosen tabs.
@@ -269,6 +298,7 @@ impl App {
         match self.target_at(at, &[]) {
             Target::Bar { g, at } => self.transfer_all(&held, self.groups[g].id, at),
             Target::Title(w) => self.pair(w, &held, win),
+            Target::Nowhere if zone.as_ref().is_some_and(Zone::is_offered) => self.drop_in_zone(gid, win, zone),
             Target::Nowhere if held.len() > 1 => self.pull_away(gid, &held, win, at),
             Target::Nowhere => {
                 let Some(g) = self.index(gid) else { return };
@@ -295,6 +325,7 @@ impl App {
         };
         let mut own = self.groups[g].tabs.items().to_vec();
         own.push(self.groups[g].bar);
+        own.extend(self.groups[g].dividers.iter().map(|d| d.win));
         match self.target_at(at, &own) {
             t @ Target::Bar { .. } => t,
             _ => Target::Nowhere,
@@ -323,6 +354,14 @@ impl App {
                 self.drag = Some(Drag::Group { gid, x, y, from, home });
             }
         }
+        if self.groups[g].split.is_some() {
+            let wanted = from.offset(at.0 - x, at.1 - y);
+            let to = self.drag_panes(g, (x, y), at, wanted);
+            if to != wanted {
+                self.drag = Some(Drag::Group { gid, x: at.0, y: at.1, from: to, home });
+            }
+            return self.show_targets(g, at);
+        }
         // Only the active window is told. The bar follows what it really does, so that the two never come
         // apart, even if the application is slow.
         let active = self.groups[g].tabs.active();
@@ -332,6 +371,12 @@ impl App {
         if let Some(s) = self.steer.as_mut() {
             self.stats.moves.requests += u64::from(s.aim((from.l + at.0 - x, from.t + at.1 - y)));
         }
+        self.show_targets(g, at);
+    }
+
+    /// Shows what would happen if the dragged group were released now.
+    fn show_targets(&mut self, g: usize, at: (i32, i32)) {
+        let (gid, active) = (self.groups[g].id, self.groups[g].tabs.active());
         let target = self.under_group(gid, at);
         self.announce(active, target);
         let edge = if target == Target::Nowhere { self.dock_at(g, at) } else { None };
@@ -357,7 +402,7 @@ impl App {
 
     /// End of a drag by the title bar. True if the group was dropped on another one, and is now part of it.
     pub(super) fn dropped_by_title(&mut self, g: usize, w: Win) -> bool {
-        let (gid, from) = (self.groups[g].id, self.groups[g].settled);
+        let (gid, from) = (self.groups[g].id, self.groups[g].slot_in(w, self.groups[g].settled));
         let target = self.under_group(gid, win::cursor());
         self.announce(w, Target::Nowhere);
         // Escape brings the window back to where it was; at the edge of the screen, Windows snaps it.

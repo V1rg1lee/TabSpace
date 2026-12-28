@@ -202,6 +202,9 @@ impl App {
             space: if tabs.active().cloaked() { 0 } else { self.here() },
             travel: None,
             tabs,
+            split: None,
+            dividers: Vec::new(),
+            grip: None,
             first: 0,
             bar,
             canvas: None,
@@ -410,6 +413,7 @@ impl App {
         let old = self.groups.remove(s);
         hovering::end_bar(old.bar);
         self.steer = None;
+        self.carry.take_if(|c| c.gid == from);
         let Some(d) = self.index(to) else { return };
         let gr = &mut self.groups[d];
         if gr.name.is_empty() {
@@ -489,14 +493,19 @@ impl App {
                 }
                 self.release(o);
             }
-            if matches!(self.drag, Some(Drag::Tab { gid: d, .. } | Drag::Group { gid: d, .. }) if d == gid) {
+            if matches!(self.drag, Some(
+                Drag::Tab { gid: d, .. } | Drag::Group { gid: d, .. } | Drag::Separator { gid: d, .. }
+            ) if d == gid)
+            {
                 self.stop_drag();
             }
             let gone = self.groups.remove(g);
             hovering::end_bar(gone.bar);
+            self.carry.take_if(|c| c.gid == gid);
             self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.gid = None);
         } else {
             self.groups[g].tabs.remove(w);
+            let rearranged = self.groups[g].mend();
             if lead == Some(w) {
                 // The dragged window is gone, and its end-of-drag event with it.
                 self.groups[g].interactive = false;
@@ -511,7 +520,11 @@ impl App {
                 self.select(g, next);
             } else {
                 let front = root_owner(win::foreground());
-                self.groups[g].tabs.activate(front);
+                self.groups[g].activate(front);
+            }
+            if rearranged {
+                self.align(g);
+                self.raise_panes(g);
             }
             self.groups[g].tries = 0;
             self.refresh(g);

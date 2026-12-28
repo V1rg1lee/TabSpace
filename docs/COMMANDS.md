@@ -82,6 +82,22 @@ This part is written from the program itself, and a test fails when it is out of
 | `groups.dissolve` | Dissolve the group. Every tab becomes an independent window again. Nothing is closed |  | a group in front |  |
 | `groups.restore-dissolved` | Restore the last dissolved group. Puts together again the windows that are still open |  |  |  |
 
+### Layout
+
+| Command | What it does | Given | Needs | Keys |
+|---|---|---|---|---|
+| `layout.split-left-right` | Show two tabs side by side. The tab in use on the left, the last used one on the right, or the chosen tabs |  | a group in front |  |
+| `layout.split-top-bottom` | Show two tabs one above the other. The tab in use on top, the last used one below, or the chosen tabs |  | a group in front |  |
+| `layout.add-pane` | Show another tab beside. Chooses the tab to show beside the visible ones | tab number | a group in front |  |
+| `layout.remove-pane` | Hide this pane. The tab stays in the group, and the others take its room |  | a group in front |  |
+| `layout.close-split` | Show one tab at a time. Closes the split view. Every tab stays in the group |  | a group in front |  |
+| `layout.swap-panes` | Swap the panes. The pane in use changes places with the next one |  | a group in front |  |
+| `layout.equalize` | Give the panes the same size. As a double click on a separator does |  | a group in front |  |
+| `layout.rotate` | Turn the split view. From side by side to one above the other, and back |  | a group in front |  |
+| `layout.focus-next` | Next pane. Gives the keyboard to the next visible tab |  | a group in front |  |
+| `layout.focus-previous` | Previous pane. Gives the keyboard to the previous visible tab |  | a group in front |  |
+| `layout.toggle-expanded` | Expand the pane, or restore the split view. The pane in use takes the whole group for a while |  | a group in front |  |
+
 ### Spaces
 
 | Command | What it does | Given | Needs | Keys |

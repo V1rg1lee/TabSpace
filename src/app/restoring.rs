@@ -67,6 +67,8 @@ struct Job {
     goal: Goal,
     places: Vec<(String, Place)>,
     active: usize,
+    /// Visible tabs, by their place in `places`.
+    split: Option<Split<usize>>,
     frame: Rect,
     maximized: bool,
     /// Everything goes back to what it was.
@@ -121,6 +123,13 @@ impl Job {
             _ => self.windows().next(),
         };
         Some((active?, to))
+    }
+    /// Tabs to show together, among the windows that are there.
+    fn layout(&self) -> Option<Split<Win>> {
+        self.split.as_ref()?.map(|i| match self.places.get(i) {
+            Some((_, Place::Ready(id))) => Some(id.win),
+            _ => None,
+        })
     }
     fn go(&mut self, step: Step) {
         (self.step, self.since) = (step, Instant::now());
@@ -233,6 +242,7 @@ impl App {
                         },
                         places: t.seats.iter().zip(&set.apps).map(place).collect(),
                         active: set.active,
+                        split: set.split.clone(),
                         frame: self.frame_for(set, &now),
                         maximized: set.maximized,
                         undoing: false,
@@ -284,6 +294,7 @@ impl App {
             space: if g.space == 0 { here } else { g.space },
             wins: g.tabs.items().iter().filter_map(|&w| Identity::of(w)).collect(),
             active: g.tabs.active_index(),
+            split: self.saved(g).split,
             frame: g.maximized.map_or(g.frame, |m| m.before),
             maximized: g.maximized.is_some(),
             exact: None,
@@ -296,6 +307,7 @@ impl App {
                 space: open.iter().find(|c| c.win == w.0).map_or(here, |c| c.space),
                 wins: vec![Identity::of(w)?],
                 active: 0,
+                split: None,
                 frame: w.visible_rect()?,
                 maximized: w.zoomed(),
                 exact: Some(w.snapshot()?),
@@ -323,6 +335,7 @@ impl App {
                 })
                 .collect(),
             active: b.active,
+            split: b.split,
             frame: b.frame,
             maximized: b.maximized,
             undoing: true,
@@ -679,7 +692,11 @@ impl App {
         gr.settled = gr.frame;
         gr.docked = None;
         gr.tries = 0;
-        self.align(g);
+        gr.split = None;
+        // With a layout, no window is maximized: the group as a whole fills the screen.
+        if !j.layout().is_some_and(|s| self.give_layout(g, s)) {
+            self.align(g);
+        }
         self.arm(g, Timer::Verify, SETTLE_MS);
     }
 
@@ -751,6 +768,7 @@ pub(super) struct Before {
     space: u128,
     wins: Vec<Identity>,
     active: usize,
+    split: Option<Split<usize>>,
     frame: Rect,
     maximized: bool,
     exact: Option<Entry>,

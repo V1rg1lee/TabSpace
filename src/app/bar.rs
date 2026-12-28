@@ -21,6 +21,8 @@ struct TabFace {
     look: Option<registry::Shown>,
     tint: Option<Tint>,
     chosen: bool,
+    /// On the screen beside the active one.
+    seen: bool,
 }
 
 /// Everything the drawing of the bar depends on. Same as before: nothing to redraw.
@@ -56,7 +58,7 @@ impl Group {
     }
     /// Window under which the inactive ones of the group go.
     pub(super) fn floor(&self) -> Win {
-        if self.out { self.tabs.active() } else { self.bar }
+        if self.out { self.lowest() } else { self.bar }
     }
     /// Clickable part of the bar, in its own coordinates.
     pub(super) fn strip(&self) -> (Rect, u32) {
@@ -123,7 +125,7 @@ impl Group {
         })
     }
     /// Place of the bar around the windows, which show at `under`.
-    fn bar_place(&self, under: Rect) -> Rect {
+    pub(super) fn bar_place(&self, under: Rect) -> Rect {
         let m = self.monitor();
         let edge = self.stance.edge(m.dpi);
         if !self.out {
@@ -164,6 +166,8 @@ impl App {
         unsafe { ShowWindow(bar.hwnd(), if shown { SW_SHOWNOACTIVATE } else { SW_HIDE }) };
         if shown {
             self.refresh(g);
+        } else {
+            self.sync_dividers(g);
         }
     }
 
@@ -182,7 +186,7 @@ impl App {
         }
         let dpi = gr.monitor().dpi;
         let r = gr.bar_place(under);
-        let (bar, out) = (gr.bar, gr.out);
+        let (bar, out, floor) = (gr.bar, gr.out, gr.lowest());
         let resized = gr.canvas.as_ref().is_none_or(|c| (c.w, c.h, c.dpi) != (r.w(), r.h(), dpi));
         if resized {
             match self.groups[g].canvas.as_mut().filter(|c| c.dpi == dpi) {
@@ -192,13 +196,21 @@ impl App {
         }
         // Resized, the bar takes its new place with its new image, then only its rank may change.
         self.draw(g, resized.then_some((r.l, r.t)));
-        bar.place_own(r, if out { ZOrder::Front } else { ZOrder::Below(active) });
+        // Carried with the windows of a split group, it already has its place.
+        if resized || !self.is_led(g) {
+            bar.place_own(r, if out { ZOrder::Front } else { ZOrder::Below(floor) });
+        }
+        self.sync_dividers(g);
     }
 
     /// Keeps the neighbouring tab just under the active one: if the active application goes away, Windows
     /// picks that tab by itself, and nobody has to ask for the foreground.
     pub(super) fn stack_heir(&self, g: usize) {
         let gr = &self.groups[g];
+        if gr.split.is_some() {
+            // Another visible tab is already just under the active one.
+            return;
+        }
         if let Some(w) = gr.tabs.heir().filter(|w| gr.bar_shown && !w.minimized()) {
             w.stack_below(gr.floor());
         }
@@ -228,6 +240,7 @@ impl App {
                 look: self.reg.get(win).map(Member::shown),
                 tint: self.tint_of(win),
                 chosen: self.selected.contains(win),
+                seen: self.groups[g].split.is_some() && self.groups[g].shows(win),
             })
             .collect();
         let sign = self.sign_of(g);
@@ -292,7 +305,8 @@ impl App {
         let pinned = if gr.tabs.is_pinned(active) { ", pinned" } else { "" };
         let chosen = gr.tabs.items().iter().filter(|w| self.selected.contains(**w)).count();
         let chosen = if chosen == 0 { String::new() } else { format!(", {chosen} selected") };
-        let text = format!("TabSpace, {}: tab {i} of {n}{pinned}{chosen}, {title}", self.label(g));
+        let split = self.spoken_split(g);
+        let text = format!("TabSpace, {}: tab {i} of {n}{pinned}{chosen}{split}, {title}", self.label(g));
         if gr.spoken != text {
             // SAFETY: zero-terminated text, window of this thread.
             unsafe { SetWindowTextW(gr.bar.hwnd(), wide(&text).as_ptr()) };
@@ -359,6 +373,7 @@ impl App {
                 if !self.selected.contains(win) {
                     self.unselect();
                 }
+                self.parted = self.groups[g].split.clone();
                 self.select(g, win);
                 self.order = self.groups[g].tabs.items().to_vec();
                 self.start_drag(Drag::Tab { gid, win, x: cx, y: cy, moving: false, out: false, again });
@@ -401,7 +416,7 @@ impl App {
     }
 
     /// True if `what`, a tab or the name of a bar, was already pressed a moment ago.
-    fn pressed_twice(&mut self, what: Win) -> bool {
+    pub(super) fn pressed_twice(&mut self, what: Win) -> bool {
         // SAFETY: call without argument.
         let quick = Duration::from_millis(unsafe { GetDoubleClickTime() }.into());
         let again = self.named.take().is_some_and(|(b, t)| b == what && t.elapsed() < quick);
@@ -435,7 +450,7 @@ impl App {
         let gr = &self.groups[g];
         let Some(Hit::Tab(i) | Hit::Close(i)) = gr.hover else { return None };
         let w = *gr.tabs.items().get(i)?;
-        (self.settings.previews && self.drag.is_none() && w != gr.tabs.active()).then_some((i, w))
+        (self.settings.previews && self.drag.is_none() && !gr.shows(w)).then_some((i, w))
     }
 
     /// The pointer has rested on a tab: shows its window in a card beside the bar.
@@ -649,14 +664,19 @@ impl Pen<'_> {
             Side::Left => (Rect { r: self.c.w + s(8), ..cell }, s(6), s(6)),
             Side::Right => (Rect { l: -s(8), ..cell }, s(6), s(6)),
         };
-        let back = if active { th.tab } else { th.hover };
+        let seen = t.seen && !active;
+        let back = match (active, seen) {
+            (true, _) => th.tab,
+            (_, true) if !hover => mix(th.bar, th.tab, 130),
+            _ => th.hover,
+        };
         if t.chosen {
             // Its outline cannot be taken for the active tab nor for the one under the pointer.
             self.c.fill(shape, top, bottom, th.accent);
             let n = s(1).max(1);
             let inner = Rect::new(shape.l + n, shape.t + n, shape.r - n, shape.b - n);
             self.c.fill(inner, (top - n).max(0), (bottom - n).max(0), mix(back, th.accent, 40));
-        } else if active || hover {
+        } else if active || hover || seen {
             self.c.fill(shape, top, bottom, back);
         } else if !vertical && i + 1 != face.active {
             self.c.fill(Rect::new(r.r - 1, mid - s(8), r.r, mid + s(8)), 0, 0, th.line);
@@ -673,15 +693,17 @@ impl Pen<'_> {
             self.c.fill(line, 1, 1, ink);
         }
         let Some(look) = &t.look else { return };
-        if active {
-            // Same mark as in the lists of Windows 11: a short line in the accent color.
-            self.c.fill(Rect::new(cell.l + s(4), mid - s(7), cell.l + s(7), mid + s(7)), 1, 1, th.accent);
+        if active || seen {
+            // Same mark as in the lists of Windows 11: a short line in the accent color. Grey for a tab that is on the
+            // screen without having the keyboard.
+            let ink = if active { th.accent } else { th.dim };
+            self.c.fill(Rect::new(cell.l + s(4), mid - s(7), cell.l + s(7), mid + s(7)), 1, 1, ink);
         }
         // A tab reduced to its icon has it in the middle.
         let narrow = r.w() < s(56);
         let left = if narrow { cell.l + (cell.w() - s(16)) / 2 } else { cell.l + s(12) };
         self.c.icon(icon, left, mid - s(8), s(16));
-        let ink = if active && !face.lifted { th.text } else { th.dim };
+        let ink = if (active || seen) && !face.lifted { th.text } else { th.dim };
         if pinned {
             let at = if narrow {
                 Rect::new(left + s(9), mid + s(1), left + s(21), mid + s(13))

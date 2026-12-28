@@ -2,6 +2,7 @@
 
 pub mod alt_tab;
 pub mod ask;
+pub mod carrier;
 pub mod dropping;
 pub mod edge;
 pub mod files;

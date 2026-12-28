@@ -1,34 +1,53 @@
-# Status on 28 December 2026, version 0.5.3
+# Status on 28 December 2026, version 0.5.4
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. New: a switcher that knows the groups, and, only if you
-ask for them, Alt+Tab and one taskbar button for a group. Guides: [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
+TabSpace can be **tried daily**, keeping the P1 items below in mind. New: several tabs of a group [visible at once](LAYOUTS.md). Guides: [Split view](LAYOUTS.md),
+[Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
 [Ready for an alpha?](READINESS.md).
 
-**0.5.3 was validated on the very executables that are delivered**: `tabspace.exe`, 1,461,248 bytes, SHA-256 `ea19a1c044f65f441b74c79091979de5434db39da47dc8227296f6d22b7b787d`;
-`tabspace-cli.exe`, SHA-256 `84f5a4bb13787993b6b1235efdfe0c0221990d43bd703cdfa91073c343c9d617`.
+**0.5.4, 28 December 2026.** `tabspace.exe`, 1,578,496 bytes, SHA-256 `dac47a4682972613ad41a81864cd67ddb7885d479ee35c31b812ba0d191d5f0c`;
+`tabspace-cli.exe`, SHA-256 `4b9ebca8ae27f9eeb2a12b6a283e5cbecf807df9b49502dac21a5fd1a0bf61a7`. Built from `6f2bb1b`.
 
-| Check | Result |
+**The complete series ran on the build before this one** (`0003327`, SHA-256 `e7f6fa27…1657a9742`). Between the two, one correction: a split group
+keeps its size and its separators between two densities. The delivered executables passed the 13 scenarios it could affect: `split-screens`, `split-move`,
+`split-separator`, `split-states`, `split-sizes`, `split-crash`, `move`, `snap`, `drag-density`, `drag-edges`, `screens`, `crash`, `double-crash`.
+Not run again on them: the rest of the series, endurance and the measures.
+
+| Check, on the build before | Result |
 |---|---|
-| Format, Clippy, unit tests | passed, 202 tests |
-| Complete series, 156 scenarios, forced stops and recovery included | **155 passed, 1 failed** (`open-in`, below) |
-| Endurance with Firefox, VS Code and Calculator, one taskbar button for the group | 3 passes out of 3, 288 actions, 9 forced stops: no window lost, each button given back as it was |
-| Memory, delays, switcher, palette, command line, WindowTabs | done, [Benchmarks](BENCHMARKS.md) |
-| Movement as the screen shows it | **not measured**: Windows gave black pictures. A Firefox playing a video was not measured either |
-| `mission-real`, `space-apps`, restoration of real applications | **not run** for 0.5.3 |
+| Format, Clippy, unit tests | passed on the final source: 219 tests and the reference of the commands |
+| Series of 174 scenarios | **174 passed**. 166 in one series; the 5 that need the TabSpace of daily use to be closed (`keyboard`, `shortcut-targets`, `shortcut-workspace`, `shortcut-manager`, `upgrade`) and the 3 that need a second screen (`tab-screens`, `switcher-screens`, `drag-density`) afterwards, once that was the case |
+| Endurance with Firefox, VS Code and Calculator | 3 passes out of 3, 296 actions, 9 forced stops: no window lost. Ordinary group: endurance does not use the split view |
+| The same three applications visible together, moved and resized | 3 passes out of 3, [Benchmarks](BENCHMARKS.md#split-view-054) |
+| Memory, delays, switcher, palette, command line, WindowTabs | done |
+| Two screens, 120 and 96 dpi | passed: `screens`, `mission-screens`, `workspace-screens`, `display-change`, and `split-screens`, written after that build: it showed the defect corrected since |
+| `mission-real`, `space-apps`, restoration of real applications | **not run** for 0.5.4 |
 
-**One failure is not explained.** In `open-in`, a click on a tab had no effect within 2.5 s, just after TabSpace had started another application. It passed the ten times it was run again on the same executable. The
-cause is not established, and it is not declared solved.
+After the build, only the bench changed: a fairer measure (the group no longer leaves the screen), the comparison, and one more check in `split-merge`,
+passed three times. `split-states` now uses the right edge when another screen touches the left one: a shared edge does not dock, by design.
 
-Two complete series on earlier executables of 0.5.3 found five other problems. Two were defects of TabSpace, both older than 0.5.3 and fixed: the keyboard given to a window behind its own question
-(`close-many`), and a group that came back 25 % too large from a screen of another density (`drag-density`; the fix of 0.5.2 was not complete). The others were in the bench: a file read before it was
-written, and a full screen asked from outside the application, which Windows ignored about once in forty times.
+**Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
+time in three on quick builds, with the engine of 0.5.3 too). Both passed in this series. Their causes are not established. The bar 199 ms late,
+seen once in 0.5.1, was not seen again.
 
-**Still open from before**: the bar 199 ms late, seen once in `drag-heavy` of 0.5.1, was not seen again. The minimization asked twice was not seen in the three passes. Neither is declared solved.
-Raw results: [`docs/results/0.5.3`](results/0.5.3).
+0.5.4 is merged into `main` and tagged `v0.5.4`; so is 0.5.3, `v0.5.3`: [its results](results/0.5.3), 155 of 156 scenarios. No release is published.
 
-0.5.3 is merged into `main` and tagged `v0.5.3`. No release is published. For 0.5.2, tagged `v0.5.2`, 119 scenarios had not been run on its delivered executable.
+## Split view (0.5.4)
+
+[Guide](LAYOUTS.md), [compatibility](COMPATIBILITY.md#split-view-054).
+
+| Part | State |
+|---|---|
+| Two to four tabs, side by side or one above the other; separators; minimum sizes; Escape | done, verified (`split`, `split-separator`, `split-sizes`, `split-commands`) |
+| The group moves, resizes, snaps, maximizes, minimizes | done, verified (`split-move`, `split-states`) |
+| Pane closed, detached, frozen; merge, dissolution, pinned tab | done, verified (`split-changes`, `split-frozen`, `split-merge`) |
+| Dialog boxes, Start menu | done, verified (`split-dialog`) |
+| A tab held near a side of its group | done, verified (`split-drop`) |
+| Next start, workspaces, Spaces | done, verified (`split-remembered`, `split-workspace`, `split-spaces`) |
+| Mission Control, switcher, commands, `tabspace-cli` | done, verified (`split-seen`) |
+| TabSpace killed in eight situations, and during a change of Space | verified (`split-crash`, `split-space-crash`) |
+| Panes inside panes, layouts saved by name, a size for each tab | not done, [why](LAYOUTS.md#not-done) |
 
 ## Integration with Windows (0.5.3)
 
@@ -131,7 +150,7 @@ bench now reads the field before typing, and gives every desktop its name back a
 | Move a tab to another group, detach, new group, merge, name, full bar, preview, restore a dissolved group | done, one scenario each at least (`run-tests.ps1 tabs`) |
 | Same with real applications | verified by command and a few drags (`shuffle` on Firefox and VS Code), 6 forced stops; long daily use: **not verified** |
 | Application closed, or TabSpace killed, while a tab is carried or just after | verified: no window lost, all come back |
-| Split view | not started, see [split-view.md](research/split-view.md) |
+| Split view | since 0.5.4, see [above](#split-view-054) |
 | Grouping by rules | not started; an application that comes back still finds its remembered group |
 | Alt+Tab, taskbar | since 0.5.3, know the groups if you ask for it. The Task View shows every window |
 
@@ -238,6 +257,9 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 30 | If Windows drops the keyboard hook without a word, Alt+Tab is its own again until the option is turned off and on | never seen here; Windows gives no way to know it |
 | 31 | "Close all windows" in the menu of the taskbar asks pinned tabs to close too | Windows does not ask TabSpace |
 | 32 | A click on a tab without effect just after an application was started from `+` | seen once, not explained |
+| 33 | `Win+←` then `Win+→`: the group sometimes stays on the left | about one time in three on quick builds, 0.5.3 included; not explained |
+| 34 | A pane dragged by its title bar: the others follow one frame late, more often than in WindowTabs | drag the bar instead, everything moves in the same frame |
+| 35 | A program that maximizes a visible tab without the keyboard, and gives it the keyboard in the same call: TabSpace puts the tab back | a click on its button works |
 | 20 | The name of a dissolved group is forgotten when TabSpace stops | the restore command only covers the last one |
 
 **P3: comfort**

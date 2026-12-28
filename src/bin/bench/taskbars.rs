@@ -98,7 +98,7 @@ impl Stage {
 }
 
 /// `tabspace.exe restore`, as a user would type it.
-fn restore() -> Check {
+pub fn restore() -> Check {
     let done = Command::new(exe("tabspace.exe")).arg("restore").stdout(Stdio::null()).status();
     ensure!(done.is_ok_and(|s| s.success()), "restore failed");
     Ok(())

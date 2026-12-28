@@ -118,6 +118,7 @@ pub(super) const fn symbol(c: Category) -> &'static str {
     match c {
         Category::Tabs => "\u{e737}",
         Category::Groups => "\u{e8a9}",
+        Category::Layout => "\u{e89f}",
         Category::Spaces => "\u{e7c4}",
         Category::Workspaces => "\u{e8f1}",
         Category::Navigation => "\u{e773}",
@@ -521,6 +522,8 @@ impl App {
             Takes::Nothing => Vec::new(),
             Takes::Place => {
                 let tabs = here.map_or(&[][..], |g| self.groups[g].tabs.items());
+                // A visible tab cannot be shown once more.
+                let fits = |w: Win| id != Id::AddPane || here.is_some_and(|g| !self.groups[g].shows(w));
                 let offer = |(i, &w): (usize, &Win)| Offer {
                     title: format!("{}  {}", i + 1, named(w)),
                     detail: String::new(),
@@ -528,7 +531,7 @@ impl App {
                     win: Some(w),
                     sign: None,
                 };
-                tabs.iter().enumerate().take(99).map(offer).collect()
+                tabs.iter().enumerate().take(99).filter(|t| fits(*t.1)).map(offer).collect()
             }
             Takes::Tab => {
                 let all = (0..self.groups.len()).flat_map(|g| self.groups[g].tabs.items().iter().map(move |w| (g, *w)));

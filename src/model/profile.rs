@@ -12,6 +12,7 @@ use crate::model::geom::{Rect, bring_into};
 use crate::model::look::Look;
 use crate::model::rules::{self, Rule};
 use crate::model::session::{Space, clean_name};
+use crate::model::split::Split;
 use std::fmt::{self, Write as _};
 
 const HEADER: &str = "tabspace-profile";
@@ -66,6 +67,8 @@ pub struct Set {
     pub screen: Screen,
     pub maximized: bool,
     pub active: usize,
+    /// Tabs shown at once, by their place in `apps`. `None`: only the active one.
+    pub split: Option<Split<usize>>,
     /// In the order of the tabs.
     pub apps: Vec<App>,
 }
@@ -188,6 +191,10 @@ impl Profile {
                 }
                 let sc = &set.screen;
                 let _ = writeln!(s, "active = {}", set.active);
+                // Versions before 0.5.4 do not know this line, and ignore it.
+                if let Some(v) = &set.split {
+                    let _ = writeln!(s, "layout = {}", v.to_text());
+                }
                 let _ = writeln!(s, "maximized = {}", yes(set.maximized));
                 let _ = writeln!(s, "frame = {}", show(set.frame));
                 let _ = writeln!(s, "screen = {}", show(sc.full));
@@ -307,6 +314,7 @@ impl Profile {
                 match key {
                     "name" => set.name = clean_name(value),
                     "active" => set.active = value.parse().unwrap_or(0),
+                    "layout" => set.split = Split::read(value),
                     "maximized" => set.maximized = on,
                     "frame" => set.frame = rect(value).unwrap_or_default(),
                     "screen" => set.screen.full = rect(value).unwrap_or_default(),
@@ -347,6 +355,11 @@ impl Profile {
             // The active tab stays the same one, even if some before it are dropped.
             let dropped = set.apps.iter().take(set.active).filter(|a| !a.id.is_usable()).count();
             set.active -= dropped;
+            // From the last one: the places before it do not change.
+            for i in (0..set.apps.len()).rev().filter(|&i| !set.apps[i].id.is_usable()) {
+                set.split = set.split.take().and_then(|s| s.without(i));
+            }
+            set.split = set.split.take().and_then(|s| s.within(set.apps.len()));
             set.apps.retain(|a| a.id.is_usable());
             for a in &mut set.apps {
                 let place = if imported { portable_place(&a.place) } else { a.place.clone() };
@@ -474,6 +487,7 @@ mod tests {
             screen: screen("SAM1047", -1920, 1920, 1080, false),
             maximized: name == "Web",
             active: 1,
+            split: (name == "Editor").then(|| Split::read("column 1:6000 0:4000")).flatten(),
             apps,
         };
         Profile {
@@ -641,5 +655,22 @@ mod tests {
         assert_eq!(file_stem("D\u{e9}v / Web", |n| n == "d-v-web-1"), "d-v-web-2");
         assert_eq!(file_stem("..", |_| false), "workspace-1");
         assert_eq!(file_stem("CON", |_| false), "con-1");
+    }
+
+    #[test]
+    fn a_layout_survives_an_application_that_is_dropped() {
+        let text = "tabspace-profile 1\n[space]\nhere = yes\n[group]\nactive = 2\nlayout = row 0:2000 1:3000 2:5000\n\
+            [app]\nprogram = a.exe\n[app]\nprogram = ..\\evil\n[app]\nprogram = c.exe\n";
+        let p = Profile::parse(text, Origin::Imported).expect("valid");
+        let set = p.sets().next().expect("a group");
+        assert_eq!((set.apps.len(), set.active), (2, 1));
+        assert_eq!(set.split, Split::read("row 0:2000 1:5000"));
+        // A pane for a tab that does not exist: the others stay, in their order.
+        let more = text.replace("2:5000", "2:4000 8:1000");
+        let p = Profile::parse(&more, Origin::Imported).expect("valid");
+        let split = p.sets().next().and_then(|s| s.split.clone()).expect("a layout");
+        assert_eq!(split.panes().collect::<Vec<_>>(), [0, 1]);
+        let bad = text.replace("row 0:2000", "circle 0:2000");
+        assert_eq!(Profile::parse(&bad, Origin::Imported).expect("valid").sets().next().expect("a group").split, None);
     }
 }

@@ -5,6 +5,7 @@ use crate::model::input::Trigger;
 use crate::model::profile::{ICONS, Profile, Set};
 use crate::model::restore::{Lack, Options, Seat, Where};
 use crate::model::rules::Action as Wish;
+use crate::model::split::Axis;
 use crate::platform::{files, identity};
 use manager::{Extra, Look, Manager, Sheet};
 use overview::shown_name;
@@ -125,6 +126,20 @@ fn summary(p: &Profile) -> String {
         parts.insert(0, count(spaces, "Space"));
     }
     parts.join(", ")
+}
+
+/// What will be visible of a split view, once the applications that are missing are left out.
+fn layout_sentence(s: &Split<usize>, there: &dyn Fn(usize) -> bool) -> String {
+    let how = match s.axis() {
+        Axis::Row => "side by side",
+        Axis::Column => "one above the other",
+    };
+    let (all, left) = (s.len(), s.panes().filter(|&i| there(i)).count());
+    match left {
+        _ if left == all => format!("Split view: {all} tabs {how}."),
+        0 | 1 => "Split view: too many of its applications are missing, a single tab will be visible.".into(),
+        _ => format!("Split view: {left} tabs {how}, instead of {all}. The others are missing."),
+    }
 }
 
 fn title_of(set: &Set) -> String {
@@ -256,8 +271,10 @@ impl App {
                     s.note(&title_of(set));
                 }
                 for (a, app) in set.apps.iter().enumerate() {
+                    let beside = set.split.as_ref().is_some_and(|s| s.holds(a));
                     let how = match (many, a == set.active, set.maximized) {
                         (true, true, _) => "Tab in front",
+                        (true, false, _) if beside => "Tab, visible beside the one in front",
                         (true, false, _) => "Tab",
                         (false, _, true) => "Window alone, maximized",
                         (false, ..) => "Window alone",
@@ -375,6 +392,10 @@ impl App {
                 Where::Missing(name) => format!("{}, which is missing", self.space_title(name, 0)),
             };
             s.head(&format!("{}, {to}", title_of(set)));
+            if let Some(v) = &set.split {
+                let there = |i: usize| target.seats.get(i).is_some_and(|x| !matches!(x, Seat::Missing(_)));
+                s.note(&layout_sentence(v, &there));
+            }
             for (i, (seat, app)) in target.seats.iter().zip(&set.apps).enumerate() {
                 let mut after = Vec::new();
                 let (symbol, detail) = match seat {

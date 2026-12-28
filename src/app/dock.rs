@@ -4,6 +4,7 @@
 //! another program: here TabSpace finds the edge, shows the place, then asks for a real maximized state or gives the
 //! size. Snap layouts and Snap Assist remain those of Windows, with the title bar and with Win+arrows.
 
+use super::panes::Lead;
 use super::*;
 use crate::model::geom::Dock;
 use windows_sys::Win32::Graphics::Dwm::{DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND, DwmSetWindowAttribute};
@@ -85,7 +86,10 @@ impl Drop for Preview {
 }
 
 impl Preview {
-    fn new(place: Rect, below: Win) -> Self {
+    pub const fn win(&self) -> Win {
+        self.win
+    }
+    fn new(place: Rect, order: ZOrder) -> Self {
         let win =
             create_window("TabSpaceDock", WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT);
         // SAFETY: window of this thread, attribute of the announced size.
@@ -93,7 +97,7 @@ impl Preview {
             let round = DWMWCP_ROUND;
             DwmSetWindowAttribute(win.hwnd(), DWMWA_WINDOW_CORNER_PREFERENCE as u32, (&raw const round).cast(), 4);
             SetLayeredWindowAttributes(win.hwnd(), 0, 80, LWA_ALPHA);
-            win.place_own(place, ZOrder::Below(below));
+            win.place_own(place, order);
             ShowWindow(win.hwnd(), SW_SHOWNOACTIVATE);
         }
         Self { win, place }
@@ -127,7 +131,14 @@ impl App {
             Rect::new(c.l + gap, c.t + gap, c.r - gap, c.b - gap)
         });
         if self.dock.as_ref().map(|d| d.place) != place {
-            self.dock = place.map(|p| Preview::new(p, self.groups[g].bar));
+            self.dock = place.map(|p| Preview::new(p, ZOrder::Below(self.groups[g].bar)));
+        }
+    }
+
+    /// Shows the place that a tab of group `g` would take inside it, or nothing any more.
+    pub(super) fn preview_pane(&mut self, g: usize, place: Option<Rect>) {
+        if self.dock.as_ref().map(|d| d.place) != place {
+            self.dock = place.map(|p| Preview::new(p, ZOrder::Above(self.groups[g].tabs.active())));
         }
     }
 
@@ -151,7 +162,7 @@ impl App {
             self.reg.unzoom(active);
         } else {
             // The maximized window is behind, out of sight: `align` restores it at the end. Now, it would show.
-            active.place(to, ZOrder::Keep);
+            active.place(gr.slot(active), ZOrder::Keep);
         }
         to
     }
@@ -183,9 +194,15 @@ impl App {
     }
 
     /// Maximizes the active window, as its own button would, on screen `m`.
-    fn fill(&mut self, g: usize, m: Monitor, before: Rect) {
+    pub(super) fn fill(&mut self, g: usize, m: Monitor, before: Rect) {
         let active = self.groups[g].tabs.active();
         self.groups[g].regains = None;
+        if self.groups[g].split.is_some() {
+            // Windows maximizes one window at a time: here the group takes the whole screen by itself.
+            self.groups[g].maximized = Some(Maximized { owner: None, before });
+            let full = self.groups[g].stance.edge(m.dpi).inner(m.work);
+            return self.head_for(g, full);
+        }
         // Windows maximizes a window on the screen that shows most of it.
         if active.visible_rect().is_none_or(|v| Monitor::at_rect(v).full != m.full) {
             active.place(bring_into(before, m.work), ZOrder::Keep);
@@ -196,6 +213,11 @@ impl App {
     }
 
     fn head_for(&mut self, g: usize, frame: Rect) {
+        if self.groups[g].split.is_some() {
+            self.groups[g].frame = frame;
+            self.carry_on(g, Lead::Pointer);
+            return self.release_to(g, Goal::Pointer);
+        }
         self.groups[g].tabs.active().place(frame, ZOrder::Keep);
         self.release_to(g, Goal::Frame(frame));
     }
@@ -212,10 +234,19 @@ impl App {
     /// End of a drag by the title bar. Windows knows nothing of a group docked by its bar: the size it had before is
     /// given back here. True if that is under way.
     pub(super) fn undocked_by_title(&mut self, g: usize, w: Win) -> bool {
-        let Some(d) = self.groups[g].docked.take() else { return false };
-        let Some(v) = w.visible_rect().filter(|v| !w.zoomed() && !w.arranged() && drag::moved(d.cell, *v)) else {
+        let gr = &mut self.groups[g];
+        // A split group that fills the screen is unknown to Windows as well.
+        let filled = gr.maximized.filter(|x| gr.split.is_some() && x.owner.is_none());
+        let filled = filled.zip(gr.grip.as_ref()).map(|(x, grip)| Docked { cell: grip.frame, before: x.before });
+        let Some(d) = gr.docked.take().or(filled) else { return false };
+        let cell = gr.slot_in(w, d.cell);
+        let Some(v) = w.visible_rect().filter(|v| !w.zoomed() && !w.arranged() && drag::moved(cell, *v)) else {
             return false;
         };
+        let v = if gr.split.is_some() { gr.frame } else { v };
+        if gr.split.is_some() {
+            (gr.maximized, gr.grip) = (None, None);
+        }
         let at = win::cursor();
         let grip = i64::from(at.0 - v.l) * i64::from(d.before.w()) / i64::from(v.w().max(1));
         let m = Monitor::at_point(at.0, at.1);

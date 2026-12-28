@@ -146,6 +146,12 @@ impl App {
                     self.obey(Call::with(Id::GoToTab, Arg::Place(n)));
                 }
             }
+            // `pane show 0x1234 row`: this tab beside the active one.
+            ("pane", _) => {
+                if let Some(w) = rest.get(1).and_then(|w| w.parse().ok()).map(Win) {
+                    self.pane_command(rest[0], w, &rest[2..]);
+                }
+            }
             ("show-bar", _) => self.obey(Id::ShowBar.into()),
             ("reform", _) => self.obey(Id::Reform.into()),
             ("next", _) => self.obey(Id::NextTab.into()),
@@ -235,7 +241,7 @@ impl App {
         let _ = writeln!(s, "{}", st.moves.summary());
         let ms: Vec<String> = st.switches.iter().map(|v| format!("{v:.2}")).collect();
         let _ = writeln!(s, "switches {}", ms.join(" "));
-        for g in &self.groups {
+        for (i, g) in self.groups.iter().enumerate() {
             let f = g.frame;
             let _ = writeln!(
                 s,
@@ -264,6 +270,7 @@ impl App {
                 g.tabs.items().iter().filter(|w| self.selected.contains(**w)).count(),
                 g.name
             );
+            self.dump_split(i, &mut s);
             for w in g.tabs.items() {
                 let v = w.visible_rect().unwrap_or_default();
                 let m = self.reg.get(*w);

@@ -1,10 +1,70 @@
 # Benchmarks
 
-Windows 11 Home build 26300, 26 to 28 December 2026. Raw output in [`results/0.5.3/`](results/0.5.3/), [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
+Windows 11 Home build 26300, 26 to 28 December 2026. Raw output in [`results/0.5.4/`](results/0.5.4/), [`results/0.5.3/`](results/0.5.3/), [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
 [`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
-Contents: [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
+Contents: [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
+
+## Split view (0.5.4)
+
+28 December 2026, build `0003327`, one correction before the delivered one, one screen, 1920×1080 at 120 dpi. `bench split-measure`: the group is held and swept from left to right, 220 px each way,
+once per second, for four seconds. One row of the **screen** is read at each frame. *Apart* is the difference between the width
+of the group on the screen and its real width: 0 means that every window moved in the same frame.
+Middle / 95 % / worst. The pointer is synthetic, and the figures include the time to read the screen.
+
+| By the bar | Apart | Behind the pointer |
+|---|---|---|
+| Ordinary group, 4 runs | 0 / 0 / 0 px | 17 / 21 / 26 ms, the slowest |
+| 2 tabs | 0 / 0 / 0 px | 18 / 21 / 26 and 18 / 22 / 35 ms |
+| 2 tabs, one window needs 25 ms for each step | 0 / 0 / 0 px | 36 / 52 / 71 ms |
+| 4 tabs | 0 / 0 / 0 px | 18 / 24 / 37 ms |
+| A test window and a Firefox playing a video | 0 / 0 / 0 px | 18 / 22 / 25 ms |
+| Firefox, VS Code and Calculator, 3 runs | 0 / 0 / 0 px | 19 / 25 / 39 ms, the slowest |
+
+| | |
+|---|---|
+| By a separator, 2 tabs | outer borders never move; no hole between the panes; 17 / 31 / 42 ms between frames at worst |
+| By a separator, 4 tabs | the background shows between two panes in 28 frames of 228 |
+| At rest, 2, 3 or 4 visible tabs | 0 to 16 ms of processor in 4 s, 5.4 to 5.6 MB, as with one |
+| While moving, 2 tabs | about 500 ms of processor in 4 s, against 340 to 580 for one |
+| In place after the release | 18 to 31 ms |
+
+A slow application slows the whole group down. That is the price of the same frame.
+
+### Against WindowTabs
+
+`bench compare-split`: stable version 2026.11.20, same two test windows, same gesture to make the split view (a tab held on the right), one
+product at a time, order 0.5.4, WindowTabs, WindowTabs, 0.5.4.
+
+| | TabSpace 0.5.4 | WindowTabs |
+|---|---|---|
+| **Title bar of a pane**: apart, 95 % | 22 / 22 px | **14 / 14 px** |
+| Frames with a gap between the panes, of 241 | 33 / 27 | **6 / 9** |
+| Behind the pointer, middle | 20 / 19 ms | 18 / 18 ms |
+| Separator: outer borders | 0 px | 2 px, constant: its panes touch |
+| Processor during the 4 s, title bar | 672 / 562 ms | 1609 / 1844 ms |
+| Private memory | 5.6 MB | 43 MB |
+| Bar of the group in split view | 0 px apart | not measured: another gesture |
+
+**By the title bar of a pane, WindowTabs does better.** In both, the application moves its own window and the others follow. The time is spent in Windows
+and in the second application (2.6 ms for a step, against 0.8 ms to see the move). Reading the place four times as often changed nothing measurable;
+not asking again for a size that does not change helped a little, and was kept.
+
+### Ordinary groups
+
+| `bench compare`, two runs each | 0.5.4 | 0.5.3 | WindowTabs |
+|---|---|---|---|
+| Private memory | 6.7 / 6.8 MB | 6.7 / 6.7 MB | 39.1 / 39.4 MB |
+| Processor at rest, over 15 s | 0 / 0 ms | 0 / 0 ms | 16 / 16 ms |
+| Click to active window, median | 9.5 / 9.0 ms | 8.3 / 9.3 ms | 25.7 / 26.0 ms |
+| Click to displayed pixels, median | 45.7 / 45.7 ms | 45.7 / 45.6 ms | 177 / 175 ms |
+| Processor per change of tab | 5.8 / 6.1 ms | 5.6 / 5.5 ms | 46.1 / 49.5 ms |
+| Bar behind the window during a move, median | 1.6 / 1.4 ms | 1.6 / 1.5 ms | see [read with care](#windowtabs-read-with-care) |
+
+**No difference is established between 0.5.4 and 0.5.3.**
+
+**Not measured**: the load of the graphics card; two screens; `bench movement`, whose capture gives black pictures on this computer.
 
 ## Integration with Windows (0.5.3)
 

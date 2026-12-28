@@ -1,0 +1,310 @@
+TabSpace 0.5.4, 28 December 2026, build 0003327, one correction before the delivered one. tabspace.exe e7f6fa27afedaeb53666a7c57cccc527bba90c39a229672a309e2cf1657a9742, tabspace-cli.exe 25d65e389ca87a2d5f27d166a237e9dd20677a7839ea1c1093758f9059987130
+OK also for a scenario skipped for want of a second screen: it says so on the line above.
+
+## compare 0.5.4
+    startup: 127 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 6.7 MB, working set 31.0 MB, processor 0 ms in 15 s
+    click to active window: median 9.5 ms, 95 % 18.0 ms, max 19.6 ms (n=60)
+    click to displayed pixels: median 45.7 ms, 95 % 48.4 ms, max 64.5 ms (n=60)
+    100 switches in 6.9 s: processor 578 ms, or 5.8 ms per switch
+      (internal: stats events=1240 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=2264 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 6.7 ms, 95 % 7.9 ms, max 34.5 ms (n=80)
+    move, delay of the bar behind the window: median 1.6 ms, 95 % 3.0 ms, max 3.5 ms (n=80)
+    other tabs at the new size 6 ms after the release
+OK    compare (47.9 s)
+
+## compare 0.5.3
+    startup: 152 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 6.7 MB, working set 31.2 MB, processor 0 ms in 15 s
+    click to active window: median 8.3 ms, 95 % 13.3 ms, max 21.2 ms (n=60)
+    click to displayed pixels: median 45.7 ms, 95 % 54.1 ms, max 64.0 ms (n=60)
+    100 switches in 6.8 s: processor 562 ms, or 5.6 ms per switch
+      (internal: stats events=1242 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=2263 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 6.7 ms, 95 % 8.1 ms, max 29.1 ms (n=80)
+    move, delay of the bar behind the window: median 1.6 ms, 95 % 2.9 ms, max 5.3 ms (n=80)
+    other tabs at the new size 6 ms after the release
+OK    compare (47.8 s)
+
+## compare-windowtabs
+    startup: 1359 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 39.1 MB, working set 67.3 MB, processor 16 ms in 15 s
+    click to active window: median 25.7 ms, 95 % 35.2 ms, max 39.9 ms (n=60)
+    click to displayed pixels: median 177.3 ms, 95 % 187.2 ms, max 199.4 ms (n=60)
+    100 switches in 7.2 s: processor 4609 ms, or 46.1 ms per switch
+    move, window: median 4.5 ms, 95 % 16.3 ms, max 22.0 ms (n=80)
+    move, delay of the bar behind the window: median 4.3 ms, 95 % 8.7 ms, max 10.8 ms (n=80)
+    other tabs at the new size 20 ms after the release
+OK    compare (55.5 s)
+
+## compare-windowtabs
+    startup: 1388 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 39.4 MB, working set 67.2 MB, processor 16 ms in 15 s
+    click to active window: median 26.0 ms, 95 % 34.8 ms, max 51.6 ms (n=60)
+    click to displayed pixels: median 175.0 ms, 95 % 185.2 ms, max 199.7 ms (n=60)
+    100 switches in 7.5 s: processor 4953 ms, or 49.5 ms per switch
+    move, window: median 4.3 ms, 95 % 17.1 ms, max 44.0 ms (n=80)
+    move, delay of the bar behind the window: median 4.6 ms, 95 % 7.0 ms, max 8.5 ms (n=80)
+    other tabs at the new size 13 ms after the release
+OK    compare (55.9 s)
+
+## compare 0.5.3
+    startup: 198 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 6.7 MB, working set 31.2 MB, processor 0 ms in 15 s
+    click to active window: median 9.3 ms, 95 % 16.9 ms, max 21.4 ms (n=60)
+    click to displayed pixels: median 45.6 ms, 95 % 47.8 ms, max 49.2 ms (n=60)
+    100 switches in 6.8 s: processor 547 ms, or 5.5 ms per switch
+      (internal: stats events=1235 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=2248 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 6.7 ms, 95 % 8.1 ms, max 55.7 ms (n=80)
+    move, delay of the bar behind the window: median 1.5 ms, 95 % 2.9 ms, max 3.4 ms (n=80)
+    other tabs at the new size 8 ms after the release
+OK    compare (48.0 s)
+
+## compare 0.5.4
+    startup: 150 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 6.8 MB, working set 31.4 MB, processor 0 ms in 15 s
+    click to active window: median 9.0 ms, 95 % 15.0 ms, max 19.6 ms (n=60)
+    click to displayed pixels: median 45.7 ms, 95 % 50.4 ms, max 64.3 ms (n=60)
+    100 switches in 6.8 s: processor 609 ms, or 6.1 ms per switch
+      (internal: stats events=1238 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=2258 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 6.7 ms, 95 % 8.0 ms, max 28.9 ms (n=80)
+    move, delay of the bar behind the window: median 1.4 ms, 95 % 2.4 ms, max 3.8 ms (n=80)
+    other tabs at the new size 11 ms after the release
+OK    compare (47.8 s)
+
+## switcher-lasting 0.5.4
+    opened: median 18.0 ms, slowest 24.0 ms
+    40 times: drawing 60 -> 60, windows 34 -> 35
+    private memory 5.7 -> 5.7 MB
+    closed, for 8 s: 0 ms of processor
+OK    switcher-lasting (14.0 s)
+
+## palette-lasting 0.5.4
+    opened: median 14.4 ms, slowest 19.1 ms
+    one more letter: median 4.3 ms, slowest 7.3 ms
+    40 times: drawing 60 -> 60, windows 33 -> 33
+    private memory 5.7 -> 5.8 MB
+    closed, for 8 s: 0 ms of processor
+OK    palette-lasting (14.4 s)
+
+## command-line 0.5.4
+    question and answer, with the start of the program: median 30.6 ms, slowest 41.2 ms
+OK    command-line (5.2 s)
+
+## inputs-cost 0.5.4
+    everything off: 0 ms of processor in 8 s, looks 0 -> 0, private 5.2 MB
+    corners: 15 ms of processor in 8 s, looks 17 -> 49, private 5.3 MB
+    corners and edges: 15 ms of processor in 8 s, looks 18 -> 50, private 5.3 MB
+    corners, edges and gestures: 31 ms of processor in 8 s, looks 17 -> 49, private 5.2 MB
+    the same, pointer in movement: 31 ms of processor in 8 s, looks 17 -> 101, private 5.3 MB
+    31 shortcuts given by Windows in 16.55 ms, given back in 4.65 ms
+OK    inputs-cost (52.3 s)
+
+## taskbar-cost 0.5.4
+    at rest, for 5 s: 0 ms of processor, 5.2 MB
+    a new name on three windows, start of the program included: median 29 ms
+OK    taskbar-cost (6.8 s)
+
+## alt-tab 0.5.4
+    on screen 126 ms after the keys, the wait for a short press included
+OK    alt-tab (3.6 s)
+
+## compare 0.5.4
+    startup: 230 ms until the bars of 3 group(s) of 3 windows
+    idle: private memory 7.3 MB, working set 32.0 MB, processor 0 ms in 15 s
+OK    compare (25.3 s)
+
+## compare 0.5.3
+    startup: 166 ms until the bars of 3 group(s) of 3 windows
+    idle: private memory 7.2 MB, working set 31.9 MB, processor 0 ms in 15 s
+OK    compare (25.1 s)
+
+## split-measure 0.5.4
+    one visible tab, at rest for 4 s: 0 ms of processor, 5.4 MB
+    one visible tab, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 17 / 21 / 24
+      between frames (ms): 17 / 20 / 22; processor of the product 344 ms, 5.4 MB; in place 20 ms after the release
+    2 visible tabs, at rest for 4 s: 0 ms of processor, 5.4 MB
+    2 visible tabs, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 18 / 21 / 26
+      between frames (ms): 17 / 20 / 24; processor of the product 516 ms, 5.4 MB; in place 19 ms after the release
+    2 visible tabs, by a separator: 223 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 31 / 40; processor of the product 562 ms, 5.5 MB; in place 21 ms after the release
+    from a pane to the other, click and question to TabSpace included (ms): 80 / 89 / 97
+OK    split-measure (31.2 s)
+
+## split-measure 0.5.4
+    one visible tab, at rest for 4 s: 0 ms of processor, 5.4 MB
+    one visible tab, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 17 / 21 / 23
+      between frames (ms): 17 / 20 / 22; processor of the product 406 ms, 5.4 MB; in place 22 ms after the release
+    2 visible tabs, at rest for 4 s: 0 ms of processor, 5.4 MB
+    2 visible tabs, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 18 / 22 / 35
+      between frames (ms): 17 / 20 / 23; processor of the product 484 ms, 5.4 MB; in place 23 ms after the release
+    2 visible tabs, by a separator: 225 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 26 / 42; processor of the product 656 ms, 5.4 MB; in place 19 ms after the release
+    from a pane to the other, click and question to TabSpace included (ms): 80 / 93 / 96
+OK    split-measure (31.2 s)
+
+## split-measure 0.5.4
+    one visible tab, at rest for 4 s: 0 ms of processor, 5.4 MB
+    one visible tab, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 17 / 21 / 26
+      between frames (ms): 17 / 20 / 23; processor of the product 578 ms, 5.4 MB; in place 18 ms after the release
+    2 visible tabs, at rest for 4 s: 0 ms of processor, 5.4 MB
+    2 visible tabs, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 36 / 52 / 71
+      between frames (ms): 16 / 21 / 24; processor of the product 266 ms, 5.5 MB; in place 27 ms after the release
+    2 visible tabs, by a separator: 237 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 21 / 32; processor of the product 297 ms, 5.5 MB; in place 26 ms after the release
+    from a pane to the other, click and question to TabSpace included (ms): 74 / 92 / 92
+OK    split-measure (31.3 s)
+
+## split-measure 0.5.4
+    one visible tab, at rest for 4 s: 0 ms of processor, 5.4 MB
+    one visible tab, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 17 / 21 / 25
+      between frames (ms): 17 / 20 / 22; processor of the product 422 ms, 5.4 MB; in place 20 ms after the release
+    4 visible tabs, at rest for 4 s: 0 ms of processor, 5.4 MB
+    4 visible tabs, by the bar: 240 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 18 / 24 / 37
+      between frames (ms): 17 / 22 / 27; processor of the product 609 ms, 5.5 MB; in place 20 ms after the release
+    4 visible tabs, by a separator: 228 frames, with a hole in 28
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 25 / 38; processor of the product 578 ms, 5.5 MB; in place 19 ms after the release
+    from a pane to the other, click and question to TabSpace included (ms): 78 / 96 / 99
+OK    split-measure (32.8 s)
+
+## compare-split 0.5.4
+    bar Rect { l: 326, t: 195, r: 1594, b: 253 }, windows Rect { l: 326, t: 240, r: 1594, b: 792 }
+    side by side, 10 px between them
+    title bar of the right pane: 241 frames, with a hole in 33
+      width wrong by (px, middle / 95 % / worst): 0 / 22 / 43
+      behind the pointer (ms): 20 / 37 / 40
+      between frames (ms): 17 / 20 / 22; processor of the product 672 ms, 5.5 MB; in place 104 ms after the release
+    separator: 230 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 24 / 34; processor of the product 625 ms, 5.5 MB; in place 204 ms after the release
+OK    compare-split (17.9 s)
+
+## compare-split-windowtabs
+    bar Rect { l: 311, t: 186, r: 1609, b: 240 }, windows Rect { l: 326, t: 240, r: 1594, b: 792 }
+    side by side, 0 px between them
+    title bar of the right pane: 242 frames, with a hole in 6
+      width wrong by (px, middle / 95 % / worst): 0 / 14 / 45
+      behind the pointer (ms): 18 / 35 / 39
+      between frames (ms): 17 / 20 / 23; processor of the product 1609 ms, 42.8 MB; in place 102 ms after the release
+    separator: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 2 / 2 / 2
+      between frames (ms): 17 / 21 / 23; processor of the product 1922 ms, 41.8 MB; in place 103 ms after the release
+OK    compare-split (16.8 s)
+
+## compare-split-windowtabs
+    bar Rect { l: 311, t: 186, r: 1609, b: 240 }, windows Rect { l: 326, t: 240, r: 1594, b: 792 }
+    side by side, 0 px between them
+    title bar of the right pane: 241 frames, with a hole in 9
+      width wrong by (px, middle / 95 % / worst): 0 / 14 / 57
+      behind the pointer (ms): 18 / 35 / 39
+      between frames (ms): 17 / 20 / 25; processor of the product 1844 ms, 43.0 MB; in place 102 ms after the release
+    separator: 240 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 2 / 2 / 2
+      between frames (ms): 17 / 20 / 29; processor of the product 2188 ms, 42.3 MB; in place 104 ms after the release
+OK    compare-split (16.9 s)
+
+## compare-split 0.5.4
+    bar Rect { l: 326, t: 195, r: 1594, b: 253 }, windows Rect { l: 326, t: 240, r: 1594, b: 792 }
+    side by side, 10 px between them
+    title bar of the right pane: 241 frames, with a hole in 27
+      width wrong by (px, middle / 95 % / worst): 0 / 22 / 59
+      behind the pointer (ms): 19 / 36 / 40
+      between frames (ms): 17 / 20 / 24; processor of the product 562 ms, 5.6 MB; in place 103 ms after the release
+    separator: 230 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 25 / 37; processor of the product 672 ms, 5.6 MB; in place 102 ms after the release
+OK    compare-split (17.8 s)
+
+## movement 0.5.4-3
+FAIL  movement (7.3 s) the screen stays black
+
+## endurance: Firefox, VS Code, Calculator
+    98 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.5 s)
+    99 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.7 s)
+    99 actions on 3 windows, 3 forced stops, 0 minimization retry(ies)
+OK    endurance (52.6 s)
+
+## split-measure, Firefox, VS Code, Calculator, 1
+    one visible tab, at rest for 4 s: 0 ms of processor, 5.3 MB
+    one visible tab, by the bar: 237 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 2 / 2 / 2
+      behind the pointer (ms): 19 / 24 / 37
+      between frames (ms): 16 / 22 / 31; processor of the product 312 ms, 5.3 MB; in place 23 ms after the release
+    3 visible tabs, at rest for 4 s: 16 ms of processor, 5.4 MB
+    3 visible tabs, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 19 / 23 / 26
+      between frames (ms): 16 / 21 / 23; processor of the product 391 ms, 5.6 MB; in place 25 ms after the release
+    3 visible tabs, by a separator: 208 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 18 / 29 / 31; processor of the product 62 ms, 5.5 MB; in place 27 ms after the release
+OK    split-measure (27.0 s)
+
+## split-measure, Firefox, VS Code, Calculator, 2
+    one visible tab, at rest for 4 s: 0 ms of processor, 5.3 MB
+    one visible tab, by the bar: 235 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 2 / 2 / 2
+      behind the pointer (ms): 19 / 25 / 37
+      between frames (ms): 16 / 24 / 27; processor of the product 391 ms, 5.3 MB; in place 32 ms after the release
+    3 visible tabs, at rest for 4 s: 16 ms of processor, 5.3 MB
+    3 visible tabs, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 19 / 25 / 39
+      between frames (ms): 16 / 21 / 22; processor of the product 562 ms, 5.5 MB; in place 27 ms after the release
+    3 visible tabs, by a separator: 230 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 28 / 32; processor of the product 78 ms, 5.5 MB; in place 21 ms after the release
+OK    split-measure (27.2 s)
+
+## split-measure, Firefox, VS Code, Calculator, 3
+    one visible tab, at rest for 4 s: 0 ms of processor, 5.3 MB
+    one visible tab, by the bar: 233 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 2 / 2 / 2
+      behind the pointer (ms): 19 / 24 / 44
+      between frames (ms): 16 / 22 / 36; processor of the product 469 ms, 5.3 MB; in place 23 ms after the release
+    3 visible tabs, at rest for 4 s: 16 ms of processor, 5.4 MB
+    3 visible tabs, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 19 / 24 / 36
+      between frames (ms): 16 / 21 / 23; processor of the product 672 ms, 5.5 MB; in place 19 ms after the release
+    3 visible tabs, by a separator: 221 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 28 / 31; processor of the product 94 ms, 5.5 MB; in place 31 ms after the release
+OK    split-measure (27.2 s)
+
+## split-measure, a test window and a Firefox playing a video
+    one visible tab, at rest for 4 s: 0 ms of processor, 5.4 MB
+    one visible tab, by the bar: 240 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 19 / 32 / 41
+      between frames (ms): 17 / 21 / 26; processor of the product 500 ms, 5.5 MB; in place 20 ms after the release
+    2 visible tabs, at rest for 4 s: 16 ms of processor, 5.5 MB
+    2 visible tabs, by the bar: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      behind the pointer (ms): 18 / 22 / 25
+      between frames (ms): 17 / 20 / 22; processor of the product 453 ms, 5.7 MB; in place 23 ms after the release
+    2 visible tabs, by a separator: 241 frames, with a hole in 0
+      width wrong by (px, middle / 95 % / worst): 0 / 0 / 0
+      between frames (ms): 17 / 20 / 22; processor of the product 156 ms, 5.7 MB; in place 23 ms after the release
+OK    split-measure (26.6 s)
