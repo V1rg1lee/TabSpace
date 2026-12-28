@@ -16,7 +16,8 @@ Tabs across applications, split view, Mission Control and Spaces for each screen
 <a href="#get-it"><b>Get it</b></a> · <a href="docs/QUICKSTART.md"><b>Quick start</b></a> · <a href="docs/USER_GUIDE.md"><b>User guide</b></a> · <a href="docs/KNOWN-ISSUES.md">Known issues</a> · <a href="#read-next">All the guides</a>
 </p>
 
-<!-- Languages: a line "English · Français…" goes here, only for the translated README that exist. See docs/i18n/TRANSLATION_TASK.md, "Links". -->
+<!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
+<!-- end of the languages -->
 
 ![Demonstration: a terminal dropped on a group becomes a tab, two tabs shown side by side, a window dragged to another Space in Mission Control, each of two screens changing Space alone, a saved workspace put back from the command palette](docs/images/tabspace.gif)
 

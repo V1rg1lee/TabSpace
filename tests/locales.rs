@@ -2,6 +2,9 @@
 //!
 //! `cargo test --test locales` is what the checks of a pull request run on every file of `locales`.
 
+#[path = "../examples/i18n/tool/mod.rs"]
+mod tool;
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -158,22 +161,37 @@ fn every_command_and_choice_has_its_texts() {
 }
 
 /// A draft may lack texts. A file that says it is complete may not. None may have a wrong line.
+/// What waits for a translator is only said here, so that English can change alone: `check --release` refuses it.
 #[test]
-fn every_language_of_the_project_is_ready_for_what_it_says() {
+fn no_translation_of_the_project_has_a_mistake() {
+    let (code, said) = tool::run(root(), &["check"]);
+    println!("{said}");
+    assert_eq!(code, 0, "{said}");
+}
+
+/// The program reads the files by itself. It must refuse nothing that the tool finds right.
+#[test]
+fn the_program_reads_every_language_of_the_project() {
     let mut all = Vec::new();
     files(&root().join("locales"), "lang", &mut all);
     assert!(all.iter().any(|p| p.ends_with("en.lang")));
+    let project = tool::project::Project::load(root()).expect("the languages of the project");
     let mut wrong = Vec::new();
     for p in all.iter().filter(|p| !p.ends_with("en.lang")) {
         let name = p.file_name().and_then(|n| n.to_str()).expect("a plain name");
+        let language = project.languages.iter().find(|l| name.strip_suffix(".lang") == Some(&l.code));
+        let language = language.expect("a language that the tool knows");
+        // An English text that was removed, or that has other values now: the program shows English, and the tool says so.
+        let waits = |line: &str| {
+            let key = line.split([':', ' ', '[']).next().unwrap_or_default();
+            use tool::project::Status::{Obsolete, Stale};
+            language.items.iter().any(|i| i.key == key && matches!(i.status, Stale | Obsolete))
+        };
         match tabspace::app::locales::read(p) {
             Err(why) => wrong.push(format!("{name}: {why}")),
-            Ok((c, r)) => {
+            Ok((_, r)) => {
                 println!("{name}: {} of {} texts, {} %", r.done, r.all, r.percent());
-                wrong.extend(r.wrong.iter().map(|f| format!("{name}: {f}")));
-                if c.head.complete {
-                    wrong.extend(r.missing.iter().map(|k| format!("{name}: {k} is missing in a complete file")));
-                }
+                wrong.extend(r.wrong.iter().filter(|f| !waits(&f.what)).map(|f| format!("{name}: {f}")));
             }
         }
         if name.starts_with("qps") {
@@ -290,31 +308,16 @@ fn manifest() -> (BTreeSet<String>, BTreeSet<String>) {
     (cells(first), cells(second))
 }
 
-/// What git calls this version of a document, whatever the ends of its lines here.
-fn version(document: &str) -> Option<String> {
-    let out =
-        std::process::Command::new("git").current_dir(root()).args(["hash-object", "--", document]).output().ok()?;
-    out.status.success().then(|| String::from_utf8_lossy(&out.stdout).trim().to_owned())
-}
-
-/// The English document and the version that the first line of a translated page names.
-fn origin(text: &str) -> Option<(&str, &str)> {
-    let line = text.lines().next()?.strip_prefix("<!-- Translation of ")?;
-    let (document, rest) = line.split_once(", version ")?;
-    let version = rest.strip_suffix(". The English page prevails. -->")?;
-    (version.len() >= 7 && version.chars().all(|c| c.is_ascii_hexdigit())).then_some((document, version))
-}
-
-/// A page that is behind is only reported: a correction of the English text must not wait for eight languages.
+/// The first line of a translated page is read by the tool, with the texts.
 #[test]
-fn translated_pages_say_which_english_text_they_follow() {
+fn every_document_is_in_the_list_or_translates_one_of_it() {
     let (translated, english) = manifest();
     let mut wrong = Vec::new();
     for name in translated.iter().chain(&english).filter(|n| !root().join(n).exists()) {
         wrong.push(format!("docs/i18n/MANIFEST.md: {name} does not exist"));
     }
     let readme = fs::read_to_string(root().join("README.md")).expect("the README");
-    for (name, text) in documents() {
+    for (name, _) in documents() {
         let page = name.strip_prefix("docs/i18n/").and_then(|p| p.split_once('/'));
         let Some((code, page)) = page else {
             if !translated.contains(&name)
@@ -327,16 +330,6 @@ fn translated_pages_say_which_english_text_they_follow() {
         let source = if page == "README.md" { page.to_owned() } else { format!("docs/{page}") };
         if !translated.contains(&source) {
             wrong.push(format!("{name}: {source} is not a document to translate"));
-        }
-        match origin(&text) {
-            Some((of, from)) if of == source => match version(of) {
-                Some(now) if now.starts_with(from) => println!("{name}: up to date"),
-                Some(now) => println!("{name}: behind {of}, now {}. See: git diff {from} HEAD:{of}", &now[..12]),
-                None => println!("{name}: git did not answer"),
-            },
-            _ => wrong.push(format!(
-                "{name}: the first line must be <!-- Translation of {source}, version …. The English page prevails. -->"
-            )),
         }
         if !root().join(format!("locales/{code}.lang")).exists() {
             wrong.push(format!("{name}: there is no locales/{code}.lang"));
@@ -356,13 +349,8 @@ fn installer_texts(name: &str) -> BTreeMap<String, String> {
     lines.filter_map(|l| l.split_once('=')).map(|(k, v)| (k.to_owned(), v.to_owned())).collect()
 }
 
-/// `%1`, `%2`: what the installer puts in a text.
-fn marks(text: &str) -> BTreeSet<char> {
-    text.split('%').skip(1).filter_map(|p| p.chars().next()).filter(char::is_ascii_digit).collect()
-}
-
 #[test]
-fn the_installer_speaks_every_complete_language() {
+fn the_installer_uses_its_texts_and_knows_its_languages() {
     let script = fs::read_to_string(root().join("installer/tabspace.iss")).expect("the script of the installer");
     let english = installer_texts("en.isl");
     let mut wrong = Vec::new();
@@ -381,26 +369,6 @@ fn the_installer_speaks_every_complete_language() {
         }
         if !root().join(format!("locales/{code}.lang")).exists() {
             wrong.push(format!("{name}: there is no locales/{code}.lang"));
-        }
-        let texts = installer_texts(name);
-        for (key, reference) in &english {
-            match texts.get(key) {
-                None => wrong.push(format!("{name}: {key} is missing")),
-                Some(t) if t.is_empty() => wrong.push(format!("{name}: {key} is empty")),
-                Some(t) if marks(t) != marks(reference) => wrong.push(format!("{name}: {key} must keep %1")),
-                _ => {}
-            }
-        }
-        wrong.extend(texts.keys().filter(|k| !english.contains_key(*k)).map(|k| format!("{name}: {k} is not known")));
-        println!("{name}: {} of {} texts", texts.len(), english.len());
-    }
-    let mut languages = Vec::new();
-    files(&root().join("locales"), "lang", &mut languages);
-    for p in languages {
-        let complete = fs::read_to_string(&p).is_ok_and(|t| t.lines().any(|l| l == "@state = complete"));
-        let code = p.file_stem().and_then(|s| s.to_str()).expect("a plain name");
-        if complete && !names.contains(&format!("{code}.isl")) {
-            wrong.push(format!("{code} is complete, but installer/languages/{code}.isl is missing"));
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
