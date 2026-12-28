@@ -5,29 +5,34 @@ Ten minutes, from the download to your first group. No knowledge of programming 
 ## What you need
 
 - **Windows 11, 64 bits**, on an Intel or AMD processor. Windows 10 and ARM were not tried.
-- Nothing else: no installation, no administrator rights, no Visual C++ package, no account.
+- Nothing else: no administrator rights, no Visual C++ package, no account.
 
 TabSpace is an **alpha, tried on one computer**. Save your work before the first try, and read the [known issues](KNOWN-ISSUES.md).
 
 ## 1. Download
 
 <!-- before the release -->
-> **Not published yet.** The first archive will be on the page below. Until then, TabSpace can only be [built from its source](../README.md#get-it).
+> **Not published yet.** The first version will be on the page below. Until then, TabSpace can only be [built from its source](../README.md#get-it).
 <!-- end -->
 
-1. Open the [releases](https://github.com/V1rg1lee/TabSpace/releases) and take `TabSpace-<version>-win-x64.zip` and `SHA256SUMS.txt`. The project publishes its archives nowhere else.
-2. **Check the archive.** In its folder, right-click an empty place > **Open in Terminal**, then:
+1. Open the [releases](https://github.com/V1rg1lee/TabSpace/releases). The project publishes its files nowhere else. Take `SHA256SUMS.txt` and one of these, with the same programs inside:
+   - `TabSpace-<version>-win-x64-setup.exe`, the **installer**, for most people;
+   - `TabSpace-<version>-win-x64-portable.zip`, the **portable** edition, which installs nothing. [Which one?](INSTALL.md)
+2. **Check the file.** In its folder, right-click an empty place > **Open in Terminal**, then:
 
    ```powershell
-   Get-FileHash .\TabSpace-*.zip
+   Get-FileHash .\TabSpace-*
    ```
 
-   The result must be the one of `SHA256SUMS.txt`, capital letters aside. If it is not, delete the archive.
-3. Right-click the archive > **Extract All…**, in a folder of your own such as `Documents\TabSpace`. Not in `Program Files`: TabSpace writes its settings beside itself.
+   The result must be the one of `SHA256SUMS.txt`, capital letters aside. If it is not, delete the file.
+3. Portable edition only: right-click the archive > **Extract All…**, in a folder of your own such as `Documents\TabSpace`. Not in `Program Files`: TabSpace writes its settings beside itself.
 
 ## 2. Start
 
-Double-click `tabspace.exe`. An icon appears near the clock, sometimes behind the arrow `^`. Drag it out of there to keep it in sight.
+- **Installer**: double-click it, and follow the pages. Keep **Standard** if you hesitate: everything can be changed later.
+- **Portable**: double-click `tabspace.exe` in the folder you extracted.
+
+An icon appears near the clock, sometimes behind the arrow `^`. Drag it out of there to keep it in sight.
 
 **Windows may warn about an unknown publisher**, since the program is not signed. If the check above was right, choose **More info**, then **Run anyway**. If your computer refuses
 without a choice (Smart App Control, or a rule of your company), TabSpace cannot run there. Do not turn a protection of Windows off for it.
@@ -37,7 +42,7 @@ without a choice (Smart App Control, or a rule of your company), TabSpace cannot
 | To | Do |
 |---|---|
 | Put every window back and quit | **`Ctrl+Alt+Shift+Q`**, or icon > **Restore everything and quit** |
-| The same when nothing answers | double-click `restore-windows.cmd`, beside `tabspace.exe` |
+| The same when nothing answers | Start menu > **Put my windows back (TabSpace)**, or `restore-windows.cmd` beside `tabspace.exe` |
 
 Your applications stay open in both cases. More: [Recovery](RECOVERY.md).
 
@@ -76,15 +81,15 @@ They are in the menu of the icon. [What each one does, and its limits](KNOWN-ISS
 
 ## Remove it
 
-1. Turn off **Start with Windows** in the menu, if you turned it on.
-2. Quit with `Ctrl+Alt+Shift+Q`.
-3. Delete the folder. Your settings and workspaces are in it, in `state`: keep a copy if you may come back.
+- **Installed**: Windows **Settings > Apps > Installed apps > TabSpace > Uninstall**. It asks whether to delete your settings too.
+- **Portable**: turn off **Start with Windows** in the menu if you turned it on, quit with `Ctrl+Alt+Shift+Q`, then delete the folder. Your settings and workspaces are in it, in `state`: keep a copy if
+  you may come back.
 
-Nothing else remains in Windows.
+[More](INSTALL.md#remove)
 
 ## Something is wrong
 
-Read [Recovery](RECOVERY.md) for windows out of sight, then [report it](https://github.com/V1rg1lee/TabSpace/issues/new/choose): what you did last, the version (the name of the
-archive), and what you saw. No personal screenshot, no title of a document.
+Read [Recovery](RECOVERY.md) for windows out of sight, then [report it](https://github.com/V1rg1lee/TabSpace/issues/new/choose): what you did last, the version (in the name of the
+file), and what you saw. No personal screenshot, no title of a document.
 
 Next: [User guide](USER_GUIDE.md)

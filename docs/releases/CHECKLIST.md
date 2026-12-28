@@ -7,15 +7,16 @@ Each step that others can see needs the explicit approval of the owner: the merg
 3. The languages: each one that says `@state = complete` was [looked at in the program](../../TRANSLATING.md#looking-at-the-result): Mission Control, switcher, menus, narrow pages.
    One that was not goes back to `draft`, without a link in `README.md`, or the changelog says that it was not seen. No translated page is behind:
    `cargo test --test locales -- --nocapture`.
-4. `.\pack.ps1 -From <folder of these executables> -To <folder of the release>`. It builds nothing, and refuses executables of another version, with a path of the computer, or that
+4. `scripts\package-release.ps1 -From <folder of these executables> -To <folder of the release>`. It builds nothing, and refuses executables of another version, with a path of the computer, or that
    need the C runtime. It takes the complete languages, their guides, and leaves out the blocks marked `before the release`. A language or a document added after the validation only needs
    this step: **the executables are not built again**, and keep their SHA-256.
-5. Extract the archive in an empty folder. The SHA-256 of the two executables are those of step 2. TabSpace starts, gathers two windows, and quits.
+5. The workflow *Installer* passed on this source. In an account or a computer without TabSpace, the installer is run by hand, in each language: pages, installation, removal.
+   Extract the archive in an empty folder. The SHA-256 of the two executables are those of step 2. TabSpace starts, gathers two windows, and quits.
 6. **Approval**, then: pull request, check `checks` green, merge into `main`.
 7. The commit of `main` holds the same source as the validated one: `git diff <validated commit> origin/main -- src Cargo.toml Cargo.lock .cargo build.rs locales/en.lang ":!src/bin/bench"` says nothing.
 8. **Approval**, then: tag `v<version>` on this commit. A pushed tag can no longer be moved.
-9. **Approval**, then: release on GitHub from this tag, marked **pre-release** for an alpha, with the notes of this folder, the archive and `SHA256SUMS.txt`.
-10. Download the archive from GitHub and compare its SHA-256. Open the links of its `README.md`: they lead to the tag.
+9. **Approval**, then: release on GitHub from this tag, marked **pre-release** for an alpha, with the notes of this folder, the installer, the portable archive and `SHA256SUMS.txt`.
+10. Download both from GitHub and compare their SHA-256. Open the links of its `README.md`: they lead to the tag.
 11. Remove "candidate, not released" in `CHANGELOG.md`, the word "Draft" in the notes, the blocks `before the release` in every `README.md` and `QUICKSTART.md`, and "No executable is
     published yet" in `SECURITY.md`.
 

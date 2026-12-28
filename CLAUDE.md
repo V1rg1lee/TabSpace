@@ -10,7 +10,7 @@ names (variables, functions, types, modules, files), comments, documentation, te
 configuration keys, logs, error messages, user interface text, commit messages, branch names, pull requests,
 GitHub Actions workflows, release notes. English is the application's default language.
 
-Exceptions: the translations, `locales/<code>.lang` and `docs/i18n/<code>/`, see `TRANSLATING.md`. A new text of the interface goes in `locales/en.lang` and is asked for with
+Exceptions: the translations, `locales/<code>.lang`, `installer/languages/` and `docs/i18n/<code>/`, see `TRANSLATING.md`. A new text of the interface goes in `locales/en.lang` and is asked for with
 `tr!` or `trn!`; `cargo test --test locales` checks both.
 
 The only French otherwise is the conversation with the owner: explanations, summaries, questions and reports to them are
@@ -43,6 +43,7 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
 cargo test --test locales   # languages and links between documents
 .\build.ps1            # optimized build, executables copied here
+scripts\package-release.ps1 -From <folder> -To <folder>   # archive and installer of executables already built
 .\run-tests.ps1 quick  # scenarios on real windows; do not touch the mouse
 ```
 
@@ -62,6 +63,7 @@ The build folder needs a short path (`CARGO_TARGET_DIR`), otherwise the linker f
 
 - Restarting or stopping Explorer: the RustyFiles dock prevents it from coming back on its own.
 - Changing touchpad settings without approval.
+- Installing or removing TabSpace: `tests/installer.ps1` runs on a machine of GitHub only (workflow *Installer*).
 - Stopping an application the test did not start. The bench refuses to click outside its own windows.
 
 ## Testing policy

@@ -21,6 +21,8 @@ the text. The delivered one only corrects it, and passed the chosen scenarios be
 | VS Code twice and the terminal of Git, with storage of their own | delivered | `endurance` 2 out of 2, `local-endurance` 2 out of 2, `space-apps` passed: 413 actions, 12 forced stops, no window lost. The storage of the user was not written |
 | Measures against 0.6.0 | delivered | [no difference seen, but 0.2 to 0.3 MB of memory](BENCHMARKS.md#languages-061-alpha1) |
 | The archive extracted in an empty folder, started, two windows grouped, given back, quit | delivered | passed, without the tools of development in the path. **Not tried on another computer** |
+| The installer: installation, update with grouped windows, TabSpace that does not answer, crash of both processes, removal, portable copy beside, account without rights, every page | the same source, **built on a machine of GitHub**, Windows Server 2025, one screen | passed. Not tried by a person on Windows 11 |
+| The programs taken out of the installer made here | delivered | same SHA-256 |
 | Virtual machine, screen unplugged | | **simulated only** |
 | `mission-real`, `workspace-real`, `upgrade` on the delivered one, measures of the switcher, the palette and WindowTabs | | **not run** |
 
@@ -28,7 +30,7 @@ the text. The delivered one only corrects it, and passed the chosen scenarios be
   clicks, as a user does.
 - `space-navigator`: at its end, the scenario could not name the Space just made. Twice right again on the same executable, and once on the delivered one. Cause not established.
 
-After this validation, only documents, pictures, tests and tools changed: README, animation, quick start, list and task of the translations. The executables are the same.
+After this validation, only documents, pictures, tests, tools and the installer changed. The executables are the same.
 
 **Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
 time in three on quick builds, with the engine of 0.5.3 too). Both passed here. Their causes are not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.

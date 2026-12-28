@@ -6,8 +6,9 @@ An alpha: tried on **one computer** (Windows 11 build 26300, two screens at 120 
 
 | | |
 |---|---|
-| Unsigned program | SmartScreen warns at the first start. There is no certificate |
+| Unsigned program | the installer and TabSpace itself: SmartScreen may warn at the first start, and Smart App Control may refuse them. There is no certificate |
 | Applications run as administrator | Windows does not let TabSpace move them: they are left out |
+| Installer | tried on machines of GitHub (Windows Server 2025, one screen) with test windows, not yet by a person on Windows 11 |
 | Windows 10, ARM, other builds of Windows 11 | not tried |
 | Real restart of Windows with groups to form again | not tried |
 | An update of Windows | moving a group to another Space relies on undocumented parts of Windows. If they change, this stops, and the tabs go on |

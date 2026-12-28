@@ -84,7 +84,7 @@ No large function is added. The steps come one after the other, and 0.6.1 itself
    anything to install first.
 2. **0.6.1-alpha.0, ready for languages** (step inside the project, not published): every text in one file, languages added without compiling, a check for translators, guides that
    can be translated. [How](TRANSLATING.md).
-3. **0.6.1-alpha.1, first public alpha** (candidate): a portable archive, a quick start, a recovery guide, known issues, notices of licenses. In English.
+3. **0.6.1-alpha.1, first public alpha** (candidate): an installer and a portable archive, a quick start, a recovery guide, known issues, notices of licenses. In English.
 4. **0.6.1**: after what the alphas teach.
 
 Left for later: an interface mirrored for languages written from right to left, names of keys in the language of the user.
@@ -101,8 +101,8 @@ What the users of the alphas report comes first. The deferred functions above ar
 
 ## 0.9.0: Polish, Accessibility and Distribution
 
-Each tab and each card readable by Narrator (UI Automation): today the bar has one text, and only the selected element of Mission Control is read. Signature, clean installation and
-update. Not needed for 1.0: everything that WindowTabs does.
+Each tab and each card readable by Narrator (UI Automation): today the bar has one text, and only the selected element of Mission Control is read. Signature, and updates that
+TabSpace proposes itself. Not needed for 1.0: everything that WindowTabs does.
 
 ## 1.0.0: Stable
 

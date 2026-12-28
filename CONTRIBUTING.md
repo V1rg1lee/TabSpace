@@ -51,6 +51,8 @@ The tests only touch windows that they opened themselves. Never weaken this prot
 
 `CLAUDE.md` holds the detailed guide used with Claude Code. Parts of it concern the computer of the owner only.
 
+The installer has its own [guide](installer/README.md) and its own test, which runs only on a machine of GitHub.
+
 ## Documents and pictures
 
 `cargo test --test locales` checks the links between documents, their headings, and that each new document is in the [list of what is translated](docs/i18n/MANIFEST.md) or not.

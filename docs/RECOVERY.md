@@ -9,7 +9,7 @@ there cannot be seen until it is brought back. TabSpace does it when it quits, a
 |---|---|---|
 | 1 | **`Ctrl+Alt+Shift+Q`** | every window goes back to its place, and TabSpace quits |
 | 2 | icon near the clock > **Restore everything and quit** | the same |
-| 3 | double-click **`restore-windows.cmd`**, or run `.\tabspace.exe restore` | the same, from outside. If TabSpace does not run any more, or does not answer within three seconds, the windows are put back from the recovery journal |
+| 3 | Start menu > **Put my windows back (TabSpace)** if it was installed, or double-click **`restore-windows.cmd`** in its folder, or run `.\tabspace.exe restore` | the same, from outside. If TabSpace does not run any more, or does not answer within three seconds, the windows are put back from the recovery journal |
 | 4 | end `tabspace.exe` in the Task Manager (`Ctrl+Shift+Esc`) | a second process, the guardian, puts the windows back within a few seconds |
 | 5 | start `tabspace.exe` again, then quit it | the start puts back what an abnormal end left |
 
@@ -28,6 +28,15 @@ An application whose program ended is no longer in the taskbar: it closed by its
 ## After a restart of the computer
 
 The windows of before are gone, as always. The groups you had are formed again when the same applications are open. To prevent it, put `regroup = no` in `state\settings.txt`.
+
+## The installer or the uninstaller stopped
+
+It changes nothing until TabSpace has quit and every window is back. It says which of the two is missing:
+
+1. **TabSpace is still running**: steps 1, 2 and 4 above, then try again.
+2. **Some windows may not be back**: step 3 or 5, then try again. If the message returns, look at your windows as in the previous part. If they are all there, rename `state\journal.txt`, then try again.
+
+Do not delete the folder of TabSpace while a window is out of sight: it holds what brings it back.
 
 ## Settings that prevent a start
 

@@ -2,7 +2,7 @@
 
 ## 0.6.1-alpha.1 (candidate, not released)
 
-First version meant to be given to others, as a portable archive.
+First version meant to be given to others, with an installer or as a portable archive.
 
 ### Languages
 
@@ -20,6 +20,9 @@ First version meant to be given to others, as a portable archive.
 
 ### Distribution
 
+- **An installer**, for one user and without administrator rights: folder, starting point (Standard or Enhanced), shortcuts, start with Windows. An update keeps the settings and asks nothing again; a removal
+  puts the windows back first, and keeps the settings unless told otherwise. [Install, update, remove](docs/INSTALL.md).
+- The portable archive stays, with the same programs. Its name now ends with `-portable.zip`.
 - Nothing to install first: the C runtime is inside the executables. Until 0.6.0 they needed `VCRUNTIME140.dll`, which a new Windows does not have.
 - [Quick start](docs/QUICKSTART.md), [user guide](docs/USER_GUIDE.md), [known issues](docs/KNOWN-ISSUES.md), [notices](THIRD-PARTY-NOTICES.txt) of the components of others.
 

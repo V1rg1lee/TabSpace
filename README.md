@@ -27,7 +27,7 @@ its documentation move, resize and change Space as one. You then find any of the
 
 - **Your windows stay ordinary windows.** Nothing is injected into them, attached to another program, or run as administrator. Quit TabSpace, and they go back to their place.
 - **It is light.** One Rust program of 2 MB, about 7 MB of private memory with a group, and no measurable work at rest. [Figures](#light-with-figures).
-- **It keeps to itself.** No installation, no account, no network code, no telemetry.
+- **It keeps to itself.** No administrator rights, no account, no network code, no telemetry. A portable edition needs no installation.
 
 > **Alpha.** Tried on one computer only. Learn the way out first: **`Ctrl+Alt+Shift+Q`** puts every window back and quits.
 > Then read the [known issues](docs/KNOWN-ISSUES.md).
@@ -37,11 +37,15 @@ its documentation move, resize and change Space as one. You then find any of the
 You need Windows 11, 64 bits. No administrator rights and no other component.
 
 <!-- before the release -->
-> **Not published yet.** The first archive, 0.6.1-alpha.1, is being prepared. Until then, build it from the source, below.
+> **Not published yet.** The first version, 0.6.1-alpha.1, is being prepared. Until then, build it from the source, below.
 <!-- end -->
 
-**Archive.** Take `TabSpace-<version>-win-x64.zip` from the [releases](https://github.com/V1rg1lee/TabSpace/releases), extract it in a folder of your own, and start `tabspace.exe`.
-The [quick start](docs/QUICKSTART.md) goes through each step, with the check of the file and the warning of Windows about programs that are not signed.
+From the [releases](https://github.com/V1rg1lee/TabSpace/releases), one of two files, with the same programs inside:
+
+- **Installer**, `TabSpace-<version>-win-x64-setup.exe`: for you only, with shortcuts, the options you choose, updates that keep your settings, and a clean removal.
+- **Portable**, `TabSpace-<version>-win-x64-portable.zip`: extract it in a folder of your own, and start `tabspace.exe`.
+
+Neither is signed yet, so Windows may warn about an unknown publisher. The [quick start](docs/QUICKSTART.md) goes through each step, with the check of the file. [Which one, updates, removal](docs/INSTALL.md)
 
 **Source.** With Git, Rust 1.88 or later and the C++ tools of Visual Studio:
 
@@ -52,7 +56,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 .\tabspace.exe
 ```
 
-An icon appears near the clock. To remove TabSpace, quit it and delete its folder.
+An icon appears near the clock.
 
 ## What it does
 
@@ -156,7 +160,7 @@ Read them with care. They come from an earlier version, not from 0.6.1-alpha.1, 
 
 | To use it | |
 |---|---|
-| Begin | [Quick start](docs/QUICKSTART.md) · [User guide](docs/USER_GUIDE.md) · [Recovery](docs/RECOVERY.md) · [Known issues](docs/KNOWN-ISSUES.md) |
+| Begin | [Quick start](docs/QUICKSTART.md) · [Install, update, remove](docs/INSTALL.md) · [User guide](docs/USER_GUIDE.md) · [Recovery](docs/RECOVERY.md) · [Known issues](docs/KNOWN-ISSUES.md) |
 | Arrange | [Tabs](docs/TABS.md) · [Split view](docs/LAYOUTS.md) · [Workspaces and rules](docs/WORKSPACES.md) · [Spaces of the screens](docs/SCREEN-SPACES.md) · [Virtual machines](docs/VIRTUAL-MACHINES.md) |
 | Control | [Commands](docs/COMMANDS.md) · [Shortcuts, corners, edges](docs/INPUTS.md) · [Touchpad](docs/GESTURES.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Command line](docs/CLI.md) |
 
