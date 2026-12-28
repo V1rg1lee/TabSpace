@@ -16,7 +16,7 @@ namespace Film {
         static readonly Color Slow = Color.FromArgb(0xf0, 0x9a, 0x4a), Fast = Color.FromArgb(0x4f, 0xd6, 0xb4), Dim = Color.FromArgb(0xa9, 0xb6, 0xd0);
         static readonly double[] Months = { 0.42, 0.55, 0.48, 0.70, 0.81, 0.95 };
 
-        public static void Write(string path) { Maker.Mp4(path, Frames(), W, H, Rate, 6000000); }
+        public static void Write(string path) { Maker.Mp4(path, Frames(), W, H, Rate, 80); }
 
         static IEnumerable<Bitmap> Frames() {
             for (int i = 0; i < 2 * Part * Rate; i++) {
