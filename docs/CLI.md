@@ -20,6 +20,9 @@
 | `command check NAME [TARGET]` | whether it could run now, and why not. Changes nothing |
 | `command run NAME [TARGET]` | runs it. `tabs next` is short for `command run tabs.next` |
 | `tabs list`, `groups list`, `spaces list`, `workspaces list` | what there is |
+| `language list` | languages that were found, and how far they are translated |
+| `language check FILE` | what is wrong or missing in a [language file](../TRANSLATING.md). Code 1 if a line is wrong, or if a file that says it is complete is not |
+| `language new CODE FORMS NAME` | writes a file to translate in the present folder, never over another one |
 
 A target is a name, a number of the list, or `id:` and an identifier of the list. A name that fits several things is refused.
 
@@ -45,7 +48,10 @@ screen is the one that [the option](SCREEN-SPACES.md#use) says.
 | 4 | no answer in time: the command may still have run |
 | 5 | `--yes` is missing |
 
-With `--json`, a command answers `{"result": "done", "message": "…"}`. `command list` and `command help` work without TabSpace.
+With `--json`, a command answers `{"result": "done", "message": "…"}`. `command list`, `command help` and `language` work without TabSpace.
+
+**Languages.** What is meant to be read follows the language of TabSpace. What a program reads does not: the words above, the names of commands, the codes, the heads of the
+lists, and every answer with `--json`, which stays in English.
 
 ## Safety
 

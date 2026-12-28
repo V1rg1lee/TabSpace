@@ -15,20 +15,20 @@ const EXTENSION: &str = "tabspace";
 ///
 /// Returns when the dialog closes: never call it from the thread that draws.
 pub fn program() -> Option<PathBuf> {
-    dialog("Program (*.exe)\0*.exe\0", "exe", "Choose a program", None)
+    dialog("Program (*.exe)\0*.exe\0", "exe", tr!("files.program"), None)
 }
 
 /// Asks the user for a workspace to open, or for a place to write one under the name `save`. `None` if they give up.
 ///
 /// Returns when the dialog closes: never call it from the thread that draws.
 pub fn ask(save: Option<&str>) -> Option<PathBuf> {
-    let title = if save.is_some() { "Export a workspace" } else { "Import a workspace" };
+    let title = if save.is_some() { tr!("files.export") } else { tr!("files.import") };
     dialog(&format!("TabSpace workspace (*.{EXTENSION})\0*.{EXTENSION}\0"), EXTENSION, title, save)
 }
 
 /// Asks the user for an icon file. `None` if they give up. Same warning.
 pub fn icon() -> Option<PathBuf> {
-    dialog("Icon (*.ico)\0*.ico\0", "ico", "Choose an icon for the group", None)
+    dialog("Icon (*.ico)\0*.ico\0", "ico", tr!("files.icon"), None)
 }
 
 fn dialog(filter: &str, extension: &str, title: &str, save: Option<&str>) -> Option<PathBuf> {

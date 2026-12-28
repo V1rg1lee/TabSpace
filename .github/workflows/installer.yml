@@ -1,0 +1,56 @@
+# Installer and archive, made and tried on a machine that is thrown away: installed, updated, removed. Nothing is published,
+# and the programs built here are only for this test: those of a release are packed as they were validated, with
+# scripts/package-release.ps1.
+name: Installer
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['installer/**', 'scripts/**', 'package/**', 'tests/installer*.ps1', 'locales/**', '.github/workflows/installer.yml']
+  push:
+    branches: ['feat/**', 'fix/**', 'docs/**']
+    paths: ['installer/**', 'scripts/**', 'package/**', 'tests/installer*.ps1', 'locales/**', '.github/workflows/installer.yml']
+
+concurrency:
+  group: installer-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [files, wizard]
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable build --locked --release
+      - name: Inno Setup, at the version of installer/README.md
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe -OutFile $env:RUNNER_TEMP\inno.exe -UseBasicParsing
+          if ((Get-FileHash $env:RUNNER_TEMP\inno.exe).Hash -ne '9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732') { throw 'Not the expected file.' }
+          Start-Process $env:RUNNER_TEMP\inno.exe '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ALLUSERS' -Wait
+      - name: Archive and installer
+        run: tests\installer-inputs.ps1 -Built target\release -To $env:RUNNER_TEMP\made
+      - name: Install, update, remove
+        run: |
+          $m = "$env:RUNNER_TEMP\made"
+          tests\installer.ps1 -Setup (Get-Item $m\real\*-setup.exe) -Next (Get-Item $m\next\*-setup.exe) -Speaking (Get-Item $m\speaking\*-setup.exe) -Programs target\release -Out $env:RUNNER_TEMP\seen -Part ${{ matrix.part }}
+      - name: Logs and pictures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: seen-${{ matrix.part }}
+          path: ${{ runner.temp }}/seen
+          retention-days: 5

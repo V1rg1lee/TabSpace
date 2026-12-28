@@ -3,6 +3,7 @@
 //! This is data without any function. The shortcuts, the menus, the palette, the command line, the corners, the edges and
 //! the gestures all name a command from this table, and `app/run.rs` is the only place that knows how to do it.
 
+use super::text;
 use std::fmt;
 
 /// Where a command is listed. The order is that of the lists.
@@ -34,19 +35,27 @@ impl Category {
         Self::Settings,
         Self::Application,
     ];
-    pub const fn title(self) -> &'static str {
+    /// Its text in the language files.
+    pub const fn key(self) -> &'static str {
         match self {
-            Self::Tabs => "Tabs",
-            Self::Groups => "Groups",
-            Self::Layout => "Layout",
-            Self::Spaces => "Spaces",
-            Self::Workspaces => "Workspaces",
-            Self::Navigation => "Navigation",
-            Self::Windows => "Windows",
-            Self::Appearance => "Appearance",
-            Self::Settings => "Settings",
-            Self::Application => "Application",
+            Self::Tabs => "category.tabs",
+            Self::Groups => "category.groups",
+            Self::Layout => "category.layout",
+            Self::Spaces => "category.spaces",
+            Self::Workspaces => "category.workspaces",
+            Self::Navigation => "category.navigation",
+            Self::Windows => "category.windows",
+            Self::Appearance => "category.appearance",
+            Self::Settings => "category.settings",
+            Self::Application => "category.application",
         }
+    }
+    /// Never changes with the language: the command line reads it.
+    pub fn name(self) -> &'static str {
+        self.key().trim_start_matches("category.")
+    }
+    pub fn title(self) -> &'static str {
+        text::text(self.key())
     }
 }
 
@@ -67,23 +76,39 @@ pub enum Takes {
     Workspace,
     /// One of the applications that the "+" button offers.
     Application,
-    /// One of these words. Each one comes with its text.
+    /// One of these words. Each one comes with the key of its text.
     Word(&'static [(&'static str, &'static str)]),
 }
 
 impl Takes {
-    /// Name of what is expected, for a person.
-    pub const fn title(self) -> &'static str {
+    /// One word for what is expected: end of the keys of the texts that speak of it.
+    pub const fn kind(self) -> &'static str {
         match self {
             Self::Nothing => "",
-            Self::Place => "tab number",
+            Self::Place => "place",
             Self::Tab => "tab",
             Self::Group | Self::OtherGroup => "group",
-            Self::Space | Self::ScreenSpace => "Space",
+            Self::Space | Self::ScreenSpace => "space",
             Self::Workspace => "workspace",
             Self::Application => "application",
             Self::Word(_) => "choice",
         }
+    }
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Nothing => "",
+            Self::Place => "target.place",
+            Self::Tab => "target.tab",
+            Self::Group | Self::OtherGroup => "target.group",
+            Self::Space | Self::ScreenSpace => "target.space",
+            Self::Workspace => "target.workspace",
+            Self::Application => "target.application",
+            Self::Word(_) => "target.choice",
+        }
+    }
+    /// Name of what is expected, for a person.
+    pub fn title(self) -> &'static str {
+        text::text(self.key())
     }
 }
 
@@ -221,6 +246,7 @@ ids!(
     ToggleAltTab,
     ToggleTaskbar,
     NoIntegration,
+    Language,
     ForgetRecent,
     Quit,
 );
@@ -232,11 +258,6 @@ pub struct Command {
     /// Never changes from one version to the next: shortcuts and scripts use it.
     pub name: &'static str,
     pub category: Category,
-    pub title: &'static str,
-    /// One sentence that adds something to the title.
-    pub about: &'static str,
-    /// Other words that find it.
-    pub words: &'static str,
     pub takes: Takes,
     pub needs: Needs,
     pub care: Care,
@@ -252,14 +273,11 @@ pub struct Command {
     pub shortcut: &'static str,
 }
 
-const fn new(id: Id, name: &'static str, category: Category, title: &'static str, about: &'static str) -> Command {
+const fn new(id: Id, name: &'static str, category: Category) -> Command {
     Command {
         id,
         name,
         category,
-        title,
-        about,
-        words: "",
         takes: Takes::Nothing,
         needs: Needs::Nothing,
         care: Care::Free,
@@ -272,8 +290,24 @@ const fn new(id: Id, name: &'static str, category: Category, title: &'static str
 }
 
 impl Command {
-    const fn words(self, words: &'static str) -> Self {
-        Self { words, ..self }
+    /// Key of one of its texts: `title`, `about` or `words`.
+    pub fn text_key(&self, what: &str) -> String {
+        format!("command.{}.{what}", self.name)
+    }
+    pub fn title(&self) -> &'static str {
+        text::text(&self.text_key("title"))
+    }
+    /// One sentence that adds something to the title.
+    pub fn about(&self) -> &'static str {
+        text::text(&self.text_key("about"))
+    }
+    /// Other words that find it. In another language, those of English find it too, and its English title.
+    pub fn words(&self) -> String {
+        let words = text::in_english(&self.text_key("words"));
+        if text::code() == "en" {
+            return words.to_owned();
+        }
+        format!("{} {} {words}", text::text(&self.text_key("words")), text::in_english(&self.text_key("title")))
     }
     const fn takes(self, takes: Takes) -> Self {
         Self { takes, ..self }
@@ -300,55 +334,56 @@ impl Command {
 }
 
 const COLORS: Takes = Takes::Word(&[
-    ("none", "No color"),
-    ("red", "Red"),
-    ("orange", "Orange"),
-    ("yellow", "Yellow"),
-    ("green", "Green"),
-    ("teal", "Teal"),
-    ("blue", "Blue"),
-    ("purple", "Purple"),
-    ("pink", "Pink"),
+    ("none", "choice.color.none"),
+    ("red", "choice.color.red"),
+    ("orange", "choice.color.orange"),
+    ("yellow", "choice.color.yellow"),
+    ("green", "choice.color.green"),
+    ("teal", "choice.color.teal"),
+    ("blue", "choice.color.blue"),
+    ("purple", "choice.color.purple"),
+    ("pink", "choice.color.pink"),
 ]);
 const ORDERS: Takes = Takes::Word(&[
-    ("application", "By application"),
-    ("application-down", "By application, from Z to A"),
-    ("name", "By name"),
-    ("name-down", "By name, from Z to A"),
-    ("use", "Last used first"),
-    ("use-down", "Last used last"),
+    ("application", "choice.sort.application"),
+    ("application-down", "choice.sort.application-down"),
+    ("name", "choice.sort.name"),
+    ("name-down", "choice.sort.name-down"),
+    ("use", "choice.sort.use"),
+    ("use-down", "choice.sort.use-down"),
 ]);
 const PLACES: Takes = Takes::Word(&[
-    ("default", "Same as the other bars"),
-    ("top", "On top"),
-    ("bottom", "At the bottom"),
-    ("left", "On the left"),
-    ("right", "On the right"),
+    ("default", "choice.side.default"),
+    ("top", "choice.side.top"),
+    ("bottom", "choice.side.bottom"),
+    ("left", "choice.side.left"),
+    ("right", "choice.side.right"),
 ]);
 const PICTURES: Takes = Takes::Word(&[
-    ("none", "No icon"),
-    ("active", "The application in front"),
-    ("application", "The present application, whichever is in front"),
-    ("tabspace", "TabSpace"),
-    ("work", "Work"),
-    ("code", "Code"),
-    ("web", "Web"),
-    ("mail", "Mail"),
-    ("files", "Files"),
-    ("music", "Music"),
-    ("game", "Game"),
-    ("study", "Study"),
-    ("star", "Star"),
-    ("home", "Home"),
-    ("file", "An icon file\u{2026}"),
+    ("none", "choice.icon.none"),
+    ("active", "choice.icon.active"),
+    ("application", "choice.icon.application"),
+    ("tabspace", "choice.icon.tabspace"),
+    ("work", "choice.icon.work"),
+    ("code", "choice.icon.code"),
+    ("web", "choice.icon.web"),
+    ("mail", "choice.icon.mail"),
+    ("files", "choice.icon.files"),
+    ("music", "choice.icon.music"),
+    ("game", "choice.icon.game"),
+    ("study", "choice.icon.study"),
+    ("star", "choice.icon.star"),
+    ("home", "choice.icon.home"),
+    ("file", "choice.icon.file"),
 ]);
 const DENSITIES: Takes = Takes::Word(&[
-    ("default", "Same as the other bars"),
-    ("normal", "Normal"),
-    ("compact", "Compact"),
-    ("icons", "Icons only"),
+    ("default", "choice.size.default"),
+    ("normal", "choice.size.normal"),
+    ("compact", "choice.size.compact"),
+    ("icons", "choice.size.icons"),
 ]);
-const THEMES: Takes = Takes::Word(&[("system", "Same as Windows"), ("light", "Light"), ("dark", "Dark")]);
+const THEMES: Takes =
+    Takes::Word(&[("system", "choice.theme.system"), ("light", "choice.theme.light"), ("dark", "choice.theme.dark")]);
 
 /// Every command.
 ///
@@ -358,218 +393,118 @@ const THEMES: Takes = Takes::Word(&[("system", "Same as Windows"), ("light", "Li
 pub const ALL: &[Command] = &{
     use Category::*;
     [
-    new(Id::NextTab, "tabs.next", Tabs, "Next tab", "Goes to the tab on the right, or below.")
-        .words("switch forward").needs(Needs::Group).repeats().key("next-tab", "Ctrl+Alt+Right"),
-    new(Id::PreviousTab, "tabs.previous", Tabs, "Previous tab", "Goes to the tab on the left, or above.")
-        .words("switch back").needs(Needs::Group).repeats().key("previous-tab", "Ctrl+Alt+Left"),
-    new(Id::LastTab, "tabs.last-used", Tabs, "Last used tab", "Goes back to the tab used before this one.")
-        .words("recent toggle").needs(Needs::Group).key("recent-tab", "none"),
-    new(Id::GoToTab, "tabs.go-to", Tabs, "Go to tab number", "Goes to a tab of this group by its place.")
-        .words("index position").takes(Takes::Place).needs(Needs::Group),
-    new(Id::ActivateTab, "tabs.activate", Tabs, "Go to a tab", "Goes to one tab, in any group and any Space.")
-        .words("find window switch").takes(Takes::Tab),
-    new(Id::MoveTabRight, "tabs.move-right", Tabs, "Move the tab right", "Exchanges the tab with the next one.")
-        .words("reorder down").needs(Needs::Group).repeats().key("move-tab-right", "Ctrl+Alt+Shift+Right"),
-    new(Id::MoveTabLeft, "tabs.move-left", Tabs, "Move the tab left", "Exchanges the tab with the previous one.")
-        .words("reorder up").needs(Needs::Group).repeats().key("move-tab-left", "Ctrl+Alt+Shift+Left"),
-    new(Id::ListTabs, "tabs.show-list", Tabs, "List the tabs", "Opens the list of the tabs of this group.")
-        .words("menu all").needs(Needs::Group).key("list-tabs", "Ctrl+Alt+Down"),
-    new(Id::TabMenu, "tabs.show-menu", Tabs, "Menu of the tab", "Opens the menu of the tab in use.")
-        .words("context").needs(Needs::Group).key("tab-menu", "none"),
-    new(Id::RenameTab, "tabs.rename", Tabs, "Name the tab", "Gives the tab a name of its own. The window keeps its title.")
-        .words("title label rename").needs(Needs::Group).key("rename-tab", "none"),
-    new(Id::PinTab, "tabs.pin", Tabs, "Pin or unpin the tab", "A pinned tab stays first, reduced to its icon.")
-        .words("keep unpin").needs(Needs::Group).key("pin-tab", "none"),
-    new(Id::ColorTab, "tabs.color", Tabs, "Color the tab", "Gives a color to the tab, or to the chosen ones.")
-        .words("tint").takes(COLORS).needs(Needs::Group),
-    new(Id::SortTabs, "tabs.sort", Tabs, "Sort the tabs", "Sorts the tabs of this group once. Pinned ones stay first.")
-        .words("order arrange").takes(ORDERS).needs(Needs::Group),
-    new(Id::SplitTabs, "tabs.new-group", Tabs, "New group with the chosen tabs", "Takes the chosen tabs out of this group, together.")
-        .words("split selected extract").needs(Needs::ChosenTabs),
-    new(Id::TabsToGroup, "tabs.move-to-group", Tabs, "Move the tab to a group", "Moves the tab, or the chosen ones, to another group of this Space.")
-        .words("transfer send selected").takes(Takes::OtherGroup).needs(Needs::Group),
-    new(Id::TabsToSpace, "tabs.move-to-space", Tabs, "Move the tab to a Space", "Moves the tab, or the chosen ones, to another Space.")
-        .words("transfer send selected desktop").takes(Takes::Space).needs(Needs::GroupAndSpaces).later(),
-    new(Id::TabsToNewSpace, "tabs.move-to-new-space", Tabs, "Move the tab to a new Space", "Creates a Space and moves the tab, or the chosen ones, there.")
-        .words("transfer send selected desktop create").needs(Needs::GroupAndSpaces).later(),
-    new(Id::DetachTab, "tabs.detach", Tabs, "Detach the tab", "The tab, or the chosen ones, become independent windows again.")
-        .words("ungroup remove selected").needs(Needs::Group),
-    new(Id::CloseTab, "tabs.close", Tabs, "Close the window", "Asks the application to close this window. It may offer to save.")
-        .words("exit").needs(Needs::Group).deliberate().later(),
-    new(Id::CloseChosen, "tabs.close-selected", Tabs, "Close the chosen tabs", "Asks each chosen window to close.")
-        .words("exit").needs(Needs::ChosenTabs).deliberate().later(),
-    new(Id::CloseOthers, "tabs.close-others", Tabs, "Close the other tabs", "Asks every other window of this group to close, except the pinned ones.")
-        .words("exit only").needs(Needs::Group).deliberate().later(),
+    new(Id::NextTab, "tabs.next", Tabs).needs(Needs::Group).repeats().key("next-tab", "Ctrl+Alt+Right"),
+    new(Id::PreviousTab, "tabs.previous", Tabs).needs(Needs::Group).repeats().key("previous-tab", "Ctrl+Alt+Left"),
+    new(Id::LastTab, "tabs.last-used", Tabs).needs(Needs::Group).key("recent-tab", "none"),
+    new(Id::GoToTab, "tabs.go-to", Tabs).takes(Takes::Place).needs(Needs::Group),
+    new(Id::ActivateTab, "tabs.activate", Tabs).takes(Takes::Tab),
+    new(Id::MoveTabRight, "tabs.move-right", Tabs).needs(Needs::Group).repeats().key("move-tab-right", "Ctrl+Alt+Shift+Right"),
+    new(Id::MoveTabLeft, "tabs.move-left", Tabs).needs(Needs::Group).repeats().key("move-tab-left", "Ctrl+Alt+Shift+Left"),
+    new(Id::ListTabs, "tabs.show-list", Tabs).needs(Needs::Group).key("list-tabs", "Ctrl+Alt+Down"),
+    new(Id::TabMenu, "tabs.show-menu", Tabs).needs(Needs::Group).key("tab-menu", "none"),
+    new(Id::RenameTab, "tabs.rename", Tabs).needs(Needs::Group).key("rename-tab", "none"),
+    new(Id::PinTab, "tabs.pin", Tabs).needs(Needs::Group).key("pin-tab", "none"),
+    new(Id::ColorTab, "tabs.color", Tabs).takes(COLORS).needs(Needs::Group),
+    new(Id::SortTabs, "tabs.sort", Tabs).takes(ORDERS).needs(Needs::Group),
+    new(Id::SplitTabs, "tabs.new-group", Tabs).needs(Needs::ChosenTabs),
+    new(Id::TabsToGroup, "tabs.move-to-group", Tabs).takes(Takes::OtherGroup).needs(Needs::Group),
+    new(Id::TabsToSpace, "tabs.move-to-space", Tabs).takes(Takes::Space).needs(Needs::GroupAndSpaces).later(),
+    new(Id::TabsToNewSpace, "tabs.move-to-new-space", Tabs).needs(Needs::GroupAndSpaces).later(),
+    new(Id::DetachTab, "tabs.detach", Tabs).needs(Needs::Group),
+    new(Id::CloseTab, "tabs.close", Tabs).needs(Needs::Group).deliberate().later(),
+    new(Id::CloseChosen, "tabs.close-selected", Tabs).needs(Needs::ChosenTabs).deliberate().later(),
+    new(Id::CloseOthers, "tabs.close-others", Tabs).needs(Needs::Group).deliberate().later(),
 
-    new(Id::NewGroup, "groups.new", Groups, "New group", "Opens the list of the windows that can be put together.")
-        .words("create merge windows picker").key("new-group", "Ctrl+Alt+G"),
-    new(Id::ActivateGroup, "groups.activate", Groups, "Go to a group", "Brings a group to the front, in any Space.")
-        .words("switch find").takes(Takes::Group),
-    new(Id::LastGroup, "groups.last-used", Groups, "Go to the last group", "Goes back to the group in use before this one.")
-        .words("previous recent back toggle"),
-    new(Id::TaskbarGroup, "groups.toggle-taskbar-grouping", Groups, "One taskbar button for the group, or one per window", "Only for this group, whatever the settings say.")
-        .words("explorer combine").needs(Needs::Group),
-    new(Id::NextGroup, "switcher.next-group", Navigation, "Next group", "Goes through the groups, always in the same order.")
-        .words("cycle forward"),
-    new(Id::PreviousGroup, "switcher.previous-group", Navigation, "Previous group", "Goes through the groups the other way.")
-        .words("cycle back"),
-    new(Id::AddWindows, "groups.add-windows", Groups, "Add windows to the group", "Opens the list of the windows that can join this group.")
-        .words("picker").needs(Needs::Group),
-    new(Id::OpenInGroup, "groups.open-application", Groups, "Open an application in the group", "Starts an application whose window becomes a tab.")
-        .words("launch start new plus").takes(Takes::Application).needs(Needs::Group).later(),
-    new(Id::RenameGroup, "groups.rename", Groups, "Name the group", "Gives this group a name.")
-        .words("title label rename").needs(Needs::Group),
-    new(Id::MergeGroup, "groups.merge", Groups, "Merge the group into another", "All the tabs of this group go to another group of this Space.")
-        .words("join combine").takes(Takes::OtherGroup).needs(Needs::Group),
-    new(Id::GroupToSpace, "groups.move-to-space", Groups, "Move the group to a Space", "Moves the whole group to another Space. If a window does not follow, all come back.")
-        .words("transfer send desktop").takes(Takes::Space).needs(Needs::GroupAndSpaces).later(),
-    new(Id::GroupToNewSpace, "groups.move-to-new-space", Groups, "Move the group to a new Space", "Creates a Space and moves this group there.")
-        .words("transfer send desktop create").needs(Needs::GroupAndSpaces).later(),
-    new(Id::OnTop, "groups.toggle-topmost", Groups, "Keep the group on top, or not", "The group stays above the windows of the other applications.")
-        .words("always pin above topmost").needs(Needs::Group),
-    new(Id::ColorGroup, "groups.color", Groups, "Color the group", "Gives a color to this group.")
-        .words("tint").takes(COLORS).needs(Needs::Group),
-    new(Id::GroupIcon, "groups.set-icon", Groups, "Icon of the group", "Shown in the bar, the switcher, Mission Control, the palette and the taskbar.")
-        .words("picture emblem logo").takes(PICTURES).needs(Needs::Group),
-    new(Id::Dissolve, "groups.dissolve", Groups, "Dissolve the group", "Every tab becomes an independent window again. Nothing is closed.")
-        .words("ungroup separate").needs(Needs::Group).undone_by(Id::Reform),
-    new(Id::Reform, "groups.restore-dissolved", Groups, "Restore the last dissolved group", "Puts together again the windows that are still open.")
-        .words("undo reform"),
+    new(Id::NewGroup, "groups.new", Groups).key("new-group", "Ctrl+Alt+G"),
+    new(Id::ActivateGroup, "groups.activate", Groups).takes(Takes::Group),
+    new(Id::LastGroup, "groups.last-used", Groups),
+    new(Id::TaskbarGroup, "groups.toggle-taskbar-grouping", Groups).needs(Needs::Group),
+    new(Id::NextGroup, "switcher.next-group", Navigation),
+    new(Id::PreviousGroup, "switcher.previous-group", Navigation),
+    new(Id::AddWindows, "groups.add-windows", Groups).needs(Needs::Group),
+    new(Id::OpenInGroup, "groups.open-application", Groups).takes(Takes::Application).needs(Needs::Group).later(),
+    new(Id::RenameGroup, "groups.rename", Groups).needs(Needs::Group),
+    new(Id::MergeGroup, "groups.merge", Groups).takes(Takes::OtherGroup).needs(Needs::Group),
+    new(Id::GroupToSpace, "groups.move-to-space", Groups).takes(Takes::Space).needs(Needs::GroupAndSpaces).later(),
+    new(Id::GroupToNewSpace, "groups.move-to-new-space", Groups).needs(Needs::GroupAndSpaces).later(),
+    new(Id::OnTop, "groups.toggle-topmost", Groups).needs(Needs::Group),
+    new(Id::ColorGroup, "groups.color", Groups).takes(COLORS).needs(Needs::Group),
+    new(Id::GroupIcon, "groups.set-icon", Groups).takes(PICTURES).needs(Needs::Group),
+    new(Id::Dissolve, "groups.dissolve", Groups).needs(Needs::Group).undone_by(Id::Reform),
+    new(Id::Reform, "groups.restore-dissolved", Groups),
 
-    new(Id::SplitAcross, "layout.split-left-right", Layout, "Show two tabs side by side", "The tab in use on the left, the last used one on the right, or the chosen tabs.")
-        .words("split view pane columns vertical tile").needs(Needs::Group),
-    new(Id::SplitDown, "layout.split-top-bottom", Layout, "Show two tabs one above the other", "The tab in use on top, the last used one below, or the chosen tabs.")
-        .words("split view pane rows horizontal tile").needs(Needs::Group),
-    new(Id::AddPane, "layout.add-pane", Layout, "Show another tab beside", "Chooses the tab to show beside the visible ones.")
-        .words("split view pane companion second").takes(Takes::Place).needs(Needs::Group),
-    new(Id::RemovePane, "layout.remove-pane", Layout, "Hide this pane", "The tab stays in the group, and the others take its room.")
-        .words("split view remove").needs(Needs::Group),
-    new(Id::CloseSplit, "layout.close-split", Layout, "Show one tab at a time", "Closes the split view. Every tab stays in the group.")
-        .words("split view pane end single unsplit").needs(Needs::Group),
-    new(Id::SwapPanes, "layout.swap-panes", Layout, "Swap the panes", "The pane in use changes places with the next one.")
-        .words("split view exchange").needs(Needs::Group),
-    new(Id::EqualPanes, "layout.equalize", Layout, "Give the panes the same size", "As a double click on a separator does.")
-        .words("split view equal balance half").needs(Needs::Group),
-    new(Id::RotatePanes, "layout.rotate", Layout, "Turn the split view", "From side by side to one above the other, and back.")
-        .words("pane orientation direction flip").needs(Needs::Group),
-    new(Id::NextPane, "layout.focus-next", Layout, "Next pane", "Gives the keyboard to the next visible tab.")
-        .words("split view focus switch").needs(Needs::Group).repeats(),
-    new(Id::PreviousPane, "layout.focus-previous", Layout, "Previous pane", "Gives the keyboard to the previous visible tab.")
-        .words("split view focus switch").needs(Needs::Group).repeats(),
-    new(Id::ExpandPane, "layout.toggle-expanded", Layout, "Expand the pane, or restore the split view", "The pane in use takes the whole group for a while.")
-        .words("zoom full maximize focus").needs(Needs::Group),
+    new(Id::SplitAcross, "layout.split-left-right", Layout).needs(Needs::Group),
+    new(Id::SplitDown, "layout.split-top-bottom", Layout).needs(Needs::Group),
+    new(Id::AddPane, "layout.add-pane", Layout).takes(Takes::Place).needs(Needs::Group),
+    new(Id::RemovePane, "layout.remove-pane", Layout).needs(Needs::Group),
+    new(Id::CloseSplit, "layout.close-split", Layout).needs(Needs::Group),
+    new(Id::SwapPanes, "layout.swap-panes", Layout).needs(Needs::Group),
+    new(Id::EqualPanes, "layout.equalize", Layout).needs(Needs::Group),
+    new(Id::RotatePanes, "layout.rotate", Layout).needs(Needs::Group),
+    new(Id::NextPane, "layout.focus-next", Layout).needs(Needs::Group).repeats(),
+    new(Id::PreviousPane, "layout.focus-previous", Layout).needs(Needs::Group).repeats(),
+    new(Id::ExpandPane, "layout.toggle-expanded", Layout).needs(Needs::Group),
 
-    new(Id::NextSpace, "spaces.next", Spaces, "Next Space", "Goes to the Space on the right.")
-        .words("desktop virtual switch").needs(Needs::Spaces).later(),
-    new(Id::PreviousSpace, "spaces.previous", Spaces, "Previous Space", "Goes to the Space on the left.")
-        .words("desktop virtual switch").needs(Needs::Spaces).later(),
-    new(Id::SwitchSpace, "spaces.switch", Spaces, "Go to a Space", "Goes to one Space.")
-        .words("desktop virtual").takes(Takes::Space).needs(Needs::Spaces).later(),
-    new(Id::NewSpace, "spaces.create", Spaces, "New Space", "Creates a Space and goes there.")
-        .words("desktop virtual add").needs(Needs::Spaces).later(),
-    new(Id::Navigator, "spaces.navigator", Spaces, "Navigate the Spaces", "Opens the small list of the Spaces and their groups.")
-        .words("desktop virtual list").key("spaces", "Ctrl+Alt+Up"),
+    new(Id::NextSpace, "spaces.next", Spaces).needs(Needs::Spaces).later(),
+    new(Id::PreviousSpace, "spaces.previous", Spaces).needs(Needs::Spaces).later(),
+    new(Id::SwitchSpace, "spaces.switch", Spaces).takes(Takes::Space).needs(Needs::Spaces).later(),
+    new(Id::NewSpace, "spaces.create", Spaces).needs(Needs::Spaces).later(),
+    new(Id::Navigator, "spaces.navigator", Spaces).key("spaces", "Ctrl+Alt+Up"),
 
-    new(Id::EnableScreenSpaces, "screen-spaces.enable", Spaces, "Give each screen its own Spaces", "Each screen changes alone. The virtual desktops of Windows stay as they are.")
-        .words("independent monitor display").undone_by(Id::DisableScreenSpaces),
-    new(Id::DisableScreenSpaces, "screen-spaces.disable", Spaces, "Turn the Spaces of the screens off", "Every window comes back. The Spaces and what they hold are remembered.")
-        .words("independent monitor display native").undone_by(Id::EnableScreenSpaces),
-    new(Id::NextScreenSpace, "screen-spaces.next", Spaces, "Next Space of the screen", "Only this screen changes, unless the screens are linked.")
-        .words("independent monitor display switch right"),
-    new(Id::PreviousScreenSpace, "screen-spaces.previous", Spaces, "Previous Space of the screen", "Only this screen changes, unless the screens are linked.")
-        .words("independent monitor display switch left"),
-    new(Id::SwitchScreenSpace, "screen-spaces.switch", Spaces, "Go to a Space of a screen", "The screen of this Space shows it. The others do not change.")
-        .words("independent monitor display").takes(Takes::ScreenSpace),
-    new(Id::NewScreenSpace, "screen-spaces.create", Spaces, "New Space on the screen", "Adds a Space to this screen and shows it.")
-        .words("independent monitor display add"),
-    new(Id::RenameScreenSpace, "screen-spaces.rename", Spaces, "Name the Space of the screen", "Gives a name to the Space that this screen shows.")
-        .words("independent monitor display title label"),
-    new(Id::RemoveScreenSpace, "screen-spaces.remove", Spaces, "Remove a Space of a screen", "Only an empty Space can be removed, and a screen keeps at least one.")
-        .words("independent monitor display delete close").takes(Takes::ScreenSpace),
-    new(Id::ScreenSpaceRight, "screen-spaces.move-right", Spaces, "Move the Space of the screen right", "Exchanges the Space that this screen shows with the next one.")
-        .words("independent monitor display reorder"),
-    new(Id::ScreenSpaceLeft, "screen-spaces.move-left", Spaces, "Move the Space of the screen left", "Exchanges the Space that this screen shows with the previous one.")
-        .words("independent monitor display reorder"),
-    new(Id::GroupToScreenSpace, "screen-spaces.move-group", Spaces, "Move the group to a Space of a screen", "The whole group goes there, with its layout.")
-        .words("independent monitor display send transfer").takes(Takes::ScreenSpace).needs(Needs::Group),
-    new(Id::WindowToScreenSpace, "screen-spaces.move-window", Spaces, "Move the window to a Space of a screen", "The window in use goes there, with its group if it has one.")
-        .words("independent monitor display send transfer application").takes(Takes::ScreenSpace),
-    new(Id::Everywhere, "screen-spaces.toggle-everywhere", Spaces, "Keep the window whatever the Space, or not", "The window in use, or its group, stays when its screen changes.")
-        .words("independent monitor display sticky all always visible"),
-    new(Id::LinkScreens, "screen-spaces.toggle-linked", Spaces, "Link the screens, or not", "Linked, all the screens go to the Space of the same place together.")
-        .words("independent monitor display together"),
-    new(Id::SpacesGoBack, "screen-spaces.go-back", Spaces, "Take the Spaces back to their screen", "For a screen that is plugged in again: its Spaces waited on the main one.")
-        .words("independent monitor display reconnect restore"),
-    new(Id::ToggleFull, "screen-spaces.toggle-full", Spaces, "Between the full screen and the rest", "Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.")
-        .words("independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen"),
-    new(Id::ShowAllWindows, "screen-spaces.show-all", Spaces, "Show every window of the Spaces", "Brings back all that waits in another Space, until a screen changes again.")
-        .words("independent monitor display emergency lost recover"),
-    new(Id::ScreenSpaces, "settings.screen-spaces", Settings, "Spaces of the screens", "What belongs to them, and which screen the commands are for.")
-        .words("independent monitor display options preferences"),
+    new(Id::EnableScreenSpaces, "screen-spaces.enable", Spaces).undone_by(Id::DisableScreenSpaces),
+    new(Id::DisableScreenSpaces, "screen-spaces.disable", Spaces).undone_by(Id::EnableScreenSpaces),
+    new(Id::NextScreenSpace, "screen-spaces.next", Spaces),
+    new(Id::PreviousScreenSpace, "screen-spaces.previous", Spaces),
+    new(Id::SwitchScreenSpace, "screen-spaces.switch", Spaces).takes(Takes::ScreenSpace),
+    new(Id::NewScreenSpace, "screen-spaces.create", Spaces),
+    new(Id::RenameScreenSpace, "screen-spaces.rename", Spaces),
+    new(Id::RemoveScreenSpace, "screen-spaces.remove", Spaces).takes(Takes::ScreenSpace),
+    new(Id::ScreenSpaceRight, "screen-spaces.move-right", Spaces),
+    new(Id::ScreenSpaceLeft, "screen-spaces.move-left", Spaces),
+    new(Id::GroupToScreenSpace, "screen-spaces.move-group", Spaces).takes(Takes::ScreenSpace).needs(Needs::Group),
+    new(Id::WindowToScreenSpace, "screen-spaces.move-window", Spaces).takes(Takes::ScreenSpace),
+    new(Id::Everywhere, "screen-spaces.toggle-everywhere", Spaces),
+    new(Id::LinkScreens, "screen-spaces.toggle-linked", Spaces),
+    new(Id::SpacesGoBack, "screen-spaces.go-back", Spaces),
+    new(Id::ToggleFull, "screen-spaces.toggle-full", Spaces),
+    new(Id::ShowAllWindows, "screen-spaces.show-all", Spaces),
+    new(Id::ScreenSpaces, "settings.screen-spaces", Settings),
 
-    new(Id::Workspaces, "workspaces.manage", Workspaces, "Workspaces", "Opens the list of the saved workspaces.")
-        .words("manager profiles"),
-    new(Id::SaveWorkspace, "workspaces.save", Workspaces, "Save a workspace", "Chooses what to save: this Space, or several.")
-        .words("profile store remember"),
-    new(Id::PreviewWorkspace, "workspaces.preview", Workspaces, "Open a workspace\u{2026}", "Shows what would move, start and be created. Nothing is done before you say so.")
-        .words("profile launch start").takes(Takes::Workspace),
-    new(Id::RestoreWorkspace, "workspaces.restore", Workspaces, "Restore a workspace", "Puts the open windows back at once. Starts no application and creates no Space.")
-        .words("profile regroup").takes(Takes::Workspace).later().undone_by(Id::UndoRestoration),
-    new(Id::CancelRestoration, "workspaces.cancel", Workspaces, "Stop the restoration", "Stops the restoration under way.")
-        .words("abort"),
-    new(Id::UndoRestoration, "workspaces.undo", Workspaces, "Undo the last restoration", "Puts the windows back where they were before it.")
-        .words("back revert"),
-    new(Id::Rules, "workspaces.rules", Workspaces, "Automatic rules", "Opens the rules that sort new windows.")
-        .words("automation"),
-    new(Id::PauseRules, "workspaces.pause-rules", Workspaces, "Pause or resume the automatic rules", "New windows are left alone while the rules are paused.")
-        .words("automation stop"),
+    new(Id::Workspaces, "workspaces.manage", Workspaces),
+    new(Id::SaveWorkspace, "workspaces.save", Workspaces),
+    new(Id::PreviewWorkspace, "workspaces.preview", Workspaces).takes(Takes::Workspace),
+    new(Id::RestoreWorkspace, "workspaces.restore", Workspaces).takes(Takes::Workspace).later().undone_by(Id::UndoRestoration),
+    new(Id::CancelRestoration, "workspaces.cancel", Workspaces),
+    new(Id::UndoRestoration, "workspaces.undo", Workspaces),
+    new(Id::Rules, "workspaces.rules", Workspaces),
+    new(Id::PauseRules, "workspaces.pause-rules", Workspaces),
 
-    new(Id::MissionControl, "mission-control.open", Navigation, "Mission Control", "Shows every Space, group and window.")
-        .words("overview expose search").key("mission-control", "Ctrl+Alt+M"),
-    new(Id::Palette, "palette.open", Navigation, "Command palette", "Finds commands, tabs, groups, Spaces and workspaces.")
-        .words("search find run").key("palette", "Ctrl+Alt+P"),
-    new(Id::Switcher, "switcher.open", Navigation, "Switcher", "Goes to a group or a window, the last used first.")
-        .words("alt tab recent windows").key("switcher", "Ctrl+Alt+S"),
+    new(Id::MissionControl, "mission-control.open", Navigation).key("mission-control", "Ctrl+Alt+M"),
+    new(Id::Palette, "palette.open", Navigation).key("palette", "Ctrl+Alt+P"),
+    new(Id::Switcher, "switcher.open", Navigation).key("switcher", "Ctrl+Alt+S"),
 
-    new(Id::MinimizeGroup, "windows.minimize-group", Windows, "Minimize the group", "Minimizes the group with all its tabs.")
-        .words("hide").needs(Needs::Group),
-    new(Id::MaximizeGroup, "windows.toggle-maximized", Windows, "Maximize the group, or restore it", "The group fills the screen, or takes its size back.")
-        .words("full size").needs(Needs::Group),
-    new(Id::ShowDesktop, "windows.show-desktop", Windows, "Show the desktop", "As Win+D does. Once more, the windows come back.")
-        .words("minimize all").later(),
+    new(Id::MinimizeGroup, "windows.minimize-group", Windows).needs(Needs::Group),
+    new(Id::MaximizeGroup, "windows.toggle-maximized", Windows).needs(Needs::Group),
+    new(Id::ShowDesktop, "windows.show-desktop", Windows).later(),
 
-    new(Id::VerticalTabs, "appearance.toggle-vertical-tabs", Appearance, "Vertical tabs, or not", "The tabs of this group go to the left, or back to their usual side.")
-        .words("side column").needs(Needs::Group),
-    new(Id::BarSide, "appearance.bar-side", Appearance, "Side of the tabs", "Side where the tabs of this group are.")
-        .words("position vertical").takes(PLACES).needs(Needs::Group),
-    new(Id::BarSize, "appearance.bar-size", Appearance, "Size of the tabs", "Size of the tabs of this group.")
-        .words("density compact").takes(DENSITIES).needs(Needs::Group),
-    new(Id::HideBar, "appearance.toggle-hidden-tabs", Appearance, "Hide the tabs, or not", "The tabs of this group hide until the pointer comes.")
-        .words("auto-hide").needs(Needs::Group),
-    new(Id::ShowBar, "appearance.show-tabs", Appearance, "Show the hidden tabs", "Brings out tabs that hide, until you are done.")
-        .words("reveal bar").needs(Needs::Group).key("show-bar", "none"),
-    new(Id::ThemeOf, "appearance.theme", Appearance, "Theme", "Colors of TabSpace.")
-        .words("dark light mode").takes(THEMES),
+    new(Id::VerticalTabs, "appearance.toggle-vertical-tabs", Appearance).needs(Needs::Group),
+    new(Id::BarSide, "appearance.bar-side", Appearance).takes(PLACES).needs(Needs::Group),
+    new(Id::BarSize, "appearance.bar-size", Appearance).takes(DENSITIES).needs(Needs::Group),
+    new(Id::HideBar, "appearance.toggle-hidden-tabs", Appearance).needs(Needs::Group),
+    new(Id::ShowBar, "appearance.show-tabs", Appearance).needs(Needs::Group).key("show-bar", "none"),
+    new(Id::ThemeOf, "appearance.theme", Appearance).takes(THEMES),
 
-    new(Id::Shortcuts, "settings.shortcuts", Settings, "Keyboard shortcuts", "Lists every command with its shortcut, and changes them.")
-        .words("keys hotkeys bindings options preferences"),
-    new(Id::Inputs, "settings.inputs", Settings, "Corners, edges and gestures", "Chooses what the mouse can start.")
-        .words("mouse hot options preferences"),
-    new(Id::HoldInputs, "settings.pause-inputs", Settings, "Pause or resume corners, edges and gestures", "They do nothing until you resume them, or restart TabSpace.")
-        .words("mouse stop suspend"),
-    new(Id::Integration, "settings.integration", Settings, "Switcher and Windows", "Settings of the switcher, and what TabSpace takes over from Windows.")
-        .words("alt tab taskbar options preferences"),
-    new(Id::ToggleAltTab, "settings.toggle-alt-tab", Settings, "Give Alt+Tab to TabSpace, or back to Windows", "With TabSpace, Alt+Tab goes through the groups.")
-        .words("switcher keyboard replace"),
-    new(Id::ToggleTaskbar, "settings.toggle-taskbar", Settings, "One taskbar button per group, or per window", "Applies to every group that has no choice of its own.")
-        .words("explorer grouping combine"),
-    new(Id::NoIntegration, "settings.reset-integration", Settings, "Give everything back to Windows", "Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.")
-        .words("disable stop taskbar alt tab"),
+    new(Id::Shortcuts, "settings.shortcuts", Settings),
+    new(Id::Inputs, "settings.inputs", Settings),
+    new(Id::HoldInputs, "settings.pause-inputs", Settings),
+    new(Id::Integration, "settings.integration", Settings),
+    new(Id::ToggleAltTab, "settings.toggle-alt-tab", Settings),
+    new(Id::ToggleTaskbar, "settings.toggle-taskbar", Settings),
+    new(Id::NoIntegration, "settings.reset-integration", Settings),
+    new(Id::Language, "settings.language", Settings),
 
-    new(Id::ForgetRecent, "application.forget-recent", Application, "Forget the recent commands", "Empties the list of the commands last used in the palette.")
-        .words("clear history privacy"),
-    new(Id::Quit, "application.quit", Application, "Restore everything and quit", "Every window goes back to its own place. Nothing is closed.")
-        .words("exit stop").deliberate().key("quit", "Ctrl+Alt+Shift+Q"),
+    new(Id::ForgetRecent, "application.forget-recent", Application),
+    new(Id::Quit, "application.quit", Application).deliberate().key("quit", "Ctrl+Alt+Shift+Q"),
     ]
 };
 
@@ -751,9 +686,9 @@ mod tests {
             assert!(plain(noun) && plain(verb), "{}", c.name);
             // The command line gives its own meaning to these.
             assert!(!["list", "help"].contains(&verb), "{} would hide a word of the command line", c.name);
-            assert!(!c.title.is_empty() && c.about.ends_with('.'), "{}: {}", c.name, c.about);
+            assert!(!c.title().is_empty() && c.about().ends_with('.'), "{}: {}", c.name, c.about());
             for o in &ALL[..i] {
-                assert!(o.name != c.name && o.title != c.title, "{} twice", c.name);
+                assert!(o.name != c.name && o.title() != c.title(), "{} twice", c.name);
                 assert!(c.key.is_none() || o.key != c.key, "{:?} twice", c.key);
             }
             assert_eq!(find(c.name).map(|f| f.id), Some(c.id));

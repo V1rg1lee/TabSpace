@@ -273,7 +273,7 @@ impl App {
         };
         let Some(g) = g else { return give_up() };
         if !from.iter().any(|x| precise(x.1)) {
-            return self.notify("The windows of this group are shown on all desktops: there is nothing to move.");
+            return self.notify(tr!("spaces.group-on-all"));
         }
         for &(w, d) in from.iter().filter(|x| precise(x.1)) {
             if let Some(e) = self.journal.entries.iter_mut().find(|e| e.win == w && e.desktop == 0) {
@@ -293,7 +293,7 @@ impl App {
             // Without the journal, nothing would guarantee the return of the windows.
             self.forget_travel(&travel);
             give_up();
-            return self.notify("The recovery journal could not be written: the group was not moved.");
+            return self.notify(tr!("recovery.journal-refused-group-stays"));
         }
         // Leaving, the visible window goes last: those behind it never show. Coming, it goes first, for the same reason.
         let shown = self.groups[g].shown();
@@ -388,7 +388,7 @@ impl App {
             Reply::Switched(id, ok) if self.arrive(id, ok) => {}
             Reply::Switched(id, _) if self.bound(id) => {}
             Reply::Desktop(true) => {}
-            Reply::Desktop(false) => self.say("Windows did not show the desktop."),
+            Reply::Desktop(false) => self.say(tr!("spaces.not-shown")),
             Reply::Added(id) => self.space_added(id),
             Reply::Surveyed(need, at) => self.surveyed(need, at),
             Reply::Picked(Some(stem), Some(path)) => self.export(&stem, &path),
@@ -412,10 +412,10 @@ impl App {
             Reply::Moved { gid, to, at } => self.end_travel(gid, to, at.as_deref()),
             Reply::Switched(_, true) | Reply::Created(Some(_), true) => self.refocus(),
             Reply::Switched(id, false) => self.go_by_a_window(id),
-            Reply::Created(Some(_), false) => self.notify("The new Space is ready. Windows did not go there."),
+            Reply::Created(Some(_), false) => self.notify(tr!("spaces.new-not-shown")),
             Reply::Created(None, _) => self.spaces_failed("creating a desktop"),
             Reply::Renamed(true) => {}
-            Reply::Renamed(false) => self.notify("The Space could not be renamed. The Task View (Win+Tab) can do it."),
+            Reply::Renamed(false) => self.notify(tr!("spaces.not-renamed")),
             Reply::Back(gid, t, ok) => {
                 if let Some(g) = self.index(gid) {
                     self.groups[g].travel = None;
@@ -426,7 +426,7 @@ impl App {
                     self.save_journal();
                 }
                 self.watch_spaces();
-                self.notify("The group could not be moved to the other desktop. It stays where it was.");
+                self.notify(tr!("spaces.group-not-moved"));
             }
         }
     }
@@ -434,6 +434,6 @@ impl App {
     pub(super) fn spaces_failed(&mut self, step: &str) {
         self.spaces_ok = false;
         self.diary.note(&format!("virtual desktops: failure or timeout ({step}); feature disabled"));
-        self.notify("Virtual desktops do not respond. Tabs keep working.");
+        self.notify(tr!("spaces.no-answer-tabs-work"));
     }
 }

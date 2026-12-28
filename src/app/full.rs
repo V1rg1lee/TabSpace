@@ -89,6 +89,9 @@ impl App {
     pub(super) fn full_moved(&mut self, w: Win) {
         let Some(l) = &self.local else { return };
         let own = l.board.space_of(self.member_of(w)).is_some_and(|s| l.own.iter().any(|o| o.space == s));
+        if own && self.is_away(w) {
+            self.turn_back(w);
+        }
         if own && w.rect().is_some_and(Monitor::shows) && !w.covers_screen() && !self.is_away(w) {
             // It ended its full screen on its way back: the whole screen is no longer its place.
             self.local.iter_mut().for_each(|l| l.back.retain(|b| b.win != w));
@@ -170,8 +173,10 @@ impl App {
     fn warn_about(&mut self, g: &'static Guest) {
         let Some(l) = self.local.as_mut().filter(|l| !l.followed.warned.contains(&g.name)) else { return };
         l.followed.warned.push(g.name);
-        let keys = g.release.map_or_else(String::new, |k| format!(" To give it back: {k}."));
-        let text = format!("{} has its own Space. It may keep the whole keyboard, shortcuts included.{keys}", g.name);
+        let text = match g.release() {
+            Some(k) => tr!("full-screens.warning.keys", name = g.name, keys = k),
+            None => tr!("full-screens.warning", name = g.name),
+        };
         self.warn(&text, WARN_MS);
     }
 
@@ -227,7 +232,7 @@ impl App {
     /// Goes between the full screen and what the user left for it, on the screen aimed at. Without one there, takes the
     /// last one used.
     pub(super) fn toggle_full(&mut self, key: &str) -> Ran {
-        let Some(l) = &self.local else { return Err(local::OFF.into()) };
+        let Some(l) = &self.local else { return Err(local::off().into()) };
         let shown = l.board.display(key).map_or(0, |d| d.shown);
         let to = match l.own.iter().find(|o| o.space == shown) {
             Some(o) => {
@@ -243,7 +248,7 @@ impl App {
         };
         match to {
             Some(to) => self.show_local(to),
-            None => Err("No application has a Space for its full screen now.".into()),
+            None => Err(tr!("full-screens.none-left").into()),
         }
     }
 

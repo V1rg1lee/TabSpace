@@ -10,7 +10,11 @@ names (variables, functions, types, modules, files), comments, documentation, te
 configuration keys, logs, error messages, user interface text, commit messages, branch names, pull requests,
 GitHub Actions workflows, release notes. English is the application's default language.
 
-The only French is the conversation with the owner: explanations, summaries, questions and reports to them are
+Exceptions: the translations, `locales/<code>.lang`, `installer/languages/` and `docs/i18n/<code>/`, see `TRANSLATING.md`. A new text of the interface goes in `locales/en.lang` and is asked for with
+`tr!` or `trn!`; `cargo test --test locales` checks both. An English text changes under the same key, without its translations: `cargo run --example i18n -- check` reports those that are behind, and
+only a release needs them. `acknowledge` means that someone read the translation against the English: never run it to remove a warning.
+
+The only French otherwise is the conversation with the owner: explanations, summaries, questions and reports to them are
 always in French.
 
 Renaming a configuration key or a persisted file requires a migration that keeps existing installations working,
@@ -38,7 +42,10 @@ and a test for it.
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
+cargo test --test locales   # languages and links between documents
+cargo run --example i18n -- check   # translations: mistakes, and what is behind English. --release before a release
 .\build.ps1            # optimized build, executables copied here
+scripts\package-release.ps1 -From <folder> -To <folder>   # archive and installer of executables already built
 .\run-tests.ps1 quick  # scenarios on real windows; do not touch the mouse
 ```
 
@@ -58,6 +65,7 @@ The build folder needs a short path (`CARGO_TARGET_DIR`), otherwise the linker f
 
 - Restarting or stopping Explorer: the RustyFiles dock prevents it from coming back on its own.
 - Changing touchpad settings without approval.
+- Installing or removing TabSpace: `tests/installer.ps1` runs on a machine of GitHub only (workflow *Installer*).
 - Stopping an application the test did not start. The bench refuses to click outside its own windows.
 
 ## Testing policy
@@ -103,6 +111,11 @@ Never remove, weaken, skip or bend a test to save time.
   stops at once unless its state folder carries the marker that only the bench writes, in an empty folder; it groups only
   windows of class `TabSpaceTest…`, or those listed in `BENCH_WINDOWS`, opened on purpose. The bench chooses its folder
   itself, kills only programs standing next to it, and Windows closes its test windows with it. Never weaken this.
+- Real applications are opened only by `tests/real-apps.ps1`: VS Code twice and the terminal of Git, each with all of its storage in an empty folder. The bench refuses any other
+  window in `BENCH_WINDOWS`. Closing them checks, by dates only, that the storage of the user was not written. An application whose whole storage cannot be moved, like
+  those of the Store (Calculator, Terminal, Firefox here), is never opened by a test. Until 0.6.0, VS Code was given `--user-data-dir` only, and wrote in the
+  `.vscode-shared` of the user. Moving its data is not enough either: `argv.json` is written in the profile of the user, so HOME and USERPROFILE are moved too.
+- `real-apps.ps1 -demo` and `bench.exe film` record the animation of the README: see [CONTRIBUTING.md](CONTRIBUTING.md#documents-and-pictures).
 - Start scenarios from an ordinary terminal. Under an application installed as a package (MSIX), changes of desktops are never
   announced, because a part of the registry is a private copy.
 - Scenarios share the mouse and the screen: **one at a time**.

@@ -1,11 +1,19 @@
 # Format, lints, unit tests and release build. The scenarios of the bench need a real desktop and a free mouse: they run
 # on the computer of a developer, never here.
+# English may change alone: a translation that is behind is a warning here, and an error when a release is prepared, by
+# scripts/package-release.ps1 or by starting this workflow by hand with "release".
 name: Checks
 
 on:
   pull_request:
   push:
-    branches: [main, 'feat/**', 'fix/**']
+    branches: [main, 'feat/**', 'fix/**', 'docs/**']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Refuse a complete language that is behind English
+        type: boolean
+        default: true
 
 concurrency:
   group: checks-${{ github.ref }}
@@ -25,5 +33,9 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
       - run: cargo +stable fmt --all -- --check
       - run: cargo +stable clippy --locked --all-targets --all-features -- -D warnings
+      - name: Translations, summary
+        run: cargo +stable run --locked --example i18n -- report --to $env:GITHUB_STEP_SUMMARY
+      - name: Translations, mistakes and what is behind
+        run: cargo +stable run --locked --example i18n -- check --github ${{ inputs.release && '--release' || '' }}
       - run: cargo +stable test --locked --all-features
       - run: cargo +stable build --locked --release

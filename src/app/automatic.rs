@@ -90,14 +90,14 @@ impl App {
     /// Changes the rules, and keeps them.
     pub(super) fn change_rules(&mut self, change: impl FnOnce(&mut Vec<Rule>)) {
         if self.auto.foreign {
-            return self.notify("The rules were written by a later version of TabSpace. They were left as they are.");
+            return self.notify(tr!("rules.later-version"));
         }
         let was = self.auto.active();
         change(&mut self.auto.rules);
         self.auto.rules.truncate(rules::MAX);
         if let Err(e) = persist::replace(&path(), &rules::to_text(&self.auto.rules)) {
             self.diary.note(&format!("rules cannot be saved: {e}"));
-            self.notify("The rules could not be saved.");
+            self.notify(tr!("rules.not-saved"));
         }
         if !was {
             self.known_to_rules();
@@ -185,7 +185,7 @@ impl App {
 
     fn explain(&mut self, w: Win, rule: &Rule) {
         let name = if rule.name.is_empty() { rule.sentence() } else { rule.name.clone() };
-        self.auto.why.insert(w, format!("Placed by the rule \u{201c}{name}\u{201d}"));
+        self.auto.why.insert(w, tr!("rules.placed-by", name = name));
     }
 
     /// Space named by a rule, or the one to create if the rule allows it.

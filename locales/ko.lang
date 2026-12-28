@@ -1,0 +1,2600 @@
+# 한국어. How to translate: TRANSLATING.md
+@format = 1
+@code = ko
+@name = 한국어
+@plural = same
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = 뒤로
+# Cancel
+common.cancel = 취소
+# Enter or click to change it
+common.click-to-change = 변경하려면 Enter 키를 누르거나 클릭하세요
+# Close
+common.close = 닫기
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = 이름
+# None
+common.none = 없음
+# Nothing found
+common.nothing-found = 검색 결과 없음
+# Nothing matches.
+common.nothing-matches = 일치하는 항목이 없습니다.
+# Off
+common.off = 끔
+# Open an application first if it is not in the list.
+common.open-first = 목록에 없는 앱은 먼저 여세요.
+# off
+common.spoken.off = 끔
+# on
+common.spoken.on = 켬
+# There is none.
+common.there-is-none = 항목이 없습니다.
+# Try again
+common.try-again = 다시 시도
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = 프로그램 선택…
+# Add open windows…
+menu.add-open-windows = 열려 있는 창 추가…
+# Allow {application} again
+menu.allow-again = {application} 다시 허용
+# Animations
+menu.animations = 애니메이션
+# At startup, send groups back to their Space
+menu.back-to-spaces = 시작할 때 각 그룹을 원래 공간으로 이동
+# Tab bars
+menu.bars = 탭 표시줄
+# Close several windows
+menu.close-several = 여러 창 닫기
+# The tabs above
+menu.close.above = 위쪽 탭
+# The tabs below
+menu.close.below = 아래쪽 탭
+# The tabs to the left
+menu.close.left = 왼쪽 탭
+# The other tabs
+menu.close.others = 다른 탭
+# The tabs to the right
+menu.close.right = 오른쪽 탭
+# Excluded applications
+menu.excluded = 제외된 앱
+# None. Right-click a tab to add one.
+menu.excluded-none = 없음. 탭을 마우스 오른쪽 단추로 클릭하여 추가하세요.
+# Go with a group moved to another Space
+menu.follow-group = 그룹을 다른 공간으로 옮길 때 함께 이동
+# Add windows to the group…
+menu.group.add-windows = 그룹에 창 추가…
+# Dissolve the group
+menu.group.dissolve = 그룹 해제
+# Look of the group
+menu.group.look = 그룹 모양
+# Merge the group into
+menu.group.merge = 다음 그룹에 병합
+# Name the group…
+menu.group.name = 그룹 이름 지정…
+# Keep the group on top
+menu.group.on-top = 그룹을 항상 위에 표시
+# Open in the group
+menu.group.open-in = 그룹에서 열기
+# Rename the group…
+menu.group.rename = 그룹 이름 바꾸기…
+# Sort the tabs
+menu.group.sort = 탭 정렬
+# Move the group to Space
+menu.group.to-space = 다른 공간으로 그룹 이동
+# Corners, edges and gestures…
+menu.inputs = 핫 코너, 가장자리 및 제스처…
+# Switcher and Windows…
+menu.integration = 창 전환기 및 Windows…
+# Language…
+menu.language = 언어…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = 새 그룹
+# New group with other windows…
+menu.move.new-group-with = 다른 창과 새 그룹 만들기…
+# New Space
+menu.move.new-space = 새 공간
+# Space
+menu.move.space = 공간
+# Never group {application}
+menu.never-group = {application} 앱은 그룹에 추가하지 않기
+# New group…
+menu.new-group = 새 그룹…
+# Virtual desktops do not respond
+menu.no-answer = 가상 데스크톱이 응답하지 않음
+# One button in the taskbar
+menu.one-taskbar-button = 작업 표시줄 단추 하나로 표시
+# Open a new window of
+menu.open-new-window-of = 다음 앱의 새 창 열기
+# Pause the automatic rules
+menu.pause-rules = 자동 규칙 일시 중지
+# Preview tabs under the pointer
+menu.previews = 탭에 포인터를 올리면 미리 보기 표시
+# Restore everything and quit
+menu.quit = 모두 복원하고 종료
+# At startup, restore groups
+menu.regroup = 시작할 때 그룹 복원
+# With the same applications
+menu.regroup.applications = 같은 앱이 열려 있으면 복원
+# Never
+menu.regroup.never = 복원 안 함
+# Only if the windows are still open
+menu.regroup.same-windows = 기존 창이 열려 있을 때만 복원
+# Restore the last dissolved group
+menu.restore-dissolved = 마지막으로 해제한 그룹 복원
+# Automatic rules…
+menu.rules = 자동 규칙…
+# Spaces of the screens…
+menu.screen-spaces = 모니터별 공간…
+# On the screen of the active window
+menu.screen.active = 활성 창이 있는 모니터에서
+# On the screen of the pointer
+menu.screen.pointer = 포인터가 있는 모니터에서
+# Keyboard shortcuts…
+menu.shortcuts = 바로 가기 키…
+# Show every window of the Spaces
+menu.show-every-window = 모든 공간의 창 표시
+# Spaces…
+menu.spaces = 공간…
+# Spaces
+menu.spaces-options = 공간
+# Split view
+menu.split = 분할 보기
+# Side by side
+menu.split.across = 좌우로 나란히
+# Side by side with
+menu.split.across-with = 다음 탭과 나란히 표시
+# Show one tab at a time
+menu.split.close = 한 번에 탭 하나만 표시
+# One above the other
+menu.split.down = 위아래로 나란히
+# Same size for all
+menu.split.equal = 크기 모두 같게
+# Expand the pane in use
+menu.split.expand = 활성 창 영역 확대
+# Hide this pane
+menu.split.hide-pane = 이 창 영역 숨기기
+# Show another tab beside
+menu.split.show-beside = 다른 탭 나란히 표시
+# Show this tab too
+menu.split.show-too = 이 탭도 표시
+# Swap the panes
+menu.split.swap = 창 영역 위치 바꾸기
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[other] = 탭 {n}개 좌우로 나란히 표시
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[other] = 탭 {n}개 위아래로 나란히 표시
+# With {tab}:
+menu.split.with = 함께 표시할 탭: {tab}
+# Start with Windows
+menu.startup = Windows 시작 시 실행
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Windows 시작 시 실행(Windows 설정에서 꺼짐)
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows에서 시작 앱 변경을 허용하지 않았습니다.
+# Stop waiting for missing windows
+menu.stop-waiting = 열리지 않은 창 기다리기 중지
+# Switcher…
+menu.switcher = 창 전환기…
+# Close this window
+# Close these {n} windows
+menu.tab.close[other] = 창 {n}개 닫기
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[other] = 창 {n}개 분리
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[other] = 탭 {n}개를 이동할 위치
+# Name this tab…
+menu.tab.name = 이 탭 이름 지정…
+# Show the title of the window again
+menu.tab.own-title = 창 제목 다시 표시
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[other] = 탭 {n}개 고정
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[other] = 탭 {n}개 고정 해제
+# All the tabs of {application}
+menu.tabs-of = {application}의 모든 탭
+# Theme
+menu.theme = 테마
+# Dark
+menu.theme.dark = 어둡게
+# Light
+menu.theme.light = 밝게
+# Same as Windows
+menu.theme.system = Windows와 동일
+# this application
+menu.this-application = 이 앱
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = 바로 가기 키 사용
+# Applications of the workspaces
+menu.workspace-applications = 작업 프로필의 앱
+# Workspaces…
+menu.workspaces = 작업 프로필…
+# After the last tab, go to the first
+menu.wrap = 마지막 탭 다음에 첫 번째 탭으로 이동
+
+# Look of the tab bars.
+# Color
+look.color = 색
+# None
+look.color.none = 없음
+# Close button
+look.cross = 닫기 단추
+# On the active tab and under the pointer
+look.cross.active = 활성 탭과 포인터 아래 탭에 표시
+# Under the pointer only
+look.cross.hover = 포인터 아래 탭에만 표시
+# Never
+look.cross.never = 표시 안 함
+# Hide the bar
+look.hide = 탭 표시줄 숨기기
+# Hide until the pointer comes
+look.hide-until-pointer = 포인터를 올릴 때까지 숨기기
+# Until the pointer comes
+look.hide.always = 포인터를 올릴 때까지
+# Never
+look.hide.never = 숨기지 않음
+# Icon
+look.icon = 아이콘
+# The application in front
+look.icon.active = 맨 앞에 있는 앱
+# Choose a file…
+look.icon.file = 파일 선택…
+# None
+look.icon.none = 없음
+# Same as the other bars
+look.same = 다른 탭 표시줄과 동일
+# Place of the bar
+look.side = 탭 표시줄 위치
+# At the bottom
+look.side.bottom = 아래쪽
+# On the left
+look.side.left = 왼쪽
+# On the right
+look.side.right = 오른쪽
+# On top
+look.side.top = 위쪽
+# Size of the bar
+look.size = 탭 표시줄 크기
+# Compact
+look.size.compact = 작게
+# Icons only
+look.size.icons = 아이콘만
+# Normal
+look.size.normal = 보통
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = 다음 탭
+# Goes to the tab on the right, or below.
+command.tabs.next.about = 오른쪽이나 아래쪽 탭으로 이동합니다.
+# switch forward
+command.tabs.next.words = 전환 앞으로
+# Previous tab
+command.tabs.previous.title = 이전 탭
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = 왼쪽이나 위쪽 탭으로 이동합니다.
+# switch back
+command.tabs.previous.words = 전환 뒤로
+# Last used tab
+command.tabs.last-used.title = 직전에 사용한 탭
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = 바로 전에 사용하던 탭으로 돌아갑니다.
+# recent toggle
+command.tabs.last-used.words = 최근 전환
+# Go to tab number
+command.tabs.go-to.title = 번호로 탭 찾아가기
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = 이 그룹에서 지정한 순서의 탭으로 이동합니다.
+# index position
+command.tabs.go-to.words = 인덱스 위치
+# Go to a tab
+command.tabs.activate.title = 탭으로 이동
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = 모든 공간과 그룹에서 탭을 찾아 이동합니다.
+# find window switch
+command.tabs.activate.words = 찾기 창 전환
+# Move the tab right
+command.tabs.move-right.title = 탭을 오른쪽으로 이동
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = 다음 탭과 위치를 바꿉니다.
+# reorder down
+command.tabs.move-right.words = 순서 아래로
+# Move the tab left
+command.tabs.move-left.title = 탭을 왼쪽으로 이동
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = 이전 탭과 위치를 바꿉니다.
+# reorder up
+command.tabs.move-left.words = 순서 위로
+# List the tabs
+command.tabs.show-list.title = 탭 목록 표시
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = 이 그룹의 탭 목록을 엽니다.
+# menu all
+command.tabs.show-list.words = 메뉴 전체
+# Menu of the tab
+command.tabs.show-menu.title = 탭 메뉴
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = 활성 탭의 메뉴를 엽니다.
+# context
+command.tabs.show-menu.words = 상황에 맞는 메뉴
+# Name the tab
+command.tabs.rename.title = 탭 이름 지정
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = 창 제목은 그대로 두고 탭에 별도의 이름을 지정합니다.
+# title label rename
+command.tabs.rename.words = 제목 레이블 이름 바꾸기
+# Pin or unpin the tab
+command.tabs.pin.title = 탭 고정 또는 고정 해제
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = 고정한 탭은 맨 앞에 아이콘으로만 표시됩니다.
+# keep unpin
+command.tabs.pin.words = 유지 고정 해제
+# Color the tab
+command.tabs.color.title = 탭 색 지정
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = 활성 탭이나 선택한 여러 탭에 색을 지정합니다.
+# tint
+command.tabs.color.words = 색상
+# Sort the tabs
+command.tabs.sort.title = 탭 정렬
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = 이 그룹의 탭을 한 번 정렬합니다. 고정한 탭은 맨 앞에 남습니다.
+# order arrange
+command.tabs.sort.words = 순서 정리
+# New group with the chosen tabs
+command.tabs.new-group.title = 선택한 탭으로 새 그룹 만들기
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = 선택한 탭을 이 그룹에서 한꺼번에 분리합니다.
+# split selected extract
+command.tabs.new-group.words = 분할 선택 추출
+# Move the tab to a group
+command.tabs.move-to-group.title = 다른 그룹으로 탭 이동
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = 활성 탭이나 선택한 여러 탭을 이 공간의 다른 그룹으로 옮깁니다.
+# transfer send selected
+command.tabs.move-to-group.words = 보내기 선택
+# Move the tab to a Space
+command.tabs.move-to-space.title = 다른 공간으로 탭 이동
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = 활성 탭이나 선택한 여러 탭을 다른 공간으로 옮깁니다.
+# transfer send selected desktop
+command.tabs.move-to-space.words = 보내기 선택 데스크톱
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = 새 공간으로 탭 이동
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = 공간을 만들고 활성 탭이나 선택한 여러 탭을 그곳으로 옮깁니다.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = 보내기 선택 데스크톱 만들기
+# Detach the tab
+command.tabs.detach.title = 탭 분리
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = 활성 탭이나 선택한 여러 탭을 다시 독립된 창으로 만듭니다.
+# ungroup remove selected
+command.tabs.detach.words = 그룹 해제 제거 선택
+# Close the window
+command.tabs.close.title = 창 닫기
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = 앱에 이 창을 닫도록 요청합니다. 변경 내용을 저장할지 묻는 메시지가 표시될 수 있습니다.
+# exit
+command.tabs.close.words = 종료
+# Close the chosen tabs
+command.tabs.close-selected.title = 선택한 탭 닫기
+# Asks each chosen window to close.
+command.tabs.close-selected.about = 선택한 각 창에 닫기 요청을 보냅니다.
+# exit
+command.tabs.close-selected.words = 종료
+# Close the other tabs
+command.tabs.close-others.title = 다른 탭 닫기
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = 이 그룹에서 현재 탭과 고정한 탭을 제외한 나머지 창에 닫기 요청을 보냅니다.
+# exit only
+command.tabs.close-others.words = 종료 현재만
+# New group
+command.groups.new.title = 새 그룹
+# Opens the list of the windows that can be put together.
+command.groups.new.about = 그룹으로 묶을 수 있는 창 목록을 엽니다.
+# create merge windows picker
+command.groups.new.words = 만들기 병합 창 선택
+# Go to a group
+command.groups.activate.title = 그룹으로 이동
+# Brings a group to the front, in any Space.
+command.groups.activate.about = 어느 공간에 있든 그룹을 맨 앞으로 가져옵니다.
+# switch find
+command.groups.activate.words = 전환 찾기
+# Go to the last group
+command.groups.last-used.title = 직전에 사용한 그룹으로 이동
+# Goes back to the group in use before this one.
+command.groups.last-used.about = 바로 전에 사용하던 그룹으로 돌아갑니다.
+# previous recent back toggle
+command.groups.last-used.words = 이전 최근 뒤로 전환
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = 이 그룹의 작업 표시줄 단추를 하나로 묶거나 분리
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = 전체 설정과 관계없이 이 그룹에만 적용됩니다.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer 결합
+# Next group
+command.switcher.next-group.title = 다음 그룹
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = 항상 같은 순서로 그룹을 전환합니다.
+# cycle forward
+command.switcher.next-group.words = 순환 앞으로
+# Previous group
+command.switcher.previous-group.title = 이전 그룹
+# Goes through the groups the other way.
+command.switcher.previous-group.about = 그룹을 역순으로 전환합니다.
+# cycle back
+command.switcher.previous-group.words = 순환 뒤로
+# Add windows to the group
+command.groups.add-windows.title = 그룹에 창 추가
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = 이 그룹에 추가할 수 있는 창 목록을 엽니다.
+# picker
+command.groups.add-windows.words = 선택
+# Open an application in the group
+command.groups.open-application.title = 그룹에서 앱 열기
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = 앱을 시작하고 해당 창을 탭으로 추가합니다.
+# launch start new plus
+command.groups.open-application.words = 실행 시작 새 더하기
+# Name the group
+command.groups.rename.title = 그룹 이름 지정
+# Gives this group a name.
+command.groups.rename.about = 이 그룹에 이름을 지정합니다.
+# title label rename
+command.groups.rename.words = 제목 레이블 이름 바꾸기
+# Merge the group into another
+command.groups.merge.title = 다른 그룹에 병합
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = 이 그룹의 모든 탭을 같은 공간의 다른 그룹으로 옮깁니다.
+# join combine
+command.groups.merge.words = 결합 합치기
+# Move the group to a Space
+command.groups.move-to-space.title = 다른 공간으로 그룹 이동
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = 그룹 전체를 다른 공간으로 옮깁니다. 창이 하나라도 이동하지 않으면 모두 제자리로 돌아옵니다.
+# transfer send desktop
+command.groups.move-to-space.words = 보내기 데스크톱
+# Move the group to a new Space
+command.groups.move-to-new-space.title = 새 공간으로 그룹 이동
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = 공간을 만들고 이 그룹을 그곳으로 옮깁니다.
+# transfer send desktop create
+command.groups.move-to-new-space.words = 보내기 데스크톱 만들기
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = 그룹 항상 위에 표시 켜기 또는 끄기
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = 그룹을 다른 앱의 창보다 위에 표시합니다.
+# always pin above topmost
+command.groups.toggle-topmost.words = 항상 고정 맨 위
+# Color the group
+command.groups.color.title = 그룹 색 지정
+# Gives a color to this group.
+command.groups.color.about = 이 그룹에 색을 지정합니다.
+# tint
+command.groups.color.words = 색상
+# Icon of the group
+command.groups.set-icon.title = 그룹 아이콘
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = 탭 표시줄, 창 전환기, Mission Control, 명령 팔레트 및 작업 표시줄에 표시됩니다.
+# picture emblem logo
+command.groups.set-icon.words = 그림 기호 로고
+# Dissolve the group
+command.groups.dissolve.title = 그룹 해제
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = 모든 탭을 다시 독립된 창으로 만듭니다. 닫히는 창은 없습니다.
+# ungroup separate
+command.groups.dissolve.words = 그룹 해제 분리
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = 마지막으로 해제한 그룹 복원
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = 아직 열려 있는 창을 다시 하나의 그룹으로 묶습니다.
+# undo reform
+command.groups.restore-dissolved.words = 실행 취소 다시 묶기
+# Show two tabs side by side
+command.layout.split-left-right.title = 탭 두 개 좌우로 나란히 표시
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = 선택한 탭을 표시합니다. 선택한 탭이 없으면 왼쪽에 활성 탭을, 오른쪽에 직전에 사용한 탭을 표시합니다.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = 분할 보기 창 영역 열 세로 바둑판
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = 탭 두 개 위아래로 나란히 표시
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = 선택한 탭을 표시합니다. 선택한 탭이 없으면 위에 활성 탭을, 아래에 직전에 사용한 탭을 표시합니다.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = 분할 보기 창 영역 행 가로 바둑판
+# Show another tab beside
+command.layout.add-pane.title = 다른 탭 나란히 표시
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = 현재 보이는 탭 옆에 표시할 탭을 선택합니다.
+# split view pane companion second
+command.layout.add-pane.words = 분할 보기 창 영역 추가 두 번째
+# Hide this pane
+command.layout.remove-pane.title = 이 창 영역 숨기기
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = 탭은 그룹에 남고 다른 탭이 빈자리를 채웁니다.
+# split view remove
+command.layout.remove-pane.words = 분할 보기 제거
+# Show one tab at a time
+command.layout.close-split.title = 한 번에 탭 하나만 표시
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = 분할 보기를 종료합니다. 모든 탭은 그룹에 남습니다.
+# split view pane end single unsplit
+command.layout.close-split.words = 분할 보기 창 영역 종료 단일 해제
+# Swap the panes
+command.layout.swap-panes.title = 창 영역 위치 바꾸기
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = 활성 창 영역과 다음 창 영역의 위치를 바꿉니다.
+# split view exchange
+command.layout.swap-panes.words = 분할 보기 교환
+# Give the panes the same size
+command.layout.equalize.title = 창 영역 크기 같게
+# As a double click on a separator does.
+command.layout.equalize.about = 구분선을 두 번 클릭하는 것과 같습니다.
+# split view equal balance half
+command.layout.equalize.words = 분할 보기 균등 균형 절반
+# Turn the split view
+command.layout.rotate.title = 분할 방향 바꾸기
+# From side by side to one above the other, and back.
+command.layout.rotate.about = 좌우 배치와 위아래 배치 사이를 전환합니다.
+# pane orientation direction flip
+command.layout.rotate.words = 창 영역 방향 회전
+# Next pane
+command.layout.focus-next.title = 다음 창 영역
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = 현재 보이는 탭 중 다음 탭으로 키보드 포커스를 옮깁니다.
+# split view focus switch
+command.layout.focus-next.words = 분할 보기 포커스 전환
+# Previous pane
+command.layout.focus-previous.title = 이전 창 영역
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = 현재 보이는 탭 중 이전 탭으로 키보드 포커스를 옮깁니다.
+# split view focus switch
+command.layout.focus-previous.words = 분할 보기 포커스 전환
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = 창 영역 확대 또는 분할 보기 복원
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = 활성 창 영역을 일시적으로 그룹 전체 크기로 확대합니다.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = 확대 전체 최대화 포커스
+# Next Space
+command.spaces.next.title = 다음 공간
+# Goes to the Space on the right.
+command.spaces.next.about = 오른쪽 공간으로 이동합니다.
+# desktop virtual switch
+command.spaces.next.words = 데스크톱 가상 전환
+# Previous Space
+command.spaces.previous.title = 이전 공간
+# Goes to the Space on the left.
+command.spaces.previous.about = 왼쪽 공간으로 이동합니다.
+# desktop virtual switch
+command.spaces.previous.words = 데스크톱 가상 전환
+# Go to a Space
+command.spaces.switch.title = 공간으로 이동
+# Goes to one Space.
+command.spaces.switch.about = 선택한 공간으로 이동합니다.
+# desktop virtual
+command.spaces.switch.words = 데스크톱 가상
+# New Space
+command.spaces.create.title = 새 공간
+# Creates a Space and goes there.
+command.spaces.create.about = 공간을 만들고 그곳으로 이동합니다.
+# desktop virtual add
+command.spaces.create.words = 데스크톱 가상 추가
+# Navigate the Spaces
+command.spaces.navigator.title = 공간 탐색
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = 공간과 각 공간에 속한 그룹을 간단한 목록으로 표시합니다.
+# desktop virtual list
+command.spaces.navigator.words = 데스크톱 가상 목록
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = 모니터별 공간 켜기
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = 각 모니터에서 따로 공간을 전환합니다. Windows 가상 데스크톱은 그대로 유지됩니다.
+# independent monitor display
+command.screen-spaces.enable.words = 독립 모니터 디스플레이
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = 모니터별 공간 끄기
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = 모든 창이 돌아옵니다. 각 공간과 그 안에 있던 항목은 기억해 둡니다.
+# independent monitor display native
+command.screen-spaces.disable.words = 독립 모니터 디스플레이 기본
+# Next Space of the screen
+command.screen-spaces.next.title = 이 모니터의 다음 공간
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = 모니터를 연동하지 않으면 이 모니터에서만 공간이 바뀝니다.
+# independent monitor display switch right
+command.screen-spaces.next.words = 독립 모니터 디스플레이 전환 오른쪽
+# Previous Space of the screen
+command.screen-spaces.previous.title = 이 모니터의 이전 공간
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = 모니터를 연동하지 않으면 이 모니터에서만 공간이 바뀝니다.
+# independent monitor display switch left
+command.screen-spaces.previous.words = 독립 모니터 디스플레이 전환 왼쪽
+# Go to a Space of a screen
+command.screen-spaces.switch.title = 모니터의 공간으로 이동
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = 해당 공간이 속한 모니터에만 그 공간을 표시합니다.
+# independent monitor display
+command.screen-spaces.switch.words = 독립 모니터 디스플레이
+# New Space on the screen
+command.screen-spaces.create.title = 이 모니터에 새 공간 만들기
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = 이 모니터에 공간을 추가하고 표시합니다.
+# independent monitor display add
+command.screen-spaces.create.words = 독립 모니터 디스플레이 추가
+# Name the Space of the screen
+command.screen-spaces.rename.title = 이 모니터의 공간 이름 지정
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = 이 모니터에 표시된 공간에 이름을 지정합니다.
+# independent monitor display title label
+command.screen-spaces.rename.words = 독립 모니터 디스플레이 제목 레이블
+# Remove a Space of a screen
+command.screen-spaces.remove.title = 모니터에서 공간 제거
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = 빈 공간만 제거할 수 있습니다. 모니터마다 공간이 하나 이상 남아 있어야 합니다.
+# independent monitor display delete close
+command.screen-spaces.remove.words = 독립 모니터 디스플레이 삭제 닫기
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = 이 모니터의 공간을 오른쪽으로 이동
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = 이 모니터에 표시된 공간과 다음 공간의 순서를 바꿉니다.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = 독립 모니터 디스플레이 순서
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = 이 모니터의 공간을 왼쪽으로 이동
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = 이 모니터에 표시된 공간과 이전 공간의 순서를 바꿉니다.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = 독립 모니터 디스플레이 순서
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = 모니터의 공간으로 그룹 이동
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = 레이아웃을 유지한 채 그룹 전체를 옮깁니다.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = 독립 모니터 디스플레이 보내기 이동
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = 모니터의 공간으로 창 이동
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = 활성 창을 옮깁니다. 그룹에 속한 창이면 그룹 전체가 이동합니다.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = 독립 모니터 디스플레이 보내기 이동 앱
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = 모든 공간에 창 표시 켜기 또는 끄기
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = 해당 모니터에서 공간을 바꿔도 활성 창이나 이 창이 속한 그룹은 계속 표시됩니다.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = 독립 모니터 디스플레이 고정 전체 항상 표시
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = 모니터 연동 또는 해제
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = 연동하면 모든 모니터가 같은 순번의 공간으로 함께 이동합니다.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = 독립 모니터 디스플레이 함께
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = 원래 모니터로 공간 되돌리기
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = 모니터를 다시 연결하면 주 모니터에 있던 공간을 원래 모니터로 돌려보냅니다.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = 독립 모니터 디스플레이 다시 연결 복원
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = 전체 화면과 이전 공간 간 전환
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = 가상 머신 등 전체 화면 앱이 있는 공간으로 이동하거나 이전 공간으로 돌아갑니다.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = 독립 모니터 디스플레이 가상 머신 VM 호스트 게스트 하이퍼바이저 원격 영화 동영상 전체 화면
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = 모든 공간의 창 표시
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = 모니터에서 다시 공간을 바꿀 때까지 다른 공간의 창을 모두 불러옵니다.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = 독립 모니터 디스플레이 긴급 분실 복구
+# Spaces of the screens
+command.settings.screen-spaces.title = 모니터별 공간
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = 공간에 포함할 항목과 명령을 적용할 모니터를 선택합니다.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = 독립 모니터 디스플레이 옵션 설정
+# Workspaces
+command.workspaces.manage.title = 작업 프로필
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = 저장된 작업 프로필 목록을 엽니다.
+# manager profiles
+command.workspaces.manage.words = 관리 프로필
+# Save a workspace
+command.workspaces.save.title = 작업 프로필 저장
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = 현재 공간만 저장할지 여러 공간을 저장할지 선택합니다.
+# profile store remember
+command.workspaces.save.words = 프로필 저장 기억
+# Open a workspace…
+command.workspaces.preview.title = 작업 프로필 열기…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = 이동할 창과 시작할 앱, 새로 만들 공간을 미리 보여 줍니다. 확인해야 적용됩니다.
+# profile launch start
+command.workspaces.preview.words = 프로필 실행 시작
+# Restore a workspace
+command.workspaces.restore.title = 작업 프로필 복원
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = 열려 있는 창을 즉시 원래 위치로 옮깁니다. 앱을 시작하거나 공간을 만들지 않습니다.
+# profile regroup
+command.workspaces.restore.words = 프로필 그룹 다시 만들기
+# Stop the restoration
+command.workspaces.cancel.title = 복원 중지
+# Stops the restoration under way.
+command.workspaces.cancel.about = 진행 중인 복원을 중지합니다.
+# abort
+command.workspaces.cancel.words = 취소
+# Undo the last restoration
+command.workspaces.undo.title = 마지막 복원 실행 취소
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = 창을 복원 전 위치로 되돌립니다.
+# back revert
+command.workspaces.undo.words = 뒤로 되돌리기
+# Automatic rules
+command.workspaces.rules.title = 자동 규칙
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = 새 창을 정리하는 규칙을 엽니다.
+# automation
+command.workspaces.rules.words = 자동화
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = 자동 규칙 일시 중지 또는 다시 시작
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = 일시 중지한 동안에는 새 창에 규칙을 적용하지 않습니다.
+# automation stop
+command.workspaces.pause-rules.words = 자동화 중지
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = 모든 공간과 그룹, 창을 표시합니다.
+# overview expose search
+command.mission-control.open.words = 한눈에 보기 전체 검색
+# Command palette
+command.palette.open.title = 명령 팔레트
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = 명령, 탭, 그룹, 공간 및 작업 프로필을 찾습니다.
+# search find run
+command.palette.open.words = 검색 찾기 실행
+# Switcher
+command.switcher.open.title = 창 전환기
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = 최근에 사용한 순서로 그룹이나 창을 전환합니다.
+# alt tab recent windows
+command.switcher.open.words = Alt Tab 최근 창
+# Minimize the group
+command.windows.minimize-group.title = 그룹 최소화
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = 모든 탭과 함께 그룹을 최소화합니다.
+# hide
+command.windows.minimize-group.words = 숨기기
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = 그룹 최대화 또는 이전 크기로 복원
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = 그룹을 화면에 꽉 채우거나 이전 크기로 되돌립니다.
+# full size
+command.windows.toggle-maximized.words = 전체 크기
+# Show the desktop
+command.windows.show-desktop.title = 바탕 화면 보기
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Win+D와 같습니다. 한 번 더 실행하면 창이 돌아옵니다.
+# minimize all
+command.windows.show-desktop.words = 모두 최소화
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = 세로 탭 켜기 또는 끄기
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = 이 그룹의 탭을 왼쪽으로 옮기거나 원래 위치로 되돌립니다.
+# side column
+command.appearance.toggle-vertical-tabs.words = 측면 열
+# Side of the tabs
+command.appearance.bar-side.title = 탭 위치
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = 이 그룹의 탭을 어느 쪽에 표시할지 선택합니다.
+# position vertical
+command.appearance.bar-side.words = 위치 세로
+# Size of the tabs
+command.appearance.bar-size.title = 탭 크기
+# Size of the tabs of this group.
+command.appearance.bar-size.about = 이 그룹의 탭 크기를 설정합니다.
+# density compact
+command.appearance.bar-size.words = 밀도 작게
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = 탭 자동 숨기기 켜기 또는 끄기
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = 포인터를 올릴 때까지 이 그룹의 탭을 숨깁니다.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = 자동 숨기기
+# Show the hidden tabs
+command.appearance.show-tabs.title = 숨겨진 탭 표시
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = 사용을 마칠 때까지 자동으로 숨겨진 탭을 표시합니다.
+# reveal bar
+command.appearance.show-tabs.words = 표시줄 보이기
+# Theme
+command.appearance.theme.title = 테마
+# Colors of TabSpace.
+command.appearance.theme.about = TabSpace의 색을 설정합니다.
+# dark light mode
+command.appearance.theme.words = 어둡게 밝게 모드
+# Keyboard shortcuts
+command.settings.shortcuts.title = 바로 가기 키
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = 모든 명령과 해당 바로 가기 키를 확인하고 변경합니다.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = 키 단축키 할당 옵션 설정
+# Corners, edges and gestures
+command.settings.inputs.title = 핫 코너, 가장자리 및 제스처
+# Chooses what the mouse can start.
+command.settings.inputs.about = 마우스로 실행할 작업을 선택합니다.
+# mouse hot options preferences
+command.settings.inputs.words = 마우스 핫 옵션 설정
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = 핫 코너, 가장자리 및 제스처 일시 중지 또는 다시 시작
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = 다시 사용하도록 설정하거나 TabSpace를 다시 시작할 때까지 작동하지 않습니다.
+# mouse stop suspend
+command.settings.pause-inputs.words = 마우스 중지 일시 정지
+# Switcher and Windows
+command.settings.integration.title = 창 전환기 및 Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = 창 전환기와 TabSpace가 대신 처리할 Windows 기능을 설정합니다.
+# alt tab taskbar options preferences
+command.settings.integration.words = Alt Tab 작업 표시줄 옵션 설정
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Alt+Tab을 TabSpace 또는 Windows에서 처리
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = TabSpace에서 처리하면 Alt+Tab으로 그룹 간에 전환합니다.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = 창 전환기 키보드 대체
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = 작업 표시줄 단추를 그룹별 또는 창별로 표시
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = 별도로 설정하지 않은 모든 그룹에 적용됩니다.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer 그룹화 결합
+# Give everything back to Windows
+command.settings.reset-integration.title = Windows 기본 동작으로 복원
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, 작업 표시줄 및 공간이 Windows 기본 동작으로 돌아갑니다. 그룹과 작업 프로필은 유지됩니다.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = 사용 안 함 중지 작업 표시줄 Alt Tab
+# Forget the recent commands
+command.application.forget-recent.title = 최근 명령 지우기
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = 명령 팔레트에서 최근에 사용한 명령 목록을 비웁니다.
+# clear history privacy
+command.application.forget-recent.words = 삭제 기록 개인 정보
+# Restore everything and quit
+command.application.quit.title = 모두 복원하고 종료
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = 모든 창이 원래 위치로 돌아옵니다. 닫히는 창은 없습니다.
+# exit stop
+command.application.quit.words = 끝내기 중지
+# Language
+command.settings.language.title = 언어
+# Chooses the language of TabSpace.
+command.settings.language.about = TabSpace에서 사용할 언어를 선택합니다.
+# translation locale english options preferences
+command.settings.language.words = 번역 로캘 영어 옵션 설정
+
+# Categories of the commands.
+# Appearance
+category.appearance = 모양
+# Application
+category.application = 앱
+# Groups
+category.groups = 그룹
+# Layout
+category.layout = 레이아웃
+# Navigation
+category.navigation = 탐색
+# Settings
+category.settings = 설정
+# Spaces
+category.spaces = 공간
+# Tabs
+category.tabs = 탭
+# Windows
+category.windows = 창
+# Workspaces
+category.workspaces = 작업 프로필
+
+# Choices given by a command.
+# Blue
+choice.color.blue = 파랑
+# Green
+choice.color.green = 녹색
+# No color
+choice.color.none = 색 없음
+# Orange
+choice.color.orange = 주황
+# Pink
+choice.color.pink = 분홍
+# Purple
+choice.color.purple = 보라
+# Red
+choice.color.red = 빨강
+# Teal
+choice.color.teal = 청록
+# Yellow
+choice.color.yellow = 노랑
+# The application in front
+choice.icon.active = 맨 앞에 있는 앱
+# The present application, whichever is in front
+choice.icon.application = 현재 맨 앞에 있는 앱에 따라 변경
+# Code
+choice.icon.code = 코드
+# An icon file…
+choice.icon.file = 아이콘 파일…
+# Files
+choice.icon.files = 파일
+# Game
+choice.icon.game = 게임
+# Home
+choice.icon.home = 집
+# Mail
+choice.icon.mail = 메일
+# Music
+choice.icon.music = 음악
+# No icon
+choice.icon.none = 아이콘 없음
+# Star
+choice.icon.star = 별
+# Study
+choice.icon.study = 학습
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = 웹
+# Work
+choice.icon.work = 업무
+# At the bottom
+choice.side.bottom = 아래쪽
+# Same as the other bars
+choice.side.default = 다른 탭 표시줄과 동일
+# On the left
+choice.side.left = 왼쪽
+# On the right
+choice.side.right = 오른쪽
+# On top
+choice.side.top = 위쪽
+# Compact
+choice.size.compact = 작게
+# Same as the other bars
+choice.size.default = 다른 탭 표시줄과 동일
+# Icons only
+choice.size.icons = 아이콘만
+# Normal
+choice.size.normal = 보통
+# By application
+choice.sort.application = 앱 이름순
+# By application, from Z to A
+choice.sort.application-down = 앱 이름 역순
+# By name
+choice.sort.name = 이름순
+# By name, from Z to A
+choice.sort.name-down = 이름 역순
+# Last used first
+choice.sort.use = 최근 사용한 순
+# Last used last
+choice.sort.use-down = 오래전에 사용한 순
+# Dark
+choice.theme.dark = 어둡게
+# Light
+choice.theme.light = 밝게
+# Same as Windows
+choice.theme.system = Windows와 동일
+
+# What a command acts on.
+# application
+target.application = 앱
+# choice
+target.choice = 옵션
+# group
+target.group = 그룹
+# tab number
+target.place = 탭 번호
+# Space
+target.space = 공간
+# tab
+target.tab = 탭
+# workspace
+target.workspace = 작업 프로필
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = 먼저 앱을 선택하세요.
+# This application is not one of those offered.
+choose.application-not-offered = 목록에 없는 앱입니다.
+# An application must be chosen first.
+choose.first.application = 먼저 앱을 선택하세요.
+# A choice must be chosen first.
+choose.first.choice = 먼저 옵션을 선택하세요.
+# A group must be chosen first.
+choose.first.group = 먼저 그룹을 선택하세요.
+# A tab number must be chosen first.
+choose.first.place = 먼저 탭 번호를 선택하세요.
+# A Space must be chosen first.
+choose.first.space = 먼저 공간을 선택하세요.
+# A tab must be chosen first.
+choose.first.tab = 먼저 탭을 선택하세요.
+# A workspace must be chosen first.
+choose.first.workspace = 먼저 작업 프로필을 선택하세요.
+# A group must be chosen first.
+choose.group-first = 먼저 그룹을 선택하세요.
+# Something must be chosen first.
+choose.something-first = 먼저 항목을 선택하세요.
+# A Space must be chosen first.
+choose.space-first = 먼저 공간을 선택하세요.
+# A tab must be chosen first.
+choose.tab-first = 먼저 탭을 선택하세요.
+# The number of a tab must be given.
+choose.tab-number = 탭 번호를 입력하세요.
+# Which application?
+choose.which.application = 어떤 앱을 선택할까요?
+# Which choice?
+choose.which.choice = 어떤 옵션을 선택할까요?
+# Which group?
+choose.which.group = 어떤 그룹을 선택할까요?
+# Which tab number?
+choose.which.place = 몇 번째 탭을 선택할까요?
+# Which Space?
+choose.which.space = 어떤 공간을 선택할까요?
+# Which tab?
+choose.which.tab = 어떤 탭을 선택할까요?
+# Which workspace?
+choose.which.workspace = 어떤 작업 프로필을 선택할까요?
+# A workspace must be chosen first.
+choose.workspace-first = 먼저 작업 프로필을 선택하세요.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[other] = 앱 {n}개
+# {n} group
+# {n} groups
+count.groups[other] = 그룹 {n}개
+# {n} Space
+# {n} Spaces
+count.spaces[other] = 공간 {n}개
+# {n} tab
+# {n} tabs
+count.tabs[other] = 탭 {n}개
+# {n} window
+# {n} windows
+count.windows[other] = 창 {n}개
+
+# Command palette.
+# Group · {content}
+palette.group = 그룹 · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter 실행 · Ctrl+P 고정 · > 명령 · @ 창 및 그룹 · # 공간 및 작업 프로필
+# Enter to choose · Esc to go back
+palette.help.choose = Enter 선택 · Esc 뒤로
+# There is nothing to choose from.
+palette.nothing-to-choose = 선택할 항목이 없습니다.
+# Space of a screen · {content}
+palette.screen-space = 모니터별 공간 · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = 명령, 탭, 그룹, 공간 또는 작업 프로필 입력
+# Space · {content}
+palette.space = 공간 · {content}
+# Command palette — {choice}
+palette.spoken = 명령 팔레트 — {choice}
+# Tab · {application} · {group}
+palette.tab = 탭 · {application} · {group}
+# unavailable: {why}
+palette.unavailable = 사용할 수 없음: {why}
+# Window · {application}
+palette.window = 창 · {application}
+# group
+palette.words.group = 그룹
+# space monitor screen
+palette.words.screen-space = 공간 모니터 화면
+# space desktop
+palette.words.space = 공간 데스크톱
+# tab
+palette.words.tab = 탭
+# window
+palette.words.window = 창
+# workspace profile
+palette.words.workspace = 작업 프로필
+# Workspace · Shows what would move before anything is done.
+palette.workspace = 작업 프로필 · 변경 전에 이동할 항목을 미리 보여 줍니다.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = 가상 데스크톱이 응답하지 않습니다. 작업 보기(Win+Tab)에서 만들 수 있습니다.
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = 이 데스크톱에 현재 표시된 공간으로 이동합니다. 다른 공간을 선택하려면 다시 끌어다 놓으세요.
+# current Space
+mission-control.current-space = 현재 공간
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = ‘{name}’ 공간을 제거하려면 Delete 키를 다시 누르세요. 남아 있는 창은 이곳으로 이동합니다.
+# Into {group}
+mission-control.drop.into = ‘{group}’ 그룹에 추가
+# Join with {window}
+mission-control.drop.join = ‘{window}’ 창과 그룹 만들기
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[other] = 창 {n}개를 ‘{group}’ 그룹에 추가
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[other] = 창 {n}개를 새 공간으로 이동
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[other] = 창 {n}개를 ‘{space}’ 공간으로 이동
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[other] = 창 {n}개와 ‘{window}’ 창으로 새 그룹 만들기
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[other] = 창 {n}개를 공간이나 그룹에 놓기
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[other] = 그룹에서 창 {n}개 분리
+# Move to {space}
+mission-control.drop.move-to = ‘{space}’ 공간으로 이동
+# Move to a new Space
+mission-control.drop.move-to-new = 새 공간으로 이동
+# New group with {window}
+mission-control.drop.new-group = ‘{window}’ 창과 새 그룹 만들기
+# Drop on a Space or a group
+mission-control.drop.nowhere = 공간이나 그룹에 놓기
+# Take out of its group
+mission-control.drop.take-out = 그룹에서 분리
+# Empty
+mission-control.empty = 비어 있음
+# Going to {name}…
+mission-control.going-to = 이동 중: {name}…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = 입력하여 검색 · 방향키와 Enter로 열기 · 그룹이나 탭을 공간, 그룹 또는 다른 위치로 끌기 · F2 이름 바꾸기 · Ctrl+S 공간 저장 · Esc 닫기
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter 이동 · 방향키 선택 · Esc 지우기
+# This application hides its content
+mission-control.hides-content = 앱에서 내용을 숨겼습니다
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = 현재 표시된 공간은 여기서 제거할 수 없습니다.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = 공간을 제거하지 못했습니다. 작업 보기(Win+Tab)에서 제거해 보세요.
+# Nothing is open here
+mission-control.nothing-open = 열려 있는 항목이 없습니다
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = 그룹이나 창을 여기에 놓거나 Enter 키를 눌러 이 공간으로 이동하세요.
+# on its screen
+mission-control.on-its-screen = 해당 모니터에서
+# Only an empty Space can be removed here.
+mission-control.only-empty = 여기서는 빈 공간만 제거할 수 있습니다.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Windows 데스크톱 순서는 작업 보기(Win+Tab)에서 변경할 수 있습니다.
+# Space · {content}
+mission-control.result.space = 공간 · {content}
+# {n} result
+# {n} results
+mission-control.results[other] = 검색 결과 {n}개
+# rows {first} to {last} of {all}
+mission-control.rows = 전체 {all}행 중 {first}~{last}행
+# Save this Space…
+mission-control.save = 이 공간 저장…
+# Search windows, groups and Spaces
+mission-control.search = 창, 그룹 및 공간 검색
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = 앱, 창, 그룹 또는 공간 이름을 입력해 보세요.
+# no group
+mission-control.spoken.no-group = 그룹 없음
+# Space {space}
+mission-control.spoken.one-space = 공간 {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, 공간 {space}
+# selected
+mission-control.spoken.selected = 선택됨
+# Space {space}, {content}
+mission-control.spoken.space = 공간 {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = 탭 {count}개 중 {visible}개 표시
+# Workspaces…
+mission-control.workspaces = 작업 프로필…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = 모든 공간
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  다음    ↓  그룹의 탭    Space  모든 공간 또는 현재 공간    Esc  취소
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  탭    ↑  그룹으로 돌아가기    1…9  탭으로 이동
+# There is no window here.
+switcher.no-window = 여기에 창이 없습니다.
+# Switcher — {what}
+switcher.spoken = 창 전환기 — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {space}의 {what}
+# group {group}, {content}
+switcher.spoken.group = 그룹 {group}, {content}
+# nothing
+switcher.spoken.nothing = 없음
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, 탭 {count}개 중 {place}번째
+# This Space
+switcher.this-space = 현재 공간
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter로 이동하고 F2로 이름을 바꿉니다. 처음 9개 공간은 숫자 키 1~9로 선택하세요.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = 가상 데스크톱이 응답하지 않습니다. 이 데스크톱으로 이동하려면 Win+Ctrl+arrows를 사용하세요.
+# No group
+navigator.no-group = 그룹 없음
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows에서 가상 데스크톱 정보를 아직 제공하지 않았습니다. 작업 보기(Win+Tab)를 한 번 여세요.
+# Spaces
+navigator.title = 공간
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = 모든 탭이 선택되어 있어 달라지는 내용이 없습니다.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = 먼저 Ctrl 또는 Shift 키를 누른 채 클릭하여 여러 탭을 선택하세요.
+# This tab is gone.
+tabs.gone = 이 탭은 더 이상 없습니다.
+# This group has no tab number {number}.
+tabs.no-number = 이 그룹에는 {number}번째 탭이 없습니다.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = 고정한 탭 외에 다른 탭이 없습니다.
+# This tab is not open in its group.
+tabs.not-open = 이 탭은 해당 그룹에 열려 있지 않습니다.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: 탭 {count}개 중 {place}번째
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[other] = {n}개 선택됨
+# pinned
+tabs.spoken.pinned = 고정됨
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = 그룹이 이미 그곳에 있습니다.
+# {applications} and {count} more
+groups.applications-and-more = {applications} 외 {count}개
+# The tabs of this group do not hide.
+groups.bar-not-hidden = 이 그룹의 탭은 자동으로 숨겨지지 않습니다.
+# This group is gone.
+groups.gone = 이 그룹은 더 이상 없습니다.
+# This group is still moving.
+groups.moving = 아직 그룹을 이동하는 중입니다.
+# The group “{name}” is not open.
+groups.named-not-open = ‘{name}’ 그룹이 열려 있지 않습니다.
+# There is no other group here.
+groups.no-other = 여기에 다른 그룹이 없습니다.
+# There is no other group in this Space.
+groups.no-other-in-space = 이 공간에는 다른 그룹이 없습니다.
+# There is no group.
+groups.none = 그룹이 없습니다.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = TabSpace를 시작한 후 해제한 그룹이 없습니다.
+# The window in front is not in a group.
+groups.not-in-one = 맨 앞에 있는 창은 그룹에 속하지 않습니다.
+# This group is not open any more.
+groups.not-open = 이 그룹은 더 이상 열려 있지 않습니다.
+# This group is on another Space.
+groups.other-space = 이 그룹은 다른 공간에 있습니다.
+# This is the same group.
+groups.same = 같은 그룹입니다.
+# Several groups are named “{name}”.
+groups.several-named = ‘{name}’ 이름을 쓰는 그룹이 여러 개입니다.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = 복구 로그를 기록하지 못해 그룹을 항상 위에 표시할 수 없습니다.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = 이 창은 더 이상 없습니다.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = 이 앱은 관리자 권한으로 실행 중이므로 Windows에서 창 이동을 허용하지 않습니다.
+# This application is in the list of excluded applications.
+windows.is-excluded = 이 앱은 제외된 앱 목록에 있습니다.
+# No window is in use.
+windows.none-in-use = 활성 창이 없습니다.
+# runs as administrator
+windows.why.administrator = 관리자 권한으로 실행 중
+# shown on all desktops
+windows.why.all-desktops = 모든 데스크톱에 표시됨
+# excluded application
+windows.why.excluded = 제외된 앱
+# full screen
+windows.why.full-screen = 전체 화면
+# not responding
+windows.why.not-responding = 응답 없음
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = 표시할 수 있는 탭이 모두 보입니다.
+# A group shows {most} tabs at most.
+panes.at-most = 그룹당 탭을 최대 {most}개까지 표시할 수 있습니다.
+# A group shows 2 to {most} tabs at once.
+panes.between = 한 그룹에서 탭을 한 번에 2~{most}개 표시할 수 있습니다.
+# The group is busy: try again in a moment.
+panes.busy = 그룹에서 다른 작업을 처리 중입니다. 잠시 후 다시 시도하세요.
+# Show at the bottom
+panes.drop.bottom = 아래쪽에 표시
+# Show on the left
+panes.drop.left = 왼쪽에 표시
+# Show on the right
+panes.drop.right = 오른쪽에 표시
+# Show on top
+panes.drop.top = 위쪽에 표시
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = ‘{name}’ 창은 크기가 고정되어 있어 다른 탭과 나란히 표시할 수 없습니다.
+# {name} does not respond.
+panes.no-answer = ‘{name}’ 창이 응답하지 않습니다.
+# No other tab can be shown beside this one.
+panes.no-other = 이 탭과 나란히 표시할 수 있는 다른 탭이 없습니다.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = {applications} 표시 공간이 부족합니다. 필요한 크기는 총 {width} × {height}픽셀이고 화면 크기는 {screen_width} × {screen_height}픽셀입니다.
+# This tab is not visible.
+panes.not-visible = 이 탭은 보이지 않습니다.
+# This group shows one tab at a time.
+panes.one-tab = 이 그룹은 한 번에 탭 하나만 표시합니다.
+# This group has only one tab.
+panes.only-one-tab = 이 그룹에는 탭이 하나뿐입니다.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = 탭 {count}개 위아래로 배치, {place}번째 창 영역
+# split view expanded
+panes.spoken.expanded = 분할 보기 확대됨
+# {count} tabs side by side, pane {place}
+panes.spoken.row = 탭 {count}개 좌우로 배치, {place}번째 창 영역
+# This tab is visible already.
+panes.visible-already = 이미 표시된 탭입니다.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = ‘{tab}’ 탭 다음
+# Into {group}, {place}
+drag.into = ‘{group}’ 그룹에 추가, {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[other] = 탭 {n}개를 ‘{space}’ 공간으로 이동
+# Move to {space}
+drag.move-to = ‘{space}’ 공간으로 이동
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[other] = 탭 {n}개로 새 그룹 만들기
+# New group with {window}
+drag.new-group-with = ‘{window}’ 창과 새 그룹 만들기
+# Separate window
+drag.separate-window = 독립된 창
+# The whole group
+drag.whole-group = 그룹 전체
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[other] = 창 {n}개 닫기
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[other] = 창 {n}개에 닫기 요청을 보냅니다. 각 창에서 변경 내용을 저장할지 물을 수 있습니다.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = 그룹에 창 추가
+# administrator: not supported
+picker.administrator = 관리자 권한 창은 지원 안 함
+# excluded application
+picker.excluded = 제외된 앱
+# Group ({count})
+picker.group = 그룹 만들기({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = 원하는 순서로 클릭하거나 방향키와 Space 키로 선택하세요. Enter 키로 확인합니다.
+# Group windows into tabs
+picker.title = 여러 창을 탭으로 묶기
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = 작업 프로필 내보내기
+# Choose an icon for the group
+files.icon = 그룹 아이콘 선택
+# Import a workspace
+files.import = 작업 프로필 가져오기
+# Choose a program
+files.program = 프로그램 선택
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = 이 아이콘을 복사할 수 없습니다.
+# This file cannot be read.
+icon-file.cannot-read = 이 파일을 읽을 수 없습니다.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace에서 사용할 수 없는 아이콘입니다. 1MB 이하의 .ico 파일을 선택하세요.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = 데스크톱 {number}
+# This is the first Space.
+spaces.first = 첫 번째 공간입니다.
+# This Space does not exist any more.
+spaces.gone = 이 공간은 더 이상 없습니다.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = 다른 데스크톱으로 그룹을 옮기지 못했습니다. 그룹은 원래 위치에 남아 있습니다.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = 이 그룹의 창은 모든 데스크톱에 표시되므로 옮길 창이 없습니다.
+# This is the last Space.
+spaces.last = 마지막 공간입니다.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = ‘{name}’ 공간은 더 이상 없습니다.
+# New Space
+spaces.new = 새 공간
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = 새 공간입니다. F2 키로 이름을 지정하거나 Enter 키로 이동하세요.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = 새 공간을 만들었지만 Windows에서 해당 공간으로 전환하지 못했습니다.
+# Virtual desktops do not respond
+spaces.no-answer = 가상 데스크톱이 응답하지 않음
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = 가상 데스크톱이 응답하지 않습니다. 이동한 항목이 없습니다.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = 가상 데스크톱이 응답하지 않습니다. 탭은 계속 사용할 수 있습니다.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = 공간 이름을 바꾸지 못했습니다. 작업 보기(Win+Tab)에서 바꿔 보세요.
+# Windows did not show the desktop.
+spaces.not-shown = Windows에서 바탕 화면을 표시하지 못했습니다.
+# Space {number}
+spaces.numbered = 공간 {number}
+# This desktop
+spaces.this-desktop = 현재 데스크톱
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = 이 창을 다른 공간으로 옮기지 못했습니다. 창은 원래 위치에 남아 있습니다.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = 가상 데스크톱 정보 요청에 Windows가 응답하지 않습니다.
+
+# Names of the screens.
+# Main screen
+screens.main = 주 모니터
+# Screen {number}
+screens.numbered = 모니터 {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = 활성 창이 있는 모니터
+# Always the main one
+screen-spaces.aim.main = 항상 주 모니터
+# The commands are for the screen of:
+screen-spaces.aim.note = 명령을 적용할 모니터:
+# The pointer
+screen-spaces.aim.pointer = 포인터가 있는 모니터
+# It is already there.
+screen-spaces.already-there = 이미 그곳에 있습니다.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = 모니터별로 공간을 따로 전환합니다.
+# Every window is back.
+screen-spaces.every-window-back = 모든 창이 돌아왔습니다.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = 다시 한 공간에만 속합니다.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = 어느 공간에서나 계속 표시됩니다.
+# This is the first Space of this screen.
+screen-spaces.first = 이 모니터의 첫 번째 공간입니다.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = 모니터를 다시 연결하면 공간을 자동으로 되돌리기
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = 끄면 TabSpace가 먼저 확인을 요청합니다. 그동안 공간은 주 모니터에 남습니다.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[other] = 그룹 및 창 총 {n}개
+# A screen keeps at least one Space.
+screen-spaces.keep-one = 모니터마다 공간이 하나 이상 남아 있어야 합니다.
+# This is the last Space of this screen.
+screen-spaces.last = 이 모니터의 마지막 공간입니다.
+# The screens change together
+screen-spaces.link = 모든 모니터에서 함께 공간 전환
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = 모든 모니터가 같은 순번의 공간으로 이동합니다.
+# The screens change together.
+screen-spaces.linked = 모든 모니터에서 공간이 함께 바뀝니다.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = 이 방향에 다른 공간이 없습니다.
+# No Space waits for its screen.
+screen-spaces.none-waits = 원래 모니터로 되돌릴 공간이 없습니다.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = 빈 공간이 아닙니다. 안에 있는 항목을 먼저 옮기세요.
+# Each screen changes alone.
+screen-spaces.not-linked = 각 모니터에서 공간이 따로 바뀝니다.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = TabSpace에서 만든 공간은 Windows에서 인식하지 않습니다. Windows 가상 데스크톱은 여전히 모든 모니터에서 함께 전환됩니다. 다른 공간의 창은 화면 밖에 있지만 Alt+Tab과 작업 표시줄에는 계속 표시됩니다. 창을 선택하면 해당 공간으로 이동합니다.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = 먼저 모니터별 공간을 켜세요.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = 이미 모니터별 공간을 사용하고 있습니다.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = 이제 모니터마다 별도의 공간이 있습니다.
+# {content} · on screen
+screen-spaces.on-screen = {content} · 화면에 표시 중
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = 바로 가기 키…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = 모니터가 다시 연결되었습니다. ‘원래 모니터로 공간 되돌리기’를 선택하면 해당 공간이 돌아갑니다.
+# Screens
+screen-spaces.screens.head = 모니터
+# Applications that stay
+screen-spaces.staying = 항상 표시할 앱
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = 어느 공간에서나 이 앱의 창이 보입니다. 그룹에 속한 창은 그룹을 따라갑니다.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = 해당 공간에서만 표시
+# Stays
+screen-spaces.staying.on = 항상 표시
+# Spaces of the screens
+screen-spaces.title = 모니터별 공간
+# Each screen has its own Spaces
+screen-spaces.toggle = 모니터마다 별도의 공간 사용
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = 끄면 Windows의 기본 동작이 유지됩니다.
+# This screen has too many Spaces already.
+screen-spaces.too-many = 이 모니터에 더 이상 공간을 추가할 수 없습니다.
+# Every window
+screen-spaces.what.all = 모든 창
+# Groups, and what I put there
+screen-spaces.what.chosen = 그룹과 직접 추가한 창
+# What belongs to them
+screen-spaces.what.head = 공간에 포함할 항목
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = 사용 설정됨: {groups}, {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = 사용 설정됨: {groups}, 다른 창 없음.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = 현재: {groups}, {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = 제외된 앱이거나 관리자 권한으로 실행 중이므로 이 창을 옮길 수 없습니다.
+# A window is being moved.
+screen-spaces.window-moving = 창을 옮기는 중입니다.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = 앱이 1초 동안 전체 화면으로 표시되면 다른 공간 옆에 전용 공간이 생깁니다. 전체 화면을 종료하면 이 공간도 사라집니다.
+# Another computer. It may hold the keyboard
+full-screens.machine = 다른 컴퓨터에서 키보드 입력을 가로챌 수 있음
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = 다른 컴퓨터에서 키보드 제어권을 되찾으려면 {keys} 사용
+# No application has a Space for its full screen now.
+full-screens.none-left = 현재 전체 화면 전용 공간을 사용하는 앱이 없습니다.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = 목록에 없는 앱은 먼저 여세요. 전체 화면을 독점하는 게임에는 적용되지 않습니다.
+# Stays where it is in full screen
+full-screens.off = 전체 화면에서도 현재 위치 유지
+# Has its own Space in full screen
+full-screens.on = 전체 화면에서 전용 공간 사용
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break(전체 화면도 종료됨)
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = Host 키(기본값은 오른쪽 Ctrl)
+# Full screens with their own Space
+full-screens.title = 전체 화면 전용 공간
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = ‘{name}’ 앱에 전용 공간이 있습니다. 바로 가기 키를 포함한 모든 키보드 입력을 앱이 받을 수 있습니다.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = ‘{name}’ 앱에 전용 공간이 있습니다. 바로 가기 키를 포함한 모든 키보드 입력을 앱이 받을 수 있습니다. 키보드 제어권을 되찾는 방법: {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = 작업 프로필을 복원하는 중입니다.
+# My workspace
+workspaces.default-name = 내 작업 프로필
+# Delete…
+workspaces.delete-dots = 삭제…
+# Delete
+workspaces.delete.do = 삭제
+# Keep it
+workspaces.delete.keep = 유지
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = ‘{name}’ 작업 프로필을 삭제합니다. 이 작업은 취소할 수 없습니다.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = 창, 그룹 및 공간은 그대로 유지됩니다.
+# Delete this workspace?
+workspaces.delete.title = 이 작업 프로필을 삭제할까요?
+# This workspace was deleted.
+workspaces.deleted = 작업 프로필이 삭제되었습니다.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = 나중에 다시 사용할 수 있도록 저장한 공간, 그룹 및 앱입니다.
+# Duplicate
+workspaces.duplicate = 복제
+# Export…
+workspaces.export = 내보내기…
+# this workspace holds no application
+workspaces.fault.empty = 이 작업 프로필에 앱이 없음
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = 더 최신 버전의 TabSpace에서 만든 작업 프로필임
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = TabSpace 작업 프로필 파일이 아님
+# this file is too large to be a workspace
+workspaces.fault.too-large = 파일이 너무 커서 작업 프로필로 사용할 수 없음
+# Group “{name}”
+workspaces.group.named = 그룹 ‘{name}’
+# Group without a name
+workspaces.group.unnamed = 이름 없는 그룹
+# Code
+workspaces.icon.code = 코드
+# Communication
+workspaces.icon.communication = 커뮤니케이션
+# Games
+workspaces.icon.games = 게임
+# Home
+workspaces.icon.home = 집
+# Media
+workspaces.icon.media = 미디어
+# Research
+workspaces.icon.research = 연구
+# Study
+workspaces.icon.study = 학습
+# Work
+workspaces.icon.work = 업무
+# Import…
+workspaces.import = 가져오기…
+# Workspace
+workspaces.imported-name = 작업 프로필
+# {content} · being restored
+workspaces.is-restored = {content} · 복원 중
+# Results of the last restoration
+workspaces.last-results = 마지막 복원 결과
+# May be started
+workspaces.may-start = 시작 허용
+# There is no workspace with this name.
+workspaces.no-such-name = 이 이름의 작업 프로필이 없습니다.
+# No workspace is being restored.
+workspaces.none-being-restored = 복원 중인 작업 프로필이 없습니다.
+# Nothing is saved yet.
+workspaces.none-yet = 아직 저장한 항목이 없습니다.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = 창을 원하는 대로 배치하고 여기에 저장하세요. TabSpace는 앱과 그룹, 창 위치만 기억합니다. 문서나 창 제목은 저장하지 않습니다.
+# The workspace could not be deleted.
+workspaces.not-deleted = 작업 프로필을 삭제하지 못했습니다.
+# The workspace could not be exported there.
+workspaces.not-exported = 해당 위치로 작업 프로필을 내보내지 못했습니다.
+# Nothing was imported: {why}.
+workspaces.not-imported = 가져온 항목이 없습니다. 이유: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = 작업 프로필을 저장하지 못했습니다.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = 이 작업 프로필의 창이 하나도 열려 있지 않아 프로필을 그대로 두었습니다.
+# There is no window to save here.
+workspaces.nothing-to-save = 여기에 저장할 창이 없습니다.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = 실행 취소할 복원 작업이 없습니다.
+# A workspace is being restored
+workspaces.one-is-restored = 작업 프로필 복원 중
+# Offer to create the Spaces that are missing
+workspaces.option.create = 없는 공간을 만들지 묻기
+# Offer to start the applications that are missing
+workspaces.option.start = 실행 중이 아닌 앱을 시작할지 묻기
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = 아래에서 선택한 앱만 해당됩니다. 시작 전에 목록을 보여 줍니다.
+# When it is restored
+workspaces.options = 복원 시
+# Automatic rules that go with it
+workspaces.own-rules = 함께 저장된 자동 규칙
+# Add them to my rules
+workspaces.own-rules.add = 내 규칙에 추가
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = 해당 모니터의 ‘{space}’ 공간에 배치합니다. 이 공간으로 이동해야 보입니다.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = 해당 모니터의 ‘{space}’ 공간에 저장되었습니다. 모니터별 공간이 꺼져 있어 화면에 계속 표시됩니다.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = 해당 모니터의 ‘{space}’ 공간에 배치하고 이 공간을 표시합니다.
+# Another window
+workspaces.preview.another-window = 다른 창
+# Applications: {list}
+workspaces.preview.applications = 앱: {list}
+# Create the missing Spaces
+workspaces.preview.create = 없는 공간 만들기
+# here
+workspaces.preview.here = 여기
+# {n} missing
+# {n} missing
+workspaces.preview.missing[other] = {n}개 없음
+# Not found on this computer
+workspaces.preview.not-found = 이 컴퓨터에서 찾을 수 없음
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = 앱은 문서 없이 시작되며 복원을 실행 취소해도 닫히지 않습니다.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = 아직 이동한 항목이 없습니다.
+# Already open: {window}
+workspaces.preview.open = 이미 열려 있는 창: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[other] = {n}개 이미 열림
+# Take windows out of other groups
+workspaces.preview.regroup = 다른 그룹에서 창 분리
+# Restore
+workspaces.preview.restore = 복원
+# {space}, which is missing
+workspaces.preview.space-missing = {space}(없음)
+# {space} (new)
+workspaces.preview.space-new = {space}(새 공간)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[other] = 만들 공간 {n}개
+# Start the missing applications
+workspaces.preview.start = 실행 중이 아닌 앱 시작
+# Start
+workspaces.preview.start-one = 시작
+# Restore “{name}”?
+workspaces.preview.title = ‘{name}’ 작업 프로필을 복원할까요?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[other] = 시작할 앱 {n}개
+# Will start {application}
+workspaces.preview.will-start = 시작할 앱: {application}
+# Everything is in place.
+workspaces.progress.all-in-place = 모든 항목이 제자리에 있습니다.
+# Applications
+workspaces.progress.applications = 앱
+# {done} of {all} in place
+workspaces.progress.count = {all}개 중 {done}개 배치 완료
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[other] = 알림 {n}개
+# {name} is restored
+workspaces.progress.restored = ‘{name}’ 복원 완료
+# Restoring {name}…
+workspaces.progress.restoring = ‘{name}’ 복원 중…
+# Undo
+workspaces.progress.undo = 실행 취소
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = 실행 취소하면 창이 이전 위치로 돌아옵니다. 새로 시작한 앱은 계속 열려 있습니다.
+# Undoing…
+workspaces.progress.undoing = 실행 취소 중…
+# Undone
+workspaces.progress.undone = 실행 취소됨
+# Rename
+workspaces.rename = 이름 바꾸기
+# Restore…
+workspaces.restore-dots = 복원…
+# {count} of {all} active
+workspaces.rules.active = {all}개 중 {count}개 활성화됨
+# None: no window is ever grouped by itself.
+workspaces.rules.none = 규칙이 없습니다. 창을 자동으로 그룹화하지 않습니다.
+# Paused
+workspaces.rules.paused = 일시 중지됨
+# Save what is open…
+workspaces.save-dots = 열려 있는 창 저장…
+# current, {content}
+workspaces.save.current = 현재 선택, {content}
+# Your windows do not move.
+workspaces.save.detail = 창이 이동하지 않습니다.
+# Save
+workspaces.save.do = 저장
+# Or a single group
+workspaces.save.group = 또는 그룹 하나만
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = 앱, 그룹, 탭 순서 및 위치를 저장합니다. 제목, 문서, 주소는 저장하지 않습니다.
+# Whole Spaces
+workspaces.save.spaces = 공간 전체
+# Save a workspace
+workspaces.save.title = 작업 프로필 저장
+# Put its windows back at once
+workspaces.shortcut.back = 창 즉시 복원
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = 열려 있는 창만 복원합니다. 앱을 시작하지 않습니다.
+# Open it
+workspaces.shortcut.open = 열기
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = 이동할 창과 시작할 앱, 새로 만들 공간을 표시하고 확인을 요청합니다.
+# Shortcuts
+workspaces.shortcuts = 바로 가기 키
+# Space “{name}”
+workspaces.space.named = 공간 ‘{name}’
+# Space without a name
+workspaces.space.unnamed = 이름 없는 공간
+# Split view: {count} tabs one above the other.
+workspaces.split.column = 분할 보기: 탭 {count}개를 위아래로 배치합니다.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = 분할 보기: 탭 {all}개 중 {count}개만 위아래로 배치합니다. 나머지 탭이 없습니다.
+# Split view: {count} tabs side by side.
+workspaces.split.row = 분할 보기: 탭 {count}개를 좌우로 배치합니다.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = 분할 보기: 탭 {all}개 중 {count}개만 좌우로 배치합니다. 나머지 탭이 없습니다.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = 분할 보기: 필요한 앱이 부족해 탭 하나만 표시됩니다.
+# Tab
+workspaces.tab = 탭
+# Tab in front
+workspaces.tab.active = 맨 앞의 탭
+# Tab, visible beside the one in front
+workspaces.tab.visible = 맨 앞의 탭 옆에 표시된 탭
+# Workspaces
+workspaces.title = 작업 프로필
+# This workspace could not be read: {why}.
+workspaces.unreadable = 작업 프로필을 읽지 못했습니다. 이유: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[other] = 파일 {n}개를 읽지 못해 그대로 두었습니다.
+# Update from what is open
+workspaces.update = 열려 있는 창으로 업데이트
+# Wherever you are
+workspaces.wherever = 어느 공간에서나
+# Window alone
+workspaces.window = 독립된 창
+# Window alone, maximized
+workspaces.window.maximized = 최대화된 독립 창
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = 작업 프로필을 복원하는 중입니다. 완료될 때까지 기다리거나 복원을 취소하세요.
+# Cancelled.
+restoring.cancelled = 취소되었습니다.
+# {name}: in place
+restoring.in-place = {name}: 배치 완료
+# needs administrator rights: start it yourself
+restoring.lost.administrator = 관리자 권한이 필요합니다. 직접 시작하세요
+# cancelled, its window may still open
+restoring.lost.cancelled = 취소했지만 창이 열릴 수 있음
+# closed meanwhile
+restoring.lost.closed = 도중에 닫힘
+# left out
+restoring.lost.left-out = 제외됨
+# its Space does not exist
+restoring.lost.no-space = 해당 공간이 존재하지 않음
+# started, but no new window in 30 seconds
+restoring.lost.no-window = 시작했지만 30초 안에 새 창이 열리지 않음
+# could not be created
+restoring.lost.not-created = 만들지 못함
+# not found on this computer
+restoring.lost.not-found = 이 컴퓨터에서 찾을 수 없음
+# not open
+restoring.lost.not-open = 열려 있지 않음
+# already in another group
+restoring.lost.other-group = 이미 다른 그룹에 속함
+# Windows could not start it
+restoring.lost.refused = Windows에서 시작하지 못함
+# not started by a test
+restoring.lost.test = 테스트에서는 시작하지 않음
+# some windows could not be grouped
+restoring.not-grouped = 일부 창을 그룹으로 묶지 못함
+# Windows did not move it to its Space
+restoring.not-moved = Windows에서 해당 공간으로 창을 옮기지 못함
+# its Space is missing
+restoring.own-space-missing = 해당 공간이 없음
+# Space “{space}” is missing
+restoring.space-missing = ‘{space}’ 공간이 없음
+# {name}: starting…
+restoring.starting = {name}: 시작 중…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: 시작 대기 중
+
+# Starting an application.
+# {name} joined
+launch.joined = {name}: 그룹에 추가됨
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = {name}: 관리자 권한이 필요합니다. 직접 시작하세요.
+# {name} opened no new window
+launch.no-window = {name}: 새 창이 열리지 않았습니다.
+# {name} is not started by a test
+launch.not-by-a-test = {name}: 테스트에서는 시작하지 않습니다.
+# {name} was not found on this computer
+launch.not-found = 이 컴퓨터에서 찾을 수 없음: {name}
+# {name} is not started: one thing at a time
+launch.one-at-a-time = {name}: 다른 작업이 진행 중이어서 앱을 시작하지 않았습니다.
+# Windows could not start {name}
+launch.refused = Windows에서 시작하지 못한 앱: {name}
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name}: 이미 열려 있는 창이 표시되었습니다. ‘열려 있는 창 추가…’로 이곳에 가져올 수 있습니다.
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = 그룹에 넣지 않고 공간에 배치
+# Put it in a group
+rules.action.group = 그룹에 추가
+# Never touch this application
+rules.action.ignore = 이 앱은 항상 제외
+# Wins over the other rules.
+rules.action.ignore.detail = 다른 규칙보다 우선합니다.
+# Apply before the previous one
+rules.before = 이전 규칙보다 먼저 적용
+# Enter or click to choose another application
+rules.choose-application = 다른 앱을 선택하려면 Enter 키를 누르거나 클릭하세요
+# Class {name}
+rules.class = 클래스 {name}
+# Create this Space if it is missing
+rules.create-space = 이 공간이 없으면 만들기
+# Delete
+rules.delete = 삭제
+# They apply once, to windows that have just opened.
+rules.detail = 창이 열릴 때 한 번만 적용됩니다.
+# Edit a rule
+rules.edit = 규칙 편집
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = 처음으로 일치하는 규칙을 적용합니다. 앱을 제외하는 규칙은 항상 우선합니다.
+# Name of the group
+rules.group-name = 그룹 이름
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = 변경하려면 Enter 키를 누르거나 클릭하세요. 두 번째 창이 열리면 그룹이 만들어집니다.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = 더 최신 버전의 TabSpace에서 작성한 규칙이므로 그대로 두었습니다.
+# The rule above wins for the same windows.
+rules.loses-above = 같은 창에 대해서는 위쪽 규칙이 우선합니다.
+# The rule below wins for the same windows.
+rules.loses-below = 같은 창에 대해서는 아래쪽 규칙이 우선합니다.
+# New rule
+rules.new = 새 규칙
+# New rule…
+rules.new-dots = 새 규칙…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = 현재 ‘{space}’ 공간이 없어 창은 열린 위치에 그대로 남습니다.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = 규칙이 없습니다. TabSpace에서 창을 자동으로 그룹화하지 않습니다.
+# There is no active rule.
+rules.none-active = 활성화된 규칙이 없습니다.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = 규칙을 사용하면 앱의 새 창을 지정한 이름의 그룹에 추가하거나 특정 공간에서 열 수 있습니다. 다른 모든 규칙에서 앱을 제외할 수도 있습니다. 전체 화면 창과 대화 상자에는 규칙이 적용되지 않습니다.
+# The rules could not be saved.
+rules.not-saved = 규칙을 저장하지 못했습니다.
+# On
+rules.on = 켬
+# On the Space
+rules.on-space = 배치할 공간
+# Only for this kind of window
+rules.only-class = 이 유형의 창에만 적용
+# Open it first if it is not in the list.
+rules.open-first = 목록에 없는 앱은 먼저 여세요.
+# Pause all the rules until TabSpace restarts
+rules.pause = TabSpace를 다시 시작할 때까지 모든 규칙 일시 중지
+# Placed by the rule “{name}”
+rules.placed-by = ‘{name}’ 규칙에 따라 배치됨
+# Save the rule
+rules.save = 규칙 저장
+# Say what it does.
+rules.say = 어떤 규칙인지 설명하세요.
+# New {application} windows open
+rules.sentence.alone = {application} 앱의 새 창 열기
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = {application} 앱의 새 창을 ‘{space}’ 공간에서 열기
+# New {application} windows join the group “{group}”
+rules.sentence.group = {application} 앱의 새 창을 ‘{group}’ 그룹에 추가
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = {application} 앱의 새 창을 ‘{space}’ 공간의 ‘{group}’ 그룹에 추가
+# {application} windows are left alone
+rules.sentence.ignore = {application} 앱의 창은 제외
+# Then
+rules.then = 수행할 작업
+# Automatic rules
+rules.title = 자동 규칙
+# When a window opens in
+rules.when = 새 창을 여는 앱
+# Where it opens
+rules.where-it-opens = 창이 열리는 위치
+# Which application?
+rules.which-application = 어떤 앱을 선택할까요?
+# Wins over the rule above, about the same windows.
+rules.wins-above = 같은 창에 대해서는 이 규칙이 위쪽 규칙보다 우선합니다.
+# Wins over the rule below, about the same windows.
+rules.wins-below = 같은 창에 대해서는 이 규칙이 아래쪽 규칙보다 우선합니다.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = 왼쪽 아래 모서리
+# Bottom right corner
+inputs.corner.bottom-right = 오른쪽 아래 모서리
+# Top left corner
+inputs.corner.top-left = 왼쪽 위 모서리
+# Top right corner
+inputs.corner.top-right = 오른쪽 위 모서리
+# Time to rest there:
+inputs.corners.delay = 대기 시간:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = 드래그 중이거나 게임 또는 영화 화면 위에 있을 때는 작동하지 않습니다.
+# Corners of the screen
+inputs.corners.head = 핫 코너
+# The pointer rests in a corner
+inputs.corners.toggle = 화면 모서리에 포인터를 두면 실행
+# Long
+inputs.delay.long = 길게
+# Normal
+inputs.delay.normal = 보통
+# Short
+inputs.delay.short = 짧게
+# Very long
+inputs.delay.very-long = 매우 길게
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = 마우스로 실행할 작업을 선택합니다. 처음에는 모두 꺼져 있습니다.
+# This direction does nothing.
+inputs.direction-free = 이 방향에 지정된 작업이 없습니다.
+# Long
+inputs.distance.long = 길게
+# Normal
+inputs.distance.normal = 보통
+# Short
+inputs.distance.short = 짧게
+# The window under the pointer does not scroll then.
+inputs.edges.detail = 이때 포인터 아래의 창은 스크롤되지 않습니다.
+# Edges of the screen
+inputs.edges.head = 화면 가장자리
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = 화면 가장자리에 포인터를 놓고 휠을 돌리면 실행
+# Move down
+inputs.gesture.down = 아래로 이동
+# Move left
+inputs.gesture.left = 왼쪽으로 이동
+# Move right
+inputs.gesture.right = 오른쪽으로 이동
+# Move up
+inputs.gesture.up = 위로 이동
+# Choose the keys to hold…
+inputs.gestures.choose-keys = 누르고 있을 키 선택…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = 키를 누른 채 마우스를 움직인 다음 키에서 손을 떼세요. Esc 키로 취소합니다.
+# Gestures
+inputs.gestures.head = 제스처
+# Keys to hold
+inputs.gestures.keys = 누르고 있을 키
+# Length of the movement:
+inputs.gestures.length = 이동 거리:
+# Nothing
+inputs.hold.nothing = 없음
+# Keys to hold:
+inputs.keys-to-hold = 누르고 있을 키:
+# {count} ms
+inputs.milliseconds = {count}ms
+# No corner, edge or gesture is in use.
+inputs.none-in-use = 사용 중인 핫 코너, 가장자리 또는 제스처가 없습니다.
+# Now
+inputs.now = 현재
+# Keyboard shortcuts…
+inputs.open-shortcuts = 바로 가기 키…
+# Everything here is paused.
+inputs.paused = 여기에 있는 모든 작업이 일시 중지되었습니다.
+# {count} pixels
+inputs.pixels = {count}픽셀
+# Resume
+inputs.resume = 다시 시작
+# The corners, edges and gestures are paused.
+inputs.said.paused = 핫 코너, 가장자리 및 제스처가 일시 중지되었습니다.
+# The corners, edges and gestures work again.
+inputs.said.resumed = 핫 코너, 가장자리 및 제스처를 다시 사용할 수 있습니다.
+# All of them
+inputs.screens.all = 모두
+# Screens
+inputs.screens.head = 모니터
+# Only the main one
+inputs.screens.main = 주 모니터만
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = 두 화면이 맞닿아 포인터가 통과하는 곳은 가장자리나 모서리로 간주하지 않습니다.
+# Nothing
+inputs.starts-nothing = 없음
+# Starts nothing.
+inputs.starts-nothing-detail = 아무 작업도 실행하지 않습니다.
+# Corners, edges and gestures
+inputs.title = 핫 코너, 가장자리 및 제스처
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = 아래쪽 가장자리에서 휠 내리기
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = 아래쪽 가장자리에서 휠 올리기
+# Left edge, wheel down
+inputs.wheel.left-down = 왼쪽 가장자리에서 휠 내리기
+# Left edge, wheel up
+inputs.wheel.left-up = 왼쪽 가장자리에서 휠 올리기
+# Right edge, wheel down
+inputs.wheel.right-down = 오른쪽 가장자리에서 휠 내리기
+# Right edge, wheel up
+inputs.wheel.right-up = 오른쪽 가장자리에서 휠 올리기
+# Top edge, wheel down
+inputs.wheel.top-down = 위쪽 가장자리에서 휠 내리기
+# Top edge, wheel up
+inputs.wheel.top-up = 위쪽 가장자리에서 휠 올리기
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = 이 앱이 맨 앞에 있거나 포인터 아래에 있으면 작동하지 않습니다.
+# Corners
+quiet.corners.name = 핫 코너
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[other] = 일부 기능에서 제외된 앱 {n}개
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = 바로 가기 키, 핫 코너, 가장자리 및 제스처의 예외를 설정합니다. 해당 앱의 창도 그룹으로 묶을 수 있습니다.
+# It keeps the wheel for itself.
+quiet.edges.about = 앱이 휠 입력을 직접 받습니다.
+# Edges
+quiet.edges.name = 가장자리
+# It receives the keys of the gestures itself.
+quiet.gestures.about = 앱이 제스처 키 입력을 직접 받습니다.
+# Gestures
+quiet.gestures.name = 제스처
+# Applications
+quiet.head = 앱
+# Leave this application alone by:
+quiet.leave-alone-by = 이 앱에서 사용하지 않을 기능:
+# None is left alone.
+quiet.none = 제외된 앱이 없습니다.
+# Applications left alone
+quiet.open = 입력 예외 앱
+# Receives everything
+quiet.receives-everything = 모든 입력 받기
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = 이 앱이 맨 앞에 있으면 모든 키 입력을 직접 받습니다.
+# Shortcuts
+quiet.shortcuts.name = 바로 가기 키
+# Applications left alone
+quiet.title = 입력 예외 앱
+# Without: {list}
+quiet.without = 제외: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = 바로 가기 키가 모두 꺼져 있습니다.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = 맨 앞에 있는 앱이 예외로 설정되어 지금은 바로 가기 키가 작동하지 않습니다.
+# Ask each time
+shortcuts.ask-each-time = 매번 묻기
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = 명령 팔레트를 열어 선택
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = 위 바로 가기 키는 매번 앱을 묻습니다. 특정 앱을 바로 선택하는 키를 따로 지정할 수 있습니다.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = 위 바로 가기 키는 매번 옵션을 묻습니다. 특정 옵션을 바로 선택하는 키를 따로 지정할 수 있습니다.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = 위 바로 가기 키는 매번 그룹을 묻습니다. 특정 그룹을 바로 선택하는 키를 따로 지정할 수 있습니다.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = 위 바로 가기 키는 매번 탭 번호를 묻습니다. 특정 번호를 바로 선택하는 키를 따로 지정할 수 있습니다.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = 위 바로 가기 키는 매번 공간을 묻습니다. 특정 공간을 바로 선택하는 키를 따로 지정할 수 있습니다.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = 위 바로 가기 키는 매번 탭을 묻습니다. 특정 탭을 바로 선택하는 키를 따로 지정할 수 있습니다.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = 위 바로 가기 키는 매번 작업 프로필을 묻습니다. 특정 작업 프로필을 바로 선택하는 키를 따로 지정할 수 있습니다.
+# Choose an application…
+shortcuts.choose.application = 앱 선택…
+# Choose a choice…
+shortcuts.choose.choice = 옵션 선택…
+# Choose a group…
+shortcuts.choose.group = 그룹 선택…
+# Choose a tab number…
+shortcuts.choose.place = 탭 번호 선택…
+# Choose a Space…
+shortcuts.choose.space = 공간 선택…
+# Choose a tab…
+shortcuts.choose.tab = 탭 선택…
+# Choose a workspace…
+shortcuts.choose.workspace = 작업 프로필 선택…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = 창을 닫는 명령입니다. 실수로 누르기 어려운 키 조합을 선택하세요.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = 문자, 숫자, 방향키, F1~F24, Tab, Space, Enter 및 방향키 위에 있는 키만 사용할 수 있습니다.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Ctrl, Alt 또는 Windows 키를 함께 누르세요.
+# All
+shortcuts.filter.all = 전체
+# Problems ({count})
+shortcuts.filter.problems = 문제({count})
+# With keys
+shortcuts.filter.with = 지정됨
+# Without
+shortcuts.filter.without = 미지정
+# For one application only
+shortcuts.for-one.application = 특정 앱만
+# For one choice only
+shortcuts.for-one.choice = 특정 옵션만
+# For one group only
+shortcuts.for-one.group = 특정 그룹만
+# For one tab number only
+shortcuts.for-one.place = 특정 탭 번호만
+# For one Space only
+shortcuts.for-one.space = 특정 공간만
+# For one tab only
+shortcuts.for-one.tab = 특정 탭만
+# For one workspace only
+shortcuts.for-one.workspace = 특정 작업 프로필만
+# Hold for a mouse gesture
+shortcuts.gesture-hold = 마우스 제스처에 사용할 키
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = 이 키를 누른 채 마우스를 움직여 제스처를 실행합니다.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[other] = {n}개 지정, {bad}개 사용 불가.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = 다시 시작할 때 그룹이 복원되면 이름이 바뀌어도 해당 그룹을 찾을 수 있습니다.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[other] = Windows 전체에서 {n}개 사용 중.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = 다른 프로그램이 키보드 입력을 가져갔습니다. Windows에서 예약한 키일 수 있습니다.
+# Nothing else has them.
+shortcuts.new.free = 사용 가능한 키 조합입니다.
+# New keys: {keys}
+shortcuts.new.keys = 새 키 조합: {keys}
+# Give them to this one
+shortcuts.new.move = 이 명령에 할당
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = 여러 앱이 이 키 조합을 사용합니다. 지정하면 해당 앱에서 이 키 입력을 받을 수 없습니다.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = 다른 프로그램에서 이 키 조합을 사용 중입니다. 해당 프로그램에서 사용을 중단해야 여기서 사용할 수 있습니다.
+# These are the present ones.
+shortcuts.new.same = 현재 키 조합과 같습니다.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = 현재 ‘{name}’ 명령에 할당되어 있습니다. 변경하면 이 명령의 바로 가기 키가 없어집니다.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = 이 키보드에서는 AltGr와 이 키로 ‘{character}’ 문자를 입력합니다. 지정하면 이 문자를 입력할 수 없습니다.
+# Use these keys
+shortcuts.new.use = 이 키 조합 사용
+# Use them anyway
+shortcuts.new.use-anyway = 그래도 사용
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Windows에서 예약한 키입니다({why}). 다른 키 조합을 선택하세요.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows에 Windows 키 조합이 새로 추가되면 이 바로 가기 키가 작동하지 않을 수 있습니다.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = 지금은 선택할 항목이 없습니다.
+# Enter or click to press new keys
+shortcuts.one.change = 새 키 조합을 입력하려면 Enter 키를 누르거나 클릭하세요
+# Default: {keys}
+shortcuts.one.default = 기본값: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Esc 키를 누르면 현재 키 조합을 유지합니다.
+# Shortcut
+shortcuts.one.head = 바로 가기 키
+# None
+shortcuts.one.none = 없음
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = 바로 가기 키는 모든 앱에서 작동하며 해당 키 입력은 앱에 전달되지 않습니다. TabSpace는 앱 내부에서 사용하는 바로 가기 키를 확인할 수 없습니다.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = 여기서 반응이 없으면 Windows나 다른 프로그램이 이 키를 사용하고 있습니다.
+# Press the new keys
+shortcuts.one.press = 새 키 조합을 누르세요
+# Press the keys with a digit
+shortcuts.one.press-with-digit = 숫자 키와 함께 누르세요
+# Remove
+shortcuts.one.remove = 제거
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = 열려 있는 창만 옮깁니다. 앱을 시작하려면 ‘{command}’ 명령을 사용하세요.
+# Corners, edges, gestures…
+shortcuts.open-inputs = 핫 코너, 가장자리 및 제스처…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = 1~9 사이의 숫자 키와 함께 누르세요.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = ‘{name}’ 명령에 같은 키가 지정됨
+# This Space was removed
+shortcuts.problem.space-removed = 제거된 공간
+# Another program has these keys
+shortcuts.problem.taken = 다른 프로그램에서 사용 중인 키
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = 삭제된 작업 프로필
+# What you changed for the commands is lost.
+shortcuts.reset.detail = 명령에 지정한 바로 가기 키의 변경 내용이 사라집니다.
+# Restore the defaults
+shortcuts.reset.do = 기본값 복원
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = 특정 공간, 그룹, 탭 또는 작업 프로필에 지정한 바로 가기 키는 그대로 유지됩니다.
+# Every command already has its default.
+shortcuts.reset.nothing = 모든 명령이 이미 기본 바로 가기 키를 사용합니다.
+# Restore the default shortcuts?
+shortcuts.reset.title = 기본 바로 가기 키를 복원할까요?
+# Restore the defaults…
+shortcuts.restore-defaults = 기본값 복원…
+# Type to find a command or keys
+shortcuts.search = 명령 또는 키 조합 검색
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = 1~9번 탭으로 이동
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = 이 키를 누른 채 숫자 키를 누르면 해당 번호의 탭으로 이동합니다.
+# a group that is not open
+shortcuts.target.closed-group = 열려 있지 않은 그룹
+# a Space that is gone
+shortcuts.target.gone-space = 사라진 공간
+# tab {number}
+shortcuts.target.tab = {number}번 탭
+# {tab} in {group}
+shortcuts.target.tab-in = ‘{group}’ 그룹의 ‘{tab}’ 탭
+# Tab {number}
+shortcuts.target.tab-title = {number}번 탭
+# Keyboard shortcuts
+shortcuts.title = 바로 가기 키
+# Shortcuts work
+shortcuts.toggle = 바로 가기 키 사용
+# Shortcuts already taken by another program
+shortcuts.warn.taken = 다른 프로그램에서 사용 중인 바로 가기 키
+# Shortcuts given twice
+shortcuts.warn.twice = 중복 지정된 바로 가기 키
+# they capture the screen
+shortcuts.windows.capture = 화면 캡처
+# they change of desktop
+shortcuts.windows.change-desktop = 데스크톱 전환
+# they open the clipboard
+shortcuts.windows.clipboard = 클립보드 열기
+# they close a window
+shortcuts.windows.close = 창 닫기
+# it is the key of the debuggers
+shortcuts.windows.debuggers = 디버거용 키
+# they show the desktops
+shortcuts.windows.desktops = 데스크톱 보기
+# they open the files
+shortcuts.windows.files = 파일 열기
+# they go through the windows
+shortcuts.windows.go-through = 창 전환
+# they change the language of the keyboard
+shortcuts.windows.keyboard = 키보드 언어 변경
+# they lock the computer
+shortcuts.windows.lock = 컴퓨터 잠금
+# they open a menu of Windows
+shortcuts.windows.menu = Windows 메뉴 열기
+# they minimize the windows
+shortcuts.windows.minimize = 창 최소화
+# they create a desktop
+shortcuts.windows.new-desktop = 데스크톱 만들기
+# they open the notifications
+shortcuts.windows.notifications = 알림 열기
+# they move a window to another screen
+shortcuts.windows.other-screen = 다른 모니터로 창 이동
+# they place a window
+shortcuts.windows.place = 창 배치
+# they open its quick settings
+shortcuts.windows.quick-settings = 빠른 설정 열기
+# they run a program
+shortcuts.windows.run = 프로그램 실행
+# they choose the screens
+shortcuts.windows.screens = 모니터 선택
+# they search
+shortcuts.windows.search = 검색
+# they open its security screen
+shortcuts.windows.security = 보안 화면 열기
+# they open its settings
+shortcuts.windows.settings = 설정 열기
+# they show the desktop
+shortcuts.windows.show-desktop = 바탕 화면 보기
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = 작업 표시줄의 앱 열기
+# they open the menu of a window
+shortcuts.windows.window-menu = 창 메뉴 열기
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = 게임, 영화, 다른 컴퓨터 연결 화면 또는 TabSpace보다 높은 권한으로 실행 중인 프로그램에서는 Windows가 처리합니다.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = 끄면 Windows에서 Alt+Tab을 처리합니다.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows에서 변경을 허용하지 않아 Alt+Tab은 계속 Windows에서 처리합니다.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab으로 TabSpace 창 전환기 열기
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = 그룹을 전환하는 방법과 TabSpace가 대신 처리할 Windows 기능을 선택합니다.
+# Give everything back to Windows
+integration.give-back = Windows 기본 동작으로 복원
+# Applications left alone…
+integration.open-quiet = 입력 예외 앱…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Alt+Tab, 작업 표시줄 및 공간이 Windows 기본 동작으로 돌아왔습니다.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Windows에서 다시 Alt+Tab을 처리합니다.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = 이제 Alt+Tab으로 그룹 간에 전환합니다.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = 다시 작업 표시줄에 창마다 단추가 표시됩니다.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = 작업 표시줄에 그룹당 단추 하나가 표시됩니다.
+# Spaces of the screens
+integration.screens.head = 모니터별 공간
+# Each screen has its own
+integration.screens.on = 모니터마다 별도의 공간 사용
+# Every Space
+integration.switcher.every-space = 모든 공간
+# Switcher
+integration.switcher.head = 창 전환기
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = 그룹과 창을 최근에 사용한 순서로 표시합니다. 아래 설정과 관계없이 작동합니다.
+# Live previews
+integration.switcher.previews = 실시간 미리 보기
+# Off, only the icons are shown.
+integration.switcher.previews-detail = 끄면 아이콘만 표시됩니다.
+# Shortcut of the switcher
+integration.switcher.shortcut = 창 전환기 바로 가기 키
+# Show the groups and windows of:
+integration.switcher.show = 그룹과 창을 표시할 범위:
+# This Space
+integration.switcher.this-space = 현재 공간
+# Taskbar
+integration.taskbar.head = 작업 표시줄
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows에서 그룹의 창을 단추 하나로 묶습니다. 클릭하면 모든 창을 보고 하나를 선택할 수 있습니다. 고정한 단추는 바뀌지 않습니다. 탭 메뉴에서 특정 그룹만 다르게 설정할 수 있습니다.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = 끄면 Windows 기본 설정처럼 창마다 단추가 표시됩니다.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = 일부 창은 묶을 수 없어 별도 단추로 표시됩니다.
+# One button for each group
+integration.taskbar.toggle = 그룹당 단추 하나
+# Switcher and Windows
+integration.title = 창 전환기 및 Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = 즉시 적용됩니다. 번역되지 않은 텍스트는 영어로 표시됩니다.
+# Draft
+language.draft = 초안
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = 언어 파일은 프로그램과 같은 위치의 ‘locales’ 폴더에 있습니다. 언어를 추가하려면 TRANSLATING.md를 참조하세요.
+# {percent} % translated
+language.incomplete = {percent}% 번역됨
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[other] = 오류가 있는 {n}줄은 영어로 표시됨
+# Look for languages again
+language.reload = 언어 다시 찾기
+# Same as Windows
+language.system = Windows와 동일
+# Now: {name}
+language.system.detail = 현재 언어: {name}
+# Language
+language.title = 언어
+# Cannot be used: {why}
+language.unusable = 사용할 수 없음: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = 설정을 저장하지 못했습니다.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = 비정상 종료 보호 기능이 꺼져 있습니다. TabSpace를 다시 시작하세요.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = 복구 로그를 기록하지 못해 그룹을 옮기지 않았습니다.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = 복구 로그를 기록하지 못해 창을 변경하지 않았습니다.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = 복구 로그를 기록하지 못해 일부 창이 계속 표시됩니다.
+# {n} window returned
+# {n} windows returned
+recovery.returned[other] = 창 {n}개 복원됨
+
+# Names of applications.
+# Store application
+applications.store = Microsoft Store 앱
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace가 화면에 질문을 표시합니다.
+# It can run now.
+cli.available = 지금 실행할 수 있습니다.
+# Done.
+cli.done = 완료되었습니다.
+# Done, but Windows kept another window in front.
+cli.done-behind = 완료했지만 Windows에서 다른 창을 맨 앞에 유지했습니다.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = command 뒤에 작업을 지정하세요: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = --group 뒤에 그룹 이름을 지정하세요.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = language 뒤에 작업을 지정하세요: list, check FILE, new CODE FORMS NAME. TRANSLATING.md 참조
+# {noun} list takes nothing more.
+cli.error.list-alone = {noun} list 뒤에는 인수를 추가할 수 없습니다.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = {command} 명령의 대상({target})을 이름이나 목록 번호로 지정하세요.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = {noun} 뒤에 작업을 지정하세요: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = {of} 범주가 없습니다. 사용 가능한 범주: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = 이 식별자를 가진 항목이 없습니다.
+# There is no option {option}.
+cli.error.no-option = {option} 옵션이 없습니다.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = ‘{given}’ 이름의 항목이 없습니다. 목록을 확인하세요.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = 요청한 작업이 없습니다. 도움말: tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = {command} 뒤에 1 이상의 숫자를 지정하세요.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = ‘{given}’ 이름의 항목이 {count}개 있습니다. 목록의 번호나 ID를 지정하세요.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = {command} 명령에는 인수가 필요하지 않습니다. ‘{given}’ 부분을 제거하세요.
+# --titles goes with: tabs list.
+cli.error.titles = --titles 옵션은 tabs list와 함께 사용하세요.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = {name} 명령이 없습니다. 참고: tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = {name} 명령이 없습니다. {near} 명령을 찾으시나요? 참고: tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = 입력할 수 없는 문자가 포함되어 있습니다.
+# {command} takes one of these words: {words}.
+cli.error.words = {command} 뒤에 다음 중 하나를 지정하세요: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = ‘{code}’ 대신 fr 또는 pt-BR 같은 언어 코드를 사용하세요.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = ‘{forms}’ 항목은 유효한 복수형 규칙이 아닙니다. 사용 가능한 규칙: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = 전체 {all}개 중 {done}개 번역됨({percent}%).
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = 모든 텍스트가 있습니다. 검토를 마친 뒤 다음과 같이 설정하세요: @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = 이미 있는 파일이므로 변경하지 않았습니다: {file}.
+# line {line}: {problem}
+cli.language.line = {line}행: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[other] = 누락된 텍스트 {n}개는 영어로 표시됩니다.
+# The file says it is complete, and is not.
+cli.language.not-complete = 파일에 완료로 표시되어 있지만 누락된 텍스트가 있습니다.
+# Nothing is wrong.
+cli.language.nothing-wrong = 문제가 없습니다.
+# {file} is ready to be translated.
+cli.language.written = 번역할 준비가 된 파일: {file}
+# a group in use
+cli.needs.group = 활성 그룹
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = 활성 그룹 및 Windows 가상 데스크톱
+# the virtual desktops of Windows
+cli.needs.spaces = Windows 가상 데스크톱
+# several tabs chosen in the group in use
+cli.needs.tabs = 활성 그룹에서 여러 탭 선택
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace가 응답하지 않았습니다. 요청한 작업이 나중에 실행될 수 있습니다.
+# This is not one of the choices.
+cli.not-a-choice = 선택할 수 없는 항목입니다.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace가 실행 중이 아닙니다. 먼저 시작하세요.
+# Started. It goes on by itself.
+cli.started = 시작했습니다. 작업은 자동으로 계속됩니다.
+# This is too long.
+cli.too-long = 너무 깁니다.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = 창을 닫는 작업입니다. 확인하려면 --yes 옵션을 추가하세요.
+# Usage: {example}
+cli.usage = 사용법: {example}
+# whether it could run now, and why not
+cli.usage.command-check = 지금 실행할 수 있는지 확인하고 실행할 수 없는 경우 이유 표시
+# one command: what it does, needs and is given
+cli.usage.command-help = 명령의 기능, 요구 사항 및 인수 표시
+# every command
+cli.usage.command-list = 모든 명령 표시
+# runs it
+cli.usage.command-run = 명령 실행
+# acts on this group instead of the one in use
+cli.usage.group = 활성 그룹 대신 지정한 그룹에 적용
+# groups of every Space
+cli.usage.groups-list = 모든 공간의 그룹 표시
+# answer for a program
+cli.usage.json = 프로그램용 응답
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = 언어 파일의 오류와 누락된 텍스트 확인. TRANSLATING.md 참조
+# languages of the interface that were found
+cli.usage.language-list = 찾은 인터페이스 언어 표시
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = 번역할 파일 만들기. 예: language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = 이 프로그램은 TabSpace를 시작하지 않습니다.
+# Options
+cli.usage.options = 옵션
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = 결과: 0 완료, 1 거부됨, 2 잘못된 인수, 3 TabSpace가 실행 중이 아님, 4 응답 없음, 5 --yes 누락.
+# short for: {command}
+cli.usage.short-for = {command} 명령의 축약형
+# Spaces of this screen
+cli.usage.spaces-list = 이 모니터의 공간
+# tabs of every group
+cli.usage.tabs-list = 모든 그룹의 탭
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = 대상은 이름, 목록 번호 또는 id: 뒤에 목록의 식별자를 붙여 지정합니다.
+# with tabs list: titles of the windows too
+cli.usage.titles = tabs list와 함께 사용하면 창 제목도 표시
+# saved workspaces
+cli.usage.workspaces-list = 저장된 작업 프로필
+# confirms a command that closes something
+cli.usage.yes = 창을 닫는 명령 확인

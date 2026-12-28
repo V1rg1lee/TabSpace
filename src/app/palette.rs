@@ -7,6 +7,7 @@ use super::*;
 use crate::model::command::{ALL, Category, Command, GroupRef, Takes, flat};
 use crate::model::recent::Recent;
 use crate::model::search::{self, Entry};
+use crate::model::text;
 use crate::platform::identity;
 use overview::shown_name;
 use run::{Context, Outcome};
@@ -190,7 +191,7 @@ impl Palette {
         c.text("\u{e721}", mark, Face::Symbol, Align::Center, th.dim);
         left += s(30);
         if let Some((id, _)) = &self.step {
-            let title = id.get().title;
+            let title = id.get().title();
             let w = (c.measure(title, Face::Strong) + s(20)).min(whole.r / 2);
             let chip = Rect::new(left, s(14), left + w, s(FIELD - 14));
             c.fill(chip, s(6), s(6), th.accent);
@@ -206,10 +207,10 @@ impl Palette {
         let room = Rect::new(left, 0, whole.r - s(20), s(FIELD));
         if self.query.is_empty() {
             let ask = match &self.step {
-                Some((id, _)) => format!("Which {}?", id.get().takes.title()),
-                None => "Type a command, a tab, a group, a Space or a workspace".into(),
+                Some((id, _)) => text::of("choose.which", id.get().takes.kind()),
+                None => tr!("palette.search"),
             };
-            c.text(&ask, Rect::new(room.l + s(4), room.t, room.r, room.b), Face::Text, Align::Left, th.dim);
+            c.text(ask, Rect::new(room.l + s(4), room.t, room.r, room.b), Face::Text, Align::Left, th.dim);
         }
         c.text(&self.query, room, Face::Strong, Align::Left, th.text);
         let x = (room.l + c.measure(&self.query, Face::Strong) + s(1)).min(room.r);
@@ -217,7 +218,8 @@ impl Palette {
         c.fill(Rect::new(1, s(FIELD) - 1, whole.r - 1, s(FIELD)), 0, 0, th.line);
 
         if self.found.is_empty() {
-            let text = if self.lines.is_empty() { "There is nothing to choose from." } else { "Nothing matches." };
+            let text =
+                if self.lines.is_empty() { tr!("palette.nothing-to-choose") } else { tr!("common.nothing-matches") };
             let r = Rect::new(s(20), s(FIELD), whole.r - s(20), s(FIELD + ROW));
             c.text(text, r, Face::Text, Align::Left, th.dim);
         }
@@ -272,11 +274,7 @@ impl Palette {
 
         let foot = Rect::new(1, whole.b - s(FOOT), whole.r - 1, whole.b - 1);
         c.fill(Rect::new(1, foot.t, whole.r - 1, foot.t + 1), 0, 0, th.line);
-        let help = if self.step.is_some() {
-            "Enter to choose \u{b7} Esc to go back"
-        } else {
-            "Enter to run \u{b7} Ctrl+P to pin \u{b7} > commands \u{b7} @ windows and groups \u{b7} # Spaces and workspaces"
-        };
+        let help = if self.step.is_some() { tr!("palette.help.choose") } else { tr!("palette.help") };
         c.text(help, Rect::new(s(20), foot.t, foot.r - s(20), foot.b), Face::Text, Align::Left, th.dim);
         c.present(self.win, None, whole, s(10), s(10));
         self.tell();
@@ -285,13 +283,13 @@ impl Palette {
     /// Says to a screen reader which line is chosen: the name of the window carries it.
     fn tell(&self) {
         let what = self.line().map_or_else(
-            || "Nothing found".to_owned(),
+            || tr!("common.nothing-found").to_owned(),
             |l| {
-                let more = l.why.as_ref().map_or_else(|| l.detail.clone(), |w| format!("unavailable: {w}"));
+                let more = l.why.as_ref().map_or_else(|| l.detail.clone(), |w| tr!("palette.unavailable", why = w));
                 format!("{}. {more} {}", l.title, l.keys)
             },
         );
-        let name = wide(&format!("Command palette \u{2014} {}", what.trim_end()));
+        let name = wide(&tr!("palette.spoken", choice = what.trim_end()));
         // SAFETY: text alive during the call; window of this thread.
         unsafe {
             SetWindowTextW(self.win.hwnd(), name.as_ptr());
@@ -415,8 +413,8 @@ impl App {
         for c in order {
             let line = Line {
                 kind: Kind::Command,
-                title: c.title.into(),
-                detail: format!("{} \u{b7} {}", c.category.title(), c.about),
+                title: c.title().into(),
+                detail: format!("{} \u{b7} {}", c.category.title(), c.about()),
                 symbol: symbol(c.category),
                 win: None,
                 sign: None,
@@ -425,7 +423,7 @@ impl App {
                 why: self.can(c.id, ctx).err(),
                 pinned: self.recent.is_pinned(c.id),
             };
-            commands.push((line, format!("{} {} {}", c.words, c.category.title(), c.name)));
+            commands.push((line, format!("{} {} {}", c.words(), c.category.title(), c.name)));
         }
         // What cannot be done now stays in the list, after the rest: it says why. What was used keeps its place.
         commands.sort_by_key(|(l, _)| match l.goal {
@@ -457,19 +455,19 @@ impl App {
                 Kind::Window,
                 symbol(group),
                 o.title,
-                format!("Group \u{b7} {}", o.detail),
+                tr!("palette.group", content = o.detail),
                 Goal::Run(Call::with(Id::ActivateGroup, o.arg)),
             );
             (l.win, l.sign) = (o.win, o.sign);
-            out.push((keyed(l), "group".into()));
+            out.push((keyed(l), format!("group {}", tr!("palette.words.group"))));
         }
         for (g, w) in (0..self.groups.len()).flat_map(|g| self.groups[g].tabs.items().iter().map(move |w| (g, *w))) {
             let (Some(m), Some(id)) = (self.reg.get(w), win::Identity::of(w)) else { continue };
             let (app, name) = (shown_name(stem(&m.exe)), if m.name.is_empty() { &m.title } else { &m.name });
-            let detail = format!("Tab \u{b7} {app} \u{b7} {}", self.label(g));
+            let detail = tr!("palette.tab", application = app, group = self.label(g));
             let mut l = simple(Kind::Window, symbol(Category::Tabs), name.clone(), detail, Goal::Window(id));
             l.win = Some(w);
-            out.push((l, format!("tab {app} {} {}", m.title, self.label(g))));
+            out.push((l, format!("tab {} {app} {} {}", tr!("palette.words.tab"), m.title, self.label(g))));
         }
         for w in win::applications() {
             if self.reg.get(w).is_some() || !isolation::may_touch(w) {
@@ -482,29 +480,30 @@ impl App {
                 Kind::Window,
                 symbol(Category::Windows),
                 w.title(),
-                format!("Window \u{b7} {app}"),
+                tr!("palette.window", application = app),
                 Goal::Window(id),
             );
-            out.push((l, format!("window {app}")));
+            out.push((l, format!("window {} {app}", tr!("palette.words.window"))));
         }
         for o in self.offers(Id::SwitchSpace, ctx) {
             let goal = Goal::Run(Call::with(Id::SwitchSpace, o.arg));
-            let l = simple(Kind::Place, symbol(Category::Spaces), o.title, format!("Space \u{b7} {}", o.detail), goal);
-            out.push((keyed(l), "space desktop".into()));
+            let l =
+                simple(Kind::Place, symbol(Category::Spaces), o.title, tr!("palette.space", content = o.detail), goal);
+            out.push((keyed(l), format!("space desktop {}", tr!("palette.words.space"))));
         }
         for o in self.offers(Id::SwitchScreenSpace, ctx) {
             let goal = Goal::Run(Call::with(Id::SwitchScreenSpace, o.arg));
-            let detail = format!("Space of a screen \u{b7} {}", o.detail);
+            let detail = tr!("palette.screen-space", content = o.detail);
             out.push((
                 keyed(simple(Kind::Place, symbol(Category::Spaces), o.title, detail, goal)),
-                "space monitor".into(),
+                format!("space monitor {}", tr!("palette.words.screen-space")),
             ));
         }
         for o in self.offers(Id::PreviewWorkspace, ctx) {
             let goal = Goal::Run(Call::with(Id::PreviewWorkspace, o.arg));
-            let detail = "Workspace \u{b7} Shows what would move before anything is done.".into();
+            let detail = tr!("palette.workspace").into();
             let l = simple(Kind::Place, symbol(Category::Workspaces), o.title, detail, goal);
-            out.push((keyed(l), "workspace profile".into()));
+            out.push((keyed(l), format!("workspace profile {}", tr!("palette.words.workspace"))));
         }
         out
     }
@@ -517,7 +516,7 @@ impl App {
             let n = gr.tabs.len();
             Offer {
                 title: self.label(g),
-                detail: format!("{n} tab{}{}", if n == 1 { "" } else { "s" }, self.where_is(gr.space)),
+                detail: trn!("count.tabs", n) + &self.where_is(gr.space),
                 arg: Arg::Group(GroupRef { key: gr.key, name: gr.name.clone() }),
                 win: Some(gr.tabs.active()),
                 sign: self.sign_of(g),
@@ -563,7 +562,7 @@ impl App {
                 let all = self.layout.iter().flat_map(Layout::desktops).filter(|d| d.id != not);
                 all.map(|d| {
                     let n = self.groups.iter().filter(|g| g.space == d.id).count();
-                    let detail = format!("{n} group{}", if n == 1 { "" } else { "s" });
+                    let detail = trn!("count.groups", n);
                     let arg = Arg::Space { id: d.id, name: d.name.clone() };
                     Offer { title: self.space_label(d.id), detail, arg, win: None, sign: None }
                 })
@@ -597,7 +596,7 @@ impl App {
             }
             Takes::Word(all) => {
                 let offer = |w: &(&str, &str)| Offer {
-                    title: w.1.into(),
+                    title: text::text(w.1).into(),
                     detail: String::new(),
                     arg: Arg::Word(w.0.into()),
                     win: None,
@@ -753,7 +752,7 @@ impl App {
         let command = if line.kind == Kind::Command { p.step.as_ref().map(|s| s.0) } else { None };
         self.close_palette();
         let ran = match line.goal {
-            Goal::Window(id) if !id.verified() => Err("This window is gone.".to_owned()),
+            Goal::Window(id) if !id.verified() => Err(tr!("windows.gone").to_owned()),
             Goal::Window(id) => self.go_to_window(id.win),
             Goal::Run(call) => {
                 let id = command.or(call.arg.is_none().then_some(call.id));

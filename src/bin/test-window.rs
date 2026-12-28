@@ -1,7 +1,7 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [drags=FILE] [class=NAME]`
+//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]`
 //!
 //! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
 //! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
@@ -14,7 +14,7 @@ use std::time::Duration;
 use std::{env, ptr};
 use tabspace::model::geom::Rect;
 use tabspace::platform::dropping::{self, COPIED, Carried};
-use tabspace::platform::window::{Monitor, Win, wide};
+use tabspace::platform::window::{self as win, Monitor, Win, wide};
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows_sys::Win32::Graphics::Gdi::{
     BeginPaint, COLOR_WINDOW, CreateSolidBrush, EndPaint, FillRect, InvalidateRect, PAINTSTRUCT,
@@ -30,11 +30,12 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     GWL_STYLE, GetClientRect, GetMessageW, GetWindowLongPtrW, GetWindowRect, HTCAPTION, HTCLIENT, IDC_ARROW, IDOK,
     IsIconic, KBDLLHOOKSTRUCT, KillTimer, LoadCursorW, MB_OK, MB_OKCANCEL, MINMAXINFO, MSG, MessageBoxW,
     PostQuitMessage, PostThreadMessageW, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_FRAMECHANGED,
-    SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow, SetTimer, SetWindowDisplayAffinity, SetWindowLongPtrW,
-    SetWindowPos, SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx, WH_KEYBOARD_LL, WM_ACTIVATE, WM_APP,
-    WM_CHAR, WM_CLOSE, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_KEYDOWN, WM_KEYUP, WM_LBUTTONDOWN,
-    WM_MOUSEWHEEL, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_SYSKEYDOWN, WM_TIMER, WM_WINDOWPOSCHANGED,
-    WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_THICKFRAME, WS_VISIBLE,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetForegroundWindow, SetTimer, SetWindowDisplayAffinity,
+    SetWindowLongPtrW, SetWindowPos, SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx, WH_KEYBOARD_LL,
+    WINDOWPOS, WM_ACTIVATE, WM_APP, WM_CHAR, WM_CLOSE, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_KEYDOWN,
+    WM_KEYUP, WM_LBUTTONDOWN, WM_MOUSEWHEEL, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_SYSKEYDOWN, WM_TIMER,
+    WM_WINDOWPOSCHANGED, WM_WINDOWPOSCHANGING, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU,
+    WS_THICKFRAME, WS_VISIBLE,
 };
 use windows_sys::core::GUID;
 
@@ -56,6 +57,10 @@ struct Options {
     asks: bool,
     /// In full screen, keeps the keyboard and the pointer for itself, as the window of a virtual machine does.
     captures: bool,
+    /// In full screen, decides of its own place, as the windows of Chromium do: see [`refit`].
+    refits: bool,
+    /// And comes back by itself when another window takes the front: see [`step_back`].
+    returns: bool,
     /// File that a press on the window carries away, as the Explorer does.
     drags: Option<String>,
 }
@@ -79,6 +84,13 @@ static PAPER: AtomicU32 = AtomicU32::new(0);
 static WINDOW: AtomicIsize = AtomicIsize::new(0);
 /// Hook of the capture, 0 if there is none.
 static CAPTURE: AtomicIsize = AtomicIsize::new(0);
+
+/// Full screen of a window that decides of its own place: [`NOT_FULL`], [`WHOLE`] or [`BEHIND`].
+static FITS: AtomicU32 = AtomicU32::new(NOT_FULL);
+const NOT_FULL: u32 = 0;
+const WHOLE: u32 = 1;
+/// Another window is in front: one pixel less, so that Windows shows its taskbar.
+const BEHIND: u32 = 2;
 
 static OPTIONS: OnceLock<Options> = OnceLock::new();
 
@@ -178,9 +190,15 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
             }
             PROTECT => println!("protected {}", SetWindowDisplayAffinity(h, w as u32)),
             FULL => {
+                FITS.store(NOT_FULL, Ordering::Relaxed);
                 full_screen(h, w != 0);
+                FITS.store(if o.refits && w != 0 { WHOLE } else { NOT_FULL }, Ordering::Relaxed);
                 capture(h, w != 0);
                 return 1;
+            }
+            WM_WINDOWPOSCHANGING if FITS.load(Ordering::Relaxed) == WHOLE => refit(h, &mut *(l as *mut WINDOWPOS)),
+            WM_ACTIVATE if o.returns && FITS.load(Ordering::Relaxed) != NOT_FULL => {
+                step_back(h, w & 0xffff != 0, l as HWND)
             }
             // Given back when another window is chosen, and taken again on return.
             WM_ACTIVATE if o.captures => {
@@ -198,6 +216,51 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
             _ => {}
         }
         DefWindowProcW(h, m, w, l)
+    }
+}
+
+/// In full screen, Chromium answers to a request that keeps it on its screen by covering this screen again. It judges
+/// by the place asked for if the size comes with it, and otherwise by the place where the window still is: a move
+/// without a size does nothing. Read in `HWNDMessageHandler::OnWindowPosChanging`, and measured with VS Code 1.151.
+fn refit(h: HWND, p: &mut WINDOWPOS) {
+    let Some(now) = Win::from_hwnd(h).rect() else { return };
+    let complete = p.flags & (SWP_NOMOVE | SWP_NOSIZE) == 0;
+    let asked = if complete { Rect::new(p.x, p.y, p.x + p.cx, p.y + p.cy) } else { now };
+    let full = Monitor::at_rect(now).full;
+    if Monitor::shows(asked) && Monitor::at_rect(asked).full == full {
+        (p.x, p.y, p.cx, p.cy) = (full.l, full.t, full.w(), full.h());
+        p.flags &= !(SWP_NOMOVE | SWP_NOSIZE);
+    }
+}
+
+/// When another window of the same screen comes to the front, Chromium takes its whole screen again, less one pixel. A
+/// window outside the screens counts for the main one: it comes back by itself. Not always: it depends on which window
+/// is in front when it asks.
+///
+/// # Safety
+/// `h` is a window of this thread.
+unsafe fn step_back(h: HWND, active: bool, other: HWND) {
+    let screen = |w: Win| match w.rect() {
+        Some(r) if Monitor::shows(r) => Monitor::at_rect(r).full,
+        _ => Monitor::at_point(0, 0).full,
+    };
+    let r = screen(Win::from_hwnd(h));
+    let less = match (FITS.load(Ordering::Relaxed), active) {
+        (WHOLE, false) => {
+            let front = if other.is_null() { win::foreground() } else { Win::from_hwnd(other) };
+            if screen(front) != r {
+                return;
+            }
+            FITS.store(BEHIND, Ordering::Relaxed);
+            1
+        }
+        (BEHIND, true) => 0,
+        _ => return,
+    };
+    // SAFETY: window of this thread, no pointer is given.
+    unsafe { SetWindowPos(h, ptr::null_mut(), r.l, r.t, r.w(), r.h() - less, SWP_NOZORDER | SWP_NOACTIVATE) };
+    if active {
+        FITS.store(WHOLE, Ordering::Relaxed);
     }
 }
 
@@ -341,7 +404,7 @@ fn main() {
     }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [drags=FILE] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -354,6 +417,8 @@ fn main() {
         own_title_bar: has("own-title"),
         asks: has("asks"),
         captures: has("captures"),
+        refits: has("refits"),
+        returns: has("returns"),
         drags: flags.iter().find_map(|x| x.strip_prefix("drags=")).map(str::to_owned),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
         dpi_late: flags.iter().find_map(|x| x.strip_prefix("dpi-late=")?.parse().ok()).unwrap_or(0),

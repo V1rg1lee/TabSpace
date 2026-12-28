@@ -1,4 +1,4 @@
-# Status on 28 December 2026, version 0.6.0
+# Status on 28 December 2026, version 0.6.1-alpha.1
 
 ## In short
 
@@ -6,28 +6,43 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
 [Ready for an alpha?](READINESS.md).
 
-**0.6.0, 28 December 2026.** Built from `0217cba`. `tabspace.exe`, 1,722,368 bytes, SHA-256 `99559ce0ce58a703ddc750bb26d0027ffe34bf7a137ee79d4c2a67adda78a1bd`;
-`tabspace-cli.exe`, SHA-256 `42215656ae08985e16d42596fff6bb812c7f988d164042cac4eb083e57225348`.
+**0.6.1-alpha.1, 28 December 2026, final candidate for the first public alpha.** Built from `0a87177`. `tabspace.exe`, SHA-256
+`f7cd77d6d94cfdbfbe1dd8c701bd2656e1e79568779ec4de807b60de7b350251`; `tabspace-cli.exe`, SHA-256
+`bc44a0630641b7f0df020d22ddcd3582ae7557fe4bdffbb80b846e28ea191660`. Nothing is published.
 
-**Everything below ran on these very files**, whose SHA-256 was the same at the end. [Raw results](results/0.6.0).
+**The complete series did not run on these executables.** Three were tested, in this order:
 
-| Check | Result |
-|---|---|
-| Format, Clippy, unit tests | passed on the final source: 239 tests, the reference of the commands and the icon |
-| Series of 187 scenarios, two screens of 120 and 96 dpi | **186 passed the first time. One stopped**: in `shell-panel`, the Start menu covered the tab and the bench refused to click, the known item 16. Run again after the series: passed |
-| Recovery: TabSpace, its guardian or both killed, journal impossible to write, helper dead | passed, in this series |
-| Endurance with Firefox, VS Code and Calculator, as before | 3 passes out of 3, 280 actions, 9 forced stops: no window lost |
-| The same three applications in the Spaces of two screens | 3 passes out of 3, 363 actions, 149 changes, 9 forced stops: no window lost (`local-endurance`) |
-| The same three, from one desktop of Windows to another | passed (`space-apps`) |
-| Measures against 0.5.4 | [no difference established](BENCHMARKS.md#spaces-of-the-screens-060) |
-| Virtual machine, screen unplugged | **simulated only** |
-| `mission-real`, `workspace-real`, measures of the switcher, the palette and WindowTabs | **not run** for 0.6.0 |
+- **A**, `78ba434b…`, from `49f0ac3`: the complete series. It found one defect, a page that showed the name of a text instead of the text.
+- **B**, `04affb09…`, from `bc3c002`: A with this defect corrected. Chosen scenarios, real applications, measures.
+- **Final**, `f7cd77d6…`: B with two corrections. A video in full screen in VS Code leaves its screen with its Space; long descriptions, Chinese fonts and line breaks are drawn right. The first
+  one moves windows, so every scenario of recovery, of dragging and of the Spaces of the screens that had been chosen for B ran again.
+
+[Raw results](results/0.6.1-alpha.1)
+
+| Check | Executable | Result |
+|---|---|---|
+| Format, Clippy, 284 unit tests, translations in the strict mode of a release | source of the final one | passed |
+| 69 chosen scenarios: every crash and recovery, dragging, the Spaces of the screens, full screens, languages, commands | **final** | **69 passed**, each at its only run |
+| Nine real translations: every page, menu, palette, switcher, Mission Control (`language-real`) | the same source but for the weight of the Chinese titles, then **final** for French and Japanese | passed, and the pictures were looked at |
+| The archive extracted in an empty folder, started, two windows grouped, given back, quit | **final** | passed, without the tools of development in the path. **Not tried on another computer** |
+| The installer: installation, update with grouped windows, TabSpace that does not answer, crash of both processes, removal, portable copy beside, account without rights, every page in ten languages | the same source, **built on a machine of GitHub**, Windows Server 2025, one screen | passed. Not tried by a person on Windows 11 |
+| The programs taken out of the installer made here | **final** | same SHA-256 |
+| VS Code in full screen with a video, in the film of the README | the correction of the full screen, before that of the display | passed |
+| Complete series, 188 scenarios, screens of 120 and 96 dpi | A only | **185 passed, 3 failed**: `local-page` (the defect, corrected), `local-machine` and `space-navigator`, see below |
+| VS Code twice and the terminal of Git, with storage of their own | **final** | `local-endurance`, `endurance` and `space-apps` passed once: 196 actions, 6 forced stops, no window lost. The storage of the user was not written |
+| The same, longer | B only | `endurance` 2 out of 2, `local-endurance` 2 out of 2, `space-apps` passed: 413 actions, 12 forced stops, no window lost. The storage of the user was not written |
+| Measures against 0.6.0 | B only | [no difference seen, but 0.2 to 0.3 MB of memory](BENCHMARKS.md#languages-061-alpha1) |
+| Virtual machine, screen unplugged | | **simulated only** |
+| Chrome, Edge and Firefox in full screen with a Space of their own; `mission-real`, `workspace-real`, `upgrade` on B or the final one | | **not run** |
+
+- `local-machine`: the scenario asked for the front without a click, which Windows refuses right after `local-full`. The executables of 0.6.0 fail in the same way. The scenario now
+  clicks, as a user does.
+- `space-navigator`: at its end, the scenario could not name the Space just made. Twice right again on the same executable, and on the two others since. Cause not established.
 
 **Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
-time in three on quick builds, with the engine of 0.5.3 too). Both passed in this series. Their causes are not established. The bar 199 ms late,
-seen once in 0.5.1, was not seen again.
+time in three on quick builds, with the engine of 0.5.3 too). Both passed here. Their causes are not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.
 
-0.6.0 is merged into `main` and tagged `v0.6.0`. No release is published. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
+0.6.0 is merged into `main` and tagged `v0.6.0` ([its results](results/0.6.0)): 186 scenarios out of 187 the first time, on the delivered executables. No release is published. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
 delivered one, which passed 13 scenarios chosen for the last correction.
 
 ## Spaces of the screens (0.6.0)
@@ -40,7 +55,7 @@ delivered one, which passed 13 scenarios chosen for the last correction.
 | Groups of every kind, windows alone, dialogs, minimized or frozen windows | done, verified |
 | Mission Control, switcher, workspaces, commands, `tabspace-cli` | done, verified |
 | Screens recognized, gone and back | done, verified by simulation |
-| Full screens with their own Space | done, off by default, verified with a test window |
+| Full screens with their own Space | done, off by default, verified with test windows and with a video in VS Code. Browsers: not verified |
 | Virtual machines and remote sessions | recognized, their release keys shown, full screen as above: **simulated only**. [What remains](VIRTUAL-MACHINES.md#to-be-tried-with-a-real-one) |
 | A swipe of the touchpad for these Spaces | [explained](GESTURES.md), **not verified**: global setting |
 | Animation of a change; taskbar without the windows of the other Spaces | not done, [why](../ROADMAP.md) |
@@ -232,6 +247,17 @@ one failure of the `minimize` scenario, seen once in about 130 runs just before 
 again right after its return, at every run. Between the click that minimizes and the announcement of Windows, TabSpace checked
 the group and called the window back. The defect was in 0.3.0 too; the new hook of 0.4.0 made it frequent. The scenario
 `minimize-unannounced` failed with both versions. It may also explain item 4 below, which is not proven.
+
+## Languages (0.6.1-alpha.1)
+
+| Behavior | State |
+|---|---|
+| Language chosen in the menu, applied at once, kept | done, verified (`language`) with an invented language |
+| Incomplete, damaged, refused or missing file | done, verified: English, and TabSpace starts |
+| Answers with `--json` | the same in every language, verified on a list and a refusal |
+| Texts longer than English, other alphabets | ten pages and the palette looked at, nothing out of the window (`language-long`) |
+| Nine translations: French, Simplified and Traditional Chinese, Japanese, German, Spanish, Brazilian Portuguese, Korean, Dutch | complete, and nothing behind English. **On the screen**: every page, the menus, the palette, the switcher and Mission Control looked at for each (`language-real`), and the wizard of the installer. **The words**: compared with English, **not read by native speakers**. The messages of a recovery and of the command line were not looked at on a screen |
+| Languages from right to left | not mirrored, not tried |
 
 ## Items to handle, by priority
 

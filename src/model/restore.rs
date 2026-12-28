@@ -40,13 +40,13 @@ pub enum Blocked {
 }
 
 impl Blocked {
-    pub const fn reason(self) -> &'static str {
+    pub fn reason(self) -> &'static str {
         match self {
-            Self::Elevated => "runs as administrator",
-            Self::Excluded => "excluded application",
-            Self::FullScreen => "full screen",
-            Self::Hung => "not responding",
-            Self::Pinned => "shown on all desktops",
+            Self::Elevated => tr!("windows.why.administrator"),
+            Self::Excluded => tr!("windows.why.excluded"),
+            Self::FullScreen => tr!("windows.why.full-screen"),
+            Self::Hung => tr!("windows.why.not-responding"),
+            Self::Pinned => tr!("windows.why.all-desktops"),
         }
     }
 }

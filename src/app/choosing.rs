@@ -365,7 +365,7 @@ impl App {
             if new && self.journal.save(&journal_path()).is_err() {
                 self.journal.entries.iter_mut().filter(|e| wins.contains(&e.win)).for_each(|e| e.raised = false);
                 self.groups[g].look.on_top = false;
-                return self.notify("The recovery journal could not be written: the group does not stay on top.");
+                return self.notify(tr!("groups.topmost-refused"));
             }
             for w in wins.into_iter().filter(|w| !w.topmost()) {
                 w.set_topmost(true);

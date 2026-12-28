@@ -24,4 +24,5 @@ pub mod shortcut;
 pub mod split;
 pub mod switcher;
 pub mod tabs;
+pub mod text;
 pub mod vm;

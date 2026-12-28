@@ -52,7 +52,7 @@ impl App {
             return self.set_down(w, goal);
         }
         if !self.spaces_ok {
-            return self.notify("Virtual desktops do not respond. Nothing was moved.");
+            return self.notify(tr!("spaces.no-answer-nothing-moved"));
         }
         self.come_out(w);
         let gid = g.map(|g| self.groups[g].id);
@@ -91,7 +91,7 @@ impl App {
             }
             self.forget_errand(&e);
             if known {
-                self.notify("This window could not be moved to another Space. It stays where it was.");
+                self.notify(tr!("spaces.window-stays"));
             }
             return self.give_up(&e);
         }
@@ -136,7 +136,7 @@ impl App {
             self.groups[g].travel = None;
         }
         self.watch_spaces();
-        self.notify("This window could not be moved to another Space. It stays where it was.");
+        self.notify(tr!("spaces.window-stays"));
     }
 
     /// The journal has nothing left to undo about this errand, and its group may move again.

@@ -82,7 +82,7 @@ impl App {
             News::Relaunched => self.diary.note("guardian gone, restarted"),
             News::GivenUp => {
                 self.diary.note("guardian cannot be kept alive; only the next start can repair a crash");
-                self.notify("Crash protection is off. Restart TabSpace.");
+                self.notify(tr!("recovery.guardian-off"));
             }
         }
     }

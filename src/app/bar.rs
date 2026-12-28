@@ -6,6 +6,7 @@ use crate::model::bar::{Contents, LINE, reveal};
 use crate::model::look::Tint;
 use crate::model::selection::Pick;
 use crate::model::settings::CloseButton;
+use crate::model::text;
 use crate::platform::gfx::mix;
 use windows_sys::Win32::System::SystemServices::{MK_CONTROL, MK_SHIFT};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetDoubleClickTime;
@@ -302,11 +303,13 @@ impl App {
         let active = gr.tabs.active();
         let title = self.reg.get(active).map_or("", Member::called);
         let (i, n) = (gr.tabs.active_index() + 1, gr.tabs.len());
-        let pinned = if gr.tabs.is_pinned(active) { ", pinned" } else { "" };
         let chosen = gr.tabs.items().iter().filter(|w| self.selected.contains(**w)).count();
-        let chosen = if chosen == 0 { String::new() } else { format!(", {chosen} selected") };
-        let split = self.spoken_split(g);
-        let text = format!("TabSpace, {}: tab {i} of {n}{pinned}{chosen}{split}, {title}", self.label(g));
+        let mut parts = vec![tr!("tabs.spoken", group = self.label(g), place = i, count = n)];
+        parts.extend(gr.tabs.is_pinned(active).then(|| tr!("tabs.spoken.pinned").to_owned()));
+        parts.extend((chosen > 0).then(|| trn!("tabs.spoken.chosen", chosen)));
+        parts.extend(self.spoken_split(g));
+        parts.push(title.to_owned());
+        let text = text::list(&parts);
         if gr.spoken != text {
             // SAFETY: zero-terminated text, window of this thread.
             unsafe { SetWindowTextW(gr.bar.hwnd(), wide(&text).as_ptr()) };

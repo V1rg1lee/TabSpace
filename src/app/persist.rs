@@ -7,7 +7,7 @@ use std::io::{self, ErrorKind};
 pub(super) fn session_path() -> PathBuf {
     state_dir().join("groups.txt")
 }
-fn settings_path() -> PathBuf {
+pub(super) fn settings_path() -> PathBuf {
     state_dir().join("settings.txt")
 }
 
@@ -43,7 +43,7 @@ impl App {
     pub(super) fn save_settings(&self) {
         if let Err(e) = replace(&settings_path(), &self.settings.to_text()) {
             self.diary.note(&format!("settings cannot be saved: {e}"));
-            self.notify("The settings could not be saved.");
+            self.notify(tr!("settings.not-saved"));
         }
     }
 

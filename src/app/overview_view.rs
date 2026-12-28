@@ -300,11 +300,7 @@ impl Overview {
         } else {
             self.draw_cards(&mut c, &v, th, reg, &mut wanted);
         }
-        let help = if self.searching() {
-            "Enter to go there \u{b7} arrows to choose \u{b7} Esc to clear"
-        } else {
-            "Type to search \u{b7} arrows and Enter to open \u{b7} drag a group or a tab onto a Space, a group or another place \u{b7} F2 to rename \u{b7} Ctrl+S to save the Space \u{b7} Esc to close"
-        };
+        let help = if self.searching() { tr!("mission-control.help.search") } else { tr!("mission-control.help") };
         c.text(self.note.as_deref().unwrap_or(help), v.foot, Face::Text, Align::Center, th.dim);
         self.canvas = c;
         self.plan_shots(wanted);
@@ -326,7 +322,7 @@ impl Overview {
             let x = (room.l + c.measure(&self.query, Face::Strong) + s(2)).min(room.r);
             c.fill(Rect::new(x, r.t + s(10), x + s(1).max(1), r.b - s(10)), 0, 0, th.text);
         } else {
-            c.text("Search windows, groups and Spaces", room, Face::Text, Align::Left, th.dim);
+            c.text(tr!("mission-control.search"), room, Face::Text, Align::Left, th.dim);
         }
     }
 
@@ -374,25 +370,25 @@ impl Overview {
         let s = |x| scale(x, v.dpi);
         let space = self.space();
         let here = if space.shown {
-            " \u{b7} on its screen"
+            Some(tr!("mission-control.on-its-screen"))
         } else if space.id == self.current {
-            " \u{b7} current Space"
+            Some(tr!("mission-control.current-space"))
         } else {
-            ""
+            None
         };
         c.text(&space.name, v.head, Face::Title, Align::Left, th.text);
         let x = v.head.l + c.measure(&space.name, Face::Title) + s(14);
         let (hidden, sub) = (v.grid.rows().saturating_sub(v.grid.shown), Rect { l: x, t: v.head.t + s(5), ..v.head });
-        let more = if hidden > 0 {
+        let more = (hidden > 0).then(|| {
             let last = (self.first_row + v.grid.shown).min(v.grid.rows());
-            format!(" \u{b7} rows {} to {last} of {}", self.first_row + 1, v.grid.rows())
-        } else {
-            String::new()
-        };
-        c.text(&format!("{}{here}{more}", space.count()), sub, Face::Text, Align::Left, th.dim);
-        for (r, spot, text) in
-            [(v.save, Spot::Save, "Save this Space\u{2026}"), (v.workspaces, Spot::Workspaces, "Workspaces\u{2026}")]
-        {
+            tr!("mission-control.rows", first = self.first_row + 1, last = last, all = v.grid.rows())
+        });
+        let parts: Vec<String> = [Some(space.count()), here.map(str::to_owned), more].into_iter().flatten().collect();
+        c.text(&parts.join(" \u{b7} "), sub, Face::Text, Align::Left, th.dim);
+        for (r, spot, text) in [
+            (v.save, Spot::Save, tr!("mission-control.save")),
+            (v.workspaces, Spot::Workspaces, tr!("mission-control.workspaces")),
+        ] {
             let hover = self.hover == spot;
             framed(
                 c,
@@ -409,8 +405,8 @@ impl Overview {
             let mid = (v.main.t + v.main.b) / 2;
             let line = |t| Rect::new(v.main.l, mid + s(t), v.main.r, mid + s(t + 26));
             let ink = if on { th.accent } else { th.text };
-            c.text("Nothing is open here", line(-30), Face::Title, Align::Center, ink);
-            let hint = "Drop a group or a window here, or press Enter to go to this Space.";
+            c.text(tr!("mission-control.nothing-open"), line(-30), Face::Title, Align::Center, ink);
+            let hint = tr!("mission-control.nothing-open.detail");
             c.text(hint, line(4), Face::Text, Align::Center, th.dim);
         }
         for (i, card) in space.cards.iter().enumerate() {
@@ -516,7 +512,7 @@ impl Overview {
         c.icon(self.icon_of(of.win, reg), x - s(16), y - s(16), s(32));
         if !card::may_show(of.win) && stage.h() > s(110) {
             let line = Rect::new(stage.l, y + s(22), stage.r, y + s(44));
-            c.text("This application hides its content", line, Face::Text, Align::Center, th.dim);
+            c.text(tr!("mission-control.hides-content"), line, Face::Text, Align::Center, th.dim);
         }
     }
 
@@ -524,20 +520,13 @@ impl Overview {
         let s = |x| scale(x, v.dpi);
         let n = self.hits.len();
         let head = match n {
-            0 => "Nothing found".to_owned(),
-            1 => "1 result".to_owned(),
-            n => format!("{n} results"),
+            0 => tr!("common.nothing-found").to_owned(),
+            n => trn!("mission-control.results", n),
         };
         c.text(&head, v.head, Face::Title, Align::Left, th.text);
         if n == 0 {
             let line = Rect { b: v.main.t + s(30), ..v.main };
-            c.text(
-                "Try the name of an application, a window, a group or a Space.",
-                line,
-                Face::Text,
-                Align::Left,
-                th.dim,
-            );
+            c.text(tr!("mission-control.search.advice"), line, Face::Text, Align::Left, th.dim);
         }
         for (i, r) in v.hits(self) {
             let on = self.focus == Focus::Hit(i);
@@ -549,7 +538,7 @@ impl Overview {
                 Hit::Space(k) => {
                     let mark = Rect::new(r.l + s(12), r.t + s(8), r.l + s(44), r.t + s(40));
                     c.text("\u{e7c4}", mark, Face::Symbol, Align::Center, th.text);
-                    (self.spaces[k].name.clone(), format!("Space \u{b7} {}", self.spaces[k].count()))
+                    (self.spaces[k].name.clone(), tr!("mission-control.result.space", content = self.spaces[k].count()))
                 }
                 h @ Hit::Tab(k, card, _) => {
                     let Some(t) = self.tile(h) else { continue };
@@ -577,8 +566,8 @@ impl Overview {
 /// "3 tabs", or "3 tabs, 2 visible".
 pub(super) fn counted(card: &CardOf) -> String {
     match card.visible().len() {
-        1 => format!("{} tabs", card.tabs.len()),
-        n => format!("{} tabs, {n} visible", card.tabs.len()),
+        1 => trn!("count.tabs", card.tabs.len()),
+        n => tr!("mission-control.tabs-visible", count = card.tabs.len(), visible = n),
     }
 }
 

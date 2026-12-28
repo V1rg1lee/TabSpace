@@ -14,7 +14,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, WM_CHAR, WM_DISPL
 
 /// A Space as the TabSpace under test describes it.
 #[derive(Debug, Clone, Default)]
-struct Room {
+pub struct Room {
     id: u32,
     screen: Rect,
     shown: bool,
@@ -57,12 +57,12 @@ fn go(id: u32) -> Check {
     asks(&["screen-spaces", "switch", &format!("id:{id}")])
 }
 
-fn send(w: Win, to: u32) {
+pub fn send(w: Win, to: u32) {
     order(&format!("to-screen-space {} {to}", w.0));
 }
 
 /// Adds a Space to this screen, and goes back to the first one.
-fn second_space(m: &Monitor) -> Result<(u32, u32), String> {
+pub fn second_space(m: &Monitor) -> Result<(u32, u32), String> {
     let work = m.work;
     move_to((work.l + work.r) / 2, work.b - 30);
     let first = on_screen(m).first().ok_or("the screen has no Space")?.id;
@@ -82,7 +82,7 @@ fn two_screens() -> Result<[Monitor; 2], String> {
     }
 }
 
-fn start(change: impl FnOnce(&mut Settings)) -> Instance {
+pub fn start(change: impl FnOnce(&mut Settings)) -> Instance {
     for f in ["groups.txt", "commands.txt", "rules.txt", "screen-spaces.txt", "only-screens"] {
         let _ = fs::remove_file(state_dir().join(f));
     }
@@ -107,7 +107,7 @@ fn seen_at(r: Rect, c: u32) -> bool {
     })
 }
 
-fn out(w: Win) -> bool {
+pub fn out(w: Win) -> bool {
     w.rect().is_some_and(|r| !Monitor::shows(r))
 }
 
@@ -824,6 +824,85 @@ pub fn full_screen() -> Check {
     Ok(())
 }
 
+/// A browser in full screen refuses to move without being told its size, and may come back by itself when another window
+/// takes the front. On each screen, alone then in a group.
+pub fn browser() -> Check {
+    use super::spaces::set_fullscreen;
+    use super::workspaces::program;
+    let screens = two_screens()?;
+    let kinds: [&[&str]; 2] = [&["refits"], &["refits", "returns"]];
+    for (i, m, kind) in screens.iter().enumerate().flat_map(|(i, m)| kinds.map(|k| (i, m, k))) {
+        let what = format!("screen {i}, {}", kind.join(" and "));
+        let r = |dx: i32| (m.work.l + dx, m.work.t + 130, 480, 380);
+        let film = TestWindow::with(&program("film"), "Film", r(80), kind);
+        let tab = window("Tab", m, 120, 160, 2);
+        let rest = window("Rest", m, 640, 130, 1);
+        let home = film.win.rect();
+        let mut app = start(|s| s.screens.give_full("test-film.exe", true));
+        second_space(m)?;
+        let whole = || film.win.rect() == Some(m.full) && out(rest.win) && win::foreground() == film.win;
+        let back = || -> Check {
+            asks(&["screen-spaces", "toggle-full"])?;
+            ensure!(until(whole), "{what}: the film is not back: {:?} {}", film.win.rect(), front());
+            Ok(())
+        };
+        for grouped in [false, true] {
+            if grouped {
+                order(&format!("group {} {}", film.win.0, tab.win.0));
+                ensure!(until(|| one().is_ok_and(|g| g.aligned())), "no group");
+                order(&format!("select {}", film.win.0));
+            }
+            let at = film.win.visible_rect().ok_or("no film")?;
+            click(at.l + 200, at.t + 12);
+            ensure!(until(|| win::foreground() == film.win), "the film is not in front");
+            set_fullscreen(&film, true);
+            ensure!(until(|| full_room().is_some() && out(rest.win)), "no Space of its own: {:?}", rooms());
+            let mut seen: Vec<u128> = Vec::new();
+            for _ in 0..3 {
+                let t = Instant::now();
+                asks(&["screen-spaces", "toggle-full"])?;
+                // It may come back later: what counts is the last time it was seen.
+                let mut last = 0;
+                while t.elapsed() < Duration::from_millis(1500) {
+                    if !out(film.win) {
+                        last = t.elapsed().as_millis();
+                    }
+                    pause(4);
+                }
+                ensure!(out(film.win), "{what}, grouped {grouped}: the film stays: {:?}", film.win.rect());
+                ensure!(!out(rest.win) && win::foreground() != film.win, "{what}: the rest is not there: {}", front());
+                seen.push(last);
+                back()?;
+                pause(300);
+                ensure!(full_room().is_some_and(|r| r.shown), "{what}: its Space is over: {:?}", rooms());
+            }
+            println!("    {what}, grouped {grouped}: away three times, last seen after {seen:?} ms");
+            // The next look comes after 250 ms: until then, it would be seen behind the others.
+            ensure!(seen.iter().all(|&ms| ms < 200), "{what}: seen for too long");
+            if !grouped {
+                asks(&["screen-spaces", "toggle-full"])?;
+                ensure!(until(|| out(film.win)), "{what}: not away before the crash");
+                pause(400);
+                let _ = app.0.kill();
+                let _ = app.0.wait();
+                let there = || film.win.rect().is_some_and(|r| r.close_to(m.full, 2)) && !out(rest.win);
+                ensure!(until(there), "{what}: lost after a crash: {:?}", film.win.rect());
+                app = Instance::again();
+                ensure!(until(|| full_room().is_some()), "{what}: forgotten after the restart: {:?}", rooms());
+                back()?;
+            }
+            set_fullscreen(&film, false);
+            ensure!(until(|| full_room().is_none() && !out(rest.win)), "{what}: not over: {:?}", rooms());
+            if !grouped {
+                ensure!(until(|| film.win.rect() == home), "{what}: not at its place: {:?}", film.win.rect());
+            }
+        }
+        println!("    {what}: back after a crash, and at its place at the end");
+        drop(app);
+    }
+    Ok(())
+}
+
 /// Not a virtual machine: a window of the bench with the name of one, which keeps the keyboard and the pointer as one does.
 pub fn machine() -> Check {
     use super::spaces::set_fullscreen;
@@ -838,7 +917,9 @@ pub fn machine() -> Check {
         s.screens.give_full("test-virtualboxvm.exe", true);
         s.bind(Binding::parse("Ctrl+Alt+F9 screen-spaces.toggle-full").expect("a shortcut of the test"));
     });
-    vm.win.activate();
+    // Windows may refuse the front to a program that got no click: right after `local-full`, it always does.
+    let at = vm.win.rect().ok_or("no machine")?;
+    click(at.l + 120, at.t + 12);
     ensure!(until(|| win::foreground() == vm.win), "the machine is not in front");
     set_fullscreen(&vm, true);
     ensure!(until(|| full_room().is_some() && out(host.win)), "no Space for the machine: {:?}", rooms());

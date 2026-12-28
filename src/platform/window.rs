@@ -326,6 +326,14 @@ impl Win {
         // SAFETY: no pointer; a failure (window gone) has no effect.
         unsafe { SetWindowPos(self.hwnd(), ptr::null_mut(), x, y, 0, 0, flags) };
     }
+    /// Moves the window outside the screens, as [`Self::move_to`]. In full screen, its size comes with the request:
+    /// without it, the windows of Chromium (browsers, VS Code) stay on their screen.
+    pub fn send_out(self, (x, y): (i32, i32)) {
+        let Some(r) = self.rect().filter(|_| self.fullscreen()) else { return self.move_to((x, y)) };
+        let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | SWP_NOZORDER;
+        // SAFETY: no pointer; a failure (window gone) has no effect.
+        unsafe { SetWindowPos(self.hwnd(), ptr::null_mut(), x, y, r.w(), r.h(), flags) };
+    }
     /// Sends an empty message without waiting. `then` is called with `data` from our message loop once the
     /// application has read it.
     pub fn send_echo(self, then: unsafe extern "system" fn(HWND, u32, usize, LRESULT), data: usize) {

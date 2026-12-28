@@ -4,6 +4,7 @@
 //! answers read the words with this same module: neither trusts the other.
 
 use super::command::{self, ALL, Arg, Care, Category, Command, Id, Needs, Takes};
+use super::text;
 
 /// Result given to the shell.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -54,6 +55,12 @@ pub enum What {
     /// Whether a command could run now.
     Check(Id, Option<String>),
     Run(Id, Option<String>),
+    /// Languages of the interface that were found.
+    Languages,
+    /// What is wrong in a language file.
+    CheckLanguage(String),
+    /// Writes a file to translate: code, way of counting, name.
+    NewLanguage(String, String, String),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -79,34 +86,53 @@ const NOUNS: [(&str, Category); 4] = [
     ("workspace", Category::Workspaces),
 ];
 
-pub const USAGE: &str = "\
-Usage: tabspace-cli <what> <verb> [target] [options]
+/// Words of the examples, with the key of what they do. An empty one leaves a line.
+const USAGE: [(&str, &str); 18] = [
+    ("command list", "cli.usage.command-list"),
+    ("command help NAME", "cli.usage.command-help"),
+    ("command check NAME", "cli.usage.command-check"),
+    ("command run NAME [TARGET]", "cli.usage.command-run"),
+    ("", ""),
+    ("tabs list", "cli.usage.tabs-list"),
+    ("groups list", "cli.usage.groups-list"),
+    ("spaces list", "cli.usage.spaces-list"),
+    ("workspaces list", "cli.usage.workspaces-list"),
+    ("", ""),
+    ("tabs next", "tabs.next"),
+    ("spaces switch Work", "spaces.switch Work"),
+    ("mission-control", "mission-control.open"),
+    ("palette", "palette.open"),
+    ("", ""),
+    ("language list", "cli.usage.language-list"),
+    ("language check FILE", "cli.usage.language-check"),
+    ("language new CODE FORMS NAME", "cli.usage.language-new"),
+];
+const OPTIONS: [(&str, &str); 4] = [
+    ("--json", "cli.usage.json"),
+    ("--titles", "cli.usage.titles"),
+    ("--group NAME", "cli.usage.group"),
+    ("--yes", "cli.usage.yes"),
+];
 
-  command list               every command
-  command help NAME          one command: what it does, needs and is given
-  command check NAME         whether it could run now, and why not
-  command run NAME [TARGET]  runs it
-
-  tabs list                  tabs of every group
-  groups list                groups of every Space
-  spaces list                Spaces of this screen
-  workspaces list            saved workspaces
-
-  tabs next                  short for: command run tabs.next
-  spaces switch Work         short for: command run spaces.switch Work
-  mission-control            short for: command run mission-control.open
-  palette                    short for: command run palette.open
-
-A target is a name, a number of the list, or id: and an identifier of the list.
-
-Options
-  --json        answer for a program
-  --titles      with tabs list: titles of the windows too
-  --group NAME  acts on this group instead of the one in use
-  --yes         confirms a command that closes something
-
-Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
-TabSpace is never started by this program.";
+/// What `--help` prints.
+pub fn usage() -> String {
+    let mut out = format!("{}\n\n", tr!("cli.usage", example = "tabspace-cli <what> <verb> [target] [options]"));
+    for (words, key) in USAGE {
+        // The short forms say the command they stand for.
+        let what = match key {
+            "" => String::new(),
+            k if k.starts_with("cli.") => text::text(k).to_owned(),
+            command => tr!("cli.usage.short-for", command = format!("command run {command}")),
+        };
+        out += format!("  {words:<30}{what}").trim_end();
+        out.push('\n');
+    }
+    out += &format!("\n{}\n\n{}\n", tr!("cli.usage.target"), tr!("cli.usage.options"));
+    for (words, key) in OPTIONS {
+        out += &format!("  {words:<14}{}\n", text::text(key));
+    }
+    out + "\n" + tr!("cli.usage.results") + "\n" + tr!("cli.usage.never-starts")
+}
 
 /// Reads the words. An error is a sentence for the user.
 pub fn parse(args: &[String]) -> Result<Request, String> {
@@ -123,13 +149,13 @@ pub fn parse(args: &[String]) -> Result<Request, String> {
             "--yes" => r.yes = true,
             "--help" | "-h" => help = true,
             "--version" => version = true,
-            "--group" => r.group = Some(all.next().ok_or("--group needs the name of a group.")?.to_owned()),
-            _ if a.starts_with("--") => return Err(format!("There is no option {a}.")),
+            "--group" => r.group = Some(all.next().ok_or(tr!("cli.error.group-name"))?.to_owned()),
+            _ if a.starts_with("--") => return Err(tr!("cli.error.no-option", option = a)),
             _ => words.push(a),
         }
     }
     if args.iter().any(|a| a.chars().any(char::is_control)) {
-        return Err("A word holds a character that cannot be typed.".into());
+        return Err(tr!("cli.error.untypeable").into());
     }
     if help || version {
         r.what = if version { What::Version } else { What::Usage };
@@ -138,26 +164,36 @@ pub fn parse(args: &[String]) -> Result<Request, String> {
     r.what = what(&words)?;
     let listed = matches!(r.what, What::List(List::Tabs));
     if r.titles && !listed {
-        return Err("--titles goes with: tabs list.".into());
+        return Err(tr!("cli.error.titles").into());
     }
     Ok(r)
 }
 
 fn what(words: &[&str]) -> Result<What, String> {
-    let (noun, rest) = words.split_first().ok_or("Nothing is asked. See: tabspace-cli --help")?;
+    let (noun, rest) = words.split_first().ok_or(tr!("cli.error.nothing"))?;
     let noun = NOUNS.iter().find(|n| n.0 == *noun).map_or_else(|| (*noun).to_owned(), |n| format!("{}s", n.0));
-    let alone = |w: What| if rest.len() == 1 { Ok(w) } else { Err(format!("{noun} list takes nothing more.")) };
+    let alone = |w: What| if rest.len() == 1 { Ok(w) } else { Err(tr!("cli.error.list-alone", noun = noun)) };
     match (noun.as_str(), rest) {
         ("command" | "commands", _) => about_commands(rest),
         ("tabs", ["list", ..]) => alone(What::List(List::Tabs)),
         ("groups", ["list", ..]) => alone(What::List(List::Groups)),
         ("spaces", ["list", ..]) => alone(What::List(List::Spaces)),
         ("workspaces", ["list", ..]) => alone(What::List(List::Workspaces)),
+        ("language" | "languages", ["list"]) => Ok(What::Languages),
+        ("language", ["check", path @ ..]) if !path.is_empty() => Ok(What::CheckLanguage(path.join(" "))),
+        ("language", ["new", code, plural, name @ ..]) if !name.is_empty() => {
+            Ok(What::NewLanguage((*code).to_owned(), (*plural).to_owned(), name.join(" ")))
+        }
+        ("language" | "languages", _) => Err(tr!("cli.error.language-verb").into()),
         ("mission-control" | "palette", []) => run(&format!("{noun}.open"), &[]),
         (_, []) if ALL.iter().any(|c| c.name.split('.').next() == Some(&noun)) => {
             let verbs = ALL.iter().filter_map(|c| c.name.split_once('.')).filter(|n| n.0 == noun).map(|n| n.1);
             let list = if NOUNS.iter().any(|n| noun.starts_with(n.0)) { "list, " } else { "" };
-            Err(format!("{noun} needs a verb: {list}{}.", verbs.collect::<Vec<_>>().join(", ")))
+            Err(tr!(
+                "cli.error.needs-verb",
+                noun = noun,
+                verbs = list.to_owned() + &verbs.collect::<Vec<_>>().join(", ")
+            ))
         }
         (_, []) => run(&noun, &[]),
         (_, [verb, target @ ..]) => run(&format!("{noun}.{verb}"), target),
@@ -168,10 +204,10 @@ fn about_commands(rest: &[&str]) -> Result<What, String> {
     match rest {
         ["list"] => Ok(What::Commands(None)),
         ["list", of] => {
-            let c = Category::ALL.into_iter().find(|c| c.title().eq_ignore_ascii_case(of));
+            let c = Category::ALL.into_iter().find(|c| c.name().eq_ignore_ascii_case(of));
             c.map(|c| What::Commands(Some(c))).ok_or_else(|| {
-                let all: Vec<String> = Category::ALL.iter().map(|c| c.title().to_lowercase()).collect();
-                format!("There is no category {of}. There are: {}.", all.join(", "))
+                let all: Vec<String> = Category::ALL.iter().map(|c| c.name().to_owned()).collect();
+                tr!("cli.error.no-category", of = of, name = all.join(", "))
             })
         }
         ["help", name] => known(name).map(|c| What::Help(c.id)),
@@ -180,14 +216,16 @@ fn about_commands(rest: &[&str]) -> Result<What, String> {
             other => Ok(other),
         },
         ["run", name, target @ ..] => run(name, target),
-        _ => Err("command needs a verb: list, help NAME, check NAME, run NAME.".into()),
+        _ => Err(tr!("cli.error.command-verb").into()),
     }
 }
 
 fn known(name: &str) -> Result<&'static Command, String> {
     command::find(name).ok_or_else(|| {
-        let near = command::closest(name).map(|c| format!(" Did you mean {c}?")).unwrap_or_default();
-        format!("There is no command {name}.{near} See: tabspace-cli command list")
+        command::closest(name).map_or_else(
+            || tr!("cli.error.unknown", name = name),
+            |c| tr!("cli.error.unknown-near", name = name, near = c),
+        )
     })
 }
 
@@ -196,17 +234,17 @@ fn run(name: &str, target: &[&str]) -> Result<What, String> {
     let c = known(name)?;
     let target = Some(target.join(" ")).filter(|t| !t.trim().is_empty());
     match (c.takes, &target) {
-        (Takes::Nothing, Some(t)) => return Err(format!("{} takes nothing: what is {t:?} for?", c.name)),
+        (Takes::Nothing, Some(t)) => return Err(tr!("cli.error.takes-nothing", command = c.name, given = t)),
         (Takes::Nothing, None) => {}
         (Takes::Word(all), t) if t.as_ref().is_none_or(|t| Arg::parse(c.takes, t).is_none()) => {
             let all: Vec<&str> = all.iter().map(|w| w.0).collect();
-            return Err(format!("{} takes one of these words: {}.", c.name, all.join(", ")));
+            return Err(tr!("cli.error.words", command = c.name, words = all.join(", ")));
         }
         (Takes::Place, Some(t)) if Arg::parse(c.takes, t).is_none() => {
-            return Err(format!("{} takes a number, from 1.", c.name));
+            return Err(tr!("cli.error.number", command = c.name));
         }
         (takes, None) => {
-            return Err(format!("{} needs a {}: its name, or its number in the list.", c.name, takes.title()));
+            return Err(tr!("cli.error.needs", command = c.name, target = takes.title()));
         }
         _ => {}
     }
@@ -220,7 +258,7 @@ pub fn pick(target: &str, all: &[(String, String)]) -> Result<usize, String> {
         return all
             .iter()
             .position(|a| a.1.eq_ignore_ascii_case(id))
-            .ok_or_else(|| "Nothing has this identifier.".into());
+            .ok_or_else(|| tr!("cli.error.no-identifier").into());
     }
     let plain = super::search::plain(target);
     let same: Vec<usize> = (0..all.len()).filter(|&i| super::search::plain(&all[i].0) == plain).collect();
@@ -229,9 +267,9 @@ pub fn pick(target: &str, all: &[(String, String)]) -> Result<usize, String> {
         // A name that looks like a number goes first: the user gave it.
         [] => {
             let n = target.parse::<usize>().ok().and_then(|n| n.checked_sub(1)).filter(|n| *n < all.len());
-            n.ok_or_else(|| format!("Nothing is named {target:?} here. The list shows what there is."))
+            n.ok_or_else(|| tr!("cli.error.not-named", given = target))
         }
-        _ => Err(format!("{} things are named {target:?}: give the number or the id of the list.", same.len())),
+        _ => Err(tr!("cli.error.several-named", count = same.len(), given = target)),
     }
 }
 
@@ -294,14 +332,21 @@ pub fn result(json: bool, what: &str, text: &str) -> String {
     if json { format!("{{\"result\": {}, \"message\": {}}}", quoted(what), quoted(text)) } else { text.to_owned() }
 }
 
+/// A program reads the same words whatever the language.
+fn said(key: &str, json: bool) -> String {
+    if json { text::in_english(key) } else { text::text(key) }.to_owned()
+}
+
 /// List of the commands.
 pub fn commands(of: Option<Category>, json: bool) -> String {
     let all = ALL.iter().filter(|c| of.is_none_or(|o| o == c.category));
+    let say = |key: &str| said(key, json);
     let row = |c: &Command| {
-        let mut cells = vec![Cell::Text(c.name.into()), Cell::Text(c.takes.title().into()), Cell::Text(c.title.into())];
+        let mut cells =
+            vec![Cell::Text(c.name.into()), Cell::Text(say(c.takes.key())), Cell::Text(say(&c.text_key("title")))];
         if json {
-            cells.push(Cell::Text(c.category.title().into()));
-            cells.push(Cell::Text(c.about.into()));
+            cells.push(Cell::Text(say(c.category.key())));
+            cells.push(Cell::Text(say(&c.text_key("about"))));
             cells.push(Cell::Flag(c.care == Care::Deliberate));
             cells.push(Cell::Flag(c.later));
         }
@@ -320,20 +365,22 @@ pub fn help(id: Id, json: bool) -> String {
     };
     let needs = match c.needs {
         Needs::Nothing => "",
-        Needs::Group => "a group in use",
-        Needs::ChosenTabs => "several tabs chosen in the group in use",
-        Needs::Spaces => "the virtual desktops of Windows",
-        Needs::GroupAndSpaces => "a group in use, and the virtual desktops of Windows",
+        Needs::Group => "cli.needs.group",
+        Needs::ChosenTabs => "cli.needs.tabs",
+        Needs::Spaces => "cli.needs.spaces",
+        Needs::GroupAndSpaces => "cli.needs.group-and-spaces",
     };
+    let (needs, target, category) = (said(needs, json), said(c.takes.key(), json), said(c.category.key(), json));
+    let (title, about) = (said(&c.text_key("title"), json), said(&c.text_key("about"), json));
     let undo = c.undone_by.map_or("", |u| u.get().name);
     let rows = [
         ("name", c.name),
-        ("title", c.title),
-        ("about", c.about),
-        ("category", c.category.title()),
-        ("target", c.takes.title()),
+        ("title", &title),
+        ("about", &about),
+        ("category", &category),
+        ("target", &target),
         ("choices", &words),
-        ("needs", needs),
+        ("needs", &needs),
         ("confirmation", if c.care == Care::Deliberate { "--yes" } else { "" }),
         ("undone by", undo),
         ("default shortcut", if c.shortcut == "none" { "" } else { c.shortcut }),

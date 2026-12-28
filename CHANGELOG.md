@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.6.1-alpha.1 (candidate, not released)
+
+First version meant to be given to others, with an installer or as a portable archive.
+
+### Languages
+
+- **Ten languages**: English, French, Simplified and Traditional Chinese, Japanese, German, Spanish, Brazilian Portuguese, Korean and Dutch, in the interface, the installer and the six
+  introductory guides. Checked by programs and looked at on one computer, not read by native speakers yet.
+- **The interface can be translated without compiling**: one text file for each language, in the folder `locales`. Icon > **Language…** applies it at once. [How to translate](TRANSLATING.md).
+- What a file lacks or says wrongly stays in English, and no file can prevent the start.
+- `tabspace-cli language list`, `language new` and `language check`: a template and a check for translators.
+- The palette finds a command by its words in the chosen language and in English. With `--json`, the answers stay in English.
+- Buttons and texts stay inside the pages when they are longer than in English.
+- A description too long for its place beside the title of a page is written whole at the top of the page, instead of being cut.
+- Chinese has its own fonts, and lines of Chinese and Japanese break where they should.
+
+### Getting out of it
+
+- **Show every window of the Spaces** in the menu of the icon, when the screens have their own Spaces.
+- `restore-windows.cmd` in the archive: puts everything back with a double-click. [Recovery guide](docs/RECOVERY.md).
+
+### Fixes
+
+- **A video in full screen in VS Code did not leave its screen** when another Space was shown: it stayed behind the other windows. The windows of Chromium cancel a move that comes
+  without their size, and come back when another one takes the front. Browsers made with Chromium should be concerned too: not tried.
+
+### Distribution
+
+- **An installer**, for one user and without administrator rights: folder, starting point (Standard or Enhanced), shortcuts, start with Windows. An update keeps the settings and asks nothing again; a removal
+  puts the windows back first, and keeps the settings unless told otherwise. [Install, update, remove](docs/INSTALL.md).
+- The portable archive stays, with the same programs. Its name now ends with `-portable.zip`.
+- Nothing to install first: the C runtime is inside the executables. Until 0.6.0 they needed `VCRUNTIME140.dll`, which a new Windows does not have.
+- [Quick start](docs/QUICKSTART.md), [user guide](docs/USER_GUIDE.md), [known issues](docs/KNOWN-ISSUES.md), [notices](THIRD-PARTY-NOTICES.txt) of the components of others.
+
+### Documentation
+
+- New README, with a recording of TabSpace at work, a video in full screen included, and a quick start for people who never used such a program.
+- The guides say plainly that the windows behind a tab wait outside the screens, and what brings them back.
+- [List of what to translate](docs/i18n/MANIFEST.md), planned languages, and a tool that says which translated text or page is behind English: [how](TRANSLATING.md#following-the-english-texts).
+
+### Files
+
+- New optional line `language` in `settings.txt`, new folder `locales`. 0.6.0 ignores both.
+
+### Tests
+
+- `language-real`: every page, menu and screen with the real translations, with pictures to look at.
+- `local-browser`: a window that behaves in full screen as those of Chromium do.
+- The real applications of the tests write in empty folders of their own. Until 0.6.0, VS Code also opened the storage that its windows share, which belongs to the user.
+
 ## 0.6.0 (not released)
 
 ### Spaces of the screens

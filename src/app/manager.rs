@@ -5,6 +5,7 @@
 
 use super::*;
 use crate::model::profile::Profile;
+use crate::model::text;
 use pages::{Act, Page};
 use profiles::Stored;
 use windows_sys::Win32::UI::Accessibility::NotifyWinEvent;
@@ -130,23 +131,24 @@ impl<'a> Sheet<'a> {
     }
     fn wrapped(&mut self, look: Look, text: &str) {
         let width = self.width - self.s(2 * SIDE + 24);
-        let mut line = String::new();
-        let mut lines = Vec::new();
-        for word in text.split_whitespace() {
-            let longer = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
-            if !line.is_empty() && (self.measure)(&longer) > width {
-                lines.push(mem::replace(&mut line, word.to_owned()));
-            } else {
-                line = longer;
-            }
-        }
-        lines.push(line);
+        let lines = lines_of(text, |t| (self.measure)(t) <= width);
         for (i, l) in lines.iter().enumerate() {
             let r = self.line(20);
             // The mark of a report stands before its first line only.
             self.push(r, if i == 0 { look } else { Look::Note }, l, None);
         }
         self.gap(2);
+    }
+    /// What does not fit beside the title goes to the top of the page, on as many lines as it takes.
+    fn unfold_detail(&mut self) {
+        let detail = mem::take(&mut self.detail);
+        let page = mem::take(&mut self.items);
+        let end = mem::replace(&mut self.y, 0);
+        self.gap(4);
+        self.note(&detail);
+        let down = self.y;
+        self.items.extend(page.into_iter().map(|i| if i.foot { i } else { Item { r: i.r.offset(0, down), ..i } }));
+        self.y = end + down;
     }
     /// Line of a list. `after`: small buttons at its right, from left to right.
     pub fn row(
@@ -159,7 +161,8 @@ impl<'a> Sheet<'a> {
     ) -> &mut Item {
         let mut r = self.line(if detail.is_empty() { 34 } else { 50 });
         for e in after.into_iter().rev() {
-            let w = self.width_of(&e);
+            // The text of the line keeps its part, whatever the language.
+            let w = self.width_of(&e).min(self.width / 3);
             let place = Rect::new(r.r - w, r.t + (r.h() - self.s(30)) / 2, r.r, r.t + (r.h() + self.s(30)) / 2);
             let i = self.push(place, e.look, &e.text, Some(e.act));
             i.symbol = e.symbol;
@@ -188,7 +191,7 @@ impl<'a> Sheet<'a> {
         let mut line = self.line(32);
         let mut x = left;
         for e in all {
-            let w = self.width_of(&e);
+            let w = self.width_of(&e).min(self.width - 2 * left);
             if x + w > self.width - left && x > left {
                 self.gap(6);
                 line = self.line(32);
@@ -199,13 +202,61 @@ impl<'a> Sheet<'a> {
         }
         self.gap(6);
     }
-    /// Button at the bottom of the window, from the right.
+    /// Button at the bottom of the window, from the right. All of them stay inside, whatever the language.
     pub fn foot(&mut self, look: Look, text: &str, act: Act) {
-        let w = (self.measure)(text) + self.s(36);
+        let left = self.width - self.foot - self.s(SIDE);
+        let w = ((self.measure)(text) + self.s(36)).min((self.width / 2).min(left).max(self.s(36)));
         let r = Rect::new(self.width - self.foot - w, self.s(13), self.width - self.foot, self.s(47));
         self.foot += w + self.s(8);
         self.push(r, look, text, Some(act)).foot = true;
     }
+}
+
+/// What stays in one piece on a line: a word, or a sign of Chinese and Japanese with its punctuation. With it, whether a
+/// space comes before.
+fn pieces(text: &str) -> Vec<(bool, String)> {
+    const NEVER_FIRST: &str = "\u{3001}\u{3002}\u{ff0c}\u{ff0e}\u{ff01}\u{ff1f}\u{ff1a}\u{ff1b}\u{ff09}\u{300d}\u{300f}\u{3011}\u{3009}\u{300b}\u{201d}\u{2019}\u{30fc}\u{30fb}\u{3063}\u{3083}\u{3085}\u{3087}\u{30a1}\u{30a3}\u{30a5}\u{30a7}\u{30a9}\u{30c3}\u{30e3}\u{30e5}\u{30e7}";
+    const NEVER_LAST: &str = "\u{ff08}\u{300c}\u{300e}\u{3010}\u{3008}\u{300a}\u{201c}\u{2018}";
+    let unspaced = |c| matches!(c, '\u{3000}'..='\u{30ff}' | '\u{3400}'..='\u{4dbf}' | '\u{4e00}'..='\u{9fff}' | '\u{ff00}'..='\u{ffef}');
+    let mut all: Vec<(bool, String)> = Vec::new();
+    let mut before = ' ';
+    for c in text.trim_start().chars() {
+        if !c.is_whitespace() {
+            let tied = NEVER_FIRST.contains(c) || NEVER_LAST.contains(before) || !(unspaced(c) || unspaced(before));
+            match all.last_mut().filter(|_| tied && !before.is_whitespace()) {
+                Some(piece) => piece.1.push(c),
+                None => all.push((before.is_whitespace(), c.into())),
+            }
+        }
+        before = c;
+    }
+    all
+}
+
+/// Cuts a text in lines that fit: between two pieces, or inside a piece that is too long by itself.
+fn lines_of(text: &str, fits: impl Fn(&str) -> bool) -> Vec<String> {
+    let mut lines = Vec::new();
+    let mut line = String::new();
+    for (space, word) in pieces(text) {
+        let space = if space && !line.is_empty() { " " } else { "" };
+        let longer = format!("{line}{space}{word}");
+        if fits(&longer) {
+            line = longer;
+            continue;
+        }
+        if !line.is_empty() {
+            lines.push(mem::take(&mut line));
+        }
+        for c in word.chars() {
+            line.push(c);
+            if line.chars().count() > 1 && !fits(&line) {
+                line.pop();
+                lines.push(mem::replace(&mut line, c.to_string()));
+            }
+        }
+    }
+    lines.push(line);
+    lines
 }
 
 /// Button of a line.
@@ -388,11 +439,12 @@ impl Manager {
     fn tell(&self) {
         let of = |i: &Item| {
             let state = match i.look {
-                Look::Toggle(true) | Look::Symbol(true) => ", on",
-                Look::Toggle(false) => ", off",
-                _ => "",
+                Look::Toggle(true) | Look::Symbol(true) => Some(tr!("common.spoken.on")),
+                Look::Toggle(false) => Some(tr!("common.spoken.off")),
+                _ => None,
             };
-            format!("{}{state}. {} {}", i.text, i.keys, i.detail)
+            let text = state.map_or_else(|| i.text.clone(), |s| text::list(&[i.text.as_str(), s]));
+            format!("{text}. {} {}", i.keys, i.detail)
         };
         let focus = self.items.get(self.at).filter(|i| i.act.is_some()).map(of).unwrap_or_default();
         let name = wide(&format!("{} \u{2014} {focus}", self.title));
@@ -595,6 +647,10 @@ impl App {
         let measure = |t: &str| m.canvas.measure(t, Face::Strong);
         let mut sheet = Sheet::new(&m.canvas, &measure);
         self.fill_page(m, &mut sheet);
+        let left = if m.page.is_first() { m.s(SIDE) } else { m.back_button().r + m.s(8) };
+        if m.canvas.measure(&sheet.detail, Face::Text) > m.close_button().l - m.s(8) - left {
+            sheet.unfold_detail();
+        }
         let Sheet { title, detail, items, .. } = sheet;
         if items == m.items && title == m.title && detail == m.detail {
             return;
@@ -723,5 +779,34 @@ impl App {
         let m = self.manager.as_ref()?;
         let (r, at) = (m.place(m.items.get(m.at)?), m.win.rect()?);
         Some(((at.l + r.l + m.s(8), at.t + (r.t + r.b) / 2), m.canvas.dpi))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::lines_of;
+
+    #[test]
+    fn a_text_is_cut_where_it_must() {
+        let cut = |t: &str| lines_of(t, |l| l.chars().count() <= 8);
+        assert_eq!(cut("one two three"), ["one two", "three"]);
+        assert_eq!(cut("\u{4e00}\u{4e8c}\u{4e09}\u{56db}\u{4e94}\u{516d}\u{4e03}\u{516b}\u{4e5d}\u{5341}").len(), 2);
+        assert_eq!(cut("a unbelievable b"), ["a", "unbeliev", "able b"]);
+        assert_eq!(cut(""), [""]);
+        // Chinese and Japanese follow a word on its line, and punctuation stays with the sign that it closes or opens.
+        assert_eq!(
+            cut("Tab \u{4e00}\u{4e8c}\u{4e09}\u{56db}\u{4e94}"),
+            ["Tab \u{4e00}\u{4e8c}\u{4e09}\u{56db}", "\u{4e94}"]
+        );
+        let closed = "\u{4e00}\u{4e8c}\u{4e09}\u{56db}\u{4e94}\u{516d}\u{4e03}\u{516b}\u{3002}\u{4e5d}";
+        assert_eq!(
+            cut(closed),
+            ["\u{4e00}\u{4e8c}\u{4e09}\u{56db}\u{4e94}\u{516d}\u{4e03}", "\u{516b}\u{3002}\u{4e5d}"]
+        );
+        assert_eq!(
+            cut("\u{4e00}\u{4e8c}\u{4e09}\u{56db}\u{4e94} Tab-1"),
+            ["\u{4e00}\u{4e8c}\u{4e09}\u{56db}\u{4e94}", "Tab-1"]
+        );
+        assert_eq!(lines_of("ab", |_| false), ["a", "b"], "even where nothing fits");
     }
 }

@@ -13,6 +13,7 @@ use crate::model::history::Place;
 use crate::model::overview::fit;
 use crate::model::shortcut::Shortcut;
 use crate::model::switcher::{Board, Go, Spot, TabsOf, opening};
+use crate::model::text;
 use crate::platform::icon::Icon;
 use crate::platform::keyboard;
 use crate::platform::window::Identity;
@@ -287,7 +288,7 @@ impl Switcher {
         let line = Rect::new(s(PAD), h - s(PAD + FOOT + STRIP) + s(4), w - s(PAD), h - s(PAD + FOOT));
         let chips = self.chips();
         match self.chosen() {
-            None => c.text("There is no window here.", line, Face::Text, Align::Center, th.dim),
+            None => c.text(tr!("switcher.no-window"), line, Face::Text, Align::Center, th.dim),
             Some((_, t)) if chips.is_empty() => c.text(t.called(), line, Face::Text, Align::Center, th.text),
             Some((item, _)) => {
                 for (k, r) in chips {
@@ -314,10 +315,10 @@ impl Switcher {
         }
         let foot = Rect::new(s(PAD), h - s(FOOT + 8), w - s(PAD), h - s(8));
         let help = match self.spot.tab {
-            Some(_) => "\u{2190} \u{2192}  tab    \u{2191}  back to the groups    1\u{2026}9  go to a tab",
-            None => "Tab  next    \u{2193}  tabs of the group    Space  every Space or this one    Esc  cancel",
+            Some(_) => tr!("switcher.help.tabs"),
+            None => tr!("switcher.help"),
         };
-        let scope = if self.all { "Every Space" } else { "This Space" };
+        let scope = if self.all { tr!("switcher.every-space") } else { tr!("switcher.this-space") };
         let wide = c.measure(scope, Face::Text) + s(8);
         c.text(help, Rect { r: foot.r - wide - s(12), ..foot }, Face::Text, Align::Left, th.dim);
         c.text(scope, Rect { l: foot.r - wide, ..foot }, Face::Text, Align::Left, th.dim);
@@ -356,17 +357,19 @@ impl Switcher {
     /// Says to a screen reader what is chosen: the name of the window carries it.
     fn tell(&self) {
         let what = self.chosen().map_or_else(
-            || "nothing".to_owned(),
+            || tr!("switcher.spoken.nothing").to_owned(),
             |(i, t)| {
-                let space = i.away.as_ref().map(|s| format!(", in {s}")).unwrap_or_default();
-                match (i.card.gid, self.spot.tab) {
-                    (Some(_), Some(k)) => format!("{}, tab {} of {}", t.called(), k + 1, i.card.tabs.len()),
-                    (Some(_), None) => format!("group {}, {}{space}", i.card.name, counted(&i.card)),
-                    _ => format!("{}, {}{space}", t.app, t.called()),
-                }
+                let text = match (i.card.gid, self.spot.tab) {
+                    (Some(_), Some(k)) => {
+                        return tr!("switcher.spoken.tab", tab = t.called(), place = k + 1, count = i.card.tabs.len());
+                    }
+                    (Some(_), None) => tr!("switcher.spoken.group", group = i.card.name, content = counted(&i.card)),
+                    _ => text::list(&[t.app.as_str(), t.called()]),
+                };
+                i.away.as_ref().map_or(text.clone(), |s| tr!("switcher.spoken.elsewhere", what = text, space = s))
             },
         );
-        let name = wide(&format!("Switcher \u{2014} {what}"));
+        let name = wide(&tr!("switcher.spoken", what = what));
         // SAFETY: text alive during the call; window of this thread.
         unsafe {
             SetWindowTextW(self.win.hwnd(), name.as_ptr());
@@ -477,7 +480,7 @@ impl App {
     }
 
     pub(super) fn go_to_group(&mut self, gid: Option<u32>) -> Ran {
-        let Some(g) = gid.and_then(|g| self.index(g)) else { return Err("There is no other group here.".into()) };
+        let Some(g) = gid.and_then(|g| self.index(g)) else { return Err(tr!("groups.no-other").into()) };
         self.go_to_window(self.groups[g].tabs.active())
     }
 
@@ -707,7 +710,7 @@ impl App {
         let ran = match goal {
             Some(w) => self.go_to_window(w),
             None if sw.items.is_empty() => Ok(Outcome::Done),
-            None => Err("This window is gone.".into()),
+            None => Err(tr!("windows.gone").into()),
         };
         let had_keyboard = win::foreground() == sw.win;
         drop(sw);

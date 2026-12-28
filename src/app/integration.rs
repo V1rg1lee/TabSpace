@@ -27,53 +27,52 @@ fn may_open_over(w: Win) -> bool {
 impl App {
     pub(super) fn integration_page(&self, s: &mut Sheet<'_>) {
         let set = &self.settings;
-        s.title = "Switcher and Windows".into();
-        s.detail = "How to go from one group to another, and what TabSpace takes over from Windows.".into();
-        s.head("Switcher");
+        s.title = tr!("integration.title").into();
+        s.detail = tr!("integration.detail").into();
+        s.head(tr!("integration.switcher.head"));
         let keys = self.keys_text(&Use::Command(Id::Switcher.into()));
         let edit = key_pages::edit(Use::Command(Id::Switcher.into()));
-        let text = "Groups and windows, the last used first. Works whatever is chosen below.";
-        s.row("\u{e765}", "Shortcut of the switcher", text, Some(edit), Vec::new()).keys = keys;
+        let text = tr!("integration.switcher.note");
+        s.row("\u{e765}", tr!("integration.switcher.shortcut"), text, Some(edit), Vec::new()).keys = keys;
         let act = |c| Act::Integration(c);
-        s.toggle(set.switch_images, "Live previews", "Off, only the icons are shown.", {
-            act(Change::Images(!set.switch_images))
-        });
-        s.note("Show the groups and windows of:");
+        s.toggle(
+            set.switch_images,
+            tr!("integration.switcher.previews"),
+            tr!("integration.switcher.previews-detail"),
+            act(Change::Images(!set.switch_images)),
+        );
+        s.note(tr!("integration.switcher.show"));
         s.buttons(vec![
-            Extra::toggle(!set.switch_all, "This Space", act(Change::Everywhere(false))),
-            Extra::toggle(set.switch_all, "Every Space", act(Change::Everywhere(true))),
+            Extra::toggle(!set.switch_all, tr!("integration.switcher.this-space"), act(Change::Everywhere(false))),
+            Extra::toggle(set.switch_all, tr!("integration.switcher.every-space"), act(Change::Everywhere(true))),
         ]);
-        s.head("Alt+Tab");
-        let text = "Alt+Tab opens the switcher of TabSpace";
-        s.toggle(set.alt_tab, text, "Off, Alt+Tab is the one of Windows.", act(Change::AltTab(!set.alt_tab)));
+        s.head(tr!("integration.alt-tab.head"));
+        let text = tr!("integration.alt-tab.toggle");
+        s.toggle(set.alt_tab, text, tr!("integration.alt-tab.off"), act(Change::AltTab(!set.alt_tab)));
         if set.alt_tab {
             if self.alt_tab.is_none() {
-                s.report(false, "Windows refused: Alt+Tab is still its own.");
+                s.report(false, tr!("integration.alt-tab.refused"));
             }
-            s.note(
-                "Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.",
-            );
+            s.note(tr!("integration.alt-tab.note"));
         }
-        s.head("Taskbar");
-        let text = "One button for each group";
-        s.toggle(set.taskbar, text, "Off, each window has its own, as without TabSpace.", {
-            act(Change::Taskbar(!set.taskbar))
-        });
+        s.head(tr!("integration.taskbar.head"));
+        let text = tr!("integration.taskbar.toggle");
+        s.toggle(set.taskbar, text, tr!("integration.taskbar.off"), act(Change::Taskbar(!set.taskbar)));
         if set.taskbar || self.groups.iter().any(|g| g.look.taskbar == Some(true)) {
-            s.note("Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.");
+            s.note(tr!("integration.taskbar.note"));
         }
         if !self.undressable.is_empty() {
-            s.report(false, "Some windows refused, and keep their own button.");
+            s.report(false, tr!("integration.taskbar.refused"));
         }
         s.row(
             "\u{e7f4}",
-            "Spaces of the screens",
-            if set.screens.on { "Each screen has its own" } else { "Off" },
+            tr!("integration.screens.head"),
+            if set.screens.on { tr!("integration.screens.on") } else { tr!("common.off") },
             Some(Act::Show(Page::Screens)),
             Vec::new(),
         );
-        s.foot(Look::Button, "Give everything back to Windows", act(Change::Nothing));
-        s.foot(Look::Button, "Applications left alone\u{2026}", Act::Show(Page::Alone));
+        s.foot(Look::Button, tr!("integration.give-back"), act(Change::Nothing));
+        s.foot(Look::Button, tr!("integration.open-quiet"), Act::Show(Page::Alone));
     }
 
     pub(super) fn change_integration(&mut self, change: Change) {

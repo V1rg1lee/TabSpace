@@ -1,0 +1,2637 @@
+# Nederlands. How to translate: TRANSLATING.md
+@format = 1
+@code = nl
+@name = Nederlands
+@plural = one
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = Terug
+# Cancel
+common.cancel = Annuleren
+# Enter or click to change it
+common.click-to-change = Druk op Enter of klik om te wijzigen
+# Close
+common.close = Sluiten
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = Naam
+# None
+common.none = Geen
+# Nothing found
+common.nothing-found = Niets gevonden
+# Nothing matches.
+common.nothing-matches = Geen overeenkomsten.
+# Off
+common.off = Uit
+# Open an application first if it is not in the list.
+common.open-first = Open de app eerst als deze niet in de lijst staat.
+# off
+common.spoken.off = uit
+# on
+common.spoken.on = aan
+# There is none.
+common.there-is-none = Er zijn geen items.
+# Try again
+common.try-again = Opnieuw proberen
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = Een programma…
+# Add open windows…
+menu.add-open-windows = Open vensters toevoegen…
+# Allow {application} again
+menu.allow-again = {application} weer toestaan
+# Animations
+menu.animations = Animaties
+# At startup, send groups back to their Space
+menu.back-to-spaces = Groepen bij het opstarten terugzetten in hun Ruimte
+# Tab bars
+menu.bars = Tabbladbalken
+# Close several windows
+menu.close-several = Meerdere vensters sluiten
+# The tabs above
+menu.close.above = Tabbladen hierboven
+# The tabs below
+menu.close.below = Tabbladen hieronder
+# The tabs to the left
+menu.close.left = Tabbladen links
+# The other tabs
+menu.close.others = Andere tabbladen
+# The tabs to the right
+menu.close.right = Tabbladen rechts
+# Excluded applications
+menu.excluded = Uitgesloten apps
+# None. Right-click a tab to add one.
+menu.excluded-none = Geen. Klik met de rechtermuisknop op een tabblad om een app toe te voegen.
+# Go with a group moved to another Space
+menu.follow-group = Groep volgen naar een andere Ruimte
+# Add windows to the group…
+menu.group.add-windows = Vensters aan groep toevoegen…
+# Dissolve the group
+menu.group.dissolve = Groep opheffen
+# Look of the group
+menu.group.look = Uiterlijk van de groep
+# Merge the group into
+menu.group.merge = Groep samenvoegen met
+# Name the group…
+menu.group.name = Groep een naam geven…
+# Keep the group on top
+menu.group.on-top = Groep altijd op de voorgrond
+# Open in the group
+menu.group.open-in = Openen in groep
+# Rename the group…
+menu.group.rename = Groepsnaam wijzigen…
+# Sort the tabs
+menu.group.sort = Tabbladen sorteren
+# Move the group to Space
+menu.group.to-space = Groep verplaatsen naar Ruimte
+# Corners, edges and gestures…
+menu.inputs = Hoeken, randen en gebaren…
+# Switcher and Windows…
+menu.integration = Vensterwisselaar en Windows…
+# Language…
+menu.language = Taal…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = Nieuwe groep
+# New group with other windows…
+menu.move.new-group-with = Nieuwe groep met andere vensters…
+# New Space
+menu.move.new-space = Nieuwe Ruimte
+# Space
+menu.move.space = Ruimte
+# Never group {application}
+menu.never-group = {application} nooit groeperen
+# New group…
+menu.new-group = Nieuwe groep…
+# Virtual desktops do not respond
+menu.no-answer = Virtuele bureaubladen reageren niet
+# One button in the taskbar
+menu.one-taskbar-button = Eén knop op de taakbalk
+# Open a new window of
+menu.open-new-window-of = Nieuw venster openen van
+# Pause the automatic rules
+menu.pause-rules = Automatische regels onderbreken
+# Preview tabs under the pointer
+menu.previews = Voorbeeld tonen bij aanwijzen van tabblad
+# Restore everything and quit
+menu.quit = Alles herstellen en afsluiten
+# At startup, restore groups
+menu.regroup = Groepen herstellen bij opstarten
+# With the same applications
+menu.regroup.applications = Met dezelfde apps
+# Never
+menu.regroup.never = Nooit
+# Only if the windows are still open
+menu.regroup.same-windows = Alleen als de vensters nog open zijn
+# Restore the last dissolved group
+menu.restore-dissolved = Laatst opgeheven groep herstellen
+# Automatic rules…
+menu.rules = Automatische regels…
+# Spaces of the screens…
+menu.screen-spaces = Ruimten per scherm…
+# On the screen of the active window
+menu.screen.active = Op het scherm van het actieve venster
+# On the screen of the pointer
+menu.screen.pointer = Op het scherm van de aanwijzer
+# Keyboard shortcuts…
+menu.shortcuts = Sneltoetsen…
+# Show every window of the Spaces
+menu.show-every-window = Alle vensters van alle Ruimten tonen
+# Spaces…
+menu.spaces = Ruimten…
+# Spaces
+menu.spaces-options = Ruimten
+# Split view
+menu.split = Gesplitste weergave
+# Side by side
+menu.split.across = Naast elkaar
+# Side by side with
+menu.split.across-with = Naast elkaar tonen met
+# Show one tab at a time
+menu.split.close = Eén tabblad tegelijk tonen
+# One above the other
+menu.split.down = Onder elkaar
+# Same size for all
+menu.split.equal = Allemaal even groot
+# Expand the pane in use
+menu.split.expand = Actief deelvenster vergroten
+# Hide this pane
+menu.split.hide-pane = Dit deelvenster verbergen
+# Show another tab beside
+menu.split.show-beside = Nog een tabblad ernaast tonen
+# Show this tab too
+menu.split.show-too = Dit tabblad ook tonen
+# Swap the panes
+menu.split.swap = Deelvensters verwisselen
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[one] = {n} tabblad naast de andere tonen
+menu.split.these-across[other] = {n} tabbladen naast elkaar tonen
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[one] = {n} tabblad boven de andere tonen
+menu.split.these-down[other] = {n} tabbladen onder elkaar tonen
+# With {tab}:
+menu.split.with = Met {tab}:
+# Start with Windows
+menu.startup = Starten met Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Starten met Windows (uitgeschakeld in Windows-instellingen)
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows heeft de wijziging van de opstartapps geweigerd.
+# Stop waiting for missing windows
+menu.stop-waiting = Niet meer wachten op ontbrekende vensters
+# Switcher…
+menu.switcher = Vensterwisselaar…
+# Close this window
+# Close these {n} windows
+menu.tab.close[one] = {n} venster sluiten
+menu.tab.close[other] = {n} vensters sluiten
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[one] = {n} venster uit groep halen
+menu.tab.detach[other] = {n} vensters uit groep halen
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[one] = {n} tabblad verplaatsen naar
+menu.tab.move-to[other] = {n} tabbladen verplaatsen naar
+# Name this tab…
+menu.tab.name = Dit tabblad een naam geven…
+# Show the title of the window again
+menu.tab.own-title = Venstertitel weer tonen
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[one] = {n} tabblad vastmaken
+menu.tab.pin[other] = {n} tabbladen vastmaken
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[one] = {n} tabblad losmaken
+menu.tab.unpin[other] = {n} tabbladen losmaken
+# All the tabs of {application}
+menu.tabs-of = Alle tabbladen van {application}
+# Theme
+menu.theme = Thema
+# Dark
+menu.theme.dark = Donker
+# Light
+menu.theme.light = Licht
+# Same as Windows
+menu.theme.system = Zoals in Windows
+# this application
+menu.this-application = deze app
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = Sneltoetsen gebruiken
+# Applications of the workspaces
+menu.workspace-applications = Apps van de werkprofielen
+# Workspaces…
+menu.workspaces = Werkprofielen…
+# After the last tab, go to the first
+menu.wrap = Na het laatste tabblad naar het eerste gaan
+
+# Look of the tab bars.
+# Color
+look.color = Kleur
+# None
+look.color.none = Geen
+# Close button
+look.cross = Sluitknop
+# On the active tab and under the pointer
+look.cross.active = Op het actieve en het aangewezen tabblad
+# Under the pointer only
+look.cross.hover = Alleen op het aangewezen tabblad
+# Never
+look.cross.never = Nooit
+# Hide the bar
+look.hide = Tabbladbalk verbergen
+# Hide until the pointer comes
+look.hide-until-pointer = Verbergen tot ik de balk aanwijs
+# Until the pointer comes
+look.hide.always = Tot ik de balk aanwijs
+# Never
+look.hide.never = Nooit
+# Icon
+look.icon = Pictogram
+# The application in front
+look.icon.active = App op de voorgrond
+# Choose a file…
+look.icon.file = Bestand kiezen…
+# None
+look.icon.none = Geen
+# Same as the other bars
+look.same = Zoals de andere balken
+# Place of the bar
+look.side = Positie van de tabbladbalk
+# At the bottom
+look.side.bottom = Onder
+# On the left
+look.side.left = Links
+# On the right
+look.side.right = Rechts
+# On top
+look.side.top = Boven
+# Size of the bar
+look.size = Grootte van de tabbladbalk
+# Compact
+look.size.compact = Compact
+# Icons only
+look.size.icons = Alleen pictogrammen
+# Normal
+look.size.normal = Normaal
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = Volgend tabblad
+# Goes to the tab on the right, or below.
+command.tabs.next.about = Ga naar het tabblad rechts van of onder het huidige tabblad.
+# switch forward
+command.tabs.next.words = wisselen vooruit
+# Previous tab
+command.tabs.previous.title = Vorig tabblad
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = Ga naar het tabblad links van of boven het huidige tabblad.
+# switch back
+command.tabs.previous.words = wisselen terug
+# Last used tab
+command.tabs.last-used.title = Laatst gebruikte tabblad
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = Ga terug naar het tabblad dat je hiervoor gebruikte.
+# recent toggle
+command.tabs.last-used.words = recent wisselen
+# Go to tab number
+command.tabs.go-to.title = Naar tabbladnummer gaan
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = Ga naar een tabblad op basis van zijn positie in deze groep.
+# index position
+command.tabs.go-to.words = index positie
+# Go to a tab
+command.tabs.activate.title = Naar tabblad gaan
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = Ga naar een tabblad, ongeacht de groep of Ruimte.
+# find window switch
+command.tabs.activate.words = zoeken venster wisselen
+# Move the tab right
+command.tabs.move-right.title = Tabblad naar rechts verplaatsen
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = Verwissel het tabblad met het volgende.
+# reorder down
+command.tabs.move-right.words = volgorde omlaag
+# Move the tab left
+command.tabs.move-left.title = Tabblad naar links verplaatsen
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = Verwissel het tabblad met het vorige.
+# reorder up
+command.tabs.move-left.words = volgorde omhoog
+# List the tabs
+command.tabs.show-list.title = Tabbladlijst openen
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = Open de lijst met tabbladen van deze groep.
+# menu all
+command.tabs.show-list.words = menu alle
+# Menu of the tab
+command.tabs.show-menu.title = Tabbladmenu
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = Open het menu van het actieve tabblad.
+# context
+command.tabs.show-menu.words = contextmenu
+# Name the tab
+command.tabs.rename.title = Tabblad een naam geven
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = Geef het tabblad een eigen naam. De venstertitel blijft gelijk.
+# title label rename
+command.tabs.rename.words = titel label naam wijzigen
+# Pin or unpin the tab
+command.tabs.pin.title = Tabblad vastmaken of losmaken
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = Een vastgemaakt tabblad blijft vooraan staan met alleen het pictogram.
+# keep unpin
+command.tabs.pin.words = behouden losmaken
+# Color the tab
+command.tabs.color.title = Tabblad een kleur geven
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = Kies een kleur voor het actieve tabblad of de geselecteerde tabbladen.
+# tint
+command.tabs.color.words = tint
+# Sort the tabs
+command.tabs.sort.title = Tabbladen sorteren
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = Sorteer de tabbladen van deze groep eenmalig. Vastgemaakte tabbladen blijven vooraan staan.
+# order arrange
+command.tabs.sort.words = volgorde ordenen
+# New group with the chosen tabs
+command.tabs.new-group.title = Nieuwe groep met geselecteerde tabbladen
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = Haal de geselecteerde tabbladen samen uit deze groep.
+# split selected extract
+command.tabs.new-group.words = splitsen selectie uitnemen
+# Move the tab to a group
+command.tabs.move-to-group.title = Tabblad naar groep verplaatsen
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = Verplaats het actieve tabblad of de selectie naar een andere groep in deze Ruimte.
+# transfer send selected
+command.tabs.move-to-group.words = overbrengen sturen geselecteerd
+# Move the tab to a Space
+command.tabs.move-to-space.title = Tabblad naar Ruimte verplaatsen
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = Verplaats het actieve tabblad of de selectie naar een andere Ruimte.
+# transfer send selected desktop
+command.tabs.move-to-space.words = overbrengen sturen geselecteerd bureaublad
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = Tabblad naar nieuwe Ruimte verplaatsen
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = Maak een Ruimte en verplaats het actieve tabblad of de selectie ernaartoe.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = overbrengen sturen geselecteerd bureaublad maken
+# Detach the tab
+command.tabs.detach.title = Tabblad uit groep halen
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = Maak van het actieve tabblad of van elk geselecteerd tabblad weer een zelfstandig venster.
+# ungroup remove selected
+command.tabs.detach.words = groep opheffen verwijderen geselecteerd
+# Close the window
+command.tabs.close.title = Venster sluiten
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = Vraag de app dit venster te sluiten. Mogelijk vraagt de app of je wijzigingen wilt opslaan.
+# exit
+command.tabs.close.words = afsluiten
+# Close the chosen tabs
+command.tabs.close-selected.title = Geselecteerde tabbladen sluiten
+# Asks each chosen window to close.
+command.tabs.close-selected.about = Vraag elk geselecteerd venster te sluiten.
+# exit
+command.tabs.close-selected.words = afsluiten
+# Close the other tabs
+command.tabs.close-others.title = Andere tabbladen sluiten
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = Vraag de andere vensters van deze groep te sluiten. Vastgemaakte tabbladen blijven open.
+# exit only
+command.tabs.close-others.words = afsluiten alleen
+# New group
+command.groups.new.title = Nieuwe groep
+# Opens the list of the windows that can be put together.
+command.groups.new.about = Open de lijst met vensters die je kunt groeperen.
+# create merge windows picker
+command.groups.new.words = maken samenvoegen vensters kiezen
+# Go to a group
+command.groups.activate.title = Naar groep gaan
+# Brings a group to the front, in any Space.
+command.groups.activate.about = Haal een groep naar de voorgrond, in welke Ruimte die ook staat.
+# switch find
+command.groups.activate.words = wisselen zoeken
+# Go to the last group
+command.groups.last-used.title = Naar laatst gebruikte groep gaan
+# Goes back to the group in use before this one.
+command.groups.last-used.about = Ga terug naar de groep die je hiervoor gebruikte.
+# previous recent back toggle
+command.groups.last-used.words = vorige recent terug wisselen
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = Eén taakbalkknop voor deze groep of per venster
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = Geldt alleen voor deze groep, ongeacht de algemene instellingen.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer combineren
+# Next group
+command.switcher.next-group.title = Volgende groep
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = Doorloop de groepen steeds in dezelfde volgorde.
+# cycle forward
+command.switcher.next-group.words = wisselen vooruit
+# Previous group
+command.switcher.previous-group.title = Vorige groep
+# Goes through the groups the other way.
+command.switcher.previous-group.about = Doorloop de groepen in omgekeerde volgorde.
+# cycle back
+command.switcher.previous-group.words = wisselen terug
+# Add windows to the group
+command.groups.add-windows.title = Vensters aan groep toevoegen
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = Open de lijst met vensters die je aan deze groep kunt toevoegen.
+# picker
+command.groups.add-windows.words = kiezen
+# Open an application in the group
+command.groups.open-application.title = App in groep openen
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = Start een app en voeg het venster toe als tabblad.
+# launch start new plus
+command.groups.open-application.words = uitvoeren starten nieuw plus
+# Name the group
+command.groups.rename.title = Groep een naam geven
+# Gives this group a name.
+command.groups.rename.about = Geef deze groep een naam.
+# title label rename
+command.groups.rename.words = titel label naam wijzigen
+# Merge the group into another
+command.groups.merge.title = Groep met andere groep samenvoegen
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = Verplaats alle tabbladen van deze groep naar een andere groep in deze Ruimte.
+# join combine
+command.groups.merge.words = combineren verenigen
+# Move the group to a Space
+command.groups.move-to-space.title = Groep naar Ruimte verplaatsen
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = Verplaats de hele groep naar een andere Ruimte. Kan één venster niet mee, dan gaan alle vensters terug.
+# transfer send desktop
+command.groups.move-to-space.words = overbrengen sturen bureaublad
+# Move the group to a new Space
+command.groups.move-to-new-space.title = Groep naar nieuwe Ruimte verplaatsen
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = Maak een Ruimte en verplaats deze groep ernaartoe.
+# transfer send desktop create
+command.groups.move-to-new-space.words = overbrengen sturen bureaublad maken
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = Groep wel of niet altijd op de voorgrond
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = Houd de groep boven de vensters van andere apps.
+# always pin above topmost
+command.groups.toggle-topmost.words = altijd vastmaken boven bovenop
+# Color the group
+command.groups.color.title = Groep een kleur geven
+# Gives a color to this group.
+command.groups.color.about = Kies een kleur voor deze groep.
+# tint
+command.groups.color.words = tint
+# Icon of the group
+command.groups.set-icon.title = Groepspictogram
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = Verschijnt op de tabbladbalk, in de vensterwisselaar, in Mission Control, in het opdrachtpalet en op de taakbalk.
+# picture emblem logo
+command.groups.set-icon.words = afbeelding symbool logo
+# Dissolve the group
+command.groups.dissolve.title = Groep opheffen
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = Elk tabblad wordt weer een zelfstandig venster. Alle vensters blijven open.
+# ungroup separate
+command.groups.dissolve.words = groepering opheffen scheiden
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = Laatst opgeheven groep herstellen
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = Groepeer de vensters die nog open zijn opnieuw.
+# undo reform
+command.groups.restore-dissolved.words = ongedaan maken opnieuw groeperen
+# Show two tabs side by side
+command.layout.split-left-right.title = Twee tabbladen naast elkaar tonen
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = Toon de gekozen tabbladen of zet het actieve tabblad links en het laatst gebruikte rechts.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = gesplitste weergave deelvenster kolommen verticaal tegels
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = Twee tabbladen onder elkaar tonen
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = Toon de gekozen tabbladen of zet het actieve tabblad boven en het laatst gebruikte eronder.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = gesplitste weergave deelvenster rijen horizontaal tegels
+# Show another tab beside
+command.layout.add-pane.title = Nog een tabblad ernaast tonen
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = Kies welk tabblad naast de zichtbare tabbladen komt.
+# split view pane companion second
+command.layout.add-pane.words = gesplitste weergave deelvenster extra tweede
+# Hide this pane
+command.layout.remove-pane.title = Dit deelvenster verbergen
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = Het tabblad blijft in de groep. De andere tabbladen nemen de vrijgekomen plaats in.
+# split view remove
+command.layout.remove-pane.words = gesplitste weergave verwijderen
+# Show one tab at a time
+command.layout.close-split.title = Eén tabblad tegelijk tonen
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = Sluit de gesplitste weergave. Alle tabbladen blijven in de groep.
+# split view pane end single unsplit
+command.layout.close-split.words = gesplitste weergave deelvenster einde enkel opheffen
+# Swap the panes
+command.layout.swap-panes.title = Deelvensters verwisselen
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = Wissel het actieve deelvenster om met het volgende.
+# split view exchange
+command.layout.swap-panes.words = gesplitste weergave wisselen
+# Give the panes the same size
+command.layout.equalize.title = Deelvensters even groot maken
+# As a double click on a separator does.
+command.layout.equalize.about = Heeft hetzelfde effect als dubbelklikken op een scheidingslijn.
+# split view equal balance half
+command.layout.equalize.words = gesplitste weergave gelijk verdelen helft
+# Turn the split view
+command.layout.rotate.title = Splitsrichting wijzigen
+# From side by side to one above the other, and back.
+command.layout.rotate.about = Zet de tabbladen naast of onder elkaar.
+# pane orientation direction flip
+command.layout.rotate.words = deelvenster richting draaien
+# Next pane
+command.layout.focus-next.title = Volgend deelvenster
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = Verplaats de toetsenbordfocus naar het volgende zichtbare tabblad.
+# split view focus switch
+command.layout.focus-next.words = gesplitste weergave focus wisselen
+# Previous pane
+command.layout.focus-previous.title = Vorig deelvenster
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = Verplaats de toetsenbordfocus naar het vorige zichtbare tabblad.
+# split view focus switch
+command.layout.focus-previous.words = gesplitste weergave focus wisselen
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = Deelvenster vergroten of splitsing herstellen
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = Laat het actieve deelvenster tijdelijk de hele groep vullen.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = zoomen volledig maximaliseren focus
+# Next Space
+command.spaces.next.title = Volgende Ruimte
+# Goes to the Space on the right.
+command.spaces.next.about = Ga naar de Ruimte rechts.
+# desktop virtual switch
+command.spaces.next.words = bureaublad virtueel wisselen
+# Previous Space
+command.spaces.previous.title = Vorige Ruimte
+# Goes to the Space on the left.
+command.spaces.previous.about = Ga naar de Ruimte links.
+# desktop virtual switch
+command.spaces.previous.words = bureaublad virtueel wisselen
+# Go to a Space
+command.spaces.switch.title = Naar Ruimte gaan
+# Goes to one Space.
+command.spaces.switch.about = Ga naar de gekozen Ruimte.
+# desktop virtual
+command.spaces.switch.words = bureaublad virtueel
+# New Space
+command.spaces.create.title = Nieuwe Ruimte
+# Creates a Space and goes there.
+command.spaces.create.about = Maak een Ruimte en ga ernaartoe.
+# desktop virtual add
+command.spaces.create.words = bureaublad virtueel toevoegen
+# Navigate the Spaces
+command.spaces.navigator.title = Door Ruimten navigeren
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = Open de compacte lijst met Ruimten en hun groepen.
+# desktop virtual list
+command.spaces.navigator.words = bureaublad virtueel lijst
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = Elk scherm eigen Ruimten geven
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = Wissel op elk scherm apart van Ruimte. De virtuele bureaubladen van Windows blijven zoals ze zijn.
+# independent monitor display
+command.screen-spaces.enable.words = onafhankelijk monitor beeldscherm
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = Ruimten per scherm uitschakelen
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = Alle vensters keren terug. TabSpace onthoudt de Ruimten en hun inhoud.
+# independent monitor display native
+command.screen-spaces.disable.words = onafhankelijk monitor beeldscherm standaard
+# Next Space of the screen
+command.screen-spaces.next.title = Volgende Ruimte op dit scherm
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = Alleen dit scherm wisselt, tenzij de schermen gekoppeld zijn.
+# independent monitor display switch right
+command.screen-spaces.next.words = onafhankelijk monitor beeldscherm wisselen rechts
+# Previous Space of the screen
+command.screen-spaces.previous.title = Vorige Ruimte op dit scherm
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = Alleen dit scherm wisselt, tenzij de schermen gekoppeld zijn.
+# independent monitor display switch left
+command.screen-spaces.previous.words = onafhankelijk monitor beeldscherm wisselen links
+# Go to a Space of a screen
+command.screen-spaces.switch.title = Naar Ruimte op een scherm gaan
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = Toon de Ruimte op het bijbehorende scherm. De andere schermen blijven zoals ze zijn.
+# independent monitor display
+command.screen-spaces.switch.words = onafhankelijk monitor beeldscherm
+# New Space on the screen
+command.screen-spaces.create.title = Nieuwe Ruimte op dit scherm
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = Voeg een Ruimte toe aan dit scherm en toon deze.
+# independent monitor display add
+command.screen-spaces.create.words = onafhankelijk monitor beeldscherm toevoegen
+# Name the Space of the screen
+command.screen-spaces.rename.title = Ruimte op dit scherm een naam geven
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = Geef de zichtbare Ruimte op dit scherm een naam.
+# independent monitor display title label
+command.screen-spaces.rename.words = onafhankelijk monitor beeldscherm titel label
+# Remove a Space of a screen
+command.screen-spaces.remove.title = Ruimte van een scherm verwijderen
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = Je kunt alleen een lege Ruimte verwijderen. Elk scherm moet minstens één Ruimte houden.
+# independent monitor display delete close
+command.screen-spaces.remove.words = onafhankelijk monitor beeldscherm verwijderen sluiten
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = Ruimte op dit scherm naar rechts verplaatsen
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = Verwissel de zichtbare Ruimte op dit scherm met de volgende.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = onafhankelijk monitor beeldscherm volgorde
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = Ruimte op dit scherm naar links verplaatsen
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = Verwissel de zichtbare Ruimte op dit scherm met de vorige.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = onafhankelijk monitor beeldscherm volgorde
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = Groep naar Ruimte op een scherm verplaatsen
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = Verplaats de hele groep met behoud van de indeling.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = onafhankelijk monitor beeldscherm sturen overbrengen
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = Venster naar Ruimte op een scherm verplaatsen
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = Verplaats het actieve venster. Hoort het bij een groep, dan gaat de hele groep mee.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = onafhankelijk monitor beeldscherm sturen overbrengen app
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = Venster in alle Ruimten tonen of alleen in deze
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = Het actieve venster of de bijbehorende groep blijft zichtbaar als dit scherm van Ruimte wisselt.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = onafhankelijk monitor beeldscherm vast alle altijd zichtbaar
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = Schermen koppelen of ontkoppelen
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = Gekoppelde schermen gaan samen naar de Ruimte op dezelfde positie in de lijst.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = onafhankelijk monitor beeldscherm samen
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = Ruimten terugzetten op hun scherm
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = Zet de Ruimten die tijdelijk op het hoofdscherm stonden terug op het opnieuw aangesloten scherm.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = onafhankelijk monitor beeldscherm opnieuw aansluiten herstellen
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = Wisselen tussen volledig scherm en vorige Ruimte
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = Ga naar de Ruimte van een schermvullende app, zoals een virtuele machine, of keer terug naar de vorige Ruimte.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = onafhankelijk monitor beeldscherm virtuele machine vm host gast hypervisor extern film video volledig scherm
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = Alle vensters van alle Ruimten tonen
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = Haal de vensters uit alle andere Ruimten terug tot een scherm weer van Ruimte wisselt.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = onafhankelijk monitor beeldscherm nood kwijt herstellen
+# Spaces of the screens
+command.settings.screen-spaces.title = Ruimten per scherm
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = Kies welke vensters bij een Ruimte horen en voor welk scherm opdrachten gelden.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = onafhankelijk monitor beeldscherm opties voorkeuren
+# Workspaces
+command.workspaces.manage.title = Werkprofielen
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = Open de lijst met opgeslagen werkprofielen.
+# manager profiles
+command.workspaces.manage.words = beheer profielen
+# Save a workspace
+command.workspaces.save.title = Werkprofiel opslaan
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = Kies of je alleen deze Ruimte wilt opslaan of meerdere Ruimten.
+# profile store remember
+command.workspaces.save.words = profiel bewaren onthouden
+# Open a workspace…
+command.workspaces.preview.title = Werkprofiel openen…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = Bekijk welke vensters worden verplaatst, welke apps starten en welke Ruimten worden gemaakt. Je moet eerst bevestigen.
+# profile launch start
+command.workspaces.preview.words = profiel uitvoeren starten
+# Restore a workspace
+command.workspaces.restore.title = Werkprofiel herstellen
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = Zet open vensters meteen terug zonder apps te starten of Ruimten te maken.
+# profile regroup
+command.workspaces.restore.words = profiel opnieuw groeperen
+# Stop the restoration
+command.workspaces.cancel.title = Herstel stoppen
+# Stops the restoration under way.
+command.workspaces.cancel.about = Stop het herstel dat nu wordt uitgevoerd.
+# abort
+command.workspaces.cancel.words = afbreken
+# Undo the last restoration
+command.workspaces.undo.title = Laatste herstel ongedaan maken
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = Zet de vensters terug waar ze vóór het herstel stonden.
+# back revert
+command.workspaces.undo.words = terug terugzetten
+# Automatic rules
+command.workspaces.rules.title = Automatische regels
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = Open de regels voor het indelen van nieuwe vensters.
+# automation
+command.workspaces.rules.words = automatisering
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = Automatische regels onderbreken of hervatten
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = Tijdens de onderbreking worden regels niet toegepast op nieuwe vensters.
+# automation stop
+command.workspaces.pause-rules.words = automatisering stoppen
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = Bekijk alle Ruimten, groepen en vensters.
+# overview expose search
+command.mission-control.open.words = overzicht tonen zoeken
+# Command palette
+command.palette.open.title = Opdrachtpalet
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = Zoek opdrachten, tabbladen, groepen, Ruimten en werkprofielen.
+# search find run
+command.palette.open.words = zoeken vinden uitvoeren
+# Switcher
+command.switcher.open.title = Vensterwisselaar
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = Ga naar een groep of venster. De laatst gebruikte staan vooraan.
+# alt tab recent windows
+command.switcher.open.words = Alt Tab recent vensters
+# Minimize the group
+command.windows.minimize-group.title = Groep minimaliseren
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = Minimaliseer de groep met alle tabbladen.
+# hide
+command.windows.minimize-group.words = verbergen
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = Groep maximaliseren of herstellen
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = Laat de groep het scherm vullen of herstel de vorige grootte.
+# full size
+command.windows.toggle-maximized.words = volledige grootte
+# Show the desktop
+command.windows.show-desktop.title = Bureaublad weergeven
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Werkt net als Win+D. Herhaal om de vensters terug te halen.
+# minimize all
+command.windows.show-desktop.words = alles minimaliseren
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = Verticale tabbladen aan- of uitzetten
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = Zet de tabbladen van deze groep links of terug aan de gebruikelijke kant.
+# side column
+command.appearance.toggle-vertical-tabs.words = zijde kolom
+# Side of the tabs
+command.appearance.bar-side.title = Positie van de tabbladen
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = Kies aan welke kant de tabbladen van deze groep staan.
+# position vertical
+command.appearance.bar-side.words = positie verticaal
+# Size of the tabs
+command.appearance.bar-size.title = Grootte van de tabbladen
+# Size of the tabs of this group.
+command.appearance.bar-size.about = Stel de grootte van de tabbladen van deze groep in.
+# density compact
+command.appearance.bar-size.words = dichtheid compact
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = Tabbladen automatisch verbergen of altijd tonen
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = Verberg de tabbladen van deze groep tot je ze aanwijst.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = automatisch verbergen
+# Show the hidden tabs
+command.appearance.show-tabs.title = Verborgen tabbladen tonen
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = Toon automatisch verborgen tabbladen tot je klaar bent.
+# reveal bar
+command.appearance.show-tabs.words = balk weergeven
+# Theme
+command.appearance.theme.title = Thema
+# Colors of TabSpace.
+command.appearance.theme.about = Kies de kleuren van TabSpace.
+# dark light mode
+command.appearance.theme.words = donker licht modus
+# Keyboard shortcuts
+command.settings.shortcuts.title = Sneltoetsen
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = Bekijk alle opdrachten met hun sneltoetsen en pas de sneltoetsen aan.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = toetsen toetscombinaties toewijzingen opties voorkeuren
+# Corners, edges and gestures
+command.settings.inputs.title = Hoeken, randen en gebaren
+# Chooses what the mouse can start.
+command.settings.inputs.about = Kies welke acties je met de muis kunt starten.
+# mouse hot options preferences
+command.settings.inputs.words = muis actieve opties voorkeuren
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = Hoeken, randen en gebaren pauzeren of hervatten
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = Ze werken pas weer als je ze hervat of TabSpace opnieuw start.
+# mouse stop suspend
+command.settings.pause-inputs.words = muis stoppen onderbreken
+# Switcher and Windows
+command.settings.integration.title = Vensterwisselaar en Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = Stel de vensterwisselaar in en kies welke taken TabSpace van Windows overneemt.
+# alt tab taskbar options preferences
+command.settings.integration.words = Alt Tab taakbalk opties voorkeuren
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Alt+Tab door TabSpace of Windows laten afhandelen
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = In TabSpace wissel je met Alt+Tab tussen groepen.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = vensterwisselaar toetsenbord vervangen
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = Eén taakbalkknop per groep of per venster
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = Geldt voor alle groepen zonder eigen instelling.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer groeperen combineren
+# Give everything back to Windows
+command.settings.reset-integration.title = Windows weer alles laten regelen
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, de taakbalk en Ruimten werken weer zoals in Windows. Groepen en werkprofielen blijven behouden.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = uitschakelen stoppen taakbalk Alt Tab
+# Forget the recent commands
+command.application.forget-recent.title = Recente opdrachten wissen
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = Maak de lijst met laatst gebruikte opdrachten in het opdrachtpalet leeg.
+# clear history privacy
+command.application.forget-recent.words = wissen geschiedenis privacy
+# Restore everything and quit
+command.application.quit.title = Alles herstellen en afsluiten
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = Elk venster keert terug naar zijn eigen plek. Alle vensters blijven open.
+# exit stop
+command.application.quit.words = afsluiten stoppen
+# Language
+command.settings.language.title = Taal
+# Chooses the language of TabSpace.
+command.settings.language.about = Kies de taal van TabSpace.
+# translation locale english options preferences
+command.settings.language.words = vertaling landinstelling Engels opties voorkeuren
+
+# Categories of the commands.
+# Appearance
+category.appearance = Uiterlijk
+# Application
+category.application = App
+# Groups
+category.groups = Groepen
+# Layout
+category.layout = Indeling
+# Navigation
+category.navigation = Navigatie
+# Settings
+category.settings = Instellingen
+# Spaces
+category.spaces = Ruimten
+# Tabs
+category.tabs = Tabbladen
+# Windows
+category.windows = Vensters
+# Workspaces
+category.workspaces = Werkprofielen
+
+# Choices given by a command.
+# Blue
+choice.color.blue = Blauw
+# Green
+choice.color.green = Groen
+# No color
+choice.color.none = Geen kleur
+# Orange
+choice.color.orange = Oranje
+# Pink
+choice.color.pink = Roze
+# Purple
+choice.color.purple = Paars
+# Red
+choice.color.red = Rood
+# Teal
+choice.color.teal = Blauwgroen
+# Yellow
+choice.color.yellow = Geel
+# The application in front
+choice.icon.active = App op de voorgrond
+# The present application, whichever is in front
+choice.icon.application = Steeds de app die op de voorgrond staat
+# Code
+choice.icon.code = Code
+# An icon file…
+choice.icon.file = Een pictogrambestand…
+# Files
+choice.icon.files = Bestanden
+# Game
+choice.icon.game = Game
+# Home
+choice.icon.home = Thuis
+# Mail
+choice.icon.mail = E-mail
+# Music
+choice.icon.music = Muziek
+# No icon
+choice.icon.none = Geen pictogram
+# Star
+choice.icon.star = Ster
+# Study
+choice.icon.study = Studie
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = Web
+# Work
+choice.icon.work = Werk
+# At the bottom
+choice.side.bottom = Onder
+# Same as the other bars
+choice.side.default = Zoals de andere balken
+# On the left
+choice.side.left = Links
+# On the right
+choice.side.right = Rechts
+# On top
+choice.side.top = Boven
+# Compact
+choice.size.compact = Compact
+# Same as the other bars
+choice.size.default = Zoals de andere balken
+# Icons only
+choice.size.icons = Alleen pictogrammen
+# Normal
+choice.size.normal = Normaal
+# By application
+choice.sort.application = Op app
+# By application, from Z to A
+choice.sort.application-down = Op app, van Z naar A
+# By name
+choice.sort.name = Op naam
+# By name, from Z to A
+choice.sort.name-down = Op naam, van Z naar A
+# Last used first
+choice.sort.use = Laatst gebruikte vooraan
+# Last used last
+choice.sort.use-down = Laatst gebruikte achteraan
+# Dark
+choice.theme.dark = Donker
+# Light
+choice.theme.light = Licht
+# Same as Windows
+choice.theme.system = Zoals in Windows
+
+# What a command acts on.
+# application
+target.application = app
+# choice
+target.choice = optie
+# group
+target.group = groep
+# tab number
+target.place = tabbladnummer
+# Space
+target.space = Ruimte
+# tab
+target.tab = tabblad
+# workspace
+target.workspace = werkprofiel
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = Kies eerst een app.
+# This application is not one of those offered.
+choose.application-not-offered = Deze app staat niet in de lijst met opties.
+# An application must be chosen first.
+choose.first.application = Kies eerst een app.
+# A choice must be chosen first.
+choose.first.choice = Kies eerst een optie.
+# A group must be chosen first.
+choose.first.group = Kies eerst een groep.
+# A tab number must be chosen first.
+choose.first.place = Kies eerst een tabbladnummer.
+# A Space must be chosen first.
+choose.first.space = Kies eerst een Ruimte.
+# A tab must be chosen first.
+choose.first.tab = Kies eerst een tabblad.
+# A workspace must be chosen first.
+choose.first.workspace = Kies eerst een werkprofiel.
+# A group must be chosen first.
+choose.group-first = Kies eerst een groep.
+# Something must be chosen first.
+choose.something-first = Maak eerst een keuze.
+# A Space must be chosen first.
+choose.space-first = Kies eerst een Ruimte.
+# A tab must be chosen first.
+choose.tab-first = Kies eerst een tabblad.
+# The number of a tab must be given.
+choose.tab-number = Geef het nummer van een tabblad op.
+# Which application?
+choose.which.application = Welke app?
+# Which choice?
+choose.which.choice = Welke optie?
+# Which group?
+choose.which.group = Welke groep?
+# Which tab number?
+choose.which.place = Welk tabbladnummer?
+# Which Space?
+choose.which.space = Welke Ruimte?
+# Which tab?
+choose.which.tab = Welk tabblad?
+# Which workspace?
+choose.which.workspace = Welk werkprofiel?
+# A workspace must be chosen first.
+choose.workspace-first = Kies eerst een werkprofiel.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[one] = {n} app
+count.applications[other] = {n} apps
+# {n} group
+# {n} groups
+count.groups[one] = {n} groep
+count.groups[other] = {n} groepen
+# {n} Space
+# {n} Spaces
+count.spaces[one] = {n} Ruimte
+count.spaces[other] = {n} Ruimten
+# {n} tab
+# {n} tabs
+count.tabs[one] = {n} tabblad
+count.tabs[other] = {n} tabbladen
+# {n} window
+# {n} windows
+count.windows[one] = {n} venster
+count.windows[other] = {n} vensters
+
+# Command palette.
+# Group · {content}
+palette.group = Groep · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter uitvoeren · Ctrl+P vastmaken · > opdrachten · @ vensters en groepen · # Ruimten en werkprofielen
+# Enter to choose · Esc to go back
+palette.help.choose = Enter kiezen · Esc terug
+# There is nothing to choose from.
+palette.nothing-to-choose = Er valt niets te kiezen.
+# Space of a screen · {content}
+palette.screen-space = Ruimte op een scherm · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = Typ een opdracht, tabblad, groep, Ruimte of werkprofiel
+# Space · {content}
+palette.space = Ruimte · {content}
+# Command palette — {choice}
+palette.spoken = Opdrachtpalet — {choice}
+# Tab · {application} · {group}
+palette.tab = Tabblad · {application} · {group}
+# unavailable: {why}
+palette.unavailable = niet beschikbaar: {why}
+# Window · {application}
+palette.window = Venster · {application}
+# group
+palette.words.group = groep
+# space monitor screen
+palette.words.screen-space = ruimte monitor scherm
+# space desktop
+palette.words.space = ruimte bureaublad
+# tab
+palette.words.tab = tabblad
+# window
+palette.words.window = venster
+# workspace profile
+palette.words.workspace = werkprofiel profiel
+# Workspace · Shows what would move before anything is done.
+palette.workspace = Werkprofiel · Bekijk vooraf wat er wordt verplaatst.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = Virtuele bureaubladen reageren niet. Maak er een in Taakweergave (Win+Tab).
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = Het item komt in de zichtbare Ruimte op dit bureaublad. Sleep het nogmaals om een andere Ruimte te kiezen.
+# current Space
+mission-control.current-space = huidige Ruimte
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = Druk nogmaals op Delete om ‘{name}’ te verwijderen. Achtergebleven vensters komen hierheen.
+# Into {group}
+mission-control.drop.into = Toevoegen aan ‘{group}’
+# Join with {window}
+mission-control.drop.join = Groeperen met ‘{window}’
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[one] = {n} venster toevoegen aan ‘{group}’
+mission-control.drop.many.into[other] = {n} vensters toevoegen aan ‘{group}’
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[one] = {n} venster naar een nieuwe Ruimte verplaatsen
+mission-control.drop.many.move-to-new[other] = {n} vensters naar een nieuwe Ruimte verplaatsen
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[one] = {n} venster naar ‘{space}’ verplaatsen
+mission-control.drop.many.move-to[other] = {n} vensters naar ‘{space}’ verplaatsen
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[one] = Nieuwe groep van {n} venster met ‘{window}’
+mission-control.drop.many.new-group[other] = Nieuwe groep van {n} vensters met ‘{window}’
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[one] = {n} venster op een Ruimte of groep neerzetten
+mission-control.drop.many.nowhere[other] = {n} vensters op een Ruimte of groep neerzetten
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[one] = {n} venster uit de groep halen
+mission-control.drop.many.take-out[other] = {n} vensters uit hun groepen halen
+# Move to {space}
+mission-control.drop.move-to = Verplaatsen naar ‘{space}’
+# Move to a new Space
+mission-control.drop.move-to-new = Naar nieuwe Ruimte verplaatsen
+# New group with {window}
+mission-control.drop.new-group = Nieuwe groep met ‘{window}’
+# Drop on a Space or a group
+mission-control.drop.nowhere = Op een Ruimte of groep neerzetten
+# Take out of its group
+mission-control.drop.take-out = Uit groep halen
+# Empty
+mission-control.empty = Leeg
+# Going to {name}…
+mission-control.going-to = Naar ‘{name}’…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = Typ om te zoeken · Pijltoetsen en Enter om te openen · Sleep een groep of tabblad naar een Ruimte, groep of andere plek · F2 naam wijzigen · Ctrl+S Ruimte opslaan · Esc sluiten
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter om ernaartoe te gaan · Pijltoetsen om te kiezen · Esc om te wissen
+# This application hides its content
+mission-control.hides-content = Deze app verbergt de inhoud
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = Je kunt de zichtbare Ruimte hier niet verwijderen.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = Kan de Ruimte niet verwijderen. Probeer het in Taakweergave (Win+Tab).
+# Nothing is open here
+mission-control.nothing-open = Hier staat niets open
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = Zet hier een groep of venster neer of druk op Enter om naar deze Ruimte te gaan.
+# on its screen
+mission-control.on-its-screen = op het eigen scherm
+# Only an empty Space can be removed here.
+mission-control.only-empty = Je kunt hier alleen lege Ruimten verwijderen.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Wijzig de volgorde van Windows-bureaubladen in Taakweergave (Win+Tab).
+# Space · {content}
+mission-control.result.space = Ruimte · {content}
+# {n} result
+# {n} results
+mission-control.results[one] = {n} resultaat
+mission-control.results[other] = {n} resultaten
+# rows {first} to {last} of {all}
+mission-control.rows = rijen {first} t/m {last} van {all}
+# Save this Space…
+mission-control.save = Deze Ruimte opslaan…
+# Search windows, groups and Spaces
+mission-control.search = Vensters, groepen en Ruimten zoeken
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = Probeer de naam van een app, venster, groep of Ruimte.
+# no group
+mission-control.spoken.no-group = geen groep
+# Space {space}
+mission-control.spoken.one-space = Ruimte {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, Ruimte {space}
+# selected
+mission-control.spoken.selected = geselecteerd
+# Space {space}, {content}
+mission-control.spoken.space = Ruimte {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = Tabbladen: {count} · Zichtbaar: {visible}
+# Workspaces…
+mission-control.workspaces = Werkprofielen…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = Alle Ruimten
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  volgende    ↓  tabbladen van groep    Space  alle Ruimten of deze    Esc  annuleren
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  tabblad    ↑  terug naar groepen    1…9  naar tabblad
+# There is no window here.
+switcher.no-window = Hier zijn geen vensters.
+# Switcher — {what}
+switcher.spoken = Vensterwisselaar — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, in ‘{space}’
+# group {group}, {content}
+switcher.spoken.group = groep ‘{group}’, {content}
+# nothing
+switcher.spoken.nothing = niets
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, tabblad {place} van {count}
+# This Space
+switcher.this-space = Deze Ruimte
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter om ernaartoe te gaan, F2 om de naam te wijzigen, 1 t/m 9 voor de eerste Ruimten.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = Virtuele bureaubladen reageren niet. Gebruik Win+Ctrl+arrows om naar dit bureaublad te gaan.
+# No group
+navigator.no-group = Geen groep
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows heeft nog geen informatie over virtuele bureaubladen gegeven. Open Taakweergave één keer (Win+Tab).
+# Spaces
+navigator.title = Ruimten
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = Alle tabbladen zijn geselecteerd. Er zou niets veranderen.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = Selecteer eerst meerdere tabbladen door met Ctrl of Shift ingedrukt te klikken.
+# This tab is gone.
+tabs.gone = Dit tabblad bestaat niet meer.
+# This group has no tab number {number}.
+tabs.no-number = Deze groep heeft geen tabblad met nummer {number}.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = Alle andere tabbladen zijn vastgemaakt.
+# This tab is not open in its group.
+tabs.not-open = Dit tabblad staat niet open in de groep.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: tabblad {place} van {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[one] = {n} geselecteerd
+tabs.spoken.chosen[other] = {n} geselecteerd
+# pinned
+tabs.spoken.pinned = vastgemaakt
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = De groep staat daar al.
+# {applications} and {count} more
+groups.applications-and-more = {applications} en nog {count}
+# The tabs of this group do not hide.
+groups.bar-not-hidden = De tabbladen van deze groep worden niet automatisch verborgen.
+# This group is gone.
+groups.gone = Deze groep bestaat niet meer.
+# This group is still moving.
+groups.moving = Deze groep wordt nog verplaatst.
+# The group “{name}” is not open.
+groups.named-not-open = De groep ‘{name}’ is niet open.
+# There is no other group here.
+groups.no-other = Hier is geen andere groep.
+# There is no other group in this Space.
+groups.no-other-in-space = Er is geen andere groep in deze Ruimte.
+# There is no group.
+groups.none = Er zijn geen groepen.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = Sinds TabSpace is gestart, zijn er geen groepen opgeheven.
+# The window in front is not in a group.
+groups.not-in-one = Het venster op de voorgrond hoort niet bij een groep.
+# This group is not open any more.
+groups.not-open = Deze groep is niet meer open.
+# This group is on another Space.
+groups.other-space = Deze groep staat in een andere Ruimte.
+# This is the same group.
+groups.same = Dit is dezelfde groep.
+# Several groups are named “{name}”.
+groups.several-named = Meerdere groepen heten ‘{name}’.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = Kan niet naar het herstellogboek schrijven. De groep blijft niet altijd op de voorgrond.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = Dit venster bestaat niet meer.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = Deze app wordt als administrator uitgevoerd. Windows staat niet toe dat je het venster verplaatst.
+# This application is in the list of excluded applications.
+windows.is-excluded = Deze app staat op de lijst met uitgesloten apps.
+# No window is in use.
+windows.none-in-use = Er is geen actief venster.
+# runs as administrator
+windows.why.administrator = wordt uitgevoerd als administrator
+# shown on all desktops
+windows.why.all-desktops = zichtbaar op alle bureaubladen
+# excluded application
+windows.why.excluded = uitgesloten app
+# full screen
+windows.why.full-screen = volledig scherm
+# not responding
+windows.why.not-responding = reageert niet
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = Alle tabbladen die kunnen worden weergegeven, zijn zichtbaar.
+# A group shows {most} tabs at most.
+panes.at-most = Een groep kan maximaal {most} tabbladen tonen.
+# A group shows 2 to {most} tabs at once.
+panes.between = Een groep kan 2 tot {most} tabbladen tegelijk tonen.
+# The group is busy: try again in a moment.
+panes.busy = De groep is bezig. Probeer het zo opnieuw.
+# Show at the bottom
+panes.drop.bottom = Onderaan tonen
+# Show on the left
+panes.drop.left = Links tonen
+# Show on the right
+panes.drop.right = Rechts tonen
+# Show on top
+panes.drop.top = Bovenaan tonen
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = ‘{name}’ heeft een vaste grootte en kan niet naast een ander tabblad staan.
+# {name} does not respond.
+panes.no-answer = ‘{name}’ reageert niet.
+# No other tab can be shown beside this one.
+panes.no-other = Er kan geen ander tabblad naast dit tabblad staan.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = Onvoldoende plaats voor {applications}. Samen hebben ze {width} × {height} pixels nodig. Het scherm heeft {screen_width} × {screen_height} pixels.
+# This tab is not visible.
+panes.not-visible = Dit tabblad is niet zichtbaar.
+# This group shows one tab at a time.
+panes.one-tab = Deze groep toont één tabblad tegelijk.
+# This group has only one tab.
+panes.only-one-tab = Deze groep heeft maar één tabblad.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = {count} tabbladen onder elkaar, deelvenster {place}
+# split view expanded
+panes.spoken.expanded = deelvenster vergroot in gesplitste weergave
+# {count} tabs side by side, pane {place}
+panes.spoken.row = {count} tabbladen naast elkaar, deelvenster {place}
+# This tab is visible already.
+panes.visible-already = Dit tabblad is al zichtbaar.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = na ‘{tab}’
+# Into {group}, {place}
+drag.into = In ‘{group}’, {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[one] = {n} tabblad naar ‘{space}’ verplaatsen
+drag.move-many-to[other] = {n} tabbladen naar ‘{space}’ verplaatsen
+# Move to {space}
+drag.move-to = Verplaatsen naar ‘{space}’
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[one] = Nieuwe groep met {n} tabblad
+drag.new-group-of[other] = Nieuwe groep met {n} tabbladen
+# New group with {window}
+drag.new-group-with = Nieuwe groep met ‘{window}’
+# Separate window
+drag.separate-window = Zelfstandig venster
+# The whole group
+drag.whole-group = De hele groep
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[one] = {n} venster sluiten
+close.many[other] = {n} vensters sluiten
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[one] = TabSpace vraagt de app om {n} venster te sluiten. Mogelijk vraagt de app of je wijzigingen wilt opslaan.
+close.question[other] = TabSpace vraagt de apps om {n} vensters te sluiten. Per venster kun je de vraag krijgen of je wijzigingen wilt opslaan.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = Vensters aan groep toevoegen
+# administrator: not supported
+picker.administrator = administratorrechten niet ondersteund
+# excluded application
+picker.excluded = uitgesloten app
+# Group ({count})
+picker.group = Groeperen ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = Klik in de gewenste volgorde of gebruik de pijltoetsen en Space. Bevestig met Enter.
+# Group windows into tabs
+picker.title = Vensters als tabbladen groeperen
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = Werkprofiel exporteren
+# Choose an icon for the group
+files.icon = Pictogram voor groep kiezen
+# Import a workspace
+files.import = Werkprofiel importeren
+# Choose a program
+files.program = Programma kiezen
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = Kan dit pictogram niet kopiëren.
+# This file cannot be read.
+icon-file.cannot-read = Kan dit bestand niet lezen.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace kan dit bestand niet als pictogram gebruiken. Kies een .ico-bestand van maximaal 1 MB.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = Bureaublad {number}
+# This is the first Space.
+spaces.first = Dit is de eerste Ruimte.
+# This Space does not exist any more.
+spaces.gone = Deze Ruimte bestaat niet meer.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = Kan de groep niet naar het andere bureaublad verplaatsen. De groep blijft staan.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = De vensters van deze groep staan op alle bureaubladen. Er valt niets te verplaatsen.
+# This is the last Space.
+spaces.last = Dit is de laatste Ruimte.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = De Ruimte ‘{name}’ bestaat niet meer.
+# New Space
+spaces.new = Nieuwe Ruimte
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = Nieuwe Ruimte. Druk op F2 om een naam te geven of op Enter om ernaartoe te gaan.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = De nieuwe Ruimte is klaar, maar Windows is er niet naartoe gegaan.
+# Virtual desktops do not respond
+spaces.no-answer = Virtuele bureaubladen reageren niet
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = Virtuele bureaubladen reageren niet. Er is niets verplaatst.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = Virtuele bureaubladen reageren niet. Tabbladen blijven werken.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = Kan de naam van de Ruimte niet wijzigen. Probeer het in Taakweergave (Win+Tab).
+# Windows did not show the desktop.
+spaces.not-shown = Windows heeft het bureaublad niet weergegeven.
+# Space {number}
+spaces.numbered = Ruimte {number}
+# This desktop
+spaces.this-desktop = Dit bureaublad
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = Kan dit venster niet naar een andere Ruimte verplaatsen. Het blijft staan.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows reageert niet op vragen over de virtuele bureaubladen.
+
+# Names of the screens.
+# Main screen
+screens.main = Hoofdscherm
+# Screen {number}
+screens.numbered = Scherm {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = Scherm van het actieve venster
+# Always the main one
+screen-spaces.aim.main = Altijd het hoofdscherm
+# The commands are for the screen of:
+screen-spaces.aim.note = Scherm waarop opdrachten worden uitgevoerd:
+# The pointer
+screen-spaces.aim.pointer = Scherm van de aanwijzer
+# It is already there.
+screen-spaces.already-there = Het staat daar al.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = Elk scherm wisselt onafhankelijk van Ruimte.
+# Every window is back.
+screen-spaces.every-window-back = Alle vensters zijn terug.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = Het hoort weer bij één Ruimte.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = Het blijft zichtbaar in alle Ruimten.
+# This is the first Space of this screen.
+screen-spaces.first = Dit is de eerste Ruimte op dit scherm.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = Ruimten terugzetten zodra het scherm weer is aangesloten
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = Als dit uitstaat, vraagt TabSpace het eerst. Tot dan staan de Ruimten op het hoofdscherm.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[one] = {n} groep of venster
+screen-spaces.holds[other] = {n} groepen en vensters in totaal
+# A screen keeps at least one Space.
+screen-spaces.keep-one = Elk scherm moet minstens één Ruimte houden.
+# This is the last Space of this screen.
+screen-spaces.last = Dit is de laatste Ruimte op dit scherm.
+# The screens change together
+screen-spaces.link = Schermen samen van Ruimte laten wisselen
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = Alle schermen gaan naar de Ruimte op dezelfde positie in de lijst.
+# The screens change together.
+screen-spaces.linked = De schermen wisselen samen.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = Aan deze kant is er geen andere Ruimte.
+# No Space waits for its screen.
+screen-spaces.none-waits = Er zijn geen Ruimten die terug moeten naar een ander scherm.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = Deze Ruimte is niet leeg. Verplaats eerst de inhoud.
+# Each screen changes alone.
+screen-spaces.not-linked = Elk scherm wisselt apart.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = TabSpace maakt deze Ruimten zelf. Windows herkent ze niet en wisselt nog steeds op alle schermen tegelijk van virtueel bureaublad. Vensters van andere Ruimten staan buiten beeld. Ze blijven zichtbaar in Alt+Tab en op de taakbalk. Kies een venster om naar de bijbehorende Ruimte te gaan.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = De schermen hebben geen eigen Ruimten. Schakel Ruimten per scherm eerst in.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = Elk scherm heeft al eigen Ruimten.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = Elk scherm heeft nu eigen Ruimten.
+# {content} · on screen
+screen-spaces.on-screen = {content} · in beeld
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = Sneltoetsen…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = Er is weer een scherm aangesloten. Kies ‘Ruimten terugzetten op hun scherm’ om de Ruimten terug te halen.
+# Screens
+screen-spaces.screens.head = Schermen
+# Applications that stay
+screen-spaces.staying = Apps die zichtbaar blijven
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = De vensters van deze apps zijn in elke Ruimte zichtbaar. Vensters in een groep volgen de groep.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = Wisselt mee met de eigen Ruimten
+# Stays
+screen-spaces.staying.on = Blijft zichtbaar
+# Spaces of the screens
+screen-spaces.title = Ruimten per scherm
+# Each screen has its own Spaces
+screen-spaces.toggle = Elk scherm heeft eigen Ruimten
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = Als dit uitstaat, werkt Windows zoals gewoonlijk.
+# This screen has too many Spaces already.
+screen-spaces.too-many = Dit scherm heeft al het maximale aantal Ruimten.
+# Every window
+screen-spaces.what.all = Alle vensters
+# Groups, and what I put there
+screen-spaces.what.chosen = Groepen en vensters die ik zelf toevoeg
+# What belongs to them
+screen-spaces.what.head = Inhoud van de Ruimten
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = Ingeschakeld met {groups} en {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = Ingeschakeld met {groups} en geen andere vensters.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = Nu: {groups} en {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = Kan dit venster niet verplaatsen. De app is uitgesloten of wordt als administrator uitgevoerd.
+# A window is being moved.
+screen-spaces.window-moving = Er wordt een venster verplaatst.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = Na één seconde op volledig scherm krijgt de app een eigen Ruimte naast de andere. Die verdwijnt zodra de app het volledige scherm verlaat.
+# Another computer. It may hold the keyboard
+full-screens.machine = Andere computer. Kan alle toetsenbordinvoer overnemen
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = Andere computer. Geef het toetsenbord vrij met {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = Er zijn nu geen apps met een eigen Ruimte op volledig scherm.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = Open de app eerst als deze niet in de lijst staat. Games die het scherm exclusief gebruiken, worden overgeslagen.
+# Stays where it is in full screen
+full-screens.off = Blijft op dezelfde plek op volledig scherm
+# Has its own Space in full screen
+full-screens.on = Krijgt een eigen Ruimte op volledig scherm
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break (verlaat ook het volledige scherm)
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = de Host-toets (standaard de rechter Ctrl-toets)
+# Full screens with their own Space
+full-screens.title = Eigen Ruimte op volledig scherm
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = ‘{name}’ heeft een eigen Ruimte en kan alle toetsenbordinvoer overnemen, ook sneltoetsen.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = ‘{name}’ heeft een eigen Ruimte en kan alle toetsenbordinvoer overnemen, ook sneltoetsen. Geef het toetsenbord vrij met {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = Er wordt een werkprofiel hersteld.
+# My workspace
+workspaces.default-name = Mijn werkprofiel
+# Delete…
+workspaces.delete-dots = Verwijderen…
+# Delete
+workspaces.delete.do = Verwijderen
+# Keep it
+workspaces.delete.keep = Behouden
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = ‘{name}’ wordt verwijderd. Dit kun je niet ongedaan maken.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = Je vensters, groepen en Ruimten blijven zoals ze zijn.
+# Delete this workspace?
+workspaces.delete.title = Dit werkprofiel verwijderen?
+# This workspace was deleted.
+workspaces.deleted = Dit werkprofiel is verwijderd.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = Ruimten, groepen en apps die je hebt opgeslagen voor later.
+# Duplicate
+workspaces.duplicate = Dupliceren
+# Export…
+workspaces.export = Exporteren…
+# this workspace holds no application
+workspaces.fault.empty = dit werkprofiel bevat geen apps
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = dit werkprofiel is gemaakt met een nieuwere versie van TabSpace
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = dit bestand is geen werkprofiel van TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = dit bestand is te groot voor een werkprofiel
+# Group “{name}”
+workspaces.group.named = Groep ‘{name}’
+# Group without a name
+workspaces.group.unnamed = Groep zonder naam
+# Code
+workspaces.icon.code = Code
+# Communication
+workspaces.icon.communication = Communicatie
+# Games
+workspaces.icon.games = Games
+# Home
+workspaces.icon.home = Thuis
+# Media
+workspaces.icon.media = Media
+# Research
+workspaces.icon.research = Onderzoek
+# Study
+workspaces.icon.study = Studie
+# Work
+workspaces.icon.work = Werk
+# Import…
+workspaces.import = Importeren…
+# Workspace
+workspaces.imported-name = Werkprofiel
+# {content} · being restored
+workspaces.is-restored = {content} · wordt hersteld
+# Results of the last restoration
+workspaces.last-results = Resultaten van het laatste herstel
+# May be started
+workspaces.may-start = Mag worden gestart
+# There is no workspace with this name.
+workspaces.no-such-name = Er is geen werkprofiel met deze naam.
+# No workspace is being restored.
+workspaces.none-being-restored = Er wordt geen werkprofiel hersteld.
+# Nothing is saved yet.
+workspaces.none-yet = Er is nog niets opgeslagen.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = Zet je vensters neer zoals je wilt en sla de indeling hier op. TabSpace onthoudt de apps, groepen en posities. Documenten en titels worden nooit opgeslagen.
+# The workspace could not be deleted.
+workspaces.not-deleted = Kan het werkprofiel niet verwijderen.
+# The workspace could not be exported there.
+workspaces.not-exported = Kan het werkprofiel niet naar die locatie exporteren.
+# Nothing was imported: {why}.
+workspaces.not-imported = Niets geïmporteerd: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = Kan het werkprofiel niet opslaan.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = Geen enkel venster van dit werkprofiel is open. Het profiel blijft ongewijzigd.
+# There is no window to save here.
+workspaces.nothing-to-save = Hier zijn geen vensters om op te slaan.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = Er is geen herstel om ongedaan te maken.
+# A workspace is being restored
+workspaces.one-is-restored = Werkprofiel wordt hersteld
+# Offer to create the Spaces that are missing
+workspaces.option.create = Vragen of ontbrekende Ruimten moeten worden gemaakt
+# Offer to start the applications that are missing
+workspaces.option.start = Vragen of ontbrekende apps moeten worden gestart
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = Alleen de hieronder aangevinkte apps. Je krijgt de lijst eerst te zien.
+# When it is restored
+workspaces.options = Bij herstellen
+# Automatic rules that go with it
+workspaces.own-rules = Bijbehorende automatische regels
+# Add them to my rules
+workspaces.own-rules.add = Toevoegen aan mijn regels
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = In ‘{space}’ op het bijbehorende scherm. Pas zichtbaar als je ernaartoe gaat.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = Opgeslagen in ‘{space}’ op het bijbehorende scherm. Ruimten per scherm staan uit, dus het venster blijft in beeld.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = In ‘{space}’ op het bijbehorende scherm. Dat scherm gaat naar deze Ruimte.
+# Another window
+workspaces.preview.another-window = Ander venster
+# Applications: {list}
+workspaces.preview.applications = Apps: {list}
+# Create the missing Spaces
+workspaces.preview.create = Ontbrekende Ruimten maken
+# here
+workspaces.preview.here = hier
+# {n} missing
+# {n} missing
+workspaces.preview.missing[one] = {n} ontbreekt
+workspaces.preview.missing[other] = {n} ontbreken
+# Not found on this computer
+workspaces.preview.not-found = Niet gevonden op deze computer
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = Apps starten zonder documenten en blijven open als je het herstel ongedaan maakt.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = Er is nog niets verplaatst.
+# Already open: {window}
+workspaces.preview.open = Al open: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[one] = {n} al open
+workspaces.preview.open-already[other] = {n} al open
+# Take windows out of other groups
+workspaces.preview.regroup = Vensters uit andere groepen halen
+# Restore
+workspaces.preview.restore = Herstellen
+# {space}, which is missing
+workspaces.preview.space-missing = {space} (ontbreekt)
+# {space} (new)
+workspaces.preview.space-new = {space} (nieuw)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[one] = {n} nieuwe Ruimte maken
+workspaces.preview.spaces[other] = {n} nieuwe Ruimten maken
+# Start the missing applications
+workspaces.preview.start = Ontbrekende apps starten
+# Start
+workspaces.preview.start-one = Starten
+# Restore “{name}”?
+workspaces.preview.title = ‘{name}’ herstellen?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[one] = {n} app starten
+workspaces.preview.to-start[other] = {n} apps starten
+# Will start {application}
+workspaces.preview.will-start = {application} wordt gestart
+# Everything is in place.
+workspaces.progress.all-in-place = Alles staat op zijn plek.
+# Applications
+workspaces.progress.applications = Apps
+# {done} of {all} in place
+workspaces.progress.count = Geplaatst: {done} van {all}
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[one] = {n} aandachtspunt
+workspaces.progress.problems[other] = {n} aandachtspunten
+# {name} is restored
+workspaces.progress.restored = ‘{name}’ is hersteld
+# Restoring {name}…
+workspaces.progress.restoring = ‘{name}’ herstellen…
+# Undo
+workspaces.progress.undo = Ongedaan maken
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = De vensters gaan terug naar hun vorige plek. Apps die zijn gestart, blijven open.
+# Undoing…
+workspaces.progress.undoing = Bezig met ongedaan maken…
+# Undone
+workspaces.progress.undone = Ongedaan gemaakt
+# Rename
+workspaces.rename = Naam wijzigen
+# Restore…
+workspaces.restore-dots = Herstellen…
+# {count} of {all} active
+workspaces.rules.active = {count} van {all} actief
+# None: no window is ever grouped by itself.
+workspaces.rules.none = Geen regels. Vensters worden nooit automatisch gegroepeerd.
+# Paused
+workspaces.rules.paused = Onderbroken
+# Save what is open…
+workspaces.save-dots = Open vensters opslaan…
+# current, {content}
+workspaces.save.current = huidig, {content}
+# Your windows do not move.
+workspaces.save.detail = Je vensters blijven staan.
+# Save
+workspaces.save.do = Opslaan
+# Or a single group
+workspaces.save.group = Of één groep
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = TabSpace bewaart apps, groepen, de volgorde van tabbladen en posities. Titels, documenten en adressen worden nooit opgeslagen.
+# Whole Spaces
+workspaces.save.spaces = Hele Ruimten
+# Save a workspace
+workspaces.save.title = Werkprofiel opslaan
+# Put its windows back at once
+workspaces.shortcut.back = Vensters direct terugzetten
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = Alleen open vensters. Er wordt niets gestart.
+# Open it
+workspaces.shortcut.open = Openen
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = Bekijk wat er wordt verplaatst, gestart en gemaakt voordat je bevestigt.
+# Shortcuts
+workspaces.shortcuts = Sneltoetsen
+# Space “{name}”
+workspaces.space.named = Ruimte ‘{name}’
+# Space without a name
+workspaces.space.unnamed = Ruimte zonder naam
+# Split view: {count} tabs one above the other.
+workspaces.split.column = Gesplitste weergave: {count} tabbladen onder elkaar.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = Gesplitste weergave: {count} van {all} tabbladen onder elkaar. De rest ontbreekt.
+# Split view: {count} tabs side by side.
+workspaces.split.row = Gesplitste weergave: {count} tabbladen naast elkaar.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = Gesplitste weergave: {count} van {all} tabbladen naast elkaar. De rest ontbreekt.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = Gesplitste weergave: er ontbreken te veel apps. Er wordt maar één tabblad getoond.
+# Tab
+workspaces.tab = Tabblad
+# Tab in front
+workspaces.tab.active = Tabblad op de voorgrond
+# Tab, visible beside the one in front
+workspaces.tab.visible = Tabblad naast het voorste tabblad
+# Workspaces
+workspaces.title = Werkprofielen
+# This workspace could not be read: {why}.
+workspaces.unreadable = Kan dit werkprofiel niet lezen: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[one] = Kan {n} bestand niet lezen. Het is ongewijzigd gebleven.
+workspaces.unreadable-files[other] = Kan {n} bestanden niet lezen. Ze zijn ongewijzigd gebleven.
+# Update from what is open
+workspaces.update = Bijwerken met open vensters
+# Wherever you are
+workspaces.wherever = Waar je ook bent
+# Window alone
+workspaces.window = Zelfstandig venster
+# Window alone, maximized
+workspaces.window.maximized = Zelfstandig venster, gemaximaliseerd
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = Er wordt een werkprofiel hersteld. Wacht tot het herstel klaar is of annuleer het.
+# Cancelled.
+restoring.cancelled = Geannuleerd.
+# {name}: in place
+restoring.in-place = {name}: op zijn plek
+# needs administrator rights: start it yourself
+restoring.lost.administrator = administratorrechten vereist. Start de app zelf
+# cancelled, its window may still open
+restoring.lost.cancelled = geannuleerd, maar het venster kan nog opengaan
+# closed meanwhile
+restoring.lost.closed = intussen gesloten
+# left out
+restoring.lost.left-out = overgeslagen
+# its Space does not exist
+restoring.lost.no-space = de bijbehorende Ruimte bestaat niet
+# started, but no new window in 30 seconds
+restoring.lost.no-window = gestart, maar na 30 seconden nog geen nieuw venster
+# could not be created
+restoring.lost.not-created = kon niet worden gemaakt
+# not found on this computer
+restoring.lost.not-found = niet gevonden op deze computer
+# not open
+restoring.lost.not-open = niet open
+# already in another group
+restoring.lost.other-group = al in een andere groep
+# Windows could not start it
+restoring.lost.refused = Windows kon de app niet starten
+# not started by a test
+restoring.lost.test = wordt tijdens een test niet gestart
+# some windows could not be grouped
+restoring.not-grouped = sommige vensters konden niet worden gegroepeerd
+# Windows did not move it to its Space
+restoring.not-moved = Windows heeft het venster niet naar zijn Ruimte verplaatst
+# its Space is missing
+restoring.own-space-missing = de bijbehorende Ruimte ontbreekt
+# Space “{space}” is missing
+restoring.space-missing = Ruimte ‘{space}’ ontbreekt
+# {name}: starting…
+restoring.starting = {name}: wordt gestart…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: wacht om te starten
+
+# Starting an application.
+# {name} joined
+launch.joined = {name} is aan de groep toegevoegd
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = Voor {name} zijn administratorrechten nodig. Start de app zelf.
+# {name} opened no new window
+launch.no-window = {name} heeft geen nieuw venster geopend
+# {name} is not started by a test
+launch.not-by-a-test = {name} wordt tijdens een test niet gestart
+# {name} was not found on this computer
+launch.not-found = {name} is niet gevonden op deze computer
+# {name} is not started: one thing at a time
+launch.one-at-a-time = {name} is niet gestart. Er kan maar één taak tegelijk worden uitgevoerd.
+# Windows could not start {name}
+launch.refused = Windows kon {name} niet starten
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name} heeft een bestaand venster getoond. Haal het hierheen met ‘Open vensters toevoegen…’.
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = Apart in een Ruimte plaatsen
+# Put it in a group
+rules.action.group = Aan een groep toevoegen
+# Never touch this application
+rules.action.ignore = Deze app altijd uitsluiten
+# Wins over the other rules.
+rules.action.ignore.detail = Heeft voorrang op de andere regels.
+# Apply before the previous one
+rules.before = Vóór de vorige regel toepassen
+# Enter or click to choose another application
+rules.choose-application = Druk op Enter of klik om een andere app te kiezen
+# Class {name}
+rules.class = Klasse {name}
+# Create this Space if it is missing
+rules.create-space = Deze Ruimte maken als die ontbreekt
+# Delete
+rules.delete = Verwijderen
+# They apply once, to windows that have just opened.
+rules.detail = De regels gelden eenmalig voor pas geopende vensters.
+# Edit a rule
+rules.edit = Regel bewerken
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = De eerste passende regel geldt. Een regel die een app uitsluit, heeft altijd voorrang.
+# Name of the group
+rules.group-name = Groepsnaam
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Druk op Enter of klik om de naam te wijzigen. De groep ontstaat bij het tweede venster.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = De regels zijn gemaakt met een nieuwere versie van TabSpace en zijn ongewijzigd gebleven.
+# The rule above wins for the same windows.
+rules.loses-above = De regel hierboven heeft voorrang voor dezelfde vensters.
+# The rule below wins for the same windows.
+rules.loses-below = De regel hieronder heeft voorrang voor dezelfde vensters.
+# New rule
+rules.new = Nieuwe regel
+# New rule…
+rules.new-dots = Nieuwe regel…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = Er is nu geen Ruimte ‘{space}’. De vensters blijven waar ze opengaan.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = Er zijn geen regels. TabSpace groepeert vensters nooit vanzelf.
+# There is no active rule.
+rules.none-active = Er zijn geen actieve regels.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = Met een regel kun je nieuwe vensters van een app aan een groep met een bepaalde naam toevoegen of in een Ruimte openen. Ook kun je een app uitsluiten van alle andere regels. Schermvullende vensters en dialoogvensters worden altijd overgeslagen.
+# The rules could not be saved.
+rules.not-saved = Kan de regels niet opslaan.
+# On
+rules.on = Aan
+# On the Space
+rules.on-space = In Ruimte
+# Only for this kind of window
+rules.only-class = Alleen voor dit type venster
+# Open it first if it is not in the list.
+rules.open-first = Open de app eerst als deze niet in de lijst staat.
+# Pause all the rules until TabSpace restarts
+rules.pause = Alle regels onderbreken tot TabSpace opnieuw start
+# Placed by the rule “{name}”
+rules.placed-by = Geplaatst volgens de regel ‘{name}’
+# Save the rule
+rules.save = Regel opslaan
+# Say what it does.
+rules.say = Beschrijf wat de regel doet.
+# New {application} windows open
+rules.sentence.alone = Nieuwe vensters van {application} gaan open
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = Nieuwe vensters van {application} gaan open in de Ruimte ‘{space}’
+# New {application} windows join the group “{group}”
+rules.sentence.group = Nieuwe vensters van {application} komen in de groep ‘{group}’
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = Nieuwe vensters van {application} komen in de groep ‘{group}’ in de Ruimte ‘{space}’
+# {application} windows are left alone
+rules.sentence.ignore = Vensters van {application} worden overgeslagen
+# Then
+rules.then = Dan
+# Automatic rules
+rules.title = Automatische regels
+# When a window opens in
+rules.when = Als een venster opengaat in
+# Where it opens
+rules.where-it-opens = Waar het venster opengaat
+# Which application?
+rules.which-application = Welke app?
+# Wins over the rule above, about the same windows.
+rules.wins-above = Heeft voorrang op de regel hierboven voor dezelfde vensters.
+# Wins over the rule below, about the same windows.
+rules.wins-below = Heeft voorrang op de regel hieronder voor dezelfde vensters.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = Linkerbenedenhoek
+# Bottom right corner
+inputs.corner.bottom-right = Rechterbenedenhoek
+# Top left corner
+inputs.corner.top-left = Linkerbovenhoek
+# Top right corner
+inputs.corner.top-right = Rechterbovenhoek
+# Time to rest there:
+inputs.corners.delay = Wachttijd:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = Werkt niet tijdens het slepen of als de aanwijzer boven een game of film staat.
+# Corners of the screen
+inputs.corners.head = Actieve hoeken
+# The pointer rests in a corner
+inputs.corners.toggle = De aanwijzer blijft in een hoek staan
+# Long
+inputs.delay.long = Lang
+# Normal
+inputs.delay.normal = Normaal
+# Short
+inputs.delay.short = Kort
+# Very long
+inputs.delay.very-long = Zeer lang
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = Kies wat je met de muis kunt starten. Alles staat standaard uit.
+# This direction does nothing.
+inputs.direction-free = Aan deze richting is geen actie gekoppeld.
+# Long
+inputs.distance.long = Lang
+# Normal
+inputs.distance.normal = Normaal
+# Short
+inputs.distance.short = Kort
+# The window under the pointer does not scroll then.
+inputs.edges.detail = Het venster onder de aanwijzer scrolt dan niet.
+# Edges of the screen
+inputs.edges.head = Schermranden
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = Je draait aan het muiswiel met de aanwijzer tegen een rand
+# Move down
+inputs.gesture.down = Omlaag bewegen
+# Move left
+inputs.gesture.left = Naar links bewegen
+# Move right
+inputs.gesture.right = Naar rechts bewegen
+# Move up
+inputs.gesture.up = Omhoog bewegen
+# Choose the keys to hold…
+inputs.gestures.choose-keys = Toetsen voor gebaar kiezen…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = Houd de toetsen ingedrukt, beweeg de muis en laat de toetsen los. Annuleer met Esc.
+# Gestures
+inputs.gestures.head = Gebaren
+# Keys to hold
+inputs.gestures.keys = Toetsen voor gebaren
+# Length of the movement:
+inputs.gestures.length = Lengte van de beweging:
+# Nothing
+inputs.hold.nothing = Niets
+# Keys to hold:
+inputs.keys-to-hold = Houd ingedrukt:
+# {count} ms
+inputs.milliseconds = {count} ms
+# No corner, edge or gesture is in use.
+inputs.none-in-use = Er zijn geen hoeken, randen of gebaren in gebruik.
+# Now
+inputs.now = Nu
+# Keyboard shortcuts…
+inputs.open-shortcuts = Sneltoetsen…
+# Everything here is paused.
+inputs.paused = Alle acties hier zijn gepauzeerd.
+# {count} pixels
+inputs.pixels = {count} pixels
+# Resume
+inputs.resume = Hervatten
+# The corners, edges and gestures are paused.
+inputs.said.paused = Hoeken, randen en gebaren zijn gepauzeerd.
+# The corners, edges and gestures work again.
+inputs.said.resumed = Hoeken, randen en gebaren werken weer.
+# All of them
+inputs.screens.all = Alle schermen
+# Screens
+inputs.screens.head = Schermen
+# Only the main one
+inputs.screens.main = Alleen het hoofdscherm
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = Waar twee schermen elkaar raken, gaat de aanwijzer gewoon door. Dat geldt niet als rand of hoek.
+# Nothing
+inputs.starts-nothing = Niets
+# Starts nothing.
+inputs.starts-nothing-detail = Start niets.
+# Corners, edges and gestures
+inputs.title = Hoeken, randen en gebaren
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = Onderrand, wiel omlaag
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = Onderrand, wiel omhoog
+# Left edge, wheel down
+inputs.wheel.left-down = Linkerrand, wiel omlaag
+# Left edge, wheel up
+inputs.wheel.left-up = Linkerrand, wiel omhoog
+# Right edge, wheel down
+inputs.wheel.right-down = Rechterrand, wiel omlaag
+# Right edge, wheel up
+inputs.wheel.right-up = Rechterrand, wiel omhoog
+# Top edge, wheel down
+inputs.wheel.top-down = Bovenrand, wiel omlaag
+# Top edge, wheel up
+inputs.wheel.top-up = Bovenrand, wiel omhoog
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = Ze werken niet als deze app op de voorgrond staat of zich onder de aanwijzer bevindt.
+# Corners
+quiet.corners.name = Hoeken
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[one] = {n} app met uitzonderingen
+quiet.count[other] = {n} apps met uitzonderingen
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = Uitzonderingen voor sneltoetsen, hoeken, randen en gebaren. Je kunt de vensters van deze apps nog steeds groeperen.
+# It keeps the wheel for itself.
+quiet.edges.about = De app verwerkt het muiswiel zelf.
+# Edges
+quiet.edges.name = Randen
+# It receives the keys of the gestures itself.
+quiet.gestures.about = De app ontvangt zelf de toetsaanslagen voor gebaren.
+# Gestures
+quiet.gestures.name = Gebaren
+# Applications
+quiet.head = Apps
+# Leave this application alone by:
+quiet.leave-alone-by = Voor deze app uitschakelen:
+# None is left alone.
+quiet.none = Er zijn geen uitzonderingen.
+# Applications left alone
+quiet.open = Apps met uitzonderingen
+# Receives everything
+quiet.receives-everything = Ontvangt alle invoer
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = Als de app op de voorgrond staat, ontvangt deze zelf alle toetsaanslagen.
+# Shortcuts
+quiet.shortcuts.name = Sneltoetsen
+# Applications left alone
+quiet.title = Apps met uitzonderingen
+# Without: {list}
+quiet.without = Zonder: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = Alle sneltoetsen staan uit.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = Geen enkele sneltoets werkt nu. De app op de voorgrond is uitgezonderd.
+# Ask each time
+shortcuts.ask-each-time = Elke keer vragen
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = Open het opdrachtpalet om te kiezen
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = Met de sneltoets hierboven kies je telkens een app. Stel een andere in voor één vaste app.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = Met de sneltoets hierboven kies je telkens een optie. Stel een andere in voor één vaste optie.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = Met de sneltoets hierboven kies je telkens een groep. Stel een andere in voor één vaste groep.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = Met de sneltoets hierboven kies je telkens een tabbladnummer. Stel een andere in voor één vast nummer.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = Met de sneltoets hierboven kies je telkens een Ruimte. Stel een andere in voor één vaste Ruimte.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = Met de sneltoets hierboven kies je telkens een tabblad. Stel een andere in voor één vast tabblad.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = Met de sneltoets hierboven kies je telkens een werkprofiel. Stel een andere in voor één vast werkprofiel.
+# Choose an application…
+shortcuts.choose.application = App kiezen…
+# Choose a choice…
+shortcuts.choose.choice = Optie kiezen…
+# Choose a group…
+shortcuts.choose.group = Groep kiezen…
+# Choose a tab number…
+shortcuts.choose.place = Tabbladnummer kiezen…
+# Choose a Space…
+shortcuts.choose.space = Ruimte kiezen…
+# Choose a tab…
+shortcuts.choose.tab = Tabblad kiezen…
+# Choose a workspace…
+shortcuts.choose.workspace = Werkprofiel kiezen…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = Deze opdracht sluit vensters. Kies een combinatie die je niet snel per ongeluk indrukt.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = Je kunt alleen letters, cijfers, pijltoetsen, F1 t/m F24, Tab, Space, Enter en de toetsen boven de pijltoetsen gebruiken.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Houd ook Ctrl, Alt of de Windows-toets ingedrukt.
+# All
+shortcuts.filter.all = Alle
+# Problems ({count})
+shortcuts.filter.problems = Problemen ({count})
+# With keys
+shortcuts.filter.with = Met sneltoets
+# Without
+shortcuts.filter.without = Zonder sneltoets
+# For one application only
+shortcuts.for-one.application = Voor één app
+# For one choice only
+shortcuts.for-one.choice = Voor één optie
+# For one group only
+shortcuts.for-one.group = Voor één groep
+# For one tab number only
+shortcuts.for-one.place = Voor één tabbladnummer
+# For one Space only
+shortcuts.for-one.space = Voor één Ruimte
+# For one tab only
+shortcuts.for-one.tab = Voor één tabblad
+# For one workspace only
+shortcuts.for-one.workspace = Voor één werkprofiel
+# Hold for a mouse gesture
+shortcuts.gesture-hold = Ingedrukt houden voor een muisgebaar
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = Houd deze toetsen ingedrukt en beweeg de muis om een gebaar te maken.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[one] = Toegewezen: {n}. Niet bruikbaar: {bad}.
+shortcuts.given[other] = Toegewezen: {n}. Niet bruikbaar: {bad}.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = Als de groep na een herstart wordt hersteld, herkent TabSpace de groep ook onder een andere naam.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[one] = {n} in gebruik in heel Windows.
+shortcuts.in-use[other] = {n} in gebruik in heel Windows.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = Iets anders heeft de toetsenbordinvoer overgenomen. Deze toetsen zijn mogelijk gereserveerd voor Windows.
+# Nothing else has them.
+shortcuts.new.free = Deze toetsen zijn beschikbaar.
+# New keys: {keys}
+shortcuts.new.keys = Nieuwe combinatie: {keys}
+# Give them to this one
+shortcuts.new.move = Aan deze opdracht toewijzen
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = Veel apps gebruiken zulke toetsen zelf. Ze ontvangen die toetsaanslagen dan niet meer.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = Een ander programma gebruikt deze toetsen. Ze werken hier pas als dat programma ze vrijgeeft.
+# These are the present ones.
+shortcuts.new.same = Dit is de huidige combinatie.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = Deze combinatie is toegewezen aan ‘{name}’. Die opdracht zou zonder sneltoets komen te zitten.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = Op dit toetsenbord typ je met AltGr en deze toets ‘{character}’. Je zou dat teken niet meer kunnen typen.
+# Use these keys
+shortcuts.new.use = Deze toetsen gebruiken
+# Use them anyway
+shortcuts.new.use-anyway = Toch gebruiken
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Windows gebruikt deze toetsen al ({why}). Kies een andere combinatie.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows voegt soms nieuwe combinaties met de Windows-toets toe. Deze sneltoets werkt dan mogelijk niet meer.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = Er valt nu niets te kiezen.
+# Enter or click to press new keys
+shortcuts.one.change = Druk op Enter of klik om een nieuwe combinatie in te voeren
+# Default: {keys}
+shortcuts.one.default = Standaard: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Druk op Esc om de huidige combinatie te behouden.
+# Shortcut
+shortcuts.one.head = Sneltoets
+# None
+shortcuts.one.none = Geen
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = Een sneltoets werkt in alle apps. De apps zelf ontvangen die toetsaanslagen niet meer. TabSpace kan niet zien welke sneltoetsen apps intern gebruiken.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = Als hier niets gebeurt, gebruikt Windows of een ander programma deze toetsen.
+# Press the new keys
+shortcuts.one.press = Druk op de nieuwe toetsen
+# Press the keys with a digit
+shortcuts.one.press-with-digit = Druk de toetsen samen met een cijfer in
+# Remove
+shortcuts.one.remove = Verwijderen
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = Verplaatst alleen open vensters. Gebruik ‘{command}’ om apps te starten.
+# Corners, edges, gestures…
+shortcuts.open-inputs = Hoeken, randen en gebaren…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = Druk de toetsen samen met een cijfer van 1 t/m 9 in.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = ‘{name}’ gebruikt dezelfde toetsen
+# This Space was removed
+shortcuts.problem.space-removed = Deze Ruimte is verwijderd
+# Another program has these keys
+shortcuts.problem.taken = Een ander programma gebruikt deze toetsen
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = Dit werkprofiel is verwijderd
+# What you changed for the commands is lost.
+shortcuts.reset.detail = Je wijzigingen aan sneltoetsen voor opdrachten gaan verloren.
+# Restore the defaults
+shortcuts.reset.do = Standaardinstellingen herstellen
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = Sneltoetsen voor specifieke Ruimten, groepen, tabbladen en werkprofielen blijven behouden.
+# Every command already has its default.
+shortcuts.reset.nothing = Alle opdrachten hebben al hun standaardsneltoets.
+# Restore the default shortcuts?
+shortcuts.reset.title = Standaardsneltoetsen herstellen?
+# Restore the defaults…
+shortcuts.restore-defaults = Standaardinstellingen herstellen…
+# Type to find a command or keys
+shortcuts.search = Typ om een opdracht of toetscombinatie te zoeken
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = Naar tabbladen 1 t/m 9 gaan
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = Houd deze toetsen ingedrukt en druk op een cijfer om naar het bijbehorende tabblad te gaan.
+# a group that is not open
+shortcuts.target.closed-group = een groep die niet open is
+# a Space that is gone
+shortcuts.target.gone-space = een Ruimte die niet meer bestaat
+# tab {number}
+shortcuts.target.tab = tabblad {number}
+# {tab} in {group}
+shortcuts.target.tab-in = ‘{tab}’ in ‘{group}’
+# Tab {number}
+shortcuts.target.tab-title = Tabblad {number}
+# Keyboard shortcuts
+shortcuts.title = Sneltoetsen
+# Shortcuts work
+shortcuts.toggle = Sneltoetsen gebruiken
+# Shortcuts already taken by another program
+shortcuts.warn.taken = Sneltoetsen in gebruik door een ander programma
+# Shortcuts given twice
+shortcuts.warn.twice = Dubbel toegewezen sneltoetsen
+# they capture the screen
+shortcuts.windows.capture = een schermopname maken
+# they change of desktop
+shortcuts.windows.change-desktop = van bureaublad wisselen
+# they open the clipboard
+shortcuts.windows.clipboard = het klembord openen
+# they close a window
+shortcuts.windows.close = een venster sluiten
+# it is the key of the debuggers
+shortcuts.windows.debuggers = foutopsporing
+# they show the desktops
+shortcuts.windows.desktops = de bureaubladen weergeven
+# they open the files
+shortcuts.windows.files = bestanden openen
+# they go through the windows
+shortcuts.windows.go-through = tussen vensters wisselen
+# they change the language of the keyboard
+shortcuts.windows.keyboard = de toetsenbordtaal wijzigen
+# they lock the computer
+shortcuts.windows.lock = de computer vergrendelen
+# they open a menu of Windows
+shortcuts.windows.menu = een Windows-menu openen
+# they minimize the windows
+shortcuts.windows.minimize = vensters minimaliseren
+# they create a desktop
+shortcuts.windows.new-desktop = een bureaublad maken
+# they open the notifications
+shortcuts.windows.notifications = meldingen openen
+# they move a window to another screen
+shortcuts.windows.other-screen = een venster naar een ander scherm verplaatsen
+# they place a window
+shortcuts.windows.place = een venster plaatsen
+# they open its quick settings
+shortcuts.windows.quick-settings = snelle instellingen openen
+# they run a program
+shortcuts.windows.run = een programma uitvoeren
+# they choose the screens
+shortcuts.windows.screens = schermen kiezen
+# they search
+shortcuts.windows.search = zoeken
+# they open its security screen
+shortcuts.windows.security = het beveiligingsscherm openen
+# they open its settings
+shortcuts.windows.settings = instellingen openen
+# they show the desktop
+shortcuts.windows.show-desktop = het bureaublad weergeven
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = apps op de taakbalk openen
+# they open the menu of a window
+shortcuts.windows.window-menu = het venstermenu openen
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = Windows houdt de controle bij games, films, verbindingen met andere computers en programma’s met meer rechten dan TabSpace.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = Als dit uitstaat, werkt Alt+Tab zoals in Windows.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows heeft de wijziging geweigerd en blijft Alt+Tab afhandelen.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab opent de vensterwisselaar van TabSpace
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = Kies hoe je tussen groepen wisselt en welke taken TabSpace van Windows overneemt.
+# Give everything back to Windows
+integration.give-back = Windows weer alles laten regelen
+# Applications left alone…
+integration.open-quiet = Apps met uitzonderingen…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Windows regelt Alt+Tab, de taakbalk en de Ruimten weer.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Windows handelt Alt+Tab weer af.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Met Alt+Tab wissel je nu tussen groepen.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = Elk venster heeft weer een eigen knop op de taakbalk.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = Elke groep heeft één knop op de taakbalk.
+# Spaces of the screens
+integration.screens.head = Ruimten per scherm
+# Each screen has its own
+integration.screens.on = Elk scherm heeft eigen Ruimten
+# Every Space
+integration.switcher.every-space = Alle Ruimten
+# Switcher
+integration.switcher.head = Vensterwisselaar
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = Groepen en vensters, de laatst gebruikte eerst. Werkt altijd.
+# Live previews
+integration.switcher.previews = Livevoorbeelden
+# Off, only the icons are shown.
+integration.switcher.previews-detail = Als dit uitstaat, zie je alleen de pictogrammen.
+# Shortcut of the switcher
+integration.switcher.shortcut = Sneltoets voor de vensterwisselaar
+# Show the groups and windows of:
+integration.switcher.show = Groepen en vensters tonen van:
+# This Space
+integration.switcher.this-space = Deze Ruimte
+# Taskbar
+integration.taskbar.head = Taakbalk
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows bundelt de vensters van de groep onder één knop. Klik erop om alle vensters te zien en er een te kiezen. Vastgemaakte knoppen blijven ongewijzigd. Via het tabbladmenu kun je dit voor één groep aanpassen.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = Als dit uitstaat, heeft elk venster een eigen knop, net als zonder TabSpace.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = Sommige vensters konden niet worden gebundeld en houden hun eigen knop.
+# One button for each group
+integration.taskbar.toggle = Eén knop per groep
+# Switcher and Windows
+integration.title = Vensterwisselaar en Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = De taal verandert direct. Niet-vertaalde tekst blijft in het Engels.
+# Draft
+language.draft = Concept
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = Taalbestanden staan in de map ‘locales’ naast het programma. Zie TRANSLATING.md om een taal toe te voegen.
+# {percent} % translated
+language.incomplete = {percent}% vertaald
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[one] = {n} regel met een fout wordt in het Engels getoond
+language.problems[other] = {n} regels met fouten worden in het Engels getoond
+# Look for languages again
+language.reload = Opnieuw naar talen zoeken
+# Same as Windows
+language.system = Zoals in Windows
+# Now: {name}
+language.system.detail = Nu: {name}
+# Language
+language.title = Taal
+# Cannot be used: {why}
+language.unusable = Niet beschikbaar: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = Kan de instellingen niet opslaan.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = Automatisch herstel na een crash staat uit. Start TabSpace opnieuw.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = Kan niet naar het herstellogboek schrijven. De groep is niet verplaatst.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = Kan niet naar het herstellogboek schrijven. Er is geen venster gewijzigd.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = Kan niet naar het herstellogboek schrijven. Sommige vensters blijven zichtbaar.
+# {n} window returned
+# {n} windows returned
+recovery.returned[one] = {n} venster teruggezet
+recovery.returned[other] = {n} vensters teruggezet
+
+# Names of applications.
+# Store application
+applications.store = Microsoft Store-app
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace stelt een vraag op het scherm.
+# It can run now.
+cli.available = De opdracht kan nu worden uitgevoerd.
+# Done.
+cli.done = Voltooid.
+# Done, but Windows kept another window in front.
+cli.done-behind = Voltooid, maar Windows hield een ander venster op de voorgrond.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = Geef na command een actie op: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = Geef na --group de naam van een groep op.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = Geef na language een actie op: list, check FILE, new CODE FORMS NAME. Zie TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = {noun} list accepteert geen verdere argumenten.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = Geef voor {command} het doel ({target}) op met de naam of het nummer in de lijst.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = Geef na {noun} een actie op: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = De categorie {of} bestaat niet. Beschikbaar: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = Geen enkel item heeft deze id.
+# There is no option {option}.
+cli.error.no-option = De optie {option} bestaat niet.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = Er is hier geen item met de naam ‘{given}’. Bekijk de lijst voor de beschikbare items.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = Geen actie opgegeven. Zie tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = Geef na {command} een getal vanaf 1 op.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = Er zijn {count} items met de naam ‘{given}’. Geef het nummer of de id uit de lijst op.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = {command} accepteert geen argumenten. Verwijder ‘{given}’.
+# --titles goes with: tabs list.
+cli.error.titles = Gebruik --titles bij tabs list.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = De opdracht {name} bestaat niet. Zie tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = De opdracht {name} bestaat niet. Bedoel je {near}? Zie tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = Een woord bevat een teken dat je niet kunt typen.
+# {command} takes one of these words: {words}.
+cli.error.words = Geef na {command} een van deze woorden op: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = ‘{code}’ is geen taalcode zoals fr of pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = ‘{forms}’ is geen geldige meervoudsregel. Beschikbaar: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = {done} van {all} teksten, {percent}%.
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = Alle teksten zijn aanwezig. Gebruik na de herlezing de instelling @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = {file} bestaat al en is ongewijzigd gebleven.
+# line {line}: {problem}
+cli.language.line = regel {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[one] = {n} tekst ontbreekt en wordt in het Engels getoond.
+cli.language.missing[other] = {n} teksten ontbreken en worden in het Engels getoond.
+# The file says it is complete, and is not.
+cli.language.not-complete = Het bestand is gemarkeerd als volledig, maar er ontbreken teksten.
+# Nothing is wrong.
+cli.language.nothing-wrong = Geen fouten gevonden.
+# {file} is ready to be translated.
+cli.language.written = {file} is klaar om te vertalen.
+# a group in use
+cli.needs.group = een actieve groep
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = een actieve groep en de virtuele bureaubladen van Windows
+# the virtual desktops of Windows
+cli.needs.spaces = de virtuele bureaubladen van Windows
+# several tabs chosen in the group in use
+cli.needs.tabs = meerdere geselecteerde tabbladen in de actieve groep
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace heeft niet geantwoord. De actie kan alsnog worden uitgevoerd.
+# This is not one of the choices.
+cli.not-a-choice = Dit is geen geldige keuze.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace is niet actief. Start het programma eerst.
+# Started. It goes on by itself.
+cli.started = Gestart. De actie gaat vanzelf verder.
+# This is too long.
+cli.too-long = Dit is te lang.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = Deze opdracht sluit vensters. Voeg --yes toe om te bevestigen.
+# Usage: {example}
+cli.usage = Gebruik: {example}
+# whether it could run now, and why not
+cli.usage.command-check = of de opdracht nu kan worden uitgevoerd en zo nee, waarom
+# one command: what it does, needs and is given
+cli.usage.command-help = functie, vereisten en argumenten van een opdracht
+# every command
+cli.usage.command-list = alle opdrachten
+# runs it
+cli.usage.command-run = voert de opdracht uit
+# acts on this group instead of the one in use
+cli.usage.group = past de opdracht toe op deze groep in plaats van de actieve groep
+# groups of every Space
+cli.usage.groups-list = groepen in alle Ruimten
+# answer for a program
+cli.usage.json = antwoord voor een programma
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = fouten en ontbrekende teksten in een taalbestand. Zie TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = gevonden interfacetalen
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = maakt een bestand om te vertalen, bijvoorbeeld met language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = Dit programma start TabSpace nooit.
+# Options
+cli.usage.options = Opties
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = Resultaten: 0 voltooid, 1 geweigerd, 2 onjuiste argumenten, 3 TabSpace is niet actief, 4 geen antwoord, 5 --yes ontbreekt.
+# short for: {command}
+cli.usage.short-for = afkorting van {command}
+# Spaces of this screen
+cli.usage.spaces-list = Ruimten op dit scherm
+# tabs of every group
+cli.usage.tabs-list = tabbladen van alle groepen
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = Gebruik als doel een naam, een nummer uit de lijst of id: gevolgd door een id uit de lijst.
+# with tabs list: titles of the windows too
+cli.usage.titles = bij tabs list ook de venstertitels tonen
+# saved workspaces
+cli.usage.workspaces-list = opgeslagen werkprofielen
+# confirms a command that closes something
+cli.usage.yes = bevestigt een opdracht die vensters sluit

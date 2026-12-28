@@ -2,14 +2,23 @@
 //!
 //! Known by the name of their program only. What runs inside is never looked at.
 
+use super::text;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Guest {
     /// Executable, in lower case.
     program: &'static str,
     /// For the user, and for the Space made for it.
     pub name: &'static str,
+    /// Key of [`Guest::release`].
+    release: Option<&'static str>,
+}
+
+impl Guest {
     /// What gives the keyboard back to Windows, as its vendor documents it. `None`: not known for sure.
-    pub release: Option<&'static str>,
+    pub fn release(&self) -> Option<&'static str> {
+        self.release.map(text::text)
+    }
 }
 
 const fn guest(program: &'static str, name: &'static str, release: Option<&'static str>) -> Guest {
@@ -18,15 +27,15 @@ const fn guest(program: &'static str, name: &'static str, release: Option<&'stat
 
 /// None of these was tried with a real virtual machine: see `docs/VIRTUAL-MACHINES.md`.
 const KNOWN: [Guest; 10] = [
-    guest("virtualboxvm.exe", "VirtualBox", Some("the Host key, right Ctrl unless you changed it")),
-    guest("vmware.exe", "VMware", Some("Ctrl+Alt")),
-    guest("vmplayer.exe", "VMware Player", Some("Ctrl+Alt")),
+    guest("virtualboxvm.exe", "VirtualBox", Some("full-screens.release.host-key")),
+    guest("vmware.exe", "VMware", Some("full-screens.release.ctrl-alt")),
+    guest("vmplayer.exe", "VMware Player", Some("full-screens.release.ctrl-alt")),
     guest("vmware-kvm.exe", "VMware KVM", None),
-    guest("vmconnect.exe", "Hyper-V", Some("Ctrl+Alt+Left arrow")),
+    guest("vmconnect.exe", "Hyper-V", Some("full-screens.release.ctrl-alt-left")),
     guest("windowssandboxclient.exe", "Windows Sandbox", None),
     guest("windowssandboxremotesession.exe", "Windows Sandbox", None),
-    guest("qemu-system-x86_64.exe", "QEMU", Some("Ctrl+Alt+G")),
-    guest("mstsc.exe", "Remote Desktop", Some("Ctrl+Alt+Break, which also leaves the full screen")),
+    guest("qemu-system-x86_64.exe", "QEMU", Some("full-screens.release.ctrl-alt-g")),
+    guest("mstsc.exe", "Remote Desktop", Some("full-screens.release.ctrl-alt-break")),
     guest("msrdc.exe", "Remote Desktop", None),
 ];
 

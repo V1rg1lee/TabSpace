@@ -104,14 +104,14 @@ fn write(path: &Path, bytes: &[u8]) -> io::Result<()> {
 
 /// Copies the file that the user chose. Does not draw: any thread will do.
 pub(super) fn take_in(path: &Path) -> Result<u64, &'static str> {
-    let bytes = read(path).ok_or("This file cannot be read.")?;
+    let bytes = read(path).ok_or(tr!("icon-file.cannot-read"))?;
     if !ico::is_sound(&bytes) {
-        return Err("This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.");
+        return Err(tr!("icon-file.not-an-icon"));
     }
     let number = ico::number(&bytes);
     if !file_of(number).exists() {
         tidy();
-        write(&file_of(number), &bytes).map_err(|_| "This icon cannot be copied.")?;
+        write(&file_of(number), &bytes).map_err(|_| tr!("icon-file.cannot-copy"))?;
     }
     Ok(number)
 }

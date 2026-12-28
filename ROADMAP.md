@@ -16,6 +16,8 @@ on the approval of the owner.
 - **0.5.4**: several tabs of a group visible at once, see below.
 - **0.6.0**: Spaces of each screen, full screens with their own Space, see below.
 
+Now: **0.6.1**, which leads to the first public alpha, see below.
+
 ## 0.5.1: Tab Experience Plus (done)
 
 Pinned tabs, several tabs chosen together, names, closing many, order of use, sides and sizes of the bar, bars that hide,
@@ -74,19 +76,33 @@ Left for later:
 - **The taskbar without the windows of the other Spaces.** It would take a call that removes buttons one by one, and gives them back the same way: after a crash, someone would have to. Not tried.
 - **A machine spread over several screens** as one Space.
 
-## 0.7.0: Advanced Gestures
+## 0.6.1: Stabilization, languages, first alpha
+
+No large function is added. The steps come one after the other, and 0.6.1 itself only after its alphas:
+
+1. **0.6.1, stabilization and preparation of a release**: tests that cannot reach the storage of the user, a visible way back for hidden windows, portable executables without
+   anything to install first.
+2. **0.6.1-alpha.0, ready for languages** (step inside the project, not published): every text in one file, languages added without compiling, a check for translators, guides that
+   can be translated. [How](TRANSLATING.md).
+3. **0.6.1-alpha.1, first public alpha** (candidate): an installer and a portable archive, a quick start, a recovery guide, known issues, notices of licenses. In English and nine other languages.
+4. **0.6.1**: after what the alphas teach.
+
+Left for later: an interface mirrored for languages written from right to left, names of keys in the language of the user, translations read by native speakers, more languages.
+
+## 0.7.0: Advanced Gestures, and the rest of Advanced Spaces
 
 Tabs or Spaces that follow the fingers. A swipe recorded in Windows runs a command once, at its end: following the fingers needs their positions, for which Windows has no
-documented way outside the window in front. To be proven first.
+documented way outside the window in front. To be proven first. With it, what 0.6.0 left for later: a real virtual machine, an animation between two Spaces, a machine on several
+screens.
 
-## 0.8.0: Public Alpha
+## 0.8.0: Community Feedback and Improvements
 
-Clean installation and update.
+What the users of the alphas report comes first. The deferred functions above are looked at again according to it.
 
-## 0.9.0: Polish
+## 0.9.0: Polish, Accessibility and Distribution
 
-Accessibility, localization, distribution, stability. Each tab and each card readable by Narrator (UI Automation): today the bar has
-one text, and only the selected element of Mission Control is read.
+Each tab and each card readable by Narrator (UI Automation): today the bar has one text, and only the selected element of Mission Control is read. Signature, and updates that
+TabSpace proposes itself. Not needed for 1.0: everything that WindowTabs does.
 
 ## 1.0.0: Stable
 

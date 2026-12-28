@@ -121,9 +121,9 @@ impl Navigator {
         let c = &mut self.canvas;
         c.fill(whole, 0, 0, th.line);
         c.fill(Rect::new(1, 1, whole.r - 1, whole.b - 1), s(10), s(10), th.bar);
-        c.text("Spaces", Rect::new(s(24), s(8), whole.r, s(34)), Face::Strong, Align::Left, th.text);
+        c.text(tr!("navigator.title"), Rect::new(s(24), s(8), whole.r, s(34)), Face::Strong, Align::Left, th.text);
         let help = Rect::new(s(24), s(30), whole.r - s(12), s(54));
-        c.text("Enter to go there, F2 to rename, 1 to 9 for the first ones.", help, Face::Text, Align::Left, th.dim);
+        c.text(tr!("navigator.help"), help, Face::Text, Align::Left, th.dim);
         for (i, r) in places.iter().enumerate().filter_map(|(i, p)| p.map(|p| (i, p))) {
             if i == self.at {
                 c.fill(Rect::new(r.l, r.t + s(2), r.r, r.b - s(2)), s(6), s(6), th.tab);
@@ -131,7 +131,7 @@ impl Navigator {
             let mark = Rect::new(r.l + s(12), (r.t + r.b) / 2 - s(12), r.l + s(36), (r.t + r.b) / 2 + s(12));
             let Some(row) = self.rows.get(i) else {
                 c.text("\u{e710}", mark, Face::Symbol, Align::Center, th.dim);
-                c.text("New Space", Rect::new(r.l + s(48), r.t, r.r, r.b), Face::Text, Align::Left, th.text);
+                c.text(tr!("spaces.new"), Rect::new(r.l + s(48), r.t, r.r, r.b), Face::Text, Align::Left, th.text);
                 continue;
             };
             let here = row.id == self.current;
@@ -163,8 +163,7 @@ impl App {
         self.end_rename(true);
         self.layout = Layout::read();
         let Some(l) = &self.layout else {
-            return self
-                .notify("Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).");
+            return self.notify(tr!("navigator.no-spaces-yet"));
         };
         let row = |id: u128| {
             let here = || (0..self.groups.len()).filter(|&g| self.groups[g].space == id);
@@ -173,7 +172,7 @@ impl App {
             Row {
                 id,
                 name: l.label(id).unwrap_or_default(),
-                groups: if groups.is_empty() { "No group".into() } else { groups.join(" \u{b7} ") },
+                groups: if groups.is_empty() { tr!("navigator.no-group").into() } else { groups.join(" \u{b7} ") },
                 wins: here().flat_map(|g| self.groups[g].tabs.items()).copied().collect(),
             }
         };
@@ -261,7 +260,7 @@ impl App {
             Some(g) => {
                 g.tabs.active().activate();
             }
-            None => self.notify("Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one."),
+            None => self.notify(tr!("navigator.no-answer")),
         }
     }
 

@@ -114,7 +114,7 @@ impl AppId {
         if self.is_host() {
             let family = self.model.split(['_', '!']).next().unwrap_or("");
             let last = family.rsplit('.').next().unwrap_or(family);
-            return if last.is_empty() { "Store application".into() } else { last.to_owned() };
+            return if last.is_empty() { tr!("applications.store").into() } else { last.to_owned() };
         }
         self.program.rsplit_once('.').map_or(self.program.as_str(), |p| p.0).to_owned()
     }

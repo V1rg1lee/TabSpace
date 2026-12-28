@@ -142,7 +142,7 @@ mod tests {
     use crate::model::command::ALL;
 
     fn commands() -> Vec<Entry> {
-        ALL.iter().map(|c| Entry::new(c.title, &format!("{} {}", c.words, c.category.title()))).collect()
+        ALL.iter().map(|c| Entry::new(c.title(), &format!("{} {}", c.words(), c.category.title()))).collect()
     }
     fn first(query: &str) -> &'static str {
         find(query, &commands()).first().map_or("", |&i| ALL[i].name)

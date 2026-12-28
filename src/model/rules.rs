@@ -79,12 +79,13 @@ impl Rule {
 
     /// Says what the rule does, for the list and for the user who wonders.
     pub fn sentence(&self) -> String {
-        let place = |s: &str| if s.is_empty() { String::new() } else { format!(" on the Space \u{201c}{s}\u{201d}") };
-        let app = self.id.label();
+        let (app, space) = (self.id.label(), &self.space);
         match &self.action {
-            Action::Group(g) => format!("New {app} windows join the group \u{201c}{g}\u{201d}{}", place(&self.space)),
-            Action::Ignore => format!("{app} windows are left alone"),
-            Action::Alone => format!("New {app} windows open{}", place(&self.space)),
+            Action::Group(g) if space.is_empty() => tr!("rules.sentence.group", application = app, group = g),
+            Action::Group(g) => tr!("rules.sentence.group-on", application = app, group = g, space = space),
+            Action::Ignore => tr!("rules.sentence.ignore", application = app),
+            Action::Alone if space.is_empty() => tr!("rules.sentence.alone", application = app),
+            Action::Alone => tr!("rules.sentence.alone-on", application = app, space = space),
         }
     }
 

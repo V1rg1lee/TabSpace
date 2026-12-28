@@ -315,7 +315,7 @@ impl App {
         if changed {
             match now.map(|w| self.settings.started_by(Trigger::Gesture(w)).cloned()) {
                 Some(Some(call)) => self.say(&self.use_title(&Use::Command(call))),
-                Some(None) => self.say("This direction does nothing."),
+                Some(None) => self.say(tr!("inputs.direction-free")),
                 None => self.hint = None,
             }
         }

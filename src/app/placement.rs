@@ -65,7 +65,7 @@ impl App {
         let (screen, all) = (Monitor::at_rect(gr.frame).full, Monitor::all());
         for &w in gr.tabs.items().iter().filter(|&&w| !gr.shows(w) && !w.hung() && !w.minimized()) {
             if let Some(r) = w.rect() {
-                w.move_to(parking_spot(r, screen, &all));
+                w.send_out(parking_spot(r, screen, &all));
                 self.stats.moves.requests += 1;
             }
         }

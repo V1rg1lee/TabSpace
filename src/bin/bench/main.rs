@@ -53,7 +53,9 @@ mod compare;
 mod demo;
 mod dragging;
 mod experience;
+mod film;
 mod hiding;
+mod language;
 mod mission;
 mod movement;
 mod pointing;
@@ -187,7 +189,9 @@ fn only_ours(w: Win, what: &str) {
     // The TabSpace of daily use has the same classes as the one of the bench: only the process differs.
     let test = class.starts_with("TabSpaceTest") || class.starts_with("TabSpaceBench");
     let product = class.starts_with("TabSpace") && pid == reliability::control().owner_ids().0;
-    if !test && !product && pid != PRODUCT.load(Ordering::Relaxed) {
+    // Opened by `tests/real-apps.ps1` and checked at the start: they belong to the bench too.
+    let guest = env::var(isolation::GUESTS).is_ok_and(|g| g.split([' ', ',']).any(|n| n.parse() == Ok(w.0)));
+    if !test && !product && !guest && pid != PRODUCT.load(Ordering::Relaxed) {
         let human = HUMAN.load(Ordering::Relaxed);
         println!(
             "STOP: {what} at {:?} would have reached a \"{class}\" window ({}) foreign to the bench, after {human} \
@@ -1261,6 +1265,10 @@ fn isolate() -> PathBuf {
         std::process::exit(isolation::REFUSED);
     }
     let guests = env::var("BENCH_WINDOWS").unwrap_or_default();
+    if let Err(why) = opened_for_tests(&guests) {
+        println!("STOP: {why}");
+        std::process::exit(isolation::REFUSED);
+    }
     // SAFETY: no other thread yet; inherited by every TabSpace started or called from here.
     unsafe {
         env::set_var("TABSPACE_INSTANCE", "bench");
@@ -1280,6 +1288,22 @@ fn isolate() -> PathBuf {
         }
     }
     dir
+}
+
+/// Real applications must come from `tests/real-apps.ps1`, which gives them empty storage of their own and writes the list.
+/// Anything else may be a window of the user.
+fn opened_for_tests(windows: &str) -> Check {
+    if windows.trim().is_empty() {
+        return Ok(());
+    }
+    let list = std::fs::read_to_string(exe("real-apps.txt"))
+        .map_err(|_| "BENCH_WINDOWS without real-apps.txt: open them with tests/real-apps.ps1")?;
+    for w in windows.split([' ', ',']).filter(|w| !w.is_empty()) {
+        let win = Win(w.parse().map_err(|_| format!("BENCH_WINDOWS: {w} is not a number"))?);
+        let line = format!("window {w} {}", win.owner_ids().0);
+        ensure!(list.lines().any(|l| l.trim() == line), "BENCH_WINDOWS: {w} was not opened by tests/real-apps.ps1");
+    }
+    Ok(())
 }
 
 fn main() {
@@ -1480,6 +1504,7 @@ fn main() {
         ("demo", demo::demo),
         ("demo-tabs", demo::demo_tabs),
         ("demo-split", demo::demo_split),
+        ("film", film::film),
         ("integration-cost", switching::integration_cost),
         ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),
@@ -1499,6 +1524,7 @@ fn main() {
         ("local-mission", screens::mission_control),
         ("local-workspace", screens::in_workspace),
         ("local-full", screens::full_screen),
+        ("local-browser", screens::browser),
         ("local-machine", screens::machine),
         ("local-page", screens::page),
         ("local-kinds", screens::kinds),
@@ -1506,6 +1532,9 @@ fn main() {
         ("local-measure", screens::measure),
         ("local-cost", screens::cost),
         ("local-endurance", screens::endurance),
+        ("language", language::languages),
+        ("language-long", language::long_texts),
+        ("language-real", language::real),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),
     ];
