@@ -1,7 +1,7 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [late=MS] [asks] [takes] [drags=FILE] [class=NAME]`
+//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [drags=FILE] [class=NAME]`
 //!
 //! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
 //! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
@@ -43,6 +43,9 @@ struct Options {
     slow: u64,
     /// Milliseconds spent on every move, as a busy application does.
     heavy: u64,
+    /// Step, in milliseconds, of the time it takes to follow a new density: until then it is where it was asked to be,
+    /// with the old size.
+    dpi_late: u64,
     /// Work done once minimized, before Windows can announce it.
     late: u64,
     /// Asks a question before closing, as with an unsaved document.
@@ -115,6 +118,10 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 return if hit == HTCLIENT as LRESULT && y < 30 { HTCAPTION as LRESULT } else { hit };
             }
             WM_DPICHANGED => {
+                // Longer each time, there and back, then from the start again: no moment is left out.
+                static TIMES: AtomicU32 = AtomicU32::new(0);
+                let n = u64::from(TIMES.fetch_add(1, Ordering::Relaxed) / 2 % 8);
+                std::thread::sleep(std::time::Duration::from_millis(o.dpi_late * n));
                 let r = &*(l as *const RECT);
                 SetWindowPos(
                     h,
@@ -262,7 +269,7 @@ fn main() {
     }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [asks] [takes] [drags=FILE] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [drags=FILE] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -276,6 +283,7 @@ fn main() {
         asks: has("asks"),
         drags: flags.iter().find_map(|x| x.strip_prefix("drags=")).map(str::to_owned),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
+        dpi_late: flags.iter().find_map(|x| x.strip_prefix("dpi-late=")?.parse().ok()).unwrap_or(0),
         late: flags.iter().find_map(|x| x.strip_prefix("late=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
     };

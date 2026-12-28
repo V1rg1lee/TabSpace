@@ -217,6 +217,7 @@ impl App {
             following: false,
             parked: None,
             landing: None,
+            landed: None,
             docked: None,
             regains: None,
             froze: None,

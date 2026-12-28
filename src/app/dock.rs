@@ -30,6 +30,16 @@ pub(super) struct Landing {
     pub again: u8,
 }
 
+/// Group just arrived. Its application may still change its size, late, for the density of the screen it left.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct Landed {
+    pub win: Win,
+    pub frame: Rect,
+    pub at: Instant,
+    /// Times its size was asked again.
+    pub again: u8,
+}
+
 /// Group put on a half of the screen by its bar.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) struct Docked {

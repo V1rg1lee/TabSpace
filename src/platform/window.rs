@@ -551,6 +551,12 @@ impl Monitor {
         // SAFETY: always returns a screen with DEFAULTTONEAREST.
         Self::read(unsafe { MonitorFromRect(&w, MONITOR_DEFAULTTONEAREST) })
     }
+    /// True if every screen has the same density: no window changes its size by going from one to another.
+    pub fn same_density() -> bool {
+        let mut all = Self::all().into_iter().map(|r| Self::at_rect(r).dpi);
+        let first = all.next();
+        all.all(|d| Some(d) == first)
+    }
     /// Rectangles of every screen.
     pub fn all() -> Vec<Rect> {
         unsafe extern "system" fn add(_: HMONITOR, _: HDC, r: *mut RECT, out: LPARAM) -> i32 {

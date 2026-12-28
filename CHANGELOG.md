@@ -22,6 +22,7 @@
 
 - The command *Size of the tabs* said "Done" and changed nothing.
 - A tab whose application asks a question gives the keyboard to the question, not to the window behind it. When several windows were closed together, `Enter` could do nothing.
+- A group given up with `Escape` over a screen of another density could still come back 25 % too large, if its application was slow to follow. The fix of 0.5.2 was not complete.
 
 ### Files
 

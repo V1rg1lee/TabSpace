@@ -1357,6 +1357,7 @@ fn main() {
         ("drag-cancel", dragging::drag_cancelled),
         ("drag-change", dragging::drag_and_change),
         ("drag-edges", dragging::docked_and_back),
+        ("drag-density", dragging::density),
         ("drag-app-dies", dragging::drag_and_die),
         ("drag-crash", dragging::drag_and_crash),
         ("drag-double-crash", dragging::drag_and_double_crash),

@@ -47,6 +47,40 @@ impl Hold {
     }
 }
 
+/// Given up on a screen of another density: the size comes back too, even when the application changes it late.
+pub fn density() -> Check {
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &["dpi-late=60"]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+    let here = Monitor::at_rect(a.start);
+    let Some(there) = Monitor::all().into_iter().map(Monitor::at_rect).find(|m| m.dpi != here.dpi) else {
+        println!("    skipped: screens of the same density");
+        return Ok(());
+    };
+    let _p = Instance::start();
+    order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
+    let g = steady()?;
+    let (x, y) = g.tab_point(0);
+    click(x, y);
+    ensure!(until(|| win::foreground() == a.win), "Alpha not active: {}", front());
+    let home = steady()?.frame;
+    let middle = ((there.full.l + there.full.r) / 2, (there.full.t + there.full.b) / 2);
+    // Each time, the application takes 60 ms more to follow the density.
+    for i in 0..8 {
+        let mut h = Hold::on(steady()?.empty_point());
+        h.to(middle, 16);
+        pause(300);
+        keys(&[VK_ESCAPE]);
+        pause(100);
+        drop(h);
+        // Longer than the application takes.
+        pause(1000);
+        let now = together()?.frame;
+        ensure!(now == home, "round {i}: {now:?} instead of {home:?}");
+    }
+    Ok(())
+}
+
 fn on_screen(w: Win) -> bool {
     w.visible() && w.visible_rect().is_some_and(Monitor::shows)
 }
@@ -115,7 +149,7 @@ pub fn drag_cancelled() -> Check {
     for _ in 0..3 {
         drop(Hold::title_bar(g.frame));
         // Any shorter, and Windows would see a double click, which maximizes.
-        pause(700);
+        pause(1000);
     }
     ensure!(together()?.frame == g.frame, "simple clicks moved the group");
     let mut h = Hold::title_bar(g.frame);
@@ -427,7 +461,7 @@ pub fn drag_two_groups() -> Check {
     let e = TestWindow::new("Epsilon", (1040, 540, 500, 360), &[]);
     order(&format!("group {} {}", d.win.0, e.win.0));
     ensure!(until(|| groups().len() == 2), "second group missing");
-    pause(700);
+    pause(1000);
     let other = groups()[1].clone();
     order(&format!("select {}", s.a.win.0));
     let (x, y) = one()?.tab_point(0);

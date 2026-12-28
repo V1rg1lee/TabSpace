@@ -72,7 +72,7 @@ use crate::recovery::journal::{Journal, instance_name, journal_path, state_dir};
 use crate::spaces::{Helper, Layout};
 use automatic::Automatic;
 use card::{Card, Picture};
-use dock::{Docked, Goal, Home, Landing};
+use dock::{Docked, Goal, Home, Landed, Landing};
 use drag::Guest;
 use groups::Why;
 use manager::Manager;
@@ -142,6 +142,8 @@ const FRONT_MS: u32 = 15;
 const FROZEN_MS: u32 = 250;
 /// Longest wait for a dragged window to reach its last place, if its application responds.
 const LANDING: Duration = Duration::from_millis(1000);
+/// After a drag between screens of different densities, how long a size that the application gives itself is refused.
+const RETURNED: Duration = Duration::from_millis(2000);
 const TRAY: u32 = WM_APP + 1;
 const DRAIN: u32 = WM_APP + 2;
 /// Alt+Tab said something: see [`alt_tab::next_told`].
@@ -351,6 +353,8 @@ struct Group {
     parked: Option<Win>,
     /// Bar released: the active window still has to reach its last place.
     landing: Option<Landing>,
+    /// Where the last drag put it, if screens differ in density.
+    landed: Option<Landed>,
     docked: Option<Docked>,
     /// Size to give the active window once it is no longer maximized: its borders are not the same before.
     regains: Option<(i32, i32)>,

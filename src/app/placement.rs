@@ -98,7 +98,35 @@ impl App {
         }
         self.steer = None;
         self.groups[g].landing = None;
+        self.groups[g].landed = match l.goal {
+            Goal::Frame(frame) if there && !Monitor::same_density() => {
+                Some(Landed { win: lead, frame, at: Instant::now(), again: 0 })
+            }
+            _ => None,
+        };
         self.drop_group(g);
+    }
+
+    /// True if the active window, just back from a screen of another density, has given itself another size `v`: it is
+    /// asked for the right one again. Taken for a choice of the user, that size would become the one of the group.
+    fn outgrew(&mut self, g: usize, v: Rect) -> bool {
+        let gr = &mut self.groups[g];
+        let Some(l) = gr.landed.as_mut() else { return false };
+        let lead = gr.tabs.active();
+        let same_corner = (v.l - l.frame.l).abs() <= 2 && (v.t - l.frame.t).abs() <= 2;
+        if lead != l.win || gr.interactive || lead.zoomed() || !same_corner || l.again > 3 || l.at.elapsed() > RETURNED
+        {
+            gr.landed = None;
+            return false;
+        }
+        if v == l.frame || gr.settling && gr.frame == l.frame {
+            return false;
+        }
+        l.again += 1;
+        (gr.frame, gr.settled) = (l.frame, l.frame);
+        self.align(g);
+        self.arm(g, Timer::Verify, SETTLE_MS);
+        true
     }
 
     /// The active application stops responding: Windows shows a copy of its window, which the user can move
@@ -200,6 +228,9 @@ impl App {
         if let Some((w, h)) = self.groups[g].regains.take().filter(|&s| s != (v.w(), v.h())) {
             active.place(Rect::new(v.l, v.t, v.l + w, v.t + h), ZOrder::Keep);
         }
+        if self.outgrew(g, v) {
+            return;
+        }
         let mut owner = self.groups[g].maximized.and_then(|m| m.owner);
         if self.groups[g].interactive && owner == Some(active) && !active.zoomed() {
             // Dragging a maximized window by its title bar restores it.
@@ -289,8 +320,11 @@ impl App {
             // Win+← then ↑: moving the window between two keys would make Windows lose track.
             return self.arm(g, Timer::Settle, SETTLE_MS);
         }
-        let gr = &self.groups[g];
         let Some(v) = active.visible_rect() else { return };
+        if self.outgrew(g, v) {
+            return;
+        }
+        let gr = &self.groups[g];
         let m = Monitor::at_rect(v);
         let (bar, zoomed) = (gr.stance.edge(m.dpi), active.zoomed());
         let full = bar.inner(m.work);
@@ -414,6 +448,7 @@ impl App {
                 let h = off.iter().map(|o| o.1.h()).fold(frame.h(), i32::max);
                 let m = Monitor::at_rect(frame);
                 let grown = Rect::new(frame.l, frame.t, frame.l + w, frame.t + h);
+                gr.landed = None;
                 gr.frame = gr.stance.edge(m.dpi).slide(grown, m.work);
             }
             // Size capped by the application: stop insisting.
