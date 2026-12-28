@@ -1261,6 +1261,10 @@ fn isolate() -> PathBuf {
         std::process::exit(isolation::REFUSED);
     }
     let guests = env::var("BENCH_WINDOWS").unwrap_or_default();
+    if let Err(why) = opened_for_tests(&guests) {
+        println!("STOP: {why}");
+        std::process::exit(isolation::REFUSED);
+    }
     // SAFETY: no other thread yet; inherited by every TabSpace started or called from here.
     unsafe {
         env::set_var("TABSPACE_INSTANCE", "bench");
@@ -1280,6 +1284,22 @@ fn isolate() -> PathBuf {
         }
     }
     dir
+}
+
+/// Real applications must come from `tests/real-apps.ps1`, which gives them empty storage of their own and writes the list.
+/// Anything else may be a window of the user.
+fn opened_for_tests(windows: &str) -> Check {
+    if windows.trim().is_empty() {
+        return Ok(());
+    }
+    let list = std::fs::read_to_string(exe("real-apps.txt"))
+        .map_err(|_| "BENCH_WINDOWS without real-apps.txt: open them with tests/real-apps.ps1")?;
+    for w in windows.split([' ', ',']).filter(|w| !w.is_empty()) {
+        let win = Win(w.parse().map_err(|_| format!("BENCH_WINDOWS: {w} is not a number"))?);
+        let line = format!("window {w} {}", win.owner_ids().0);
+        ensure!(list.lines().any(|l| l.trim() == line), "BENCH_WINDOWS: {w} was not opened by tests/real-apps.ps1");
+    }
+    Ok(())
 }
 
 fn main() {

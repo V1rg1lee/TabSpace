@@ -103,6 +103,10 @@ Never remove, weaken, skip or bend a test to save time.
   stops at once unless its state folder carries the marker that only the bench writes, in an empty folder; it groups only
   windows of class `TabSpaceTest…`, or those listed in `BENCH_WINDOWS`, opened on purpose. The bench chooses its folder
   itself, kills only programs standing next to it, and Windows closes its test windows with it. Never weaken this.
+- Real applications are opened only by `tests/real-apps.ps1`: VS Code twice and the terminal of Git, each with all of its storage in an empty folder. The bench refuses any other
+  window in `BENCH_WINDOWS`. Closing them checks, by dates only, that the storage of the user was not written. An application whose whole storage cannot be moved, like
+  those of the Store (Calculator, Terminal, Firefox here), is never opened by a test. Until 0.6.0, VS Code was given `--user-data-dir` only, and wrote in the
+  `.vscode-shared` of the user.
 - Start scenarios from an ordinary terminal. Under an application installed as a package (MSIX), changes of desktops are never
   announced, because a part of the registry is a private copy.
 - Scenarios share the mouse and the screen: **one at a time**.

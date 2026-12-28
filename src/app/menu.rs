@@ -248,8 +248,11 @@ impl App {
                 }
             },
             Item::Line,
-            with_keys(Id::Quit, "Restore everything and quit"),
         ]);
+        if self.local.is_some() {
+            items.push(with_keys(Id::ShowAllWindows, "Show every window of the Spaces"));
+        }
+        items.push(with_keys(Id::Quit, "Restore everything and quit"));
         items
     }
 
