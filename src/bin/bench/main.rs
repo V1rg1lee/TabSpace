@@ -53,6 +53,7 @@ mod compare;
 mod demo;
 mod dragging;
 mod experience;
+mod hiding;
 mod mission;
 mod movement;
 mod pointing;
@@ -1482,6 +1483,12 @@ fn main() {
         ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),
         ("space-apps", spaces::applications),
+        ("away-park", hiding::park),
+        ("away-rooms", hiding::rooms),
+        ("away-minimize", hiding::minimize),
+        ("away-hide", hiding::hide),
+        ("away-cloak", hiding::cloak),
+        ("away-desktop", hiding::desktop),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),
     ];
