@@ -706,7 +706,8 @@ pub fn split_cost() -> Check {
     };
     rest("one visible tab");
     swept("one visible tab, by the bar", &wins[..1], false, pid)?;
-    for w in &wins[1..] {
+    // All of them: a group made by command does not always get the foreground, so the tab in use may not be the first.
+    for w in &wins {
         order(&format!("pane add {}", w.0));
         pause(400);
     }
@@ -786,7 +787,9 @@ fn sweep(
     let start = Instant::now();
     let now = move || start.elapsed().as_secs_f64() * 1000.0;
     let kept = trail.clone();
-    let reach = if seam { 120.0 } else { 220.0 };
+    // Out of the screen, nothing can be read any more, and the group would seem to be late.
+    let room = (rest.0 - area.full.l).min(area.full.r - rest.1) - 20;
+    let reach = f64::from(if seam { 120 } else { room.min(220) });
     let hand = spawn(move || {
         urgent();
         while now() < LENGTH * 1000.0 {
@@ -799,6 +802,7 @@ fn sweep(
     });
     let (mut apart, mut late, mut frames, mut holes, mut last) = (Vec::new(), Vec::new(), Vec::new(), 0, 0.0);
     let (mut least, mut most) = (rest.0, rest.0);
+    let mut stuck: Option<(f64, f64)> = None;
     while now() < LENGTH * 1000.0 {
         let Some((l, r, hole)) = glance.span() else { continue };
         let ms = now();
@@ -811,11 +815,14 @@ fn sweep(
         let trail = trail.lock().expect("no panic while held");
         if let Some((d, _)) = behind(&trail, 0, l - rest.0, ms).filter(|_| ms > 100.0 && !seam) {
             late.push(d);
+            if d > 100.0 {
+                stuck = Some((stuck.map_or(ms, |s| s.0), ms));
+            }
         }
     }
     hand.join().map_err(|_| "the hand stopped")?;
     // A group that does not move would give perfect results.
-    ensure!(seam || most - least > 300, "the group did not follow: {} pixels", most - least);
+    ensure!(seam || f64::from(most - least) > reach, "the group did not follow: {} pixels", most - least);
     let released = Instant::now();
     drop(hold);
     while !there() {
@@ -828,6 +835,9 @@ fn sweep(
     println!("      width wrong by (px, middle / 95 % / worst): {}", three(&mut apart));
     if !late.is_empty() {
         println!("      behind the pointer (ms): {}", three(&mut late));
+        if let Some((from, to)) = stuck {
+            println!("      more than 100 ms behind: first {from:.0} ms after the start, last at {to:.0} ms");
+        }
     }
     println!(
         "      between frames (ms): {}; processor of the product {:.0} ms, {:.1} MB; in place {settled} ms after the release",

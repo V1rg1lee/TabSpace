@@ -695,6 +695,10 @@ pub fn merged() -> Check {
     order(&format!("dissolve {}", d.win.0));
     ensure!(until(|| groups().is_empty()), "the group should disappear");
     ensure!([&s.a, &s.b, &s.c, &d, &e].iter().all(|w| w.win.visible() && !w.win.minimized()), "a window is hidden");
+    // Restored, the group has its layout again.
+    order("reform");
+    let g = laid()?;
+    ensure!(g.tabs.len() == 5 && panes(&g)? == [d.win, s.c.win], "restored after the dissolution: {g:?}");
     Ok(())
 }
 

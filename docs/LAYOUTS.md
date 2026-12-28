@@ -73,7 +73,7 @@ accent line. In Mission Control and in the switcher, each pane has its own live 
 
 The layout, the proportions, the pane in use and the expansion are written with the group. They come back at the next start, and with a
 [workspace](WORKSPACES.md). An application that is missing gives its room to the others; its pane comes back with its
-window, unless you arranged the group in between. *Restore the last dissolved group* brings the tabs back, not the layout.
+window, unless you arranged the group in between. *Restore the last dissolved group* brings it back too.
 
 ## Recovery
 
