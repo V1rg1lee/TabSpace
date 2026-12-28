@@ -243,7 +243,10 @@ namespace Film {
         // ---- MP4, with the encoder of Windows (Media Foundation).
 
         public static void Mp4(string path, Scene[] scenes, int wide, int high, int band, int rate, int bitsPerSecond) {
-            int all = high + band;
+            Mp4(path, Frames(scenes, wide, high, band, rate), wide, high + band, rate, bitsPerSecond);
+        }
+
+        public static void Mp4(string path, IEnumerable<Bitmap> frames, int wide, int all, int rate, int bitsPerSecond) {
             Mf.Check(Mf.MFStartup(0x20070, 0));
             IMFSinkWriter w; Mf.Check(Mf.MFCreateSinkWriterFromURL(path, IntPtr.Zero, IntPtr.Zero, out w));
             IMFMediaType to = Mf.Video("34363248-0000-0010-8000-00AA00389B71", wide, all, rate), from = Mf.Video("00000016-0000-0010-8000-00AA00389B71", wide, all, rate);
@@ -254,7 +257,7 @@ namespace Film {
             w.SetInputMediaType(stream, from, IntPtr.Zero);
             w.BeginWriting();
             long n = 0;
-            foreach (var b in Frames(scenes, wide, high, band, rate)) {
+            foreach (var b in frames) {
                 var px = Read(b); b.Dispose();
                 IMFMediaBuffer m; Mf.Check(Mf.MFCreateMemoryBuffer(px.Length * 4, out m));
                 IntPtr p; int max, len; m.Lock(out p, out max, out len); Marshal.Copy(px, 0, p, px.Length); m.Unlock(); m.SetCurrentLength(px.Length * 4);

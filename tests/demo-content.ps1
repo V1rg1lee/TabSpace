@@ -90,6 +90,16 @@ Write-Room 'Plan' 'Default Dark Modern' 'Roadmap.md' @'
 
 **Next meeting**: Tuesday, 10:00
 '@
+# A video about the project. Its window takes the color of the video: no frame around it in full screen.
+Write-Text "$root\Talk\.vscode\settings.json" @'
+{
+  "files.exclude": { "**/.vscode": true }, "mediaPreview.video.autoPlay": true, "mediaPreview.video.loop": true,
+  "workbench.colorTheme": "Default Dark Modern", "workbench.experimental.modernUI": false, "workbench.editor.editorActionsLocation": "hidden",
+  "workbench.colorCustomizations": { "editor.background": "#121a2b", "editorGroupHeader.tabsBackground": "#121a2b", "sash.hoverBorder": "#121a2b" }
+}
+'@
+Add-Type -Path (Join-Path (Split-Path $PSScriptRoot) 'assets\film.cs'), (Join-Path $PSScriptRoot 'demo-video.cs') -ReferencedAssemblies System.Drawing
+[Film.Talk]::Write("$root\Talk\Atlas talk.mp4")
 # A history with invented authors.
 $repo = "$root\atlas-history"
 New-Item -ItemType Directory -Force $repo | Out-Null
@@ -133,7 +143,7 @@ $script = "$root/show.sh".Replace('\', '/')
 Start-Apart $mintty "-o ConfirmExit=no -o FontHeight=12 -o ForegroundColour=220,223,228 -o BackgroundColour=24,28,36 -o Scrollbar=none -t Terminal /usr/bin/bash --norc `"$script`""
 Start-Apart "$env:ProgramFiles\Git\cmd\gitk.exe" '--all' $repo
 Remove-Item Env:GIT_CONFIG_NOSYSTEM
-foreach ($r in 'Atlas\server.rs', 'Study\Reading list.md', 'News\Announcement.md', 'Plan\Roadmap.md') {
+foreach ($r in 'Atlas\server.rs', 'Study\Reading list.md', 'News\Announcement.md', 'Plan\Roadmap.md', 'Talk\Atlas talk.mp4') {
     Start-Code "$root\code1" "`"$root\$(Split-Path $r)`" `"$root\$r`""
     Start-Sleep 5
 }

@@ -12,9 +12,11 @@ Add-Type -Path (Join-Path $PSScriptRoot 'film.cs') -ReferencedAssemblies System.
 $list = foreach ($s in @(
     @{ File = '1-tabs'; Text = 'Drop a window on a group: it becomes a tab'; X = 60; Y = 100; W = 1636; H = 920; From = 350; To = 6500 }
     @{ File = '2-split'; Text = 'Hold a tab near a side: two visible at once'; X = 70; Y = 160; W = 1360; H = 765; From = 350; To = 6300 }
-    @{ File = '3-mission'; Text = 'Mission Control: everything, with drag and drop'; Keys = 'Ctrl+Alt+M'; X = 0; Y = 0; W = 1920; H = 1080; From = 700; To = 5600 }
+    @{ File = '3-mission'; Text = 'Mission Control: everything, with drag and drop'; Keys = 'Ctrl+Alt+M'; X = 0; Y = 0; W = 1920; H = 1080; From = 700; To = 5550 }
     @{ File = '4-screens'; Text = 'Each screen changes its own Space (optional)'; X = 70; Y = 60; W = 1140; H = 916; X2 = 1390; W2 = 1510; Left = 'Screen 2'; Right = 'Main screen'; From = 400; To = 6500 }
-    @{ File = '5-palette'; Text = 'A saved workspace, found by its name'; Keys = 'Ctrl+Alt+P'; X = 60; Y = 60; W = 1700; H = 956; From = 350; To = 0 }
+    @{ File = '5-full'; Text = 'A full-screen video keeps its own Space (optional)'; Keys = 'a shortcut you choose'; X = 54; Y = 0; W = 1812; H = 1020; From = 300; To = 0 }
+    @{ File = '6-palette'; Text = 'A saved workspace, found by its name'; Keys = 'Ctrl+Alt+P'; X = 60; Y = 60; W = 1700; H = 956; From = 350; To = 0 }
+    @{ File = '7-quit'; Text = 'Quit: every window goes back to its place'; Keys = 'Ctrl+Alt+Shift+Q'; X = 54; Y = 0; W = 1812; H = 1020; From = 600; To = 0 }
 )) {
     $one = New-Object Film.Scene
     $one.Path = Join-Path (Resolve-Path $scenes) "$($s.File).film"
@@ -31,7 +33,7 @@ if ($only -in 'all', 'stills') {
     foreach ($p in @(
         @('real-tabs', 0, 2350, 100, 150, 1180, 700, 1180), @('real-split', 1, 5600, 110, 165, 1150, 790, 1150),
         @('real-mission', 2, 1500, 0, 0, 1920, 1080, 1440), @('real-mission-drag', 2, 3350, 0, 0, 1920, 1080, 1440),
-        @('real-palette', 4, 2700, 60, 60, 1700, 956, 1360), @('real-workspace', 4, 4300, 60, 60, 1700, 956, 1360)
+        @('real-palette', 5, 2700, 60, 60, 1700, 956, 1360), @('real-workspace', 5, 4300, 60, 60, 1700, 956, 1360)
     )) {
         $s = New-Object Film.Scene -Property @{ Path = $list[$p[1]].Path; X = $p[3]; Y = $p[4]; W = $p[5]; H = $p[6] }
         [Film.Maker]::Still("$to\$($p[0]).png", $s, $p[2], $p[7], [int]($p[7] * $p[6] / $p[5]))
