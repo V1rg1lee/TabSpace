@@ -2434,7 +2434,7 @@ integration.switcher.every-space = Alle Ruimten
 # Switcher
 integration.switcher.head = Vensterwisselaar
 # Groups and windows, the last used first. Works whatever is chosen below.
-integration.switcher.note = Groepen en vensters, met de laatst gebruikte vooraan. Werkt ongeacht de instellingen hieronder.
+integration.switcher.note = Groepen en vensters, de laatst gebruikte eerst. Werkt altijd.
 # Live previews
 integration.switcher.previews = Livevoorbeelden
 # Off, only the icons are shown.

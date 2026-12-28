@@ -2434,7 +2434,7 @@ integration.switcher.every-space = Alle Räume
 # Switcher
 integration.switcher.head = Fensterwechsler
 # Groups and windows, the last used first. Works whatever is chosen below.
-integration.switcher.note = Zeigt Gruppen und Fenster in der Reihenfolge der letzten Verwendung. Die Einstellungen unten haben darauf keinen Einfluss.
+integration.switcher.note = Zuletzt verwendete Gruppen und Fenster zuerst. Funktioniert immer.
 # Live previews
 integration.switcher.previews = Livevorschau
 # Off, only the icons are shown.

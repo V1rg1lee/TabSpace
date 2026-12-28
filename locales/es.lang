@@ -20,7 +20,7 @@ common.list = {list}, {next}
 # Name
 common.name = Nombre
 # None
-common.none = Ninguno
+common.none = Ninguna
 # Nothing found
 common.nothing-found = No se encontró nada
 # Nothing matches.
@@ -2434,7 +2434,7 @@ integration.switcher.every-space = Todos los Espacios
 # Switcher
 integration.switcher.head = Selector de ventanas
 # Groups and windows, the last used first. Works whatever is chosen below.
-integration.switcher.note = Grupos y ventanas por orden de uso, con los más recientes primero. Funciona con cualquier opción de las que aparecen abajo.
+integration.switcher.note = Grupos y ventanas, primero los más recientes. Funciona siempre.
 # Live previews
 integration.switcher.previews = Vistas previas en tiempo real
 # Off, only the icons are shown.

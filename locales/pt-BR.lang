@@ -2434,7 +2434,7 @@ integration.switcher.every-space = Todos os Espaços
 # Switcher
 integration.switcher.head = Alternador de janelas
 # Groups and windows, the last used first. Works whatever is chosen below.
-integration.switcher.note = Mostra grupos e janelas em ordem de uso, do mais recente ao mais antigo. Funciona com qualquer configuração abaixo.
+integration.switcher.note = Grupos e janelas, os mais recentes primeiro. Funciona sempre.
 # Live previews
 integration.switcher.previews = Visualizações em tempo real
 # Off, only the icons are shown.
