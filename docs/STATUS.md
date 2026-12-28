@@ -1,4 +1,4 @@
-# Status on 28 December 2026, version 0.6.0
+# Status on 28 December 2026, version 0.6.1-alpha.1
 
 ## In short
 
@@ -6,28 +6,32 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
 [Ready for an alpha?](READINESS.md).
 
-**0.6.0, 28 December 2026.** Built from `0217cba`. `tabspace.exe`, 1,722,368 bytes, SHA-256 `99559ce0ce58a703ddc750bb26d0027ffe34bf7a137ee79d4c2a67adda78a1bd`;
-`tabspace-cli.exe`, SHA-256 `42215656ae08985e16d42596fff6bb812c7f988d164042cac4eb083e57225348`.
+**0.6.1-alpha.1, 28 December 2026, candidate for the first public alpha.** Built from `bc3c002`. `tabspace.exe`, 1,968,640 bytes, SHA-256
+`04affb0912232b25f432b7844f2316a1541c91dbe3457486cacc47522eab087a`; `tabspace-cli.exe`, SHA-256 `5f1d02d825dd56bfd30e87218c9b41b4da59de1e2ee55c600466918bd55ac086`. Nothing is
+published.
 
-**Everything below ran on these very files**, whose SHA-256 was the same at the end. [Raw results](results/0.6.0).
+**Two executables were tested.** The complete series ran on a first candidate (`78ba434b…`, built from `49f0ac3`) and found one defect: a page showed the name of a text instead of
+the text. The delivered one only corrects it, and passed the chosen scenarios below, not the complete series. [Raw results](results/0.6.1-alpha.1).
 
-| Check | Result |
-|---|---|
-| Format, Clippy, unit tests | passed on the final source: 239 tests, the reference of the commands and the icon |
-| Series of 187 scenarios, two screens of 120 and 96 dpi | **186 passed the first time. One stopped**: in `shell-panel`, the Start menu covered the tab and the bench refused to click, the known item 16. Run again after the series: passed |
-| Recovery: TabSpace, its guardian or both killed, journal impossible to write, helper dead | passed, in this series |
-| Endurance with Firefox, VS Code and Calculator, as before | 3 passes out of 3, 280 actions, 9 forced stops: no window lost |
-| The same three applications in the Spaces of two screens | 3 passes out of 3, 363 actions, 149 changes, 9 forced stops: no window lost (`local-endurance`) |
-| The same three, from one desktop of Windows to another | passed (`space-apps`) |
-| Measures against 0.5.4 | [no difference established](BENCHMARKS.md#spaces-of-the-screens-060) |
-| Virtual machine, screen unplugged | **simulated only** |
-| `mission-real`, `workspace-real`, measures of the switcher, the palette and WindowTabs | **not run** for 0.6.0 |
+| Check | Executable | Result |
+|---|---|---|
+| Format, Clippy, unit tests | source of the delivered one | passed: 257 tests, 9 of them about the commands, the icon, the languages and the links |
+| Complete series, 188 scenarios, screens of 120 and 96 dpi | first candidate | **185 passed, 3 failed**: `local-page` (the defect, corrected), `local-machine` and `space-navigator`, see below |
+| 56 chosen scenarios: every crash and recovery, the Spaces of the screens, languages, commands | delivered | 55 passed the first time; `local-machine` passed 3 times out of 3 once its scenario was corrected |
+| VS Code twice and the terminal of Git, with storage of their own | delivered | `endurance` 2 out of 2, `local-endurance` 2 out of 2, `space-apps` passed: 413 actions, 12 forced stops, no window lost. The storage of the user was not written |
+| Measures against 0.6.0 | delivered | [no difference seen, but 0.2 to 0.3 MB of memory](BENCHMARKS.md#languages-061-alpha1) |
+| The archive extracted in an empty folder, started, two windows grouped, given back, quit | delivered | passed, without the tools of development in the path. **Not tried on another computer** |
+| Virtual machine, screen unplugged | | **simulated only** |
+| `mission-real`, `workspace-real`, `upgrade` on the delivered one, measures of the switcher, the palette and WindowTabs | | **not run** |
+
+- `local-machine`: the scenario asked for the front without a click, which Windows refuses right after `local-full`. The executables of 0.6.0 fail in the same way. The scenario now
+  clicks, as a user does.
+- `space-navigator`: at its end, the scenario could not name the Space just made. Twice right again on the same executable, and once on the delivered one. Cause not established.
 
 **Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
-time in three on quick builds, with the engine of 0.5.3 too). Both passed in this series. Their causes are not established. The bar 199 ms late,
-seen once in 0.5.1, was not seen again.
+time in three on quick builds, with the engine of 0.5.3 too). Both passed here. Their causes are not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.
 
-0.6.0 is merged into `main` and tagged `v0.6.0`. No release is published. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
+0.6.0 is merged into `main` and tagged `v0.6.0` ([its results](results/0.6.0)): 186 scenarios out of 187 the first time, on the delivered executables. No release is published. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
 delivered one, which passed 13 scenarios chosen for the last correction.
 
 ## Spaces of the screens (0.6.0)
@@ -232,6 +236,17 @@ one failure of the `minimize` scenario, seen once in about 130 runs just before 
 again right after its return, at every run. Between the click that minimizes and the announcement of Windows, TabSpace checked
 the group and called the window back. The defect was in 0.3.0 too; the new hook of 0.4.0 made it frequent. The scenario
 `minimize-unannounced` failed with both versions. It may also explain item 4 below, which is not proven.
+
+## Languages (0.6.1-alpha.1)
+
+| Behavior | State |
+|---|---|
+| Language chosen in the menu, applied at once, kept | done, verified (`language`) with an invented language |
+| Incomplete, damaged, refused or missing file | done, verified: English, and TabSpace starts |
+| Answers with `--json` | the same in every language, verified on a list and a refusal |
+| Texts longer than English, other alphabets | ten pages and the palette looked at, nothing out of the window (`language-long`). Mission Control, the switcher and the menus: **not looked at** |
+| A real translation | none yet |
+| Languages from right to left | not mirrored, not tried |
 
 ## Items to handle, by priority
 

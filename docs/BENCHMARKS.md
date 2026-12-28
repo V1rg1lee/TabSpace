@@ -6,6 +6,21 @@ Windows 11 Home build 26300, 26 to 28 December 2026. Raw output in [`results/0.5
 Contents: [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
 
+## Languages (0.6.1-alpha.1)
+
+28 December 2026, delivered executables of this version and of 0.6.0 in turn, two passes each, same computer and screens as below. [Raw figures](results/0.6.1-alpha.1/measures.txt).
+
+| One group of 3 windows | 0.6.0 | 0.6.1-alpha.1 |
+|---|---|---|
+| Private memory at rest | 6.7 and 6.8 MB | 7.0 and 7.0 MB |
+| Working set at rest | 31.3 and 31.4 MB | 31.7 and 31.8 MB |
+| Processor at rest, 15 s | 0 ms | 0 ms |
+| Click to pixels, median | 49.5 and 48.1 ms | 47.5 and 48.3 ms |
+| Bar behind its window, median | 1.9 and 1.8 ms | 1.5 and 1.8 ms |
+
+The private memory belongs to TabSpace alone; the working set also counts what it shares with other programs. The executable grew from 1.72 to 1.97 MB: the texts, and the C runtime
+that it no longer asks from Windows.
+
 ## Spaces of the screens (0.6.0)
 
 28 December 2026, delivered executables, screens of 1920×1080 at 120 dpi and 1280×1024 at 96 dpi, windows of the bench. [Raw figures](results/0.6.0/measures.txt). The computer was in
