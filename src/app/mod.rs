@@ -29,6 +29,7 @@ mod overview;
 mod overview_view;
 mod pages;
 mod palette;
+mod panes;
 mod persist;
 mod picker;
 mod picture;
@@ -56,6 +57,7 @@ use crate::model::selection::Selection;
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
 use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Use};
 use crate::model::shortcut::Shortcut;
+use crate::model::split::Split;
 use crate::model::tabs::{Step, Tabs};
 use crate::platform::alt_tab::{self, AltTab};
 use crate::platform::ask;
@@ -80,6 +82,7 @@ use menu::{Choice, Menu};
 use navigator::Navigator;
 use overview::Overview;
 use palette::Palette;
+use panes::{Carry, Divider, Grip};
 use picker::Picker;
 use picture::Sign;
 use profiles::Draft;
@@ -220,6 +223,10 @@ enum Event {
     /// Mouse message of a bar: place in the bar, then on screen, at the time of the message, and the keys held.
     Bar(u32, Win, (i32, i32), (i32, i32), u32),
     Captured(u32, (i32, i32)),
+    /// Mouse message of a separator between two visible tabs, and the place of the pointer on screen.
+    Divider(u32, Win, (i32, i32)),
+    /// The windows moved together reached their last places.
+    Together,
     Timer(usize),
     /// Its number, and the keys that Windows saw.
     Hotkey(usize, u32),
@@ -288,6 +295,8 @@ enum Drag {
     /// Empty part of the bar: the whole group follows the pointer.
     /// It was at `from` when the pointer was at (x, y).
     Group { gid: u32, x: i32, y: i32, from: Rect, home: Home },
+    /// Separator number `index` between two visible tabs, pressed at (x, y).
+    Separator { gid: u32, index: usize, x: i32, y: i32 },
 }
 
 /// Window just detached, on its way to its place.
@@ -330,6 +339,11 @@ struct Group {
     space: u128,
     travel: Option<space::Travel>,
     tabs: Tabs<Win>,
+    /// Tabs visible together. `None` for an ordinary group, which shows its active tab alone.
+    split: Option<Split<Win>>,
+    dividers: Vec<Divider>,
+    /// Where everything was when the user took a visible tab by its own title bar or border.
+    grip: Option<Grip>,
     /// Number of tabs scrolled away, when the bar is too short for all.
     first: usize,
     bar: Win,
@@ -456,6 +470,10 @@ struct App {
     kept: VecDeque<(win::Identity, Marks)>,
     /// Window moved by `drag`, at the pace of its application.
     steer: Option<Steer>,
+    /// Windows of a split group moved together.
+    carry: Option<Carry>,
+    /// Layout of the group when a separator was pressed.
+    slid: Option<Split<Win>>,
     picker: Option<Picker>,
     navigator: Option<Navigator>,
     palette: Option<Palette>,
@@ -722,6 +740,7 @@ unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
         WM_ENDSESSION => dispatch(Event::Ending(w != 0)),
         DRAIN => dispatch(Event::Nothing),
         watch::MOVED => dispatch(Event::Moved),
+        panes::CARRIED => dispatch(Event::Together),
         ALT_TAB => {
             while let Some(t) = alt_tab::next_told() {
                 dispatch(Event::AltTab(t));
@@ -852,6 +871,8 @@ impl App {
             Event::Reordered => self.arm_shared(Shared::Front, FRONT_MS),
             Event::Bar(m, bar, at, screen, held) => return self.on_bar(m, bar, at, screen, held),
             Event::Captured(m, at) => self.on_captured(m, at),
+            Event::Divider(m, win, at) => return self.on_divider(m, win, at),
+            Event::Together => self.on_arrived(),
             Event::Timer(id) if id == Shared::Pointer as usize => return self.look_at_pointer(),
             Event::Timer(id) if id == Shared::Gesture as usize => return self.look_at_gesture(),
             Event::Timer(id) => self.on_timer(id),
@@ -1028,6 +1049,10 @@ impl App {
     /// windows open. It still announces that the order of the windows changed.
     fn check_front(&mut self) {
         let front = win::foreground();
+        // The visible tabs of a split group have just been raised: its bar goes under the lowest one.
+        if let Some(g) = self.group_of(root_owner(front)).filter(|&g| self.groups[g].split.is_some()) {
+            self.refresh(g);
+        }
         // Null for a moment between two windows. Our own ones are never announced.
         if front != self.front && front.0 != 0 && front.owner_ids().0 != std::process::id() {
             self.on_window(EVENT_SYSTEM_FOREGROUND, front);
@@ -1061,7 +1086,8 @@ impl App {
                 return;
             }
             if let Some(g) = self.group_of(w).filter(|&g| !self.groups[g].minimized) {
-                self.groups[g].tabs.activate(w);
+                self.groups[g].activate(w);
+                self.fit_active(g);
                 if self.groups[g].parked.is_some_and(|lead| lead != w) {
                     // Another tab was chosen in the middle of a drag.
                     self.groups[g].interactive = false;
@@ -1069,6 +1095,7 @@ impl App {
                     self.align(g);
                 }
                 self.follow_if_moved(g, w);
+                self.raise_panes(g);
                 self.refresh(g);
                 self.stack_heir(g);
                 // Windows may announce the window before raising it: check again afterwards.
@@ -1090,8 +1117,9 @@ impl App {
             }
             return;
         };
-        if ev == EVENT_OBJECT_LOCATIONCHANGE && !w.zoomed() && !w.minimized() {
-            self.reg.unzoomed(w);
+        if ev == EVENT_OBJECT_LOCATIONCHANGE && !w.zoomed() && !w.minimized() && self.reg.unzoomed(w) {
+            // Only now can it be asked to take its place.
+            self.groups[g].tries = 0;
         }
         // The effect of our own requests, sometimes late, does not change the state of the group: the
         // window complies with it.
@@ -1130,6 +1158,8 @@ impl App {
                     self.stats.moves.requests += u64::from(s.push());
                 }
             }
+            // A tab that is not in use moved by itself: its place is not its own to choose.
+            EVENT_OBJECT_LOCATIONCHANGE if self.strayed(g, w) => self.arm(g, Timer::Verify, SETTLE_MS),
             EVENT_OBJECT_NAMECHANGE => {
                 if self.reg.reread(w) {
                     self.render(g);
@@ -1145,6 +1175,7 @@ impl App {
             EVENT_SYSTEM_MOVESIZESTART if active => {
                 self.groups[g].interactive = true;
                 self.groups[g].settling = false;
+                self.take_grip(g);
                 self.park(g);
             }
             EVENT_SYSTEM_MOVESIZEEND if active && (self.dropped_by_title(g, w) || self.undocked_by_title(g, w)) => {}
@@ -1162,15 +1193,18 @@ impl App {
             EVENT_SYSTEM_MINIMIZEEND if self.groups[g].minimized => {
                 let gr = &mut self.groups[g];
                 gr.minimized = false;
+                // Those counted until now were about the minimization.
+                gr.tries = 0;
                 // A window maximized then minimized comes back to the normal state when shown
                 // without being activated; the group keeps filling the screen.
                 if let Some(m) = gr.maximized.as_mut() {
                     m.owner = m.owner.filter(|&o| o == w && w.zoomed());
                 }
-                gr.tabs.activate(w);
+                gr.activate(w);
                 // In this order: see `form`.
                 self.show_bar(g, true);
                 self.align(g);
+                self.raise_panes(g);
                 self.arm(g, Timer::Verify, SETTLE_MS);
             }
             _ => {}
@@ -1203,7 +1237,7 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 11] = [
+    let classes: [(&str, Proc); 12] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
@@ -1211,6 +1245,7 @@ pub fn run() {
         ("TabSpaceSwitcher", switcher_proc),
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
+        ("TabSpaceSplit", panes::divider_proc),
         ("TabSpaceCard", card_proc),
         ("TabSpacePicker", picker_proc),
         ("TabSpaceRename", rename::frame_proc),
@@ -1270,6 +1305,8 @@ pub fn run() {
         to_close: Vec::new(),
         kept: VecDeque::new(),
         steer: None,
+        carry: None,
+        slid: None,
         picker: None,
         navigator: None,
         palette: None,

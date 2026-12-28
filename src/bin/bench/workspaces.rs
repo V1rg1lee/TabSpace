@@ -55,7 +55,7 @@ fn files() -> Vec<(String, String)> {
 }
 
 /// Saves, and gives the text of the only new file.
-fn saved(line: &str) -> Result<String, String> {
+pub fn saved(line: &str) -> Result<String, String> {
     let before = files();
     order(line);
     ensure!(until(|| files() != before), "nothing saved by {line}");
@@ -64,7 +64,7 @@ fn saved(line: &str) -> Result<String, String> {
 }
 
 /// End of a restoration: its lines, each with `ok` or `problem` first.
-fn results(seconds: u64) -> Result<Vec<String>, String> {
+pub fn results(seconds: u64) -> Result<Vec<String>, String> {
     let t = Instant::now();
     loop {
         let d = dump();
@@ -76,7 +76,7 @@ fn results(seconds: u64) -> Result<Vec<String>, String> {
     }
 }
 
-fn aligned(w: Win) -> Result<GroupView, String> {
+pub fn aligned(w: Win) -> Result<GroupView, String> {
     ensure!(until(|| group_with(w).is_some_and(|g| g.aligned())), "not aligned: {:?}", group_with(w));
     group_with(w).ok_or_else(|| "group lost".into())
 }

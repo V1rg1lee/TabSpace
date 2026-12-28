@@ -371,6 +371,7 @@ impl App {
                 w.set_topmost(true);
             }
             bar.set_topmost(true);
+            self.groups[g].dividers.iter().for_each(|d| d.win.set_topmost(true));
         } else {
             let mut any = false;
             for w in wins {
@@ -380,6 +381,7 @@ impl App {
                 return;
             }
             bar.set_topmost(false);
+            self.groups[g].dividers.iter().for_each(|d| d.win.set_topmost(false));
         }
         self.refresh(g);
     }

@@ -1031,3 +1031,43 @@ pub fn upgrade() -> Check {
     let _ = fs::remove_dir_all(&dir);
     Ok(())
 }
+
+/// A hidden tab that is maximized again and again is not a window of fixed size: once it is left alone, it takes the frame
+/// of the group back. Up to 0.5.3, it stayed maximized under the others for ever.
+pub fn maximized_under() -> Check {
+    let s = trio()?;
+    let g = steady()?;
+    let t = Instant::now();
+    let mut i = 0;
+    while t.elapsed() < Duration::from_secs(4) {
+        // Something must happen in the group for TabSpace to look at its windows.
+        if i % 12 == 0 {
+            let (x, y) = g.tab_point(if i % 24 == 0 { 2 } else { 0 });
+            click(x, y);
+        }
+        i += 1;
+        s.b.win.show_async(SW_MAXIMIZE);
+        pause(40);
+    }
+    s.b.win.show_async(SW_MAXIMIZE);
+    pause(200);
+    let (x, y) = g.tab_point(0);
+    click(x, y);
+    ensure!(until_aligned(6), "Beta stayed at {:?}: {:?}", s.b.win.rect(), one());
+    let frame = one()?.frame;
+    ensure!(Monitor::at_rect(frame).full.covers(frame), "the group grew out of the screen: {frame:?}");
+    let rigid = dump().lines().any(|l| l.starts_with(&format!("tab {} ", s.b.win.0)) && l.contains("rigid=true"));
+    ensure!(!rigid, "Beta is taken for a window of fixed size");
+    Ok(())
+}
+
+fn until_aligned(seconds: u64) -> bool {
+    let t = Instant::now();
+    while t.elapsed().as_secs() < seconds {
+        if one().is_ok_and(|g| g.aligned()) {
+            return true;
+        }
+        pause(50);
+    }
+    false
+}

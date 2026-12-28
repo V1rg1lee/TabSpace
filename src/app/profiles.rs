@@ -261,6 +261,7 @@ impl App {
         let frame = g.maximized.map_or(g.frame, |m| m.before);
         let known: Vec<(Win, Program)> = g.tabs.items().iter().filter_map(|&w| Some((w, self.described(w)?))).collect();
         let active = known.iter().position(|k| k.0 == g.tabs.active()).unwrap_or(0);
+        let split = g.split.as_ref().and_then(|s| s.map(|w| known.iter().position(|k| k.0 == w)));
         let apps: Vec<Program> = known.into_iter().map(|k| k.1).collect();
         (!apps.is_empty()).then(|| Set {
             name: g.name.clone(),
@@ -269,6 +270,7 @@ impl App {
             screen: screens::at(g.frame),
             maximized: g.maximized.is_some(),
             active,
+            split,
             apps,
         })
     }
@@ -288,6 +290,7 @@ impl App {
             screen: screens::at(if w.zoomed() { w.visible_rect()? } else { frame }),
             maximized: w.zoomed(),
             active: 0,
+            split: None,
             apps: vec![identity::describe(w)?],
         })
     }

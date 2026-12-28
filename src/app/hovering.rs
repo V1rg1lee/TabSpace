@@ -96,11 +96,12 @@ impl App {
     /// Shows a tab without giving it the keyboard.
     fn show_quietly(&mut self, g: usize, w: Win) {
         let gr = &mut self.groups[g];
-        let (before, frame) = (gr.tabs.active(), gr.frame);
+        let before = gr.tabs.active();
         if before != w {
             // Among windows of the same kind: beside one that stays on top, it would stay on top too.
             let next = win::above(before).find(|a| a.visible() && a.topmost() == w.topmost() && *a != gr.bar);
-            gr.tabs.activate(w);
+            gr.activate(w);
+            let frame = gr.slot(w);
             if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
                 w.place(frame, ZOrder::Keep);
             }
@@ -108,7 +109,9 @@ impl App {
                 Some(a) => w.stack_below(a),
                 None => w.raise(),
             }
-        } else if win::above(w).any(|a| a.is_application() && a.visible_rect().is_some_and(|r| meets(r, frame))) {
+        } else if win::above(w)
+            .any(|a| a.is_application() && !gr.shows(a) && a.visible_rect().is_some_and(|r| meets(r, gr.slot(w))))
+        {
             // The bar was in sight, not all of the window.
             w.raise();
         }

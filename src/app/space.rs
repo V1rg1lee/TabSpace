@@ -295,10 +295,10 @@ impl App {
             return self.notify("The recovery journal could not be written: the group was not moved.");
         }
         // Leaving, the visible window goes last: those behind it never show. Coming, it goes first, for the same reason.
-        let lead = self.groups[g].tabs.active();
+        let shown = self.groups[g].shown();
         let coming = to == self.here();
         let mut moves: Vec<(Win, u128)> = travel.from.iter().filter(|x| precise(x.1)).map(|x| (x.0, to)).collect();
-        moves.sort_by_key(|m| (m.0 == lead) != coming);
+        moves.sort_by_key(|m| shown.contains(&m.0) != coming);
         self.groups[g].travel = Some(travel);
         self.ask(move || {
             let mut left = moves.clone();

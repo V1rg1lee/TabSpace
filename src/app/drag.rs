@@ -101,6 +101,7 @@ impl App {
         let dragged = match self.drag {
             Some(Drag::Tab { moving, .. }) => moving,
             Some(Drag::Group { gid, .. }) => self.index(gid).is_some_and(|g| self.groups[g].interactive),
+            Some(Drag::Separator { .. }) => true,
             None => false,
         };
         let elsewhere = self.menu_open || self.overview.is_some() || self.rename.is_some();
@@ -138,6 +139,10 @@ impl App {
                 }
             }
             Some(Drag::Group { gid, home, .. }) => self.go_home(gid, &home),
+            Some(Drag::Separator { gid, .. }) => {
+                let home = self.slid.take();
+                self.drop_separator(gid, home);
+            }
             None => {}
         }
     }
@@ -161,8 +166,20 @@ impl App {
             (_, None) => {}
             (WM_MOUSEMOVE, Some(Drag::Tab { .. })) => self.drag_tab(at),
             (WM_MOUSEMOVE, Some(Drag::Group { .. })) => self.drag_group(at),
+            (WM_MOUSEMOVE, Some(Drag::Separator { .. })) => self.drag_separator(at),
+            (WM_LBUTTONUP, Some(Drag::Separator { gid, .. })) => {
+                self.drag_separator(at);
+                // The last move may have ended the drag.
+                if self.stop_drag().is_some() {
+                    self.drop_separator(gid, None);
+                }
+            }
             (WM_LBUTTONUP, Some(Drag::Tab { .. })) => self.drop_tab(at),
             (WM_LBUTTONUP, Some(Drag::Group { gid, x, y, from, home })) => {
+                if self.index(gid).is_some_and(|g| self.groups[g].split.is_some()) {
+                    // The last move may not have been seen yet.
+                    self.drag_group(at);
+                }
                 let target = self.under_group(gid, at);
                 let edge = self.index(gid).and_then(|g| self.dock_at(g, at));
                 self.stop_drag();
@@ -295,6 +312,7 @@ impl App {
         };
         let mut own = self.groups[g].tabs.items().to_vec();
         own.push(self.groups[g].bar);
+        own.extend(self.groups[g].dividers.iter().map(|d| d.win));
         match self.target_at(at, &own) {
             t @ Target::Bar { .. } => t,
             _ => Target::Nowhere,
@@ -323,6 +341,14 @@ impl App {
                 self.drag = Some(Drag::Group { gid, x, y, from, home });
             }
         }
+        if self.groups[g].split.is_some() {
+            let wanted = from.offset(at.0 - x, at.1 - y);
+            let to = self.drag_panes(g, (x, y), at, wanted);
+            if to != wanted {
+                self.drag = Some(Drag::Group { gid, x: at.0, y: at.1, from: to, home });
+            }
+            return self.show_targets(g, at);
+        }
         // Only the active window is told. The bar follows what it really does, so that the two never come
         // apart, even if the application is slow.
         let active = self.groups[g].tabs.active();
@@ -332,6 +358,12 @@ impl App {
         if let Some(s) = self.steer.as_mut() {
             self.stats.moves.requests += u64::from(s.aim((from.l + at.0 - x, from.t + at.1 - y)));
         }
+        self.show_targets(g, at);
+    }
+
+    /// Shows what would happen if the dragged group were released now.
+    fn show_targets(&mut self, g: usize, at: (i32, i32)) {
+        let (gid, active) = (self.groups[g].id, self.groups[g].tabs.active());
         let target = self.under_group(gid, at);
         self.announce(active, target);
         let edge = if target == Target::Nowhere { self.dock_at(g, at) } else { None };
@@ -357,7 +389,7 @@ impl App {
 
     /// End of a drag by the title bar. True if the group was dropped on another one, and is now part of it.
     pub(super) fn dropped_by_title(&mut self, g: usize, w: Win) -> bool {
-        let (gid, from) = (self.groups[g].id, self.groups[g].settled);
+        let (gid, from) = (self.groups[g].id, self.groups[g].slot_in(w, self.groups[g].settled));
         let target = self.under_group(gid, win::cursor());
         self.announce(w, Target::Nowhere);
         // Escape brings the window back to where it was; at the edge of the screen, Windows snaps it.

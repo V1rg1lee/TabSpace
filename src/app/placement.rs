@@ -1,21 +1,25 @@
 //! Placement: the active window, the bar and the other tabs share one frame.
 
+use super::panes::Lead;
 use super::*;
+
+/// Requests to a window that is maximized again and again, about one second apart.
+const MOST_TRIES: u8 = 20;
 
 impl App {
     // --- Placement ---------------------------------------------------------------------------
 
     pub(super) fn select(&mut self, g: usize, w: Win) {
         let before = self.groups[g].tabs.active();
-        let gr = &mut self.groups[g];
-        let frame = gr.frame;
-        if gr.tabs.activate(w) || win::foreground() != w {
+        if self.groups[g].activate(w) || win::foreground() != w {
             self.pending = Some((w, Instant::now()));
         }
+        self.fit_active(g);
+        let (gr, slot) = (&self.groups[g], self.groups[g].slot(w));
         if gr.minimized || w.minimized() {
             w.unminimize();
-        } else if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
-            w.place(frame, ZOrder::Keep);
+        } else if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(slot) {
+            w.place(slot, ZOrder::Keep);
         }
         // Another tab than the chosen ones: they were chosen for nothing.
         if !self.selected.contains(w) {
@@ -27,7 +31,7 @@ impl App {
             // Windows reserves the foreground for the program the user has just used. If it
             // refuses, the bar must not announce a tab that is not shown.
             self.pending = None;
-            self.groups[g].tabs.activate(before);
+            self.groups[g].activate(before);
         }
         self.refresh(g);
     }
@@ -51,9 +55,11 @@ impl App {
         }
         gr.parked = Some(lead);
         // A frozen window does not move: its return is awaited by `settle`.
-        gr.watch = (!lead.hung()).then(|| watch::Watch::start(lead, self.control));
+        // Moved by the pointer, a split group decides of every place itself: nothing to watch.
+        let led = gr.split.is_some() && self.drag.is_some();
+        gr.watch = (!lead.hung() && !led).then(|| watch::Watch::start(lead, self.control));
         let (screen, all) = (Monitor::at_rect(gr.frame).full, Monitor::all());
-        for &w in gr.tabs.items().iter().filter(|&&w| w != lead && !w.hung() && !w.minimized()) {
+        for &w in gr.tabs.items().iter().filter(|&&w| !gr.shows(w) && !w.hung() && !w.minimized()) {
             if let Some(r) = w.rect() {
                 w.move_to(parking_spot(r, screen, &all));
                 self.stats.moves.requests += 1;
@@ -65,6 +71,8 @@ impl App {
     pub(super) fn drop_group(&mut self, g: usize) {
         self.groups[g].interactive = false;
         self.follow(g);
+        self.groups[g].grip = None;
+        self.end_movement(g);
         self.settle(g);
         // `settle` may have to wait, for example for the user to release the Windows key.
         if self.groups[g].parked.is_some() {
@@ -79,6 +87,7 @@ impl App {
         let Some(l) = self.groups[g].landing else { return };
         let lead = self.groups[g].tabs.active();
         let there = match l.goal {
+            Goal::Pointer if self.is_led(g) => self.carry.as_ref().is_none_or(Carry::arrived),
             Goal::Pointer => self.steer.as_mut().filter(|s| s.win == lead).is_none_or(Steer::arrived),
             Goal::Frame(f) => !lead.zoomed() && lead.visible_rect().is_none_or(|v| v.close_to(f, 1)),
             Goal::Maximized => lead.zoomed(),
@@ -104,6 +113,10 @@ impl App {
             }
             _ => None,
         };
+        if self.is_led(g) {
+            self.end_movement(g);
+            return self.settle_panes(g);
+        }
         self.drop_group(g);
     }
 
@@ -167,7 +180,7 @@ impl App {
             return self.refresh(g);
         }
         let gr = &mut self.groups[g];
-        let (frame, active, max) = (gr.frame, gr.tabs.active(), gr.maximized);
+        let (active, max) = (gr.tabs.active(), gr.maximized);
         if gr.minimized {
             return;
         }
@@ -190,18 +203,20 @@ impl App {
                 self.reg.unminimize(w);
                 continue;
             }
-            if w.zoomed() && (max.is_none() || gr.unzooming == Some(w)) {
+            // Only the window that maximized the group may stay so.
+            if w.zoomed() && (max.and_then(|m| m.owner) != Some(w) || gr.unzooming == Some(w)) {
                 self.reg.unzoom(w);
                 continue;
             }
+            let slot = self.place_for(g, w);
             let target = if self.reg.rigid(w) {
                 let Some(v) = w.visible_rect() else { continue };
-                Rect::new(frame.l, frame.t, frame.l + v.w(), frame.t + v.h())
+                Rect::new(slot.l, slot.t, slot.l + v.w(), slot.t + v.h())
             } else {
-                frame
+                slot
             };
             if away || w.visible_rect() != Some(target) {
-                w.place(target, if w == active { ZOrder::Keep } else { ZOrder::Below(gr.floor()) });
+                w.place(target, if gr.shows(w) { ZOrder::Keep } else { ZOrder::Below(gr.floor()) });
             }
         }
         self.refresh(g);
@@ -220,6 +235,13 @@ impl App {
             self.show_bar(g, !full);
         }
         if full {
+            return;
+        }
+        if self.is_led(g) {
+            // The pointer decides of the frame, and every window goes there.
+            if self.groups[g].landing.is_some() {
+                self.land(g);
+            }
             return;
         }
         if self.still_unzooming(g, active) {
@@ -241,31 +263,37 @@ impl App {
             return self.settle(g);
         }
         let rigid = self.reg.rigid(active);
-        let gr = &mut self.groups[g];
-        let old = gr.frame;
+        let gr = &self.groups[g];
+        let (old, slot, shares) = (gr.frame, gr.slot(active), gr.split.clone());
         // Once maximized, the window goes through temporary positions and may overflow by one pixel
         // (Firefox): only `settle` decides the frame then.
-        let still =
-            (gr.settling && !gr.interactive) || owner == Some(active) || (gr.maximized.is_some() && v.close_to(old, 1));
-        gr.frame = if still {
+        let still = (gr.settling && !gr.interactive)
+            || owner == Some(active)
+            || (gr.maximized.is_some() && v.close_to(slot, 1));
+        let to = if still {
             old
         } else if rigid {
-            old.offset(v.l - old.l, v.t - old.t)
+            old.offset(v.l - slot.l, v.t - slot.t)
         } else {
-            v
+            self.frame_after(g, v)
         };
+        let gr = &mut self.groups[g];
+        gr.frame = to;
         let (now, floor, resized) = (gr.frame, gr.floor(), (gr.frame.w(), gr.frame.h()) != (old.w(), old.h()));
-        if now != old {
-            if gr.parked.is_some() {
+        if now != old || gr.split != shares {
+            if gr.split.is_some() && gr.interactive {
+                self.carry_on(g, Lead::Pane(active));
+            } else if gr.parked.is_some() {
                 // Nothing to bring along: `align` places the others at the end.
             } else if resized && gr.interactive {
                 if !mem::replace(&mut gr.following, true) {
                     self.arm(g, Timer::Follow, FOLLOW_MS);
                 }
             } else {
-                for &w in self.groups[g].tabs.items() {
+                let gr = &self.groups[g];
+                for &w in gr.tabs.items() {
                     if w != active && !w.hung() && !self.reg.rigid(w) {
-                        w.place(now, ZOrder::Below(floor));
+                        w.place(self.place_for(g, w), if gr.shows(w) { ZOrder::Keep } else { ZOrder::Below(floor) });
                         self.stats.moves.requests += 1;
                     }
                 }
@@ -324,6 +352,12 @@ impl App {
         if self.outgrew(g, v) {
             return;
         }
+        // What the whole group takes when its active window is there.
+        let v = match &self.groups[g] {
+            gr if gr.split.is_none() => v,
+            gr if gr.settling || active.zoomed() => gr.frame,
+            _ => self.frame_after(g, v),
+        };
         let gr = &self.groups[g];
         let m = Monitor::at_rect(v);
         let (bar, zoomed) = (gr.stance.edge(m.dpi), active.zoomed());
@@ -331,7 +365,7 @@ impl App {
         let mut leaving = None;
         let (maximized, frame) = match gr.maximized {
             None if zoomed => {
-                let owner = Some(active).filter(|w| !self.reg.stubborn(*w));
+                let owner = Some(active).filter(|w| gr.split.is_none() && !self.reg.stubborn(*w));
                 if owner.is_none() {
                     leaving = Some(active);
                     self.reg.unzoom(active);
@@ -366,9 +400,10 @@ impl App {
 
     /// Puts back under the bar the tabs that stand above the active one: Windows may give the keyboard to a window
     /// without raising it, or a frozen application may wake up in front.
-    fn uncover(&self, g: usize) {
+    pub(super) fn uncover(&self, g: usize) {
         let gr = &self.groups[g];
-        for w in win::above(gr.tabs.active()).filter(|&w| gr.tabs.position(w).is_some()).collect::<Vec<_>>() {
+        let hidden = |w: &Win| gr.tabs.position(*w).is_some() && !gr.shows(*w);
+        for w in win::above(gr.lowest()).filter(hidden).collect::<Vec<_>>() {
             w.stack_below(gr.floor());
         }
     }
@@ -404,17 +439,21 @@ impl App {
         }
         // The real foreground is the authority if an event was lost.
         let front = root_owner(win::foreground());
-        if gr.tabs.activate(front) {
+        if gr.activate(front) {
             self.pending = None;
         }
+        let gr = &self.groups[g];
         let frame = gr.frame;
-        let off: Vec<(Win, Rect)> = gr
+        // Window, where it is, and where it should be.
+        let off: Vec<(Win, Rect, Rect)> = gr
             .tabs
             .items()
             .iter()
             .filter(|w| !self.reg.rigid(**w) && !w.hung())
-            .filter_map(|&w| w.visible_rect().filter(|v| !v.close_to(frame, 1)).map(|v| (w, v)))
+            .filter_map(|&w| Some((w, w.visible_rect()?, self.place_for(g, w))))
+            .filter(|(_, v, to)| !v.close_to(*to, 1))
             .collect();
+        let gr = &mut self.groups[g];
         if let Some(m) = gr.maximized.as_mut()
             && let Some(w) = m.owner.take_if(|o| off.iter().any(|x| x.0 == *o))
         {
@@ -425,6 +464,7 @@ impl App {
         }
         if off.is_empty() {
             gr.tries = 0;
+            self.raise_panes(g);
             self.refresh(g);
             self.uncover(g);
             self.save_session();
@@ -434,18 +474,24 @@ impl App {
         // (Within two pixels: Windows rounds the place of applications unaware of DPI.) At the right
         // place but with another size: the application answered, and refused the size. No use waiting
         // as for a slow application.
-        let answered = off.iter().all(|(_, v)| (v.l - frame.l).abs() <= 2 && (v.t - frame.t).abs() <= 2);
+        let answered = off.iter().all(|(_, v, to)| (v.l - to.l).abs() <= 2 && (v.t - to.t).abs() <= 2);
         if answered && (2..4).contains(&gr.tries) {
             gr.tries = 4;
         }
         let tries = gr.tries;
+        // A window that someone keeps maximized says nothing of the sizes it accepts.
+        let refused: Vec<(Win, Rect, Rect)> = off.iter().copied().filter(|o| !o.0.zoomed()).collect();
+        // It will be given up too, but much later.
+        let insist = refused.len() < off.len() && tries <= MOST_TRIES;
         match tries {
             // A slow application (suspended Calculator) needs more than half a second.
             1..=3 => {}
+            // Same, for the part of the frame that a visible tab has: the others make room.
+            4 if gr.split.is_some() => self.yield_to(g, &refused),
             // A minimum size larger than the frame: the whole group adapts to it.
             4 if gr.maximized.is_none() => {
-                let w = off.iter().map(|o| o.1.w()).fold(frame.w(), i32::max);
-                let h = off.iter().map(|o| o.1.h()).fold(frame.h(), i32::max);
+                let w = refused.iter().map(|o| o.1.w()).fold(frame.w(), i32::max);
+                let h = refused.iter().map(|o| o.1.h()).fold(frame.h(), i32::max);
                 let m = Monitor::at_rect(frame);
                 let grown = Rect::new(frame.l, frame.t, frame.l + w, frame.t + h);
                 gr.landed = None;
@@ -453,10 +499,13 @@ impl App {
             }
             // Size capped by the application: stop insisting.
             5.. if gr.maximized.is_none() => {
-                off.iter().for_each(|o| self.reg.set_rigid(o.0));
-                return self.refresh(g);
+                refused.iter().for_each(|o| self.reg.set_rigid(o.0));
+                if !insist {
+                    self.groups[g].tries = 0;
+                    return self.refresh(g);
+                }
             }
-            6.. => {
+            6.. if !insist => {
                 gr.unzooming = None;
                 return self.refresh(g);
             }
@@ -508,6 +557,9 @@ impl App {
         let gr = &self.groups[g];
         let active = gr.tabs.active();
         let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen) else { return };
+        // Windows moved each visible tab by itself: the group goes where the active one is.
+        let slot = gr.slot(active);
+        let v = if gr.split.is_some() { gr.frame.offset(v.l - slot.l, v.t - slot.t) } else { v };
         let m = Monitor::at_rect(v);
         let gr = &mut self.groups[g];
         let bar = gr.stance.edge(m.dpi);
@@ -534,7 +586,7 @@ impl App {
         let gr = &self.groups[g];
         // A minimized window has not moved: the user has just put it away.
         let away = gr.tabs.items().iter().any(|&w| self.reg.put_down(w));
-        if !away && !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.frame) {
+        if !away && !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.slot(w)) {
             self.align(g);
             self.arm(g, Timer::Verify, SETTLE_MS);
         }

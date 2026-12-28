@@ -70,6 +70,7 @@ impl App {
                 .map(|d| session::Space { id: d.id, name: d.name.clone() }),
             active: g.tabs.active_index(),
             frame: g.maximized.map_or(g.frame, |m| m.before),
+            split: g.split.as_ref().and_then(|s| s.map(|w| slots.iter().position(|o| o.handle == w.0))),
             slots,
         }
     }
@@ -80,8 +81,8 @@ impl App {
         self.save_session();
     }
 
-    /// Remembers the groups if their members or their place changed. A change of active tab alone writes
-    /// nothing: it is too frequent.
+    /// Remembers the groups if their members or their place changed. A change of active tab, or of visible tabs, is written
+    /// a little later: it is too frequent.
     pub(super) fn save_session(&mut self) {
         // During the end of the session, applications leave one by one: forget nothing.
         if self.ending {
@@ -91,10 +92,13 @@ impl App {
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
         all.extend(self.waiting.iter().filter(|a| a.gid.is_none()).map(|a| a.saved().clone()));
         let same = all.len() == self.written.len()
-            && all.iter().zip(&self.written).all(|(a, b)| SavedGroup { active: b.active, ..a.clone() } == *b);
+            && all
+                .iter()
+                .zip(&self.written)
+                .all(|(a, b)| SavedGroup { active: b.active, split: b.split.clone(), ..a.clone() } == *b);
         if same {
             // Written a little later, once for many changes: after a crash, the right tab comes back in front.
-            if all.iter().zip(&self.written).any(|(a, b)| a.active != b.active) {
+            if all.iter().zip(&self.written).any(|(a, b)| a != b) {
                 self.arm_shared(Shared::Active, ACTIVE_MS);
             }
             return;
@@ -148,9 +152,21 @@ impl App {
                     self.groups[g].key = key;
                 }
                 self.give_back(i, g, &wins);
+                self.give_back_layout(i, g);
                 self.back_to_space(g, space.as_ref());
             }
             self.waiting[i].gid = gid;
+        }
+    }
+
+    /// Shows together the tabs of awaited group `i`, now group `g`, that were visible together: those that are back.
+    /// Nothing changes if the user arranged the group another way since.
+    fn give_back_layout(&mut self, i: usize, g: usize) {
+        let Some(s) = self.waiting[i].split().and_then(|s| s.map(|h| Some(Win(h)))) else { return };
+        let gr = &self.groups[g];
+        let known = s.panes().all(|w| gr.tabs.position(w).is_some());
+        if known && gr.split.as_ref().is_none_or(|now| now.panes().all(|w| s.holds(w))) {
+            self.give_layout(g, s);
         }
     }
 
@@ -240,6 +256,7 @@ impl App {
             self.join_at(g, w, at);
             if let Some(g) = self.group_of(w).filter(|&g| self.groups[g].id == gid) {
                 self.give_back(i, g, &[w]);
+                self.give_back_layout(i, g);
             }
         } else {
             self.gather(i);

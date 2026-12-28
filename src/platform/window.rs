@@ -29,14 +29,15 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GA_ROOT, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_ENABLEDPOPUP, GW_HWNDPREV,
     GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos, GetForegroundWindow,
-    GetGUIThreadInfo, GetMessagePos, GetShellWindow, GetWindow, GetWindowLongPtrW, GetWindowPlacement, GetWindowRect,
-    GetWindowTextW, GetWindowThreadProcessId, HICON, HWND_NOTOPMOST, HWND_TOP, HWND_TOPMOST, ICON_SMALL2,
-    IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, PostMessageW, SC_CLOSE, SMTO_ABORTIFHUNG,
+    GetGUIThreadInfo, GetMessagePos, GetShellWindow, GetSystemMetrics, GetWindow, GetWindowLongPtrW,
+    GetWindowPlacement, GetWindowRect, GetWindowTextW, GetWindowThreadProcessId, HICON, HWND_NOTOPMOST, HWND_TOP,
+    HWND_TOPMOST, ICON_SMALL2, IsHungAppWindow, IsIconic, IsWindow, IsWindowVisible, IsZoomed, MINMAXINFO,
+    PostMessageW, SC_CLOSE, SM_CXMAXTRACK, SM_CXMINTRACK, SM_CYMAXTRACK, SM_CYMINTRACK, SMTO_ABORTIFHUNG,
     SW_SHOWMAXIMIZED, SW_SHOWMINIMIZED, SW_SHOWMINNOACTIVE, SW_SHOWNOACTIVATE, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE,
     SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageCallbackW,
     SendMessageTimeoutW, SetForegroundWindow, SetWindowLongPtrW, SetWindowPlacement, SetWindowPos, ShowWindowAsync,
-    WINDOWPLACEMENT, WM_GETICON, WM_NULL, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION, WS_EX_APPWINDOW,
-    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_THICKFRAME,
+    WINDOWPLACEMENT, WM_GETICON, WM_GETMINMAXINFO, WM_NULL, WM_SYSCOMMAND, WPF_ASYNCWINDOWPLACEMENT, WS_CAPTION,
+    WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_THICKFRAME,
 };
 
 /// Identifier of a window, possibly outdated: every call tolerates a window that is gone.
@@ -87,6 +88,8 @@ pub struct Monitor {
 pub enum ZOrder {
     Keep,
     Below(Win),
+    /// Just above, for a window of TabSpace itself.
+    Above(Win),
     /// Above everything, for a window of TabSpace itself.
     Front,
 }
@@ -202,6 +205,30 @@ impl Win {
     pub fn resizable(self) -> bool {
         self.long(GWL_STYLE) & WS_THICKFRAME != 0
     }
+    /// Smallest visible size that the application accepts, as it says itself. `None` if it does not answer at once.
+    pub fn least_size(self) -> Option<(i32, i32)> {
+        let mut m = MINMAXINFO::default();
+        // SAFETY: calls without pointer.
+        unsafe {
+            m.ptMinTrackSize = POINT { x: GetSystemMetrics(SM_CXMINTRACK), y: GetSystemMetrics(SM_CYMINTRACK) };
+            m.ptMaxTrackSize = POINT { x: GetSystemMetrics(SM_CXMAXTRACK), y: GetSystemMetrics(SM_CYMAXTRACK) };
+        }
+        let mut out = 0;
+        // SAFETY: Windows carries the structure of this message to the other program and back; bounded wait.
+        let answered = unsafe {
+            SendMessageTimeoutW(
+                self.hwnd(),
+                WM_GETMINMAXINFO,
+                0,
+                (&raw mut m) as isize,
+                SMTO_ABORTIFHUNG,
+                100,
+                &mut out,
+            )
+        };
+        let (e, least) = (self.margins(), m.ptMinTrackSize);
+        (answered != 0).then_some((least.x - e.l - e.r, least.y - e.t - e.b))
+    }
     pub fn owner(self) -> Option<Self> {
         // SAFETY: an invalid window gives null.
         let o = unsafe { GetWindow(self.hwnd(), GW_OWNER) };
@@ -285,6 +312,7 @@ impl Win {
         let (after, extra) = match z {
             ZOrder::Keep => (ptr::null_mut(), SWP_NOZORDER),
             ZOrder::Below(w) => (w.hwnd(), 0),
+            ZOrder::Above(w) => self.just_above(w),
             ZOrder::Front => (HWND_TOPMOST, 0),
         };
         let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | extra;
@@ -326,11 +354,20 @@ impl Win {
         let (after, extra) = match z {
             ZOrder::Keep => (ptr::null_mut(), SWP_NOZORDER),
             ZOrder::Below(w) => (w.hwnd(), 0),
+            ZOrder::Above(w) => self.just_above(w),
             ZOrder::Front => (HWND_TOPMOST, 0),
         };
         let flags = SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOSENDCHANGING | extra;
         // SAFETY: call without pointer on a window of this thread.
         unsafe { SetWindowPos(self.hwnd(), after, r.l, r.t, r.w(), r.h(), flags) };
+    }
+    /// Window after which this one goes to be just above `w`, and what to add to the flags.
+    fn just_above(self, w: Self) -> (HWND, u32) {
+        match above(w).next() {
+            // Windows refuses to put a window after itself, and forgets its new place as well.
+            Some(next) if next == self => (ptr::null_mut(), SWP_NOZORDER),
+            next => (next.map_or(HWND_TOP, Self::hwnd), 0),
+        }
     }
     pub fn refuses_activation(self) -> bool {
         self.long(GWL_EXSTYLE) & WS_EX_NOACTIVATE != 0

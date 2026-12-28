@@ -5,6 +5,7 @@
 use crate::model::geom::Rect;
 use crate::model::look::{Look, Marks};
 use crate::model::settings::Regroup;
+use crate::model::split::Split;
 
 /// Remembered window.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -60,6 +61,8 @@ pub struct SavedGroup {
     pub space: Option<Space>,
     pub active: usize,
     pub frame: Rect,
+    /// Tabs shown at once, by their place in `slots`. `None`: only the active one, as in the versions before 0.5.4.
+    pub split: Option<Split<usize>>,
     pub slots: Vec<Slot>,
 }
 
@@ -79,6 +82,9 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
         }
         if let Some(at) = &g.space {
             s += &format!("s\t{:x}\t{}\n", at.id, clean_name(&at.name));
+        }
+        if let Some(v) = &g.split {
+            s += &format!("v\t{}\n", v.to_text());
         }
         // The same goes for these: `l` about the group, `m` about the window written just before.
         for (key, value) in g.look.lines() {
@@ -124,6 +130,7 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
                     space: None,
                     active: active.parse().unwrap_or(0),
                     frame,
+                    split: None,
                     slots: Vec::new(),
                 });
             }
@@ -140,6 +147,11 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
             ["s", id, name] => {
                 if let (Some(g), Ok(id)) = (out.last_mut(), u128::from_str_radix(id, 16)) {
                     g.space = Some(Space { id, name: clean_name(name) });
+                }
+            }
+            ["v", layout] => {
+                if let Some(g) = out.last_mut() {
+                    g.split = Split::read(layout);
                 }
             }
             ["l", key, value] => {
@@ -164,6 +176,9 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
         }
     }
     out.retain(|g| !g.slots.is_empty());
+    for g in &mut out {
+        g.split = g.split.take().and_then(|s| s.within(g.slots.len()));
+    }
     out
 }
 
@@ -190,7 +205,16 @@ impl Awaited {
         if let Some(i) = self.found.iter().position(|f| *f == Some(handle)) {
             self.found.remove(i);
             self.saved.slots.remove(i);
+            self.saved.split = self.saved.split.take().and_then(|s| s.without(i));
         }
+    }
+    /// Tabs that were visible together, among the windows that are back.
+    pub fn split(&self) -> Option<Split<isize>> {
+        self.saved.split.as_ref()?.map(|i| self.found.get(i).copied().flatten())
+    }
+    /// The user arranged the group another way: the remembered layout does not come back.
+    pub fn forget_split(&mut self) {
+        self.saved.split = None;
     }
     /// Offers a window; gives its place if it was awaited.
     pub fn offer(&mut self, w: &Slot, rule: Regroup) -> Option<usize> {
@@ -276,6 +300,7 @@ mod tests {
             space: None,
             active: 1,
             frame: Rect::new(-10, 20, 300, 400),
+            split: None,
             slots,
         }
     }
@@ -430,5 +455,28 @@ mod tests {
         assert!(a.missing().is_empty() && a.active() == Some(2));
         a.remove(1);
         assert_eq!(a.members(), [2, 3]);
+    }
+
+    #[test]
+    fn visible_tabs_are_remembered_and_come_back_with_their_windows() {
+        let mut g = group(vec![slot(1, "a.exe"), slot(2, "b.exe"), slot(3, "c.exe")]);
+        g.split = Split::read("row 0:2000 1:3000 2:5000");
+        assert_eq!(parse(&to_text(&[g.clone()])), vec![g.clone()]);
+        // Without that line, as in a file of 0.5.3, a single tab is visible.
+        let old: String =
+            to_text(&[g.clone()]).lines().filter(|l| !l.starts_with('v')).map(|l| format!("{l}\n")).collect();
+        assert_eq!(parse(&old), vec![SavedGroup { split: None, ..g.clone() }]);
+        // A pane whose tab is not in the file.
+        let bad = to_text(&[g.clone()]).replace("2:5000", "7:5000");
+        assert_eq!(parse(&bad)[0].split, Split::read("row 0:2 1:3"));
+
+        let mut a = Awaited::hold(g, &[1, 3], None);
+        assert_eq!(a.split(), Split::with_parts(crate::model::split::Axis::Row, &[(1_isize, 2), (3, 5)]));
+        assert_eq!(a.offer(&slot(2, "b.exe"), Regroup::SameWindows), Some(1));
+        assert_eq!(a.split().map(|s| s.len()), Some(3));
+        a.remove(1);
+        assert_eq!(a.split(), Split::with_parts(crate::model::split::Axis::Row, &[(2_isize, 3), (3, 5)]));
+        a.remove(2);
+        assert_eq!(a.split(), None);
     }
 }

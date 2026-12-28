@@ -5,6 +5,7 @@
 //! screen or is maximized keeps its proportions.
 
 use super::geom::Rect;
+use std::fmt::Write as _;
 
 /// How the panes stand.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -132,6 +133,15 @@ impl<T: Copy + PartialEq> Split<T> {
         if equal {
             self.equalize();
         }
+    }
+
+    /// The same layout for other names of the panes. A pane without one is dropped, and the others share its room:
+    /// `None` if fewer than two are left.
+    pub fn map<U: Copy + PartialEq>(&self, f: impl Fn(T) -> Option<U>) -> Option<Split<U>> {
+        let panes: Vec<(U, u32)> = self.panes.iter().filter_map(|&(p, n)| Some((f(p)?, n))).collect();
+        let mut s = Split::with_parts(self.axis, &panes)?;
+        s.expanded = self.expanded;
+        Some(s)
     }
 
     // --- Changes -----------------------------------------------------------------------------
@@ -359,6 +369,42 @@ impl<T: Copy + PartialEq> Split<T> {
     }
 }
 
+/// In a file, a pane is the place of its tab in the group, from 0.
+impl Split<usize> {
+    /// Such as `row 0:5000 2:5000`, with `expanded` at the end if one pane takes the whole group for a while.
+    pub fn to_text(&self) -> String {
+        let mut s = self.axis.word().to_owned();
+        for (i, part) in self.parts() {
+            let _ = write!(s, " {i}:{part}");
+        }
+        s + if self.expanded { " expanded" } else { "" }
+    }
+    /// Reads a layout. A damaged pane loses only itself.
+    pub fn read(text: &str) -> Option<Self> {
+        let mut words = text.split_whitespace();
+        let axis = Axis::parse(words.next()?)?;
+        let (mut panes, mut expanded) = (Vec::new(), false);
+        for w in words {
+            expanded |= w == "expanded";
+            let pane = w.split_once(':').and_then(|(i, part)| Some((i.parse().ok()?, part.parse().ok()?)));
+            panes.extend(pane.filter(|p: &(usize, u32)| p.1 <= WHOLE));
+        }
+        let mut s = Self::with_parts(axis, &panes)?;
+        s.expanded = expanded;
+        Some(s)
+    }
+    /// The layout once tab `gone` is taken out of the group.
+    #[must_use]
+    pub fn without(&self, gone: usize) -> Option<Self> {
+        self.map(|i| (i != gone).then_some(i - usize::from(i > gone)))
+    }
+    /// Only the panes of tabs that exist, in a group of `tabs`.
+    #[must_use]
+    pub fn within(&self, tabs: usize) -> Option<Self> {
+        self.map(|i| (i < tabs).then_some(i))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -536,5 +582,34 @@ mod tests {
         let to = s.follow('a', Rect { l: a.l - 50, b: a.b + 20, ..a }, FRAME, GAP, none);
         assert_eq!(to, Rect { l: FRAME.l - 50, b: FRAME.b + 20, ..FRAME });
         assert_eq!(widths(&s, to), [640, 410]);
+    }
+
+    #[test]
+    fn a_layout_is_written_and_read_back() {
+        let mut s = Split::with_parts(Axis::Column, &[(2_usize, 3), (0, 7)]).expect("two panes");
+        assert_eq!(s.to_text(), "column 2:3000 0:7000");
+        assert_eq!(Split::read(&s.to_text()), Some(s.clone()));
+        s.expand(true);
+        assert_eq!(Split::read(&s.to_text()), Some(s));
+    }
+
+    #[test]
+    fn a_damaged_layout_keeps_what_it_can() {
+        let row = |p: &[(usize, u32)]| Split::with_parts(Axis::Row, p);
+        assert_eq!(Split::read("row 0:5000 x:1 1:5000 -2:7 3:99999999"), row(&[(0, 5000), (1, 5000)]));
+        assert_eq!(Split::read("row 0:0 1:0"), row(&[(0, 1), (1, 1)]));
+        for bad in ["", "row", "row 0:5000", "row 0:1 0:1", "diagonal 0:1 1:1", "row 0:1 1:1 2:1 3:1 4:1", "row 0 1"] {
+            assert_eq!(Split::read(bad), None, "{bad}");
+        }
+    }
+
+    #[test]
+    fn a_layout_follows_the_tabs_that_are_there() {
+        let s = Split::read("row 0:2000 2:3000 3:5000").expect("three panes");
+        assert_eq!(s.without(1), Split::read("row 0:2000 1:3000 2:5000"));
+        assert_eq!(s.without(0), Split::read("row 1:3000 2:5000"));
+        assert_eq!(s.within(3), Split::read("row 0:2 2:3"));
+        assert_eq!(s.within(2), None);
+        assert_eq!(s.within(4).and_then(|s| s.without(0)?.without(1)), None);
     }
 }
