@@ -747,7 +747,7 @@ impl App {
             .flat_map(|r| &r.jobs)
             .filter_map(|j| Some((j.front()?.0, j.frame, j.room.clone()?)))
             .collect();
-        self.to_their_rooms(rooms);
+        self.give_rooms(rooms);
         // The user looks at the first group of the workspace. Undoing, they stay where they are.
         let here = self.here();
         // While the windows were moving, the one in front may have taken the place of the active tab of its group.

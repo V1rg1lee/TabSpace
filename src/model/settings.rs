@@ -86,9 +86,29 @@ pub struct ScreenSpaces {
     pub go_back: bool,
     /// Names of executables whose windows stay whatever the Space, in lower case, sorted.
     apart: Vec<String>,
+    /// Those whose full screen has a Space of its own. The same form.
+    full: Vec<String>,
+}
+
+fn list_exe(list: &mut Vec<String>, path: &str, on: bool) {
+    let n = exe_name(path);
+    match list.binary_search(&n) {
+        Err(at) if on && !n.is_empty() => list.insert(at, n),
+        Ok(at) if !on => _ = list.remove(at),
+        _ => {}
+    }
 }
 
 impl ScreenSpaces {
+    pub fn full(&self) -> &[String] {
+        &self.full
+    }
+    pub fn gives_full(&self, path: &str) -> bool {
+        self.full.contains(&exe_name(path))
+    }
+    pub fn give_full(&mut self, path: &str, on: bool) {
+        list_exe(&mut self.full, path, on);
+    }
     pub fn apart(&self) -> &[String] {
         &self.apart
     }
@@ -96,12 +116,7 @@ impl ScreenSpaces {
         self.apart.contains(&exe_name(path))
     }
     pub fn leave(&mut self, path: &str, on: bool) {
-        let n = exe_name(path);
-        match self.apart.binary_search(&n) {
-            Err(at) if on && !n.is_empty() => self.apart.insert(at, n),
-            Ok(at) if !on => _ = self.apart.remove(at),
-            _ => {}
-        }
+        list_exe(&mut self.apart, path, on);
     }
 }
 
@@ -363,6 +378,10 @@ impl Settings {
                     s.screens.leave(value, true);
                     true
                 }
+                "screen-spaces-full" if !word.is_empty() => {
+                    s.screens.give_full(value, true);
+                    true
+                }
                 "quiet" => Quiet::parse(value).map(|q| s.set_quiet(q)).is_some(),
                 "recent-commands" => read(&SWITCH, word, &mut s.recent),
                 "switcher-spaces" => read(&REACH, word, &mut s.switch_all),
@@ -471,6 +490,9 @@ impl Settings {
         }
         for e in &self.screens.apart {
             t += &format!("screen-spaces-leave = {e}\n");
+        }
+        for e in &self.screens.full {
+            t += &format!("screen-spaces-full = {e}\n");
         }
         for q in &self.quiet {
             t += &format!("quiet = {q}\n");
@@ -669,8 +691,10 @@ mod tests {
         assert_eq!(old.screens, ScreenSpaces::default(), "a file of 0.5.4");
         assert!(!old.screens.on);
         let screens =
-            ScreenSpaces { on: true, every_window: true, aimed: Aimed::Main, go_back: true, apart: Vec::new() };
+            ScreenSpaces { on: true, every_window: true, aimed: Aimed::Main, go_back: true, ..ScreenSpaces::default() };
         let mut s = Settings { screens, ..Settings::default() };
+        s.screens.give_full(r"C:\Media\Film.EXE", true);
+        assert!(s.screens.gives_full("film.exe") && !s.screens.leaves("film.exe"));
         s.screens.leave(r"C:\Music\Player.EXE", true);
         assert!(s.screens.leaves(r"D:\player.exe") && !s.excludes("player.exe"));
         assert_eq!(Settings::parse(&s.to_text()), s);

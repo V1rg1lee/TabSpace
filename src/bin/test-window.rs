@@ -1,14 +1,14 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [drags=FILE] [class=NAME]`
+//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [drags=FILE] [class=NAME]`
 //!
 //! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
 //! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
 
 use std::ffi::c_void;
 use std::path::Path;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicIsize, AtomicU32, Ordering};
 use std::sync::{Mutex, OnceLock, PoisonError};
 use std::time::Duration;
 use std::{env, ptr};
@@ -19,18 +19,22 @@ use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM}
 use windows_sys::Win32::Graphics::Gdi::{
     BeginPaint, COLOR_WINDOW, CreateSolidBrush, EndPaint, FillRect, InvalidateRect, PAINTSTRUCT,
 };
+use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::Ole::OleInitialize;
+use windows_sys::Win32::System::Threading::GetCurrentThreadId;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_RCONTROL;
 use windows_sys::Win32::UI::Shell::{ExtractIconW, ILCreateFromPathW, ILFree, SHCreateDataObject, SHDoDragDrop};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, FindWindowW, GWL_STYLE, GetClientRect,
-    GetMessageW, GetWindowLongPtrW, GetWindowRect, HTCAPTION, HTCLIENT, IDC_ARROW, IDOK, IsIconic, LoadCursorW, MB_OK,
-    MB_OKCANCEL, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED,
-    SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow, SetTimer, SetWindowDisplayAffinity,
-    SetWindowLongPtrW, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_CLOSE, WM_DESTROY, WM_DPICHANGED,
-    WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_MOUSEWHEEL, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_TIMER,
-    WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_THICKFRAME,
-    WS_VISIBLE,
+    CallNextHookEx, ClipCursor, CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, FindWindowW,
+    GWL_STYLE, GetClientRect, GetMessageW, GetWindowLongPtrW, GetWindowRect, HTCAPTION, HTCLIENT, IDC_ARROW, IDOK,
+    IsIconic, KBDLLHOOKSTRUCT, KillTimer, LoadCursorW, MB_OK, MB_OKCANCEL, MINMAXINFO, MSG, MessageBoxW,
+    PostQuitMessage, PostThreadMessageW, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_FRAMECHANGED,
+    SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow, SetTimer, SetWindowDisplayAffinity, SetWindowLongPtrW,
+    SetWindowPos, SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx, WH_KEYBOARD_LL, WM_ACTIVATE, WM_APP,
+    WM_CHAR, WM_CLOSE, WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_KEYDOWN, WM_KEYUP, WM_LBUTTONDOWN,
+    WM_MOUSEWHEEL, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_SYSKEYDOWN, WM_TIMER, WM_WINDOWPOSCHANGED,
+    WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_THICKFRAME, WS_VISIBLE,
 };
 use windows_sys::core::GUID;
 
@@ -50,6 +54,8 @@ struct Options {
     late: u64,
     /// Asks a question before closing, as with an unsaved document.
     asks: bool,
+    /// In full screen, keeps the keyboard and the pointer for itself, as the window of a virtual machine does.
+    captures: bool,
     /// File that a press on the window carries away, as the Explorer does.
     drags: Option<String>,
 }
@@ -61,8 +67,18 @@ const COLOR: u32 = WM_APP + 8;
 const PROTECT: u32 = WM_APP + 9;
 /// The bench asks for a full screen, `w` not 0, or for the end of it. Done by the window itself, as a film does.
 const FULL: u32 = WM_APP + 10;
+/// To the thread: the release key was pressed.
+const RELEASE: u32 = WM_APP + 11;
+
+/// Longest capture: whatever happens to the bench, the keyboard of the user comes back.
+const LONGEST_CAPTURE: u32 = 20_000;
+/// Timer that ends a capture. The other ones end the window.
+const FREE: usize = 77;
 
 static PAPER: AtomicU32 = AtomicU32::new(0);
+static WINDOW: AtomicIsize = AtomicIsize::new(0);
+/// Hook of the capture, 0 if there is none.
+static CAPTURE: AtomicIsize = AtomicIsize::new(0);
 
 static OPTIONS: OnceLock<Options> = OnceLock::new();
 
@@ -163,7 +179,17 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
             PROTECT => println!("protected {}", SetWindowDisplayAffinity(h, w as u32)),
             FULL => {
                 full_screen(h, w != 0);
+                capture(h, w != 0);
                 return 1;
+            }
+            // Given back when another window is chosen, and taken again on return.
+            WM_ACTIVATE if o.captures => {
+                let whole = Win::from_hwnd(h).rect().is_some_and(|r| Monitor::at_rect(r).full == r);
+                capture(h, w & 0xffff != 0 && whole);
+            }
+            WM_TIMER if w == FREE => {
+                capture(h, false);
+                return 0;
             }
             WM_DESTROY => PostQuitMessage(0),
             WM_TIMER => {
@@ -173,6 +199,52 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
         }
         DefWindowProcW(h, m, w, l)
     }
+}
+
+/// Keeps the keyboard and the pointer, or gives them back.
+///
+/// # Safety
+/// `h` is a window of this thread.
+unsafe fn capture(h: HWND, on: bool) {
+    if !OPTIONS.get().is_some_and(|o| o.captures) || on == (CAPTURE.load(Ordering::Relaxed) != 0) {
+        return;
+    }
+    // SAFETY: the hook is run by the message loop of this thread, and removed once. The rectangle is alive.
+    unsafe {
+        if on {
+            let hook = SetWindowsHookExW(WH_KEYBOARD_LL, Some(swallow), GetModuleHandleW(ptr::null()), 0);
+            CAPTURE.store(hook as isize, Ordering::Relaxed);
+            let mut r = RECT::default();
+            GetWindowRect(h, &mut r);
+            ClipCursor(&r);
+            SetTimer(h, FREE, LONGEST_CAPTURE, None);
+            println!("captured");
+        } else {
+            UnhookWindowsHookEx(CAPTURE.swap(0, Ordering::Relaxed) as _);
+            ClipCursor(ptr::null());
+            KillTimer(h, FREE);
+            println!("released");
+        }
+    }
+}
+
+/// Every key goes to the "guest". The right Ctrl key, alone, gives the keyboard back, as in VirtualBox.
+unsafe extern "system" fn swallow(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
+    // SAFETY: documented structure of this hook. Nothing is kept of it.
+    unsafe {
+        if code < 0 {
+            return CallNextHookEx(ptr::null_mut(), code, w, l);
+        }
+        let k = &*(l as *const KBDLLHOOKSTRUCT);
+        if k.vkCode == u32::from(VK_RCONTROL) {
+            if w as u32 == WM_KEYUP {
+                PostThreadMessageW(GetCurrentThreadId(), RELEASE, 0, 0);
+            }
+        } else if w as u32 == WM_KEYDOWN || w as u32 == WM_SYSKEYDOWN {
+            println!("guest key {}", k.vkCode);
+        }
+    }
+    1
 }
 
 /// Takes the whole screen without a frame, or goes back.
@@ -269,7 +341,7 @@ fn main() {
     }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [drags=FILE] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [drags=FILE] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -281,6 +353,7 @@ fn main() {
         max: value("max="),
         own_title_bar: has("own-title"),
         asks: has("asks"),
+        captures: has("captures"),
         drags: flags.iter().find_map(|x| x.strip_prefix("drags=")).map(str::to_owned),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
         dpi_late: flags.iter().find_map(|x| x.strip_prefix("dpi-late=")?.parse().ok()).unwrap_or(0),
@@ -340,6 +413,7 @@ fn main() {
         } else if flags.iter().any(|x| x.starts_with("drags=")) {
             OleInitialize(ptr::null());
         }
+        WINDOW.store(win as isize, Ordering::Relaxed);
         println!("{}", win as isize);
         pump();
     }
@@ -350,6 +424,9 @@ fn pump() {
     // SAFETY: standard message loop, over a complete structure.
     unsafe {
         while GetMessageW(&mut m, ptr::null_mut(), 0, 0) > 0 {
+            if m.hwnd.is_null() && m.message == RELEASE {
+                capture(WINDOW.load(Ordering::Relaxed) as HWND, false);
+            }
             TranslateMessage(&m);
             DispatchMessageW(&m);
         }

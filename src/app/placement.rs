@@ -632,6 +632,7 @@ impl App {
             x if x == Shared::Zone as usize => return self.zone_rested(),
             x if x == Shared::Local as usize => return self.check_local(),
             x if x == Shared::Screens as usize => return self.screens_changed(),
+            x if x == Shared::Full as usize => return self.check_full(),
             x if x == Shared::Hint as usize => return self.hint = None,
             _ => {}
         }

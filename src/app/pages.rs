@@ -51,6 +51,7 @@ pub(super) enum Page {
     Screens,
     /// Applications whose windows stay whatever the Space.
     Staying,
+    FullScreens,
     /// What one of them starts.
     Start(Trigger),
     /// Applications, and what they are left alone by.
@@ -193,6 +194,7 @@ impl App {
             Page::Integration => self.integration_page(s),
             Page::Screens => self.screens_page(s),
             Page::Staying => self.staying_page(s),
+            Page::FullScreens => self.full_page(s),
             Page::Start(t) => self.start_page(*t, s),
             Page::Alone => self.alone_page(s),
             Page::Quiet(app) => self.quiet_page(app, s),

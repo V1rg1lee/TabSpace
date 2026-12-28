@@ -282,6 +282,9 @@ impl App {
         if self.settings.excludes(&win::process_path(pid)?) || win::is_elevated(pid) || w.fullscreen() {
             return None;
         }
+        if self.is_full_space(local::Member::Window(w)) {
+            return None;
+        }
         // Minimized or maximized, it still knows its normal place.
         let frame = if w.minimized() || w.zoomed() {
             w.snapshot()?.normal

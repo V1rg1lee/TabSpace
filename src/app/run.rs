@@ -499,6 +499,7 @@ impl App {
             | Id::Everywhere
             | Id::LinkScreens
             | Id::SpacesGoBack
+            | Id::ToggleFull
             | Id::ShowAllWindows => return self.run_local(call.id, arg, ctx.gid),
 
             // --- Workspaces

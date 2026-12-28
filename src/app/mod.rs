@@ -12,6 +12,7 @@ mod commands;
 mod dock;
 mod drag;
 mod errand;
+mod full;
 mod groups;
 pub mod guard;
 mod hiding;
@@ -220,6 +221,8 @@ enum Shared {
     Local = 21,
     /// The screens changed: Windows is moving windows.
     Screens = 22,
+    /// A window that may have a Space of its own for its full screen moved.
+    Full = 23,
 }
 
 #[derive(Debug)]
@@ -265,6 +268,8 @@ enum Event {
     Manager(u32, usize, i32, i32),
     /// A window that belongs to no group appeared or went away while Mission Control is open.
     Around(u32, Win),
+    /// Something moved in a process whose full screen has a Space of its own.
+    Full(Win),
     /// Message of Mission Control, and the place of the mouse in it.
     Overview(u32, usize, (i32, i32)),
     /// Windows wants the card drawn again.
@@ -978,6 +983,7 @@ impl App {
             Event::Manager(m, w, x, y) => self.on_manager(m, w, x, y),
             Event::Overview(m, w, at) => return self.on_overview(m, w, at),
             Event::Around(ev, w) => self.around(ev, w),
+            Event::Full(w) => self.full_moved(w),
             Event::PaintCard => self.card.iter().for_each(Card::paint),
             Event::Rename(keep) => self.end_rename(keep),
             Event::Wheel(bar, up) => self.scroll(bar, up),

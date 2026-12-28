@@ -9,12 +9,13 @@
 use super::*;
 use crate::model::board::{Board, Kept, SpaceId};
 use crate::model::geom::carry_over;
-use crate::model::settings::Aimed;
 use crate::model::profile::{OnScreen, Set};
+use crate::model::settings::Aimed;
 use crate::model::tabs::Ends;
 use crate::platform::screens::{self, Known};
 use crate::platform::window::Identity;
 use crate::recovery::journal::{Entry, Show};
+use full::{Followed, Own};
 use overview::{Onto, SpaceOf};
 use run::{Outcome, Ran};
 use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWMAXIMIZED;
@@ -26,7 +27,7 @@ const MOST_TRIES: u8 = 6;
 /// A window that Windows brings to the front so soon after one of ours was closed was not chosen by the user.
 const CLOSED: Duration = Duration::from_millis(400);
 
-const OFF: &str = "The screens have no Spaces of their own. Turn them on first.";
+pub(super) const OFF: &str = "The screens have no Spaces of their own. Turn them on first.";
 
 /// A Space of a screen, among the desktops of Mission Control. None of them has such an identifier.
 const MARK: u128 = 0x7ab5_ace0_0000_0000_0000_0000 << 32;
@@ -57,25 +58,31 @@ enum Saved {
 
 /// Window outside any group, or dialog, that waits outside the screens, and the place where it goes back.
 #[derive(Debug, Clone, Copy)]
-struct Away {
-    win: Win,
+pub(super) struct Away {
+    pub(super) win: Win,
     home: Rect,
     of: Member,
     /// Its visible part on another screen, where it goes instead.
     onto: Option<Rect>,
+    /// Minimized when its Space left: Windows opens it at its place by itself.
+    asleep: bool,
 }
 
 #[derive(Debug)]
 pub(super) struct Local {
-    board: Board<Member>,
+    pub(super) board: Board<Member>,
     screens: Vec<Known>,
     /// Identity of the members that are windows: a number may be given to another one.
-    windows: Vec<Identity>,
+    pub(super) windows: Vec<Identity>,
     away: Vec<Away>,
     /// On their way back.
-    back: Vec<Away>,
+    pub(super) back: Vec<Away>,
     /// They stay whatever the Space.
-    everywhere: Vec<Member>,
+    pub(super) everywhere: Vec<Member>,
+    /// Those made for a full screen.
+    pub(super) own: Vec<Own>,
+    pub(super) last_own: SpaceId,
+    pub(super) followed: Followed,
     /// Remembered members that are not open now. 0: everywhere.
     absent: Vec<(Saved, SpaceId)>,
     /// Application window in use last.
@@ -133,6 +140,9 @@ impl Local {
             away: Vec::new(),
             back: Vec::new(),
             everywhere: Vec::new(),
+            own: full::read_own(&text),
+            last_own: 0,
+            followed: Followed::default(),
             absent: read_members(&text),
             last: None,
             ours: None,
@@ -161,10 +171,14 @@ impl Local {
         self.board.sync(&seen)
     }
     /// Screen where `r` is, or the nearest one.
-    fn key_at(&self, r: Rect) -> Option<&str> {
+    pub(super) fn key_at(&self, r: Rect) -> Option<&str> {
         let full = Monitor::at_rect(r).full;
         let there = self.screens.iter().find(|k| k.monitor.full == full);
         there.or(self.screens.first()).map(|k| k.seen.key.as_str())
+    }
+    /// True if this Space was made for a full screen.
+    pub(super) fn is_own(&self, s: SpaceId) -> bool {
+        self.own.iter().any(|o| o.space == s)
     }
     /// Space on the screen where `r` is.
     fn shown_at(&self, r: Rect) -> Option<SpaceId> {
@@ -195,6 +209,9 @@ impl App {
                 self.take_stock();
                 self.arrange();
                 self.keep_local();
+                self.follow_full(win::foreground().root_owner());
+                // A full screen of the last run may be over.
+                self.arm_shared(Shared::Full, OBEY_MS * 4);
             }
             (false, true) => {
                 self.keep_local();
@@ -268,7 +285,7 @@ impl App {
             || self.local.as_ref().is_some_and(|l| l.away.iter().any(|a| a.win == w))
     }
 
-    fn is_member_away(&self, m: Member) -> bool {
+    pub(super) fn is_member_away(&self, m: Member) -> bool {
         match m {
             Member::Group(gid) => self.index(gid).is_some_and(|g| self.groups[g].away),
             Member::Window(w) => self.is_away(w),
@@ -283,7 +300,7 @@ impl App {
         }
     }
 
-    fn lead_of_member(&self, m: Member) -> Option<Win> {
+    pub(super) fn lead_of_member(&self, m: Member) -> Option<Win> {
         match m {
             Member::Group(gid) => self.index(gid).map(|g| self.groups[g].tabs.active()),
             Member::Window(w) => Some(w),
@@ -298,7 +315,7 @@ impl App {
     }
 
     /// Brings the board up to date: what closed leaves it, and what is visible belongs to the Space where it is.
-    fn take_stock(&mut self) {
+    pub(super) fn take_stock(&mut self) {
         let Some(mut l) = self.local.take() else { return };
         let gone = |m: Member| match m {
             Member::Group(gid) => self.index(gid).is_none(),
@@ -373,7 +390,7 @@ impl App {
     }
 
     /// Something to be said when a window is being moved: its place is unknown until it is released.
-    fn idle(&self) -> Result<(), String> {
+    pub(super) fn idle(&self) -> Result<(), String> {
         let held = self.drag.is_some() || self.guest.is_some() || (0..self.groups.len()).any(|g| self.is_busy(g));
         if held {
             Err("A window is being moved.".into())
@@ -396,6 +413,9 @@ impl App {
             return Err("This Space does not exist any more.".into());
         };
         l.board.show(space);
+        if l.is_own(space) {
+            l.last_own = space;
+        }
         self.arrange();
         self.keep_local();
         self.hold_front(&key, front);
@@ -414,7 +434,7 @@ impl App {
     }
 
     /// Puts the board into effect: first what comes, under what is there, then what leaves. The board is up to date.
-    fn arrange(&mut self) {
+    pub(super) fn arrange(&mut self) {
         let Some(l) = self.local.as_mut() else { return };
         l.tries = 0;
         let all: Vec<(Member, bool)> = l.board.members().iter().map(|&(m, s)| (m, l.board.is_shown(s))).collect();
@@ -437,10 +457,17 @@ impl App {
             };
             let own = matches!(m, Member::Window(_)).then(|| wins[0]);
             // The dialogs first: none is ever seen without its window.
-            for w in win::belongings(&wins).into_iter().chain(own).filter(|w| !w.minimized()) {
+            for w in win::belongings(&wins).into_iter().chain(own) {
+                if w.minimized() {
+                    // Already out of sight. Known here, so that opening it goes to its Space.
+                    if let Some(e) = w.snapshot().filter(|_| own == Some(w)) {
+                        alone.push(Away { win: w, home: e.normal, of: m, onto: None, asleep: true });
+                    }
+                    continue;
+                }
                 let on_its_way = self.local.iter().flat_map(|l| &l.back).find(|b| b.win == w).map(|b| b.home);
                 let Some(home) = on_its_way.or_else(|| w.rect().filter(|&r| Monitor::shows(r))) else { continue };
-                alone.push(Away { win: w, home, of: m, onto: None });
+                alone.push(Away { win: w, home, of: m, onto: None, asleep: false });
             }
         }
         let known = |e: &[Entry], w: Win| e.iter().any(|e| e.win == w);
@@ -457,7 +484,9 @@ impl App {
         alone.retain(|a| known(&self.journal.entries, a.win));
         let all = Monitor::all();
         for a in alone {
-            a.win.move_to(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
+            if !a.asleep {
+                a.win.move_to(parking_spot(a.home, Monitor::at_rect(a.home).full, &all));
+            }
             if let Some(l) = self.local.as_mut() {
                 l.back.retain(|b| b.win != a.win);
                 l.away.push(a);
@@ -522,6 +551,11 @@ impl App {
                 l.away.push(a);
                 continue;
             }
+            let mut a = a;
+            if let Some(r) = a.win.rect().filter(|&r| a.asleep && Monitor::shows(r)) {
+                a.home = r;
+            }
+            a.asleep = false;
             let edges = a.win.margins();
             let there = onto(edges.within(a.home));
             let onto = (there != edges.within(a.home)).then_some(there);
@@ -657,7 +691,7 @@ impl App {
                     continue;
                 }
                 if let (Some(home), Some(e)) = (w.rect().filter(|&r| Monitor::shows(r)), w.snapshot()) {
-                    found.push((Away { win: w, home, of: m, onto: None }, e));
+                    found.push((Away { win: w, home, of: m, onto: None, asleep: false }, e));
                 }
             }
         }
@@ -776,6 +810,9 @@ impl App {
         if matches!(m, Member::Window(_)) && real {
             self.fetch(w);
         }
+        if real {
+            self.follow_full(w);
+        }
         false
     }
 
@@ -822,7 +859,7 @@ impl App {
             if let Some(l) = self.local.as_mut() {
                 l.windows.push(id);
                 l.board.assign(Member::Window(w), space);
-                l.away.push(Away { win: w, home, of: Member::Window(w), onto: None });
+                l.away.push(Away { win: w, home, of: Member::Window(w), onto: None, asleep: false });
             }
             w.move_to(parking_spot(home, m.full, &Monitor::all()));
         }
@@ -910,6 +947,9 @@ impl App {
         let members = l.board.members().iter().filter_map(|&(m, s)| Some((saved(m)?, s)));
         let fixed = l.everywhere.iter().filter_map(|&m| Some((saved(m)?, 0)));
         members.chain(fixed).chain(l.absent.iter().copied()).for_each(|m| text += &member_line(m));
+        for o in l.own.iter().filter(|o| l.board.space(o.space).is_some()) {
+            text += &format!("full\t{}\t{}\n", o.space, o.from);
+        }
         if text == l.written {
             return;
         }
@@ -935,8 +975,12 @@ impl App {
         let l = self.local.as_ref()?;
         let id = l.board.space_of(m)?;
         let d = l.board.display_of(id)?;
-        let place = d.spaces.iter().position(|s| s.id == id)? + 1;
-        Some(OnScreen { place, shown: d.shown == id, name: d.spaces[place - 1].name.clone() })
+        // Those of the full screens come and go with them: a workspace does not know them.
+        let place = d.spaces.iter().filter(|s| !l.is_own(s.id)).position(|s| s.id == id)? + 1;
+        Some(OnScreen { place, shown: d.shown == id, name: l.board.space(id)?.name.clone() })
+    }
+    pub(super) fn is_full_space(&self, m: Member) -> bool {
+        self.local.as_ref().is_some_and(|l| l.board.space_of(m).is_some_and(|s| l.is_own(s)))
     }
 
     /// What the preview of a workspace says about it.
@@ -979,7 +1023,7 @@ impl App {
 
     /// A workspace is in place: each of its groups and windows goes to its Space, made if it is missing, and the screens
     /// show those that they showed.
-    pub(super) fn to_their_rooms(&mut self, rooms: Vec<(Win, Rect, OnScreen)>) {
+    pub(super) fn give_rooms(&mut self, rooms: Vec<(Win, Rect, OnScreen)>) {
         if self.local.is_none() || rooms.is_empty() {
             return;
         }
@@ -992,12 +1036,15 @@ impl App {
             let named = |l: &Local| {
                 let d = l.board.display(&key)?;
                 let same = d.spaces.iter().find(|s| !o.name.is_empty() && s.name == o.name);
-                same.or_else(|| d.spaces.get(o.place - 1).filter(|s| o.name.is_empty() || s.name.is_empty())).map(|s| s.id)
+                let mut lasting = d.spaces.iter().filter(|s| !l.is_own(s.id));
+                same.or_else(|| lasting.nth(o.place - 1).filter(|s| o.name.is_empty() || s.name.is_empty()))
+                    .map(|s| s.id)
             };
             let mut id = named(l);
             while id.is_none() {
                 // Those before it are made too, without a name: it keeps its place.
-                let last = l.board.display(&key).map_or(0, |d| d.spaces.len()) + 1 >= o.place;
+                let count = l.board.display(&key).map_or(0, |d| d.spaces.iter().filter(|s| !l.is_own(s.id)).count());
+                let last = count + 1 >= o.place;
                 let Some(made) = l.board.create(&key, if last { &o.name } else { "" }) else { break };
                 id = last.then_some(made);
             }
@@ -1014,11 +1061,9 @@ impl App {
                 show.push(id);
             }
         }
-        let linked = self.local.as_mut().map(|l| mem::replace(&mut l.board.linked, false));
         for id in show {
-            self.local.iter_mut().for_each(|l| drop(l.board.show(id)));
+            self.local.iter_mut().for_each(|l| l.board.show_alone(id));
         }
-        self.local.iter_mut().for_each(|l| l.board.linked = linked.unwrap_or(false));
         self.arrange();
         self.keep_local();
     }
@@ -1040,7 +1085,7 @@ impl App {
             let w = card.tabs[card.active].win;
             let m = card.gid.map_or(Member::Window(w), Member::Group);
             if let (Member::Window(_), Some(a)) = (m, l.away.iter().find(|a| a.win == w)) {
-                card.tabs[0].at = Some(a.home).filter(|_| !w.minimized());
+                card.tabs[0].at = (!w.minimized()).then_some(a.home);
             }
             let r = self.place_of(m).or(card.tabs[card.active].at);
             let there = l.board.space_of(m).or_else(|| r.and_then(|r| l.shown_at(r)));
@@ -1301,6 +1346,7 @@ impl App {
                 Ok(Outcome::Done)
             }
             Id::SpacesGoBack => self.spaces_go_back(),
+            Id::ToggleFull => self.toggle_full(&key),
             Id::ShowAllWindows => {
                 self.idle()?;
                 self.show_all();
@@ -1362,7 +1408,7 @@ impl App {
                 && l.away.iter().chain(&l.back).all(|a| a.win != w)
                 && let Some(home) = w.rect().filter(|&r| Monitor::shows(r))
             {
-                l.away.push(Away { win: w, home, of: m, onto: None });
+                l.away.push(Away { win: w, home, of: m, onto: None, asleep: false });
             }
         }
         l.everywhere.retain(|&e| e != m);
@@ -1462,7 +1508,8 @@ impl App {
             let f = l.screens.iter().find(|k| k.seen.key == d.key).map(|k| k.monitor.full).unwrap_or_default();
             let _ = writeln!(s, "screen {},{},{},{} shown={}", f.l, f.t, f.r, f.b, d.shown);
             for sp in &d.spaces {
-                let _ = writeln!(s, "screen-space {} home={} name={}", sp.id, sp.home.is_some(), sp.name);
+                let (home, full) = (sp.home.is_some(), l.is_own(sp.id));
+                let _ = writeln!(s, "screen-space {} home={home} full={full} name={}", sp.id, sp.name);
                 for m in l.board.members_of(sp.id) {
                     let (kind, n) = match m {
                         Member::Group(gid) => ("group", gid as isize),

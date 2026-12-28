@@ -1497,6 +1497,8 @@ fn main() {
         ("local-awkward", screens::awkward),
         ("local-mission", screens::mission_control),
         ("local-workspace", screens::in_workspace),
+        ("local-full", screens::full_screen),
+        ("local-machine", screens::machine),
         ("local-measure", screens::measure),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),

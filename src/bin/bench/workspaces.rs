@@ -8,7 +8,7 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
 };
 
 /// The same test window under another name: another application, for TabSpace.
-fn program(name: &str) -> PathBuf {
+pub fn program(name: &str) -> PathBuf {
     let to = exe(&format!("test-{name}.exe"));
     let same = |a: &fs::Metadata, b: &fs::Metadata| a.len() == b.len() && a.modified().ok() == b.modified().ok();
     let from = exe("test-window.exe");

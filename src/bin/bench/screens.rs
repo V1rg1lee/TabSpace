@@ -8,6 +8,7 @@ use super::reliability::write_settings;
 use super::thumbnails::{COLOR, FREEZE, tell};
 use super::*;
 use tabspace::model::geom::Rect;
+use tabspace::model::input::Binding;
 use tabspace::model::settings::Settings;
 use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, WM_CHAR, WM_DISPLAYCHANGE};
 
@@ -18,6 +19,8 @@ struct Room {
     screen: Rect,
     shown: bool,
     home: bool,
+    /// Made for a full screen.
+    full: bool,
     /// Number of the window or of the group.
     members: Vec<isize>,
 }
@@ -32,7 +35,8 @@ fn rooms() -> Vec<Room> {
             (screen, shown) = (rect(&word(1)), get("shown=").parse().unwrap_or(0));
         } else if l.starts_with("screen-space ") {
             let id = word(1).parse().unwrap_or(0);
-            out.push(Room { id, screen, shown: id == shown, home: get("home=") == "true", members: Vec::new() });
+            let (home, full) = (get("home=") == "true", get("full=") == "true");
+            out.push(Room { id, screen, shown: id == shown, home, full, members: Vec::new() });
         } else if let (true, Some(r)) = (l.starts_with("screen-member "), out.last_mut()) {
             r.members.push(word(2).parse().unwrap_or(0));
         }
@@ -199,6 +203,18 @@ pub fn switch() -> Check {
     ensure!(w[0].win.minimized(), "a minimized window was opened");
     w[0].win.unminimize();
     ensure!(until(|| at(w[0].win, home[0])), "minimized, then elsewhere");
+    // Opened from the taskbar while its Space is away: its screen goes there.
+    w[0].win.minimize();
+    ensure!(until(|| w[0].win.minimized()), "not minimized");
+    go(b)?;
+    w[0].win.unminimize();
+    win::claim_front();
+    w[0].win.activate();
+    ensure!(
+        until(|| room(a).is_ok_and(|r| r.shown) && at(w[0].win, home[0])),
+        "opened out of its Space: {:?}",
+        rooms()
+    );
     // A dialog leaves and comes back with its window.
     // SAFETY: message understood by our own test window.
     unsafe { PostMessageW(w[0].win.hwnd(), WM_CHAR, usize::from(b'!'), 0) };
@@ -664,8 +680,14 @@ pub fn in_workspace() -> Check {
     let frame = one()?.frame;
     let file = saved("workspace save Dev")?;
     let lines: Vec<&str> = file.lines().filter(|l| l.starts_with("screen-space")).collect();
-    ensure!(lines.len() == 3 && file.contains("2 shown") && file.contains("1 hidden") && file.contains("2 hidden"), "{lines:?}");
-    ensure!(!file.contains("\nframe = -3") && !file.contains("DISPLAY"), "a place outside the screens, or a screen named: {file}");
+    ensure!(
+        lines.len() == 3 && file.contains("2 shown") && file.contains("1 hidden") && file.contains("2 hidden"),
+        "{lines:?}"
+    );
+    ensure!(
+        !file.contains("\nframe = -3") && !file.contains("DISPLAY"),
+        "a place outside the screens, or a screen named: {file}"
+    );
     drop(app);
     pause(500);
 
@@ -703,5 +725,165 @@ pub fn in_workspace() -> Check {
     println!("    with these Spaces off: everything stays on screen");
     drop(app);
     let _ = a;
+    Ok(())
+}
+
+/// The Space made for a full screen, if there is one.
+fn full_room() -> Option<Room> {
+    rooms().into_iter().find(|r| r.full)
+}
+
+/// A full screen that stays gets a Space beside the others, on its screen only, and everything goes back when it ends.
+pub fn full_screen() -> Check {
+    use super::spaces::set_fullscreen;
+    use super::workspaces::open;
+    let [m, n] = two_screens()?;
+    let r = |m: &Monitor, dx: i32| (m.work.l + dx, m.work.t + 130, 480, 380);
+    let film = open("film", "Film", r(&m, 80));
+    let (other, far) = (window("Beside", &m, 700, 130, 1), window("Far", &n, 80, 130, 2));
+    let (home, beside, there) = (film.win.rect(), other.start, far.start);
+    let mut app = start(|s| s.screens.give_full("test-film.exe", true));
+    let (a, b) = second_space(&m)?;
+    asks(&["screen-spaces", "toggle-linked"])?;
+    film.win.activate();
+    ensure!(until(|| win::foreground() == film.win), "the film is not in front");
+    // Too short to count.
+    set_fullscreen(&film, true);
+    pause(450);
+    set_fullscreen(&film, false);
+    pause(1300);
+    ensure!(full_room().is_none() && at(other.win, beside), "a short full screen changed something: {:?}", rooms());
+    println!("    a short full screen changes nothing");
+
+    let whole = m.full;
+    let t = Instant::now();
+    set_fullscreen(&film, true);
+    ensure!(until(|| full_room().is_some() && out(other.win)), "no Space of its own: {:?}", rooms());
+    println!("    its own Space after {} ms", t.elapsed().as_millis());
+    let own = full_room().ok_or("no Space")?;
+    let order_ = on_screen(&m).iter().map(|r| r.id).collect::<Vec<_>>();
+    ensure!(own.shown && own.screen == m.full && order_ == [a, own.id, b], "at the wrong place: {order_:?}");
+    ensure!(film.win.rect() == Some(whole) && at(far.win, there), "the film moved, or the other screen changed");
+
+    // There and back: the picture still covers the screen, and the keyboard follows.
+    for _ in 0..3 {
+        asks(&["screen-spaces", "toggle-full"])?;
+        ensure!(until(|| out(film.win) && at(other.win, beside)), "the rest is not back: {:?}", rooms());
+        ensure!(until(|| win::foreground() != film.win), "the keyboard stayed with the film");
+        asks(&["screen-spaces", "toggle-full"])?;
+        ensure!(until(|| film.win.rect() == Some(whole) && out(other.win)), "the film is not back");
+        ensure!(until(|| win::foreground() == film.win), "the keyboard is elsewhere");
+    }
+    // Longer than the wait: nothing takes a Space that went away for a full screen that is over.
+    asks(&["screen-spaces", "toggle-full"])?;
+    pause(1300);
+    ensure!(full_room().is_some_and(|r| !r.shown), "its Space did not wait: {:?}", rooms());
+    println!("    there and back three times, still in full screen");
+
+    // Everything stops while it is away.
+    let _ = app.0.kill();
+    let _ = app.0.wait();
+    ensure!(
+        until(|| film.win.rect() == Some(whole) && at(other.win, beside)),
+        "not brought back: {:?}",
+        film.win.rect()
+    );
+    println!("    killed while it is away: the full screen is back on its screen");
+    let app = Instance::again();
+    ensure!(until(|| full_room().is_some()), "forgotten after the restart: {:?}", rooms());
+    go(own.id)?;
+    ensure!(until(|| win::foreground() == film.win && out(other.win)), "not in front after the restart");
+    set_fullscreen(&film, false);
+    ensure!(until(|| full_room().is_none() && at(other.win, beside)), "the Space did not end: {:?}", rooms());
+    ensure!(
+        film.win.rect() == home && room(a)?.shown && room(a)?.members.contains(&film.win.0),
+        "not back: {:?}",
+        rooms()
+    );
+    println!("    over: its Space goes away, everything at its place");
+
+    // Closed in full screen, with something else opened there meanwhile.
+    film.win.activate();
+    set_fullscreen(&film, true);
+    ensure!(until(|| full_room().is_some() && out(other.win)), "no Space the second time: {:?}", rooms());
+    let late = window("Late", &m, 300, 300, 3);
+    late.win.activate();
+    let own = full_room().ok_or("no Space")?.id;
+    ensure!(until(|| room(own).is_ok_and(|r| r.members.contains(&late.win.0))), "the new window is nowhere");
+    drop(film);
+    ensure!(until(|| full_room().is_none()), "closed, its Space stays: {:?}", rooms());
+    ensure!(until(|| at(other.win, beside) && !out(late.win)), "a window was lost with the Space");
+    println!("    closed in full screen: what was opened there is not lost");
+
+    // Another application does the same without being asked for.
+    set_fullscreen(&other, true);
+    pause(1500);
+    ensure!(full_room().is_none() && !out(late.win), "an application that was not chosen");
+    set_fullscreen(&other, false);
+    drop(app);
+    Ok(())
+}
+
+/// Not a virtual machine: a window of the bench with the name of one, which keeps the keyboard and the pointer as one does.
+pub fn machine() -> Check {
+    use super::spaces::set_fullscreen;
+    use super::workspaces::program;
+    const KEYS: &[u16] = &[VK_CONTROL, VK_MENU, 0x78]; // Ctrl+Alt+F9
+    const RIGHT_CTRL: u16 = 0xa3;
+    let [m, _] = two_screens()?;
+    let r = |dx: i32| (m.work.l + dx, m.work.t + 130, 480, 380);
+    let vm = TestWindow::with(&program("virtualboxvm"), "Guest", r(80), &["captures"]);
+    let host = window("Host", &m, 700, 130, 1);
+    let app = start(|s| {
+        s.screens.give_full("test-virtualboxvm.exe", true);
+        s.bind(Binding::parse("Ctrl+Alt+F9 screen-spaces.toggle-full").expect("a shortcut of the test"));
+    });
+    vm.win.activate();
+    ensure!(until(|| win::foreground() == vm.win), "the machine is not in front");
+    set_fullscreen(&vm, true);
+    ensure!(until(|| full_room().is_some() && out(host.win)), "no Space for the machine: {:?}", rooms());
+    ensure!(dump().contains("full=true name=VirtualBox"), "its Space has no name");
+    let captured = |w: &TestWindow, what: &str| {
+        let mut all = Vec::new();
+        until(|| {
+            all.extend(w.heard());
+            all.iter().any(|l| l == what)
+        })
+    };
+    ensure!(captured(&vm, "captured"), "the test is worth nothing: the keyboard is not captured");
+    // The honest part: captured, the shortcut goes to the guest.
+    keys(KEYS);
+    pause(500);
+    ensure!(full_room().is_some_and(|r| r.shown), "a captured shortcut reached TabSpace");
+    ensure!(vm.heard().iter().any(|l| l.starts_with("guest key")), "the key went nowhere");
+    println!("    keyboard captured: the shortcut goes to the guest, as expected");
+
+    let mut slow: Vec<u128> = Vec::new();
+    for i in 0..5 {
+        // As with VirtualBox: the release key, then the shortcut.
+        key_part(RIGHT_CTRL, true);
+        key_part(RIGHT_CTRL, false);
+        ensure!(captured(&vm, "released"), "{i}: not released");
+        let t = Instant::now();
+        keys(KEYS);
+        ensure!(until(|| out(vm.win) && !out(host.win) && win::foreground() == host.win), "{i}: the host is not back");
+        slow.push(t.elapsed().as_millis());
+        let t = Instant::now();
+        keys(KEYS);
+        ensure!(until(|| vm.win.rect() == Some(m.full) && win::foreground() == vm.win), "{i}: the machine is not back");
+        slow.push(t.elapsed().as_millis());
+        ensure!(captured(&vm, "captured"), "{i}: the machine did not take the keyboard again");
+    }
+    slow.sort_unstable();
+    println!("    released, then the shortcut: 10 changes, {} ms in the middle, {} ms at worst", slow[5], slow[9]);
+
+    // Another program can always ask, capture or not.
+    asks(&["screen-spaces", "toggle-full"])?;
+    ensure!(until(|| out(vm.win) && win::foreground() == host.win), "the command line did not free the user");
+    ensure!(captured(&vm, "released"), "the keyboard is still captured, out of sight");
+    println!("    the command line works during the capture, which ends with it");
+    drop(vm);
+    ensure!(until(|| full_room().is_none()), "its Space stays without it: {:?}", rooms());
+    drop(app);
     Ok(())
 }

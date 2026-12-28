@@ -26,6 +26,7 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetAsyncKeyState, GetKeyState, INPUT, INPUT_MOUSE, IsWindowEnabled, SendInput, VK_CONTROL, VK_LBUTTON, VK_LWIN,
     VK_MENU, VK_RBUTTON, VK_RWIN, VK_SHIFT,
 };
+use windows_sys::Win32::UI::Shell::{QUNS_RUNNING_D3D_FULL_SCREEN, SHQueryUserNotificationState};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumWindows, GA_ROOT, GA_ROOTOWNER, GCLP_HICON, GCLP_HICONSM, GUI_INMOVESIZE, GUITHREADINFO, GW_ENABLEDPOPUP,
     GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE, GWL_STYLE, GetAncestor, GetClassLongPtrW, GetClassNameW, GetCursorPos,
@@ -565,6 +566,14 @@ fn integrity(process: HANDLE) -> Option<u32> {
         let last = u32::from(*GetSidSubAuthorityCount(sid)).checked_sub(1)?;
         Some(*GetSidSubAuthority(sid, last))
     }
+}
+
+/// True while a game has a screen for itself alone. Windows does not say which window it is.
+pub fn exclusive_full_screen() -> bool {
+    let mut state = 0;
+    // SAFETY: Windows only writes one number into a variable of ours.
+    let read = unsafe { SHQueryUserNotificationState(&mut state) } >= 0;
+    read && state == QUNS_RUNNING_D3D_FULL_SCREEN
 }
 
 /// True if the process has more rights than we do: Windows will not let us move its windows.

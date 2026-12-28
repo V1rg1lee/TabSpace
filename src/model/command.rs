@@ -191,6 +191,7 @@ ids!(
     Everywhere,
     LinkScreens,
     SpacesGoBack,
+    ToggleFull,
     ShowAllWindows,
     ScreenSpaces,
     Workspaces,
@@ -499,6 +500,8 @@ pub const ALL: &[Command] = &{
         .words("independent monitor display together"),
     new(Id::SpacesGoBack, "screen-spaces.go-back", Spaces, "Take the Spaces back to their screen", "For a screen that is plugged in again: its Spaces waited on the main one.")
         .words("independent monitor display reconnect restore"),
+    new(Id::ToggleFull, "screen-spaces.toggle-full", Spaces, "Between the full screen and the rest", "Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.")
+        .words("independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen"),
     new(Id::ShowAllWindows, "screen-spaces.show-all", Spaces, "Show every window of the Spaces", "Brings back all that waits in another Space, until a screen changes again.")
         .words("independent monitor display emergency lost recover"),
     new(Id::ScreenSpaces, "settings.screen-spaces", Settings, "Spaces of the screens", "What belongs to them, and which screen the commands are for.")

@@ -279,6 +279,21 @@ impl<M: Copy + PartialEq> Board<M> {
         self.displays.iter_mut().find(|d| d.key == key)?.spaces.push(s);
         Some(id)
     }
+    /// New Space just after the one that the screen shows.
+    pub fn create_beside(&mut self, key: &str, name: &str) -> Option<SpaceId> {
+        let id = self.create(key, name)?;
+        let d = self.displays.iter_mut().find(|d| d.key == key)?;
+        let at = d.spaces.iter().position(|s| s.id == d.shown)? + 1;
+        let new = d.spaces.pop()?;
+        d.spaces.insert(at, new);
+        Some(id)
+    }
+    /// Same as [`Board::show`] for one screen, even if they are linked.
+    pub fn show_alone(&mut self, space: SpaceId) {
+        let linked = mem::replace(&mut self.linked, false);
+        self.show(space);
+        self.linked = linked;
+    }
     pub fn rename(&mut self, id: SpaceId, name: &str) -> bool {
         self.space_mut(id).map(|s| s.name = tidy(name)).is_some()
     }
@@ -394,6 +409,17 @@ mod tests {
     }
     fn shown(b: &Board<char>) -> Vec<SpaceId> {
         b.displays().map(|d| d.shown).collect()
+    }
+
+    #[test]
+    fn a_space_made_beside_is_shown_alone_even_if_the_screens_are_linked() {
+        let mut b = board();
+        b.linked = true;
+        let new = b.create_beside("A", "Film").expect("room");
+        assert_eq!(b.display("A").map(|d| d.spaces.iter().map(|s| s.id).collect::<Vec<_>>()), Some(vec![1, new, 3]));
+        b.show_alone(new);
+        assert_eq!(shown(&b), [new, 2]);
+        assert!(b.linked);
     }
 
     #[test]

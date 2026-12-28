@@ -16,6 +16,8 @@ pub(super) enum Change {
     Linked,
     /// The windows of this executable stay whatever the Space, or not.
     Leave(String, bool),
+    /// The full screen of this executable has a Space of its own, or not.
+    Full(String, bool),
 }
 
 impl App {
@@ -52,6 +54,13 @@ impl App {
             Some(Act::Show(Page::Staying)),
             Vec::new(),
         );
+        s.row(
+            "\u{e740}",
+            "Full screens with their own Space",
+            &if set.full().is_empty() { "None".to_owned() } else { n(set.full().len(), "application") },
+            Some(Act::Show(Page::FullScreens)),
+            Vec::new(),
+        );
         s.head("Screens");
         s.note("The commands are for the screen of:");
         s.buttons(vec![
@@ -72,15 +81,7 @@ impl App {
         s.title = "Applications that stay".into();
         s.detail = "Their windows are visible whatever the Space. In a group, they follow their group.".into();
         let set = &self.settings.screens;
-        let mut all: Vec<String> = set.apart().to_vec();
-        for w in win::applications().into_iter().filter(|w| isolation::may_touch(*w)) {
-            let Some(path) = win::process_path(w.owner_ids().0) else { continue };
-            let Some(name) = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_lowercase()) else { continue };
-            if !all.contains(&name) {
-                all.push(name);
-            }
-        }
-        all.sort();
+        let all = open_programs(set.apart());
         s.gap(6);
         for exe in all {
             let on = set.leaves(&exe);
@@ -89,6 +90,30 @@ impl App {
             s.toggle(on, &name, detail, Act::Screens(Change::Leave(exe, !on)));
         }
         s.note("Open an application first if it is not in the list.");
+        s.foot(Look::Button, "Back", Act::Back);
+    }
+
+    pub(super) fn full_page(&self, s: &mut Sheet<'_>) {
+        s.title = "Full screens with their own Space".into();
+        s.detail =
+            "In full screen for one second, the application gets a Space beside the others. It ends with it.".into();
+        let set = &self.settings.screens;
+        s.gap(6);
+        for exe in open_programs(set.full()) {
+            let on = set.gives_full(&exe);
+            let guest = full::guest_of(&exe);
+            let name = guest.map_or_else(|| shown_name(stem(&exe)), |g| g.name.to_owned());
+            let detail = match guest {
+                Some(g) => match g.release {
+                    Some(k) => format!("Another computer. If it holds the keyboard: {k}"),
+                    None => "Another computer. It may hold the keyboard".to_owned(),
+                },
+                None if on => "Has its own Space in full screen".to_owned(),
+                None => "Stays where it is in full screen".to_owned(),
+            };
+            s.toggle(on, &name, &detail, Act::Screens(Change::Full(exe, !on)));
+        }
+        s.note("Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.");
         s.foot(Look::Button, "Back", Act::Back);
     }
 
@@ -117,10 +142,29 @@ impl App {
                 self.screens_follow();
                 Ok(run::Outcome::Done)
             }
+            Change::Full(exe, on) => {
+                self.set(|s| s.screens.give_full(&exe, on));
+                self.full_changed();
+                Ok(run::Outcome::Done)
+            }
         };
         if let Err(why) = ran {
             self.say(&why);
         }
         self.refresh_manager();
     }
+}
+
+/// Executables of the windows that are open, after those of `listed`, sorted.
+fn open_programs(listed: &[String]) -> Vec<String> {
+    let mut all = listed.to_vec();
+    for w in win::applications().into_iter().filter(|w| isolation::may_touch(*w)) {
+        let Some(path) = win::process_path(w.owner_ids().0) else { continue };
+        let Some(name) = Path::new(&path).file_name().map(|n| n.to_string_lossy().to_lowercase()) else { continue };
+        if !all.contains(&name) {
+            all.push(name);
+        }
+    }
+    all.sort();
+    all
 }
