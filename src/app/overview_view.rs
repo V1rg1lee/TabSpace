@@ -31,8 +31,8 @@ const MINIS: usize = 8;
 #[derive(Debug)]
 pub(super) struct Shot {
     id: isize,
-    of: Win,
-    at: Rect,
+    pub of: Win,
+    pub at: Rect,
 }
 
 impl Drop for Shot {
@@ -44,19 +44,19 @@ impl Drop for Shot {
 
 impl Shot {
     /// `None` if the application keeps its content for itself, or if DWM refuses.
-    fn new(host: Win, of: Win) -> Option<Self> {
+    pub fn new(host: Win, of: Win) -> Option<Self> {
         let mut id = 0;
         // SAFETY: windows of Windows, checked by the call; `id` is valid for writing.
         let ok = card::may_show(of) && unsafe { DwmRegisterThumbnail(host.hwnd(), of.hwnd(), &mut id) } >= 0;
         ok.then_some(Self { id, of, at: Rect::default() })
     }
-    fn size(&self) -> Option<(i32, i32)> {
+    pub fn size(&self) -> Option<(i32, i32)> {
         let mut s = SIZE::default();
         // SAFETY: image registered by `new`; `s` is valid for writing.
         let ok = unsafe { DwmQueryThumbnailSourceSize(self.id, &mut s) } >= 0;
         (ok && s.cx > 0 && s.cy > 0).then_some((s.cx, s.cy))
     }
-    fn show(&self, opacity: u8) {
+    pub fn show(&self, opacity: u8) {
         let r = self.at;
         let p = DWM_THUMBNAIL_PROPERTIES {
             dwFlags: DWM_TNP_RECTDESTINATION | DWM_TNP_VISIBLE | DWM_TNP_OPACITY,
@@ -457,9 +457,9 @@ impl Overview {
         let line = Rect::new(r.l + s(14), r.t + s(8), r.r - s(14), r.t + s(36));
         let (name, side, l) = if card.gid.is_some() {
             let mut l = line.l;
-            if let Some(e) = card.emblem {
+            if let Some(sign) = &card.sign {
                 let ink = card.tint.map_or(th.text, |t| t.rgb(th.is_dark()));
-                c.text(e.glyph(), Rect { r: l + s(16), ..line }, Face::Symbol, Align::Center, ink);
+                sign.draw(c, reg, Rect { r: l + s(16), ..line }, s(16), ink);
                 l += s(24);
             }
             (card.name.as_str(), format!("{} tabs", card.tabs.len()), l)
@@ -542,7 +542,7 @@ impl Overview {
 }
 
 /// Rounded rectangle with a border of `width` pixels.
-fn framed(c: &mut Canvas, r: Rect, radius: i32, edge: u32, inside: u32, width: i32) {
+pub(super) fn framed(c: &mut Canvas, r: Rect, radius: i32, edge: u32, inside: u32, width: i32) {
     c.fill(r, radius, radius, edge);
     let r = Rect::new(r.l + width, r.t + width, r.r - width, r.b - width);
     let radius = (radius - width).max(0);

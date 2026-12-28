@@ -59,7 +59,9 @@ mod pointing;
 mod reliability;
 mod shortcuts;
 mod spaces;
+mod switching;
 mod tabs;
+mod taskbars;
 mod thumbnails;
 mod workspaces;
 
@@ -1355,6 +1357,7 @@ fn main() {
         ("drag-cancel", dragging::drag_cancelled),
         ("drag-change", dragging::drag_and_change),
         ("drag-edges", dragging::docked_and_back),
+        ("drag-density", dragging::density),
         ("drag-app-dies", dragging::drag_and_die),
         ("drag-crash", dragging::drag_and_crash),
         ("drag-double-crash", dragging::drag_and_double_crash),
@@ -1395,6 +1398,24 @@ fn main() {
         ("palette", commanding::palette_keys),
         ("palette-spaces", commanding::palette_spaces),
         ("palette-lasting", commanding::palette_lasting),
+        ("switcher", switching::keyboard_only),
+        ("switcher-mouse", switching::mouse_and_closing),
+        ("switcher-groups", switching::groups_in_order),
+        ("switcher-spaces", switching::over_spaces),
+        ("switcher-screens", switching::over_screens),
+        ("switcher-lasting", switching::lasting),
+        ("alt-tab", switching::alt_tab_taken),
+        ("alt-tab-left", switching::alt_tab_left),
+        ("alt-tab-crash", switching::alt_tab_crash),
+        ("taskbar", taskbars::one_button),
+        ("taskbar-merge", taskbars::merged_and_closed),
+        ("taskbar-crash", taskbars::crash),
+        ("taskbar-refused", taskbars::refused),
+        ("taskbar-others", taskbars::others),
+        ("taskbar-spaces", taskbars::over_spaces),
+        ("group-icon", taskbars::pictures),
+        ("taskbar-show", taskbars::show),
+        ("taskbar-cost", taskbars::cost),
         ("command-line", commanding::command_line),
         ("shortcut-manager", shortcuts::manage),
         ("shortcut-targets", shortcuts::targets),
@@ -1429,6 +1450,8 @@ fn main() {
         ("rules-manager", workspaces::rules_managed),
         ("demo", demo::demo),
         ("demo-tabs", demo::demo_tabs),
+        ("integration-cost", switching::integration_cost),
+        ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),
         ("space-apps", spaces::applications),
         ("isolation", reliability::isolation_holds),

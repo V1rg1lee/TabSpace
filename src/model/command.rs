@@ -139,6 +139,10 @@ ids!(
     CloseOthers,
     NewGroup,
     ActivateGroup,
+    LastGroup,
+    TaskbarGroup,
+    NextGroup,
+    PreviousGroup,
     AddWindows,
     OpenInGroup,
     RenameGroup,
@@ -147,6 +151,7 @@ ids!(
     GroupToNewSpace,
     OnTop,
     ColorGroup,
+    GroupIcon,
     Dissolve,
     Reform,
     NextSpace,
@@ -164,6 +169,7 @@ ids!(
     PauseRules,
     MissionControl,
     Palette,
+    Switcher,
     MinimizeGroup,
     MaximizeGroup,
     ShowDesktop,
@@ -176,6 +182,10 @@ ids!(
     Shortcuts,
     Inputs,
     HoldInputs,
+    Integration,
+    ToggleAltTab,
+    ToggleTaskbar,
+    NoIntegration,
     ForgetRecent,
     Quit,
 );
@@ -280,6 +290,23 @@ const PLACES: Takes = Takes::Word(&[
     ("left", "On the left"),
     ("right", "On the right"),
 ]);
+const PICTURES: Takes = Takes::Word(&[
+    ("none", "No icon"),
+    ("active", "The application in front"),
+    ("application", "The present application, whichever is in front"),
+    ("tabspace", "TabSpace"),
+    ("work", "Work"),
+    ("code", "Code"),
+    ("web", "Web"),
+    ("mail", "Mail"),
+    ("files", "Files"),
+    ("music", "Music"),
+    ("game", "Game"),
+    ("study", "Study"),
+    ("star", "Star"),
+    ("home", "Home"),
+    ("file", "An icon file\u{2026}"),
+]);
 const DENSITIES: Takes = Takes::Word(&[
     ("default", "Same as the other bars"),
     ("normal", "Normal"),
@@ -343,6 +370,14 @@ pub const ALL: &[Command] = &{
         .words("create merge windows picker").key("new-group", "Ctrl+Alt+G"),
     new(Id::ActivateGroup, "groups.activate", Groups, "Go to a group", "Brings a group to the front, in any Space.")
         .words("switch find").takes(Takes::Group),
+    new(Id::LastGroup, "groups.last-used", Groups, "Go to the last group", "Goes back to the group in use before this one.")
+        .words("previous recent back toggle"),
+    new(Id::TaskbarGroup, "groups.toggle-taskbar-grouping", Groups, "One taskbar button for the group, or one per window", "Only for this group, whatever the settings say.")
+        .words("explorer combine").needs(Needs::Group),
+    new(Id::NextGroup, "switcher.next-group", Navigation, "Next group", "Goes through the groups, always in the same order.")
+        .words("cycle forward"),
+    new(Id::PreviousGroup, "switcher.previous-group", Navigation, "Previous group", "Goes through the groups the other way.")
+        .words("cycle back"),
     new(Id::AddWindows, "groups.add-windows", Groups, "Add windows to the group", "Opens the list of the windows that can join this group.")
         .words("picker").needs(Needs::Group),
     new(Id::OpenInGroup, "groups.open-application", Groups, "Open an application in the group", "Starts an application whose window becomes a tab.")
@@ -359,6 +394,8 @@ pub const ALL: &[Command] = &{
         .words("always pin above topmost").needs(Needs::Group),
     new(Id::ColorGroup, "groups.color", Groups, "Color the group", "Gives a color to this group.")
         .words("tint").takes(COLORS).needs(Needs::Group),
+    new(Id::GroupIcon, "groups.set-icon", Groups, "Icon of the group", "Shown in the bar, the switcher, Mission Control, the palette and the taskbar.")
+        .words("picture emblem logo").takes(PICTURES).needs(Needs::Group),
     new(Id::Dissolve, "groups.dissolve", Groups, "Dissolve the group", "Every tab becomes an independent window again. Nothing is closed.")
         .words("ungroup separate").needs(Needs::Group).undone_by(Id::Reform),
     new(Id::Reform, "groups.restore-dissolved", Groups, "Restore the last dissolved group", "Puts together again the windows that are still open.")
@@ -396,6 +433,8 @@ pub const ALL: &[Command] = &{
         .words("overview expose search").key("mission-control", "Ctrl+Alt+M"),
     new(Id::Palette, "palette.open", Navigation, "Command palette", "Finds commands, tabs, groups, Spaces and workspaces.")
         .words("search find run").key("palette", "Ctrl+Alt+P"),
+    new(Id::Switcher, "switcher.open", Navigation, "Switcher", "Goes to a group or a window, the last used first.")
+        .words("alt tab recent windows").key("switcher", "Ctrl+Alt+S"),
 
     new(Id::MinimizeGroup, "windows.minimize-group", Windows, "Minimize the group", "Minimizes the group with all its tabs.")
         .words("hide").needs(Needs::Group),
@@ -423,6 +462,14 @@ pub const ALL: &[Command] = &{
         .words("mouse hot options preferences"),
     new(Id::HoldInputs, "settings.pause-inputs", Settings, "Pause or resume corners, edges and gestures", "They do nothing until you resume them, or restart TabSpace.")
         .words("mouse stop suspend"),
+    new(Id::Integration, "settings.integration", Settings, "Switcher and Windows", "Settings of the switcher, and what TabSpace takes over from Windows.")
+        .words("alt tab taskbar options preferences"),
+    new(Id::ToggleAltTab, "settings.toggle-alt-tab", Settings, "Give Alt+Tab to TabSpace, or back to Windows", "With TabSpace, Alt+Tab goes through the groups.")
+        .words("switcher keyboard replace"),
+    new(Id::ToggleTaskbar, "settings.toggle-taskbar", Settings, "One taskbar button per group, or per window", "Applies to every group that has no choice of its own.")
+        .words("explorer grouping combine"),
+    new(Id::NoIntegration, "settings.reset-integration", Settings, "Give everything back to Windows", "Alt+Tab and the taskbar are as without TabSpace. Groups and workspaces stay.")
+        .words("disable stop taskbar alt tab"),
 
     new(Id::ForgetRecent, "application.forget-recent", Application, "Forget the recent commands", "Empties the list of the commands last used in the palette.")
         .words("clear history privacy"),
@@ -625,8 +672,8 @@ mod tests {
             assert!(!s.key.is_digit(), "{}: AltGr types something there on many keyboards", c.name);
             seen.push(s);
         }
-        // The nine of 0.5.1, and the palette. Another one would be taken away from every application.
-        assert_eq!(seen.len(), 10);
+        // The nine of 0.5.1, the palette and the switcher. Another one would be taken away from every application.
+        assert_eq!(seen.len(), 11);
     }
 
     trait Digit {

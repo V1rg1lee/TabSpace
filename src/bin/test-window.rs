@@ -1,19 +1,20 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [late=MS] [asks] [takes] [drags=FILE] [class=NAME]`
+//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [drags=FILE] [class=NAME]`
 //!
 //! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
 //! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
 
 use std::ffi::c_void;
 use std::path::Path;
-use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Mutex, OnceLock, PoisonError};
 use std::time::Duration;
 use std::{env, ptr};
+use tabspace::model::geom::Rect;
 use tabspace::platform::dropping::{self, COPIED, Carried};
-use tabspace::platform::window::{Win, wide};
+use tabspace::platform::window::{Monitor, Win, wide};
 use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows_sys::Win32::Graphics::Gdi::{
     BeginPaint, COLOR_WINDOW, CreateSolidBrush, EndPaint, FillRect, InvalidateRect, PAINTSTRUCT,
@@ -22,12 +23,13 @@ use windows_sys::Win32::System::Ole::OleInitialize;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::Shell::{ExtractIconW, ILCreateFromPathW, ILFree, SHCreateDataObject, SHDoDragDrop};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, FindWindowW, GetClientRect, GetMessageW,
-    GetWindowRect, HTCAPTION, HTCLIENT, IDC_ARROW, IDOK, IsIconic, LoadCursorW, MB_OK, MB_OKCANCEL, MINMAXINFO, MSG,
-    MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED, SWP_NOACTIVATE, SWP_NOZORDER,
-    SetForegroundWindow, SetTimer, SetWindowDisplayAffinity, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_CLOSE,
-    WM_DESTROY, WM_DPICHANGED, WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_MOUSEWHEEL, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT,
-    WM_SIZE, WM_TIMER, WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU,
+    CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, FindWindowW, GWL_STYLE, GetClientRect,
+    GetMessageW, GetWindowLongPtrW, GetWindowRect, HTCAPTION, HTCLIENT, IDC_ARROW, IDOK, IsIconic, LoadCursorW, MB_OK,
+    MB_OKCANCEL, MINMAXINFO, MSG, MessageBoxW, PostQuitMessage, RegisterClassW, SIZE_MINIMIZED, SIZE_RESTORED,
+    SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOZORDER, SetForegroundWindow, SetTimer, SetWindowDisplayAffinity,
+    SetWindowLongPtrW, SetWindowPos, TranslateMessage, WM_APP, WM_CHAR, WM_CLOSE, WM_DESTROY, WM_DPICHANGED,
+    WM_GETMINMAXINFO, WM_LBUTTONDOWN, WM_MOUSEWHEEL, WM_NCCALCSIZE, WM_NCHITTEST, WM_PAINT, WM_SIZE, WM_TIMER,
+    WM_WINDOWPOSCHANGED, WNDCLASSW, WS_CAPTION, WS_MINIMIZEBOX, WS_OVERLAPPEDWINDOW, WS_SYSMENU, WS_THICKFRAME,
     WS_VISIBLE,
 };
 use windows_sys::core::GUID;
@@ -41,6 +43,9 @@ struct Options {
     slow: u64,
     /// Milliseconds spent on every move, as a busy application does.
     heavy: u64,
+    /// Step, in milliseconds, of the time it takes to follow a new density: until then it is where it was asked to be,
+    /// with the old size.
+    dpi_late: u64,
     /// Work done once minimized, before Windows can announce it.
     late: u64,
     /// Asks a question before closing, as with an unsaved document.
@@ -54,6 +59,8 @@ const HANG: u32 = WM_APP + 7;
 const COLOR: u32 = WM_APP + 8;
 /// Whether other programs may see the content, as for a protected video: 0, or a value of `SetWindowDisplayAffinity`.
 const PROTECT: u32 = WM_APP + 9;
+/// The bench asks for a full screen, `w` not 0, or for the end of it. Done by the window itself, as a film does.
+const FULL: u32 = WM_APP + 10;
 
 static PAPER: AtomicU32 = AtomicU32::new(0);
 
@@ -111,6 +118,10 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 return if hit == HTCLIENT as LRESULT && y < 30 { HTCAPTION as LRESULT } else { hit };
             }
             WM_DPICHANGED => {
+                // Longer each time, there and back, then from the start again: no moment is left out.
+                static TIMES: AtomicU32 = AtomicU32::new(0);
+                let n = u64::from(TIMES.fetch_add(1, Ordering::Relaxed) / 2 % 8);
+                std::thread::sleep(std::time::Duration::from_millis(o.dpi_late * n));
                 let r = &*(l as *const RECT);
                 SetWindowPos(
                     h,
@@ -150,6 +161,10 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 InvalidateRect(h, ptr::null(), 0);
             }
             PROTECT => println!("protected {}", SetWindowDisplayAffinity(h, w as u32)),
+            FULL => {
+                full_screen(h, w != 0);
+                return 1;
+            }
             WM_DESTROY => PostQuitMessage(0),
             WM_TIMER => {
                 DestroyWindow(h);
@@ -157,6 +172,30 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
             _ => {}
         }
         DefWindowProcW(h, m, w, l)
+    }
+}
+
+/// Takes the whole screen without a frame, or goes back.
+///
+/// # Safety
+/// `h` is a window of this thread.
+unsafe fn full_screen(h: HWND, on: bool) {
+    static BEFORE: Mutex<Option<Rect>> = Mutex::new(None);
+    let mut before = BEFORE.lock().unwrap_or_else(PoisonError::into_inner);
+    let to = if on {
+        *before = Win::from_hwnd(h).rect();
+        before.map(|r| Monitor::at_rect(r).full)
+    } else {
+        before.take()
+    };
+    let Some(r) = to else { return };
+    let frame = (WS_CAPTION | WS_THICKFRAME) as isize;
+    // SAFETY: window of this thread, no pointer is given.
+    unsafe {
+        let style = GetWindowLongPtrW(h, GWL_STYLE);
+        SetWindowLongPtrW(h, GWL_STYLE, if on { style & !frame } else { style | frame });
+        let flags = SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED;
+        SetWindowPos(h, ptr::null_mut(), r.l, r.t, r.w(), r.h(), flags);
     }
 }
 
@@ -230,7 +269,7 @@ fn main() {
     }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [asks] [takes] [drags=FILE] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [drags=FILE] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -244,6 +283,7 @@ fn main() {
         asks: has("asks"),
         drags: flags.iter().find_map(|x| x.strip_prefix("drags=")).map(str::to_owned),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
+        dpi_late: flags.iter().find_map(|x| x.strip_prefix("dpi-late=")?.parse().ok()).unwrap_or(0),
         late: flags.iter().find_map(|x| x.strip_prefix("late=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),
     };

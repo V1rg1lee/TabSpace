@@ -216,6 +216,22 @@ their own thread, because a busy window delayed every key). TabSpace has no keyb
 Split View exists in stable (`SplitViewChrome.fs`) and is studied for 0.5.4. The replacement of Alt+Tab is studied for 0.5.3;
 issue [235](https://github.com/leafOfTree/WindowTabs/issues/235) shows that it can open by accident.
 
+## Integration with Windows (0.5.3)
+
+Read again in stable (`d4f822f`) and in beta `v2026.12.24-beta.2` (`db109e3031344c7b2939b1756194c8f9a1ac37e2`). The whole study, with what was tried, is
+in [windows-integration.md](windows-integration.md).
+
+| | WindowTabs | TabSpace 0.5.3 |
+|---|---|---|
+| Taskbar button of a group | `GroupPlugins/SuperBarPlugin.fs`: a stand-in window (`TaskBarButton`), one more per tab (`RegisterTab`), the real windows taken out (`DeleteTab`) and owned by these (`GWLP_HWNDPARENT`) | the windows share an identifier of the taskbar; Windows groups them |
+| If the program is killed | the windows have no button until WindowTabs runs again. `docs/architecture.md`: "needs no recovery file" | written in the journal; guardian, next start or `restore` |
+| Click on the button | the active tab | the previews of Windows |
+| Alt+Tab | `TaskSwitch.fs`: permanent keyboard hook when the option is on | the same means, off by default, and a switcher with its own shortcut that needs no hook |
+| Snap by the keyboard | `TaskbarSnap.fs`: needed by the ownership | nothing needed |
+
+Issues that decided: 10 (grouped windows on every desktop), 84 (combining does not work), 235 (native switcher still appears, or wrong screen),
+260 (mixed densities).
+
 ## Defects reported there, and what they teach
 
 | Report | Subject | Consequence here |

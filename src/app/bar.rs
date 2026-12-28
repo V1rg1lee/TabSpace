@@ -3,7 +3,7 @@
 
 use super::*;
 use crate::model::bar::{Contents, LINE, reveal};
-use crate::model::look::{Emblem, Tint};
+use crate::model::look::Tint;
 use crate::model::selection::Pick;
 use crate::model::settings::CloseButton;
 use crate::platform::gfx::mix;
@@ -34,6 +34,8 @@ pub(super) struct Drawn {
     square: bool,
     name: String,
     look: Look,
+    /// Its picture, as it can be shown now.
+    sign: Option<Sign>,
     first: usize,
     mark: Option<usize>,
     /// Tabs being carried away.
@@ -76,8 +78,8 @@ impl Group {
     /// Width taken by the name and the icon, if the group has one of them.
     pub(super) fn name_width(&self) -> Option<i32> {
         let (strip, dpi) = self.strip();
-        let c = self.canvas.as_ref().filter(|_| !self.name.is_empty() || self.look.emblem.is_some())?;
-        let icon = if self.look.emblem.is_some() { scale(18, dpi) } else { 0 };
+        let c = self.canvas.as_ref().filter(|_| !self.name.is_empty() || self.look.picture.is_some())?;
+        let icon = if self.look.picture.is_some() { scale(20, dpi) } else { 0 };
         Some((c.measure(&self.name, Face::Strong) + icon + scale(20, dpi)).min(strip.w() / 4))
     }
     pub(super) fn layout(&self) -> BarLayout {
@@ -228,6 +230,7 @@ impl App {
                 chosen: self.selected.contains(win),
             })
             .collect();
+        let sign = self.sign_of(g);
         let gr = &mut self.groups[g];
         let (strip, dpi) = gr.strip();
         let active = gr.tabs.active_index();
@@ -253,6 +256,7 @@ impl App {
             square: gr.maximized.is_some(),
             name: gr.name.clone(),
             look: gr.look.clone(),
+            sign,
             first: gr.first,
             mark: gr.mark,
             lifted,
@@ -268,7 +272,7 @@ impl App {
         let icons: Vec<Option<&icon::Icon>> =
             face.tabs.iter().map(|t| self.reg.get(t.win).and_then(|m| m.icon.as_ref())).collect();
         let Some(c) = gr.canvas.as_mut() else { return };
-        let mut pen = Pen { c, th, dpi, strip, face: &face };
+        let mut pen = Pen { c, th, dpi, strip, face: &face, reg: &self.reg };
         if gr.stance.hiding == Hiding::Always && !gr.out {
             pen.line();
         } else {
@@ -495,6 +499,7 @@ struct Pen<'a> {
     dpi: u32,
     strip: Rect,
     face: &'a Drawn,
+    reg: &'a Registry,
 }
 
 impl Pen<'_> {
@@ -608,17 +613,18 @@ impl Pen<'_> {
         let cell = self.cell(r);
         if r.w() < self.s(60) && face.stance.side.vertical() {
             // No room for a name: its icon, or its first letter.
-            return match (face.look.emblem.map(Emblem::glyph), face.name.chars().next()) {
-                (Some(g), _) => self.c.text(g, cell, Face::Symbol, Align::Center, ink),
+            return match (&face.sign, face.name.chars().next()) {
+                (Some(sign), _) => sign.draw(self.c, self.reg, cell, self.s(16), ink),
                 (None, Some(c)) => self.c.text(&c.to_uppercase().to_string(), cell, Face::Strong, Align::Center, ink),
                 _ => {}
             };
         }
         let mut inner = Rect::new(cell.l + self.s(10), cell.t, cell.r - self.s(6), cell.b);
-        if let Some(e) = face.look.emblem {
-            let w = self.s(14);
-            self.c.text(e.glyph(), Rect { r: inner.l + w, ..inner }, Face::Symbol, Align::Center, ink);
-            inner.l += self.s(18);
+        if face.look.picture.is_some() {
+            if let Some(sign) = &face.sign {
+                sign.draw(self.c, self.reg, Rect { r: inner.l + self.s(16), ..inner }, self.s(16), ink);
+            }
+            inner.l += self.s(20);
         }
         self.c.text(&face.name, inner, Face::Strong, Align::Left, ink);
     }

@@ -52,7 +52,12 @@ and 1280×1024 at 96 dpi.
 | Light and dark theme, accent color | verified by eye on test windows, normal and compact bar; theme change while running: **not verified** |
 | Start menu or notification in front | verified, but the Start menu keeps the keyboard about once in ten runs |
 | High contrast | **not verified** |
-| Alt+Tab, taskbar, Task View | show each window of the group; choosing a window activates its tab. The documented functions do not let a program group the windows of others there |
+| Task View, and Alt+Tab as long as its option is off | show each window of the group; choosing a window activates its tab |
+| Switcher | verified: keyboard, mouse, several Spaces, two screens of 120 and 96 dpi, windows that close while it is open (`switcher`, `switcher-*`) |
+| Alt+Tab given to TabSpace | verified with injected keys: next, back, short press, tabs, Escape, mouse, no key left held, TabSpace stuck or killed in the middle (`alt-tab`, `alt-tab-left`, `alt-tab-crash`) |
+| Alt+Tab left to Windows | verified: full screen, application left alone. Remote desktop, virtual machine, game in exclusive full screen, program run as administrator, other programs with a hook of their own, lock and unlock: programmed or left to Windows, **not verified** |
+| One button in the taskbar for a group | verified: the properties by the scenarios `taskbar-*`; the real button, its name, icon and number of windows on the main taskbar of Windows. A click by hand on it and its images, the taskbar of a second screen, buttons never combined, high contrast: **not verified** |
+| Other taskbars and docks | RustyFiles gives nothing to read to a test. What it shows for a group: **not verified** |
 | Narrator | the bar has a text (group, tab in use, title); the tabs are not separate elements. Reading aloud: **not verified** |
 | Touch screen, pen | **not verified** |
 | Real restart of Windows | **not verified**; simulated by ending the session and replacing the windows |
@@ -70,7 +75,7 @@ and 1280×1024 at 96 dpi.
 | Application that starts through another program (launcher, update) | its window is recognized if the program has the right name; otherwise reported as missing. **Not verified** |
 | Two screens of 3440×1440 and 1920×1080, 96 dpi both | verified, places exact to the pixel |
 | Screen gone, other resolution, other density, impossible numbers | verified with altered files: always inside a real work area. No screen was unplugged |
-| Mixed densities | verified on real screens of 120 and 96 dpi (`workspace-screens`), after a defect fixed in 0.5.2 |
+| Mixed densities | verified on real screens of 120 and 96 dpi (`workspace-screens`, `drag-density`), also with an application slow to follow, after defects fixed in 0.5.2 and 0.5.3 |
 | DisplayLink, laptop screen alone | **not verified** |
 | Rules: group, Space, new Space, full screen, window held by the mouse, detached, dissolved | verified with test windows |
 | Rules with real applications in daily use | **not verified** |

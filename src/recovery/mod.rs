@@ -1,20 +1,32 @@
 //! Recovery: journal written before any change, windows put back after an abnormal end.
 
 pub mod diary;
+pub mod dressed;
 pub mod isolation;
 pub mod journal;
 pub mod legacy;
 
+use crate::platform::taskbar::{self, After};
 use crate::platform::window::{self as win, Win};
 use crate::spaces::Helper;
 use diary::Diary;
+use dressed::Dressed;
 use journal::{Journal, journal_path, state_dir};
 
 /// Returns each window to its original place and state, then to its virtual desktop.
 ///
-/// The order matters: the first part uses only documented calls and succeeds even if Explorer is stopped.
-pub fn recover(journal: &Journal, diary: &Diary) -> usize {
+/// The order matters: the first parts use only documented calls and succeed even if Explorer is stopped.
+///
+/// Gives the number of windows returned, and the records of the taskbar that must be tried again.
+#[must_use]
+pub fn recover(journal: &Journal, diary: &Diary) -> (usize, Vec<Dressed>) {
     let n = win::restore_all(&journal.entries);
+    let left: Vec<Dressed> =
+        journal.taskbar.iter().filter(|d| taskbar::undress(d) == After::Refused).cloned().collect();
+    if !journal.taskbar.is_empty() {
+        let back = journal.taskbar.len() - left.len();
+        diary.note(&format!("taskbar: {back} window(s) out of {} have their own button again", journal.taskbar.len()));
+    }
     if !journal.entries.is_empty() {
         diary.note(&format!("{n} window(s) returned out of {}", journal.entries.len()));
     }
@@ -30,7 +42,7 @@ pub fn recover(journal: &Journal, diary: &Diary) -> usize {
             diary.note("virtual desktops: a desktop created by TabSpace could not be removed");
         }
     }
-    n
+    (n, left)
 }
 
 /// Returns the windows left behind by an abnormal end, of this version or of 0.1.0. Gives their number.
@@ -51,9 +63,9 @@ pub fn replay(written_by: Option<u32>) -> usize {
         return 0;
     }
     diary.note("abnormal end detected, putting the windows back");
-    let n = recover(&j, &diary);
+    let (n, taskbar) = recover(&j, &diary);
     // On failure the journal will be replayed at the next start, without danger.
-    if let Err(e) = Journal::default().save(&journal_path()) {
+    if let Err(e) = (Journal { taskbar, ..Journal::default() }).save(&journal_path()) {
         diary.note(&format!("recovery journal cannot be erased: {e}"));
     }
     n

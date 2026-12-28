@@ -4,7 +4,7 @@ use super::*;
 use crate::platform::window::Identity;
 use std::io::{self, ErrorKind};
 
-fn session_path() -> PathBuf {
+pub(super) fn session_path() -> PathBuf {
     state_dir().join("groups.txt")
 }
 fn settings_path() -> PathBuf {
@@ -87,6 +87,7 @@ impl App {
         if self.ending {
             return;
         }
+        self.mind_taskbar();
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
         all.extend(self.waiting.iter().filter(|a| a.gid.is_none()).map(|a| a.saved().clone()));
         let same = all.len() == self.written.len()

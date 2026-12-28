@@ -1,33 +1,47 @@
-# Status on 27 December 2026, version 0.5.2
+# Status on 28 December 2026, version 0.5.3
 
 ## In short
 
-TabSpace can be **tried daily**, keeping the P1 items below in mind. New: every action has a name, and is reached by a shortcut, a palette, a menu, the command line, a corner of
-the screen, the wheel or a gesture. Guides: [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
+TabSpace can be **tried daily**, keeping the P1 items below in mind. New: a switcher that knows the groups, and, only if you
+ask for them, Alt+Tab and one taskbar button for a group. Guides: [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
 [Ready for an alpha?](READINESS.md).
 
-**0.5.2 is an incompletely validated candidate.** The complete series ran on a first optimized executable. It led to one correction of the product, and the owner decided not to run it a
-second time. The delivered executable (1,340,928 bytes, SHA-256 `1abc2eb81b23636c4b3e904b33486bbbb9e43c18b532e94a8c69c986ce1413f9`) went through a sample.
+**0.5.3 was validated on the very executables that are delivered**: `tabspace.exe`, 1,461,248 bytes, SHA-256 `ea19a1c044f65f441b74c79091979de5434db39da47dc8227296f6d22b7b787d`;
+`tabspace-cli.exe`, SHA-256 `84f5a4bb13787993b6b1235efdfe0c0221990d43bd703cdfa91073c343c9d617`.
 
-| Check | On which executable | Result |
-|---|---|---|
-| Format, Clippy, unit tests | source of the delivered one | passed, 174 tests |
-| Complete series, 138 scenarios | **the first one** | 132 passed, 6 failed, again when run alone |
-| The six that failed, once corrected | delivered | passed |
-| 13 more, about groups dragged by their bar, forced stops and screens | delivered | passed |
-| The 119 others | delivered | **not run** |
-| Endurance with Firefox, VS Code and Calculator | delivered | one pass, 86 actions, 3 forced stops, no window lost (three passes for 0.5.1) |
-| Memory, delays, palette, command line, inputs | delivered | [Benchmarks](BENCHMARKS.md) |
-| Movement seen on the screen, WindowTabs, `mission-real`, restoration of real applications | none | **not run** for 0.5.2 |
+| Check | Result |
+|---|---|
+| Format, Clippy, unit tests | passed, 202 tests |
+| Complete series, 156 scenarios, forced stops and recovery included | **155 passed, 1 failed** (`open-in`, below) |
+| Endurance with Firefox, VS Code and Calculator, one taskbar button for the group | 3 passes out of 3, 288 actions, 9 forced stops: no window lost, each button given back as it was |
+| Memory, delays, switcher, palette, command line, WindowTabs | done, [Benchmarks](BENCHMARKS.md) |
+| Movement as the screen shows it | **not measured**: Windows gave black pictures. A Firefox playing a video was not measured either |
+| `mission-real`, `space-apps`, restoration of real applications | **not run** for 0.5.3 |
 
-Five of the six fail in the same way with 0.5.1: the screens of this PC changed, and the main one is now at 120 dpi with another one on its left. For four of them, and for `edges`, the bench
-was wrong and was corrected. `drag-edges` also showed a defect: a group given up with `Escape` at the edge of a screen of another density came back 25 % too large. Fixed.
-Raw results: [`docs/results/0.5.2`](results/0.5.2).
+**One failure is not explained.** In `open-in`, a click on a tab had no effect within 2.5 s, just after TabSpace had started another application. It passed the ten times it was run again on the same executable. The
+cause is not established, and it is not declared solved.
 
-**Still open from 0.5.1**: the bar 199 ms late, seen once in `drag-heavy`, was not seen again (3 ms at most here). **Its cause is not established**, and it is not declared solved. The
-minimization asked twice was not seen in the pass of today, which proves nothing.
+Two complete series on earlier executables of 0.5.3 found five other problems. Two were defects of TabSpace, both older than 0.5.3 and fixed: the keyboard given to a window behind its own question
+(`close-many`), and a group that came back 25 % too large from a screen of another density (`drag-density`; the fix of 0.5.2 was not complete). The others were in the bench: a file read before it was
+written, and a full screen asked from outside the application, which Windows ignored about once in forty times.
 
-0.5.2 is merged into `main` and tagged `v0.5.2`. No release is published.
+**Still open from before**: the bar 199 ms late, seen once in `drag-heavy` of 0.5.1, was not seen again. The minimization asked twice was not seen in the three passes. Neither is declared solved.
+Raw results: [`docs/results/0.5.3`](results/0.5.3).
+
+0.5.3 is on the branch `feat/windows-integration`: not merged, not tagged, not released. 0.5.2 is on `main`, tagged `v0.5.2`; 119 of its scenarios had not been run on its delivered executable.
+
+## Integration with Windows (0.5.3)
+
+| Part | State |
+|---|---|
+| Switcher of groups and windows, order of the last use | done, verified (`switcher`, `switcher-*`) |
+| Alt+Tab opens it | done, off by default, verified with injected keys (`alt-tab`, `alt-tab-left`, `alt-tab-crash`). Real games, remote desktops, virtual machines, programs run as administrator, a locked computer: **not verified** |
+| One button in the taskbar for a group | done, off by default. The grouping is the one of Windows, asked for by documented properties. Verified on the main taskbar (`taskbar-*`, and the real buttons read once). A click by hand, a second taskbar, the RustyFiles dock: **not verified** |
+| What was written on the windows comes back | verified: normal exit, option turned off, guardian, both processes killed then the next start or `restore`, number given to another window, application that does not answer, refusals (simulated) |
+| Icons of the groups | done, verified (`group-icon`) |
+| Snap of a whole group, a size for each tab | studied, put off: [roadmap](../ROADMAP.md) |
+
+Not possible with this grouping, and said in the [guide](INTEGRATION.md): a click that minimizes the group, pinned tabs protected from "Close all windows" of the taskbar.
 
 ## Commands and inputs (0.5.2)
 
@@ -119,7 +133,7 @@ bench now reads the field before typing, and gives every desktop its name back a
 | Application closed, or TabSpace killed, while a tab is carried or just after | verified: no window lost, all come back |
 | Split view | not started, see [split-view.md](research/split-view.md) |
 | Grouping by rules | not started; an application that comes back still finds its remembered group |
-| Alt+Tab, taskbar, Task View | unchanged: they show every window. Removing the buttons of windows that belong to other programs would leave them missing after a crash |
+| Alt+Tab, taskbar | since 0.5.3, know the groups if you ask for it. The Task View shows every window |
 
 ## Movement of a group
 
@@ -207,13 +221,13 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 6 | Narrator reads the bar as one text, not each tab | UI Automation to be written |
 | 7 | A desktop may stay orphan if Windows answers after the 2.5 s timeout | rare; to be closed in Win+Tab |
 | 21 | A group leaves 0.2 to 0.8 s after the choice of a Space | time of the helper process and of slow applications; not hidden by an animation |
-| 22 | Movement of a group on screen not measured for 0.3.0 and 0.4.0 | Windows refused the capture for 0.3.0; not done again since |
+| 22 | Movement of a group on screen not measured for 0.3.0, 0.4.0, 0.5.2 and 0.5.3 | Windows refused the capture for 0.3.0; not done again since |
 | 24 | An edge shared by two screens does not dock a group dragged by its bar | by design; Windows does it for a lone window |
 | 8 | If the active application crashes, Windows chooses the window that gets the keyboard | intended: forcing it would separate picture and keyboard |
 | 9 | F11 in Firefox | not tried in a group |
 | 10 | A dialog box owned by an inactive window stays in place while the group moves | as in 0.1.0; to be studied |
 | 25 | Real applications started by a workspace or from `+`, one of the Store included | verified with test programs only |
-| 27 | Screens of different densities | tried on real screens of 120 and 96 dpi since 0.5.2: two defects found and fixed. Other densities: not tried |
+| 27 | Screens of different densities | tried on real screens of 120 and 96 dpi since 0.5.2: three defects found and fixed, the last one in 0.5.3. Other densities: not tried |
 | 29 | A file carried from the Explorer over a tab; a real start with Windows | verified with test programs only |
 | 11 | TabSpace **and** its guardian both killed by name during a drag: inactive windows stay off screen | the next start, or `restore`, brings them back. Ending TabSpace with its processes no longer does this |
 | 17 | An inactive application already frozen when a drag starts cannot be moved away | it stays visible where it was, and joins the group when it responds |
@@ -221,6 +235,9 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 16 | Click on a tab less than 100 ms after the Start menu starts to open: the menu may take the click, or keep the keyboard | explained: Windows refuses the keyboard, or gives the click to the menu, during that animation. From 100 ms on, the click works, with a moving or a resting pointer (`shell-panel`, `shell-panel-still`) |
 | 15 | Tab change slower on a very busy computer (about 40 to 55 ms instead of 13) | same in 0.1.0 |
 | 19 | Merging hides the mark: the dragged group covers the bar it is dropped on | the card says after which tab it goes |
+| 30 | If Windows drops the keyboard hook without a word, Alt+Tab is its own again until the option is turned off and on | never seen here; Windows gives no way to know it |
+| 31 | "Close all windows" in the menu of the taskbar asks pinned tabs to close too | Windows does not ask TabSpace |
+| 32 | A click on a tab without effect just after an application was started from `+` | seen once, not explained |
 | 20 | The name of a dissolved group is forgotten when TabSpace stops | the restore command only covers the last one |
 
 **P3: comfort**
@@ -228,7 +245,6 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | # | Item |
 |---|---|
 | 13 | The bar disappears then reappears during the animation between desktops |
-| 14 | Alt+Tab shows each window of the group |
 
 ## Tests
 

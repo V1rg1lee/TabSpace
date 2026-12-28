@@ -390,7 +390,7 @@ pub fn open_in_group() -> Check {
     ensure!(until(|| last().contains("one thing at a time")), "started twice: {}", last());
     let (x, y) = group_with(e.win).ok_or("group lost")?.tab_point(0);
     click(x, y);
-    ensure!(until(|| win::foreground() == e.win), "the tabs wait for the application");
+    ensure!(until(|| win::foreground() == e.win), "the tabs wait for the application: {}, {}", front(), last());
     let t = Instant::now();
     while last().contains("waiting=1") && t.elapsed().as_secs() < 40 {
         pause(200);

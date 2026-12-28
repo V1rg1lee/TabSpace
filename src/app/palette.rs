@@ -33,13 +33,14 @@ pub(super) struct Offer {
     pub title: String,
     pub detail: String,
     pub arg: Arg,
-    /// Window whose icon stands for it.
+    /// Window whose icon stands for it, unless there is a sign.
     win: Option<Win>,
+    sign: Option<Sign>,
 }
 
 impl Offer {
     pub(super) const fn new(title: String, arg: Arg) -> Self {
-        Self { title, detail: String::new(), arg, win: None }
+        Self { title, detail: String::new(), arg, win: None, sign: None }
     }
 }
 
@@ -70,6 +71,8 @@ struct Line {
     detail: String,
     symbol: &'static str,
     win: Option<Win>,
+    /// Picture that the user gave to the group.
+    sign: Option<Sign>,
     keys: String,
     goal: Goal,
     /// Why it cannot be done now.
@@ -226,6 +229,11 @@ impl Palette {
             let mid = (r.t + r.b) / 2;
             let mark = Rect::new(r.l + s(10), mid - s(12), r.l + s(34), mid + s(12));
             match line.win.and_then(|w| reg.get(w)).and_then(|m| m.icon.as_ref()) {
+                _ if line.sign.is_some() => {
+                    if let Some(sign) = &line.sign {
+                        sign.draw(c, reg, mark, s(16), th.text);
+                    }
+                }
                 Some(icon) => c.icon(Some(icon), mark.l + s(4), mid - s(8), s(16)),
                 None => {
                     let ink = if line.why.is_some() { th.dim } else { th.accent };
@@ -410,6 +418,7 @@ impl App {
                 detail: format!("{} \u{b7} {}", c.category.title(), c.about),
                 symbol: symbol(c.category),
                 win: None,
+                sign: None,
                 keys: self.settings.keys_of(&c.id.into()).map_or_else(String::new, |k| k.to_string()),
                 goal: if c.takes == Takes::Nothing { Goal::Run(c.id.into()) } else { Goal::Choose(c.id) },
                 why: self.can(c.id, ctx).err(),
@@ -429,6 +438,7 @@ impl App {
             detail,
             symbol,
             win: None,
+            sign: None,
             keys: String::new(),
             goal,
             why: None,
@@ -449,7 +459,7 @@ impl App {
                 format!("Group \u{b7} {}", o.detail),
                 Goal::Run(Call::with(Id::ActivateGroup, o.arg)),
             );
-            l.win = o.win;
+            (l.win, l.sign) = (o.win, o.sign);
             out.push((keyed(l), "group".into()));
         }
         for (g, w) in (0..self.groups.len()).flat_map(|g| self.groups[g].tabs.items().iter().map(move |w| (g, *w))) {
@@ -501,6 +511,7 @@ impl App {
                 detail: format!("{n} tab{}{}", if n == 1 { "" } else { "s" }, self.where_is(gr.space)),
                 arg: Arg::Group(GroupRef { key: gr.key, name: gr.name.clone() }),
                 win: Some(gr.tabs.active()),
+                sign: self.sign_of(g),
             }
         };
         let named = |w: Win| {
@@ -515,6 +526,7 @@ impl App {
                     detail: String::new(),
                     arg: Arg::Place(i as u8 + 1),
                     win: Some(w),
+                    sign: None,
                 };
                 tabs.iter().enumerate().take(99).map(offer).collect()
             }
@@ -525,7 +537,7 @@ impl App {
                     let group = GroupRef { key: gr.key, name: gr.name.clone() };
                     let name = self.reg.get(w).map_or_else(String::new, |m| flat(&m.name));
                     let arg = Arg::Tab { group, app: identity::app_of(w)?.key()?, name };
-                    Some(Offer { title: named(w), detail: self.label(g), arg, win: Some(w) })
+                    Some(Offer { title: named(w), detail: self.label(g), arg, win: Some(w), sign: None })
                 })
                 .collect()
             }
@@ -542,7 +554,7 @@ impl App {
                     let n = self.groups.iter().filter(|g| g.space == d.id).count();
                     let detail = format!("{n} group{}", if n == 1 { "" } else { "s" });
                     let arg = Arg::Space { id: d.id, name: d.name.clone() };
-                    Offer { title: self.space_label(d.id), detail, arg, win: None }
+                    Offer { title: self.space_label(d.id), detail, arg, win: None, sign: None }
                 })
                 .collect()
             }
@@ -553,6 +565,7 @@ impl App {
                     detail: String::new(),
                     arg: Arg::Workspace(s.stem),
                     win: None,
+                    sign: None,
                 })
                 .collect()
             }
@@ -565,6 +578,7 @@ impl App {
                         detail: String::new(),
                         arg: Arg::Application(a.id.key()?),
                         win: None,
+                        sign: None,
                     })
                 };
                 mine.into_iter().chain(others).filter_map(offer).collect()
@@ -575,6 +589,7 @@ impl App {
                     detail: String::new(),
                     arg: Arg::Word(w.0.into()),
                     win: None,
+                    sign: None,
                 };
                 all.iter().map(offer).collect()
             }
@@ -596,6 +611,7 @@ impl App {
                 detail: o.detail,
                 symbol: symbol(id.get().category),
                 win: o.win,
+                sign: o.sign,
                 keys: String::new(),
                 goal: window.map_or_else(|| Goal::Run(Call::with(id, o.arg)), Goal::Window),
                 why: None,

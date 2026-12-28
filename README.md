@@ -9,7 +9,7 @@ the [MIT license](LICENSE).
 
 **Spaces → Groups → Tabs**: a Space is a virtual desktop of Windows, a group is a frame with a bar, a tab is a window.
 
-Version 0.5.2 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
+Version 0.5.3 is young: it was tested on one computer only, see [Compatibility](docs/COMPATIBILITY.md). There is no
 ready-made download yet, you build it from the source.
 
 Windows stay independent. Nothing is injected, hidden or attached. If TabSpace stops or crashes, the
@@ -64,6 +64,7 @@ TabSpace, then delete this folder. TabSpace starts with Windows only if you ask 
 | Rest on a tab with a file in hand | shows its window, to release the file there |
 | Right-click a tab | everything else: pin, color, sort, close several, side and size of the bar, always on top, Spaces… |
 | **`Ctrl+Alt+M`**, or the menu of the icon | [Mission Control](#mission-control) |
+| **`Ctrl+Alt+S`** | [switcher](#switcher): groups and windows, the last used first |
 | `Ctrl+Alt+↑`, or the menu of the icon | list of the Spaces |
 | Right-click the icon | [workspaces and rules](#workspaces), settings, restore the last dissolved group |
 | **`Ctrl+Alt+Shift+Q`** | **put everything back and quit** |
@@ -91,6 +92,19 @@ come back under it when the mouse is released.
 - **Keyboard shortcuts…** in the menu of the icon: change any of them, or give one to a workspace, a Space or a group. Conflicts are told before saving.
 - **Corners, edges and gestures…**: what the mouse can start, all off at first, and the applications to leave alone. [Guide](docs/INPUTS.md).
 - From a terminal or a script, while TabSpace runs: `.\tabspace-cli.exe tabs next`. [Command line](docs/CLI.md).
+
+## Switcher
+
+`Ctrl+Alt+S`: one tile for each group, one for each other window, the last used first. Arrows go into the tabs, `Enter` goes there, `Escape` changes nothing.
+
+![The switcher, open on the tabs of a group](docs/images/switcher-light.png)
+
+Two options, **off until you ask for them** in **Switcher and Windows…**:
+
+- `Alt+Tab` opens this switcher instead of the one of Windows;
+- a group has **one button in the taskbar**, with its name and its icon. Windows does the grouping; what it allows and what it does not is in the guide.
+
+One button gives both back to Windows. A group can also have an icon. [Guide](docs/INTEGRATION.md).
 
 ## Mission Control
 
@@ -182,6 +196,7 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `tab-keys` | such as `Ctrl+Win`: with a digit from 1 to 9, goes to that tab; or `none` | `none` |
 | `color` | `program.exe blue`, one line per program | none |
 | `exclude` | name of a program, one line per program: never grouped | none |
+| `switcher`, `alt-tab`, `taskbar-groups`… | see [Integration](docs/INTEGRATION.md#in-the-settings-file) | off, but the switcher |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | see [Inputs](docs/INPUTS.md#in-the-settings-file) | off |
 
 Previews are drawn by Windows itself from the live window. TabSpace never receives the picture, so nothing is recorded or
@@ -220,11 +235,11 @@ click outside its own windows.
 powershell -ExecutionPolicy Bypass -File .\run-tests.ps1 quick
 ```
 
-Run it from this folder. Other series: `commands`, `tabs`, `drag`, `crashes`, `groups`, `desktops`, `all`.
+Run it from this folder. Other series: `integration`, `commands`, `tabs`, `drag`, `crashes`, `groups`, `desktops`, `all`.
 
 ## Read next
 
-[Status](docs/STATUS.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md) · [Inputs](docs/INPUTS.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
+[Status](docs/STATUS.md) · [Commands](docs/COMMANDS.md) · [Command line](docs/CLI.md) · [Inputs](docs/INPUTS.md) · [Switcher, Alt+Tab, taskbar](docs/INTEGRATION.md) · [Workspaces](docs/WORKSPACES.md) · [Ready for an alpha?](docs/READINESS.md) · [Gestures](docs/GESTURES.md) · [Compatibility](docs/COMPATIBILITY.md) · [Benchmarks](docs/BENCHMARKS.md) ·
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## License

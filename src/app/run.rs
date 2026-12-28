@@ -8,12 +8,14 @@
 use super::*;
 use crate::model::command::{Arg, Call, GroupRef, Id, Needs, Takes};
 use crate::model::restore::Options;
+use crate::model::switcher::Go;
 use crate::platform::identity;
 use crate::platform::window::Identity;
 use choosing::{By, Which};
 use pages::Page;
 use profiles::Need;
 use space::{Destination, Reply};
+use switcher::Hold;
 use windows_sys::Win32::UI::WindowsAndMessaging::{SW_MAXIMIZE, SW_MINIMIZE, SW_RESTORE};
 
 /// Who asks for a command.
@@ -145,6 +147,9 @@ impl App {
             Id::CancelRestoration if !self.is_restoring() => "No workspace is being restored.",
             Id::UndoRestoration if self.undo.is_empty() || self.is_restoring() => "There is no restoration to undo.",
             Id::PauseRules if !self.auto.rules.iter().any(|r| r.on) => "There is no active rule.",
+            Id::LastGroup | Id::NextGroup | Id::PreviousGroup if self.last_group().is_none() => {
+                "There is no other group here."
+            }
             Id::HoldInputs if !self.has_inputs() => "No corner, edge or gesture is in use.",
             _ => return Ok(()),
         };
@@ -236,6 +241,18 @@ impl App {
 
     /// Runs a command that a shortcut started. Says why if it cannot.
     pub(super) fn run_by_keys(&mut self, call: &Call) -> Option<Menu> {
+        // While the switcher is there, the keys of the tabs walk through it.
+        if self.switcher.is_some() {
+            match call.id {
+                Id::NextTab => self.switcher_told(Tell::Go(Go::Next)),
+                Id::PreviousTab => self.switcher_told(Tell::Go(Go::Previous)),
+                Id::Switcher => _ = self.perform(call, &Context::default()),
+                _ => self.switcher = None,
+            }
+            if matches!(call.id, Id::NextTab | Id::PreviousTab | Id::Switcher) {
+                return None;
+            }
+        }
         let ran = self.run(call, &self.context(), Source::Keys);
         self.after(ran)
     }
@@ -348,6 +365,15 @@ impl App {
                 let g = self.group_arg(arg)?;
                 return self.go_to_window(self.groups[g].tabs.active());
             }
+            Id::LastGroup => return self.go_to_group(self.last_group()),
+            Id::TaskbarGroup => {
+                let g = target?.g;
+                let on = !self.has_one_button(g);
+                let own = (on != self.settings.taskbar).then_some(on);
+                self.change_look(g, |l| l.taskbar = own);
+            }
+            Id::NextGroup => return self.go_to_group(self.group_beside(false)),
+            Id::PreviousGroup => return self.go_to_group(self.group_beside(true)),
             Id::AddWindows => self.open_picker(Some(self.groups[target?.g].id), &[]),
             Id::OpenInGroup => {
                 let g = target?.g;
@@ -376,6 +402,10 @@ impl App {
             Id::ColorGroup => {
                 let tint = named(&Tint::ALL, word(arg)?);
                 self.change_look(target?.g, |l| l.tint = tint);
+            }
+            Id::GroupIcon => {
+                let word = word(arg)?.to_owned();
+                self.set_picture(target?.g, &word);
             }
             Id::Dissolve => self.dissolve(target?.g, Why::Dissolved),
             Id::Reform => self.reform(),
@@ -437,7 +467,7 @@ impl App {
             }
             Id::BarSize => {
                 let word = word(arg)?;
-                self.change_look(target?.g, |l| _ = l.read("size", word));
+                self.change_look(target?.g, |l| _ = l.read("bar", word));
             }
             Id::HideBar => {
                 let g = target?.g;
@@ -455,7 +485,35 @@ impl App {
             }
             Id::Quit => self.quit(),
             Id::Palette => self.open_palette(None, None),
+            Id::Switcher => {
+                // Asked by its keys, they may be held to go on. Asked otherwise, it waits.
+                let keys = self.settings.shortcut(Id::Switcher).filter(|k| win::still_held(*k));
+                self.open_switcher(keys.map_or(Hold::No, Hold::Keys), false);
+            }
             Id::ForgetRecent => self.forget_recent(),
+            Id::Integration => self.open_manager(Page::Integration),
+            Id::ToggleTaskbar => {
+                self.set(|s| s.taskbar = !s.taskbar);
+                self.refresh_manager();
+                self.say(if self.settings.taskbar {
+                    "Each group has one button in the taskbar."
+                } else {
+                    "Each window has its own button in the taskbar again."
+                });
+            }
+            Id::NoIntegration => {
+                self.change_integration(integration::Change::Nothing);
+                self.say("Alt+Tab and the taskbar are the ones of Windows again.");
+            }
+            Id::ToggleAltTab => {
+                self.set(|s| s.alt_tab = !s.alt_tab);
+                self.refresh_manager();
+                self.say(match (self.settings.alt_tab, self.alt_tab.is_some()) {
+                    (true, true) => "Alt+Tab now goes through the groups.",
+                    (true, false) => "Windows refused: Alt+Tab is still its own.",
+                    _ => "Alt+Tab is the one of Windows again.",
+                });
+            }
             Id::Shortcuts => self.open_manager(Page::Keys),
             Id::Inputs => self.open_manager(Page::Inputs),
             Id::HoldInputs => {

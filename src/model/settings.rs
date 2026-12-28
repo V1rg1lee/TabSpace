@@ -131,6 +131,14 @@ pub struct Settings {
     quiet: Vec<Quiet>,
     /// The palette remembers the commands last used, by name only.
     pub recent: bool,
+    /// The switcher shows every Space, not only the one on screen.
+    pub switch_all: bool,
+    /// The switcher shows what the windows look like now.
+    pub switch_images: bool,
+    /// Alt+Tab opens the switcher instead of the one of Windows. This needs a hook of the keyboard.
+    pub alt_tab: bool,
+    /// A group has one button in the taskbar, unless its look says otherwise.
+    pub taskbar: bool,
     /// Names of executables in lower case, sorted.
     excluded: Vec<String>,
     /// Colors of the tabs of an application, by name of executable in lower case, sorted.
@@ -169,6 +177,10 @@ impl Default for Settings {
             inputs: Inputs::default(),
             quiet: Vec::new(),
             recent: true,
+            switch_all: false,
+            switch_images: true,
+            alt_tab: false,
+            taskbar: false,
             excluded: Vec::new(),
             tints: Vec::new(),
             unknown: Vec::new(),
@@ -196,6 +208,9 @@ const ENDS: [(&str, Ends); 2] = [("yes", Ends::Wrap), ("no", Ends::Stop)];
 const SCREENS: [(&str, Screen); 2] = [("pointer", Screen::Pointer), ("active-window", Screen::Active)];
 const SCREENS_USED: [(&str, Screens); 2] = [("all", Screens::All), ("main", Screens::Main)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
+const REACH: [(&str, bool); 2] = [("all", true), ("current", false)];
+/// Commands that came with a shortcut after 0.5.1, when files were already written.
+const NEWCOMERS: [Id; 2] = [Id::Palette, Id::Switcher];
 
 /// Words of version 0.1.0, still understood so that existing files keep their meaning. Never written.
 const OLD_WORDS: [(&str, &str); 8] = [
@@ -236,7 +251,7 @@ fn take<T>(new: Option<T>, into: &mut T) -> bool {
 impl Settings {
     pub fn parse(text: &str) -> Self {
         let mut s = Self::default();
-        let mut palette = false;
+        let mut said: Vec<Id> = Vec::new();
         for line in text.trim_start_matches('\u{feff}').lines().map(str::trim) {
             if line.is_empty() || line.starts_with('#') {
                 continue;
@@ -297,8 +312,12 @@ impl Settings {
                 }
                 "quiet" => Quiet::parse(value).map(|q| s.set_quiet(q)).is_some(),
                 "recent-commands" => read(&SWITCH, word, &mut s.recent),
+                "switcher-spaces" => read(&REACH, word, &mut s.switch_all),
+                "switcher-previews" => read(&SWITCH, word, &mut s.switch_images),
+                "alt-tab" => read(&SWITCH, word, &mut s.alt_tab),
+                "taskbar-groups" => read(&SWITCH, word, &mut s.taskbar),
                 name => {
-                    palette |= Some(name) == Id::Palette.get().key;
+                    said.extend(NEWCOMERS.into_iter().filter(|id| id.get().key == Some(name)));
                     s.set_shortcut(name, word)
                 }
             };
@@ -306,9 +325,11 @@ impl Settings {
                 s.unknown.push(line.to_owned());
             }
         }
-        // A file of an earlier version says nothing about the palette. What the user chose keeps its keys.
-        if !palette && s.shortcut(Id::Palette).is_some_and(|k| s.used_by(k).len() > 1) {
-            s.assign(&Id::Palette.into(), None);
+        // A file of an earlier version says nothing about these. What the user chose keeps its keys.
+        for id in NEWCOMERS.into_iter().filter(|id| !said.contains(id)) {
+            if s.shortcut(id).is_some_and(|k| s.used_by(k).len() > 1) {
+                s.assign(&id.into(), None);
+            }
         }
         s
     }
@@ -346,6 +367,10 @@ impl Settings {
              # gesture-keys: shortcut to hold while the mouse moves, or none\ngesture-keys = {}\n\
              # gesture-distance, from 30 to 600\ngesture-distance = {}\n\
              # recent-commands: the palette shows the last ones first. Only their names are kept\nrecent-commands = {}\n\
+             # switcher-spaces: current, all\nswitcher-spaces = {}\n\
+             # switcher-previews: the switcher shows the windows as they are now\nswitcher-previews = {}\n\
+             # alt-tab: yes gives Alt+Tab to the switcher of TabSpace, no leaves it to Windows\nalt-tab = {}\n\
+             # taskbar-groups: yes gives each group one button in the taskbar, no leaves one to each window\ntaskbar-groups = {}\n\
              # One line `quiet = program.exe shortcuts corners edges gestures` per application left alone by some of them.\n\
              # One line `color = program.exe blue` per application whose tabs have a color.\n\
              # One line `exclude = program.exe` per application never to be grouped.\n",
@@ -374,6 +399,10 @@ impl Settings {
             i.gesture_keys.map_or_else(|| "none".to_owned(), |k| k.to_string()),
             i.gesture_distance,
             name(&SWITCH, &self.recent),
+            name(&REACH, &self.switch_all),
+            name(&SWITCH, &self.switch_images),
+            name(&SWITCH, &self.alt_tab),
+            name(&SWITCH, &self.taskbar),
         );
         for b in &self.bindings {
             t += &format!("bind = {b}\n");
@@ -666,6 +695,20 @@ mod tests {
         assert_eq!((s.keys(Id::Palette), s.keys(Id::PinTab)), ("Ctrl+Alt+P".into(), "Ctrl+Alt+F8".into()));
         assert_eq!((s.inputs.clone(), s.bindings().len()), (Inputs::default(), 0));
         assert!(!s.inputs.corners && !s.inputs.edges && s.inputs.gesture_keys.is_none(), "nothing new by itself");
+        assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+
+    #[test]
+    fn a_file_of_0_5_2_gets_the_switcher_and_leaves_alt_tab_to_windows() {
+        let old = "palette = Ctrl+Alt+P\npreviews = no\nrecent-commands = no\ncorners = yes\n";
+        let s = Settings::parse(old);
+        assert_eq!((s.keys(Id::Switcher), s.previews, s.inputs.corners), ("Ctrl+Alt+S".into(), false, true));
+        assert!(!s.alt_tab && !s.taskbar && !s.switch_all && s.switch_images);
+        assert_eq!(Settings::parse(&s.to_text()), s);
+        let s = Settings::parse("rename-tab = Ctrl+Alt+S\n");
+        assert_eq!((s.keys(Id::Switcher), s.keys(Id::RenameTab)), ("none".into(), "Ctrl+Alt+S".into()));
+        let s = Settings::parse("alt-tab = yes\ntaskbar-groups = yes\nswitcher-spaces = all\nswitcher-previews = no\n");
+        assert!(s.alt_tab && s.taskbar && s.switch_all && !s.switch_images);
         assert_eq!(Settings::parse(&s.to_text()), s);
     }
 

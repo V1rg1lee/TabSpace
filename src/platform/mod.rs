@@ -1,5 +1,6 @@
 //! Safe wrapper around Win32.
 
+pub mod alt_tab;
 pub mod ask;
 pub mod dropping;
 pub mod edge;
@@ -10,5 +11,6 @@ pub mod identity;
 pub mod keyboard;
 pub mod screens;
 pub mod startup;
+pub mod taskbar;
 pub mod theme;
 pub mod window;

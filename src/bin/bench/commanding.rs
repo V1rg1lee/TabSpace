@@ -3,6 +3,7 @@
 use super::compare::usage;
 use super::spaces::{Desktops, PREFIX, arrived, chord, started_with};
 use super::*;
+use tabspace::model::bar::BarSize;
 use tabspace::spaces::Layout;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{KEYEVENTF_UNICODE, VK_BACK, VK_ESCAPE, VK_F9};
 
@@ -233,10 +234,7 @@ pub fn palette_keys() -> Check {
     // What was typed stayed in the palette, and out of the diagnostic log.
     for w in [&s.a, &s.b, &s.c, &d] {
         let heard = w.heard();
-        ensure!(
-            !heard.iter().any(|l| l.starts_with("key 78") || l.starts_with("key 13")),
-            "typed elsewhere: {heard:?}"
-        );
+        ensure!(!heard.iter().any(|l| l.starts_with("key")), "typed elsewhere: {heard:?}");
     }
     let log = fs::read_to_string(state_dir().join("diagnostic.log")).unwrap_or_default().to_lowercase();
     ensure!(!log.contains("gam") && !log.contains("teal"), "the log says what was searched");
@@ -335,7 +333,7 @@ pub fn palette_spaces() -> Check {
 }
 
 /// Runs `tabspace-cli`: its result, and what it printed on both outputs.
-fn cli(words: &[&str]) -> (i32, String) {
+pub fn cli(words: &[&str]) -> (i32, String) {
     let out = Command::new(exe("tabspace-cli.exe")).args(words).creation_flags(0x0800_0000).output();
     let out = out.expect("tabspace-cli.exe next to bench.exe");
     let text = [out.stdout, out.stderr].map(|b| String::from_utf8_lossy(&b).trim().to_owned()).concat();
@@ -394,6 +392,12 @@ pub fn command_line() -> Check {
     reach(c, "tabs go-to")?;
     says(&["tabs", "color", "green"], 0, "Done")?;
     ensure!(until(|| one().is_ok_and(|g| g.marks[2].1 == "green")), "not colored: {:?}", one()?.marks);
+    // 0.5.2 answered "Done" and changed nothing.
+    let size = |want| until(|| one().is_ok_and(|g| g.stance.size == want));
+    says(&["appearance", "bar-size", "icons"], 0, "Done")?;
+    ensure!(size(BarSize::Icons), "size of the tabs: {:?}", one()?.stance);
+    says(&["appearance", "bar-size", "default"], 0, "Done")?;
+    ensure!(size(BarSize::Normal), "usual size of the tabs: {:?}", one()?.stance);
     says(&["tabs", "go-to", "8"], 1, "no tab number 8")?;
     says(&["tabs", "nxt"], 2, "Did you mean tabs.next?")?;
     says(&["groups", "activate", "Nowhere"], 1, "Nothing is named")?;

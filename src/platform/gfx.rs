@@ -145,6 +145,12 @@ impl Canvas {
         }
     }
 
+    /// Brightness of each point of an image in shades of grey, line by line from the top.
+    pub fn levels(&mut self) -> Vec<u8> {
+        let (w, h, stride) = (self.w as usize, self.h as usize, self.room.0 as usize);
+        self.pixels().chunks(stride).take(h).flat_map(|line| line[..w].iter().map(|p| *p as u8)).collect()
+    }
+
     /// Fills a rectangle with rounded top and bottom corners and smooth edges.
     pub fn fill(&mut self, r: Rect, top: i32, bottom: i32, color: Color) {
         let (w, h, stride) = (self.w, self.h, self.room.0);

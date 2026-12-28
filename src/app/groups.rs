@@ -217,6 +217,7 @@ impl App {
             following: false,
             parked: None,
             landing: None,
+            landed: None,
             docked: None,
             regains: None,
             froze: None,
@@ -404,6 +405,7 @@ impl App {
     /// Puts all the tabs of group `from` into group `to`, in order, at gap `at`. The tab that was in use stays so.
     pub(super) fn merge(&mut self, from: u32, to: u32, at: usize) {
         let (Some(s), Some(_)) = (self.index(from), self.index(to).filter(|_| from != to)) else { return };
+        self.history.merged(from, to);
         self.diary.note(&format!("group {from} merged into group {to}"));
         let old = self.groups.remove(s);
         hovering::end_bar(old.bar);
@@ -671,8 +673,8 @@ impl App {
             hovering::end_bar(g.bar);
         }
         self.end_moves();
-        recovery::recover(&self.journal, &self.diary);
-        self.journal = Journal::default();
+        let (_, taskbar) = recovery::recover(&self.journal, &self.diary);
+        self.journal = Journal { taskbar, ..Journal::default() };
         self.save_journal();
         self.diary.note("normal exit");
         self.tray(NIM_DELETE);
