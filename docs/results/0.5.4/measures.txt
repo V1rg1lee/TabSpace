@@ -1,4 +1,4 @@
-TabSpace 0.5.4, 28 December 2026. tabspace.exe e7f6fa27afedaeb53666a7c57cccc527bba90c39a229672a309e2cf1657a9742, tabspace-cli.exe 25d65e389ca87a2d5f27d166a237e9dd20677a7839ea1c1093758f9059987130
+TabSpace 0.5.4, 28 December 2026, build 0003327, one correction before the delivered one. tabspace.exe e7f6fa27afedaeb53666a7c57cccc527bba90c39a229672a309e2cf1657a9742, tabspace-cli.exe 25d65e389ca87a2d5f27d166a237e9dd20677a7839ea1c1093758f9059987130
 OK also for a scenario skipped for want of a second screen: it says so on the line above.
 
 ## compare 0.5.4

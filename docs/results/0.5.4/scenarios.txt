@@ -1,4 +1,4 @@
-TabSpace 0.5.4, 28 December 2026. tabspace.exe e7f6fa27afedaeb53666a7c57cccc527bba90c39a229672a309e2cf1657a9742, tabspace-cli.exe 25d65e389ca87a2d5f27d166a237e9dd20677a7839ea1c1093758f9059987130
+TabSpace 0.5.4, 28 December 2026, build 0003327, one correction before the delivered one. tabspace.exe e7f6fa27afedaeb53666a7c57cccc527bba90c39a229672a309e2cf1657a9742, tabspace-cli.exe 25d65e389ca87a2d5f27d166a237e9dd20677a7839ea1c1093758f9059987130
 OK also for a scenario skipped for want of a second screen: it says so on the line above.
 
 OK    isolation (1.1 s)
@@ -296,3 +296,33 @@ OK    display-change (6.4 s)
     from 120 dpi to 96 dpi
     sizes: [(783, 511), (626, 408), (782, 510), (625, 408), (781, 510), (624, 408), (780, 510), (624, 408), (780, 510)]; first share from 4225 to 4169
 OK    split-screens (22.8 s)
+
+Delivered executables, built from 6f2bb1b: tabspace.exe dac47a4682972613ad41a81864cd67ddb7885d479ee35c31b812ba0d191d5f0c, tabspace-cli.exe 4b9ebca8ae27f9eeb2a12b6a283e5cbecf807df9b49502dac21a5fd1a0bf61a7
+    from 120 dpi to 96 dpi
+    sizes: [(784, 513), (627, 410), (784, 513), (627, 410), (784, 513), (627, 410), (784, 513), (627, 410), (784, 513)]
+OK    split-screens (20.9 s)
+OK    split-move (8.1 s)
+OK    split-separator (10.5 s)
+FAIL  split-states (4.5 s) the test used an edge shared by two screens; the build before fails the same way. Test corrected:
+OK    split-states (6.6 s)
+OK    split-sizes (6.2 s)
+OK    move (4.6 s)
+OK    drag-density (20.6 s)
+OK    drag-edges (9.5 s)
+    screens: 1920 x 1080 at 120 dpi; 1280 x 1024 at 96 dpi; 1920 x 1080 at 120 dpi
+OK    screens (7.5 s)
+    guardian: windows returned in 52 ms
+OK    crash (2.5 s)
+OK    double-crash (2.6 s)
+OK    split-crash (27.6 s)
+    witness left: Rect { l: 0, t: 0, r: 960, b: 1020 }, snapped=true
+    witness right: Rect { l: 960, t: 0, r: 1920, b: 1020 }, snapped=true
+    witness left up: Rect { l: 0, t: 0, r: 960, b: 510 }, snapped=true
+    witness right down: Rect { l: 960, t: 510, r: 1920, b: 1020 }, snapped=true
+    witness left right: Rect { l: 308, t: 250, r: 1092, b: 762 }, snapped=false
+    group left: bar included Rect { l: 0, t: 0, r: 960, b: 1020 }
+    group right: bar included Rect { l: 960, t: 0, r: 1920, b: 1020 }
+    group left up: bar included Rect { l: 0, t: 0, r: 960, b: 510 }
+    group right down: bar included Rect { l: 960, t: 510, r: 1920, b: 1020 }
+    group left right: bar included Rect { l: 158, t: 175, r: 942, b: 732 }
+OK    snap (38.8 s)

@@ -261,16 +261,18 @@ pub fn states() -> Check {
     pause(500);
     let g = laid()?;
     ensure!(!g.max && g.frame.close_to(home.frame, 1), "back from maximized: {g:?}");
-    // To the left edge by the bar, then away from it.
+    // To the left edge by the bar, or to the right one if another screen touches the left, then away from it.
+    let shared = Monitor::all().iter().any(|s| s.contains(m.full.l - 1, m.full.t + 500));
+    let (middle, x) = ((m.work.l + m.work.r) / 2, if shared { m.full.r - 1 } else { m.full.l });
     let mut h = Hold::on(g.empty_point());
-    h.to((m.full.l, 400), 16);
+    h.to((x, 400), 16);
     pause(250);
     drop(h);
     let g = laid()?;
-    let half = Rect { r: (m.work.l + m.work.r) / 2, ..full };
+    let half = if shared { Rect { l: middle, ..full } } else { Rect { r: middle, ..full } };
     ensure!(g.frame.close_to(half, 1), "on a half: {:?} instead of {half:?}", g.frame);
     let mut h = Hold::on(g.empty_point());
-    h.by(300, 200, 16);
+    h.by(if shared { -300 } else { 300 }, 200, 16);
     h.rest();
     let g = laid()?;
     ensure!((g.frame.w(), g.frame.h()) == (home.frame.w(), home.frame.h()), "its own size: {g:?}");

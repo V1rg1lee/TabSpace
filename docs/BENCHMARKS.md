@@ -8,7 +8,7 @@ Contents: [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integratio
 
 ## Split view (0.5.4)
 
-28 December 2026, delivered executables, one screen, 1920×1080 at 120 dpi. `bench split-measure`: the group is held and swept from left to right, 220 px each way,
+28 December 2026, build `0003327`, one correction before the delivered one, one screen, 1920×1080 at 120 dpi. `bench split-measure`: the group is held and swept from left to right, 220 px each way,
 once per second, for four seconds. One row of the **screen** is read at each frame. *Apart* is the difference between the width
 of the group on the screen and its real width: 0 means that every window moved in the same frame.
 Middle / 95 % / worst. The pointer is synthetic, and the figures include the time to read the screen.
