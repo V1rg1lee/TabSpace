@@ -291,6 +291,31 @@ Push-Button '#32770' 'OK'
 Check 'removed, settings kept' (-not (Test-Path "$home1\tabspace.exe") -and (Test-Path "$home1\state\settings.txt") -and -not (Get-Running))
 Remove-Item $home1 -Recurse -Force
 
+if ($several) {
+    "== Every delivered language, with its own texts"
+    foreach ($code in 'fr', 'de', 'es', 'pt_BR', 'nl', 'ja', 'ko', 'zh_CN', 'zh_TW') {
+        $p = Start-Process $Setup "/LANG=$code `"/LOG=$Out\real-$code.log`"" -PassThru
+        Check "${code}: opens" (Wait-For { Get-Window 'TWizardForm' }); Start-Sleep 1; Save-Screen "real-$code-0-welcome"
+        foreach ($page in '1-folder', '2-preset', '3-language', '4-options', '5-ready') {
+            [void][Native]::SetForegroundWindow((Get-Window 'TWizardForm')); Start-Sleep -Milliseconds 200
+            [Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep -Milliseconds 600
+            Save-Screen "real-$code-$page"
+        }
+        Get-Process | Where-Object { $_.Path -like "$env:TEMP*" -and $_.ProcessName -like '*setup*' } | ForEach-Object { $_.Kill() }
+        if (-not $p.HasExited) { $p.Kill() }
+        Start-Sleep 1
+        Check "${code}: installs" ((Invoke-Quietly $Setup "/LANG=$code") -eq 0 -and ((Get-Content "$home1\state\settings.txt" -Encoding utf8) -contains "language = $($code -replace '_', '-')"))
+        $p = Start-Process "$home1\unins000.exe" -PassThru
+        [void](Wait-For { Get-Window '#32770' }); Start-Sleep 1; Save-Screen "real-$code-6-remove"
+        # Enter is No, in every language.
+        [void][Native]::SetForegroundWindow((Get-Window '#32770')); Start-Sleep -Milliseconds 200
+        [Windows.Forms.SendKeys]::SendWait('{ENTER}')
+        Check "${code}: Enter does not remove" ($p.WaitForExit(15000) -and (Test-Path "$home1\tabspace.exe"))
+        [void](Invoke-Uninstall '/REMOVESETTINGS=yes')
+        Check "${code}: removed" (-not (Test-Path $home1))
+    }
+}
+
 "== Every planned language, with invented texts"
 $p = Start-Process $Speaking "/LOG=$Out\speaking.log" -PassThru
 Check 'asks for the language' (Wait-For { Get-Window 'TSelectLanguageForm' }); Start-Sleep 1; Save-Screen 'languages-0-choice'
