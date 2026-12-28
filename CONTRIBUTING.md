@@ -55,6 +55,8 @@ The installer has its own [guide](installer/README.md) and its own test, which r
 
 ## Documents and pictures
 
+To change an English text, keep its key: [the translations are told by themselves](TRANSLATING.md#changing-an-english-text), and nothing waits for them until a release.
+
 `cargo test --test locales` checks the links between documents, their headings, and that each new document is in the [list of what is translated](docs/i18n/MANIFEST.md) or not.
 
 The animation of the README is a recording, never a montage of still pictures, and shows invented content only. On a computer with VS Code and Git for Windows, from an ordinary terminal:

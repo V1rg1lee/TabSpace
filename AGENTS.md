@@ -26,6 +26,7 @@ Follow [the task](docs/i18n/TRANSLATION_TASK.md), step by step: it leads to [TRA
 - one file `locales/<code>.lang` for each language, made with `cargo run --bin tabspace-cli -- language new …`;
 - keys, `{names}`, names of commands and of settings are never translated;
 - **Space** and **Workspace** are two different things;
+- one file `locales/reviewed/<code>.txt`, written by the command `acknowledge` once each text was read against the English one, never by hand;
 - a language is linked from the README only when its first files are complete;
 - nothing in `src/` changes for a translation.
 
@@ -33,13 +34,20 @@ These commands only read files and are safe to run:
 
 ```powershell
 cargo run --bin tabspace-cli -- language check locales/fr.lang
+cargo run --example i18n -- status
+cargo run --example i18n -- diff --lang fr --json
+cargo run --example i18n -- check
 cargo test --test locales
 ```
+
+`acknowledge` says that a text **was read** against the English one. Never use it to silence a warning.
 
 ## Texts of the interface
 
 A new text goes in `locales/en.lang` under a key that says where it is used, and is asked for with `tr!("key")`, `tr!("key", name = value)` or `trn!("key", number)`. Whole sentences
-only: never one built from pieces. If the meaning of a text changes, so does its key. Logs, names of commands, settings and `--json` are not texts of the interface.
+only: never one built from pieces. To change an English text, change it and **keep its key**: every translation of it is then reported
+as stale. Another key is for another message, or for values that no longer fit. A change of English does not need the translations: the checks give warnings, and pass. Do not translate, and do not run
+`acknowledge`, unless that is the task. [More](TRANSLATING.md#changing-an-english-text). Logs, names of commands, settings and `--json` are not texts of the interface.
 
 ## Before a commit
 

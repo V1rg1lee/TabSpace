@@ -32,6 +32,8 @@ From the folder of the program. In a clone of the source without a build, `cargo
 4. Try it: put the file in the folder `locales` beside `tabspace.exe` (or in `state\locales`, which an update does not touch), then **icon > Language…**. After a change of the file, press **Look for languages again**.
 5. When every text is there and was read again, write `@state = complete`. The check must then say that nothing is wrong.
 
+To give it to the project, there is one more thing: [saying what was read](#following-the-english-texts).
+
 ## The file
 
 UTF-8, one text per line, `key = text`. A line that starts with `#` is a comment.
@@ -99,7 +101,7 @@ The buttons and the usual pages of the installer are translated by Inno Setup. W
 3. Use the words of your `.lang` file, and those of Windows in your language for *Start menu*, *taskbar*, *Desktop*.
 
 Keep the options to one line of about 70 letters. The languages offered are found by the presence of the file: `tabspace.iss` already knows those of the [list](docs/i18n/MANIFEST.md#languages-planned); another one needs a line
-there. `cargo test --test locales` refuses a missing text, a lost `%1`, and a complete language without its installer. The language of the installer is proposed for TabSpace, and can be changed there.
+there. A lost `%1` or `%n` is refused at once; a missing text, or a complete language without its installer, before a release. The language of the installer is proposed for TabSpace, and can be changed there.
 
 ## What is never translated
 
@@ -127,26 +129,106 @@ TabSpace starts in all these cases. `language list` shows the same from a termin
 
 1. `locales/<code>.lang`.
 2. The guides, in `docs/i18n/<code>/`, in the order of the [list](docs/i18n/MANIFEST.md). Translate a whole file or leave it out: no empty page.
-   - Start each one with the line that names its English version: [how](docs/i18n/MANIFEST.md#kept-up-to-date). The check then says when the English page has changed since.
+   - Start each one with the line that names its English version: `acknowledge` [writes it](#documents). The check then says when the English page has changed since.
    - Pictures are not copied: `../../images/palette-light.png`. Those that show English texts can stay.
    - Links go to the translated page if it exists, else to the English one. Names of menus and buttons are those of your `.lang` file, word for word.
    - Commands, keys of settings and code blocks stay as they are.
-3. A line of links at the top of `README.md` and of each translated README, once a translation exists: “English · Français”, each word a link to its page.
-4. The checks:
+3. `locales/reviewed/<code>.txt`, written by [`acknowledge`](#many-texts-at-once) after each text was read against the English one.
+4. A line of links at the top of `README.md` and of each translated README, once a translation exists: “English · Français”, each word a link to its page.
+5. The checks:
 
    ```powershell
+   cargo run --example i18n -- check --release
    cargo test --test locales
    ```
 
-   They refuse a wrong line in any file, a missing text in a file that says it is `complete`, a broken link between documents or to a heading, and a translated page without its first line. A `draft` may lack texts: it can be merged, and shows as a draft in the program.
-5. One line in `CHANGELOG.md`. A pull request, as [CONTRIBUTING.md](CONTRIBUTING.md) says. The engine that moves windows (`src/app`, `src/platform`, `src/recovery`, `src/spaces`) has no reason to change.
+   The first refuses a wrong line in any file and a translated page without its first line, and, in a language that says it is `complete`, everything that is not up to date. The second refuses a broken link
+   between documents or to a heading. A `draft` may lack texts: it can be merged, shows as a draft in the program, and is left out of a release.
+6. One line in `CHANGELOG.md`. A pull request, as [CONTRIBUTING.md](CONTRIBUTING.md) says. The engine that moves windows (`src/app`, `src/platform`, `src/recovery`, `src/spaces`) has no reason to change.
 
-The archive and the installer of a release take every file of `locales` that says `@state = complete`.
+The archive and the installer of a release take every file of `locales` that says `@state = complete`, and are not made if one of them is behind.
 
-### Later changes of English
+## Following the English texts
 
-A new or changed text of `en.lang` is announced by the check: a new key is `missing`. A changed English sentence with the same key is not seen by a program: whoever changes the meaning of
-a sentence gives it another key. To see the rest: `git log -p -- locales/en.lang`.
+English changes; a translation must not stay behind without anyone knowing. For each message, the project remembers **which English text the translation was read against**: the first 16 digits of its
+SHA-256, in `locales/reviewed/<code>.txt`. When the English text changes, under the same key, the two differ and the translation is reported.
+
+```text
+app common.close d3b0a4c1e29f8876
+installer TaskDesktop 5f0c9a7be1d24433
+```
+
+This file belongs to the project only: TabSpace never reads it, and a release does not hold it. It is written by a command, never by hand.
+
+| Status | |
+|---|---|
+| up to date | read against the English text of today |
+| missing | no translation, or a form of a counted text is missing |
+| stale | the English text changed since. The translation is still used until someone reads it |
+| obsolete | the English text was removed |
+| untracked | a translation that nobody has said to have read |
+| invalid | a lost or added `{name}` or `%1`, a wrong form, an empty text, a key that never existed |
+
+What counts is what the message says, with all its forms: `count.tabs[one]` and `count.tabs[other]` are one message. Comments, order of the lines and ends of lines count for nothing. A change of the
+values between braces makes the translation stale too, and TabSpace shows English until it is corrected.
+
+These commands need a clone of the project, with Rust. They only read, except `acknowledge`:
+
+```powershell
+cargo run --example i18n -- status                      # a table: languages, texts, statuses
+cargo run --example i18n -- diff --lang fr              # what needs someone, with the English and the translated text
+cargo run --example i18n -- report --to report.md       # everything, for a person. --json for a program
+cargo run --example i18n -- check                       # what the checks of a pull request run
+cargo run --example i18n -- check --release             # what a release needs
+cargo run --example i18n -- acknowledge --lang fr --key common.close --key TaskDesktop
+```
+
+`status`, `diff` and `report` take `--json`. `diff` can be limited: `--status stale,untracked`, `--under menu.`.
+
+### After a change of English
+
+1. `diff --lang fr` shows each text to look at. `git log -p -- locales/en.lang` shows what the English one was.
+2. Correct the translation if it needs it. Often it does not.
+3. Say that you read it: `acknowledge --lang fr --key …`. Without this, a corrected text stays stale: the tool cannot know that it was corrected for this reason.
+4. An obsolete text: remove its lines.
+
+### Many texts at once
+
+A sheet shows each text beside the English one, and holds a box to mark:
+
+```powershell
+cargo run --example i18n -- diff --lang fr --under menu. --to sheet.txt
+```
+
+```text
+[ ] app menu.close-several 6b1f0e7c2a9d4458 90ab3c1de4f57720
+    en: Close several windows
+    fr: Fermer plusieurs fenêtres
+```
+
+Read, put an `x` in the box of each text that is right, `[x]`, then:
+
+```powershell
+cargo run --example i18n -- acknowledge --lang fr --from sheet.txt
+```
+
+Only the marked ones are written down. If the English text or the translation changed after the sheet was made, everything is refused: make another sheet. There is no command for "everything is right". The sheet
+is not committed.
+
+### Documents
+
+A translated page names its English version in its first line: [how](docs/i18n/MANIFEST.md#kept-up-to-date). `acknowledge --lang fr --document docs/QUICKSTART.md` writes this line, once the page was
+read against the English one.
+
+## Changing an English text
+
+For whoever writes a function of TabSpace, in English only:
+
+- **Change the text, keep the key.** The languages are told by themselves. Do not rename a key to call the translators.
+- Another key only if the message becomes another one, used elsewhere or for something else, or if it can no longer hold the same values.
+- Write no translation, and touch nothing in `locales/reviewed`. The checks give a warning for each language that is behind, and pass.
+- Before a release, `check --release` refuses a language that says it is `complete` and is behind. It is brought up to date, or goes back to `draft` and is left out: its line in `README.md` and its
+  `installer/languages/<code>.isl` go too.
 
 ## Looking at the result
 

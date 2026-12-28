@@ -61,17 +61,28 @@ None exists yet. A language is announced, in the README or elsewhere, only once 
 
 ## Kept up to date
 
-The first line of a translated page names the English text it was made from:
+**Texts of the program and of the installer**: one line for each message in `locales/reviewed/<code>.txt`. [How it works](../../TRANSLATING.md#following-the-english-texts).
+
+**Documents**: the first line of a translated page names the English text it was made from:
 
 ```text
 <!-- Translation of docs/QUICKSTART.md, version 1a2b3c4d5e6f. The English page prevails. -->
 ```
 
-The version is the start of what `git hash-object docs/QUICKSTART.md` prints. When the English page changes, the version does too, and the translation is reported as behind:
+The version is the start of what `git hash-object docs/QUICKSTART.md` prints. Once the page was read against the English one, this command writes the line, or replaces it:
 
 ```powershell
-cargo test --test locales translated_pages -- --nocapture
+cargo run --example i18n -- acknowledge --lang fr --document docs/QUICKSTART.md
 ```
 
-A page that is behind does not stop a pull request on the English text. A missing or wrong first line does. To see what changed since: `git diff <version> HEAD:docs/QUICKSTART.md`.
-For the interface, `tabspace-cli language check` lists the missing texts; an English sentence that changes its meaning gets another key, so it comes back as missing.
+When the English page changes, the version does too, and the translation is reported as stale, with the command that shows what changed:
+
+```powershell
+cargo run --example i18n -- diff --lang fr
+```
+
+A page that is behind does not stop a pull request on the English text; it stops the release of a language that is complete. A missing or wrong first line is always refused.
+
+**The line of the languages** in `README.md`, between `<!-- languages` and `<!-- end of the languages -->`, is not part of the version: a new language there is no work for the others. The check
+refuses anything else than names of languages in it. Because of this, the version of `README.md` is not the one that `git hash-object` prints; the command above knows it. Everything else in `README.md` counts.
+Each translated README has its own line, to be completed by hand when a language is added.

@@ -11,7 +11,8 @@ configuration keys, logs, error messages, user interface text, commit messages, 
 GitHub Actions workflows, release notes. English is the application's default language.
 
 Exceptions: the translations, `locales/<code>.lang`, `installer/languages/` and `docs/i18n/<code>/`, see `TRANSLATING.md`. A new text of the interface goes in `locales/en.lang` and is asked for with
-`tr!` or `trn!`; `cargo test --test locales` checks both.
+`tr!` or `trn!`; `cargo test --test locales` checks both. An English text changes under the same key, without its translations: `cargo run --example i18n -- check` reports those that are behind, and
+only a release needs them. `acknowledge` means that someone read the translation against the English: never run it to remove a warning.
 
 The only French otherwise is the conversation with the owner: explanations, summaries, questions and reports to them are
 always in French.
@@ -42,6 +43,7 @@ cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
 cargo test --test locales   # languages and links between documents
+cargo run --example i18n -- check   # translations: mistakes, and what is behind English. --release before a release
 .\build.ps1            # optimized build, executables copied here
 scripts\package-release.ps1 -From <folder> -To <folder>   # archive and installer of executables already built
 .\run-tests.ps1 quick  # scenarios on real windows; do not touch the mouse

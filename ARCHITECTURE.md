@@ -426,8 +426,12 @@ thumbnail with the card.
 - A loaded language stays in memory until the end, so that a text can be kept anywhere: each choice of a language costs the size of its texts.
 - `text::pseudo` makes an invented language, longer and with other alphabets, for the tests only.
 
-`tests/locales.rs` refuses a key that does not exist or is never used, values that do not match, a wrong line in any language, a file that says it is complete and is not, and a broken
-link between documents.
+`tests/locales.rs` refuses a key that does not exist or is never used, values that do not match, a wrong line in any language, and a broken link between documents.
+
+**Which translation is behind** is a question for the project, not for the program. `examples/i18n`, a tool that is never delivered, compares each English message with the start of the SHA-256 that
+`locales/reviewed/<code>.txt` holds: the text that the translation was read against. Keys stay the same when a text changes. Every day this only gives warnings, so that English can change alone; `check --release`,
+which `scripts/package-release.ps1` runs, refuses a complete language that is behind. The tool has its own reading of the files, because the one of the program keeps neither wrong lines nor their
+place; `tests/i18n.rs` checks that both refuse the same lines. SHA-256 is written there too, 40 lines with the published examples as a test, rather than a dependency.
 
 ## Rules that must hold
 

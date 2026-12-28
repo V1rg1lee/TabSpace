@@ -30,7 +30,7 @@ First version meant to be given to others, with an installer or as a portable ar
 
 - New README, with a recording of TabSpace at work, and a quick start for people who never used such a program.
 - The guides say plainly that the windows behind a tab wait outside the screens, and what brings them back.
-- [List of what to translate](docs/i18n/MANIFEST.md), planned languages, and a check that says which translated page is behind.
+- [List of what to translate](docs/i18n/MANIFEST.md), planned languages, and a tool that says which translated text or page is behind English: [how](TRANSLATING.md#following-the-english-texts).
 
 ### Files
 
