@@ -6,35 +6,38 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
 [Ready for an alpha?](READINESS.md).
 
-**0.6.1-alpha.1, 28 December 2026, candidate for the first public alpha.** Built from `bc3c002`. `tabspace.exe`, 1,968,640 bytes, SHA-256
-`04affb0912232b25f432b7844f2316a1541c91dbe3457486cacc47522eab087a`; `tabspace-cli.exe`, SHA-256 `5f1d02d825dd56bfd30e87218c9b41b4da59de1e2ee55c600466918bd55ac086`. Nothing is
-published.
+**0.6.1-alpha.1, 28 December 2026, final candidate for the first public alpha.** Built from `0a87177`. `tabspace.exe`, SHA-256
+`f7cd77d6d94cfdbfbe1dd8c701bd2656e1e79568779ec4de807b60de7b350251`; `tabspace-cli.exe`, SHA-256
+`bc44a0630641b7f0df020d22ddcd3582ae7557fe4bdffbb80b846e28ea191660`. Nothing is published.
 
-**Two executables were tested.** The complete series ran on a first candidate (`78ba434b…`, built from `49f0ac3`) and found one defect: a page showed the name of a text instead of
-the text. The delivered one only corrects it, and passed the chosen scenarios below, not the complete series. [Raw results](results/0.6.1-alpha.1).
+**The complete series did not run on these executables.** Three were tested, in this order:
+
+- **A**, `78ba434b…`, from `49f0ac3`: the complete series. It found one defect, a page that showed the name of a text instead of the text.
+- **B**, `04affb09…`, from `bc3c002`: A with this defect corrected. Chosen scenarios, real applications, measures.
+- **Final**, `f7cd77d6…`: B with two corrections. A video in full screen in VS Code leaves its screen with its Space; long descriptions, Chinese fonts and line breaks are drawn right. The first
+  one moves windows, so every scenario of recovery, of dragging and of the Spaces of the screens that had been chosen for B ran again.
+
+[Raw results](results/0.6.1-alpha.1)
 
 | Check | Executable | Result |
 |---|---|---|
-| Format, Clippy, unit tests | source of the delivered one | passed: 257 tests, 9 of them about the commands, the icon, the languages and the links |
-| Complete series, 188 scenarios, screens of 120 and 96 dpi | first candidate | **185 passed, 3 failed**: `local-page` (the defect, corrected), `local-machine` and `space-navigator`, see below |
-| 56 chosen scenarios: every crash and recovery, the Spaces of the screens, languages, commands | delivered | 55 passed the first time; `local-machine` passed 3 times out of 3 once its scenario was corrected |
-| VS Code twice and the terminal of Git, with storage of their own | delivered | `endurance` 2 out of 2, `local-endurance` 2 out of 2, `space-apps` passed: 413 actions, 12 forced stops, no window lost. The storage of the user was not written |
-| Measures against 0.6.0 | delivered | [no difference seen, but 0.2 to 0.3 MB of memory](BENCHMARKS.md#languages-061-alpha1) |
-| The archive extracted in an empty folder, started, two windows grouped, given back, quit | delivered | passed, without the tools of development in the path. **Not tried on another computer** |
-| The installer: installation, update with grouped windows, TabSpace that does not answer, crash of both processes, removal, portable copy beside, account without rights, every page | the same source, **built on a machine of GitHub**, Windows Server 2025, one screen | passed. Not tried by a person on Windows 11 |
-| The programs taken out of the installer made here | delivered | same SHA-256 |
+| Format, Clippy, 284 unit tests, translations in the strict mode of a release | source of the final one | passed |
+| 69 chosen scenarios: every crash and recovery, dragging, the Spaces of the screens, full screens, languages, commands | **final** | **69 passed**, each at its only run |
+| Nine real translations: every page, menu, palette, switcher, Mission Control (`language-real`) | the same source but for the weight of the Chinese titles, then **final** for French and Japanese | passed, and the pictures were looked at |
+| The archive extracted in an empty folder, started, two windows grouped, given back, quit | **final** | passed, without the tools of development in the path. **Not tried on another computer** |
+| The installer: installation, update with grouped windows, TabSpace that does not answer, crash of both processes, removal, portable copy beside, account without rights, every page in ten languages | the same source, **built on a machine of GitHub**, Windows Server 2025, one screen | passed. Not tried by a person on Windows 11 |
+| The programs taken out of the installer made here | **final** | same SHA-256 |
+| VS Code in full screen with a video, in the film of the README | the correction of the full screen, before that of the display | passed |
+| Complete series, 188 scenarios, screens of 120 and 96 dpi | A only | **185 passed, 3 failed**: `local-page` (the defect, corrected), `local-machine` and `space-navigator`, see below |
+| VS Code twice and the terminal of Git, with storage of their own | **final** | `local-endurance`, `endurance` and `space-apps` passed once: 196 actions, 6 forced stops, no window lost. The storage of the user was not written |
+| The same, longer | B only | `endurance` 2 out of 2, `local-endurance` 2 out of 2, `space-apps` passed: 413 actions, 12 forced stops, no window lost. The storage of the user was not written |
+| Measures against 0.6.0 | B only | [no difference seen, but 0.2 to 0.3 MB of memory](BENCHMARKS.md#languages-061-alpha1) |
 | Virtual machine, screen unplugged | | **simulated only** |
-| `mission-real`, `workspace-real`, `upgrade` on the delivered one, measures of the switcher, the palette and WindowTabs | | **not run** |
+| Chrome, Edge and Firefox in full screen with a Space of their own; `mission-real`, `workspace-real`, `upgrade` on B or the final one | | **not run** |
 
 - `local-machine`: the scenario asked for the front without a click, which Windows refuses right after `local-full`. The executables of 0.6.0 fail in the same way. The scenario now
   clicks, as a user does.
-- `space-navigator`: at its end, the scenario could not name the Space just made. Twice right again on the same executable, and once on the delivered one. Cause not established.
-
-After this validation, only documents, pictures, tests, tools and the installer changed, until the correction below.
-
-**Corrected since, so the executables above are no longer those of the source.** In full screen, VS Code did not leave its screen when another Space was shown. A new build of this
-source passed the unit tests (284), `local-browser`, which fails with the executable above, and 31 chosen scenarios: the Spaces of the screens, dragging, full screens, crashes. [Raw results](results/0.6.1-alpha.1/full-screen.txt). The
-complete series, the endurance and the measures were **not run** on it: it is an incompletely validated candidate, and the final one is still to be built.
+- `space-navigator`: at its end, the scenario could not name the Space just made. Twice right again on the same executable, and on the two others since. Cause not established.
 
 **Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
 time in three on quick builds, with the engine of 0.5.3 too). Both passed here. Their causes are not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.
@@ -252,8 +255,8 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | Language chosen in the menu, applied at once, kept | done, verified (`language`) with an invented language |
 | Incomplete, damaged, refused or missing file | done, verified: English, and TabSpace starts |
 | Answers with `--json` | the same in every language, verified on a list and a refusal |
-| Texts longer than English, other alphabets | ten pages and the palette looked at, nothing out of the window (`language-long`). Mission Control, the switcher and the menus: **not looked at** |
-| A real translation | none yet |
+| Texts longer than English, other alphabets | ten pages and the palette looked at, nothing out of the window (`language-long`) |
+| Nine translations: French, Simplified and Traditional Chinese, Japanese, German, Spanish, Brazilian Portuguese, Korean, Dutch | complete, and nothing behind English. **On the screen**: every page, the menus, the palette, the switcher and Mission Control looked at for each (`language-real`), and the wizard of the installer. **The words**: compared with English, **not read by native speakers**. The messages of a recovery and of the command line were not looked at on a screen |
 | Languages from right to left | not mirrored, not tried |
 
 ## Items to handle, by priority
