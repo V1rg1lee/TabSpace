@@ -259,7 +259,7 @@ click outside its own windows.
 powershell -ExecutionPolicy Bypass -File .\run-tests.ps1 quick
 ```
 
-Run it from this folder. Other series: `integration`, `commands`, `tabs`, `drag`, `crashes`, `groups`, `desktops`, `all`.
+Run it from this folder. Other series: `integration`, `commands`, `tabs`, `drag`, `crashes`, `groups`, `desktops`, `mission`, `workspaces`, `integration`, `split`, `screens`, `all`.
 
 ## Read next
 
