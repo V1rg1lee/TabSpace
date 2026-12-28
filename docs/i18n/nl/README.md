@@ -1,10 +1,12 @@
-<!-- Translation of README.md, version 6ae3c6ff185c. The English page prevails. -->
+<!-- Translation of README.md, version 088958424013. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
 
 <p align="center"><b>Breng overzicht op je Windows-bureaublad.</b><br>
 Tabbladen voor verschillende apps, gesplitste weergave, Mission Control en Ruimten per scherm in één klein, native Windows-programma.</p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1"><img alt="TabSpace 0.6.1-alpha.1 downloaden" src="https://img.shields.io/badge/Download-v0.6.1--alpha.1-brightgreen?style=for-the-badge"></a></p>
 
 <p align="center">
 <a href="QUICKSTART.md#wat-je-nodig-hebt"><img alt="Windows 11, 64-bits" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>

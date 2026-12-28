@@ -5,6 +5,8 @@
 <p align="center"><b>Bring order to your Windows desktop.</b><br>
 Tabs across applications, split view, Mission Control and Spaces for each screen, in one small native program.</p>
 
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1"><img alt="Download TabSpace 0.6.1-alpha.1" src="https://img.shields.io/badge/Download-v0.6.1--alpha.1-brightgreen?style=for-the-badge"></a></p>
+
 <p align="center">
 <a href="docs/QUICKSTART.md#what-you-need"><img alt="Windows 11, 64 bits" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
 <a href="ARCHITECTURE.md"><img alt="Written in Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>

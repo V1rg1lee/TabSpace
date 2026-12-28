@@ -1,10 +1,12 @@
-<!-- Translation of README.md, version 6ae3c6ff185c. The English page prevails. -->
+<!-- Translation of README.md, version 088958424013. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
 
 <p align="center"><b>讓 Windows 桌面井然有序。</b><br>
 一個輕巧的原生程式，整合跨應用程式分頁、分割檢視、Mission Control 和各螢幕的獨立空間。</p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1"><img alt="下載 TabSpace 0.6.1-alpha.1" src="https://img.shields.io/badge/Download-v0.6.1--alpha.1-brightgreen?style=for-the-badge"></a></p>
 
 <p align="center">
 <a href="QUICKSTART.md#系統需求"><img alt="Windows 11，64 位元" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
