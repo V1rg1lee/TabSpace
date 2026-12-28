@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -21,7 +21,7 @@
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · 繁體中文</p>
 <!-- end of the languages -->
 
-![操作示範：將終端機拖放到群組中變成分頁、左右並排顯示兩個分頁、在 Mission Control 將視窗拖到另一個空間、讓兩個螢幕各自切換空間，以及從命令選擇區還原已儲存的工作設定檔](../../images/tabspace.gif)
+![操作示範：將終端機拖放到群組中變成分頁、左右並排顯示兩個分頁、在 Mission Control 將視窗拖到另一個空間、讓兩個螢幕各自切換空間、將全螢幕影片保留在專屬空間，以及從命令選擇區還原已儲存的工作設定檔](../../images/tabspace.gif)
 
 *在雙螢幕上實際操作，原速播放。[觀看影片](../../images/tabspace.mp4)。*
 

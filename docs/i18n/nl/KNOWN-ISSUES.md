@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
 # Bekende problemen in 0.6.1-alpha.1
 
 Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **één computer** (Windows 11 build 26300, twee schermen met 120 en 96 dpi). Onthoud [hoe je je vensters terughaalt](RECOVERY.md) en sla je werk zoals gewoonlijk op.
@@ -20,6 +20,7 @@ Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **éé
 | Tabbladbalk 0,2 seconde te laat | Eén keer gezien en daarna niet meer. De oorzaak is onbekend. |
 | Snel de grootte wijzigen in gesplitste weergave met vier deelvensters | Bij de scheidingslijnen is heel even de achtergrond zichtbaar. Bij apps die het beeld langzaam verversen, zie je lege vlakken. |
 | Een game op volledig scherm | TabSpace grijpt niet in. Games met anticheatsoftware zijn niet getest. |
+| Browser op volledig scherm met een eigen Ruimte | Niet geprobeerd met Chrome, Edge of Firefox. Wel met een video in VS Code. |
 | Verteller en andere schermlezers | De balk wordt als één tekst voorgelezen. In Mission Control wordt alleen het geselecteerde onderdeel voorgelezen. |
 
 ## Standaard uitgeschakeld
@@ -33,7 +34,7 @@ Deze functies veranderen hoe Windows werkt of zijn minder uitgebreid getest. Je 
 
 ## Talen
 
-De referentieversie was alleen in het Engels beschikbaar. De interface ondersteunt [vertalingen](../../../TRANSLATING.md). Voor talen die van rechts naar links worden geschreven, wordt de indeling niet gespiegeld.
+De interface is er in het Engels en in negen vertalingen: Frans, vereenvoudigd en traditioneel Chinees, Japans, Duits, Spaans, Braziliaans Portugees, Koreaans en Nederlands. Programma’s hebben ze gecontroleerd en de weergave is op één computer bekeken, maar **ze zijn nog niet door moedertaalsprekers gelezen**. [Verbeteringen zijn welkom](../../../TRANSLATING.md). De namen van toetsen blijven Engels. Voor talen die van rechts naar links worden geschreven, wordt de indeling niet gespiegeld.
 
 ## Meer informatie
 

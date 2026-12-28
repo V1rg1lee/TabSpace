@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace のロゴ" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -21,7 +21,7 @@
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · 日本語 · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a></p>
 <!-- end of the languages -->
 
-![操作例。ターミナルをグループにドロップしてタブにし、2 つのタブを左右に表示。Mission Control でウィンドウを別のスペースに移し、2 画面のスペースを個別に切り替えてから、コマンドパレットで保存済みの作業プロファイルを復元します。](../../images/tabspace.gif)
+![操作例。ターミナルをグループにドロップしてタブにし、2 つのタブを左右に表示。Mission Control でウィンドウを別のスペースに移し、2 画面のスペースを個別に切り替え、全画面の動画を専用のスペースに保ってから、コマンドパレットで保存済みの作業プロファイルを復元します。](../../images/tabspace.gif)
 
 *2 画面で実際に操作している様子を等速で収録しました。[動画で見る](../../images/tabspace.mp4)。*
 

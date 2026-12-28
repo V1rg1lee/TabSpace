@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version efa168dace69. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
 # Installeren, bijwerken en verwijderen
 
 Beide versies bevatten dezelfde twee programma’s. Ze werken op Windows 11 (64-bits) zonder administratorrechten.
@@ -17,6 +17,8 @@ Geen van beide versies is digitaal ondertekend. Windows kan waarschuwen voor een
 
 ## Het installatieprogramma
 
+Het installatieprogramma vraagt eerst naar zijn eigen taal. De taal van TabSpace kies je op een latere pagina.
+
 Kies eerst een map en daarna een begininstelling.
 
 - **Standaard.** Tabbladen, gesplitste weergave, Mission Control en sneltoetsen. `Alt+Tab` en de taakbalk werken zoals in Windows.
@@ -30,7 +32,7 @@ Het installatieprogramma voegt geen services of stuurprogramma’s toe, installe
 
 ## Bijwerken
 
-Voer het installatieprogramma van de nieuwe versie uit. Het neemt de map, instellingen, groepen, werkprofielen, taal en opties over zonder er opnieuw naar te vragen.
+Voer het installatieprogramma van de nieuwe versie uit. Het neemt de map, instellingen, groepen, werkprofielen, taal en opties over zonder er opnieuw naar te vragen. Alleen naar de taal van het installatieprogramma zelf wordt elke keer gevraagd.
 
 Als TabSpace actief is, zet het programma eerst alle vensters terug en sluit het af, net als met `Ctrl+Alt+Shift+Q`. Het installatieprogramma controleert of dit is gelukt. Zo niet, dan **verandert er niets**. TabSpace wordt nooit geforceerd afgesloten. De volgende keer dat je TabSpace start, worden je groepen opnieuw gevormd.
 

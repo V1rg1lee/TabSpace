@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version efa168dace69. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
 # Installation, mise à jour et désinstallation
 
 Les deux éditions contiennent les deux mêmes programmes. Elles fonctionnent sous Windows 11 64 bits sans droits d’administrateur.
@@ -17,6 +17,8 @@ Aucune édition n’est signée. Windows peut donc signaler un éditeur inconnu.
 
 ## Programme d’installation
 
+Le programme d’installation demande d’abord sa propre langue. Celle de TabSpace se choisit sur une page suivante.
+
 Choisissez un dossier, puis une configuration de départ.
 
 - **Standard**. Onglets, vue fractionnée, Mission Control et raccourcis. Windows garde la gestion d’`Alt+Tab` et de la barre des tâches.
@@ -30,7 +32,7 @@ L’installation n’ajoute ni service ni pilote, ne change rien pour les autres
 
 ## Mise à jour
 
-Exécutez le programme d’installation de la nouvelle version. Il conserve le dossier, les paramètres, les groupes, les profils de travail, la langue et les options sans vous les redemander.
+Exécutez le programme d’installation de la nouvelle version. Il conserve le dossier, les paramètres, les groupes, les profils de travail, la langue et les options sans vous les redemander. Seule la langue du programme d’installation est redemandée à chaque fois.
 
 Si TabSpace est en cours d’exécution, il commence par remettre toutes les fenêtres en place et se ferme, comme avec `Ctrl+Alt+Shift+Q`. Le programme d’installation le vérifie. En cas d’échec, **rien ne change** et le programme ne force jamais la fermeture de TabSpace. Les groupes se reforment au prochain démarrage.
 

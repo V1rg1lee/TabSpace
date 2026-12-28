@@ -19,6 +19,7 @@ An alpha: tried on **one computer** (Windows 11 build 26300, two screens at 120 
 | Bar late by 0.2 s | seen once, not since, cause not known |
 | Split view with four panes, resized fast | the background shows for a moment near the separators, and applications slow to draw show empty areas |
 | A game in full screen | left alone. Games with protection against cheating: not tried |
+| A browser in full screen, with a Space of its own | not tried with Chrome, Edge or Firefox. A video in VS Code was |
 | Narrator and other screen readers | the bar is read as one text; Mission Control reads the selected element only |
 
 ## Off at first
@@ -33,7 +34,8 @@ These features change what Windows does, or are less tried. They are off until y
 
 ## Languages
 
-English only. The interface is ready for [translations](../TRANSLATING.md). Languages written from right to left would not be mirrored.
+English, and nine translations: French, Simplified and Traditional Chinese, Japanese, German, Spanish, Brazilian Portuguese, Korean and Dutch. Programs checked them, and they were looked at on one computer, but **no native speaker
+has read them yet**. [Corrections are welcome](../TRANSLATING.md). The names of the keys stay in English. Languages written from right to left would not be mirrored.
 
 ## More
 

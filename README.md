@@ -20,7 +20,7 @@ Tabs across applications, split view, Mission Control and Spaces for each screen
 <p align="center">English · <a href="docs/i18n/fr/README.md">Français</a> · <a href="docs/i18n/zh-CN/README.md">简体中文</a> · <a href="docs/i18n/ja/README.md">日本語</a> · <a href="docs/i18n/de/README.md">Deutsch</a> · <a href="docs/i18n/es/README.md">Español</a> · <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/i18n/ko/README.md">한국어</a> · <a href="docs/i18n/nl/README.md">Nederlands</a> · <a href="docs/i18n/zh-TW/README.md">繁體中文</a></p>
 <!-- end of the languages -->
 
-![Demonstration: a terminal dropped on a group becomes a tab, two tabs shown side by side, a window dragged to another Space in Mission Control, each of two screens changing Space alone, a saved workspace put back from the command palette](docs/images/tabspace.gif)
+![Demonstration: a terminal dropped on a group becomes a tab, two tabs shown side by side, a window dragged to another Space in Mission Control, each of two screens changing Space alone, a video in full screen that keeps a Space of its own, a saved workspace put back from the command palette](docs/images/tabspace.gif)
 
 *The real program, on two screens, at its real speed. [As a video](docs/images/tabspace.mp4).*
 
@@ -176,7 +176,7 @@ Read them with care. They come from an earlier version, not from 0.6.1-alpha.1, 
 
 [Report a problem or an idea](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Contribute, build and test](CONTRIBUTING.md) · [Report a security problem](SECURITY.md)
 
-**Translate it**: the interface is English today, and a language is one text file, added without compiling. [How to translate](TRANSLATING.md)
+**Translate it**: the interface is written in English, and each other language is one text file, added without compiling. [How to translate](TRANSLATING.md)
 
 ## License
 

@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -21,7 +21,7 @@ Tabbladen voor verschillende apps, gesplitste weergave, Mission Control en Ruimt
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · Nederlands · <a href="../zh-TW/README.md">繁體中文</a></p>
 <!-- end of the languages -->
 
-![Demonstratie van een terminal die als tabblad aan een groep wordt toegevoegd, twee tabbladen naast elkaar, een venster dat in Mission Control naar een andere Ruimte verhuist, twee schermen die afzonderlijk van Ruimte wisselen en een werkprofiel dat vanuit het opdrachtpalet wordt hersteld](../../images/tabspace.gif)
+![Demonstratie van een terminal die als tabblad aan een groep wordt toegevoegd, twee tabbladen naast elkaar, een venster dat in Mission Control naar een andere Ruimte verhuist, twee schermen die afzonderlijk van Ruimte wisselen, een video op volledig scherm met een eigen Ruimte en een werkprofiel dat vanuit het opdrachtpalet wordt hersteld](../../images/tabspace.gif)
 
 *Het programma op twee schermen, op werkelijke snelheid. [Bekijk de video](../../images/tabspace.mp4).*
 

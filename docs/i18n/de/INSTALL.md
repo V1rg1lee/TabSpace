@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version efa168dace69. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
 # Installation, Update und Deinstallation
 
 Beide Ausgaben enthalten dieselben zwei Programme und laufen auf Windows 11 (64 Bit) ohne Administratorrechte.
@@ -17,6 +17,8 @@ Beide Ausgaben sind unsigniert. Windows kann daher vor einem unbekannten Herausg
 
 ## Installationsprogramm
 
+Das Installationsprogramm fragt zuerst nach seiner eigenen Sprache. Die Sprache von TabSpace wählen Sie auf einer späteren Seite.
+
 Wählen Sie zunächst einen Ordner und dann eine Voreinstellung.
 
 - **Standard** bietet Tabs, geteilte Ansicht, Mission Control und Tastenkombinationen. `Alt+Tab` und die Taskleiste bleiben unverändert.
@@ -30,7 +32,7 @@ Das Installationsprogramm richtet weder Dienste noch Treiber ein, ändert für a
 
 ## Update
 
-Führen Sie das Installationsprogramm der neuen Version aus. Es übernimmt Ordner, Einstellungen, Gruppen, Arbeitsprofile, Sprache und Optionen ohne weitere Rückfragen.
+Führen Sie das Installationsprogramm der neuen Version aus. Es übernimmt Ordner, Einstellungen, Gruppen, Arbeitsprofile, Sprache und Optionen ohne weitere Rückfragen. Nur die Sprache des Installationsprogramms selbst wird jedes Mal abgefragt.
 
 Läuft TabSpace noch, stellt es zunächst alle Fenster wieder her und beendet sich wie bei `Ctrl+Alt+Shift+Q`. Das Installationsprogramm prüft, ob beides gelungen ist. Andernfalls **ändert es nichts**. TabSpace wird nie zwangsweise beendet. Beim nächsten Start entstehen Ihre Gruppen erneut.
 

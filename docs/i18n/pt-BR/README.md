@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo do TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -21,7 +21,7 @@ Guias de vários aplicativos, exibição dividida, Mission Control e Espaços po
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · Português (Brasil) · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a></p>
 <!-- end of the languages -->
 
-![Demonstração de um terminal que vira guia ao ser solto em um grupo, duas guias lado a lado, uma janela arrastada para outro Espaço no Mission Control, dois monitores mudando de Espaço separadamente e um perfil de trabalho restaurado pela paleta de comandos](../../images/tabspace.gif)
+![Demonstração de um terminal que vira guia ao ser solto em um grupo, duas guias lado a lado, uma janela arrastada para outro Espaço no Mission Control, dois monitores mudando de Espaço separadamente, um vídeo em tela cheia com Espaço próprio e um perfil de trabalho restaurado pela paleta de comandos](../../images/tabspace.gif)
 
 *O programa em uso em dois monitores, em velocidade real. [Assista ao vídeo](../../images/tabspace.mp4).*
 

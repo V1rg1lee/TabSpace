@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
 # Bekannte Probleme in 0.6.1-alpha.1
 
 Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem Computer** getestet (Windows 11 Build 26300, zwei Bildschirme mit 120 und 96 dpi). Merken Sie sich die [Schritte zur Wiederherstellung](RECOVERY.md) und speichern Sie Ihre Arbeit wie gewohnt.
@@ -20,6 +20,7 @@ Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem 
 | Tableiste reagiert 0,2 s verzögert | Einmal beobachtet, seither nicht mehr. Ursache unbekannt. |
 | Schnelle Größenänderung in der geteilten Ansicht mit vier Teilfenstern | An den Trennlinien ist kurz der Hintergrund zu sehen. Bei Apps mit langsamer Bildschirmausgabe entstehen leere Flächen. |
 | Spiele im Vollbild | Bleiben unberührt. Spiele mit Anti-Cheat-Schutz wurden nicht getestet. |
+| Browser im Vollbild mit eigenem Raum | Nicht mit Chrome, Edge oder Firefox getestet. Mit einem Video in VS Code getestet. |
 | Windows-Sprachausgabe und andere Screenreader | Die Tableiste wird als ein Text vorgelesen, in Mission Control nur das ausgewählte Element. |
 
 ## Standardmäßig deaktivierte Funktionen
@@ -33,7 +34,7 @@ Diese Funktionen ändern das Verhalten von Windows oder wurden weniger ausgiebig
 
 ## Sprachen
 
-Die Ausgangsversion war nur auf Englisch verfügbar. Die Benutzeroberfläche unterstützt [Übersetzungen](../../../TRANSLATING.md). Für Sprachen mit Schreibrichtung von rechts nach links wird die Anordnung nicht gespiegelt.
+Die Benutzeroberfläche gibt es auf Englisch und in neun Übersetzungen: Französisch, vereinfachtes und traditionelles Chinesisch, Japanisch, Deutsch, Spanisch, brasilianisches Portugiesisch, Koreanisch und Niederländisch. Programme haben sie geprüft, und ihre Darstellung wurde auf einem Computer angesehen. **Muttersprachler haben sie jedoch noch nicht gelesen.** [Korrekturen sind willkommen](../../../TRANSLATING.md). Tastennamen bleiben auf Englisch. Für Sprachen mit Schreibrichtung von rechts nach links wird die Anordnung nicht gespiegelt.
 
 ## Weitere Informationen
 

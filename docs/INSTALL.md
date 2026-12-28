@@ -16,6 +16,8 @@ Neither is signed: Windows may warn about an unknown publisher. [What to do](QUI
 
 ## The installer
 
+It first asks for its own language. The language of TabSpace is chosen on a later page.
+
 It asks for a folder, then for a starting point:
 
 - **Standard**: tabs, split view, Mission Control and shortcuts. `Alt+Tab` and the taskbar stay as Windows makes them.
@@ -30,7 +32,8 @@ It adds no service, no driver and nothing for the other users of the computer, a
 
 ## Update
 
-Run the installer of the new version. It keeps the folder, the settings, the groups, the workspaces, the language and the options, and asks nothing about them again.
+Run the installer of the new version. It keeps the folder, the settings, the groups, the workspaces, the language and the options, and asks nothing about them again. Only the language of
+the installer itself is asked each time.
 
 If TabSpace runs, it puts every window back and quits first, as with `Ctrl+Alt+Shift+Q`. The installer checks that it did. If it does not, **nothing is changed**, and TabSpace is never closed by
 force. Your groups are formed again at the next start.

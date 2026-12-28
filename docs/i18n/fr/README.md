@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo de TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -21,7 +21,7 @@ Réunissez plusieurs applications sous une même barre d’onglets. Profitez de 
 <p align="center"><a href="../../../README.md">English</a> · Français · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a></p>
 <!-- end of the languages -->
 
-![Un terminal déposé sur un groupe devient un onglet. Deux onglets s’affichent côte à côte. Dans Mission Control, une fenêtre change d’Espace. Deux écrans changent d’Espace indépendamment. La palette de commandes permet de restaurer un profil de travail.](../../images/tabspace.gif)
+![Un terminal déposé sur un groupe devient un onglet. Deux onglets s’affichent côte à côte. Dans Mission Control, une fenêtre change d’Espace. Deux écrans changent d’Espace indépendamment. Une vidéo en plein écran garde son propre Espace. La palette de commandes permet de restaurer un profil de travail.](../../images/tabspace.gif)
 
 *TabSpace sur deux écrans, en temps réel. [Voir la vidéo](../../images/tabspace.mp4).*
 

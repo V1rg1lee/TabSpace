@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
 # Problemas conocidos de la versión 0.6.1-alpha.1
 
 Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (Windows 11, compilación 26300, dos pantallas de 120 y 96 ppp). Recuerda [cómo recuperar las ventanas](RECOVERY.md) y guarda tu trabajo como de costumbre.
@@ -20,6 +20,7 @@ Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (W
 | Retraso de 0,2 s en la barra de pestañas | Se observó una vez y no ha vuelto a ocurrir. Se desconoce la causa. |
 | Cambio rápido de tamaño en la vista dividida con cuatro paneles | El fondo se ve un instante junto a los separadores. Las aplicaciones que tardan en dibujar su contenido muestran zonas vacías. |
 | Juegos a pantalla completa | Quedan al margen. No se han probado juegos con sistemas antitrampas. |
+| Navegador a pantalla completa con un Espacio propio | No se ha probado con Chrome, Edge ni Firefox. Sí con un vídeo en VS Code. |
 | Narrador y otros lectores de pantalla | La barra de pestañas se lee como un único texto. En Mission Control solo se lee el elemento seleccionado. |
 
 ## Funciones desactivadas de forma predeterminada
@@ -33,7 +34,7 @@ Estas funciones cambian el comportamiento de Windows o se han probado menos. Per
 
 ## Idiomas
 
-La versión de referencia solo estaba disponible en inglés. La interfaz admite [traducciones](../../../TRANSLATING.md). La distribución no se invierte en idiomas que se escriben de derecha a izquierda.
+La interfaz está en inglés y tiene nueve traducciones: francés, chino simplificado y tradicional, japonés, alemán, español, portugués de Brasil, coreano y neerlandés. Se han comprobado con programas y se ha revisado su aspecto en un ordenador, pero **todavía no las ha leído ningún hablante nativo**. [Las correcciones son bienvenidas](../../../TRANSLATING.md). Los nombres de las teclas siguen en inglés. La distribución no se invierte en idiomas que se escriben de derecha a izquierda.
 
 ## Más información
 

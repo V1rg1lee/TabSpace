@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
 # Problèmes connus de la version 0.6.1-alpha.1
 
 Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build 26300, deux écrans à 120 et 96 ppp) et compte peu d’utilisateurs. Gardez à l’esprit la [procédure de récupération](RECOVERY.md) et enregistrez votre travail comme d’habitude.
@@ -20,6 +20,7 @@ Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build
 | Retard de 0,2 s de la barre | Observé une seule fois et jamais reproduit. Cause inconnue. |
 | Redimensionnement rapide d’une vue fractionnée à quatre volets | L’arrière-plan apparaît brièvement près des séparateurs. Les applications dont l’affichage est lent présentent des zones vides. |
 | Jeu en plein écran | TabSpace n’intervient pas. Les jeux dotés d’un système antitriche n’ont pas été testés. |
+| Navigateur en plein écran avec son propre Espace | Non essayé avec Chrome, Edge ou Firefox. Essayé avec une vidéo dans VS Code. |
 | Narrateur et autres lecteurs d’écran | La barre est lue d’un seul bloc. Dans Mission Control, seul l’élément sélectionné est lu. |
 
 ## Fonctions désactivées par défaut
@@ -33,7 +34,7 @@ Ces fonctions modifient le comportement de Windows ou ont fait l’objet de moin
 
 ## Langues
 
-La version de référence est uniquement en anglais. L’interface accepte les [traductions](../../../TRANSLATING.md). Sa disposition ne s’inverse pas pour les langues qui s’écrivent de droite à gauche.
+L’interface existe en anglais et en neuf traductions : français, chinois simplifié et traditionnel, japonais, allemand, espagnol, portugais du Brésil, coréen et néerlandais. Des programmes les ont vérifiées et leur affichage a été contrôlé sur un ordinateur, mais **aucune personne dont c’est la langue maternelle ne les a encore relues**. [Vos corrections sont les bienvenues](../../../TRANSLATING.md). Les noms des touches restent en anglais. La disposition ne s’inverse pas pour les langues qui s’écrivent de droite à gauche.
 
 ## Pour en savoir plus
 

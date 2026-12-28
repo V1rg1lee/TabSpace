@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-Logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -21,7 +21,7 @@ App-übergreifende Tabs, geteilte Ansicht, Mission Control und eigene Räume fü
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · Deutsch · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a></p>
 <!-- end of the languages -->
 
-![Vorführung mit einem Terminal, das beim Ablegen auf einer Gruppe zum Tab wird, zwei Tabs nebeneinander, einem Raumwechsel per Ziehen in Mission Control, unabhängigen Raumwechseln auf zwei Bildschirmen und der Wiederherstellung eines Arbeitsprofils über die Befehlspalette](../../images/tabspace.gif)
+![Vorführung mit einem Terminal, das beim Ablegen auf einer Gruppe zum Tab wird, zwei Tabs nebeneinander, einem Raumwechsel per Ziehen in Mission Control, unabhängigen Raumwechseln auf zwei Bildschirmen, einem Vollbildvideo mit eigenem Raum und der Wiederherstellung eines Arbeitsprofils über die Befehlspalette](../../images/tabspace.gif)
 
 *TabSpace auf zwei Bildschirmen in Originalgeschwindigkeit. [Als Video ansehen](../../images/tabspace.mp4).*
 

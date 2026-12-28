@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -21,7 +21,7 @@
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · 한국어 · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a></p>
 <!-- end of the languages -->
 
-![터미널을 그룹에 놓아 탭으로 만들고 두 탭을 나란히 표시하는 모습, Mission Control에서 창을 다른 공간으로 옮기고 모니터 두 대의 공간을 따로 전환한 뒤 명령 팔레트에서 저장한 작업 프로필을 복원하는 모습](../../images/tabspace.gif)
+![터미널을 그룹에 놓아 탭으로 만들고 두 탭을 나란히 표시하는 모습, Mission Control에서 창을 다른 공간으로 옮기고 모니터 두 대의 공간을 따로 전환하고 전체 화면 동영상을 전용 공간에 둔 뒤 명령 팔레트에서 저장한 작업 프로필을 복원하는 모습](../../images/tabspace.gif)
 
 *모니터 두 대에서 실제 프로그램을 실행 속도 그대로 녹화했습니다. [동영상으로 보기](../../images/tabspace.mp4)*
 

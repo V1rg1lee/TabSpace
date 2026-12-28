@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version efa168dace69. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
 # 安裝、更新與移除
 
 兩個版本都包含相同的兩個程式，適用於 64 位元的 Windows 11，無須系統管理員權限。
@@ -17,6 +17,8 @@
 
 ## 安裝程式
 
+安裝程式會先詢問自身使用的語言。TabSpace 的語言則在後面的頁面選擇。
+
 安裝程式會先請您選擇資料夾，再選擇初始設定。
 
 - **標準（建議）**：使用分頁、分割檢視、Mission Control 和快速鍵。`Alt+Tab` 和工作列維持 Windows 原有的運作方式。
@@ -30,7 +32,7 @@
 
 ## 更新
 
-執行新版安裝程式即可。安裝程式會保留原本的資料夾、設定、群組、工作設定檔、語言和選項，不會再次詢問。
+執行新版安裝程式即可。安裝程式會保留原本的資料夾、設定、群組、工作設定檔、語言和選項，不會再次詢問。只有安裝程式自身的語言每次都會詢問。
 
 如果 TabSpace 正在執行，會先將所有視窗移回原位並結束，效果與按 `Ctrl+Alt+Shift+Q` 相同。安裝程式會確認操作是否完成。若未完成，**不會進行任何變更**，也絕不會強制關閉 TabSpace。下次啟動時會重新組成群組。
 

@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version cc054b9cb827. The English page prevails. -->
+<!-- Translation of README.md, version ef3e04dd0d1e. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo de TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -21,7 +21,7 @@ Pestañas de distintas aplicaciones, vista dividida, Mission Control y Espacios 
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · Español · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a></p>
 <!-- end of the languages -->
 
-![Demostración en la que un terminal se convierte en pestaña al soltarlo en un grupo, se ven dos pestañas en paralelo, se mueve una ventana a otro Espacio desde Mission Control, cada pantalla cambia de Espacio por separado y se restaura un perfil de trabajo desde la paleta de comandos](../../images/tabspace.gif)
+![Demostración en la que un terminal se convierte en pestaña al soltarlo en un grupo, se ven dos pestañas en paralelo, se mueve una ventana a otro Espacio desde Mission Control, cada pantalla cambia de Espacio por separado, un vídeo a pantalla completa conserva su propio Espacio y se restaura un perfil de trabajo desde la paleta de comandos](../../images/tabspace.gif)
 
 *TabSpace en funcionamiento en dos pantallas, a velocidad real. [Ver en vídeo](../../images/tabspace.mp4).*
 

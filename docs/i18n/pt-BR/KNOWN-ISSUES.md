@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 173fc65ef1ab. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version dfb7096a89e5. The English page prevails. -->
 # Problemas conhecidos da versão 0.6.1-alpha.1
 
 Esta versão alfa é usada por poucas pessoas e foi testada em **um único computador** (Windows 11, compilação 26300, dois monitores com 120 e 96 dpi). Lembre-se de [como recuperar as janelas](RECOVERY.md) e salve seu trabalho como de costume.
@@ -20,6 +20,7 @@ Esta versão alfa é usada por poucas pessoas e foi testada em **um único compu
 | Barra de guias com atraso de 0,2 s | Ocorreu uma única vez e não se repetiu. A causa é desconhecida. |
 | Redimensionamento rápido da exibição dividida com quatro painéis | O fundo aparece por um instante perto dos divisores e aplicativos que demoram a redesenhar o conteúdo exibem áreas em branco. |
 | Jogos em tela cheia | Ficam de fora. Jogos com proteção contra trapaças não foram testados. |
+| Navegador em tela cheia com Espaço próprio | Não testado com Chrome, Edge ou Firefox. Testado com um vídeo no VS Code. |
 | Narrador e outros leitores de tela | A barra de guias é lida como um único texto. No Mission Control, só o item selecionado é lido. |
 
 ## Recursos desativados por padrão
@@ -33,7 +34,7 @@ Esses recursos mudam o comportamento do Windows ou passaram por menos testes. S�
 
 ## Idiomas
 
-A versão de referência estava disponível apenas em inglês. A interface aceita [traduções](../../../TRANSLATING.md). O layout não é espelhado para idiomas escritos da direita para a esquerda.
+A interface está em inglês e tem nove traduções: francês, chinês simplificado e tradicional, japonês, alemão, espanhol, português do Brasil, coreano e holandês. Programas as verificaram e a aparência foi conferida em um computador, mas **nenhum falante nativo as leu ainda**. [Correções são bem-vindas](../../../TRANSLATING.md). Os nomes das teclas continuam em inglês. O layout não é espelhado para idiomas escritos da direita para a esquerda.
 
 ## Saiba mais
 
