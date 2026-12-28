@@ -1470,6 +1470,7 @@ fn main() {
         ("split-merge", splitting::merged),
         ("split-dialog", splitting::dialog),
         ("split-drop", splitting::dropped),
+        ("split-screens", splitting::across_screens),
         ("split-crash", splitting::crash),
         ("split-space-crash", splitting::space_crash),
         ("split-remembered", splitting::remembered),

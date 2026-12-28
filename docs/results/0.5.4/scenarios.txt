@@ -274,3 +274,25 @@ OK    taskbar-spaces (1.2 s)
     a new name on three windows, start of the program included: median 28 ms
 OK    taskbar-cost (6.8 s)
 OK    group-icon (2.6 s)
+
+Later the same day, same executables, once the TabSpace of daily use was closed and a second screen connected:
+OK    keyboard (4.6 s)
+OK    shortcut-targets (10.7 s)
+OK    shortcut-workspace (5.7 s)
+OK    shortcut-manager (11.2 s)
+OK    upgrade (3.6 s)
+OK    tab-screens (6.8 s)
+    densities and widths of a tile: [(96, 208), (120, 260), (96, 208)]
+OK    switcher-screens (2.7 s)
+OK    drag-density (21.0 s)
+    screens: 1920 x 1080 at 120 dpi; 1280 x 1024 at 96 dpi; 1920 x 1080 at 120 dpi
+OK    screens (8.2 s)
+    2 screens
+OK    mission-screens (6.9 s)
+    screen 0 (1920x1080 at 120 dpi): same places
+    screen 1 (1280x1024 at 96 dpi): same places
+OK    workspace-screens (24.3 s)
+OK    display-change (6.4 s)
+    from 120 dpi to 96 dpi
+    sizes: [(783, 511), (626, 408), (782, 510), (625, 408), (781, 510), (624, 408), (780, 510), (624, 408), (780, 510)]; first share from 4225 to 4169
+OK    split-screens (22.8 s)

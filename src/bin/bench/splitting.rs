@@ -601,6 +601,115 @@ pub fn space_crash() -> Check {
     desks.restore()
 }
 
+/// Each change of density rounds down, until a size that both densities can hold: 120 and 96 dpi have one every 5 pixels.
+const WORN: i32 = 5;
+
+/// A split group between two screens, of different densities if there are some: by its bar, by the title bar of a pane, given
+/// up with Escape, maximized there, then TabSpace is killed.
+pub fn across_screens() -> Check {
+    let first = Monitor::at_rect(Rect::new(200, 200, 300, 300));
+    let Some(other) = Monitor::all().into_iter().map(Monitor::at_rect).find(|m| m.full != first.full) else {
+        println!("    skipped: a single screen");
+        return Ok(());
+    };
+    println!("    from {} dpi to {} dpi", first.dpi, other.dpi);
+    let mut s = halves("row")?;
+    let mut h = Hold::on(on_separator(&one()?, 0)?);
+    h.by(-60, 0, 10);
+    h.rest();
+    let home = laid()?;
+    let mut parts = view(&home)?.split.clone();
+    let on = |g: &GroupView, m: &Monitor| Monitor::at_rect(g.frame).full == m.full;
+    let drift = |g: &GroupView, parts: &Split<Win>| {
+        let now = view(g).ok().map(|v| v.split.clone()).filter(|s| s.axis() == parts.axis())?;
+        let pairs: Vec<_> = now.parts().zip(parts.parts()).collect();
+        let kept = pairs.len() == parts.len() && pairs.iter().all(|(a, b)| a.0 == b.0);
+        kept.then(|| pairs.iter().map(|(a, b)| a.1.abs_diff(b.1)).max().unwrap_or(0))
+    };
+    // One crossing may cost two pixels to a separator.
+    let same =
+        |g: &GroupView, parts: &Split<Win>| drift(g, parts).is_some_and(|d| d <= 20_000 / g.frame.w().max(1) as u32);
+    let size = |r: Rect| (r.w(), r.h());
+    let near = |a: (i32, i32), b: (i32, i32)| (a.0 - b.0).abs() <= WORN && (a.1 - b.1).abs() <= WORN;
+    let there = |n: i32| n * other.dpi as i32 / first.dpi as i32;
+    let there_px = |n: i32| n * other.dpi as i32 / 96;
+    let small = (there(home.frame.w()), there(home.frame.h()));
+    // The empty part of the bar is at its right end.
+    let goal = (other.work.r - 60, other.work.t + 220);
+
+    let mut h = Hold::on(home.empty_point());
+    h.to(goal, 40);
+    h.rest();
+    let g = laid()?;
+    ensure!(on(&g, &other) && same(&g, &parts), "by the bar: {g:?}");
+    ensure!(near(size(g.frame), small), "size there {:?} instead of {small:?}", size(g.frame));
+    let mut h = Hold::on(g.empty_point());
+    h.to(home.empty_point(), 40);
+    h.rest();
+    let g = laid()?;
+    ensure!(on(&g, &first) && same(&g, &parts) && near(size(g.frame), size(home.frame)), "back by the bar: {g:?}");
+
+    let from = g.frame;
+    let mut h = Hold::on(g.empty_point());
+    h.to(goal, 40);
+    keys(&[VK_ESCAPE]);
+    pause(150);
+    drop(h);
+    let g = laid()?;
+    ensure!(g.frame.close_to(from, 1) && same(&g, &parts), "Escape: {:?} instead of {from:?}", g.frame);
+
+    // There and back several times: what the rounding takes must stay within the same bound.
+    let mut sizes = vec![size(g.frame)];
+    for _ in 0..4 {
+        for at in [(other.work.r - 420, other.work.t + 220), (home.frame.l + 560, home.frame.t + 14)] {
+            let r = s.b.win.visible_rect().ok_or("window lost")?;
+            let mut h = Hold::on((r.l + 120, r.t + 14));
+            h.to(at, 25);
+            h.rest();
+            pause(500);
+            let g = laid()?;
+            ensure!(same(&g, &parts), "the layout changed: {g:?} after {parts:?}");
+            parts = view(&g)?.split.clone();
+            sizes.push(size(g.frame));
+        }
+    }
+    // Known: the separator drifts by about one pixel at each return, see docs/STATUS.md.
+    let first_part = |s: &Split<Win>| s.parts().next().map_or(0, |p| p.1);
+    println!("    sizes: {sizes:?}; first share from {} to {}", first_part(&view(&home)?.split), first_part(&parts));
+    ensure!(sizes.iter().step_by(2).all(|s| near(*s, size(home.frame))), "worn away here: {sizes:?}");
+    ensure!(sizes.iter().skip(1).step_by(2).all(|s| near(*s, small)), "worn away there: {sizes:?}");
+    let r = s.b.win.visible_rect().ok_or("window lost")?;
+    let mut h = Hold::on((r.l + 120, r.t + 14));
+    h.to((other.work.r - 420, other.work.t + 220), 40);
+    h.rest();
+    pause(700);
+    let g = laid()?;
+    ensure!(on(&g, &other) && same(&g, &parts), "by a title bar: {g:?}");
+    ensure!(near(size(g.frame), small), "size by a title bar {:?} instead of {small:?}", size(g.frame));
+
+    let before = g.frame;
+    // The button of the pane that does not have the keyboard: the click gives it, then maximizes.
+    let button = |w: Win| w.visible_rect().map(|r| (r.r - there_px(69), r.t + there_px(14))).unwrap_or_default();
+    let (x, y) = button(s.a.win);
+    click(x, y);
+    ensure!(until(|| one().is_ok_and(|g| g.frame.w() > other.work.w() - 40)), "not maximized there: {:?}", one());
+    let g = laid()?;
+    ensure!(on(&g, &other) && same(&g, &parts), "maximized: {g:?}");
+    s.a.win.show_async(SW_MAXIMIZE);
+    ensure!(until(|| one().is_ok_and(|g| g.frame.close_to(before, 2))), "not restored: {:?}", one());
+    ensure!(same(&laid()?, &parts), "the layout changed");
+
+    s.app.0.kill().map_err(|e| e.to_string())?;
+    let _ = s.app.0.wait();
+    let all = [&s.a, &s.b, &s.c];
+    ensure!(
+        until(|| all.iter().all(|w| w.win.rect() == Some(w.start) && w.win.visible())),
+        "not returned: {:?}",
+        all.map(|w| (w.win.rect(), w.start))
+    );
+    Ok(())
+}
+
 /// The group goes to another Space and comes back with its layout, even when Windows refuses the move halfway.
 pub fn over_spaces() -> Check {
     let desks = Desktops::enter()?;

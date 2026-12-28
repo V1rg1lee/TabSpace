@@ -99,7 +99,8 @@ a pane, during a move to another Space, and with the guardian killed too (`split
   a frame late, about 20 px at a fast pace. Dragged by the bar, everything moves in the same frame.
   [Measures](BENCHMARKS.md#split-view-054), also against WindowTabs, which does better here.
 - With four panes, a fast separator can show the background for a frame.
-- Two screens of different densities: **not verified** in split view. Only one screen was connected.
+- Between two screens of different densities, the group may lose up to 4 pixels. Carried by the title bar of a pane, its separator also
+  drifts by about one pixel at each return. Carry the group by its bar to avoid it.
 - Real applications tried: Firefox with a video, Visual Studio Code, Calculator. Others: not verified.
 - Narrator: the elements have names, but it was not listened to.
 

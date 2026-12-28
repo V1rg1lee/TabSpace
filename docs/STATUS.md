@@ -6,17 +6,17 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: severa
 [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a public alpha:
 [Ready for an alpha?](READINESS.md).
 
-**0.5.4 is a candidate.** `tabspace.exe`, 1,578,496 bytes, SHA-256 `e7f6fa27afedaeb53666a7c57cccc527bba90c39a229672a309e2cf1657a9742`;
+**0.5.4 was validated on 28 December 2026**, with what was not run said below. `tabspace.exe`, 1,578,496 bytes, SHA-256 `e7f6fa27afedaeb53666a7c57cccc527bba90c39a229672a309e2cf1657a9742`;
 `tabspace-cli.exe`, SHA-256 `25d65e389ca87a2d5f27d166a237e9dd20677a7839ea1c1093758f9059987130`. Built from `0003327`.
 
 | Check, on these executables unless said | Result |
 |---|---|
 | Format, Clippy, unit tests | passed, 218 tests and the reference of the commands |
-| Series of 174 scenarios | 166 passed, **3 skipped** for want of a second screen (`tab-screens`, `switcher-screens`, `drag-density`), **3 failed and 2 not run**: these last five send shortcuts or replace TabSpace, and the TabSpace of daily use was running and held these shortcuts (`keyboard`, `shortcut-targets`, `shortcut-workspace`, `shortcut-manager`, `upgrade`). **Until they have been run, this candidate is incompletely validated** |
+| Series of 174 scenarios | **174 passed**. 166 in one series; the 5 that need the TabSpace of daily use to be closed (`keyboard`, `shortcut-targets`, `shortcut-workspace`, `shortcut-manager`, `upgrade`) and the 3 that need a second screen (`tab-screens`, `switcher-screens`, `drag-density`) afterwards, once that was the case |
 | Endurance with Firefox, VS Code and Calculator | 3 passes out of 3, 296 actions, 9 forced stops: no window lost. Ordinary group: endurance does not use the split view |
 | The same three applications visible together, moved and resized | 3 passes out of 3, [Benchmarks](BENCHMARKS.md#split-view-054) |
 | Memory, delays, switcher, palette, command line, WindowTabs | done |
-| Two screens, mixed densities | **not run**: one screen was connected. Last verified for ordinary groups in 0.5.3 |
+| Two screens, 120 and 96 dpi | passed: `screens`, `mission-screens`, `workspace-screens`, `display-change`, and `split-screens`, written after the build. It showed defect 35 below |
 | `mission-real`, `space-apps`, restoration of real applications | **not run** for 0.5.4 |
 
 After the build, only the bench changed: a fairer measure (the group no longer leaves the screen), the comparison, and one more check in `split-merge`,
@@ -254,6 +254,8 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 32 | A click on a tab without effect just after an application was started from `+` | seen once, not explained |
 | 33 | `Win+←` then `Win+→`: the group sometimes stays on the left | about one time in three on quick builds, 0.5.3 included; not explained |
 | 34 | A pane dragged by its title bar: the others follow one frame late, more often than in WindowTabs | drag the bar instead, everything moves in the same frame |
+| 35 | Split view carried to a screen of another density: the rounding takes up to 4 px from the group, then stops. By the title bar of a pane, the separator also drifts, by about 1 px at each return | seen by `split-screens`: 42.2 to 40.9 % after ten returns. Not corrected in 0.5.4. *Give the panes the same size* sets it right |
+| 36 | A program that maximizes a visible tab without the keyboard, and gives it the keyboard in the same call: TabSpace puts the tab back | a click on its button works |
 | 20 | The name of a dissolved group is forgotten when TabSpace stops | the restore command only covers the last one |
 
 **P3: comfort**
