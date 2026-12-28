@@ -33,3 +33,31 @@ Tone: short sentences that say what happens, without blame, exclamation marks or
 ## Words chosen
 
 One section for each language, once it exists: Space, Workspace, Group, Tab, Split view, Pane, Command palette, Switcher, Rule.
+
+## French (fr)
+
+| English | Français |
+|---|---|
+| Space | Espace |
+| Workspace | profil de travail |
+| Group | groupe |
+| Tab | onglet |
+| Bar | barre d’onglets |
+| Split view | vue fractionnée |
+| Pane | volet |
+| Layout | disposition |
+| Command palette | palette de commandes |
+| Command | commande |
+| Switcher | sélecteur |
+| Preview | aperçu |
+| Rule | règle |
+| Restore | restaurer |
+| Guardian | gardien |
+| Independent Spaces | Espaces indépendants |
+| Spaces of the screens | Espaces par écran |
+| Pin | épingler |
+| Hidden bar | barre masquée |
+| Hot corner | coin actif |
+| Edge | bord |
+| Draft | brouillon |
+| Complete | complète |

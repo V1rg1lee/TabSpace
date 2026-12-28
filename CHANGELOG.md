@@ -6,8 +6,8 @@ First version meant to be given to others, with an installer or as a portable ar
 
 ### Languages
 
-- **The interface can be translated without compiling**: one text file for each language, in the folder `locales`. Icon > **Language…** applies it at once. English is the only
-  language today. [How to translate](TRANSLATING.md).
+- French is available in the interface, the installer and the six introductory guides.
+- **The interface can be translated without compiling**: one text file for each language, in the folder `locales`. Icon > **Language…** applies it at once. [How to translate](TRANSLATING.md).
 - What a file lacks or says wrongly stays in English, and no file can prevent the start.
 - `tabspace-cli language list`, `language new` and `language check`: a template and a check for translators.
 - The palette finds a command by its words in the chosen language and in English. With `--json`, the answers stay in English.
