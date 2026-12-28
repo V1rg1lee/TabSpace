@@ -54,6 +54,7 @@ mod demo;
 mod dragging;
 mod experience;
 mod hiding;
+mod language;
 mod mission;
 mod movement;
 mod pointing;
@@ -1526,6 +1527,8 @@ fn main() {
         ("local-measure", screens::measure),
         ("local-cost", screens::cost),
         ("local-endurance", screens::endurance),
+        ("language", language::languages),
+        ("language-long", language::long_texts),
         ("isolation", reliability::isolation_holds),
         ("isolation-desktops", spaces::desktops_protected),
     ];

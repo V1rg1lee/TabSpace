@@ -189,7 +189,7 @@ pub struct Catalog {
 }
 
 impl Catalog {
-    fn get(&self, key: &str) -> Option<&str> {
+    pub fn get(&self, key: &str) -> Option<&str> {
         self.texts.binary_search_by(|t| (*t.0).cmp(key)).ok().map(|i| &*self.texts[i].1)
     }
     pub fn entries(&self) -> impl Iterator<Item = (&str, &str)> {

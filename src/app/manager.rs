@@ -131,17 +131,7 @@ impl<'a> Sheet<'a> {
     }
     fn wrapped(&mut self, look: Look, text: &str) {
         let width = self.width - self.s(2 * SIDE + 24);
-        let mut line = String::new();
-        let mut lines = Vec::new();
-        for word in text.split_whitespace() {
-            let longer = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
-            if !line.is_empty() && (self.measure)(&longer) > width {
-                lines.push(mem::replace(&mut line, word.to_owned()));
-            } else {
-                line = longer;
-            }
-        }
-        lines.push(line);
+        let lines = lines_of(text, |t| (self.measure)(t) <= width);
         for (i, l) in lines.iter().enumerate() {
             let r = self.line(20);
             // The mark of a report stands before its first line only.
@@ -160,7 +150,8 @@ impl<'a> Sheet<'a> {
     ) -> &mut Item {
         let mut r = self.line(if detail.is_empty() { 34 } else { 50 });
         for e in after.into_iter().rev() {
-            let w = self.width_of(&e);
+            // The text of the line keeps its part, whatever the language.
+            let w = self.width_of(&e).min(self.width / 3);
             let place = Rect::new(r.r - w, r.t + (r.h() - self.s(30)) / 2, r.r, r.t + (r.h() + self.s(30)) / 2);
             let i = self.push(place, e.look, &e.text, Some(e.act));
             i.symbol = e.symbol;
@@ -189,7 +180,7 @@ impl<'a> Sheet<'a> {
         let mut line = self.line(32);
         let mut x = left;
         for e in all {
-            let w = self.width_of(&e);
+            let w = self.width_of(&e).min(self.width - 2 * left);
             if x + w > self.width - left && x > left {
                 self.gap(6);
                 line = self.line(32);
@@ -200,13 +191,40 @@ impl<'a> Sheet<'a> {
         }
         self.gap(6);
     }
-    /// Button at the bottom of the window, from the right.
+    /// Button at the bottom of the window, from the right. All of them stay inside, whatever the language.
     pub fn foot(&mut self, look: Look, text: &str, act: Act) {
-        let w = (self.measure)(text) + self.s(36);
+        let left = self.width - self.foot - self.s(SIDE);
+        let w = ((self.measure)(text) + self.s(36)).min((self.width / 2).min(left).max(self.s(36)));
         let r = Rect::new(self.width - self.foot - w, self.s(13), self.width - self.foot, self.s(47));
         self.foot += w + self.s(8);
         self.push(r, look, text, Some(act)).foot = true;
     }
+}
+
+/// Cuts a text in lines that fit: between two words, or inside a word that is too long by itself, as a sentence is in a
+/// language written without spaces.
+fn lines_of(text: &str, fits: impl Fn(&str) -> bool) -> Vec<String> {
+    let mut lines = Vec::new();
+    let mut line = String::new();
+    for word in text.split_whitespace() {
+        let longer = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+        if fits(&longer) {
+            line = longer;
+            continue;
+        }
+        if !line.is_empty() {
+            lines.push(mem::take(&mut line));
+        }
+        for c in word.chars() {
+            line.push(c);
+            if line.chars().count() > 1 && !fits(&line) {
+                line.pop();
+                lines.push(mem::replace(&mut line, c.to_string()));
+            }
+        }
+    }
+    lines.push(line);
+    lines
 }
 
 /// Button of a line.
@@ -725,5 +743,20 @@ impl App {
         let m = self.manager.as_ref()?;
         let (r, at) = (m.place(m.items.get(m.at)?), m.win.rect()?);
         Some(((at.l + r.l + m.s(8), at.t + (r.t + r.b) / 2), m.canvas.dpi))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::lines_of;
+
+    #[test]
+    fn a_text_is_cut_where_it_must() {
+        let cut = |t: &str| lines_of(t, |l| l.chars().count() <= 8);
+        assert_eq!(cut("one two three"), ["one two", "three"]);
+        assert_eq!(cut("\u{4e00}\u{4e8c}\u{4e09}\u{56db}\u{4e94}\u{516d}\u{4e03}\u{516b}\u{4e5d}\u{5341}").len(), 2);
+        assert_eq!(cut("a unbelievable b"), ["a", "unbeliev", "able b"]);
+        assert_eq!(cut(""), [""]);
+        assert_eq!(lines_of("ab", |_| false), ["a", "b"], "even where nothing fits");
     }
 }
