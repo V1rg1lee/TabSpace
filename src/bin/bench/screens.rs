@@ -838,7 +838,9 @@ pub fn machine() -> Check {
         s.screens.give_full("test-virtualboxvm.exe", true);
         s.bind(Binding::parse("Ctrl+Alt+F9 screen-spaces.toggle-full").expect("a shortcut of the test"));
     });
-    vm.win.activate();
+    // Windows may refuse the front to a program that got no click: right after `local-full`, it always does.
+    let at = vm.win.rect().ok_or("no machine")?;
+    click(at.l + 120, at.t + 12);
     ensure!(until(|| win::foreground() == vm.win), "the machine is not in front");
     set_fullscreen(&vm, true);
     ensure!(until(|| full_room().is_some() && out(host.win)), "no Space for the machine: {:?}", rooms());

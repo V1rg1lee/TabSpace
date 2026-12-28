@@ -1,19 +1,21 @@
 # Ready for a public alpha?
 
-Assessment of 28 December 2026, version 0.6.0. The versions are tagged, but no release and no executable were published.
+Assessment of 28 December 2026, version 0.6.1-alpha.1. A candidate exists; nothing was published.
 
-**In short: the source can be shown, an executable should not be offered yet.** Two weeks of daily use without a lost window and one real restart of Windows
-are still missing, and nobody has run it on another computer.
+**In short: an alpha can be offered to people who accept one**, with its [known issues](KNOWN-ISSUES.md) said first and a [way back](RECOVERY.md) in one gesture. Not to others: two
+weeks of daily use without a lost window and one real restart of Windows are still missing, and nobody has run it on another computer.
 
 | Subject | State |
 |---|---|
-| README, screenshots | ready, in English, pictures made with test windows only |
+| README, screenshots | ready, in English, pictures made with test windows only. Quick start, user guide, recovery, known issues |
+| Languages | English. Others are added without compiling, see [TRANSLATING.md](../TRANSLATING.md). None is translated yet |
 | Documentation | use, workspaces and rules, format, architecture, compatibility, measurements, limits |
 | License of the project | MIT, chosen by the owner |
 | Dependencies | one: `windows-sys`, with `windows-link`. MIT or Apache-2.0, both compatible |
-| Attribution | nothing required beside an executable but the text of the MIT license of `windows-sys`: **to be added to the archive of the first release** |
+| Attribution | [THIRD-PARTY-NOTICES.txt](../THIRD-PARTY-NOTICES.txt), in the archive: `windows-sys`, the standard library of Rust with its parts, the C runtime of Microsoft |
 | Build | `build.ps1`, versions fixed by `Cargo.lock`, checked by GitHub for each push. The toolchain is not fixed, so two computers may give two different files |
 | Windows | written for Windows 11. Tried on one computer, one edition, build 26300. Windows 10 and ARM: **not verified** |
+| Needed first | nothing: the C runtime is inside the executables since 0.6.1-alpha.1. Before, `VCRUNTIME140.dll` was needed. Not tried on a Windows just installed |
 | Portable use | `tabspace.exe`, `tabspace-cli.exe` for scripts only, and its `state` folder beside it. Elsewhere, only the value `TabSpace` in `Run` of the registry of the user, if they ask for the start with Windows |
 | Signature | none: SmartScreen will warn. A certificate costs money or needs an application to a program for open source |
 | Install, uninstall | copy the folder; turn "Start with Windows" off if it is on, quit, then delete the folder |
@@ -51,10 +53,22 @@ The tree and the whole history (all branches), by patterns: tokens and private k
 
 A search by patterns does not replace a reading by the owner.
 
-## Before a first executable
+The older commits carry a personal address of the author, visible in the public history. Those of now use the address that GitHub gives for this. Only a rewritten history would remove
+the old ones: a decision of the owner.
+
+## What the archive holds
+
+`pack.ps1` takes named files only: the two executables, `restore-windows.cmd`, the user documents, the license, the notices, the complete languages. It refuses an executable that holds
+a path of the computer, needs the C runtime or is of another version. No test program, no state, no log.
+
+## Before the first alpha is published
+
+1. The approval of the owner for each public step, see the [checklist](releases/CHECKLIST.md).
+2. Accepting that the program is not signed.
+
+## Before a version for everyone
 
 1. Two weeks of daily use, with rules and workspaces.
 2. A real restart of Windows with groups to form again.
-3. A second computer, if possible with a scaled laptop screen: mixed densities were tried with test windows only.
-4. The license of `windows-sys` in the archive, and a decision about the signature.
-5. A page that says what an alpha is: what may go wrong, and how to get the windows back.
+3. A second computer, if possible with a scaled laptop screen and without any tool of development.
+4. A decision about the signature.

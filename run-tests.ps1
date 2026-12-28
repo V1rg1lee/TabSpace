@@ -1,5 +1,5 @@
 ﻿# Runs a series of scenarios, one by one: they share the mouse and the screen.
-param([ValidateSet('quick', 'tabs', 'drag', 'crashes', 'groups', 'desktops', 'mission', 'workspaces', 'commands', 'integration', 'split', 'screens', 'all')][string]$series = 'quick')
+param([ValidateSet('quick', 'tabs', 'drag', 'crashes', 'groups', 'desktops', 'mission', 'workspaces', 'commands', 'integration', 'split', 'screens', 'languages', 'all')][string]$series = 'quick')
 $bench = Join-Path $PSScriptRoot 'bench.exe'
 if (-not (Test-Path $bench)) { throw 'Run build.ps1 first.' }
 # The tests start their own TabSpace, but two of them cannot share keyboard shortcuts or the place of version 0.1.0.
