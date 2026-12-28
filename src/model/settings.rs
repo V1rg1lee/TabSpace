@@ -65,6 +65,46 @@ const DELAY: std::ops::RangeInclusive<u32> = 150..=3000;
 /// Length of a gesture, in logical pixels.
 const DISTANCE: std::ops::RangeInclusive<i32> = 30..=600;
 
+/// Screen that a command about the Spaces of a screen is for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Aimed {
+    #[default]
+    Pointer,
+    /// That of the window in use.
+    Active,
+    Main,
+}
+
+/// Spaces of each screen, made by TabSpace inside one desktop of Windows. Off until the user turns them on.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct ScreenSpaces {
+    pub on: bool,
+    /// The windows outside any group belong to them too. Otherwise, only those that the user puts there.
+    pub every_window: bool,
+    pub aimed: Aimed,
+    /// The Spaces of a screen go back there as soon as it returns, without asking.
+    pub go_back: bool,
+    /// Names of executables whose windows stay whatever the Space, in lower case, sorted.
+    apart: Vec<String>,
+}
+
+impl ScreenSpaces {
+    pub fn apart(&self) -> &[String] {
+        &self.apart
+    }
+    pub fn leaves(&self, path: &str) -> bool {
+        self.apart.contains(&exe_name(path))
+    }
+    pub fn leave(&mut self, path: &str, on: bool) {
+        let n = exe_name(path);
+        match self.apart.binary_search(&n) {
+            Err(at) if on && !n.is_empty() => self.apart.insert(at, n),
+            Ok(at) if !on => _ = self.apart.remove(at),
+            _ => {}
+        }
+    }
+}
+
 /// What the mouse may start. All of it is off until the user turns it on.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Inputs {
@@ -127,6 +167,7 @@ pub struct Settings {
     /// Short transitions in Mission Control. Those of Windows must be on too.
     pub animations: bool,
     pub inputs: Inputs,
+    pub screens: ScreenSpaces,
     /// Applications left alone by some kinds of input, sorted by name.
     quiet: Vec<Quiet>,
     /// The palette remembers the commands last used, by name only.
@@ -175,6 +216,7 @@ impl Default for Settings {
             screen: Screen::default(),
             animations: true,
             inputs: Inputs::default(),
+            screens: ScreenSpaces::default(),
             quiet: Vec::new(),
             recent: true,
             switch_all: false,
@@ -206,6 +248,9 @@ const REGROUPS: [(&str, Regroup); 3] =
     [("applications", Regroup::Applications), ("same-windows", Regroup::SameWindows), ("no", Regroup::Never)];
 const ENDS: [(&str, Ends); 2] = [("yes", Ends::Wrap), ("no", Ends::Stop)];
 const SCREENS: [(&str, Screen); 2] = [("pointer", Screen::Pointer), ("active-window", Screen::Active)];
+const AIMED: [(&str, Aimed); 3] =
+    [("pointer", Aimed::Pointer), ("active-window", Aimed::Active), ("main", Aimed::Main)];
+const TAKEN: [(&str, bool); 2] = [("all", true), ("chosen", false)];
 const SCREENS_USED: [(&str, Screens); 2] = [("all", Screens::All), ("main", Screens::Main)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
 const REACH: [(&str, bool); 2] = [("all", true), ("current", false)];
@@ -310,6 +355,14 @@ impl Settings {
                 "gesture-distance" => {
                     take(word.parse().ok().filter(|d| DISTANCE.contains(d)), &mut s.inputs.gesture_distance)
                 }
+                "screen-spaces" => read(&SWITCH, word, &mut s.screens.on),
+                "screen-spaces-windows" => read(&TAKEN, word, &mut s.screens.every_window),
+                "screen-spaces-target" => read(&AIMED, word, &mut s.screens.aimed),
+                "screen-spaces-go-back" => read(&SWITCH, word, &mut s.screens.go_back),
+                "screen-spaces-leave" if !word.is_empty() => {
+                    s.screens.leave(value, true);
+                    true
+                }
                 "quiet" => Quiet::parse(value).map(|q| s.set_quiet(q)).is_some(),
                 "recent-commands" => read(&SWITCH, word, &mut s.recent),
                 "switcher-spaces" => read(&REACH, word, &mut s.switch_all),
@@ -371,6 +424,11 @@ impl Settings {
              # switcher-previews: the switcher shows the windows as they are now\nswitcher-previews = {}\n\
              # alt-tab: yes gives Alt+Tab to the switcher of TabSpace, no leaves it to Windows\nalt-tab = {}\n\
              # taskbar-groups: yes gives each group one button in the taskbar, no leaves one to each window\ntaskbar-groups = {}\n\
+             # screen-spaces: yes gives each screen its own Spaces, made by TabSpace. Those of Windows stay as they are\nscreen-spaces = {}\n\
+             # screen-spaces-windows outside any group: chosen, all\nscreen-spaces-windows = {}\n\
+             # screen-spaces-target of the commands: pointer, active-window, main\nscreen-spaces-target = {}\n\
+             # screen-spaces-go-back: the Spaces of a screen go back there as soon as it returns\nscreen-spaces-go-back = {}\n\
+             # One line `screen-spaces-leave = program.exe` per application that stays whatever the Space of its screen.\n\
              # One line `quiet = program.exe shortcuts corners edges gestures` per application left alone by some of them.\n\
              # One line `color = program.exe blue` per application whose tabs have a color.\n\
              # One line `exclude = program.exe` per application never to be grouped.\n",
@@ -403,9 +461,16 @@ impl Settings {
             name(&SWITCH, &self.switch_images),
             name(&SWITCH, &self.alt_tab),
             name(&SWITCH, &self.taskbar),
+            name(&SWITCH, &self.screens.on),
+            name(&TAKEN, &self.screens.every_window),
+            name(&AIMED, &self.screens.aimed),
+            name(&SWITCH, &self.screens.go_back),
         );
         for b in &self.bindings {
             t += &format!("bind = {b}\n");
+        }
+        for e in &self.screens.apart {
+            t += &format!("screen-spaces-leave = {e}\n");
         }
         for q in &self.quiet {
             t += &format!("quiet = {q}\n");
@@ -596,6 +661,21 @@ mod tests {
         s.exclude(r"C:\Games\Game.EXE");
         s.unknown.push("future = 3".into());
         assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+
+    #[test]
+    fn the_spaces_of_the_screens_are_off_until_asked_and_read_back() {
+        let old = Settings::parse("theme = dark\n");
+        assert_eq!(old.screens, ScreenSpaces::default(), "a file of 0.5.4");
+        assert!(!old.screens.on);
+        let screens =
+            ScreenSpaces { on: true, every_window: true, aimed: Aimed::Main, go_back: true, apart: Vec::new() };
+        let mut s = Settings { screens, ..Settings::default() };
+        s.screens.leave(r"C:\Music\Player.EXE", true);
+        assert!(s.screens.leaves(r"D:\player.exe") && !s.excludes("player.exe"));
+        assert_eq!(Settings::parse(&s.to_text()), s);
+        s.screens.leave("player.exe", false);
+        assert!(s.screens.apart().is_empty());
     }
 
     #[test]

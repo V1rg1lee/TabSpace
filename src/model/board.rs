@@ -76,6 +76,11 @@ fn tidy(name: &str) -> String {
     one.trim().to_owned()
 }
 
+/// Model in the key of a screen, such as `SAM1047`.
+fn model_of(key: &str) -> Option<&str> {
+    key.split('#').nth(1).filter(|m| !m.is_empty())
+}
+
 impl<M: Copy + PartialEq> Board<M> {
     fn fresh(&mut self) -> Space {
         let id = self.next;
@@ -132,6 +137,7 @@ impl<M: Copy + PartialEq> Board<M> {
     /// asked ([`Board::send_home`]).
     pub fn sync(&mut self, seen: &[Seen]) -> bool {
         let Some(main) = seen.iter().find(|s| s.primary).or(seen.first()) else { return false };
+        self.recognize(seen);
         let mut changed = false;
         for s in seen {
             if let Some(d) = self.displays.iter_mut().find(|d| d.key == s.key) {
@@ -159,6 +165,29 @@ impl<M: Copy + PartialEq> Board<M> {
         }
         self.mend();
         changed
+    }
+
+    /// A screen plugged into another socket has another key. It is the same one if no other screen of its model came or
+    /// went: with two of them, nothing says which is which, and each new key is a new screen.
+    fn recognize(&mut self, seen: &[Seen]) {
+        let new: Vec<&Seen> = seen.iter().filter(|s| self.displays.iter().all(|d| d.key != s.key)).collect();
+        for s in &new {
+            let Some(model) = model_of(&s.key) else { continue };
+            let gone = |d: &Display| model_of(&d.key) == Some(model) && seen.iter().all(|s| s.key != d.key);
+            let old: Vec<String> = self.displays.iter().filter(|d| gone(d)).map(|d| d.key.clone()).collect();
+            let [old] = &old[..] else { continue };
+            if new.iter().filter(|o| model_of(&o.key) == Some(model)).count() > 1 {
+                continue;
+            }
+            for d in &mut self.displays {
+                if d.key == *old {
+                    d.key.clone_from(&s.key);
+                }
+                for h in d.spaces.iter_mut().filter_map(|s| s.home.as_mut()).filter(|h| h.0 == *old) {
+                    h.0.clone_from(&s.key);
+                }
+            }
+        }
     }
 
     /// Spaces that wait for this screen on another one.
@@ -365,6 +394,20 @@ mod tests {
     }
     fn shown(b: &Board<char>) -> Vec<SpaceId> {
         b.displays().map(|d| d.shown).collect()
+    }
+
+    #[test]
+    fn a_screen_plugged_elsewhere_is_recognized_only_without_any_doubt() {
+        let mut b: Board<char> = Board::default();
+        b.sync(&seen(&["x#AAA#1", "x#BBB#1"]));
+        b.create("x#BBB#1", "Mail");
+        b.assign('m', 3);
+        assert!(!b.sync(&seen(&["x#AAA#1", "x#BBB#7"])), "the same screens");
+        assert_eq!(b.display_of(3).map(|d| d.key.as_str()), Some("x#BBB#7"));
+        // Two new ones of this model: nobody knows which one it is.
+        assert!(b.sync(&seen(&["x#AAA#1", "x#BBB#8", "x#BBB#9"])));
+        assert_eq!(b.display_of(3).map(|d| d.key.as_str()), Some("x#AAA#1"));
+        assert_eq!(b.space_of('m'), Some(3), "nothing is lost");
     }
 
     #[test]

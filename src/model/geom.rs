@@ -47,6 +47,10 @@ impl Margins {
     pub const fn between(window: Rect, visible: Rect) -> Self {
         Self { l: visible.l - window.l, t: visible.t - window.t, r: window.r - visible.r, b: window.b - visible.b }
     }
+    /// Visible part of a window whose rectangle is `window`.
+    pub const fn within(self, window: Rect) -> Rect {
+        Rect::new(window.l + self.l, window.t + self.t, window.r - self.r, window.b - self.b)
+    }
     /// Window rectangle whose visible part will be exactly `visible`.
     pub const fn around(self, visible: Rect) -> Rect {
         Rect::new(visible.l - self.l, visible.t - self.t, visible.r + self.r, visible.b + self.b)
@@ -81,6 +85,17 @@ pub fn parking_spot(r: Rect, screen: Rect, all: &[Rect]) -> (i32, i32) {
 /// Converts a logical size (96 dpi) to physical pixels.
 pub const fn scale(v: i32, dpi: u32) -> i32 {
     (v * dpi as i32 + 48) / 96
+}
+
+/// The same place on another screen: same distance from its corner, as a part of the work area, and same logical size.
+pub fn carry_over(r: Rect, from: (Rect, u32), to: (Rect, u32)) -> Rect {
+    let ((a, da), (b, db)) = (from, to);
+    // To the nearest: rounded down, a window would lose a pixel each time it goes there and back.
+    let part = |v: i32, by: i64, of: i64| ((2 * i64::from(v) * by + of).div_euclid(2 * of.max(1))) as i32;
+    let size = |v: i32| part(v, i64::from(db), i64::from(da));
+    let at = |v: i32, a: i32, b: i32| part(v, i64::from(b), i64::from(a));
+    let (l, t) = (b.l + at(r.l - a.l, a.w(), b.w()), b.t + at(r.t - a.t, a.h(), b.h()));
+    bring_into(Rect::new(l, t, l + size(r.w()), t + size(r.h())), b)
 }
 
 /// Rectangle of size `w` × `h` hanging from the pointer by its title bar, inside the work area.
@@ -127,6 +142,37 @@ impl Dock {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_window_does_not_shrink_when_it_goes_there_and_back() {
+        let (a, b) = ((Rect::new(0, 0, 1920, 1020), 120), (Rect::new(-1280, 0, 0, 984), 96));
+        for w in 300..900 {
+            let start = Rect::new(200 + w % 7, 100 + w % 5, 200 + w % 7 + w, 100 + w % 5 + w / 2);
+            let once = carry_over(carry_over(start, a, b), b, a);
+            let off = [once.l - start.l, once.t - start.t, once.w() - start.w(), once.h() - start.h()];
+            assert!(off.iter().all(|d| d.abs() <= 1), "{start:?} became {once:?}");
+            let mut r = once;
+            for _ in 0..50 {
+                r = carry_over(carry_over(r, a, b), b, a);
+            }
+            assert_eq!(r, once, "{start:?} drifts");
+        }
+    }
+
+    #[test]
+    fn a_window_keeps_its_logical_size_on_another_screen() {
+        let (a, b) = ((Rect::new(0, 0, 1920, 1040), 120), (Rect::new(-1280, 0, 0, 984), 96));
+        let r = Rect::new(480, 260, 980, 760);
+        let there = carry_over(r, a, b);
+        assert_eq!((there.w(), there.h()), (400, 400));
+        assert!(b.0.covers(there));
+        assert_eq!((there.l, there.t), (-960, 246));
+        // Too large for the other screen, it takes all of it.
+        assert_eq!(
+            carry_over(Rect::new(0, 0, 1920, 1040), a, (Rect::new(0, 0, 800, 600), 96)),
+            Rect::new(0, 0, 800, 600)
+        );
+    }
 
     #[test]
     fn only_the_outer_edges_dock_and_the_halves_share_the_work_area() {
