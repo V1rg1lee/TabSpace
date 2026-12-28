@@ -127,4 +127,7 @@ The installer
 The installer and the uninstaller of TabSpace are made with Inno Setup, https://jrsoftware.org/
     Copyright (C) 1997-2026 Jordan Russell. Portions Copyright (C) 2000-2026 Martijn Laan.
     Used under the Inno Setup License, https://jrsoftware.org/files/is/license.txt
+    Its own texts in other languages are the translations delivered with it, by their authors. Simplified Chinese
+    is maintained by Zhenghan Yang, https://github.com/kira-96/Inno-Setup-Chinese-Simplified-Translation, taken from
+    the unofficial translations of Inno Setup 6.7.3. Traditional Chinese was translated for TabSpace.
 Neither is part of tabspace.exe, of tabspace-cli.exe or of the portable archive.
