@@ -20,5 +20,6 @@ pub mod selection;
 pub mod session;
 pub mod settings;
 pub mod shortcut;
+pub mod split;
 pub mod switcher;
 pub mod tabs;
