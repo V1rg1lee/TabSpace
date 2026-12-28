@@ -81,6 +81,22 @@ and 1280×1024 at 96 dpi.
 | Rules with real applications in daily use | **not verified** |
 | Import of a hostile file | verified: nothing starts, no folder outside the usual ones, no active rule |
 
+## Split view (0.5.4)
+
+| Point | State |
+|---|---|
+| Two to four panes, separators, bar, title bar, resize, maximize, snap, minimize, on one screen at 120 dpi | verified with test windows (`split`, `split-*`) |
+| Firefox playing a video beside a test window: movement by the bar, separator | verified, measured in [Benchmarks](BENCHMARKS.md#split-view-054) |
+| Application that does not answer, visible or hidden | verified with a test window |
+| Minimum size declared, fixed size, minimum discovered late | verified with test windows |
+| Dialog box of a visible application, Start menu | verified: the question keeps the keyboard, no key was lost (`split-dialog`) |
+| Spaces, one failure in the middle, TabSpace killed in the middle | verified (`split-spaces`, `split-space-crash`) |
+| Two screens, two densities | **not verified**: one screen was connected |
+| Native Alt+Tab, Task View, thumbnails of the taskbar | each pane is a window of its own there, as every tab is: not changed, **not verified** in split view |
+| One taskbar button for the group, in split view | the option does not look at the layout; **not verified** together |
+| Games, remote desktops, virtual machines, programs run as administrator in a pane | **not verified** |
+| Screen readers | **not verified** |
+
 ## Tabs (0.5.1)
 
 | Case | State |

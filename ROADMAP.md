@@ -54,10 +54,11 @@ Deferred, with the reason:
 - **A size for each tab.** Every rule of movement relies on inactive windows being covered by the active one. To be looked at with Split View, which needs the same change.
 - **Snap for the whole group.** The active window snaps, the group follows: already so. The assistant that offers the other tabs has no documented switch.
 
-## 0.5.4: Advanced Window Composition
+## 0.5.4: Advanced Window Composition (done)
 
-Split View, panes, focus, a size for each tab, layouts remembered. The split of WindowTabs is studied first. See
-`docs/research/split-view.md`.
+Split view with two to four tabs, separators, commands, a tab dropped inside its group, layouts remembered. See
+[the guide](docs/LAYOUTS.md) and `docs/research/split-view.md`. Left for later: panes inside panes, layouts saved by name,
+a size for each tab.
 
 ## 0.6.0: Advanced Spaces
 

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.4 (not released)
+
+### Split view
+
+- **Two to four tabs of a group visible at once**, side by side or one above the other, with separators. [Guide](docs/LAYOUTS.md).
+- Hold a tab near a side of its own window for a third of a second, or right-click it > **Split view**, or use one of 11 new commands. None has a
+  shortcut at first.
+- The panes move, resize, dock, maximize, minimize and change Space as one group. By the bar, they move in the same frame.
+- Mission Control and the switcher show each pane, live, and take you straight to it.
+- The layout comes back at the next start and with a workspace.
+
+### Fixes
+
+- A window maximized by its application while it was behind the others could stay maximized there, and never take the place of the group
+  back. Older than 0.5.3 (`maximized-under`).
+
+### Files
+
+- `groups.txt` has a new optional line `v`, and the workspaces a new optional key `layout`. Files of 0.5.3 are read as before, and 0.5.3 ignores
+  what it does not know: only the layout is lost when going back.
+
 ## 0.5.3 (not released)
 
 [Guide](docs/INTEGRATION.md) for all of it.

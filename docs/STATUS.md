@@ -131,7 +131,7 @@ bench now reads the field before typing, and gives every desktop its name back a
 | Move a tab to another group, detach, new group, merge, name, full bar, preview, restore a dissolved group | done, one scenario each at least (`run-tests.ps1 tabs`) |
 | Same with real applications | verified by command and a few drags (`shuffle` on Firefox and VS Code), 6 forced stops; long daily use: **not verified** |
 | Application closed, or TabSpace killed, while a tab is carried or just after | verified: no window lost, all come back |
-| Split view | not started, see [split-view.md](research/split-view.md) |
+| Split view | since 0.5.4, see [above](#split-view-054) |
 | Grouping by rules | not started; an application that comes back still finds its remembered group |
 | Alt+Tab, taskbar | since 0.5.3, know the groups if you ask for it. The Task View shows every window |
 

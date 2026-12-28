@@ -87,11 +87,12 @@ Space between the panes, by how many pixels it differs from 8.
 
 Criteria of the go/no-go: no window out of reach (the panes never leave the screen), no queue (one step in flight), recovery unchanged (the
 journal holds the state from before the group), no change for groups with one visible tab (the thread does not exist for them),
-final place always asked for again after a step left behind. Cancellation, two screens and mixed densities are not in the
-prototype: they are tested on the real engine, see [STATUS.md](../STATUS.md).
+final place always asked for again after a step left behind. Cancellation is not in the prototype: it is tested on the real
+engine (`split-separator`, `split-move`), which was then [measured the same way](../BENCHMARKS.md#split-view-054). Two screens and mixed
+densities could not be tested: a single screen was connected.
 
 ## Not kept
 
 - Hidden panes or an outline during a drag: not needed any more.
 - `SWP_NOCOPYBITS`, `WM_SETREDRAW` on the windows of others: the second one can leave a window frozen on the screen if TabSpace dies.
-- Panes nested in panes, layouts reused by name: see [layouts.md](../LAYOUTS.md#not-done).
+- Panes nested in panes, layouts reused by name: see [the guide](../LAYOUTS.md#not-done).

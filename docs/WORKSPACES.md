@@ -16,7 +16,7 @@ Open the window of the workspaces from the icon near the clock (**Workspaces…*
 |---|---|
 | Spaces and groups, with their names | titles, documents, web addresses |
 | applications, order of the tabs, tab in front | command lines, accounts |
-| places, sizes, screen, maximized or not | numbers of windows or processes |
+| places, sizes, screen, maximized or not, [split view](LAYOUTS.md) | numbers of windows or processes |
 | the rules that send windows to these groups | contents or pictures of windows |
 
 On the page of a workspace: **Rename** (`F2`), a picture, **Update from what is open**, **Duplicate**, **Export…**, **Delete…** (asks first).
