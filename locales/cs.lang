@@ -1,0 +1,2674 @@
+# Čeština. How to translate: TRANSLATING.md
+@format = 1
+@code = cs
+@name = Čeština
+@plural = czech
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = Zpět
+# Cancel
+common.cancel = Zrušit
+# Enter or click to change it
+common.click-to-change = Pro změnu stiskněte Enter nebo klikněte
+# Close
+common.close = Zavřít
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = Název
+# None
+common.none = Žádné
+# Nothing found
+common.nothing-found = Nic se nenašlo
+# Nothing matches.
+common.nothing-matches = Nic neodpovídá zadání.
+# Off
+common.off = Vypnuto
+# Open an application first if it is not in the list.
+common.open-first = Pokud aplikace v seznamu není, nejdřív ji otevřete.
+# off
+common.spoken.off = vypnuto
+# on
+common.spoken.on = zapnuto
+# There is none.
+common.there-is-none = Žádné položky.
+# Try again
+common.try-again = Zkusit znovu
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = Program…
+# Add open windows…
+menu.add-open-windows = Přidat otevřená okna…
+# Allow {application} again
+menu.allow-again = Znovu povolit aplikaci {application}
+# Animations
+menu.animations = Animace
+# At startup, send groups back to their Space
+menu.back-to-spaces = Při spuštění vrátit skupiny do jejich Prostorů
+# Tab bars
+menu.bars = Lišty karet
+# Close several windows
+menu.close-several = Zavřít více oken
+# The tabs above
+menu.close.above = Karty nad touto kartou
+# The tabs below
+menu.close.below = Karty pod touto kartou
+# The tabs to the left
+menu.close.left = Karty vlevo
+# The other tabs
+menu.close.others = Ostatní karty
+# The tabs to the right
+menu.close.right = Karty vpravo
+# Excluded applications
+menu.excluded = Vyloučené aplikace
+# None. Right-click a tab to add one.
+menu.excluded-none = Žádné. Aplikaci přidáte kliknutím pravým tlačítkem na kartu.
+# Go with a group moved to another Space
+menu.follow-group = Přejít se skupinou do jiného Prostoru
+# Add windows to the group…
+menu.group.add-windows = Přidat okna do skupiny…
+# Dissolve the group
+menu.group.dissolve = Rozpustit skupinu
+# Look of the group
+menu.group.look = Vzhled skupiny
+# Merge the group into
+menu.group.merge = Sloučit se skupinou
+# Name the group…
+menu.group.name = Pojmenovat skupinu…
+# Keep the group on top
+menu.group.on-top = Vždy navrchu
+# Open in the group
+menu.group.open-in = Otevřít ve skupině
+# Rename the group…
+menu.group.rename = Přejmenovat skupinu…
+# Sort the tabs
+menu.group.sort = Seřadit karty
+# Move the group to Space
+menu.group.to-space = Přesunout skupinu do Prostoru
+# Corners, edges and gestures…
+menu.inputs = Rohy, okraje a gesta…
+# Switcher and Windows…
+menu.integration = Přepínač a Windows…
+# Language…
+menu.language = Jazyk…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = Nová skupina
+# New group with other windows…
+menu.move.new-group-with = Nová skupina s dalšími okny…
+# New Space
+menu.move.new-space = Nový Prostor
+# Space
+menu.move.space = Prostor
+# Never group {application}
+menu.never-group = Nikdy neseskupovat okna aplikace {application}
+# New group…
+menu.new-group = Nová skupina…
+# Virtual desktops do not respond
+menu.no-answer = Virtuální plochy nereagují
+# One button in the taskbar
+menu.one-taskbar-button = Jedno tlačítko na hlavním panelu
+# Open a new window of
+menu.open-new-window-of = Otevřít nové okno aplikace
+# Pause the automatic rules
+menu.pause-rules = Pozastavit automatická pravidla
+# Preview tabs under the pointer
+menu.previews = Zobrazovat náhledy karet pod ukazatelem
+# Restore everything and quit
+menu.quit = Vše obnovit a ukončit
+# At startup, restore groups
+menu.regroup = Při spuštění obnovit skupiny
+# With the same applications
+menu.regroup.applications = Se stejnými aplikacemi
+# Never
+menu.regroup.never = Nikdy
+# Only if the windows are still open
+menu.regroup.same-windows = Jen pokud jsou okna ještě otevřená
+# Restore the last dissolved group
+menu.restore-dissolved = Obnovit poslední rozpuštěnou skupinu
+# Automatic rules…
+menu.rules = Automatická pravidla…
+# Spaces of the screens…
+menu.screen-spaces = Prostory jednotlivých obrazovek…
+# On the screen of the active window
+menu.screen.active = Na obrazovce s aktivním oknem
+# On the screen of the pointer
+menu.screen.pointer = Na obrazovce s ukazatelem
+# Keyboard shortcuts…
+menu.shortcuts = Klávesové zkratky…
+# Show every window of the Spaces
+menu.show-every-window = Zobrazit všechna okna ze všech Prostorů
+# Spaces…
+menu.spaces = Prostory…
+# Spaces
+menu.spaces-options = Prostory
+# Split view
+menu.split = Rozdělené zobrazení
+# Side by side
+menu.split.across = Vedle sebe
+# Side by side with
+menu.split.across-with = Vedle karty
+# Show one tab at a time
+menu.split.close = Zobrazovat vždy jen jednu kartu
+# One above the other
+menu.split.down = Pod sebou
+# Same size for all
+menu.split.equal = Sjednotit velikost podoken
+# Expand the pane in use
+menu.split.expand = Zvětšit aktivní podokno
+# Hide this pane
+menu.split.hide-pane = Skrýt toto podokno
+# Show another tab beside
+menu.split.show-beside = Zobrazit vedle další kartu
+# Show this tab too
+menu.split.show-too = Zobrazit i tuto kartu
+# Swap the panes
+menu.split.swap = Prohodit podokna
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[one] = Zobrazit tuto kartu vedle ostatních
+menu.split.these-across[few] = Zobrazit tyto {n} karty vedle sebe
+menu.split.these-across[other] = Zobrazit těchto {n} karet vedle sebe
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[one] = Zobrazit tuto kartu nad ostatními
+menu.split.these-down[few] = Zobrazit tyto {n} karty pod sebou
+menu.split.these-down[other] = Zobrazit těchto {n} karet pod sebou
+# With {tab}:
+menu.split.with = S kartou {tab}:
+# Start with Windows
+menu.startup = Spouštět s Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Spouštět s Windows: zakázáno v nastavení Windows
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows nepovolil změnu nastavení spouštění při přihlášení.
+# Stop waiting for missing windows
+menu.stop-waiting = Přestat čekat na chybějící okna
+# Switcher…
+menu.switcher = Přepínač…
+# Close this window
+# Close these {n} windows
+menu.tab.close[one] = Zavřít toto okno
+menu.tab.close[few] = Zavřít tato {n} okna
+menu.tab.close[other] = Zavřít těchto {n} oken
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[one] = Odpojit toto okno
+menu.tab.detach[few] = Odpojit tato {n} okna
+menu.tab.detach[other] = Odpojit těchto {n} oken
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[one] = Přesunout tuto kartu do
+menu.tab.move-to[few] = Přesunout tyto {n} karty do
+menu.tab.move-to[other] = Přesunout těchto {n} karet do
+# Name this tab…
+menu.tab.name = Pojmenovat tuto kartu…
+# Show the title of the window again
+menu.tab.own-title = Znovu zobrazit název okna
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[one] = Připnout tuto kartu
+menu.tab.pin[few] = Připnout tyto {n} karty
+menu.tab.pin[other] = Připnout těchto {n} karet
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[one] = Odepnout tuto kartu
+menu.tab.unpin[few] = Odepnout tyto {n} karty
+menu.tab.unpin[other] = Odepnout těchto {n} karet
+# All the tabs of {application}
+menu.tabs-of = Všechny karty aplikace {application}
+# Theme
+menu.theme = Motiv
+# Dark
+menu.theme.dark = Tmavý
+# Light
+menu.theme.light = Světlý
+# Same as Windows
+menu.theme.system = Podle Windows
+# this application
+menu.this-application = tato aplikace
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = Používat klávesové zkratky
+# Applications of the workspaces
+menu.workspace-applications = Aplikace z pracovních sad
+# Workspaces…
+menu.workspaces = Pracovní sady…
+# After the last tab, go to the first
+menu.wrap = Po poslední kartě přejít na první
+
+# Look of the tab bars.
+# Color
+look.color = Barva
+# None
+look.color.none = Žádná
+# Close button
+look.cross = Tlačítko Zavřít
+# On the active tab and under the pointer
+look.cross.active = Na aktivní kartě a pod ukazatelem
+# Under the pointer only
+look.cross.hover = Jen pod ukazatelem
+# Never
+look.cross.never = Nikdy
+# Hide the bar
+look.hide = Skrývat lištu
+# Hide until the pointer comes
+look.hide-until-pointer = Skrýt až do najetí ukazatelem
+# Until the pointer comes
+look.hide.always = Do najetí ukazatelem
+# Never
+look.hide.never = Nikdy
+# Icon
+look.icon = Ikona
+# The application in front
+look.icon.active = Aplikace v popředí
+# Choose a file…
+look.icon.file = Vybrat soubor…
+# None
+look.icon.none = Žádná
+# Same as the other bars
+look.same = Stejně jako u ostatních lišt
+# Place of the bar
+look.side = Umístění lišty
+# At the bottom
+look.side.bottom = Dole
+# On the left
+look.side.left = Vlevo
+# On the right
+look.side.right = Vpravo
+# On top
+look.side.top = Nahoře
+# Size of the bar
+look.size = Velikost lišty
+# Compact
+look.size.compact = Kompaktní
+# Icons only
+look.size.icons = Jen ikony
+# Normal
+look.size.normal = Normální
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = Další karta
+# Goes to the tab on the right, or below.
+command.tabs.next.about = Přejde na kartu vpravo nebo dole.
+# switch forward
+command.tabs.next.words = přepnout vpřed
+# Previous tab
+command.tabs.previous.title = Předchozí karta
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = Přejde na kartu vlevo nebo nahoře.
+# switch back
+command.tabs.previous.words = přepnout zpět
+# Last used tab
+command.tabs.last-used.title = Naposledy použitá karta
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = Vrátí se na předchozí aktivní kartu.
+# recent toggle
+command.tabs.last-used.words = nedávné přepnout
+# Go to tab number
+command.tabs.go-to.title = Přejít na kartu podle čísla
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = Přejde na kartu v této skupině podle jejího pořadí.
+# index position
+command.tabs.go-to.words = pozice pořadí
+# Go to a tab
+command.tabs.activate.title = Přejít na kartu
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = Přejde na kartu v libovolné skupině a Prostoru.
+# find window switch
+command.tabs.activate.words = najít okno přepnout
+# Move the tab right
+command.tabs.move-right.title = Přesunout kartu doprava
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = Prohodí kartu s následující kartou.
+# reorder down
+command.tabs.move-right.words = pořadí dolů
+# Move the tab left
+command.tabs.move-left.title = Přesunout kartu doleva
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = Prohodí kartu s předchozí kartou.
+# reorder up
+command.tabs.move-left.words = pořadí nahoru
+# List the tabs
+command.tabs.show-list.title = Seznam karet
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = Otevře seznam karet této skupiny.
+# menu all
+command.tabs.show-list.words = nabídka všechny
+# Menu of the tab
+command.tabs.show-menu.title = Nabídka karty
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = Otevře nabídku aktivní karty.
+# context
+command.tabs.show-menu.words = místní kontextová
+# Name the tab
+command.tabs.rename.title = Pojmenovat kartu
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = Přiřadí kartě vlastní název. Název okna se nezmění.
+# title label rename
+command.tabs.rename.words = titulek popisek přejmenovat
+# Pin or unpin the tab
+command.tabs.pin.title = Připnout nebo odepnout kartu
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = Připnutá karta zůstane na začátku lišty jen jako ikona.
+# keep unpin
+command.tabs.pin.words = ponechat odepnout
+# Color the tab
+command.tabs.color.title = Obarvit kartu
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = Nastaví barvu aktuální karty nebo vybraných karet.
+# tint
+command.tabs.color.words = odstín barva
+# Sort the tabs
+command.tabs.sort.title = Seřadit karty
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = Jednorázově seřadí karty této skupiny. Připnuté zůstanou na začátku.
+# order arrange
+command.tabs.sort.words = pořadí uspořádat
+# New group with the chosen tabs
+command.tabs.new-group.title = Nová skupina z vybraných karet
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = Přesune vybrané karty z této skupiny do nové.
+# split selected extract
+command.tabs.new-group.words = rozdělit vyjmout výběr
+# Move the tab to a group
+command.tabs.move-to-group.title = Přesunout kartu do skupiny
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = Přesune aktuální kartu nebo vybrané karty do jiné skupiny v tomto Prostoru.
+# transfer send selected
+command.tabs.move-to-group.words = přenést odeslat výběr
+# Move the tab to a Space
+command.tabs.move-to-space.title = Přesunout kartu do Prostoru
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = Přesune aktuální kartu nebo vybrané karty do jiného Prostoru.
+# transfer send selected desktop
+command.tabs.move-to-space.words = přenést odeslat výběr plocha
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = Přesunout kartu do nového Prostoru
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = Vytvoří Prostor a přesune do něj aktuální kartu nebo vybrané karty.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = přenést výběr plocha vytvořit
+# Detach the tab
+command.tabs.detach.title = Odpojit kartu
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = Oddělí aktuální kartu nebo vybrané karty jako samostatná okna.
+# ungroup remove selected
+command.tabs.detach.words = odebrat vyjmout výběr
+# Close the window
+command.tabs.close.title = Zavřít okno
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = Požádá aplikaci o zavření okna. Aplikace může nabídnout uložení změn.
+# exit
+command.tabs.close.words = ukončit
+# Close the chosen tabs
+command.tabs.close-selected.title = Zavřít vybrané karty
+# Asks each chosen window to close.
+command.tabs.close-selected.about = Požádá o zavření každého vybraného okna.
+# exit
+command.tabs.close-selected.words = ukončit
+# Close the other tabs
+command.tabs.close-others.title = Zavřít ostatní karty
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = Požádá o zavření ostatních oken skupiny kromě připnutých.
+# exit only
+command.tabs.close-others.words = ukončit pouze
+# New group
+command.groups.new.title = Nová skupina
+# Opens the list of the windows that can be put together.
+command.groups.new.about = Otevře seznam oken, která lze seskupit.
+# create merge windows picker
+command.groups.new.words = vytvořit sloučit okna výběr
+# Go to a group
+command.groups.activate.title = Přejít na skupinu
+# Brings a group to the front, in any Space.
+command.groups.activate.about = Zobrazí skupinu v popředí bez ohledu na to, ve kterém je Prostoru.
+# switch find
+command.groups.activate.words = přepnout najít
+# Go to the last group
+command.groups.last-used.title = Přejít na poslední skupinu
+# Goes back to the group in use before this one.
+command.groups.last-used.about = Vrátí se k předchozí aktivní skupině.
+# previous recent back toggle
+command.groups.last-used.words = předchozí nedávné zpět přepnout
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = Tlačítko na hlavním panelu podle skupiny nebo okna
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = Platí jen pro tuto skupinu bez ohledu na nastavení.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = explorer sloučit
+# Next group
+command.switcher.next-group.title = Další skupina
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = Prochází skupiny stále ve stejném pořadí.
+# cycle forward
+command.switcher.next-group.words = cyklus vpřed
+# Previous group
+command.switcher.previous-group.title = Předchozí skupina
+# Goes through the groups the other way.
+command.switcher.previous-group.about = Prochází skupiny v opačném pořadí.
+# cycle back
+command.switcher.previous-group.words = cyklus zpět
+# Add windows to the group
+command.groups.add-windows.title = Přidat okna do skupiny
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = Otevře seznam oken, která lze do skupiny přidat.
+# picker
+command.groups.add-windows.words = výběr
+# Open an application in the group
+command.groups.open-application.title = Otevřít aplikaci ve skupině
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = Spustí aplikaci a přidá její okno jako kartu.
+# launch start new plus
+command.groups.open-application.words = spustit nová plus
+# Name the group
+command.groups.rename.title = Pojmenovat skupinu
+# Gives this group a name.
+command.groups.rename.about = Přiřadí této skupině název.
+# title label rename
+command.groups.rename.words = titulek popisek přejmenovat
+# Merge the group into another
+command.groups.merge.title = Sloučit skupinu s jinou
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = Přesune všechny karty této skupiny do jiné skupiny ve stejném Prostoru.
+# join combine
+command.groups.merge.words = spojit seskupit
+# Move the group to a Space
+command.groups.move-to-space.title = Přesunout skupinu do Prostoru
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = Přesune celou skupinu do jiného Prostoru. Pokud některé okno zůstane na místě, vrátí se všechna zpět.
+# transfer send desktop
+command.groups.move-to-space.words = přenést odeslat plocha
+# Move the group to a new Space
+command.groups.move-to-new-space.title = Přesunout skupinu do nového Prostoru
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = Vytvoří Prostor a přesune do něj tuto skupinu.
+# transfer send desktop create
+command.groups.move-to-new-space.words = přenést odeslat plocha vytvořit
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = Přepnout režim vždy navrchu
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = Skupina zůstane nad okny ostatních aplikací.
+# always pin above topmost
+command.groups.toggle-topmost.words = vždy připnout nahoře
+# Color the group
+command.groups.color.title = Obarvit skupinu
+# Gives a color to this group.
+command.groups.color.about = Nastaví barvu této skupiny.
+# tint
+command.groups.color.words = odstín barva
+# Icon of the group
+command.groups.set-icon.title = Ikona skupiny
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = Zobrazí se na liště, v přepínači, v Mission Control, v paletě a na hlavním panelu.
+# picture emblem logo
+command.groups.set-icon.words = obrázek znak logo
+# Dissolve the group
+command.groups.dissolve.title = Rozpustit skupinu
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = Z každé karty se opět stane samostatné okno. Nic se nezavře.
+# ungroup separate
+command.groups.dissolve.words = oddělit zrušit seskupení
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = Obnovit poslední rozpuštěnou skupinu
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = Znovu seskupí okna, která jsou stále otevřená.
+# undo reform
+command.groups.restore-dissolved.words = zpět znovu seskupit
+# Show two tabs side by side
+command.layout.split-left-right.title = Zobrazit dvě karty vedle sebe
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = Zobrazí vybrané karty, jinak aktivní kartu vlevo a naposledy použitou vpravo.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = rozdělené zobrazení podokno sloupce svisle dlaždice
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = Zobrazit dvě karty pod sebou
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = Zobrazí vybrané karty, jinak aktivní kartu nahoře a naposledy použitou dole.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = rozdělené zobrazení podokno řádky vodorovně dlaždice
+# Show another tab beside
+command.layout.add-pane.title = Zobrazit vedle další kartu
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = Umožní vybrat kartu, která se zobrazí vedle viditelných karet.
+# split view pane companion second
+command.layout.add-pane.words = rozdělené zobrazení podokno druhá
+# Hide this pane
+command.layout.remove-pane.title = Skrýt toto podokno
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = Karta zůstane ve skupině a její místo využijí ostatní.
+# split view remove
+command.layout.remove-pane.words = rozdělené zobrazení odebrat
+# Show one tab at a time
+command.layout.close-split.title = Zobrazovat vždy jen jednu kartu
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = Ukončí rozdělené zobrazení. Všechny karty zůstanou ve skupině.
+# split view pane end single unsplit
+command.layout.close-split.words = rozdělené zobrazení podokno ukončit zrušit
+# Swap the panes
+command.layout.swap-panes.title = Prohodit podokna
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = Prohodí aktivní podokno s následujícím.
+# split view exchange
+command.layout.swap-panes.words = rozdělené zobrazení vyměnit
+# Give the panes the same size
+command.layout.equalize.title = Sjednotit velikost podoken
+# As a double click on a separator does.
+command.layout.equalize.about = Stejný účinek má dvojité kliknutí na oddělovač.
+# split view equal balance half
+command.layout.equalize.words = rozdělené zobrazení vyrovnat polovina
+# Turn the split view
+command.layout.rotate.title = Otočit rozdělené zobrazení
+# From side by side to one above the other, and back.
+command.layout.rotate.about = Přepíná mezi uspořádáním vedle sebe a pod sebou.
+# pane orientation direction flip
+command.layout.rotate.words = podokno orientace směr otočit
+# Next pane
+command.layout.focus-next.title = Další podokno
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = Přesměruje vstup z klávesnice na další viditelnou kartu.
+# split view focus switch
+command.layout.focus-next.words = rozdělené zobrazení aktivovat přepnout
+# Previous pane
+command.layout.focus-previous.title = Předchozí podokno
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = Přesměruje vstup z klávesnice na předchozí viditelnou kartu.
+# split view focus switch
+command.layout.focus-previous.words = rozdělené zobrazení aktivovat přepnout
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = Zvětšit podokno nebo obnovit rozdělené zobrazení
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = Aktivní podokno dočasně vyplní celou skupinu.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = přiblížit celá maximalizovat zaměřit
+# Next Space
+command.spaces.next.title = Další Prostor
+# Goes to the Space on the right.
+command.spaces.next.about = Přejde do Prostoru vpravo.
+# desktop virtual switch
+command.spaces.next.words = plocha virtuální přepnout
+# Previous Space
+command.spaces.previous.title = Předchozí Prostor
+# Goes to the Space on the left.
+command.spaces.previous.about = Přejde do Prostoru vlevo.
+# desktop virtual switch
+command.spaces.previous.words = plocha virtuální přepnout
+# Go to a Space
+command.spaces.switch.title = Přejít do Prostoru
+# Goes to one Space.
+command.spaces.switch.about = Přejde do vybraného Prostoru.
+# desktop virtual
+command.spaces.switch.words = plocha virtuální
+# New Space
+command.spaces.create.title = Nový Prostor
+# Creates a Space and goes there.
+command.spaces.create.about = Vytvoří Prostor a přejde do něj.
+# desktop virtual add
+command.spaces.create.words = plocha virtuální přidat
+# Navigate the Spaces
+command.spaces.navigator.title = Procházet Prostory
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = Otevře malý seznam Prostorů a jejich skupin.
+# desktop virtual list
+command.spaces.navigator.words = plocha virtuální seznam
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = Vlastní Prostory pro každou obrazovku
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = Každá obrazovka se přepíná samostatně. Virtuální plochy Windows se nezmění.
+# independent monitor display
+command.screen-spaces.enable.words = nezávislé monitor displej
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = Vypnout Prostory jednotlivých obrazovek
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = Vrátí všechna okna. Prostory i jejich obsah si TabSpace zapamatuje.
+# independent monitor display native
+command.screen-spaces.disable.words = nezávislé monitor displej původní
+# Next Space of the screen
+command.screen-spaces.next.title = Další Prostor obrazovky
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = Přepne jen tuto obrazovku, pokud nejsou obrazovky propojené.
+# independent monitor display switch right
+command.screen-spaces.next.words = nezávislé monitor displej přepnout vpravo
+# Previous Space of the screen
+command.screen-spaces.previous.title = Předchozí Prostor obrazovky
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = Přepne jen tuto obrazovku, pokud nejsou obrazovky propojené.
+# independent monitor display switch left
+command.screen-spaces.previous.words = nezávislé monitor displej přepnout vlevo
+# Go to a Space of a screen
+command.screen-spaces.switch.title = Přejít do Prostoru na obrazovce
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = Zobrazí Prostor na příslušné obrazovce. Ostatní obrazovky se nezmění.
+# independent monitor display
+command.screen-spaces.switch.words = nezávislé monitor displej
+# New Space on the screen
+command.screen-spaces.create.title = Nový Prostor na obrazovce
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = Na této obrazovce přidá a zobrazí nový Prostor.
+# independent monitor display add
+command.screen-spaces.create.words = nezávislé monitor displej přidat
+# Name the Space of the screen
+command.screen-spaces.rename.title = Pojmenovat Prostor obrazovky
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = Pojmenuje právě zobrazený Prostor na této obrazovce.
+# independent monitor display title label
+command.screen-spaces.rename.words = nezávislé monitor displej název popisek
+# Remove a Space of a screen
+command.screen-spaces.remove.title = Odebrat Prostor obrazovky
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = Lze odebrat jen prázdný Prostor. Na každé obrazovce musí zbýt aspoň jeden.
+# independent monitor display delete close
+command.screen-spaces.remove.words = nezávislé monitor displej odstranit zavřít
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = Posunout Prostor obrazovky doprava
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = Prohodí zobrazený Prostor této obrazovky s následujícím.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = nezávislé monitor displej pořadí
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = Posunout Prostor obrazovky doleva
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = Prohodí zobrazený Prostor této obrazovky s předchozím.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = nezávislé monitor displej pořadí
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = Přesunout skupinu do Prostoru na obrazovce
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = Přesune celou skupinu včetně jejího rozložení.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = nezávislé monitor displej odeslat přenést
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = Přesunout okno do Prostoru na obrazovce
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = Přesune aktivní okno, a pokud patří do skupiny, i celou skupinu.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = nezávislé monitor displej odeslat přenést aplikace
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = Přepnout zobrazování okna ve všech Prostorech
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = Při přepínání Prostorů na obrazovce bude dál vidět aktivní okno nebo celá jeho skupina.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = nezávislé monitor displej připnout všechny vždy viditelné
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = Propojit nebo rozpojit obrazovky
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = Propojené obrazovky se společně přepnou na Prostor se stejným pořadovým číslem.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = nezávislé monitor displej společně
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = Vrátit Prostory na původní obrazovku
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = Po opětovném připojení obrazovky vrátí její Prostory z hlavní obrazovky.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = nezávislé monitor displej připojit obnovit
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = Přepnout mezi celou obrazovkou a ostatními okny
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = Přejde do Prostoru aplikace v režimu celé obrazovky, třeba virtuálního počítače, nebo zpět.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = nezávislé monitor displej virtuální počítač vm hostitel host hypervizor vzdálený film video fullscreen
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = Zobrazit všechna okna ze všech Prostorů
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = Vrátí všechna okna z ostatních Prostorů až do dalšího přepnutí obrazovky.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = nezávislé monitor displej nouze ztracené obnovit
+# Spaces of the screens
+command.settings.screen-spaces.title = Prostory jednotlivých obrazovek
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = Určuje, která okna patří do Prostorů a pro kterou obrazovku platí příkazy.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = nezávislé monitor displej možnosti předvolby
+# Workspaces
+command.workspaces.manage.title = Pracovní sady
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = Otevře seznam uložených pracovních sad.
+# manager profiles
+command.workspaces.manage.words = správce profily
+# Save a workspace
+command.workspaces.save.title = Uložit pracovní sadu
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = Umožní uložit tento Prostor nebo více Prostorů.
+# profile store remember
+command.workspaces.save.words = profil uložit zapamatovat
+# Open a workspace…
+command.workspaces.preview.title = Otevřít pracovní sadu…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = Ukáže, co se přesune, spustí a vytvoří. Vše počká na vaše potvrzení.
+# profile launch start
+command.workspaces.preview.words = profil spustit start
+# Restore a workspace
+command.workspaces.restore.title = Obnovit pracovní sadu
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = Hned vrátí otevřená okna na místo. Nespustí žádnou aplikaci ani nevytvoří Prostor.
+# profile regroup
+command.workspaces.restore.words = profil seskupit
+# Stop the restoration
+command.workspaces.cancel.title = Zastavit obnovení
+# Stops the restoration under way.
+command.workspaces.cancel.about = Zastaví probíhající obnovení.
+# abort
+command.workspaces.cancel.words = přerušit
+# Undo the last restoration
+command.workspaces.undo.title = Vrátit poslední obnovení zpět
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = Vrátí okna tam, kde byla před obnovením.
+# back revert
+command.workspaces.undo.words = zpět odvolat
+# Automatic rules
+command.workspaces.rules.title = Automatická pravidla
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = Otevře pravidla pro třídění nových oken.
+# automation
+command.workspaces.rules.words = automatizace
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = Pozastavit nebo obnovit automatická pravidla
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = Při pozastavení pravidel ponechá nová okna beze změny.
+# automation stop
+command.workspaces.pause-rules.words = automatizace zastavit
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = Zobrazí všechny Prostory, skupiny a okna.
+# overview expose search
+command.mission-control.open.words = přehled ukázat hledat
+# Command palette
+command.palette.open.title = Paleta příkazů
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = Vyhledá příkazy, karty, skupiny, Prostory a pracovní sady.
+# search find run
+command.palette.open.words = hledat najít spustit
+# Switcher
+command.switcher.open.title = Přepínač
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = Přejde na skupinu nebo okno. Naposledy použité jsou na začátku.
+# alt tab recent windows
+command.switcher.open.words = alt tab nedávná okna
+# Minimize the group
+command.windows.minimize-group.title = Minimalizovat skupinu
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = Minimalizuje skupinu se všemi kartami.
+# hide
+command.windows.minimize-group.words = skrýt
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = Maximalizovat skupinu nebo obnovit její velikost
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = Skupina vyplní obrazovku nebo se vrátí k původní velikosti.
+# full size
+command.windows.toggle-maximized.words = plná velikost
+# Show the desktop
+command.windows.show-desktop.title = Zobrazit plochu
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Funguje jako Win+D. Opakováním vrátíte okna zpět.
+# minimize all
+command.windows.show-desktop.words = minimalizovat vše
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = Přepnout svislé karty
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = Přesune karty této skupiny doleva nebo zpět na obvyklou stranu.
+# side column
+command.appearance.toggle-vertical-tabs.words = strana sloupec
+# Side of the tabs
+command.appearance.bar-side.title = Umístění karet
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = Strana, na které se zobrazují karty této skupiny.
+# position vertical
+command.appearance.bar-side.words = pozice svisle
+# Size of the tabs
+command.appearance.bar-size.title = Velikost karet
+# Size of the tabs of this group.
+command.appearance.bar-size.about = Velikost karet této skupiny.
+# density compact
+command.appearance.bar-size.words = hustota kompaktní
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = Přepnout skrývání karet
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = Skryje karty této skupiny až do najetí ukazatelem.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = automaticky skrýt
+# Show the hidden tabs
+command.appearance.show-tabs.title = Zobrazit skryté karty
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = Dočasně zobrazí automaticky skrývané karty.
+# reveal bar
+command.appearance.show-tabs.words = odkrýt lišta
+# Theme
+command.appearance.theme.title = Motiv
+# Colors of TabSpace.
+command.appearance.theme.about = Barvy aplikace TabSpace.
+# dark light mode
+command.appearance.theme.words = tmavý světlý režim
+# Keyboard shortcuts
+command.settings.shortcuts.title = Klávesové zkratky
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = Zobrazí všechny příkazy a umožní změnit jejich klávesové zkratky.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = klávesy přiřazení možnosti předvolby
+# Corners, edges and gestures
+command.settings.inputs.title = Rohy, okraje a gesta
+# Chooses what the mouse can start.
+command.settings.inputs.about = Umožní vybrat, co lze spustit myší.
+# mouse hot options preferences
+command.settings.inputs.words = myš aktivní možnosti předvolby
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = Pozastavit nebo obnovit rohy, okraje a gesta
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = Zůstanou neaktivní, dokud je znovu nezapnete nebo nerestartujete TabSpace.
+# mouse stop suspend
+command.settings.pause-inputs.words = myš zastavit přerušit
+# Switcher and Windows
+command.settings.integration.title = Přepínač a Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = Nastavení přepínače a funkcí, které TabSpace přebírá od Windows.
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab hlavní panel možnosti předvolby
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Předat Alt+Tab aplikaci TabSpace nebo zpět systému Windows
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = V aplikaci TabSpace přepíná Alt+Tab mezi skupinami.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = přepínač klávesnice nahradit
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = Tlačítko na hlavním panelu podle skupiny nebo okna
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = Platí pro všechny skupiny bez vlastního nastavení.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = explorer seskupení sloučit
+# Give everything back to Windows
+command.settings.reset-integration.title = Vrátit vše systému Windows
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, hlavní panel a Prostory fungují jako bez TabSpace. Skupiny a pracovní sady zůstanou zachované.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = zakázat zastavit hlavní panel alt tab
+# Forget the recent commands
+command.application.forget-recent.title = Vymazat nedávné příkazy
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = Vymaže seznam naposledy použitých příkazů v paletě.
+# clear history privacy
+command.application.forget-recent.words = vymazat historie soukromí
+# Restore everything and quit
+command.application.quit.title = Vše obnovit a ukončit
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = Každé okno se vrátí na původní místo. Nic se nezavře.
+# exit stop
+command.application.quit.words = ukončit zastavit
+# Language
+command.settings.language.title = Jazyk
+# Chooses the language of TabSpace.
+command.settings.language.about = Umožní vybrat jazyk aplikace TabSpace.
+# translation locale english options preferences
+command.settings.language.words = překlad čeština angličtina možnosti předvolby
+
+# Categories of the commands.
+# Appearance
+category.appearance = Vzhled
+# Application
+category.application = Aplikace
+# Groups
+category.groups = Skupiny
+# Layout
+category.layout = Rozložení
+# Navigation
+category.navigation = Navigace
+# Settings
+category.settings = Nastavení
+# Spaces
+category.spaces = Prostory
+# Tabs
+category.tabs = Karty
+# Windows
+category.windows = Okna
+# Workspaces
+category.workspaces = Pracovní sady
+
+# Choices given by a command.
+# Blue
+choice.color.blue = Modrá
+# Green
+choice.color.green = Zelená
+# No color
+choice.color.none = Bez barvy
+# Orange
+choice.color.orange = Oranžová
+# Pink
+choice.color.pink = Růžová
+# Purple
+choice.color.purple = Fialová
+# Red
+choice.color.red = Červená
+# Teal
+choice.color.teal = Tyrkysová
+# Yellow
+choice.color.yellow = Žlutá
+# The application in front
+choice.icon.active = Aplikace v popředí
+# The present application, whichever is in front
+choice.icon.application = Vždy právě aktivní aplikace
+# Code
+choice.icon.code = Kód
+# An icon file…
+choice.icon.file = Soubor ikony…
+# Files
+choice.icon.files = Soubory
+# Game
+choice.icon.game = Hra
+# Home
+choice.icon.home = Domov
+# Mail
+choice.icon.mail = Pošta
+# Music
+choice.icon.music = Hudba
+# No icon
+choice.icon.none = Bez ikony
+# Star
+choice.icon.star = Hvězda
+# Study
+choice.icon.study = Studium
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = Web
+# Work
+choice.icon.work = Práce
+# At the bottom
+choice.side.bottom = Dole
+# Same as the other bars
+choice.side.default = Stejně jako u ostatních lišt
+# On the left
+choice.side.left = Vlevo
+# On the right
+choice.side.right = Vpravo
+# On top
+choice.side.top = Nahoře
+# Compact
+choice.size.compact = Kompaktní
+# Same as the other bars
+choice.size.default = Stejně jako u ostatních lišt
+# Icons only
+choice.size.icons = Jen ikony
+# Normal
+choice.size.normal = Normální
+# By application
+choice.sort.application = Podle aplikace
+# By application, from Z to A
+choice.sort.application-down = Podle aplikace od Z do A
+# By name
+choice.sort.name = Podle názvu
+# By name, from Z to A
+choice.sort.name-down = Podle názvu od Z do A
+# Last used first
+choice.sort.use = Naposledy použité na začátek
+# Last used last
+choice.sort.use-down = Naposledy použité na konec
+# Dark
+choice.theme.dark = Tmavý
+# Light
+choice.theme.light = Světlý
+# Same as Windows
+choice.theme.system = Podle Windows
+
+# What a command acts on.
+# application
+target.application = aplikace
+# choice
+target.choice = možnost
+# group
+target.group = skupina
+# tab number
+target.place = číslo karty
+# Space
+target.space = Prostor
+# tab
+target.tab = karta
+# workspace
+target.workspace = pracovní sada
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = Nejdřív vyberte aplikaci.
+# This application is not one of those offered.
+choose.application-not-offered = Tato aplikace není v nabídce.
+# An application must be chosen first.
+choose.first.application = Nejdřív vyberte aplikaci.
+# A choice must be chosen first.
+choose.first.choice = Nejdřív vyberte možnost.
+# A group must be chosen first.
+choose.first.group = Nejdřív vyberte skupinu.
+# A tab number must be chosen first.
+choose.first.place = Nejdřív vyberte číslo karty.
+# A Space must be chosen first.
+choose.first.space = Nejdřív vyberte Prostor.
+# A tab must be chosen first.
+choose.first.tab = Nejdřív vyberte kartu.
+# A workspace must be chosen first.
+choose.first.workspace = Nejdřív vyberte pracovní sadu.
+# A group must be chosen first.
+choose.group-first = Nejdřív vyberte skupinu.
+# Something must be chosen first.
+choose.something-first = Nejdřív něco vyberte.
+# A Space must be chosen first.
+choose.space-first = Nejdřív vyberte Prostor.
+# A tab must be chosen first.
+choose.tab-first = Nejdřív vyberte kartu.
+# The number of a tab must be given.
+choose.tab-number = Zadejte číslo karty.
+# Which application?
+choose.which.application = Která aplikace?
+# Which choice?
+choose.which.choice = Která možnost?
+# Which group?
+choose.which.group = Která skupina?
+# Which tab number?
+choose.which.place = Jaké číslo karty?
+# Which Space?
+choose.which.space = Který Prostor?
+# Which tab?
+choose.which.tab = Která karta?
+# Which workspace?
+choose.which.workspace = Která pracovní sada?
+# A workspace must be chosen first.
+choose.workspace-first = Nejdřív vyberte pracovní sadu.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[one] = {n} aplikace
+count.applications[few] = {n} aplikace
+count.applications[other] = {n} aplikací
+# {n} group
+# {n} groups
+count.groups[one] = {n} skupina
+count.groups[few] = {n} skupiny
+count.groups[other] = {n} skupin
+# {n} Space
+# {n} Spaces
+count.spaces[one] = {n} Prostor
+count.spaces[few] = {n} Prostory
+count.spaces[other] = {n} Prostorů
+# {n} tab
+# {n} tabs
+count.tabs[one] = {n} karta
+count.tabs[few] = {n} karty
+count.tabs[other] = {n} karet
+# {n} window
+# {n} windows
+count.windows[one] = {n} okno
+count.windows[few] = {n} okna
+count.windows[other] = {n} oken
+
+# Command palette.
+# Group · {content}
+palette.group = Skupina · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter spustí · Ctrl+P připne · > příkazy · @ okna a skupiny · # Prostory a pracovní sady
+# Enter to choose · Esc to go back
+palette.help.choose = Enter vybere · Esc zpět
+# There is nothing to choose from.
+palette.nothing-to-choose = Není z čeho vybírat.
+# Space of a screen · {content}
+palette.screen-space = Prostor obrazovky · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = Zadejte příkaz, kartu, skupinu, Prostor nebo pracovní sadu
+# Space · {content}
+palette.space = Prostor · {content}
+# Command palette — {choice}
+palette.spoken = Paleta příkazů — {choice}
+# Tab · {application} · {group}
+palette.tab = Karta · {application} · {group}
+# unavailable: {why}
+palette.unavailable = nedostupné: {why}
+# Window · {application}
+palette.window = Okno · {application}
+# group
+palette.words.group = skupina
+# space monitor screen
+palette.words.screen-space = prostor monitor obrazovka
+# space desktop
+palette.words.space = prostor plocha
+# tab
+palette.words.tab = karta
+# window
+palette.words.window = okno
+# workspace profile
+palette.words.workspace = pracovní sada profil
+# Workspace · Shows what would move before anything is done.
+palette.workspace = Pracovní sada · Nejdřív ukáže, co by se přesunulo.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = Virtuální plochy nereagují. Plochu můžete vytvořit v Zobrazení úloh (Win+Tab).
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = Přesune se na tuto plochu do zobrazeného Prostoru. Jiný Prostor vyberete dalším přetažením.
+# current Space
+mission-control.current-space = aktuální Prostor
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = Dalším stisknutím Delete odeberete Prostor {name}. Zbývající okna se přesunou sem.
+# Into {group}
+mission-control.drop.into = Do skupiny {group}
+# Join with {window}
+mission-control.drop.join = Seskupit s oknem {window}
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[one] = {n} okno do skupiny {group}
+mission-control.drop.many.into[few] = {n} okna do skupiny {group}
+mission-control.drop.many.into[other] = {n} oken do skupiny {group}
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[one] = Přesunout {n} okno do nového Prostoru
+mission-control.drop.many.move-to-new[few] = Přesunout {n} okna do nového Prostoru
+mission-control.drop.many.move-to-new[other] = Přesunout {n} oken do nového Prostoru
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[one] = Přesunout {n} okno do Prostoru {space}
+mission-control.drop.many.move-to[few] = Přesunout {n} okna do Prostoru {space}
+mission-control.drop.many.move-to[other] = Přesunout {n} oken do Prostoru {space}
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[one] = Nová skupina: {n} okno a {window}
+mission-control.drop.many.new-group[few] = Nová skupina: {n} okna a {window}
+mission-control.drop.many.new-group[other] = Nová skupina: {n} oken a {window}
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[one] = Přetáhněte {n} okno na Prostor nebo skupinu
+mission-control.drop.many.nowhere[few] = Přetáhněte {n} okna na Prostor nebo skupinu
+mission-control.drop.many.nowhere[other] = Přetáhněte {n} oken na Prostor nebo skupinu
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[one] = Vyjmout {n} okno ze skupiny
+mission-control.drop.many.take-out[few] = Vyjmout {n} okna ze skupin
+mission-control.drop.many.take-out[other] = Vyjmout {n} oken ze skupin
+# Move to {space}
+mission-control.drop.move-to = Přesunout do Prostoru {space}
+# Move to a new Space
+mission-control.drop.move-to-new = Přesunout do nového Prostoru
+# New group with {window}
+mission-control.drop.new-group = Nová skupina s oknem {window}
+# Drop on a Space or a group
+mission-control.drop.nowhere = Přetáhněte na Prostor nebo skupinu
+# Take out of its group
+mission-control.drop.take-out = Vyjmout ze skupiny
+# Empty
+mission-control.empty = Prázdný
+# Going to {name}…
+mission-control.going-to = Přechod do Prostoru {name}…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = Začněte psát a hledejte · šipky a Enter otevřou položku · přetáhněte skupinu či kartu na Prostor, skupinu nebo jiné místo · F2 přejmenuje · Ctrl+S uloží Prostor · Esc zavře
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter přejde na položku · šipky vyberou · Esc vymaže
+# This application hides its content
+mission-control.hides-content = Tato aplikace skrývá svůj obsah
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = Zobrazený Prostor tady nejde odebrat.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = Prostor se nepodařilo odebrat. Zkuste to v Zobrazení úloh (Win+Tab).
+# Nothing is open here
+mission-control.nothing-open = Nic tu není otevřené
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = Přetáhněte sem skupinu nebo okno. Stisknutím Enter do tohoto Prostoru přejdete.
+# on its screen
+mission-control.on-its-screen = na své obrazovce
+# Only an empty Space can be removed here.
+mission-control.only-empty = Tady lze odebrat jen prázdný Prostor.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Pořadí ploch Windows můžete změnit v Zobrazení úloh (Win+Tab).
+# Space · {content}
+mission-control.result.space = Prostor · {content}
+# {n} result
+# {n} results
+mission-control.results[one] = {n} výsledek
+mission-control.results[few] = {n} výsledky
+mission-control.results[other] = {n} výsledků
+# rows {first} to {last} of {all}
+mission-control.rows = řádky {first} až {last} z {all}
+# Save this Space…
+mission-control.save = Uložit tento Prostor…
+# Search windows, groups and Spaces
+mission-control.search = Hledat okna, skupiny a Prostory
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = Zkuste zadat název aplikace, okna, skupiny nebo Prostoru.
+# no group
+mission-control.spoken.no-group = bez skupiny
+# Space {space}
+mission-control.spoken.one-space = Prostor {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, Prostor {space}
+# selected
+mission-control.spoken.selected = vybráno
+# Space {space}, {content}
+mission-control.spoken.space = Prostor {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = Počet karet: {count}, viditelné: {visible}
+# Workspaces…
+mission-control.workspaces = Pracovní sady…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = Všechny Prostory
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  další    ↓  karty skupiny    Space  všechny Prostory nebo jen tento    Esc  zrušit
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  karta    ↑  zpět ke skupinám    1…9  přejít na kartu
+# There is no window here.
+switcher.no-window = Tady není žádné okno.
+# Switcher — {what}
+switcher.spoken = Přepínač — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, Prostor {space}
+# group {group}, {content}
+switcher.spoken.group = skupina {group}, {content}
+# nothing
+switcher.spoken.nothing = nic
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, karta {place} z {count}
+# This Space
+switcher.this-space = Tento Prostor
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter otevře Prostor, F2 ho přejmenuje, číslice 1 až 9 vyberou první Prostory.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = Virtuální plochy nereagují. Na tuto plochu přejdete pomocí Win+Ctrl a šipek.
+# No group
+navigator.no-group = Žádná skupina
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows zatím neposkytuje informace o virtuálních plochách. Otevřete jednou Zobrazení úloh (Win+Tab).
+# Spaces
+navigator.title = Prostory
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = Jsou vybrané všechny karty. Nic by se nezměnilo.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = Nejdřív vyberte víc karet kliknutím se stisknutou klávesou Ctrl nebo Shift.
+# This tab is gone.
+tabs.gone = Tato karta už neexistuje.
+# This group has no tab number {number}.
+tabs.no-number = Ve skupině není karta číslo {number}.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = Kromě připnutých karet tu žádná další není.
+# This tab is not open in its group.
+tabs.not-open = Tato karta není ve své skupině otevřená.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: karta {place} z {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[one] = Vybráno: {n}
+tabs.spoken.chosen[few] = Vybráno: {n}
+tabs.spoken.chosen[other] = Vybráno: {n}
+# pinned
+tabs.spoken.pinned = připnuto
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = Skupina už tam je.
+# {applications} and {count} more
+groups.applications-and-more = {applications} a další ({count})
+# The tabs of this group do not hide.
+groups.bar-not-hidden = Karty této skupiny se neskrývají.
+# This group is gone.
+groups.gone = Tato skupina už neexistuje.
+# This group is still moving.
+groups.moving = Skupina se ještě přesouvá.
+# The group “{name}” is not open.
+groups.named-not-open = Skupina „{name}“ není otevřená.
+# There is no other group here.
+groups.no-other = Tady není žádná další skupina.
+# There is no other group in this Space.
+groups.no-other-in-space = V tomto Prostoru není žádná další skupina.
+# There is no group.
+groups.none = Žádná skupina není k dispozici.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = Od spuštění aplikace TabSpace jste nerozpustili žádnou skupinu.
+# The window in front is not in a group.
+groups.not-in-one = Okno v popředí nepatří do žádné skupiny.
+# This group is not open any more.
+groups.not-open = Tato skupina už není otevřená.
+# This group is on another Space.
+groups.other-space = Tato skupina je v jiném Prostoru.
+# This is the same group.
+groups.same = Je to stejná skupina.
+# Several groups are named “{name}”.
+groups.several-named = Název „{name}“ má víc skupin.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = Nepodařilo se zapsat deník obnovení. Skupina nezůstane navrchu.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = Toto okno už neexistuje.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = Tato aplikace běží jako správce. Windows nepovoluje přesun jejího okna.
+# This application is in the list of excluded applications.
+windows.is-excluded = Tato aplikace je na seznamu vyloučených aplikací.
+# No window is in use.
+windows.none-in-use = Žádné okno není aktivní.
+# runs as administrator
+windows.why.administrator = spuštěno jako správce
+# shown on all desktops
+windows.why.all-desktops = na všech plochách
+# excluded application
+windows.why.excluded = vyloučená aplikace
+# full screen
+windows.why.full-screen = celá obrazovka
+# not responding
+windows.why.not-responding = nereaguje
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = Všechny karty, které lze zobrazit, už jsou vidět.
+# A group shows {most} tabs at most.
+panes.at-most = Nejvyšší počet viditelných karet ve skupině: {most}.
+# A group shows 2 to {most} tabs at once.
+panes.between = Počet současně zobrazených karet ve skupině: 2 až {most}.
+# The group is busy: try again in a moment.
+panes.busy = Skupina je zaneprázdněná. Zkuste to za chvíli.
+# Show at the bottom
+panes.drop.bottom = Zobrazit dole
+# Show on the left
+panes.drop.left = Zobrazit vlevo
+# Show on the right
+panes.drop.right = Zobrazit vpravo
+# Show on top
+panes.drop.top = Zobrazit nahoře
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = Okno {name} má pevnou velikost. Nelze ho zobrazit vedle jiné karty.
+# {name} does not respond.
+panes.no-answer = Aplikace {name} nereaguje.
+# No other tab can be shown beside this one.
+panes.no-other = Vedle této karty nelze zobrazit žádnou další.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = Pro aplikace {applications} není dost místa. Dohromady potřebují {width} × {height} pixelů, obrazovka má {screen_width} × {screen_height} pixelů.
+# This tab is not visible.
+panes.not-visible = Tato karta není vidět.
+# This group shows one tab at a time.
+panes.one-tab = Tato skupina zobrazuje vždy jen jednu kartu.
+# This group has only one tab.
+panes.only-one-tab = Tato skupina má jen jednu kartu.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = Karty pod sebou: {count}, podokno {place}
+# split view expanded
+panes.spoken.expanded = zvětšené podokno v rozděleném zobrazení
+# {count} tabs side by side, pane {place}
+panes.spoken.row = Karty vedle sebe: {count}, podokno {place}
+# This tab is visible already.
+panes.visible-already = Tato karta už je vidět.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = za kartu {tab}
+# Into {group}, {place}
+drag.into = Do skupiny {group}, {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[one] = Přesunout {n} kartu do Prostoru {space}
+drag.move-many-to[few] = Přesunout {n} karty do Prostoru {space}
+drag.move-many-to[other] = Přesunout {n} karet do Prostoru {space}
+# Move to {space}
+drag.move-to = Přesunout do Prostoru {space}
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[one] = Nová skupina: {n} karta
+drag.new-group-of[few] = Nová skupina: {n} karty
+drag.new-group-of[other] = Nová skupina: {n} karet
+# New group with {window}
+drag.new-group-with = Nová skupina s oknem {window}
+# Separate window
+drag.separate-window = Samostatné okno
+# The whole group
+drag.whole-group = Celá skupina
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[one] = Zavřít {n} okno
+close.many[few] = Zavřít {n} okna
+close.many[other] = Zavřít {n} oken
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[one] = TabSpace požádá o zavření {n} okna. Aplikace může nabídnout uložení změn.
+close.question[few] = TabSpace požádá o zavření {n} oken. Každé může nabídnout uložení změn.
+close.question[other] = TabSpace požádá o zavření {n} oken. Každé může nabídnout uložení změn.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = Přidat okna do skupiny
+# administrator: not supported
+picker.administrator = spuštěno jako správce: nepodporováno
+# excluded application
+picker.excluded = vyloučená aplikace
+# Group ({count})
+picker.group = Seskupit ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = Klikněte na okna v požadovaném pořadí nebo použijte šipky a klávesu Space. Potvrďte klávesou Enter.
+# Group windows into tabs
+picker.title = Seskupit okna do karet
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = Exportovat pracovní sadu
+# Choose an icon for the group
+files.icon = Vybrat ikonu skupiny
+# Import a workspace
+files.import = Importovat pracovní sadu
+# Choose a program
+files.program = Vybrat program
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = Tuto ikonu nelze zkopírovat.
+# This file cannot be read.
+icon-file.cannot-read = Tento soubor nelze přečíst.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace tento soubor nemůže použít jako ikonu. Vyberte soubor .ico o velikosti nejvýše 1 MB.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = Plocha {number}
+# This is the first Space.
+spaces.first = Toto je první Prostor.
+# This Space does not exist any more.
+spaces.gone = Tento Prostor už neexistuje.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = Skupinu se nepodařilo přesunout na jinou plochu. Zůstává na původním místě.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = Okna této skupiny jsou na všech plochách. Není co přesunout.
+# This is the last Space.
+spaces.last = Toto je poslední Prostor.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = Prostor „{name}“ už neexistuje.
+# New Space
+spaces.new = Nový Prostor
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = Nový Prostor. Klávesou F2 ho pojmenujete, klávesou Enter do něj přejdete.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = Nový Prostor je připravený. Windows na něj nepřepnul.
+# Virtual desktops do not respond
+spaces.no-answer = Virtuální plochy nereagují
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = Virtuální plochy nereagují. Nic se nepřesunulo.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = Virtuální plochy nereagují. Karty fungují dál.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = Prostor se nepodařilo přejmenovat. Zkuste to v Zobrazení úloh (Win+Tab).
+# Windows did not show the desktop.
+spaces.not-shown = Windows nezobrazil plochu.
+# Space {number}
+spaces.numbered = Prostor {number}
+# This desktop
+spaces.this-desktop = Tato plocha
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = Okno se nepodařilo přesunout do jiného Prostoru. Zůstává na původním místě.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows neodpovídá na dotazy ohledně virtuálních ploch.
+
+# Names of the screens.
+# Main screen
+screens.main = Hlavní obrazovka
+# Screen {number}
+screens.numbered = Obrazovka {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = Aktivní okno
+# Always the main one
+screen-spaces.aim.main = Vždy hlavní obrazovka
+# The commands are for the screen of:
+screen-spaces.aim.note = Výběr obrazovky pro příkazy:
+# The pointer
+screen-spaces.aim.pointer = Ukazatel
+# It is already there.
+screen-spaces.already-there = Už je na místě.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = Každá obrazovka přepíná Prostory samostatně.
+# Every window is back.
+screen-spaces.every-window-back = Všechna okna jsou zpět.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = Opět patří jen do jednoho Prostoru.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = Zůstává ve všech Prostorech.
+# This is the first Space of this screen.
+screen-spaces.first = Toto je první Prostor na této obrazovce.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = Po připojení vrátit obrazovce její Prostory
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = Když je volba vypnutá, TabSpace návrat nabídne. Do té doby jsou Prostory na hlavní obrazovce.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[one] = {n} skupina nebo okno
+screen-spaces.holds[few] = Skupiny a okna: {n}
+screen-spaces.holds[other] = Skupiny a okna: {n}
+# A screen keeps at least one Space.
+screen-spaces.keep-one = Na obrazovce musí zbýt aspoň jeden Prostor.
+# This is the last Space of this screen.
+screen-spaces.last = Toto je poslední Prostor na této obrazovce.
+# The screens change together
+screen-spaces.link = Přepínat obrazovky společně
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = Všechny přejdou na Prostor se stejným pořadovým číslem.
+# The screens change together.
+screen-spaces.linked = Obrazovky se přepínají společně.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = Na této straně není žádný další Prostor.
+# No Space waits for its screen.
+screen-spaces.none-waits = Žádný Prostor nečeká na připojení obrazovky.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = Tento Prostor není prázdný. Nejdřív přesuňte jeho obsah.
+# Each screen changes alone.
+screen-spaces.not-linked = Každá obrazovka se přepíná samostatně.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = Tyto Prostory vytváří TabSpace. Windows o nich neví a svoje virtuální plochy dál přepíná na všech obrazovkách současně. Okna ostatních Prostorů čekají mimo obrazovky. V nabídce Alt+Tab a na hlavním panelu jsou dál vidět. Výběrem okna přejdete do jeho Prostoru.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = Obrazovky nemají vlastní Prostory. Nejdřív je zapněte.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = Každá obrazovka už má vlastní Prostory.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = Každá obrazovka teď má vlastní Prostory.
+# {content} · on screen
+screen-spaces.on-screen = {content} · právě zobrazeno
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = Klávesové zkratky…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = Obrazovka je znovu připojená. Použijte příkaz „Vrátit Prostory na původní obrazovku“.
+# Screens
+screen-spaces.screens.head = Obrazovky
+# Applications that stay
+screen-spaces.staying = Vždy viditelné aplikace
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = Jejich okna jsou vidět v každém Prostoru. Pokud jsou ve skupině, přepínají se s ní.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = Viditelná jen ve svých Prostorech
+# Stays
+screen-spaces.staying.on = Zůstává viditelná
+# Spaces of the screens
+screen-spaces.title = Prostory jednotlivých obrazovek
+# Each screen has its own Spaces
+screen-spaces.toggle = Každá obrazovka má vlastní Prostory
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = Když je volba vypnutá, vše funguje jako ve Windows.
+# This screen has too many Spaces already.
+screen-spaces.too-many = Na této obrazovce už je příliš mnoho Prostorů.
+# Every window
+screen-spaces.what.all = Všechna okna
+# Groups, and what I put there
+screen-spaces.what.chosen = Skupiny a ručně přidaná okna
+# What belongs to them
+screen-spaces.what.head = Obsah Prostorů
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = Právě zapnuto: {groups} a {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = Právě zapnuto: {groups}, žádná další okna.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = Nyní: {groups} a {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = Toto okno nelze přesunout. Aplikace je vyloučená nebo běží jako správce.
+# A window is being moved.
+screen-spaces.window-moving = Právě se přesouvá okno.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = Po sekundě v režimu celé obrazovky získá aplikace vlastní Prostor vedle ostatních. Po ukončení tohoto režimu Prostor zanikne.
+# Another computer. It may hold the keyboard
+full-screens.machine = Jiný počítač. Může převzít klávesnici.
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = Jiný počítač. Pokud převezme klávesnici: {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = Žádná aplikace teď nemá vlastní Prostor pro režim celé obrazovky.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = Pokud aplikace v seznamu není, nejdřív ji otevřete. Hry ve výhradním režimu celé obrazovky nechává TabSpace beze změny.
+# Stays where it is in full screen
+full-screens.off = V režimu celé obrazovky zůstane na místě
+# Has its own Space in full screen
+full-screens.on = V režimu celé obrazovky má vlastní Prostor
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break, což také ukončí režim celé obrazovky
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = klávesa Host, ve výchozím nastavení pravý Ctrl
+# Full screens with their own Space
+full-screens.title = Vlastní Prostory pro režim celé obrazovky
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = Aplikace {name} má vlastní Prostor. Může převzít celou klávesnici včetně zkratek.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = Aplikace {name} má vlastní Prostor. Může převzít celou klávesnici včetně zkratek. Klávesnici uvolníte pomocí {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = Probíhá obnovení pracovní sady.
+# My workspace
+workspaces.default-name = Moje pracovní sada
+# Delete…
+workspaces.delete-dots = Odstranit…
+# Delete
+workspaces.delete.do = Odstranit
+# Keep it
+workspaces.delete.keep = Ponechat
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = Pracovní sada „{name}“ bude odstraněna. Tuto akci nelze vrátit zpět.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = Vaše okna, skupiny a Prostory zůstanou beze změny.
+# Delete this workspace?
+workspaces.delete.title = Odstranit tuto pracovní sadu?
+# This workspace was deleted.
+workspaces.deleted = Pracovní sada byla odstraněna.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = Uložené Prostory, skupiny a aplikace, ke kterým se můžete vrátit.
+# Duplicate
+workspaces.duplicate = Duplikovat
+# Export…
+workspaces.export = Exportovat…
+# this workspace holds no application
+workspaces.fault.empty = pracovní sada neobsahuje žádnou aplikaci
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = pracovní sada pochází z novější verze aplikace TabSpace
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = soubor není pracovní sada aplikace TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = soubor je na pracovní sadu příliš velký
+# Group “{name}”
+workspaces.group.named = Skupina „{name}“
+# Group without a name
+workspaces.group.unnamed = Skupina bez názvu
+# Code
+workspaces.icon.code = Kód
+# Communication
+workspaces.icon.communication = Komunikace
+# Games
+workspaces.icon.games = Hry
+# Home
+workspaces.icon.home = Domov
+# Media
+workspaces.icon.media = Média
+# Research
+workspaces.icon.research = Výzkum
+# Study
+workspaces.icon.study = Studium
+# Work
+workspaces.icon.work = Práce
+# Import…
+workspaces.import = Importovat…
+# Workspace
+workspaces.imported-name = Pracovní sada
+# {content} · being restored
+workspaces.is-restored = {content} · probíhá obnovení
+# Results of the last restoration
+workspaces.last-results = Výsledky posledního obnovení
+# May be started
+workspaces.may-start = Lze spustit
+# There is no workspace with this name.
+workspaces.no-such-name = Pracovní sada s tímto názvem neexistuje.
+# No workspace is being restored.
+workspaces.none-being-restored = Žádná pracovní sada se právě neobnovuje.
+# Nothing is saved yet.
+workspaces.none-yet = Zatím není nic uložené.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = Uspořádejte si okna a uložte si tady pracovní sadu. TabSpace si zapamatuje aplikace, jejich skupiny a umístění. Dokumenty ani názvy oken neukládá.
+# The workspace could not be deleted.
+workspaces.not-deleted = Pracovní sadu se nepodařilo odstranit.
+# The workspace could not be exported there.
+workspaces.not-exported = Pracovní sadu se nepodařilo exportovat do vybraného umístění.
+# Nothing was imported: {why}.
+workspaces.not-imported = Nic se neimportovalo: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = Pracovní sadu se nepodařilo uložit.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = Z této pracovní sady není nic otevřené. Sada zůstává beze změny.
+# There is no window to save here.
+workspaces.nothing-to-save = Tady není žádné okno k uložení.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = Není tu žádné obnovení, které by šlo vrátit zpět.
+# A workspace is being restored
+workspaces.one-is-restored = Probíhá obnovení pracovní sady
+# Offer to create the Spaces that are missing
+workspaces.option.create = Nabídnout vytvoření chybějících Prostorů
+# Offer to start the applications that are missing
+workspaces.option.start = Nabídnout spuštění chybějících aplikací
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = Jen těch, které níže zaškrtnete. Nejdřív se zobrazí seznam.
+# When it is restored
+workspaces.options = Při obnovení
+# Automatic rules that go with it
+workspaces.own-rules = Přidružená automatická pravidla
+# Add them to my rules
+workspaces.own-rules.add = Přidat k mým pravidlům
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = V Prostoru {space} na příslušné obrazovce. Dokud tam nepřejdete, okno neuvidíte.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = Uloženo v Prostoru {space} na příslušné obrazovce. Tyto Prostory jsou vypnuté, okno zůstane viditelné.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = Na příslušné obrazovce se zobrazí Prostor {space} s tímto oknem.
+# Another window
+workspaces.preview.another-window = Další okno
+# Applications: {list}
+workspaces.preview.applications = Aplikace: {list}
+# Create the missing Spaces
+workspaces.preview.create = Vytvořit chybějící Prostory
+# here
+workspaces.preview.here = zde
+# {n} missing
+# {n} missing
+workspaces.preview.missing[one] = Chybí: {n}
+workspaces.preview.missing[few] = Chybí: {n}
+workspaces.preview.missing[other] = Chybí: {n}
+# Not found on this computer
+workspaces.preview.not-found = V tomto počítači nenalezeno
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = Aplikace se spustí bez dokumentů a po vrácení změn zůstanou otevřené.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = Zatím se nic nepřesunulo.
+# Already open: {window}
+workspaces.preview.open = Už otevřeno: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[one] = Už otevřeno: {n}
+workspaces.preview.open-already[few] = Už otevřeno: {n}
+workspaces.preview.open-already[other] = Už otevřeno: {n}
+# Take windows out of other groups
+workspaces.preview.regroup = Vyjmout okna z jiných skupin
+# Restore
+workspaces.preview.restore = Obnovit
+# {space}, which is missing
+workspaces.preview.space-missing = {space} (chybí)
+# {space} (new)
+workspaces.preview.space-new = {space} (nový)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[one] = Vytvořit {n} Prostor
+workspaces.preview.spaces[few] = Vytvořit {n} Prostory
+workspaces.preview.spaces[other] = Vytvořit {n} Prostorů
+# Start the missing applications
+workspaces.preview.start = Spustit chybějící aplikace
+# Start
+workspaces.preview.start-one = Spustit
+# Restore “{name}”?
+workspaces.preview.title = Obnovit pracovní sadu „{name}“?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[one] = Ke spuštění: {n}
+workspaces.preview.to-start[few] = Ke spuštění: {n}
+workspaces.preview.to-start[other] = Ke spuštění: {n}
+# Will start {application}
+workspaces.preview.will-start = Spustí se aplikace {application}
+# Everything is in place.
+workspaces.progress.all-in-place = Vše je na svém místě.
+# Applications
+workspaces.progress.applications = Aplikace
+# {done} of {all} in place
+workspaces.progress.count = Na místě: {done} z {all}
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[one] = {n} upozornění
+workspaces.progress.problems[few] = {n} upozornění
+workspaces.progress.problems[other] = {n} upozornění
+# {name} is restored
+workspaces.progress.restored = Pracovní sada {name} je obnovená
+# Restoring {name}…
+workspaces.progress.restoring = Obnovuje se pracovní sada {name}…
+# Undo
+workspaces.progress.undo = Zpět
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = Okna se vrátí na původní místo. Nově spuštěné aplikace zůstanou otevřené.
+# Undoing…
+workspaces.progress.undoing = Probíhá vrácení změn…
+# Undone
+workspaces.progress.undone = Změny vráceny
+# Rename
+workspaces.rename = Přejmenovat
+# Restore…
+workspaces.restore-dots = Obnovit…
+# {count} of {all} active
+workspaces.rules.active = Aktivní: {count} z {all}
+# None: no window is ever grouped by itself.
+workspaces.rules.none = Žádná pravidla. Okna se nikdy neseskupí automaticky.
+# Paused
+workspaces.rules.paused = Pozastaveno
+# Save what is open…
+workspaces.save-dots = Uložit otevřená okna…
+# current, {content}
+workspaces.save.current = aktuální, {content}
+# Your windows do not move.
+workspaces.save.detail = Okna se nepřesunou.
+# Save
+workspaces.save.do = Uložit
+# Or a single group
+workspaces.save.group = Nebo jedna skupina
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = Uloží se aplikace, skupiny, pořadí karet a umístění. Názvy oken, dokumenty ani adresy se neukládají.
+# Whole Spaces
+workspaces.save.spaces = Celé Prostory
+# Save a workspace
+workspaces.save.title = Uložit pracovní sadu
+# Put its windows back at once
+workspaces.shortcut.back = Hned vrátit okna na místo
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = Jen otevřená okna. Nic se nespustí.
+# Open it
+workspaces.shortcut.open = Otevřít sadu
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = Ukáže, co by se přesunulo, spustilo a vytvořilo, a požádá o potvrzení.
+# Shortcuts
+workspaces.shortcuts = Zkratky
+# Space “{name}”
+workspaces.space.named = Prostor „{name}“
+# Space without a name
+workspaces.space.unnamed = Prostor bez názvu
+# Split view: {count} tabs one above the other.
+workspaces.split.column = Rozdělené zobrazení pod sebou. Počet karet: {count}.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = Rozdělené zobrazení pod sebou. Počet karet: {count} z {all}. Ostatní chybí.
+# Split view: {count} tabs side by side.
+workspaces.split.row = Rozdělené zobrazení vedle sebe. Počet karet: {count}.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = Rozdělené zobrazení vedle sebe. Počet karet: {count} z {all}. Ostatní chybí.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = Pro rozdělené zobrazení chybí příliš mnoho aplikací. Bude vidět jen jedna karta.
+# Tab
+workspaces.tab = Karta
+# Tab in front
+workspaces.tab.active = Karta v popředí
+# Tab, visible beside the one in front
+workspaces.tab.visible = Karta vedle karty v popředí
+# Workspaces
+workspaces.title = Pracovní sady
+# This workspace could not be read: {why}.
+workspaces.unreadable = Pracovní sadu se nepodařilo přečíst: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[one] = {n} soubor se nepodařilo přečíst a zůstal beze změny.
+workspaces.unreadable-files[few] = {n} soubory se nepodařilo přečíst a zůstaly beze změny.
+workspaces.unreadable-files[other] = {n} souborů se nepodařilo přečíst a zůstalo beze změny.
+# Update from what is open
+workspaces.update = Aktualizovat podle otevřených oken
+# Wherever you are
+workspaces.wherever = Bez ohledu na aktuální umístění
+# Window alone
+workspaces.window = Samostatné okno
+# Window alone, maximized
+workspaces.window.maximized = Samostatné maximalizované okno
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = Probíhá obnovení pracovní sady. Počkejte na dokončení nebo obnovení zrušte.
+# Cancelled.
+restoring.cancelled = Zrušeno.
+# {name}: in place
+restoring.in-place = {name}: na místě
+# needs administrator rights: start it yourself
+restoring.lost.administrator = vyžaduje oprávnění správce, spusťte ručně
+# cancelled, its window may still open
+restoring.lost.cancelled = zrušeno, okno se ještě může otevřít
+# closed meanwhile
+restoring.lost.closed = mezitím zavřeno
+# left out
+restoring.lost.left-out = vynecháno
+# its Space does not exist
+restoring.lost.no-space = příslušný Prostor neexistuje
+# started, but no new window in 30 seconds
+restoring.lost.no-window = spuštěno, ale do 30 sekund se neotevřelo žádné nové okno
+# could not be created
+restoring.lost.not-created = nepodařilo se vytvořit
+# not found on this computer
+restoring.lost.not-found = v tomto počítači nenalezeno
+# not open
+restoring.lost.not-open = není otevřeno
+# already in another group
+restoring.lost.other-group = už je v jiné skupině
+# Windows could not start it
+restoring.lost.refused = systému Windows se nepodařilo aplikaci spustit
+# not started by a test
+restoring.lost.test = test aplikaci nespustil
+# some windows could not be grouped
+restoring.not-grouped = některá okna se nepodařilo seskupit
+# Windows did not move it to its Space
+restoring.not-moved = Windows nepřesunul okno do jeho Prostoru
+# its Space is missing
+restoring.own-space-missing = příslušný Prostor chybí
+# Space “{space}” is missing
+restoring.space-missing = chybí Prostor „{space}“
+# {name}: starting…
+restoring.starting = {name}: spouštění…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: čeká na spuštění
+
+# Starting an application.
+# {name} joined
+launch.joined = Aplikace {name} se připojila
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = Aplikace {name} vyžaduje oprávnění správce. Spusťte ji ručně.
+# {name} opened no new window
+launch.no-window = Aplikace {name} neotevřela nové okno
+# {name} is not started by a test
+launch.not-by-a-test = Test aplikaci {name} nespouští
+# {name} was not found on this computer
+launch.not-found = Aplikace {name} se v tomto počítači nenašla
+# {name} is not started: one thing at a time
+launch.one-at-a-time = Aplikace {name} se nespustila. Najednou lze provést jen jednu akci.
+# Windows could not start {name}
+launch.refused = Systému Windows se nepodařilo spustit aplikaci {name}
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = Aplikace {name} zobrazila už otevřené okno. Přidáte ho sem volbou „Přidat otevřená okna…“
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = Ponechat samostatně v Prostoru
+# Put it in a group
+rules.action.group = Zařadit do skupiny
+# Never touch this application
+rules.action.ignore = Vynechat všechna okna této aplikace
+# Wins over the other rules.
+rules.action.ignore.detail = Má přednost před ostatními pravidly.
+# Apply before the previous one
+rules.before = Posunout pravidlo o místo výš
+# Enter or click to choose another application
+rules.choose-application = Jinou aplikaci vyberete stisknutím Enter nebo kliknutím.
+# Class {name}
+rules.class = Třída {name}
+# Create this Space if it is missing
+rules.create-space = Vytvořit tento Prostor, pokud chybí
+# Delete
+rules.delete = Odstranit
+# They apply once, to windows that have just opened.
+rules.detail = Použijí se jednou, při otevření nového okna.
+# Edit a rule
+rules.edit = Upravit pravidlo
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = Platí první odpovídající pravidlo. Výjimka pro celou aplikaci má vždy přednost.
+# Name of the group
+rules.group-name = Název skupiny
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Název změníte stisknutím Enter nebo kliknutím. Skupina vznikne s druhým oknem.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = Pravidla pocházejí z novější verze aplikace TabSpace. Zůstala beze změny.
+# The rule above wins for the same windows.
+rules.loses-above = Pro stejná okna má přednost pravidlo výše.
+# The rule below wins for the same windows.
+rules.loses-below = Pro stejná okna má přednost pravidlo níže.
+# New rule
+rules.new = Nové pravidlo
+# New rule…
+rules.new-dots = Nové pravidlo…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = Prostor „{space}“ teď neexistuje. Okna zůstanou tam, kde se otevřou.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = Nemáte žádná pravidla. TabSpace nikdy neseskupí okna automaticky.
+# There is no active rule.
+rules.none-active = Žádné pravidlo není aktivní.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = Pravidlo může nová okna aplikace zařadit do pojmenované skupiny, otevřít je v určitém Prostoru nebo aplikaci vyjmout ze všech ostatních pravidel. Na okna v režimu celé obrazovky a dialogová okna se pravidla nikdy nevztahují.
+# The rules could not be saved.
+rules.not-saved = Pravidla se nepodařilo uložit.
+# On
+rules.on = Zapnuto
+# On the Space
+rules.on-space = V Prostoru
+# Only for this kind of window
+rules.only-class = Jen pro tento typ okna
+# Open it first if it is not in the list.
+rules.open-first = Pokud aplikace v seznamu není, nejdřív ji otevřete.
+# Pause all the rules until TabSpace restarts
+rules.pause = Pozastavit všechna pravidla do restartování aplikace TabSpace
+# Placed by the rule “{name}”
+rules.placed-by = Umístěno podle pravidla „{name}“
+# Save the rule
+rules.save = Uložit pravidlo
+# Say what it does.
+rules.say = Popište, co pravidlo dělá.
+# New {application} windows open
+rules.sentence.alone = Otevřou se nová okna aplikace {application}
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = Nová okna aplikace {application} se otevřou v Prostoru „{space}“
+# New {application} windows join the group “{group}”
+rules.sentence.group = Nová okna aplikace {application} se přidají do skupiny „{group}“
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = Nová okna aplikace {application} se přidají do skupiny „{group}“ v Prostoru „{space}“
+# {application} windows are left alone
+rules.sentence.ignore = Okna aplikace {application} zůstanou beze změny
+# Then
+rules.then = Potom
+# Automatic rules
+rules.title = Automatická pravidla
+# When a window opens in
+rules.when = Když se otevře okno aplikace
+# Where it opens
+rules.where-it-opens = V místě otevření
+# Which application?
+rules.which-application = Která aplikace?
+# Wins over the rule above, about the same windows.
+rules.wins-above = Pro stejná okna má přednost před pravidlem výše.
+# Wins over the rule below, about the same windows.
+rules.wins-below = Pro stejná okna má přednost před pravidlem níže.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = Levý dolní roh
+# Bottom right corner
+inputs.corner.bottom-right = Pravý dolní roh
+# Top left corner
+inputs.corner.top-left = Levý horní roh
+# Top right corner
+inputs.corner.top-right = Pravý horní roh
+# Time to rest there:
+inputs.corners.delay = Doba setrvání:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = Nikdy při přetahování ani nad hrou nebo filmem.
+# Corners of the screen
+inputs.corners.head = Rohy obrazovky
+# The pointer rests in a corner
+inputs.corners.toggle = Ukazatel se zastaví v rohu
+# Long
+inputs.delay.long = Dlouhá
+# Normal
+inputs.delay.normal = Normální
+# Short
+inputs.delay.short = Krátká
+# Very long
+inputs.delay.very-long = Velmi dlouhá
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = Co můžete spouštět myší. Ve výchozím nastavení je vše vypnuté.
+# This direction does nothing.
+inputs.direction-free = V tomto směru se nic nestane.
+# Long
+inputs.distance.long = Dlouhá
+# Normal
+inputs.distance.normal = Normální
+# Short
+inputs.distance.short = Krátká
+# The window under the pointer does not scroll then.
+inputs.edges.detail = Okno pod ukazatelem se pak neposouvá.
+# Edges of the screen
+inputs.edges.head = Okraje obrazovky
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = Otočíte kolečkem s ukazatelem u okraje
+# Move down
+inputs.gesture.down = Pohyb dolů
+# Move left
+inputs.gesture.left = Pohyb doleva
+# Move right
+inputs.gesture.right = Pohyb doprava
+# Move up
+inputs.gesture.up = Pohyb nahoru
+# Choose the keys to hold…
+inputs.gestures.choose-keys = Vybrat klávesy k podržení…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = Podržte klávesy, pohněte myší a uvolněte je. Klávesou Esc akci zrušíte.
+# Gestures
+inputs.gestures.head = Gesta
+# Keys to hold
+inputs.gestures.keys = Klávesy k podržení
+# Length of the movement:
+inputs.gestures.length = Délka pohybu:
+# Nothing
+inputs.hold.nothing = Nic
+# Keys to hold:
+inputs.keys-to-hold = Klávesy k podržení:
+# {count} ms
+inputs.milliseconds = {count} ms
+# No corner, edge or gesture is in use.
+inputs.none-in-use = Žádný roh, okraj ani gesto se nepoužívá.
+# Now
+inputs.now = Nyní
+# Keyboard shortcuts…
+inputs.open-shortcuts = Klávesové zkratky…
+# Everything here is paused.
+inputs.paused = Vše je tady pozastavené.
+# {count} pixels
+inputs.pixels = {count} px
+# Resume
+inputs.resume = Obnovit
+# The corners, edges and gestures are paused.
+inputs.said.paused = Rohy, okraje a gesta jsou pozastavené.
+# The corners, edges and gestures work again.
+inputs.said.resumed = Rohy, okraje a gesta opět fungují.
+# All of them
+inputs.screens.all = Všechny
+# Screens
+inputs.screens.head = Obrazovky
+# Only the main one
+inputs.screens.main = Jen hlavní
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = V místě, kde se obrazovky dotýkají, ukazatel projde na druhou stranu. Není tam okraj ani roh.
+# Nothing
+inputs.starts-nothing = Nic
+# Starts nothing.
+inputs.starts-nothing-detail = Nic nespustí.
+# Corners, edges and gestures
+inputs.title = Rohy, okraje a gesta
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = Dolní okraj, kolečkem dolů
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = Dolní okraj, kolečkem nahoru
+# Left edge, wheel down
+inputs.wheel.left-down = Levý okraj, kolečkem dolů
+# Left edge, wheel up
+inputs.wheel.left-up = Levý okraj, kolečkem nahoru
+# Right edge, wheel down
+inputs.wheel.right-down = Pravý okraj, kolečkem dolů
+# Right edge, wheel up
+inputs.wheel.right-up = Pravý okraj, kolečkem nahoru
+# Top edge, wheel down
+inputs.wheel.top-down = Horní okraj, kolečkem dolů
+# Top edge, wheel up
+inputs.wheel.top-up = Horní okraj, kolečkem nahoru
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = Nereagují, když je aplikace v popředí nebo pod ukazatelem.
+# Corners
+quiet.corners.name = Rohy
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[one] = {n} aplikace s výjimkou
+quiet.count[few] = {n} aplikace s výjimkou
+quiet.count[other] = {n} aplikací s výjimkou
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = Výjimky pro zkratky, rohy, okraje a gesta. Okna těchto aplikací lze dál seskupovat.
+# It keeps the wheel for itself.
+quiet.edges.about = Kolečko ovládá jen aplikaci.
+# Edges
+quiet.edges.name = Okraje
+# It receives the keys of the gestures itself.
+quiet.gestures.about = Stisky kláves pro gesta dostane přímo aplikace.
+# Gestures
+quiet.gestures.name = Gesta
+# Applications
+quiet.head = Aplikace
+# Leave this application alone by:
+quiet.leave-alone-by = V této aplikaci nepoužívat:
+# None is left alone.
+quiet.none = Žádná aplikace nemá výjimku.
+# Applications left alone
+quiet.open = Aplikace s výjimkou
+# Receives everything
+quiet.receives-everything = Přijímá všechny vstupy
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = Když je v popředí, dostane všechny stisky kláves.
+# Shortcuts
+quiet.shortcuts.name = Zkratky
+# Applications left alone
+quiet.title = Aplikace s výjimkou
+# Without: {list}
+quiet.without = Bez těchto funkcí: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = Všechny jsou vypnuté.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = Teď žádná nefunguje. Aplikace v popředí má výjimku.
+# Ask each time
+shortcuts.ask-each-time = Vždy se zeptat
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = Otevře paletu pro výběr
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = Zkratka výše se zeptá na aplikaci. Jiná může vybrat konkrétní aplikaci přímo.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = Zkratka výše nabídne výběr. Jiná může použít konkrétní možnost přímo.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = Zkratka výše se zeptá na skupinu. Jiná může vybrat konkrétní skupinu přímo.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = Zkratka výše se zeptá na číslo karty. Jiná může použít konkrétní číslo přímo.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = Zkratka výše se zeptá na Prostor. Jiná může vybrat konkrétní Prostor přímo.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = Zkratka výše se zeptá na kartu. Jiná může vybrat konkrétní kartu přímo.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = Zkratka výše se zeptá na pracovní sadu. Jiná může vybrat konkrétní sadu přímo.
+# Choose an application…
+shortcuts.choose.application = Vybrat aplikaci…
+# Choose a choice…
+shortcuts.choose.choice = Vybrat možnost…
+# Choose a group…
+shortcuts.choose.group = Vybrat skupinu…
+# Choose a tab number…
+shortcuts.choose.place = Vybrat číslo karty…
+# Choose a Space…
+shortcuts.choose.space = Vybrat Prostor…
+# Choose a tab…
+shortcuts.choose.tab = Vybrat kartu…
+# Choose a workspace…
+shortcuts.choose.workspace = Vybrat pracovní sadu…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = Tento příkaz zavírá okna. Zvolte kombinaci, kterou nestisknete omylem.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = Lze použít jen písmena, číslice, šipky, F1 až F24, Tab, Space, Enter a klávesy nad šipkami.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Současně podržte Ctrl, Alt nebo Windows.
+# All
+shortcuts.filter.all = Vše
+# Problems ({count})
+shortcuts.filter.problems = Problémy ({count})
+# With keys
+shortcuts.filter.with = Se zkratkou
+# Without
+shortcuts.filter.without = Bez zkratky
+# For one application only
+shortcuts.for-one.application = Jen pro jednu aplikaci
+# For one choice only
+shortcuts.for-one.choice = Jen pro jednu možnost
+# For one group only
+shortcuts.for-one.group = Jen pro jednu skupinu
+# For one tab number only
+shortcuts.for-one.place = Jen pro jedno číslo karty
+# For one Space only
+shortcuts.for-one.space = Jen pro jeden Prostor
+# For one tab only
+shortcuts.for-one.tab = Jen pro jednu kartu
+# For one workspace only
+shortcuts.for-one.workspace = Jen pro jednu pracovní sadu
+# Hold for a mouse gesture
+shortcuts.gesture-hold = Podržet pro gesto myší
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = Podržením těchto kláves při pohybu myši provedete gesto.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[one] = Přiřazeno: {n}, nefunkčních: {bad}.
+shortcuts.given[few] = Přiřazeno: {n}, nefunkčních: {bad}.
+shortcuts.given[other] = Přiřazeno: {n}, nefunkčních: {bad}.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = Pokud se skupina po restartování obnoví, TabSpace ji najde i pod jiným názvem.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[one] = V celém systému Windows se používá {n} zkratka.
+shortcuts.in-use[few] = V celém systému Windows se používají {n} zkratky.
+shortcuts.in-use[other] = V celém systému Windows se používá {n} zkratek.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = Klávesnici převzal jiný program. Tyto klávesy mohou být vyhrazené pro Windows.
+# Nothing else has them.
+shortcuts.new.free = Klávesy nejsou obsazené.
+# New keys: {keys}
+shortcuts.new.keys = Nové klávesy: {keys}
+# Give them to this one
+shortcuts.new.move = Přiřadit tomuto příkazu
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = Tyto klávesy používá řada aplikací. Stisky kláves by se k nim už nedostaly.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = Tyto klávesy používá jiný program. Tady budou fungovat, až je uvolní.
+# These are the present ones.
+shortcuts.new.same = To jsou aktuální klávesy.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = Tuto zkratku teď používá příkaz „{name}“. Zůstal by bez zkratky.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = Na této klávesnici se pomocí AltGr a této klávesy píše znak „{character}“. Už by nešel napsat.
+# Use these keys
+shortcuts.new.use = Použít tyto klávesy
+# Use them anyway
+shortcuts.new.use-anyway = Přesto použít
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Windows si tyto klávesy vyhrazuje, protože {why}. Vyberte jiné.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Ve Windows občas přibývají zkratky s klávesou Windows. Tato zkratka může přestat fungovat.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = Teď není z čeho vybírat.
+# Enter or click to press new keys
+shortcuts.one.change = Stiskněte Enter nebo klikněte a zadejte novou zkratku
+# Default: {keys}
+shortcuts.one.default = Výchozí: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Klávesou Esc ponecháte aktuální zkratku.
+# Shortcut
+shortcuts.one.head = Zkratka
+# None
+shortcuts.one.none = Žádná
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = Zkratka platí ve všech aplikacích a ty ji pak nemohou používat. TabSpace nezjistí, které zkratky aplikace samy využívají.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = Pokud se tady nic nestane, používá tyto klávesy Windows nebo jiný program.
+# Press the new keys
+shortcuts.one.press = Stiskněte novou kombinaci kláves
+# Press the keys with a digit
+shortcuts.one.press-with-digit = Stiskněte klávesy spolu s číslicí
+# Remove
+shortcuts.one.remove = Odebrat
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = Přesouvá jen otevřená okna. Ke spuštění aplikací použijte příkaz „{command}“.
+# Corners, edges, gestures…
+shortcuts.open-inputs = Rohy, okraje a gesta…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = Stiskněte klávesy spolu s číslicí od 1 do 9.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = Stejnou zkratku má „{name}“
+# This Space was removed
+shortcuts.problem.space-removed = Tento Prostor byl odebrán
+# Another program has these keys
+shortcuts.problem.taken = Klávesy používá jiný program
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = Tato pracovní sada byla odstraněna
+# What you changed for the commands is lost.
+shortcuts.reset.detail = O úpravy zkratek příkazů přijdete.
+# Restore the defaults
+shortcuts.reset.do = Obnovit výchozí
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = Zkratky pro konkrétní Prostor, skupinu, kartu nebo pracovní sadu se nezmění.
+# Every command already has its default.
+shortcuts.reset.nothing = Všechny příkazy už mají výchozí zkratky.
+# Restore the default shortcuts?
+shortcuts.reset.title = Obnovit výchozí zkratky?
+# Restore the defaults…
+shortcuts.restore-defaults = Obnovit výchozí…
+# Type to find a command or keys
+shortcuts.search = Začněte psát příkaz nebo zkratku
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = Přejít na karty 1 až 9
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = Podržte klávesy a stiskněte číslici. Přejdete na kartu s tímto číslem.
+# a group that is not open
+shortcuts.target.closed-group = skupina, která není otevřená
+# a Space that is gone
+shortcuts.target.gone-space = Prostor, který už neexistuje
+# tab {number}
+shortcuts.target.tab = karta {number}
+# {tab} in {group}
+shortcuts.target.tab-in = {tab} ve skupině {group}
+# Tab {number}
+shortcuts.target.tab-title = Karta {number}
+# Keyboard shortcuts
+shortcuts.title = Klávesové zkratky
+# Shortcuts work
+shortcuts.toggle = Zkratky fungují
+# Shortcuts already taken by another program
+shortcuts.warn.taken = Zkratky obsazené jiným programem
+# Shortcuts given twice
+shortcuts.warn.twice = Dvakrát přiřazené zkratky
+# they capture the screen
+shortcuts.windows.capture = pořizují snímek obrazovky
+# they change of desktop
+shortcuts.windows.change-desktop = přepínají plochy
+# they open the clipboard
+shortcuts.windows.clipboard = otevírají schránku
+# they close a window
+shortcuts.windows.close = zavírají okno
+# it is the key of the debuggers
+shortcuts.windows.debuggers = jde o klávesu pro ladění
+# they show the desktops
+shortcuts.windows.desktops = zobrazují plochy
+# they open the files
+shortcuts.windows.files = otevírají soubory
+# they go through the windows
+shortcuts.windows.go-through = přepínají okna
+# they change the language of the keyboard
+shortcuts.windows.keyboard = mění jazyk klávesnice
+# they lock the computer
+shortcuts.windows.lock = zamykají počítač
+# they open a menu of Windows
+shortcuts.windows.menu = otevírají nabídku Windows
+# they minimize the windows
+shortcuts.windows.minimize = minimalizují okna
+# they create a desktop
+shortcuts.windows.new-desktop = vytvářejí plochu
+# they open the notifications
+shortcuts.windows.notifications = otevírají oznámení
+# they move a window to another screen
+shortcuts.windows.other-screen = přesouvají okno na jinou obrazovku
+# they place a window
+shortcuts.windows.place = určují polohu okna
+# they open its quick settings
+shortcuts.windows.quick-settings = otevírají rychlé nastavení
+# they run a program
+shortcuts.windows.run = spouštějí program
+# they choose the screens
+shortcuts.windows.screens = vybírají obrazovky
+# they search
+shortcuts.windows.search = spouštějí hledání
+# they open its security screen
+shortcuts.windows.security = otevírají obrazovku zabezpečení
+# they open its settings
+shortcuts.windows.settings = otevírají nastavení
+# they show the desktop
+shortcuts.windows.show-desktop = zobrazují plochu
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = otevírají aplikace z hlavního panelu
+# they open the menu of a window
+shortcuts.windows.window-menu = otevírají nabídku okna
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = Ve hře, při sledování filmu, při práci na jiném počítači nebo v programu s vyšším oprávněním než TabSpace zkratku dál ovládá Windows.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = Když je volba vypnutá, Alt+Tab funguje jako ve Windows.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows změnu nepovolil. Alt+Tab dál ovládá Windows.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab otevře přepínač aplikace TabSpace
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = Jak přepínat mezi skupinami a které funkce Windows přebírá TabSpace.
+# Give everything back to Windows
+integration.give-back = Vrátit vše systému Windows
+# Applications left alone…
+integration.open-quiet = Aplikace s výjimkou…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Alt+Tab, hlavní panel a Prostory opět spravuje Windows.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Alt+Tab opět ovládá Windows.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Alt+Tab teď přepíná mezi skupinami.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = Každé okno má opět vlastní tlačítko na hlavním panelu.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = Každá skupina má na hlavním panelu jedno tlačítko.
+# Spaces of the screens
+integration.screens.head = Prostory jednotlivých obrazovek
+# Each screen has its own
+integration.screens.on = Každá obrazovka má vlastní
+# Every Space
+integration.switcher.every-space = Všechny Prostory
+# Switcher
+integration.switcher.head = Přepínač
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = Skupiny a okna od naposledy použitých. Funguje bez ohledu na volby níže.
+# Live previews
+integration.switcher.previews = Živé náhledy
+# Off, only the icons are shown.
+integration.switcher.previews-detail = Když je volba vypnutá, zobrazí se jen ikony.
+# Shortcut of the switcher
+integration.switcher.shortcut = Zkratka přepínače
+# Show the groups and windows of:
+integration.switcher.show = Skupiny a okna k zobrazení:
+# This Space
+integration.switcher.this-space = Tento Prostor
+# Taskbar
+integration.taskbar.head = Hlavní panel
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows sloučí okna skupiny pod jedno tlačítko. Kliknutím zobrazíte všechna okna a můžete si vybrat. Připnutá tlačítka se nezmění. V nabídce karty můžete nastavit výjimku pro skupinu.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = Když je volba vypnutá, každé okno má vlastní tlačítko jako bez TabSpace.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = U některých oken se změna nezdařila. Mají dál vlastní tlačítko.
+# One button for each group
+integration.taskbar.toggle = Jedno tlačítko pro každou skupinu
+# Switcher and Windows
+integration.title = Přepínač a Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = Změna se projeví hned. Nepřeložené texty zůstanou v angličtině.
+# Draft
+language.draft = Rozpracovaný překlad
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = Jazyky jsou uložené v souborech ve složce „locales“ vedle programu. Postup přidání najdete v souboru TRANSLATING.md.
+# {percent} % translated
+language.incomplete = Přeloženo: {percent} %
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[one] = {n} chybný řádek se zobrazí anglicky
+language.problems[few] = {n} chybné řádky se zobrazí anglicky
+language.problems[other] = {n} chybných řádků se zobrazí anglicky
+# Look for languages again
+language.reload = Znovu vyhledat jazyky
+# Same as Windows
+language.system = Podle Windows
+# Now: {name}
+language.system.detail = Nyní: {name}
+# Language
+language.title = Jazyk
+# Cannot be used: {why}
+language.unusable = Nelze použít: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = Nastavení se nepodařilo uložit.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = Ochrana při pádu je vypnutá. Restartujte TabSpace.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = Nepodařilo se zapsat deník obnovení. Skupina se nepřesunula.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = Nepodařilo se zapsat deník obnovení. Žádné okno se nezměnilo.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = Nepodařilo se zapsat deník obnovení. Některá okna zůstávají viditelná.
+# {n} window returned
+# {n} windows returned
+recovery.returned[one] = {n} okno se vrátilo
+recovery.returned[few] = {n} okna se vrátila
+recovery.returned[other] = {n} oken se vrátilo
+
+# Names of applications.
+# Store application
+applications.store = Aplikace z obchodu Microsoft Store
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = Na obrazovce je dotaz aplikace TabSpace.
+# It can run now.
+cli.available = Teď lze příkaz spustit.
+# Done.
+cli.done = Hotovo.
+# Done, but Windows kept another window in front.
+cli.done-behind = Hotovo, ale Windows ponechal v popředí jiné okno.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = Za command zadejte akci: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = Za --group zadejte název skupiny.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = Za language zadejte akci: list, check FILE, new CODE FORMS NAME. Viz TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = Za {noun} list už nic nezadávejte.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = Příkaz {command} vyžaduje cíl ({target}). Zadejte název nebo číslo ze seznamu.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = Za {noun} zadejte akci: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = Kategorie {of} neexistuje. K dispozici: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = Tomuto identifikátoru nic neodpovídá.
+# There is no option {option}.
+cli.error.no-option = Volba {option} neexistuje.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = Žádná položka nemá název „{given}“. Dostupné položky najdete v seznamu.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = Chybí příkaz. Viz tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = Příkaz {command} očekává číslo od 1.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = Počet položek s názvem „{given}“: {count}. Zadejte číslo nebo ID ze seznamu.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = Příkaz {command} nepřijímá argumenty. Odeberte „{given}“.
+# --titles goes with: tabs list.
+cli.error.titles = Volbu --titles použijte s příkazem tabs list.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = Příkaz {name} neexistuje. Viz tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = Příkaz {name} neexistuje. Myslíte {near}? Viz tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = Jedno ze slov obsahuje znak, který nelze zadat.
+# {command} takes one of these words: {words}.
+cli.error.words = Příkaz {command} přijímá jedno z těchto slov: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = „{code}“ není kód jazyka jako fr nebo pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = „{forms}“ není pravidlo množného čísla. Možnosti: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = Přeloženo: {done} z {all} textů ({percent} %).
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = Žádný text nechybí. Po kontrole překladu nastavte @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = Soubor {file} už existuje a zůstal beze změny.
+# line {line}: {problem}
+cli.language.line = řádek {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[one] = Chybí {n} text. Zobrazí se anglicky.
+cli.language.missing[few] = Chybí {n} texty. Zobrazí se anglicky.
+cli.language.missing[other] = Chybí {n} textů. Zobrazí se anglicky.
+# The file says it is complete, and is not.
+cli.language.not-complete = Soubor je označený jako úplný, ale některé texty chybí.
+# Nothing is wrong.
+cli.language.nothing-wrong = Vše je v pořádku.
+# {file} is ready to be translated.
+cli.language.written = Soubor {file} je připravený k překladu.
+# a group in use
+cli.needs.group = aktivní skupina
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = aktivní skupina a virtuální plochy Windows
+# the virtual desktops of Windows
+cli.needs.spaces = virtuální plochy Windows
+# several tabs chosen in the group in use
+cli.needs.tabs = více vybraných karet v aktivní skupině
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace neodpověděl. Požadovaná akce ještě může proběhnout.
+# This is not one of the choices.
+cli.not-a-choice = Tato možnost není v nabídce.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace není spuštěný. Nejdřív ho spusťte.
+# Started. It goes on by itself.
+cli.started = Spuštěno. Akce pokračuje samostatně.
+# This is too long.
+cli.too-long = Zadání je příliš dlouhé.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = Příkaz zavírá okna. Potvrďte ho přidáním --yes.
+# Usage: {example}
+cli.usage = Použití: {example}
+# whether it could run now, and why not
+cli.usage.command-check = zda lze příkaz spustit a co tomu případně brání
+# one command: what it does, needs and is given
+cli.usage.command-help = jeden příkaz, jeho funkce, požadavky a argumenty
+# every command
+cli.usage.command-list = všechny příkazy
+# runs it
+cli.usage.command-run = spustí příkaz
+# acts on this group instead of the one in use
+cli.usage.group = použije tuto skupinu místo aktivní skupiny
+# groups of every Space
+cli.usage.groups-list = skupiny ze všech Prostorů
+# answer for a program
+cli.usage.json = odpověď pro program
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = chyby a chybějící texty v jazykovém souboru. Viz TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = nalezené jazyky rozhraní
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = vytvoří soubor k překladu, například language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = Tento program nikdy nespouští TabSpace.
+# Options
+cli.usage.options = Možnosti
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = Výsledky: 0 hotovo, 1 odmítnuto, 2 chybné zadání, 3 TabSpace není spuštěný, 4 bez odpovědi, 5 chybí --yes.
+# short for: {command}
+cli.usage.short-for = zkráceně pro {command}
+# Spaces of this screen
+cli.usage.spaces-list = Prostory této obrazovky
+# tabs of every group
+cli.usage.tabs-list = karty všech skupin
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = Jako cíl zadejte název, číslo ze seznamu nebo předponu id: a za ní identifikátor ze seznamu.
+# with tabs list: titles of the windows too
+cli.usage.titles = s příkazem tabs list zobrazí i názvy oken
+# saved workspaces
+cli.usage.workspaces-list = uložené pracovní sady
+# confirms a command that closes something
+cli.usage.yes = potvrdí příkaz, který něco zavře
