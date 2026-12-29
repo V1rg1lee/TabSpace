@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace का लोगो" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*ध्वनि के साथ एनिमेटेड परिचय। [दो स्क्रीन पर रिकॉर्ड किया गया असली प्रोग्राम देखें](../../images/tabspace.mp4)।*
+*ध्वनि के साथ एनिमेटेड परिचय।*
 
 दस विंडो खुली हैं और सामने हमेशा गलत वाली आती है। TabSpace एक साथ काम आने वाली विंडो को एक ही टैब बार के नीचे रखता है, **चाहे वे अलग-अलग ऐप की हों**: आपका एडिटर, उसका टर्मिनल और
 उसके दस्तावेज़ एक साथ खिसकते हैं, एक साथ आकार बदलते हैं और एक साथ दूसरे स्पेस में जाते हैं। फिर आप किसी भी विंडो को नाम से खोज सकते हैं या सब कुछ एक ही स्क्रीन पर देख सकते हैं।

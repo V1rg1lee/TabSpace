@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo do TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ Guias de vários aplicativos, exibição dividida, Mission Control e Espaços po
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Apresentação animada, com som. [Veja o programa real, gravado em dois monitores](../../images/tabspace.mp4).*
+*Apresentação animada, com som.*
 
 Dez janelas abertas e a que você precisa nunca está na frente. O TabSpace reúne as janelas relacionadas em uma barra de guias, **mesmo que sejam de aplicativos diferentes**. Você pode mover o editor, o terminal e a documentação juntos, redimensionar o conjunto ou levá-lo para outro Espaço. Depois, basta procurar uma janela pelo nome ou ver tudo em uma só tela.
 

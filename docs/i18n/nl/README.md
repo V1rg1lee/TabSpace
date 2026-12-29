@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ Tabbladen voor verschillende apps, gesplitste weergave, Mission Control en Ruimt
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Geanimeerde presentatie, met geluid. [Bekijk het echte programma, opgenomen op twee schermen](../../images/tabspace.mp4).*
+*Geanimeerde presentatie, met geluid.*
 
 Tien vensters open en altijd het verkeerde vooraan? TabSpace zet vensters die bij elkaar horen onder één tabbladbalk, **ook als ze uit verschillende apps komen**. Verplaats je editor, terminal en documentatie samen, pas de grootte van de hele groep aan of ga ermee naar een andere Ruimte. Zoek een venster op naam of bekijk alles op één scherm.
 

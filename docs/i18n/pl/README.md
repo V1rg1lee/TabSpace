@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ Karty różnych aplikacji, widok podzielony, Mission Control i osobne przestrzen
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Animowana prezentacja z dźwiękiem. [Zobacz prawdziwy program nagrany na dwóch ekranach](../../images/tabspace.mp4).*
+*Animowana prezentacja z dźwiękiem.*
 
 Masz otwartych dziesięć okien, a na wierzchu ciągle jest nie to, którego szukasz. TabSpace zbiera powiązane okna na jednym pasku kart, **nawet jeśli należą do różnych aplikacji**. Możesz razem przesuwać okna edytora, terminala i dokumentacji, zmieniać ich rozmiar i przenosić je do innej przestrzeni. Każde znajdziesz po nazwie, a wszystkie naraz zobaczysz na jednym ekranie.
 

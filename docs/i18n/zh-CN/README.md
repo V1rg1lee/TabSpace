@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 徽标" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*带声音的动画介绍。[观看在两个屏幕上录制的真实程序](../../images/tabspace.mp4)。*
+*带声音的动画介绍。*
 
 开了十个窗口，最上面的却总不是你想要的那个。TabSpace 能把相关窗口放在同一条标签栏下，**即使它们来自不同应用**。编辑器、终端和文档可以一起移动、调整大小和切换空间。你既可以按名称查找其中一个窗口，也可以在一个屏幕上查看全部内容。
 

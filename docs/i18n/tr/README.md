@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace logosu" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ Farklı uygulamalardan sekmeler, bölünmüş görünüm, Mission Control ve her
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Sesli, animasyonlu tanıtım. [Gerçek programın iki ekranda kaydedilmiş görüntüsünü izleyin](../../images/tabspace.mp4).*
+*Sesli, animasyonlu tanıtım.*
 
 On pencere açık ama aradığınız pencere hep arkada kalıyor. TabSpace, birlikte kullandığınız pencereleri **farklı uygulamalara ait olsalar bile** tek bir sekme çubuğunda toplar. Düzenleyiciyi, terminali ve belgeleri birlikte taşıyabilir, boyutlarını değiştirebilir veya başka bir alana götürebilirsiniz. İstediğiniz pencereyi adıyla bulabilir ya da tümünü tek ekranda görebilirsiniz.
 

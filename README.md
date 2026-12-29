@@ -25,7 +25,7 @@ Tabs across applications, split view, Mission Control and Spaces for each screen
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*An animated presentation, with sound. [See the real program, recorded on two screens](docs/images/tabspace.mp4).*
+*An animated presentation, with sound.*
 
 Ten windows open, and always the wrong one in front. TabSpace puts the windows that belong together under one bar, **even from different applications**: your editor, its terminal and
 its documentation move, resize and change Space as one. You then find any of them by its name, or see everything on one screen.

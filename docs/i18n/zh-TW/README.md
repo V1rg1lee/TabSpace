@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*有聲動畫介紹。[觀看在雙螢幕上錄製的實際程式](../../images/tabspace.mp4)。*
+*有聲動畫介紹。*
 
 開了十個視窗，想用的那個卻總是被擋住。TabSpace 能把相關的視窗放到同一個分頁列，**即使來自不同的應用程式也可以**。編輯器、終端機和說明文件可以一起移動、調整大小、切換空間。您可以依名稱找到任一視窗，也可以在同一個畫面上一覽全貌。
 

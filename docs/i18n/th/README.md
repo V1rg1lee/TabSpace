@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="โลโก้ TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*แอนิเมชันแนะนำโปรแกรมพร้อมเสียง [ดูโปรแกรมจริงที่บันทึกบนสองจอ](../../images/tabspace.mp4)*
+*แอนิเมชันแนะนำโปรแกรมพร้อมเสียง*
 
 เปิดสิบหน้าต่างทีไร หน้าต่างที่อยู่ข้างหน้ากลับไม่ใช่หน้าต่างที่ต้องการ TabSpace รวมหน้าต่างที่ใช้ด้วยกันไว้ใต้แถบเดียว **แม้จะมาจากคนละแอป** คุณจึงย้าย ปรับขนาด และสลับพื้นที่ให้โปรแกรมแก้ไขโค้ด เทอร์มินัล และเอกสารประกอบไปพร้อมกันได้ จากนั้นจะค้นหาแต่ละหน้าต่างตามชื่อหรือดูทั้งหมดในจอเดียวก็ได้
 

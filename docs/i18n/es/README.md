@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo de TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ Pestañas de distintas aplicaciones, vista dividida, Mission Control y Espacios 
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Presentación animada, con sonido. [Ver el programa real, grabado en dos pantallas](../../images/tabspace.mp4).*
+*Presentación animada, con sonido.*
 
 Diez ventanas abiertas y siempre tienes delante la que no necesitas. TabSpace reúne las ventanas relacionadas en una sola barra de pestañas, **aunque sean de aplicaciones distintas**. Puedes mover el editor, el terminal y la documentación en bloque, cambiar su tamaño o llevarlos juntos a otro Espacio. Encuentra cualquier ventana por su nombre o échales un vistazo a todas en una sola pantalla.
 

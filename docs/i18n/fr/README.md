@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo de TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ Réunissez plusieurs applications sous une même barre d’onglets. Profitez de 
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Présentation animée, avec du son. [Voir le vrai programme, filmé sur deux écrans](../../images/tabspace.mp4).*
+*Présentation animée, avec du son.*
 
 Dix fenêtres ouvertes, et jamais la bonne au premier plan. TabSpace réunit celles qui vont ensemble sous une même barre, **même si elles appartiennent à des applications différentes**. Votre éditeur, son terminal et sa documentation se déplacent, changent de taille et passent d’un Espace à l’autre ensemble. Retrouvez une fenêtre par son nom ou affichez tout sur un seul écran.
 

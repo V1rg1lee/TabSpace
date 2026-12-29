@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*소리가 있는 소개 애니메이션입니다. [모니터 두 대에서 녹화한 실제 프로그램 보기](../../images/tabspace.mp4)*
+*소리가 있는 소개 애니메이션입니다.*
 
 창은 열 개나 열려 있는데 정작 필요한 창은 늘 뒤에 숨어 있나요? TabSpace로 **서로 다른 앱의 창도** 하나의 탭 표시줄에 모을 수 있습니다. 편집기와 터미널, 참고 문서를 함께 옮기고 크기를 조절하거나 다른 공간으로 보낼 수 있습니다. 창 이름으로 검색하거나 한 화면에서 전체를 둘러보세요.
 

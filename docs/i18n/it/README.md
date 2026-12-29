@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo di TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ Schede di app diverse, vista divisa, Mission Control e spazi indipendenti per og
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Presentazione animata, con audio. [Guarda il programma reale, registrato su due schermi](../../images/tabspace.mp4).*
+*Presentazione animata, con audio.*
 
 Dieci finestre aperte e in primo piano c'è sempre quella sbagliata. TabSpace riunisce in un'unica barra le finestre che usi insieme, **anche se appartengono ad app diverse**. Puoi spostare e ridimensionare l'editor, il terminale e la documentazione come un tutt'uno, anche quando cambi spazio. Trovi ogni finestra per nome o le vedi tutte su un solo schermo.
 

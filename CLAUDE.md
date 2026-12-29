@@ -115,7 +115,7 @@ Never remove, weaken, skip or bend a test to save time.
   window in `BENCH_WINDOWS`. Closing them checks, by dates only, that the storage of the user was not written. An application whose whole storage cannot be moved, like
   those of the Store (Calculator, Terminal, Firefox here), is never opened by a test. Until 0.6.0, VS Code was given `--user-data-dir` only, and wrote in the
   `.vscode-shared` of the user. Moving its data is not enough either: `argv.json` is written in the profile of the user, so HOME and USERPROFILE are moved too.
-- `real-apps.ps1 -demo` and `bench.exe film` make the recording linked in the README (the film above it is drawn, outside of this repository): see [CONTRIBUTING.md](CONTRIBUTING.md#documents-and-pictures).
+- `real-apps.ps1 -demo` and `bench.exe film` record the real program, for the pictures `docs/images/real-*.png` (the film of the README is drawn, outside of this repository): see [CONTRIBUTING.md](CONTRIBUTING.md#documents-and-pictures).
 - Start scenarios from an ordinary terminal. Under an application installed as a package (MSIX), changes of desktops are never
   announced, because a part of the registry is a private copy.
 - Scenarios share the mouse and the screen: **one at a time**.

@@ -62,12 +62,12 @@ To change an English text, keep its key: [the translations are told by themselve
 The film at the top of the README is a drawn illustration, attached to GitHub: its address is alone on its line, without which it is not played. It is made outside of this repository, and
 its caption says that it is animated.
 
-The recording linked under it, `docs/images/tabspace.mp4`, shows the real program: never a montage of still pictures, and invented content only. On a computer with VS Code and Git for Windows, from an ordinary terminal:
+The pictures `docs/images/real-*.png` come from a recording of the real program, with invented content only. To make them again, on a computer with VS Code and Git for Windows, from an ordinary terminal:
 
 1. `tests\real-apps.ps1 -demo` opens the applications, each with an empty profile, on the content of `tests\demo-content.ps1`, and gives `BENCH_WINDOWS`. The video of the film is drawn
    there by `tests\demo-video.cs`: nothing is downloaded;
 2. `bench.exe film`, with `BENCH_SHOTS` set to an empty folder, records the scenes with the real TabSpace;
-3. `assets\make-film.ps1 -scenes <that folder> -to docs\images` makes the GIF, the MP4 and the pictures `real-*.png`. `assets\montage.cs` puts the
+3. `assets\make-film.ps1 -scenes <that folder> -to docs\images -only stills` makes the pictures. Without `-only`, it also makes a GIF and an MP4, which are not kept here. `assets\montage.cs` puts the
    windows on the background, with the titles and the keys; what is in the windows is never drawn or accelerated. `-only look` first: one picture of all the film.
 
 Look at the result, picture by picture, before it is committed.

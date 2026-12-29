@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace のロゴ" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*音付きの紹介アニメーションです。[2 画面で録画した実際の動作を見る](../../images/tabspace.mp4)。*
+*音付きの紹介アニメーションです。*
 
 ウィンドウを 10 個も開いていると、使いたいものがなかなか手前に出てきません。TabSpace なら、**別々のアプリでも**関連するウィンドウを 1 本のタブバーにまとめられます。エディター、ターミナル、資料を一緒に移動したり、サイズを変えたり、別のスペースに移したりできます。名前で探すことも、すべてを 1 画面に表示することもできます。
 

@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-Logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ App-übergreifende Tabs, geteilte Ansicht, Mission Control und eigene Räume fü
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Animierte Vorstellung mit Ton. [Das echte Programm ansehen, aufgenommen auf zwei Bildschirmen](../../images/tabspace.mp4).*
+*Animierte Vorstellung mit Ton.*
 
 Zehn Fenster offen und immer das falsche im Vordergrund? TabSpace bündelt verwandte Fenster unter einer Tableiste, **auch wenn sie zu verschiedenen Apps gehören**. Editor, Terminal und Dokumentation lassen sich gemeinsam verschieben, in der Größe ändern oder in einen anderen Raum bringen. Sie finden jedes Fenster über seinen Namen oder sehen auf einem Bildschirm alles im Überblick.
 

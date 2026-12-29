@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Логотип TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Анимированная презентация со звуком. [Посмотреть запись настоящей программы на двух экранах](../../images/tabspace.mp4).*
+*Анимированная презентация со звуком.*
 
 Открыто десять окон, а впереди всё время не то. TabSpace собирает связанные окна на одной панели вкладок, **даже если они из разных приложений**. Редактор, терминал и документацию можно вместе перемещать, переносить в другое пространство и менять их размер. Найдите любое окно по имени или посмотрите сразу все на одном экране.
 

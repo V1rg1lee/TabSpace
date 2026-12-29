@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Biểu trưng TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -26,7 +26,7 @@ Gộp các ứng dụng thành thẻ, chia ô, dùng Mission Control và tạo k
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Phần giới thiệu bằng hoạt hình, có âm thanh. [Xem chương trình thật, quay trên hai màn hình](../../images/tabspace.mp4).*
+*Phần giới thiệu bằng hoạt hình, có âm thanh.*
 
 Mở mười cửa sổ mà cửa sổ cần dùng lại luôn bị che khuất? TabSpace gom các cửa sổ bạn hay dùng cùng nhau vào một thanh thẻ, **kể cả khi chúng thuộc các ứng dụng khác nhau**. Bạn có thể di chuyển, đổi kích thước và chuyển cả trình soạn thảo, cửa sổ dòng lệnh và tài liệu hướng dẫn sang không gian khác cùng lúc. Tìm từng cửa sổ theo tên hoặc xem tất cả trên một màn hình.
 
