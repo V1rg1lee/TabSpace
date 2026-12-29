@@ -481,3 +481,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | Край |
 | Draft | Чернетка |
 | Complete | Завершено |
+
+## Thai (th)
+
+| English | ไทย |
+|---|---|
+| Space | พื้นที่ |
+| Workspace | ชุดงาน |
+| Group | กลุ่ม |
+| Tab | แท็บ |
+| Bar | แถบแท็บ |
+| Split view | มุมมองแบบแบ่ง |
+| Pane | บานหน้าต่าง |
+| Layout | เค้าโครง |
+| Command palette | ชุดคำสั่ง |
+| Command | คำสั่ง |
+| Switcher | ตัวสลับ |
+| Preview | ตัวอย่าง |
+| Rule | กฎ |
+| Restore | คืนค่า |
+| Guardian | กระบวนการเฝ้าระวัง |
+| Independent Spaces | พื้นที่อิสระ |
+| Spaces of the screens | พื้นที่แยกตามจอ |
+| Pin | ปักหมุด |
+| Hidden bar | แถบที่ซ่อนอยู่ |
+| Hot corner | มุมด่วน |
+| Edge | ขอบ |
+| Draft | ฉบับร่าง |
+| Complete | เสร็จสมบูรณ์ |

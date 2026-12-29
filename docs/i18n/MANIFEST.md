@@ -64,6 +64,7 @@ capitals included.
 | Vietnamese | `vi same Tiếng Việt` | diacritics and short labels |
 | Indonesian | `id same Bahasa Indonesia` | invariant counts and concise action labels |
 | Ukrainian | `uk slavic Українська` | case after numerals, especially 11–14 and 21–24 |
+| Thai | `th same ไทย` | word boundaries, combining marks and line wrapping |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 

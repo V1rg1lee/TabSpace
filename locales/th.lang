@@ -1,0 +1,2600 @@
+# ไทย. How to translate: TRANSLATING.md
+@format = 1
+@code = th
+@name = ไทย
+@plural = same
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = ย้อนกลับ
+# Cancel
+common.cancel = ยกเลิก
+# Enter or click to change it
+common.click-to-change = กด Enter หรือคลิกเพื่อเปลี่ยน
+# Close
+common.close = ปิด
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = ชื่อ
+# None
+common.none = ไม่มี
+# Nothing found
+common.nothing-found = ไม่พบรายการ
+# Nothing matches.
+common.nothing-matches = ไม่มีรายการที่ตรงกัน
+# Off
+common.off = ปิด
+# Open an application first if it is not in the list.
+common.open-first = หากไม่พบแอปในรายการ ให้เปิดแอปนั้นก่อน
+# off
+common.spoken.off = ปิด
+# on
+common.spoken.on = เปิด
+# There is none.
+common.there-is-none = ไม่มีรายการ
+# Try again
+common.try-again = ลองอีกครั้ง
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = เลือกโปรแกรม…
+# Add open windows…
+menu.add-open-windows = เพิ่มหน้าต่างที่เปิดอยู่…
+# Allow {application} again
+menu.allow-again = อนุญาตให้จัดกลุ่ม {application} อีกครั้ง
+# Animations
+menu.animations = ภาพเคลื่อนไหว
+# At startup, send groups back to their Space
+menu.back-to-spaces = ย้ายกลุ่มกลับไปยังพื้นที่เดิมเมื่อเริ่มโปรแกรม
+# Tab bars
+menu.bars = แถบแท็บ
+# Close several windows
+menu.close-several = ปิดหลายหน้าต่าง
+# The tabs above
+menu.close.above = แท็บด้านบน
+# The tabs below
+menu.close.below = แท็บด้านล่าง
+# The tabs to the left
+menu.close.left = แท็บทางซ้าย
+# The other tabs
+menu.close.others = แท็บอื่น
+# The tabs to the right
+menu.close.right = แท็บทางขวา
+# Excluded applications
+menu.excluded = แอปที่ยกเว้น
+# None. Right-click a tab to add one.
+menu.excluded-none = ยังไม่มีแอป คลิกขวาที่แท็บเพื่อเพิ่มแอป
+# Go with a group moved to another Space
+menu.follow-group = ตามกลุ่มไปยังพื้นที่ใหม่เมื่อย้ายกลุ่ม
+# Add windows to the group…
+menu.group.add-windows = เพิ่มหน้าต่างเข้ากลุ่ม…
+# Dissolve the group
+menu.group.dissolve = ยกเลิกการจัดกลุ่ม
+# Look of the group
+menu.group.look = ลักษณะของกลุ่ม
+# Merge the group into
+menu.group.merge = รวมกลุ่มนี้เข้ากับ
+# Name the group…
+menu.group.name = ตั้งชื่อกลุ่ม…
+# Keep the group on top
+menu.group.on-top = ให้กลุ่มอยู่ด้านบนเสมอ
+# Open in the group
+menu.group.open-in = เปิดในกลุ่ม
+# Rename the group…
+menu.group.rename = เปลี่ยนชื่อกลุ่ม…
+# Sort the tabs
+menu.group.sort = เรียงแท็บ
+# Move the group to Space
+menu.group.to-space = ย้ายกลุ่มไปยังพื้นที่
+# Corners, edges and gestures…
+menu.inputs = มุม ขอบ และท่าทาง…
+# Switcher and Windows…
+menu.integration = ตัวสลับและ Windows…
+# Language…
+menu.language = ภาษา…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = กลุ่มใหม่
+# New group with other windows…
+menu.move.new-group-with = สร้างกลุ่มกับหน้าต่างอื่น…
+# New Space
+menu.move.new-space = พื้นที่ใหม่
+# Space
+menu.move.space = พื้นที่
+# Never group {application}
+menu.never-group = ไม่จัดกลุ่มหน้าต่างของ {application}
+# New group…
+menu.new-group = กลุ่มใหม่…
+# Virtual desktops do not respond
+menu.no-answer = เดสก์ท็อปเสมือนไม่ตอบสนอง
+# One button in the taskbar
+menu.one-taskbar-button = ปุ่มเดียวบนแถบงาน
+# Open a new window of
+menu.open-new-window-of = เปิดหน้าต่างใหม่ของ
+# Pause the automatic rules
+menu.pause-rules = หยุดใช้กฎอัตโนมัติชั่วคราว
+# Preview tabs under the pointer
+menu.previews = แสดงตัวอย่างเมื่อชี้ที่แท็บ
+# Restore everything and quit
+menu.quit = คืนค่าทั้งหมดแล้วออก
+# At startup, restore groups
+menu.regroup = คืนค่ากลุ่มเมื่อเริ่มโปรแกรม
+# With the same applications
+menu.regroup.applications = ใช้แอปเดิม
+# Never
+menu.regroup.never = ไม่ต้องคืนค่า
+# Only if the windows are still open
+menu.regroup.same-windows = เฉพาะเมื่อหน้าต่างเดิมยังเปิดอยู่
+# Restore the last dissolved group
+menu.restore-dissolved = คืนค่ากลุ่มล่าสุดที่ยกเลิกไป
+# Automatic rules…
+menu.rules = กฎอัตโนมัติ…
+# Spaces of the screens…
+menu.screen-spaces = พื้นที่แยกตามจอ…
+# On the screen of the active window
+menu.screen.active = บนจอของหน้าต่างที่ใช้งานอยู่
+# On the screen of the pointer
+menu.screen.pointer = บนจอที่มีตัวชี้
+# Keyboard shortcuts…
+menu.shortcuts = แป้นพิมพ์ลัด…
+# Show every window of the Spaces
+menu.show-every-window = แสดงหน้าต่างทั้งหมดจากทุกพื้นที่
+# Spaces…
+menu.spaces = พื้นที่…
+# Spaces
+menu.spaces-options = พื้นที่
+# Split view
+menu.split = มุมมองแบบแบ่ง
+# Side by side
+menu.split.across = วางเคียงกัน
+# Side by side with
+menu.split.across-with = วางเคียงกับ
+# Show one tab at a time
+menu.split.close = แสดงทีละแท็บ
+# One above the other
+menu.split.down = เรียงบนล่าง
+# Same size for all
+menu.split.equal = ปรับขนาดให้เท่ากัน
+# Expand the pane in use
+menu.split.expand = ขยายบานหน้าต่างที่ใช้งานอยู่
+# Hide this pane
+menu.split.hide-pane = ซ่อนบานหน้าต่างนี้
+# Show another tab beside
+menu.split.show-beside = แสดงอีกแท็บข้างกัน
+# Show this tab too
+menu.split.show-too = แสดงแท็บนี้ด้วย
+# Swap the panes
+menu.split.swap = สลับตำแหน่งบานหน้าต่าง
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[other] = แสดง {n} แท็บเคียงกัน
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[other] = แสดง {n} แท็บเรียงบนล่าง
+# With {tab}:
+menu.split.with = คู่กับ {tab}:
+# Start with Windows
+menu.startup = เริ่มพร้อม Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = ปิดการเริ่มพร้อม Windows ไว้ในการตั้งค่า Windows
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows ไม่อนุญาตให้เปลี่ยนแอปที่เริ่มพร้อมระบบ
+# Stop waiting for missing windows
+menu.stop-waiting = เลิกรอหน้าต่างที่ขาดไป
+# Switcher…
+menu.switcher = ตัวสลับ…
+# Close this window
+# Close these {n} windows
+menu.tab.close[other] = ปิด {n} หน้าต่าง
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[other] = แยก {n} หน้าต่างออกจากกลุ่ม
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[other] = ย้าย {n} แท็บไปยัง
+# Name this tab…
+menu.tab.name = ตั้งชื่อแท็บนี้…
+# Show the title of the window again
+menu.tab.own-title = กลับไปแสดงชื่อหน้าต่าง
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[other] = ปักหมุด {n} แท็บ
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[other] = ถอนหมุด {n} แท็บ
+# All the tabs of {application}
+menu.tabs-of = ทุกแท็บของ {application}
+# Theme
+menu.theme = ธีม
+# Dark
+menu.theme.dark = สีเข้ม
+# Light
+menu.theme.light = สีอ่อน
+# Same as Windows
+menu.theme.system = ตาม Windows
+# this application
+menu.this-application = แอปนี้
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = ใช้แป้นพิมพ์ลัด
+# Applications of the workspaces
+menu.workspace-applications = แอปในชุดงาน
+# Workspaces…
+menu.workspaces = ชุดงาน…
+# After the last tab, go to the first
+menu.wrap = วนกลับไปแท็บแรกหลังแท็บสุดท้าย
+
+# Look of the tab bars.
+# Color
+look.color = สี
+# None
+look.color.none = ไม่มีสี
+# Close button
+look.cross = ปุ่มปิด
+# On the active tab and under the pointer
+look.cross.active = บนแท็บที่ใช้งานอยู่และแท็บที่ชี้
+# Under the pointer only
+look.cross.hover = เฉพาะแท็บที่ชี้
+# Never
+look.cross.never = ไม่แสดง
+# Hide the bar
+look.hide = ซ่อนแถบแท็บ
+# Hide until the pointer comes
+look.hide-until-pointer = ซ่อนไว้จนกว่าจะชี้
+# Until the pointer comes
+look.hide.always = จนกว่าจะชี้
+# Never
+look.hide.never = ไม่ซ่อน
+# Icon
+look.icon = ไอคอน
+# The application in front
+look.icon.active = แอปที่อยู่ด้านหน้า
+# Choose a file…
+look.icon.file = เลือกไฟล์…
+# None
+look.icon.none = ไม่มีไอคอน
+# Same as the other bars
+look.same = เหมือนแถบอื่น
+# Place of the bar
+look.side = ตำแหน่งแถบแท็บ
+# At the bottom
+look.side.bottom = ด้านล่าง
+# On the left
+look.side.left = ด้านซ้าย
+# On the right
+look.side.right = ด้านขวา
+# On top
+look.side.top = ด้านบน
+# Size of the bar
+look.size = ขนาดแถบแท็บ
+# Compact
+look.size.compact = กะทัดรัด
+# Icons only
+look.size.icons = ไอคอนเท่านั้น
+# Normal
+look.size.normal = ปกติ
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = แท็บถัดไป
+# Goes to the tab on the right, or below.
+command.tabs.next.about = ไปยังแท็บทางขวาหรือด้านล่าง
+# switch forward
+command.tabs.next.words = สลับ เดินหน้า
+# Previous tab
+command.tabs.previous.title = แท็บก่อนหน้า
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = ไปยังแท็บทางซ้ายหรือด้านบน
+# switch back
+command.tabs.previous.words = สลับ ย้อนกลับ
+# Last used tab
+command.tabs.last-used.title = แท็บที่ใช้ล่าสุด
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = กลับไปยังแท็บที่ใช้ก่อนแท็บนี้
+# recent toggle
+command.tabs.last-used.words = ล่าสุด สลับ
+# Go to tab number
+command.tabs.go-to.title = ไปยังแท็บตามหมายเลข
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = ไปยังแท็บตามตำแหน่งในกลุ่มนี้
+# index position
+command.tabs.go-to.words = ลำดับ ตำแหน่ง
+# Go to a tab
+command.tabs.activate.title = ไปยังแท็บ
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = ไปยังแท็บในกลุ่มใดก็ได้จากทุกพื้นที่
+# find window switch
+command.tabs.activate.words = ค้นหา หน้าต่าง สลับ
+# Move the tab right
+command.tabs.move-right.title = ย้ายแท็บไปทางขวา
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = สลับตำแหน่งกับแท็บถัดไป
+# reorder down
+command.tabs.move-right.words = จัดลำดับ ลง
+# Move the tab left
+command.tabs.move-left.title = ย้ายแท็บไปทางซ้าย
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = สลับตำแหน่งกับแท็บก่อนหน้า
+# reorder up
+command.tabs.move-left.words = จัดลำดับ ขึ้น
+# List the tabs
+command.tabs.show-list.title = รายการแท็บ
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = เปิดรายการแท็บในกลุ่มนี้
+# menu all
+command.tabs.show-list.words = เมนู ทั้งหมด
+# Menu of the tab
+command.tabs.show-menu.title = เมนูแท็บ
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = เปิดเมนูของแท็บที่ใช้งานอยู่
+# context
+command.tabs.show-menu.words = บริบท คลิกขวา
+# Name the tab
+command.tabs.rename.title = ตั้งชื่อแท็บ
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = ตั้งชื่อให้แท็บโดยไม่เปลี่ยนชื่อหน้าต่าง
+# title label rename
+command.tabs.rename.words = ชื่อ ป้ายกำกับ เปลี่ยนชื่อ
+# Pin or unpin the tab
+command.tabs.pin.title = ปักหมุดหรือถอนหมุดแท็บ
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = แท็บที่ปักหมุดจะอยู่ต้นแถบและแสดงเฉพาะไอคอน
+# keep unpin
+command.tabs.pin.words = เก็บ ถอนหมุด
+# Color the tab
+command.tabs.color.title = กำหนดสีแท็บ
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = เลือกสีให้แท็บนี้หรือแท็บที่เลือกไว้
+# tint
+command.tabs.color.words = เฉดสี
+# Sort the tabs
+command.tabs.sort.title = เรียงแท็บ
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = เรียงแท็บในกลุ่มนี้ครั้งเดียว แท็บที่ปักหมุดยังอยู่ต้นแถบ
+# order arrange
+command.tabs.sort.words = ลำดับ จัดเรียง
+# New group with the chosen tabs
+command.tabs.new-group.title = สร้างกลุ่มจากแท็บที่เลือก
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = แยกแท็บที่เลือกออกจากกลุ่มนี้ไปด้วยกัน
+# split selected extract
+command.tabs.new-group.words = แบ่ง เลือก แยก
+# Move the tab to a group
+command.tabs.move-to-group.title = ย้ายแท็บไปยังกลุ่ม
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = ย้ายแท็บนี้หรือแท็บที่เลือกไปยังกลุ่มอื่นในพื้นที่เดียวกัน
+# transfer send selected
+command.tabs.move-to-group.words = โอน ส่ง เลือก
+# Move the tab to a Space
+command.tabs.move-to-space.title = ย้ายแท็บไปยังพื้นที่
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = ย้ายแท็บนี้หรือแท็บที่เลือกไปยังพื้นที่อื่น
+# transfer send selected desktop
+command.tabs.move-to-space.words = โอน ส่ง เลือก เดสก์ท็อป
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = ย้ายแท็บไปยังพื้นที่ใหม่
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = สร้างพื้นที่แล้วย้ายแท็บนี้หรือแท็บที่เลือกไปที่นั่น
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = โอน ส่ง เลือก เดสก์ท็อป สร้าง
+# Detach the tab
+command.tabs.detach.title = แยกแท็บออกจากกลุ่ม
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = ให้แท็บนี้หรือแท็บที่เลือกกลับไปเป็นหน้าต่างแยกกัน
+# ungroup remove selected
+command.tabs.detach.words = ยกเลิกกลุ่ม เอาออก เลือก
+# Close the window
+command.tabs.close.title = ปิดหน้าต่าง
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = ขอให้แอปปิดหน้าต่างนี้ แอปอาจถามว่าต้องการบันทึกหรือไม่
+# exit
+command.tabs.close.words = ออก
+# Close the chosen tabs
+command.tabs.close-selected.title = ปิดแท็บที่เลือก
+# Asks each chosen window to close.
+command.tabs.close-selected.about = ส่งคำขอปิดไปยังแต่ละหน้าต่างที่เลือก
+# exit
+command.tabs.close-selected.words = ออก
+# Close the other tabs
+command.tabs.close-others.title = ปิดแท็บอื่น
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = ขอปิดหน้าต่างอื่นทั้งหมดในกลุ่มนี้ ยกเว้นแท็บที่ปักหมุด
+# exit only
+command.tabs.close-others.words = ออก เท่านั้น
+# New group
+command.groups.new.title = กลุ่มใหม่
+# Opens the list of the windows that can be put together.
+command.groups.new.about = เปิดรายการหน้าต่างที่จัดกลุ่มร่วมกันได้
+# create merge windows picker
+command.groups.new.words = สร้าง รวม หน้าต่าง เลือก
+# Go to a group
+command.groups.activate.title = ไปยังกลุ่ม
+# Brings a group to the front, in any Space.
+command.groups.activate.about = นำกลุ่มจากพื้นที่ใดก็ได้มาไว้ด้านหน้า
+# switch find
+command.groups.activate.words = สลับ ค้นหา
+# Go to the last group
+command.groups.last-used.title = กลับไปยังกลุ่มที่ใช้ล่าสุด
+# Goes back to the group in use before this one.
+command.groups.last-used.about = กลับไปยังกลุ่มที่ใช้ก่อนกลุ่มนี้
+# previous recent back toggle
+command.groups.last-used.words = ก่อนหน้า ล่าสุด ย้อนกลับ สลับ
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = ใช้ปุ่มเดียวทั้งกลุ่มหรือแยกตามหน้าต่าง
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = มีผลเฉพาะกลุ่มนี้ โดยไม่ขึ้นกับการตั้งค่าทั่วไป
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer รวม
+# Next group
+command.switcher.next-group.title = กลุ่มถัดไป
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = วนไปตามกลุ่มต่าง ๆ ในลำดับเดิมทุกครั้ง
+# cycle forward
+command.switcher.next-group.words = วน เดินหน้า
+# Previous group
+command.switcher.previous-group.title = กลุ่มก่อนหน้า
+# Goes through the groups the other way.
+command.switcher.previous-group.about = วนไปตามกลุ่มต่าง ๆ ในลำดับย้อนกลับ
+# cycle back
+command.switcher.previous-group.words = วน ย้อนกลับ
+# Add windows to the group
+command.groups.add-windows.title = เพิ่มหน้าต่างเข้ากลุ่ม
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = เปิดรายการหน้าต่างที่เพิ่มเข้ากลุ่มนี้ได้
+# picker
+command.groups.add-windows.words = เลือก
+# Open an application in the group
+command.groups.open-application.title = เปิดแอปในกลุ่ม
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = เปิดแอปโดยให้หน้าต่างของแอปเป็นแท็บในกลุ่ม
+# launch start new plus
+command.groups.open-application.words = เริ่ม เปิด ใหม่ บวก
+# Name the group
+command.groups.rename.title = ตั้งชื่อกลุ่ม
+# Gives this group a name.
+command.groups.rename.about = กำหนดชื่อให้กลุ่มนี้
+# title label rename
+command.groups.rename.words = ชื่อ ป้ายกำกับ เปลี่ยนชื่อ
+# Merge the group into another
+command.groups.merge.title = รวมกลุ่มนี้เข้ากับกลุ่มอื่น
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = ย้ายทุกแท็บในกลุ่มนี้ไปยังอีกกลุ่มในพื้นที่เดียวกัน
+# join combine
+command.groups.merge.words = รวม เข้ากลุ่ม
+# Move the group to a Space
+command.groups.move-to-space.title = ย้ายกลุ่มไปยังพื้นที่
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = ย้ายทั้งกลุ่มไปยังพื้นที่อื่น หากมีหน้าต่างใดย้ายไม่ได้ ทุกหน้าต่างจะกลับมาที่เดิม
+# transfer send desktop
+command.groups.move-to-space.words = โอน ส่ง เดสก์ท็อป
+# Move the group to a new Space
+command.groups.move-to-new-space.title = ย้ายกลุ่มไปยังพื้นที่ใหม่
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = สร้างพื้นที่แล้วย้ายกลุ่มนี้ไปที่นั่น
+# transfer send desktop create
+command.groups.move-to-new-space.words = โอน ส่ง เดสก์ท็อป สร้าง
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = สลับโหมดกลุ่มอยู่ด้านบนเสมอ
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = ให้กลุ่มอยู่เหนือหน้าต่างของแอปอื่น
+# always pin above topmost
+command.groups.toggle-topmost.words = เสมอ ปักหมุด ด้านบน บนสุด
+# Color the group
+command.groups.color.title = กำหนดสีกลุ่ม
+# Gives a color to this group.
+command.groups.color.about = เลือกสีให้กลุ่มนี้
+# tint
+command.groups.color.words = เฉดสี
+# Icon of the group
+command.groups.set-icon.title = ไอคอนกลุ่ม
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = แสดงในแถบแท็บ ตัวสลับ Mission Control ชุดคำสั่ง และแถบงาน
+# picture emblem logo
+command.groups.set-icon.words = รูปภาพ สัญลักษณ์ โลโก้
+# Dissolve the group
+command.groups.dissolve.title = ยกเลิกการจัดกลุ่ม
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = ทุกแท็บจะกลับไปเป็นหน้าต่างแยกกันโดยไม่ปิดหน้าต่างใด
+# ungroup separate
+command.groups.dissolve.words = เลิกกลุ่ม แยก
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = คืนค่ากลุ่มล่าสุดที่ยกเลิกไป
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = นำหน้าต่างที่ยังเปิดอยู่กลับมารวมกลุ่มอีกครั้ง
+# undo reform
+command.groups.restore-dissolved.words = เลิกทำ จัดกลุ่มใหม่
+# Show two tabs side by side
+command.layout.split-left-right.title = แสดงสองแท็บเคียงกัน
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = แสดงแท็บที่ใช้อยู่ทางซ้ายและแท็บที่ใช้ล่าสุดทางขวา หรือแสดงแท็บที่เลือก
+# split view pane columns vertical tile
+command.layout.split-left-right.words = มุมมองแบบแบ่ง บานหน้าต่าง คอลัมน์ แนวตั้ง เรียง
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = แสดงสองแท็บเรียงบนล่าง
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = แสดงแท็บที่ใช้อยู่ด้านบนและแท็บที่ใช้ล่าสุดด้านล่าง หรือแสดงแท็บที่เลือก
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = มุมมองแบบแบ่ง บานหน้าต่าง แถว แนวนอน เรียง
+# Show another tab beside
+command.layout.add-pane.title = แสดงอีกแท็บข้างกัน
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = เลือกแท็บที่จะแสดงข้างแท็บที่มองเห็นอยู่
+# split view pane companion second
+command.layout.add-pane.words = มุมมองแบบแบ่ง บานหน้าต่าง คู่ ที่สอง
+# Hide this pane
+command.layout.remove-pane.title = ซ่อนบานหน้าต่างนี้
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = แท็บยังอยู่ในกลุ่ม ส่วนแท็บอื่นจะขยายมาใช้พื้นที่แทน
+# split view remove
+command.layout.remove-pane.words = มุมมองแบบแบ่ง เอาออก
+# Show one tab at a time
+command.layout.close-split.title = แสดงทีละแท็บ
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = ปิดมุมมองแบบแบ่งโดยเก็บทุกแท็บไว้ในกลุ่ม
+# split view pane end single unsplit
+command.layout.close-split.words = มุมมองแบบแบ่ง บานหน้าต่าง จบ เดี่ยว ยกเลิกแบ่ง
+# Swap the panes
+command.layout.swap-panes.title = สลับตำแหน่งบานหน้าต่าง
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = สลับตำแหน่งบานหน้าต่างที่ใช้อยู่กับบานถัดไป
+# split view exchange
+command.layout.swap-panes.words = มุมมองแบบแบ่ง แลก
+# Give the panes the same size
+command.layout.equalize.title = ปรับบานหน้าต่างให้เท่ากัน
+# As a double click on a separator does.
+command.layout.equalize.about = เหมือนดับเบิลคลิกที่เส้นแบ่ง
+# split view equal balance half
+command.layout.equalize.words = มุมมองแบบแบ่ง เท่ากัน สมดุล ครึ่ง
+# Turn the split view
+command.layout.rotate.title = เปลี่ยนแนวการแบ่ง
+# From side by side to one above the other, and back.
+command.layout.rotate.about = สลับระหว่างวางเคียงกันกับเรียงบนล่าง
+# pane orientation direction flip
+command.layout.rotate.words = บานหน้าต่าง แนว ทิศทาง พลิก
+# Next pane
+command.layout.focus-next.title = บานหน้าต่างถัดไป
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = ย้ายโฟกัสแป้นพิมพ์ไปยังแท็บถัดไปที่มองเห็น
+# split view focus switch
+command.layout.focus-next.words = มุมมองแบบแบ่ง โฟกัส สลับ
+# Previous pane
+command.layout.focus-previous.title = บานหน้าต่างก่อนหน้า
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = ย้ายโฟกัสแป้นพิมพ์ไปยังแท็บก่อนหน้าที่มองเห็น
+# split view focus switch
+command.layout.focus-previous.words = มุมมองแบบแบ่ง โฟกัส สลับ
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = ขยายบานหน้าต่างหรือคืนมุมมองแบบแบ่ง
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = ขยายบานหน้าต่างที่ใช้อยู่ให้เต็มกลุ่มชั่วคราว
+# zoom full maximize focus
+command.layout.toggle-expanded.words = ซูม เต็ม ขยายใหญ่สุด โฟกัส
+# Next Space
+command.spaces.next.title = พื้นที่ถัดไป
+# Goes to the Space on the right.
+command.spaces.next.about = ไปยังพื้นที่ทางขวา
+# desktop virtual switch
+command.spaces.next.words = เดสก์ท็อป เสมือน สลับ
+# Previous Space
+command.spaces.previous.title = พื้นที่ก่อนหน้า
+# Goes to the Space on the left.
+command.spaces.previous.about = ไปยังพื้นที่ทางซ้าย
+# desktop virtual switch
+command.spaces.previous.words = เดสก์ท็อป เสมือน สลับ
+# Go to a Space
+command.spaces.switch.title = ไปยังพื้นที่
+# Goes to one Space.
+command.spaces.switch.about = ไปยังพื้นที่ที่ระบุ
+# desktop virtual
+command.spaces.switch.words = เดสก์ท็อป เสมือน
+# New Space
+command.spaces.create.title = พื้นที่ใหม่
+# Creates a Space and goes there.
+command.spaces.create.about = สร้างพื้นที่แล้วไปยังพื้นที่นั้น
+# desktop virtual add
+command.spaces.create.words = เดสก์ท็อป เสมือน เพิ่ม
+# Navigate the Spaces
+command.spaces.navigator.title = เลือกพื้นที่
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = เปิดรายการย่อของพื้นที่และกลุ่มในแต่ละพื้นที่
+# desktop virtual list
+command.spaces.navigator.words = เดสก์ท็อป เสมือน รายการ
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = ให้แต่ละจอมีพื้นที่ของตัวเอง
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = แต่ละจอสลับพื้นที่ได้อย่างอิสระ เดสก์ท็อปเสมือนของ Windows ยังคงเดิม
+# independent monitor display
+command.screen-spaces.enable.words = อิสระ จอภาพ จอแสดงผล
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = ปิดพื้นที่แยกตามจอ
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = นำทุกหน้าต่างกลับมา โดย TabSpace ยังจำพื้นที่และสิ่งที่อยู่ในนั้นไว้
+# independent monitor display native
+command.screen-spaces.disable.words = อิสระ จอภาพ จอแสดงผล ระบบ
+# Next Space of the screen
+command.screen-spaces.next.title = พื้นที่ถัดไปของจอ
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = สลับเฉพาะจอนี้ เว้นแต่จะตั้งให้สลับพร้อมกัน
+# independent monitor display switch right
+command.screen-spaces.next.words = อิสระ จอภาพ จอแสดงผล สลับ ขวา
+# Previous Space of the screen
+command.screen-spaces.previous.title = พื้นที่ก่อนหน้าของจอ
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = สลับเฉพาะจอนี้ เว้นแต่จะตั้งให้สลับพร้อมกัน
+# independent monitor display switch left
+command.screen-spaces.previous.words = อิสระ จอภาพ จอแสดงผล สลับ ซ้าย
+# Go to a Space of a screen
+command.screen-spaces.switch.title = ไปยังพื้นที่ของจอ
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = สลับไปยังพื้นที่นี้บนจอที่เกี่ยวข้อง จออื่นยังคงเดิม
+# independent monitor display
+command.screen-spaces.switch.words = อิสระ จอภาพ จอแสดงผล
+# New Space on the screen
+command.screen-spaces.create.title = พื้นที่ใหม่บนจอ
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = เพิ่มพื้นที่ในจอนี้แล้วแสดงพื้นที่ใหม่
+# independent monitor display add
+command.screen-spaces.create.words = อิสระ จอภาพ จอแสดงผล เพิ่ม
+# Name the Space of the screen
+command.screen-spaces.rename.title = ตั้งชื่อพื้นที่ของจอ
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = ตั้งชื่อพื้นที่ที่จอนี้กำลังแสดง
+# independent monitor display title label
+command.screen-spaces.rename.words = อิสระ จอภาพ จอแสดงผล ชื่อ ป้ายกำกับ
+# Remove a Space of a screen
+command.screen-spaces.remove.title = ลบพื้นที่ของจอ
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = ลบได้เฉพาะพื้นที่ว่าง และแต่ละจอต้องเหลืออย่างน้อยหนึ่งพื้นที่
+# independent monitor display delete close
+command.screen-spaces.remove.words = อิสระ จอภาพ จอแสดงผล ลบ ปิด
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = ย้ายพื้นที่ของจอไปทางขวา
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = สลับตำแหน่งพื้นที่ที่จอนี้แสดงอยู่กับพื้นที่ถัดไป
+# independent monitor display reorder
+command.screen-spaces.move-right.words = อิสระ จอภาพ จอแสดงผล จัดลำดับ
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = ย้ายพื้นที่ของจอไปทางซ้าย
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = สลับตำแหน่งพื้นที่ที่จอนี้แสดงอยู่กับพื้นที่ก่อนหน้า
+# independent monitor display reorder
+command.screen-spaces.move-left.words = อิสระ จอภาพ จอแสดงผล จัดลำดับ
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = ย้ายกลุ่มไปยังพื้นที่ของจอ
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = ย้ายทั้งกลุ่มพร้อมเค้าโครงไปที่นั่น
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = อิสระ จอภาพ จอแสดงผล ส่ง โอน
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = ย้ายหน้าต่างไปยังพื้นที่ของจอ
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = ย้ายหน้าต่างที่ใช้อยู่ไปที่นั่น ถ้าอยู่ในกลุ่มจะย้ายไปทั้งกลุ่ม
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = อิสระ จอภาพ จอแสดงผล ส่ง โอน แอป
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = เปิดหรือปิดการแสดงหน้าต่างในทุกพื้นที่
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = ให้หน้าต่างที่ใช้อยู่หรือกลุ่มของหน้าต่างนั้นยังคงอยู่เมื่อจอสลับพื้นที่
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = อิสระ จอภาพ จอแสดงผล ตรึง ทั้งหมด เสมอ มองเห็น
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = เชื่อมจอหรือยกเลิกการเชื่อม
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = เมื่อเชื่อมกัน ทุกจอจะไปยังพื้นที่ลำดับเดียวกันพร้อมกัน
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = อิสระ จอภาพ จอแสดงผล พร้อมกัน
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = ย้ายพื้นที่กลับไปยังจอเดิม
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = ย้ายพื้นที่ที่พักไว้บนจอหลักกลับไปยังจอที่เชื่อมต่ออีกครั้ง
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = อิสระ จอภาพ จอแสดงผล เชื่อมต่อใหม่ คืนค่า
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = สลับระหว่างแอปเต็มจอกับพื้นที่เดิม
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = ไปยังพื้นที่ของแอปเต็มจอ เช่น เครื่องเสมือน หรือกลับไปยังพื้นที่เดิม
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = อิสระ จอภาพ จอแสดงผล เครื่องเสมือน vm โฮสต์ เกสต์ ไฮเปอร์ไวเซอร์ ระยะไกล ภาพยนตร์ วิดีโอ เต็มจอ
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = แสดงหน้าต่างทั้งหมดจากทุกพื้นที่
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = นำหน้าต่างจากพื้นที่อื่นกลับมาจนกว่าจะมีการสลับพื้นที่บนจอใดจอหนึ่งอีกครั้ง
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = อิสระ จอภาพ จอแสดงผล ฉุกเฉิน หาย กู้คืน
+# Spaces of the screens
+command.settings.screen-spaces.title = พื้นที่แยกตามจอ
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = เลือกสิ่งที่จะอยู่ในแต่ละพื้นที่และจอที่จะรับคำสั่ง
+# independent monitor display options preferences
+command.settings.screen-spaces.words = อิสระ จอภาพ จอแสดงผล ตัวเลือก ตั้งค่า
+# Workspaces
+command.workspaces.manage.title = ชุดงาน
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = เปิดรายการชุดงานที่บันทึกไว้
+# manager profiles
+command.workspaces.manage.words = จัดการ โปรไฟล์
+# Save a workspace
+command.workspaces.save.title = บันทึกชุดงาน
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = เลือกว่าจะบันทึกเฉพาะพื้นที่นี้หรือหลายพื้นที่
+# profile store remember
+command.workspaces.save.words = โปรไฟล์ จัดเก็บ จำ
+# Open a workspace…
+command.workspaces.preview.title = เปิดชุดงาน…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = แสดงสิ่งที่จะย้าย เปิด และสร้างก่อน รอให้คุณยืนยันจึงจะดำเนินการ
+# profile launch start
+command.workspaces.preview.words = โปรไฟล์ เปิด เริ่ม
+# Restore a workspace
+command.workspaces.restore.title = คืนค่าชุดงาน
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = นำหน้าต่างที่เปิดอยู่กลับเข้าที่ทันที โดยไม่เปิดแอปหรือสร้างพื้นที่
+# profile regroup
+command.workspaces.restore.words = โปรไฟล์ จัดกลุ่มใหม่
+# Stop the restoration
+command.workspaces.cancel.title = หยุดการคืนค่า
+# Stops the restoration under way.
+command.workspaces.cancel.about = หยุดการคืนค่าที่กำลังดำเนินอยู่
+# abort
+command.workspaces.cancel.words = ยกเลิก
+# Undo the last restoration
+command.workspaces.undo.title = เลิกทำการคืนค่าครั้งล่าสุด
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = ย้ายหน้าต่างกลับไปยังตำแหน่งก่อนคืนค่า
+# back revert
+command.workspaces.undo.words = ย้อนกลับ คืนสภาพ
+# Automatic rules
+command.workspaces.rules.title = กฎอัตโนมัติ
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = เปิดกฎที่ใช้จัดหน้าต่างใหม่
+# automation
+command.workspaces.rules.words = อัตโนมัติ
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = พักหรือกลับมาใช้กฎอัตโนมัติ
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = ระหว่างพักกฎ จะไม่มีการจัดหน้าต่างที่เปิดใหม่
+# automation stop
+command.workspaces.pause-rules.words = อัตโนมัติ หยุด
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = แสดงทุกพื้นที่ ทุกกลุ่ม และทุกหน้าต่าง
+# overview expose search
+command.mission-control.open.words = ภาพรวม แสดง ค้นหา
+# Command palette
+command.palette.open.title = ชุดคำสั่ง
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = ค้นหาคำสั่ง แท็บ กลุ่ม พื้นที่ และชุดงาน
+# search find run
+command.palette.open.words = ค้นหา หา เรียกใช้
+# Switcher
+command.switcher.open.title = ตัวสลับ
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = ไปยังกลุ่มหรือหน้าต่าง โดยเรียงจากที่ใช้ล่าสุด
+# alt tab recent windows
+command.switcher.open.words = alt tab ล่าสุด หน้าต่าง
+# Minimize the group
+command.windows.minimize-group.title = ย่อกลุ่มให้เล็กสุด
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = ย่อทั้งกลุ่มพร้อมทุกแท็บให้เล็กสุด
+# hide
+command.windows.minimize-group.words = ซ่อน
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = ขยายกลุ่มให้ใหญ่สุดหรือคืนขนาดเดิม
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = ขยายกลุ่มให้เต็มจอหรือปรับกลับเป็นขนาดเดิม
+# full size
+command.windows.toggle-maximized.words = เต็ม ขนาด
+# Show the desktop
+command.windows.show-desktop.title = แสดงเดสก์ท็อป
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = เหมือนกด Win+D ทำซ้ำเพื่อให้หน้าต่างกลับมา
+# minimize all
+command.windows.show-desktop.words = ย่อเล็กสุด ทั้งหมด
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = เปิดหรือปิดแท็บแนวตั้ง
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = ย้ายแท็บของกลุ่มนี้ไปด้านซ้ายหรือกลับไปด้านเดิม
+# side column
+command.appearance.toggle-vertical-tabs.words = ด้านข้าง คอลัมน์
+# Side of the tabs
+command.appearance.bar-side.title = ตำแหน่งแท็บ
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = เลือกด้านที่จะแสดงแท็บของกลุ่มนี้
+# position vertical
+command.appearance.bar-side.words = ตำแหน่ง แนวตั้ง
+# Size of the tabs
+command.appearance.bar-size.title = ขนาดแท็บ
+# Size of the tabs of this group.
+command.appearance.bar-size.about = กำหนดขนาดแท็บของกลุ่มนี้
+# density compact
+command.appearance.bar-size.words = ความหนาแน่น กะทัดรัด
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = เปิดหรือปิดการซ่อนแท็บ
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = ซ่อนแท็บของกลุ่มนี้ไว้จนกว่าจะเลื่อนตัวชี้ไปที่แถบ
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = ซ่อนอัตโนมัติ
+# Show the hidden tabs
+command.appearance.show-tabs.title = แสดงแท็บที่ซ่อนอยู่
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = แสดงแท็บที่ซ่อนไว้จนกว่าจะใช้งานเสร็จ
+# reveal bar
+command.appearance.show-tabs.words = แสดง แถบแท็บ
+# Theme
+command.appearance.theme.title = ธีม
+# Colors of TabSpace.
+command.appearance.theme.about = เลือกสีของ TabSpace
+# dark light mode
+command.appearance.theme.words = เข้ม อ่อน โหมด
+# Keyboard shortcuts
+command.settings.shortcuts.title = แป้นพิมพ์ลัด
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = ดูคำสั่งทั้งหมดพร้อมแป้นพิมพ์ลัดและเปลี่ยนแป้นลัดได้
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = แป้น ปุ่มลัด กำหนด ตัวเลือก ตั้งค่า
+# Corners, edges and gestures
+command.settings.inputs.title = มุม ขอบ และท่าทาง
+# Chooses what the mouse can start.
+command.settings.inputs.about = เลือกคำสั่งที่จะเรียกใช้ด้วยเมาส์
+# mouse hot options preferences
+command.settings.inputs.words = เมาส์ มุมด่วน ตัวเลือก ตั้งค่า
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = พักหรือกลับมาใช้มุม ขอบ และท่าทาง
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = ฟังก์ชันเหล่านี้จะหยุดทำงานจนกว่าจะเปิดใช้อีกครั้งหรือเริ่ม TabSpace ใหม่
+# mouse stop suspend
+command.settings.pause-inputs.words = เมาส์ หยุด พัก
+# Switcher and Windows
+command.settings.integration.title = ตัวสลับและ Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = ตั้งค่าตัวสลับและเลือกสิ่งที่ให้ TabSpace จัดการแทน Windows
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab แถบงาน ตัวเลือก ตั้งค่า
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = ให้ TabSpace หรือ Windows จัดการ Alt+Tab
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = เมื่อใช้ TabSpace แป้น Alt+Tab จะสลับกลุ่ม
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = ตัวสลับ แป้นพิมพ์ แทนที่
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = ใช้ปุ่มแถบงานแยกตามกลุ่มหรือหน้าต่าง
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = ใช้กับทุกกลุ่มที่ไม่ได้ตั้งค่าไว้เฉพาะ
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer จัดกลุ่ม รวม
+# Give everything back to Windows
+command.settings.reset-integration.title = คืนการควบคุมทั้งหมดให้ Windows
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab แถบงาน และพื้นที่จะกลับไปทำงานตามปกติของ Windows โดยยังเก็บกลุ่มและชุดงานไว้
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = ปิด หยุด แถบงาน alt tab
+# Forget the recent commands
+command.application.forget-recent.title = ล้างประวัติคำสั่ง
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = ล้างรายการคำสั่งที่ใช้ล่าสุดในชุดคำสั่ง
+# clear history privacy
+command.application.forget-recent.words = ล้าง ประวัติ ความเป็นส่วนตัว
+# Restore everything and quit
+command.application.quit.title = คืนค่าทั้งหมดแล้วออก
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = นำทุกหน้าต่างกลับไปที่เดิมโดยไม่ปิดหน้าต่างใด
+# exit stop
+command.application.quit.words = ออก หยุด
+# Language
+command.settings.language.title = ภาษา
+# Chooses the language of TabSpace.
+command.settings.language.about = เลือกภาษาของ TabSpace
+# translation locale english options preferences
+command.settings.language.words = แปล ภาษา อังกฤษ ตัวเลือก ตั้งค่า
+
+# Categories of the commands.
+# Appearance
+category.appearance = ลักษณะที่ปรากฏ
+# Application
+category.application = แอป
+# Groups
+category.groups = กลุ่ม
+# Layout
+category.layout = เค้าโครง
+# Navigation
+category.navigation = การนำทาง
+# Settings
+category.settings = การตั้งค่า
+# Spaces
+category.spaces = พื้นที่
+# Tabs
+category.tabs = แท็บ
+# Windows
+category.windows = หน้าต่าง
+# Workspaces
+category.workspaces = ชุดงาน
+
+# Choices given by a command.
+# Blue
+choice.color.blue = น้ำเงิน
+# Green
+choice.color.green = เขียว
+# No color
+choice.color.none = ไม่มีสี
+# Orange
+choice.color.orange = ส้ม
+# Pink
+choice.color.pink = ชมพู
+# Purple
+choice.color.purple = ม่วง
+# Red
+choice.color.red = แดง
+# Teal
+choice.color.teal = เขียวอมฟ้า
+# Yellow
+choice.color.yellow = เหลือง
+# The application in front
+choice.icon.active = แอปที่อยู่ด้านหน้า
+# The present application, whichever is in front
+choice.icon.application = ใช้ไอคอนของแอปที่อยู่ด้านหน้าในขณะนั้น
+# Code
+choice.icon.code = โค้ด
+# An icon file…
+choice.icon.file = ไฟล์ไอคอน…
+# Files
+choice.icon.files = ไฟล์
+# Game
+choice.icon.game = เกม
+# Home
+choice.icon.home = บ้าน
+# Mail
+choice.icon.mail = จดหมาย
+# Music
+choice.icon.music = เพลง
+# No icon
+choice.icon.none = ไม่มีไอคอน
+# Star
+choice.icon.star = ดาว
+# Study
+choice.icon.study = การเรียน
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = เว็บ
+# Work
+choice.icon.work = งาน
+# At the bottom
+choice.side.bottom = ด้านล่าง
+# Same as the other bars
+choice.side.default = เหมือนแถบอื่น
+# On the left
+choice.side.left = ด้านซ้าย
+# On the right
+choice.side.right = ด้านขวา
+# On top
+choice.side.top = ด้านบน
+# Compact
+choice.size.compact = กะทัดรัด
+# Same as the other bars
+choice.size.default = เหมือนแถบอื่น
+# Icons only
+choice.size.icons = ไอคอนเท่านั้น
+# Normal
+choice.size.normal = ปกติ
+# By application
+choice.sort.application = ตามแอป
+# By application, from Z to A
+choice.sort.application-down = ตามชื่อแอปจากท้ายไปต้น
+# By name
+choice.sort.name = ตามชื่อ
+# By name, from Z to A
+choice.sort.name-down = ตามชื่อจากท้ายไปต้น
+# Last used first
+choice.sort.use = ที่ใช้ล่าสุดอยู่ต้นแถบ
+# Last used last
+choice.sort.use-down = ที่ใช้ล่าสุดอยู่ท้ายแถบ
+# Dark
+choice.theme.dark = สีเข้ม
+# Light
+choice.theme.light = สีอ่อน
+# Same as Windows
+choice.theme.system = ตาม Windows
+
+# What a command acts on.
+# application
+target.application = แอป
+# choice
+target.choice = ตัวเลือก
+# group
+target.group = กลุ่ม
+# tab number
+target.place = หมายเลขแท็บ
+# Space
+target.space = พื้นที่
+# tab
+target.tab = แท็บ
+# workspace
+target.workspace = ชุดงาน
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = เลือกแอปก่อน
+# This application is not one of those offered.
+choose.application-not-offered = แอปนี้ไม่ได้อยู่ในรายการให้เลือก
+# An application must be chosen first.
+choose.first.application = เลือกแอปก่อน
+# A choice must be chosen first.
+choose.first.choice = ระบุตัวเลือกก่อน
+# A group must be chosen first.
+choose.first.group = เลือกกลุ่มก่อน
+# A tab number must be chosen first.
+choose.first.place = เลือกหมายเลขแท็บก่อน
+# A Space must be chosen first.
+choose.first.space = เลือกพื้นที่ก่อน
+# A tab must be chosen first.
+choose.first.tab = เลือกแท็บก่อน
+# A workspace must be chosen first.
+choose.first.workspace = เลือกชุดงานก่อน
+# A group must be chosen first.
+choose.group-first = เลือกกลุ่มก่อน
+# Something must be chosen first.
+choose.something-first = เลือกรายการก่อน
+# A Space must be chosen first.
+choose.space-first = เลือกพื้นที่ก่อน
+# A tab must be chosen first.
+choose.tab-first = เลือกแท็บก่อน
+# The number of a tab must be given.
+choose.tab-number = ระบุหมายเลขแท็บ
+# Which application?
+choose.which.application = แอปใด
+# Which choice?
+choose.which.choice = ตัวเลือกใด
+# Which group?
+choose.which.group = กลุ่มใด
+# Which tab number?
+choose.which.place = แท็บหมายเลขใด
+# Which Space?
+choose.which.space = พื้นที่ใด
+# Which tab?
+choose.which.tab = แท็บใด
+# Which workspace?
+choose.which.workspace = ชุดงานใด
+# A workspace must be chosen first.
+choose.workspace-first = เลือกชุดงานก่อน
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[other] = {n} แอป
+# {n} group
+# {n} groups
+count.groups[other] = {n} กลุ่ม
+# {n} Space
+# {n} Spaces
+count.spaces[other] = {n} พื้นที่
+# {n} tab
+# {n} tabs
+count.tabs[other] = {n} แท็บ
+# {n} window
+# {n} windows
+count.windows[other] = {n} หน้าต่าง
+
+# Command palette.
+# Group · {content}
+palette.group = กลุ่ม · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter เรียกใช้ · Ctrl+P ปักหมุด · > คำสั่ง · @ หน้าต่างและกลุ่ม · # พื้นที่และชุดงาน
+# Enter to choose · Esc to go back
+palette.help.choose = Enter เลือก · Esc ย้อนกลับ
+# There is nothing to choose from.
+palette.nothing-to-choose = ไม่มีรายการให้เลือก
+# Space of a screen · {content}
+palette.screen-space = พื้นที่ของจอ · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = พิมพ์คำสั่ง ชื่อแท็บ กลุ่ม พื้นที่ หรือชุดงาน
+# Space · {content}
+palette.space = พื้นที่ · {content}
+# Command palette — {choice}
+palette.spoken = ชุดคำสั่ง — {choice}
+# Tab · {application} · {group}
+palette.tab = แท็บ · {application} · {group}
+# unavailable: {why}
+palette.unavailable = ใช้ไม่ได้: {why}
+# Window · {application}
+palette.window = หน้าต่าง · {application}
+# group
+palette.words.group = กลุ่ม
+# space monitor screen
+palette.words.screen-space = พื้นที่ จอภาพ หน้าจอ
+# space desktop
+palette.words.space = พื้นที่ เดสก์ท็อป
+# tab
+palette.words.tab = แท็บ
+# window
+palette.words.window = หน้าต่าง
+# workspace profile
+palette.words.workspace = ชุดงาน โปรไฟล์
+# Workspace · Shows what would move before anything is done.
+palette.workspace = ชุดงาน · ดูก่อนว่าหน้าต่างใดจะย้ายบ้าง
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = เดสก์ท็อปเสมือนไม่ตอบสนอง สร้างเดสก์ท็อปได้ในมุมมองงาน (Win+Tab)
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = จะย้ายมาที่เดสก์ท็อปนี้ในพื้นที่ที่แสดงอยู่ ลากไปวางอีกครั้งเพื่อเลือกพื้นที่อื่น
+# current Space
+mission-control.current-space = พื้นที่ปัจจุบัน
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = กด Delete อีกครั้งเพื่อลบ {name} หน้าต่างที่ยังอยู่ที่นั่นจะย้ายมาที่นี่
+# Into {group}
+mission-control.drop.into = เข้ากลุ่ม {group}
+# Join with {window}
+mission-control.drop.join = รวมกับ {window}
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[other] = เพิ่ม {n} หน้าต่างเข้ากลุ่ม {group}
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[other] = ย้าย {n} หน้าต่างไปยังพื้นที่ใหม่
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[other] = ย้าย {n} หน้าต่างไปยัง {space}
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[other] = สร้างกลุ่มใหม่จาก {n} หน้าต่างร่วมกับ {window}
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[other] = วาง {n} หน้าต่างลงบนพื้นที่หรือกลุ่ม
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[other] = แยก {n} หน้าต่างออกจากกลุ่ม
+# Move to {space}
+mission-control.drop.move-to = ย้ายไปยัง {space}
+# Move to a new Space
+mission-control.drop.move-to-new = ย้ายไปยังพื้นที่ใหม่
+# New group with {window}
+mission-control.drop.new-group = สร้างกลุ่มใหม่กับ {window}
+# Drop on a Space or a group
+mission-control.drop.nowhere = วางลงบนพื้นที่หรือกลุ่ม
+# Take out of its group
+mission-control.drop.take-out = แยกออกจากกลุ่ม
+# Empty
+mission-control.empty = ว่าง
+# Going to {name}…
+mission-control.going-to = กำลังไปยัง {name}…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = พิมพ์เพื่อค้นหา · ลูกศรและ Enter เพื่อเปิด · ลากกลุ่มหรือแท็บไปยังพื้นที่ กลุ่ม หรือที่อื่น · F2 เปลี่ยนชื่อ · Ctrl+S บันทึกพื้นที่ · Esc ปิด
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter ไปที่รายการ · ลูกศร เลือก · Esc ล้าง
+# This application hides its content
+mission-control.hides-content = แอปนี้ซ่อนเนื้อหา
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = ลบพื้นที่ที่กำลังแสดงอยู่จากที่นี่ไม่ได้
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = ลบพื้นที่ไม่ได้ ลองใช้มุมมองงาน (Win+Tab)
+# Nothing is open here
+mission-control.nothing-open = ยังไม่ได้เปิดอะไรไว้ที่นี่
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = ลากกลุ่มหรือหน้าต่างมาวางที่นี่ หรือกด Enter เพื่อไปยังพื้นที่นี้
+# on its screen
+mission-control.on-its-screen = บนจอของพื้นที่นี้
+# Only an empty Space can be removed here.
+mission-control.only-empty = ที่นี่ลบได้เฉพาะพื้นที่ว่าง
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = จัดลำดับเดสก์ท็อปของ Windows ได้ในมุมมองงาน (Win+Tab)
+# Space · {content}
+mission-control.result.space = พื้นที่ · {content}
+# {n} result
+# {n} results
+mission-control.results[other] = พบ {n} รายการ
+# rows {first} to {last} of {all}
+mission-control.rows = แถวที่ {first} ถึง {last} จาก {all}
+# Save this Space…
+mission-control.save = บันทึกพื้นที่นี้…
+# Search windows, groups and Spaces
+mission-control.search = ค้นหาหน้าต่าง กลุ่ม และพื้นที่
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = ลองพิมพ์ชื่อแอป หน้าต่าง กลุ่ม หรือพื้นที่
+# no group
+mission-control.spoken.no-group = ไม่มีกลุ่ม
+# Space {space}
+mission-control.spoken.one-space = พื้นที่ {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, พื้นที่ {space}
+# selected
+mission-control.spoken.selected = เลือกแล้ว
+# Space {space}, {content}
+mission-control.spoken.space = พื้นที่ {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = {count} แท็บ แสดงอยู่ {visible} แท็บ
+# Workspaces…
+mission-control.workspaces = ชุดงาน…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = ทุกพื้นที่
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  ถัดไป    ↓  แท็บในกลุ่ม    Space  ทุกพื้นที่หรือเฉพาะพื้นที่นี้    Esc  ยกเลิก
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  แท็บ    ↑  กลับไปที่กลุ่ม    1…9  ไปยังแท็บ
+# There is no window here.
+switcher.no-window = ไม่มีหน้าต่างที่นี่
+# Switcher — {what}
+switcher.spoken = ตัวสลับ — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what} ใน {space}
+# group {group}, {content}
+switcher.spoken.group = กลุ่ม {group}, {content}
+# nothing
+switcher.spoken.nothing = ไม่มี
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab} แท็บที่ {place} จาก {count}
+# This Space
+switcher.this-space = พื้นที่นี้
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter ไปยังพื้นที่ · F2 เปลี่ยนชื่อ · 1–9 เลือกพื้นที่ตามลำดับ
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = เดสก์ท็อปเสมือนไม่ตอบสนอง ใช้ Win+Ctrl+arrows เพื่อไปยังเดสก์ท็อปนี้
+# No group
+navigator.no-group = ไม่มีกลุ่ม
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows ยังไม่ให้ข้อมูลเดสก์ท็อปเสมือน ลองเปิดมุมมองงานหนึ่งครั้ง (Win+Tab)
+# Spaces
+navigator.title = พื้นที่
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = เลือกทุกแท็บอยู่แล้ว จึงไม่มีอะไรเปลี่ยนแปลง
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = เลือกหลายแท็บก่อน โดยกด Ctrl หรือ Shift ค้างไว้แล้วคลิก
+# This tab is gone.
+tabs.gone = ไม่มีแท็บนี้แล้ว
+# This group has no tab number {number}.
+tabs.no-number = กลุ่มนี้ไม่มีแท็บหมายเลข {number}
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = นอกจากแท็บที่ปักหมุดแล้ว ไม่มีแท็บอื่นอีก
+# This tab is not open in its group.
+tabs.not-open = แท็บนี้ไม่ได้เปิดอยู่ในกลุ่ม
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: แท็บที่ {place} จาก {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[other] = เลือกแล้ว {n} แท็บ
+# pinned
+tabs.spoken.pinned = ปักหมุดแล้ว
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = กลุ่มอยู่ที่นั่นแล้ว
+# {applications} and {count} more
+groups.applications-and-more = {applications} และอีก {count} แอป
+# The tabs of this group do not hide.
+groups.bar-not-hidden = แท็บในกลุ่มนี้ไม่ได้ตั้งให้ซ่อน
+# This group is gone.
+groups.gone = ไม่มีกลุ่มนี้แล้ว
+# This group is still moving.
+groups.moving = กำลังย้ายกลุ่มนี้อยู่
+# The group “{name}” is not open.
+groups.named-not-open = ไม่ได้เปิดกลุ่ม “{name}” ไว้
+# There is no other group here.
+groups.no-other = ไม่มีกลุ่มอื่นที่นี่
+# There is no other group in this Space.
+groups.no-other-in-space = ไม่มีกลุ่มอื่นในพื้นที่นี้
+# There is no group.
+groups.none = ไม่มีกลุ่ม
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = ยังไม่ได้ยกเลิกการจัดกลุ่มใดเลยตั้งแต่เริ่ม TabSpace
+# The window in front is not in a group.
+groups.not-in-one = หน้าต่างด้านหน้าไม่ได้อยู่ในกลุ่ม
+# This group is not open any more.
+groups.not-open = กลุ่มนี้ไม่ได้เปิดอยู่แล้ว
+# This group is on another Space.
+groups.other-space = กลุ่มนี้อยู่ในพื้นที่อื่น
+# This is the same group.
+groups.same = นี่คือกลุ่มเดียวกัน
+# Several groups are named “{name}”.
+groups.several-named = มีหลายกลุ่มที่ชื่อ “{name}”
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = เขียนบันทึกการกู้คืนไม่ได้ จึงตั้งให้กลุ่มอยู่ด้านบนเสมอไม่ได้
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = ไม่มีหน้าต่างนี้แล้ว
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = แอปนี้ทำงานในฐานะผู้ดูแลระบบ Windows จึงไม่อนุญาตให้ย้ายหน้าต่าง
+# This application is in the list of excluded applications.
+windows.is-excluded = แอปนี้อยู่ในรายการแอปที่ยกเว้น
+# No window is in use.
+windows.none-in-use = ไม่มีหน้าต่างที่ใช้งานอยู่
+# runs as administrator
+windows.why.administrator = ทำงานในฐานะผู้ดูแลระบบ
+# shown on all desktops
+windows.why.all-desktops = แสดงบนเดสก์ท็อปทั้งหมด
+# excluded application
+windows.why.excluded = แอปที่ยกเว้น
+# full screen
+windows.why.full-screen = เต็มจอ
+# not responding
+windows.why.not-responding = ไม่ตอบสนอง
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = แสดงครบทุกแท็บที่แสดงได้แล้ว
+# A group shows {most} tabs at most.
+panes.at-most = แต่ละกลุ่มแสดงได้สูงสุด {most} แท็บ
+# A group shows 2 to {most} tabs at once.
+panes.between = แต่ละกลุ่มแสดงพร้อมกันได้ 2 ถึง {most} แท็บ
+# The group is busy: try again in a moment.
+panes.busy = กลุ่มยังไม่พร้อม โปรดรอสักครู่แล้วลองอีกครั้ง
+# Show at the bottom
+panes.drop.bottom = แสดงด้านล่าง
+# Show on the left
+panes.drop.left = แสดงด้านซ้าย
+# Show on the right
+panes.drop.right = แสดงด้านขวา
+# Show on top
+panes.drop.top = แสดงด้านบน
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = {name} มีขนาดตายตัว จึงแสดงข้างแท็บอื่นไม่ได้
+# {name} does not respond.
+panes.no-answer = {name} ไม่ตอบสนอง
+# No other tab can be shown beside this one.
+panes.no-other = ไม่มีแท็บอื่นที่แสดงข้างแท็บนี้ได้
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = มีที่ว่างไม่พอสำหรับ {applications} ต้องใช้ทั้งหมด {width} × {height} พิกเซล แต่จอมีขนาด {screen_width} × {screen_height} พิกเซล
+# This tab is not visible.
+panes.not-visible = แท็บนี้ไม่ได้แสดงอยู่
+# This group shows one tab at a time.
+panes.one-tab = กลุ่มนี้แสดงทีละแท็บ
+# This group has only one tab.
+panes.only-one-tab = กลุ่มนี้มีเพียงแท็บเดียว
+# {count} tabs one above another, pane {place}
+panes.spoken.column = {count} แท็บเรียงบนล่าง บานหน้าต่างที่ {place}
+# split view expanded
+panes.spoken.expanded = ขยายบานหน้าต่างในมุมมองแบบแบ่งแล้ว
+# {count} tabs side by side, pane {place}
+panes.spoken.row = {count} แท็บวางเคียงกัน บานหน้าต่างที่ {place}
+# This tab is visible already.
+panes.visible-already = แท็บนี้แสดงอยู่แล้ว
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = หลัง {tab}
+# Into {group}, {place}
+drag.into = เข้ากลุ่ม {group} {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[other] = ย้าย {n} แท็บไปยัง {space}
+# Move to {space}
+drag.move-to = ย้ายไปยัง {space}
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[other] = กลุ่มใหม่ที่มี {n} แท็บ
+# New group with {window}
+drag.new-group-with = สร้างกลุ่มใหม่กับ {window}
+# Separate window
+drag.separate-window = หน้าต่างแยก
+# The whole group
+drag.whole-group = ทั้งกลุ่ม
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[other] = ปิด {n} หน้าต่าง
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[other] = จะส่งคำขอปิดไปยัง {n} หน้าต่าง แต่ละหน้าต่างอาจถามว่าต้องการบันทึกหรือไม่
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = เพิ่มหน้าต่างเข้ากลุ่ม
+# administrator: not supported
+picker.administrator = ไม่รองรับแอปที่ทำงานในฐานะผู้ดูแลระบบ
+# excluded application
+picker.excluded = แอปที่ยกเว้น
+# Group ({count})
+picker.group = จัดกลุ่ม ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = คลิกหรือใช้แป้นลูกศรและ Space เพื่อเลือกตามลำดับที่ต้องการ กด Enter เพื่อยืนยัน
+# Group windows into tabs
+picker.title = จัดกลุ่มหน้าต่างเป็นแท็บ
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = ส่งออกชุดงาน
+# Choose an icon for the group
+files.icon = เลือกไอคอนกลุ่ม
+# Import a workspace
+files.import = นำเข้าชุดงาน
+# Choose a program
+files.program = เลือกโปรแกรม
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = คัดลอกไอคอนนี้ไม่ได้
+# This file cannot be read.
+icon-file.cannot-read = อ่านไฟล์นี้ไม่ได้
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace ใช้ไฟล์นี้เป็นไอคอนไม่ได้ โปรดเลือกไฟล์ .ico ขนาดไม่เกิน 1 MB
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = เดสก์ท็อป {number}
+# This is the first Space.
+spaces.first = นี่คือพื้นที่แรก
+# This Space does not exist any more.
+spaces.gone = ไม่มีพื้นที่นี้แล้ว
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = ย้ายกลุ่มไปยังเดสก์ท็อปอื่นไม่ได้ กลุ่มยังอยู่ที่เดิม
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = หน้าต่างของกลุ่มนี้แสดงบนเดสก์ท็อปทั้งหมดอยู่แล้ว จึงไม่มีอะไรให้ย้าย
+# This is the last Space.
+spaces.last = นี่คือพื้นที่สุดท้าย
+# The Space “{name}” does not exist any more.
+spaces.named-gone = ไม่มีพื้นที่ “{name}” แล้ว
+# New Space
+spaces.new = พื้นที่ใหม่
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = พื้นที่ใหม่ กด F2 เพื่อตั้งชื่อ หรือ Enter เพื่อไปยังพื้นที่นั้น
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = พื้นที่ใหม่พร้อมแล้ว แต่ Windows ไม่ได้สลับไปที่นั่น
+# Virtual desktops do not respond
+spaces.no-answer = เดสก์ท็อปเสมือนไม่ตอบสนอง
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = เดสก์ท็อปเสมือนไม่ตอบสนอง ไม่มีการย้ายใด ๆ
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = เดสก์ท็อปเสมือนไม่ตอบสนอง แต่ยังใช้แท็บได้
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = เปลี่ยนชื่อพื้นที่ไม่ได้ ลองใช้มุมมองงาน (Win+Tab)
+# Windows did not show the desktop.
+spaces.not-shown = Windows ไม่ได้แสดงเดสก์ท็อป
+# Space {number}
+spaces.numbered = พื้นที่ {number}
+# This desktop
+spaces.this-desktop = เดสก์ท็อปนี้
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = ย้ายหน้าต่างนี้ไปยังพื้นที่อื่นไม่ได้ หน้าต่างยังอยู่ที่เดิม
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows ไม่ตอบคำขอข้อมูลเดสก์ท็อปเสมือน
+
+# Names of the screens.
+# Main screen
+screens.main = จอหลัก
+# Screen {number}
+screens.numbered = จอ {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = หน้าต่างที่ใช้งานอยู่
+# Always the main one
+screen-spaces.aim.main = ใช้จอหลักเสมอ
+# The commands are for the screen of:
+screen-spaces.aim.note = เลือกจอที่จะรับคำสั่ง:
+# The pointer
+screen-spaces.aim.pointer = ตัวชี้
+# It is already there.
+screen-spaces.already-there = อยู่ที่นั่นแล้ว
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = แต่ละจอสลับพื้นที่ได้อย่างอิสระ
+# Every window is back.
+screen-spaces.every-window-back = ทุกหน้าต่างกลับมาแล้ว
+# It belongs to one Space again.
+screen-spaces.everywhere-off = กลับมาอยู่ในพื้นที่เดียวแล้ว
+# It stays whatever the Space.
+screen-spaces.everywhere-on = แสดงในทุกพื้นที่
+# This is the first Space of this screen.
+screen-spaces.first = นี่คือพื้นที่แรกของจอนี้
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = คืนพื้นที่ให้จอเดิมเมื่อเชื่อมต่ออีกครั้ง
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = หากปิดไว้ TabSpace จะถามก่อนย้ายกลับ ระหว่างนั้นพื้นที่จะอยู่บนจอหลัก
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[other] = กลุ่มและหน้าต่างรวม {n} รายการ
+# A screen keeps at least one Space.
+screen-spaces.keep-one = แต่ละจอต้องมีอย่างน้อยหนึ่งพื้นที่
+# This is the last Space of this screen.
+screen-spaces.last = นี่คือพื้นที่สุดท้ายของจอนี้
+# The screens change together
+screen-spaces.link = สลับทุกจอพร้อมกัน
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = ทุกจอจะไปยังพื้นที่ลำดับเดียวกัน
+# The screens change together.
+screen-spaces.linked = ทุกจอสลับพื้นที่พร้อมกัน
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = ไม่มีพื้นที่อื่นทางด้านนี้
+# No Space waits for its screen.
+screen-spaces.none-waits = ไม่มีพื้นที่ที่รอจอเดิมเชื่อมต่อกลับมา
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = พื้นที่นี้ไม่ว่าง ย้ายสิ่งที่อยู่ในพื้นที่ออกก่อน
+# Each screen changes alone.
+screen-spaces.not-linked = แต่ละจอสลับพื้นที่แยกกัน
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = TabSpace สร้างพื้นที่เหล่านี้ขึ้นเอง Windows จึงไม่รู้จักและยังสลับเดสก์ท็อปเสมือนพร้อมกันทุกจอ หน้าต่างในพื้นที่อื่นจะพักไว้นอกจอ แต่ยังเห็นได้ใน Alt+Tab และแถบงาน เมื่อเลือกหน้าต่างก็จะสลับไปยังพื้นที่ของหน้าต่างนั้น
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = จอยังไม่มีพื้นที่ของตัวเอง เปิดพื้นที่แยกตามจอก่อน
+# Each screen has its own Spaces already.
+screen-spaces.on-already = แต่ละจอมีพื้นที่ของตัวเองอยู่แล้ว
+# Each screen has its own Spaces now.
+screen-spaces.on-now = ตอนนี้แต่ละจอมีพื้นที่ของตัวเองแล้ว
+# {content} · on screen
+screen-spaces.on-screen = {content} · แสดงอยู่บนจอ
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = แป้นพิมพ์ลัด…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = เชื่อมต่อจออีกครั้งแล้ว เลือก “ย้ายพื้นที่กลับไปยังจอเดิม” เพื่อคืนพื้นที่ให้จอนั้น
+# Screens
+screen-spaces.screens.head = จอ
+# Applications that stay
+screen-spaces.staying = แอปที่แสดงเสมอ
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = หน้าต่างของแอปเหล่านี้จะแสดงในทุกพื้นที่ หากอยู่ในกลุ่มจะย้ายตามกลุ่ม
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = แสดงเฉพาะในพื้นที่ของแอป
+# Stays
+screen-spaces.staying.on = แสดงเสมอ
+# Spaces of the screens
+screen-spaces.title = พื้นที่แยกตามจอ
+# Each screen has its own Spaces
+screen-spaces.toggle = ให้แต่ละจอมีพื้นที่ของตัวเอง
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = หากปิดไว้ ทุกอย่างจะทำงานตามปกติของ Windows
+# This screen has too many Spaces already.
+screen-spaces.too-many = จอนี้มีพื้นที่มากเกินไปแล้ว
+# Every window
+screen-spaces.what.all = ทุกหน้าต่าง
+# Groups, and what I put there
+screen-spaces.what.chosen = กลุ่มและหน้าต่างที่ฉันเพิ่มเอง
+# What belongs to them
+screen-spaces.what.head = สิ่งที่อยู่ในพื้นที่
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = เปิดใช้แล้ว: {groups} และ {windows}
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = เปิดใช้แล้ว: {groups} ไม่มีหน้าต่างอื่น
+# Now: {groups} and {windows}.
+screen-spaces.what.now = ขณะนี้: {groups} และ {windows}
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = ย้ายหน้าต่างนี้ไม่ได้ เนื่องจากแอปอยู่ในรายการยกเว้นหรือทำงานในฐานะผู้ดูแลระบบ
+# A window is being moved.
+screen-spaces.window-moving = กำลังย้ายหน้าต่าง
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = เมื่อแอปอยู่ในโหมดเต็มจอครบหนึ่งวินาที จะมีพื้นที่ของตัวเองถัดจากพื้นที่อื่น พื้นที่นี้จะหายไปเมื่อออกจากโหมดเต็มจอ
+# Another computer. It may hold the keyboard
+full-screens.machine = คอมพิวเตอร์อีกเครื่องอาจรับการกดแป้นทั้งหมด
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = หากคอมพิวเตอร์อีกเครื่องรับการกดแป้นทั้งหมด ให้กด {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = ตอนนี้ยังไม่มีแอปที่มีพื้นที่ของตัวเองในโหมดเต็มจอ
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = หากไม่พบแอปในรายการ ให้เปิดแอปนั้นก่อน TabSpace จะไม่จัดการเกมที่ควบคุมการแสดงผลเต็มจอแต่เพียงผู้เดียว
+# Stays where it is in full screen
+full-screens.off = อยู่ที่เดิมเมื่อเต็มจอ
+# Has its own Space in full screen
+full-screens.on = มีพื้นที่ของตัวเองเมื่อเต็มจอ
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break ซึ่งจะออกจากโหมดเต็มจอด้วย
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = แป้น Host ซึ่งเป็น Ctrl ด้านขวาหากไม่ได้เปลี่ยนไว้
+# Full screens with their own Space
+full-screens.title = แอปเต็มจอที่มีพื้นที่ของตัวเอง
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = {name} มีพื้นที่ของตัวเอง และอาจรับการกดแป้นทั้งหมดรวมถึงแป้นพิมพ์ลัด
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = {name} มีพื้นที่ของตัวเอง และอาจรับการกดแป้นทั้งหมดรวมถึงแป้นพิมพ์ลัด กด {keys} เพื่อคืนการควบคุม
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = กำลังคืนค่าชุดงาน
+# My workspace
+workspaces.default-name = ชุดงานของฉัน
+# Delete…
+workspaces.delete-dots = ลบ…
+# Delete
+workspaces.delete.do = ลบ
+# Keep it
+workspaces.delete.keep = เก็บไว้
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = จะลบ “{name}” การดำเนินการนี้เลิกทำไม่ได้
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = หน้าต่าง กลุ่ม และพื้นที่จะยังคงเดิม
+# Delete this workspace?
+workspaces.delete.title = ลบชุดงานนี้หรือไม่
+# This workspace was deleted.
+workspaces.deleted = ลบชุดงานนี้แล้ว
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = บันทึกพื้นที่ กลุ่ม และแอปไว้เพื่อกลับมาใช้ภายหลัง
+# Duplicate
+workspaces.duplicate = ทำสำเนา
+# Export…
+workspaces.export = ส่งออก…
+# this workspace holds no application
+workspaces.fault.empty = ชุดงานนี้ไม่มีแอป
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = ชุดงานนี้สร้างด้วย TabSpace รุ่นใหม่กว่า
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = ไฟล์นี้ไม่ใช่ชุดงานของ TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = ไฟล์นี้ใหญ่เกินกว่าจะเป็นชุดงาน
+# Group “{name}”
+workspaces.group.named = กลุ่ม “{name}”
+# Group without a name
+workspaces.group.unnamed = กลุ่มที่ไม่มีชื่อ
+# Code
+workspaces.icon.code = เขียนโค้ด
+# Communication
+workspaces.icon.communication = การสื่อสาร
+# Games
+workspaces.icon.games = เกม
+# Home
+workspaces.icon.home = บ้าน
+# Media
+workspaces.icon.media = สื่อ
+# Research
+workspaces.icon.research = ค้นคว้า
+# Study
+workspaces.icon.study = การเรียน
+# Work
+workspaces.icon.work = งาน
+# Import…
+workspaces.import = นำเข้า…
+# Workspace
+workspaces.imported-name = ชุดงาน
+# {content} · being restored
+workspaces.is-restored = {content} · กำลังคืนค่า
+# Results of the last restoration
+workspaces.last-results = ผลการคืนค่าครั้งล่าสุด
+# May be started
+workspaces.may-start = อนุญาตให้เปิด
+# There is no workspace with this name.
+workspaces.no-such-name = ไม่มีชุดงานชื่อนี้
+# No workspace is being restored.
+workspaces.none-being-restored = ไม่มีชุดงานที่กำลังคืนค่า
+# Nothing is saved yet.
+workspaces.none-yet = ยังไม่ได้บันทึกอะไรไว้
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = จัดหน้าต่างตามต้องการแล้วบันทึกที่นี่ TabSpace จะจำแอป กลุ่ม และตำแหน่งหน้าต่าง โดยไม่เก็บเอกสารหรือชื่อหน้าต่าง
+# The workspace could not be deleted.
+workspaces.not-deleted = ลบชุดงานไม่ได้
+# The workspace could not be exported there.
+workspaces.not-exported = ส่งออกชุดงานไปยังตำแหน่งนั้นไม่ได้
+# Nothing was imported: {why}.
+workspaces.not-imported = นำเข้าไม่ได้: {why}
+# The workspace could not be saved.
+workspaces.not-saved = บันทึกชุดงานไม่ได้
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = ไม่มีหน้าต่างของชุดงานนี้เปิดอยู่ จึงเก็บชุดงานไว้ตามเดิม
+# There is no window to save here.
+workspaces.nothing-to-save = ไม่มีหน้าต่างให้บันทึกที่นี่
+# There is no restoration to undo.
+workspaces.nothing-to-undo = ไม่มีการคืนค่าที่จะเลิกทำ
+# A workspace is being restored
+workspaces.one-is-restored = กำลังคืนค่าชุดงาน
+# Offer to create the Spaces that are missing
+workspaces.option.create = ถามว่าจะสร้างพื้นที่ที่ขาดไปหรือไม่
+# Offer to start the applications that are missing
+workspaces.option.start = ถามว่าจะเปิดแอปที่ยังไม่ได้เปิดหรือไม่
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = เฉพาะแอปที่เลือกไว้ด้านล่าง คุณจะเห็นรายการก่อน
+# When it is restored
+workspaces.options = เมื่อคืนค่า
+# Automatic rules that go with it
+workspaces.own-rules = กฎอัตโนมัติที่มาพร้อมชุดงาน
+# Add them to my rules
+workspaces.own-rules.add = เพิ่มในกฎของฉัน
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = อยู่ในพื้นที่ {space} ของจอเดิม จะเห็นเมื่อไปยังพื้นที่นั้น
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = บันทึกไว้ในพื้นที่ {space} ของจอเดิม ปิดพื้นที่แยกตามจอไว้ จึงยังเห็นหน้าต่างบนจอ
+# In {space} of its screen, which will show it.
+workspaces.place.shown = อยู่ในพื้นที่ {space} ของจอเดิม จอนั้นจะสลับไปแสดงพื้นที่นี้
+# Another window
+workspaces.preview.another-window = หน้าต่างอื่น
+# Applications: {list}
+workspaces.preview.applications = แอป: {list}
+# Create the missing Spaces
+workspaces.preview.create = สร้างพื้นที่ที่ขาดไป
+# here
+workspaces.preview.here = ที่นี่
+# {n} missing
+# {n} missing
+workspaces.preview.missing[other] = ขาดไป {n} รายการ
+# Not found on this computer
+workspaces.preview.not-found = ไม่พบในคอมพิวเตอร์เครื่องนี้
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = แอปจะเปิดขึ้นโดยไม่เปิดเอกสารใด ๆ และจะยังเปิดอยู่หากคุณเลิกทำ
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = ยังไม่ได้ย้ายอะไร
+# Already open: {window}
+workspaces.preview.open = เปิดอยู่แล้ว: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[other] = เปิดอยู่แล้ว {n} รายการ
+# Take windows out of other groups
+workspaces.preview.regroup = แยกหน้าต่างออกจากกลุ่มอื่น
+# Restore
+workspaces.preview.restore = คืนค่า
+# {space}, which is missing
+workspaces.preview.space-missing = {space} (ไม่พบ)
+# {space} (new)
+workspaces.preview.space-new = {space} (ใหม่)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[other] = ต้องสร้าง {n} พื้นที่
+# Start the missing applications
+workspaces.preview.start = เปิดแอปที่ยังไม่ได้เปิด
+# Start
+workspaces.preview.start-one = เปิด
+# Restore “{name}”?
+workspaces.preview.title = คืนค่า “{name}” หรือไม่
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[other] = ต้องเปิด {n} รายการ
+# Will start {application}
+workspaces.preview.will-start = จะเปิด {application}
+# Everything is in place.
+workspaces.progress.all-in-place = ทุกอย่างเข้าที่แล้ว
+# Applications
+workspaces.progress.applications = แอป
+# {done} of {all} in place
+workspaces.progress.count = เข้าที่แล้ว {done} จาก {all}
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[other] = มี {n} เรื่องที่ควรทราบ
+# {name} is restored
+workspaces.progress.restored = คืนค่า {name} แล้ว
+# Restoring {name}…
+workspaces.progress.restoring = กำลังคืนค่า {name}…
+# Undo
+workspaces.progress.undo = เลิกทำ
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = เมื่อเลิกทำ หน้าต่างจะกลับไปที่เดิม แอปที่เปิดขึ้นมาจะยังเปิดอยู่
+# Undoing…
+workspaces.progress.undoing = กำลังเลิกทำ…
+# Undone
+workspaces.progress.undone = เลิกทำแล้ว
+# Rename
+workspaces.rename = เปลี่ยนชื่อ
+# Restore…
+workspaces.restore-dots = คืนค่า…
+# {count} of {all} active
+workspaces.rules.active = ใช้งานอยู่ {count} จาก {all}
+# None: no window is ever grouped by itself.
+workspaces.rules.none = ไม่มีกฎ จะไม่มีการจัดกลุ่มหน้าต่างโดยอัตโนมัติ
+# Paused
+workspaces.rules.paused = หยุดชั่วคราว
+# Save what is open…
+workspaces.save-dots = บันทึกหน้าต่างที่เปิดอยู่…
+# current, {content}
+workspaces.save.current = พื้นที่ปัจจุบัน {content}
+# Your windows do not move.
+workspaces.save.detail = หน้าต่างจะไม่ย้ายไปไหน
+# Save
+workspaces.save.do = บันทึก
+# Or a single group
+workspaces.save.group = หรือเพียงกลุ่มเดียว
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = บันทึกแอป กลุ่ม ลำดับแท็บ และตำแหน่ง โดยไม่เก็บชื่อหน้าต่าง เอกสาร หรือที่อยู่
+# Whole Spaces
+workspaces.save.spaces = ทั้งพื้นที่
+# Save a workspace
+workspaces.save.title = บันทึกชุดงาน
+# Put its windows back at once
+workspaces.shortcut.back = นำหน้าต่างกลับเข้าที่ทันที
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = เฉพาะหน้าต่างที่เปิดอยู่ ไม่เปิดแอปเพิ่ม
+# Open it
+workspaces.shortcut.open = เปิดชุดงาน
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = แสดงสิ่งที่จะย้าย เปิด และสร้าง แล้วถามเพื่อยืนยัน
+# Shortcuts
+workspaces.shortcuts = แป้นพิมพ์ลัด
+# Space “{name}”
+workspaces.space.named = พื้นที่ “{name}”
+# Space without a name
+workspaces.space.unnamed = พื้นที่ที่ไม่มีชื่อ
+# Split view: {count} tabs one above the other.
+workspaces.split.column = มุมมองแบบแบ่ง: {count} แท็บเรียงบนล่าง
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = มุมมองแบบแบ่ง: แสดง {count} จาก {all} แท็บเรียงบนล่าง ไม่พบแท็บที่เหลือ
+# Split view: {count} tabs side by side.
+workspaces.split.row = มุมมองแบบแบ่ง: {count} แท็บวางเคียงกัน
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = มุมมองแบบแบ่ง: แสดง {count} จาก {all} แท็บเคียงกัน ไม่พบแท็บที่เหลือ
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = มีแอปไม่พอสำหรับมุมมองแบบแบ่ง จึงแสดงได้เพียงแท็บเดียว
+# Tab
+workspaces.tab = แท็บ
+# Tab in front
+workspaces.tab.active = แท็บด้านหน้า
+# Tab, visible beside the one in front
+workspaces.tab.visible = แท็บที่แสดงข้างแท็บด้านหน้า
+# Workspaces
+workspaces.title = ชุดงาน
+# This workspace could not be read: {why}.
+workspaces.unreadable = อ่านชุดงานนี้ไม่ได้: {why}
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[other] = มี {n} ไฟล์ที่อ่านไม่ได้ จึงเก็บไว้ตามเดิม
+# Update from what is open
+workspaces.update = อัปเดตจากหน้าต่างที่เปิดอยู่
+# Wherever you are
+workspaces.wherever = ไม่ว่าคุณจะอยู่ที่ใด
+# Window alone
+workspaces.window = หน้าต่างเดี่ยว
+# Window alone, maximized
+workspaces.window.maximized = หน้าต่างเดี่ยวที่ขยายใหญ่สุด
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = กำลังคืนค่าชุดงาน รอให้เสร็จหรือยกเลิกก่อน
+# Cancelled.
+restoring.cancelled = ยกเลิกแล้ว
+# {name}: in place
+restoring.in-place = {name}: เข้าที่แล้ว
+# needs administrator rights: start it yourself
+restoring.lost.administrator = ต้องใช้สิทธิ์ผู้ดูแลระบบ โปรดเปิดเอง
+# cancelled, its window may still open
+restoring.lost.cancelled = ยกเลิกแล้ว แต่หน้าต่างอาจยังเปิดขึ้นมา
+# closed meanwhile
+restoring.lost.closed = ปิดไประหว่างนั้น
+# left out
+restoring.lost.left-out = ข้ามไป
+# its Space does not exist
+restoring.lost.no-space = ไม่มีพื้นที่นั้น
+# started, but no new window in 30 seconds
+restoring.lost.no-window = เปิดแอปแล้ว แต่ไม่มีหน้าต่างใหม่ภายใน 30 วินาที
+# could not be created
+restoring.lost.not-created = สร้างไม่ได้
+# not found on this computer
+restoring.lost.not-found = ไม่พบในคอมพิวเตอร์เครื่องนี้
+# not open
+restoring.lost.not-open = ไม่ได้เปิดอยู่
+# already in another group
+restoring.lost.other-group = อยู่ในกลุ่มอื่นแล้ว
+# Windows could not start it
+restoring.lost.refused = Windows เปิดแอปไม่ได้
+# not started by a test
+restoring.lost.test = ไม่เปิดระหว่างการทดสอบ
+# some windows could not be grouped
+restoring.not-grouped = จัดกลุ่มบางหน้าต่างไม่ได้
+# Windows did not move it to its Space
+restoring.not-moved = Windows ไม่ได้ย้ายหน้าต่างไปยังพื้นที่เดิม
+# its Space is missing
+restoring.own-space-missing = ไม่พบพื้นที่เดิม
+# Space “{space}” is missing
+restoring.space-missing = ไม่พบพื้นที่ “{space}”
+# {name}: starting…
+restoring.starting = {name}: กำลังเปิด…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: รอเปิด
+
+# Starting an application.
+# {name} joined
+launch.joined = เพิ่ม {name} เข้ากลุ่มแล้ว
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = {name} ต้องใช้สิทธิ์ผู้ดูแลระบบ โปรดเปิดเอง
+# {name} opened no new window
+launch.no-window = {name} ไม่ได้เปิดหน้าต่างใหม่
+# {name} is not started by a test
+launch.not-by-a-test = การทดสอบจะไม่เปิด {name}
+# {name} was not found on this computer
+launch.not-found = ไม่พบ {name} ในคอมพิวเตอร์เครื่องนี้
+# {name} is not started: one thing at a time
+launch.one-at-a-time = ยังไม่ได้เปิด {name} รอให้การดำเนินการก่อนหน้าเสร็จสิ้น
+# Windows could not start {name}
+launch.refused = Windows เปิด {name} ไม่ได้
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name} แสดงหน้าต่างที่เปิดอยู่แล้ว เลือก “เพิ่มหน้าต่างที่เปิดอยู่” เพื่อย้ายมาที่นี่
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = เปิดแยกในพื้นที่ที่กำหนด
+# Put it in a group
+rules.action.group = เพิ่มเข้ากลุ่ม
+# Never touch this application
+rules.action.ignore = ยกเว้นแอปนี้จากทุกกฎ
+# Wins over the other rules.
+rules.action.ignore.detail = มีผลเหนือกฎอื่น
+# Apply before the previous one
+rules.before = เลื่อนขึ้นก่อนกฎด้านบน
+# Enter or click to choose another application
+rules.choose-application = กด Enter หรือคลิกเพื่อเลือกแอปอื่น
+# Class {name}
+rules.class = คลาส {name}
+# Create this Space if it is missing
+rules.create-space = สร้างพื้นที่นี้หากยังไม่มี
+# Delete
+rules.delete = ลบ
+# They apply once, to windows that have just opened.
+rules.detail = ใช้กฎเพียงครั้งเดียวกับหน้าต่างที่เพิ่งเปิด
+# Edit a rule
+rules.edit = แก้ไขกฎ
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = ใช้กฎแรกที่ตรงเงื่อนไข แต่กฎที่ยกเว้นแอปจะมีผลเหนือกฎอื่นเสมอ
+# Name of the group
+rules.group-name = ชื่อกลุ่ม
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = กด Enter หรือคลิกเพื่อเปลี่ยนชื่อ TabSpace จะสร้างกลุ่มเมื่อเปิดหน้าต่างที่สอง
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = กฎเหล่านี้บันทึกด้วย TabSpace รุ่นใหม่กว่า จึงเก็บไว้ตามเดิม
+# The rule above wins for the same windows.
+rules.loses-above = กฎด้านบนมีผลก่อนสำหรับหน้าต่างเดียวกัน
+# The rule below wins for the same windows.
+rules.loses-below = กฎด้านล่างมีผลก่อนสำหรับหน้าต่างเดียวกัน
+# New rule
+rules.new = กฎใหม่
+# New rule…
+rules.new-dots = กฎใหม่…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = ตอนนี้ไม่มีพื้นที่ “{space}” หน้าต่างจึงอยู่ในตำแหน่งที่เปิดขึ้นมา
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = ไม่มีกฎ TabSpace จะไม่จัดกลุ่มหน้าต่างโดยอัตโนมัติ
+# There is no active rule.
+rules.none-active = ไม่มีกฎที่ใช้งานอยู่
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = ใช้กฎเพื่อเพิ่มหน้าต่างใหม่ของแอปเข้ากลุ่มที่ระบุชื่อ เปิดในพื้นที่ที่กำหนด หรือยกเว้นแอปจากกฎอื่นทั้งหมด กฎจะไม่มีผลกับหน้าต่างเต็มจอและกล่องโต้ตอบ
+# The rules could not be saved.
+rules.not-saved = บันทึกกฎไม่ได้
+# On
+rules.on = เปิด
+# On the Space
+rules.on-space = ในพื้นที่
+# Only for this kind of window
+rules.only-class = เฉพาะหน้าต่างประเภทนี้
+# Open it first if it is not in the list.
+rules.open-first = หากไม่พบในรายการ ให้เปิดแอปก่อน
+# Pause all the rules until TabSpace restarts
+rules.pause = พักกฎทั้งหมดจนกว่าจะเริ่ม TabSpace ใหม่
+# Placed by the rule “{name}”
+rules.placed-by = จัดวางตามกฎ “{name}”
+# Save the rule
+rules.save = บันทึกกฎ
+# Say what it does.
+rules.say = อธิบายว่ากฎนี้ทำอะไร
+# New {application} windows open
+rules.sentence.alone = เปิดหน้าต่างใหม่ของ {application}
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = เปิดหน้าต่างใหม่ของ {application} ในพื้นที่ “{space}”
+# New {application} windows join the group “{group}”
+rules.sentence.group = เพิ่มหน้าต่างใหม่ของ {application} เข้ากลุ่ม “{group}”
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = เพิ่มหน้าต่างใหม่ของ {application} เข้ากลุ่ม “{group}” ในพื้นที่ “{space}”
+# {application} windows are left alone
+rules.sentence.ignore = ไม่ใช้กฎกับหน้าต่างของ {application}
+# Then
+rules.then = ให้ทำดังนี้
+# Automatic rules
+rules.title = กฎอัตโนมัติ
+# When a window opens in
+rules.when = เมื่อเปิดหน้าต่างในแอป
+# Where it opens
+rules.where-it-opens = ตำแหน่งที่เปิด
+# Which application?
+rules.which-application = เลือกแอปใด
+# Wins over the rule above, about the same windows.
+rules.wins-above = มีผลก่อนกฎด้านบนสำหรับหน้าต่างเดียวกัน
+# Wins over the rule below, about the same windows.
+rules.wins-below = มีผลก่อนกฎด้านล่างสำหรับหน้าต่างเดียวกัน
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = มุมล่างซ้าย
+# Bottom right corner
+inputs.corner.bottom-right = มุมล่างขวา
+# Top left corner
+inputs.corner.top-left = มุมบนซ้าย
+# Top right corner
+inputs.corner.top-right = มุมบนขวา
+# Time to rest there:
+inputs.corners.delay = เวลาที่ต้องชี้ค้างไว้:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = ไม่ทำงานขณะลากรายการ เล่นเกม หรือดูภาพยนตร์
+# Corners of the screen
+inputs.corners.head = มุมจอ
+# The pointer rests in a corner
+inputs.corners.toggle = ชี้ค้างไว้ที่มุมจอ
+# Long
+inputs.delay.long = นาน
+# Normal
+inputs.delay.normal = ปกติ
+# Short
+inputs.delay.short = สั้น
+# Very long
+inputs.delay.very-long = นานมาก
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = เลือกสิ่งที่จะเรียกใช้ด้วยเมาส์ ทุกอย่างปิดไว้จนกว่าคุณจะเปิดใช้
+# This direction does nothing.
+inputs.direction-free = ไม่มีคำสั่งในทิศนี้
+# Long
+inputs.distance.long = ไกล
+# Normal
+inputs.distance.normal = ปกติ
+# Short
+inputs.distance.short = ใกล้
+# The window under the pointer does not scroll then.
+inputs.edges.detail = ขณะนั้นหน้าต่างใต้ตัวชี้จะไม่เลื่อน
+# Edges of the screen
+inputs.edges.head = ขอบจอ
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = หมุนล้อเมาส์เมื่อตัวชี้อยู่ชิดขอบจอ
+# Move down
+inputs.gesture.down = เลื่อนลง
+# Move left
+inputs.gesture.left = เลื่อนไปทางซ้าย
+# Move right
+inputs.gesture.right = เลื่อนไปทางขวา
+# Move up
+inputs.gesture.up = เลื่อนขึ้น
+# Choose the keys to hold…
+inputs.gestures.choose-keys = เลือกแป้นที่ต้องกดค้าง…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = กดแป้นค้างไว้ เลื่อนเมาส์ แล้วปล่อยแป้น กด Esc เพื่อยกเลิก
+# Gestures
+inputs.gestures.head = ท่าทาง
+# Keys to hold
+inputs.gestures.keys = แป้นที่กดค้าง
+# Length of the movement:
+inputs.gestures.length = ระยะที่ต้องเลื่อน:
+# Nothing
+inputs.hold.nothing = ไม่ทำอะไร
+# Keys to hold:
+inputs.keys-to-hold = แป้นที่กดค้าง:
+# {count} ms
+inputs.milliseconds = {count} มิลลิวินาที
+# No corner, edge or gesture is in use.
+inputs.none-in-use = ยังไม่ได้ใช้มุม ขอบ หรือท่าทางใด
+# Now
+inputs.now = ขณะนี้
+# Keyboard shortcuts…
+inputs.open-shortcuts = แป้นพิมพ์ลัด…
+# Everything here is paused.
+inputs.paused = หยุดทุกอย่างในหน้านี้ไว้ชั่วคราว
+# {count} pixels
+inputs.pixels = {count} พิกเซล
+# Resume
+inputs.resume = ใช้ต่อ
+# The corners, edges and gestures are paused.
+inputs.said.paused = พักการใช้มุม ขอบ และท่าทางแล้ว
+# The corners, edges and gestures work again.
+inputs.said.resumed = กลับมาใช้มุม ขอบ และท่าทางได้แล้ว
+# All of them
+inputs.screens.all = ทุกจอ
+# Screens
+inputs.screens.head = จอ
+# Only the main one
+inputs.screens.main = เฉพาะจอหลัก
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = ตัวชี้เลื่อนผ่านรอยต่อระหว่างสองจอได้ รอยต่อจึงไม่นับเป็นขอบหรือมุม
+# Nothing
+inputs.starts-nothing = ไม่ทำอะไร
+# Starts nothing.
+inputs.starts-nothing-detail = ไม่เรียกใช้คำสั่งใด
+# Corners, edges and gestures
+inputs.title = มุม ขอบ และท่าทาง
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = ขอบล่าง หมุนล้อลง
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = ขอบล่าง หมุนล้อขึ้น
+# Left edge, wheel down
+inputs.wheel.left-down = ขอบซ้าย หมุนล้อลง
+# Left edge, wheel up
+inputs.wheel.left-up = ขอบซ้าย หมุนล้อขึ้น
+# Right edge, wheel down
+inputs.wheel.right-down = ขอบขวา หมุนล้อลง
+# Right edge, wheel up
+inputs.wheel.right-up = ขอบขวา หมุนล้อขึ้น
+# Top edge, wheel down
+inputs.wheel.top-down = ขอบบน หมุนล้อลง
+# Top edge, wheel up
+inputs.wheel.top-up = ขอบบน หมุนล้อขึ้น
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = ไม่ทำงานเมื่อแอปอยู่ด้านหน้าหรือใต้ตัวชี้
+# Corners
+quiet.corners.name = มุม
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[other] = ยกเว้นบางคำสั่งสำหรับ {n} แอป
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = ยกเว้นการใช้แป้นพิมพ์ลัด มุม ขอบ และท่าทาง แต่ยังจัดกลุ่มหน้าต่างของแอปเหล่านี้ได้
+# It keeps the wheel for itself.
+quiet.edges.about = แอปจะรับการหมุนล้อเมาส์เอง
+# Edges
+quiet.edges.name = ขอบ
+# It receives the keys of the gestures itself.
+quiet.gestures.about = แอปจะรับการกดแป้นสำหรับท่าทางเอง
+# Gestures
+quiet.gestures.name = ท่าทาง
+# Applications
+quiet.head = แอป
+# Leave this application alone by:
+quiet.leave-alone-by = ปิดสิ่งต่อไปนี้สำหรับแอปนี้:
+# None is left alone.
+quiet.none = ยังไม่ได้ยกเว้นแอปใด
+# Applications left alone
+quiet.open = แอปที่ยกเว้นการควบคุม
+# Receives everything
+quiet.receives-everything = รับการป้อนข้อมูลทั้งหมด
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = เมื่ออยู่ด้านหน้า แอปจะรับการกดแป้นทั้งหมดเอง
+# Shortcuts
+quiet.shortcuts.name = แป้นพิมพ์ลัด
+# Applications left alone
+quiet.title = แอปที่ยกเว้นการควบคุม
+# Without: {list}
+quiet.without = ไม่ใช้: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = ปิดไว้ทั้งหมด
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = ไม่มีแป้นลัดใดทำงานในขณะนี้ เพราะแอปด้านหน้าอยู่ในรายการยกเว้น
+# Ask each time
+shortcuts.ask-each-time = ถามทุกครั้ง
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = เปิดชุดคำสั่งให้เลือก
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = แป้นลัดด้านบนจะถามว่าจะใช้แอปใด กำหนดอีกชุดเพื่อไปยังแอปโดยตรงได้
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = แป้นลัดด้านบนจะถามว่าจะใช้ตัวเลือกใด กำหนดอีกชุดเพื่อใช้ตัวเลือกนั้นโดยตรงได้
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = แป้นลัดด้านบนจะถามว่าจะใช้กลุ่มใด กำหนดอีกชุดเพื่อไปยังกลุ่มโดยตรงได้
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = แป้นลัดด้านบนจะถามหมายเลขแท็บ กำหนดอีกชุดเพื่อไปยังแท็บตามหมายเลขได้ทันที
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = แป้นลัดด้านบนจะถามว่าจะใช้พื้นที่ใด กำหนดอีกชุดเพื่อไปยังพื้นที่โดยตรงได้
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = แป้นลัดด้านบนจะถามว่าจะใช้แท็บใด กำหนดอีกชุดเพื่อไปยังแท็บโดยตรงได้
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = แป้นลัดด้านบนจะถามว่าจะใช้ชุดงานใด กำหนดอีกชุดเพื่อใช้ชุดงานโดยตรงได้
+# Choose an application…
+shortcuts.choose.application = เลือกแอป…
+# Choose a choice…
+shortcuts.choose.choice = ระบุตัวเลือก…
+# Choose a group…
+shortcuts.choose.group = เลือกกลุ่ม…
+# Choose a tab number…
+shortcuts.choose.place = เลือกหมายเลขแท็บ…
+# Choose a Space…
+shortcuts.choose.space = เลือกพื้นที่…
+# Choose a tab…
+shortcuts.choose.tab = เลือกแท็บ…
+# Choose a workspace…
+shortcuts.choose.workspace = เลือกชุดงาน…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = คำสั่งนี้จะปิดรายการ ควรเลือกแป้นที่ไม่เผลอกดง่าย ๆ
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = ใช้ได้เฉพาะตัวอักษร ตัวเลข แป้นลูกศร F1 ถึง F24, Tab, Space, Enter และแป้นเหนือลูกศร
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = กด Ctrl, Alt หรือ Windows ค้างไว้ด้วย
+# All
+shortcuts.filter.all = ทั้งหมด
+# Problems ({count})
+shortcuts.filter.problems = ปัญหา ({count})
+# With keys
+shortcuts.filter.with = มีแป้นลัด
+# Without
+shortcuts.filter.without = ไม่มีแป้นลัด
+# For one application only
+shortcuts.for-one.application = เฉพาะแอปเดียว
+# For one choice only
+shortcuts.for-one.choice = เฉพาะตัวเลือกเดียว
+# For one group only
+shortcuts.for-one.group = เฉพาะกลุ่มเดียว
+# For one tab number only
+shortcuts.for-one.place = เฉพาะแท็บหมายเลขเดียว
+# For one Space only
+shortcuts.for-one.space = เฉพาะพื้นที่เดียว
+# For one tab only
+shortcuts.for-one.tab = เฉพาะแท็บเดียว
+# For one workspace only
+shortcuts.for-one.workspace = เฉพาะชุดงานเดียว
+# Hold for a mouse gesture
+shortcuts.gesture-hold = กดค้างเพื่อใช้ท่าทางเมาส์
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = กดแป้นเหล่านี้ค้างไว้ขณะเลื่อนเมาส์เพื่อใช้ท่าทาง
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[other] = กำหนดแล้ว {n} ชุด ใช้ไม่ได้ {bad} ชุด
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = หากคืนค่ากลุ่มนี้หลังเริ่มโปรแกรมใหม่ TabSpace จะพบกลุ่มแม้ชื่อจะเปลี่ยนไป
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[other] = ใช้งานอยู่ {n} ชุดทั่วทั้ง Windows
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = มีโปรแกรมอื่นรับการกดแป้นอยู่ แป้นชุดนี้อาจเป็นของ Windows
+# Nothing else has them.
+shortcuts.new.free = แป้นชุดนี้ยังว่างอยู่
+# New keys: {keys}
+shortcuts.new.keys = แป้นใหม่: {keys}
+# Give them to this one
+shortcuts.new.move = ย้ายมาใช้กับคำสั่งนี้
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = หลายแอปใช้แป้นเหล่านี้อยู่ หากกำหนดที่นี่ แอปเหล่านั้นจะไม่ได้รับการกดแป้นนี้อีก
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = โปรแกรมอื่นใช้แป้นเหล่านี้อยู่ จะใช้ที่นี่ได้เมื่อโปรแกรมนั้นเลิกใช้แล้วเท่านั้น
+# These are the present ones.
+shortcuts.new.same = เป็นแป้นที่ใช้อยู่แล้ว
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = ขณะนี้ “{name}” ใช้แป้นเหล่านี้อยู่ หากย้ายมา คำสั่งเดิมจะไม่มีแป้นลัด
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = บนแป้นพิมพ์นี้ AltGr ร่วมกับแป้นนี้ใช้พิมพ์ “{character}” หากกำหนดเป็นแป้นลัดจะพิมพ์อักขระนี้ไม่ได้
+# Use these keys
+shortcuts.new.use = ใช้แป้นเหล่านี้
+# Use them anyway
+shortcuts.new.use-anyway = ยังคงใช้แป้นชุดนี้
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Windows สงวนแป้นเหล่านี้ไว้เพราะ{why} โปรดเลือกแป้นอื่น
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows เพิ่มแป้นลัดที่ใช้แป้น Windows เป็นระยะ แป้นลัดชุดนี้จึงอาจใช้ไม่ได้ในอนาคต
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = ตอนนี้ไม่มีรายการให้เลือก
+# Enter or click to press new keys
+shortcuts.one.change = กด Enter หรือคลิกเพื่อกำหนดแป้นใหม่
+# Default: {keys}
+shortcuts.one.default = ค่าเริ่มต้น: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = กด Esc เพื่อคงแป้นเดิมไว้
+# Shortcut
+shortcuts.one.head = แป้นพิมพ์ลัด
+# None
+shortcuts.one.none = ไม่มี
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = TabSpace จะรับแป้นลัดนี้แทนทุกแอป แม้จะตรวจไม่พบว่าแต่ละแอปใช้แป้นลัดใดอยู่บ้าง
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = หากกดแล้วไม่มีอะไรเกิดขึ้น แสดงว่า Windows หรือโปรแกรมอื่นใช้แป้นเหล่านี้อยู่
+# Press the new keys
+shortcuts.one.press = กดแป้นชุดใหม่
+# Press the keys with a digit
+shortcuts.one.press-with-digit = กดแป้นพร้อมตัวเลข
+# Remove
+shortcuts.one.remove = เอาออก
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = ย้ายเฉพาะหน้าต่างที่เปิดอยู่ หากต้องการเปิดแอป ให้ใช้ “{command}”
+# Corners, edges, gestures…
+shortcuts.open-inputs = มุม ขอบ และท่าทาง…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = กดแป้นพร้อมตัวเลขตั้งแต่ 1 ถึง 9
+# “{name}” has the same keys
+shortcuts.problem.same-keys = “{name}” ใช้แป้นชุดเดียวกัน
+# This Space was removed
+shortcuts.problem.space-removed = ลบพื้นที่นี้แล้ว
+# Another program has these keys
+shortcuts.problem.taken = โปรแกรมอื่นใช้แป้นเหล่านี้อยู่
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = ลบชุดงานนี้แล้ว
+# What you changed for the commands is lost.
+shortcuts.reset.detail = การเปลี่ยนแปลงแป้นลัดของคำสั่งจะหายไป
+# Restore the defaults
+shortcuts.reset.do = คืนค่าเริ่มต้น
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = แป้นลัดที่กำหนดให้พื้นที่ กลุ่ม แท็บ หรือชุดงานเฉพาะจะยังคงเดิม
+# Every command already has its default.
+shortcuts.reset.nothing = ทุกคำสั่งใช้แป้นลัดเริ่มต้นอยู่แล้ว
+# Restore the default shortcuts?
+shortcuts.reset.title = คืนค่าแป้นพิมพ์ลัดเริ่มต้นหรือไม่
+# Restore the defaults…
+shortcuts.restore-defaults = คืนค่าเริ่มต้น…
+# Type to find a command or keys
+shortcuts.search = พิมพ์เพื่อค้นหาคำสั่งหรือแป้น
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = ไปยังแท็บ 1 ถึง 9
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = กดแป้นเหล่านี้ค้างไว้แล้วกดตัวเลขเพื่อไปยังแท็บหมายเลขนั้น
+# a group that is not open
+shortcuts.target.closed-group = กลุ่มที่ไม่ได้เปิดอยู่
+# a Space that is gone
+shortcuts.target.gone-space = พื้นที่ที่ไม่มีแล้ว
+# tab {number}
+shortcuts.target.tab = แท็บที่ {number}
+# {tab} in {group}
+shortcuts.target.tab-in = {tab} ในกลุ่ม {group}
+# Tab {number}
+shortcuts.target.tab-title = แท็บที่ {number}
+# Keyboard shortcuts
+shortcuts.title = แป้นพิมพ์ลัด
+# Shortcuts work
+shortcuts.toggle = แป้นพิมพ์ลัดทำงานอยู่
+# Shortcuts already taken by another program
+shortcuts.warn.taken = แป้นลัดที่โปรแกรมอื่นใช้อยู่
+# Shortcuts given twice
+shortcuts.warn.twice = แป้นลัดที่กำหนดซ้ำ
+# they capture the screen
+shortcuts.windows.capture = ใช้จับภาพหน้าจอ
+# they change of desktop
+shortcuts.windows.change-desktop = ใช้สลับเดสก์ท็อป
+# they open the clipboard
+shortcuts.windows.clipboard = ใช้เปิดคลิปบอร์ด
+# they close a window
+shortcuts.windows.close = ใช้ปิดหน้าต่าง
+# it is the key of the debuggers
+shortcuts.windows.debuggers = เป็นแป้นสำหรับดีบักเกอร์
+# they show the desktops
+shortcuts.windows.desktops = ใช้แสดงเดสก์ท็อปทั้งหมด
+# they open the files
+shortcuts.windows.files = ใช้เปิดไฟล์
+# they go through the windows
+shortcuts.windows.go-through = ใช้สลับหน้าต่าง
+# they change the language of the keyboard
+shortcuts.windows.keyboard = ใช้เปลี่ยนภาษาแป้นพิมพ์
+# they lock the computer
+shortcuts.windows.lock = ใช้ล็อกคอมพิวเตอร์
+# they open a menu of Windows
+shortcuts.windows.menu = ใช้เปิดเมนูของ Windows
+# they minimize the windows
+shortcuts.windows.minimize = ใช้ย่อหน้าต่างให้เล็กสุด
+# they create a desktop
+shortcuts.windows.new-desktop = ใช้สร้างเดสก์ท็อป
+# they open the notifications
+shortcuts.windows.notifications = ใช้เปิดการแจ้งเตือน
+# they move a window to another screen
+shortcuts.windows.other-screen = ใช้ย้ายหน้าต่างไปยังอีกจอ
+# they place a window
+shortcuts.windows.place = ใช้จัดวางหน้าต่าง
+# they open its quick settings
+shortcuts.windows.quick-settings = ใช้เปิดการตั้งค่าด่วน
+# they run a program
+shortcuts.windows.run = ใช้เปิดโปรแกรม
+# they choose the screens
+shortcuts.windows.screens = ใช้เลือกจอ
+# they search
+shortcuts.windows.search = ใช้ค้นหา
+# they open its security screen
+shortcuts.windows.security = ใช้เปิดหน้าจอความปลอดภัย
+# they open its settings
+shortcuts.windows.settings = ใช้เปิดการตั้งค่า
+# they show the desktop
+shortcuts.windows.show-desktop = ใช้แสดงเดสก์ท็อป
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = ใช้เปิดแอปบนแถบงาน
+# they open the menu of a window
+shortcuts.windows.window-menu = ใช้เปิดเมนูของหน้าต่าง
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = Windows ยังจัดการแป้นนี้เมื่อเล่นเกม ดูภาพยนตร์ ใช้คอมพิวเตอร์อีกเครื่อง หรือใช้โปรแกรมที่มีสิทธิ์สูงกว่า TabSpace
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = หากปิดไว้ Alt+Tab จะทำงานตามปกติของ Windows
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows ปฏิเสธคำขอและยังจัดการ Alt+Tab อยู่
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = ใช้ Alt+Tab เปิดตัวสลับของ TabSpace
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = วิธีสลับกลุ่มและสิ่งที่ให้ TabSpace จัดการแทน Windows
+# Give everything back to Windows
+integration.give-back = คืนการควบคุมทั้งหมดให้ Windows
+# Applications left alone…
+integration.open-quiet = แอปที่ยกเว้นการควบคุม…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Windows กลับมาจัดการ Alt+Tab แถบงาน และพื้นที่แล้ว
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Windows กลับมาจัดการ Alt+Tab แล้ว
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = ตอนนี้ Alt+Tab ใช้สลับกลุ่ม
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = แต่ละหน้าต่างกลับมามีปุ่มของตัวเองบนแถบงานแล้ว
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = แต่ละกลุ่มมีปุ่มเดียวบนแถบงาน
+# Spaces of the screens
+integration.screens.head = พื้นที่แยกตามจอ
+# Each screen has its own
+integration.screens.on = แต่ละจอมีพื้นที่ของตัวเอง
+# Every Space
+integration.switcher.every-space = ทุกพื้นที่
+# Switcher
+integration.switcher.head = ตัวสลับ
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = กลุ่มและหน้าต่างเรียงจากที่ใช้ล่าสุด ใช้ได้เสมอไม่ว่าจะเลือกอะไรไว้ด้านล่าง
+# Live previews
+integration.switcher.previews = ภาพตัวอย่างแบบสด
+# Off, only the icons are shown.
+integration.switcher.previews-detail = หากปิดไว้ จะแสดงเฉพาะไอคอน
+# Shortcut of the switcher
+integration.switcher.shortcut = แป้นลัดของตัวสลับ
+# Show the groups and windows of:
+integration.switcher.show = แสดงกลุ่มและหน้าต่างจาก:
+# This Space
+integration.switcher.this-space = พื้นที่นี้
+# Taskbar
+integration.taskbar.head = แถบงาน
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows รวมหน้าต่างในกลุ่มไว้ที่ปุ่มเดียว คลิกเพื่อดูหน้าต่างทั้งหมดแล้วเลือกได้ ปุ่มที่ปักหมุดไว้จะไม่เปลี่ยน ตั้งค่าแยกสำหรับแต่ละกลุ่มได้ในเมนูแท็บ
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = หากปิดไว้ แต่ละหน้าต่างจะมีปุ่มของตัวเองเหมือนตอนที่ไม่ใช้ TabSpace
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = บางหน้าต่างรวมไม่ได้และยังมีปุ่มของตัวเอง
+# One button for each group
+integration.taskbar.toggle = หนึ่งปุ่มต่อกลุ่ม
+# Switcher and Windows
+integration.title = ตัวสลับและ Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = เปลี่ยนภาษาทันที ข้อความที่ยังไม่ได้แปลจะแสดงเป็นภาษาอังกฤษ
+# Draft
+language.draft = ฉบับร่าง
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = ไฟล์ภาษาอยู่ในโฟลเดอร์ “locales” ข้างโปรแกรม ดูวิธีเพิ่มภาษาใน TRANSLATING.md
+# {percent} % translated
+language.incomplete = แปลแล้ว {percent}%
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[other] = มีข้อผิดพลาด {n} บรรทัด จึงแสดงเป็นภาษาอังกฤษ
+# Look for languages again
+language.reload = ค้นหาภาษาอีกครั้ง
+# Same as Windows
+language.system = ตาม Windows
+# Now: {name}
+language.system.detail = ขณะนี้: {name}
+# Language
+language.title = ภาษา
+# Cannot be used: {why}
+language.unusable = ใช้ไม่ได้: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = บันทึกการตั้งค่าไม่ได้
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = ระบบป้องกันเมื่อโปรแกรมขัดข้องปิดอยู่ โปรดเริ่ม TabSpace ใหม่
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = เขียนบันทึกการกู้คืนไม่ได้ จึงไม่ได้ย้ายกลุ่ม
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = เขียนบันทึกการกู้คืนไม่ได้ จึงไม่มีการเปลี่ยนแปลงหน้าต่างใด
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = เขียนบันทึกการกู้คืนไม่ได้ บางหน้าต่างจึงยังแสดงอยู่
+# {n} window returned
+# {n} windows returned
+recovery.returned[other] = นำ {n} หน้าต่างกลับมาแล้ว
+
+# Names of applications.
+# Store application
+applications.store = แอปจาก Microsoft Store
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace กำลังรอคำตอบบนหน้าจอ
+# It can run now.
+cli.available = เรียกใช้ได้แล้ว
+# Done.
+cli.done = เสร็จแล้ว
+# Done, but Windows kept another window in front.
+cli.done-behind = เสร็จแล้ว แต่ Windows ยังคงแสดงหน้าต่างอื่นไว้ด้านหน้า
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = ระบุการทำงานหลัง command: list, help NAME, check NAME, run NAME
+# --group needs the name of a group.
+cli.error.group-name = ระบุชื่อกลุ่มหลัง --group
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = ระบุการทำงานหลัง language: list, check FILE, new CODE FORMS NAME ดู TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = ไม่ต้องระบุอะไรต่อจาก {noun} list
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = คำสั่ง {command} ต้องระบุชื่อหรือหมายเลขของ{target}ในรายการ
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = ระบุการทำงานหลัง {noun}: {verbs}
+# There is no category {of}. There are: {name}.
+cli.error.no-category = ไม่มีหมวด {of} หมวดที่ใช้ได้: {name}
+# Nothing has this identifier.
+cli.error.no-identifier = ไม่พบรายการที่มีตัวระบุนี้
+# There is no option {option}.
+cli.error.no-option = ไม่มีตัวเลือก {option}
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = ไม่พบชื่อ “{given}” ดูชื่อที่ใช้ได้ในรายการ
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = ไม่ได้ระบุคำสั่ง ดู tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = ระบุตัวเลขตั้งแต่ 1 ขึ้นไปหลัง {command}
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = มี {count} รายการชื่อ “{given}” โปรดระบุหมายเลขหรือตัวระบุจากรายการ
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = คำสั่ง {command} ไม่รับอาร์กิวเมนต์ โปรดเอา “{given}” ออก
+# --titles goes with: tabs list.
+cli.error.titles = ใช้ --titles กับ tabs list
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = ไม่มีคำสั่ง {name} ดู tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = ไม่มีคำสั่ง {name} คุณหมายถึง {near} หรือไม่ ดู tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = พบอักขระที่พิมพ์ไม่ได้ในคำที่ระบุ
+# {command} takes one of these words: {words}.
+cli.error.words = ระบุคำใดคำหนึ่งต่อไปนี้หลัง {command}: {words}
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = “{code}” ไม่ใช่รหัสภาษาในรูปแบบเดียวกับ fr หรือ pt-BR
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = “{forms}” ไม่ใช่กฎการนับ กฎที่ใช้ได้: {all}
+# {done} texts out of {all}, {percent} %.
+cli.language.done = แปลแล้ว {done} จาก {all} ข้อความ คิดเป็น {percent}%
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = มีข้อความครบแล้ว เมื่อตรวจทานแล้วให้ระบุ @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = มี {file} อยู่แล้ว จึงเก็บไว้ตามเดิม
+# line {line}: {problem}
+cli.language.line = บรรทัด {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[other] = ขาด {n} ข้อความ จึงแสดงภาษาอังกฤษแทน
+# The file says it is complete, and is not.
+cli.language.not-complete = ไฟล์ระบุว่าแปลครบแล้ว แต่ยังมีข้อความขาดอยู่
+# Nothing is wrong.
+cli.language.nothing-wrong = ไม่พบข้อผิดพลาด
+# {file} is ready to be translated.
+cli.language.written = {file} พร้อมให้แปลแล้ว
+# a group in use
+cli.needs.group = กลุ่มที่ใช้งานอยู่
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = กลุ่มที่ใช้งานอยู่และเดสก์ท็อปเสมือนของ Windows
+# the virtual desktops of Windows
+cli.needs.spaces = เดสก์ท็อปเสมือนของ Windows
+# several tabs chosen in the group in use
+cli.needs.tabs = หลายแท็บที่เลือกไว้ในกลุ่มที่ใช้งานอยู่
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace ไม่ตอบสนอง แต่อาจยังดำเนินการตามคำขอ
+# This is not one of the choices.
+cli.not-a-choice = ไม่ใช่ตัวเลือกที่มีให้
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace ไม่ได้ทำงานอยู่ โปรดเริ่มโปรแกรมก่อน
+# Started. It goes on by itself.
+cli.started = เริ่มแล้ว โปรแกรมจะดำเนินการต่อเอง
+# This is too long.
+cli.too-long = ข้อความยาวเกินไป
+# This closes something: add --yes to confirm.
+cli.unconfirmed = คำสั่งนี้ใช้ปิดรายการ เพิ่ม --yes เพื่อยืนยัน
+# Usage: {example}
+cli.usage = วิธีใช้: {example}
+# whether it could run now, and why not
+cli.usage.command-check = ดูว่าเรียกใช้ได้หรือไม่ในขณะนี้ และเพราะเหตุใดจึงใช้ไม่ได้
+# one command: what it does, needs and is given
+cli.usage.command-help = ดูหน้าที่ ข้อกำหนด และอาร์กิวเมนต์ของคำสั่งที่ระบุ
+# every command
+cli.usage.command-list = คำสั่งทั้งหมด
+# runs it
+cli.usage.command-run = เรียกใช้คำสั่ง
+# acts on this group instead of the one in use
+cli.usage.group = ใช้กับกลุ่มนี้แทนกลุ่มที่ใช้งานอยู่
+# groups of every Space
+cli.usage.groups-list = กลุ่มจากทุกพื้นที่
+# answer for a program
+cli.usage.json = ผลลัพธ์สำหรับโปรแกรม
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = ข้อผิดพลาดหรือข้อความที่ขาดในไฟล์ภาษา ดู TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = ภาษาที่พบสำหรับส่วนติดต่อผู้ใช้
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = สร้างไฟล์สำหรับแปล เช่น language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = โปรแกรมนี้จะไม่เริ่ม TabSpace
+# Options
+cli.usage.options = ตัวเลือก
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = ผลลัพธ์: 0 เสร็จแล้ว, 1 ถูกปฏิเสธ, 2 อาร์กิวเมนต์ไม่ถูกต้อง, 3 TabSpace ไม่ได้ทำงานอยู่, 4 ไม่ตอบสนอง, 5 ขาด --yes
+# short for: {command}
+cli.usage.short-for = รูปย่อของ {command}
+# Spaces of this screen
+cli.usage.spaces-list = พื้นที่ของจอนี้
+# tabs of every group
+cli.usage.tabs-list = แท็บของทุกกลุ่ม
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = ระบุเป้าหมายด้วยชื่อ หมายเลขในรายการ หรือ id: ตามด้วยตัวระบุจากรายการ
+# with tabs list: titles of the windows too
+cli.usage.titles = เมื่อใช้กับ tabs list จะแสดงชื่อหน้าต่างด้วย
+# saved workspaces
+cli.usage.workspaces-list = ชุดงานที่บันทึกไว้
+# confirms a command that closes something
+cli.usage.yes = ยืนยันคำสั่งที่ใช้ปิดรายการ
