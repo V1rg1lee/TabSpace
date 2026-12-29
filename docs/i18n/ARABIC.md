@@ -1,10 +1,10 @@
 # Arabic support assessment
 
-**Decision for `ar` (العربية, Modern Standard Arabic)** — Keep the language out of the list of completed translations. At `e31dd45` the program can load Arabic strings and count in Arabic. It cannot place the insertion caret correctly for even a simple right-to-left query. A catalog cannot repair the position, the layout or the handling of mixed text. This assessment is based on source and resource inspection. No application, installer or visual test was run.
+**Current status.** Modern Standard Arabic (`ar`, العربية) has an [application catalog](../../locales/ar.lang), [custom setup messages](../../installer/languages/ar.isl) and [six translated guides](ar/README.md). Catalog coverage and compiler checks do not establish visual readiness. Native-speaker review and the Windows scenarios below are still pending.
 
 ## Search input prototype
 
-The first implementation covers the append-only fields in the palette, Mission Control and shortcut settings. The findings below describe the baseline at `e31dd45`. Selecting an Arabic catalog now sets the paragraph direction of those fields. No Arabic catalog is shipped yet.
+The first implementation covers the append-only fields in the palette, Mission Control and shortcut settings. The findings below describe the baseline at `e31dd45`. Selecting an Arabic catalog now sets the paragraph direction of those fields.
 
 - [The query renderer](../../src/platform/gfx/bidi.rs) uses one Uniscribe analysis for glyphs and caret edges on the canvas memory DC. It clips the shaped line and scrolls the active end into view. If analysis fails, the original GDI path remains available without guaranteed RTL caret placement.
 - [Query editing](../../src/model/search.rs) keeps the original logical text. Arabic input counts Unicode scalars and Backspace removes a base with its common Arabic vowel signs. Existing languages retain their byte limits and single-scalar deletion.
@@ -34,9 +34,9 @@ The first implementation covers the append-only fields in the palette, Mission C
 
 ## Installer geometry and mixed text
 
-[Setup](../../installer/tabspace.iss) now uses Inno's native RTL layout for both option pages. In RTL mode it reserves extra height for text, isolates technical terms in preset captions, and isolates native language names in the list and the review. Displayed paths and startup commands are isolated separately from the original values. [The compilation check](../../tests/installer-rtl.ps1) changes the direction of English in a temporary wrapper. It does not enable Arabic.
+[Setup](../../installer/tabspace.iss) now uses Inno's native RTL layout for both option pages. In RTL mode it reserves extra height for text, isolates technical terms in preset captions, and isolates native language names in the list and the review. Displayed paths and startup commands are isolated separately from the original values. [The compilation check](../../tests/installer-rtl.ps1) changes the direction of English in a temporary wrapper. Both passes also compile the registered Arabic resources.
 
-Still required for Arabic: fix the upstream `InvalidPath` message described below, register the language with its translated custom messages, and inspect installation and removal on a disposable Windows machine. Check mixed names, keyboard focus, multiline presets, task selection after going back, long drive and UNC paths, and recovery errors at several DPI settings.
+The [Arabic override](../../installer/inno/Arabic.isl) corrects `InvalidPath` after Inno loads its standard Arabic messages. Inspect installation and removal on a disposable Windows machine before release. Check mixed names, keyboard focus, multiline presets, task selection after going back, long drive and UNC paths, and recovery errors at several DPI settings.
 
 ## Baseline findings at `e31dd45`
 
@@ -47,7 +47,7 @@ Still required for Arabic: fix the upstream `InvalidPath` message described belo
 | Placement and interaction | [bar.rs](../../src/app/bar.rs) reserves icon space on the left. [manager.rs](../../src/app/manager.rs) places row actions on the right. [overview.rs](../../src/app/overview.rs) maps left to the previous index and right to the next. [menu.rs](../../src/app/menu.rs) opens popups without an explicit RTL layout. | Mirror logical positions and reading order consistently in bars, settings, menus, the palette, Mission Control and [switcher.rs](../../src/app/switcher.rs). Use the same rectangles for drawing, hit testing, drag targets, focus and accessibility. A paint-only flip could close the wrong window. Keep actual monitor positions, physical edges, explicit left/right movement, window previews and keyboard identifiers unchanged. |
 | Wrapping and clipping | In [manager.rs](../../src/app/manager.rs), `wrapped` uses fixed-height lines and `lines_of` can split an overlong word at a scalar boundary. [pages.rs](../../src/app/pages.rs) shortens paths and labels by character count. This can separate marks and bases, clip tall marks or obscure the important end of a path. | Resolve paragraph direction before line breaks. Wrap and elide at cluster boundaries, preserve path endings, use actual font ascent and descent and allow safety notices to grow. Check both regular and bold text at small and large scale factors. |
 
-## Existing support and remaining work
+## Baseline recommendations at `e31dd45`
 
 - **Numbers.** `Plural::Arabic` in [text.rs](../../src/model/text.rs) agrees with [CLDR cardinal rules](https://github.com/unicode-org/cldr-json/blob/main/cldr-json/cldr-core/supplemental/plurals.json) for all nonnegative integer inputs. Exactly 0, 1 and 2 select `zero`, `one` and `two`. Otherwise the last two digits select `few` for 3–10, `many` for 11–99 and `other` for 00–02. The validator allows implicit numbers in the three singleton forms. Keep all other placeholders. Messages such as `mission-control.tabs-visible` and `workspaces.split.row` use plain counts. Use invariant labels there. If a sentence requires agreement, introduce a counted source message in a separate engine change. Have a Modern Standard Arabic reviewer check dual forms, case and gender in context.
 - **Search.** [command.rs](../../src/model/command.rs) combines translated keywords with English words and titles. [palette.rs](../../src/app/palette.rs) also supplies command identifiers. [search.rs](../../src/model/search.rs) uses Unicode letters and digits, so exact unvocalized Arabic words and prefixes can match. Its accent folding is Latin-specific. Start with unvocalized keywords. Matching optional vowel signs, tatweel and common alef variants is a useful enhancement after testing relevance. Limit normalization to search indexes and queries. The input caret remains a blocker even if matching succeeds.
@@ -55,7 +55,7 @@ Still required for Arabic: fix the upstream `InvalidPath` message described belo
 - **Markdown.** UTF-8 guides can be translated independently. Use Arabic-first paragraphs and unvocalized headings, keep code and commands in LTR spans or fenced blocks, and check mixed tables, numbered lists and the README language line in both GitHub and an offline viewer. [The anchor test](../../tests/locales.rs) has a limited extra list of combining marks. Compare actual rendered anchors with generated links, especially for vocalized headings. Do not change validation to accept broken links.
 - **Optional polish.** A dedicated Arabic typeface is only needed if the existing fallback fails readability or coverage checks. Localized display digits, extra search variants and decorative icon changes can wait. Accurate bidirectional order, legible safety instructions and input that agrees with the visible controls cannot.
 
-## Acceptance scenarios for a future implementation
+## Acceptance scenarios before release
 
 1. Test 0, 1, 2, 3, 10, 11, 99, 100, 101, 102, 103, 110, 111 and 200 with all six forms and missing-placeholder negatives. Exercise unvocalized and vocalized Arabic terms, English aliases and command IDs in search. Compare machine-readable output across languages.
 2. On isolated test windows switch English → Arabic → Czech without restarting, on both English and Arabic Windows. At 100%, 150% and 200% DPI in both themes inspect joined letters, lam-alef, combining marks, punctuation, paired brackets, drive and UNC paths, and mixed Arabic and Latin names. Type and erase queries and rename tabs. Verify caret position, focus, selection, clipping and spoken order.

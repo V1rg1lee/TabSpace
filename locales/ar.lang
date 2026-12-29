@@ -1,0 +1,2785 @@
+# العربية. How to translate: TRANSLATING.md
+@format = 1
+@code = ar
+@name = العربية
+@plural = arabic
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = رجوع
+# Cancel
+common.cancel = إلغاء
+# Enter or click to change it
+common.click-to-change = اضغط على Enter أو انقر للتغيير
+# Close
+common.close = إغلاق
+# {list}, {next}
+common.list = {list}، {next}
+# Name
+common.name = الاسم
+# None
+common.none = بلا
+# Nothing found
+common.nothing-found = لم يتم العثور على نتائج
+# Nothing matches.
+common.nothing-matches = لا توجد نتائج مطابقة.
+# Off
+common.off = إيقاف
+# Open an application first if it is not in the list.
+common.open-first = افتح التطبيق أولًا إن لم تجده في القائمة.
+# off
+common.spoken.off = متوقف
+# on
+common.spoken.on = مفعّل
+# There is none.
+common.there-is-none = لا يوجد.
+# Try again
+common.try-again = إعادة المحاولة
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = برنامج…
+# Add open windows…
+menu.add-open-windows = إضافة نوافذ مفتوحة…
+# Allow {application} again
+menu.allow-again = السماح مجددًا بتجميع نوافذ {application}
+# Animations
+menu.animations = الحركات
+# At startup, send groups back to their Space
+menu.back-to-spaces = إعادة المجموعات إلى مساحاتها عند بدء التشغيل
+# Tab bars
+menu.bars = أشرطة علامات التبويب
+# Close several windows
+menu.close-several = إغلاق عدة نوافذ
+# The tabs above
+menu.close.above = علامات التبويب أعلاه
+# The tabs below
+menu.close.below = علامات التبويب أدناه
+# The tabs to the left
+menu.close.left = علامات التبويب على اليسار
+# The other tabs
+menu.close.others = علامات التبويب الأخرى
+# The tabs to the right
+menu.close.right = علامات التبويب على اليمين
+# Excluded applications
+menu.excluded = التطبيقات المستبعدة
+# None. Right-click a tab to add one.
+menu.excluded-none = لا توجد تطبيقات مستبعدة. انقر بزر الماوس الأيمن على علامة تبويب لإضافة تطبيق.
+# Go with a group moved to another Space
+menu.follow-group = الانتقال مع المجموعة عند نقلها إلى مساحة أخرى
+# Add windows to the group…
+menu.group.add-windows = إضافة نوافذ إلى المجموعة…
+# Dissolve the group
+menu.group.dissolve = فك تجميع النوافذ
+# Look of the group
+menu.group.look = مظهر المجموعة
+# Merge the group into
+menu.group.merge = دمج المجموعة في
+# Name the group…
+menu.group.name = تسمية المجموعة…
+# Keep the group on top
+menu.group.on-top = إبقاء المجموعة في المقدمة
+# Open in the group
+menu.group.open-in = فتح في المجموعة
+# Rename the group…
+menu.group.rename = إعادة تسمية المجموعة…
+# Sort the tabs
+menu.group.sort = فرز علامات التبويب
+# Move the group to Space
+menu.group.to-space = نقل المجموعة إلى مساحة
+# Corners, edges and gestures…
+menu.inputs = الزوايا والحواف والإيماءات…
+# Switcher and Windows…
+menu.integration = مبدّل النوافذ وWindows…
+# Language…
+menu.language = اللغة…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = مجموعة جديدة
+# New group with other windows…
+menu.move.new-group-with = إنشاء مجموعة مع نوافذ أخرى…
+# New Space
+menu.move.new-space = مساحة جديدة
+# Space
+menu.move.space = مساحة
+# Never group {application}
+menu.never-group = عدم تجميع نوافذ {application} مطلقًا
+# New group…
+menu.new-group = مجموعة جديدة…
+# Virtual desktops do not respond
+menu.no-answer = أسطح المكتب الافتراضية لا تستجيب
+# One button in the taskbar
+menu.one-taskbar-button = زر واحد على شريط المهام
+# Open a new window of
+menu.open-new-window-of = فتح نافذة جديدة من
+# Pause the automatic rules
+menu.pause-rules = إيقاف القواعد التلقائية مؤقتًا
+# Preview tabs under the pointer
+menu.previews = معاينة علامات التبويب عند تمرير المؤشر
+# Restore everything and quit
+menu.quit = استعادة الكل والخروج
+# At startup, restore groups
+menu.regroup = استعادة المجموعات عند بدء التشغيل
+# With the same applications
+menu.regroup.applications = مع التطبيقات نفسها
+# Never
+menu.regroup.never = أبدًا
+# Only if the windows are still open
+menu.regroup.same-windows = فقط إذا كانت النوافذ لا تزال مفتوحة
+# Restore the last dissolved group
+menu.restore-dissolved = استعادة آخر مجموعة فُك تجميعها
+# Automatic rules…
+menu.rules = القواعد التلقائية…
+# Spaces of the screens…
+menu.screen-spaces = مساحات الشاشات…
+# On the screen of the active window
+menu.screen.active = على شاشة النافذة النشطة
+# On the screen of the pointer
+menu.screen.pointer = على الشاشة التي يوجد بها المؤشر
+# Keyboard shortcuts…
+menu.shortcuts = اختصارات لوحة المفاتيح…
+# Show every window of the Spaces
+menu.show-every-window = إظهار كل نوافذ المساحات
+# Spaces…
+menu.spaces = المساحات…
+# Spaces
+menu.spaces-options = المساحات
+# Split view
+menu.split = العرض المقسم
+# Side by side
+menu.split.across = جنبًا إلى جنب
+# Side by side with
+menu.split.across-with = جنبًا إلى جنب مع
+# Show one tab at a time
+menu.split.close = إظهار علامة تبويب واحدة في كل مرة
+# One above the other
+menu.split.down = بعضها فوق بعض
+# Same size for all
+menu.split.equal = توحيد أحجام الأجزاء
+# Expand the pane in use
+menu.split.expand = توسيع الجزء النشط
+# Hide this pane
+menu.split.hide-pane = إخفاء هذا الجزء
+# Show another tab beside
+menu.split.show-beside = إظهار علامة تبويب أخرى بجانب
+# Show this tab too
+menu.split.show-too = إظهار علامة التبويب هذه أيضًا
+# Swap the panes
+menu.split.swap = تبديل مواضع الأجزاء
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[zero] = لا توجد علامات تبويب لعرضها
+menu.split.these-across[one] = عرض علامة التبويب هذه بجانب بقية العلامات
+menu.split.these-across[two] = عرض علامتي التبويب جنبًا إلى جنب
+menu.split.these-across[few] = عرض {n} علامات تبويب جنبًا إلى جنب
+menu.split.these-across[many] = عرض {n} علامة تبويب جنبًا إلى جنب
+menu.split.these-across[other] = عرض {n} علامة تبويب جنبًا إلى جنب
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[zero] = لا توجد علامات تبويب لعرضها
+menu.split.these-down[one] = عرض علامة التبويب هذه فوق بقية العلامات
+menu.split.these-down[two] = عرض علامتي التبويب إحداهما فوق الأخرى
+menu.split.these-down[few] = عرض {n} علامات تبويب بعضها فوق بعض
+menu.split.these-down[many] = عرض {n} علامة تبويب بعضها فوق بعض
+menu.split.these-down[other] = عرض {n} علامة تبويب بعضها فوق بعض
+# With {tab}:
+menu.split.with = مع {tab}:
+# Start with Windows
+menu.startup = بدء التشغيل مع Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = بدء التشغيل مع Windows معطّل في إعدادات Windows
+# Windows refused to change what starts with it.
+menu.startup-refused = لم يسمح Windows بتغيير برامج بدء التشغيل.
+# Stop waiting for missing windows
+menu.stop-waiting = التوقف عن انتظار النوافذ المفقودة
+# Switcher…
+menu.switcher = مبدّل النوافذ…
+# Close this window
+# Close these {n} windows
+menu.tab.close[zero] = لا توجد نوافذ لإغلاقها
+menu.tab.close[one] = إغلاق هذه النافذة
+menu.tab.close[two] = إغلاق هاتين النافذتين
+menu.tab.close[few] = إغلاق {n} نوافذ
+menu.tab.close[many] = إغلاق {n} نافذة
+menu.tab.close[other] = إغلاق {n} نافذة
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[zero] = لا توجد نوافذ لفصلها
+menu.tab.detach[one] = فصل هذه النافذة
+menu.tab.detach[two] = فصل هاتين النافذتين
+menu.tab.detach[few] = فصل {n} نوافذ
+menu.tab.detach[many] = فصل {n} نافذة
+menu.tab.detach[other] = فصل {n} نافذة
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[zero] = لا توجد علامات تبويب لنقلها
+menu.tab.move-to[one] = نقل علامة التبويب هذه إلى
+menu.tab.move-to[two] = نقل علامتي التبويب إلى
+menu.tab.move-to[few] = نقل {n} علامات تبويب إلى
+menu.tab.move-to[many] = نقل {n} علامة تبويب إلى
+menu.tab.move-to[other] = نقل {n} علامة تبويب إلى
+# Name this tab…
+menu.tab.name = تسمية علامة التبويب…
+# Show the title of the window again
+menu.tab.own-title = إظهار عنوان النافذة مجددًا
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[zero] = لا توجد علامات تبويب لتثبيتها
+menu.tab.pin[one] = تثبيت علامة التبويب هذه
+menu.tab.pin[two] = تثبيت علامتي التبويب
+menu.tab.pin[few] = تثبيت {n} علامات تبويب
+menu.tab.pin[many] = تثبيت {n} علامة تبويب
+menu.tab.pin[other] = تثبيت {n} علامة تبويب
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[zero] = لا توجد علامات تبويب لإلغاء تثبيتها
+menu.tab.unpin[one] = إلغاء تثبيت علامة التبويب هذه
+menu.tab.unpin[two] = إلغاء تثبيت علامتي التبويب
+menu.tab.unpin[few] = إلغاء تثبيت {n} علامات تبويب
+menu.tab.unpin[many] = إلغاء تثبيت {n} علامة تبويب
+menu.tab.unpin[other] = إلغاء تثبيت {n} علامة تبويب
+# All the tabs of {application}
+menu.tabs-of = كل علامات تبويب {application}
+# Theme
+menu.theme = النسق
+# Dark
+menu.theme.dark = داكن
+# Light
+menu.theme.light = فاتح
+# Same as Windows
+menu.theme.system = مثل Windows
+# this application
+menu.this-application = هذا التطبيق
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = استخدام اختصارات لوحة المفاتيح
+# Applications of the workspaces
+menu.workspace-applications = تطبيقات بيئات العمل
+# Workspaces…
+menu.workspaces = بيئات العمل…
+# After the last tab, go to the first
+menu.wrap = العودة إلى علامة التبويب الأولى بعد الأخيرة
+
+# Look of the tab bars.
+# Color
+look.color = اللون
+# None
+look.color.none = بلا لون
+# Close button
+look.cross = زر الإغلاق
+# On the active tab and under the pointer
+look.cross.active = على علامة التبويب النشطة وعند تمرير المؤشر
+# Under the pointer only
+look.cross.hover = عند تمرير المؤشر فقط
+# Never
+look.cross.never = أبدًا
+# Hide the bar
+look.hide = إخفاء الشريط
+# Hide until the pointer comes
+look.hide-until-pointer = إخفاء حتى تمرير المؤشر
+# Until the pointer comes
+look.hide.always = حتى تمرير المؤشر
+# Never
+look.hide.never = أبدًا
+# Icon
+look.icon = الأيقونة
+# The application in front
+look.icon.active = التطبيق في المقدمة
+# Choose a file…
+look.icon.file = اختيار ملف…
+# None
+look.icon.none = بلا أيقونة
+# Same as the other bars
+look.same = مثل بقية الأشرطة
+# Place of the bar
+look.side = موضع الشريط
+# At the bottom
+look.side.bottom = أسفل
+# On the left
+look.side.left = يسار
+# On the right
+look.side.right = يمين
+# On top
+look.side.top = أعلى
+# Size of the bar
+look.size = حجم الشريط
+# Compact
+look.size.compact = مضغوط
+# Icons only
+look.size.icons = أيقونات فقط
+# Normal
+look.size.normal = عادي
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = علامة التبويب التالية
+# Goes to the tab on the right, or below.
+command.tabs.next.about = ينتقل إلى العلامة التالية في الشريط، أو التي تحتها في الشريط العمودي.
+# switch forward
+command.tabs.next.words = تبديل تقدم التالي
+# Previous tab
+command.tabs.previous.title = علامة التبويب السابقة
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = ينتقل إلى العلامة السابقة في الشريط، أو التي فوقها في الشريط العمودي.
+# switch back
+command.tabs.previous.words = تبديل رجوع السابق
+# Last used tab
+command.tabs.last-used.title = آخر علامة تبويب مستخدمة
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = يعود إلى علامة التبويب التي استخدمتها قبل الحالية.
+# recent toggle
+command.tabs.last-used.words = أخيرة حديثة تبديل
+# Go to tab number
+command.tabs.go-to.title = الانتقال إلى علامة تبويب برقمها
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = ينتقل إلى علامة تبويب في هذه المجموعة حسب ترتيبها.
+# index position
+command.tabs.go-to.words = رقم موضع ترتيب
+# Go to a tab
+command.tabs.activate.title = الانتقال إلى علامة تبويب
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = ينتقل إلى علامة تبويب في أي مجموعة وأي مساحة.
+# find window switch
+command.tabs.activate.words = بحث نافذة تبديل
+# Move the tab right
+command.tabs.move-right.title = نقل علامة التبويب يمينًا
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = يبدّل موضعها مع العلامة التي على يمينها أو أسفلها.
+# reorder down
+command.tabs.move-right.words = ترتيب يمين أسفل
+# Move the tab left
+command.tabs.move-left.title = نقل علامة التبويب يسارًا
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = يبدّل موضعها مع العلامة التي على يسارها أو أعلاها.
+# reorder up
+command.tabs.move-left.words = ترتيب يسار أعلى
+# List the tabs
+command.tabs.show-list.title = سرد علامات التبويب
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = يفتح قائمة علامات التبويب في هذه المجموعة.
+# menu all
+command.tabs.show-list.words = قائمة الكل
+# Menu of the tab
+command.tabs.show-menu.title = قائمة علامة التبويب
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = يفتح قائمة علامة التبويب النشطة.
+# context
+command.tabs.show-menu.words = سياق خيارات
+# Name the tab
+command.tabs.rename.title = تسمية علامة التبويب
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = يمنح علامة التبويب اسمًا خاصًا مع الإبقاء على عنوان النافذة.
+# title label rename
+command.tabs.rename.words = عنوان اسم إعادة تسمية
+# Pin or unpin the tab
+command.tabs.pin.title = تثبيت علامة التبويب أو إلغاء تثبيتها
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = تبقى العلامة المثبتة في بداية الشريط وتظهر أيقونتها فقط.
+# keep unpin
+command.tabs.pin.words = إبقاء إلغاء تثبيت
+# Color the tab
+command.tabs.color.title = تلوين علامة التبويب
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = يعيّن لونًا للعلامة الحالية أو العلامات المحددة.
+# tint
+command.tabs.color.words = لون تمييز
+# Sort the tabs
+command.tabs.sort.title = فرز علامات التبويب
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = يفرز علامات المجموعة مرة واحدة. تبقى العلامات المثبتة في البداية.
+# order arrange
+command.tabs.sort.words = ترتيب تنظيم
+# New group with the chosen tabs
+command.tabs.new-group.title = إنشاء مجموعة من علامات التبويب المحددة
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = يفصل العلامات المحددة معًا عن هذه المجموعة.
+# split selected extract
+command.tabs.new-group.words = فصل استخراج تحديد
+# Move the tab to a group
+command.tabs.move-to-group.title = نقل علامة التبويب إلى مجموعة
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = ينقل العلامة الحالية أو العلامات المحددة إلى مجموعة أخرى في هذه المساحة.
+# transfer send selected
+command.tabs.move-to-group.words = إرسال تحويل تحديد
+# Move the tab to a Space
+command.tabs.move-to-space.title = نقل علامة التبويب إلى مساحة
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = ينقل العلامة الحالية أو العلامات المحددة إلى مساحة أخرى.
+# transfer send selected desktop
+command.tabs.move-to-space.words = إرسال تحويل تحديد سطح مكتب
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = نقل علامة التبويب إلى مساحة جديدة
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = ينشئ مساحة وينقل إليها العلامة الحالية أو العلامات المحددة.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = إرسال تحديد سطح مكتب إنشاء
+# Detach the tab
+command.tabs.detach.title = فصل علامة التبويب
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = يعيد العلامة الحالية أو العلامات المحددة إلى نوافذ مستقلة.
+# ungroup remove selected
+command.tabs.detach.words = فك تجميع إزالة تحديد
+# Close the window
+command.tabs.close.title = إغلاق النافذة
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = يطلب من التطبيق إغلاق النافذة. قد يسألك التطبيق إن كنت تريد الحفظ.
+# exit
+command.tabs.close.words = خروج إنهاء
+# Close the chosen tabs
+command.tabs.close-selected.title = إغلاق علامات التبويب المحددة
+# Asks each chosen window to close.
+command.tabs.close-selected.about = يطلب إغلاق كل نافذة محددة.
+# exit
+command.tabs.close-selected.words = خروج إنهاء
+# Close the other tabs
+command.tabs.close-others.title = إغلاق علامات التبويب الأخرى
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = يطلب إغلاق النوافذ الأخرى في المجموعة باستثناء النوافذ المثبتة.
+# exit only
+command.tabs.close-others.words = خروج إبقاء الحالية فقط
+# New group
+command.groups.new.title = مجموعة جديدة
+# Opens the list of the windows that can be put together.
+command.groups.new.about = يفتح قائمة النوافذ التي يمكنك تجميعها.
+# create merge windows picker
+command.groups.new.words = إنشاء دمج نوافذ اختيار
+# Go to a group
+command.groups.activate.title = الانتقال إلى مجموعة
+# Brings a group to the front, in any Space.
+command.groups.activate.about = يجلب مجموعة إلى المقدمة من أي مساحة.
+# switch find
+command.groups.activate.words = تبديل بحث
+# Go to the last group
+command.groups.last-used.title = العودة إلى آخر مجموعة
+# Goes back to the group in use before this one.
+command.groups.last-used.about = يعود إلى المجموعة التي استخدمتها قبل الحالية.
+# previous recent back toggle
+command.groups.last-used.words = سابقة أخيرة رجوع تبديل
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = زر واحد للمجموعة على شريط المهام أو زر لكل نافذة
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = يسري على هذه المجموعة فقط، بصرف النظر عن الإعدادات العامة.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer دمج أزرار
+# Next group
+command.switcher.next-group.title = المجموعة التالية
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = يتنقل بين المجموعات بترتيب ثابت.
+# cycle forward
+command.switcher.next-group.words = تنقل تقدم التالي
+# Previous group
+command.switcher.previous-group.title = المجموعة السابقة
+# Goes through the groups the other way.
+command.switcher.previous-group.about = يتنقل بين المجموعات بالترتيب العكسي.
+# cycle back
+command.switcher.previous-group.words = تنقل رجوع السابق
+# Add windows to the group
+command.groups.add-windows.title = إضافة نوافذ إلى المجموعة
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = يفتح قائمة النوافذ التي يمكنك ضمها إلى هذه المجموعة.
+# picker
+command.groups.add-windows.words = اختيار ضم
+# Open an application in the group
+command.groups.open-application.title = فتح تطبيق في المجموعة
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = يشغّل تطبيقًا وتظهر نافذته في علامة تبويب.
+# launch start new plus
+command.groups.open-application.words = تشغيل بدء جديد إضافة
+# Name the group
+command.groups.rename.title = تسمية المجموعة
+# Gives this group a name.
+command.groups.rename.about = يعيّن اسمًا لهذه المجموعة.
+# title label rename
+command.groups.rename.words = عنوان اسم إعادة تسمية
+# Merge the group into another
+command.groups.merge.title = دمج المجموعة في مجموعة أخرى
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = ينقل كل علامات التبويب إلى مجموعة أخرى في هذه المساحة.
+# join combine
+command.groups.merge.words = ضم جمع توحيد
+# Move the group to a Space
+command.groups.move-to-space.title = نقل المجموعة إلى مساحة
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = ينقل المجموعة بأكملها إلى مساحة أخرى. إذا تعذّر نقل نافذة، تعود كل النوافذ.
+# transfer send desktop
+command.groups.move-to-space.words = إرسال تحويل سطح مكتب
+# Move the group to a new Space
+command.groups.move-to-new-space.title = نقل المجموعة إلى مساحة جديدة
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = ينشئ مساحة وينقل هذه المجموعة إليها.
+# transfer send desktop create
+command.groups.move-to-new-space.words = إرسال تحويل سطح مكتب إنشاء
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = تبديل إبقاء المجموعة في المقدمة
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = تبقى المجموعة فوق نوافذ التطبيقات الأخرى.
+# always pin above topmost
+command.groups.toggle-topmost.words = دائمًا تثبيت فوق
+# Color the group
+command.groups.color.title = تلوين المجموعة
+# Gives a color to this group.
+command.groups.color.about = يعيّن لونًا لهذه المجموعة.
+# tint
+command.groups.color.words = لون تمييز
+# Icon of the group
+command.groups.set-icon.title = أيقونة المجموعة
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = تظهر في الشريط ومبدّل النوافذ وMission Control ولوحة الأوامر وشريط المهام.
+# picture emblem logo
+command.groups.set-icon.words = صورة رمز شعار
+# Dissolve the group
+command.groups.dissolve.title = فك تجميع النوافذ
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = يعيد كل علامة تبويب إلى نافذة مستقلة دون إغلاق أي نافذة.
+# ungroup separate
+command.groups.dissolve.words = فصل تفكيك
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = استعادة آخر مجموعة فُك تجميعها
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = يعيد تجميع النوافذ التي لا تزال مفتوحة.
+# undo reform
+command.groups.restore-dissolved.words = تراجع تجميع استرجاع
+# Show two tabs side by side
+command.layout.split-left-right.title = عرض علامتي تبويب جنبًا إلى جنب
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = يعرض العلامة النشطة على اليسار والسابقة على اليمين، أو يعرض العلامات المحددة.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = عرض مقسم جزء أعمدة عمودي تجانب
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = عرض علامتي تبويب إحداهما فوق الأخرى
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = يعرض العلامة النشطة في الأعلى والسابقة في الأسفل، أو يعرض العلامات المحددة.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = عرض مقسم جزء صفوف أفقي تجانب
+# Show another tab beside
+command.layout.add-pane.title = إظهار علامة تبويب أخرى بجانب العلامات الظاهرة
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = يتيح اختيار علامة تبويب لعرضها بجانب العلامات الظاهرة.
+# split view pane companion second
+command.layout.add-pane.words = عرض مقسم جزء إضافي ثان
+# Hide this pane
+command.layout.remove-pane.title = إخفاء هذا الجزء
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = تبقى علامة التبويب في المجموعة وتشغل العلامات الأخرى مكانها.
+# split view remove
+command.layout.remove-pane.words = عرض مقسم إزالة
+# Show one tab at a time
+command.layout.close-split.title = إظهار علامة تبويب واحدة في كل مرة
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = ينهي العرض المقسم مع إبقاء كل العلامات في المجموعة.
+# split view pane end single unsplit
+command.layout.close-split.words = عرض مقسم جزء إنهاء مفرد إلغاء
+# Swap the panes
+command.layout.swap-panes.title = تبديل مواضع الأجزاء
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = يتبادل الجزء النشط والجزء التالي موضعيهما.
+# split view exchange
+command.layout.swap-panes.words = عرض مقسم تبادل
+# Give the panes the same size
+command.layout.equalize.title = توحيد أحجام الأجزاء
+# As a double click on a separator does.
+command.layout.equalize.about = له أثر النقر المزدوج على فاصل.
+# split view equal balance half
+command.layout.equalize.words = عرض مقسم تساوي توازن نصف
+# Turn the split view
+command.layout.rotate.title = تغيير اتجاه العرض المقسم
+# From side by side to one above the other, and back.
+command.layout.rotate.about = يبدّل بين عرض الأجزاء جنبًا إلى جنب وعرضها بعضها فوق بعض.
+# pane orientation direction flip
+command.layout.rotate.words = جزء اتجاه قلب تدوير
+# Next pane
+command.layout.focus-next.title = الجزء التالي
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = ينقل تركيز لوحة المفاتيح إلى علامة التبويب الظاهرة التالية.
+# split view focus switch
+command.layout.focus-next.words = عرض مقسم تركيز تبديل
+# Previous pane
+command.layout.focus-previous.title = الجزء السابق
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = ينقل تركيز لوحة المفاتيح إلى علامة التبويب الظاهرة السابقة.
+# split view focus switch
+command.layout.focus-previous.words = عرض مقسم تركيز تبديل
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = توسيع الجزء أو استعادة العرض المقسم
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = يشغل الجزء النشط كامل مساحة المجموعة مؤقتًا.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = تكبير ملء تركيز
+# Next Space
+command.spaces.next.title = المساحة التالية
+# Goes to the Space on the right.
+command.spaces.next.about = ينتقل إلى المساحة التي على اليمين.
+# desktop virtual switch
+command.spaces.next.words = سطح مكتب افتراضي تبديل
+# Previous Space
+command.spaces.previous.title = المساحة السابقة
+# Goes to the Space on the left.
+command.spaces.previous.about = ينتقل إلى المساحة التي على اليسار.
+# desktop virtual switch
+command.spaces.previous.words = سطح مكتب افتراضي تبديل
+# Go to a Space
+command.spaces.switch.title = الانتقال إلى مساحة
+# Goes to one Space.
+command.spaces.switch.about = ينتقل إلى مساحة تختارها.
+# desktop virtual
+command.spaces.switch.words = سطح مكتب افتراضي
+# New Space
+command.spaces.create.title = مساحة جديدة
+# Creates a Space and goes there.
+command.spaces.create.about = ينشئ مساحة وينتقل إليها.
+# desktop virtual add
+command.spaces.create.words = سطح مكتب افتراضي إضافة
+# Navigate the Spaces
+command.spaces.navigator.title = استعراض المساحات
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = يفتح قائمة مصغرة بالمساحات ومجموعاتها.
+# desktop virtual list
+command.spaces.navigator.words = سطح مكتب افتراضي قائمة
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = تخصيص مساحات مستقلة لكل شاشة
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = تتغير كل شاشة على حدة. تبقى أسطح مكتب Windows الافتراضية كما هي.
+# independent monitor display
+command.screen-spaces.enable.words = مستقلة شاشة عرض
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = إيقاف مساحات الشاشات
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = تعود كل النوافذ ويحتفظ TabSpace بالمساحات ومحتوياتها.
+# independent monitor display native
+command.screen-spaces.disable.words = مستقلة شاشة عرض أصلي
+# Next Space of the screen
+command.screen-spaces.next.title = المساحة التالية على الشاشة
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = تتغير هذه الشاشة وحدها ما لم تكن الشاشات مرتبطة.
+# independent monitor display switch right
+command.screen-spaces.next.words = مستقلة شاشة عرض تبديل يمين
+# Previous Space of the screen
+command.screen-spaces.previous.title = المساحة السابقة على الشاشة
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = تتغير هذه الشاشة وحدها ما لم تكن الشاشات مرتبطة.
+# independent monitor display switch left
+command.screen-spaces.previous.words = مستقلة شاشة عرض تبديل يسار
+# Go to a Space of a screen
+command.screen-spaces.switch.title = الانتقال إلى مساحة على إحدى الشاشات
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = تظهر المساحة على شاشتها وحدها وتبقى الشاشات الأخرى كما هي.
+# independent monitor display
+command.screen-spaces.switch.words = مستقلة شاشة عرض
+# New Space on the screen
+command.screen-spaces.create.title = مساحة جديدة على الشاشة
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = يضيف مساحة إلى هذه الشاشة ويعرضها.
+# independent monitor display add
+command.screen-spaces.create.words = مستقلة شاشة عرض إضافة
+# Name the Space of the screen
+command.screen-spaces.rename.title = تسمية مساحة الشاشة
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = يسمّي المساحة المعروضة على هذه الشاشة.
+# independent monitor display title label
+command.screen-spaces.rename.words = مستقلة شاشة عرض عنوان اسم
+# Remove a Space of a screen
+command.screen-spaces.remove.title = إزالة مساحة من شاشة
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = لا يمكن إزالة مساحة إلا إذا كانت فارغة وتبقى على الشاشة مساحة واحدة على الأقل.
+# independent monitor display delete close
+command.screen-spaces.remove.words = مستقلة شاشة عرض حذف إغلاق
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = نقل مساحة الشاشة إلى اليمين
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = يبدّل موضع المساحة المعروضة على هذه الشاشة مع المساحة التالية.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = مستقلة شاشة عرض ترتيب
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = نقل مساحة الشاشة إلى اليسار
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = يبدّل موضع المساحة المعروضة على هذه الشاشة مع المساحة السابقة.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = مستقلة شاشة عرض ترتيب
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = نقل المجموعة إلى مساحة على إحدى الشاشات
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = ينقل المجموعة بأكملها مع تخطيطها إلى تلك المساحة.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = مستقلة شاشة عرض إرسال نقل
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = نقل النافذة إلى مساحة على إحدى الشاشات
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = ينقل النافذة النشطة مع مجموعتها إن وجدت.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = مستقلة شاشة عرض إرسال نقل تطبيق
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = تثبيت النافذة في كل المساحات أو إلغاء تثبيتها
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = تبقى النافذة النشطة أو مجموعتها ظاهرة عند تبديل المساحة على شاشتها.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = مستقلة شاشة عرض تثبيت الكل ظاهرة دائمًا
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = ربط الشاشات أو إلغاء ربطها
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = عند الربط، تنتقل كل الشاشات معًا إلى المساحة ذات الترتيب نفسه.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = مستقلة شاشة عرض معًا
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = إعادة المساحات إلى شاشتها
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = يعيد المساحات من الشاشة الرئيسية إلى شاشتها الأصلية بعد إعادة توصيلها.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = مستقلة شاشة عرض توصيل استعادة
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = التبديل بين ملء الشاشة والعرض السابق
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = ينتقل إلى مساحة تطبيق يعمل في وضع ملء الشاشة، مثل جهاز ظاهري، أو يعود إلى المساحة السابقة.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = مستقلة شاشة عرض جهاز ظاهري افتراضي vm مضيف ضيف مراقب أجهزة بعيد فيلم فيديو ملء
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = إظهار كل نوافذ المساحات
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = يعيد كل النوافذ الموجودة في المساحات الأخرى حتى تبدّل المساحة على إحدى الشاشات.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = مستقلة شاشة عرض طوارئ مفقودة استرداد
+# Spaces of the screens
+command.settings.screen-spaces.title = مساحات الشاشات
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = يحدد ما ينتمي إلى المساحات والشاشة التي تنطبق عليها الأوامر.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = مستقلة شاشة عرض خيارات تفضيلات
+# Workspaces
+command.workspaces.manage.title = بيئات العمل
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = يفتح قائمة بيئات العمل المحفوظة.
+# manager profiles
+command.workspaces.manage.words = إدارة ملفات تعريف
+# Save a workspace
+command.workspaces.save.title = حفظ بيئة عمل
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = يتيح حفظ هذه المساحة وحدها أو عدة مساحات.
+# profile store remember
+command.workspaces.save.words = ملف تعريف تخزين تذكر
+# Open a workspace…
+command.workspaces.preview.title = فتح بيئة عمل…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = يعرض ما سينقله ويشغّله وينشئه، وينتظر موافقتك قبل التنفيذ.
+# profile launch start
+command.workspaces.preview.words = ملف تعريف تشغيل بدء
+# Restore a workspace
+command.workspaces.restore.title = استعادة بيئة عمل
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = يعيد النوافذ المفتوحة إلى مواضعها فورًا دون تشغيل تطبيقات أو إنشاء مساحات.
+# profile regroup
+command.workspaces.restore.words = ملف تعريف تجميع
+# Stop the restoration
+command.workspaces.cancel.title = إيقاف الاستعادة
+# Stops the restoration under way.
+command.workspaces.cancel.about = يوقف عملية الاستعادة الجارية.
+# abort
+command.workspaces.cancel.words = إلغاء
+# Undo the last restoration
+command.workspaces.undo.title = التراجع عن آخر استعادة
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = يعيد النوافذ إلى مواضعها قبل الاستعادة.
+# back revert
+command.workspaces.undo.words = رجوع تراجع
+# Automatic rules
+command.workspaces.rules.title = القواعد التلقائية
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = يفتح قواعد فرز النوافذ الجديدة.
+# automation
+command.workspaces.rules.words = أتمتة
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = إيقاف القواعد التلقائية مؤقتًا أو استئنافها
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = تبقى النوافذ الجديدة كما هي أثناء توقف القواعد.
+# automation stop
+command.workspaces.pause-rules.words = أتمتة إيقاف
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = يعرض كل المساحات والمجموعات والنوافذ.
+# overview expose search
+command.mission-control.open.words = نظرة عامة كشف بحث
+# Command palette
+command.palette.open.title = لوحة الأوامر
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = يبحث عن الأوامر وعلامات التبويب والمجموعات والمساحات وبيئات العمل.
+# search find run
+command.palette.open.words = بحث العثور تشغيل
+# Switcher
+command.switcher.open.title = مبدّل النوافذ
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = ينتقل إلى مجموعة أو نافذة بدءًا بالأحدث استخدامًا.
+# alt tab recent windows
+command.switcher.open.words = alt tab نوافذ حديثة
+# Minimize the group
+command.windows.minimize-group.title = تصغير المجموعة
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = يصغّر المجموعة بكل علامات تبويبها.
+# hide
+command.windows.minimize-group.words = إخفاء
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = تكبير المجموعة أو استعادتها
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = تملأ المجموعة الشاشة أو تعود إلى حجمها السابق.
+# full size
+command.windows.toggle-maximized.words = حجم كامل
+# Show the desktop
+command.windows.show-desktop.title = إظهار سطح المكتب
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = يعمل مثل Win+D. كرّر الأمر لإعادة النوافذ.
+# minimize all
+command.windows.show-desktop.words = تصغير الكل
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = تبديل العرض العمودي لعلامات التبويب
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = تنتقل علامات تبويب المجموعة إلى اليسار أو تعود إلى جانبها المعتاد.
+# side column
+command.appearance.toggle-vertical-tabs.words = جانب عمود
+# Side of the tabs
+command.appearance.bar-side.title = موضع علامات التبويب
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = يحدد الجانب الذي تظهر فيه علامات تبويب المجموعة.
+# position vertical
+command.appearance.bar-side.words = موضع عمودي
+# Size of the tabs
+command.appearance.bar-size.title = حجم علامات التبويب
+# Size of the tabs of this group.
+command.appearance.bar-size.about = يحدد حجم علامات تبويب المجموعة.
+# density compact
+command.appearance.bar-size.words = كثافة مضغوط
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = تبديل إخفاء علامات التبويب
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = تختفي علامات تبويب المجموعة حتى تقرّب المؤشر منها.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = إخفاء تلقائي
+# Show the hidden tabs
+command.appearance.show-tabs.title = إظهار علامات التبويب المخفية
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = يُظهر علامات التبويب التي تختفي تلقائيًا حتى تنتهي من استخدامها.
+# reveal bar
+command.appearance.show-tabs.words = كشف شريط
+# Theme
+command.appearance.theme.title = النسق
+# Colors of TabSpace.
+command.appearance.theme.about = يحدد ألوان TabSpace.
+# dark light mode
+command.appearance.theme.words = داكن فاتح وضع
+# Keyboard shortcuts
+command.settings.shortcuts.title = اختصارات لوحة المفاتيح
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = يسرد الأوامر واختصاراتها ويتيح تغيير الاختصارات.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = مفاتيح اختصار تعيين خيارات تفضيلات
+# Corners, edges and gestures
+command.settings.inputs.title = الزوايا والحواف والإيماءات
+# Chooses what the mouse can start.
+command.settings.inputs.about = يحدد ما يمكنك تشغيله بالماوس.
+# mouse hot options preferences
+command.settings.inputs.words = ماوس نشطة خيارات تفضيلات
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = إيقاف الزوايا والحواف والإيماءات مؤقتًا أو استئنافها
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = تتوقف حتى تستأنفها أو تعيد تشغيل TabSpace.
+# mouse stop suspend
+command.settings.pause-inputs.words = ماوس إيقاف تعليق
+# Switcher and Windows
+command.settings.integration.title = مبدّل النوافذ وWindows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = يضبط مبدّل النوافذ ويحدد وظائف Windows التي يتولاها TabSpace.
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab شريط المهام خيارات تفضيلات
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = إسناد Alt+Tab إلى TabSpace أو إعادته إلى Windows
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = عندما يتولى TabSpace الاختصار Alt+Tab، يتنقل بين المجموعات.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = مبدّل لوحة مفاتيح استبدال
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = زر في شريط المهام لكل مجموعة أو لكل نافذة
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = يسري على كل مجموعة لم تختر لها إعدادًا خاصًا.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = مستكشف تجميع دمج
+# Give everything back to Windows
+command.settings.reset-integration.title = إعادة التحكم الكامل إلى Windows
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = يعود Alt+Tab وشريط المهام والمساحات إلى ما كانت عليه قبل استخدام TabSpace. تبقى المجموعات وبيئات العمل.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = تعطيل إيقاف شريط المهام alt tab
+# Forget the recent commands
+command.application.forget-recent.title = مسح الأوامر الأخيرة
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = يفرغ قائمة الأوامر المستخدمة مؤخرًا في لوحة الأوامر.
+# clear history privacy
+command.application.forget-recent.words = مسح محفوظات خصوصية
+# Restore everything and quit
+command.application.quit.title = استعادة الكل والخروج
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = تعود كل نافذة إلى موضعها دون إغلاق أي نافذة.
+# exit stop
+command.application.quit.words = خروج إيقاف
+# Language
+command.settings.language.title = اللغة
+# Chooses the language of TabSpace.
+command.settings.language.about = يحدد لغة TabSpace.
+# translation locale english options preferences
+command.settings.language.words = ترجمة لغة عربية إنجليزية خيارات تفضيلات
+
+# Categories of the commands.
+# Appearance
+category.appearance = المظهر
+# Application
+category.application = التطبيق
+# Groups
+category.groups = المجموعات
+# Layout
+category.layout = التخطيط
+# Navigation
+category.navigation = التنقل
+# Settings
+category.settings = الإعدادات
+# Spaces
+category.spaces = المساحات
+# Tabs
+category.tabs = علامات التبويب
+# Windows
+category.windows = النوافذ
+# Workspaces
+category.workspaces = بيئات العمل
+
+# Choices given by a command.
+# Blue
+choice.color.blue = أزرق
+# Green
+choice.color.green = أخضر
+# No color
+choice.color.none = بلا لون
+# Orange
+choice.color.orange = برتقالي
+# Pink
+choice.color.pink = وردي
+# Purple
+choice.color.purple = أرجواني
+# Red
+choice.color.red = أحمر
+# Teal
+choice.color.teal = أخضر مزرق
+# Yellow
+choice.color.yellow = أصفر
+# The application in front
+choice.icon.active = التطبيق في المقدمة
+# The present application, whichever is in front
+choice.icon.application = التطبيق الموجود في المقدمة أيًا كان
+# Code
+choice.icon.code = برمجة
+# An icon file…
+choice.icon.file = ملف أيقونة…
+# Files
+choice.icon.files = ملفات
+# Game
+choice.icon.game = ألعاب
+# Home
+choice.icon.home = المنزل
+# Mail
+choice.icon.mail = بريد
+# Music
+choice.icon.music = موسيقى
+# No icon
+choice.icon.none = بلا أيقونة
+# Star
+choice.icon.star = نجمة
+# Study
+choice.icon.study = دراسة
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = الويب
+# Work
+choice.icon.work = عمل
+# At the bottom
+choice.side.bottom = في الأسفل
+# Same as the other bars
+choice.side.default = مثل بقية الأشرطة
+# On the left
+choice.side.left = على اليسار
+# On the right
+choice.side.right = على اليمين
+# On top
+choice.side.top = في الأعلى
+# Compact
+choice.size.compact = مضغوط
+# Same as the other bars
+choice.size.default = مثل بقية الأشرطة
+# Icons only
+choice.size.icons = أيقونات فقط
+# Normal
+choice.size.normal = عادي
+# By application
+choice.sort.application = حسب التطبيق
+# By application, from Z to A
+choice.sort.application-down = حسب التطبيق بترتيب أبجدي عكسي
+# By name
+choice.sort.name = حسب الاسم
+# By name, from Z to A
+choice.sort.name-down = حسب الاسم بترتيب أبجدي عكسي
+# Last used first
+choice.sort.use = الأحدث استخدامًا أولًا
+# Last used last
+choice.sort.use-down = الأحدث استخدامًا أخيرًا
+# Dark
+choice.theme.dark = داكن
+# Light
+choice.theme.light = فاتح
+# Same as Windows
+choice.theme.system = مثل Windows
+
+# What a command acts on.
+# application
+target.application = تطبيق
+# choice
+target.choice = خيار
+# group
+target.group = مجموعة
+# tab number
+target.place = رقم علامة التبويب
+# Space
+target.space = مساحة
+# tab
+target.tab = علامة تبويب
+# workspace
+target.workspace = بيئة عمل
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = اختر تطبيقًا أولًا.
+# This application is not one of those offered.
+choose.application-not-offered = هذا التطبيق غير مدرج ضمن الخيارات المتاحة.
+# An application must be chosen first.
+choose.first.application = اختر تطبيقًا أولًا.
+# A choice must be chosen first.
+choose.first.choice = حدد أحد الخيارات أولًا.
+# A group must be chosen first.
+choose.first.group = اختر مجموعة أولًا.
+# A tab number must be chosen first.
+choose.first.place = اختر رقم علامة تبويب أولًا.
+# A Space must be chosen first.
+choose.first.space = اختر مساحة أولًا.
+# A tab must be chosen first.
+choose.first.tab = اختر علامة تبويب أولًا.
+# A workspace must be chosen first.
+choose.first.workspace = اختر بيئة عمل أولًا.
+# A group must be chosen first.
+choose.group-first = اختر مجموعة أولًا.
+# Something must be chosen first.
+choose.something-first = حدد عنصرًا أولًا.
+# A Space must be chosen first.
+choose.space-first = اختر مساحة أولًا.
+# A tab must be chosen first.
+choose.tab-first = اختر علامة تبويب أولًا.
+# The number of a tab must be given.
+choose.tab-number = أدخل رقم علامة التبويب.
+# Which application?
+choose.which.application = أي تطبيق؟
+# Which choice?
+choose.which.choice = أي خيار؟
+# Which group?
+choose.which.group = أي مجموعة؟
+# Which tab number?
+choose.which.place = ما رقم علامة التبويب؟
+# Which Space?
+choose.which.space = أي مساحة؟
+# Which tab?
+choose.which.tab = أي علامة تبويب؟
+# Which workspace?
+choose.which.workspace = أي بيئة عمل؟
+# A workspace must be chosen first.
+choose.workspace-first = اختر بيئة عمل أولًا.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[zero] = لا تطبيقات
+count.applications[one] = تطبيق واحد
+count.applications[two] = تطبيقان
+count.applications[few] = {n} تطبيقات
+count.applications[many] = {n} تطبيقًا
+count.applications[other] = {n} تطبيق
+# {n} group
+# {n} groups
+count.groups[zero] = لا مجموعات
+count.groups[one] = مجموعة واحدة
+count.groups[two] = مجموعتان
+count.groups[few] = {n} مجموعات
+count.groups[many] = {n} مجموعة
+count.groups[other] = {n} مجموعة
+# {n} Space
+# {n} Spaces
+count.spaces[zero] = لا مساحات
+count.spaces[one] = مساحة واحدة
+count.spaces[two] = مساحتان
+count.spaces[few] = {n} مساحات
+count.spaces[many] = {n} مساحة
+count.spaces[other] = {n} مساحة
+# {n} tab
+# {n} tabs
+count.tabs[zero] = لا علامات تبويب
+count.tabs[one] = علامة تبويب واحدة
+count.tabs[two] = علامتا تبويب
+count.tabs[few] = {n} علامات تبويب
+count.tabs[many] = {n} علامة تبويب
+count.tabs[other] = {n} علامة تبويب
+# {n} window
+# {n} windows
+count.windows[zero] = لا نوافذ
+count.windows[one] = نافذة واحدة
+count.windows[two] = نافذتان
+count.windows[few] = {n} نوافذ
+count.windows[many] = {n} نافذة
+count.windows[other] = {n} نافذة
+
+# Command palette.
+# Group · {content}
+palette.group = مجموعة · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter للتنفيذ · Ctrl+P للتثبيت · > للأوامر · @ للنوافذ والمجموعات · # للمساحات وبيئات العمل
+# Enter to choose · Esc to go back
+palette.help.choose = Enter للاختيار · Esc للرجوع
+# There is nothing to choose from.
+palette.nothing-to-choose = لا توجد خيارات متاحة.
+# Space of a screen · {content}
+palette.screen-space = مساحة شاشة · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = اكتب اسم أمر أو علامة تبويب أو مجموعة أو مساحة أو بيئة عمل
+# Space · {content}
+palette.space = مساحة · {content}
+# Command palette — {choice}
+palette.spoken = لوحة الأوامر — {choice}
+# Tab · {application} · {group}
+palette.tab = علامة تبويب · {application} · {group}
+# unavailable: {why}
+palette.unavailable = غير متاح بسبب {why}
+# Window · {application}
+palette.window = نافذة · {application}
+# group
+palette.words.group = مجموعة تجميع
+# space monitor screen
+palette.words.screen-space = مساحة شاشة عرض
+# space desktop
+palette.words.space = مساحة سطح مكتب
+# tab
+palette.words.tab = علامة تبويب
+# window
+palette.words.window = نافذة
+# workspace profile
+palette.words.workspace = بيئة عمل ملف تعريف
+# Workspace · Shows what would move before anything is done.
+palette.workspace = بيئة عمل · يعرض ما سينتقل قبل تنفيذ أي تغيير.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = أسطح المكتب الافتراضية لا تستجيب. يمكنك إنشاء سطح مكتب من «طريقة عرض المهام» (Win+Tab).
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = سينتقل العنصر إلى سطح المكتب هذا، ضمن المساحة المعروضة. أفلته مرة أخرى لاختيار مساحة أخرى.
+# current Space
+mission-control.current-space = المساحة الحالية
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = اضغط على Delete مجددًا لإزالة {name}. ستنتقل أي نافذة متبقية هناك إلى هنا.
+# Into {group}
+mission-control.drop.into = إلى {group}
+# Join with {window}
+mission-control.drop.join = ضم إلى {window}
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[zero] = لا نوافذ لضمها إلى {group}
+mission-control.drop.many.into[one] = ضم نافذة إلى {group}
+mission-control.drop.many.into[two] = ضم نافذتين إلى {group}
+mission-control.drop.many.into[few] = ضم {n} نوافذ إلى {group}
+mission-control.drop.many.into[many] = ضم {n} نافذة إلى {group}
+mission-control.drop.many.into[other] = ضم {n} نافذة إلى {group}
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[zero] = لا نوافذ لنقلها إلى مساحة جديدة
+mission-control.drop.many.move-to-new[one] = نقل نافذة إلى مساحة جديدة
+mission-control.drop.many.move-to-new[two] = نقل نافذتين إلى مساحة جديدة
+mission-control.drop.many.move-to-new[few] = نقل {n} نوافذ إلى مساحة جديدة
+mission-control.drop.many.move-to-new[many] = نقل {n} نافذة إلى مساحة جديدة
+mission-control.drop.many.move-to-new[other] = نقل {n} نافذة إلى مساحة جديدة
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[zero] = لا نوافذ لنقلها إلى {space}
+mission-control.drop.many.move-to[one] = نقل نافذة إلى {space}
+mission-control.drop.many.move-to[two] = نقل نافذتين إلى {space}
+mission-control.drop.many.move-to[few] = نقل {n} نوافذ إلى {space}
+mission-control.drop.many.move-to[many] = نقل {n} نافذة إلى {space}
+mission-control.drop.many.move-to[other] = نقل {n} نافذة إلى {space}
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[zero] = لا نوافذ لتجميعها مع {window}
+mission-control.drop.many.new-group[one] = تجميع نافذة مع {window}
+mission-control.drop.many.new-group[two] = تجميع نافذتين مع {window}
+mission-control.drop.many.new-group[few] = تجميع {n} نوافذ مع {window}
+mission-control.drop.many.new-group[many] = تجميع {n} نافذة مع {window}
+mission-control.drop.many.new-group[other] = تجميع {n} نافذة مع {window}
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[zero] = لا نوافذ لإفلاتها على مساحة أو مجموعة
+mission-control.drop.many.nowhere[one] = إفلات نافذة على مساحة أو مجموعة
+mission-control.drop.many.nowhere[two] = إفلات نافذتين على مساحة أو مجموعة
+mission-control.drop.many.nowhere[few] = إفلات {n} نوافذ على مساحة أو مجموعة
+mission-control.drop.many.nowhere[many] = إفلات {n} نافذة على مساحة أو مجموعة
+mission-control.drop.many.nowhere[other] = إفلات {n} نافذة على مساحة أو مجموعة
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[zero] = لا نوافذ لفصلها عن مجموعاتها
+mission-control.drop.many.take-out[one] = فصل نافذة عن مجموعتها
+mission-control.drop.many.take-out[two] = فصل نافذتين عن مجموعتيهما
+mission-control.drop.many.take-out[few] = فصل {n} نوافذ عن مجموعاتها
+mission-control.drop.many.take-out[many] = فصل {n} نافذة عن مجموعاتها
+mission-control.drop.many.take-out[other] = فصل {n} نافذة عن مجموعاتها
+# Move to {space}
+mission-control.drop.move-to = نقل إلى {space}
+# Move to a new Space
+mission-control.drop.move-to-new = نقل إلى مساحة جديدة
+# New group with {window}
+mission-control.drop.new-group = مجموعة جديدة مع {window}
+# Drop on a Space or a group
+mission-control.drop.nowhere = إفلات على مساحة أو مجموعة
+# Take out of its group
+mission-control.drop.take-out = فصل عن المجموعة
+# Empty
+mission-control.empty = فارغة
+# Going to {name}…
+mission-control.going-to = جارٍ الانتقال إلى {name}…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = اكتب للبحث · استخدم الأسهم وEnter للفتح · اسحب مجموعة أو علامة تبويب إلى مساحة أو مجموعة أو موضع آخر · F2 لإعادة التسمية · Ctrl+S لحفظ المساحة · Esc للإغلاق
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter للانتقال · الأسهم للاختيار · Esc للمسح
+# This application hides its content
+mission-control.hides-content = يخفي هذا التطبيق محتواه
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = لا يمكن إزالة المساحة المعروضة من هنا.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = تعذرت إزالة المساحة. يمكنك إزالتها من «طريقة عرض المهام» (Win+Tab).
+# Nothing is open here
+mission-control.nothing-open = لا شيء مفتوح هنا
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = أفلت مجموعة أو نافذة هنا، أو اضغط على Enter للانتقال إلى هذه المساحة.
+# on its screen
+mission-control.on-its-screen = على شاشتها
+# Only an empty Space can be removed here.
+mission-control.only-empty = يمكنك إزالة المساحات الفارغة فقط من هنا.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = يمكنك ترتيب أسطح مكتب Windows من «طريقة عرض المهام» (Win+Tab).
+# Space · {content}
+mission-control.result.space = مساحة · {content}
+# {n} result
+# {n} results
+mission-control.results[zero] = لا نتائج
+mission-control.results[one] = نتيجة واحدة
+mission-control.results[two] = نتيجتان
+mission-control.results[few] = {n} نتائج
+mission-control.results[many] = {n} نتيجة
+mission-control.results[other] = {n} نتيجة
+# rows {first} to {last} of {all}
+mission-control.rows = الصفوف من {first} إلى {last} من أصل {all}
+# Save this Space…
+mission-control.save = حفظ هذه المساحة…
+# Search windows, groups and Spaces
+mission-control.search = البحث في النوافذ والمجموعات والمساحات
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = جرّب اسم تطبيق أو نافذة أو مجموعة أو مساحة.
+# no group
+mission-control.spoken.no-group = بلا مجموعة
+# Space {space}
+mission-control.spoken.one-space = المساحة {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}، {group}، المساحة {space}
+# selected
+mission-control.spoken.selected = محدد
+# Space {space}, {content}
+mission-control.spoken.space = المساحة {space}، {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = علامات التبويب: {count}، الظاهر منها: {visible}
+# Workspaces…
+mission-control.workspaces = بيئات العمل…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = كل المساحات
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  التالي    ↓  علامات المجموعة    مفتاح المسافة  كل المساحات أو الحالية فقط    Esc  إلغاء
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  علامة تبويب    ↑  العودة إلى المجموعات    1…9  الانتقال إلى علامة
+# There is no window here.
+switcher.no-window = لا توجد نافذة هنا.
+# Switcher — {what}
+switcher.spoken = مبدّل النوافذ — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}، في {space}
+# group {group}, {content}
+switcher.spoken.group = المجموعة {group}، {content}
+# nothing
+switcher.spoken.nothing = لا شيء
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}، علامة التبويب {place} من {count}
+# This Space
+switcher.this-space = هذه المساحة
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter للانتقال، وF2 لإعادة التسمية، والأرقام من 1 إلى 9 للمساحات الأولى.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = أسطح المكتب الافتراضية لا تستجيب. استخدم Win+Ctrl مع الأسهم للانتقال إلى سطح المكتب هذا.
+# No group
+navigator.no-group = بلا مجموعة
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = لم يقدّم Windows معلومات عن أسطح المكتب الافتراضية بعد. افتح «طريقة عرض المهام» مرة واحدة (Win+Tab).
+# Spaces
+navigator.title = المساحات
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = كل علامات التبويب محددة، لذا لن يتغير شيء.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = حدد عدة علامات تبويب أولًا بالنقر مع الضغط على Ctrl أو Shift.
+# This tab is gone.
+tabs.gone = لم تعد علامة التبويب هذه موجودة.
+# This group has no tab number {number}.
+tabs.no-number = لا توجد علامة تبويب برقم {number} في هذه المجموعة.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = لا توجد علامات تبويب أخرى سوى المثبّتة.
+# This tab is not open in its group.
+tabs.not-open = علامة التبويب هذه غير مفتوحة في مجموعتها.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace، {group}: علامة التبويب {place} من {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[zero] = لم تُحدّد أي علامة
+tabs.spoken.chosen[one] = حُدّدت علامة واحدة
+tabs.spoken.chosen[two] = حُدّدت علامتان
+tabs.spoken.chosen[few] = حُدّدت {n} علامات
+tabs.spoken.chosen[many] = حُدّدت {n} علامة
+tabs.spoken.chosen[other] = حُدّدت {n} علامة
+# pinned
+tabs.spoken.pinned = مثبّتة
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = المجموعة موجودة هناك بالفعل.
+# {applications} and {count} more
+groups.applications-and-more = {applications} وغيرها ({count})
+# The tabs of this group do not hide.
+groups.bar-not-hidden = لا تختفي علامات تبويب هذه المجموعة.
+# This group is gone.
+groups.gone = لم تعد هذه المجموعة موجودة.
+# This group is still moving.
+groups.moving = لا تزال هذه المجموعة تتحرك.
+# The group “{name}” is not open.
+groups.named-not-open = المجموعة «{name}» غير مفتوحة.
+# There is no other group here.
+groups.no-other = لا توجد مجموعة أخرى هنا.
+# There is no other group in this Space.
+groups.no-other-in-space = لا توجد مجموعة أخرى في هذه المساحة.
+# There is no group.
+groups.none = لا توجد أي مجموعة.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = لم تُفكّ أي مجموعة منذ بدء تشغيل TabSpace.
+# The window in front is not in a group.
+groups.not-in-one = النافذة في المقدمة ليست ضمن مجموعة.
+# This group is not open any more.
+groups.not-open = لم تعد هذه المجموعة مفتوحة.
+# This group is on another Space.
+groups.other-space = هذه المجموعة في مساحة أخرى.
+# This is the same group.
+groups.same = هذه هي المجموعة نفسها.
+# Several groups are named “{name}”.
+groups.several-named = تحمل عدة مجموعات الاسم «{name}».
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = تعذرت كتابة سجل الاسترداد، لذا لن تبقى المجموعة في المقدمة.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = لم تعد هذه النافذة موجودة.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = يعمل هذا التطبيق بصفة مسؤول، لذا لا يسمح Windows بنقل نافذته.
+# This application is in the list of excluded applications.
+windows.is-excluded = هذا التطبيق ضمن قائمة التطبيقات المستبعدة.
+# No window is in use.
+windows.none-in-use = لا توجد نافذة نشطة.
+# runs as administrator
+windows.why.administrator = يعمل بصفة مسؤول
+# shown on all desktops
+windows.why.all-desktops = تظهر على كل أسطح المكتب
+# excluded application
+windows.why.excluded = تطبيق مستبعد
+# full screen
+windows.why.full-screen = ملء الشاشة
+# not responding
+windows.why.not-responding = لا يستجيب
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = كل علامات التبويب التي يمكن عرضها ظاهرة بالفعل.
+# A group shows {most} tabs at most.
+panes.at-most = الحد الأقصى لعدد علامات التبويب المعروضة في المجموعة هو {most}.
+# A group shows 2 to {most} tabs at once.
+panes.between = يمكن للمجموعة عرض ما بين علامتي تبويب و{most} في آن واحد.
+# The group is busy: try again in a moment.
+panes.busy = المجموعة مشغولة. أعد المحاولة بعد قليل.
+# Show at the bottom
+panes.drop.bottom = إظهار في الأسفل
+# Show on the left
+panes.drop.left = إظهار على اليسار
+# Show on the right
+panes.drop.right = إظهار على اليمين
+# Show on top
+panes.drop.top = إظهار في الأعلى
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = حجم {name} ثابت، لذا يتعذر عرضه بجانب علامة تبويب أخرى.
+# {name} does not respond.
+panes.no-answer = لا يستجيب {name}.
+# No other tab can be shown beside this one.
+panes.no-other = يتعذر عرض أي علامة تبويب أخرى بجانب هذه العلامة.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = لا تتسع الشاشة لعرض {applications} معًا. المساحة المطلوبة {width} × {height} بكسل، وأبعاد الشاشة {screen_width} × {screen_height} بكسل.
+# This tab is not visible.
+panes.not-visible = علامة التبويب هذه غير ظاهرة.
+# This group shows one tab at a time.
+panes.one-tab = تعرض هذه المجموعة علامة تبويب واحدة في كل مرة.
+# This group has only one tab.
+panes.only-one-tab = تحتوي هذه المجموعة على علامة تبويب واحدة فقط.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = علامات التبويب مرتبة رأسيًا وعددها {count}، الجزء {place}
+# split view expanded
+panes.spoken.expanded = العرض المقسم موسّع
+# {count} tabs side by side, pane {place}
+panes.spoken.row = علامات التبويب متجاورة وعددها {count}، الجزء {place}
+# This tab is visible already.
+panes.visible-already = علامة التبويب هذه ظاهرة بالفعل.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = بعد {tab}
+# Into {group}, {place}
+drag.into = إلى {group}، {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[zero] = لا علامات لنقلها إلى {space}
+drag.move-many-to[one] = نقل علامة تبويب إلى {space}
+drag.move-many-to[two] = نقل علامتي تبويب إلى {space}
+drag.move-many-to[few] = نقل {n} علامات تبويب إلى {space}
+drag.move-many-to[many] = نقل {n} علامة تبويب إلى {space}
+drag.move-many-to[other] = نقل {n} علامة تبويب إلى {space}
+# Move to {space}
+drag.move-to = نقل إلى {space}
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[zero] = مجموعة جديدة بلا علامات تبويب
+drag.new-group-of[one] = مجموعة جديدة بعلامة تبويب واحدة
+drag.new-group-of[two] = مجموعة جديدة بعلامتي تبويب
+drag.new-group-of[few] = مجموعة جديدة تضم {n} علامات تبويب
+drag.new-group-of[many] = مجموعة جديدة تضم {n} علامة تبويب
+drag.new-group-of[other] = مجموعة جديدة تضم {n} علامة تبويب
+# New group with {window}
+drag.new-group-with = مجموعة جديدة مع {window}
+# Separate window
+drag.separate-window = نافذة منفصلة
+# The whole group
+drag.whole-group = المجموعة بأكملها
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[zero] = لا نوافذ لإغلاقها
+close.many[one] = إغلاق نافذة واحدة
+close.many[two] = إغلاق نافذتين
+close.many[few] = إغلاق {n} نوافذ
+close.many[many] = إغلاق {n} نافذة
+close.many[other] = إغلاق {n} نافذة
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[zero] = لن يُرسل طلب إغلاق إلى أي نافذة.
+close.question[one] = سيُرسل طلب إغلاق إلى نافذة واحدة. قد يُطلب منك حفظ عملك.
+close.question[two] = سيُرسل طلب إغلاق إلى نافذتين. قد تطلب كل منهما حفظ عملك.
+close.question[few] = سيُرسل طلب إغلاق إلى {n} نوافذ. قد تطلب كل نافذة حفظ عملك.
+close.question[many] = سيُرسل طلب إغلاق إلى {n} نافذة. قد تطلب كل نافذة حفظ عملك.
+close.question[other] = سيُرسل طلب إغلاق إلى {n} نافذة. قد تطلب كل نافذة حفظ عملك.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = إضافة نوافذ إلى المجموعة
+# administrator: not supported
+picker.administrator = التشغيل بصفة مسؤول غير مدعوم
+# excluded application
+picker.excluded = تطبيق مستبعد
+# Group ({count})
+picker.group = تجميع ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = انقر أو استخدم الأسهم ومفتاح المسافة بالترتيب الذي تريده. اضغط على Enter للتأكيد.
+# Group windows into tabs
+picker.title = تجميع النوافذ في علامات تبويب
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = تصدير بيئة عمل
+# Choose an icon for the group
+files.icon = اختيار أيقونة للمجموعة
+# Import a workspace
+files.import = استيراد بيئة عمل
+# Choose a program
+files.program = اختيار برنامج
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = يتعذر نسخ هذه الأيقونة.
+# This file cannot be read.
+icon-file.cannot-read = تتعذر قراءة هذا الملف.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = لا يمكن استخدام هذا الملف كأيقونة في TabSpace. اختر ملفًا بامتداد (.ico) لا يتجاوز حجمه 1 ميغابايت.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = سطح المكتب {number}
+# This is the first Space.
+spaces.first = هذه أول مساحة.
+# This Space does not exist any more.
+spaces.gone = لم تعد هذه المساحة موجودة.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = تعذر نقل المجموعة إلى سطح المكتب الآخر. بقيت في موضعها.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = تظهر نوافذ هذه المجموعة على كل أسطح المكتب، لذا لا يوجد ما يمكن نقله.
+# This is the last Space.
+spaces.last = هذه آخر مساحة.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = لم تعد المساحة «{name}» موجودة.
+# New Space
+spaces.new = مساحة جديدة
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = مساحة جديدة. اضغط على F2 لتسميتها أو Enter للانتقال إليها.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = المساحة الجديدة جاهزة، لكن Windows لم ينتقل إليها.
+# Virtual desktops do not respond
+spaces.no-answer = أسطح المكتب الافتراضية لا تستجيب
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = أسطح المكتب الافتراضية لا تستجيب. لم يُنقل أي عنصر.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = أسطح المكتب الافتراضية لا تستجيب. ما زالت علامات التبويب تعمل.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = تعذرت إعادة تسمية المساحة. يمكنك تغيير اسمها من «طريقة عرض المهام» (Win+Tab).
+# Windows did not show the desktop.
+spaces.not-shown = لم يعرض Windows سطح المكتب.
+# Space {number}
+spaces.numbered = المساحة {number}
+# This desktop
+spaces.this-desktop = سطح المكتب هذا
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = تعذر نقل هذه النافذة إلى مساحة أخرى. بقيت في موضعها.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = لا يستجيب Windows لطلب معلومات عن أسطح المكتب الافتراضية.
+
+# Names of the screens.
+# Main screen
+screens.main = الشاشة الرئيسية
+# Screen {number}
+screens.numbered = الشاشة {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = النافذة النشطة
+# Always the main one
+screen-spaces.aim.main = الشاشة الرئيسية دائمًا
+# The commands are for the screen of:
+screen-spaces.aim.note = تُطبّق الأوامر على الشاشة التي تضم:
+# The pointer
+screen-spaces.aim.pointer = المؤشر
+# It is already there.
+screen-spaces.already-there = العنصر موجود هناك بالفعل.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = تنتقل كل شاشة بين مساحاتها على حدة.
+# Every window is back.
+screen-spaces.every-window-back = عادت كل النوافذ.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = عاد العنصر إلى مساحة واحدة فقط.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = يبقى العنصر ظاهرًا في كل المساحات.
+# This is the first Space of this screen.
+screen-spaces.first = هذه أول مساحة على هذه الشاشة.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = استعادة مساحات الشاشة عند إعادة توصيلها
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = عند تعطيل الخيار، يقترح TabSpace إعادتها. وتبقى على الشاشة الرئيسية في هذه الأثناء.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[zero] = لا مجموعات ولا نوافذ
+screen-spaces.holds[one] = عنصر واحد من المجموعات والنوافذ
+screen-spaces.holds[two] = عنصران من المجموعات والنوافذ
+screen-spaces.holds[few] = {n} عناصر من المجموعات والنوافذ
+screen-spaces.holds[many] = {n} عنصرًا من المجموعات والنوافذ
+screen-spaces.holds[other] = {n} عنصر من المجموعات والنوافذ
+# A screen keeps at least one Space.
+screen-spaces.keep-one = يجب أن تبقى على كل شاشة مساحة واحدة على الأقل.
+# This is the last Space of this screen.
+screen-spaces.last = هذه آخر مساحة على هذه الشاشة.
+# The screens change together
+screen-spaces.link = تبديل المساحات على كل الشاشات معًا
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = تنتقل كل شاشة إلى المساحة ذات الترتيب نفسه.
+# The screens change together.
+screen-spaces.linked = تتبدل المساحات على كل الشاشات معًا.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = لا توجد مساحة أخرى في هذا الاتجاه.
+# No Space waits for its screen.
+screen-spaces.none-waits = لا توجد مساحات تنتظر إعادة توصيل شاشتها.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = هذه المساحة غير فارغة. انقل محتوياتها أولًا.
+# Each screen changes alone.
+screen-spaces.not-linked = تتبدل المساحات على كل شاشة على حدة.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = ينشئ TabSpace هذه المساحات ولا يتعرف عليها Windows، لذا تظل أسطح مكتبه الافتراضية تتبدل على كل الشاشات معًا. تبقى نوافذ المساحات الأخرى خارج حدود الشاشات، لكنها تظل ظاهرة في Alt+Tab وشريط المهام. اختر نافذة للانتقال إلى مساحتها.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = لم تُخصّص مساحات للشاشات. فعّل مساحات الشاشات أولًا.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = لكل شاشة مساحاتها الخاصة بالفعل.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = أصبحت لكل شاشة مساحاتها الخاصة.
+# {content} · on screen
+screen-spaces.on-screen = {content} · معروضة الآن
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = اختصارات لوحة المفاتيح…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = أُعيد توصيل شاشة. استخدم «إعادة المساحات إلى شاشتها» لاستعادة مساحاتها.
+# Screens
+screen-spaces.screens.head = الشاشات
+# Applications that stay
+screen-spaces.staying = تطبيقات تظل ظاهرة
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = تظهر نوافذها في كل المساحات. أما النوافذ المجمّعة فتتبع مجموعاتها.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = يتبع المساحات التي ينتمي إليها
+# Stays
+screen-spaces.staying.on = يبقى ظاهرًا
+# Spaces of the screens
+screen-spaces.title = مساحات الشاشات
+# Each screen has its own Spaces
+screen-spaces.toggle = مساحات مستقلة لكل شاشة
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = عند تعطيل الخيار، يعمل كل شيء كالمعتاد في Windows.
+# This screen has too many Spaces already.
+screen-spaces.too-many = بلغت هذه الشاشة الحد الأقصى لعدد المساحات.
+# Every window
+screen-spaces.what.all = كل النوافذ
+# Groups, and what I put there
+screen-spaces.what.chosen = المجموعات وما أضيفه بنفسي
+# What belongs to them
+screen-spaces.what.head = محتويات المساحات
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = بعد التفعيل: {groups} و{windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = بعد التفعيل: {groups} ولا نوافذ أخرى.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = حاليًا: {groups} و{windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = يتعذر نقل هذه النافذة لأن تطبيقها مستبعد أو يعمل بصفة مسؤول.
+# A window is being moved.
+screen-spaces.window-moving = يجري نقل نافذة.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = بعد ثانية في وضع ملء الشاشة، يحصل التطبيق على مساحة خاصة بجانب المساحات الأخرى. تزول المساحة عند الخروج من هذا الوضع.
+# Another computer. It may hold the keyboard
+full-screens.machine = كمبيوتر آخر قد يستأثر بلوحة المفاتيح
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = كمبيوتر آخر. لتحرير لوحة المفاتيح إن استأثر بها: {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = لا توجد حاليًا مساحة خاصة بتطبيق في وضع ملء الشاشة.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = إن لم تجد التطبيق في القائمة، فافتحه أولًا. لا يتدخل TabSpace في الألعاب التي تستحوذ حصريًا على الشاشة.
+# Stays where it is in full screen
+full-screens.off = يبقى في مكانه عند ملء الشاشة
+# Has its own Space in full screen
+full-screens.on = له مساحة خاصة عند ملء الشاشة
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break، ويخرج أيضًا من وضع ملء الشاشة
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+←
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = مفتاح المضيف، وهو Ctrl الأيمن ما لم تغيّره
+# Full screens with their own Space
+full-screens.title = تطبيقات لها مساحة خاصة عند ملء الشاشة
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = للتطبيق {name} مساحة خاصة. قد يستأثر بكل مفاتيح لوحة المفاتيح، بما فيها الاختصارات.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = للتطبيق {name} مساحة خاصة. قد يستأثر بكل مفاتيح لوحة المفاتيح، بما فيها الاختصارات. لتحريرها: {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = تجري استعادة بيئة عمل.
+# My workspace
+workspaces.default-name = بيئة عملي
+# Delete…
+workspaces.delete-dots = حذف…
+# Delete
+workspaces.delete.do = حذف
+# Keep it
+workspaces.delete.keep = احتفاظ
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = ستُحذف بيئة العمل «{name}». لا يمكن التراجع عن ذلك.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = ستبقى النوافذ والمجموعات والمساحات كما هي.
+# Delete this workspace?
+workspaces.delete.title = هل تريد حذف بيئة العمل هذه؟
+# This workspace was deleted.
+workspaces.deleted = حُذفت بيئة العمل هذه.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = مساحات ومجموعات وتطبيقات محفوظة للعودة إليها لاحقًا.
+# Duplicate
+workspaces.duplicate = إنشاء نسخة
+# Export…
+workspaces.export = تصدير…
+# this workspace holds no application
+workspaces.fault.empty = لا تحتوي بيئة العمل هذه على أي تطبيق
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = أُنشئت بيئة العمل هذه بإصدار أحدث من TabSpace
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = هذا الملف ليس بيئة عمل في TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = حجم الملف أكبر مما يُسمح به لبيئة عمل
+# Group “{name}”
+workspaces.group.named = المجموعة «{name}»
+# Group without a name
+workspaces.group.unnamed = مجموعة بلا اسم
+# Code
+workspaces.icon.code = برمجة
+# Communication
+workspaces.icon.communication = تواصل
+# Games
+workspaces.icon.games = ألعاب
+# Home
+workspaces.icon.home = المنزل
+# Media
+workspaces.icon.media = وسائط
+# Research
+workspaces.icon.research = بحث
+# Study
+workspaces.icon.study = دراسة
+# Work
+workspaces.icon.work = عمل
+# Import…
+workspaces.import = استيراد…
+# Workspace
+workspaces.imported-name = بيئة عمل
+# {content} · being restored
+workspaces.is-restored = {content} · الاستعادة جارية
+# Results of the last restoration
+workspaces.last-results = نتائج آخر استعادة
+# May be started
+workspaces.may-start = يمكن تشغيله
+# There is no workspace with this name.
+workspaces.no-such-name = لا توجد بيئة عمل بهذا الاسم.
+# No workspace is being restored.
+workspaces.none-being-restored = لا توجد عملية استعادة جارية لبيئة عمل.
+# Nothing is saved yet.
+workspaces.none-yet = لم تحفظ شيئًا بعد.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = رتّب نوافذك كما تشاء ثم احفظها هنا. يتذكر TabSpace التطبيقات ومجموعاتها ومواضعها دون حفظ المستندات أو عناوين النوافذ.
+# The workspace could not be deleted.
+workspaces.not-deleted = تعذر حذف بيئة العمل.
+# The workspace could not be exported there.
+workspaces.not-exported = تعذر تصدير بيئة العمل إلى ذلك الموقع.
+# Nothing was imported: {why}.
+workspaces.not-imported = لم يُستورد شيء. السبب: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = تعذر حفظ بيئة العمل.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = لا توجد نافذة مفتوحة من بيئة العمل هذه، لذا بقيت كما هي.
+# There is no window to save here.
+workspaces.nothing-to-save = لا توجد نافذة لحفظها هنا.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = لا توجد استعادة للتراجع عنها.
+# A workspace is being restored
+workspaces.one-is-restored = تجري استعادة بيئة عمل
+# Offer to create the Spaces that are missing
+workspaces.option.create = اقتراح إنشاء المساحات الناقصة
+# Offer to start the applications that are missing
+workspaces.option.start = اقتراح تشغيل التطبيقات غير المفتوحة
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = يشمل ذلك التطبيقات المحددة أدناه فقط. ستظهر لك القائمة أولًا.
+# When it is restored
+workspaces.options = عند الاستعادة
+# Automatic rules that go with it
+workspaces.own-rules = القواعد التلقائية المرفقة
+# Add them to my rules
+workspaces.own-rules.add = إضافتها إلى قواعدي
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = في {space} على شاشتها. ستظل مخفية حتى تنتقل إلى تلك المساحة.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = حُفظت في {space} على شاشتها. مساحات الشاشات معطّلة، لذا ستبقى ظاهرة.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = في {space} على شاشتها التي ستعرض تلك المساحة.
+# Another window
+workspaces.preview.another-window = نافذة أخرى
+# Applications: {list}
+workspaces.preview.applications = التطبيقات: {list}
+# Create the missing Spaces
+workspaces.preview.create = إنشاء المساحات الناقصة
+# here
+workspaces.preview.here = هنا
+# {n} missing
+# {n} missing
+workspaces.preview.missing[zero] = لا تطبيقات ناقصة
+workspaces.preview.missing[one] = تطبيق واحد ناقص
+workspaces.preview.missing[two] = تطبيقان ناقصان
+workspaces.preview.missing[few] = {n} تطبيقات ناقصة
+workspaces.preview.missing[many] = {n} تطبيقًا ناقصًا
+workspaces.preview.missing[other] = {n} تطبيق ناقص
+# Not found on this computer
+workspaces.preview.not-found = غير موجود على هذا الكمبيوتر
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = تبدأ التطبيقات دون فتح أي مستند وتبقى مفتوحة إذا تراجعت.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = لم يتحرك أي عنصر بعد.
+# Already open: {window}
+workspaces.preview.open = مفتوحة بالفعل: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[zero] = لا تطبيقات مفتوحة حاليًا
+workspaces.preview.open-already[one] = تطبيق واحد مفتوح بالفعل
+workspaces.preview.open-already[two] = تطبيقان مفتوحان بالفعل
+workspaces.preview.open-already[few] = {n} تطبيقات مفتوحة بالفعل
+workspaces.preview.open-already[many] = {n} تطبيقًا مفتوحًا بالفعل
+workspaces.preview.open-already[other] = {n} تطبيق مفتوح بالفعل
+# Take windows out of other groups
+workspaces.preview.regroup = فصل النوافذ عن المجموعات الأخرى
+# Restore
+workspaces.preview.restore = استعادة
+# {space}, which is missing
+workspaces.preview.space-missing = {space}، وهي غير موجودة
+# {space} (new)
+workspaces.preview.space-new = {space} (جديدة)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[zero] = لا مساحات لإنشائها
+workspaces.preview.spaces[one] = مساحة واحدة لإنشائها
+workspaces.preview.spaces[two] = مساحتان لإنشائهما
+workspaces.preview.spaces[few] = {n} مساحات لإنشائها
+workspaces.preview.spaces[many] = {n} مساحة لإنشائها
+workspaces.preview.spaces[other] = {n} مساحة لإنشائها
+# Start the missing applications
+workspaces.preview.start = تشغيل التطبيقات غير المفتوحة
+# Start
+workspaces.preview.start-one = تشغيل
+# Restore “{name}”?
+workspaces.preview.title = هل تريد استعادة «{name}»؟
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[zero] = لا تطبيقات لتشغيلها
+workspaces.preview.to-start[one] = تطبيق واحد لتشغيله
+workspaces.preview.to-start[two] = تطبيقان لتشغيلهما
+workspaces.preview.to-start[few] = {n} تطبيقات لتشغيلها
+workspaces.preview.to-start[many] = {n} تطبيقًا لتشغيلها
+workspaces.preview.to-start[other] = {n} تطبيق لتشغيلها
+# Will start {application}
+workspaces.preview.will-start = سيُشغّل {application}
+# Everything is in place.
+workspaces.progress.all-in-place = كل شيء في مكانه.
+# Applications
+workspaces.progress.applications = التطبيقات
+# {done} of {all} in place
+workspaces.progress.count = في مواضعها: {done} من {all}
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[zero] = لا ملاحظات
+workspaces.progress.problems[one] = ملاحظة واحدة
+workspaces.progress.problems[two] = ملاحظتان
+workspaces.progress.problems[few] = {n} ملاحظات
+workspaces.progress.problems[many] = {n} ملاحظة
+workspaces.progress.problems[other] = {n} ملاحظة
+# {name} is restored
+workspaces.progress.restored = تمت استعادة {name}
+# Restoring {name}…
+workspaces.progress.restoring = جارٍ استعادة {name}…
+# Undo
+workspaces.progress.undo = تراجع
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = يعيد التراجع النوافذ إلى مواضعها السابقة. تبقى التطبيقات التي بدأ تشغيلها مفتوحة.
+# Undoing…
+workspaces.progress.undoing = جارٍ التراجع…
+# Undone
+workspaces.progress.undone = تم التراجع
+# Rename
+workspaces.rename = إعادة تسمية
+# Restore…
+workspaces.restore-dots = استعادة…
+# {count} of {all} active
+workspaces.rules.active = النشط منها: {count} من {all}
+# None: no window is ever grouped by itself.
+workspaces.rules.none = لا قواعد، لذا لا تُجمّع النوافذ تلقائيًا.
+# Paused
+workspaces.rules.paused = متوقفة مؤقتًا
+# Save what is open…
+workspaces.save-dots = حفظ النوافذ المفتوحة…
+# current, {content}
+workspaces.save.current = الحالية، {content}
+# Your windows do not move.
+workspaces.save.detail = لن تتحرك نوافذك.
+# Save
+workspaces.save.do = حفظ
+# Or a single group
+workspaces.save.group = أو مجموعة واحدة
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = يُحفظ كل من التطبيقات والمجموعات وترتيب علامات التبويب والمواضع. لا تُحفظ عناوين النوافذ أو المستندات أو عناوين المواقع.
+# Whole Spaces
+workspaces.save.spaces = مساحات كاملة
+# Save a workspace
+workspaces.save.title = حفظ بيئة عمل
+# Put its windows back at once
+workspaces.shortcut.back = إعادة النوافذ إلى مواضعها فورًا
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = للنوافذ المفتوحة فقط. لن يُشغّل أي تطبيق.
+# Open it
+workspaces.shortcut.open = فتح بيئة العمل
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = يعرض ما سينقله ويشغّله وينشئه ويطلب موافقتك.
+# Shortcuts
+workspaces.shortcuts = الاختصارات
+# Space “{name}”
+workspaces.space.named = المساحة «{name}»
+# Space without a name
+workspaces.space.unnamed = مساحة بلا اسم
+# Split view: {count} tabs one above the other.
+workspaces.split.column = العرض المقسم: علامات التبويب مرتبة رأسيًا وعددها {count}.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = العرض المقسم: علامات التبويب مرتبة رأسيًا وعددها {count} من أصل {all}. البقية غير متاحة.
+# Split view: {count} tabs side by side.
+workspaces.split.row = العرض المقسم: علامات التبويب متجاورة وعددها {count}.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = العرض المقسم: علامات التبويب متجاورة وعددها {count} من أصل {all}. البقية غير متاحة.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = العرض المقسم: لا تتوفر تطبيقات كافية، لذا ستظهر علامة تبويب واحدة.
+# Tab
+workspaces.tab = علامة تبويب
+# Tab in front
+workspaces.tab.active = علامة التبويب في المقدمة
+# Tab, visible beside the one in front
+workspaces.tab.visible = علامة تبويب ظاهرة بجانب العلامة التي في المقدمة
+# Workspaces
+workspaces.title = بيئات العمل
+# This workspace could not be read: {why}.
+workspaces.unreadable = تعذرت قراءة بيئة العمل هذه. السبب: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[zero] = قُرئت كل الملفات بنجاح.
+workspaces.unreadable-files[one] = تعذرت قراءة ملف واحد فتُرك كما هو.
+workspaces.unreadable-files[two] = تعذرت قراءة ملفين فتُركا كما هما.
+workspaces.unreadable-files[few] = تعذرت قراءة {n} ملفات فتُركت كما هي.
+workspaces.unreadable-files[many] = تعذرت قراءة {n} ملفًا فتُركت كما هي.
+workspaces.unreadable-files[other] = تعذرت قراءة {n} ملف فتُركت كما هي.
+# Update from what is open
+workspaces.update = تحديث من النوافذ المفتوحة
+# Wherever you are
+workspaces.wherever = أينما كنت
+# Window alone
+workspaces.window = نافذة منفردة
+# Window alone, maximized
+workspaces.window.maximized = نافذة منفردة مكبّرة
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = تجري استعادة بيئة عمل. انتظر حتى تنتهي أو ألغِ الاستعادة.
+# Cancelled.
+restoring.cancelled = تم الإلغاء.
+# {name}: in place
+restoring.in-place = {name} في مكانه
+# needs administrator rights: start it yourself
+restoring.lost.administrator = يتطلب صلاحيات المسؤول. شغّله بنفسك
+# cancelled, its window may still open
+restoring.lost.cancelled = أُلغي التشغيل، لكن قد تظهر نافذته
+# closed meanwhile
+restoring.lost.closed = أُغلقت في أثناء ذلك
+# left out
+restoring.lost.left-out = تم تخطيه
+# its Space does not exist
+restoring.lost.no-space = مساحته غير موجودة
+# started, but no new window in 30 seconds
+restoring.lost.no-window = بدأ التشغيل ولم تظهر نافذة جديدة خلال 30 ثانية
+# could not be created
+restoring.lost.not-created = تعذر الإنشاء
+# not found on this computer
+restoring.lost.not-found = غير موجود على هذا الكمبيوتر
+# not open
+restoring.lost.not-open = غير مفتوح
+# already in another group
+restoring.lost.other-group = ضمن مجموعة أخرى بالفعل
+# Windows could not start it
+restoring.lost.refused = تعذر على Windows تشغيله
+# not started by a test
+restoring.lost.test = لا يُشغّل أثناء الاختبار
+# some windows could not be grouped
+restoring.not-grouped = تعذر تجميع بعض النوافذ
+# Windows did not move it to its Space
+restoring.not-moved = لم ينقله Windows إلى مساحته
+# its Space is missing
+restoring.own-space-missing = مساحته غير متاحة
+# Space “{space}” is missing
+restoring.space-missing = المساحة «{space}» غير موجودة
+# {name}: starting…
+restoring.starting = {name}: جارٍ التشغيل…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: في انتظار التشغيل
+
+# Starting an application.
+# {name} joined
+launch.joined = انضم {name}
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = يتطلب {name} صلاحيات المسؤول. شغّله بنفسك
+# {name} opened no new window
+launch.no-window = لم يفتح {name} نافذة جديدة
+# {name} is not started by a test
+launch.not-by-a-test = لا يُشغّل {name} أثناء الاختبار
+# {name} was not found on this computer
+launch.not-found = لم يُعثر على {name} على هذا الكمبيوتر
+# {name} is not started: one thing at a time
+launch.one-at-a-time = لم يبدأ تشغيل {name}. لا يمكن تشغيل أكثر من تطبيق في آن واحد
+# Windows could not start {name}
+launch.refused = تعذر على Windows تشغيل {name}
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = عرض {name} نافذة مفتوحة مسبقًا. استخدم «إضافة نوافذ مفتوحة» لنقلها إلى هنا
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = ترك النافذة منفردة في مساحة
+# Put it in a group
+rules.action.group = وضع النافذة في مجموعة
+# Never touch this application
+rules.action.ignore = استبعاد هذا التطبيق دائمًا
+# Wins over the other rules.
+rules.action.ignore.detail = لهذا الخيار الأولوية على القواعد الأخرى.
+# Apply before the previous one
+rules.before = تطبيق قبل القاعدة السابقة
+# Enter or click to choose another application
+rules.choose-application = انقر أو اضغط على Enter لاختيار تطبيق آخر
+# Class {name}
+rules.class = الفئة {name}
+# Create this Space if it is missing
+rules.create-space = إنشاء هذه المساحة إن لم تكن موجودة
+# Delete
+rules.delete = حذف
+# They apply once, to windows that have just opened.
+rules.detail = تُطبّق مرة واحدة على النوافذ المفتوحة حديثًا.
+# Edit a rule
+rules.edit = تحرير قاعدة
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = تُطبّق أول قاعدة مطابقة، وللقاعدة التي تستبعد تطبيقًا الأولوية دائمًا.
+# Name of the group
+rules.group-name = اسم المجموعة
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = انقر أو اضغط على Enter لتغييره. تُنشأ المجموعة عند فتح النافذة الثانية.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = أُنشئت القواعد بإصدار أحدث من TabSpace. تُركت كما هي.
+# The rule above wins for the same windows.
+rules.loses-above = للقاعدة أعلاه الأولوية عند تطابق النوافذ.
+# The rule below wins for the same windows.
+rules.loses-below = للقاعدة أدناه الأولوية عند تطابق النوافذ.
+# New rule
+rules.new = قاعدة جديدة
+# New rule…
+rules.new-dots = قاعدة جديدة…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = المساحة «{space}» غير موجودة حاليًا، لذا تبقى النوافذ حيث تُفتح.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = لا توجد قواعد، لذا لا يجمّع TabSpace النوافذ تلقائيًا.
+# There is no active rule.
+rules.none-active = لا توجد قاعدة نشطة.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = يمكن للقاعدة ضم النوافذ الجديدة لتطبيق إلى مجموعة باسم محدد، أو فتحها في مساحة، أو استبعاد التطبيق من سائر القواعد. تُستثنى دائمًا نوافذ ملء الشاشة ومربعات الحوار.
+# The rules could not be saved.
+rules.not-saved = تعذر حفظ القواعد.
+# On
+rules.on = مفعّلة
+# On the Space
+rules.on-space = في المساحة
+# Only for this kind of window
+rules.only-class = لهذا النوع من النوافذ فقط
+# Open it first if it is not in the list.
+rules.open-first = افتح التطبيق أولًا إن لم تجده في القائمة.
+# Pause all the rules until TabSpace restarts
+rules.pause = إيقاف كل القواعد مؤقتًا حتى إعادة تشغيل TabSpace
+# Placed by the rule “{name}”
+rules.placed-by = حددت القاعدة «{name}» موضع النافذة
+# Save the rule
+rules.save = حفظ القاعدة
+# Say what it does.
+rules.say = حدد ما تفعله القاعدة.
+# New {application} windows open
+rules.sentence.alone = تُفتح نوافذ جديدة للتطبيق {application}
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = تُفتح النوافذ الجديدة للتطبيق {application} في المساحة «{space}»
+# New {application} windows join the group “{group}”
+rules.sentence.group = تنضم النوافذ الجديدة للتطبيق {application} إلى المجموعة «{group}»
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = تنضم النوافذ الجديدة للتطبيق {application} إلى المجموعة «{group}» في المساحة «{space}»
+# {application} windows are left alone
+rules.sentence.ignore = تُستثنى نوافذ التطبيق {application}
+# Then
+rules.then = ثم
+# Automatic rules
+rules.title = القواعد التلقائية
+# When a window opens in
+rules.when = عند فتح نافذة في
+# Where it opens
+rules.where-it-opens = مكان فتح النافذة
+# Which application?
+rules.which-application = أي تطبيق؟
+# Wins over the rule above, about the same windows.
+rules.wins-above = لهذه القاعدة الأولوية على القاعدة أعلاه للنوافذ نفسها.
+# Wins over the rule below, about the same windows.
+rules.wins-below = لهذه القاعدة الأولوية على القاعدة أدناه للنوافذ نفسها.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = الزاوية السفلية اليسرى
+# Bottom right corner
+inputs.corner.bottom-right = الزاوية السفلية اليمنى
+# Top left corner
+inputs.corner.top-left = الزاوية العلوية اليسرى
+# Top right corner
+inputs.corner.top-right = الزاوية العلوية اليمنى
+# Time to rest there:
+inputs.corners.delay = مدة بقاء المؤشر:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = لا تعمل أثناء السحب أو فوق لعبة أو فيلم.
+# Corners of the screen
+inputs.corners.head = زوايا الشاشة
+# The pointer rests in a corner
+inputs.corners.toggle = عند توقف المؤشر في زاوية
+# Long
+inputs.delay.long = طويلة
+# Normal
+inputs.delay.normal = عادية
+# Short
+inputs.delay.short = قصيرة
+# Very long
+inputs.delay.very-long = طويلة جدًا
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = اختر ما يمكنك تشغيله بالماوس. كل الخيارات معطّلة حتى تفعّلها.
+# This direction does nothing.
+inputs.direction-free = لا إجراء لهذا الاتجاه.
+# Long
+inputs.distance.long = طويلة
+# Normal
+inputs.distance.normal = عادية
+# Short
+inputs.distance.short = قصيرة
+# The window under the pointer does not scroll then.
+inputs.edges.detail = لن يؤدي ذلك إلى التمرير في النافذة تحت المؤشر.
+# Edges of the screen
+inputs.edges.head = حواف الشاشة
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = عند تدوير العجلة والمؤشر ملاصق للحافة
+# Move down
+inputs.gesture.down = تحريك لأسفل
+# Move left
+inputs.gesture.left = تحريك لليسار
+# Move right
+inputs.gesture.right = تحريك لليمين
+# Move up
+inputs.gesture.up = تحريك لأعلى
+# Choose the keys to hold…
+inputs.gestures.choose-keys = اختيار مفاتيح الضغط المطوّل…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = اضغط مطولًا على المفاتيح وحرّك الماوس ثم حرّرها. اضغط على Esc للإلغاء.
+# Gestures
+inputs.gestures.head = الإيماءات
+# Keys to hold
+inputs.gestures.keys = مفاتيح الضغط المطوّل
+# Length of the movement:
+inputs.gestures.length = مسافة الحركة:
+# Nothing
+inputs.hold.nothing = لا شيء
+# Keys to hold:
+inputs.keys-to-hold = مفاتيح الضغط المطوّل:
+# {count} ms
+inputs.milliseconds = {count} مللي ثانية
+# No corner, edge or gesture is in use.
+inputs.none-in-use = لا توجد زاوية أو حافة أو إيماءة قيد الاستخدام.
+# Now
+inputs.now = الآن
+# Keyboard shortcuts…
+inputs.open-shortcuts = اختصارات لوحة المفاتيح…
+# Everything here is paused.
+inputs.paused = كل الخيارات هنا متوقفة مؤقتًا.
+# {count} pixels
+inputs.pixels = {count} بكسل
+# Resume
+inputs.resume = استئناف
+# The corners, edges and gestures are paused.
+inputs.said.paused = الزوايا والحواف والإيماءات متوقفة مؤقتًا.
+# The corners, edges and gestures work again.
+inputs.said.resumed = عادت الزوايا والحواف والإيماءات إلى العمل.
+# All of them
+inputs.screens.all = كل الشاشات
+# Screens
+inputs.screens.head = الشاشات
+# Only the main one
+inputs.screens.main = الرئيسية فقط
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = يمر المؤشر عبر نقطة التقاء شاشتين، لذا لا تُعدّ حافة ولا زاوية.
+# Nothing
+inputs.starts-nothing = لا شيء
+# Starts nothing.
+inputs.starts-nothing-detail = لا يشغّل شيئًا.
+# Corners, edges and gestures
+inputs.title = الزوايا والحواف والإيماءات
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = الحافة السفلية، العجلة لأسفل
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = الحافة السفلية، العجلة لأعلى
+# Left edge, wheel down
+inputs.wheel.left-down = الحافة اليسرى، العجلة لأسفل
+# Left edge, wheel up
+inputs.wheel.left-up = الحافة اليسرى، العجلة لأعلى
+# Right edge, wheel down
+inputs.wheel.right-down = الحافة اليمنى، العجلة لأسفل
+# Right edge, wheel up
+inputs.wheel.right-up = الحافة اليمنى، العجلة لأعلى
+# Top edge, wheel down
+inputs.wheel.top-down = الحافة العلوية، العجلة لأسفل
+# Top edge, wheel up
+inputs.wheel.top-up = الحافة العلوية، العجلة لأعلى
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = لا تعمل عندما يكون التطبيق في المقدمة أو تحت المؤشر.
+# Corners
+quiet.corners.name = الزوايا
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[zero] = لا تطبيقات مستثناة من أي ميزة
+quiet.count[one] = تطبيق واحد مستثنى من بعض الميزات
+quiet.count[two] = تطبيقان مستثنيان من بعض الميزات
+quiet.count[few] = {n} تطبيقات مستثناة من بعض الميزات
+quiet.count[many] = {n} تطبيقًا مستثنى من بعض الميزات
+quiet.count[other] = {n} تطبيق مستثنى من بعض الميزات
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = تسري الاستثناءات على الاختصارات والزوايا والحواف والإيماءات. لا يزال بإمكانك تجميع نوافذ هذه التطبيقات.
+# It keeps the wheel for itself.
+quiet.edges.about = يستجيب التطبيق وحده لعجلة الماوس.
+# Edges
+quiet.edges.name = الحواف
+# It receives the keys of the gestures itself.
+quiet.gestures.about = يتلقى التطبيق نفسه ضغطات مفاتيح الإيماءات.
+# Gestures
+quiet.gestures.name = الإيماءات
+# Applications
+quiet.head = التطبيقات
+# Leave this application alone by:
+quiet.leave-alone-by = استثناء هذا التطبيق من:
+# None is left alone.
+quiet.none = لا توجد تطبيقات مستثناة.
+# Applications left alone
+quiet.open = التطبيقات المستثناة
+# Receives everything
+quiet.receives-everything = يتلقى كل المدخلات
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = يتلقى كل ضغطات المفاتيح ما دام في المقدمة.
+# Shortcuts
+quiet.shortcuts.name = الاختصارات
+# Applications left alone
+quiet.title = التطبيقات المستثناة
+# Without: {list}
+quiet.without = باستثناء: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = كلها معطّلة.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = لا يعمل أي منها الآن لأن التطبيق في المقدمة مستثنى.
+# Ask each time
+shortcuts.ask-each-time = السؤال في كل مرة
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = يفتح لوحة الأوامر للاختيار
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = يطلب الاختصار أعلاه اختيار تطبيق. يمكنك تعيين اختصار آخر لتطبيق بعينه.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = يطلب الاختصار أعلاه تحديد خيار. يمكنك تعيين اختصار آخر لخيار بعينه.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = يطلب الاختصار أعلاه اختيار مجموعة. يمكنك تعيين اختصار آخر لمجموعة بعينها.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = يطلب الاختصار أعلاه اختيار رقم علامة تبويب. يمكنك تعيين اختصار آخر لرقم بعينه.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = يطلب الاختصار أعلاه اختيار مساحة. يمكنك تعيين اختصار آخر لمساحة بعينها.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = يطلب الاختصار أعلاه اختيار علامة تبويب. يمكنك تعيين اختصار آخر لعلامة بعينها.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = يطلب الاختصار أعلاه اختيار بيئة عمل. يمكنك تعيين اختصار آخر لبيئة عمل بعينها.
+# Choose an application…
+shortcuts.choose.application = اختيار تطبيق…
+# Choose a choice…
+shortcuts.choose.choice = تحديد خيار…
+# Choose a group…
+shortcuts.choose.group = اختيار مجموعة…
+# Choose a tab number…
+shortcuts.choose.place = اختيار رقم علامة تبويب…
+# Choose a Space…
+shortcuts.choose.space = اختيار مساحة…
+# Choose a tab…
+shortcuts.choose.tab = اختيار علامة تبويب…
+# Choose a workspace…
+shortcuts.choose.workspace = اختيار بيئة عمل…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = يؤدي هذا الأمر إلى الإغلاق. اختر مفاتيح يصعب ضغطها عن طريق الخطأ.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = يمكنك استخدام الأحرف والأرقام والأسهم والمفاتيح من F1 إلى F24 وTab ومفتاح المسافة وEnter والمفاتيح فوق الأسهم فقط.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = اضغط معه على Ctrl أو Alt أو مفتاح Windows.
+# All
+shortcuts.filter.all = الكل
+# Problems ({count})
+shortcuts.filter.problems = المشكلات ({count})
+# With keys
+shortcuts.filter.with = لها اختصارات
+# Without
+shortcuts.filter.without = بلا اختصار
+# For one application only
+shortcuts.for-one.application = لتطبيق واحد فقط
+# For one choice only
+shortcuts.for-one.choice = لخيار واحد فقط
+# For one group only
+shortcuts.for-one.group = لمجموعة واحدة فقط
+# For one tab number only
+shortcuts.for-one.place = لرقم علامة تبويب واحد فقط
+# For one Space only
+shortcuts.for-one.space = لمساحة واحدة فقط
+# For one tab only
+shortcuts.for-one.tab = لعلامة تبويب واحدة فقط
+# For one workspace only
+shortcuts.for-one.workspace = لبيئة عمل واحدة فقط
+# Hold for a mouse gesture
+shortcuts.gesture-hold = ضغط مطوّل لإيماءة بالماوس
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = اضغط مطولًا على هذه المفاتيح أثناء تحريك الماوس لتنفيذ إيماءة.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[zero] = لا اختصارات معيّنة، وعدد الاختصارات التي لا تعمل: {bad}.
+shortcuts.given[one] = اختصار واحد معيّن، وعدد الاختصارات التي لا تعمل: {bad}.
+shortcuts.given[two] = اختصاران معيّنان، وعدد الاختصارات التي لا تعمل: {bad}.
+shortcuts.given[few] = {n} اختصارات معيّنة، وعدد الاختصارات التي لا تعمل: {bad}.
+shortcuts.given[many] = {n} اختصارًا معيّنًا، وعدد الاختصارات التي لا تعمل: {bad}.
+shortcuts.given[other] = {n} اختصار معيّن، وعدد الاختصارات التي لا تعمل: {bad}.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = يتعرّف TabSpace على المجموعة بعد إعادة التشغيل حتى إن تغيّر اسمها، شرط استعادتها.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[zero] = لا اختصارات قيد الاستخدام في Windows.
+shortcuts.in-use[one] = اختصار واحد يعمل في كل أنحاء Windows.
+shortcuts.in-use[two] = اختصاران يعملان في كل أنحاء Windows.
+shortcuts.in-use[few] = {n} اختصارات تعمل في كل أنحاء Windows.
+shortcuts.in-use[many] = {n} اختصارًا تعمل في كل أنحاء Windows.
+shortcuts.in-use[other] = {n} اختصار تعمل في كل أنحاء Windows.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = استحوذ برنامج آخر على لوحة المفاتيح. قد تكون هذه المفاتيح محجوزة لنظام Windows.
+# Nothing else has them.
+shortcuts.new.free = هذه المفاتيح متاحة.
+# New keys: {keys}
+shortcuts.new.keys = المفاتيح الجديدة: {keys}
+# Give them to this one
+shortcuts.new.move = تعيينها لهذا الأمر
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = تستخدم تطبيقات كثيرة هذه المفاتيح لأغراضها الخاصة ولن تتلقى ضغطاتها بعد الآن.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = يستخدم برنامج آخر هذه المفاتيح الآن. لن تعمل هنا حتى يحرّرها.
+# These are the present ones.
+shortcuts.new.same = هذه هي المفاتيح الحالية.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = هذه المفاتيح معيّنة حاليًا للأمر «{name}» وسيصبح بلا اختصار.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = يُكتب الحرف «{character}» على لوحة المفاتيح هذه بالضغط على AltGr مع هذا المفتاح. سيتعذر عليك كتابته.
+# Use these keys
+shortcuts.new.use = استخدام هذه المفاتيح
+# Use them anyway
+shortcuts.new.use-anyway = استخدامها على أي حال
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = يحجز Windows هذه المفاتيح للسبب التالي: {why}. اختر مفاتيح أخرى.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = يضيف Windows أحيانًا اختصارات تستخدم مفتاح Windows، وقد يتوقف هذا الاختصار عن العمل.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = لا توجد خيارات متاحة الآن.
+# Enter or click to press new keys
+shortcuts.one.change = انقر أو اضغط على Enter لإدخال مفاتيح جديدة
+# Default: {keys}
+shortcuts.one.default = الافتراضي: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = اضغط على Esc للاحتفاظ بالمفاتيح الحالية.
+# Shortcut
+shortcuts.one.head = اختصار
+# None
+shortcuts.one.none = بلا اختصار
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = يعمل الاختصار في كل التطبيقات، فلا تعود ضغطاته تصل إليها. لا يستطيع TabSpace معرفة الاختصارات الداخلية للتطبيقات.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = إذا لم يحدث شيء هنا، فهذه المفاتيح محجوزة لنظام Windows أو لبرنامج آخر.
+# Press the new keys
+shortcuts.one.press = اضغط على المفاتيح الجديدة
+# Press the keys with a digit
+shortcuts.one.press-with-digit = اضغط على المفاتيح مع رقم
+# Remove
+shortcuts.one.remove = إزالة
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = ينقل النوافذ المفتوحة فقط. لتشغيل التطبيقات، استخدم «{command}».
+# Corners, edges, gestures…
+shortcuts.open-inputs = الزوايا والحواف والإيماءات…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = اضغط على المفاتيح مع رقم من 1 إلى 9.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = يستخدم «{name}» المفاتيح نفسها
+# This Space was removed
+shortcuts.problem.space-removed = أُزيلت هذه المساحة
+# Another program has these keys
+shortcuts.problem.taken = يستخدم برنامج آخر هذه المفاتيح
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = حُذفت بيئة العمل هذه
+# What you changed for the commands is lost.
+shortcuts.reset.detail = ستفقد التغييرات التي أجريتها على اختصارات الأوامر.
+# Restore the defaults
+shortcuts.reset.do = استعادة الإعدادات الافتراضية
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = تبقى الاختصارات المخصصة لمساحة أو مجموعة أو علامة تبويب أو بيئة عمل بعينها كما هي.
+# Every command already has its default.
+shortcuts.reset.nothing = تستخدم كل الأوامر اختصاراتها الافتراضية بالفعل.
+# Restore the default shortcuts?
+shortcuts.reset.title = هل تريد استعادة الاختصارات الافتراضية؟
+# Restore the defaults…
+shortcuts.restore-defaults = استعادة الإعدادات الافتراضية…
+# Type to find a command or keys
+shortcuts.search = اكتب للبحث عن أمر أو مفاتيح
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = الانتقال إلى علامات التبويب من 1 إلى 9
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = اضغط على المفاتيح مع رقم للانتقال إلى علامة التبويب التي تحمل ذلك الرقم.
+# a group that is not open
+shortcuts.target.closed-group = مجموعة غير مفتوحة
+# a Space that is gone
+shortcuts.target.gone-space = مساحة لم تعد موجودة
+# tab {number}
+shortcuts.target.tab = علامة التبويب {number}
+# {tab} in {group}
+shortcuts.target.tab-in = {tab} في {group}
+# Tab {number}
+shortcuts.target.tab-title = علامة التبويب {number}
+# Keyboard shortcuts
+shortcuts.title = اختصارات لوحة المفاتيح
+# Shortcuts work
+shortcuts.toggle = الاختصارات تعمل
+# Shortcuts already taken by another program
+shortcuts.warn.taken = اختصارات يحجزها برنامج آخر
+# Shortcuts given twice
+shortcuts.warn.twice = اختصارات معيّنة مرتين
+# they capture the screen
+shortcuts.windows.capture = لالتقاط صورة للشاشة
+# they change of desktop
+shortcuts.windows.change-desktop = لتبديل سطح المكتب
+# they open the clipboard
+shortcuts.windows.clipboard = لفتح الحافظة
+# they close a window
+shortcuts.windows.close = لإغلاق نافذة
+# it is the key of the debuggers
+shortcuts.windows.debuggers = لأنه مفتاح مخصص لمصحّحات الأخطاء
+# they show the desktops
+shortcuts.windows.desktops = لعرض أسطح المكتب
+# they open the files
+shortcuts.windows.files = لفتح الملفات
+# they go through the windows
+shortcuts.windows.go-through = للتنقل بين النوافذ
+# they change the language of the keyboard
+shortcuts.windows.keyboard = لتبديل لغة لوحة المفاتيح
+# they lock the computer
+shortcuts.windows.lock = لقفل الكمبيوتر
+# they open a menu of Windows
+shortcuts.windows.menu = لفتح قائمة في Windows
+# they minimize the windows
+shortcuts.windows.minimize = لتصغير النوافذ
+# they create a desktop
+shortcuts.windows.new-desktop = لإنشاء سطح مكتب
+# they open the notifications
+shortcuts.windows.notifications = لفتح الإعلامات
+# they move a window to another screen
+shortcuts.windows.other-screen = لنقل نافذة إلى شاشة أخرى
+# they place a window
+shortcuts.windows.place = لتحديد موضع نافذة
+# they open its quick settings
+shortcuts.windows.quick-settings = لفتح الإعدادات السريعة
+# they run a program
+shortcuts.windows.run = لتشغيل برنامج
+# they choose the screens
+shortcuts.windows.screens = لاختيار الشاشات
+# they search
+shortcuts.windows.search = للبحث
+# they open its security screen
+shortcuts.windows.security = لفتح شاشة الأمان
+# they open its settings
+shortcuts.windows.settings = لفتح الإعدادات
+# they show the desktop
+shortcuts.windows.show-desktop = لإظهار سطح المكتب
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = لفتح تطبيقات شريط المهام
+# they open the menu of a window
+shortcuts.windows.window-menu = لفتح قائمة نافذة
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = يظل الاختصار تحت تحكم Windows عند عرض لعبة أو فيلم أو كمبيوتر آخر أو برنامج بصلاحيات أعلى من TabSpace.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = عند تعطيل الخيار، يعمل Alt+Tab كالمعتاد في Windows.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = رفض Windows الطلب وظل Alt+Tab تحت تحكمه.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = فتح مبدّل نوافذ TabSpace باستخدام Alt+Tab
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = اختر كيفية التنقل بين المجموعات ووظائف Windows التي يتولاها TabSpace.
+# Give everything back to Windows
+integration.give-back = إعادة التحكم الكامل إلى Windows
+# Applications left alone…
+integration.open-quiet = التطبيقات المستثناة…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = عاد التحكم في Alt+Tab وشريط المهام والمساحات إلى Windows.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = عاد التحكم في Alt+Tab إلى Windows.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = يتنقل Alt+Tab الآن بين المجموعات.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = عاد لكل نافذة زر خاص بها في شريط المهام.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = لكل مجموعة زر واحد في شريط المهام.
+# Spaces of the screens
+integration.screens.head = مساحات الشاشات
+# Each screen has its own
+integration.screens.on = مساحات مستقلة لكل شاشة
+# Every Space
+integration.switcher.every-space = كل المساحات
+# Switcher
+integration.switcher.head = مبدّل النوافذ
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = يعرض المجموعات والنوافذ بدءًا بالأحدث استخدامًا. يعمل مهما اخترت أدناه.
+# Live previews
+integration.switcher.previews = معاينات مباشرة
+# Off, only the icons are shown.
+integration.switcher.previews-detail = عند تعطيل الخيار، تظهر الأيقونات فقط.
+# Shortcut of the switcher
+integration.switcher.shortcut = اختصار مبدّل النوافذ
+# Show the groups and windows of:
+integration.switcher.show = عرض المجموعات والنوافذ في:
+# This Space
+integration.switcher.this-space = هذه المساحة
+# Taskbar
+integration.taskbar.head = شريط المهام
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = ينشئ Windows زرًا لنوافذ المجموعة. انقر عليه لعرضها كلها والاختيار منها. لا تتغير الأزرار المثبّتة. يمكنك تخصيص هذا الإعداد لمجموعة من قائمة علامة التبويب.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = عند تعطيل الخيار، يكون لكل نافذة زر خاص بها كما كانت الحال قبل استخدام TabSpace.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = لم تستجب بعض النوافذ واحتفظت بأزرارها الخاصة.
+# One button for each group
+integration.taskbar.toggle = زر واحد لكل مجموعة
+# Switcher and Windows
+integration.title = مبدّل النوافذ وWindows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = يسري التغيير فورًا. تُعرض النصوص غير المترجمة بالإنجليزية.
+# Draft
+language.draft = مسودة
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = ملفات اللغات موجودة في المجلد «locales» بجانب البرنامج. لإضافة لغة، راجع TRANSLATING.md.
+# {percent} % translated
+language.incomplete = نسبة الترجمة: {percent} %
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[zero] = لا أسطر خاطئة
+language.problems[one] = سطر واحد خاطئ يُعرض بالإنجليزية
+language.problems[two] = سطران خاطئان يُعرضان بالإنجليزية
+language.problems[few] = {n} أسطر خاطئة تُعرض بالإنجليزية
+language.problems[many] = {n} سطرًا خاطئًا تُعرض بالإنجليزية
+language.problems[other] = {n} سطر خاطئ تُعرض بالإنجليزية
+# Look for languages again
+language.reload = إعادة البحث عن اللغات
+# Same as Windows
+language.system = مثل Windows
+# Now: {name}
+language.system.detail = اللغة الحالية: {name}
+# Language
+language.title = اللغة
+# Cannot be used: {why}
+language.unusable = يتعذر استخدامها للسبب التالي: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = تعذر حفظ الإعدادات.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = الحماية من التعطّل معطّلة. أعد تشغيل TabSpace.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = تعذرت كتابة سجل الاسترداد، لذا لم تُنقل المجموعة.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = تعذرت كتابة سجل الاسترداد، لذا لم تتغير أي نافذة.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = تعذرت كتابة سجل الاسترداد، لذا بقيت بعض النوافذ ظاهرة.
+# {n} window returned
+# {n} windows returned
+recovery.returned[zero] = لم تعد أي نافذة
+recovery.returned[one] = عادت نافذة واحدة
+recovery.returned[two] = عادت نافذتان
+recovery.returned[few] = عادت {n} نوافذ
+recovery.returned[many] = عادت {n} نافذة
+recovery.returned[other] = عادت {n} نافذة
+
+# Names of applications.
+# Store application
+applications.store = تطبيق من المتجر
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = يعرض TabSpace سؤالًا على الشاشة.
+# It can run now.
+cli.available = يمكن تنفيذه الآن.
+# Done.
+cli.done = تم التنفيذ.
+# Done, but Windows kept another window in front.
+cli.done-behind = تم التنفيذ، لكن Windows أبقى نافذة أخرى في المقدمة.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = حدد إجراءً بعد command من بين list أو help NAME أو check NAME أو run NAME.
+# --group needs the name of a group.
+cli.error.group-name = يتطلب --group اسم مجموعة.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = حدد إجراءً بعد language من بين list أو check FILE أو new CODE FORMS NAME. راجع TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = لا يقبل {noun} list أي وسائط إضافية.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = يتطلب {command} تحديد {target} بالاسم أو بالرقم في القائمة.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = يتطلب {noun} تحديد إجراء من بين: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = لا توجد فئة {of}. الفئات المتاحة: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = لا يوجد عنصر بهذا المعرّف.
+# There is no option {option}.
+cli.error.no-option = لا يوجد خيار باسم {option}.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = لا يوجد هنا عنصر باسم «{given}». راجع القائمة لمعرفة العناصر المتاحة.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = لم تحدد طلبًا. راجع tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = يتطلب {command} رقمًا يبدأ من 1.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = عدد العناصر التي تحمل الاسم «{given}» هو {count}. أدخل الرقم أو المعرّف الوارد في القائمة.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = لا يقبل {command} وسائط. ما الغرض من «{given}»؟
+# --titles goes with: tabs list.
+cli.error.titles = يُستخدم --titles مع tabs list.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = لا يوجد أمر باسم {name}. راجع tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = لا يوجد أمر باسم {name}. هل تقصد {near}؟ راجع tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = تحتوي إحدى الكلمات على محرف لا يمكن كتابته.
+# {command} takes one of these words: {words}.
+cli.error.words = يقبل {command} إحدى الكلمات التالية: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = «{code}» ليس رمز لغة من قبيل fr أو pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = «{forms}» ليست قاعدة جمع معروفة. القواعد المتاحة: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = تُرجم {done} من أصل {all} بنسبة {percent} %.
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = كل النصوص موجودة. بعد مراجعتها اضبط @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = الملف {file} موجود بالفعل. تُرك كما هو.
+# line {line}: {problem}
+cli.language.line = السطر {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[zero] = لا نصوص ناقصة.
+cli.language.missing[one] = نص واحد ناقص يُعرض بالإنجليزية.
+cli.language.missing[two] = نصان ناقصان يُعرضان بالإنجليزية.
+cli.language.missing[few] = {n} نصوص ناقصة تُعرض بالإنجليزية.
+cli.language.missing[many] = {n} نصًا ناقصًا تُعرض بالإنجليزية.
+cli.language.missing[other] = {n} نص ناقص تُعرض بالإنجليزية.
+# The file says it is complete, and is not.
+cli.language.not-complete = يشير الملف إلى اكتمال الترجمة مع أنها ناقصة.
+# Nothing is wrong.
+cli.language.nothing-wrong = لا توجد مشكلات.
+# {file} is ready to be translated.
+cli.language.written = الملف {file} جاهز للترجمة.
+# a group in use
+cli.needs.group = مجموعة نشطة
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = مجموعة نشطة وأسطح مكتب Windows الافتراضية
+# the virtual desktops of Windows
+cli.needs.spaces = أسطح مكتب Windows الافتراضية
+# several tabs chosen in the group in use
+cli.needs.tabs = عدة علامات تبويب محددة في المجموعة النشطة
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = لم يستجب TabSpace. قد يُنفّذ الطلب لاحقًا.
+# This is not one of the choices.
+cli.not-a-choice = هذا ليس أحد الخيارات المتاحة.
+# TabSpace is not running. Start it first.
+cli.not-running = لا يعمل TabSpace حاليًا. شغّله أولًا.
+# Started. It goes on by itself.
+cli.started = بدأ التنفيذ وسيستمر تلقائيًا.
+# This is too long.
+cli.too-long = النص طويل جدًا.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = يؤدي هذا الأمر إلى الإغلاق. أضف --yes للتأكيد.
+# Usage: {example}
+cli.usage = طريقة الاستخدام: {example}
+# whether it could run now, and why not
+cli.usage.command-check = إمكانية التنفيذ الآن وسبب التعذر إن وُجد
+# one command: what it does, needs and is given
+cli.usage.command-help = وصف أمر واحد ومتطلباته والوسائط التي يقبلها
+# every command
+cli.usage.command-list = كل الأوامر
+# runs it
+cli.usage.command-run = تنفيذ الأمر
+# acts on this group instead of the one in use
+cli.usage.group = تطبيق الأمر على هذه المجموعة بدلًا من المجموعة النشطة
+# groups of every Space
+cli.usage.groups-list = مجموعات كل المساحات
+# answer for a program
+cli.usage.json = إجابة قابلة للقراءة برمجيًا
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = الأخطاء والنواقص في ملف لغة. راجع TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = لغات الواجهة التي عُثر عليها
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = إنشاء ملف للترجمة، مثل language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = لا يشغّل هذا البرنامج TabSpace مطلقًا.
+# Options
+cli.usage.options = الخيارات
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = رموز النتائج: 0 تم التنفيذ، 1 رُفض الطلب، 2 صياغة خاطئة، 3 لا يعمل TabSpace، 4 لا استجابة، 5 ينقص الخيار --yes.
+# short for: {command}
+cli.usage.short-for = صيغة مختصرة للأمر {command}
+# Spaces of this screen
+cli.usage.spaces-list = مساحات هذه الشاشة
+# tabs of every group
+cli.usage.tabs-list = علامات تبويب كل مجموعة
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = حدّد الهدف بالاسم أو الرقم في القائمة، أو اكتب id: متبوعًا بمعرّف من القائمة.
+# with tabs list: titles of the windows too
+cli.usage.titles = تضمين عناوين النوافذ أيضًا عند استخدام tabs list
+# saved workspaces
+cli.usage.workspaces-list = بيئات العمل المحفوظة
+# confirms a command that closes something
+cli.usage.yes = تأكيد أمر يؤدي إلى الإغلاق

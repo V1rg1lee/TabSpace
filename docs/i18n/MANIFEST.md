@@ -67,6 +67,7 @@ capitals included.
 | Thai | `th same ไทย` | word boundaries, combining marks and line wrapping |
 | Hindi | `hi zero-one हिन्दी` | 0 is singular; signs above and below the letters, genders of the borrowed words |
 | Czech | `cs czech Čeština` | 1, 2–4 and all other integers, including 21–24 |
+| Arabic | `ar arabic العربية` | Exact 0, 1 and 2, then final two digits 03–10, 11–99 or 00–02. Check dual forms and mixed-direction text. |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 

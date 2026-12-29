@@ -565,3 +565,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | okraj |
 | Draft | rozpracovaný překlad |
 | Complete | úplný překlad |
+
+## Arabic (العربية)
+
+| English | Arabic |
+|---|---|
+| Space | مساحة |
+| Workspace | بيئة عمل |
+| Group | مجموعة |
+| Tab | علامة تبويب |
+| Bar | شريط علامات التبويب |
+| Split view | العرض المقسم |
+| Pane | جزء |
+| Layout | تخطيط |
+| Command palette | لوحة الأوامر |
+| Command | أمر |
+| Switcher | مبدّل النوافذ |
+| Preview | معاينة |
+| Rule | قاعدة |
+| Restore | استعادة |
+| Guardian | عملية الحماية |
+| Independent Spaces | مساحات مستقلة |
+| Spaces of the screens | مساحات الشاشات |
+| Pin | تثبيت |
+| Hidden bar | شريط مخفي |
+| Hot corner | زاوية نشطة |
+| Edge | حافة |
+| Draft | مسودة |
+| Complete | مكتملة |

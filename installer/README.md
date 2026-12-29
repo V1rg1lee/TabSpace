@@ -12,6 +12,7 @@ installer; the users of TabSpace need nothing.
 | `inno/Vietnamese.isl` | [Vietnamese by Memecoder](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Languages/Unofficial/Vietnamese.isl), with three wording corrections under the [Inno Setup License](inno/LICENSE.txt) |
 | `inno/Indonesian.isl` | [Indonesian by MozaikTM and Edward Tie](https://github.com/jrsoftware/issrc/blob/cbea1b6e3e14bf57f315abc1ef7b1af5c21bc744/Files/Languages/Unofficial/Indonesian.isl), adapted under the [Inno Setup License](inno/LICENSE.txt). The copy at `is-6_7_3` lacks 20 entries. |
 | `inno/Ukrainian.isl` | One replacement message after the bundled Ukrainian translation. Remove it when Inno Setup fixes the repeated `%1` in `VerificationKeyNotFound`. |
+| `inno/Arabic.isl` | Replaces `InvalidPath` after the [bundled Arabic translation](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Languages/Arabic.isl). Remove it when Inno Setup restores the missing `n` in the second `%n` after the drive example. |
 | `inno/Hindi.isl` | Hindi for the standard pages, translated for TabSpace from [Default.isl](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Default.isl) under the [Inno Setup License](inno/LICENSE.txt). The contributed Hindi file targets 5.5.3 and lacks required messages. |
 | `images/`, `make-images.ps1` | pictures of the wizard, drawn from the logo |
 
