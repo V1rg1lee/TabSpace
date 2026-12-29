@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 088958424013. The English page prevails. -->
+<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="โลโก้ TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -6,7 +6,8 @@
 <p align="center"><b>จัดเดสก์ท็อป Windows ให้เป็นระเบียบ</b><br>
 รวมหน้าต่างต่างแอปเป็นแท็บ ใช้มุมมองแบบแบ่ง Mission Control และพื้นที่แยกตามจอได้ในโปรแกรมเล็ก ๆ ตัวเดียวที่เขียนมาสำหรับ Windows โดยตรง</p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1"><img alt="ดาวน์โหลด TabSpace 0.6.1-alpha.1" src="https://img.shields.io/badge/Download-v0.6.1--alpha.1-brightgreen?style=for-the-badge"></a></p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1"><img alt="ดาวน์โหลด TabSpace 0.6.1-alpha.1" src="https://img.shields.io/badge/Download-v0.6.1--alpha.1-brightgreen?style=for-the-badge"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img alt="ให้ดาว TabSpace บน GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
 
 <p align="center">
 <a href="QUICKSTART.md#สิ่งที่ต้องมี"><img alt="Windows 11 แบบ 64 บิต" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>

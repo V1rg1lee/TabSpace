@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 088958424013. The English page prevails. -->
+<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Логотип TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -6,7 +6,8 @@
 <p align="center"><b>Наведіть лад на робочому столі Windows.</b><br>
 Вкладки для різних програм, розділений перегляд, Mission Control та окремі простори для кожного екрана в одній невеликій програмі для Windows.</p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1"><img alt="Завантажити TabSpace 0.6.1-alpha.1" src="https://img.shields.io/badge/Download-v0.6.1--alpha.1-brightgreen?style=for-the-badge"></a></p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1"><img alt="Завантажити TabSpace 0.6.1-alpha.1" src="https://img.shields.io/badge/Download-v0.6.1--alpha.1-brightgreen?style=for-the-badge"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img alt="Поставити зірку TabSpace на GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
 
 <p align="center">
 <a href="QUICKSTART.md#що-потрібно"><img alt="64-розрядна Windows 11" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
