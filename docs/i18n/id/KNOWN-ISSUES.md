@@ -1,0 +1,41 @@
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
+# Masalah yang diketahui di 0.6.1-alpha.1
+
+Versi alfa ini baru diuji di **satu komputer** (Windows 11 build 26300, dua layar dengan 120 dan 96 dpi) dan baru digunakan oleh beberapa orang. Ingat [cara keluar](RECOVERY.md) dan simpan pekerjaan Anda seperti biasa.
+
+## Masalah yang mungkin terjadi
+
+|  |  |
+|---|---|
+| Program belum ditandatangani secara digital | Penginstal dan TabSpace belum memiliki sertifikat. SmartScreen mungkin menampilkan peringatan saat pertama kali dijalankan dan Kontrol Aplikasi Cerdas dapat memblokir keduanya |
+| Aplikasi yang berjalan dengan hak administrator | Windows tidak mengizinkan TabSpace memindahkan jendelanya sehingga aplikasi ini diabaikan |
+| Penginstal | Diuji secara otomatis di komputer GitHub (Windows Server 2025, satu layar) dan secara manual oleh satu orang di Windows 11 |
+| Windows 10, ARM, dan build Windows 11 lainnya | Belum diuji |
+| Pembentukan ulang grup setelah Windows benar-benar dimulai ulang | Belum diuji |
+| Pembaruan Windows | Pemindahan grup ke ruang lain bergantung pada komponen Windows yang tidak didokumentasikan. Jika komponen itu berubah, pemindahan berhenti berfungsi. Tab tetap berfungsi |
+| TabSpace dan proses pengawas berhenti pada saat yang sama | Jendela bisa tetap berada di luar layar sampai Anda menjalankan `restore-windows.cmd` atau membuka kembali TabSpace |
+| Tepat setelah menu Mulai terbuka | Klik pada tab dalam waktu kurang dari sepersepuluh detik mungkin diterima oleh menu |
+| Menekan `Win+→` tepat setelah `Win+←` pada grup | Grup terkadang tetap di kiri. Terjadi saat pengujian, penyebab belum diketahui. Tekan lagi |
+| Membuka aplikasi dalam grup lewat `+` | Pernah gagal sekali saat pengujian. Jendela terbuka di luar grup. Penyebab belum diketahui |
+| Bilah terlambat muncul 0,2 detik | Terjadi sekali dan belum terulang. Penyebab belum diketahui |
+| Mengubah ukuran tampilan terbagi empat panel dengan cepat | Latar belakang terlihat sesaat di dekat garis pemisah. Aplikasi yang lambat memperbarui tampilan memperlihatkan area kosong |
+| Game layar penuh | Diabaikan. Game dengan perlindungan antikecurangan belum diuji |
+| Browser layar penuh di ruang tersendiri | Belum diuji dengan Chrome, Edge, atau Firefox. Sudah diuji dengan video di VS Code |
+| Narator dan pembaca layar lainnya | Bilah dibaca sebagai satu teks. Di Mission Control hanya elemen yang dipilih yang dibaca |
+
+## Awalnya nonaktif
+
+Fitur ini mengubah cara kerja Windows atau belum banyak diuji. Semuanya nonaktif sampai Anda mengaktifkannya dan [masing-masing dapat dinonaktifkan kembali](RECOVERY.md#cara-mengembalikan-kendali-ke-windows).
+
+- **Ruang per layar** dan **ruang untuk aplikasi layar penuh** bersifat eksperimental. Windows tidak menyediakan fitur ini sehingga TabSpace menyimulasikannya dengan memindahkan jendela ke luar layar. Bilah tugas dan Alt+Tab Windows tetap menampilkan semua jendela. Pemutusan sambungan layar baru disimulasikan, belum diuji dengan mencabut kabel.
+- **Mesin virtual** dikenali dari nama programnya. **Belum ada pengujian dengan mesin virtual sungguhan di VirtualBox, VMware, Hyper-V, atau dengan sesi jarak jauh sungguhan.**
+- **Alt+Tab** yang ditangani TabSpace dan **satu tombol per grup** di bilah tugas.
+- Sudut, tepi, gestur, aturan otomatis, dan mulai bersama Windows.
+
+## Bahasa
+
+Versi 0.6.1-alpha.1 menyertakan bahasa Inggris dan sembilan terjemahan, yaitu bahasa Prancis, Mandarin (aksara sederhana dan tradisional), Jepang, Jerman, Spanyol, Portugis Brasil, Korea, dan Belanda. Terjemahan telah diperiksa secara otomatis dan dilihat di satu komputer, tetapi **belum ditinjau oleh penutur asli**. [Kami menyambut koreksi](../../../TRANSLATING.md). Nama tombol tetap dalam bahasa Inggris. Tata letak antarmuka tidak dibalik untuk bahasa yang ditulis dari kanan ke kiri.
+
+## Selengkapnya
+
+[Kompatibilitas tiap aplikasi](../../COMPATIBILITY.md) · [Status dan prioritas](../../STATUS.md) · [Pengukuran](../../BENCHMARKS.md)

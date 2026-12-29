@@ -1,0 +1,2600 @@
+# Tiếng Việt. How to translate: TRANSLATING.md
+@format = 1
+@code = vi
+@name = Tiếng Việt
+@plural = same
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = Quay lại
+# Cancel
+common.cancel = Hủy
+# Enter or click to change it
+common.click-to-change = Nhấn Enter hoặc bấm để thay đổi
+# Close
+common.close = Đóng
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = Tên
+# None
+common.none = Không có
+# Nothing found
+common.nothing-found = Không tìm thấy
+# Nothing matches.
+common.nothing-matches = Không có kết quả phù hợp.
+# Off
+common.off = Tắt
+# Open an application first if it is not in the list.
+common.open-first = Nếu ứng dụng chưa có trong danh sách, hãy mở ứng dụng đó trước.
+# off
+common.spoken.off = tắt
+# on
+common.spoken.on = bật
+# There is none.
+common.there-is-none = Không có mục nào.
+# Try again
+common.try-again = Thử lại
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = Chọn chương trình…
+# Add open windows…
+menu.add-open-windows = Thêm cửa sổ đang mở…
+# Allow {application} again
+menu.allow-again = Cho phép lại {application}
+# Animations
+menu.animations = Hiệu ứng chuyển động
+# At startup, send groups back to their Space
+menu.back-to-spaces = Đưa các nhóm về không gian cũ khi khởi động
+# Tab bars
+menu.bars = Thanh thẻ
+# Close several windows
+menu.close-several = Đóng nhiều cửa sổ
+# The tabs above
+menu.close.above = Các thẻ phía trên
+# The tabs below
+menu.close.below = Các thẻ phía dưới
+# The tabs to the left
+menu.close.left = Các thẻ bên trái
+# The other tabs
+menu.close.others = Các thẻ khác
+# The tabs to the right
+menu.close.right = Các thẻ bên phải
+# Excluded applications
+menu.excluded = Ứng dụng bị loại trừ
+# None. Right-click a tab to add one.
+menu.excluded-none = Chưa có. Bấm chuột phải vào thẻ để thêm.
+# Go with a group moved to another Space
+menu.follow-group = Đi theo nhóm khi chuyển sang không gian khác
+# Add windows to the group…
+menu.group.add-windows = Thêm cửa sổ vào nhóm…
+# Dissolve the group
+menu.group.dissolve = Giải tán nhóm
+# Look of the group
+menu.group.look = Giao diện nhóm
+# Merge the group into
+menu.group.merge = Gộp nhóm vào
+# Name the group…
+menu.group.name = Đặt tên nhóm…
+# Keep the group on top
+menu.group.on-top = Luôn hiện nhóm trên cùng
+# Open in the group
+menu.group.open-in = Mở trong nhóm
+# Rename the group…
+menu.group.rename = Đổi tên nhóm…
+# Sort the tabs
+menu.group.sort = Sắp xếp thẻ
+# Move the group to Space
+menu.group.to-space = Chuyển nhóm sang không gian
+# Corners, edges and gestures…
+menu.inputs = Góc, cạnh và cử chỉ…
+# Switcher and Windows…
+menu.integration = Bộ chuyển đổi và Windows…
+# Language…
+menu.language = Ngôn ngữ…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = Nhóm mới
+# New group with other windows…
+menu.move.new-group-with = Tạo nhóm với các cửa sổ khác…
+# New Space
+menu.move.new-space = Không gian mới
+# Space
+menu.move.space = Không gian
+# Never group {application}
+menu.never-group = Không bao giờ nhóm cửa sổ của {application}
+# New group…
+menu.new-group = Nhóm mới…
+# Virtual desktops do not respond
+menu.no-answer = Màn hình nền ảo không phản hồi
+# One button in the taskbar
+menu.one-taskbar-button = Một nút trên thanh tác vụ
+# Open a new window of
+menu.open-new-window-of = Mở cửa sổ mới của
+# Pause the automatic rules
+menu.pause-rules = Tạm dừng quy tắc tự động
+# Preview tabs under the pointer
+menu.previews = Xem trước thẻ khi trỏ chuột
+# Restore everything and quit
+menu.quit = Khôi phục tất cả và thoát
+# At startup, restore groups
+menu.regroup = Khôi phục nhóm khi khởi động
+# With the same applications
+menu.regroup.applications = Với cùng các ứng dụng
+# Never
+menu.regroup.never = Không bao giờ
+# Only if the windows are still open
+menu.regroup.same-windows = Chỉ khi các cửa sổ vẫn mở
+# Restore the last dissolved group
+menu.restore-dissolved = Khôi phục nhóm vừa giải tán
+# Automatic rules…
+menu.rules = Quy tắc tự động…
+# Spaces of the screens…
+menu.screen-spaces = Không gian theo màn hình…
+# On the screen of the active window
+menu.screen.active = Trên màn hình có cửa sổ hiện hoạt
+# On the screen of the pointer
+menu.screen.pointer = Trên màn hình có con trỏ
+# Keyboard shortcuts…
+menu.shortcuts = Phím tắt…
+# Show every window of the Spaces
+menu.show-every-window = Hiện cửa sổ ở mọi không gian
+# Spaces…
+menu.spaces = Không gian…
+# Spaces
+menu.spaces-options = Không gian
+# Split view
+menu.split = Chế độ chia ô
+# Side by side
+menu.split.across = Cạnh nhau
+# Side by side with
+menu.split.across-with = Đặt cạnh
+# Show one tab at a time
+menu.split.close = Chỉ hiện một thẻ mỗi lần
+# One above the other
+menu.split.down = Trên dưới
+# Same size for all
+menu.split.equal = Chia đều các ô
+# Expand the pane in use
+menu.split.expand = Phóng to ô đang dùng
+# Hide this pane
+menu.split.hide-pane = Ẩn ô này
+# Show another tab beside
+menu.split.show-beside = Hiện thêm thẻ bên cạnh
+# Show this tab too
+menu.split.show-too = Hiện cả thẻ này
+# Swap the panes
+menu.split.swap = Đổi chỗ các ô
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[other] = Xếp {n} thẻ này cạnh nhau
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[other] = Xếp {n} thẻ này từ trên xuống
+# With {tab}:
+menu.split.with = Với thẻ {tab}:
+# Start with Windows
+menu.startup = Khởi động cùng Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Khởi động cùng Windows: đã tắt trong phần cài đặt Windows
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows không cho phép thay đổi ứng dụng khởi động cùng hệ thống.
+# Stop waiting for missing windows
+menu.stop-waiting = Ngừng chờ các cửa sổ còn thiếu
+# Switcher…
+menu.switcher = Bộ chuyển đổi…
+# Close this window
+# Close these {n} windows
+menu.tab.close[other] = Đóng {n} cửa sổ này
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[other] = Tách {n} cửa sổ này
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[other] = Chuyển {n} thẻ này đến
+# Name this tab…
+menu.tab.name = Đặt tên thẻ này…
+# Show the title of the window again
+menu.tab.own-title = Hiện lại tiêu đề cửa sổ
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[other] = Ghim {n} thẻ này
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[other] = Bỏ ghim {n} thẻ này
+# All the tabs of {application}
+menu.tabs-of = Tất cả thẻ của {application}
+# Theme
+menu.theme = Chủ đề
+# Dark
+menu.theme.dark = Tối
+# Light
+menu.theme.light = Sáng
+# Same as Windows
+menu.theme.system = Theo Windows
+# this application
+menu.this-application = ứng dụng này
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = Dùng phím tắt
+# Applications of the workspaces
+menu.workspace-applications = Ứng dụng trong các vùng làm việc
+# Workspaces…
+menu.workspaces = Vùng làm việc…
+# After the last tab, go to the first
+menu.wrap = Sau thẻ cuối, quay lại thẻ đầu
+
+# Look of the tab bars.
+# Color
+look.color = Màu
+# None
+look.color.none = Không màu
+# Close button
+look.cross = Nút đóng
+# On the active tab and under the pointer
+look.cross.active = Trên thẻ hiện hoạt và thẻ dưới con trỏ
+# Under the pointer only
+look.cross.hover = Chỉ khi trỏ chuột
+# Never
+look.cross.never = Không bao giờ
+# Hide the bar
+look.hide = Ẩn thanh thẻ
+# Hide until the pointer comes
+look.hide-until-pointer = Ẩn đến khi trỏ chuột vào
+# Until the pointer comes
+look.hide.always = Đến khi trỏ chuột vào
+# Never
+look.hide.never = Không bao giờ
+# Icon
+look.icon = Biểu tượng
+# The application in front
+look.icon.active = Ứng dụng ở trước
+# Choose a file…
+look.icon.file = Chọn tệp…
+# None
+look.icon.none = Không có
+# Same as the other bars
+look.same = Giống các thanh khác
+# Place of the bar
+look.side = Vị trí thanh thẻ
+# At the bottom
+look.side.bottom = Dưới cùng
+# On the left
+look.side.left = Bên trái
+# On the right
+look.side.right = Bên phải
+# On top
+look.side.top = Trên cùng
+# Size of the bar
+look.size = Kích thước thanh thẻ
+# Compact
+look.size.compact = Thu gọn
+# Icons only
+look.size.icons = Chỉ biểu tượng
+# Normal
+look.size.normal = Bình thường
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = Thẻ kế tiếp
+# Goes to the tab on the right, or below.
+command.tabs.next.about = Chuyển sang thẻ bên phải hoặc phía dưới.
+# switch forward
+command.tabs.next.words = chuyển tiếp
+# Previous tab
+command.tabs.previous.title = Thẻ trước
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = Chuyển sang thẻ bên trái hoặc phía trên.
+# switch back
+command.tabs.previous.words = chuyển lùi
+# Last used tab
+command.tabs.last-used.title = Thẻ vừa dùng
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = Quay lại thẻ đã dùng ngay trước thẻ này.
+# recent toggle
+command.tabs.last-used.words = gần đây chuyển qua lại
+# Go to tab number
+command.tabs.go-to.title = Đến thẻ số
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = Chuyển đến thẻ trong nhóm theo số thứ tự.
+# index position
+command.tabs.go-to.words = chỉ số vị trí
+# Go to a tab
+command.tabs.activate.title = Đến thẻ
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = Chuyển đến một thẻ ở bất kỳ nhóm và không gian nào.
+# find window switch
+command.tabs.activate.words = tìm cửa sổ chuyển
+# Move the tab right
+command.tabs.move-right.title = Di chuyển thẻ sang phải
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = Đổi chỗ thẻ này với thẻ kế tiếp.
+# reorder down
+command.tabs.move-right.words = sắp xếp lại xuống
+# Move the tab left
+command.tabs.move-left.title = Di chuyển thẻ sang trái
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = Đổi chỗ thẻ này với thẻ trước.
+# reorder up
+command.tabs.move-left.words = sắp xếp lại lên
+# List the tabs
+command.tabs.show-list.title = Danh sách thẻ
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = Mở danh sách các thẻ trong nhóm này.
+# menu all
+command.tabs.show-list.words = menu tất cả
+# Menu of the tab
+command.tabs.show-menu.title = Menu thẻ
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = Mở menu của thẻ đang dùng.
+# context
+command.tabs.show-menu.words = ngữ cảnh
+# Name the tab
+command.tabs.rename.title = Đặt tên thẻ
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = Đặt tên riêng cho thẻ mà vẫn giữ nguyên tiêu đề cửa sổ.
+# title label rename
+command.tabs.rename.words = tiêu đề nhãn đổi tên
+# Pin or unpin the tab
+command.tabs.pin.title = Ghim hoặc bỏ ghim thẻ
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = Thẻ đã ghim luôn nằm ở đầu thanh và chỉ hiện biểu tượng.
+# keep unpin
+command.tabs.pin.words = giữ bỏ ghim
+# Color the tab
+command.tabs.color.title = Đặt màu thẻ
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = Chọn màu cho thẻ này hoặc các thẻ đã chọn.
+# tint
+command.tabs.color.words = tô màu
+# Sort the tabs
+command.tabs.sort.title = Sắp xếp thẻ
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = Sắp xếp các thẻ trong nhóm một lần. Các thẻ đã ghim vẫn ở đầu.
+# order arrange
+command.tabs.sort.words = thứ tự sắp đặt
+# New group with the chosen tabs
+command.tabs.new-group.title = Tạo nhóm từ các thẻ đã chọn
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = Tách các thẻ đã chọn ra thành một nhóm riêng.
+# split selected extract
+command.tabs.new-group.words = chia chọn tách
+# Move the tab to a group
+command.tabs.move-to-group.title = Chuyển thẻ sang nhóm khác
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = Chuyển thẻ này hoặc các thẻ đã chọn sang nhóm khác trong cùng không gian.
+# transfer send selected
+command.tabs.move-to-group.words = di chuyển gửi đã chọn
+# Move the tab to a Space
+command.tabs.move-to-space.title = Chuyển thẻ sang không gian khác
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = Chuyển thẻ này hoặc các thẻ đã chọn sang không gian khác.
+# transfer send selected desktop
+command.tabs.move-to-space.words = di chuyển gửi đã chọn màn hình nền
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = Chuyển thẻ sang không gian mới
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = Tạo không gian và chuyển thẻ này hoặc các thẻ đã chọn sang đó.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = di chuyển gửi đã chọn màn hình nền tạo
+# Detach the tab
+command.tabs.detach.title = Tách thẻ
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = Tách thẻ này hoặc các thẻ đã chọn thành cửa sổ riêng.
+# ungroup remove selected
+command.tabs.detach.words = bỏ nhóm gỡ đã chọn
+# Close the window
+command.tabs.close.title = Đóng cửa sổ
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = Yêu cầu ứng dụng đóng cửa sổ này. Ứng dụng có thể hỏi bạn có muốn lưu không.
+# exit
+command.tabs.close.words = thoát
+# Close the chosen tabs
+command.tabs.close-selected.title = Đóng các thẻ đã chọn
+# Asks each chosen window to close.
+command.tabs.close-selected.about = Yêu cầu đóng từng cửa sổ đã chọn.
+# exit
+command.tabs.close-selected.words = thoát
+# Close the other tabs
+command.tabs.close-others.title = Đóng các thẻ khác
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = Yêu cầu đóng các cửa sổ khác trong nhóm, trừ các thẻ đã ghim.
+# exit only
+command.tabs.close-others.words = thoát giữ lại
+# New group
+command.groups.new.title = Nhóm mới
+# Opens the list of the windows that can be put together.
+command.groups.new.about = Mở danh sách các cửa sổ có thể gộp thành nhóm.
+# create merge windows picker
+command.groups.new.words = tạo gộp cửa sổ chọn
+# Go to a group
+command.groups.activate.title = Đến nhóm
+# Brings a group to the front, in any Space.
+command.groups.activate.about = Đưa một nhóm ở bất kỳ không gian nào ra trước.
+# switch find
+command.groups.activate.words = chuyển tìm
+# Go to the last group
+command.groups.last-used.title = Đến nhóm vừa dùng
+# Goes back to the group in use before this one.
+command.groups.last-used.about = Quay lại nhóm đã dùng ngay trước nhóm này.
+# previous recent back toggle
+command.groups.last-used.words = trước gần đây quay lại chuyển
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = Nút trên thanh tác vụ theo nhóm hoặc từng cửa sổ
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = Chỉ áp dụng cho nhóm này, bất kể cài đặt chung.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer gộp
+# Next group
+command.switcher.next-group.title = Nhóm kế tiếp
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = Lần lượt chuyển qua các nhóm theo thứ tự cố định.
+# cycle forward
+command.switcher.next-group.words = xoay vòng tiếp
+# Previous group
+command.switcher.previous-group.title = Nhóm trước
+# Goes through the groups the other way.
+command.switcher.previous-group.about = Chuyển qua các nhóm theo thứ tự ngược lại.
+# cycle back
+command.switcher.previous-group.words = xoay vòng lùi
+# Add windows to the group
+command.groups.add-windows.title = Thêm cửa sổ vào nhóm
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = Mở danh sách các cửa sổ có thể thêm vào nhóm này.
+# picker
+command.groups.add-windows.words = chọn
+# Open an application in the group
+command.groups.open-application.title = Mở ứng dụng trong nhóm
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = Mở ứng dụng dưới dạng một thẻ trong nhóm.
+# launch start new plus
+command.groups.open-application.words = chạy khởi động mới dấu cộng
+# Name the group
+command.groups.rename.title = Đặt tên nhóm
+# Gives this group a name.
+command.groups.rename.about = Đặt tên cho nhóm này.
+# title label rename
+command.groups.rename.words = tiêu đề nhãn đổi tên
+# Merge the group into another
+command.groups.merge.title = Gộp vào nhóm khác
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = Chuyển tất cả thẻ của nhóm này sang nhóm khác trong cùng không gian.
+# join combine
+command.groups.merge.words = nhập kết hợp
+# Move the group to a Space
+command.groups.move-to-space.title = Chuyển nhóm sang không gian khác
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = Chuyển cả nhóm sang không gian khác. Nếu một cửa sổ không chuyển được, cả nhóm sẽ quay lại.
+# transfer send desktop
+command.groups.move-to-space.words = di chuyển gửi màn hình nền
+# Move the group to a new Space
+command.groups.move-to-new-space.title = Chuyển nhóm sang không gian mới
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = Tạo không gian và chuyển nhóm này sang đó.
+# transfer send desktop create
+command.groups.move-to-new-space.words = di chuyển gửi màn hình nền tạo
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = Bật/tắt luôn hiện nhóm trên cùng
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = Giữ nhóm ở trên cửa sổ của các ứng dụng khác.
+# always pin above topmost
+command.groups.toggle-topmost.words = luôn ghim trên cùng
+# Color the group
+command.groups.color.title = Đặt màu nhóm
+# Gives a color to this group.
+command.groups.color.about = Chọn màu cho nhóm này.
+# tint
+command.groups.color.words = tô màu
+# Icon of the group
+command.groups.set-icon.title = Biểu tượng nhóm
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = Hiện trên thanh thẻ, trong bộ chuyển đổi, Mission Control, bảng lệnh và trên thanh tác vụ.
+# picture emblem logo
+command.groups.set-icon.words = hình ảnh biểu trưng logo
+# Dissolve the group
+command.groups.dissolve.title = Giải tán nhóm
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = Mỗi thẻ trở lại thành một cửa sổ riêng. Không cửa sổ nào bị đóng.
+# ungroup separate
+command.groups.dissolve.words = bỏ nhóm tách riêng
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = Khôi phục nhóm vừa giải tán
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = Gộp lại các cửa sổ vẫn đang mở.
+# undo reform
+command.groups.restore-dissolved.words = hoàn tác lập lại
+# Show two tabs side by side
+command.layout.split-left-right.title = Xếp hai thẻ cạnh nhau
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = Thẻ đang dùng ở bên trái, thẻ vừa dùng ở bên phải. Bạn cũng có thể tự chọn thẻ.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = chia ô cột dọc xếp cạnh
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = Xếp hai thẻ trên dưới
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = Thẻ đang dùng ở trên, thẻ vừa dùng ở dưới. Bạn cũng có thể tự chọn thẻ.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = chia ô hàng ngang xếp chồng
+# Show another tab beside
+command.layout.add-pane.title = Hiện thêm thẻ bên cạnh
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = Chọn thẻ để hiện cạnh các thẻ đang hiển thị.
+# split view pane companion second
+command.layout.add-pane.words = chia ô kèm thêm thứ hai
+# Hide this pane
+command.layout.remove-pane.title = Ẩn ô này
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = Thẻ vẫn ở trong nhóm. Các ô còn lại sẽ lấp chỗ trống.
+# split view remove
+command.layout.remove-pane.words = chia ô bỏ
+# Show one tab at a time
+command.layout.close-split.title = Chỉ hiện một thẻ mỗi lần
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = Thoát chế độ chia ô. Mọi thẻ vẫn ở trong nhóm.
+# split view pane end single unsplit
+command.layout.close-split.words = chia ô kết thúc đơn bỏ chia
+# Swap the panes
+command.layout.swap-panes.title = Đổi chỗ các ô
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = Đổi chỗ ô đang dùng với ô kế tiếp.
+# split view exchange
+command.layout.swap-panes.words = chia ô hoán đổi
+# Give the panes the same size
+command.layout.equalize.title = Chia đều các ô
+# As a double click on a separator does.
+command.layout.equalize.about = Tương tự như bấm đúp vào đường phân cách.
+# split view equal balance half
+command.layout.equalize.words = chia ô bằng nhau cân đối một nửa
+# Turn the split view
+command.layout.rotate.title = Đổi hướng chia ô
+# From side by side to one above the other, and back.
+command.layout.rotate.about = Chuyển giữa cách xếp cạnh nhau và xếp trên dưới.
+# pane orientation direction flip
+command.layout.rotate.words = ô hướng xoay lật
+# Next pane
+command.layout.focus-next.title = Ô kế tiếp
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = Chuyển tiêu điểm bàn phím sang ô kế tiếp.
+# split view focus switch
+command.layout.focus-next.words = chia ô tiêu điểm chuyển
+# Previous pane
+command.layout.focus-previous.title = Ô trước
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = Chuyển tiêu điểm bàn phím sang ô trước.
+# split view focus switch
+command.layout.focus-previous.words = chia ô tiêu điểm chuyển
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = Phóng to ô hoặc khôi phục chế độ chia ô
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = Cho ô đang dùng tạm thời chiếm toàn bộ diện tích của nhóm.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = thu phóng toàn màn hình cực đại tập trung
+# Next Space
+command.spaces.next.title = Không gian kế tiếp
+# Goes to the Space on the right.
+command.spaces.next.about = Chuyển sang không gian bên phải.
+# desktop virtual switch
+command.spaces.next.words = màn hình nền ảo chuyển
+# Previous Space
+command.spaces.previous.title = Không gian trước
+# Goes to the Space on the left.
+command.spaces.previous.about = Chuyển sang không gian bên trái.
+# desktop virtual switch
+command.spaces.previous.words = màn hình nền ảo chuyển
+# Go to a Space
+command.spaces.switch.title = Đến không gian
+# Goes to one Space.
+command.spaces.switch.about = Chuyển đến một không gian.
+# desktop virtual
+command.spaces.switch.words = màn hình nền ảo
+# New Space
+command.spaces.create.title = Không gian mới
+# Creates a Space and goes there.
+command.spaces.create.about = Tạo không gian và chuyển sang đó.
+# desktop virtual add
+command.spaces.create.words = màn hình nền ảo thêm
+# Navigate the Spaces
+command.spaces.navigator.title = Duyệt các không gian
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = Mở danh sách thu gọn các không gian và nhóm trong đó.
+# desktop virtual list
+command.spaces.navigator.words = màn hình nền ảo danh sách
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = Dùng không gian riêng cho từng màn hình
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = Mỗi màn hình chuyển không gian độc lập. Các màn hình nền ảo của Windows vẫn giữ nguyên.
+# independent monitor display
+command.screen-spaces.enable.words = độc lập màn hình hiển thị
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = Tắt không gian theo màn hình
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = Đưa mọi cửa sổ trở lại. TabSpace vẫn ghi nhớ các không gian và nội dung bên trong.
+# independent monitor display native
+command.screen-spaces.disable.words = độc lập màn hình hiển thị mặc định
+# Next Space of the screen
+command.screen-spaces.next.title = Không gian kế tiếp trên màn hình
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = Chỉ màn hình này thay đổi, trừ khi các màn hình được liên kết.
+# independent monitor display switch right
+command.screen-spaces.next.words = độc lập màn hình hiển thị chuyển phải
+# Previous Space of the screen
+command.screen-spaces.previous.title = Không gian trước trên màn hình
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = Chỉ màn hình này thay đổi, trừ khi các màn hình được liên kết.
+# independent monitor display switch left
+command.screen-spaces.previous.words = độc lập màn hình hiển thị chuyển trái
+# Go to a Space of a screen
+command.screen-spaces.switch.title = Đến không gian trên một màn hình
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = Chỉ màn hình chứa không gian này chuyển sang đó. Các màn hình khác không đổi.
+# independent monitor display
+command.screen-spaces.switch.words = độc lập màn hình hiển thị
+# New Space on the screen
+command.screen-spaces.create.title = Không gian mới trên màn hình
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = Thêm không gian vào màn hình này và chuyển sang đó.
+# independent monitor display add
+command.screen-spaces.create.words = độc lập màn hình hiển thị thêm
+# Name the Space of the screen
+command.screen-spaces.rename.title = Đặt tên không gian trên màn hình
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = Đặt tên cho không gian đang hiện trên màn hình này.
+# independent monitor display title label
+command.screen-spaces.rename.words = độc lập màn hình hiển thị tiêu đề nhãn
+# Remove a Space of a screen
+command.screen-spaces.remove.title = Xóa không gian trên một màn hình
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = Chỉ xóa được không gian trống. Mỗi màn hình phải còn ít nhất một không gian.
+# independent monitor display delete close
+command.screen-spaces.remove.words = độc lập màn hình hiển thị xóa đóng
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = Di chuyển không gian sang phải
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = Đổi chỗ không gian đang hiện trên màn hình này với không gian kế tiếp.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = độc lập màn hình hiển thị sắp xếp lại
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = Di chuyển không gian sang trái
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = Đổi chỗ không gian đang hiện trên màn hình này với không gian trước.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = độc lập màn hình hiển thị sắp xếp lại
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = Chuyển nhóm đến không gian trên một màn hình
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = Chuyển cả nhóm sang đó và giữ nguyên bố cục.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = độc lập màn hình hiển thị gửi chuyển
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = Chuyển cửa sổ đến không gian trên một màn hình
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = Chuyển cửa sổ đang dùng sang đó cùng với nhóm của cửa sổ, nếu có.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = độc lập màn hình hiển thị gửi chuyển ứng dụng
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = Bật hoặc tắt hiển thị cửa sổ ở mọi không gian
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = Giữ cửa sổ đang dùng hoặc cả nhóm trên màn hình khi chuyển không gian.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = độc lập màn hình hiển thị ghim tất cả luôn hiện
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = Liên kết hoặc hủy liên kết các màn hình
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = Khi liên kết, các màn hình cùng chuyển sang không gian có cùng số thứ tự.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = độc lập màn hình hiển thị đồng thời
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = Đưa các không gian về màn hình cũ
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = Đưa các không gian tạm nằm trên màn hình chính về màn hình vừa kết nối lại.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = độc lập màn hình hiển thị kết nối lại khôi phục
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = Chuyển giữa ứng dụng toàn màn hình và không gian trước
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = Đến không gian của ứng dụng toàn màn hình, chẳng hạn như máy ảo, hoặc quay lại không gian trước đó.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = độc lập màn hình hiển thị máy ảo vm máy chủ máy khách trình ảo hóa từ xa phim video toàn màn hình
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = Hiện cửa sổ ở mọi không gian
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = Đưa tất cả cửa sổ ở các không gian khác trở lại cho đến lần chuyển không gian tiếp theo.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = độc lập màn hình hiển thị khẩn cấp thất lạc khôi phục
+# Spaces of the screens
+command.settings.screen-spaces.title = Không gian theo màn hình
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = Chọn nội dung của các không gian và màn hình nhận lệnh.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = độc lập màn hình hiển thị tùy chọn tùy chỉnh
+# Workspaces
+command.workspaces.manage.title = Vùng làm việc
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = Mở danh sách các vùng làm việc đã lưu.
+# manager profiles
+command.workspaces.manage.words = quản lý hồ sơ
+# Save a workspace
+command.workspaces.save.title = Lưu vùng làm việc
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = Chọn lưu không gian này hoặc nhiều không gian.
+# profile store remember
+command.workspaces.save.words = hồ sơ lưu trữ ghi nhớ
+# Open a workspace…
+command.workspaces.preview.title = Mở vùng làm việc…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = Xem trước những gì sẽ được di chuyển, khởi chạy và tạo mới. Chỉ thực hiện khi bạn đồng ý.
+# profile launch start
+command.workspaces.preview.words = hồ sơ chạy khởi động
+# Restore a workspace
+command.workspaces.restore.title = Khôi phục vùng làm việc
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = Đưa các cửa sổ đang mở về chỗ cũ ngay. Không mở ứng dụng hay tạo không gian mới.
+# profile regroup
+command.workspaces.restore.words = hồ sơ nhóm lại
+# Stop the restoration
+command.workspaces.cancel.title = Dừng khôi phục
+# Stops the restoration under way.
+command.workspaces.cancel.about = Dừng quá trình khôi phục đang diễn ra.
+# abort
+command.workspaces.cancel.words = hủy
+# Undo the last restoration
+command.workspaces.undo.title = Hoàn tác lần khôi phục gần nhất
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = Đưa các cửa sổ về vị trí trước khi khôi phục.
+# back revert
+command.workspaces.undo.words = quay lại hoàn nguyên
+# Automatic rules
+command.workspaces.rules.title = Quy tắc tự động
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = Mở các quy tắc sắp xếp cửa sổ mới.
+# automation
+command.workspaces.rules.words = tự động hóa
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = Tạm dừng hoặc tiếp tục áp dụng quy tắc tự động
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = Khi tạm dừng, các quy tắc không tác động đến cửa sổ mới.
+# automation stop
+command.workspaces.pause-rules.words = tự động hóa dừng
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = Hiện mọi không gian, nhóm và cửa sổ.
+# overview expose search
+command.mission-control.open.words = tổng quan xem tất cả tìm kiếm
+# Command palette
+command.palette.open.title = Bảng lệnh
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = Tìm lệnh, thẻ, nhóm, không gian và vùng làm việc.
+# search find run
+command.palette.open.words = tìm kiếm chạy
+# Switcher
+command.switcher.open.title = Bộ chuyển đổi
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = Chuyển đến nhóm hoặc cửa sổ, bắt đầu từ mục vừa dùng.
+# alt tab recent windows
+command.switcher.open.words = alt tab gần đây cửa sổ
+# Minimize the group
+command.windows.minimize-group.title = Thu nhỏ nhóm
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = Thu nhỏ nhóm cùng tất cả các thẻ.
+# hide
+command.windows.minimize-group.words = ẩn
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = Phóng to nhóm hoặc khôi phục kích thước
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = Cho nhóm chiếm toàn màn hình hoặc trở về kích thước cũ.
+# full size
+command.windows.toggle-maximized.words = toàn màn hình kích thước
+# Show the desktop
+command.windows.show-desktop.title = Hiện màn hình nền
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Tương tự như nhấn Win+D. Thực hiện lại để hiện các cửa sổ.
+# minimize all
+command.windows.show-desktop.words = thu nhỏ tất cả
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = Bật hoặc tắt thẻ dọc
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = Đưa các thẻ của nhóm sang bên trái hoặc về cạnh thường dùng.
+# side column
+command.appearance.toggle-vertical-tabs.words = cạnh cột
+# Side of the tabs
+command.appearance.bar-side.title = Vị trí thẻ
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = Chọn cạnh để đặt các thẻ của nhóm này.
+# position vertical
+command.appearance.bar-side.words = vị trí dọc
+# Size of the tabs
+command.appearance.bar-size.title = Kích thước thẻ
+# Size of the tabs of this group.
+command.appearance.bar-size.about = Chọn kích thước thẻ của nhóm này.
+# density compact
+command.appearance.bar-size.words = mật độ thu gọn
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = Bật hoặc tắt tự động ẩn thẻ
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = Ẩn các thẻ trong nhóm này đến khi bạn trỏ chuột vào.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = tự động ẩn
+# Show the hidden tabs
+command.appearance.show-tabs.title = Hiện thẻ ẩn
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = Tạm hiện các thẻ đang ẩn cho đến khi bạn dùng xong.
+# reveal bar
+command.appearance.show-tabs.words = hiện thanh
+# Theme
+command.appearance.theme.title = Chủ đề
+# Colors of TabSpace.
+command.appearance.theme.about = Chọn màu sắc của TabSpace.
+# dark light mode
+command.appearance.theme.words = tối sáng chế độ
+# Keyboard shortcuts
+command.settings.shortcuts.title = Phím tắt
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = Xem và đổi phím tắt của từng lệnh.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = phím nóng tổ hợp gán tùy chọn tùy chỉnh
+# Corners, edges and gestures
+command.settings.inputs.title = Góc, cạnh và cử chỉ
+# Chooses what the mouse can start.
+command.settings.inputs.about = Chọn các lệnh có thể thực hiện bằng chuột.
+# mouse hot options preferences
+command.settings.inputs.words = chuột nóng tùy chọn tùy chỉnh
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = Tạm dừng hoặc bật lại góc, cạnh và cử chỉ
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = Các thao tác này tạm ngừng cho đến khi bạn bật lại hoặc khởi động lại TabSpace.
+# mouse stop suspend
+command.settings.pause-inputs.words = chuột dừng tạm ngưng
+# Switcher and Windows
+command.settings.integration.title = Bộ chuyển đổi và Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = Thiết lập bộ chuyển đổi và chọn những chức năng của Windows mà TabSpace sẽ đảm nhiệm.
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab thanh tác vụ tùy chọn tùy chỉnh
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Dùng Alt+Tab của TabSpace hoặc Windows
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = Với TabSpace, Alt+Tab chuyển lần lượt qua các nhóm.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = bộ chuyển đổi bàn phím thay thế
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = Nút trên thanh tác vụ theo nhóm hoặc cửa sổ
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = Áp dụng cho mọi nhóm chưa có thiết lập riêng.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer nhóm gộp
+# Give everything back to Windows
+command.settings.reset-integration.title = Trả lại quyền điều khiển cho Windows
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, thanh tác vụ và các không gian hoạt động như khi chưa dùng TabSpace. Vẫn giữ các nhóm và vùng làm việc.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = tắt dừng thanh tác vụ alt tab
+# Forget the recent commands
+command.application.forget-recent.title = Xóa danh sách lệnh gần đây
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = Xóa danh sách các lệnh vừa dùng trong bảng lệnh.
+# clear history privacy
+command.application.forget-recent.words = xóa lịch sử quyền riêng tư
+# Restore everything and quit
+command.application.quit.title = Khôi phục tất cả và thoát
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = Đưa mọi cửa sổ về chỗ cũ. Không cửa sổ nào bị đóng.
+# exit stop
+command.application.quit.words = thoát dừng
+# Language
+command.settings.language.title = Ngôn ngữ
+# Chooses the language of TabSpace.
+command.settings.language.about = Chọn ngôn ngữ cho TabSpace.
+# translation locale english options preferences
+command.settings.language.words = bản dịch ngôn ngữ tiếng Anh tùy chọn tùy chỉnh
+
+# Categories of the commands.
+# Appearance
+category.appearance = Giao diện
+# Application
+category.application = Ứng dụng
+# Groups
+category.groups = Nhóm
+# Layout
+category.layout = Bố cục
+# Navigation
+category.navigation = Điều hướng
+# Settings
+category.settings = Cài đặt
+# Spaces
+category.spaces = Không gian
+# Tabs
+category.tabs = Thẻ
+# Windows
+category.windows = Cửa sổ
+# Workspaces
+category.workspaces = Vùng làm việc
+
+# Choices given by a command.
+# Blue
+choice.color.blue = Xanh dương
+# Green
+choice.color.green = Xanh lá
+# No color
+choice.color.none = Không màu
+# Orange
+choice.color.orange = Cam
+# Pink
+choice.color.pink = Hồng
+# Purple
+choice.color.purple = Tím
+# Red
+choice.color.red = Đỏ
+# Teal
+choice.color.teal = Xanh mòng két
+# Yellow
+choice.color.yellow = Vàng
+# The application in front
+choice.icon.active = Ứng dụng ở trước
+# The present application, whichever is in front
+choice.icon.application = Biểu tượng thay đổi theo ứng dụng ở trước
+# Code
+choice.icon.code = Mã nguồn
+# An icon file…
+choice.icon.file = Tệp biểu tượng…
+# Files
+choice.icon.files = Tệp
+# Game
+choice.icon.game = Trò chơi
+# Home
+choice.icon.home = Nhà
+# Mail
+choice.icon.mail = Thư
+# Music
+choice.icon.music = Nhạc
+# No icon
+choice.icon.none = Không có biểu tượng
+# Star
+choice.icon.star = Ngôi sao
+# Study
+choice.icon.study = Học tập
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = Web
+# Work
+choice.icon.work = Công việc
+# At the bottom
+choice.side.bottom = Dưới cùng
+# Same as the other bars
+choice.side.default = Giống các thanh khác
+# On the left
+choice.side.left = Bên trái
+# On the right
+choice.side.right = Bên phải
+# On top
+choice.side.top = Trên cùng
+# Compact
+choice.size.compact = Thu gọn
+# Same as the other bars
+choice.size.default = Giống các thanh khác
+# Icons only
+choice.size.icons = Chỉ biểu tượng
+# Normal
+choice.size.normal = Bình thường
+# By application
+choice.sort.application = Theo ứng dụng
+# By application, from Z to A
+choice.sort.application-down = Theo ứng dụng, từ Z đến A
+# By name
+choice.sort.name = Theo tên
+# By name, from Z to A
+choice.sort.name-down = Theo tên, từ Z đến A
+# Last used first
+choice.sort.use = Mục vừa dùng lên đầu
+# Last used last
+choice.sort.use-down = Mục vừa dùng xuống cuối
+# Dark
+choice.theme.dark = Tối
+# Light
+choice.theme.light = Sáng
+# Same as Windows
+choice.theme.system = Theo Windows
+
+# What a command acts on.
+# application
+target.application = ứng dụng
+# choice
+target.choice = tùy chọn
+# group
+target.group = nhóm
+# tab number
+target.place = số thứ tự thẻ
+# Space
+target.space = không gian
+# tab
+target.tab = thẻ
+# workspace
+target.workspace = vùng làm việc
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = Trước tiên, hãy chọn ứng dụng.
+# This application is not one of those offered.
+choose.application-not-offered = Ứng dụng này không có trong danh sách lựa chọn.
+# An application must be chosen first.
+choose.first.application = Trước tiên, hãy chọn ứng dụng.
+# A choice must be chosen first.
+choose.first.choice = Trước tiên, hãy chọn một tùy chọn.
+# A group must be chosen first.
+choose.first.group = Trước tiên, hãy chọn nhóm.
+# A tab number must be chosen first.
+choose.first.place = Trước tiên, hãy chọn số thứ tự thẻ.
+# A Space must be chosen first.
+choose.first.space = Trước tiên, hãy chọn không gian.
+# A tab must be chosen first.
+choose.first.tab = Trước tiên, hãy chọn thẻ.
+# A workspace must be chosen first.
+choose.first.workspace = Trước tiên, hãy chọn vùng làm việc.
+# A group must be chosen first.
+choose.group-first = Trước tiên, hãy chọn nhóm.
+# Something must be chosen first.
+choose.something-first = Trước tiên, hãy chọn một mục.
+# A Space must be chosen first.
+choose.space-first = Trước tiên, hãy chọn không gian.
+# A tab must be chosen first.
+choose.tab-first = Trước tiên, hãy chọn thẻ.
+# The number of a tab must be given.
+choose.tab-number = Bạn cần nhập số thứ tự thẻ.
+# Which application?
+choose.which.application = Ứng dụng nào?
+# Which choice?
+choose.which.choice = Tùy chọn nào?
+# Which group?
+choose.which.group = Nhóm nào?
+# Which tab number?
+choose.which.place = Thẻ số mấy?
+# Which Space?
+choose.which.space = Không gian nào?
+# Which tab?
+choose.which.tab = Thẻ nào?
+# Which workspace?
+choose.which.workspace = Vùng làm việc nào?
+# A workspace must be chosen first.
+choose.workspace-first = Trước tiên, hãy chọn vùng làm việc.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[other] = {n} ứng dụng
+# {n} group
+# {n} groups
+count.groups[other] = {n} nhóm
+# {n} Space
+# {n} Spaces
+count.spaces[other] = {n} không gian
+# {n} tab
+# {n} tabs
+count.tabs[other] = {n} thẻ
+# {n} window
+# {n} windows
+count.windows[other] = {n} cửa sổ
+
+# Command palette.
+# Group · {content}
+palette.group = Nhóm · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter chạy · Ctrl+P ghim · > lệnh · @ cửa sổ và nhóm · # không gian và vùng làm việc
+# Enter to choose · Esc to go back
+palette.help.choose = Enter chọn · Esc quay lại
+# There is nothing to choose from.
+palette.nothing-to-choose = Không có mục nào để chọn.
+# Space of a screen · {content}
+palette.screen-space = Không gian theo màn hình · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = Nhập lệnh, tên thẻ, nhóm, không gian hoặc vùng làm việc
+# Space · {content}
+palette.space = Không gian · {content}
+# Command palette — {choice}
+palette.spoken = Bảng lệnh — {choice}
+# Tab · {application} · {group}
+palette.tab = Thẻ · {application} · {group}
+# unavailable: {why}
+palette.unavailable = không khả dụng: {why}
+# Window · {application}
+palette.window = Cửa sổ · {application}
+# group
+palette.words.group = nhóm
+# space monitor screen
+palette.words.screen-space = không gian màn hình hiển thị
+# space desktop
+palette.words.space = không gian màn hình nền
+# tab
+palette.words.tab = thẻ
+# window
+palette.words.window = cửa sổ
+# workspace profile
+palette.words.workspace = vùng làm việc hồ sơ
+# Workspace · Shows what would move before anything is done.
+palette.workspace = Vùng làm việc · Xem trước các cửa sổ sẽ di chuyển.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = Màn hình nền ảo không phản hồi. Bạn có thể tạo màn hình nền trong Chế độ xem tác vụ (Win+Tab).
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = Mục này sẽ đến không gian đang hiện trên màn hình nền này. Thả lại để chọn không gian khác.
+# current Space
+mission-control.current-space = không gian hiện tại
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = Nhấn Delete lần nữa để xóa {name}. Nếu còn cửa sổ ở đó, chúng sẽ chuyển về đây.
+# Into {group}
+mission-control.drop.into = Vào {group}
+# Join with {window}
+mission-control.drop.join = Gộp với {window}
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[other] = Thêm {n} cửa sổ vào {group}
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[other] = Chuyển {n} cửa sổ sang không gian mới
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[other] = Chuyển {n} cửa sổ đến {space}
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[other] = Tạo nhóm mới gồm {n} cửa sổ và {window}
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[other] = Thả {n} cửa sổ vào không gian hoặc nhóm
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[other] = Tách {n} cửa sổ khỏi nhóm
+# Move to {space}
+mission-control.drop.move-to = Chuyển đến {space}
+# Move to a new Space
+mission-control.drop.move-to-new = Chuyển sang không gian mới
+# New group with {window}
+mission-control.drop.new-group = Tạo nhóm mới với {window}
+# Drop on a Space or a group
+mission-control.drop.nowhere = Thả vào không gian hoặc nhóm
+# Take out of its group
+mission-control.drop.take-out = Tách khỏi nhóm
+# Empty
+mission-control.empty = Trống
+# Going to {name}…
+mission-control.going-to = Đang chuyển đến {name}…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = Gõ để tìm · mũi tên và Enter để mở · kéo nhóm hoặc thẻ đến không gian, nhóm hay nơi khác · F2 đổi tên · Ctrl+S lưu không gian · Esc đóng
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter chuyển đến · phím mũi tên chọn · Esc xóa
+# This application hides its content
+mission-control.hides-content = Ứng dụng này ẩn nội dung
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = Không thể xóa không gian đang hiển thị tại đây.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = Không thể xóa không gian. Hãy thử trong Chế độ xem tác vụ (Win+Tab).
+# Nothing is open here
+mission-control.nothing-open = Chưa có gì mở ở đây
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = Thả nhóm hoặc cửa sổ vào đây, hoặc nhấn Enter để đến không gian này.
+# on its screen
+mission-control.on-its-screen = trên màn hình tương ứng
+# Only an empty Space can be removed here.
+mission-control.only-empty = Ở đây chỉ xóa được không gian trống.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Sắp xếp màn hình nền của Windows trong Chế độ xem tác vụ (Win+Tab).
+# Space · {content}
+mission-control.result.space = Không gian · {content}
+# {n} result
+# {n} results
+mission-control.results[other] = {n} kết quả
+# rows {first} to {last} of {all}
+mission-control.rows = hàng {first} đến {last} trên tổng số {all}
+# Save this Space…
+mission-control.save = Lưu không gian này…
+# Search windows, groups and Spaces
+mission-control.search = Tìm cửa sổ, nhóm và không gian
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = Thử nhập tên ứng dụng, cửa sổ, nhóm hoặc không gian.
+# no group
+mission-control.spoken.no-group = không có nhóm
+# Space {space}
+mission-control.spoken.one-space = Không gian {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, không gian {space}
+# selected
+mission-control.spoken.selected = đã chọn
+# Space {space}, {content}
+mission-control.spoken.space = Không gian {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = {count} thẻ, đang hiện {visible}
+# Workspaces…
+mission-control.workspaces = Vùng làm việc…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = Mọi không gian
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  tiếp    ↓  thẻ trong nhóm    Space  mọi không gian hoặc chỉ ở đây    Esc  hủy
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  thẻ    ↑  về nhóm    1…9  đến thẻ
+# There is no window here.
+switcher.no-window = Không có cửa sổ nào ở đây.
+# Switcher — {what}
+switcher.spoken = Bộ chuyển đổi — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, trong {space}
+# group {group}, {content}
+switcher.spoken.group = nhóm {group}, {content}
+# nothing
+switcher.spoken.nothing = không có gì
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, thẻ {place} trên {count}
+# This Space
+switcher.this-space = Không gian này
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter để đến, F2 để đổi tên, 1 đến 9 để chọn các mục đầu.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = Màn hình nền ảo không phản hồi. Dùng Win+Ctrl+arrows để đến màn hình nền này.
+# No group
+navigator.no-group = Không có nhóm
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows chưa cung cấp thông tin về màn hình nền ảo. Hãy mở Chế độ xem tác vụ một lần (Win+Tab).
+# Spaces
+navigator.title = Không gian
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = Bạn đã chọn tất cả các thẻ nên sẽ không có gì thay đổi.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = Trước tiên, giữ Ctrl hoặc Shift rồi bấm để chọn nhiều thẻ.
+# This tab is gone.
+tabs.gone = Thẻ này không còn nữa.
+# This group has no tab number {number}.
+tabs.no-number = Nhóm này không có thẻ số {number}.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = Ngoài các thẻ đã ghim, không còn thẻ nào khác.
+# This tab is not open in its group.
+tabs.not-open = Thẻ này không mở trong nhóm của nó.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: thẻ {place} trên {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[other] = Đã chọn {n}
+# pinned
+tabs.spoken.pinned = đã ghim
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = Nhóm đã ở đó.
+# {applications} and {count} more
+groups.applications-and-more = {applications} và {count} ứng dụng khác
+# The tabs of this group do not hide.
+groups.bar-not-hidden = Các thẻ của nhóm này không tự ẩn.
+# This group is gone.
+groups.gone = Nhóm này không còn nữa.
+# This group is still moving.
+groups.moving = Nhóm này vẫn đang di chuyển.
+# The group “{name}” is not open.
+groups.named-not-open = Nhóm “{name}” chưa mở.
+# There is no other group here.
+groups.no-other = Ở đây không có nhóm nào khác.
+# There is no other group in this Space.
+groups.no-other-in-space = Không gian này không có nhóm nào khác.
+# There is no group.
+groups.none = Không có nhóm nào.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = Chưa có nhóm nào bị giải tán kể từ khi khởi động TabSpace.
+# The window in front is not in a group.
+groups.not-in-one = Cửa sổ ở trước không thuộc nhóm nào.
+# This group is not open any more.
+groups.not-open = Nhóm này không còn mở.
+# This group is on another Space.
+groups.other-space = Nhóm này ở không gian khác.
+# This is the same group.
+groups.same = Đây vẫn là nhóm đó.
+# Several groups are named “{name}”.
+groups.several-named = Có nhiều nhóm cùng tên “{name}”.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = Không ghi được nhật ký khôi phục nên không thể giữ nhóm trên cùng.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = Cửa sổ này không còn nữa.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = Ứng dụng này chạy với quyền quản trị viên nên Windows không cho phép di chuyển cửa sổ.
+# This application is in the list of excluded applications.
+windows.is-excluded = Ứng dụng này nằm trong danh sách loại trừ.
+# No window is in use.
+windows.none-in-use = Không có cửa sổ nào đang được dùng.
+# runs as administrator
+windows.why.administrator = chạy với quyền quản trị viên
+# shown on all desktops
+windows.why.all-desktops = hiện trên mọi màn hình nền
+# excluded application
+windows.why.excluded = ứng dụng bị loại trừ
+# full screen
+windows.why.full-screen = toàn màn hình
+# not responding
+windows.why.not-responding = không phản hồi
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = Tất cả các thẻ có thể hiển thị đều đang hiện.
+# A group shows {most} tabs at most.
+panes.at-most = Mỗi nhóm hiển thị tối đa {most} thẻ.
+# A group shows 2 to {most} tabs at once.
+panes.between = Một nhóm có thể hiển thị cùng lúc từ 2 đến {most} thẻ.
+# The group is busy: try again in a moment.
+panes.busy = Nhóm đang bận. Hãy thử lại sau giây lát.
+# Show at the bottom
+panes.drop.bottom = Hiện ở dưới
+# Show on the left
+panes.drop.left = Hiện bên trái
+# Show on the right
+panes.drop.right = Hiện bên phải
+# Show on top
+panes.drop.top = Hiện ở trên
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = {name} có kích thước cố định nên không thể đặt cạnh thẻ khác.
+# {name} does not respond.
+panes.no-answer = {name} không phản hồi.
+# No other tab can be shown beside this one.
+panes.no-other = Không thể hiện thêm thẻ nào cạnh thẻ này.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = Không đủ chỗ cho {applications}. Cần tổng cộng {width} x {height} điểm ảnh nhưng màn hình chỉ có {screen_width} x {screen_height} điểm ảnh.
+# This tab is not visible.
+panes.not-visible = Thẻ này không hiển thị.
+# This group shows one tab at a time.
+panes.one-tab = Nhóm này chỉ hiện một thẻ mỗi lần.
+# This group has only one tab.
+panes.only-one-tab = Nhóm này chỉ có một thẻ.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = {count} thẻ xếp từ trên xuống, ô {place}
+# split view expanded
+panes.spoken.expanded = đã phóng to ô trong chế độ chia ô
+# {count} tabs side by side, pane {place}
+panes.spoken.row = {count} thẻ xếp cạnh nhau, ô {place}
+# This tab is visible already.
+panes.visible-already = Thẻ này đang hiển thị.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = sau {tab}
+# Into {group}, {place}
+drag.into = Vào {group}, {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[other] = Chuyển {n} thẻ đến {space}
+# Move to {space}
+drag.move-to = Chuyển đến {space}
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[other] = Nhóm mới gồm {n} thẻ
+# New group with {window}
+drag.new-group-with = Tạo nhóm mới với {window}
+# Separate window
+drag.separate-window = Cửa sổ riêng
+# The whole group
+drag.whole-group = Cả nhóm
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[other] = Đóng {n} cửa sổ
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[other] = Sẽ gửi yêu cầu đóng đến {n} cửa sổ. Mỗi cửa sổ có thể hỏi bạn có muốn lưu không.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = Thêm cửa sổ vào nhóm
+# administrator: not supported
+picker.administrator = quyền quản trị viên: không hỗ trợ
+# excluded application
+picker.excluded = ứng dụng bị loại trừ
+# Group ({count})
+picker.group = Tạo nhóm ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = Bấm chuột hoặc dùng phím mũi tên và Space để chọn theo thứ tự bạn muốn. Nhấn Enter để xác nhận.
+# Group windows into tabs
+picker.title = Nhóm các cửa sổ thành thẻ
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = Xuất vùng làm việc
+# Choose an icon for the group
+files.icon = Chọn biểu tượng cho nhóm
+# Import a workspace
+files.import = Nhập vùng làm việc
+# Choose a program
+files.program = Chọn chương trình
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = Không thể sao chép biểu tượng này.
+# This file cannot be read.
+icon-file.cannot-read = Không thể đọc tệp này.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace không dùng được tệp này làm biểu tượng. Hãy chọn tệp .ico không quá 1 MB.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = Màn hình nền {number}
+# This is the first Space.
+spaces.first = Đây là không gian đầu tiên.
+# This Space does not exist any more.
+spaces.gone = Không gian này không còn nữa.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = Không thể chuyển nhóm sang màn hình nền khác. Nhóm vẫn ở chỗ cũ.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = Các cửa sổ trong nhóm này hiện trên mọi màn hình nền nên không cần di chuyển.
+# This is the last Space.
+spaces.last = Đây là không gian cuối cùng.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = Không gian “{name}” không còn nữa.
+# New Space
+spaces.new = Không gian mới
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = Không gian mới. Nhấn F2 để đặt tên, Enter để chuyển đến.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = Đã tạo không gian mới nhưng Windows chưa chuyển sang đó.
+# Virtual desktops do not respond
+spaces.no-answer = Màn hình nền ảo không phản hồi
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = Màn hình nền ảo không phản hồi. Không có gì được di chuyển.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = Màn hình nền ảo không phản hồi. Các thẻ vẫn hoạt động.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = Không thể đổi tên không gian. Hãy thử trong Chế độ xem tác vụ (Win+Tab).
+# Windows did not show the desktop.
+spaces.not-shown = Windows không hiển thị màn hình nền.
+# Space {number}
+spaces.numbered = Không gian {number}
+# This desktop
+spaces.this-desktop = Màn hình nền này
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = Không thể chuyển cửa sổ này sang không gian khác. Cửa sổ vẫn ở chỗ cũ.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows không phản hồi yêu cầu về màn hình nền ảo.
+
+# Names of the screens.
+# Main screen
+screens.main = Màn hình chính
+# Screen {number}
+screens.numbered = Màn hình {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = Cửa sổ đang dùng
+# Always the main one
+screen-spaces.aim.main = Luôn dùng màn hình chính
+# The commands are for the screen of:
+screen-spaces.aim.note = Chọn màn hình nhận lệnh theo:
+# The pointer
+screen-spaces.aim.pointer = Con trỏ
+# It is already there.
+screen-spaces.already-there = Đã ở đó.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = Mỗi màn hình chuyển không gian độc lập.
+# Every window is back.
+screen-spaces.every-window-back = Đã đưa mọi cửa sổ trở lại.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = Mục này lại chỉ thuộc một không gian.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = Mục này luôn hiển thị dù bạn ở không gian nào.
+# This is the first Space of this screen.
+screen-spaces.first = Đây là không gian đầu tiên trên màn hình này.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = Tự đưa các không gian về màn hình khi kết nối lại
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = Nếu tắt, TabSpace sẽ hỏi bạn. Trong lúc chờ, các không gian nằm trên màn hình chính.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[other] = {n} mục (nhóm hoặc cửa sổ)
+# A screen keeps at least one Space.
+screen-spaces.keep-one = Mỗi màn hình phải còn ít nhất một không gian.
+# This is the last Space of this screen.
+screen-spaces.last = Đây là không gian cuối cùng trên màn hình này.
+# The screens change together
+screen-spaces.link = Đồng bộ chuyển không gian
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = Tất cả cùng chuyển sang không gian có cùng số thứ tự.
+# The screens change together.
+screen-spaces.linked = Các màn hình cùng chuyển không gian.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = Phía này không còn không gian nào khác.
+# No Space waits for its screen.
+screen-spaces.none-waits = Không có không gian nào đang chờ kết nối lại màn hình.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = Không gian này chưa trống. Hãy chuyển nội dung sang nơi khác trước.
+# Each screen changes alone.
+screen-spaces.not-linked = Mỗi màn hình chuyển độc lập.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = TabSpace tạo các không gian này. Windows không nhận biết chúng và vẫn chuyển màn hình nền ảo trên mọi màn hình cùng lúc. Cửa sổ ở các không gian khác tạm nằm ngoài màn hình. Alt+Tab và thanh tác vụ vẫn liệt kê các cửa sổ đó. Chọn cửa sổ để đến không gian tương ứng.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = Các màn hình chưa có không gian riêng. Hãy bật tính năng này trước.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = Mỗi màn hình đã có không gian riêng từ trước.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = Giờ đây mỗi màn hình có không gian riêng.
+# {content} · on screen
+screen-spaces.on-screen = {content} · đang hiển thị
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = Phím tắt…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = Đã kết nối lại một màn hình. Chọn “Đưa các không gian về màn hình cũ” để khôi phục.
+# Screens
+screen-spaces.screens.head = Màn hình
+# Applications that stay
+screen-spaces.staying = Ứng dụng luôn hiển thị
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = Cửa sổ của các ứng dụng này hiện ở mọi không gian. Nếu thuộc một nhóm, cửa sổ sẽ đi theo nhóm.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = Thay đổi theo không gian tương ứng
+# Stays
+screen-spaces.staying.on = Luôn hiển thị
+# Spaces of the screens
+screen-spaces.title = Không gian theo màn hình
+# Each screen has its own Spaces
+screen-spaces.toggle = Mỗi màn hình có không gian riêng
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = Khi tắt, mọi thứ hoạt động như bình thường trong Windows.
+# This screen has too many Spaces already.
+screen-spaces.too-many = Màn hình này đã có quá nhiều không gian.
+# Every window
+screen-spaces.what.all = Mọi cửa sổ
+# Groups, and what I put there
+screen-spaces.what.chosen = Các nhóm và những gì tôi đưa vào
+# What belongs to them
+screen-spaces.what.head = Nội dung của các không gian
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = Đã bật cho {groups} và {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = Đã bật cho {groups}, không có cửa sổ nào khác.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = Hiện có {groups} và {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = Không thể di chuyển cửa sổ này vì ứng dụng bị loại trừ hoặc chạy với quyền quản trị viên.
+# A window is being moved.
+screen-spaces.window-moving = Đang di chuyển một cửa sổ.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = Sau một giây ở chế độ toàn màn hình, ứng dụng có không gian riêng bên cạnh các không gian khác. Không gian này biến mất khi thoát chế độ toàn màn hình.
+# Another computer. It may hold the keyboard
+full-screens.machine = Máy tính khác có thể nhận mọi phím bạn nhấn
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = Nếu máy tính khác nhận mọi phím, nhấn {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = Hiện không có ứng dụng toàn màn hình nào có không gian riêng.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = Nếu ứng dụng chưa có trong danh sách, hãy mở ứng dụng đó trước. TabSpace bỏ qua trò chơi chiếm toàn quyền sử dụng màn hình.
+# Stays where it is in full screen
+full-screens.off = Giữ nguyên vị trí khi ở chế độ toàn màn hình
+# Has its own Space in full screen
+full-screens.on = Có không gian riêng khi ở chế độ toàn màn hình
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break, đồng thời thoát chế độ toàn màn hình
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = phím Host, mặc định là Ctrl bên phải
+# Full screens with their own Space
+full-screens.title = Không gian riêng cho ứng dụng toàn màn hình
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = {name} có không gian riêng và có thể chiếm toàn quyền sử dụng bàn phím, kể cả phím tắt.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = {name} có không gian riêng và có thể chiếm toàn quyền sử dụng bàn phím, kể cả phím tắt. Để lấy lại quyền điều khiển, nhấn {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = Đang khôi phục một vùng làm việc.
+# My workspace
+workspaces.default-name = Vùng làm việc của tôi
+# Delete…
+workspaces.delete-dots = Xóa…
+# Delete
+workspaces.delete.do = Xóa
+# Keep it
+workspaces.delete.keep = Giữ lại
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = “{name}” sẽ bị xóa. Bạn không thể hoàn tác thao tác này.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = Cửa sổ, nhóm và không gian của bạn vẫn giữ nguyên.
+# Delete this workspace?
+workspaces.delete.title = Xóa vùng làm việc này?
+# This workspace was deleted.
+workspaces.deleted = Đã xóa vùng làm việc này.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = Lưu các không gian, nhóm và ứng dụng để dùng lại sau.
+# Duplicate
+workspaces.duplicate = Nhân bản
+# Export…
+workspaces.export = Xuất…
+# this workspace holds no application
+workspaces.fault.empty = vùng làm việc này không có ứng dụng nào
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = vùng làm việc này được tạo bằng phiên bản TabSpace mới hơn
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = tệp này không phải là vùng làm việc của TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = tệp này quá lớn để làm vùng làm việc
+# Group “{name}”
+workspaces.group.named = Nhóm “{name}”
+# Group without a name
+workspaces.group.unnamed = Nhóm chưa đặt tên
+# Code
+workspaces.icon.code = Lập trình
+# Communication
+workspaces.icon.communication = Liên lạc
+# Games
+workspaces.icon.games = Trò chơi
+# Home
+workspaces.icon.home = Nhà
+# Media
+workspaces.icon.media = Đa phương tiện
+# Research
+workspaces.icon.research = Nghiên cứu
+# Study
+workspaces.icon.study = Học tập
+# Work
+workspaces.icon.work = Công việc
+# Import…
+workspaces.import = Nhập…
+# Workspace
+workspaces.imported-name = Vùng làm việc
+# {content} · being restored
+workspaces.is-restored = {content} · đang khôi phục
+# Results of the last restoration
+workspaces.last-results = Kết quả lần khôi phục gần nhất
+# May be started
+workspaces.may-start = Có thể khởi chạy
+# There is no workspace with this name.
+workspaces.no-such-name = Không có vùng làm việc nào mang tên này.
+# No workspace is being restored.
+workspaces.none-being-restored = Không có vùng làm việc nào đang được khôi phục.
+# Nothing is saved yet.
+workspaces.none-yet = Chưa lưu gì.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = Sắp xếp cửa sổ theo ý bạn rồi lưu tại đây. TabSpace ghi nhớ ứng dụng, nhóm và vị trí, không lưu tài liệu hay tiêu đề cửa sổ.
+# The workspace could not be deleted.
+workspaces.not-deleted = Không thể xóa vùng làm việc.
+# The workspace could not be exported there.
+workspaces.not-exported = Không thể xuất vùng làm việc đến đó.
+# Nothing was imported: {why}.
+workspaces.not-imported = Không nhập được gì vì {why}.
+# The workspace could not be saved.
+workspaces.not-saved = Không thể lưu vùng làm việc.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = Không có mục nào của vùng làm việc này đang mở nên vùng làm việc vẫn giữ nguyên.
+# There is no window to save here.
+workspaces.nothing-to-save = Ở đây không có cửa sổ nào để lưu.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = Không có lần khôi phục nào để hoàn tác.
+# A workspace is being restored
+workspaces.one-is-restored = Đang khôi phục một vùng làm việc
+# Offer to create the Spaces that are missing
+workspaces.option.create = Đề xuất tạo không gian còn thiếu
+# Offer to start the applications that are missing
+workspaces.option.start = Đề xuất mở ứng dụng còn thiếu
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = Chỉ áp dụng cho các mục được đánh dấu bên dưới. Bạn sẽ thấy danh sách trước.
+# When it is restored
+workspaces.options = Khi khôi phục
+# Automatic rules that go with it
+workspaces.own-rules = Quy tắc tự động đi kèm
+# Add them to my rules
+workspaces.own-rules.add = Thêm vào quy tắc của tôi
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = Trong {space} trên màn hình tương ứng. Chỉ hiển thị khi bạn đến đó.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = Đã lưu trong {space} trên màn hình tương ứng. Tính năng không gian theo màn hình đang tắt nên cửa sổ vẫn hiển thị.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = Trong {space} trên màn hình tương ứng. Màn hình sẽ chuyển sang đó.
+# Another window
+workspaces.preview.another-window = Cửa sổ khác
+# Applications: {list}
+workspaces.preview.applications = Ứng dụng: {list}
+# Create the missing Spaces
+workspaces.preview.create = Tạo không gian còn thiếu
+# here
+workspaces.preview.here = ở đây
+# {n} missing
+# {n} missing
+workspaces.preview.missing[other] = thiếu {n}
+# Not found on this computer
+workspaces.preview.not-found = Không tìm thấy trên máy tính này
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = Các ứng dụng sẽ mở mà không kèm tài liệu và vẫn mở nếu bạn hoàn tác.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = Chưa có gì di chuyển.
+# Already open: {window}
+workspaces.preview.open = Đang mở: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[other] = {n} đang mở
+# Take windows out of other groups
+workspaces.preview.regroup = Tách cửa sổ khỏi các nhóm khác
+# Restore
+workspaces.preview.restore = Khôi phục
+# {space}, which is missing
+workspaces.preview.space-missing = {space}, hiện còn thiếu
+# {space} (new)
+workspaces.preview.space-new = {space} (mới)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[other] = Cần tạo {n} không gian
+# Start the missing applications
+workspaces.preview.start = Mở ứng dụng còn thiếu
+# Start
+workspaces.preview.start-one = Khởi chạy
+# Restore “{name}”?
+workspaces.preview.title = Khôi phục “{name}”?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[other] = Cần mở {n}
+# Will start {application}
+workspaces.preview.will-start = Sẽ mở {application}
+# Everything is in place.
+workspaces.progress.all-in-place = Mọi thứ đã về đúng chỗ.
+# Applications
+workspaces.progress.applications = Ứng dụng
+# {done} of {all} in place
+workspaces.progress.count = {done} trên {all} đã về đúng chỗ
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[other] = {n} điều cần lưu ý
+# {name} is restored
+workspaces.progress.restored = Đã khôi phục {name}
+# Restoring {name}…
+workspaces.progress.restoring = Đang khôi phục {name}…
+# Undo
+workspaces.progress.undo = Hoàn tác
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = Khi hoàn tác, các cửa sổ sẽ về vị trí cũ. Các ứng dụng vừa khởi chạy vẫn mở.
+# Undoing…
+workspaces.progress.undoing = Đang hoàn tác…
+# Undone
+workspaces.progress.undone = Đã hoàn tác
+# Rename
+workspaces.rename = Đổi tên
+# Restore…
+workspaces.restore-dots = Khôi phục…
+# {count} of {all} active
+workspaces.rules.active = {count} trên {all} đang hoạt động
+# None: no window is ever grouped by itself.
+workspaces.rules.none = Không có quy tắc nào nên TabSpace không tự động nhóm cửa sổ.
+# Paused
+workspaces.rules.paused = Đã tạm dừng
+# Save what is open…
+workspaces.save-dots = Lưu các mục đang mở…
+# current, {content}
+workspaces.save.current = hiện tại, {content}
+# Your windows do not move.
+workspaces.save.detail = Các cửa sổ sẽ không di chuyển.
+# Save
+workspaces.save.do = Lưu
+# Or a single group
+workspaces.save.group = Hoặc chỉ một nhóm
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = Lưu ứng dụng, nhóm, thứ tự thẻ và vị trí. Không bao giờ lưu tiêu đề, tài liệu hay địa chỉ.
+# Whole Spaces
+workspaces.save.spaces = Toàn bộ không gian
+# Save a workspace
+workspaces.save.title = Lưu vùng làm việc
+# Put its windows back at once
+workspaces.shortcut.back = Đưa ngay các cửa sổ về chỗ cũ
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = Chỉ áp dụng cho cửa sổ đang mở. Không chạy thêm ứng dụng.
+# Open it
+workspaces.shortcut.open = Mở vùng làm việc
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = Cho biết những gì sẽ được di chuyển, khởi chạy và tạo mới rồi hỏi ý bạn.
+# Shortcuts
+workspaces.shortcuts = Phím tắt
+# Space “{name}”
+workspaces.space.named = Không gian “{name}”
+# Space without a name
+workspaces.space.unnamed = Không gian chưa đặt tên
+# Split view: {count} tabs one above the other.
+workspaces.split.column = Chế độ chia ô: {count} thẻ xếp từ trên xuống.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = Chế độ chia ô: {count} trong số {all} thẻ xếp từ trên xuống. Thiếu các thẻ còn lại.
+# Split view: {count} tabs side by side.
+workspaces.split.row = Chế độ chia ô: {count} thẻ xếp cạnh nhau.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = Chế độ chia ô: {count} trong số {all} thẻ xếp cạnh nhau. Thiếu các thẻ còn lại.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = Chế độ chia ô: thiếu quá nhiều ứng dụng nên chỉ hiện một thẻ.
+# Tab
+workspaces.tab = Thẻ
+# Tab in front
+workspaces.tab.active = Thẻ hiện hoạt
+# Tab, visible beside the one in front
+workspaces.tab.visible = Thẻ hiển thị cạnh thẻ hiện hoạt
+# Workspaces
+workspaces.title = Vùng làm việc
+# This workspace could not be read: {why}.
+workspaces.unreadable = Không thể đọc vùng làm việc này vì {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[other] = Không đọc được {n} tệp nên đã giữ nguyên các tệp này.
+# Update from what is open
+workspaces.update = Cập nhật theo các mục đang mở
+# Wherever you are
+workspaces.wherever = Bất kể bạn ở đâu
+# Window alone
+workspaces.window = Cửa sổ riêng
+# Window alone, maximized
+workspaces.window.maximized = Cửa sổ riêng, đã phóng to
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = Đang khôi phục một vùng làm việc. Hãy chờ cho đến khi xong hoặc hủy khôi phục.
+# Cancelled.
+restoring.cancelled = Đã hủy.
+# {name}: in place
+restoring.in-place = {name}: đã về đúng chỗ
+# needs administrator rights: start it yourself
+restoring.lost.administrator = cần quyền quản trị viên, hãy tự khởi chạy
+# cancelled, its window may still open
+restoring.lost.cancelled = đã hủy nhưng cửa sổ vẫn có thể mở
+# closed meanwhile
+restoring.lost.closed = đã đóng trong lúc chờ
+# left out
+restoring.lost.left-out = đã bỏ qua
+# its Space does not exist
+restoring.lost.no-space = không gian tương ứng không tồn tại
+# started, but no new window in 30 seconds
+restoring.lost.no-window = đã khởi chạy nhưng sau 30 giây vẫn không có cửa sổ mới
+# could not be created
+restoring.lost.not-created = không thể tạo
+# not found on this computer
+restoring.lost.not-found = không tìm thấy trên máy tính này
+# not open
+restoring.lost.not-open = chưa mở
+# already in another group
+restoring.lost.other-group = đã ở trong nhóm khác
+# Windows could not start it
+restoring.lost.refused = Windows không thể khởi chạy
+# not started by a test
+restoring.lost.test = không khởi chạy trong khi kiểm thử
+# some windows could not be grouped
+restoring.not-grouped = không thể nhóm một số cửa sổ
+# Windows did not move it to its Space
+restoring.not-moved = Windows không chuyển được mục này về không gian tương ứng
+# its Space is missing
+restoring.own-space-missing = thiếu không gian tương ứng
+# Space “{space}” is missing
+restoring.space-missing = thiếu không gian “{space}”
+# {name}: starting…
+restoring.starting = {name}: đang khởi chạy…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: đang chờ khởi chạy
+
+# Starting an application.
+# {name} joined
+launch.joined = {name} đã vào nhóm
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = {name} cần quyền quản trị viên, hãy tự khởi chạy
+# {name} opened no new window
+launch.no-window = {name} không mở cửa sổ mới
+# {name} is not started by a test
+launch.not-by-a-test = Không khởi chạy {name} trong khi kiểm thử
+# {name} was not found on this computer
+launch.not-found = Không tìm thấy {name} trên máy tính này
+# {name} is not started: one thing at a time
+launch.one-at-a-time = Chưa khởi chạy {name} vì mỗi lần chỉ thực hiện được một việc
+# Windows could not start {name}
+launch.refused = Windows không thể khởi chạy {name}
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name} đã hiện một cửa sổ có sẵn. Dùng “Thêm cửa sổ đang mở” để đưa cửa sổ đó vào đây
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = Để riêng trên một không gian
+# Put it in a group
+rules.action.group = Đưa vào nhóm
+# Never touch this application
+rules.action.ignore = Luôn bỏ qua ứng dụng này
+# Wins over the other rules.
+rules.action.ignore.detail = Ưu tiên hơn các quy tắc khác.
+# Apply before the previous one
+rules.before = Áp dụng trước quy tắc phía trên
+# Enter or click to choose another application
+rules.choose-application = Nhấn Enter hoặc bấm để chọn ứng dụng khác
+# Class {name}
+rules.class = Lớp {name}
+# Create this Space if it is missing
+rules.create-space = Tạo không gian này nếu chưa có
+# Delete
+rules.delete = Xóa
+# They apply once, to windows that have just opened.
+rules.detail = Chỉ áp dụng một lần khi cửa sổ vừa mở.
+# Edit a rule
+rules.edit = Sửa quy tắc
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = Ưu tiên quy tắc phù hợp đầu tiên. Quy tắc bỏ qua ứng dụng luôn có ưu tiên cao nhất.
+# Name of the group
+rules.group-name = Tên nhóm
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Nhấn Enter hoặc bấm để thay đổi. Nhóm được tạo khi có cửa sổ thứ hai.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = Các quy tắc được tạo bằng phiên bản TabSpace mới hơn nên được giữ nguyên.
+# The rule above wins for the same windows.
+rules.loses-above = Quy tắc phía trên được ưu tiên nếu cùng áp dụng cho một cửa sổ.
+# The rule below wins for the same windows.
+rules.loses-below = Quy tắc phía dưới được ưu tiên nếu cùng áp dụng cho một cửa sổ.
+# New rule
+rules.new = Quy tắc mới
+# New rule…
+rules.new-dots = Quy tắc mới…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = Hiện không có không gian “{space}” nên các cửa sổ vẫn ở nơi chúng mở.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = Không có quy tắc nào nên TabSpace không tự động nhóm cửa sổ.
+# There is no active rule.
+rules.none-active = Không có quy tắc nào đang hoạt động.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = Quy tắc có thể đưa cửa sổ mới của ứng dụng vào một nhóm có tên, mở trên một không gian hoặc loại trừ ứng dụng khỏi mọi quy tắc khác. TabSpace luôn bỏ qua cửa sổ toàn màn hình và hộp thoại.
+# The rules could not be saved.
+rules.not-saved = Không thể lưu quy tắc.
+# On
+rules.on = Bật
+# On the Space
+rules.on-space = Trên không gian
+# Only for this kind of window
+rules.only-class = Chỉ với loại cửa sổ này
+# Open it first if it is not in the list.
+rules.open-first = Nếu chưa có trong danh sách, hãy mở trước.
+# Pause all the rules until TabSpace restarts
+rules.pause = Tạm dừng mọi quy tắc đến khi TabSpace khởi động lại
+# Placed by the rule “{name}”
+rules.placed-by = Đã sắp xếp theo quy tắc “{name}”
+# Save the rule
+rules.save = Lưu quy tắc
+# Say what it does.
+rules.say = Mô tả tác dụng của quy tắc.
+# New {application} windows open
+rules.sentence.alone = Cửa sổ mới của {application} mở ra
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = Cửa sổ mới của {application} mở trên không gian “{space}”
+# New {application} windows join the group “{group}”
+rules.sentence.group = Cửa sổ mới của {application} vào nhóm “{group}”
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = Cửa sổ mới của {application} vào nhóm “{group}” trên không gian “{space}”
+# {application} windows are left alone
+rules.sentence.ignore = Bỏ qua các cửa sổ của {application}
+# Then
+rules.then = Thực hiện
+# Automatic rules
+rules.title = Quy tắc tự động
+# When a window opens in
+rules.when = Khi mở cửa sổ trong
+# Where it opens
+rules.where-it-opens = Nơi mở cửa sổ
+# Which application?
+rules.which-application = Ứng dụng nào?
+# Wins over the rule above, about the same windows.
+rules.wins-above = Ưu tiên hơn quy tắc phía trên nếu cùng áp dụng cho một cửa sổ.
+# Wins over the rule below, about the same windows.
+rules.wins-below = Ưu tiên hơn quy tắc phía dưới nếu cùng áp dụng cho một cửa sổ.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = Góc dưới bên trái
+# Bottom right corner
+inputs.corner.bottom-right = Góc dưới bên phải
+# Top left corner
+inputs.corner.top-left = Góc trên bên trái
+# Top right corner
+inputs.corner.top-right = Góc trên bên phải
+# Time to rest there:
+inputs.corners.delay = Thời gian dừng con trỏ:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = Không kích hoạt khi đang kéo hoặc khi con trỏ ở trên trò chơi hay phim.
+# Corners of the screen
+inputs.corners.head = Góc màn hình
+# The pointer rests in a corner
+inputs.corners.toggle = Dừng con trỏ ở một góc
+# Long
+inputs.delay.long = Lâu
+# Normal
+inputs.delay.normal = Bình thường
+# Short
+inputs.delay.short = Ngắn
+# Very long
+inputs.delay.very-long = Rất lâu
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = Các lệnh có thể thực hiện bằng chuột. Tất cả đều mặc định tắt.
+# This direction does nothing.
+inputs.direction-free = Hướng này không gắn với lệnh nào.
+# Long
+inputs.distance.long = Dài
+# Normal
+inputs.distance.normal = Bình thường
+# Short
+inputs.distance.short = Ngắn
+# The window under the pointer does not scroll then.
+inputs.edges.detail = Khi đó cửa sổ dưới con trỏ sẽ không cuộn.
+# Edges of the screen
+inputs.edges.head = Cạnh màn hình
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = Cuộn chuột khi con trỏ nằm sát cạnh
+# Move down
+inputs.gesture.down = Di chuyển xuống
+# Move left
+inputs.gesture.left = Di chuyển sang trái
+# Move right
+inputs.gesture.right = Di chuyển sang phải
+# Move up
+inputs.gesture.up = Di chuyển lên
+# Choose the keys to hold…
+inputs.gestures.choose-keys = Chọn phím cần giữ…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = Giữ phím, di chuyển chuột rồi thả phím. Nhấn Esc để hủy.
+# Gestures
+inputs.gestures.head = Cử chỉ
+# Keys to hold
+inputs.gestures.keys = Phím cần giữ
+# Length of the movement:
+inputs.gestures.length = Khoảng cách di chuyển:
+# Nothing
+inputs.hold.nothing = Không làm gì
+# Keys to hold:
+inputs.keys-to-hold = Phím cần giữ:
+# {count} ms
+inputs.milliseconds = {count} ms
+# No corner, edge or gesture is in use.
+inputs.none-in-use = Không dùng góc, cạnh hay cử chỉ nào.
+# Now
+inputs.now = Hiện tại
+# Keyboard shortcuts…
+inputs.open-shortcuts = Phím tắt…
+# Everything here is paused.
+inputs.paused = Tất cả thao tác ở đây đang tạm dừng.
+# {count} pixels
+inputs.pixels = {count} điểm ảnh
+# Resume
+inputs.resume = Tiếp tục
+# The corners, edges and gestures are paused.
+inputs.said.paused = Đã tạm dừng góc, cạnh và cử chỉ.
+# The corners, edges and gestures work again.
+inputs.said.resumed = Góc, cạnh và cử chỉ đã hoạt động trở lại.
+# All of them
+inputs.screens.all = Tất cả
+# Screens
+inputs.screens.head = Màn hình
+# Only the main one
+inputs.screens.main = Chỉ màn hình chính
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = Con trỏ đi qua nơi hai màn hình tiếp giáp. Vị trí này không được tính là cạnh hay góc.
+# Nothing
+inputs.starts-nothing = Không làm gì
+# Starts nothing.
+inputs.starts-nothing-detail = Không thực hiện lệnh nào.
+# Corners, edges and gestures
+inputs.title = Góc, cạnh và cử chỉ
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = Cạnh dưới, cuộn xuống
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = Cạnh dưới, cuộn lên
+# Left edge, wheel down
+inputs.wheel.left-down = Cạnh trái, cuộn xuống
+# Left edge, wheel up
+inputs.wheel.left-up = Cạnh trái, cuộn lên
+# Right edge, wheel down
+inputs.wheel.right-down = Cạnh phải, cuộn xuống
+# Right edge, wheel up
+inputs.wheel.right-up = Cạnh phải, cuộn lên
+# Top edge, wheel down
+inputs.wheel.top-down = Cạnh trên, cuộn xuống
+# Top edge, wheel up
+inputs.wheel.top-up = Cạnh trên, cuộn lên
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = Không kích hoạt khi ứng dụng ở trước hoặc dưới con trỏ.
+# Corners
+quiet.corners.name = Góc
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[other] = {n} ứng dụng được bỏ qua với một số thao tác
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = Bỏ qua khi dùng phím tắt, góc, cạnh và cử chỉ. Bạn vẫn có thể nhóm cửa sổ của các ứng dụng này.
+# It keeps the wheel for itself.
+quiet.edges.about = Ứng dụng tự xử lý thao tác cuộn.
+# Edges
+quiet.edges.name = Cạnh
+# It receives the keys of the gestures itself.
+quiet.gestures.about = Ứng dụng nhận trực tiếp các phím dùng cho cử chỉ.
+# Gestures
+quiet.gestures.name = Cử chỉ
+# Applications
+quiet.head = Ứng dụng
+# Leave this application alone by:
+quiet.leave-alone-by = Bỏ qua ứng dụng này khi dùng:
+# None is left alone.
+quiet.none = Không bỏ qua ứng dụng nào.
+# Applications left alone
+quiet.open = Ứng dụng được bỏ qua
+# Receives everything
+quiet.receives-everything = Nhận mọi thao tác
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = Khi ở trước, ứng dụng nhận trực tiếp mọi phím.
+# Shortcuts
+quiet.shortcuts.name = Phím tắt
+# Applications left alone
+quiet.title = Ứng dụng được bỏ qua
+# Without: {list}
+quiet.without = Không dùng: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = Đã tắt tất cả.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = Hiện không có thao tác nào hoạt động vì ứng dụng ở trước được bỏ qua.
+# Ask each time
+shortcuts.ask-each-time = Hỏi mỗi lần
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = Mở bảng lệnh để chọn
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = Phím tắt trên yêu cầu bạn chọn ứng dụng. Có thể gán phím tắt riêng cho một ứng dụng cụ thể.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = Phím tắt trên yêu cầu bạn chọn tùy chọn. Có thể gán phím tắt riêng cho một tùy chọn cụ thể.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = Phím tắt trên yêu cầu bạn chọn nhóm. Có thể gán phím tắt riêng cho một nhóm cụ thể.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = Phím tắt trên yêu cầu bạn chọn số thứ tự thẻ. Có thể gán phím tắt riêng cho một số thứ tự thẻ cụ thể.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = Phím tắt trên yêu cầu bạn chọn không gian. Có thể gán phím tắt riêng cho một không gian cụ thể.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = Phím tắt trên yêu cầu bạn chọn thẻ. Có thể gán phím tắt riêng cho một thẻ cụ thể.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = Phím tắt trên yêu cầu bạn chọn vùng làm việc. Có thể gán phím tắt riêng cho một vùng làm việc cụ thể.
+# Choose an application…
+shortcuts.choose.application = Chọn ứng dụng…
+# Choose a choice…
+shortcuts.choose.choice = Chọn một tùy chọn…
+# Choose a group…
+shortcuts.choose.group = Chọn nhóm…
+# Choose a tab number…
+shortcuts.choose.place = Chọn số thứ tự thẻ…
+# Choose a Space…
+shortcuts.choose.space = Chọn không gian…
+# Choose a tab…
+shortcuts.choose.tab = Chọn thẻ…
+# Choose a workspace…
+shortcuts.choose.workspace = Chọn vùng làm việc…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = Lệnh này sẽ đóng một hoặc nhiều mục. Hãy chọn tổ hợp phím khó bấm nhầm.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = Chỉ dùng được chữ cái, chữ số, phím mũi tên, F1 đến F24, Tab, Space, Enter và các phím phía trên cụm phím mũi tên.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Nhấn kèm Ctrl, Alt hoặc Windows.
+# All
+shortcuts.filter.all = Tất cả
+# Problems ({count})
+shortcuts.filter.problems = Sự cố ({count})
+# With keys
+shortcuts.filter.with = Có phím tắt
+# Without
+shortcuts.filter.without = Chưa có
+# For one application only
+shortcuts.for-one.application = Chỉ cho một ứng dụng
+# For one choice only
+shortcuts.for-one.choice = Chỉ cho một tùy chọn
+# For one group only
+shortcuts.for-one.group = Chỉ cho một nhóm
+# For one tab number only
+shortcuts.for-one.place = Chỉ cho một số thứ tự thẻ
+# For one Space only
+shortcuts.for-one.space = Chỉ cho một không gian
+# For one tab only
+shortcuts.for-one.tab = Chỉ cho một thẻ
+# For one workspace only
+shortcuts.for-one.workspace = Chỉ cho một vùng làm việc
+# Hold for a mouse gesture
+shortcuts.gesture-hold = Giữ để dùng cử chỉ chuột
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = Giữ các phím này và di chuyển chuột để thực hiện cử chỉ.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[other] = Đã gán {n} phím tắt, {bad} phím tắt không dùng được.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = Sau khi khởi động lại, TabSpace vẫn tìm được nhóm dù đã đổi tên, miễn là nhóm được khôi phục.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[other] = Đang dùng {n} phím tắt trên toàn Windows.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = Chương trình khác đã nhận thao tác bàn phím. Tổ hợp này có thể dành riêng cho Windows.
+# Nothing else has them.
+shortcuts.new.free = Chưa có nơi nào khác dùng tổ hợp này.
+# New keys: {keys}
+shortcuts.new.keys = Phím mới: {keys}
+# Give them to this one
+shortcuts.new.move = Gán cho lệnh này
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = Nhiều ứng dụng dùng các phím này cho chức năng riêng và sẽ không còn nhận được chúng.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = Chương trình khác đang dùng tổ hợp này. Bạn chỉ có thể dùng ở đây khi chương trình đó ngừng sử dụng.
+# These are the present ones.
+shortcuts.new.same = Đây là tổ hợp phím hiện tại.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = “{name}” đang dùng tổ hợp này và sẽ mất phím tắt.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = Trên bàn phím này, AltGr và phím này dùng để gõ “{character}”. Bạn sẽ không gõ được ký tự đó nữa.
+# Use these keys
+shortcuts.new.use = Dùng các phím này
+# Use them anyway
+shortcuts.new.use-anyway = Vẫn dùng
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Windows dành riêng tổ hợp này để {why}. Hãy chọn tổ hợp khác.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Đôi khi Windows thêm phím tắt dùng phím Windows. Tổ hợp này có thể ngừng hoạt động.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = Hiện không có mục nào để chọn.
+# Enter or click to press new keys
+shortcuts.one.change = Nhấn Enter hoặc bấm để nhập tổ hợp phím mới
+# Default: {keys}
+shortcuts.one.default = Mặc định: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Nhấn Esc để giữ tổ hợp hiện tại.
+# Shortcut
+shortcuts.one.head = Phím tắt
+# None
+shortcuts.one.none = Không có
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = Phím tắt có hiệu lực trong mọi ứng dụng và các ứng dụng sẽ không còn nhận được tổ hợp phím đó. TabSpace không biết ứng dụng dùng phím tắt nào cho chức năng riêng.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = Nếu ở đây không có phản hồi, Windows hoặc chương trình khác đang dùng tổ hợp này.
+# Press the new keys
+shortcuts.one.press = Nhấn tổ hợp phím mới
+# Press the keys with a digit
+shortcuts.one.press-with-digit = Nhấn các phím kèm một chữ số
+# Remove
+shortcuts.one.remove = Gỡ
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = Chỉ di chuyển các cửa sổ đang mở. Để khởi chạy ứng dụng, hãy dùng “{command}”.
+# Corners, edges, gestures…
+shortcuts.open-inputs = Góc, cạnh, cử chỉ…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = Nhấn các phím cùng một chữ số từ 1 đến 9.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = “{name}” dùng cùng tổ hợp phím
+# This Space was removed
+shortcuts.problem.space-removed = Không gian này đã bị xóa
+# Another program has these keys
+shortcuts.problem.taken = Một chương trình khác đang dùng tổ hợp này
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = Vùng làm việc này đã bị xóa
+# What you changed for the commands is lost.
+shortcuts.reset.detail = Bạn sẽ mất các thay đổi về phím tắt cho lệnh.
+# Restore the defaults
+shortcuts.reset.do = Khôi phục mặc định
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = Giữ nguyên phím tắt gán riêng cho không gian, nhóm, thẻ hoặc vùng làm việc.
+# Every command already has its default.
+shortcuts.reset.nothing = Mọi lệnh đều đang dùng phím tắt mặc định.
+# Restore the default shortcuts?
+shortcuts.reset.title = Khôi phục phím tắt mặc định?
+# Restore the defaults…
+shortcuts.restore-defaults = Khôi phục mặc định…
+# Type to find a command or keys
+shortcuts.search = Gõ để tìm lệnh hoặc phím
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = Đến thẻ 1 đến 9
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = Giữ các phím này và nhấn một chữ số để đến thẻ có số tương ứng.
+# a group that is not open
+shortcuts.target.closed-group = nhóm chưa mở
+# a Space that is gone
+shortcuts.target.gone-space = không gian không còn tồn tại
+# tab {number}
+shortcuts.target.tab = thẻ {number}
+# {tab} in {group}
+shortcuts.target.tab-in = {tab} trong {group}
+# Tab {number}
+shortcuts.target.tab-title = Thẻ {number}
+# Keyboard shortcuts
+shortcuts.title = Phím tắt
+# Shortcuts work
+shortcuts.toggle = Bật phím tắt
+# Shortcuts already taken by another program
+shortcuts.warn.taken = Phím tắt đã có chương trình khác dùng
+# Shortcuts given twice
+shortcuts.warn.twice = Phím tắt bị gán trùng
+# they capture the screen
+shortcuts.windows.capture = chụp màn hình
+# they change of desktop
+shortcuts.windows.change-desktop = chuyển màn hình nền
+# they open the clipboard
+shortcuts.windows.clipboard = mở bảng tạm
+# they close a window
+shortcuts.windows.close = đóng cửa sổ
+# it is the key of the debuggers
+shortcuts.windows.debuggers = dùng trong trình gỡ lỗi
+# they show the desktops
+shortcuts.windows.desktops = hiện các màn hình nền
+# they open the files
+shortcuts.windows.files = mở tệp
+# they go through the windows
+shortcuts.windows.go-through = chuyển giữa các cửa sổ
+# they change the language of the keyboard
+shortcuts.windows.keyboard = đổi ngôn ngữ bàn phím
+# they lock the computer
+shortcuts.windows.lock = khóa máy tính
+# they open a menu of Windows
+shortcuts.windows.menu = mở menu Windows
+# they minimize the windows
+shortcuts.windows.minimize = thu nhỏ các cửa sổ
+# they create a desktop
+shortcuts.windows.new-desktop = tạo màn hình nền
+# they open the notifications
+shortcuts.windows.notifications = mở thông báo
+# they move a window to another screen
+shortcuts.windows.other-screen = chuyển cửa sổ sang màn hình khác
+# they place a window
+shortcuts.windows.place = định vị cửa sổ
+# they open its quick settings
+shortcuts.windows.quick-settings = mở cài đặt nhanh
+# they run a program
+shortcuts.windows.run = chạy chương trình
+# they choose the screens
+shortcuts.windows.screens = chọn màn hình
+# they search
+shortcuts.windows.search = tìm kiếm
+# they open its security screen
+shortcuts.windows.security = mở màn hình bảo mật
+# they open its settings
+shortcuts.windows.settings = mở cài đặt
+# they show the desktop
+shortcuts.windows.show-desktop = hiện màn hình nền
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = mở ứng dụng trên thanh tác vụ
+# they open the menu of a window
+shortcuts.windows.window-menu = mở menu cửa sổ
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = Windows vẫn xử lý tổ hợp này khi bạn chơi trò chơi, xem phim, dùng máy tính khác hoặc dùng chương trình có quyền cao hơn TabSpace.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = Khi tắt, Alt+Tab hoạt động theo Windows.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows từ chối yêu cầu nên vẫn xử lý Alt+Tab.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab mở bộ chuyển đổi của TabSpace
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = Cách chuyển giữa các nhóm và những chức năng của Windows mà TabSpace sẽ đảm nhiệm.
+# Give everything back to Windows
+integration.give-back = Trả lại quyền điều khiển cho Windows
+# Applications left alone…
+integration.open-quiet = Ứng dụng được bỏ qua…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Windows lại quản lý Alt+Tab, thanh tác vụ và các không gian.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Windows lại xử lý Alt+Tab.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Alt+Tab giờ chuyển lần lượt qua các nhóm.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = Mỗi cửa sổ lại có nút riêng trên thanh tác vụ.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = Mỗi nhóm có một nút trên thanh tác vụ.
+# Spaces of the screens
+integration.screens.head = Không gian theo màn hình
+# Each screen has its own
+integration.screens.on = Mỗi màn hình có không gian riêng
+# Every Space
+integration.switcher.every-space = Mọi không gian
+# Switcher
+integration.switcher.head = Bộ chuyển đổi
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = Nhóm và cửa sổ, bắt đầu từ mục vừa dùng. Luôn hoạt động bất kể lựa chọn bên dưới.
+# Live previews
+integration.switcher.previews = Bản xem trước trực tiếp
+# Off, only the icons are shown.
+integration.switcher.previews-detail = Khi tắt, chỉ hiện biểu tượng.
+# Shortcut of the switcher
+integration.switcher.shortcut = Phím tắt của bộ chuyển đổi
+# Show the groups and windows of:
+integration.switcher.show = Hiện các nhóm và cửa sổ thuộc:
+# This Space
+integration.switcher.this-space = Không gian này
+# Taskbar
+integration.taskbar.head = Thanh tác vụ
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows gộp các cửa sổ trong nhóm thành một nút. Bấm để xem tất cả và chọn. Các nút đã ghim không đổi. Bạn có thể đặt riêng cho từng nhóm trong menu thẻ.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = Khi tắt, mỗi cửa sổ có nút riêng như khi chưa dùng TabSpace.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = Một số cửa sổ không cho phép gộp nút nên vẫn giữ nút riêng.
+# One button for each group
+integration.taskbar.toggle = Mỗi nhóm một nút
+# Switcher and Windows
+integration.title = Bộ chuyển đổi và Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = Áp dụng ngay. Nội dung chưa dịch vẫn hiện bằng tiếng Anh.
+# Draft
+language.draft = Bản nháp
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = Các tệp ngôn ngữ nằm trong thư mục “locales” bên cạnh chương trình. Xem TRANSLATING.md để thêm ngôn ngữ.
+# {percent} % translated
+language.incomplete = Đã dịch {percent} %
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[other] = {n} dòng bị lỗi, hiển thị bằng tiếng Anh
+# Look for languages again
+language.reload = Tìm lại ngôn ngữ
+# Same as Windows
+language.system = Theo Windows
+# Now: {name}
+language.system.detail = Hiện tại: {name}
+# Language
+language.title = Ngôn ngữ
+# Cannot be used: {why}
+language.unusable = Không dùng được vì {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = Không thể lưu cài đặt.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = Tính năng bảo vệ khi gặp sự cố đang tắt. Hãy khởi động lại TabSpace.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = Không ghi được nhật ký khôi phục nên nhóm vẫn ở chỗ cũ.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = Không ghi được nhật ký khôi phục nên không thay đổi cửa sổ nào.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = Không ghi được nhật ký khôi phục nên một số cửa sổ vẫn hiển thị.
+# {n} window returned
+# {n} windows returned
+recovery.returned[other] = Đã đưa {n} cửa sổ trở lại
+
+# Names of applications.
+# Store application
+applications.store = Ứng dụng từ Microsoft Store
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace đang hiển thị câu hỏi trên màn hình.
+# It can run now.
+cli.available = Có thể chạy ngay.
+# Done.
+cli.done = Đã xong.
+# Done, but Windows kept another window in front.
+cli.done-behind = Đã xong nhưng Windows vẫn giữ cửa sổ khác ở trước.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = command cần một thao tác: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = --group cần tên nhóm.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = language cần một thao tác: list, check FILE, new CODE FORMS NAME. Xem TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = {noun} list không nhận thêm đối số.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = {command} cần {target}: tên hoặc số thứ tự trong danh sách.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = {noun} cần một thao tác: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = Không có danh mục {of}. Các danh mục hiện có: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = Không có mục nào mang mã định danh này.
+# There is no option {option}.
+cli.error.no-option = Không có tùy chọn {option}.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = Ở đây không có mục nào tên “{given}”. Hãy xem các mục hiện có trong danh sách.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = Chưa chỉ định yêu cầu. Xem: tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = {command} nhận một số từ 1 trở lên.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = Có {count} mục tên “{given}”. Hãy nhập số thứ tự hoặc id trong danh sách.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = {command} không nhận đối số. Bạn muốn dùng “{given}” để làm gì?
+# --titles goes with: tabs list.
+cli.error.titles = --titles dùng với: tabs list.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = Không có lệnh {name}. Xem: tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = Không có lệnh {name}. Có phải bạn muốn dùng {near}? Xem: tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = Có từ chứa ký tự không thể gõ được.
+# {command} takes one of these words: {words}.
+cli.error.words = {command} nhận một trong các từ sau: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = “{code}” không phải mã ngôn ngữ dạng fr hoặc pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = “{forms}” không phải quy tắc đếm. Các quy tắc hiện có: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = Đã dịch {done} trên {all} mục, {percent} %.
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = Đã có đủ nội dung. Sau khi đọc lại, hãy đặt @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = Đã có {file} nên tệp được giữ nguyên.
+# line {line}: {problem}
+cli.language.line = dòng {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[other] = Thiếu {n} mục, hiển thị bằng tiếng Anh.
+# The file says it is complete, and is not.
+cli.language.not-complete = Tệp được đánh dấu hoàn tất nhưng vẫn còn thiếu.
+# Nothing is wrong.
+cli.language.nothing-wrong = Không có lỗi.
+# {file} is ready to be translated.
+cli.language.written = Có thể bắt đầu dịch {file}.
+# a group in use
+cli.needs.group = một nhóm đang dùng
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = một nhóm đang dùng và màn hình nền ảo của Windows
+# the virtual desktops of Windows
+cli.needs.spaces = màn hình nền ảo của Windows
+# several tabs chosen in the group in use
+cli.needs.tabs = nhiều thẻ được chọn trong nhóm đang dùng
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace không phản hồi. Yêu cầu vẫn có thể được thực hiện.
+# This is not one of the choices.
+cli.not-a-choice = Đây không phải là một trong các lựa chọn.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace chưa chạy. Hãy khởi động TabSpace trước.
+# Started. It goes on by itself.
+cli.started = Đã bắt đầu. Tác vụ sẽ tự tiếp tục.
+# This is too long.
+cli.too-long = Nội dung quá dài.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = Thao tác này sẽ đóng một hoặc nhiều mục. Thêm --yes để xác nhận.
+# Usage: {example}
+cli.usage = Cách dùng: {example}
+# whether it could run now, and why not
+cli.usage.command-check = kiểm tra có thể chạy ngay không và lý do nếu không chạy được
+# one command: what it does, needs and is given
+cli.usage.command-help = một lệnh: tác dụng, yêu cầu và đối số
+# every command
+cli.usage.command-list = mọi lệnh
+# runs it
+cli.usage.command-run = chạy lệnh
+# acts on this group instead of the one in use
+cli.usage.group = áp dụng cho nhóm này thay vì nhóm đang dùng
+# groups of every Space
+cli.usage.groups-list = nhóm ở mọi không gian
+# answer for a program
+cli.usage.json = kết quả dành cho chương trình
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = lỗi hoặc nội dung thiếu trong tệp ngôn ngữ. Xem TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = ngôn ngữ giao diện đã tìm thấy
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = tạo tệp để dịch, ví dụ: language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = Chương trình này không bao giờ khởi động TabSpace.
+# Options
+cli.usage.options = Tùy chọn
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = Kết quả: 0 đã xong, 1 bị từ chối, 2 sai cú pháp, 3 TabSpace chưa chạy, 4 không phản hồi, 5 thiếu --yes.
+# short for: {command}
+cli.usage.short-for = viết tắt của: {command}
+# Spaces of this screen
+cli.usage.spaces-list = không gian trên màn hình này
+# tabs of every group
+cli.usage.tabs-list = thẻ của mọi nhóm
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = Đích là tên, số thứ tự trong danh sách hoặc id: theo sau là mã định danh trong danh sách.
+# with tabs list: titles of the windows too
+cli.usage.titles = dùng với tabs list để hiện cả tiêu đề cửa sổ
+# saved workspaces
+cli.usage.workspaces-list = vùng làm việc đã lưu
+# confirms a command that closes something
+cli.usage.yes = xác nhận lệnh đóng một hoặc nhiều mục

@@ -130,4 +130,9 @@ The installer and the uninstaller of TabSpace are made with Inno Setup, https://
     Its own texts in other languages are the translations delivered with it, by their authors. Simplified Chinese
     is maintained by Zhenghan Yang, https://github.com/kira-96/Inno-Setup-Chinese-Simplified-Translation, taken from
     the unofficial translations of Inno Setup 6.7.3. Traditional Chinese was translated for TabSpace.
+    Vietnamese by Memecoder is adapted from Files/Languages/Unofficial/Vietnamese.isl in Inno Setup 6.7.3.
+    Indonesian by MozaikTM and Edward Tie is adapted from Files/Languages/Unofficial/Indonesian.isl
+    in jrsoftware/issrc at cbea1b6e3e14bf57f315abc1ef7b1af5c21bc744.
+    Hindi was translated for TabSpace from Files/Default.isl in Inno Setup 6.7.3.
+    The Inno Setup License is reproduced in installer/inno/LICENSE.txt.
 Neither is part of tabspace.exe, of tabspace-cli.exe or of the portable archive.

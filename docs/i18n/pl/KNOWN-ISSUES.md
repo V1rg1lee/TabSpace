@@ -1,0 +1,41 @@
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
+# Znane problemy w wersji 0.6.1-alpha.1
+
+To wersja alfa, z której korzysta niewiele osób. Sprawdzono ją na **jednym komputerze** (Windows 11, kompilacja 26300, dwa ekrany z ustawieniami 120 i 96 dpi). Zapamiętaj, [jak zakończyć program](RECOVERY.md), i jak zwykle zapisuj swoją pracę.
+
+## Co może pójść nie tak
+
+|  |  |
+|---|---|
+| Program bez podpisu cyfrowego | Ani instalator, ani TabSpace nie mają certyfikatu. Przy pierwszym uruchomieniu SmartScreen może wyświetlić ostrzeżenie, a inteligentna kontrola aplikacji może zablokować uruchomienie |
+| Aplikacje uruchomione jako administrator | System Windows nie pozwala TabSpace przenosić ich okien, więc są pomijane |
+| Instalator | Testy automatyczne na komputerach GitHub (Windows Server 2025, jeden ekran) oraz ręczna próba jednej osoby w systemie Windows 11 |
+| Windows 10, ARM i inne kompilacje systemu Windows 11 | Nie sprawdzono |
+| Rzeczywiste ponowne uruchomienie systemu Windows z odtworzeniem grup | Nie sprawdzono |
+| Aktualizacja systemu Windows | Przenoszenie grup do innych przestrzeni korzysta z nieudokumentowanych interfejsów systemu Windows. Jeśli się zmienią, przenoszenie przestanie działać. Karty będą nadal działać |
+| Jednoczesne zatrzymanie TabSpace i procesu nadzorującego | Okna mogą pozostać poza ekranem do czasu uruchomienia `restore-windows.cmd` lub ponownego uruchomienia programu |
+| Tuż po otwarciu menu Start | Jeśli klikniesz kartę przed upływem jednej dziesiątej sekundy, kliknięcie może trafić do menu |
+| Naciśnięcie `Win+→` zaraz po `Win+←` dla grupy | Grupa czasem zostaje po lewej. Zauważono to podczas testów. Przyczyna nieznana. Naciśnij skrót ponownie |
+| Otwieranie aplikacji w grupie za pomocą `+` | Raz podczas testów okno otworzyło się poza grupą. Przyczyna nieznana |
+| Opóźnienie paska kart o 0,2 s | Zdarzyło się raz i nie powtórzyło. Przyczyna nieznana |
+| Szybka zmiana rozmiaru widoku podzielonego z czterema okienkami | Przy separatorach na chwilę widać tło, a w aplikacjach wolniej odświeżających obraz pojawiają się puste obszary |
+| Gra na pełnym ekranie | TabSpace ją pomija. Nie testowano gier z zabezpieczeniami przed oszukiwaniem |
+| Przeglądarka na pełnym ekranie z własną przestrzenią | Nie sprawdzono w przeglądarkach Chrome, Edge ani Firefox. Sprawdzono film w VS Code |
+| Narrator i inne czytniki ekranu | Pasek kart jest odczytywany jako jeden tekst. W Mission Control odczytywany jest tylko zaznaczony element |
+
+## Domyślnie wyłączone
+
+Te funkcje zmieniają działanie systemu Windows lub były rzadziej testowane. Działają dopiero po włączeniu. [Każdą można wyłączyć](RECOVERY.md#jak-oddać-sterowanie-systemowi-windows).
+
+- **Przestrzenie ekranów** i **przestrzenie aplikacji pełnoekranowych** to funkcje eksperymentalne. System Windows ich nie oferuje, więc TabSpace symuluje je, przesuwając okna poza ekrany. Pasek zadań i Alt+Tab systemu Windows nadal pokazują wszystkie okna. Odłączenie ekranu tylko symulowano, nie odłączano go fizycznie.
+- **Maszyny wirtualne** są rozpoznawane po nazwie programu. **Nie testowano prawdziwych maszyn VirtualBox, VMware, Hyper-V ani rzeczywistych sesji zdalnych.**
+- Obsługa **Alt+Tab** przez TabSpace i **jeden przycisk na grupę** na pasku zadań.
+- Narożniki, krawędzie, gesty, reguły automatyczne i uruchamianie wraz z systemem Windows.
+
+## Języki
+
+Wersja 0.6.1-alpha.1 zawiera angielski i dziewięć tłumaczeń: francuskie, chińskie uproszczone i tradycyjne, japońskie, niemieckie, hiszpańskie, portugalskie (Brazylia), koreańskie i niderlandzkie. Sprawdzono je automatycznie i obejrzano na jednym komputerze, ale **nie przeczytali ich jeszcze rodzimi użytkownicy tych języków**. [Chętnie przyjmiemy poprawki](../../../TRANSLATING.md). Nazwy klawiszy pozostają angielskie. W językach pisanych od prawej do lewej układ interfejsu nie jest odwracany.
+
+## Więcej informacji
+
+[Zgodność poszczególnych aplikacji](../../COMPATIBILITY.md) · [Stan i priorytety](../../STATUS.md) · [Pomiary](../../BENCHMARKS.md)

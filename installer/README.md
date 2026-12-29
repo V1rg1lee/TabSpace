@@ -8,7 +8,11 @@ installer; the users of TabSpace need nothing.
 | `tabspace.iss` | the whole installer |
 | `languages/en.isl` | its texts that Inno Setup does not have. Translations go beside it: see [TRANSLATING.md](../TRANSLATING.md#the-installer) |
 | `languages/ChineseSimplified.isl` | texts of Inno Setup in Simplified Chinese, from its folder of unofficial translations, tag `is-6_7_3`, unchanged |
-| `inno/ChineseTraditional.isl` | Traditional Chinese (Taiwan) for the standard pages, translated from [Default.isl](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Default.isl). The unofficial translation lacks messages required by 6.7.3. Other languages come with Inno Setup |
+| `inno/ChineseTraditional.isl` | Traditional Chinese (Taiwan) for the standard pages, translated from [Default.isl](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Default.isl). The unofficial translation lacks messages required by 6.7.3. |
+| `inno/Vietnamese.isl` | [Vietnamese by Memecoder](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Languages/Unofficial/Vietnamese.isl), with three wording corrections under the [Inno Setup License](inno/LICENSE.txt) |
+| `inno/Indonesian.isl` | [Indonesian by MozaikTM and Edward Tie](https://github.com/jrsoftware/issrc/blob/cbea1b6e3e14bf57f315abc1ef7b1af5c21bc744/Files/Languages/Unofficial/Indonesian.isl), adapted under the [Inno Setup License](inno/LICENSE.txt). The copy at `is-6_7_3` lacks 20 entries. |
+| `inno/Ukrainian.isl` | One replacement message after the bundled Ukrainian translation. Remove it when Inno Setup fixes the repeated `%1` in `VerificationKeyNotFound`. |
+| `inno/Hindi.isl` | Hindi for the standard pages, translated for TabSpace from [Default.isl](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Default.isl) under the [Inno Setup License](inno/LICENSE.txt). The contributed Hindi file targets 5.5.3 and lacks required messages. |
 | `images/`, `make-images.ps1` | pictures of the wizard, drawn from the logo |
 
 ## Make it
@@ -22,7 +26,7 @@ is behind English. `build-installer.ps1` then takes them out of the installer ag
 which installs nothing) and compares them. Without Inno Setup, `-PortableOnly` makes the archive alone.
 
 Another version of Inno Setup is refused. To change it: read its history, change the number in `tabspace.iss` and here, the address and the SHA-256 in `.github/workflows/installer.yml`, take
-`ChineseSimplified.isl` again, check `inno/ChineseTraditional.isl` against the new `Default.isl`, and run the tests.
+`ChineseSimplified.isl` again, check the language files in `inno/` against the new `Default.isl`, and run the tests.
 
 ## Choices
 

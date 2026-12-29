@@ -1,0 +1,2600 @@
+# Bahasa Indonesia. How to translate: TRANSLATING.md
+@format = 1
+@code = id
+@name = Bahasa Indonesia
+@plural = same
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = Kembali
+# Cancel
+common.cancel = Batal
+# Enter or click to change it
+common.click-to-change = Tekan Enter atau klik untuk mengubah
+# Close
+common.close = Tutup
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = Nama
+# None
+common.none = Tidak ada
+# Nothing found
+common.nothing-found = Tidak ditemukan
+# Nothing matches.
+common.nothing-matches = Tidak ada yang cocok.
+# Off
+common.off = Nonaktif
+# Open an application first if it is not in the list.
+common.open-first = Jika aplikasi belum ada di daftar, buka terlebih dahulu.
+# off
+common.spoken.off = nonaktif
+# on
+common.spoken.on = aktif
+# There is none.
+common.there-is-none = Tidak ada.
+# Try again
+common.try-again = Coba lagi
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = Pilih program…
+# Add open windows…
+menu.add-open-windows = Tambahkan jendela yang terbuka…
+# Allow {application} again
+menu.allow-again = Izinkan kembali {application}
+# Animations
+menu.animations = Animasi
+# At startup, send groups back to their Space
+menu.back-to-spaces = Kembalikan grup ke ruang asal saat memulai
+# Tab bars
+menu.bars = Bilah tab
+# Close several windows
+menu.close-several = Tutup beberapa jendela
+# The tabs above
+menu.close.above = Tab di atas
+# The tabs below
+menu.close.below = Tab di bawah
+# The tabs to the left
+menu.close.left = Tab di kiri
+# The other tabs
+menu.close.others = Tab lainnya
+# The tabs to the right
+menu.close.right = Tab di kanan
+# Excluded applications
+menu.excluded = Aplikasi yang dikecualikan
+# None. Right-click a tab to add one.
+menu.excluded-none = Belum ada. Klik kanan tab untuk menambahkan.
+# Go with a group moved to another Space
+menu.follow-group = Ikuti grup saat dipindahkan ke ruang lain
+# Add windows to the group…
+menu.group.add-windows = Tambahkan jendela ke grup…
+# Dissolve the group
+menu.group.dissolve = Bubarkan grup
+# Look of the group
+menu.group.look = Tampilan grup
+# Merge the group into
+menu.group.merge = Gabungkan grup ke
+# Name the group…
+menu.group.name = Beri nama grup…
+# Keep the group on top
+menu.group.on-top = Selalu tampilkan grup di atas
+# Open in the group
+menu.group.open-in = Buka di grup
+# Rename the group…
+menu.group.rename = Ganti nama grup…
+# Sort the tabs
+menu.group.sort = Urutkan tab
+# Move the group to Space
+menu.group.to-space = Pindahkan grup ke ruang
+# Corners, edges and gestures…
+menu.inputs = Sudut, tepi, dan gestur…
+# Switcher and Windows…
+menu.integration = Pengalih dan Windows…
+# Language…
+menu.language = Bahasa…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = Grup baru
+# New group with other windows…
+menu.move.new-group-with = Buat grup dengan jendela lain…
+# New Space
+menu.move.new-space = Ruang baru
+# Space
+menu.move.space = Ruang
+# Never group {application}
+menu.never-group = Jangan kelompokkan jendela {application}
+# New group…
+menu.new-group = Grup baru…
+# Virtual desktops do not respond
+menu.no-answer = Desktop virtual tidak merespons
+# One button in the taskbar
+menu.one-taskbar-button = Satu tombol di bilah tugas
+# Open a new window of
+menu.open-new-window-of = Buka jendela baru untuk
+# Pause the automatic rules
+menu.pause-rules = Jeda aturan otomatis
+# Preview tabs under the pointer
+menu.previews = Pratinjau tab saat ditunjuk
+# Restore everything and quit
+menu.quit = Pulihkan semua dan keluar
+# At startup, restore groups
+menu.regroup = Pulihkan grup saat memulai
+# With the same applications
+menu.regroup.applications = Dengan aplikasi yang sama
+# Never
+menu.regroup.never = Jangan pernah
+# Only if the windows are still open
+menu.regroup.same-windows = Hanya jika jendelanya masih terbuka
+# Restore the last dissolved group
+menu.restore-dissolved = Pulihkan grup yang terakhir dibubarkan
+# Automatic rules…
+menu.rules = Aturan otomatis…
+# Spaces of the screens…
+menu.screen-spaces = Ruang per layar…
+# On the screen of the active window
+menu.screen.active = Di layar tempat jendela aktif berada
+# On the screen of the pointer
+menu.screen.pointer = Di layar tempat penunjuk berada
+# Keyboard shortcuts…
+menu.shortcuts = Pintasan keyboard…
+# Show every window of the Spaces
+menu.show-every-window = Tampilkan semua jendela dari semua ruang
+# Spaces…
+menu.spaces = Ruang…
+# Spaces
+menu.spaces-options = Ruang
+# Split view
+menu.split = Tampilan terbagi
+# Side by side
+menu.split.across = Berdampingan
+# Side by side with
+menu.split.across-with = Berdampingan dengan
+# Show one tab at a time
+menu.split.close = Tampilkan satu tab saja
+# One above the other
+menu.split.down = Atas dan bawah
+# Same size for all
+menu.split.equal = Samakan ukuran panel
+# Expand the pane in use
+menu.split.expand = Perbesar panel aktif
+# Hide this pane
+menu.split.hide-pane = Sembunyikan panel ini
+# Show another tab beside
+menu.split.show-beside = Tampilkan tab lain di samping
+# Show this tab too
+menu.split.show-too = Tampilkan juga tab ini
+# Swap the panes
+menu.split.swap = Tukar posisi panel
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[other] = Tampilkan {n} tab ini berdampingan
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[other] = Susun {n} tab ini dari atas ke bawah
+# With {tab}:
+menu.split.with = Dengan {tab}:
+# Start with Windows
+menu.startup = Mulai bersama Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Mulai bersama Windows: dinonaktifkan di pengaturan Windows
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows menolak perubahan pada aplikasi yang dijalankan saat masuk.
+# Stop waiting for missing windows
+menu.stop-waiting = Berhenti menunggu jendela yang belum muncul
+# Switcher…
+menu.switcher = Pengalih…
+# Close this window
+# Close these {n} windows
+menu.tab.close[other] = Tutup {n} jendela ini
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[other] = Pisahkan {n} jendela ini
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[other] = Pindahkan {n} tab ini ke
+# Name this tab…
+menu.tab.name = Beri nama tab ini…
+# Show the title of the window again
+menu.tab.own-title = Tampilkan kembali judul jendela
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[other] = Sematkan {n} tab ini
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[other] = Lepas sematan {n} tab ini
+# All the tabs of {application}
+menu.tabs-of = Semua tab {application}
+# Theme
+menu.theme = Tema
+# Dark
+menu.theme.dark = Gelap
+# Light
+menu.theme.light = Terang
+# Same as Windows
+menu.theme.system = Ikuti Windows
+# this application
+menu.this-application = aplikasi ini
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = Gunakan pintasan keyboard
+# Applications of the workspaces
+menu.workspace-applications = Aplikasi di ruang kerja
+# Workspaces…
+menu.workspaces = Ruang kerja…
+# After the last tab, go to the first
+menu.wrap = Kembali ke tab pertama setelah tab terakhir
+
+# Look of the tab bars.
+# Color
+look.color = Warna
+# None
+look.color.none = Tanpa warna
+# Close button
+look.cross = Tombol tutup
+# On the active tab and under the pointer
+look.cross.active = Pada tab aktif dan tab yang ditunjuk
+# Under the pointer only
+look.cross.hover = Hanya saat ditunjuk
+# Never
+look.cross.never = Jangan pernah
+# Hide the bar
+look.hide = Sembunyikan bilah
+# Hide until the pointer comes
+look.hide-until-pointer = Sembunyikan hingga ditunjuk
+# Until the pointer comes
+look.hide.always = Hingga ditunjuk
+# Never
+look.hide.never = Jangan pernah
+# Icon
+look.icon = Ikon
+# The application in front
+look.icon.active = Aplikasi di depan
+# Choose a file…
+look.icon.file = Pilih berkas…
+# None
+look.icon.none = Tanpa ikon
+# Same as the other bars
+look.same = Sama dengan bilah lain
+# Place of the bar
+look.side = Posisi bilah
+# At the bottom
+look.side.bottom = Di bawah
+# On the left
+look.side.left = Di kiri
+# On the right
+look.side.right = Di kanan
+# On top
+look.side.top = Di atas
+# Size of the bar
+look.size = Ukuran bilah
+# Compact
+look.size.compact = Ringkas
+# Icons only
+look.size.icons = Ikon saja
+# Normal
+look.size.normal = Normal
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = Tab berikutnya
+# Goes to the tab on the right, or below.
+command.tabs.next.about = Beralih ke tab di kanan atau di bawah.
+# switch forward
+command.tabs.next.words = alih maju
+# Previous tab
+command.tabs.previous.title = Tab sebelumnya
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = Beralih ke tab di kiri atau di atas.
+# switch back
+command.tabs.previous.words = alih mundur
+# Last used tab
+command.tabs.last-used.title = Tab yang terakhir digunakan
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = Kembali ke tab yang digunakan tepat sebelum tab ini.
+# recent toggle
+command.tabs.last-used.words = terbaru beralih
+# Go to tab number
+command.tabs.go-to.title = Buka tab nomor
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = Beralih ke tab dalam grup ini berdasarkan urutannya.
+# index position
+command.tabs.go-to.words = indeks posisi
+# Go to a tab
+command.tabs.activate.title = Beralih ke tab
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = Beralih ke tab di grup dan ruang mana pun.
+# find window switch
+command.tabs.activate.words = cari jendela pindah
+# Move the tab right
+command.tabs.move-right.title = Geser tab ke kanan
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = Tukar posisi tab ini dengan tab berikutnya.
+# reorder down
+command.tabs.move-right.words = urutkan bawah
+# Move the tab left
+command.tabs.move-left.title = Geser tab ke kiri
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = Tukar posisi tab ini dengan tab sebelumnya.
+# reorder up
+command.tabs.move-left.words = urutkan atas
+# List the tabs
+command.tabs.show-list.title = Daftar tab
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = Buka daftar tab dalam grup ini.
+# menu all
+command.tabs.show-list.words = menu semua
+# Menu of the tab
+command.tabs.show-menu.title = Menu tab
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = Buka menu tab yang sedang digunakan.
+# context
+command.tabs.show-menu.words = konteks
+# Name the tab
+command.tabs.rename.title = Beri nama tab
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = Beri nama tersendiri pada tab tanpa mengubah judul jendela.
+# title label rename
+command.tabs.rename.words = judul label ganti nama
+# Pin or unpin the tab
+command.tabs.pin.title = Sematkan atau lepas sematan tab
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = Tab yang disematkan tetap di awal bilah dan hanya menampilkan ikonnya.
+# keep unpin
+command.tabs.pin.words = pertahankan lepas sematan
+# Color the tab
+command.tabs.color.title = Warnai tab
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = Beri warna pada tab ini atau tab yang dipilih.
+# tint
+command.tabs.color.words = warna
+# Sort the tabs
+command.tabs.sort.title = Urutkan tab
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = Urutkan tab dalam grup ini satu kali. Tab yang disematkan tetap di awal.
+# order arrange
+command.tabs.sort.words = urutan susun
+# New group with the chosen tabs
+command.tabs.new-group.title = Grup baru dari tab yang dipilih
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = Pisahkan semua tab yang dipilih dari grup ini menjadi satu grup baru.
+# split selected extract
+command.tabs.new-group.words = pisah pilihan keluarkan
+# Move the tab to a group
+command.tabs.move-to-group.title = Pindahkan tab ke grup lain
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = Pindahkan tab ini atau tab yang dipilih ke grup lain di ruang yang sama.
+# transfer send selected
+command.tabs.move-to-group.words = alih kirim pilihan
+# Move the tab to a Space
+command.tabs.move-to-space.title = Pindahkan tab ke ruang lain
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = Pindahkan tab ini atau tab yang dipilih ke ruang lain.
+# transfer send selected desktop
+command.tabs.move-to-space.words = alih kirim pilihan desktop
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = Pindahkan tab ke ruang baru
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = Buat ruang lalu pindahkan tab ini atau tab yang dipilih ke sana.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = alih kirim pilihan desktop buat
+# Detach the tab
+command.tabs.detach.title = Pisahkan tab
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = Jadikan tab ini atau tab yang dipilih sebagai jendela terpisah lagi.
+# ungroup remove selected
+command.tabs.detach.words = bubarkan grup keluarkan pilihan
+# Close the window
+command.tabs.close.title = Tutup jendela
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = Minta aplikasi menutup jendela ini. Aplikasi mungkin menawarkan untuk menyimpan perubahan.
+# exit
+command.tabs.close.words = keluar
+# Close the chosen tabs
+command.tabs.close-selected.title = Tutup tab yang dipilih
+# Asks each chosen window to close.
+command.tabs.close-selected.about = Kirim permintaan penutupan ke setiap jendela yang dipilih.
+# exit
+command.tabs.close-selected.words = keluar
+# Close the other tabs
+command.tabs.close-others.title = Tutup tab lain
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = Minta semua jendela lain di grup ini ditutup, kecuali tab yang disematkan.
+# exit only
+command.tabs.close-others.words = keluar hanya
+# New group
+command.groups.new.title = Grup baru
+# Opens the list of the windows that can be put together.
+command.groups.new.about = Buka daftar jendela yang dapat dikelompokkan.
+# create merge windows picker
+command.groups.new.words = buat gabung jendela pilih
+# Go to a group
+command.groups.activate.title = Beralih ke grup
+# Brings a group to the front, in any Space.
+command.groups.activate.about = Bawa grup dari ruang mana pun ke depan.
+# switch find
+command.groups.activate.words = pindah cari
+# Go to the last group
+command.groups.last-used.title = Kembali ke grup terakhir
+# Goes back to the group in use before this one.
+command.groups.last-used.about = Kembali ke grup yang digunakan tepat sebelum grup ini.
+# previous recent back toggle
+command.groups.last-used.words = sebelumnya terbaru kembali alih
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = Tombol bilah tugas per grup atau per jendela
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = Hanya berlaku untuk grup ini, terlepas dari pengaturan umum.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer gabung
+# Next group
+command.switcher.next-group.title = Grup berikutnya
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = Telusuri grup dalam urutan yang selalu sama.
+# cycle forward
+command.switcher.next-group.words = siklus maju
+# Previous group
+command.switcher.previous-group.title = Grup sebelumnya
+# Goes through the groups the other way.
+command.switcher.previous-group.about = Telusuri grup dalam urutan terbalik.
+# cycle back
+command.switcher.previous-group.words = siklus mundur
+# Add windows to the group
+command.groups.add-windows.title = Tambahkan jendela ke grup
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = Buka daftar jendela yang dapat ditambahkan ke grup ini.
+# picker
+command.groups.add-windows.words = pilih
+# Open an application in the group
+command.groups.open-application.title = Buka aplikasi di grup
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = Jalankan aplikasi dan tampilkan jendelanya sebagai tab.
+# launch start new plus
+command.groups.open-application.words = luncurkan mulai baru tambah
+# Name the group
+command.groups.rename.title = Beri nama grup
+# Gives this group a name.
+command.groups.rename.about = Tetapkan nama untuk grup ini.
+# title label rename
+command.groups.rename.words = judul label ganti nama
+# Merge the group into another
+command.groups.merge.title = Gabungkan dengan grup lain
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = Pindahkan semua tab dari grup ini ke grup lain di ruang yang sama.
+# join combine
+command.groups.merge.words = satukan gabung
+# Move the group to a Space
+command.groups.move-to-space.title = Pindahkan grup ke ruang lain
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = Pindahkan seluruh grup ke ruang lain. Jika satu jendela gagal berpindah, semuanya kembali.
+# transfer send desktop
+command.groups.move-to-space.words = alih kirim desktop
+# Move the group to a new Space
+command.groups.move-to-new-space.title = Pindahkan grup ke ruang baru
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = Buat ruang lalu pindahkan grup ini ke sana.
+# transfer send desktop create
+command.groups.move-to-new-space.words = alih kirim desktop buat
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = Atur apakah grup selalu di atas
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = Pertahankan grup di atas jendela aplikasi lain.
+# always pin above topmost
+command.groups.toggle-topmost.words = selalu sematkan atas teratas
+# Color the group
+command.groups.color.title = Warnai grup
+# Gives a color to this group.
+command.groups.color.about = Beri warna pada grup ini.
+# tint
+command.groups.color.words = warna
+# Icon of the group
+command.groups.set-icon.title = Ikon grup
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = Tampil di bilah tab, pengalih, Mission Control, palet perintah, dan bilah tugas.
+# picture emblem logo
+command.groups.set-icon.words = gambar lambang logo
+# Dissolve the group
+command.groups.dissolve.title = Bubarkan grup
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = Setiap tab kembali menjadi jendela terpisah. Tidak ada yang ditutup.
+# ungroup separate
+command.groups.dissolve.words = pisahkan keluarkan
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = Pulihkan grup yang terakhir dibubarkan
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = Kelompokkan kembali jendela yang masih terbuka.
+# undo reform
+command.groups.restore-dissolved.words = urungkan bentuk ulang
+# Show two tabs side by side
+command.layout.split-left-right.title = Tampilkan dua tab berdampingan
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = Tab aktif di kiri, tab yang terakhir digunakan di kanan. Anda juga dapat memilih sendiri kedua tab.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = tampilan terbagi panel kolom vertikal susun
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = Susun dua tab dari atas ke bawah
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = Tab aktif di atas, tab yang terakhir digunakan di bawah. Anda juga dapat memilih sendiri kedua tab.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = tampilan terbagi panel baris horizontal susun
+# Show another tab beside
+command.layout.add-pane.title = Tampilkan tab lain di samping
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = Pilih tab untuk ditampilkan di samping tab yang terlihat.
+# split view pane companion second
+command.layout.add-pane.words = tampilan terbagi panel pendamping kedua
+# Hide this pane
+command.layout.remove-pane.title = Sembunyikan panel ini
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = Tab tetap dalam grup. Panel lain mengisi area yang ditinggalkan.
+# split view remove
+command.layout.remove-pane.words = tampilan terbagi hapus
+# Show one tab at a time
+command.layout.close-split.title = Tampilkan satu tab saja
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = Tutup tampilan terbagi. Semua tab tetap dalam grup.
+# split view pane end single unsplit
+command.layout.close-split.words = tampilan terbagi panel akhiri tunggal satukan
+# Swap the panes
+command.layout.swap-panes.title = Tukar posisi panel
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = Tukar posisi panel aktif dengan panel berikutnya.
+# split view exchange
+command.layout.swap-panes.words = tampilan terbagi tukar
+# Give the panes the same size
+command.layout.equalize.title = Samakan ukuran panel
+# As a double click on a separator does.
+command.layout.equalize.about = Sama seperti mengeklik dua kali garis pemisah.
+# split view equal balance half
+command.layout.equalize.words = tampilan terbagi sama rata seimbang separuh
+# Turn the split view
+command.layout.rotate.title = Ubah arah tampilan terbagi
+# From side by side to one above the other, and back.
+command.layout.rotate.about = Beralih antara susunan berdampingan dan atas bawah.
+# pane orientation direction flip
+command.layout.rotate.words = panel orientasi arah balik
+# Next pane
+command.layout.focus-next.title = Panel berikutnya
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = Alihkan fokus keyboard ke tab berikutnya yang terlihat.
+# split view focus switch
+command.layout.focus-next.words = tampilan terbagi fokus alih
+# Previous pane
+command.layout.focus-previous.title = Panel sebelumnya
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = Alihkan fokus keyboard ke tab sebelumnya yang terlihat.
+# split view focus switch
+command.layout.focus-previous.words = tampilan terbagi fokus alih
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = Perbesar panel atau pulihkan tampilan terbagi
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = Panel aktif untuk sementara mengisi seluruh area grup.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = zoom penuh maksimalkan fokus
+# Next Space
+command.spaces.next.title = Ruang berikutnya
+# Goes to the Space on the right.
+command.spaces.next.about = Beralih ke ruang di kanan.
+# desktop virtual switch
+command.spaces.next.words = desktop virtual alih
+# Previous Space
+command.spaces.previous.title = Ruang sebelumnya
+# Goes to the Space on the left.
+command.spaces.previous.about = Beralih ke ruang di kiri.
+# desktop virtual switch
+command.spaces.previous.words = desktop virtual alih
+# Go to a Space
+command.spaces.switch.title = Beralih ke ruang
+# Goes to one Space.
+command.spaces.switch.about = Buka salah satu ruang.
+# desktop virtual
+command.spaces.switch.words = desktop virtual
+# New Space
+command.spaces.create.title = Ruang baru
+# Creates a Space and goes there.
+command.spaces.create.about = Buat ruang dan langsung beralih ke sana.
+# desktop virtual add
+command.spaces.create.words = desktop virtual tambah
+# Navigate the Spaces
+command.spaces.navigator.title = Telusuri ruang
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = Buka daftar ringkas ruang beserta grup di dalamnya.
+# desktop virtual list
+command.spaces.navigator.words = desktop virtual daftar
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = Gunakan ruang tersendiri di tiap layar
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = Tiap layar beralih secara independen. Desktop virtual Windows tetap seperti semula.
+# independent monitor display
+command.screen-spaces.enable.words = independen monitor tampilan
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = Nonaktifkan ruang per layar
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = Semua jendela kembali. TabSpace tetap mengingat ruang beserta isinya.
+# independent monitor display native
+command.screen-spaces.disable.words = independen monitor tampilan bawaan
+# Next Space of the screen
+command.screen-spaces.next.title = Ruang berikutnya di layar ini
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = Hanya layar ini yang berubah, kecuali jika layar saling ditautkan.
+# independent monitor display switch right
+command.screen-spaces.next.words = independen monitor tampilan alih kanan
+# Previous Space of the screen
+command.screen-spaces.previous.title = Ruang sebelumnya di layar ini
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = Hanya layar ini yang berubah, kecuali jika layar saling ditautkan.
+# independent monitor display switch left
+command.screen-spaces.previous.words = independen monitor tampilan alih kiri
+# Go to a Space of a screen
+command.screen-spaces.switch.title = Beralih ke ruang di suatu layar
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = Hanya layar tempat ruang itu berada yang beralih. Layar lain tidak berubah.
+# independent monitor display
+command.screen-spaces.switch.words = independen monitor tampilan
+# New Space on the screen
+command.screen-spaces.create.title = Ruang baru di layar ini
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = Tambahkan ruang ke layar ini dan tampilkan.
+# independent monitor display add
+command.screen-spaces.create.words = independen monitor tampilan tambah
+# Name the Space of the screen
+command.screen-spaces.rename.title = Beri nama ruang di layar ini
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = Beri nama ruang yang ditampilkan di layar ini.
+# independent monitor display title label
+command.screen-spaces.rename.words = independen monitor tampilan judul label
+# Remove a Space of a screen
+command.screen-spaces.remove.title = Hapus ruang dari layar
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = Hanya ruang kosong yang dapat dihapus. Tiap layar harus memiliki setidaknya satu ruang.
+# independent monitor display delete close
+command.screen-spaces.remove.words = independen monitor tampilan hapus tutup
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = Geser ruang di layar ini ke kanan
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = Tukar posisi ruang yang ditampilkan di layar ini dengan ruang berikutnya.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = independen monitor tampilan urutkan
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = Geser ruang di layar ini ke kiri
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = Tukar posisi ruang yang ditampilkan di layar ini dengan ruang sebelumnya.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = independen monitor tampilan urutkan
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = Pindahkan grup ke ruang di suatu layar
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = Pindahkan seluruh grup beserta tata letaknya ke sana.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = independen monitor tampilan kirim alih
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = Pindahkan jendela ke ruang di suatu layar
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = Pindahkan jendela aktif ke sana beserta grupnya, jika ada.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = independen monitor tampilan kirim alih aplikasi
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = Atur apakah jendela terlihat di semua ruang
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = Jendela aktif atau grupnya tetap terlihat saat layar beralih ruang.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = independen monitor tampilan lekat semua selalu terlihat
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = Tautkan atau putuskan tautan antarlayar
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = Jika ditautkan, semua layar beralih bersama ke ruang dengan nomor urut yang sama.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = independen monitor tampilan bersama
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = Kembalikan ruang ke layar asal
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = Pindahkan ruang yang sementara berada di layar utama ke layar yang baru disambungkan kembali.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = independen monitor tampilan sambungkan kembali pulihkan
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = Beralih antara layar penuh dan ruang sebelumnya
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = Buka ruang aplikasi layar penuh, misalnya mesin virtual, atau kembali ke ruang sebelumnya.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = independen monitor tampilan mesin virtual vm host tamu hypervisor jarak jauh film video layar penuh
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = Tampilkan semua jendela dari semua ruang
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = Tampilkan kembali semua jendela dari ruang lain hingga ada layar yang beralih ruang lagi.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = independen monitor tampilan darurat hilang pulihkan
+# Spaces of the screens
+command.settings.screen-spaces.title = Ruang per layar
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = Pilih isi ruang dan layar yang menerima perintah.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = independen monitor tampilan opsi preferensi
+# Workspaces
+command.workspaces.manage.title = Ruang kerja
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = Buka daftar ruang kerja yang disimpan.
+# manager profiles
+command.workspaces.manage.words = kelola profil
+# Save a workspace
+command.workspaces.save.title = Simpan ruang kerja
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = Pilih untuk menyimpan ruang ini saja atau beberapa ruang.
+# profile store remember
+command.workspaces.save.words = profil simpan ingat
+# Open a workspace…
+command.workspaces.preview.title = Buka ruang kerja…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = Lihat apa yang akan dipindahkan, dijalankan, dan dibuat. Tidak ada tindakan sebelum Anda menyetujuinya.
+# profile launch start
+command.workspaces.preview.words = profil luncurkan mulai
+# Restore a workspace
+command.workspaces.restore.title = Pulihkan ruang kerja
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = Langsung kembalikan jendela yang terbuka ke tempat semula tanpa menjalankan aplikasi atau membuat ruang.
+# profile regroup
+command.workspaces.restore.words = profil kelompokkan kembali
+# Stop the restoration
+command.workspaces.cancel.title = Hentikan pemulihan
+# Stops the restoration under way.
+command.workspaces.cancel.about = Hentikan pemulihan yang sedang berlangsung.
+# abort
+command.workspaces.cancel.words = batalkan
+# Undo the last restoration
+command.workspaces.undo.title = Urungkan pemulihan terakhir
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = Kembalikan jendela ke posisi sebelum pemulihan.
+# back revert
+command.workspaces.undo.words = kembali kembalikan
+# Automatic rules
+command.workspaces.rules.title = Aturan otomatis
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = Buka aturan untuk menata jendela baru.
+# automation
+command.workspaces.rules.words = otomatisasi
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = Jeda atau lanjutkan aturan otomatis
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = Saat aturan dijeda, jendela baru dibiarkan apa adanya.
+# automation stop
+command.workspaces.pause-rules.words = otomatisasi hentikan
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = Tampilkan semua ruang, grup, dan jendela.
+# overview expose search
+command.mission-control.open.words = ikhtisar tampilkan semua cari
+# Command palette
+command.palette.open.title = Palet perintah
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = Cari perintah, tab, grup, ruang, dan ruang kerja.
+# search find run
+command.palette.open.words = pencarian temukan jalankan
+# Switcher
+command.switcher.open.title = Pengalih
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = Beralih ke grup atau jendela, dimulai dari yang terakhir digunakan.
+# alt tab recent windows
+command.switcher.open.words = alt tab terbaru jendela
+# Minimize the group
+command.windows.minimize-group.title = Minimalkan grup
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = Minimalkan grup beserta semua tabnya.
+# hide
+command.windows.minimize-group.words = sembunyikan
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = Maksimalkan grup atau pulihkan ukurannya
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = Perbesar grup hingga memenuhi layar atau kembalikan ke ukuran semula.
+# full size
+command.windows.toggle-maximized.words = ukuran penuh
+# Show the desktop
+command.windows.show-desktop.title = Tampilkan desktop
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Sama seperti Win+D. Ulangi untuk menampilkan kembali jendela.
+# minimize all
+command.windows.show-desktop.words = minimalkan semua
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = Aktifkan atau nonaktifkan tab vertikal
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = Pindahkan tab grup ini ke kiri atau kembali ke sisi semula.
+# side column
+command.appearance.toggle-vertical-tabs.words = samping kolom
+# Side of the tabs
+command.appearance.bar-side.title = Posisi tab
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = Pilih sisi tempat tab grup ini ditampilkan.
+# position vertical
+command.appearance.bar-side.words = posisi vertikal
+# Size of the tabs
+command.appearance.bar-size.title = Ukuran tab
+# Size of the tabs of this group.
+command.appearance.bar-size.about = Atur ukuran tab grup ini.
+# density compact
+command.appearance.bar-size.words = kerapatan ringkas
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = Sembunyikan tab otomatis atau biarkan terlihat
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = Sembunyikan tab grup ini hingga ditunjuk.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = sembunyikan otomatis
+# Show the hidden tabs
+command.appearance.show-tabs.title = Tampilkan tab tersembunyi
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = Tampilkan sementara tab yang tersembunyi hingga Anda selesai.
+# reveal bar
+command.appearance.show-tabs.words = munculkan bilah
+# Theme
+command.appearance.theme.title = Tema
+# Colors of TabSpace.
+command.appearance.theme.about = Atur warna TabSpace.
+# dark light mode
+command.appearance.theme.words = gelap terang mode
+# Keyboard shortcuts
+command.settings.shortcuts.title = Pintasan keyboard
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = Lihat dan ubah pintasan untuk setiap perintah.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = tombol kombinasi tetapkan opsi preferensi
+# Corners, edges and gestures
+command.settings.inputs.title = Sudut, tepi, dan gestur
+# Chooses what the mouse can start.
+command.settings.inputs.about = Pilih perintah yang dapat dijalankan dengan mouse.
+# mouse hot options preferences
+command.settings.inputs.words = mouse aktif opsi preferensi
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = Jeda atau lanjutkan sudut, tepi, dan gestur
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = Semua tindakan ini berhenti hingga Anda melanjutkannya atau memulai ulang TabSpace.
+# mouse stop suspend
+command.settings.pause-inputs.words = mouse hentikan tunda
+# Switcher and Windows
+command.settings.integration.title = Pengalih dan Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = Atur pengalih dan pilih fungsi Windows yang akan ditangani TabSpace.
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab bilah tugas opsi preferensi
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Pilih Alt+Tab dari TabSpace atau Windows
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = Dengan TabSpace, Alt+Tab beralih antargrup.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = pengalih keyboard ganti
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = Tombol bilah tugas per grup atau per jendela
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = Berlaku untuk semua grup tanpa pengaturan tersendiri.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer kelompokkan gabung
+# Give everything back to Windows
+command.settings.reset-integration.title = Kembalikan kendali ke Windows
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, bilah tugas, dan ruang berfungsi seperti saat tidak menggunakan TabSpace. Grup dan ruang kerja tetap ada.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = nonaktifkan hentikan bilah tugas alt tab
+# Forget the recent commands
+command.application.forget-recent.title = Hapus riwayat perintah
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = Kosongkan daftar perintah yang terakhir digunakan di palet perintah.
+# clear history privacy
+command.application.forget-recent.words = bersihkan riwayat privasi
+# Restore everything and quit
+command.application.quit.title = Pulihkan semua dan keluar
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = Kembalikan semua jendela ke tempat semula. Tidak ada yang ditutup.
+# exit stop
+command.application.quit.words = keluar hentikan
+# Language
+command.settings.language.title = Bahasa
+# Chooses the language of TabSpace.
+command.settings.language.about = Pilih bahasa TabSpace.
+# translation locale english options preferences
+command.settings.language.words = terjemahan lokal Inggris opsi preferensi
+
+# Categories of the commands.
+# Appearance
+category.appearance = Tampilan
+# Application
+category.application = Aplikasi
+# Groups
+category.groups = Grup
+# Layout
+category.layout = Tata letak
+# Navigation
+category.navigation = Navigasi
+# Settings
+category.settings = Pengaturan
+# Spaces
+category.spaces = Ruang
+# Tabs
+category.tabs = Tab
+# Windows
+category.windows = Jendela
+# Workspaces
+category.workspaces = Ruang kerja
+
+# Choices given by a command.
+# Blue
+choice.color.blue = Biru
+# Green
+choice.color.green = Hijau
+# No color
+choice.color.none = Tanpa warna
+# Orange
+choice.color.orange = Oranye
+# Pink
+choice.color.pink = Merah muda
+# Purple
+choice.color.purple = Ungu
+# Red
+choice.color.red = Merah
+# Teal
+choice.color.teal = Hijau kebiruan
+# Yellow
+choice.color.yellow = Kuning
+# The application in front
+choice.icon.active = Aplikasi di depan
+# The present application, whichever is in front
+choice.icon.application = Ikon mengikuti aplikasi yang berada di depan
+# Code
+choice.icon.code = Kode
+# An icon file…
+choice.icon.file = Berkas ikon…
+# Files
+choice.icon.files = Berkas
+# Game
+choice.icon.game = Game
+# Home
+choice.icon.home = Rumah
+# Mail
+choice.icon.mail = Email
+# Music
+choice.icon.music = Musik
+# No icon
+choice.icon.none = Tanpa ikon
+# Star
+choice.icon.star = Bintang
+# Study
+choice.icon.study = Belajar
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = Web
+# Work
+choice.icon.work = Kerja
+# At the bottom
+choice.side.bottom = Di bawah
+# Same as the other bars
+choice.side.default = Sama dengan bilah lain
+# On the left
+choice.side.left = Di kiri
+# On the right
+choice.side.right = Di kanan
+# On top
+choice.side.top = Di atas
+# Compact
+choice.size.compact = Ringkas
+# Same as the other bars
+choice.size.default = Sama dengan bilah lain
+# Icons only
+choice.size.icons = Ikon saja
+# Normal
+choice.size.normal = Normal
+# By application
+choice.sort.application = Menurut aplikasi
+# By application, from Z to A
+choice.sort.application-down = Menurut aplikasi, dari Z ke A
+# By name
+choice.sort.name = Menurut nama
+# By name, from Z to A
+choice.sort.name-down = Menurut nama, dari Z ke A
+# Last used first
+choice.sort.use = Yang terakhir digunakan di awal
+# Last used last
+choice.sort.use-down = Yang terakhir digunakan di akhir
+# Dark
+choice.theme.dark = Gelap
+# Light
+choice.theme.light = Terang
+# Same as Windows
+choice.theme.system = Ikuti Windows
+
+# What a command acts on.
+# application
+target.application = aplikasi
+# choice
+target.choice = opsi
+# group
+target.group = grup
+# tab number
+target.place = nomor tab
+# Space
+target.space = ruang
+# tab
+target.tab = tab
+# workspace
+target.workspace = ruang kerja
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = Pilih aplikasi terlebih dahulu.
+# This application is not one of those offered.
+choose.application-not-offered = Aplikasi ini tidak termasuk dalam pilihan yang tersedia.
+# An application must be chosen first.
+choose.first.application = Pilih aplikasi terlebih dahulu.
+# A choice must be chosen first.
+choose.first.choice = Pilih salah satu opsi terlebih dahulu.
+# A group must be chosen first.
+choose.first.group = Pilih grup terlebih dahulu.
+# A tab number must be chosen first.
+choose.first.place = Pilih nomor tab terlebih dahulu.
+# A Space must be chosen first.
+choose.first.space = Pilih ruang terlebih dahulu.
+# A tab must be chosen first.
+choose.first.tab = Pilih tab terlebih dahulu.
+# A workspace must be chosen first.
+choose.first.workspace = Pilih ruang kerja terlebih dahulu.
+# A group must be chosen first.
+choose.group-first = Pilih grup terlebih dahulu.
+# Something must be chosen first.
+choose.something-first = Pilih salah satu item terlebih dahulu.
+# A Space must be chosen first.
+choose.space-first = Pilih ruang terlebih dahulu.
+# A tab must be chosen first.
+choose.tab-first = Pilih tab terlebih dahulu.
+# The number of a tab must be given.
+choose.tab-number = Masukkan nomor tab.
+# Which application?
+choose.which.application = Aplikasi mana?
+# Which choice?
+choose.which.choice = Opsi mana?
+# Which group?
+choose.which.group = Grup mana?
+# Which tab number?
+choose.which.place = Tab nomor berapa?
+# Which Space?
+choose.which.space = Ruang mana?
+# Which tab?
+choose.which.tab = Tab mana?
+# Which workspace?
+choose.which.workspace = Ruang kerja mana?
+# A workspace must be chosen first.
+choose.workspace-first = Pilih ruang kerja terlebih dahulu.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[other] = {n} aplikasi
+# {n} group
+# {n} groups
+count.groups[other] = {n} grup
+# {n} Space
+# {n} Spaces
+count.spaces[other] = {n} ruang
+# {n} tab
+# {n} tabs
+count.tabs[other] = {n} tab
+# {n} window
+# {n} windows
+count.windows[other] = {n} jendela
+
+# Command palette.
+# Group · {content}
+palette.group = Grup · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter jalankan · Ctrl+P sematkan · > perintah · @ jendela dan grup · # ruang dan ruang kerja
+# Enter to choose · Esc to go back
+palette.help.choose = Enter pilih · Esc kembali
+# There is nothing to choose from.
+palette.nothing-to-choose = Tidak ada pilihan.
+# Space of a screen · {content}
+palette.screen-space = Ruang per layar · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = Ketik perintah, nama tab, grup, ruang, atau ruang kerja
+# Space · {content}
+palette.space = Ruang · {content}
+# Command palette — {choice}
+palette.spoken = Palet perintah — {choice}
+# Tab · {application} · {group}
+palette.tab = Tab · {application} · {group}
+# unavailable: {why}
+palette.unavailable = tidak tersedia: {why}
+# Window · {application}
+palette.window = Jendela · {application}
+# group
+palette.words.group = grup
+# space monitor screen
+palette.words.screen-space = ruang monitor layar
+# space desktop
+palette.words.space = ruang desktop
+# tab
+palette.words.tab = tab
+# window
+palette.words.window = jendela
+# workspace profile
+palette.words.workspace = ruang kerja profil
+# Workspace · Shows what would move before anything is done.
+palette.workspace = Ruang kerja · Pratinjau jendela yang akan dipindahkan.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = Desktop virtual tidak merespons. Anda dapat membuatnya di Tampilan Tugas (Win+Tab).
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = Item akan dipindahkan ke desktop ini, di ruang yang terlihat. Lepaskan lagi untuk memilih ruang lain.
+# current Space
+mission-control.current-space = ruang saat ini
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = Tekan Delete lagi untuk menghapus {name}. Jendela yang tersisa di sana akan dipindahkan ke sini.
+# Into {group}
+mission-control.drop.into = Ke {group}
+# Join with {window}
+mission-control.drop.join = Gabungkan dengan {window}
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[other] = Masukkan {n} jendela ke {group}
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[other] = Pindahkan {n} jendela ke ruang baru
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[other] = Pindahkan {n} jendela ke {space}
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[other] = Buat grup baru berisi {n} jendela dan {window}
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[other] = Letakkan {n} jendela di ruang atau grup
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[other] = Pisahkan {n} jendela dari grupnya
+# Move to {space}
+mission-control.drop.move-to = Pindahkan ke {space}
+# Move to a new Space
+mission-control.drop.move-to-new = Pindahkan ke ruang baru
+# New group with {window}
+mission-control.drop.new-group = Buat grup baru dengan {window}
+# Drop on a Space or a group
+mission-control.drop.nowhere = Letakkan di ruang atau grup
+# Take out of its group
+mission-control.drop.take-out = Keluarkan dari grup
+# Empty
+mission-control.empty = Kosong
+# Going to {name}…
+mission-control.going-to = Beralih ke {name}…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = Ketik untuk mencari · panah dan Enter untuk membuka · seret grup atau tab ke ruang, grup, atau lokasi lain · F2 ganti nama · Ctrl+S simpan ruang · Esc tutup
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter buka · panah pilih · Esc hapus
+# This application hides its content
+mission-control.hides-content = Aplikasi ini menyembunyikan isinya
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = Ruang yang sedang ditampilkan tidak dapat dihapus di sini.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = Ruang tidak dapat dihapus. Coba lewat Tampilan Tugas (Win+Tab).
+# Nothing is open here
+mission-control.nothing-open = Belum ada yang terbuka di sini
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = Letakkan grup atau jendela di sini, atau tekan Enter untuk beralih ke ruang ini.
+# on its screen
+mission-control.on-its-screen = di layar asalnya
+# Only an empty Space can be removed here.
+mission-control.only-empty = Hanya ruang kosong yang dapat dihapus di sini.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Atur urutan desktop Windows di Tampilan Tugas (Win+Tab).
+# Space · {content}
+mission-control.result.space = Ruang · {content}
+# {n} result
+# {n} results
+mission-control.results[other] = {n} hasil
+# rows {first} to {last} of {all}
+mission-control.rows = baris {first} hingga {last} dari {all}
+# Save this Space…
+mission-control.save = Simpan ruang ini…
+# Search windows, groups and Spaces
+mission-control.search = Cari jendela, grup, dan ruang
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = Coba nama aplikasi, jendela, grup, atau ruang.
+# no group
+mission-control.spoken.no-group = tanpa grup
+# Space {space}
+mission-control.spoken.one-space = Ruang {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, ruang {space}
+# selected
+mission-control.spoken.selected = dipilih
+# Space {space}, {content}
+mission-control.spoken.space = Ruang {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = {count} tab, {visible} terlihat
+# Workspaces…
+mission-control.workspaces = Ruang kerja…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = Semua ruang
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  berikutnya    ↓  tab grup    Space  semua ruang atau ruang ini    Esc  batal
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  tab    ↑  kembali ke grup    1…9  buka tab
+# There is no window here.
+switcher.no-window = Tidak ada jendela di sini.
+# Switcher — {what}
+switcher.spoken = Pengalih — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, di {space}
+# group {group}, {content}
+switcher.spoken.group = grup {group}, {content}
+# nothing
+switcher.spoken.nothing = tidak ada
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, tab {place} dari {count}
+# This Space
+switcher.this-space = Ruang ini
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter untuk beralih, F2 untuk mengganti nama, 1–9 untuk sembilan ruang pertama.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = Desktop virtual tidak merespons. Gunakan Win+Ctrl+arrows untuk beralih ke desktop ini.
+# No group
+navigator.no-group = Tanpa grup
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows belum memberikan informasi desktop virtual. Buka Tampilan Tugas sekali (Win+Tab).
+# Spaces
+navigator.title = Ruang
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = Semua tab sudah dipilih. Tidak akan ada perubahan.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = Tahan Ctrl atau Shift sambil mengeklik untuk memilih beberapa tab terlebih dahulu.
+# This tab is gone.
+tabs.gone = Tab ini sudah tidak ada.
+# This group has no tab number {number}.
+tabs.no-number = Grup ini tidak memiliki tab nomor {number}.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = Tidak ada tab lain selain yang disematkan.
+# This tab is not open in its group.
+tabs.not-open = Tab ini tidak terbuka di grupnya.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: tab {place} dari {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[other] = {n} dipilih
+# pinned
+tabs.spoken.pinned = disematkan
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = Grup sudah ada di sana.
+# {applications} and {count} more
+groups.applications-and-more = {applications} dan {count} lainnya
+# The tabs of this group do not hide.
+groups.bar-not-hidden = Tab grup ini tidak disembunyikan secara otomatis.
+# This group is gone.
+groups.gone = Grup ini sudah tidak ada.
+# This group is still moving.
+groups.moving = Grup ini masih dipindahkan.
+# The group “{name}” is not open.
+groups.named-not-open = Grup “{name}” tidak terbuka.
+# There is no other group here.
+groups.no-other = Tidak ada grup lain di sini.
+# There is no other group in this Space.
+groups.no-other-in-space = Tidak ada grup lain di ruang ini.
+# There is no group.
+groups.none = Tidak ada grup.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = Belum ada grup yang dibubarkan sejak TabSpace dijalankan.
+# The window in front is not in a group.
+groups.not-in-one = Jendela di depan tidak termasuk dalam grup mana pun.
+# This group is not open any more.
+groups.not-open = Grup ini sudah tidak terbuka.
+# This group is on another Space.
+groups.other-space = Grup ini berada di ruang lain.
+# This is the same group.
+groups.same = Ini grup yang sama.
+# Several groups are named “{name}”.
+groups.several-named = Ada beberapa grup bernama “{name}”.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = Jurnal pemulihan tidak dapat ditulis sehingga grup tidak dapat dipertahankan di atas.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = Jendela ini sudah tidak ada.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = Aplikasi ini berjalan dengan hak administrator sehingga Windows tidak mengizinkan jendelanya dipindahkan.
+# This application is in the list of excluded applications.
+windows.is-excluded = Aplikasi ini ada dalam daftar pengecualian.
+# No window is in use.
+windows.none-in-use = Tidak ada jendela aktif.
+# runs as administrator
+windows.why.administrator = berjalan dengan hak administrator
+# shown on all desktops
+windows.why.all-desktops = ditampilkan di semua desktop
+# excluded application
+windows.why.excluded = aplikasi yang dikecualikan
+# full screen
+windows.why.full-screen = layar penuh
+# not responding
+windows.why.not-responding = tidak merespons
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = Semua tab yang dapat ditampilkan sudah terlihat.
+# A group shows {most} tabs at most.
+panes.at-most = Satu grup dapat menampilkan hingga {most} tab.
+# A group shows 2 to {most} tabs at once.
+panes.between = Satu grup dapat menampilkan 2 hingga {most} tab sekaligus.
+# The group is busy: try again in a moment.
+panes.busy = Grup sedang sibuk. Coba beberapa saat lagi.
+# Show at the bottom
+panes.drop.bottom = Tampilkan di bawah
+# Show on the left
+panes.drop.left = Tampilkan di kiri
+# Show on the right
+panes.drop.right = Tampilkan di kanan
+# Show on top
+panes.drop.top = Tampilkan di atas
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = Ukuran {name} tetap sehingga tidak dapat ditampilkan berdampingan dengan tab lain.
+# {name} does not respond.
+panes.no-answer = {name} tidak merespons.
+# No other tab can be shown beside this one.
+panes.no-other = Tidak ada tab lain yang dapat ditampilkan di samping tab ini.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = Layar tidak cukup luas untuk {applications}. Diperlukan {width} x {height} piksel, sedangkan ukuran layar {screen_width} x {screen_height} piksel.
+# This tab is not visible.
+panes.not-visible = Tab ini tidak terlihat.
+# This group shows one tab at a time.
+panes.one-tab = Grup ini hanya menampilkan satu tab setiap kali.
+# This group has only one tab.
+panes.only-one-tab = Grup ini hanya memiliki satu tab.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = {count} tab tersusun dari atas ke bawah, panel {place}
+# split view expanded
+panes.spoken.expanded = panel tampilan terbagi diperbesar
+# {count} tabs side by side, pane {place}
+panes.spoken.row = {count} tab berdampingan, panel {place}
+# This tab is visible already.
+panes.visible-already = Tab ini sudah terlihat.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = setelah {tab}
+# Into {group}, {place}
+drag.into = Ke {group}, {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[other] = Pindahkan {n} tab ke {space}
+# Move to {space}
+drag.move-to = Pindahkan ke {space}
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[other] = Grup baru berisi {n} tab
+# New group with {window}
+drag.new-group-with = Buat grup baru dengan {window}
+# Separate window
+drag.separate-window = Jendela terpisah
+# The whole group
+drag.whole-group = Seluruh grup
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[other] = Tutup {n} jendela
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[other] = Permintaan untuk menutup akan dikirim ke {n} jendela. Tiap jendela mungkin menawarkan untuk menyimpan perubahan.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = Tambahkan jendela ke grup
+# administrator: not supported
+picker.administrator = hak administrator: tidak didukung
+# excluded application
+picker.excluded = aplikasi yang dikecualikan
+# Group ({count})
+picker.group = Kelompokkan ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = Klik atau gunakan tombol panah dan Space sesuai urutan yang diinginkan. Tekan Enter untuk mengonfirmasi.
+# Group windows into tabs
+picker.title = Kelompokkan jendela sebagai tab
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = Ekspor ruang kerja
+# Choose an icon for the group
+files.icon = Pilih ikon grup
+# Import a workspace
+files.import = Impor ruang kerja
+# Choose a program
+files.program = Pilih program
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = Ikon ini tidak dapat disalin.
+# This file cannot be read.
+icon-file.cannot-read = Berkas ini tidak dapat dibaca.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace tidak dapat menggunakan berkas ini sebagai ikon. Pilih berkas .ico berukuran maksimal 1 MB.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = Desktop {number}
+# This is the first Space.
+spaces.first = Ini ruang pertama.
+# This Space does not exist any more.
+spaces.gone = Ruang ini sudah tidak ada.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = Grup tidak dapat dipindahkan ke desktop lain dan tetap di tempat semula.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = Jendela grup ini tampil di semua desktop sehingga tidak ada yang perlu dipindahkan.
+# This is the last Space.
+spaces.last = Ini ruang terakhir.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = Ruang “{name}” sudah tidak ada.
+# New Space
+spaces.new = Ruang baru
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = Ruang baru. Tekan F2 untuk memberi nama atau Enter untuk beralih ke sana.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = Ruang baru sudah siap, tetapi Windows tidak beralih ke sana.
+# Virtual desktops do not respond
+spaces.no-answer = Desktop virtual tidak merespons
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = Desktop virtual tidak merespons. Tidak ada yang dipindahkan.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = Desktop virtual tidak merespons. Tab tetap berfungsi.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = Nama ruang tidak dapat diubah. Coba lewat Tampilan Tugas (Win+Tab).
+# Windows did not show the desktop.
+spaces.not-shown = Windows tidak menampilkan desktop.
+# Space {number}
+spaces.numbered = Ruang {number}
+# This desktop
+spaces.this-desktop = Desktop ini
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = Jendela ini tidak dapat dipindahkan ke ruang lain dan tetap di tempat semula.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows tidak merespons permintaan informasi desktop virtual.
+
+# Names of the screens.
+# Main screen
+screens.main = Layar utama
+# Screen {number}
+screens.numbered = Layar {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = Jendela aktif
+# Always the main one
+screen-spaces.aim.main = Selalu gunakan layar utama
+# The commands are for the screen of:
+screen-spaces.aim.note = Tentukan layar penerima perintah berdasarkan:
+# The pointer
+screen-spaces.aim.pointer = Penunjuk
+# It is already there.
+screen-spaces.already-there = Sudah ada di sana.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = Tiap layar beralih ruang secara independen.
+# Every window is back.
+screen-spaces.every-window-back = Semua jendela sudah kembali.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = Kembali terlihat di satu ruang saja.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = Tetap terlihat di ruang mana pun.
+# This is the first Space of this screen.
+screen-spaces.first = Ini ruang pertama di layar ini.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = Kembalikan ruang saat layar tersambung lagi
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = Jika dinonaktifkan, TabSpace akan menawarkan untuk mengembalikan ruang. Sementara itu, ruang tetap di layar utama.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[other] = {n} item (grup atau jendela)
+# A screen keeps at least one Space.
+screen-spaces.keep-one = Tiap layar harus memiliki setidaknya satu ruang.
+# This is the last Space of this screen.
+screen-spaces.last = Ini ruang terakhir di layar ini.
+# The screens change together
+screen-spaces.link = Semua layar beralih bersama
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = Semua layar beralih ke ruang dengan nomor urut yang sama.
+# The screens change together.
+screen-spaces.linked = Semua layar beralih bersama.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = Tidak ada ruang lain di sisi ini.
+# No Space waits for its screen.
+screen-spaces.none-waits = Tidak ada ruang yang menunggu layarnya tersambung kembali.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = Ruang ini belum kosong. Pindahkan isinya terlebih dahulu.
+# Each screen changes alone.
+screen-spaces.not-linked = Tiap layar beralih sendiri-sendiri.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = Ruang ini dibuat oleh TabSpace. Windows tidak mengenalinya dan tetap mengganti desktop virtual di semua layar sekaligus. Jendela dari ruang lain menunggu di luar layar. Alt+Tab dan bilah tugas tetap menampilkannya. Pilih jendela untuk beralih ke ruangnya.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = Layar belum memiliki ruang masing-masing. Aktifkan ruang per layar terlebih dahulu.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = Tiap layar sudah memiliki ruang tersendiri.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = Kini tiap layar memiliki ruang tersendiri.
+# {content} · on screen
+screen-spaces.on-screen = {content} · di layar
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = Pintasan keyboard…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = Layar tersambung kembali. Pilih “Kembalikan ruang ke layar asal” untuk memulihkan ruangnya.
+# Screens
+screen-spaces.screens.head = Layar
+# Applications that stay
+screen-spaces.staying = Aplikasi yang selalu terlihat
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = Jendelanya terlihat di ruang mana pun. Jika berada dalam grup, jendela mengikuti grupnya.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = Mengikuti ruangnya
+# Stays
+screen-spaces.staying.on = Selalu terlihat
+# Spaces of the screens
+screen-spaces.title = Ruang per layar
+# Each screen has its own Spaces
+screen-spaces.toggle = Tiap layar memiliki ruang tersendiri
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = Jika dinonaktifkan, Windows berfungsi seperti biasa.
+# This screen has too many Spaces already.
+screen-spaces.too-many = Sudah terlalu banyak ruang di layar ini.
+# Every window
+screen-spaces.what.all = Semua jendela
+# Groups, and what I put there
+screen-spaces.what.chosen = Grup dan item yang saya tempatkan di sana
+# What belongs to them
+screen-spaces.what.head = Isi ruang
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = Kini aktif untuk {groups} dan {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = Kini aktif untuk {groups}, tanpa jendela lain.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = Saat ini: {groups} dan {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = Jendela ini tidak dapat dipindahkan karena aplikasinya dikecualikan atau berjalan dengan hak administrator.
+# A window is being moved.
+screen-spaces.window-moving = Ada jendela yang sedang dipindahkan.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = Setelah satu detik dalam mode layar penuh, aplikasi mendapatkan ruang tersendiri di samping ruang lain. Ruang itu hilang saat mode layar penuh berakhir.
+# Another computer. It may hold the keyboard
+full-screens.machine = Komputer lain mungkin menerima semua ketikan Anda
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = Jika komputer lain menerima semua ketikan Anda, tekan {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = Saat ini tidak ada aplikasi layar penuh dengan ruang tersendiri.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = Jika aplikasi belum ada di daftar, buka terlebih dahulu. Game dalam mode layar penuh eksklusif diabaikan.
+# Stays where it is in full screen
+full-screens.off = Tetap di tempatnya saat layar penuh
+# Has its own Space in full screen
+full-screens.on = Memiliki ruang tersendiri saat layar penuh
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break, sekaligus keluar dari mode layar penuh
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = tombol Host, yaitu Ctrl kanan jika belum diubah
+# Full screens with their own Space
+full-screens.title = Ruang tersendiri untuk aplikasi layar penuh
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = {name} memiliki ruang tersendiri dan mungkin menerima semua penekanan tombol, termasuk pintasan.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = {name} memiliki ruang tersendiri dan mungkin menerima semua penekanan tombol, termasuk pintasan. Untuk mengambil kembali kendali, tekan {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = Ruang kerja sedang dipulihkan.
+# My workspace
+workspaces.default-name = Ruang kerja saya
+# Delete…
+workspaces.delete-dots = Hapus…
+# Delete
+workspaces.delete.do = Hapus
+# Keep it
+workspaces.delete.keep = Pertahankan
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = “{name}” akan dihapus. Tindakan ini tidak dapat diurungkan.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = Jendela, grup, dan ruang Anda tetap seperti semula.
+# Delete this workspace?
+workspaces.delete.title = Hapus ruang kerja ini?
+# This workspace was deleted.
+workspaces.deleted = Ruang kerja ini telah dihapus.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = Simpan ruang, grup, dan aplikasi untuk digunakan kembali.
+# Duplicate
+workspaces.duplicate = Gandakan
+# Export…
+workspaces.export = Ekspor…
+# this workspace holds no application
+workspaces.fault.empty = ruang kerja ini tidak berisi aplikasi
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = ruang kerja ini dibuat dengan versi TabSpace yang lebih baru
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = berkas ini bukan ruang kerja TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = berkas ini terlalu besar untuk dijadikan ruang kerja
+# Group “{name}”
+workspaces.group.named = Grup “{name}”
+# Group without a name
+workspaces.group.unnamed = Grup tanpa nama
+# Code
+workspaces.icon.code = Pemrograman
+# Communication
+workspaces.icon.communication = Komunikasi
+# Games
+workspaces.icon.games = Game
+# Home
+workspaces.icon.home = Rumah
+# Media
+workspaces.icon.media = Media
+# Research
+workspaces.icon.research = Riset
+# Study
+workspaces.icon.study = Belajar
+# Work
+workspaces.icon.work = Kerja
+# Import…
+workspaces.import = Impor…
+# Workspace
+workspaces.imported-name = Ruang kerja
+# {content} · being restored
+workspaces.is-restored = {content} · sedang dipulihkan
+# Results of the last restoration
+workspaces.last-results = Hasil pemulihan terakhir
+# May be started
+workspaces.may-start = Boleh dijalankan
+# There is no workspace with this name.
+workspaces.no-such-name = Tidak ada ruang kerja dengan nama ini.
+# No workspace is being restored.
+workspaces.none-being-restored = Tidak ada ruang kerja yang sedang dipulihkan.
+# Nothing is saved yet.
+workspaces.none-yet = Belum ada yang disimpan.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = Tata jendela sesuai keinginan, lalu simpan di sini. TabSpace mengingat aplikasi, grup, dan posisinya tanpa menyimpan dokumen atau judul jendela.
+# The workspace could not be deleted.
+workspaces.not-deleted = Ruang kerja tidak dapat dihapus.
+# The workspace could not be exported there.
+workspaces.not-exported = Ruang kerja tidak dapat diekspor ke sana.
+# Nothing was imported: {why}.
+workspaces.not-imported = Tidak ada yang diimpor: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = Ruang kerja tidak dapat disimpan.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = Ruang kerja tidak diubah karena tidak ada jendelanya yang terbuka.
+# There is no window to save here.
+workspaces.nothing-to-save = Tidak ada jendela yang dapat disimpan di sini.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = Tidak ada pemulihan yang dapat diurungkan.
+# A workspace is being restored
+workspaces.one-is-restored = Ruang kerja sedang dipulihkan
+# Offer to create the Spaces that are missing
+workspaces.option.create = Tawarkan untuk membuat ruang yang belum ada
+# Offer to start the applications that are missing
+workspaces.option.start = Tawarkan untuk menjalankan aplikasi yang belum terbuka
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = Hanya yang dicentang di bawah. Daftarnya akan ditampilkan terlebih dahulu.
+# When it is restored
+workspaces.options = Saat dipulihkan
+# Automatic rules that go with it
+workspaces.own-rules = Aturan otomatis yang disertakan
+# Add them to my rules
+workspaces.own-rules.add = Tambahkan ke aturan saya
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = Di {space} pada layar asalnya. Baru terlihat saat Anda beralih ke sana.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = Disimpan di {space} pada layar asalnya. Ruang per layar nonaktif sehingga jendela tetap terlihat.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = Di {space} pada layar asalnya. Layar itu akan menampilkannya.
+# Another window
+workspaces.preview.another-window = Jendela lain
+# Applications: {list}
+workspaces.preview.applications = Aplikasi: {list}
+# Create the missing Spaces
+workspaces.preview.create = Buat ruang yang belum ada
+# here
+workspaces.preview.here = di sini
+# {n} missing
+# {n} missing
+workspaces.preview.missing[other] = {n} belum ada
+# Not found on this computer
+workspaces.preview.not-found = Tidak ditemukan di komputer ini
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = Aplikasi dijalankan tanpa membuka dokumen dan tetap terbuka jika Anda mengurungkan pemulihan.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = Belum ada yang berpindah.
+# Already open: {window}
+workspaces.preview.open = Sudah terbuka: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[other] = {n} sudah terbuka
+# Take windows out of other groups
+workspaces.preview.regroup = Keluarkan jendela dari grup lain
+# Restore
+workspaces.preview.restore = Pulihkan
+# {space}, which is missing
+workspaces.preview.space-missing = {space}, belum ada
+# {space} (new)
+workspaces.preview.space-new = {space} (baru)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[other] = {n} ruang akan dibuat
+# Start the missing applications
+workspaces.preview.start = Jalankan aplikasi yang belum terbuka
+# Start
+workspaces.preview.start-one = Jalankan
+# Restore “{name}”?
+workspaces.preview.title = Pulihkan “{name}”?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[other] = {n} akan dijalankan
+# Will start {application}
+workspaces.preview.will-start = Akan menjalankan {application}
+# Everything is in place.
+workspaces.progress.all-in-place = Semua sudah di tempatnya.
+# Applications
+workspaces.progress.applications = Aplikasi
+# {done} of {all} in place
+workspaces.progress.count = {done} dari {all} sudah di tempatnya
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[other] = {n} hal yang perlu diketahui
+# {name} is restored
+workspaces.progress.restored = {name} telah dipulihkan
+# Restoring {name}…
+workspaces.progress.restoring = Memulihkan {name}…
+# Undo
+workspaces.progress.undo = Urungkan
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = Jika diurungkan, jendela kembali ke posisi semula. Aplikasi yang telah dijalankan tetap terbuka.
+# Undoing…
+workspaces.progress.undoing = Mengurungkan…
+# Undone
+workspaces.progress.undone = Diurungkan
+# Rename
+workspaces.rename = Ganti nama
+# Restore…
+workspaces.restore-dots = Pulihkan…
+# {count} of {all} active
+workspaces.rules.active = {count} dari {all} aktif
+# None: no window is ever grouped by itself.
+workspaces.rules.none = Tidak ada aturan. Jendela tidak akan dikelompokkan secara otomatis.
+# Paused
+workspaces.rules.paused = Dijeda
+# Save what is open…
+workspaces.save-dots = Simpan jendela yang terbuka…
+# current, {content}
+workspaces.save.current = saat ini, {content}
+# Your windows do not move.
+workspaces.save.detail = Jendela Anda tidak akan berpindah.
+# Save
+workspaces.save.do = Simpan
+# Or a single group
+workspaces.save.group = Atau satu grup saja
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = Yang disimpan hanya aplikasi, grup, urutan tab, dan posisi. Judul, dokumen, dan alamat tidak pernah disimpan.
+# Whole Spaces
+workspaces.save.spaces = Seluruh isi ruang
+# Save a workspace
+workspaces.save.title = Simpan ruang kerja
+# Put its windows back at once
+workspaces.shortcut.back = Langsung kembalikan jendela ke tempat semula
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = Hanya jendela yang terbuka. Tidak menjalankan aplikasi.
+# Open it
+workspaces.shortcut.open = Buka ruang kerja
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = Tampilkan apa yang akan dipindahkan, dijalankan, dan dibuat, lalu minta konfirmasi.
+# Shortcuts
+workspaces.shortcuts = Pintasan
+# Space “{name}”
+workspaces.space.named = Ruang “{name}”
+# Space without a name
+workspaces.space.unnamed = Ruang tanpa nama
+# Split view: {count} tabs one above the other.
+workspaces.split.column = Tampilan terbagi: {count} tab tersusun dari atas ke bawah.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = Tampilan terbagi: {count} dari {all} tab tersusun dari atas ke bawah. Tab lainnya tidak ditemukan.
+# Split view: {count} tabs side by side.
+workspaces.split.row = Tampilan terbagi: {count} tab berdampingan.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = Tampilan terbagi: {count} dari {all} tab berdampingan. Tab lainnya tidak ditemukan.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = Tampilan terbagi: terlalu banyak aplikasi yang tidak ditemukan sehingga hanya satu tab yang akan terlihat.
+# Tab
+workspaces.tab = Tab
+# Tab in front
+workspaces.tab.active = Tab aktif
+# Tab, visible beside the one in front
+workspaces.tab.visible = Tab yang terlihat di samping tab aktif
+# Workspaces
+workspaces.title = Ruang kerja
+# This workspace could not be read: {why}.
+workspaces.unreadable = Ruang kerja ini tidak dapat dibaca: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[other] = {n} berkas tidak dapat dibaca dan dibiarkan apa adanya.
+# Update from what is open
+workspaces.update = Perbarui sesuai jendela yang terbuka
+# Wherever you are
+workspaces.wherever = Di mana pun Anda berada
+# Window alone
+workspaces.window = Jendela terpisah
+# Window alone, maximized
+workspaces.window.maximized = Jendela terpisah, dimaksimalkan
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = Ruang kerja sedang dipulihkan. Tunggu hingga selesai atau batalkan.
+# Cancelled.
+restoring.cancelled = Dibatalkan.
+# {name}: in place
+restoring.in-place = {name}: sudah di tempatnya
+# needs administrator rights: start it yourself
+restoring.lost.administrator = memerlukan hak administrator, jalankan sendiri
+# cancelled, its window may still open
+restoring.lost.cancelled = dibatalkan, jendela mungkin masih akan terbuka
+# closed meanwhile
+restoring.lost.closed = ditutup saat menunggu
+# left out
+restoring.lost.left-out = dilewati
+# its Space does not exist
+restoring.lost.no-space = ruangnya tidak ada
+# started, but no new window in 30 seconds
+restoring.lost.no-window = sudah dijalankan, tetapi tidak ada jendela baru setelah 30 detik
+# could not be created
+restoring.lost.not-created = tidak dapat dibuat
+# not found on this computer
+restoring.lost.not-found = tidak ditemukan di komputer ini
+# not open
+restoring.lost.not-open = tidak terbuka
+# already in another group
+restoring.lost.other-group = sudah berada di grup lain
+# Windows could not start it
+restoring.lost.refused = Windows tidak dapat menjalankannya
+# not started by a test
+restoring.lost.test = tidak dijalankan saat pengujian
+# some windows could not be grouped
+restoring.not-grouped = beberapa jendela tidak dapat dikelompokkan
+# Windows did not move it to its Space
+restoring.not-moved = Windows tidak memindahkannya ke ruang asal
+# its Space is missing
+restoring.own-space-missing = ruangnya tidak ditemukan
+# Space “{space}” is missing
+restoring.space-missing = ruang “{space}” tidak ditemukan
+# {name}: starting…
+restoring.starting = {name}: memulai…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: menunggu dijalankan
+
+# Starting an application.
+# {name} joined
+launch.joined = {name} telah bergabung
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = {name} memerlukan hak administrator, jalankan sendiri
+# {name} opened no new window
+launch.no-window = {name} tidak membuka jendela baru
+# {name} is not started by a test
+launch.not-by-a-test = {name} tidak dijalankan saat pengujian
+# {name} was not found on this computer
+launch.not-found = {name} tidak ditemukan di komputer ini
+# {name} is not started: one thing at a time
+launch.one-at-a-time = {name} belum dijalankan. Tunggu hingga tindakan sebelumnya selesai
+# Windows could not start {name}
+launch.refused = Windows tidak dapat menjalankan {name}
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name} menampilkan jendela yang sudah terbuka. Gunakan “Tambahkan jendela yang terbuka” untuk membawanya ke sini
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = Biarkan terpisah di suatu ruang
+# Put it in a group
+rules.action.group = Masukkan ke grup
+# Never touch this application
+rules.action.ignore = Selalu abaikan aplikasi ini
+# Wins over the other rules.
+rules.action.ignore.detail = Lebih diutamakan daripada aturan lain.
+# Apply before the previous one
+rules.before = Terapkan sebelum aturan di atas
+# Enter or click to choose another application
+rules.choose-application = Tekan Enter atau klik untuk memilih aplikasi lain
+# Class {name}
+rules.class = Kelas {name}
+# Create this Space if it is missing
+rules.create-space = Buat ruang ini jika belum ada
+# Delete
+rules.delete = Hapus
+# They apply once, to windows that have just opened.
+rules.detail = Aturan diterapkan satu kali saat jendela baru terbuka.
+# Edit a rule
+rules.edit = Edit aturan
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = Aturan pertama yang cocok akan digunakan. Aturan untuk mengabaikan aplikasi selalu diutamakan.
+# Name of the group
+rules.group-name = Nama grup
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Tekan Enter atau klik untuk mengubah. Grup dibuat saat jendela kedua terbuka.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = Aturan dibuat dengan versi TabSpace yang lebih baru dan dibiarkan apa adanya.
+# The rule above wins for the same windows.
+rules.loses-above = Aturan di atas diutamakan untuk jendela yang sama.
+# The rule below wins for the same windows.
+rules.loses-below = Aturan di bawah diutamakan untuk jendela yang sama.
+# New rule
+rules.new = Aturan baru
+# New rule…
+rules.new-dots = Aturan baru…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = Ruang “{space}” tidak tersedia. Jendela tetap di lokasi awal.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = Tidak ada aturan. TabSpace tidak akan mengelompokkan jendela secara otomatis.
+# There is no active rule.
+rules.none-active = Tidak ada aturan aktif.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = Aturan dapat memasukkan jendela baru suatu aplikasi ke grup bernama, membukanya di ruang tertentu, atau mengecualikan aplikasi dari semua aturan lain. Jendela layar penuh dan kotak dialog selalu diabaikan.
+# The rules could not be saved.
+rules.not-saved = Aturan tidak dapat disimpan.
+# On
+rules.on = Aktif
+# On the Space
+rules.on-space = Di ruang
+# Only for this kind of window
+rules.only-class = Hanya untuk jenis jendela ini
+# Open it first if it is not in the list.
+rules.open-first = Jika belum ada di daftar, buka terlebih dahulu.
+# Pause all the rules until TabSpace restarts
+rules.pause = Jeda semua aturan hingga TabSpace dimulai ulang
+# Placed by the rule “{name}”
+rules.placed-by = Ditempatkan oleh aturan “{name}”
+# Save the rule
+rules.save = Simpan aturan
+# Say what it does.
+rules.say = Jelaskan fungsi aturan ini.
+# New {application} windows open
+rules.sentence.alone = Jendela baru {application} terbuka
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = Jendela baru {application} terbuka di ruang “{space}”
+# New {application} windows join the group “{group}”
+rules.sentence.group = Jendela baru {application} masuk ke grup “{group}”
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = Jendela baru {application} masuk ke grup “{group}” di ruang “{space}”
+# {application} windows are left alone
+rules.sentence.ignore = Jendela {application} diabaikan
+# Then
+rules.then = Lalu
+# Automatic rules
+rules.title = Aturan otomatis
+# When a window opens in
+rules.when = Saat jendela baru dibuka di
+# Where it opens
+rules.where-it-opens = Lokasi saat dibuka
+# Which application?
+rules.which-application = Aplikasi mana?
+# Wins over the rule above, about the same windows.
+rules.wins-above = Lebih diutamakan daripada aturan di atas untuk jendela yang sama.
+# Wins over the rule below, about the same windows.
+rules.wins-below = Lebih diutamakan daripada aturan di bawah untuk jendela yang sama.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = Sudut kiri bawah
+# Bottom right corner
+inputs.corner.bottom-right = Sudut kanan bawah
+# Top left corner
+inputs.corner.top-left = Sudut kiri atas
+# Top right corner
+inputs.corner.top-right = Sudut kanan atas
+# Time to rest there:
+inputs.corners.delay = Lama penunjuk harus diam:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = Tidak berlaku saat menyeret atau saat penunjuk berada di atas game atau film.
+# Corners of the screen
+inputs.corners.head = Sudut layar
+# The pointer rests in a corner
+inputs.corners.toggle = Penunjuk diam di sudut
+# Long
+inputs.delay.long = Lama
+# Normal
+inputs.delay.normal = Normal
+# Short
+inputs.delay.short = Singkat
+# Very long
+inputs.delay.very-long = Sangat lama
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = Perintah yang dapat dijalankan dengan mouse. Semuanya nonaktif hingga Anda mengaktifkannya.
+# This direction does nothing.
+inputs.direction-free = Tidak ada tindakan untuk arah ini.
+# Long
+inputs.distance.long = Panjang
+# Normal
+inputs.distance.normal = Normal
+# Short
+inputs.distance.short = Pendek
+# The window under the pointer does not scroll then.
+inputs.edges.detail = Jendela di bawah penunjuk tidak akan bergulir.
+# Edges of the screen
+inputs.edges.head = Tepi layar
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = Putar roda mouse saat penunjuk menyentuh tepi
+# Move down
+inputs.gesture.down = Gerakkan ke bawah
+# Move left
+inputs.gesture.left = Gerakkan ke kiri
+# Move right
+inputs.gesture.right = Gerakkan ke kanan
+# Move up
+inputs.gesture.up = Gerakkan ke atas
+# Choose the keys to hold…
+inputs.gestures.choose-keys = Pilih tombol yang ditahan…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = Tahan tombol, gerakkan mouse, lalu lepaskan tombol. Tekan Esc untuk membatalkan.
+# Gestures
+inputs.gestures.head = Gestur
+# Keys to hold
+inputs.gestures.keys = Tombol yang ditahan
+# Length of the movement:
+inputs.gestures.length = Jarak gerakan:
+# Nothing
+inputs.hold.nothing = Tidak ada
+# Keys to hold:
+inputs.keys-to-hold = Tombol yang ditahan:
+# {count} ms
+inputs.milliseconds = {count} ms
+# No corner, edge or gesture is in use.
+inputs.none-in-use = Tidak ada sudut, tepi, atau gestur yang digunakan.
+# Now
+inputs.now = Saat ini
+# Keyboard shortcuts…
+inputs.open-shortcuts = Pintasan keyboard…
+# Everything here is paused.
+inputs.paused = Semua tindakan di sini dijeda.
+# {count} pixels
+inputs.pixels = {count} piksel
+# Resume
+inputs.resume = Lanjutkan
+# The corners, edges and gestures are paused.
+inputs.said.paused = Sudut, tepi, dan gestur dijeda.
+# The corners, edges and gestures work again.
+inputs.said.resumed = Sudut, tepi, dan gestur berfungsi kembali.
+# All of them
+inputs.screens.all = Semua layar
+# Screens
+inputs.screens.head = Layar
+# Only the main one
+inputs.screens.main = Layar utama saja
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = Penunjuk dapat melewati batas antara dua layar. Batas ini tidak dianggap sebagai tepi atau sudut.
+# Nothing
+inputs.starts-nothing = Tidak ada
+# Starts nothing.
+inputs.starts-nothing-detail = Tidak menjalankan apa pun.
+# Corners, edges and gestures
+inputs.title = Sudut, tepi, dan gestur
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = Tepi bawah, gulir ke bawah
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = Tepi bawah, gulir ke atas
+# Left edge, wheel down
+inputs.wheel.left-down = Tepi kiri, gulir ke bawah
+# Left edge, wheel up
+inputs.wheel.left-up = Tepi kiri, gulir ke atas
+# Right edge, wheel down
+inputs.wheel.right-down = Tepi kanan, gulir ke bawah
+# Right edge, wheel up
+inputs.wheel.right-up = Tepi kanan, gulir ke atas
+# Top edge, wheel down
+inputs.wheel.top-down = Tepi atas, gulir ke bawah
+# Top edge, wheel up
+inputs.wheel.top-up = Tepi atas, gulir ke atas
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = Tidak berfungsi saat aplikasi berada di depan atau di bawah penunjuk.
+# Corners
+quiet.corners.name = Sudut
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[other] = {n} aplikasi diabaikan untuk sebagian tindakan
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = Diabaikan oleh pintasan, sudut, tepi, dan gestur. Jendelanya tetap dapat dikelompokkan.
+# It keeps the wheel for itself.
+quiet.edges.about = Aplikasi menangani sendiri putaran roda mouse.
+# Edges
+quiet.edges.name = Tepi
+# It receives the keys of the gestures itself.
+quiet.gestures.about = Aplikasi menerima langsung penekanan tombol gestur.
+# Gestures
+quiet.gestures.name = Gestur
+# Applications
+quiet.head = Aplikasi
+# Leave this application alone by:
+quiet.leave-alone-by = Abaikan aplikasi ini saat menggunakan:
+# None is left alone.
+quiet.none = Tidak ada aplikasi yang diabaikan.
+# Applications left alone
+quiet.open = Aplikasi yang diabaikan
+# Receives everything
+quiet.receives-everything = Menerima semua input
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = Saat di depan, aplikasi menerima langsung semua penekanan tombol.
+# Shortcuts
+quiet.shortcuts.name = Pintasan
+# Applications left alone
+quiet.title = Aplikasi yang diabaikan
+# Without: {list}
+quiet.without = Tanpa: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = Semuanya dinonaktifkan.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = Tidak ada yang berfungsi saat ini karena aplikasi di depan diabaikan.
+# Ask each time
+shortcuts.ask-each-time = Selalu tanyakan
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = Buka palet perintah untuk memilih
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = Pintasan di atas meminta Anda memilih aplikasi. Pintasan lain dapat langsung membuka aplikasi tertentu.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = Pintasan di atas meminta Anda memilih opsi. Pintasan lain dapat langsung menggunakan opsi tertentu.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = Pintasan di atas meminta Anda memilih grup. Pintasan lain dapat langsung menuju grup tertentu.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = Pintasan di atas meminta Anda memilih nomor tab. Pintasan lain dapat langsung menuju nomor tertentu.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = Pintasan di atas meminta Anda memilih ruang. Pintasan lain dapat langsung menuju ruang tertentu.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = Pintasan di atas meminta Anda memilih tab. Pintasan lain dapat langsung menuju tab tertentu.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = Pintasan di atas meminta Anda memilih ruang kerja. Pintasan lain dapat langsung menuju ruang kerja tertentu.
+# Choose an application…
+shortcuts.choose.application = Pilih aplikasi…
+# Choose a choice…
+shortcuts.choose.choice = Pilih opsi…
+# Choose a group…
+shortcuts.choose.group = Pilih grup…
+# Choose a tab number…
+shortcuts.choose.place = Pilih nomor tab…
+# Choose a Space…
+shortcuts.choose.space = Pilih ruang…
+# Choose a tab…
+shortcuts.choose.tab = Pilih tab…
+# Choose a workspace…
+shortcuts.choose.workspace = Pilih ruang kerja…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = Perintah ini akan menutup satu atau beberapa item. Pilih kombinasi yang tidak mudah tertekan tanpa sengaja.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = Hanya huruf, angka, tombol panah, F1 hingga F24, Tab, Space, Enter, dan tombol di atas tombol panah yang dapat digunakan.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Tahan juga Ctrl, Alt, atau Windows.
+# All
+shortcuts.filter.all = Semua
+# Problems ({count})
+shortcuts.filter.problems = Masalah ({count})
+# With keys
+shortcuts.filter.with = Dengan pintasan
+# Without
+shortcuts.filter.without = Tanpa pintasan
+# For one application only
+shortcuts.for-one.application = Hanya untuk satu aplikasi
+# For one choice only
+shortcuts.for-one.choice = Hanya untuk satu opsi
+# For one group only
+shortcuts.for-one.group = Hanya untuk satu grup
+# For one tab number only
+shortcuts.for-one.place = Hanya untuk satu nomor tab
+# For one Space only
+shortcuts.for-one.space = Hanya untuk satu ruang
+# For one tab only
+shortcuts.for-one.tab = Hanya untuk satu tab
+# For one workspace only
+shortcuts.for-one.workspace = Hanya untuk satu ruang kerja
+# Hold for a mouse gesture
+shortcuts.gesture-hold = Tahan untuk gestur mouse
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = Tahan tombol ini sambil menggerakkan mouse untuk melakukan gestur.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[other] = {n} pintasan ditetapkan, {bad} tidak dapat digunakan.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = Setelah TabSpace dimulai ulang, grup yang dipulihkan tetap dikenali meski namanya berubah.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[other] = {n} pintasan aktif di seluruh Windows.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = Input keyboard ditangani program lain. Kombinasi ini mungkin digunakan Windows.
+# Nothing else has them.
+shortcuts.new.free = Tidak ada yang menggunakan kombinasi ini.
+# New keys: {keys}
+shortcuts.new.keys = Kombinasi baru: {keys}
+# Give them to this one
+shortcuts.new.move = Tetapkan ke perintah ini
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = Banyak aplikasi memakai kombinasi ini untuk fungsi sendiri. Jika dipilih, kombinasi ini tidak lagi diteruskan ke aplikasi.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = Kombinasi ini baru dapat digunakan di sini setelah program lain berhenti menggunakannya.
+# These are the present ones.
+shortcuts.new.same = Ini kombinasi tombol saat ini.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = “{name}” sedang menggunakan kombinasi ini dan akan kehilangan pintasannya.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = Pada keyboard ini, AltGr dan tombol ini menghasilkan “{character}”. Karakter itu tidak akan bisa diketik lagi.
+# Use these keys
+shortcuts.new.use = Gunakan kombinasi ini
+# Use them anyway
+shortcuts.new.use-anyway = Tetap gunakan
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Windows memakai kombinasi ini untuk {why}. Pilih kombinasi lain.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows sesekali menambahkan pintasan dengan tombol Windows. Pintasan ini mungkin berhenti berfungsi.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = Saat ini tidak ada pilihan.
+# Enter or click to press new keys
+shortcuts.one.change = Tekan Enter atau klik untuk memasukkan kombinasi baru
+# Default: {keys}
+shortcuts.one.default = Default: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Tekan Esc untuk mempertahankan kombinasi saat ini.
+# Shortcut
+shortcuts.one.head = Pintasan
+# None
+shortcuts.one.none = Tidak ada
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = Pintasan berlaku di semua aplikasi sehingga aplikasi tidak lagi menerima kombinasi tombol tersebut. TabSpace tidak dapat mendeteksi pintasan internal aplikasi.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = Jika tidak terjadi apa-apa di sini, Windows atau program lain menggunakan kombinasi ini.
+# Press the new keys
+shortcuts.one.press = Tekan kombinasi tombol baru
+# Press the keys with a digit
+shortcuts.one.press-with-digit = Tekan tombol bersama angka
+# Remove
+shortcuts.one.remove = Hapus
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = Hanya memindahkan jendela yang terbuka. Untuk menjalankan aplikasi, gunakan “{command}”.
+# Corners, edges, gestures…
+shortcuts.open-inputs = Sudut, tepi, gestur…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = Tekan tombol bersama satu angka dari 1 hingga 9.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = “{name}” memakai kombinasi yang sama
+# This Space was removed
+shortcuts.problem.space-removed = Ruang ini telah dihapus
+# Another program has these keys
+shortcuts.problem.taken = Program lain menggunakan kombinasi ini
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = Ruang kerja ini telah dihapus
+# What you changed for the commands is lost.
+shortcuts.reset.detail = Perubahan pintasan perintah akan hilang.
+# Restore the defaults
+shortcuts.reset.do = Pulihkan default
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = Pintasan khusus untuk ruang, grup, tab, atau ruang kerja tidak berubah.
+# Every command already has its default.
+shortcuts.reset.nothing = Semua perintah sudah menggunakan pintasan default.
+# Restore the default shortcuts?
+shortcuts.reset.title = Pulihkan pintasan default?
+# Restore the defaults…
+shortcuts.restore-defaults = Pulihkan default…
+# Type to find a command or keys
+shortcuts.search = Cari perintah atau kombinasi tombol
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = Beralih ke tab 1 hingga 9
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = Tahan tombol ini sambil menekan angka untuk beralih ke tab dengan nomor tersebut.
+# a group that is not open
+shortcuts.target.closed-group = grup yang tidak terbuka
+# a Space that is gone
+shortcuts.target.gone-space = ruang yang sudah tidak ada
+# tab {number}
+shortcuts.target.tab = tab {number}
+# {tab} in {group}
+shortcuts.target.tab-in = {tab} di {group}
+# Tab {number}
+shortcuts.target.tab-title = Tab {number}
+# Keyboard shortcuts
+shortcuts.title = Pintasan keyboard
+# Shortcuts work
+shortcuts.toggle = Aktifkan pintasan
+# Shortcuts already taken by another program
+shortcuts.warn.taken = Pintasan yang digunakan program lain
+# Shortcuts given twice
+shortcuts.warn.twice = Pintasan ganda
+# they capture the screen
+shortcuts.windows.capture = mengambil cuplikan layar
+# they change of desktop
+shortcuts.windows.change-desktop = beralih desktop
+# they open the clipboard
+shortcuts.windows.clipboard = membuka papan klip
+# they close a window
+shortcuts.windows.close = menutup jendela
+# it is the key of the debuggers
+shortcuts.windows.debuggers = menjalankan fungsi debugger
+# they show the desktops
+shortcuts.windows.desktops = menampilkan desktop virtual
+# they open the files
+shortcuts.windows.files = membuka berkas
+# they go through the windows
+shortcuts.windows.go-through = beralih antarjendela
+# they change the language of the keyboard
+shortcuts.windows.keyboard = mengubah bahasa keyboard
+# they lock the computer
+shortcuts.windows.lock = mengunci komputer
+# they open a menu of Windows
+shortcuts.windows.menu = membuka menu Windows
+# they minimize the windows
+shortcuts.windows.minimize = meminimalkan jendela
+# they create a desktop
+shortcuts.windows.new-desktop = membuat desktop
+# they open the notifications
+shortcuts.windows.notifications = membuka pemberitahuan
+# they move a window to another screen
+shortcuts.windows.other-screen = memindahkan jendela ke layar lain
+# they place a window
+shortcuts.windows.place = mengatur posisi jendela
+# they open its quick settings
+shortcuts.windows.quick-settings = membuka pengaturan cepat
+# they run a program
+shortcuts.windows.run = menjalankan program
+# they choose the screens
+shortcuts.windows.screens = memilih layar
+# they search
+shortcuts.windows.search = mencari
+# they open its security screen
+shortcuts.windows.security = membuka layar keamanan
+# they open its settings
+shortcuts.windows.settings = membuka pengaturan
+# they show the desktop
+shortcuts.windows.show-desktop = menampilkan desktop
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = membuka aplikasi di bilah tugas
+# they open the menu of a window
+shortcuts.windows.window-menu = membuka menu jendela
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = Windows tetap menangani Alt+Tab saat Anda bermain game, menonton film, mengakses komputer lain, atau memakai program dengan hak lebih tinggi daripada TabSpace.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = Jika dinonaktifkan, Alt+Tab ditangani Windows.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows menolak permintaan dan tetap menangani Alt+Tab.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab membuka pengalih TabSpace
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = Cara beralih antargrup dan fungsi Windows yang ditangani TabSpace.
+# Give everything back to Windows
+integration.give-back = Kembalikan kendali ke Windows
+# Applications left alone…
+integration.open-quiet = Aplikasi yang diabaikan…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Alt+Tab, bilah tugas, dan ruang kembali ditangani Windows.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Alt+Tab kembali ditangani Windows.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Alt+Tab kini beralih antargrup.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = Setiap jendela kembali memiliki tombol sendiri di bilah tugas.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = Setiap grup memiliki satu tombol di bilah tugas.
+# Spaces of the screens
+integration.screens.head = Ruang per layar
+# Each screen has its own
+integration.screens.on = Tiap layar memiliki ruang tersendiri
+# Every Space
+integration.switcher.every-space = Semua ruang
+# Switcher
+integration.switcher.head = Pengalih
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = Grup dan jendela, mulai dari yang terakhir digunakan. Tetap berfungsi apa pun pilihan di bawah.
+# Live previews
+integration.switcher.previews = Pratinjau langsung
+# Off, only the icons are shown.
+integration.switcher.previews-detail = Jika dinonaktifkan, hanya ikon yang ditampilkan.
+# Shortcut of the switcher
+integration.switcher.shortcut = Pintasan pengalih
+# Show the groups and windows of:
+integration.switcher.show = Tampilkan grup dan jendela dari:
+# This Space
+integration.switcher.this-space = Ruang ini
+# Taskbar
+integration.taskbar.head = Bilah tugas
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows menggabungkan jendela grup ke satu tombol. Klik untuk melihat semua jendela dan memilihnya. Tombol yang disematkan tidak berubah. Gunakan menu tab untuk mengatur grup tertentu.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = Jika dinonaktifkan, setiap jendela memiliki tombol sendiri seperti saat tidak menggunakan TabSpace.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = Beberapa jendela tidak dapat digabung dan tetap memiliki tombol sendiri.
+# One button for each group
+integration.taskbar.toggle = Satu tombol per grup
+# Switcher and Windows
+integration.title = Pengalih dan Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = Langsung berlaku. Teks yang belum diterjemahkan tetap tampil dalam bahasa Inggris.
+# Draft
+language.draft = Draf
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = Berkas bahasa ada dalam folder “locales” di samping program. Lihat TRANSLATING.md untuk menambahkan bahasa.
+# {percent} % translated
+language.incomplete = {percent} % diterjemahkan
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[other] = {n} baris bermasalah, ditampilkan dalam bahasa Inggris
+# Look for languages again
+language.reload = Cari ulang bahasa
+# Same as Windows
+language.system = Ikuti Windows
+# Now: {name}
+language.system.detail = Saat ini: {name}
+# Language
+language.title = Bahasa
+# Cannot be used: {why}
+language.unusable = Tidak dapat digunakan: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = Pengaturan tidak dapat disimpan.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = Perlindungan jika program berhenti tiba-tiba sedang nonaktif. Mulai ulang TabSpace.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = Jurnal pemulihan tidak dapat ditulis sehingga grup tidak dipindahkan.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = Jurnal pemulihan tidak dapat ditulis sehingga tidak ada jendela yang diubah.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = Jurnal pemulihan tidak dapat ditulis sehingga beberapa jendela tetap terlihat.
+# {n} window returned
+# {n} windows returned
+recovery.returned[other] = {n} jendela dikembalikan
+
+# Names of applications.
+# Store application
+applications.store = Aplikasi Microsoft Store
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace menampilkan pertanyaan di layar.
+# It can run now.
+cli.available = Dapat dijalankan sekarang.
+# Done.
+cli.done = Selesai.
+# Done, but Windows kept another window in front.
+cli.done-behind = Selesai, tetapi Windows mempertahankan jendela lain di depan.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = command memerlukan tindakan: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = --group memerlukan nama grup.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = language memerlukan tindakan: list, check FILE, new CODE FORMS NAME. Lihat TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = {noun} list tidak menerima argumen tambahan.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = {command} memerlukan {target}: nama atau nomor urut dalam daftar.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = {noun} memerlukan tindakan: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = Tidak ada kategori {of}. Kategori yang tersedia: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = Tidak ada item dengan pengenal ini.
+# There is no option {option}.
+cli.error.no-option = Tidak ada opsi {option}.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = Tidak ada item bernama “{given}” di sini. Lihat daftar item yang tersedia.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = Belum ada permintaan. Lihat: tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = {command} menerima angka mulai dari 1.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = Ada {count} item bernama “{given}”. Masukkan nomor atau id dari daftar.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = {command} tidak menerima argumen. Apa maksud “{given}”?
+# --titles goes with: tabs list.
+cli.error.titles = Gunakan --titles bersama tabs list.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = Tidak ada perintah {name}. Lihat: tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = Tidak ada perintah {name}. Maksud Anda {near}? Lihat: tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = Ada kata yang memuat karakter yang tidak dapat diketik.
+# {command} takes one of these words: {words}.
+cli.error.words = {command} menerima salah satu kata berikut: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = “{code}” bukan kode bahasa seperti fr atau pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = “{forms}” bukan aturan penghitungan. Pilihannya: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = {done} dari {all} teks, {percent} %.
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = Semua teks sudah tersedia. Setelah ditinjau kembali, tetapkan @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = {file} sudah ada dan dibiarkan apa adanya.
+# line {line}: {problem}
+cli.language.line = baris {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[other] = {n} teks belum tersedia dan ditampilkan dalam bahasa Inggris.
+# The file says it is complete, and is not.
+cli.language.not-complete = Berkas ditandai lengkap tetapi masih ada yang kurang.
+# Nothing is wrong.
+cli.language.nothing-wrong = Tidak ada masalah.
+# {file} is ready to be translated.
+cli.language.written = {file} siap diterjemahkan.
+# a group in use
+cli.needs.group = grup aktif
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = grup aktif dan desktop virtual Windows
+# the virtual desktops of Windows
+cli.needs.spaces = desktop virtual Windows
+# several tabs chosen in the group in use
+cli.needs.tabs = beberapa tab dipilih dalam grup aktif
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace tidak merespons. Permintaan mungkin masih akan dijalankan.
+# This is not one of the choices.
+cli.not-a-choice = Ini bukan salah satu opsi yang tersedia.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace belum berjalan. Jalankan terlebih dahulu.
+# Started. It goes on by itself.
+cli.started = Sudah dimulai dan akan berlanjut secara otomatis.
+# This is too long.
+cli.too-long = Terlalu panjang.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = Tindakan ini akan menutup satu atau beberapa item. Tambahkan --yes untuk mengonfirmasi.
+# Usage: {example}
+cli.usage = Penggunaan: {example}
+# whether it could run now, and why not
+cli.usage.command-check = memeriksa apakah perintah dapat dijalankan sekarang dan alasannya jika tidak
+# one command: what it does, needs and is given
+cli.usage.command-help = satu perintah: fungsi, persyaratan, dan argumennya
+# every command
+cli.usage.command-list = semua perintah
+# runs it
+cli.usage.command-run = jalankan perintah
+# acts on this group instead of the one in use
+cli.usage.group = terapkan pada grup ini, bukan grup aktif
+# groups of every Space
+cli.usage.groups-list = grup dari semua ruang
+# answer for a program
+cli.usage.json = hasil untuk program
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = kesalahan atau kekurangan dalam berkas bahasa. Lihat TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = bahasa antarmuka yang ditemukan
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = buat berkas untuk diterjemahkan, misalnya: language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = Program ini tidak pernah menjalankan TabSpace.
+# Options
+cli.usage.options = Opsi
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = Hasil: 0 selesai, 1 ditolak, 2 sintaks salah, 3 TabSpace tidak berjalan, 4 tidak ada respons, 5 --yes belum diberikan.
+# short for: {command}
+cli.usage.short-for = singkatan dari: {command}
+# Spaces of this screen
+cli.usage.spaces-list = ruang di layar ini
+# tabs of every group
+cli.usage.tabs-list = tab dari semua grup
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = Target dapat berupa nama, nomor urut dalam daftar, atau id: diikuti pengenal dari daftar.
+# with tabs list: titles of the windows too
+cli.usage.titles = bersama tabs list: sertakan juga judul jendela
+# saved workspaces
+cli.usage.workspaces-list = ruang kerja yang disimpan
+# confirms a command that closes something
+cli.usage.yes = konfirmasi perintah penutupan

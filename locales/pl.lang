@@ -1,0 +1,2674 @@
+# Polski. How to translate: TRANSLATING.md
+@format = 1
+@code = pl
+@name = Polski
+@plural = polish
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = Wstecz
+# Cancel
+common.cancel = Anuluj
+# Enter or click to change it
+common.click-to-change = Naciśnij Enter lub kliknij, aby zmienić
+# Close
+common.close = Zamknij
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = Nazwa
+# None
+common.none = Brak
+# Nothing found
+common.nothing-found = Nic nie znaleziono
+# Nothing matches.
+common.nothing-matches = Brak pasujących elementów.
+# Off
+common.off = Wył.
+# Open an application first if it is not in the list.
+common.open-first = Jeśli aplikacji nie ma na liście, najpierw ją otwórz.
+# off
+common.spoken.off = wyłączone
+# on
+common.spoken.on = włączone
+# There is none.
+common.there-is-none = Brak elementów.
+# Try again
+common.try-again = Spróbuj ponownie
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = Wybierz program…
+# Add open windows…
+menu.add-open-windows = Dodaj otwarte okna…
+# Allow {application} again
+menu.allow-again = Zezwól znów na grupowanie okien aplikacji {application}
+# Animations
+menu.animations = Animacje
+# At startup, send groups back to their Space
+menu.back-to-spaces = Przy uruchamianiu przenoś grupy do ich przestrzeni
+# Tab bars
+menu.bars = Paski kart
+# Close several windows
+menu.close-several = Zamknij kilka okien
+# The tabs above
+menu.close.above = Karty powyżej
+# The tabs below
+menu.close.below = Karty poniżej
+# The tabs to the left
+menu.close.left = Karty po lewej
+# The other tabs
+menu.close.others = Pozostałe karty
+# The tabs to the right
+menu.close.right = Karty po prawej
+# Excluded applications
+menu.excluded = Wykluczone aplikacje
+# None. Right-click a tab to add one.
+menu.excluded-none = Brak. Aby dodać aplikację, kliknij kartę prawym przyciskiem myszy.
+# Go with a group moved to another Space
+menu.follow-group = Przechodź do innej przestrzeni razem z grupą
+# Add windows to the group…
+menu.group.add-windows = Dodaj okna do grupy…
+# Dissolve the group
+menu.group.dissolve = Rozwiąż grupę
+# Look of the group
+menu.group.look = Wygląd grupy
+# Merge the group into
+menu.group.merge = Scal grupę z inną
+# Name the group…
+menu.group.name = Nadaj nazwę grupie…
+# Keep the group on top
+menu.group.on-top = Zawsze na wierzchu
+# Open in the group
+menu.group.open-in = Otwórz w grupie
+# Rename the group…
+menu.group.rename = Zmień nazwę grupy…
+# Sort the tabs
+menu.group.sort = Sortuj karty
+# Move the group to Space
+menu.group.to-space = Przenieś grupę do przestrzeni
+# Corners, edges and gestures…
+menu.inputs = Narożniki, krawędzie i gesty…
+# Switcher and Windows…
+menu.integration = Przełącznik i Windows…
+# Language…
+menu.language = Język…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = Nowa grupa
+# New group with other windows…
+menu.move.new-group-with = Utwórz grupę z innymi oknami…
+# New Space
+menu.move.new-space = Nowa przestrzeń
+# Space
+menu.move.space = Przestrzeń
+# Never group {application}
+menu.never-group = Nigdy nie grupuj okien aplikacji {application}
+# New group…
+menu.new-group = Nowa grupa…
+# Virtual desktops do not respond
+menu.no-answer = Pulpity wirtualne nie odpowiadają
+# One button in the taskbar
+menu.one-taskbar-button = Jeden przycisk na pasku zadań
+# Open a new window of
+menu.open-new-window-of = Otwórz nowe okno aplikacji
+# Pause the automatic rules
+menu.pause-rules = Wstrzymaj reguły automatyczne
+# Preview tabs under the pointer
+menu.previews = Pokazuj podgląd kart po wskazaniu
+# Restore everything and quit
+menu.quit = Przywróć wszystko i zakończ
+# At startup, restore groups
+menu.regroup = Przywracaj grupy przy uruchamianiu
+# With the same applications
+menu.regroup.applications = Z tymi samymi aplikacjami
+# Never
+menu.regroup.never = Nigdy
+# Only if the windows are still open
+menu.regroup.same-windows = Tylko gdy okna są nadal otwarte
+# Restore the last dissolved group
+menu.restore-dissolved = Przywróć ostatnio rozwiązaną grupę
+# Automatic rules…
+menu.rules = Reguły automatyczne…
+# Spaces of the screens…
+menu.screen-spaces = Przestrzenie ekranów…
+# On the screen of the active window
+menu.screen.active = Na ekranie z aktywnym oknem
+# On the screen of the pointer
+menu.screen.pointer = Na ekranie ze wskaźnikiem myszy
+# Keyboard shortcuts…
+menu.shortcuts = Skróty klawiaturowe…
+# Show every window of the Spaces
+menu.show-every-window = Pokaż okna ze wszystkich przestrzeni
+# Spaces…
+menu.spaces = Przestrzenie…
+# Spaces
+menu.spaces-options = Przestrzenie
+# Split view
+menu.split = Widok podzielony
+# Side by side
+menu.split.across = Obok siebie
+# Side by side with
+menu.split.across-with = Obok karty
+# Show one tab at a time
+menu.split.close = Pokazuj po jednej karcie
+# One above the other
+menu.split.down = Jedna nad drugą
+# Same size for all
+menu.split.equal = Wyrównaj rozmiary
+# Expand the pane in use
+menu.split.expand = Rozwiń aktywne okienko
+# Hide this pane
+menu.split.hide-pane = Ukryj to okienko
+# Show another tab beside
+menu.split.show-beside = Pokaż obok kolejną kartę
+# Show this tab too
+menu.split.show-too = Pokaż również tę kartę
+# Swap the panes
+menu.split.swap = Zamień okienka miejscami
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[one] = Pokaż tę kartę obok pozostałych
+menu.split.these-across[few] = Pokaż {n} karty obok siebie
+menu.split.these-across[many] = Pokaż {n} kart obok siebie
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[one] = Pokaż tę kartę nad pozostałymi
+menu.split.these-down[few] = Ułóż {n} karty w pionie
+menu.split.these-down[many] = Ułóż {n} kart w pionie
+# With {tab}:
+menu.split.with = Z kartą „{tab}”:
+# Start with Windows
+menu.startup = Uruchamiaj wraz z systemem Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Autostart wyłączony w ustawieniach systemu Windows
+# Windows refused to change what starts with it.
+menu.startup-refused = System Windows nie zezwolił na zmianę ustawień autostartu.
+# Stop waiting for missing windows
+menu.stop-waiting = Przestań czekać na brakujące okna
+# Switcher…
+menu.switcher = Przełącznik…
+# Close this window
+# Close these {n} windows
+menu.tab.close[one] = Zamknij to okno
+menu.tab.close[few] = Zamknij {n} okna
+menu.tab.close[many] = Zamknij {n} okien
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[one] = Odłącz to okno
+menu.tab.detach[few] = Odłącz {n} okna
+menu.tab.detach[many] = Odłącz {n} okien
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[one] = Przenieś tę kartę do
+menu.tab.move-to[few] = Przenieś {n} karty do
+menu.tab.move-to[many] = Przenieś {n} kart do
+# Name this tab…
+menu.tab.name = Nadaj nazwę karcie…
+# Show the title of the window again
+menu.tab.own-title = Ponownie pokazuj tytuł okna
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[one] = Przypnij tę kartę
+menu.tab.pin[few] = Przypnij {n} karty
+menu.tab.pin[many] = Przypnij {n} kart
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[one] = Odepnij tę kartę
+menu.tab.unpin[few] = Odepnij {n} karty
+menu.tab.unpin[many] = Odepnij {n} kart
+# All the tabs of {application}
+menu.tabs-of = Wszystkie karty aplikacji {application}
+# Theme
+menu.theme = Motyw
+# Dark
+menu.theme.dark = Ciemny
+# Light
+menu.theme.light = Jasny
+# Same as Windows
+menu.theme.system = Jak w systemie Windows
+# this application
+menu.this-application = ta aplikacja
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = Używaj skrótów klawiaturowych
+# Applications of the workspaces
+menu.workspace-applications = Aplikacje z profili pracy
+# Workspaces…
+menu.workspaces = Profile pracy…
+# After the last tab, go to the first
+menu.wrap = Po ostatniej karcie przejdź do pierwszej
+
+# Look of the tab bars.
+# Color
+look.color = Kolor
+# None
+look.color.none = Brak
+# Close button
+look.cross = Przycisk zamykania
+# On the active tab and under the pointer
+look.cross.active = Na aktywnej karcie i po wskazaniu
+# Under the pointer only
+look.cross.hover = Tylko po wskazaniu
+# Never
+look.cross.never = Nigdy
+# Hide the bar
+look.hide = Ukryj pasek kart
+# Hide until the pointer comes
+look.hide-until-pointer = Ukrywaj do czasu wskazania
+# Until the pointer comes
+look.hide.always = Do czasu wskazania
+# Never
+look.hide.never = Nigdy
+# Icon
+look.icon = Ikona
+# The application in front
+look.icon.active = Aktywna aplikacja
+# Choose a file…
+look.icon.file = Wybierz plik…
+# None
+look.icon.none = Brak
+# Same as the other bars
+look.same = Jak na innych paskach
+# Place of the bar
+look.side = Położenie paska kart
+# At the bottom
+look.side.bottom = Na dole
+# On the left
+look.side.left = Po lewej
+# On the right
+look.side.right = Po prawej
+# On top
+look.side.top = Na górze
+# Size of the bar
+look.size = Rozmiar paska kart
+# Compact
+look.size.compact = Kompaktowy
+# Icons only
+look.size.icons = Tylko ikony
+# Normal
+look.size.normal = Normalny
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = Następna karta
+# Goes to the tab on the right, or below.
+command.tabs.next.about = Przechodzi do karty po prawej lub poniżej.
+# switch forward
+command.tabs.next.words = przełącz dalej
+# Previous tab
+command.tabs.previous.title = Poprzednia karta
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = Przechodzi do karty po lewej lub powyżej.
+# switch back
+command.tabs.previous.words = przełącz wstecz
+# Last used tab
+command.tabs.last-used.title = Ostatnio używana karta
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = Wraca do karty używanej tuż przed bieżącą.
+# recent toggle
+command.tabs.last-used.words = ostatnia przełącz powrót
+# Go to tab number
+command.tabs.go-to.title = Przejdź do karty o numerze
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = Wybiera kartę według jej pozycji w grupie.
+# index position
+command.tabs.go-to.words = indeks pozycja
+# Go to a tab
+command.tabs.activate.title = Przejdź do karty
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = Przechodzi do karty w dowolnej grupie i przestrzeni.
+# find window switch
+command.tabs.activate.words = znajdź okno przełącz
+# Move the tab right
+command.tabs.move-right.title = Przesuń kartę w prawo
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = Zamienia kartę miejscami z następną.
+# reorder down
+command.tabs.move-right.words = kolejność dół
+# Move the tab left
+command.tabs.move-left.title = Przesuń kartę w lewo
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = Zamienia kartę miejscami z poprzednią.
+# reorder up
+command.tabs.move-left.words = kolejność góra
+# List the tabs
+command.tabs.show-list.title = Wyświetl listę kart
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = Otwiera listę kart tej grupy.
+# menu all
+command.tabs.show-list.words = menu wszystkie
+# Menu of the tab
+command.tabs.show-menu.title = Menu karty
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = Otwiera menu aktywnej karty.
+# context
+command.tabs.show-menu.words = kontekstowe
+# Name the tab
+command.tabs.rename.title = Nadaj nazwę karcie
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = Nadaje karcie własną nazwę bez zmiany tytułu okna.
+# title label rename
+command.tabs.rename.words = tytuł etykieta zmień nazwę
+# Pin or unpin the tab
+command.tabs.pin.title = Przypnij lub odepnij kartę
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = Przypięta karta pozostaje na początku paska jako ikona.
+# keep unpin
+command.tabs.pin.words = zachowaj odepnij
+# Color the tab
+command.tabs.color.title = Wybierz kolor karty
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = Nadaje kolor bieżącej karcie lub zaznaczonym kartom.
+# tint
+command.tabs.color.words = barwa odcień
+# Sort the tabs
+command.tabs.sort.title = Sortuj karty
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = Jednorazowo sortuje karty grupy. Przypięte karty pozostają na początku.
+# order arrange
+command.tabs.sort.words = kolejność uporządkuj
+# New group with the chosen tabs
+command.tabs.new-group.title = Nowa grupa z zaznaczonych kart
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = Przenosi wszystkie zaznaczone karty do osobnej grupy.
+# split selected extract
+command.tabs.new-group.words = podziel wybrane wydziel
+# Move the tab to a group
+command.tabs.move-to-group.title = Przenieś kartę do grupy
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = Przenosi bieżącą kartę lub zaznaczone karty do innej grupy w tej przestrzeni.
+# transfer send selected
+command.tabs.move-to-group.words = wyślij przenieś wybrane
+# Move the tab to a Space
+command.tabs.move-to-space.title = Przenieś kartę do przestrzeni
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = Przenosi bieżącą kartę lub zaznaczone karty do innej przestrzeni.
+# transfer send selected desktop
+command.tabs.move-to-space.words = wyślij przenieś wybrane pulpit
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = Przenieś kartę do nowej przestrzeni
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = Tworzy przestrzeń i przenosi do niej bieżącą kartę lub zaznaczone karty.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = wyślij przenieś wybrane pulpit utwórz
+# Detach the tab
+command.tabs.detach.title = Odłącz kartę
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = Bieżąca karta lub każda z zaznaczonych kart znów staje się osobnym oknem.
+# ungroup remove selected
+command.tabs.detach.words = rozgrupuj usuń wybrane
+# Close the window
+command.tabs.close.title = Zamknij okno
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = Prosi aplikację o zamknięcie okna. Aplikacja może zapytać o zapisanie zmian.
+# exit
+command.tabs.close.words = zakończ wyjdź
+# Close the chosen tabs
+command.tabs.close-selected.title = Zamknij zaznaczone karty
+# Asks each chosen window to close.
+command.tabs.close-selected.about = Wysyła żądanie zamknięcia do każdego zaznaczonego okna.
+# exit
+command.tabs.close-selected.words = zakończ wyjdź
+# Close the other tabs
+command.tabs.close-others.title = Zamknij pozostałe karty
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = Prosi o zamknięcie pozostałych okien grupy z wyjątkiem przypiętych.
+# exit only
+command.tabs.close-others.words = zakończ zostaw jedną
+# New group
+command.groups.new.title = Nowa grupa
+# Opens the list of the windows that can be put together.
+command.groups.new.about = Otwiera listę okien, które można połączyć.
+# create merge windows picker
+command.groups.new.words = utwórz scal okna wybierz
+# Go to a group
+command.groups.activate.title = Przejdź do grupy
+# Brings a group to the front, in any Space.
+command.groups.activate.about = Przenosi grupę na pierwszy plan w dowolnej przestrzeni.
+# switch find
+command.groups.activate.words = przełącz znajdź
+# Go to the last group
+command.groups.last-used.title = Wróć do ostatniej grupy
+# Goes back to the group in use before this one.
+command.groups.last-used.about = Wraca do grupy używanej tuż przed bieżącą.
+# previous recent back toggle
+command.groups.last-used.words = poprzednia ostatnia wstecz przełącz
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = Przycisk paska zadań dla grupy lub dla każdego okna
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = Dotyczy tylko tej grupy, niezależnie od ustawień ogólnych.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer połącz
+# Next group
+command.switcher.next-group.title = Następna grupa
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = Przełącza grupy zawsze w tej samej kolejności.
+# cycle forward
+command.switcher.next-group.words = cyklicznie dalej
+# Previous group
+command.switcher.previous-group.title = Poprzednia grupa
+# Goes through the groups the other way.
+command.switcher.previous-group.about = Przełącza grupy w odwrotnej kolejności.
+# cycle back
+command.switcher.previous-group.words = cyklicznie wstecz
+# Add windows to the group
+command.groups.add-windows.title = Dodaj okna do grupy
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = Otwiera listę okien, które można dodać do tej grupy.
+# picker
+command.groups.add-windows.words = wybór
+# Open an application in the group
+command.groups.open-application.title = Otwórz aplikację w grupie
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = Uruchamia aplikację i dodaje jej okno jako kartę.
+# launch start new plus
+command.groups.open-application.words = uruchom start nowa plus
+# Name the group
+command.groups.rename.title = Nadaj nazwę grupie
+# Gives this group a name.
+command.groups.rename.about = Ustawia nazwę tej grupy.
+# title label rename
+command.groups.rename.words = tytuł etykieta zmień nazwę
+# Merge the group into another
+command.groups.merge.title = Scal grupę z inną
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = Przenosi wszystkie karty do innej grupy w tej przestrzeni.
+# join combine
+command.groups.merge.words = połącz dołącz
+# Move the group to a Space
+command.groups.move-to-space.title = Przenieś grupę do przestrzeni
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = Przenosi całą grupę do innej przestrzeni. Jeśli nie uda się przenieść choć jednego okna, wszystkie wrócą na miejsce.
+# transfer send desktop
+command.groups.move-to-space.words = wyślij przenieś pulpit
+# Move the group to a new Space
+command.groups.move-to-new-space.title = Przenieś grupę do nowej przestrzeni
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = Tworzy przestrzeń i przenosi do niej tę grupę.
+# transfer send desktop create
+command.groups.move-to-new-space.words = wyślij przenieś pulpit utwórz
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = Włącz lub wyłącz tryb „Zawsze na wierzchu”
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = Grupa pozostaje nad oknami innych aplikacji.
+# always pin above topmost
+command.groups.toggle-topmost.words = zawsze przypnij nad innymi
+# Color the group
+command.groups.color.title = Wybierz kolor grupy
+# Gives a color to this group.
+command.groups.color.about = Nadaje kolor tej grupie.
+# tint
+command.groups.color.words = barwa odcień
+# Icon of the group
+command.groups.set-icon.title = Ikona grupy
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = Widać ją na pasku kart, w przełączniku, w Mission Control, w palecie poleceń i na pasku zadań.
+# picture emblem logo
+command.groups.set-icon.words = obraz symbol logo
+# Dissolve the group
+command.groups.dissolve.title = Rozwiąż grupę
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = Każda karta znów staje się osobnym oknem. Żadne okno nie zostanie zamknięte.
+# ungroup separate
+command.groups.dissolve.words = rozgrupuj oddziel
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = Przywróć ostatnio rozwiązaną grupę
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = Ponownie łączy okna, które są nadal otwarte.
+# undo reform
+command.groups.restore-dissolved.words = cofnij połącz
+# Show two tabs side by side
+command.layout.split-left-right.title = Pokaż dwie karty obok siebie
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = Po lewej pojawi się aktywna karta, a po prawej poprzednio używana. Możesz też zaznaczyć obie karty.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = widok podzielony okienko kolumny pionowo kafelki
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = Pokaż dwie karty jedną nad drugą
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = Na górze pojawi się aktywna karta, a na dole poprzednio używana. Możesz też zaznaczyć obie karty.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = widok podzielony okienko wiersze poziomo kafelki
+# Show another tab beside
+command.layout.add-pane.title = Pokaż obok kolejną kartę
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = Pozwala wybrać kartę, która pojawi się obok widocznych kart.
+# split view pane companion second
+command.layout.add-pane.words = widok podzielony okienko druga
+# Hide this pane
+command.layout.remove-pane.title = Ukryj to okienko
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = Karta pozostanie w grupie, a jej miejsce zajmą pozostałe okienka.
+# split view remove
+command.layout.remove-pane.words = widok podzielony usuń
+# Show one tab at a time
+command.layout.close-split.title = Pokazuj po jednej karcie
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = Zamyka widok podzielony. Wszystkie karty pozostają w grupie.
+# split view pane end single unsplit
+command.layout.close-split.words = widok podzielony okienko zakończ pojedyncza usuń podział
+# Swap the panes
+command.layout.swap-panes.title = Zamień okienka miejscami
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = Zamienia aktywne okienko miejscami z następnym.
+# split view exchange
+command.layout.swap-panes.words = widok podzielony zamiana
+# Give the panes the same size
+command.layout.equalize.title = Wyrównaj rozmiary okienek
+# As a double click on a separator does.
+command.layout.equalize.about = Działa tak jak dwukrotne kliknięcie separatora.
+# split view equal balance half
+command.layout.equalize.words = widok podzielony równo połowa
+# Turn the split view
+command.layout.rotate.title = Zmień kierunek podziału
+# From side by side to one above the other, and back.
+command.layout.rotate.about = Przełącza między układem obok siebie a układem w pionie.
+# pane orientation direction flip
+command.layout.rotate.words = okienko orientacja obróć
+# Next pane
+command.layout.focus-next.title = Następne okienko
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = Przenosi fokus klawiatury na następną widoczną kartę.
+# split view focus switch
+command.layout.focus-next.words = widok podzielony fokus przełącz
+# Previous pane
+command.layout.focus-previous.title = Poprzednie okienko
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = Przenosi fokus klawiatury na poprzednią widoczną kartę.
+# split view focus switch
+command.layout.focus-previous.words = widok podzielony fokus przełącz
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = Rozwiń okienko lub przywróć widok podzielony
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = Aktywne okienko tymczasowo zajmuje całą grupę.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = powiększ pełny ekran maksymalizuj fokus
+# Next Space
+command.spaces.next.title = Następna przestrzeń
+# Goes to the Space on the right.
+command.spaces.next.about = Przechodzi do przestrzeni po prawej.
+# desktop virtual switch
+command.spaces.next.words = pulpit wirtualny przełącz
+# Previous Space
+command.spaces.previous.title = Poprzednia przestrzeń
+# Goes to the Space on the left.
+command.spaces.previous.about = Przechodzi do przestrzeni po lewej.
+# desktop virtual switch
+command.spaces.previous.words = pulpit wirtualny przełącz
+# Go to a Space
+command.spaces.switch.title = Przejdź do przestrzeni
+# Goes to one Space.
+command.spaces.switch.about = Przechodzi do wskazanej przestrzeni.
+# desktop virtual
+command.spaces.switch.words = pulpit wirtualny
+# New Space
+command.spaces.create.title = Nowa przestrzeń
+# Creates a Space and goes there.
+command.spaces.create.about = Tworzy przestrzeń i przechodzi do niej.
+# desktop virtual add
+command.spaces.create.words = pulpit wirtualny dodaj
+# Navigate the Spaces
+command.spaces.navigator.title = Przeglądaj przestrzenie
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = Otwiera podręczną listę przestrzeni i ich grup.
+# desktop virtual list
+command.spaces.navigator.words = pulpit wirtualny lista
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = Włącz niezależne przestrzenie ekranów
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = Każdy ekran przełącza się osobno. Pulpity wirtualne systemu Windows działają bez zmian.
+# independent monitor display
+command.screen-spaces.enable.words = niezależne monitor wyświetlacz
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = Wyłącz przestrzenie ekranów
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = Wszystkie okna wrócą na ekran. TabSpace zapamięta przestrzenie i ich zawartość.
+# independent monitor display native
+command.screen-spaces.disable.words = niezależne monitor wyświetlacz systemowe
+# Next Space of the screen
+command.screen-spaces.next.title = Następna przestrzeń ekranu
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = Przełącza tylko ten ekran, chyba że ekrany są powiązane.
+# independent monitor display switch right
+command.screen-spaces.next.words = niezależne monitor wyświetlacz przełącz prawo
+# Previous Space of the screen
+command.screen-spaces.previous.title = Poprzednia przestrzeń ekranu
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = Przełącza tylko ten ekran, chyba że ekrany są powiązane.
+# independent monitor display switch left
+command.screen-spaces.previous.words = niezależne monitor wyświetlacz przełącz lewo
+# Go to a Space of a screen
+command.screen-spaces.switch.title = Przejdź do przestrzeni ekranu
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = Wyświetla przestrzeń na jej ekranie. Pozostałe ekrany się nie zmieniają.
+# independent monitor display
+command.screen-spaces.switch.words = niezależne monitor wyświetlacz
+# New Space on the screen
+command.screen-spaces.create.title = Nowa przestrzeń na ekranie
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = Dodaje przestrzeń na tym ekranie i ją wyświetla.
+# independent monitor display add
+command.screen-spaces.create.words = niezależne monitor wyświetlacz dodaj
+# Name the Space of the screen
+command.screen-spaces.rename.title = Nadaj nazwę przestrzeni ekranu
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = Nadaje nazwę przestrzeni widocznej na tym ekranie.
+# independent monitor display title label
+command.screen-spaces.rename.words = niezależne monitor wyświetlacz tytuł etykieta
+# Remove a Space of a screen
+command.screen-spaces.remove.title = Usuń przestrzeń ekranu
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = Można usunąć tylko pustą przestrzeń. Na ekranie musi pozostać co najmniej jedna.
+# independent monitor display delete close
+command.screen-spaces.remove.words = niezależne monitor wyświetlacz usuń zamknij
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = Przesuń przestrzeń ekranu w prawo
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = Zamienia bieżącą przestrzeń tego ekranu miejscami z następną.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = niezależne monitor wyświetlacz kolejność
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = Przesuń przestrzeń ekranu w lewo
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = Zamienia bieżącą przestrzeń tego ekranu miejscami z poprzednią.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = niezależne monitor wyświetlacz kolejność
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = Przenieś grupę do przestrzeni ekranu
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = Przenosi całą grupę wraz z jej układem.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = niezależne monitor wyświetlacz wyślij przenieś
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = Przenieś okno do przestrzeni ekranu
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = Przenosi aktywne okno, a jeśli należy do grupy, przenosi całą grupę.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = niezależne monitor wyświetlacz wyślij przenieś aplikacja
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = Przełącz widoczność okna we wszystkich przestrzeniach
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = Aktywne okno lub jego grupa pozostaje na miejscu przy zmianie przestrzeni na tym ekranie.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = niezależne monitor wyświetlacz przypnij wszystkie zawsze widoczne
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = Powiąż ekrany lub usuń powiązanie
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = Powiązane ekrany przechodzą razem do przestrzeni o tym samym numerze.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = niezależne monitor wyświetlacz razem
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = Przywróć przestrzenie na ich ekran
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = Po ponownym podłączeniu ekranu przenosi na niego przestrzenie z ekranu głównego.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = niezależne monitor wyświetlacz podłącz przywróć
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = Przejdź do aplikacji pełnoekranowej lub wróć
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = Przechodzi do przestrzeni aplikacji pełnoekranowej, np. maszyny wirtualnej, lub wraca do poprzedniego widoku.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = niezależne monitor wyświetlacz maszyna wirtualna vm host gość hiperwizor zdalny film wideo pełny ekran
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = Pokaż okna ze wszystkich przestrzeni
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = Przywraca okna z innych przestrzeni do następnej zmiany przestrzeni na którymkolwiek ekranie.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = niezależne monitor wyświetlacz awaria zaginione odzyskaj
+# Spaces of the screens
+command.settings.screen-spaces.title = Przestrzenie ekranów
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = Wybierz okna należące do przestrzeni i ekran, którego dotyczą polecenia.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = niezależne monitor wyświetlacz opcje ustawienia
+# Workspaces
+command.workspaces.manage.title = Profile pracy
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = Otwiera listę zapisanych profili pracy.
+# manager profiles
+command.workspaces.manage.words = zarządzaj konfiguracje
+# Save a workspace
+command.workspaces.save.title = Zapisz profil pracy
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = Pozwala zapisać tę przestrzeń lub kilka przestrzeni.
+# profile store remember
+command.workspaces.save.words = profil zachowaj zapamiętaj
+# Open a workspace…
+command.workspaces.preview.title = Otwórz profil pracy…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = Pokazuje, co zostanie przeniesione, uruchomione i utworzone. Czeka na potwierdzenie.
+# profile launch start
+command.workspaces.preview.words = profil otwórz start
+# Restore a workspace
+command.workspaces.restore.title = Przywróć profil pracy
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = Od razu rozmieszcza otwarte okna. Nie uruchamia aplikacji ani nie tworzy przestrzeni.
+# profile regroup
+command.workspaces.restore.words = profil grupuj
+# Stop the restoration
+command.workspaces.cancel.title = Zatrzymaj przywracanie
+# Stops the restoration under way.
+command.workspaces.cancel.about = Zatrzymuje trwające przywracanie.
+# abort
+command.workspaces.cancel.words = przerwij anuluj
+# Undo the last restoration
+command.workspaces.undo.title = Cofnij ostatnie przywracanie
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = Przenosi okna w miejsca, które zajmowały przed przywracaniem.
+# back revert
+command.workspaces.undo.words = wstecz cofnij
+# Automatic rules
+command.workspaces.rules.title = Reguły automatyczne
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = Otwiera reguły rozmieszczania nowych okien.
+# automation
+command.workspaces.rules.words = automatyzacja
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = Wstrzymaj lub wznów reguły automatyczne
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = Po wstrzymaniu reguł TabSpace pozostawia nowe okna bez zmian.
+# automation stop
+command.workspaces.pause-rules.words = automatyzacja zatrzymaj
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = Pokazuje wszystkie przestrzenie, grupy i okna.
+# overview expose search
+command.mission-control.open.words = przegląd wyszukaj wszystkie okna
+# Command palette
+command.palette.open.title = Paleta poleceń
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = Wyszukuje polecenia, karty, grupy, przestrzenie i profile pracy.
+# search find run
+command.palette.open.words = szukaj znajdź uruchom
+# Switcher
+command.switcher.open.title = Przełącznik
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = Przechodzi do grupy lub okna. Ostatnio używane są na początku listy.
+# alt tab recent windows
+command.switcher.open.words = alt tab ostatnie okna
+# Minimize the group
+command.windows.minimize-group.title = Minimalizuj grupę
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = Minimalizuje grupę wraz ze wszystkimi kartami.
+# hide
+command.windows.minimize-group.words = ukryj
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = Maksymalizuj grupę lub przywróć jej rozmiar
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = Grupa wypełnia ekran lub wraca do poprzedniego rozmiaru.
+# full size
+command.windows.toggle-maximized.words = pełny rozmiar
+# Show the desktop
+command.windows.show-desktop.title = Pokaż pulpit
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Działa jak Win+D. Powtórz, aby przywrócić okna.
+# minimize all
+command.windows.show-desktop.words = minimalizuj wszystko
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = Włącz lub wyłącz karty pionowe
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = Przenosi karty grupy na lewą stronę lub z powrotem na ich zwykłe miejsce.
+# side column
+command.appearance.toggle-vertical-tabs.words = bok kolumna
+# Side of the tabs
+command.appearance.bar-side.title = Położenie kart
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = Strona, po której widać karty tej grupy.
+# position vertical
+command.appearance.bar-side.words = pozycja pionowo
+# Size of the tabs
+command.appearance.bar-size.title = Rozmiar kart
+# Size of the tabs of this group.
+command.appearance.bar-size.about = Rozmiar kart tej grupy.
+# density compact
+command.appearance.bar-size.words = gęstość kompaktowy
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = Włącz lub wyłącz ukrywanie kart
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = Karty tej grupy są ukryte, dopóki nie przesuniesz nad nie wskaźnika.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = autoukrywanie
+# Show the hidden tabs
+command.appearance.show-tabs.title = Pokaż ukryte karty
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = Pokazuje ukryte karty na czas korzystania z nich.
+# reveal bar
+command.appearance.show-tabs.words = odsłoń pasek
+# Theme
+command.appearance.theme.title = Motyw
+# Colors of TabSpace.
+command.appearance.theme.about = Kolory programu TabSpace.
+# dark light mode
+command.appearance.theme.words = ciemny jasny tryb
+# Keyboard shortcuts
+command.settings.shortcuts.title = Skróty klawiaturowe
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = Wyświetla wszystkie polecenia i pozwala zmieniać ich skróty.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = klawisze skróty przypisania opcje ustawienia
+# Corners, edges and gestures
+command.settings.inputs.title = Narożniki, krawędzie i gesty
+# Chooses what the mouse can start.
+command.settings.inputs.about = Wybór poleceń wywoływanych myszą.
+# mouse hot options preferences
+command.settings.inputs.words = mysz aktywne opcje ustawienia
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = Wstrzymaj lub wznów narożniki, krawędzie i gesty
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = Nie będą działać do czasu wznowienia lub ponownego uruchomienia TabSpace.
+# mouse stop suspend
+command.settings.pause-inputs.words = mysz zatrzymaj zawieś
+# Switcher and Windows
+command.settings.integration.title = Przełącznik i Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = Ustawienia przełącznika i wybór funkcji systemu Windows, które przejmie TabSpace.
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab pasek zadań opcje ustawienia
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Wybierz, kto obsługuje Alt+Tab — TabSpace czy Windows
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = W TabSpace skrót Alt+Tab przełącza grupy.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = przełącznik klawiatura zastąp
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = Przycisk paska zadań dla grupy lub dla każdego okna
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = Dotyczy wszystkich grup bez własnego ustawienia.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer grupowanie połącz
+# Give everything back to Windows
+command.settings.reset-integration.title = Oddaj sterowanie systemowi Windows
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, pasek zadań i przestrzenie działają jak przed uruchomieniem TabSpace. Grupy i profile pracy pozostają bez zmian.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = wyłącz zatrzymaj pasek zadań alt tab
+# Forget the recent commands
+command.application.forget-recent.title = Wyczyść ostatnie polecenia
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = Czyści listę ostatnio używanych poleceń w palecie poleceń.
+# clear history privacy
+command.application.forget-recent.words = usuń historia prywatność
+# Restore everything and quit
+command.application.quit.title = Przywróć wszystko i zakończ
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = Wszystkie okna wrócą na swoje miejsca i pozostaną otwarte.
+# exit stop
+command.application.quit.words = wyjdź zatrzymaj
+# Language
+command.settings.language.title = Język
+# Chooses the language of TabSpace.
+command.settings.language.about = Wybór języka programu TabSpace.
+# translation locale english options preferences
+command.settings.language.words = tłumaczenie język polski angielski opcje ustawienia
+
+# Categories of the commands.
+# Appearance
+category.appearance = Wygląd
+# Application
+category.application = Aplikacja
+# Groups
+category.groups = Grupy
+# Layout
+category.layout = Układ
+# Navigation
+category.navigation = Nawigacja
+# Settings
+category.settings = Ustawienia
+# Spaces
+category.spaces = Przestrzenie
+# Tabs
+category.tabs = Karty
+# Windows
+category.windows = Okna
+# Workspaces
+category.workspaces = Profile pracy
+
+# Choices given by a command.
+# Blue
+choice.color.blue = Niebieski
+# Green
+choice.color.green = Zielony
+# No color
+choice.color.none = Bez koloru
+# Orange
+choice.color.orange = Pomarańczowy
+# Pink
+choice.color.pink = Różowy
+# Purple
+choice.color.purple = Fioletowy
+# Red
+choice.color.red = Czerwony
+# Teal
+choice.color.teal = Turkusowy
+# Yellow
+choice.color.yellow = Żółty
+# The application in front
+choice.icon.active = Aktywna aplikacja
+# The present application, whichever is in front
+choice.icon.application = Ikona aplikacji aktualnie na pierwszym planie
+# Code
+choice.icon.code = Kod
+# An icon file…
+choice.icon.file = Plik ikony…
+# Files
+choice.icon.files = Pliki
+# Game
+choice.icon.game = Gra
+# Home
+choice.icon.home = Dom
+# Mail
+choice.icon.mail = Poczta
+# Music
+choice.icon.music = Muzyka
+# No icon
+choice.icon.none = Bez ikony
+# Star
+choice.icon.star = Gwiazda
+# Study
+choice.icon.study = Nauka
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = Internet
+# Work
+choice.icon.work = Praca
+# At the bottom
+choice.side.bottom = Na dole
+# Same as the other bars
+choice.side.default = Jak na innych paskach
+# On the left
+choice.side.left = Po lewej
+# On the right
+choice.side.right = Po prawej
+# On top
+choice.side.top = Na górze
+# Compact
+choice.size.compact = Kompaktowy
+# Same as the other bars
+choice.size.default = Jak na innych paskach
+# Icons only
+choice.size.icons = Tylko ikony
+# Normal
+choice.size.normal = Normalny
+# By application
+choice.sort.application = Według aplikacji
+# By application, from Z to A
+choice.sort.application-down = Według aplikacji od Z do A
+# By name
+choice.sort.name = Według nazwy
+# By name, from Z to A
+choice.sort.name-down = Według nazwy od Z do A
+# Last used first
+choice.sort.use = Ostatnio używane na początku
+# Last used last
+choice.sort.use-down = Ostatnio używane na końcu
+# Dark
+choice.theme.dark = Ciemny
+# Light
+choice.theme.light = Jasny
+# Same as Windows
+choice.theme.system = Jak w systemie Windows
+
+# What a command acts on.
+# application
+target.application = aplikacja
+# choice
+target.choice = opcja
+# group
+target.group = grupa
+# tab number
+target.place = numer karty
+# Space
+target.space = przestrzeń
+# tab
+target.tab = karta
+# workspace
+target.workspace = profil pracy
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = Najpierw wybierz aplikację.
+# This application is not one of those offered.
+choose.application-not-offered = Tej aplikacji nie ma na liście dostępnych aplikacji.
+# An application must be chosen first.
+choose.first.application = Najpierw wybierz aplikację.
+# A choice must be chosen first.
+choose.first.choice = Najpierw wybierz opcję.
+# A group must be chosen first.
+choose.first.group = Najpierw wybierz grupę.
+# A tab number must be chosen first.
+choose.first.place = Najpierw wybierz numer karty.
+# A Space must be chosen first.
+choose.first.space = Najpierw wybierz przestrzeń.
+# A tab must be chosen first.
+choose.first.tab = Najpierw wybierz kartę.
+# A workspace must be chosen first.
+choose.first.workspace = Najpierw wybierz profil pracy.
+# A group must be chosen first.
+choose.group-first = Najpierw wybierz grupę.
+# Something must be chosen first.
+choose.something-first = Najpierw wybierz element.
+# A Space must be chosen first.
+choose.space-first = Najpierw wybierz przestrzeń.
+# A tab must be chosen first.
+choose.tab-first = Najpierw wybierz kartę.
+# The number of a tab must be given.
+choose.tab-number = Podaj numer karty.
+# Which application?
+choose.which.application = Która aplikacja?
+# Which choice?
+choose.which.choice = Która opcja?
+# Which group?
+choose.which.group = Która grupa?
+# Which tab number?
+choose.which.place = Który numer karty?
+# Which Space?
+choose.which.space = Która przestrzeń?
+# Which tab?
+choose.which.tab = Która karta?
+# Which workspace?
+choose.which.workspace = Który profil pracy?
+# A workspace must be chosen first.
+choose.workspace-first = Najpierw wybierz profil pracy.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[one] = {n} aplikacja
+count.applications[few] = {n} aplikacje
+count.applications[many] = {n} aplikacji
+# {n} group
+# {n} groups
+count.groups[one] = {n} grupa
+count.groups[few] = {n} grupy
+count.groups[many] = {n} grup
+# {n} Space
+# {n} Spaces
+count.spaces[one] = {n} przestrzeń
+count.spaces[few] = {n} przestrzenie
+count.spaces[many] = {n} przestrzeni
+# {n} tab
+# {n} tabs
+count.tabs[one] = {n} karta
+count.tabs[few] = {n} karty
+count.tabs[many] = {n} kart
+# {n} window
+# {n} windows
+count.windows[one] = {n} okno
+count.windows[few] = {n} okna
+count.windows[many] = {n} okien
+
+# Command palette.
+# Group · {content}
+palette.group = Grupa · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter — wykonaj · Ctrl+P — przypnij · > polecenia · @ okna i grupy · # przestrzenie i profile pracy
+# Enter to choose · Esc to go back
+palette.help.choose = Enter — wybierz · Esc — wstecz
+# There is nothing to choose from.
+palette.nothing-to-choose = Nie ma nic do wyboru.
+# Space of a screen · {content}
+palette.screen-space = Przestrzeń ekranu · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = Wpisz nazwę polecenia, karty, grupy, przestrzeni lub profilu pracy
+# Space · {content}
+palette.space = Przestrzeń · {content}
+# Command palette — {choice}
+palette.spoken = Paleta poleceń — {choice}
+# Tab · {application} · {group}
+palette.tab = Karta · {application} · {group}
+# unavailable: {why}
+palette.unavailable = niedostępne: {why}
+# Window · {application}
+palette.window = Okno · {application}
+# group
+palette.words.group = grupa
+# space monitor screen
+palette.words.screen-space = przestrzeń monitor ekran
+# space desktop
+palette.words.space = przestrzeń pulpit
+# tab
+palette.words.tab = karta
+# window
+palette.words.window = okno
+# workspace profile
+palette.words.workspace = profil pracy konfiguracja
+# Workspace · Shows what would move before anything is done.
+palette.workspace = Profil pracy · Najpierw zobaczysz, co zmieni położenie.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = Pulpity wirtualne nie odpowiadają. Nowy pulpit możesz utworzyć w widoku zadań (Win+Tab).
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = Najpierw trafi na ten pulpit, do widocznej przestrzeni. Przeciągnij ponownie, aby wybrać inną.
+# current Space
+mission-control.current-space = bieżąca przestrzeń
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = Ponownie naciśnij Delete, aby usunąć „{name}”. Pozostałe tam okna zostaną przeniesione tutaj.
+# Into {group}
+mission-control.drop.into = Do grupy „{group}”
+# Join with {window}
+mission-control.drop.join = Połącz z oknem „{window}”
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[one] = {n} okno do grupy „{group}”
+mission-control.drop.many.into[few] = {n} okna do grupy „{group}”
+mission-control.drop.many.into[many] = {n} okien do grupy „{group}”
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[one] = Przenieś {n} okno do nowej przestrzeni
+mission-control.drop.many.move-to-new[few] = Przenieś {n} okna do nowej przestrzeni
+mission-control.drop.many.move-to-new[many] = Przenieś {n} okien do nowej przestrzeni
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[one] = Przenieś {n} okno do „{space}”
+mission-control.drop.many.move-to[few] = Przenieś {n} okna do „{space}”
+mission-control.drop.many.move-to[many] = Przenieś {n} okien do „{space}”
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[one] = Połącz {n} okno z oknem „{window}” w nową grupę
+mission-control.drop.many.new-group[few] = Połącz {n} okna z oknem „{window}” w nową grupę
+mission-control.drop.many.new-group[many] = Połącz {n} okien z oknem „{window}” w nową grupę
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[one] = Upuść {n} okno na przestrzeń lub grupę
+mission-control.drop.many.nowhere[few] = Upuść {n} okna na przestrzeń lub grupę
+mission-control.drop.many.nowhere[many] = Upuść {n} okien na przestrzeń lub grupę
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[one] = Odłącz {n} okno od grupy
+mission-control.drop.many.take-out[few] = Odłącz {n} okna od grup
+mission-control.drop.many.take-out[many] = Odłącz {n} okien od grup
+# Move to {space}
+mission-control.drop.move-to = Przenieś do „{space}”
+# Move to a new Space
+mission-control.drop.move-to-new = Przenieś do nowej przestrzeni
+# New group with {window}
+mission-control.drop.new-group = Utwórz grupę z oknem „{window}”
+# Drop on a Space or a group
+mission-control.drop.nowhere = Upuść na przestrzeń lub grupę
+# Take out of its group
+mission-control.drop.take-out = Odłącz od grupy
+# Empty
+mission-control.empty = Pusto
+# Going to {name}…
+mission-control.going-to = Przechodzenie do „{name}”…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = Pisz, aby szukać · Strzałki i Enter — otwórz · Przeciągnij grupę lub kartę do przestrzeni, grupy lub w inne miejsce · F2 — zmień nazwę · Ctrl+S — zapisz przestrzeń · Esc — zamknij
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter — przejdź · Strzałki — wybierz · Esc — wyczyść
+# This application hides its content
+mission-control.hides-content = Ta aplikacja ukrywa zawartość
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = Tutaj nie można usunąć widocznej przestrzeni.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = Nie udało się usunąć przestrzeni. Spróbuj w widoku zadań (Win+Tab).
+# Nothing is open here
+mission-control.nothing-open = Nie ma tu otwartych okien
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = Upuść tu grupę lub okno albo naciśnij Enter, aby przejść do tej przestrzeni.
+# on its screen
+mission-control.on-its-screen = na swoim ekranie
+# Only an empty Space can be removed here.
+mission-control.only-empty = Tutaj można usunąć tylko pustą przestrzeń.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Kolejność pulpitów systemu Windows można zmienić w widoku zadań (Win+Tab).
+# Space · {content}
+mission-control.result.space = Przestrzeń · {content}
+# {n} result
+# {n} results
+mission-control.results[one] = {n} wynik
+mission-control.results[few] = {n} wyniki
+mission-control.results[many] = {n} wyników
+# rows {first} to {last} of {all}
+mission-control.rows = wiersze od {first} do {last} z {all}
+# Save this Space…
+mission-control.save = Zapisz tę przestrzeń…
+# Search windows, groups and Spaces
+mission-control.search = Wyszukaj okna, grupy i przestrzenie
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = Wpisz nazwę aplikacji, okna, grupy lub przestrzeni.
+# no group
+mission-control.spoken.no-group = bez grupy
+# Space {space}
+mission-control.spoken.one-space = Przestrzeń {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, przestrzeń {space}
+# selected
+mission-control.spoken.selected = zaznaczono
+# Space {space}, {content}
+mission-control.spoken.space = Przestrzeń {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = Kart: {count}, widocznych: {visible}
+# Workspaces…
+mission-control.workspaces = Profile pracy…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = Wszystkie przestrzenie
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  dalej    ↓  karty grupy    Space  wszystkie przestrzenie lub bieżąca    Esc  anuluj
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  karta    ↑  wróć do grup    1…9  przejdź do karty
+# There is no window here.
+switcher.no-window = Nie ma tu okien.
+# Switcher — {what}
+switcher.spoken = Przełącznik — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, w przestrzeni „{space}”
+# group {group}, {content}
+switcher.spoken.group = grupa „{group}”, {content}
+# nothing
+switcher.spoken.nothing = nic
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, karta {place} z {count}
+# This Space
+switcher.this-space = Ta przestrzeń
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter — przejdź, F2 — zmień nazwę, 1–9 — wybierz jedną z pierwszych przestrzeni.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = Pulpity wirtualne nie odpowiadają. Użyj Win+Ctrl+arrows, aby przejść do tego pulpitu.
+# No group
+navigator.no-group = Bez grupy
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = System Windows jeszcze nie udostępnił informacji o pulpitach wirtualnych. Otwórz widok zadań (Win+Tab).
+# Spaces
+navigator.title = Przestrzenie
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = Zaznaczono wszystkie karty. Nic się nie zmieni.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = Najpierw zaznacz kilka kart, klikając je z wciśniętym klawiszem Ctrl lub Shift.
+# This tab is gone.
+tabs.gone = Tej karty już nie ma.
+# This group has no tab number {number}.
+tabs.no-number = W grupie nie ma karty o numerze {number}.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = Oprócz przypiętych kart nie ma innych.
+# This tab is not open in its group.
+tabs.not-open = Ta karta nie jest otwarta w swojej grupie.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: karta {place} z {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[one] = Zaznaczono: {n}
+tabs.spoken.chosen[few] = Zaznaczono: {n}
+tabs.spoken.chosen[many] = Zaznaczono: {n}
+# pinned
+tabs.spoken.pinned = przypięta
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = Grupa już tam jest.
+# {applications} and {count} more
+groups.applications-and-more = {applications} i jeszcze {count}
+# The tabs of this group do not hide.
+groups.bar-not-hidden = Karty tej grupy nie ukrywają się.
+# This group is gone.
+groups.gone = Tej grupy już nie ma.
+# This group is still moving.
+groups.moving = Przenoszenie grupy nadal trwa.
+# The group “{name}” is not open.
+groups.named-not-open = Grupa „{name}” nie jest otwarta.
+# There is no other group here.
+groups.no-other = Nie ma tu innej grupy.
+# There is no other group in this Space.
+groups.no-other-in-space = W tej przestrzeni nie ma innej grupy.
+# There is no group.
+groups.none = Brak grup.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = Od uruchomienia TabSpace nie rozwiązano żadnej grupy.
+# The window in front is not in a group.
+groups.not-in-one = Aktywne okno nie należy do grupy.
+# This group is not open any more.
+groups.not-open = Ta grupa nie jest już otwarta.
+# This group is on another Space.
+groups.other-space = Ta grupa jest w innej przestrzeni.
+# This is the same group.
+groups.same = To ta sama grupa.
+# Several groups are named “{name}”.
+groups.several-named = Kilka grup ma nazwę „{name}”.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = Nie udało się zapisać dziennika odzyskiwania. Grupa nie pozostanie na wierzchu.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = Tego okna już nie ma.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = Ta aplikacja działa jako administrator. System Windows nie pozwala przenosić jej okien.
+# This application is in the list of excluded applications.
+windows.is-excluded = Ta aplikacja jest na liście wykluczeń.
+# No window is in use.
+windows.none-in-use = Brak aktywnego okna.
+# runs as administrator
+windows.why.administrator = działa jako administrator
+# shown on all desktops
+windows.why.all-desktops = widoczne na wszystkich pulpitach
+# excluded application
+windows.why.excluded = wykluczona aplikacja
+# full screen
+windows.why.full-screen = pełny ekran
+# not responding
+windows.why.not-responding = brak odpowiedzi
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = Widać już wszystkie karty, które można wyświetlić.
+# A group shows {most} tabs at most.
+panes.at-most = Maksymalna liczba widocznych kart w grupie: {most}.
+# A group shows 2 to {most} tabs at once.
+panes.between = W grupie można jednocześnie pokazać od 2 do {most} kart.
+# The group is busy: try again in a moment.
+panes.busy = Grupa jest zajęta. Spróbuj ponownie za chwilę.
+# Show at the bottom
+panes.drop.bottom = Pokaż na dole
+# Show on the left
+panes.drop.left = Pokaż po lewej
+# Show on the right
+panes.drop.right = Pokaż po prawej
+# Show on top
+panes.drop.top = Pokaż na górze
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = Okno „{name}” ma stały rozmiar. Nie można go wyświetlić obok innej karty.
+# {name} does not respond.
+panes.no-answer = „{name}” nie odpowiada.
+# No other tab can be shown beside this one.
+panes.no-other = Nie ma innej karty, którą można pokazać obok tej karty.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = Za mało miejsca dla aplikacji: {applications}. Łącznie wymagają {width} × {height} px, a ekran ma {screen_width} × {screen_height} px.
+# This tab is not visible.
+panes.not-visible = Ta karta jest niewidoczna.
+# This group shows one tab at a time.
+panes.one-tab = Ta grupa pokazuje po jednej karcie.
+# This group has only one tab.
+panes.only-one-tab = Ta grupa ma tylko jedną kartę.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = Kart w pionie: {count}, okienko {place}
+# split view expanded
+panes.spoken.expanded = rozwinięte okienko widoku podzielonego
+# {count} tabs side by side, pane {place}
+panes.spoken.row = Kart obok siebie: {count}, okienko {place}
+# This tab is visible already.
+panes.visible-already = Ta karta jest już widoczna.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = za kartą „{tab}”
+# Into {group}, {place}
+drag.into = Do grupy „{group}”, {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[one] = Przenieś {n} kartę do „{space}”
+drag.move-many-to[few] = Przenieś {n} karty do „{space}”
+drag.move-many-to[many] = Przenieś {n} kart do „{space}”
+# Move to {space}
+drag.move-to = Przenieś do „{space}”
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[one] = Nowa grupa z {n} karty
+drag.new-group-of[few] = Nowa grupa z {n} kart
+drag.new-group-of[many] = Nowa grupa z {n} kart
+# New group with {window}
+drag.new-group-with = Utwórz grupę z oknem „{window}”
+# Separate window
+drag.separate-window = Osobne okno
+# The whole group
+drag.whole-group = Cała grupa
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[one] = Zamknij {n} okno
+close.many[few] = Zamknij {n} okna
+close.many[many] = Zamknij {n} okien
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[one] = Żądanie zamknięcia otrzyma {n} okno. Może pojawić się pytanie o zapisanie zmian.
+close.question[few] = Żądanie zamknięcia otrzymają {n} okna. W każdym może pojawić się pytanie o zapisanie zmian.
+close.question[many] = Żądanie zamknięcia otrzyma {n} okien. W każdym może pojawić się pytanie o zapisanie zmian.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = Dodaj okna do grupy
+# administrator: not supported
+picker.administrator = uruchomiono jako administrator — brak obsługi
+# excluded application
+picker.excluded = wykluczona aplikacja
+# Group ({count})
+picker.group = Grupuj ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = Wybierz okna w żądanej kolejności myszą lub klawiszami strzałek i Space. Naciśnij Enter, aby potwierdzić.
+# Group windows into tabs
+picker.title = Grupuj okna w kartach
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = Eksportuj profil pracy
+# Choose an icon for the group
+files.icon = Wybierz ikonę grupy
+# Import a workspace
+files.import = Importuj profil pracy
+# Choose a program
+files.program = Wybierz program
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = Nie można skopiować tej ikony.
+# This file cannot be read.
+icon-file.cannot-read = Nie można odczytać tego pliku.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace nie może użyć tej ikony. Wybierz plik .ico o rozmiarze do 1 MB.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = Pulpit {number}
+# This is the first Space.
+spaces.first = To pierwsza przestrzeń.
+# This Space does not exist any more.
+spaces.gone = Ta przestrzeń już nie istnieje.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = Nie udało się przenieść grupy na inny pulpit. Grupa pozostała na miejscu.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = Okna tej grupy są widoczne na wszystkich pulpitach. Nie trzeba ich przenosić.
+# This is the last Space.
+spaces.last = To ostatnia przestrzeń.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = Przestrzeń „{name}” już nie istnieje.
+# New Space
+spaces.new = Nowa przestrzeń
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = Nowa przestrzeń. Naciśnij F2, aby nadać jej nazwę, lub Enter, aby do niej przejść.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = Nowa przestrzeń jest gotowa, ale system Windows do niej nie przeszedł.
+# Virtual desktops do not respond
+spaces.no-answer = Pulpity wirtualne nie odpowiadają
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = Pulpity wirtualne nie odpowiadają. Niczego nie przeniesiono.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = Pulpity wirtualne nie odpowiadają. Karty nadal działają.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = Nie udało się zmienić nazwy przestrzeni. Spróbuj w widoku zadań (Win+Tab).
+# Windows did not show the desktop.
+spaces.not-shown = System Windows nie wyświetlił pulpitu.
+# Space {number}
+spaces.numbered = Przestrzeń {number}
+# This desktop
+spaces.this-desktop = Ten pulpit
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = Nie udało się przenieść okna do innej przestrzeni. Okno pozostało na miejscu.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = System Windows nie odpowiada na pytanie o pulpity wirtualne.
+
+# Names of the screens.
+# Main screen
+screens.main = Ekran główny
+# Screen {number}
+screens.numbered = Ekran {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = Aktywne okno
+# Always the main one
+screen-spaces.aim.main = Zawsze ekran główny
+# The commands are for the screen of:
+screen-spaces.aim.note = Wybór ekranu dla poleceń:
+# The pointer
+screen-spaces.aim.pointer = Wskaźnik myszy
+# It is already there.
+screen-spaces.already-there = Już jest na miejscu.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = Każdy ekran przełącza przestrzenie niezależnie.
+# Every window is back.
+screen-spaces.every-window-back = Wszystkie okna wróciły.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = Znów należy do jednej przestrzeni.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = Pozostaje na miejscu niezależnie od przestrzeni.
+# This is the first Space of this screen.
+screen-spaces.first = To pierwsza przestrzeń tego ekranu.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = Przywracaj przestrzenie po ponownym podłączeniu ekranu
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = Jeśli wyłączysz tę opcję, TabSpace zaproponuje przywrócenie przestrzeni. Do tego czasu pozostaną na ekranie głównym.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[one] = Grupy i osobne okna: {n}
+screen-spaces.holds[few] = Grupy i osobne okna: {n}
+screen-spaces.holds[many] = Grupy i osobne okna: {n}
+# A screen keeps at least one Space.
+screen-spaces.keep-one = Na ekranie musi pozostać co najmniej jedna przestrzeń.
+# This is the last Space of this screen.
+screen-spaces.last = To ostatnia przestrzeń tego ekranu.
+# The screens change together
+screen-spaces.link = Przełączaj ekrany razem
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = Wszystkie ekrany przechodzą do przestrzeni o tym samym numerze.
+# The screens change together.
+screen-spaces.linked = Ekrany przełączają się razem.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = Po tej stronie nie ma innej przestrzeni.
+# No Space waits for its screen.
+screen-spaces.none-waits = Żadna przestrzeń nie czeka na podłączenie ekranu.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = Ta przestrzeń nie jest pusta. Najpierw przenieś jej zawartość.
+# Each screen changes alone.
+screen-spaces.not-linked = Każdy ekran przełącza się osobno.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = Te przestrzenie tworzy TabSpace. System Windows ich nie rozpoznaje i nadal przełącza pulpity wirtualne na wszystkich ekranach jednocześnie. Okna z innych przestrzeni czekają poza ekranami. Wciąż widać je w Alt+Tab i na pasku zadań. Wybierz okno, aby przejść do jego przestrzeni.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = Ekrany nie mają własnych przestrzeni. Najpierw je włącz.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = Każdy ekran ma już własne przestrzenie.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = Teraz każdy ekran ma własne przestrzenie.
+# {content} · on screen
+screen-spaces.on-screen = {content} · na ekranie
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = Skróty klawiaturowe…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = Ponownie podłączono ekran. Wybierz „Przywróć przestrzenie na ich ekran”.
+# Screens
+screen-spaces.screens.head = Ekrany
+# Applications that stay
+screen-spaces.staying = Aplikacje widoczne zawsze
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = Ich okna są widoczne w każdej przestrzeni. Jeśli należą do grupy, przełączają się razem z nią.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = Przełącza się wraz ze swoją przestrzenią
+# Stays
+screen-spaces.staying.on = Pozostaje na miejscu
+# Spaces of the screens
+screen-spaces.title = Przestrzenie ekranów
+# Each screen has its own Spaces
+screen-spaces.toggle = Każdy ekran ma własne przestrzenie
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = Gdy ta opcja jest wyłączona, system Windows działa jak zwykle.
+# This screen has too many Spaces already.
+screen-spaces.too-many = Osiągnięto limit przestrzeni na tym ekranie.
+# Every window
+screen-spaces.what.all = Wszystkie okna
+# Groups, and what I put there
+screen-spaces.what.chosen = Wszystkie grupy i ręcznie dodane okna
+# What belongs to them
+screen-spaces.what.head = Co należy do przestrzeni
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = Włączono: {groups} i {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = Włączono: {groups}, bez innych okien.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = Teraz: {groups} i {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = Nie można przenieść okna. Aplikacja jest wykluczona lub działa jako administrator.
+# A window is being moved.
+screen-spaces.window-moving = Trwa przenoszenie okna.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = Po sekundzie w trybie pełnoekranowym aplikacja otrzymuje własną przestrzeń obok pozostałych. Po wyjściu z tego trybu przestrzeń znika.
+# Another computer. It may hold the keyboard
+full-screens.machine = Inny komputer. Może przejąć klawiaturę
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = Inny komputer. Aby odzyskać klawiaturę: {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = Żadna aplikacja pełnoekranowa nie ma teraz własnej przestrzeni.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = Jeśli aplikacji nie ma na liście, najpierw ją otwórz. TabSpace pomija gry działające w wyłącznym trybie pełnoekranowym.
+# Stays where it is in full screen
+full-screens.off = Na pełnym ekranie pozostaje na miejscu
+# Has its own Space in full screen
+full-screens.on = Na pełnym ekranie ma własną przestrzeń
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break (również wyjście z trybu pełnoekranowego)
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = klawisz Host (domyślnie prawy Ctrl)
+# Full screens with their own Space
+full-screens.title = Osobne przestrzenie aplikacji pełnoekranowych
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = Aplikacja „{name}” ma własną przestrzeń. Może przejąć całą klawiaturę, w tym skróty.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = Aplikacja „{name}” ma własną przestrzeń. Może przejąć całą klawiaturę, w tym skróty. Aby odzyskać sterowanie: {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = Trwa przywracanie profilu pracy.
+# My workspace
+workspaces.default-name = Mój profil pracy
+# Delete…
+workspaces.delete-dots = Usuń…
+# Delete
+workspaces.delete.do = Usuń
+# Keep it
+workspaces.delete.keep = Zachowaj
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = Profil „{name}” zostanie usunięty. Tej czynności nie można cofnąć.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = Okna, grupy i przestrzenie pozostaną bez zmian.
+# Delete this workspace?
+workspaces.delete.title = Usunąć ten profil pracy?
+# This workspace was deleted.
+workspaces.deleted = Usunięto profil pracy.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = Zapisz przestrzenie, grupy i aplikacje, aby później do nich wrócić.
+# Duplicate
+workspaces.duplicate = Duplikuj
+# Export…
+workspaces.export = Eksportuj…
+# this workspace holds no application
+workspaces.fault.empty = profil pracy nie zawiera aplikacji
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = profil pracy utworzono w nowszej wersji TabSpace
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = ten plik nie jest profilem pracy TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = plik jest zbyt duży, aby mógł być profilem pracy
+# Group “{name}”
+workspaces.group.named = Grupa „{name}”
+# Group without a name
+workspaces.group.unnamed = Grupa bez nazwy
+# Code
+workspaces.icon.code = Kod
+# Communication
+workspaces.icon.communication = Komunikacja
+# Games
+workspaces.icon.games = Gry
+# Home
+workspaces.icon.home = Dom
+# Media
+workspaces.icon.media = Multimedia
+# Research
+workspaces.icon.research = Badania
+# Study
+workspaces.icon.study = Nauka
+# Work
+workspaces.icon.work = Praca
+# Import…
+workspaces.import = Importuj…
+# Workspace
+workspaces.imported-name = Profil pracy
+# {content} · being restored
+workspaces.is-restored = {content} · przywracanie
+# Results of the last restoration
+workspaces.last-results = Wyniki ostatniego przywracania
+# May be started
+workspaces.may-start = Zezwalaj na uruchamianie
+# There is no workspace with this name.
+workspaces.no-such-name = Nie ma profilu pracy o tej nazwie.
+# No workspace is being restored.
+workspaces.none-being-restored = Nie trwa przywracanie żadnego profilu pracy.
+# Nothing is saved yet.
+workspaces.none-yet = Jeszcze nic nie zapisano.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = Rozmieść okna tak, jak chcesz, i zapisz układ tutaj. TabSpace zapamięta aplikacje, ich grupy i położenie, ale nie dokumenty ani tytuły okien.
+# The workspace could not be deleted.
+workspaces.not-deleted = Nie udało się usunąć profilu pracy.
+# The workspace could not be exported there.
+workspaces.not-exported = Nie udało się wyeksportować profilu pracy do tego folderu.
+# Nothing was imported: {why}.
+workspaces.not-imported = Niczego nie zaimportowano: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = Nie udało się zapisać profilu pracy.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = Żadne okno z profilu pracy nie jest otwarte. Profil pozostał bez zmian.
+# There is no window to save here.
+workspaces.nothing-to-save = Nie ma tu okien do zapisania.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = Nie ma operacji przywracania, którą można cofnąć.
+# A workspace is being restored
+workspaces.one-is-restored = Trwa przywracanie profilu pracy
+# Offer to create the Spaces that are missing
+workspaces.option.create = Proponuj tworzenie brakujących przestrzeni
+# Offer to start the applications that are missing
+workspaces.option.start = Proponuj uruchamianie brakujących aplikacji
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = Tylko zaznaczone poniżej. Najpierw zobaczysz listę.
+# When it is restored
+workspaces.options = Podczas przywracania
+# Automatic rules that go with it
+workspaces.own-rules = Reguły automatyczne profilu
+# Add them to my rules
+workspaces.own-rules.add = Dodaj do moich reguł
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = W przestrzeni „{space}” na swoim ekranie. Okno zobaczysz dopiero po przejściu do tej przestrzeni.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = Zapisano w przestrzeni „{space}” na swoim ekranie. Przestrzenie ekranów są wyłączone, więc okno pozostanie widoczne.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = W przestrzeni „{space}” na swoim ekranie. Okno będzie na nim widoczne.
+# Another window
+workspaces.preview.another-window = Inne okno
+# Applications: {list}
+workspaces.preview.applications = Aplikacje: {list}
+# Create the missing Spaces
+workspaces.preview.create = Utwórz brakujące przestrzenie
+# here
+workspaces.preview.here = tutaj
+# {n} missing
+# {n} missing
+workspaces.preview.missing[one] = Brakuje: {n}
+workspaces.preview.missing[few] = Brakuje: {n}
+workspaces.preview.missing[many] = Brakuje: {n}
+# Not found on this computer
+workspaces.preview.not-found = Nie znaleziono na tym komputerze
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = Aplikacje uruchomią się bez dokumentów i pozostaną otwarte po cofnięciu operacji.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = Jeszcze niczego nie przeniesiono.
+# Already open: {window}
+workspaces.preview.open = Już otwarte: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[one] = Już otwarte: {n}
+workspaces.preview.open-already[few] = Już otwarte: {n}
+workspaces.preview.open-already[many] = Już otwarte: {n}
+# Take windows out of other groups
+workspaces.preview.regroup = Odłącz okna od innych grup
+# Restore
+workspaces.preview.restore = Przywróć
+# {space}, which is missing
+workspaces.preview.space-missing = {space} (brak)
+# {space} (new)
+workspaces.preview.space-new = {space} (nowa)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[one] = Do utworzenia: {n} przestrzeń
+workspaces.preview.spaces[few] = Do utworzenia: {n} przestrzenie
+workspaces.preview.spaces[many] = Do utworzenia: {n} przestrzeni
+# Start the missing applications
+workspaces.preview.start = Uruchom brakujące aplikacje
+# Start
+workspaces.preview.start-one = Uruchom
+# Restore “{name}”?
+workspaces.preview.title = Przywrócić „{name}”?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[one] = Do uruchomienia: {n}
+workspaces.preview.to-start[few] = Do uruchomienia: {n}
+workspaces.preview.to-start[many] = Do uruchomienia: {n}
+# Will start {application}
+workspaces.preview.will-start = Uruchomi się aplikacja {application}
+# Everything is in place.
+workspaces.progress.all-in-place = Wszystko jest na miejscu.
+# Applications
+workspaces.progress.applications = Aplikacje
+# {done} of {all} in place
+workspaces.progress.count = Na miejscu: {done} z {all}
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[one] = {n} uwaga
+workspaces.progress.problems[few] = {n} uwagi
+workspaces.progress.problems[many] = {n} uwag
+# {name} is restored
+workspaces.progress.restored = Przywrócono profil „{name}”
+# Restoring {name}…
+workspaces.progress.restoring = Przywracanie „{name}”…
+# Undo
+workspaces.progress.undo = Cofnij
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = Okna wrócą na poprzednie miejsca. Uruchomione aplikacje pozostaną otwarte.
+# Undoing…
+workspaces.progress.undoing = Cofanie…
+# Undone
+workspaces.progress.undone = Cofnięto
+# Rename
+workspaces.rename = Zmień nazwę
+# Restore…
+workspaces.restore-dots = Przywróć…
+# {count} of {all} active
+workspaces.rules.active = Aktywne: {count} z {all}
+# None: no window is ever grouped by itself.
+workspaces.rules.none = Brak reguł. Okna nie są grupowane automatycznie.
+# Paused
+workspaces.rules.paused = Wstrzymano
+# Save what is open…
+workspaces.save-dots = Zapisz otwarte okna…
+# current, {content}
+workspaces.save.current = bieżąca, {content}
+# Your windows do not move.
+workspaces.save.detail = Okna pozostaną na miejscu.
+# Save
+workspaces.save.do = Zapisz
+# Or a single group
+workspaces.save.group = Lub jedna grupa
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = Zapisywane są aplikacje, grupy, kolejność kart i położenie okien. Tytuły, dokumenty i adresy nie są zapisywane.
+# Whole Spaces
+workspaces.save.spaces = Całe przestrzenie
+# Save a workspace
+workspaces.save.title = Zapisz profil pracy
+# Put its windows back at once
+workspaces.shortcut.back = Od razu rozmieść okna
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = Tylko otwarte okna. Nie uruchamia aplikacji.
+# Open it
+workspaces.shortcut.open = Otwórz profil
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = Pokazuje, co zostanie przeniesione, uruchomione i utworzone, a następnie prosi o potwierdzenie.
+# Shortcuts
+workspaces.shortcuts = Skróty klawiaturowe
+# Space “{name}”
+workspaces.space.named = Przestrzeń „{name}”
+# Space without a name
+workspaces.space.unnamed = Przestrzeń bez nazwy
+# Split view: {count} tabs one above the other.
+workspaces.split.column = Widok podzielony. Kart w pionie: {count}.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = Widok podzielony. Kart w pionie: {count} z {all}. Pozostałych brakuje.
+# Split view: {count} tabs side by side.
+workspaces.split.row = Widok podzielony. Kart obok siebie: {count}.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = Widok podzielony. Kart obok siebie: {count} z {all}. Pozostałych brakuje.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = Brakuje zbyt wielu aplikacji do widoku podzielonego. Będzie widoczna tylko jedna karta.
+# Tab
+workspaces.tab = Karta
+# Tab in front
+workspaces.tab.active = Aktywna karta
+# Tab, visible beside the one in front
+workspaces.tab.visible = Karta widoczna obok aktywnej
+# Workspaces
+workspaces.title = Profile pracy
+# This workspace could not be read: {why}.
+workspaces.unreadable = Nie udało się odczytać profilu pracy: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[one] = Nie udało się odczytać {n} pliku. Pozostawiono go bez zmian.
+workspaces.unreadable-files[few] = Nie udało się odczytać {n} plików. Pozostawiono je bez zmian.
+workspaces.unreadable-files[many] = Nie udało się odczytać {n} plików. Pozostawiono je bez zmian.
+# Update from what is open
+workspaces.update = Aktualizuj na podstawie otwartych okien
+# Wherever you are
+workspaces.wherever = W dowolnej przestrzeni
+# Window alone
+workspaces.window = Osobne okno
+# Window alone, maximized
+workspaces.window.maximized = Osobne okno, zmaksymalizowane
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = Trwa przywracanie profilu pracy. Poczekaj na zakończenie lub anuluj operację.
+# Cancelled.
+restoring.cancelled = Anulowano.
+# {name}: in place
+restoring.in-place = {name}: na miejscu
+# needs administrator rights: start it yourself
+restoring.lost.administrator = wymaga uprawnień administratora, uruchom ręcznie
+# cancelled, its window may still open
+restoring.lost.cancelled = anulowano, ale okno może się jeszcze otworzyć
+# closed meanwhile
+restoring.lost.closed = w międzyczasie zamknięto okno
+# left out
+restoring.lost.left-out = pominięto
+# its Space does not exist
+restoring.lost.no-space = przestrzeń nie istnieje
+# started, but no new window in 30 seconds
+restoring.lost.no-window = uruchomiono, ale w ciągu 30 sekund nie pojawiło się nowe okno
+# could not be created
+restoring.lost.not-created = nie udało się utworzyć
+# not found on this computer
+restoring.lost.not-found = nie znaleziono na tym komputerze
+# not open
+restoring.lost.not-open = nie otwarto
+# already in another group
+restoring.lost.other-group = już w innej grupie
+# Windows could not start it
+restoring.lost.refused = system Windows nie mógł uruchomić aplikacji
+# not started by a test
+restoring.lost.test = aplikacja nie jest uruchamiana podczas testu
+# some windows could not be grouped
+restoring.not-grouped = nie udało się zgrupować niektórych okien
+# Windows did not move it to its Space
+restoring.not-moved = system Windows nie przeniósł okna do jego przestrzeni
+# its Space is missing
+restoring.own-space-missing = brakuje przestrzeni
+# Space “{space}” is missing
+restoring.space-missing = Brakuje przestrzeni „{space}”
+# {name}: starting…
+restoring.starting = {name}: uruchamianie…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: oczekiwanie na uruchomienie
+
+# Starting an application.
+# {name} joined
+launch.joined = Aplikacja „{name}” dołączyła do grupy
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = Aplikacja „{name}” wymaga uprawnień administratora. Uruchom ją ręcznie
+# {name} opened no new window
+launch.no-window = Aplikacja „{name}” nie otworzyła nowego okna
+# {name} is not started by a test
+launch.not-by-a-test = Test nie uruchamia aplikacji „{name}”
+# {name} was not found on this computer
+launch.not-found = Nie znaleziono aplikacji „{name}” na tym komputerze
+# {name} is not started: one thing at a time
+launch.one-at-a-time = Nie uruchomiono aplikacji „{name}”. Poczekaj na zakończenie poprzedniej operacji
+# Windows could not start {name}
+launch.refused = System Windows nie mógł uruchomić aplikacji „{name}”
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = Aplikacja „{name}” pokazała już otwarte okno. Wybierz „Dodaj otwarte okna”, aby przenieść je tutaj
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = Pozostaw osobno w przestrzeni
+# Put it in a group
+rules.action.group = Dodaj do grupy
+# Never touch this application
+rules.action.ignore = Zawsze pomijaj tę aplikację
+# Wins over the other rules.
+rules.action.ignore.detail = Ma pierwszeństwo przed pozostałymi regułami.
+# Apply before the previous one
+rules.before = Zastosuj przed poprzednią regułą
+# Enter or click to choose another application
+rules.choose-application = Naciśnij Enter lub kliknij, aby wybrać inną aplikację
+# Class {name}
+rules.class = Klasa {name}
+# Create this Space if it is missing
+rules.create-space = Utwórz tę przestrzeń, jeśli jej brakuje
+# Delete
+rules.delete = Usuń
+# They apply once, to windows that have just opened.
+rules.detail = Działają tylko raz, tuż po otwarciu okna.
+# Edit a rule
+rules.edit = Edytuj regułę
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = Działa pierwsza pasująca reguła. Reguła pomijająca aplikację ma zawsze pierwszeństwo.
+# Name of the group
+rules.group-name = Nazwa grupy
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Naciśnij Enter lub kliknij, aby zmienić. Grupa powstanie po otwarciu drugiego okna.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = Reguły zapisano w nowszej wersji TabSpace. Pozostawiono je bez zmian.
+# The rule above wins for the same windows.
+rules.loses-above = Dla tych samych okien pierwszeństwo ma reguła powyżej.
+# The rule below wins for the same windows.
+rules.loses-below = Dla tych samych okien pierwszeństwo ma reguła poniżej.
+# New rule
+rules.new = Nowa reguła
+# New rule…
+rules.new-dots = Nowa reguła…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = Nie ma teraz przestrzeni „{space}”. Okna pozostaną tam, gdzie się otworzą.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = Brak reguł. TabSpace nie grupuje okien automatycznie.
+# There is no active rule.
+rules.none-active = Brak aktywnych reguł.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = Reguła może dodawać nowe okna aplikacji do grupy o określonej nazwie, otwierać je we wskazanej przestrzeni lub wykluczać aplikację z pozostałych reguł. TabSpace zawsze pomija okna pełnoekranowe i dialogowe.
+# The rules could not be saved.
+rules.not-saved = Nie udało się zapisać reguł.
+# On
+rules.on = Włączona
+# On the Space
+rules.on-space = W przestrzeni
+# Only for this kind of window
+rules.only-class = Tylko dla tego typu okien
+# Open it first if it is not in the list.
+rules.open-first = Jeśli aplikacji nie ma na liście, najpierw ją otwórz.
+# Pause all the rules until TabSpace restarts
+rules.pause = Wstrzymaj wszystkie reguły do ponownego uruchomienia TabSpace
+# Placed by the rule “{name}”
+rules.placed-by = Położenie określa reguła „{name}”
+# Save the rule
+rules.save = Zapisz regułę
+# Say what it does.
+rules.say = Opisz działanie reguły.
+# New {application} windows open
+rules.sentence.alone = Otwierają się nowe okna aplikacji {application}
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = Nowe okna aplikacji {application} otwierają się w przestrzeni „{space}”
+# New {application} windows join the group “{group}”
+rules.sentence.group = Nowe okna aplikacji {application} trafiają do grupy „{group}”
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = Nowe okna aplikacji {application} trafiają do grupy „{group}” w przestrzeni „{space}”
+# {application} windows are left alone
+rules.sentence.ignore = Okna aplikacji {application} są pomijane
+# Then
+rules.then = Następnie
+# Automatic rules
+rules.title = Reguły automatyczne
+# When a window opens in
+rules.when = Po otwarciu okna w aplikacji
+# Where it opens
+rules.where-it-opens = Miejsce otwarcia okna
+# Which application?
+rules.which-application = Która aplikacja?
+# Wins over the rule above, about the same windows.
+rules.wins-above = Dla tych samych okien ta reguła ma pierwszeństwo przed regułą powyżej.
+# Wins over the rule below, about the same windows.
+rules.wins-below = Dla tych samych okien ta reguła ma pierwszeństwo przed regułą poniżej.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = Lewy dolny narożnik
+# Bottom right corner
+inputs.corner.bottom-right = Prawy dolny narożnik
+# Top left corner
+inputs.corner.top-left = Lewy górny narożnik
+# Top right corner
+inputs.corner.top-right = Prawy górny narożnik
+# Time to rest there:
+inputs.corners.delay = Czas zatrzymania wskaźnika:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = Nie działa podczas przeciągania ani nad grą lub filmem.
+# Corners of the screen
+inputs.corners.head = Narożniki ekranu
+# The pointer rests in a corner
+inputs.corners.toggle = Po zatrzymaniu wskaźnika w narożniku
+# Long
+inputs.delay.long = Długi
+# Normal
+inputs.delay.normal = Normalny
+# Short
+inputs.delay.short = Krótki
+# Very long
+inputs.delay.very-long = Bardzo długi
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = Polecenia wywoływane myszą. Domyślnie wszystkie są wyłączone.
+# This direction does nothing.
+inputs.direction-free = Do tego kierunku nie przypisano działania.
+# Long
+inputs.distance.long = Długa
+# Normal
+inputs.distance.normal = Normalna
+# Short
+inputs.distance.short = Krótka
+# The window under the pointer does not scroll then.
+inputs.edges.detail = Zawartość okna pod wskaźnikiem nie będzie wtedy przewijana.
+# Edges of the screen
+inputs.edges.head = Krawędzie ekranu
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = Przy obracaniu kółka myszy na krawędzi ekranu
+# Move down
+inputs.gesture.down = Ruch w dół
+# Move left
+inputs.gesture.left = Ruch w lewo
+# Move right
+inputs.gesture.right = Ruch w prawo
+# Move up
+inputs.gesture.up = Ruch w górę
+# Choose the keys to hold…
+inputs.gestures.choose-keys = Wybierz klawisze do przytrzymania…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = Przytrzymaj klawisze, przesuń mysz i zwolnij klawisze. Esc anuluje gest.
+# Gestures
+inputs.gestures.head = Gesty
+# Keys to hold
+inputs.gestures.keys = Klawisze do przytrzymania
+# Length of the movement:
+inputs.gestures.length = Długość ruchu:
+# Nothing
+inputs.hold.nothing = Brak
+# Keys to hold:
+inputs.keys-to-hold = Przytrzymaj:
+# {count} ms
+inputs.milliseconds = {count} ms
+# No corner, edge or gesture is in use.
+inputs.none-in-use = Nie używasz żadnego narożnika, krawędzi ani gestu.
+# Now
+inputs.now = Teraz
+# Keyboard shortcuts…
+inputs.open-shortcuts = Skróty klawiaturowe…
+# Everything here is paused.
+inputs.paused = Wszystkie działania na tej stronie są wstrzymane.
+# {count} pixels
+inputs.pixels = {count} px
+# Resume
+inputs.resume = Wznów
+# The corners, edges and gestures are paused.
+inputs.said.paused = Wstrzymano działanie narożników, krawędzi i gestów.
+# The corners, edges and gestures work again.
+inputs.said.resumed = Narożniki, krawędzie i gesty znów działają.
+# All of them
+inputs.screens.all = Wszystkie
+# Screens
+inputs.screens.head = Ekrany
+# Only the main one
+inputs.screens.main = Tylko główny
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = Na styku ekranów wskaźnik przechodzi swobodnie. Nie ma tam krawędzi ani narożnika.
+# Nothing
+inputs.starts-nothing = Brak
+# Starts nothing.
+inputs.starts-nothing-detail = Niczego nie uruchamia.
+# Corners, edges and gestures
+inputs.title = Narożniki, krawędzie i gesty
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = Dolna krawędź, kółko w dół
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = Dolna krawędź, kółko w górę
+# Left edge, wheel down
+inputs.wheel.left-down = Lewa krawędź, kółko w dół
+# Left edge, wheel up
+inputs.wheel.left-up = Lewa krawędź, kółko w górę
+# Right edge, wheel down
+inputs.wheel.right-down = Prawa krawędź, kółko w dół
+# Right edge, wheel up
+inputs.wheel.right-up = Prawa krawędź, kółko w górę
+# Top edge, wheel down
+inputs.wheel.top-down = Górna krawędź, kółko w dół
+# Top edge, wheel up
+inputs.wheel.top-up = Górna krawędź, kółko w górę
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = Nie działają, gdy aplikacja jest na pierwszym planie lub pod wskaźnikiem.
+# Corners
+quiet.corners.name = Narożniki
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[one] = Aplikacje z wyjątkami: {n}
+quiet.count[few] = Aplikacje z wyjątkami: {n}
+quiet.count[many] = Aplikacje z wyjątkami: {n}
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = Wyjątki dla skrótów, narożników, krawędzi i gestów. Okna tych aplikacji nadal można grupować.
+# It keeps the wheel for itself.
+quiet.edges.about = Aplikacja sama obsługuje kółko myszy.
+# Edges
+quiet.edges.name = Krawędzie
+# It receives the keys of the gestures itself.
+quiet.gestures.about = Aplikacja sama odbiera naciśnięcia klawiszy gestów.
+# Gestures
+quiet.gestures.name = Gesty
+# Applications
+quiet.head = Aplikacje
+# Leave this application alone by:
+quiet.leave-alone-by = Wyłącz dla tej aplikacji:
+# None is left alone.
+quiet.none = Brak wyjątków.
+# Applications left alone
+quiet.open = Aplikacje z wyjątkami
+# Receives everything
+quiet.receives-everything = Odbiera wszystkie zdarzenia
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = Gdy aplikacja jest aktywna, trafiają do niej wszystkie naciśnięcia klawiszy.
+# Shortcuts
+quiet.shortcuts.name = Skróty klawiaturowe
+# Applications left alone
+quiet.title = Aplikacje z wyjątkami
+# Without: {list}
+quiet.without = Wyłączono: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = Wszystkie skróty są wyłączone.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = Skróty teraz nie działają, bo aktywna aplikacja jest na liście wyjątków.
+# Ask each time
+shortcuts.ask-each-time = Pytaj za każdym razem
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = Otwiera paletę poleceń, aby umożliwić wybór
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = Powyższy skrót pyta o aplikację. Inny skrót możesz przypisać konkretnej aplikacji.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = Powyższy skrót pyta o opcję. Inny skrót możesz przypisać konkretnej opcji.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = Powyższy skrót pyta o grupę. Inny skrót możesz przypisać konkretnej grupie.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = Powyższy skrót pyta o numer karty. Inny skrót możesz przypisać konkretnemu numerowi.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = Powyższy skrót pyta o przestrzeń. Inny skrót możesz przypisać konkretnej przestrzeni.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = Powyższy skrót pyta o kartę. Inny skrót możesz przypisać konkretnej karcie.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = Powyższy skrót pyta o profil pracy. Inny skrót możesz przypisać konkretnemu profilowi.
+# Choose an application…
+shortcuts.choose.application = Wybierz aplikację…
+# Choose a choice…
+shortcuts.choose.choice = Wybierz opcję…
+# Choose a group…
+shortcuts.choose.group = Wybierz grupę…
+# Choose a tab number…
+shortcuts.choose.place = Wybierz numer karty…
+# Choose a Space…
+shortcuts.choose.space = Wybierz przestrzeń…
+# Choose a tab…
+shortcuts.choose.tab = Wybierz kartę…
+# Choose a workspace…
+shortcuts.choose.workspace = Wybierz profil pracy…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = To polecenie zamyka okna. Wybierz skrót, który trudno nacisnąć przypadkiem.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = Możesz użyć tylko liter, cyfr, strzałek, klawiszy od F1 do F24, Tab, Space, Enter i klawiszy nad strzałkami.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Przytrzymaj jednocześnie Ctrl, Alt lub klawisz Windows.
+# All
+shortcuts.filter.all = Wszystkie
+# Problems ({count})
+shortcuts.filter.problems = Problemy ({count})
+# With keys
+shortcuts.filter.with = Ze skrótem
+# Without
+shortcuts.filter.without = Bez skrótu
+# For one application only
+shortcuts.for-one.application = Dla jednej aplikacji
+# For one choice only
+shortcuts.for-one.choice = Dla jednej opcji
+# For one group only
+shortcuts.for-one.group = Dla jednej grupy
+# For one tab number only
+shortcuts.for-one.place = Dla jednego numeru karty
+# For one Space only
+shortcuts.for-one.space = Dla jednej przestrzeni
+# For one tab only
+shortcuts.for-one.tab = Dla jednej karty
+# For one workspace only
+shortcuts.for-one.workspace = Dla jednego profilu pracy
+# Hold for a mouse gesture
+shortcuts.gesture-hold = Przytrzymaj, aby wykonać gest myszą
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = Przytrzymaj te klawisze podczas przesuwania myszy, aby wykonać gest.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[one] = Przypisano: {n}. Niedostępne: {bad}.
+shortcuts.given[few] = Przypisano: {n}. Niedostępne: {bad}.
+shortcuts.given[many] = Przypisano: {n}. Niedostępne: {bad}.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = Po ponownym uruchomieniu TabSpace odnajdzie grupę nawet pod inną nazwą, o ile zostanie przywrócona.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[one] = Aktywne w całym systemie Windows: {n}.
+shortcuts.in-use[few] = Aktywne w całym systemie Windows: {n}.
+shortcuts.in-use[many] = Aktywne w całym systemie Windows: {n}.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = Przechwycono klawiaturę. Być może ten skrót jest zarezerwowany przez system Windows.
+# Nothing else has them.
+shortcuts.new.free = Skrót jest wolny.
+# New keys: {keys}
+shortcuts.new.keys = Nowy skrót: {keys}
+# Give them to this one
+shortcuts.new.move = Przypisz do tego polecenia
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = Wiele aplikacji używa takich skrótów. Po przypisaniu tego skrótu nie będą go już otrzymywać.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = Inny program używa tego skrótu. Tutaj zadziała dopiero wtedy, gdy program go zwolni.
+# These are the present ones.
+shortcuts.new.same = To bieżący skrót.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = Skrót jest teraz przypisany do polecenia „{name}”. Po zmianie polecenie pozostanie bez skrótu.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = Na tej klawiaturze AltGr z tym klawiszem daje znak „{character}”. Po zmianie nie będzie można go wpisać.
+# Use these keys
+shortcuts.new.use = Użyj tego skrótu
+# Use them anyway
+shortcuts.new.use-anyway = Użyj mimo to
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = System Windows zastrzega ten skrót: {why}. Wybierz inny.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = System Windows co pewien czas dodaje skróty z klawiszem Windows. Ten skrót może przestać działać.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = Teraz nie ma nic do wyboru.
+# Enter or click to press new keys
+shortcuts.one.change = Naciśnij Enter lub kliknij, aby wprowadzić nowy skrót
+# Default: {keys}
+shortcuts.one.default = Domyślnie: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Esc zachowuje bieżący skrót.
+# Shortcut
+shortcuts.one.head = Skrót klawiaturowy
+# None
+shortcuts.one.none = Brak
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = Skrót działa w każdej aplikacji i przejmuje go TabSpace. TabSpace nie rozpoznaje skrótów, których aplikacje używają wewnętrznie.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = Jeśli nic się tu nie dzieje, skrót jest zajęty przez system Windows lub inny program.
+# Press the new keys
+shortcuts.one.press = Naciśnij nową kombinację klawiszy
+# Press the keys with a digit
+shortcuts.one.press-with-digit = Naciśnij klawisze razem z cyfrą
+# Remove
+shortcuts.one.remove = Usuń
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = Przenosi tylko otwarte okna. Aby uruchomić aplikacje, użyj polecenia „{command}”.
+# Corners, edges, gestures…
+shortcuts.open-inputs = Narożniki, krawędzie i gesty…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = Naciśnij klawisze wraz z cyfrą od 1 do 9.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = Polecenie „{name}” ma ten sam skrót
+# This Space was removed
+shortcuts.problem.space-removed = Ta przestrzeń została usunięta
+# Another program has these keys
+shortcuts.problem.taken = Inny program używa tego skrótu
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = Ten profil pracy został usunięty
+# What you changed for the commands is lost.
+shortcuts.reset.detail = Zmiany skrótów przypisanych do poleceń zostaną utracone.
+# Restore the defaults
+shortcuts.reset.do = Przywróć domyślne
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = Skróty do konkretnych przestrzeni, grup, kart i profili pracy pozostaną bez zmian.
+# Every command already has its default.
+shortcuts.reset.nothing = Wszystkie polecenia mają już domyślne skróty.
+# Restore the default shortcuts?
+shortcuts.reset.title = Przywrócić domyślne skróty?
+# Restore the defaults…
+shortcuts.restore-defaults = Przywróć domyślne…
+# Type to find a command or keys
+shortcuts.search = Wpisz polecenie lub skrót, aby wyszukać
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = Przejdź do kart od 1 do 9
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = Przytrzymaj klawisze i naciśnij cyfrę, aby przejść do karty o tym numerze.
+# a group that is not open
+shortcuts.target.closed-group = zamknięta grupa
+# a Space that is gone
+shortcuts.target.gone-space = usunięta przestrzeń
+# tab {number}
+shortcuts.target.tab = karta {number}
+# {tab} in {group}
+shortcuts.target.tab-in = „{tab}” w grupie „{group}”
+# Tab {number}
+shortcuts.target.tab-title = Karta {number}
+# Keyboard shortcuts
+shortcuts.title = Skróty klawiaturowe
+# Shortcuts work
+shortcuts.toggle = Włącz skróty
+# Shortcuts already taken by another program
+shortcuts.warn.taken = Skróty zajęte przez inne programy
+# Shortcuts given twice
+shortcuts.warn.twice = Powtórzone skróty
+# they capture the screen
+shortcuts.windows.capture = zrzut ekranu
+# they change of desktop
+shortcuts.windows.change-desktop = zmiana pulpitu
+# they open the clipboard
+shortcuts.windows.clipboard = otwieranie schowka
+# they close a window
+shortcuts.windows.close = zamykanie okna
+# it is the key of the debuggers
+shortcuts.windows.debuggers = klawisz debugera
+# they show the desktops
+shortcuts.windows.desktops = wyświetlanie pulpitów
+# they open the files
+shortcuts.windows.files = otwieranie plików
+# they go through the windows
+shortcuts.windows.go-through = przełączanie okien
+# they change the language of the keyboard
+shortcuts.windows.keyboard = zmiana języka klawiatury
+# they lock the computer
+shortcuts.windows.lock = blokowanie komputera
+# they open a menu of Windows
+shortcuts.windows.menu = otwieranie menu systemu Windows
+# they minimize the windows
+shortcuts.windows.minimize = minimalizowanie okien
+# they create a desktop
+shortcuts.windows.new-desktop = tworzenie pulpitu
+# they open the notifications
+shortcuts.windows.notifications = otwieranie powiadomień
+# they move a window to another screen
+shortcuts.windows.other-screen = przenoszenie okna na inny ekran
+# they place a window
+shortcuts.windows.place = rozmieszczanie okna
+# they open its quick settings
+shortcuts.windows.quick-settings = otwieranie szybkich ustawień
+# they run a program
+shortcuts.windows.run = uruchamianie programu
+# they choose the screens
+shortcuts.windows.screens = wybór ekranów
+# they search
+shortcuts.windows.search = wyszukiwanie
+# they open its security screen
+shortcuts.windows.security = otwieranie ekranu zabezpieczeń
+# they open its settings
+shortcuts.windows.settings = otwieranie ustawień systemu Windows
+# they show the desktop
+shortcuts.windows.show-desktop = wyświetlanie pulpitu
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = otwieranie aplikacji z paska zadań
+# they open the menu of a window
+shortcuts.windows.window-menu = otwieranie menu okna
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = W grach, podczas oglądania filmu, pracy na innym komputerze lub w programie o wyższych uprawnieniach niż TabSpace skrót obsługuje system Windows.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = Po wyłączeniu tej opcji skrót Alt+Tab obsługuje system Windows.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = System Windows nie zezwolił na zmianę i nadal obsługuje Alt+Tab.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab otwiera przełącznik TabSpace
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = Jak przełączać grupy i które funkcje systemu Windows przekazać do TabSpace.
+# Give everything back to Windows
+integration.give-back = Oddaj sterowanie systemowi Windows
+# Applications left alone…
+integration.open-quiet = Aplikacje z wyjątkami…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = System Windows znów obsługuje Alt+Tab, pasek zadań i przestrzenie.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = System Windows znów obsługuje Alt+Tab.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Alt+Tab przełącza teraz grupy.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = Każde okno znów ma własny przycisk na pasku zadań.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = Każda grupa ma jeden przycisk na pasku zadań.
+# Spaces of the screens
+integration.screens.head = Przestrzenie ekranów
+# Each screen has its own
+integration.screens.on = Każdy ekran ma własne
+# Every Space
+integration.switcher.every-space = Wszystkie przestrzenie
+# Switcher
+integration.switcher.head = Przełącznik
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = Grupy i okna, począwszy od ostatnio używanych. Działa niezależnie od ustawień poniżej.
+# Live previews
+integration.switcher.previews = Podgląd na żywo
+# Off, only the icons are shown.
+integration.switcher.previews-detail = Po wyłączeniu tej opcji widać tylko ikony.
+# Shortcut of the switcher
+integration.switcher.shortcut = Skrót przełącznika
+# Show the groups and windows of:
+integration.switcher.show = Zakres wyświetlanych grup i okien:
+# This Space
+integration.switcher.this-space = Ta przestrzeń
+# Taskbar
+integration.taskbar.head = Pasek zadań
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = System Windows łączy okna grupy w jeden przycisk. Kliknij go, aby zobaczyć wszystkie okna i wybrać jedno z nich. Przypięte przyciski pozostają bez zmian. Ustawienie dla jednej grupy możesz zmienić w menu karty.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = Po wyłączeniu tej opcji każde okno ma własny przycisk, jak bez TabSpace.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = Nie udało się połączyć niektórych okien. Zachowały własne przyciski.
+# One button for each group
+integration.taskbar.toggle = Jeden przycisk na grupę
+# Switcher and Windows
+integration.title = Przełącznik i Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = Zmiana działa od razu. Nieprzetłumaczone teksty pozostaną w języku angielskim.
+# Draft
+language.draft = Wersja robocza
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = Pliki językowe znajdują się w folderze „locales” obok programu. Instrukcje dodawania języka znajdziesz w TRANSLATING.md.
+# {percent} % translated
+language.incomplete = Przetłumaczono: {percent}%
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[one] = Błąd w {n} wierszu. Wyświetlono tekst angielski
+language.problems[few] = Błędy w {n} wierszach. Wyświetlono tekst angielski
+language.problems[many] = Błędy w {n} wierszach. Wyświetlono tekst angielski
+# Look for languages again
+language.reload = Wyszukaj języki ponownie
+# Same as Windows
+language.system = Jak w systemie Windows
+# Now: {name}
+language.system.detail = Teraz: {name}
+# Language
+language.title = Język
+# Cannot be used: {why}
+language.unusable = Niedostępne: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = Nie udało się zapisać ustawień.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = Ochrona przed awariami jest wyłączona. Uruchom TabSpace ponownie.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = Nie udało się zapisać dziennika odzyskiwania. Grupa pozostała na miejscu.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = Nie udało się zapisać dziennika odzyskiwania. Nie zmieniono żadnego okna.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = Nie udało się zapisać dziennika odzyskiwania. Niektóre okna pozostają widoczne.
+# {n} window returned
+# {n} windows returned
+recovery.returned[one] = Przywrócono {n} okno
+recovery.returned[few] = Przywrócono {n} okna
+recovery.returned[many] = Przywrócono {n} okien
+
+# Names of applications.
+# Store application
+applications.store = Aplikacja ze sklepu Microsoft Store
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = Odpowiedz na pytanie w oknie TabSpace.
+# It can run now.
+cli.available = Można teraz wykonać polecenie.
+# Done.
+cli.done = Gotowe.
+# Done, but Windows kept another window in front.
+cli.done-behind = Gotowe, ale system Windows pozostawił inne okno na pierwszym planie.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = Po command podaj podpolecenie: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = Po --group podaj nazwę grupy.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = Po language podaj podpolecenie: list, check FILE, new CODE FORMS NAME. Zobacz TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = Po {noun} list nie podawaj dodatkowych argumentów.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = Polecenie {command} wymaga wskazania celu ({target}). Podaj nazwę lub numer na liście.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = Po {noun} podaj podpolecenie: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = Nie ma kategorii {of}. Dostępne kategorie: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = Nie ma elementu o takim identyfikatorze.
+# There is no option {option}.
+cli.error.no-option = Nie ma opcji {option}.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = Nie ma tu elementu o nazwie „{given}”. Sprawdź listę.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = Nie podano polecenia. Zobacz tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = Polecenie {command} wymaga numeru od 1 wzwyż.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = Liczba elementów o nazwie „{given}”: {count}. Podaj numer lub identyfikator z listy.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = Polecenie {command} nie przyjmuje argumentów. Usuń „{given}”.
+# --titles goes with: tabs list.
+cli.error.titles = Opcja --titles działa z tabs list.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = Nie ma polecenia {name}. Zobacz tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = Nie ma polecenia {name}. Czy chodziło o {near}? Zobacz tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = Jedno ze słów zawiera znak, którego nie można wpisać.
+# {command} takes one of these words: {words}.
+cli.error.words = Polecenie {command} przyjmuje jedno z tych słów: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = Nieprawidłowy kod języka „{code}”. Przykładowe kody: fr, pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = Nieznana reguła liczby mnogiej „{forms}”. Dostępne reguły: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = Przetłumaczono {done} z {all} tekstów ({percent}%).
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = Wszystkie teksty są przetłumaczone. Po ponownym sprawdzeniu ustaw @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = Plik {file} już istnieje. Pozostawiono go bez zmian.
+# line {line}: {problem}
+cli.language.line = wiersz {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[one] = Brakuje {n} tekstu. Wyświetlana jest wersja angielska.
+cli.language.missing[few] = Brakuje {n} tekstów. Wyświetlana jest wersja angielska.
+cli.language.missing[many] = Brakuje {n} tekstów. Wyświetlana jest wersja angielska.
+# The file says it is complete, and is not.
+cli.language.not-complete = Plik oznaczono jako ukończony, ale tłumaczenie jest niepełne.
+# Nothing is wrong.
+cli.language.nothing-wrong = Nie znaleziono błędów.
+# {file} is ready to be translated.
+cli.language.written = Plik {file} jest gotowy do tłumaczenia.
+# a group in use
+cli.needs.group = aktywna grupa
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = aktywna grupa i pulpity wirtualne systemu Windows
+# the virtual desktops of Windows
+cli.needs.spaces = pulpity wirtualne systemu Windows
+# several tabs chosen in the group in use
+cli.needs.tabs = kilka zaznaczonych kart w aktywnej grupie
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace nie odpowiada. Żądanie może jeszcze zostać wykonane.
+# This is not one of the choices.
+cli.not-a-choice = Nie ma takiej opcji do wyboru.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace nie działa. Najpierw uruchom program.
+# Started. It goes on by itself.
+cli.started = Uruchomiono. Operacja będzie kontynuowana automatycznie.
+# This is too long.
+cli.too-long = Wartość jest za długa.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = To polecenie zamyka okna. Dodaj --yes, aby potwierdzić.
+# Usage: {example}
+cli.usage = Użycie: {example}
+# whether it could run now, and why not
+cli.usage.command-check = czy można teraz wykonać polecenie i co ewentualnie w tym przeszkadza
+# one command: what it does, needs and is given
+cli.usage.command-help = działanie, wymagania i argumenty jednego polecenia
+# every command
+cli.usage.command-list = wszystkie polecenia
+# runs it
+cli.usage.command-run = wykonuje polecenie
+# acts on this group instead of the one in use
+cli.usage.group = działa na wskazanej grupie zamiast na aktywnej
+# groups of every Space
+cli.usage.groups-list = grupy ze wszystkich przestrzeni
+# answer for a program
+cli.usage.json = odpowiedź dla programu
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = błędy i braki w pliku językowym. Zobacz TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = znalezione języki interfejsu
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = tworzy plik do tłumaczenia, np. language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = Ten program nigdy nie uruchamia TabSpace.
+# Options
+cli.usage.options = Opcje
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = Kody wyjścia: 0 — gotowe, 1 — odmowa, 2 — błąd składni, 3 — TabSpace nie działa, 4 — brak odpowiedzi, 5 — brakuje --yes.
+# short for: {command}
+cli.usage.short-for = skrót polecenia {command}
+# Spaces of this screen
+cli.usage.spaces-list = przestrzenie tego ekranu
+# tabs of every group
+cli.usage.tabs-list = karty wszystkich grup
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = Cel to nazwa, numer na liście lub przedrostek id: z identyfikatorem z listy.
+# with tabs list: titles of the windows too
+cli.usage.titles = z tabs list pokazuje też tytuły okien
+# saved workspaces
+cli.usage.workspaces-list = zapisane profile pracy
+# confirms a command that closes something
+cli.usage.yes = potwierdza polecenie zamknięcia

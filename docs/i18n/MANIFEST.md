@@ -57,6 +57,15 @@ capitals included.
 | Korean | `ko same 한국어` | another font; particles that depend on the word before `{name}`: write around them |
 | Dutch | `nl one Nederlands` | long words |
 | Traditional Chinese (Taiwan) | `zh-TW same 繁體中文` | Windows terminology in Taiwan, full-width punctuation, font fallback |
+| Russian | `ru slavic Русский` | one, few and many, including 11–14 and 21–24 |
+| Polish | `pl polish Polski` | only 1 is singular, 22–24 differ from 12–14 |
+| Turkish | `tr one Türkçe` | dotted and dotless I, suffixes after names and numbers |
+| Italian | `it one Italiano` | articles, gender agreement and long labels |
+| Vietnamese | `vi same Tiếng Việt` | diacritics and short labels |
+| Indonesian | `id same Bahasa Indonesia` | invariant counts and concise action labels |
+| Ukrainian | `uk slavic Українська` | case after numerals, especially 11–14 and 21–24 |
+| Thai | `th same ไทย` | word boundaries, combining marks and line wrapping |
+| Hindi | `hi zero-one हिन्दी` | 0 is singular; signs above and below the letters, genders of the borrowed words |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 

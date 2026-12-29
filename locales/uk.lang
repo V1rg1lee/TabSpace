@@ -1,0 +1,2674 @@
+# Українська. How to translate: TRANSLATING.md
+@format = 1
+@code = uk
+@name = Українська
+@plural = slavic
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = Назад
+# Cancel
+common.cancel = Скасувати
+# Enter or click to change it
+common.click-to-change = Щоб змінити, натисніть Enter або клацніть
+# Close
+common.close = Закрити
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = Назва
+# None
+common.none = Немає
+# Nothing found
+common.nothing-found = Нічого не знайдено
+# Nothing matches.
+common.nothing-matches = Немає збігів.
+# Off
+common.off = Вимкнено
+# Open an application first if it is not in the list.
+common.open-first = Якщо програми немає в списку, спочатку відкрийте її.
+# off
+common.spoken.off = вимкнено
+# on
+common.spoken.on = увімкнено
+# There is none.
+common.there-is-none = Немає жодного елемента.
+# Try again
+common.try-again = Спробувати ще раз
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = Вибрати програму…
+# Add open windows…
+menu.add-open-windows = Додати відкриті вікна…
+# Allow {application} again
+menu.allow-again = Знову дозволити {application}
+# Animations
+menu.animations = Анімація
+# At startup, send groups back to their Space
+menu.back-to-spaces = Під час запуску повертати групи до їхніх просторів
+# Tab bars
+menu.bars = Панелі вкладок
+# Close several windows
+menu.close-several = Закрити кілька вікон
+# The tabs above
+menu.close.above = Вкладки вище
+# The tabs below
+menu.close.below = Вкладки нижче
+# The tabs to the left
+menu.close.left = Вкладки ліворуч
+# The other tabs
+menu.close.others = Інші вкладки
+# The tabs to the right
+menu.close.right = Вкладки праворуч
+# Excluded applications
+menu.excluded = Виключені програми
+# None. Right-click a tab to add one.
+menu.excluded-none = Список порожній. Щоб додати програму, клацніть вкладку правою кнопкою миші.
+# Go with a group moved to another Space
+menu.follow-group = Переходити разом із групою до іншого простору
+# Add windows to the group…
+menu.group.add-windows = Додати вікна до групи…
+# Dissolve the group
+menu.group.dissolve = Розгрупувати вікна
+# Look of the group
+menu.group.look = Вигляд групи
+# Merge the group into
+menu.group.merge = Об’єднати з групою
+# Name the group…
+menu.group.name = Назвати групу…
+# Keep the group on top
+menu.group.on-top = Показувати групу поверх усіх вікон
+# Open in the group
+menu.group.open-in = Відкрити в групі
+# Rename the group…
+menu.group.rename = Перейменувати групу…
+# Sort the tabs
+menu.group.sort = Упорядкувати вкладки
+# Move the group to Space
+menu.group.to-space = Перемістити групу до простору
+# Corners, edges and gestures…
+menu.inputs = Кути, краї та жести…
+# Switcher and Windows…
+menu.integration = Перемикач і Windows…
+# Language…
+menu.language = Мова…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = Нова група
+# New group with other windows…
+menu.move.new-group-with = Створити групу з іншими вікнами…
+# New Space
+menu.move.new-space = Новий простір
+# Space
+menu.move.space = Простір
+# Never group {application}
+menu.never-group = Ніколи не групувати вікна {application}
+# New group…
+menu.new-group = Нова група…
+# Virtual desktops do not respond
+menu.no-answer = Віртуальні робочі столи не відповідають
+# One button in the taskbar
+menu.one-taskbar-button = Одна кнопка на панелі завдань
+# Open a new window of
+menu.open-new-window-of = Відкрити нове вікно програми
+# Pause the automatic rules
+menu.pause-rules = Призупинити автоматичні правила
+# Preview tabs under the pointer
+menu.previews = Попередній перегляд вкладок під вказівником
+# Restore everything and quit
+menu.quit = Відновити все й вийти
+# At startup, restore groups
+menu.regroup = Відновлювати групи під час запуску
+# With the same applications
+menu.regroup.applications = З тими самими програмами
+# Never
+menu.regroup.never = Ніколи
+# Only if the windows are still open
+menu.regroup.same-windows = Лише якщо вікна досі відкриті
+# Restore the last dissolved group
+menu.restore-dissolved = Відновити останню розформовану групу
+# Automatic rules…
+menu.rules = Автоматичні правила…
+# Spaces of the screens…
+menu.screen-spaces = Простори екранів…
+# On the screen of the active window
+menu.screen.active = На екрані з активним вікном
+# On the screen of the pointer
+menu.screen.pointer = На екрані з вказівником
+# Keyboard shortcuts…
+menu.shortcuts = Сполучення клавіш…
+# Show every window of the Spaces
+menu.show-every-window = Показати всі вікна з усіх просторів
+# Spaces…
+menu.spaces = Простори…
+# Spaces
+menu.spaces-options = Простори
+# Split view
+menu.split = Розділений перегляд
+# Side by side
+menu.split.across = Поруч
+# Side by side with
+menu.split.across-with = Поруч із
+# Show one tab at a time
+menu.split.close = Показувати по одній вкладці
+# One above the other
+menu.split.down = Одна над одною
+# Same size for all
+menu.split.equal = Зрівняти розміри областей
+# Expand the pane in use
+menu.split.expand = Розгорнути активну область
+# Hide this pane
+menu.split.hide-pane = Приховати цю область
+# Show another tab beside
+menu.split.show-beside = Показати поруч іншу вкладку
+# Show this tab too
+menu.split.show-too = Показати й цю вкладку
+# Swap the panes
+menu.split.swap = Поміняти області місцями
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[one] = Розташувати {n} вкладку в ряд
+menu.split.these-across[few] = Показати {n} вкладки поруч
+menu.split.these-across[many] = Показати {n} вкладок поруч
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[one] = Розташувати {n} вкладку в стовпець
+menu.split.these-down[few] = Показати {n} вкладки одну над одною
+menu.split.these-down[many] = Показати {n} вкладок одну над одною
+# With {tab}:
+menu.split.with = Із вкладкою «{tab}»:
+# Start with Windows
+menu.startup = Запускати разом із Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Запуск разом із Windows вимкнено в настройках Windows
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows не дозволила змінити параметри автозапуску.
+# Stop waiting for missing windows
+menu.stop-waiting = Не чекати на відсутні вікна
+# Switcher…
+menu.switcher = Перемикач…
+# Close this window
+# Close these {n} windows
+menu.tab.close[one] = Закрити {n} вікно
+menu.tab.close[few] = Закрити {n} вікна
+menu.tab.close[many] = Закрити {n} вікон
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[one] = Відокремити {n} вікно
+menu.tab.detach[few] = Відокремити {n} вікна
+menu.tab.detach[many] = Відокремити {n} вікон
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[one] = Перемістити {n} вкладку до
+menu.tab.move-to[few] = Перемістити {n} вкладки до
+menu.tab.move-to[many] = Перемістити {n} вкладок до
+# Name this tab…
+menu.tab.name = Назвати цю вкладку…
+# Show the title of the window again
+menu.tab.own-title = Знову показувати заголовок вікна
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[one] = Закріпити {n} вкладку
+menu.tab.pin[few] = Закріпити {n} вкладки
+menu.tab.pin[many] = Закріпити {n} вкладок
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[one] = Відкріпити {n} вкладку
+menu.tab.unpin[few] = Відкріпити {n} вкладки
+menu.tab.unpin[many] = Відкріпити {n} вкладок
+# All the tabs of {application}
+menu.tabs-of = Усі вкладки {application}
+# Theme
+menu.theme = Тема
+# Dark
+menu.theme.dark = Темна
+# Light
+menu.theme.light = Світла
+# Same as Windows
+menu.theme.system = Як у Windows
+# this application
+menu.this-application = ця програма
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = Використовувати сполучення клавіш
+# Applications of the workspaces
+menu.workspace-applications = Програми робочих середовищ
+# Workspaces…
+menu.workspaces = Робочі середовища…
+# After the last tab, go to the first
+menu.wrap = Після останньої вкладки переходити до першої
+
+# Look of the tab bars.
+# Color
+look.color = Колір
+# None
+look.color.none = Без кольору
+# Close button
+look.cross = Кнопка закриття
+# On the active tab and under the pointer
+look.cross.active = На активній вкладці й під вказівником
+# Under the pointer only
+look.cross.hover = Лише під вказівником
+# Never
+look.cross.never = Ніколи
+# Hide the bar
+look.hide = Приховувати панель
+# Hide until the pointer comes
+look.hide-until-pointer = Приховувати до наведення вказівника
+# Until the pointer comes
+look.hide.always = До наведення вказівника
+# Never
+look.hide.never = Ніколи
+# Icon
+look.icon = Піктограма
+# The application in front
+look.icon.active = Програма на передньому плані
+# Choose a file…
+look.icon.file = Вибрати файл…
+# None
+look.icon.none = Без піктограми
+# Same as the other bars
+look.same = Як на інших панелях
+# Place of the bar
+look.side = Розташування панелі
+# At the bottom
+look.side.bottom = Унизу
+# On the left
+look.side.left = Ліворуч
+# On the right
+look.side.right = Праворуч
+# On top
+look.side.top = Угорі
+# Size of the bar
+look.size = Розмір панелі
+# Compact
+look.size.compact = Компактний
+# Icons only
+look.size.icons = Лише піктограми
+# Normal
+look.size.normal = Звичайний
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = Наступна вкладка
+# Goes to the tab on the right, or below.
+command.tabs.next.about = Перейти до вкладки праворуч або нижче.
+# switch forward
+command.tabs.next.words = перемкнути вперед
+# Previous tab
+command.tabs.previous.title = Попередня вкладка
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = Перейти до вкладки ліворуч або вище.
+# switch back
+command.tabs.previous.words = перемкнути назад
+# Last used tab
+command.tabs.last-used.title = Остання використана вкладка
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = Повернутися до вкладки, з якою ви працювали перед цією.
+# recent toggle
+command.tabs.last-used.words = нещодавня перемкнути
+# Go to tab number
+command.tabs.go-to.title = Перейти до вкладки за номером
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = Відкрити вкладку цієї групи за її порядковим номером.
+# index position
+command.tabs.go-to.words = індекс позиція
+# Go to a tab
+command.tabs.activate.title = Перейти до вкладки
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = Перейти до вкладки в будь-якій групі й будь-якому просторі.
+# find window switch
+command.tabs.activate.words = знайти вікно перемкнути
+# Move the tab right
+command.tabs.move-right.title = Перемістити вкладку праворуч
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = Поміняти вкладку місцями з наступною.
+# reorder down
+command.tabs.move-right.words = порядок униз
+# Move the tab left
+command.tabs.move-left.title = Перемістити вкладку ліворуч
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = Поміняти вкладку місцями з попередньою.
+# reorder up
+command.tabs.move-left.words = порядок угору
+# List the tabs
+command.tabs.show-list.title = Список вкладок
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = Відкрити список вкладок цієї групи.
+# menu all
+command.tabs.show-list.words = меню усі
+# Menu of the tab
+command.tabs.show-menu.title = Меню вкладки
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = Відкрити меню активної вкладки.
+# context
+command.tabs.show-menu.words = контекстне
+# Name the tab
+command.tabs.rename.title = Назвати вкладку
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = Дати вкладці окрему назву, зберігши заголовок вікна.
+# title label rename
+command.tabs.rename.words = заголовок підпис перейменувати
+# Pin or unpin the tab
+command.tabs.pin.title = Закріпити або відкріпити вкладку
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = Закріплена вкладка залишається на початку панелі. Видно лише її піктограму.
+# keep unpin
+command.tabs.pin.words = залишити відкріпити
+# Color the tab
+command.tabs.color.title = Задати колір вкладки
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = Вибрати колір для цієї вкладки або кількох вибраних.
+# tint
+command.tabs.color.words = відтінок розфарбувати
+# Sort the tabs
+command.tabs.sort.title = Упорядкувати вкладки
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = Разово впорядкувати вкладки групи. Закріплені залишаться на початку.
+# order arrange
+command.tabs.sort.words = порядок сортувати
+# New group with the chosen tabs
+command.tabs.new-group.title = Створити групу з вибраних вкладок
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = Відокремити всі вибрані вкладки від цієї групи разом.
+# split selected extract
+command.tabs.new-group.words = розділити виділені вилучити
+# Move the tab to a group
+command.tabs.move-to-group.title = Перемістити вкладку до групи
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = Перемістити поточну вкладку або всі вибрані до іншої групи в цьому просторі.
+# transfer send selected
+command.tabs.move-to-group.words = перенести надіслати виділені
+# Move the tab to a Space
+command.tabs.move-to-space.title = Перемістити вкладку до простору
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = Перемістити поточну вкладку або всі вибрані до іншого простору.
+# transfer send selected desktop
+command.tabs.move-to-space.words = перенести надіслати виділені робочий стіл
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = Перемістити вкладку до нового простору
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = Створити простір і перемістити туди поточну вкладку або всі вибрані.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = перенести надіслати виділені робочий стіл створити
+# Detach the tab
+command.tabs.detach.title = Відокремити вкладку
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = Відокремити поточну вкладку або всі вибрані вкладки як самостійні вікна.
+# ungroup remove selected
+command.tabs.detach.words = розгрупувати вилучити виділені
+# Close the window
+command.tabs.close.title = Закрити вікно
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = Попросити програму закрити вікно. Вона може запропонувати зберегти зміни.
+# exit
+command.tabs.close.words = вийти
+# Close the chosen tabs
+command.tabs.close-selected.title = Закрити вибрані вкладки
+# Asks each chosen window to close.
+command.tabs.close-selected.about = Надіслати запит на закриття кожному вибраному вікну.
+# exit
+command.tabs.close-selected.words = вийти
+# Close the other tabs
+command.tabs.close-others.title = Закрити інші вкладки
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = Надіслати запит на закриття всім іншим вікнам групи, крім закріплених.
+# exit only
+command.tabs.close-others.words = вийти залишити лише
+# New group
+command.groups.new.title = Нова група
+# Opens the list of the windows that can be put together.
+command.groups.new.about = Відкрити список вікон, які можна об’єднати в групу.
+# create merge windows picker
+command.groups.new.words = створити об’єднати вікна вибір
+# Go to a group
+command.groups.activate.title = Перейти до групи
+# Brings a group to the front, in any Space.
+command.groups.activate.about = Вивести на передній план групу з будь-якого простору.
+# switch find
+command.groups.activate.words = перемкнути знайти
+# Go to the last group
+command.groups.last-used.title = Повернутися до попередньої групи
+# Goes back to the group in use before this one.
+command.groups.last-used.about = Перейти до групи, з якою ви працювали перед цією.
+# previous recent back toggle
+command.groups.last-used.words = попередня нещодавня назад перемкнути
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = Кнопка на панелі завдань для групи або кожного вікна
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = Застосувати лише до цієї групи незалежно від загальних параметрів.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer групування об’єднати
+# Next group
+command.switcher.next-group.title = Наступна група
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = Переходити між групами завжди в тому самому порядку.
+# cycle forward
+command.switcher.next-group.words = цикл уперед
+# Previous group
+command.switcher.previous-group.title = Попередня група
+# Goes through the groups the other way.
+command.switcher.previous-group.about = Переходити між групами у зворотному порядку.
+# cycle back
+command.switcher.previous-group.words = цикл назад
+# Add windows to the group
+command.groups.add-windows.title = Додати вікна до групи
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = Відкрити список вікон, які можна додати до цієї групи.
+# picker
+command.groups.add-windows.words = вибір
+# Open an application in the group
+command.groups.open-application.title = Відкрити програму в групі
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = Запустити програму й показати її вікно як вкладку.
+# launch start new plus
+command.groups.open-application.words = запуск почати нова плюс
+# Name the group
+command.groups.rename.title = Назвати групу
+# Gives this group a name.
+command.groups.rename.about = Дати назву цій групі.
+# title label rename
+command.groups.rename.words = заголовок підпис перейменувати
+# Merge the group into another
+command.groups.merge.title = Об’єднати групу з іншою
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = Перемістити всі вкладки цієї групи до іншої групи в цьому просторі.
+# join combine
+command.groups.merge.words = приєднати з’єднати
+# Move the group to a Space
+command.groups.move-to-space.title = Перемістити групу до простору
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = Перенести всю групу до іншого простору. Якщо якесь вікно не вдасться перемістити, усі повернуться.
+# transfer send desktop
+command.groups.move-to-space.words = перенести надіслати робочий стіл
+# Move the group to a new Space
+command.groups.move-to-new-space.title = Перемістити групу до нового простору
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = Створити простір і перемістити туди цю групу.
+# transfer send desktop create
+command.groups.move-to-new-space.words = перенести надіслати робочий стіл створити
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = Перемкнути показ групи поверх усіх вікон
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = Тримати групу поверх вікон інших програм.
+# always pin above topmost
+command.groups.toggle-topmost.words = завжди закріпити згори поверх
+# Color the group
+command.groups.color.title = Задати колір групи
+# Gives a color to this group.
+command.groups.color.about = Вибрати колір для цієї групи.
+# tint
+command.groups.color.words = відтінок розфарбувати
+# Icon of the group
+command.groups.set-icon.title = Піктограма групи
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = Видно на панелі вкладок, у перемикачі, Mission Control, палітрі команд і на панелі завдань.
+# picture emblem logo
+command.groups.set-icon.words = зображення емблема логотип
+# Dissolve the group
+command.groups.dissolve.title = Розгрупувати вікна
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = Кожна вкладка знову стане окремим вікном. Жодне вікно не закриється.
+# ungroup separate
+command.groups.dissolve.words = розформувати розділити
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = Відновити останню розформовану групу
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = Знову об’єднати в групу вікна, які досі відкриті.
+# undo reform
+command.groups.restore-dissolved.words = скасувати згрупувати
+# Show two tabs side by side
+command.layout.split-left-right.title = Показати дві вкладки поруч
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = Активна вкладка ліворуч, попередня праворуч. Або вибрані вами вкладки.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = розділений перегляд область стовпці вертикально плитка
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = Показати дві вкладки одну над одною
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = Активна вкладка вгорі, попередня внизу. Або вибрані вами вкладки.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = розділений перегляд область рядки горизонтально плитка
+# Show another tab beside
+command.layout.add-pane.title = Показати поруч іншу вкладку
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = Вибрати вкладку для показу поруч із видимими.
+# split view pane companion second
+command.layout.add-pane.words = розділений перегляд область додаткова друга
+# Hide this pane
+command.layout.remove-pane.title = Приховати цю область
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = Вкладка залишиться в групі, а її місце займуть інші.
+# split view remove
+command.layout.remove-pane.words = розділений перегляд прибрати
+# Show one tab at a time
+command.layout.close-split.title = Показувати по одній вкладці
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = Завершити розділений перегляд. Усі вкладки залишаться в групі.
+# split view pane end single unsplit
+command.layout.close-split.words = розділений перегляд область завершити одна об’єднати
+# Swap the panes
+command.layout.swap-panes.title = Поміняти області місцями
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = Поміняти активну область місцями з наступною.
+# split view exchange
+command.layout.swap-panes.words = розділений перегляд обмін
+# Give the panes the same size
+command.layout.equalize.title = Зрівняти розміри областей
+# As a double click on a separator does.
+command.layout.equalize.about = Те саме, що двічі клацнути роздільник.
+# split view equal balance half
+command.layout.equalize.words = розділений перегляд порівну баланс навпіл
+# Turn the split view
+command.layout.rotate.title = Змінити напрямок поділу
+# From side by side to one above the other, and back.
+command.layout.rotate.about = Розташувати вкладки поруч або одну над одною.
+# pane orientation direction flip
+command.layout.rotate.words = область орієнтація напрямок повернути
+# Next pane
+command.layout.focus-next.title = Наступна область
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = Перевести фокус клавіатури на наступну видиму вкладку.
+# split view focus switch
+command.layout.focus-next.words = розділений перегляд фокус перемкнути
+# Previous pane
+command.layout.focus-previous.title = Попередня область
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = Перевести фокус клавіатури на попередню видиму вкладку.
+# split view focus switch
+command.layout.focus-previous.words = розділений перегляд фокус перемкнути
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = Розгорнути область або відновити поділ
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = Тимчасово розгорнути активну область на всю групу.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = масштаб повністю розгорнути фокус
+# Next Space
+command.spaces.next.title = Наступний простір
+# Goes to the Space on the right.
+command.spaces.next.about = Перейти до простору праворуч.
+# desktop virtual switch
+command.spaces.next.words = робочий стіл віртуальний перемкнути
+# Previous Space
+command.spaces.previous.title = Попередній простір
+# Goes to the Space on the left.
+command.spaces.previous.about = Перейти до простору ліворуч.
+# desktop virtual switch
+command.spaces.previous.words = робочий стіл віртуальний перемкнути
+# Go to a Space
+command.spaces.switch.title = Перейти до простору
+# Goes to one Space.
+command.spaces.switch.about = Відкрити один із просторів.
+# desktop virtual
+command.spaces.switch.words = робочий стіл віртуальний
+# New Space
+command.spaces.create.title = Новий простір
+# Creates a Space and goes there.
+command.spaces.create.about = Створити простір і перейти до нього.
+# desktop virtual add
+command.spaces.create.words = робочий стіл віртуальний додати
+# Navigate the Spaces
+command.spaces.navigator.title = Навігація просторами
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = Відкрити стислий список просторів і груп у них.
+# desktop virtual list
+command.spaces.navigator.words = робочий стіл віртуальний список
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = Окремі простори для кожного екрана
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = Кожен екран перемикається незалежно. Віртуальні робочі столи Windows залишаються без змін.
+# independent monitor display
+command.screen-spaces.enable.words = незалежні монітор дисплей
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = Вимкнути простори екранів
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = Усі вікна повернуться. TabSpace запам’ятає простори та їхній вміст.
+# independent monitor display native
+command.screen-spaces.disable.words = незалежні монітор дисплей стандартні
+# Next Space of the screen
+command.screen-spaces.next.title = Наступний простір екрана
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = Зміниться лише цей екран, якщо екрани не зв’язано.
+# independent monitor display switch right
+command.screen-spaces.next.words = незалежні монітор дисплей перемкнути праворуч
+# Previous Space of the screen
+command.screen-spaces.previous.title = Попередній простір екрана
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = Зміниться лише цей екран, якщо екрани не зв’язано.
+# independent monitor display switch left
+command.screen-spaces.previous.words = незалежні монітор дисплей перемкнути ліворуч
+# Go to a Space of a screen
+command.screen-spaces.switch.title = Перейти до простору екрана
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = Простір відкриється на своєму екрані. Інші екрани не зміняться.
+# independent monitor display
+command.screen-spaces.switch.words = незалежні монітор дисплей
+# New Space on the screen
+command.screen-spaces.create.title = Новий простір на екрані
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = Додати простір на цей екран і показати його.
+# independent monitor display add
+command.screen-spaces.create.words = незалежні монітор дисплей додати
+# Name the Space of the screen
+command.screen-spaces.rename.title = Назвати простір екрана
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = Дати назву простору, який зараз показано на цьому екрані.
+# independent monitor display title label
+command.screen-spaces.rename.words = незалежні монітор дисплей заголовок підпис
+# Remove a Space of a screen
+command.screen-spaces.remove.title = Видалити простір екрана
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = Видалити можна лише порожній простір. На екрані має залишитися хоча б один простір.
+# independent monitor display delete close
+command.screen-spaces.remove.words = незалежні монітор дисплей вилучити закрити
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = Перемістити простір екрана праворуч
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = Поміняти поточний простір цього екрана місцями з наступним.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = незалежні монітор дисплей порядок
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = Перемістити простір екрана ліворуч
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = Поміняти поточний простір цього екрана місцями з попереднім.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = незалежні монітор дисплей порядок
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = Перемістити групу до простору екрана
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = Перемістити туди всю групу зі збереженням макета.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = незалежні монітор дисплей надіслати перенести
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = Перемістити вікно до простору екрана
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = Перемістити туди активне вікно разом із групою, якщо воно до неї належить.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = незалежні монітор дисплей надіслати перенести програма
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = Перемкнути показ вікна в усіх просторах
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = Залишати активне вікно або його групу на екрані під час зміни простору.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = незалежні монітор дисплей закріпити усі завжди видно
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = Зв’язати екрани або роз’єднати їх
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = Зв’язані екрани одночасно переходять до просторів з однаковим порядковим номером.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = незалежні монітор дисплей разом
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = Повернути простори на їхній екран
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = Після повторного підключення екрана повернути його простори з основного екрана.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = незалежні монітор дисплей підключити відновити
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = Повний екран або попередній простір
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = Перейти до простору повноекранної програми, наприклад віртуальної машини, або повернутися назад.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = незалежні монітор дисплей віртуальна машина вм vm хост гість гіпервізор віддалений фільм відео повноекранний
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = Показати всі вікна з усіх просторів
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = Повернути вікна з інших просторів до наступного перемикання простору на будь-якому екрані.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = незалежні монітор дисплей аварійне загублені відновити
+# Spaces of the screens
+command.settings.screen-spaces.title = Простори екранів
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = Вибрати вміст просторів і екран, до якого застосовуються команди.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = незалежні монітор дисплей параметри налаштування
+# Workspaces
+command.workspaces.manage.title = Робочі середовища
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = Відкрити список збережених робочих середовищ.
+# manager profiles
+command.workspaces.manage.words = керування профілі
+# Save a workspace
+command.workspaces.save.title = Зберегти робоче середовище
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = Вибрати, що зберегти: цей простір чи кілька просторів.
+# profile store remember
+command.workspaces.save.words = профіль записати запам’ятати
+# Open a workspace…
+command.workspaces.preview.title = Відкрити робоче середовище…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = Переглянути, що буде переміщено, запущено та створено. Зміни відбудуться лише після підтвердження.
+# profile launch start
+command.workspaces.preview.words = профіль запуск почати
+# Restore a workspace
+command.workspaces.restore.title = Відновити робоче середовище
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = Одразу повернути відкриті вікна на свої місця без запуску програм і створення просторів.
+# profile regroup
+command.workspaces.restore.words = профіль згрупувати
+# Stop the restoration
+command.workspaces.cancel.title = Зупинити відновлення
+# Stops the restoration under way.
+command.workspaces.cancel.about = Зупинити поточне відновлення.
+# abort
+command.workspaces.cancel.words = перервати
+# Undo the last restoration
+command.workspaces.undo.title = Скасувати останнє відновлення
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = Повернути вікна туди, де вони були до відновлення.
+# back revert
+command.workspaces.undo.words = назад повернути
+# Automatic rules
+command.workspaces.rules.title = Автоматичні правила
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = Відкрити правила впорядкування нових вікон.
+# automation
+command.workspaces.rules.words = автоматизація
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = Призупинити або поновити автоматичні правила
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = Поки правила призупинено, вони не впливають на нові вікна.
+# automation stop
+command.workspaces.pause-rules.words = автоматизація зупинити
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = Показати всі простори, групи та вікна.
+# overview expose search
+command.mission-control.open.words = огляд показати пошук
+# Command palette
+command.palette.open.title = Палітра команд
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = Знайти команди, вкладки, групи, простори й робочі середовища.
+# search find run
+command.palette.open.words = пошук знайти виконати
+# Switcher
+command.switcher.open.title = Перемикач
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = Перейти до групи чи вікна, починаючи з останніх використаних.
+# alt tab recent windows
+command.switcher.open.words = alt tab нещодавні вікна
+# Minimize the group
+command.windows.minimize-group.title = Згорнути групу
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = Згорнути групу з усіма вкладками.
+# hide
+command.windows.minimize-group.words = приховати
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = Розгорнути групу або відновити розмір
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = Розгорнути групу на весь екран або повернути їй попередній розмір.
+# full size
+command.windows.toggle-maximized.words = повний розмір
+# Show the desktop
+command.windows.show-desktop.title = Показати робочий стіл
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Як Win+D. Повторіть, щоб повернути вікна.
+# minimize all
+command.windows.show-desktop.words = згорнути всі
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = Перемкнути вертикальні вкладки
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = Перемістити вкладки цієї групи ліворуч або повернути на звичний бік.
+# side column
+command.appearance.toggle-vertical-tabs.words = збоку стовпець
+# Side of the tabs
+command.appearance.bar-side.title = Розташування вкладок
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = Вибрати, з якого боку показувати вкладки цієї групи.
+# position vertical
+command.appearance.bar-side.words = позиція вертикально
+# Size of the tabs
+command.appearance.bar-size.title = Розмір вкладок
+# Size of the tabs of this group.
+command.appearance.bar-size.about = Вибрати розмір вкладок цієї групи.
+# density compact
+command.appearance.bar-size.words = щільність компактний
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = Перемкнути автоприховування вкладок
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = Приховувати вкладки цієї групи до наведення вказівника.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = автоматично приховати
+# Show the hidden tabs
+command.appearance.show-tabs.title = Показати приховані вкладки
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = Тимчасово показати приховані вкладки, поки ви з ними працюєте.
+# reveal bar
+command.appearance.show-tabs.words = відкрити панель
+# Theme
+command.appearance.theme.title = Тема
+# Colors of TabSpace.
+command.appearance.theme.about = Вибрати кольори TabSpace.
+# dark light mode
+command.appearance.theme.words = темна світла режим
+# Keyboard shortcuts
+command.settings.shortcuts.title = Сполучення клавіш
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = Переглянути та змінити сполучення клавіш для кожної команди.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = кнопки гарячі клавіші призначення параметри налаштування
+# Corners, edges and gestures
+command.settings.inputs.title = Кути, краї та жести
+# Chooses what the mouse can start.
+command.settings.inputs.about = Вибрати команди для виконання мишею.
+# mouse hot options preferences
+command.settings.inputs.words = миша активні параметри налаштування
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = Призупинити або поновити дію кутів, країв і жестів
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = Дії не виконуватимуться, доки ви їх не поновите або не перезапустите TabSpace.
+# mouse stop suspend
+command.settings.pause-inputs.words = миша зупинити призупинити
+# Switcher and Windows
+command.settings.integration.title = Перемикач і Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = Налаштувати перемикач і вибрати функції Windows, які виконуватиме TabSpace.
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab панель завдань параметри налаштування
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Передати Alt+Tab TabSpace або Windows
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = У TabSpace сполучення Alt+Tab перемикає групи.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = перемикач клавіатура замінити
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = Кнопка на панелі завдань для кожної групи або вікна
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = Застосувати до всіх груп без власних настройок.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer групування об’єднати
+# Give everything back to Windows
+command.settings.reset-integration.title = Повернути все під керування Windows
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, панель завдань і простори працюватимуть як без TabSpace. Групи й робочі середовища збережуться.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = вимкнути зупинити панель завдань alt tab
+# Forget the recent commands
+command.application.forget-recent.title = Очистити історію команд
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = Очистити список останніх використаних команд у палітрі.
+# clear history privacy
+command.application.forget-recent.words = видалити історія конфіденційність
+# Restore everything and quit
+command.application.quit.title = Відновити все й вийти
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = Повернути кожне вікно на своє місце. Жодне вікно не закриється.
+# exit stop
+command.application.quit.words = вихід зупинити
+# Language
+command.settings.language.title = Мова
+# Chooses the language of TabSpace.
+command.settings.language.about = Вибрати мову TabSpace.
+# translation locale english options preferences
+command.settings.language.words = переклад локаль англійська параметри налаштування
+
+# Categories of the commands.
+# Appearance
+category.appearance = Вигляд
+# Application
+category.application = Програма
+# Groups
+category.groups = Групи
+# Layout
+category.layout = Макет
+# Navigation
+category.navigation = Навігація
+# Settings
+category.settings = Настройки
+# Spaces
+category.spaces = Простори
+# Tabs
+category.tabs = Вкладки
+# Windows
+category.windows = Вікна
+# Workspaces
+category.workspaces = Робочі середовища
+
+# Choices given by a command.
+# Blue
+choice.color.blue = Синій
+# Green
+choice.color.green = Зелений
+# No color
+choice.color.none = Без кольору
+# Orange
+choice.color.orange = Помаранчевий
+# Pink
+choice.color.pink = Рожевий
+# Purple
+choice.color.purple = Фіолетовий
+# Red
+choice.color.red = Червоний
+# Teal
+choice.color.teal = Бірюзовий
+# Yellow
+choice.color.yellow = Жовтий
+# The application in front
+choice.icon.active = Програма на передньому плані
+# The present application, whichever is in front
+choice.icon.application = Піктограма програми, яка зараз на передньому плані
+# Code
+choice.icon.code = Код
+# An icon file…
+choice.icon.file = Файл піктограми…
+# Files
+choice.icon.files = Файли
+# Game
+choice.icon.game = Гра
+# Home
+choice.icon.home = Дім
+# Mail
+choice.icon.mail = Пошта
+# Music
+choice.icon.music = Музика
+# No icon
+choice.icon.none = Без піктограми
+# Star
+choice.icon.star = Зірка
+# Study
+choice.icon.study = Навчання
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = Веб
+# Work
+choice.icon.work = Робота
+# At the bottom
+choice.side.bottom = Унизу
+# Same as the other bars
+choice.side.default = Як на інших панелях
+# On the left
+choice.side.left = Ліворуч
+# On the right
+choice.side.right = Праворуч
+# On top
+choice.side.top = Угорі
+# Compact
+choice.size.compact = Компактний
+# Same as the other bars
+choice.size.default = Як на інших панелях
+# Icons only
+choice.size.icons = Лише піктограми
+# Normal
+choice.size.normal = Звичайний
+# By application
+choice.sort.application = За програмою
+# By application, from Z to A
+choice.sort.application-down = За програмою від Я до А
+# By name
+choice.sort.name = За назвою
+# By name, from Z to A
+choice.sort.name-down = За назвою від Я до А
+# Last used first
+choice.sort.use = Спочатку останні використані
+# Last used last
+choice.sort.use-down = Останні використані наприкінці
+# Dark
+choice.theme.dark = Темна
+# Light
+choice.theme.light = Світла
+# Same as Windows
+choice.theme.system = Як у Windows
+
+# What a command acts on.
+# application
+target.application = програма
+# choice
+target.choice = варіант
+# group
+target.group = група
+# tab number
+target.place = номер вкладки
+# Space
+target.space = простір
+# tab
+target.tab = вкладка
+# workspace
+target.workspace = робоче середовище
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = Спочатку виберіть програму.
+# This application is not one of those offered.
+choose.application-not-offered = Цієї програми немає серед запропонованих.
+# An application must be chosen first.
+choose.first.application = Спочатку виберіть програму.
+# A choice must be chosen first.
+choose.first.choice = Спочатку виберіть варіант.
+# A group must be chosen first.
+choose.first.group = Спочатку виберіть групу.
+# A tab number must be chosen first.
+choose.first.place = Спочатку виберіть номер вкладки.
+# A Space must be chosen first.
+choose.first.space = Спочатку виберіть простір.
+# A tab must be chosen first.
+choose.first.tab = Спочатку виберіть вкладку.
+# A workspace must be chosen first.
+choose.first.workspace = Спочатку виберіть робоче середовище.
+# A group must be chosen first.
+choose.group-first = Спочатку виберіть групу.
+# Something must be chosen first.
+choose.something-first = Спочатку виберіть один з елементів.
+# A Space must be chosen first.
+choose.space-first = Спочатку виберіть простір.
+# A tab must be chosen first.
+choose.tab-first = Спочатку виберіть вкладку.
+# The number of a tab must be given.
+choose.tab-number = Укажіть номер вкладки.
+# Which application?
+choose.which.application = Яку програму?
+# Which choice?
+choose.which.choice = Який варіант?
+# Which group?
+choose.which.group = Яку групу?
+# Which tab number?
+choose.which.place = Який номер вкладки?
+# Which Space?
+choose.which.space = Який простір?
+# Which tab?
+choose.which.tab = Яку вкладку?
+# Which workspace?
+choose.which.workspace = Яке робоче середовище?
+# A workspace must be chosen first.
+choose.workspace-first = Спочатку виберіть робоче середовище.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[one] = {n} програма
+count.applications[few] = {n} програми
+count.applications[many] = {n} програм
+# {n} group
+# {n} groups
+count.groups[one] = {n} група
+count.groups[few] = {n} групи
+count.groups[many] = {n} груп
+# {n} Space
+# {n} Spaces
+count.spaces[one] = {n} простір
+count.spaces[few] = {n} простори
+count.spaces[many] = {n} просторів
+# {n} tab
+# {n} tabs
+count.tabs[one] = {n} вкладка
+count.tabs[few] = {n} вкладки
+count.tabs[many] = {n} вкладок
+# {n} window
+# {n} windows
+count.windows[one] = {n} вікно
+count.windows[few] = {n} вікна
+count.windows[many] = {n} вікон
+
+# Command palette.
+# Group · {content}
+palette.group = Група · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter виконати · Ctrl+P закріпити · > команди · @ вікна й групи · # простори й робочі середовища
+# Enter to choose · Esc to go back
+palette.help.choose = Enter — вибрати · Esc — назад
+# There is nothing to choose from.
+palette.nothing-to-choose = Немає з чого вибирати.
+# Space of a screen · {content}
+palette.screen-space = Простір екрана · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = Введіть команду, назву вкладки, групи, простору або робочого середовища
+# Space · {content}
+palette.space = Простір · {content}
+# Command palette — {choice}
+palette.spoken = Палітра команд — {choice}
+# Tab · {application} · {group}
+palette.tab = Вкладка · {application} · {group}
+# unavailable: {why}
+palette.unavailable = недоступно: {why}
+# Window · {application}
+palette.window = Вікно · {application}
+# group
+palette.words.group = група
+# space monitor screen
+palette.words.screen-space = простір монітор екран
+# space desktop
+palette.words.space = простір робочий стіл
+# tab
+palette.words.tab = вкладка
+# window
+palette.words.window = вікно
+# workspace profile
+palette.words.workspace = робоче середовище профіль
+# Workspace · Shows what would move before anything is done.
+palette.workspace = Робоче середовище · Попередній перегляд переміщень вікон.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = Віртуальні робочі столи не відповідають. Створіть робочий стіл у поданні завдань (Win+Tab).
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = Елемент потрапить на цей робочий стіл у видимий простір. Перетягніть ще раз, щоб вибрати інший.
+# current Space
+mission-control.current-space = поточний простір
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = Натисніть Delete ще раз, щоб видалити «{name}». Вікна, що там залишилися, перемістяться сюди.
+# Into {group}
+mission-control.drop.into = До групи «{group}»
+# Join with {window}
+mission-control.drop.join = Об’єднати з вікном «{window}»
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[one] = Додати {n} вікно до групи «{group}»
+mission-control.drop.many.into[few] = Додати {n} вікна до групи «{group}»
+mission-control.drop.many.into[many] = Додати {n} вікон до групи «{group}»
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[one] = Перемістити {n} вікно до нового простору
+mission-control.drop.many.move-to-new[few] = Перемістити {n} вікна до нового простору
+mission-control.drop.many.move-to-new[many] = Перемістити {n} вікон до нового простору
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[one] = Перемістити {n} вікно до простору «{space}»
+mission-control.drop.many.move-to[few] = Перемістити {n} вікна до простору «{space}»
+mission-control.drop.many.move-to[many] = Перемістити {n} вікон до простору «{space}»
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[one] = Об’єднати {n} вікно з вікном «{window}» у нову групу
+mission-control.drop.many.new-group[few] = Об’єднати {n} вікна з вікном «{window}» у нову групу
+mission-control.drop.many.new-group[many] = Об’єднати {n} вікон з вікном «{window}» у нову групу
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[one] = Перетягніть {n} вікно на простір або групу
+mission-control.drop.many.nowhere[few] = Перетягніть {n} вікна на простір або групу
+mission-control.drop.many.nowhere[many] = Перетягніть {n} вікон на простір або групу
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[one] = Вилучити {n} вікно з групи
+mission-control.drop.many.take-out[few] = Вилучити {n} вікна з груп
+mission-control.drop.many.take-out[many] = Вилучити {n} вікон із груп
+# Move to {space}
+mission-control.drop.move-to = Перемістити до простору «{space}»
+# Move to a new Space
+mission-control.drop.move-to-new = Перемістити до нового простору
+# New group with {window}
+mission-control.drop.new-group = Створити групу з вікном «{window}»
+# Drop on a Space or a group
+mission-control.drop.nowhere = Перетягніть на простір або групу
+# Take out of its group
+mission-control.drop.take-out = Вилучити з групи
+# Empty
+mission-control.empty = Порожньо
+# Going to {name}…
+mission-control.going-to = Перехід до «{name}»…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = Введіть текст для пошуку · стрілки й Enter — відкрити · перетягніть групу чи вкладку на простір, групу чи в інше місце · F2 — назва · Ctrl+S — зберегти простір · Esc — закрити
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter — перейти · стрілки — вибрати · Esc — очистити
+# This application hides its content
+mission-control.hides-content = Ця програма приховує вміст
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = Тут не можна видалити простір, який зараз показано на екрані.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = Не вдалося видалити простір. Спробуйте в поданні завдань (Win+Tab).
+# Nothing is open here
+mission-control.nothing-open = Тут нічого не відкрито
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = Перетягніть сюди групу чи вікно або натисніть Enter, щоб перейти до цього простору.
+# on its screen
+mission-control.on-its-screen = на своєму екрані
+# Only an empty Space can be removed here.
+mission-control.only-empty = Тут можна видалити лише порожній простір.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Порядок робочих столів Windows можна змінити в поданні завдань (Win+Tab).
+# Space · {content}
+mission-control.result.space = Простір · {content}
+# {n} result
+# {n} results
+mission-control.results[one] = {n} результат
+mission-control.results[few] = {n} результати
+mission-control.results[many] = {n} результатів
+# rows {first} to {last} of {all}
+mission-control.rows = рядки з {first} до {last} із {all}
+# Save this Space…
+mission-control.save = Зберегти цей простір…
+# Search windows, groups and Spaces
+mission-control.search = Пошук вікон, груп і просторів
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = Спробуйте назву програми, вікна, групи або простору.
+# no group
+mission-control.spoken.no-group = без групи
+# Space {space}
+mission-control.spoken.one-space = Простір {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, простір {space}
+# selected
+mission-control.spoken.selected = вибрано
+# Space {space}, {content}
+mission-control.spoken.space = Простір {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = Вкладок: {count}, видно: {visible}
+# Workspaces…
+mission-control.workspaces = Робочі середовища…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = Усі простори
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  далі    ↓  вкладки групи    Space  усі простори або цей    Esc  скасувати
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  вкладка    ↑  до груп    1…9  перейти до вкладки
+# There is no window here.
+switcher.no-window = Тут немає вікон.
+# Switcher — {what}
+switcher.spoken = Перемикач — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, простір «{space}»
+# group {group}, {content}
+switcher.spoken.group = група «{group}», {content}
+# nothing
+switcher.spoken.nothing = нічого
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, вкладка {place} з {count}
+# This Space
+switcher.this-space = Цей простір
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter — перейти, F2 — перейменувати, 1–9 — вибрати один із перших дев’яти просторів.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = Віртуальні робочі столи не відповідають. Щоб перейти до цього столу, натисніть Win+Ctrl+arrows.
+# No group
+navigator.no-group = Без групи
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows ще не надала відомостей про віртуальні робочі столи. Відкрийте подання завдань (Win+Tab).
+# Spaces
+navigator.title = Простори
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = Вибрано всі вкладки. Нічого не зміниться.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = Спочатку виберіть кілька вкладок, клацаючи їх із натиснутою клавішею Ctrl або Shift.
+# This tab is gone.
+tabs.gone = Цієї вкладки вже немає.
+# This group has no tab number {number}.
+tabs.no-number = У цій групі немає вкладки з номером {number}.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = Крім закріплених, інших вкладок немає.
+# This tab is not open in its group.
+tabs.not-open = Цю вкладку не відкрито в її групі.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: вкладка {place} з {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[one] = Вибрано {n} вкладку
+tabs.spoken.chosen[few] = Вибрано {n} вкладки
+tabs.spoken.chosen[many] = Вибрано {n} вкладок
+# pinned
+tabs.spoken.pinned = закріплено
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = Група вже там.
+# {applications} and {count} more
+groups.applications-and-more = {applications} і ще {count}
+# The tabs of this group do not hide.
+groups.bar-not-hidden = Вкладки цієї групи не приховуються.
+# This group is gone.
+groups.gone = Цієї групи вже немає.
+# This group is still moving.
+groups.moving = Група ще переміщується.
+# The group “{name}” is not open.
+groups.named-not-open = Групу «{name}» не відкрито.
+# There is no other group here.
+groups.no-other = Тут немає іншої групи.
+# There is no other group in this Space.
+groups.no-other-in-space = У цьому просторі немає іншої групи.
+# There is no group.
+groups.none = Немає жодної групи.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = Від запуску TabSpace ще не розформовано жодної групи.
+# The window in front is not in a group.
+groups.not-in-one = Вікно на передньому плані не належить до групи.
+# This group is not open any more.
+groups.not-open = Цю групу вже закрито.
+# This group is on another Space.
+groups.other-space = Ця група в іншому просторі.
+# This is the same group.
+groups.same = Це та сама група.
+# Several groups are named “{name}”.
+groups.several-named = Назву «{name}» мають кілька груп.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = Не вдалося записати журнал відновлення, тому група не залишиться поверх інших вікон.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = Цього вікна вже немає.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = Програму запущено від імені адміністратора. Windows не дозволяє переміщати її вікно.
+# This application is in the list of excluded applications.
+windows.is-excluded = Ця програма в списку виключених.
+# No window is in use.
+windows.none-in-use = Немає активного вікна.
+# runs as administrator
+windows.why.administrator = запущено від імені адміністратора
+# shown on all desktops
+windows.why.all-desktops = видно на всіх робочих столах
+# excluded application
+windows.why.excluded = виключена програма
+# full screen
+windows.why.full-screen = повноекранний режим
+# not responding
+windows.why.not-responding = не відповідає
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = Усі вкладки, які можна показати, уже видно.
+# A group shows {most} tabs at most.
+panes.at-most = Одночасно видимих вкладок у групі — щонайбільше {most}.
+# A group shows 2 to {most} tabs at once.
+panes.between = Кількість одночасно видимих вкладок у групі — від 2 до {most}.
+# The group is busy: try again in a moment.
+panes.busy = Група зайнята. Спробуйте ще раз за мить.
+# Show at the bottom
+panes.drop.bottom = Показати внизу
+# Show on the left
+panes.drop.left = Показати ліворуч
+# Show on the right
+panes.drop.right = Показати праворуч
+# Show on top
+panes.drop.top = Показати вгорі
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = Вікно «{name}» має фіксований розмір. Його не можна показати поруч з іншою вкладкою.
+# {name} does not respond.
+panes.no-answer = {name} не відповідає.
+# No other tab can be shown beside this one.
+panes.no-other = Поруч із цією вкладкою не можна показати жодної іншої.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = Бракує місця для {applications}. Потрібно {width} × {height} пкс, а розмір екрана — {screen_width} × {screen_height}.
+# This tab is not visible.
+panes.not-visible = Цієї вкладки не видно.
+# This group shows one tab at a time.
+panes.one-tab = У цій групі вкладки показано по одній.
+# This group has only one tab.
+panes.only-one-tab = У цій групі лише одна вкладка.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = Вкладок одна над одною: {count}, область {place}
+# split view expanded
+panes.spoken.expanded = область розділеного перегляду розгорнуто
+# {count} tabs side by side, pane {place}
+panes.spoken.row = Вкладок поруч: {count}, область {place}
+# This tab is visible already.
+panes.visible-already = Цю вкладку вже видно.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = після «{tab}»
+# Into {group}, {place}
+drag.into = До групи «{group}», {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[one] = Перемістити {n} вкладку до простору «{space}»
+drag.move-many-to[few] = Перемістити {n} вкладки до простору «{space}»
+drag.move-many-to[many] = Перемістити {n} вкладок до простору «{space}»
+# Move to {space}
+drag.move-to = Перемістити до простору «{space}»
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[one] = Нова група: {n} вкладка
+drag.new-group-of[few] = Нова група: {n} вкладки
+drag.new-group-of[many] = Нова група: {n} вкладок
+# New group with {window}
+drag.new-group-with = Створити групу з вікном «{window}»
+# Separate window
+drag.separate-window = Окреме вікно
+# The whole group
+drag.whole-group = Уся група
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[one] = Закрити {n} вікно
+close.many[few] = Закрити {n} вікна
+close.many[many] = Закрити {n} вікон
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[one] = {n} вікно отримає запит на закриття. Може з’явитися пропозиція зберегти зміни.
+close.question[few] = {n} вікна отримають запит на закриття. Кожне може запропонувати зберегти зміни.
+close.question[many] = {n} вікон отримають запит на закриття. Кожне може запропонувати зберегти зміни.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = Додати вікна до групи
+# administrator: not supported
+picker.administrator = запуск від адміністратора не підтримується
+# excluded application
+picker.excluded = виключена програма
+# Group ({count})
+picker.group = Згрупувати ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = Вибирайте в потрібному порядку мишею або клавішами зі стрілками й Space. Натисніть Enter для підтвердження.
+# Group windows into tabs
+picker.title = Об’єднати вікна у вкладки
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = Експортувати робоче середовище
+# Choose an icon for the group
+files.icon = Вибрати піктограму групи
+# Import a workspace
+files.import = Імпортувати робоче середовище
+# Choose a program
+files.program = Вибрати програму
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = Не вдалося скопіювати піктограму.
+# This file cannot be read.
+icon-file.cannot-read = Не вдалося прочитати файл.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace не може використати цей файл як піктограму. Потрібен файл .ico розміром до 1 МБ.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = Робочий стіл {number}
+# This is the first Space.
+spaces.first = Це перший простір.
+# This Space does not exist any more.
+spaces.gone = Цього простору вже немає.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = Не вдалося перемістити групу на інший робочий стіл. Вона залишилася на місці.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = Вікна цієї групи видно на всіх робочих столах. Переміщати нічого.
+# This is the last Space.
+spaces.last = Це останній простір.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = Простору «{name}» уже немає.
+# New Space
+spaces.new = Новий простір
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = Новий простір. Натисніть F2, щоб назвати його, або Enter, щоб перейти до нього.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = Новий простір готовий, але Windows не перейшла до нього.
+# Virtual desktops do not respond
+spaces.no-answer = Віртуальні робочі столи не відповідають
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = Віртуальні робочі столи не відповідають. Нічого не переміщено.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = Віртуальні робочі столи не відповідають. Вкладки й далі працюють.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = Не вдалося перейменувати простір. Спробуйте в поданні завдань (Win+Tab).
+# Windows did not show the desktop.
+spaces.not-shown = Windows не показала робочий стіл.
+# Space {number}
+spaces.numbered = Простір {number}
+# This desktop
+spaces.this-desktop = Цей робочий стіл
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = Не вдалося перемістити вікно до іншого простору. Воно залишилося на місці.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows не відповідає на запит про віртуальні робочі столи.
+
+# Names of the screens.
+# Main screen
+screens.main = Основний екран
+# Screen {number}
+screens.numbered = Екран {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = Активне вікно
+# Always the main one
+screen-spaces.aim.main = Завжди основний екран
+# The commands are for the screen of:
+screen-spaces.aim.note = Як вибирати екран для команд:
+# The pointer
+screen-spaces.aim.pointer = Вказівник
+# It is already there.
+screen-spaces.already-there = Уже на місці.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = Кожен екран перемикає простори незалежно.
+# Every window is back.
+screen-spaces.every-window-back = Усі вікна повернуто.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = Тепер знову видно лише в одному просторі.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = Видно в будь-якому просторі.
+# This is the first Space of this screen.
+screen-spaces.first = Це перший простір на цьому екрані.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = Повертати простори після повторного підключення екрана
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = Якщо вимкнено, TabSpace запропонує повернути простори. Доти вони залишатимуться на основному екрані.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[one] = Груп і вікон: {n}
+screen-spaces.holds[few] = Груп і вікон: {n}
+screen-spaces.holds[many] = Груп і вікон: {n}
+# A screen keeps at least one Space.
+screen-spaces.keep-one = На екрані має залишитися хоча б один простір.
+# This is the last Space of this screen.
+screen-spaces.last = Це останній простір на цьому екрані.
+# The screens change together
+screen-spaces.link = Перемикати екрани разом
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = Усі екрани переходять до просторів з однаковим порядковим номером.
+# The screens change together.
+screen-spaces.linked = Екрани перемикаються разом.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = З цього боку більше немає просторів.
+# No Space waits for its screen.
+screen-spaces.none-waits = Немає просторів, які чекають на підключення екрана.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = Простір не порожній. Спочатку перемістіть його вміст.
+# Each screen changes alone.
+screen-spaces.not-linked = Кожен екран перемикається окремо.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = Ці простори створює TabSpace. Windows їх не розпізнає й надалі перемикає віртуальні робочі столи на всіх екранах одночасно. Вікна інших просторів чекають за межами екранів. Їх досі видно в Alt+Tab і на панелі завдань. Виберіть вікно, щоб перейти до його простору.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = Екрани не мають власних просторів. Спочатку ввімкніть простори екранів.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = Кожен екран уже має власні простори.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = Тепер кожен екран має власні простори.
+# {content} · on screen
+screen-spaces.on-screen = {content} · на екрані
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = Сполучення клавіш…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = Екран знову підключено. Виберіть «Повернути простори на їхній екран».
+# Screens
+screen-spaces.screens.head = Екрани
+# Applications that stay
+screen-spaces.staying = Завжди видимі програми
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = Вікна цих програм видно в будь-якому просторі. У складі групи вони переміщуються разом із нею.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = Перемикається разом зі своїм простором
+# Stays
+screen-spaces.staying.on = Завжди видно
+# Spaces of the screens
+screen-spaces.title = Простори екранів
+# Each screen has its own Spaces
+screen-spaces.toggle = Кожен екран має власні простори
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = Якщо вимкнено, усе працює як зазвичай у Windows.
+# This screen has too many Spaces already.
+screen-spaces.too-many = На цьому екрані вже забагато просторів.
+# Every window
+screen-spaces.what.all = Усі вікна
+# Groups, and what I put there
+screen-spaces.what.chosen = Групи й те, що я додам
+# What belongs to them
+screen-spaces.what.head = Вміст просторів
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = Увімкнено: {groups} і {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = Увімкнено: {groups}, інших вікон немає.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = Зараз: {groups} і {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = Вікно не можна перемістити. Програму виключено або запущено від імені адміністратора.
+# A window is being moved.
+screen-spaces.window-moving = Триває переміщення вікна.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = За секунду після переходу в повноекранний режим програма отримує власний простір поруч з іншими. Після виходу з цього режиму простір зникає.
+# Another computer. It may hold the keyboard
+full-screens.machine = Інший комп’ютер може перехоплювати введення з клавіатури
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = Якщо інший комп’ютер перехоплює введення, натисніть {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = Зараз жодна повноекранна програма не має власного простору.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = Якщо програми немає в списку, спочатку відкрийте її. Ігри, які використовують екран у монопольному режимі, пропускаються.
+# Stays where it is in full screen
+full-screens.off = Залишається на місці в повноекранному режимі
+# Has its own Space in full screen
+full-screens.on = Має власний простір у повноекранному режимі
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break, щоб також вийти з повноекранного режиму
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = клавішу Host (за замовчуванням — праву Ctrl)
+# Full screens with their own Space
+full-screens.title = Окремі простори для повноекранних програм
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = «{name}» має власний простір і може перехоплювати всі натискання клавіш, зокрема сполучення.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = «{name}» має власний простір і може перехоплювати всі натискання клавіш, зокрема сполучення. Щоб повернути керування, натисніть {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = Триває відновлення робочого середовища.
+# My workspace
+workspaces.default-name = Моє робоче середовище
+# Delete…
+workspaces.delete-dots = Видалити…
+# Delete
+workspaces.delete.do = Видалити
+# Keep it
+workspaces.delete.keep = Залишити
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = «{name}» буде видалено. Цю дію не можна скасувати.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = Вікна, групи й простори залишаться без змін.
+# Delete this workspace?
+workspaces.delete.title = Видалити це робоче середовище?
+# This workspace was deleted.
+workspaces.deleted = Робоче середовище видалено.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = Збережіть простори, групи й програми, щоб повернутися до них пізніше.
+# Duplicate
+workspaces.duplicate = Дублювати
+# Export…
+workspaces.export = Експортувати…
+# this workspace holds no application
+workspaces.fault.empty = у цьому робочому середовищі немає програм
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = це робоче середовище створено в новішій версії TabSpace
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = це не файл робочого середовища TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = файл завеликий для робочого середовища
+# Group “{name}”
+workspaces.group.named = Група «{name}»
+# Group without a name
+workspaces.group.unnamed = Група без назви
+# Code
+workspaces.icon.code = Програмування
+# Communication
+workspaces.icon.communication = Спілкування
+# Games
+workspaces.icon.games = Ігри
+# Home
+workspaces.icon.home = Дім
+# Media
+workspaces.icon.media = Мультимедіа
+# Research
+workspaces.icon.research = Дослідження
+# Study
+workspaces.icon.study = Навчання
+# Work
+workspaces.icon.work = Робота
+# Import…
+workspaces.import = Імпортувати…
+# Workspace
+workspaces.imported-name = Робоче середовище
+# {content} · being restored
+workspaces.is-restored = {content} · триває відновлення
+# Results of the last restoration
+workspaces.last-results = Результати останнього відновлення
+# May be started
+workspaces.may-start = Можна запускати
+# There is no workspace with this name.
+workspaces.no-such-name = Робочого середовища з такою назвою немає.
+# No workspace is being restored.
+workspaces.none-being-restored = Зараз жодне робоче середовище не відновлюється.
+# Nothing is saved yet.
+workspaces.none-yet = Ще нічого не збережено.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = Розташуйте вікна, як вам зручно, і збережіть їх тут. TabSpace запам’ятає програми, групи й розташування вікон. Документи й заголовки не зберігаються.
+# The workspace could not be deleted.
+workspaces.not-deleted = Не вдалося видалити робоче середовище.
+# The workspace could not be exported there.
+workspaces.not-exported = Не вдалося експортувати робоче середовище до вибраного місця.
+# Nothing was imported: {why}.
+workspaces.not-imported = Нічого не імпортовано: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = Не вдалося зберегти робоче середовище.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = Жодне вікно цього робочого середовища не відкрите. Середовище залишилося без змін.
+# There is no window to save here.
+workspaces.nothing-to-save = Тут немає вікон для збереження.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = Немає відновлення, яке можна скасувати.
+# A workspace is being restored
+workspaces.one-is-restored = Триває відновлення робочого середовища
+# Offer to create the Spaces that are missing
+workspaces.option.create = Пропонувати створити відсутні простори
+# Offer to start the applications that are missing
+workspaces.option.start = Пропонувати запустити відсутні програми
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = Лише позначені нижче. Спочатку ви побачите список.
+# When it is restored
+workspaces.options = Під час відновлення
+# Automatic rules that go with it
+workspaces.own-rules = Пов’язані автоматичні правила
+# Add them to my rules
+workspaces.own-rules.add = Додати до моїх правил
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = У просторі «{space}» на своєму екрані. З’явиться, коли ви туди перейдете.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = Збережено в просторі «{space}» на своєму екрані. Простори екранів вимкнено, тому вікно залишиться видимим.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = У просторі «{space}» на своєму екрані. Цей екран перейде до нього.
+# Another window
+workspaces.preview.another-window = Інше вікно
+# Applications: {list}
+workspaces.preview.applications = Програми: {list}
+# Create the missing Spaces
+workspaces.preview.create = Створити відсутні простори
+# here
+workspaces.preview.here = тут
+# {n} missing
+# {n} missing
+workspaces.preview.missing[one] = Бракує: {n}
+workspaces.preview.missing[few] = Бракує: {n}
+workspaces.preview.missing[many] = Бракує: {n}
+# Not found on this computer
+workspaces.preview.not-found = На цьому комп’ютері не знайдено
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = Програми запускаються без документів і залишаються відкритими після скасування відновлення.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = Ще нічого не переміщено.
+# Already open: {window}
+workspaces.preview.open = Уже відкрито: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[one] = Уже відкрито: {n}
+workspaces.preview.open-already[few] = Уже відкрито: {n}
+workspaces.preview.open-already[many] = Уже відкрито: {n}
+# Take windows out of other groups
+workspaces.preview.regroup = Вилучити вікна з інших груп
+# Restore
+workspaces.preview.restore = Відновити
+# {space}, which is missing
+workspaces.preview.space-missing = {space} (немає)
+# {space} (new)
+workspaces.preview.space-new = {space} (новий)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[one] = Потрібно створити {n} простір
+workspaces.preview.spaces[few] = Потрібно створити {n} простори
+workspaces.preview.spaces[many] = Потрібно створити {n} просторів
+# Start the missing applications
+workspaces.preview.start = Запустити відсутні програми
+# Start
+workspaces.preview.start-one = Запустити
+# Restore “{name}”?
+workspaces.preview.title = Відновити «{name}»?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[one] = До запуску: {n}
+workspaces.preview.to-start[few] = До запуску: {n}
+workspaces.preview.to-start[many] = До запуску: {n}
+# Will start {application}
+workspaces.preview.will-start = Буде запущено {application}
+# Everything is in place.
+workspaces.progress.all-in-place = Усе на своїх місцях.
+# Applications
+workspaces.progress.applications = Програми
+# {done} of {all} in place
+workspaces.progress.count = На місці: {done} з {all}
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[one] = {n} зауваження
+workspaces.progress.problems[few] = {n} зауваження
+workspaces.progress.problems[many] = {n} зауважень
+# {name} is restored
+workspaces.progress.restored = «{name}» відновлено
+# Restoring {name}…
+workspaces.progress.restoring = Відновлення «{name}»…
+# Undo
+workspaces.progress.undo = Скасувати зміни
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = Вікна повернуться на попередні місця. Запущені програми залишаться відкритими.
+# Undoing…
+workspaces.progress.undoing = Скасування змін…
+# Undone
+workspaces.progress.undone = Зміни скасовано
+# Rename
+workspaces.rename = Перейменувати
+# Restore…
+workspaces.restore-dots = Відновити…
+# {count} of {all} active
+workspaces.rules.active = Активні: {count} з {all}
+# None: no window is ever grouped by itself.
+workspaces.rules.none = Правил немає. Вікна не групуються автоматично.
+# Paused
+workspaces.rules.paused = Призупинено
+# Save what is open…
+workspaces.save-dots = Зберегти відкриті вікна…
+# current, {content}
+workspaces.save.current = поточний простір, {content}
+# Your windows do not move.
+workspaces.save.detail = Вікна не переміщуватимуться.
+# Save
+workspaces.save.do = Зберегти
+# Or a single group
+workspaces.save.group = Або лише одну групу
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = Зберігаються програми, групи, порядок вкладок і розташування. Заголовки, документи й адреси не зберігаються.
+# Whole Spaces
+workspaces.save.spaces = Простори повністю
+# Save a workspace
+workspaces.save.title = Зберегти робоче середовище
+# Put its windows back at once
+workspaces.shortcut.back = Одразу повернути вікна на місця
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = Лише відкриті вікна. Програми не запускаються.
+# Open it
+workspaces.shortcut.open = Відкрити середовище
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = Показати, що буде переміщено, запущено та створено, і запитати підтвердження.
+# Shortcuts
+workspaces.shortcuts = Сполучення клавіш
+# Space “{name}”
+workspaces.space.named = Простір «{name}»
+# Space without a name
+workspaces.space.unnamed = Простір без назви
+# Split view: {count} tabs one above the other.
+workspaces.split.column = Розділений перегляд, вкладок одна над одною: {count}.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = Розділений перегляд, вкладок одна над одною: {count} з {all}. Решти немає.
+# Split view: {count} tabs side by side.
+workspaces.split.row = Розділений перегляд, вкладок поруч: {count}.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = Розділений перегляд, вкладок поруч: {count} з {all}. Решти немає.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = Для розділеного перегляду недостатньо програм. Буде видно лише одну вкладку.
+# Tab
+workspaces.tab = Вкладка
+# Tab in front
+workspaces.tab.active = Активна вкладка
+# Tab, visible beside the one in front
+workspaces.tab.visible = Вкладка, яку видно поруч з активною
+# Workspaces
+workspaces.title = Робочі середовища
+# This workspace could not be read: {why}.
+workspaces.unreadable = Не вдалося прочитати робоче середовище: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[one] = Не вдалося прочитати {n} файл. Змін не внесено.
+workspaces.unreadable-files[few] = Не вдалося прочитати {n} файли. Їх залишено без змін.
+workspaces.unreadable-files[many] = Не вдалося прочитати {n} файлів. Їх залишено без змін.
+# Update from what is open
+workspaces.update = Оновити за відкритими вікнами
+# Wherever you are
+workspaces.wherever = Де б ви не були
+# Window alone
+workspaces.window = Окреме вікно
+# Window alone, maximized
+workspaces.window.maximized = Окреме розгорнуте вікно
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = Триває відновлення робочого середовища. Дочекайтеся завершення або скасуйте його.
+# Cancelled.
+restoring.cancelled = Скасовано.
+# {name}: in place
+restoring.in-place = {name}: на місці
+# needs administrator rights: start it yourself
+restoring.lost.administrator = потрібні права адміністратора, запустіть самостійно
+# cancelled, its window may still open
+restoring.lost.cancelled = скасовано, але вікно ще може відкритися
+# closed meanwhile
+restoring.lost.closed = за цей час вікно закрито
+# left out
+restoring.lost.left-out = пропущено
+# its Space does not exist
+restoring.lost.no-space = такого простору немає
+# started, but no new window in 30 seconds
+restoring.lost.no-window = запущено, але за 30 секунд нове вікно не з’явилося
+# could not be created
+restoring.lost.not-created = не вдалося створити
+# not found on this computer
+restoring.lost.not-found = не знайдено на цьому комп’ютері
+# not open
+restoring.lost.not-open = не відкрито
+# already in another group
+restoring.lost.other-group = уже в іншій групі
+# Windows could not start it
+restoring.lost.refused = Windows не вдалося запустити програму
+# not started by a test
+restoring.lost.test = не запускається під час тестування
+# some windows could not be grouped
+restoring.not-grouped = не вдалося згрупувати деякі вікна
+# Windows did not move it to its Space
+restoring.not-moved = Windows не перемістила вікно до його простору
+# its Space is missing
+restoring.own-space-missing = відсутній відповідний простір
+# Space “{space}” is missing
+restoring.space-missing = немає простору «{space}»
+# {name}: starting…
+restoring.starting = {name}: запуск…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: очікує на запуск
+
+# Starting an application.
+# {name} joined
+launch.joined = {name} додано до групи
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = Для запуску {name} потрібні права адміністратора. Запустіть програму самостійно
+# {name} opened no new window
+launch.no-window = Програма «{name}» не відкрила нового вікна
+# {name} is not started by a test
+launch.not-by-a-test = Під час тестування «{name}» не запускається
+# {name} was not found on this computer
+launch.not-found = На цьому комп’ютері не знайдено «{name}»
+# {name} is not started: one thing at a time
+launch.one-at-a-time = «{name}» не запущено. Дочекайтеся завершення попередньої дії
+# Windows could not start {name}
+launch.refused = Windows не вдалося запустити «{name}»
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = «{name}» показує вже відкрите вікно. Щоб перенести його сюди, виберіть «Додати відкриті вікна»
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = Залишити окремо в просторі
+# Put it in a group
+rules.action.group = Додати до групи
+# Never touch this application
+rules.action.ignore = Ніколи не керувати цією програмою
+# Wins over the other rules.
+rules.action.ignore.detail = Має перевагу над іншими правилами.
+# Apply before the previous one
+rules.before = Застосовувати перед попереднім правилом
+# Enter or click to choose another application
+rules.choose-application = Натисніть Enter або клацніть, щоб вибрати іншу програму
+# Class {name}
+rules.class = Клас {name}
+# Create this Space if it is missing
+rules.create-space = Створити цей простір, якщо його немає
+# Delete
+rules.delete = Видалити
+# They apply once, to windows that have just opened.
+rules.detail = Правила застосовуються один раз до щойно відкритих вікон.
+# Edit a rule
+rules.edit = Редагування правила
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = Діє перше відповідне правило. Правило, що виключає програму з керування, завжди має перевагу.
+# Name of the group
+rules.group-name = Назва групи
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Натисніть Enter або клацніть, щоб змінити назву. Групу буде створено, коли відкриється друге вікно.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = Правила збережено в новішій версії TabSpace. Їх залишено без змін.
+# The rule above wins for the same windows.
+rules.loses-above = Для тих самих вікон перевагу має правило вище.
+# The rule below wins for the same windows.
+rules.loses-below = Для тих самих вікон перевагу має правило нижче.
+# New rule
+rules.new = Нове правило
+# New rule…
+rules.new-dots = Нове правило…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = Простору «{space}» зараз немає. Вікна залишаться там, де відкриються.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = Правил немає. TabSpace не групуватиме вікна автоматично.
+# There is no active rule.
+rules.none-active = Немає активних правил.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = За правилом нові вікна програми можна додавати до групи з певною назвою чи відкривати в певному просторі. Програму також можна виключити з усіх інших правил. Повноекранні й діалогові вікна завжди залишаються без змін.
+# The rules could not be saved.
+rules.not-saved = Не вдалося зберегти правила.
+# On
+rules.on = Увімкнено
+# On the Space
+rules.on-space = У просторі
+# Only for this kind of window
+rules.only-class = Лише для вікон цього типу
+# Open it first if it is not in the list.
+rules.open-first = Якщо програми немає в списку, спочатку відкрийте її.
+# Pause all the rules until TabSpace restarts
+rules.pause = Призупинити всі правила до перезапуску TabSpace
+# Placed by the rule “{name}”
+rules.placed-by = Розміщено за правилом «{name}»
+# Save the rule
+rules.save = Зберегти правило
+# Say what it does.
+rules.say = Опишіть дію правила.
+# New {application} windows open
+rules.sentence.alone = Нові вікна програми {application} відкриваються
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = Нові вікна програми {application} відкриваються в просторі «{space}»
+# New {application} windows join the group “{group}”
+rules.sentence.group = Нові вікна програми {application} додаються до групи «{group}»
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = Нові вікна програми {application} додаються до групи «{group}» у просторі «{space}»
+# {application} windows are left alone
+rules.sentence.ignore = TabSpace не керує вікнами програми {application}
+# Then
+rules.then = Дія
+# Automatic rules
+rules.title = Автоматичні правила
+# When a window opens in
+rules.when = Коли відкривається вікно програми
+# Where it opens
+rules.where-it-opens = Там, де відкривається
+# Which application?
+rules.which-application = Яка програма?
+# Wins over the rule above, about the same windows.
+rules.wins-above = Для тих самих вікон має перевагу над правилом вище.
+# Wins over the rule below, about the same windows.
+rules.wins-below = Для тих самих вікон має перевагу над правилом нижче.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = Нижній лівий кут
+# Bottom right corner
+inputs.corner.bottom-right = Нижній правий кут
+# Top left corner
+inputs.corner.top-left = Верхній лівий кут
+# Top right corner
+inputs.corner.top-right = Верхній правий кут
+# Time to rest there:
+inputs.corners.delay = Час затримки:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = Не спрацьовує під час перетягування, гри чи перегляду фільму.
+# Corners of the screen
+inputs.corners.head = Кути екрана
+# The pointer rests in a corner
+inputs.corners.toggle = Вказівник затримується в куті
+# Long
+inputs.delay.long = Довгий
+# Normal
+inputs.delay.normal = Звичайний
+# Short
+inputs.delay.short = Короткий
+# Very long
+inputs.delay.very-long = Дуже довгий
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = Дії, які можна виконати мишею. Спочатку всі вони вимкнені.
+# This direction does nothing.
+inputs.direction-free = У цьому напрямку дії немає.
+# Long
+inputs.distance.long = Довга
+# Normal
+inputs.distance.normal = Звичайна
+# Short
+inputs.distance.short = Коротка
+# The window under the pointer does not scroll then.
+inputs.edges.detail = Тоді вміст вікна під вказівником не прокручується.
+# Edges of the screen
+inputs.edges.head = Краї екрана
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = Прокручування коліщатка біля краю екрана
+# Move down
+inputs.gesture.down = Рух униз
+# Move left
+inputs.gesture.left = Рух ліворуч
+# Move right
+inputs.gesture.right = Рух праворуч
+# Move up
+inputs.gesture.up = Рух угору
+# Choose the keys to hold…
+inputs.gestures.choose-keys = Вибрати клавіші для утримання…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = Утримуйте клавіші, перемістіть мишу й відпустіть клавіші. Esc скасовує дію.
+# Gestures
+inputs.gestures.head = Жести
+# Keys to hold
+inputs.gestures.keys = Утримувані клавіші
+# Length of the movement:
+inputs.gestures.length = Довжина руху:
+# Nothing
+inputs.hold.nothing = Нічого
+# Keys to hold:
+inputs.keys-to-hold = Утримувані клавіші:
+# {count} ms
+inputs.milliseconds = {count} мс
+# No corner, edge or gesture is in use.
+inputs.none-in-use = Кути, краї та жести не використовуються.
+# Now
+inputs.now = Зараз
+# Keyboard shortcuts…
+inputs.open-shortcuts = Сполучення клавіш…
+# Everything here is paused.
+inputs.paused = Усі ці дії призупинено.
+# {count} pixels
+inputs.pixels = {count} пкс
+# Resume
+inputs.resume = Поновити
+# The corners, edges and gestures are paused.
+inputs.said.paused = Дії для кутів, країв і жестів призупинено.
+# The corners, edges and gestures work again.
+inputs.said.resumed = Дії для кутів, країв і жестів знову працюють.
+# All of them
+inputs.screens.all = Усі
+# Screens
+inputs.screens.head = Екрани
+# Only the main one
+inputs.screens.main = Лише основний
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = На межі двох екранів вказівник вільно переходить з одного на інший. Тут немає ні краю, ні кута.
+# Nothing
+inputs.starts-nothing = Нічого
+# Starts nothing.
+inputs.starts-nothing-detail = Не виконує жодної дії.
+# Corners, edges and gestures
+inputs.title = Кути, краї та жести
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = Нижній край, коліщатко вниз
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = Нижній край, коліщатко вгору
+# Left edge, wheel down
+inputs.wheel.left-down = Лівий край, коліщатко вниз
+# Left edge, wheel up
+inputs.wheel.left-up = Лівий край, коліщатко вгору
+# Right edge, wheel down
+inputs.wheel.right-down = Правий край, коліщатко вниз
+# Right edge, wheel up
+inputs.wheel.right-up = Правий край, коліщатко вгору
+# Top edge, wheel down
+inputs.wheel.top-down = Верхній край, коліщатко вниз
+# Top edge, wheel up
+inputs.wheel.top-up = Верхній край, коліщатко вгору
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = Не діють, коли програма на передньому плані або під вказівником.
+# Corners
+quiet.corners.name = Кути
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[one] = Для {n} програми діють окремі винятки
+quiet.count[few] = Для {n} програм діють окремі винятки
+quiet.count[many] = Для {n} програм діють окремі винятки
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = Для сполучень клавіш, кутів, країв і жестів. Вікна цих програм і далі можна групувати.
+# It keeps the wheel for itself.
+quiet.edges.about = Програма сама обробляє обертання коліщатка.
+# Edges
+quiet.edges.name = Краї
+# It receives the keys of the gestures itself.
+quiet.gestures.about = Програма сама обробляє клавіші жестів.
+# Gestures
+quiet.gestures.name = Жести
+# Applications
+quiet.head = Програми
+# Leave this application alone by:
+quiet.leave-alone-by = Що вимкнути для цієї програми:
+# None is left alone.
+quiet.none = Винятків немає.
+# Applications left alone
+quiet.open = Програми-винятки
+# Receives everything
+quiet.receives-everything = Отримує всі події
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = На передньому плані програма сама обробляє всі натискання клавіш.
+# Shortcuts
+quiet.shortcuts.name = Сполучення клавіш
+# Applications left alone
+quiet.title = Програми-винятки
+# Without: {list}
+quiet.without = Вимкнено: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = Усе вимкнено.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = Зараз нічого не діє, бо програма на передньому плані належить до винятків.
+# Ask each time
+shortcuts.ask-each-time = Запитувати щоразу
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = Відкриває палітру для вибору
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = Сполучення вище пропонує вибрати програму. Інше може відразу перейти до неї.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = Сполучення вище пропонує вибрати варіант. Інше може відразу застосувати його.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = Сполучення вище пропонує вибрати групу. Інше може відразу перейти до неї.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = Сполучення вище запитує номер вкладки. Інше може відразу перейти до неї.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = Сполучення вище пропонує вибрати простір. Інше може відразу перейти до нього.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = Сполучення вище пропонує вибрати вкладку. Інше може відразу перейти до неї.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = Сполучення вище пропонує вибрати робоче середовище. Інше може відразу перейти до нього.
+# Choose an application…
+shortcuts.choose.application = Вибрати програму…
+# Choose a choice…
+shortcuts.choose.choice = Вибрати варіант…
+# Choose a group…
+shortcuts.choose.group = Вибрати групу…
+# Choose a tab number…
+shortcuts.choose.place = Вибрати номер вкладки…
+# Choose a Space…
+shortcuts.choose.space = Вибрати простір…
+# Choose a tab…
+shortcuts.choose.tab = Вибрати вкладку…
+# Choose a workspace…
+shortcuts.choose.workspace = Вибрати робоче середовище…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = Це команда закриття. Виберіть клавіші, які важко натиснути випадково.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = Можна використовувати лише літери, цифри, стрілки, F1–F24, Tab, Space, Enter і клавіші над стрілками.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Одночасно утримуйте Ctrl, Alt або Windows.
+# All
+shortcuts.filter.all = Усі
+# Problems ({count})
+shortcuts.filter.problems = Проблеми ({count})
+# With keys
+shortcuts.filter.with = Зі сполученнями
+# Without
+shortcuts.filter.without = Без сполучень
+# For one application only
+shortcuts.for-one.application = Лише для однієї програми
+# For one choice only
+shortcuts.for-one.choice = Лише для одного варіанта
+# For one group only
+shortcuts.for-one.group = Лише для однієї групи
+# For one tab number only
+shortcuts.for-one.place = Лише для одного номера вкладки
+# For one Space only
+shortcuts.for-one.space = Лише для одного простору
+# For one tab only
+shortcuts.for-one.tab = Лише для однієї вкладки
+# For one workspace only
+shortcuts.for-one.workspace = Лише для одного робочого середовища
+# Hold for a mouse gesture
+shortcuts.gesture-hold = Утримувати для жесту мишею
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = Утримуйте ці клавіші під час руху миші, щоб виконати жест.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[one] = Призначено {n} сполучення. Не працюють: {bad}.
+shortcuts.given[few] = Призначено {n} сполучення. Не працюють: {bad}.
+shortcuts.given[many] = Призначено {n} сполучень. Не працюють: {bad}.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = Після перезапуску TabSpace знайде групу навіть з іншою назвою, якщо її буде відновлено.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[one] = У всій системі Windows діє {n} сполучення.
+shortcuts.in-use[few] = У всій системі Windows діють {n} сполучення.
+shortcuts.in-use[many] = У всій системі Windows діє {n} сполучень.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = Керування клавіатурою перехоплено. Можливо, ці клавіші використовує Windows.
+# Nothing else has them.
+shortcuts.new.free = Ці клавіші вільні.
+# New keys: {keys}
+shortcuts.new.keys = Нові клавіші: {keys}
+# Give them to this one
+shortcuts.new.move = Перепризначити цій команді
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = Багато програм використовують такі клавіші для власних дій і більше не отримуватимуть цих натискань.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = Ці клавіші зайняла інша програма. Тут вони запрацюють, лише коли вона їх звільнить.
+# These are the present ones.
+shortcuts.new.same = Це поточне сполучення.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = Зараз їх призначено для «{name}». Ця команда залишиться без сполучення.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = На цій клавіатурі AltGr із цією клавішею вводить символ «{character}». Його більше не можна буде ввести.
+# Use these keys
+shortcuts.new.use = Використовувати ці клавіші
+# Use them anyway
+shortcuts.new.use-anyway = Усе одно використовувати
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Ці клавіші зарезервовано у Windows: {why}. Виберіть інші.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows час від часу додає сполучення з клавішею Windows, тому це сполучення може перестати працювати.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = Зараз немає варіантів для вибору.
+# Enter or click to press new keys
+shortcuts.one.change = Натисніть Enter або клацніть, щоб задати нові клавіші
+# Default: {keys}
+shortcuts.one.default = За замовчуванням: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Esc залишає поточне сполучення.
+# Shortcut
+shortcuts.one.head = Сполучення клавіш
+# None
+shortcuts.one.none = Немає
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = TabSpace обробляє сполучення в усіх програмах. Вони більше не отримуватимуть цих натискань. TabSpace не бачить власних сполучень інших програм.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = Якщо тут нічого не відбувається, ці клавіші використовує Windows або інша програма.
+# Press the new keys
+shortcuts.one.press = Натисніть нові клавіші
+# Press the keys with a digit
+shortcuts.one.press-with-digit = Натисніть клавіші разом із цифрою
+# Remove
+shortcuts.one.remove = Вилучити
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = Переміщує лише відкриті вікна. Щоб запустити програми, скористайтеся командою «{command}».
+# Corners, edges, gestures…
+shortcuts.open-inputs = Кути, краї та жести…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = Натисніть клавіші разом із цифрою від 1 до 9.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = Такі самі клавіші має команда «{name}»
+# This Space was removed
+shortcuts.problem.space-removed = Цей простір видалено
+# Another program has these keys
+shortcuts.problem.taken = Ці клавіші використовує інша програма
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = Це робоче середовище видалено
+# What you changed for the commands is lost.
+shortcuts.reset.detail = Зміни сполучень для команд буде втрачено.
+# Restore the defaults
+shortcuts.reset.do = Відновити стандартні
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = Сполучення для окремих просторів, груп, вкладок і робочих середовищ не зміняться.
+# Every command already has its default.
+shortcuts.reset.nothing = Усі команди вже мають стандартні сполучення.
+# Restore the default shortcuts?
+shortcuts.reset.title = Відновити стандартні сполучення клавіш?
+# Restore the defaults…
+shortcuts.restore-defaults = Відновити стандартні…
+# Type to find a command or keys
+shortcuts.search = Введіть назву команди чи клавіші для пошуку
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = Перехід до вкладок 1–9
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = Утримуйте клавіші й натисніть цифру, щоб перейти до вкладки з цим номером.
+# a group that is not open
+shortcuts.target.closed-group = група, яку не відкрито
+# a Space that is gone
+shortcuts.target.gone-space = простір, якого вже немає
+# tab {number}
+shortcuts.target.tab = вкладка {number}
+# {tab} in {group}
+shortcuts.target.tab-in = {tab} у групі {group}
+# Tab {number}
+shortcuts.target.tab-title = Вкладка {number}
+# Keyboard shortcuts
+shortcuts.title = Сполучення клавіш
+# Shortcuts work
+shortcuts.toggle = Сполучення клавіш діють
+# Shortcuts already taken by another program
+shortcuts.warn.taken = Сполучення, зайняті іншою програмою
+# Shortcuts given twice
+shortcuts.warn.twice = Сполучення, призначені двічі
+# they capture the screen
+shortcuts.windows.capture = вони роблять знімок екрана
+# they change of desktop
+shortcuts.windows.change-desktop = вони перемикають робочі столи
+# they open the clipboard
+shortcuts.windows.clipboard = вони відкривають буфер обміну
+# they close a window
+shortcuts.windows.close = вони закривають вікно
+# it is the key of the debuggers
+shortcuts.windows.debuggers = це клавіша налагоджувачів
+# they show the desktops
+shortcuts.windows.desktops = вони показують робочі столи
+# they open the files
+shortcuts.windows.files = вони відкривають файли
+# they go through the windows
+shortcuts.windows.go-through = вони перемикають вікна
+# they change the language of the keyboard
+shortcuts.windows.keyboard = вони змінюють мову клавіатури
+# they lock the computer
+shortcuts.windows.lock = вони блокують комп’ютер
+# they open a menu of Windows
+shortcuts.windows.menu = вони відкривають меню Windows
+# they minimize the windows
+shortcuts.windows.minimize = вони згортають вікна
+# they create a desktop
+shortcuts.windows.new-desktop = вони створюють робочий стіл
+# they open the notifications
+shortcuts.windows.notifications = вони відкривають сповіщення
+# they move a window to another screen
+shortcuts.windows.other-screen = вони переміщують вікно на інший екран
+# they place a window
+shortcuts.windows.place = вони розташовують вікно
+# they open its quick settings
+shortcuts.windows.quick-settings = вони відкривають швидкі настройки Windows
+# they run a program
+shortcuts.windows.run = вони запускають програму
+# they choose the screens
+shortcuts.windows.screens = вони дають змогу вибрати екрани
+# they search
+shortcuts.windows.search = вони запускають пошук
+# they open its security screen
+shortcuts.windows.security = вони відкривають екран безпеки Windows
+# they open its settings
+shortcuts.windows.settings = вони відкривають настройки Windows
+# they show the desktop
+shortcuts.windows.show-desktop = вони показують робочий стіл
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = вони відкривають програми з панелі завдань
+# they open the menu of a window
+shortcuts.windows.window-menu = вони відкривають меню вікна
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = Windows зберігає керування під час гри, перегляду фільму, роботи з іншим комп’ютером або програмою з вищими правами, ніж у TabSpace.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = Якщо вимкнути, Alt+Tab працюватиме як у Windows.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows відхилила запит і далі керує Alt+Tab.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab відкриває перемикач TabSpace
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = Як переходити між групами та якими функціями Windows керуватиме TabSpace.
+# Give everything back to Windows
+integration.give-back = Повернути все під керування Windows
+# Applications left alone…
+integration.open-quiet = Програми-винятки…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Alt+Tab, панель завдань і простори знову під керуванням Windows.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Alt+Tab знову під керуванням Windows.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Тепер Alt+Tab перемикає групи.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = Кожне вікно знову має власну кнопку на панелі завдань.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = Кожна група має одну кнопку на панелі завдань.
+# Spaces of the screens
+integration.screens.head = Простори екранів
+# Each screen has its own
+integration.screens.on = Окремі для кожного екрана
+# Every Space
+integration.switcher.every-space = Усі простори
+# Switcher
+integration.switcher.head = Перемикач
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = Групи й вікна, починаючи з останніх використаних. Працює незалежно від вибору нижче.
+# Live previews
+integration.switcher.previews = Динамічний попередній перегляд
+# Off, only the icons are shown.
+integration.switcher.previews-detail = Якщо вимкнути, буде видно лише піктограми.
+# Shortcut of the switcher
+integration.switcher.shortcut = Сполучення для перемикача
+# Show the groups and windows of:
+integration.switcher.show = Показувати групи й вікна:
+# This Space
+integration.switcher.this-space = Цей простір
+# Taskbar
+integration.taskbar.head = Панель завдань
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows об’єднує вікна групи на одній кнопці. Клацніть її, щоб побачити всі вікна й вибрати потрібне. Закріплені кнопки не зміняться. Для окремої групи це можна змінити в меню вкладки.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = Якщо вимкнути, кожне вікно матиме власну кнопку, як без TabSpace.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = Деякі вікна не вдалося об’єднати. Вони зберегли власні кнопки.
+# One button for each group
+integration.taskbar.toggle = Одна кнопка на групу
+# Switcher and Windows
+integration.title = Перемикач і Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = Мова змінюється відразу. Неперекладений текст залишається англійською.
+# Draft
+language.draft = Чернетка
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = Мовні файли розташовано в папці «locales» поруч із програмою. Як додати мову, описано в TRANSLATING.md.
+# {percent} % translated
+language.incomplete = Перекладено {percent} %
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[one] = Англійською показано {n} рядок із помилкою
+language.problems[few] = Англійською показано {n} рядки з помилками
+language.problems[many] = Англійською показано {n} рядків із помилками
+# Look for languages again
+language.reload = Повторити пошук мов
+# Same as Windows
+language.system = Як у Windows
+# Now: {name}
+language.system.detail = Зараз: {name}
+# Language
+language.title = Мова
+# Cannot be used: {why}
+language.unusable = Неможливо використати: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = Не вдалося зберегти настройки.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = Захист від збоїв вимкнено. Перезапустіть TabSpace.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = Не вдалося записати журнал відновлення. Групу не переміщено.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = Не вдалося записати журнал відновлення. Жодне вікно не змінено.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = Не вдалося записати журнал відновлення. Деякі вікна залишаються видимими.
+# {n} window returned
+# {n} windows returned
+recovery.returned[one] = Повернуто {n} вікно
+recovery.returned[few] = Повернуто {n} вікна
+recovery.returned[many] = Повернуто {n} вікон
+
+# Names of applications.
+# Store application
+applications.store = Програма з Microsoft Store
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace очікує відповіді на запитання на екрані.
+# It can run now.
+cli.available = Зараз команду можна виконати.
+# Done.
+cli.done = Готово.
+# Done, but Windows kept another window in front.
+cli.done-behind = Готово, але Windows залишила інше вікно на передньому плані.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = Для command укажіть дію: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = Після --group укажіть назву групи.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = Для language укажіть дію: list, check FILE, new CODE FORMS NAME. Див. TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = Після {noun} list нічого не вказуйте.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = Для {command} укажіть ціль ({target}) за назвою або номером у списку.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = Для {noun} укажіть дію: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = Немає категорії {of}. Доступні: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = Такого ідентифікатора немає.
+# There is no option {option}.
+cli.error.no-option = Немає параметра {option}.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = Назви «{given}» тут немає. Перегляньте доступні назви в списку.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = Запит не вказано. Див. tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = Для {command} укажіть число від 1.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = Кількість елементів із назвою «{given}»: {count}. Укажіть номер або ідентифікатор зі списку.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = Команда {command} не приймає аргументів. Навіщо вказано «{given}»?
+# --titles goes with: tabs list.
+cli.error.titles = Параметр --titles використовується з tabs list.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = Команди {name} немає. Див. tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = Команди {name} немає. Можливо, ви мали на увазі {near}? Див. tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = Слово містить символ, який неможливо ввести.
+# {command} takes one of these words: {words}.
+cli.error.words = Для {command} укажіть одне з цих слів: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = «{code}» не є кодом мови на зразок fr або pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = «{forms}» не є правилом множини. Доступні: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = Перекладено {done} із {all} ({percent} %).
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = Усі тексти на місці. Після вичитки вкажіть @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = Файл {file} уже існує. Його залишено без змін.
+# line {line}: {problem}
+cli.language.line = рядок {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[one] = Бракує {n} тексту. Показано англійський оригінал.
+cli.language.missing[few] = Бракує {n} текстів. Показано англійські оригінали.
+cli.language.missing[many] = Бракує {n} текстів. Показано англійські оригінали.
+# The file says it is complete, and is not.
+cli.language.not-complete = Файл позначено як завершений, але переклад неповний.
+# Nothing is wrong.
+cli.language.nothing-wrong = Помилок немає.
+# {file} is ready to be translated.
+cli.language.written = Файл {file} готовий до перекладу.
+# a group in use
+cli.needs.group = активна група
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = активна група та віртуальні робочі столи Windows
+# the virtual desktops of Windows
+cli.needs.spaces = віртуальні робочі столи Windows
+# several tabs chosen in the group in use
+cli.needs.tabs = кілька вибраних вкладок в активній групі
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace не відповідає. Запит ще може бути виконано.
+# This is not one of the choices.
+cli.not-a-choice = Такого варіанта немає.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace не запущено. Спочатку запустіть програму.
+# Started. It goes on by itself.
+cli.started = Запущено. Виконання продовжиться автоматично.
+# This is too long.
+cli.too-long = Задовгий текст.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = Ця дія передбачає закриття. Додайте --yes для підтвердження.
+# Usage: {example}
+cli.usage = Використання: {example}
+# whether it could run now, and why not
+cli.usage.command-check = чи можна зараз виконати команду й що заважає
+# one command: what it does, needs and is given
+cli.usage.command-help = одна команда, її дія, вимоги та аргументи
+# every command
+cli.usage.command-list = усі команди
+# runs it
+cli.usage.command-run = виконує команду
+# acts on this group instead of the one in use
+cli.usage.group = застосовує дію до цієї групи замість активної
+# groups of every Space
+cli.usage.groups-list = групи з усіх просторів
+# answer for a program
+cli.usage.json = відповідь для програми
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = помилки й пропуски в мовному файлі. Див. TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = знайдені мови інтерфейсу
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = створює файл для перекладу, наприклад: language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = Ця програма ніколи не запускає TabSpace.
+# Options
+cli.usage.options = Параметри
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = Результати: 0 — виконано, 1 — відмовлено, 2 — хибні аргументи, 3 — TabSpace не запущено, 4 — немає відповіді, 5 — бракує --yes.
+# short for: {command}
+cli.usage.short-for = скорочення для {command}
+# Spaces of this screen
+cli.usage.spaces-list = простори цього екрана
+# tabs of every group
+cli.usage.tabs-list = вкладки всіх груп
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = Ціль можна вказати за назвою, номером у списку або префіксом id: з ідентифікатором зі списку.
+# with tabs list: titles of the windows too
+cli.usage.titles = з tabs list також показує заголовки вікон
+# saved workspaces
+cli.usage.workspaces-list = збережені робочі середовища
+# confirms a command that closes something
+cli.usage.yes = підтверджує команду закриття

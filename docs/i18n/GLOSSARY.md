@@ -285,3 +285,255 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | 邊緣 |
 | Draft | 草稿 |
 | Complete | 完成 |
+
+## Russian (ru)
+
+| English | Русский |
+|---|---|
+| Space | пространство |
+| Workspace | рабочий профиль |
+| Group | группа |
+| Tab | вкладка |
+| Bar | панель вкладок |
+| Split view | разделённый вид |
+| Pane | область |
+| Layout | раскладка |
+| Command palette | палитра команд |
+| Command | команда |
+| Switcher | переключатель |
+| Preview | предварительный просмотр |
+| Rule | правило |
+| Restore | восстановить |
+| Guardian | сторожевой процесс |
+| Independent Spaces | независимые пространства |
+| Spaces of the screens | пространства экранов |
+| Pin | закрепить |
+| Hidden bar | скрытая панель вкладок |
+| Hot corner | активный угол |
+| Edge | край |
+| Draft | черновик |
+| Complete | готово |
+
+## Polish (pl)
+
+| English | Polski |
+|---|---|
+| Space | przestrzeń |
+| Workspace | profil pracy |
+| Group | grupa |
+| Tab | karta |
+| Bar | pasek kart |
+| Split view | widok podzielony |
+| Pane | okienko |
+| Layout | układ |
+| Command palette | paleta poleceń |
+| Command | polecenie |
+| Switcher | przełącznik |
+| Preview | podgląd |
+| Rule | reguła |
+| Restore | przywróć |
+| Guardian | proces nadzorujący |
+| Independent Spaces | niezależne przestrzenie |
+| Spaces of the screens | przestrzenie ekranów |
+| Pin | przypnij |
+| Hidden bar | ukryty pasek kart |
+| Hot corner | aktywny narożnik |
+| Edge | krawędź |
+| Draft | wersja robocza |
+| Complete | ukończono |
+
+## Turkish (tr)
+
+| English | Türkçe |
+|---|---|
+| Space | Alan |
+| Workspace | Çalışma profili |
+| Group | Grup |
+| Tab | Sekme |
+| Bar | Sekme çubuğu |
+| Split view | Bölünmüş görünüm |
+| Pane | Bölme |
+| Layout | Düzen |
+| Command palette | Komut paleti |
+| Command | Komut |
+| Switcher | Geçiş menüsü |
+| Preview | Önizleme |
+| Rule | Kural |
+| Restore | Geri yükle |
+| Guardian | Gözcü işlem |
+| Independent Spaces | Bağımsız alanlar |
+| Spaces of the screens | Ekran alanları |
+| Pin | Sabitle |
+| Hidden bar | Gizli sekme çubuğu |
+| Hot corner | Etkin köşe |
+| Edge | Kenar |
+| Draft | Taslak |
+| Complete | Tamamlandı |
+
+## Italian (it)
+
+| English | Italiano |
+|---|---|
+| Space | Spazio |
+| Workspace | Area di lavoro |
+| Group | Gruppo |
+| Tab | Scheda |
+| Bar | Barra delle schede |
+| Split view | Vista divisa |
+| Pane | Riquadro |
+| Layout | Disposizione |
+| Command palette | Tavolozza dei comandi |
+| Command | Comando |
+| Switcher | Selettore |
+| Preview | Anteprima |
+| Rule | Regola |
+| Restore | Ripristina |
+| Guardian | Processo di sorveglianza |
+| Independent Spaces | Spazi indipendenti |
+| Spaces of the screens | Spazi degli schermi |
+| Pin | Fissa |
+| Hidden bar | Barra nascosta |
+| Hot corner | Angolo attivo |
+| Edge | Bordo |
+| Draft | Bozza |
+| Complete | Completa |
+
+## Vietnamese (vi)
+
+| English | Tiếng Việt |
+|---|---|
+| Space | Không gian |
+| Workspace | Vùng làm việc |
+| Group | Nhóm |
+| Tab | Thẻ |
+| Bar | Thanh thẻ |
+| Split view | Chế độ chia ô |
+| Pane | Ô |
+| Layout | Bố cục |
+| Command palette | Bảng lệnh |
+| Command | Lệnh |
+| Switcher | Bộ chuyển đổi |
+| Preview | Xem trước |
+| Rule | Quy tắc |
+| Restore | Khôi phục |
+| Guardian | Tiến trình giám sát |
+| Independent Spaces | Không gian độc lập |
+| Spaces of the screens | Không gian theo màn hình |
+| Pin | Ghim |
+| Hidden bar | Thanh thẻ ẩn |
+| Hot corner | Góc nóng |
+| Edge | Cạnh |
+| Draft | Bản nháp |
+| Complete | Hoàn tất |
+
+## Indonesian (id)
+
+| English | Bahasa Indonesia |
+|---|---|
+| Space | Ruang |
+| Workspace | Ruang kerja |
+| Group | Grup |
+| Tab | Tab |
+| Bar | Bilah tab |
+| Split view | Tampilan terbagi |
+| Pane | Panel |
+| Layout | Tata letak |
+| Command palette | Palet perintah |
+| Command | Perintah |
+| Switcher | Pengalih |
+| Preview | Pratinjau |
+| Rule | Aturan |
+| Restore | Pulihkan |
+| Guardian | Proses pengawas |
+| Independent Spaces | Ruang independen |
+| Spaces of the screens | Ruang per layar |
+| Pin | Sematkan |
+| Hidden bar | Bilah tersembunyi |
+| Hot corner | Sudut aktif |
+| Edge | Tepi |
+| Draft | Draf |
+| Complete | Lengkap |
+
+## Ukrainian (uk)
+
+| English | Українська |
+|---|---|
+| Space | Простір |
+| Workspace | Робоче середовище |
+| Group | Група |
+| Tab | Вкладка |
+| Bar | Панель вкладок |
+| Split view | Розділений перегляд |
+| Pane | Область |
+| Layout | Макет |
+| Command palette | Палітра команд |
+| Command | Команда |
+| Switcher | Перемикач |
+| Preview | Попередній перегляд |
+| Rule | Правило |
+| Restore | Відновити |
+| Guardian | Процес-наглядач |
+| Independent Spaces | Незалежні простори |
+| Spaces of the screens | Простори екранів |
+| Pin | Закріпити |
+| Hidden bar | Прихована панель |
+| Hot corner | Активний кут |
+| Edge | Край |
+| Draft | Чернетка |
+| Complete | Завершено |
+
+## Thai (th)
+
+| English | ไทย |
+|---|---|
+| Space | พื้นที่ |
+| Workspace | ชุดงาน |
+| Group | กลุ่ม |
+| Tab | แท็บ |
+| Bar | แถบแท็บ |
+| Split view | มุมมองแบบแบ่ง |
+| Pane | บานหน้าต่าง |
+| Layout | เค้าโครง |
+| Command palette | ชุดคำสั่ง |
+| Command | คำสั่ง |
+| Switcher | ตัวสลับ |
+| Preview | ตัวอย่าง |
+| Rule | กฎ |
+| Restore | คืนค่า |
+| Guardian | กระบวนการเฝ้าระวัง |
+| Independent Spaces | พื้นที่อิสระ |
+| Spaces of the screens | พื้นที่แยกตามจอ |
+| Pin | ปักหมุด |
+| Hidden bar | แถบที่ซ่อนอยู่ |
+| Hot corner | มุมด่วน |
+| Edge | ขอบ |
+| Draft | ฉบับร่าง |
+| Complete | เสร็จสมบูรณ์ |
+
+## Hindi (hi)
+
+| English | हिन्दी |
+|---|---|
+| Space | स्पेस |
+| Workspace | वर्कस्पेस |
+| Group | समूह |
+| Tab | टैब |
+| Bar | टैब बार |
+| Split view | विभाजित दृश्य |
+| Pane | फलक |
+| Layout | लेआउट |
+| Command palette | कमांड पैलेट |
+| Command | कमांड |
+| Switcher | स्विचर |
+| Preview | पूर्वावलोकन |
+| Rule | नियम |
+| Restore | बहाल करें |
+| Guardian | निगरानी प्रक्रिया |
+| Independent Spaces | स्वतंत्र स्पेस |
+| Spaces of the screens | हर स्क्रीन के अलग स्पेस |
+| Pin | पिन करें |
+| Hidden bar | छिपा हुआ टैब बार |
+| Hot corner | सक्रिय कोना |
+| Edge | किनारा |
+| Draft | ड्राफ़्ट |
+| Complete | पूरा |
