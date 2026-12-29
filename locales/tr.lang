@@ -1,0 +1,2637 @@
+# Türkçe. How to translate: TRANSLATING.md
+@format = 1
+@code = tr
+@name = Türkçe
+@plural = one
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = Geri
+# Cancel
+common.cancel = İptal
+# Enter or click to change it
+common.click-to-change = Değiştirmek için Enter tuşuna basın veya tıklayın
+# Close
+common.close = Kapat
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = Ad
+# None
+common.none = Yok
+# Nothing found
+common.nothing-found = Hiçbir şey bulunamadı
+# Nothing matches.
+common.nothing-matches = Eşleşme yok.
+# Off
+common.off = Kapalı
+# Open an application first if it is not in the list.
+common.open-first = Uygulama listede yoksa önce uygulamayı açın.
+# off
+common.spoken.off = kapalı
+# on
+common.spoken.on = açık
+# There is none.
+common.there-is-none = Yok.
+# Try again
+common.try-again = Yeniden dene
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = Program seç…
+# Add open windows…
+menu.add-open-windows = Açık pencereleri ekle…
+# Allow {application} again
+menu.allow-again = {application} pencerelerini yeniden gruplanabilir yap
+# Animations
+menu.animations = Animasyonlar
+# At startup, send groups back to their Space
+menu.back-to-spaces = Başlangıçta grupları kendi alanlarına taşı
+# Tab bars
+menu.bars = Sekme çubukları
+# Close several windows
+menu.close-several = Birden çok pencereyi kapat
+# The tabs above
+menu.close.above = Üstteki sekmeler
+# The tabs below
+menu.close.below = Alttaki sekmeler
+# The tabs to the left
+menu.close.left = Soldaki sekmeler
+# The other tabs
+menu.close.others = Diğer sekmeler
+# The tabs to the right
+menu.close.right = Sağdaki sekmeler
+# Excluded applications
+menu.excluded = Dışlanan uygulamalar
+# None. Right-click a tab to add one.
+menu.excluded-none = Yok. Eklemek için bir sekmeye sağ tıklayın.
+# Go with a group moved to another Space
+menu.follow-group = Grupla birlikte yeni alana geç
+# Add windows to the group…
+menu.group.add-windows = Gruba pencere ekle…
+# Dissolve the group
+menu.group.dissolve = Grubu dağıt
+# Look of the group
+menu.group.look = Grup görünümü
+# Merge the group into
+menu.group.merge = Grubu başka bir grupla birleştir
+# Name the group…
+menu.group.name = Gruba ad ver…
+# Keep the group on top
+menu.group.on-top = Grubu her zaman üstte tut
+# Open in the group
+menu.group.open-in = Grupta aç
+# Rename the group…
+menu.group.rename = Grubu yeniden adlandır…
+# Sort the tabs
+menu.group.sort = Sekmeleri sırala
+# Move the group to Space
+menu.group.to-space = Grubu alana taşı
+# Corners, edges and gestures…
+menu.inputs = Köşeler, kenarlar ve hareketler…
+# Switcher and Windows…
+menu.integration = Geçiş menüsü ve Windows…
+# Language…
+menu.language = Dil…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = Yeni grup
+# New group with other windows…
+menu.move.new-group-with = Diğer pencerelerle yeni grup oluştur…
+# New Space
+menu.move.new-space = Yeni alan
+# Space
+menu.move.space = Alan
+# Never group {application}
+menu.never-group = {application} pencerelerini hiçbir zaman gruplama
+# New group…
+menu.new-group = Yeni grup…
+# Virtual desktops do not respond
+menu.no-answer = Sanal masaüstleri yanıt vermiyor
+# One button in the taskbar
+menu.one-taskbar-button = Görev çubuğunda tek düğme
+# Open a new window of
+menu.open-new-window-of = Yeni pencere açılacak uygulama
+# Pause the automatic rules
+menu.pause-rules = Otomatik kuralları duraklat
+# Preview tabs under the pointer
+menu.previews = Sekmenin üzerine gelince önizlemeyi göster
+# Restore everything and quit
+menu.quit = Tümünü geri yükle ve çık
+# At startup, restore groups
+menu.regroup = Başlangıçta grupları geri yükle
+# With the same applications
+menu.regroup.applications = Aynı uygulamalarla
+# Never
+menu.regroup.never = Hiçbir zaman
+# Only if the windows are still open
+menu.regroup.same-windows = Yalnızca pencereler hâlâ açıksa
+# Restore the last dissolved group
+menu.restore-dissolved = Son dağıtılan grubu geri yükle
+# Automatic rules…
+menu.rules = Otomatik kurallar…
+# Spaces of the screens…
+menu.screen-spaces = Ekran alanları…
+# On the screen of the active window
+menu.screen.active = Etkin pencerenin bulunduğu ekranda
+# On the screen of the pointer
+menu.screen.pointer = İşaretçinin bulunduğu ekranda
+# Keyboard shortcuts…
+menu.shortcuts = Klavye kısayolları…
+# Show every window of the Spaces
+menu.show-every-window = Tüm alanlardaki pencereleri göster
+# Spaces…
+menu.spaces = Alanlar…
+# Spaces
+menu.spaces-options = Alanlar
+# Split view
+menu.split = Bölünmüş görünüm
+# Side by side
+menu.split.across = Yan yana
+# Side by side with
+menu.split.across-with = Yan yana gösterilecek sekme
+# Show one tab at a time
+menu.split.close = Tek seferde bir sekme göster
+# One above the other
+menu.split.down = Alt alta
+# Same size for all
+menu.split.equal = Bölme boyutlarını eşitle
+# Expand the pane in use
+menu.split.expand = Etkin bölmeyi genişlet
+# Hide this pane
+menu.split.hide-pane = Bu bölmeyi gizle
+# Show another tab beside
+menu.split.show-beside = Yanına başka bir sekme ekle
+# Show this tab too
+menu.split.show-too = Bu sekmeyi de göster
+# Swap the panes
+menu.split.swap = Bölmelerin yerini değiştir
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[one] = Bu sekmeyi diğerlerinin yanında göster
+menu.split.these-across[other] = Bu {n} sekmeyi yan yana göster
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[one] = Bu sekmeyi diğerlerinin üstünde göster
+menu.split.these-down[other] = Bu {n} sekmeyi alt alta göster
+# With {tab}:
+menu.split.with = “{tab}” sekmesiyle birlikte:
+# Start with Windows
+menu.startup = Windows ile başlat
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Windows ile başlat (Windows ayarlarında kapalı)
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows, başlangıç uygulamalarının değiştirilmesine izin vermedi.
+# Stop waiting for missing windows
+menu.stop-waiting = Eksik pencereleri beklemeyi bırak
+# Switcher…
+menu.switcher = Geçiş menüsü…
+# Close this window
+# Close these {n} windows
+menu.tab.close[one] = Bu pencereyi kapat
+menu.tab.close[other] = Bu {n} pencereyi kapat
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[one] = Bu pencereyi gruptan ayır
+menu.tab.detach[other] = Bu {n} pencereyi gruptan ayır
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[one] = Bu sekmeyi şuraya taşı
+menu.tab.move-to[other] = Bu {n} sekmeyi şuraya taşı
+# Name this tab…
+menu.tab.name = Bu sekmeye ad ver…
+# Show the title of the window again
+menu.tab.own-title = Pencere başlığını yeniden göster
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[one] = Bu sekmeyi sabitle
+menu.tab.pin[other] = Bu {n} sekmeyi sabitle
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[one] = Bu sekmenin sabitlemesini kaldır
+menu.tab.unpin[other] = Bu {n} sekmenin sabitlemesini kaldır
+# All the tabs of {application}
+menu.tabs-of = {application} uygulamasının tüm sekmeleri
+# Theme
+menu.theme = Tema
+# Dark
+menu.theme.dark = Koyu
+# Light
+menu.theme.light = Açık
+# Same as Windows
+menu.theme.system = Windows ile aynı
+# this application
+menu.this-application = bu uygulama
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = Klavye kısayollarını kullan
+# Applications of the workspaces
+menu.workspace-applications = Çalışma profillerindeki uygulamalar
+# Workspaces…
+menu.workspaces = Çalışma profilleri…
+# After the last tab, go to the first
+menu.wrap = Son sekmeden sonra ilkine dön
+
+# Look of the tab bars.
+# Color
+look.color = Renk
+# None
+look.color.none = Yok
+# Close button
+look.cross = Kapat düğmesi
+# On the active tab and under the pointer
+look.cross.active = Etkin sekmede ve işaretçinin altındaki sekmede
+# Under the pointer only
+look.cross.hover = Yalnızca işaretçinin altında
+# Never
+look.cross.never = Hiçbir zaman
+# Hide the bar
+look.hide = Sekme çubuğunu gizle
+# Hide until the pointer comes
+look.hide-until-pointer = İşaretçi üzerine gelene kadar gizle
+# Until the pointer comes
+look.hide.always = İşaretçi üzerine gelene kadar
+# Never
+look.hide.never = Hiçbir zaman
+# Icon
+look.icon = Simge
+# The application in front
+look.icon.active = Ön plandaki uygulama
+# Choose a file…
+look.icon.file = Dosya seç…
+# None
+look.icon.none = Yok
+# Same as the other bars
+look.same = Diğer çubuklarla aynı
+# Place of the bar
+look.side = Sekme çubuğunun konumu
+# At the bottom
+look.side.bottom = Altta
+# On the left
+look.side.left = Solda
+# On the right
+look.side.right = Sağda
+# On top
+look.side.top = Üstte
+# Size of the bar
+look.size = Sekme çubuğunun boyutu
+# Compact
+look.size.compact = Küçük
+# Icons only
+look.size.icons = Yalnızca simgeler
+# Normal
+look.size.normal = Normal
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = Sonraki sekme
+# Goes to the tab on the right, or below.
+command.tabs.next.about = Sağdaki veya alttaki sekmeye geçer.
+# switch forward
+command.tabs.next.words = geçiş ileri
+# Previous tab
+command.tabs.previous.title = Önceki sekme
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = Soldaki veya üstteki sekmeye geçer.
+# switch back
+command.tabs.previous.words = geçiş geri
+# Last used tab
+command.tabs.last-used.title = Son kullanılan sekme
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = Bundan önce kullanılan sekmeye döner.
+# recent toggle
+command.tabs.last-used.words = son geçiş değiştir
+# Go to tab number
+command.tabs.go-to.title = Sekme numarasına git
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = Sekmeye bu gruptaki sırasına göre geçer.
+# index position
+command.tabs.go-to.words = dizin konum sıra
+# Go to a tab
+command.tabs.activate.title = Sekmeye git
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = Grubu veya alanı ne olursa olsun istediğiniz sekmeye geçer.
+# find window switch
+command.tabs.activate.words = bul pencere geçiş
+# Move the tab right
+command.tabs.move-right.title = Sekmeyi sağa taşı
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = Sekmenin yerini bir sonrakiyle değiştirir.
+# reorder down
+command.tabs.move-right.words = sırala aşağı
+# Move the tab left
+command.tabs.move-left.title = Sekmeyi sola taşı
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = Sekmenin yerini bir öncekiyle değiştirir.
+# reorder up
+command.tabs.move-left.words = sırala yukarı
+# List the tabs
+command.tabs.show-list.title = Sekmeleri listele
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = Bu gruptaki sekmelerin listesini açar.
+# menu all
+command.tabs.show-list.words = menü tümü
+# Menu of the tab
+command.tabs.show-menu.title = Sekme menüsü
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = Etkin sekmenin menüsünü açar.
+# context
+command.tabs.show-menu.words = bağlam sağ tık
+# Name the tab
+command.tabs.rename.title = Sekmeye ad ver
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = Pencere başlığını değiştirmeden sekmeye ayrı bir ad verir.
+# title label rename
+command.tabs.rename.words = başlık etiket yeniden adlandır
+# Pin or unpin the tab
+command.tabs.pin.title = Sekmeyi sabitle veya sabitlemeyi kaldır
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = Sabitlenen sekme çubuğun başında simge olarak kalır.
+# keep unpin
+command.tabs.pin.words = tut sabitlemeyi kaldır
+# Color the tab
+command.tabs.color.title = Sekme rengini seç
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = Bu sekmeye veya seçili sekmelere renk verir.
+# tint
+command.tabs.color.words = renklendir ton
+# Sort the tabs
+command.tabs.sort.title = Sekmeleri sırala
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = Grubun sekmelerini bir kez sıralar. Sabitlenmiş sekmeler başta kalır.
+# order arrange
+command.tabs.sort.words = düzenle sıra
+# New group with the chosen tabs
+command.tabs.new-group.title = Seçili sekmelerle yeni grup oluştur
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = Seçili sekmeleri bu gruptan topluca ayırır.
+# split selected extract
+command.tabs.new-group.words = böl seçilen çıkar
+# Move the tab to a group
+command.tabs.move-to-group.title = Sekmeyi gruba taşı
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = Bu sekmeyi veya seçili sekmeleri aynı alandaki başka bir gruba taşır.
+# transfer send selected
+command.tabs.move-to-group.words = aktar gönder seçili
+# Move the tab to a Space
+command.tabs.move-to-space.title = Sekmeyi alana taşı
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = Bu sekmeyi veya seçili sekmeleri başka bir alana taşır.
+# transfer send selected desktop
+command.tabs.move-to-space.words = aktar gönder seçili masaüstü
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = Sekmeyi yeni alana taşı
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = Bir alan oluşturur ve bu sekmeyi veya seçili sekmeleri oraya taşır.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = aktar gönder seçili masaüstü oluştur
+# Detach the tab
+command.tabs.detach.title = Sekmeyi gruptan ayır
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = Bu sekme veya seçili sekmeler yeniden bağımsız pencerelere dönüşür.
+# ungroup remove selected
+command.tabs.detach.words = grubu çöz çıkar seçili
+# Close the window
+command.tabs.close.title = Pencereyi kapat
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = Uygulamadan bu pencereyi kapatmasını ister. Uygulama değişiklikleri kaydetmeyi önerebilir.
+# exit
+command.tabs.close.words = çık
+# Close the chosen tabs
+command.tabs.close-selected.title = Seçili sekmeleri kapat
+# Asks each chosen window to close.
+command.tabs.close-selected.about = Seçili her pencereye kapatma isteği gönderir.
+# exit
+command.tabs.close-selected.words = çık
+# Close the other tabs
+command.tabs.close-others.title = Diğer sekmeleri kapat
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = Bu gruptaki diğer pencerelere kapatma isteği gönderir. Sabitlenmiş sekmeleri atlar.
+# exit only
+command.tabs.close-others.words = çık yalnızca
+# New group
+command.groups.new.title = Yeni grup
+# Opens the list of the windows that can be put together.
+command.groups.new.about = Birlikte gruplanabilecek pencereleri listeler.
+# create merge windows picker
+command.groups.new.words = oluştur birleştir pencereler seç
+# Go to a group
+command.groups.activate.title = Gruba git
+# Brings a group to the front, in any Space.
+command.groups.activate.about = Hangi alanda olursa olsun grubu ön plana getirir.
+# switch find
+command.groups.activate.words = geçiş bul
+# Go to the last group
+command.groups.last-used.title = Son gruba dön
+# Goes back to the group in use before this one.
+command.groups.last-used.about = Bundan önce kullanılan gruba döner.
+# previous recent back toggle
+command.groups.last-used.words = önceki son geri geçiş
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = Görev çubuğunda grup veya pencere başına bir düğme
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = Genel ayarlardan bağımsız olarak yalnızca bu grup için geçerlidir.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer birleştir
+# Next group
+command.switcher.next-group.title = Sonraki grup
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = Gruplar arasında her zaman aynı sırayla geçiş yapar.
+# cycle forward
+command.switcher.next-group.words = döngü ileri
+# Previous group
+command.switcher.previous-group.title = Önceki grup
+# Goes through the groups the other way.
+command.switcher.previous-group.about = Gruplar arasında ters sırayla geçiş yapar.
+# cycle back
+command.switcher.previous-group.words = döngü geri
+# Add windows to the group
+command.groups.add-windows.title = Gruba pencere ekle
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = Bu gruba eklenebilecek pencereleri listeler.
+# picker
+command.groups.add-windows.words = seçici
+# Open an application in the group
+command.groups.open-application.title = Grupta uygulama aç
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = Bir uygulama başlatır ve penceresini gruba sekme olarak ekler.
+# launch start new plus
+command.groups.open-application.words = çalıştır başlat yeni artı
+# Name the group
+command.groups.rename.title = Gruba ad ver
+# Gives this group a name.
+command.groups.rename.about = Bu grubun adını belirler.
+# title label rename
+command.groups.rename.words = başlık etiket yeniden adlandır
+# Merge the group into another
+command.groups.merge.title = Grubu başka bir grupla birleştir
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = Bu grubun tüm sekmelerini aynı alandaki başka bir gruba taşır.
+# join combine
+command.groups.merge.words = kat birleştir
+# Move the group to a Space
+command.groups.move-to-space.title = Grubu alana taşı
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = Grubun tamamını başka bir alana taşır. Bir pencere bile taşınamazsa tümü geri döner.
+# transfer send desktop
+command.groups.move-to-space.words = aktar gönder masaüstü
+# Move the group to a new Space
+command.groups.move-to-new-space.title = Grubu yeni alana taşı
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = Bir alan oluşturur ve bu grubu oraya taşır.
+# transfer send desktop create
+command.groups.move-to-new-space.words = aktar gönder masaüstü oluştur
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = Grubu üstte tutmayı aç veya kapat
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = Grup, diğer uygulamaların pencerelerinin üstünde kalır.
+# always pin above topmost
+command.groups.toggle-topmost.words = her zaman sabitle en üstte
+# Color the group
+command.groups.color.title = Grup rengini seç
+# Gives a color to this group.
+command.groups.color.about = Bu gruba renk verir.
+# tint
+command.groups.color.words = renklendir ton
+# Icon of the group
+command.groups.set-icon.title = Grup simgesi
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = Sekme çubuğunda, geçiş menüsünde, Mission Control görünümünde, komut paletinde ve görev çubuğunda görünür.
+# picture emblem logo
+command.groups.set-icon.words = resim amblem logo
+# Dissolve the group
+command.groups.dissolve.title = Grubu dağıt
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = Her sekme yeniden bağımsız bir pencereye dönüşür. Hiçbir pencere kapanmaz.
+# ungroup separate
+command.groups.dissolve.words = grubu çöz ayır
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = Son dağıtılan grubu geri yükle
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = Hâlâ açık olan pencereleri yeniden gruplar.
+# undo reform
+command.groups.restore-dissolved.words = geri al yeniden oluştur
+# Show two tabs side by side
+command.layout.split-left-right.title = İki sekmeyi yan yana göster
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = Etkin sekmeyi solda, en son kullandığınız diğer sekmeyi sağda gösterir. İki sekmeyi kendiniz de seçebilirsiniz.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = bölünmüş görünüm bölme sütun dikey döşe
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = İki sekmeyi alt alta göster
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = Etkin sekmeyi üstte, en son kullandığınız diğer sekmeyi altta gösterir. İki sekmeyi kendiniz de seçebilirsiniz.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = bölünmüş görünüm bölme satır yatay döşe
+# Show another tab beside
+command.layout.add-pane.title = Yanına başka bir sekme ekle
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = Görünen sekmelerin yanında gösterilecek sekmeyi seçmenizi sağlar.
+# split view pane companion second
+command.layout.add-pane.words = bölünmüş görünüm bölme eşlik ikinci
+# Hide this pane
+command.layout.remove-pane.title = Bu bölmeyi gizle
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = Sekme grupta kalır. Diğer bölmeler boşalan yeri kaplar.
+# split view remove
+command.layout.remove-pane.words = bölünmüş görünüm kaldır
+# Show one tab at a time
+command.layout.close-split.title = Tek seferde bir sekme göster
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = Bölünmüş görünümü kapatır. Tüm sekmeler grupta kalır.
+# split view pane end single unsplit
+command.layout.close-split.words = bölünmüş görünüm bölme sonlandır tek birleştir
+# Swap the panes
+command.layout.swap-panes.title = Bölmelerin yerini değiştir
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = Etkin bölmeyle bir sonraki bölmenin yerini değiştirir.
+# split view exchange
+command.layout.swap-panes.words = bölünmüş görünüm takas
+# Give the panes the same size
+command.layout.equalize.title = Bölme boyutlarını eşitle
+# As a double click on a separator does.
+command.layout.equalize.about = Ayırıcıya çift tıklamakla aynı işlevi görür.
+# split view equal balance half
+command.layout.equalize.words = bölünmüş görünüm eşit denge yarım
+# Turn the split view
+command.layout.rotate.title = Bölünmüş görünümün yönünü değiştir
+# From side by side to one above the other, and back.
+command.layout.rotate.about = Yan yana ve alt alta düzenler arasında geçiş yapar.
+# pane orientation direction flip
+command.layout.rotate.words = bölme yön çevir döndür
+# Next pane
+command.layout.focus-next.title = Sonraki bölme
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = Klavye odağını bir sonraki görünür sekmeye taşır.
+# split view focus switch
+command.layout.focus-next.words = bölünmüş görünüm odak geçiş
+# Previous pane
+command.layout.focus-previous.title = Önceki bölme
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = Klavye odağını bir önceki görünür sekmeye taşır.
+# split view focus switch
+command.layout.focus-previous.words = bölünmüş görünüm odak geçiş
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = Bölmeyi genişlet veya bölünmüş görünümü geri yükle
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = Etkin bölme geçici olarak grubun tamamını kaplar.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = yakınlaştır tam ekran büyüt odak
+# Next Space
+command.spaces.next.title = Sonraki alan
+# Goes to the Space on the right.
+command.spaces.next.about = Sağdaki alana geçer.
+# desktop virtual switch
+command.spaces.next.words = masaüstü sanal geçiş
+# Previous Space
+command.spaces.previous.title = Önceki alan
+# Goes to the Space on the left.
+command.spaces.previous.about = Soldaki alana geçer.
+# desktop virtual switch
+command.spaces.previous.words = masaüstü sanal geçiş
+# Go to a Space
+command.spaces.switch.title = Alana git
+# Goes to one Space.
+command.spaces.switch.about = Seçilen alana geçer.
+# desktop virtual
+command.spaces.switch.words = masaüstü sanal
+# New Space
+command.spaces.create.title = Yeni alan
+# Creates a Space and goes there.
+command.spaces.create.about = Bir alan oluşturur ve o alana geçer.
+# desktop virtual add
+command.spaces.create.words = masaüstü sanal ekle
+# Navigate the Spaces
+command.spaces.navigator.title = Alanlara göz at
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = Alanların ve içerdikleri grupların kısa listesini açar.
+# desktop virtual list
+command.spaces.navigator.words = masaüstü sanal liste
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = Her ekran için ayrı alanlar kullan
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = Her ekranda bağımsız olarak alan değiştirirsiniz. Windows sanal masaüstleri olduğu gibi kalır.
+# independent monitor display
+command.screen-spaces.enable.words = bağımsız monitör ekran
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = Ekran alanlarını kapat
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = Tüm pencereler geri gelir. Alanlar ve içerikleri korunur.
+# independent monitor display native
+command.screen-spaces.disable.words = bağımsız monitör ekran yerleşik
+# Next Space of the screen
+command.screen-spaces.next.title = Ekrandaki sonraki alan
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = Ekranlar eşleştirilmediyse yalnızca bu ekranda alan değişir.
+# independent monitor display switch right
+command.screen-spaces.next.words = bağımsız monitör ekran geçiş sağ
+# Previous Space of the screen
+command.screen-spaces.previous.title = Ekrandaki önceki alan
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = Ekranlar eşleştirilmediyse yalnızca bu ekranda alan değişir.
+# independent monitor display switch left
+command.screen-spaces.previous.words = bağımsız monitör ekran geçiş sol
+# Go to a Space of a screen
+command.screen-spaces.switch.title = Ekran alanına git
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = Alanı kendi ekranında gösterir. Diğer ekranlar değişmez.
+# independent monitor display
+command.screen-spaces.switch.words = bağımsız monitör ekran
+# New Space on the screen
+command.screen-spaces.create.title = Ekranda yeni alan oluştur
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = Bu ekrana bir alan ekler ve alanı gösterir.
+# independent monitor display add
+command.screen-spaces.create.words = bağımsız monitör ekran ekle
+# Name the Space of the screen
+command.screen-spaces.rename.title = Ekran alanına ad ver
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = Bu ekranda görünen alana ad verir.
+# independent monitor display title label
+command.screen-spaces.rename.words = bağımsız monitör ekran başlık etiket
+# Remove a Space of a screen
+command.screen-spaces.remove.title = Ekran alanını kaldır
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = Yalnızca boş alanlar kaldırılabilir. Ekranda en az bir alan kalmalıdır.
+# independent monitor display delete close
+command.screen-spaces.remove.words = bağımsız monitör ekran sil kapat
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = Ekran alanını sağa taşı
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = Bu ekranda görünen alanla bir sonraki alanın yerini değiştirir.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = bağımsız monitör ekran sırala
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = Ekran alanını sola taşı
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = Bu ekranda görünen alanla bir önceki alanın yerini değiştirir.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = bağımsız monitör ekran sırala
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = Grubu ekran alanına taşı
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = Grubun tamamını düzenini koruyarak taşır.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = bağımsız monitör ekran gönder aktar
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = Pencereyi ekran alanına taşı
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = Etkin pencereyi varsa grubuyla birlikte taşır.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = bağımsız monitör ekran gönder aktar uygulama
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = Pencereyi tüm alanlarda göstermeyi aç veya kapat
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = Ekranda alan değiştiğinde etkin pencere veya grubu yerinde kalır.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = bağımsız monitör ekran sabitle tümü her zaman görünür
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = Ekranları eşleştir veya eşleştirmeyi kaldır
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = Eşleştirilen ekranlar birlikte aynı sıradaki alana geçer.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = bağımsız monitör ekran birlikte
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = Alanları kendi ekranına geri taşı
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = Ekran yeniden bağlandığında ana ekranda bekleyen alanlarını geri taşır.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = bağımsız monitör ekran yeniden bağla geri yükle
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = Tam ekranla önceki görünüm arasında geçiş yap
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = Sanal makine gibi tam ekran çalışan bir uygulamanın alanına geçer veya önceki görünüme döner.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = bağımsız monitör ekran sanal makine vm ana bilgisayar konuk hipervizör uzak film video tam ekran
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = Tüm alanlardaki pencereleri göster
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = Herhangi bir ekranda yeniden alan değiştirene kadar diğer alanlardaki tüm pencereleri geri getirir.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = bağımsız monitör ekran acil kayıp kurtar
+# Spaces of the screens
+command.settings.screen-spaces.title = Ekran alanları
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = Alanlara hangi pencerelerin dahil edileceğini ve komutların hangi ekrana uygulanacağını belirler.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = bağımsız monitör ekran seçenekler tercihler
+# Workspaces
+command.workspaces.manage.title = Çalışma profilleri
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = Kayıtlı çalışma profillerini listeler.
+# manager profiles
+command.workspaces.manage.words = yönetici profiller
+# Save a workspace
+command.workspaces.save.title = Çalışma profili kaydet
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = Bu alanı veya birden çok alanı kaydetmenizi sağlar.
+# profile store remember
+command.workspaces.save.words = profil sakla hatırla
+# Open a workspace…
+command.workspaces.preview.title = Çalışma profili aç…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = Nelerin taşınacağını, başlatılacağını ve oluşturulacağını gösterir. Onayınız olmadan işlem yapmaz.
+# profile launch start
+command.workspaces.preview.words = profil çalıştır başlat
+# Restore a workspace
+command.workspaces.restore.title = Çalışma profilini geri yükle
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = Açık pencereleri hemen yerlerine taşır. Uygulama başlatmaz veya alan oluşturmaz.
+# profile regroup
+command.workspaces.restore.words = profil yeniden grupla
+# Stop the restoration
+command.workspaces.cancel.title = Geri yüklemeyi durdur
+# Stops the restoration under way.
+command.workspaces.cancel.about = Devam eden geri yükleme işlemini durdurur.
+# abort
+command.workspaces.cancel.words = iptal kes
+# Undo the last restoration
+command.workspaces.undo.title = Son geri yüklemeyi geri al
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = Pencereleri geri yüklemeden önceki yerlerine taşır.
+# back revert
+command.workspaces.undo.words = geri dön önceki
+# Automatic rules
+command.workspaces.rules.title = Otomatik kurallar
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = Yeni pencereleri düzenleyen kuralları açar.
+# automation
+command.workspaces.rules.words = otomasyon
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = Otomatik kuralları duraklat veya sürdür
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = Kurallar duraklatıldığında yeni pencerelere dokunulmaz.
+# automation stop
+command.workspaces.pause-rules.words = otomasyon durdur
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = Tüm alanları, grupları ve pencereleri gösterir.
+# overview expose search
+command.mission-control.open.words = genel bakış göster ara
+# Command palette
+command.palette.open.title = Komut paleti
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = Komutları, sekmeleri, grupları, alanları ve çalışma profillerini bulur.
+# search find run
+command.palette.open.words = ara bul çalıştır
+# Switcher
+command.switcher.open.title = Geçiş menüsü
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = Son kullanılandan başlayarak bir gruba veya pencereye geçer.
+# alt tab recent windows
+command.switcher.open.words = alt tab son pencereler
+# Minimize the group
+command.windows.minimize-group.title = Grubu simge durumuna küçült
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = Grubu tüm sekmeleriyle birlikte simge durumuna küçültür.
+# hide
+command.windows.minimize-group.words = gizle
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = Grubu büyüt veya önceki boyutuna getir
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = Grup ekranı kaplar veya eski boyutuna döner.
+# full size
+command.windows.toggle-maximized.words = tam boyut
+# Show the desktop
+command.windows.show-desktop.title = Masaüstünü göster
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Win+D gibi çalışır. Tekrarladığınızda pencereler geri gelir.
+# minimize all
+command.windows.show-desktop.words = tümünü küçült
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = Dikey sekmeleri aç veya kapat
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = Bu grubun sekmelerini sola veya normalde bulundukları tarafa taşır.
+# side column
+command.appearance.toggle-vertical-tabs.words = yan sütun
+# Side of the tabs
+command.appearance.bar-side.title = Sekmelerin konumu
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = Bu grubun sekmelerinin hangi tarafta görüneceğini belirler.
+# position vertical
+command.appearance.bar-side.words = konum dikey
+# Size of the tabs
+command.appearance.bar-size.title = Sekme boyutu
+# Size of the tabs of this group.
+command.appearance.bar-size.about = Bu grubun sekmelerinin boyutunu belirler.
+# density compact
+command.appearance.bar-size.words = yoğunluk küçük sıkışık
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = Sekmeleri gizlemeyi aç veya kapat
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = Bu grubun sekmeleri, işaretçiyi üzerlerine getirene kadar gizli kalır.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = otomatik gizle
+# Show the hidden tabs
+command.appearance.show-tabs.title = Gizli sekmeleri göster
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = Gizli sekmeleri işiniz bitene kadar gösterir.
+# reveal bar
+command.appearance.show-tabs.words = göster çubuk
+# Theme
+command.appearance.theme.title = Tema
+# Colors of TabSpace.
+command.appearance.theme.about = TabSpace renklerini belirler.
+# dark light mode
+command.appearance.theme.words = koyu açık mod
+# Keyboard shortcuts
+command.settings.shortcuts.title = Klavye kısayolları
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = Tüm komutları kısayollarıyla birlikte listeler ve kısayolları değiştirmenizi sağlar.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = tuşlar kısayol atama seçenekler tercihler
+# Corners, edges and gestures
+command.settings.inputs.title = Köşeler, kenarlar ve hareketler
+# Chooses what the mouse can start.
+command.settings.inputs.about = Fareyle hangi komutların çalıştırılacağını belirler.
+# mouse hot options preferences
+command.settings.inputs.words = fare etkin seçenekler tercihler
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = Köşeleri, kenarları ve hareketleri duraklat veya sürdür
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = Yeniden etkinleştirene veya TabSpace'i yeniden başlatana kadar çalışmazlar.
+# mouse stop suspend
+command.settings.pause-inputs.words = fare durdur askıya al
+# Switcher and Windows
+command.settings.integration.title = Geçiş menüsü ve Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = Geçiş menüsünü ve TabSpace'in Windows'tan devralacağı işlevleri ayarlar.
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab görev çubuğu seçenekler tercihler
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Alt+Tab için TabSpace veya Windows kullan
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = TabSpace ile Alt+Tab gruplar arasında geçiş yapar.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = geçiş menüsü klavye değiştir
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = Görev çubuğunda grup veya pencere başına bir düğme
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = Kendi ayarı olmayan tüm gruplar için geçerlidir.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer gruplama birleştir
+# Give everything back to Windows
+command.settings.reset-integration.title = Denetimi Windows'a geri ver
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, görev çubuğu ve alanlar TabSpace yokken olduğu gibi çalışır. Gruplar ve çalışma profilleri korunur.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = devre dışı bırak durdur görev çubuğu alt tab
+# Forget the recent commands
+command.application.forget-recent.title = Son komutları temizle
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = Komut paletinde son kullanılan komutların listesini temizler.
+# clear history privacy
+command.application.forget-recent.words = sil geçmiş gizlilik
+# Restore everything and quit
+command.application.quit.title = Tümünü geri yükle ve çık
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = Tüm pencereler kendi yerlerine döner. Hiçbiri kapatılmaz.
+# exit stop
+command.application.quit.words = çıkış durdur
+# Language
+command.settings.language.title = Dil
+# Chooses the language of TabSpace.
+command.settings.language.about = TabSpace dilini seçmenizi sağlar.
+# translation locale english options preferences
+command.settings.language.words = çeviri yerel ayar Türkçe İngilizce seçenekler tercihler
+
+# Categories of the commands.
+# Appearance
+category.appearance = Görünüm
+# Application
+category.application = Uygulama
+# Groups
+category.groups = Gruplar
+# Layout
+category.layout = Düzen
+# Navigation
+category.navigation = Gezinti
+# Settings
+category.settings = Ayarlar
+# Spaces
+category.spaces = Alanlar
+# Tabs
+category.tabs = Sekmeler
+# Windows
+category.windows = Pencereler
+# Workspaces
+category.workspaces = Çalışma profilleri
+
+# Choices given by a command.
+# Blue
+choice.color.blue = Mavi
+# Green
+choice.color.green = Yeşil
+# No color
+choice.color.none = Renksiz
+# Orange
+choice.color.orange = Turuncu
+# Pink
+choice.color.pink = Pembe
+# Purple
+choice.color.purple = Mor
+# Red
+choice.color.red = Kırmızı
+# Teal
+choice.color.teal = Mavi yeşil
+# Yellow
+choice.color.yellow = Sarı
+# The application in front
+choice.icon.active = Ön plandaki uygulama
+# The present application, whichever is in front
+choice.icon.application = O anda ön planda olan uygulamanın simgesi
+# Code
+choice.icon.code = Kod
+# An icon file…
+choice.icon.file = Simge dosyası…
+# Files
+choice.icon.files = Dosyalar
+# Game
+choice.icon.game = Oyun
+# Home
+choice.icon.home = Ev
+# Mail
+choice.icon.mail = Posta
+# Music
+choice.icon.music = Müzik
+# No icon
+choice.icon.none = Simge yok
+# Star
+choice.icon.star = Yıldız
+# Study
+choice.icon.study = Ders
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = Web
+# Work
+choice.icon.work = İş
+# At the bottom
+choice.side.bottom = Altta
+# Same as the other bars
+choice.side.default = Diğer çubuklarla aynı
+# On the left
+choice.side.left = Solda
+# On the right
+choice.side.right = Sağda
+# On top
+choice.side.top = Üstte
+# Compact
+choice.size.compact = Küçük
+# Same as the other bars
+choice.size.default = Diğer çubuklarla aynı
+# Icons only
+choice.size.icons = Yalnızca simgeler
+# Normal
+choice.size.normal = Normal
+# By application
+choice.sort.application = Uygulamaya göre
+# By application, from Z to A
+choice.sort.application-down = Uygulamaya göre, Z'den A'ya
+# By name
+choice.sort.name = Ada göre
+# By name, from Z to A
+choice.sort.name-down = Ada göre, Z'den A'ya
+# Last used first
+choice.sort.use = Son kullanılan başta
+# Last used last
+choice.sort.use-down = Son kullanılan sonda
+# Dark
+choice.theme.dark = Koyu
+# Light
+choice.theme.light = Açık
+# Same as Windows
+choice.theme.system = Windows ile aynı
+
+# What a command acts on.
+# application
+target.application = uygulama
+# choice
+target.choice = seçenek
+# group
+target.group = grup
+# tab number
+target.place = sekme numarası
+# Space
+target.space = alan
+# tab
+target.tab = sekme
+# workspace
+target.workspace = çalışma profili
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = Önce bir uygulama seçin.
+# This application is not one of those offered.
+choose.application-not-offered = Bu uygulama sunulan seçenekler arasında yok.
+# An application must be chosen first.
+choose.first.application = Önce bir uygulama seçin.
+# A choice must be chosen first.
+choose.first.choice = Önce bir seçenek belirleyin.
+# A group must be chosen first.
+choose.first.group = Önce bir grup seçin.
+# A tab number must be chosen first.
+choose.first.place = Önce bir sekme numarası seçin.
+# A Space must be chosen first.
+choose.first.space = Önce bir alan seçin.
+# A tab must be chosen first.
+choose.first.tab = Önce bir sekme seçin.
+# A workspace must be chosen first.
+choose.first.workspace = Önce bir çalışma profili seçin.
+# A group must be chosen first.
+choose.group-first = Önce bir grup seçin.
+# Something must be chosen first.
+choose.something-first = Önce bir öğe seçin.
+# A Space must be chosen first.
+choose.space-first = Önce bir alan seçin.
+# A tab must be chosen first.
+choose.tab-first = Önce bir sekme seçin.
+# The number of a tab must be given.
+choose.tab-number = Sekme numarasını girin.
+# Which application?
+choose.which.application = Hangi uygulama?
+# Which choice?
+choose.which.choice = Hangi seçenek?
+# Which group?
+choose.which.group = Hangi grup?
+# Which tab number?
+choose.which.place = Hangi sekme numarası?
+# Which Space?
+choose.which.space = Hangi alan?
+# Which tab?
+choose.which.tab = Hangi sekme?
+# Which workspace?
+choose.which.workspace = Hangi çalışma profili?
+# A workspace must be chosen first.
+choose.workspace-first = Önce bir çalışma profili seçin.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[one] = {n} uygulama
+count.applications[other] = {n} uygulama
+# {n} group
+# {n} groups
+count.groups[one] = {n} grup
+count.groups[other] = {n} grup
+# {n} Space
+# {n} Spaces
+count.spaces[one] = {n} alan
+count.spaces[other] = {n} alan
+# {n} tab
+# {n} tabs
+count.tabs[one] = {n} sekme
+count.tabs[other] = {n} sekme
+# {n} window
+# {n} windows
+count.windows[one] = {n} pencere
+count.windows[other] = {n} pencere
+
+# Command palette.
+# Group · {content}
+palette.group = Grup · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter çalıştır · Ctrl+P sabitle · > komutlar · @ pencereler ve gruplar · # alanlar ve çalışma profilleri
+# Enter to choose · Esc to go back
+palette.help.choose = Enter seç · Esc geri dön
+# There is nothing to choose from.
+palette.nothing-to-choose = Seçilebilecek öğe yok.
+# Space of a screen · {content}
+palette.screen-space = Ekran alanı · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = Komut, sekme, grup, alan veya çalışma profili adı yazın
+# Space · {content}
+palette.space = Alan · {content}
+# Command palette — {choice}
+palette.spoken = Komut paleti — {choice}
+# Tab · {application} · {group}
+palette.tab = Sekme · {application} · {group}
+# unavailable: {why}
+palette.unavailable = kullanılamıyor: {why}
+# Window · {application}
+palette.window = Pencere · {application}
+# group
+palette.words.group = grup
+# space monitor screen
+palette.words.screen-space = alan monitör ekran
+# space desktop
+palette.words.space = alan masaüstü
+# tab
+palette.words.tab = sekme
+# window
+palette.words.window = pencere
+# workspace profile
+palette.words.workspace = çalışma profili
+# Workspace · Shows what would move before anything is done.
+palette.workspace = Çalışma profili · İşlemden önce nelerin taşınacağını gösterir.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = Sanal masaüstleri yanıt vermiyor. Görev Görünümü'nden (Win+Tab) yeni bir masaüstü oluşturabilirsiniz.
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = Önce bu masaüstünün görünür alanına taşınır. Başka bir alan seçmek için yeniden sürükleyip bırakın.
+# current Space
+mission-control.current-space = geçerli alan
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = “{name}” alanını kaldırmak için Delete tuşuna tekrar basın. Orada kalan pencereler buraya taşınır.
+# Into {group}
+mission-control.drop.into = “{group}” grubuna ekle
+# Join with {window}
+mission-control.drop.join = “{window}” penceresiyle birleştir
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[one] = {n} pencereyi “{group}” grubuna ekle
+mission-control.drop.many.into[other] = {n} pencereyi “{group}” grubuna ekle
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[one] = {n} pencereyi yeni alana taşı
+mission-control.drop.many.move-to-new[other] = {n} pencereyi yeni alana taşı
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[one] = {n} pencereyi “{space}” alanına taşı
+mission-control.drop.many.move-to[other] = {n} pencereyi “{space}” alanına taşı
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[one] = {n} pencere ve “{window}” ile yeni grup oluştur
+mission-control.drop.many.new-group[other] = {n} pencere ve “{window}” ile yeni grup oluştur
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[one] = {n} pencereyi bir alana veya gruba bırak
+mission-control.drop.many.nowhere[other] = {n} pencereyi bir alana veya gruba bırak
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[one] = {n} pencereyi grubundan ayır
+mission-control.drop.many.take-out[other] = {n} pencereyi gruplarından ayır
+# Move to {space}
+mission-control.drop.move-to = “{space}” alanına taşı
+# Move to a new Space
+mission-control.drop.move-to-new = Yeni alana taşı
+# New group with {window}
+mission-control.drop.new-group = “{window}” penceresiyle yeni grup oluştur
+# Drop on a Space or a group
+mission-control.drop.nowhere = Bir alana veya gruba bırak
+# Take out of its group
+mission-control.drop.take-out = Grubundan ayır
+# Empty
+mission-control.empty = Boş
+# Going to {name}…
+mission-control.going-to = “{name}” konumuna gidiliyor…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = Aramak için yazın · Oklar ve Enter ile açın · Grubu veya sekmeyi bir alana, gruba ya da başka bir yere sürükleyin · F2 yeniden adlandır · Ctrl+S alanı kaydet · Esc kapat
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter git · Oklar seç · Esc temizle
+# This application hides its content
+mission-control.hides-content = Bu uygulama içeriğini gizliyor
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = Ekrandaki alan buradan kaldırılamaz.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = Alan kaldırılamadı. Görev Görünümü'nden (Win+Tab) kaldırmayı deneyin.
+# Nothing is open here
+mission-control.nothing-open = Burada açık pencere yok
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = Buraya bir grup veya pencere bırakın ya da bu alana gitmek için Enter tuşuna basın.
+# on its screen
+mission-control.on-its-screen = kendi ekranında
+# Only an empty Space can be removed here.
+mission-control.only-empty = Buradan yalnızca boş bir alan kaldırılabilir.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Windows masaüstlerinin sırasını Görev Görünümü'nden (Win+Tab) değiştirebilirsiniz.
+# Space · {content}
+mission-control.result.space = Alan · {content}
+# {n} result
+# {n} results
+mission-control.results[one] = {n} sonuç
+mission-control.results[other] = {n} sonuç
+# rows {first} to {last} of {all}
+mission-control.rows = Toplam {all} satır, gösterilen: {first}–{last}
+# Save this Space…
+mission-control.save = Bu alanı kaydet…
+# Search windows, groups and Spaces
+mission-control.search = Pencerelerde, gruplarda ve alanlarda ara
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = Uygulama, pencere, grup veya alan adı yazın.
+# no group
+mission-control.spoken.no-group = grupsuz
+# Space {space}
+mission-control.spoken.one-space = Alan {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, Alan {space}
+# selected
+mission-control.spoken.selected = seçili
+# Space {space}, {content}
+mission-control.spoken.space = Alan {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = {count} sekme, {visible} tanesi görünür
+# Workspaces…
+mission-control.workspaces = Çalışma profilleri…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = Tüm alanlar
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  ileri    ↓  grup sekmeleri    Space  tüm alanlar veya bu alan    Esc  iptal
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  sekme    ↑  gruplara dön    1…9  sekmeye git
+# There is no window here.
+switcher.no-window = Burada pencere yok.
+# Switcher — {what}
+switcher.spoken = Geçiş menüsü — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, “{space}” alanında
+# group {group}, {content}
+switcher.spoken.group = “{group}” grubu, {content}
+# nothing
+switcher.spoken.nothing = hiçbiri
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, sekme {place}/{count}
+# This Space
+switcher.this-space = Bu alan
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter ile gidin, F2 ile adını değiştirin. İlk dokuz alan için 1–9 tuşlarını kullanın.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = Sanal masaüstleri yanıt vermiyor. Bu masaüstüne geçmek için Win+Ctrl+arrows kullanın.
+# No group
+navigator.no-group = Grupsuz
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows henüz sanal masaüstleri hakkında bilgi vermedi. Görev Görünümü'nü bir kez açın (Win+Tab).
+# Spaces
+navigator.title = Alanlar
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = Tüm sekmeler seçili. Hiçbir şey değişmeyecek.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = Önce Ctrl veya Shift tuşunu basılı tutup tıklayarak birkaç sekme seçin.
+# This tab is gone.
+tabs.gone = Bu sekme artık yok.
+# This group has no tab number {number}.
+tabs.no-number = Bu grupta {number} numaralı sekme yok.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = Sabitlenmiş sekmeler dışında başka sekme yok.
+# This tab is not open in its group.
+tabs.not-open = Bu sekme grubunda açık değil.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: sekme {place}/{count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[one] = {n} öğe seçildi
+tabs.spoken.chosen[other] = {n} öğe seçildi
+# pinned
+tabs.spoken.pinned = sabitlenmiş
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = Grup zaten orada.
+# {applications} and {count} more
+groups.applications-and-more = {applications} ve {count} uygulama daha
+# The tabs of this group do not hide.
+groups.bar-not-hidden = Bu grubun sekmeleri gizlenmiyor.
+# This group is gone.
+groups.gone = Bu grup artık yok.
+# This group is still moving.
+groups.moving = Grup hâlâ taşınıyor.
+# The group “{name}” is not open.
+groups.named-not-open = “{name}” grubu açık değil.
+# There is no other group here.
+groups.no-other = Burada başka grup yok.
+# There is no other group in this Space.
+groups.no-other-in-space = Bu alanda başka grup yok.
+# There is no group.
+groups.none = Grup yok.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = TabSpace başlatıldığından beri hiçbir grup dağıtılmadı.
+# The window in front is not in a group.
+groups.not-in-one = Ön plandaki pencere bir gruba ait değil.
+# This group is not open any more.
+groups.not-open = Bu grup artık açık değil.
+# This group is on another Space.
+groups.other-space = Bu grup başka bir alanda.
+# This is the same group.
+groups.same = Aynı grubu seçtiniz.
+# Several groups are named “{name}”.
+groups.several-named = “{name}” adında birden çok grup var.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = Kurtarma günlüğüne yazılamadı. Grup üstte kalmayacak.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = Bu pencere artık yok.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = Bu uygulama yönetici olarak çalışıyor. Windows, pencerelerinin taşınmasına izin vermiyor.
+# This application is in the list of excluded applications.
+windows.is-excluded = Bu uygulama dışlanan uygulamalar listesinde.
+# No window is in use.
+windows.none-in-use = Etkin pencere yok.
+# runs as administrator
+windows.why.administrator = yönetici olarak çalışıyor
+# shown on all desktops
+windows.why.all-desktops = tüm masaüstlerinde gösteriliyor
+# excluded application
+windows.why.excluded = dışlanan uygulama
+# full screen
+windows.why.full-screen = tam ekran
+# not responding
+windows.why.not-responding = yanıt vermiyor
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = Gösterilebilecek tüm sekmeler zaten görünür durumda.
+# A group shows {most} tabs at most.
+panes.at-most = Bir grupta en fazla {most} sekme gösterilebilir.
+# A group shows 2 to {most} tabs at once.
+panes.between = Bir grupta aynı anda en az 2, en fazla {most} sekme gösterilebilir.
+# The group is busy: try again in a moment.
+panes.busy = Grup meşgul. Biraz sonra yeniden deneyin.
+# Show at the bottom
+panes.drop.bottom = Altta göster
+# Show on the left
+panes.drop.left = Solda göster
+# Show on the right
+panes.drop.right = Sağda göster
+# Show on top
+panes.drop.top = Üstte göster
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = “{name}” penceresinin boyutu sabit olduğundan başka bir sekmenin yanında gösterilemez.
+# {name} does not respond.
+panes.no-answer = “{name}” yanıt vermiyor.
+# No other tab can be shown beside this one.
+panes.no-other = Bu sekmenin yanında gösterilebilecek başka sekme yok.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = {applications} için yeterli yer yok. Gereken alan: {width} × {height} piksel. Ekran: {screen_width} × {screen_height} piksel.
+# This tab is not visible.
+panes.not-visible = Bu sekme görünmüyor.
+# This group shows one tab at a time.
+panes.one-tab = Bu grupta aynı anda yalnızca bir sekme gösteriliyor.
+# This group has only one tab.
+panes.only-one-tab = Bu grupta yalnızca bir sekme var.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = Alt alta {count} sekme, bölme {place}
+# split view expanded
+panes.spoken.expanded = bölünmüş görünümde bölme genişletildi
+# {count} tabs side by side, pane {place}
+panes.spoken.row = Yan yana {count} sekme, bölme {place}
+# This tab is visible already.
+panes.visible-already = Bu sekme zaten görünüyor.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = “{tab}” sekmesinden sonra
+# Into {group}, {place}
+drag.into = “{group}” grubuna, {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[one] = {n} sekmeyi “{space}” alanına taşı
+drag.move-many-to[other] = {n} sekmeyi “{space}” alanına taşı
+# Move to {space}
+drag.move-to = “{space}” alanına taşı
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[one] = {n} sekmeyle yeni grup oluştur
+drag.new-group-of[other] = {n} sekmeyle yeni grup oluştur
+# New group with {window}
+drag.new-group-with = “{window}” penceresiyle yeni grup oluştur
+# Separate window
+drag.separate-window = Ayrı pencere
+# The whole group
+drag.whole-group = Grubun tamamı
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[one] = {n} pencereyi kapat
+close.many[other] = {n} pencereyi kapat
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[one] = {n} pencereye kapatma isteği gönderilecek. Değişiklikleri kaydetmeniz istenebilir.
+close.question[other] = {n} pencereye kapatma isteği gönderilecek. Her pencerede değişiklikleri kaydetmeniz istenebilir.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = Gruba pencere ekle
+# administrator: not supported
+picker.administrator = yönetici olarak çalışıyor, desteklenmiyor
+# excluded application
+picker.excluded = dışlanan uygulama
+# Group ({count})
+picker.group = Grupla ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = İstediğiniz sırayla tıklayın veya ok tuşlarını ve Space tuşunu kullanın. Enter ile onaylayın.
+# Group windows into tabs
+picker.title = Pencereleri sekmeler halinde grupla
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = Çalışma profilini dışarı aktar
+# Choose an icon for the group
+files.icon = Grup için simge seçin
+# Import a workspace
+files.import = Çalışma profilini içeri aktar
+# Choose a program
+files.program = Program seçin
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = Bu simge kopyalanamıyor.
+# This file cannot be read.
+icon-file.cannot-read = Bu dosya okunamıyor.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace bu dosyayı simge olarak kullanamıyor. En fazla 1 MB boyutunda bir .ico dosyası seçin.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = Masaüstü {number}
+# This is the first Space.
+spaces.first = Bu ilk alan.
+# This Space does not exist any more.
+spaces.gone = Bu alan artık yok.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = Grup diğer masaüstüne taşınamadı. Yerinde kaldı.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = Bu grubun pencereleri tüm masaüstlerinde gösteriliyor. Taşınacak pencere yok.
+# This is the last Space.
+spaces.last = Bu son alan.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = “{name}” alanı artık yok.
+# New Space
+spaces.new = Yeni alan
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = Yeni alan. Ad vermek için F2, alana gitmek için Enter tuşuna basın.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = Yeni alan hazır ancak Windows bu alana geçmedi.
+# Virtual desktops do not respond
+spaces.no-answer = Sanal masaüstleri yanıt vermiyor
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = Sanal masaüstleri yanıt vermiyor. Hiçbir şey taşınmadı.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = Sanal masaüstleri yanıt vermiyor. Sekmeler çalışmaya devam ediyor.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = Alanın adı değiştirilemedi. Görev Görünümü'nden (Win+Tab) değiştirmeyi deneyin.
+# Windows did not show the desktop.
+spaces.not-shown = Windows masaüstünü göstermedi.
+# Space {number}
+spaces.numbered = Alan {number}
+# This desktop
+spaces.this-desktop = Bu masaüstü
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = Bu pencere başka bir alana taşınamadı. Yerinde kaldı.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows sanal masaüstleriyle ilgili isteğe yanıt vermiyor.
+
+# Names of the screens.
+# Main screen
+screens.main = Ana ekran
+# Screen {number}
+screens.numbered = Ekran {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = Etkin pencere
+# Always the main one
+screen-spaces.aim.main = Her zaman ana ekran
+# The commands are for the screen of:
+screen-spaces.aim.note = Komutlar için ekran seçimi:
+# The pointer
+screen-spaces.aim.pointer = İşaretçi
+# It is already there.
+screen-spaces.already-there = Zaten orada.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = Her ekranda bağımsız olarak alan değiştirilebilir.
+# Every window is back.
+screen-spaces.every-window-back = Tüm pencereler geri geldi.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = Yeniden tek bir alana ait.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = Hangi alana geçerseniz geçin yerinde kalır.
+# This is the first Space of this screen.
+screen-spaces.first = Bu ekranın ilk alanı burası.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = Ekran yeniden bağlandığında alanlarını geri taşı
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = Bu seçenek kapalıysa TabSpace alanları geri taşımayı önerir. O zamana kadar alanlar ana ekranda kalır.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[one] = {n} grup veya pencere
+screen-spaces.holds[other] = Toplam {n} grup ve pencere
+# A screen keeps at least one Space.
+screen-spaces.keep-one = Ekranda en az bir alan kalmalıdır.
+# This is the last Space of this screen.
+screen-spaces.last = Bu ekranın son alanı burası.
+# The screens change together
+screen-spaces.link = Tüm ekranlarda birlikte alan değiştir
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = Tüm ekranlar aynı sıradaki alana geçer.
+# The screens change together.
+screen-spaces.linked = Tüm ekranlarda alanlar birlikte değişir.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = Bu yönde başka alan yok.
+# No Space waits for its screen.
+screen-spaces.none-waits = Ekranının bağlanmasını bekleyen alan yok.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = Bu alan boş değil. Önce içindekileri taşıyın.
+# Each screen changes alone.
+screen-spaces.not-linked = Her ekranda alanlar bağımsız olarak değişir.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = Bu alanları TabSpace oluşturur. Windows bunları tanımaz ve sanal masaüstlerini tüm ekranlarda aynı anda değiştirmeye devam eder. Diğer alanlardaki pencereler ekranların dışında bekler. Bu pencereler Alt+Tab'da ve görev çubuğunda görünmeye devam eder. Birini seçtiğinizde o pencerenin alanına geçersiniz.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = Ekranların kendi alanları yok. Önce ekran alanlarını açın.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = Her ekranın zaten kendi alanları var.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = Artık her ekranın kendi alanları var.
+# {content} · on screen
+screen-spaces.on-screen = {content} · ekranda
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = Klavye kısayolları…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = Bir ekran yeniden bağlandı. Alanlarını geri taşımak için “Alanları kendi ekranına geri taşı” komutunu kullanın.
+# Screens
+screen-spaces.screens.head = Ekranlar
+# Applications that stay
+screen-spaces.staying = Her zaman görünen uygulamalar
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = Pencereleri tüm alanlarda görünür. Bir gruptalarsa grupla birlikte hareket ederler.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = Ait olduğu alanla birlikte değişir
+# Stays
+screen-spaces.staying.on = Yerinde kalır
+# Spaces of the screens
+screen-spaces.title = Ekran alanları
+# Each screen has its own Spaces
+screen-spaces.toggle = Her ekranın kendi alanları olsun
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = Kapalıyken Windows her zamanki gibi çalışır.
+# This screen has too many Spaces already.
+screen-spaces.too-many = Bu ekrandaki alan sayısı üst sınıra ulaştı.
+# Every window
+screen-spaces.what.all = Tüm pencereler
+# Groups, and what I put there
+screen-spaces.what.chosen = Gruplar ve benim eklediğim pencereler
+# What belongs to them
+screen-spaces.what.head = Alanlara dahil edilecekler
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = Şimdi etkinleştirildi: {groups} ve {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = Şimdi etkinleştirildi: {groups}. Başka pencere yok.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = Şimdi: {groups} ve {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = Bu pencere taşınamaz. Uygulama dışlanmış veya yönetici olarak çalışıyor.
+# A window is being moved.
+screen-spaces.window-moving = Bir pencere taşınıyor.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = Bir saniye tam ekranda kalan uygulama için diğer alanların yanında ayrı bir alan açılır. Tam ekrandan çıkıldığında bu alan kapanır.
+# Another computer. It may hold the keyboard
+full-screens.machine = Başka bir bilgisayar. Klavyenin denetimini alabilir
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = Başka bir bilgisayar. Klavyenin denetimini geri almak için: {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = Şu anda kendine ait alanı olan tam ekran uygulama yok.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = Uygulama listede yoksa önce uygulamayı açın. Özel tam ekran modunda çalışan oyunlara dokunulmaz.
+# Stays where it is in full screen
+full-screens.off = Tam ekranda yerinde kalır
+# Has its own Space in full screen
+full-screens.on = Tam ekranda kendi alanı olur
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break (tam ekrandan da çıkar)
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = Host tuşu (değiştirmediyseniz sağ Ctrl)
+# Full screens with their own Space
+full-screens.title = Kendi alanı olan tam ekran uygulamalar
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = {name} uygulamasının kendi alanı var. Kısayollar dahil tüm klavyenin denetimini alabilir.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = {name} uygulamasının kendi alanı var. Kısayollar dahil tüm klavyenin denetimini alabilir. Denetimi geri almak için: {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = Bir çalışma profili geri yükleniyor.
+# My workspace
+workspaces.default-name = Çalışma profilim
+# Delete…
+workspaces.delete-dots = Sil…
+# Delete
+workspaces.delete.do = Sil
+# Keep it
+workspaces.delete.keep = Koru
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = “{name}” silinecek. Bu işlem geri alınamaz.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = Pencereleriniz, gruplarınız ve alanlarınız olduğu gibi kalır.
+# Delete this workspace?
+workspaces.delete.title = Bu çalışma profili silinsin mi?
+# This workspace was deleted.
+workspaces.deleted = Bu çalışma profili silindi.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = Daha sonra geri dönmek için kaydettiğiniz alanlar, gruplar ve uygulamalar.
+# Duplicate
+workspaces.duplicate = Çoğalt
+# Export…
+workspaces.export = Dışarı aktar…
+# this workspace holds no application
+workspaces.fault.empty = bu çalışma profilinde uygulama yok
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = bu çalışma profili TabSpace'in daha yeni bir sürümüyle oluşturulmuş
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = bu dosya bir TabSpace çalışma profili değil
+# this file is too large to be a workspace
+workspaces.fault.too-large = dosya bir çalışma profili olamayacak kadar büyük
+# Group “{name}”
+workspaces.group.named = “{name}” grubu
+# Group without a name
+workspaces.group.unnamed = Adsız grup
+# Code
+workspaces.icon.code = Kod
+# Communication
+workspaces.icon.communication = İletişim
+# Games
+workspaces.icon.games = Oyunlar
+# Home
+workspaces.icon.home = Ev
+# Media
+workspaces.icon.media = Medya
+# Research
+workspaces.icon.research = Araştırma
+# Study
+workspaces.icon.study = Ders
+# Work
+workspaces.icon.work = İş
+# Import…
+workspaces.import = İçeri aktar…
+# Workspace
+workspaces.imported-name = Çalışma profili
+# {content} · being restored
+workspaces.is-restored = {content} · geri yükleniyor
+# Results of the last restoration
+workspaces.last-results = Son geri yüklemenin sonuçları
+# May be started
+workspaces.may-start = Başlatılabilir
+# There is no workspace with this name.
+workspaces.no-such-name = Bu adda bir çalışma profili yok.
+# No workspace is being restored.
+workspaces.none-being-restored = Şu anda geri yüklenen bir çalışma profili yok.
+# Nothing is saved yet.
+workspaces.none-yet = Henüz hiçbir şey kaydedilmedi.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = Pencerelerinizi istediğiniz gibi düzenleyip buraya kaydedin. TabSpace uygulamaları, gruplarını ve konumlarını hatırlar. Belgeleri veya pencere başlıklarını kaydetmez.
+# The workspace could not be deleted.
+workspaces.not-deleted = Çalışma profili silinemedi.
+# The workspace could not be exported there.
+workspaces.not-exported = Çalışma profili bu konuma aktarılamadı.
+# Nothing was imported: {why}.
+workspaces.not-imported = Hiçbir şey içeri aktarılmadı: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = Çalışma profili kaydedilemedi.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = Bu çalışma profilindeki pencerelerin hiçbiri açık değil. Profil değiştirilmedi.
+# There is no window to save here.
+workspaces.nothing-to-save = Burada kaydedilecek pencere yok.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = Geri alınabilecek bir geri yükleme işlemi yok.
+# A workspace is being restored
+workspaces.one-is-restored = Bir çalışma profili geri yükleniyor
+# Offer to create the Spaces that are missing
+workspaces.option.create = Eksik alanları oluşturmayı öner
+# Offer to start the applications that are missing
+workspaces.option.start = Eksik uygulamaları başlatmayı öner
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = Yalnızca aşağıda işaretlenenler başlatılır. Önce listeyi görürsünüz.
+# When it is restored
+workspaces.options = Geri yükleme sırasında
+# Automatic rules that go with it
+workspaces.own-rules = Profile bağlı otomatik kurallar
+# Add them to my rules
+workspaces.own-rules.add = Kurallarıma ekle
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = Kendi ekranındaki “{space}” alanında. Bu alana geçene kadar görünmez.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = Kendi ekranındaki “{space}” alanına kaydedildi. Ekran alanları kapalı olduğundan ekranda kalır.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = Kendi ekranındaki “{space}” alanında. O ekranda görünür.
+# Another window
+workspaces.preview.another-window = Başka bir pencere
+# Applications: {list}
+workspaces.preview.applications = Uygulamalar: {list}
+# Create the missing Spaces
+workspaces.preview.create = Eksik alanları oluştur
+# here
+workspaces.preview.here = burada
+# {n} missing
+# {n} missing
+workspaces.preview.missing[one] = {n} eksik
+workspaces.preview.missing[other] = {n} eksik
+# Not found on this computer
+workspaces.preview.not-found = Bu bilgisayarda bulunamadı
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = Uygulamalar belge açmadan başlar. İşlemi geri alırsanız açık kalırlar.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = Henüz hiçbir şey taşınmadı.
+# Already open: {window}
+workspaces.preview.open = Zaten açık: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[one] = {n} tanesi zaten açık
+workspaces.preview.open-already[other] = {n} tanesi zaten açık
+# Take windows out of other groups
+workspaces.preview.regroup = Pencereleri diğer gruplardan ayır
+# Restore
+workspaces.preview.restore = Geri yükle
+# {space}, which is missing
+workspaces.preview.space-missing = {space} (eksik)
+# {space} (new)
+workspaces.preview.space-new = {space} (yeni)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[one] = {n} alan oluşturulacak
+workspaces.preview.spaces[other] = {n} alan oluşturulacak
+# Start the missing applications
+workspaces.preview.start = Eksik uygulamaları başlat
+# Start
+workspaces.preview.start-one = Başlat
+# Restore “{name}”?
+workspaces.preview.title = “{name}” geri yüklensin mi?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[one] = {n} uygulama başlatılacak
+workspaces.preview.to-start[other] = {n} uygulama başlatılacak
+# Will start {application}
+workspaces.preview.will-start = {application} başlatılacak
+# Everything is in place.
+workspaces.progress.all-in-place = Her şey yerinde.
+# Applications
+workspaces.progress.applications = Uygulamalar
+# {done} of {all} in place
+workspaces.progress.count = Yerinde: {done}/{all}
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[one] = {n} not
+workspaces.progress.problems[other] = {n} not
+# {name} is restored
+workspaces.progress.restored = {name} geri yüklendi
+# Restoring {name}…
+workspaces.progress.restoring = {name} geri yükleniyor…
+# Undo
+workspaces.progress.undo = Geri al
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = Pencereler önceki yerlerine döner. Başlatılan uygulamalar açık kalır.
+# Undoing…
+workspaces.progress.undoing = Geri alınıyor…
+# Undone
+workspaces.progress.undone = Geri alındı
+# Rename
+workspaces.rename = Yeniden adlandır
+# Restore…
+workspaces.restore-dots = Geri yükle…
+# {count} of {all} active
+workspaces.rules.active = Etkin: {count}/{all}
+# None: no window is ever grouped by itself.
+workspaces.rules.none = Kural yok. Pencereler otomatik olarak gruplanmaz.
+# Paused
+workspaces.rules.paused = Duraklatıldı
+# Save what is open…
+workspaces.save-dots = Açık pencereleri kaydet…
+# current, {content}
+workspaces.save.current = geçerli alan, {content}
+# Your windows do not move.
+workspaces.save.detail = Pencereleriniz yerinde kalır.
+# Save
+workspaces.save.do = Kaydet
+# Or a single group
+workspaces.save.group = Veya tek bir grup
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = Uygulamalar, gruplar, sekme sırası ve konumlar kaydedilir. Başlıklar, belgeler ve adresler hiçbir zaman kaydedilmez.
+# Whole Spaces
+workspaces.save.spaces = Alanların tamamı
+# Save a workspace
+workspaces.save.title = Çalışma profili kaydet
+# Put its windows back at once
+workspaces.shortcut.back = Pencereleri hemen yerlerine taşı
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = Yalnızca açık pencereler taşınır. Hiçbir uygulama başlatılmaz.
+# Open it
+workspaces.shortcut.open = Profili aç
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = Nelerin taşınacağını, başlatılacağını ve oluşturulacağını gösterir ve onayınızı ister.
+# Shortcuts
+workspaces.shortcuts = Kısayollar
+# Space “{name}”
+workspaces.space.named = “{name}” alanı
+# Space without a name
+workspaces.space.unnamed = Adsız alan
+# Split view: {count} tabs one above the other.
+workspaces.split.column = Bölünmüş görünüm: {count} sekme alt alta.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = Bölünmüş görünüm: {all} sekmeden {count} tanesi alt alta. Diğerleri eksik.
+# Split view: {count} tabs side by side.
+workspaces.split.row = Bölünmüş görünüm: {count} sekme yan yana.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = Bölünmüş görünüm: {all} sekmeden {count} tanesi yan yana. Diğerleri eksik.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = Bölünmüş görünüm için yeterli sayıda uygulama bulunamadı. Yalnızca bir sekme görünecek.
+# Tab
+workspaces.tab = Sekme
+# Tab in front
+workspaces.tab.active = Ön plandaki sekme
+# Tab, visible beside the one in front
+workspaces.tab.visible = Ön plandaki sekmenin yanında görünen sekme
+# Workspaces
+workspaces.title = Çalışma profilleri
+# This workspace could not be read: {why}.
+workspaces.unreadable = Bu çalışma profili okunamadı: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[one] = {n} dosya okunamadı ve olduğu gibi bırakıldı.
+workspaces.unreadable-files[other] = {n} dosya okunamadı ve olduğu gibi bırakıldı.
+# Update from what is open
+workspaces.update = Açık pencerelere göre güncelle
+# Wherever you are
+workspaces.wherever = Nerede olursanız olun
+# Window alone
+workspaces.window = Ayrı pencere
+# Window alone, maximized
+workspaces.window.maximized = Ayrı pencere, ekranı kaplıyor
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = Bir çalışma profili geri yükleniyor. İşlemin bitmesini bekleyin veya işlemi iptal edin.
+# Cancelled.
+restoring.cancelled = İptal edildi.
+# {name}: in place
+restoring.in-place = {name}: yerinde
+# needs administrator rights: start it yourself
+restoring.lost.administrator = yönetici hakları gerekiyor, kendiniz başlatın
+# cancelled, its window may still open
+restoring.lost.cancelled = iptal edildi ancak pencere yine de açılabilir
+# closed meanwhile
+restoring.lost.closed = bu sırada kapatıldı
+# left out
+restoring.lost.left-out = atlandı
+# its Space does not exist
+restoring.lost.no-space = ait olduğu alan yok
+# started, but no new window in 30 seconds
+restoring.lost.no-window = başlatıldı ancak 30 saniye içinde yeni pencere açılmadı
+# could not be created
+restoring.lost.not-created = oluşturulamadı
+# not found on this computer
+restoring.lost.not-found = bu bilgisayarda bulunamadı
+# not open
+restoring.lost.not-open = açık değil
+# already in another group
+restoring.lost.other-group = zaten başka bir grupta
+# Windows could not start it
+restoring.lost.refused = Windows başlatamadı
+# not started by a test
+restoring.lost.test = test sırasında başlatılmaz
+# some windows could not be grouped
+restoring.not-grouped = bazı pencereler gruplanamadı
+# Windows did not move it to its Space
+restoring.not-moved = Windows pencereyi kendi alanına taşımadı
+# its Space is missing
+restoring.own-space-missing = ait olduğu alan eksik
+# Space “{space}” is missing
+restoring.space-missing = “{space}” alanı eksik
+# {name}: starting…
+restoring.starting = {name}: başlatılıyor…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: başlatılmayı bekliyor
+
+# Starting an application.
+# {name} joined
+launch.joined = {name} gruba katıldı
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = {name} için yönetici hakları gerekiyor. Uygulamayı kendiniz başlatın
+# {name} opened no new window
+launch.no-window = {name} yeni pencere açmadı
+# {name} is not started by a test
+launch.not-by-a-test = {name} test sırasında başlatılmaz
+# {name} was not found on this computer
+launch.not-found = {name} bu bilgisayarda bulunamadı
+# {name} is not started: one thing at a time
+launch.one-at-a-time = {name} başlatılmadı. Önce geçerli işlemin bitmesini bekleyin
+# Windows could not start {name}
+launch.refused = Windows, {name} uygulamasını başlatamadı
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name} zaten açık olan bir pencereyi gösterdi. Buraya taşımak için “Açık pencereleri ekle” seçeneğini kullanın
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = Bir alanda ayrı tut
+# Put it in a group
+rules.action.group = Gruba ekle
+# Never touch this application
+rules.action.ignore = Bu uygulamayı her zaman atla
+# Wins over the other rules.
+rules.action.ignore.detail = Diğer kurallara göre önceliklidir.
+# Apply before the previous one
+rules.before = Önceki kuraldan önce uygula
+# Enter or click to choose another application
+rules.choose-application = Başka bir uygulama seçmek için Enter tuşuna basın veya tıklayın
+# Class {name}
+rules.class = Sınıf: {name}
+# Create this Space if it is missing
+rules.create-space = Bu alan yoksa oluştur
+# Delete
+rules.delete = Sil
+# They apply once, to windows that have just opened.
+rules.detail = Yalnızca yeni açılan pencerelere bir kez uygulanır.
+# Edit a rule
+rules.edit = Kuralı düzenle
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = İlk eşleşen kural uygulanır. Uygulamayı atlayan kural her zaman önceliklidir.
+# Name of the group
+rules.group-name = Grup adı
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Değiştirmek için Enter tuşuna basın veya tıklayın. Grup ikinci pencere açıldığında oluşturulur.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = Kurallar TabSpace'in daha yeni bir sürümüyle yazılmış. Olduğu gibi bırakıldı.
+# The rule above wins for the same windows.
+rules.loses-above = Aynı pencereler için yukarıdaki kural önceliklidir.
+# The rule below wins for the same windows.
+rules.loses-below = Aynı pencereler için aşağıdaki kural önceliklidir.
+# New rule
+rules.new = Yeni kural
+# New rule…
+rules.new-dots = Yeni kural…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = Şu anda “{space}” alanı yok. Pencereler açıldıkları yerde kalır.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = Kural yok. TabSpace pencereleri otomatik olarak gruplamaz.
+# There is no active rule.
+rules.none-active = Etkin kural yok.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = Bir kuralla uygulamanın yeni pencerelerini belirli bir gruba ekleyebilir, seçtiğiniz alanda açabilir veya uygulamayı diğer tüm kuralların dışında tutabilirsiniz. Tam ekran pencerelere ve iletişim kutularına hiçbir zaman dokunulmaz.
+# The rules could not be saved.
+rules.not-saved = Kurallar kaydedilemedi.
+# On
+rules.on = Açık
+# On the Space
+rules.on-space = Alan
+# Only for this kind of window
+rules.only-class = Yalnızca bu tür pencereler için
+# Open it first if it is not in the list.
+rules.open-first = Listede yoksa önce uygulamayı açın.
+# Pause all the rules until TabSpace restarts
+rules.pause = TabSpace yeniden başlayana kadar tüm kuralları duraklat
+# Placed by the rule “{name}”
+rules.placed-by = “{name}” kuralına göre yerleştirildi
+# Save the rule
+rules.save = Kuralı kaydet
+# Say what it does.
+rules.say = Kuralın ne yaptığını açıklayın.
+# New {application} windows open
+rules.sentence.alone = Yeni {application} pencereleri açılır
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = Yeni {application} pencereleri “{space}” alanında açılır
+# New {application} windows join the group “{group}”
+rules.sentence.group = Yeni {application} pencereleri “{group}” grubuna katılır
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = Yeni {application} pencereleri “{space}” alanındaki “{group}” grubuna katılır
+# {application} windows are left alone
+rules.sentence.ignore = {application} pencereleri atlanır
+# Then
+rules.then = Ardından
+# Automatic rules
+rules.title = Otomatik kurallar
+# When a window opens in
+rules.when = Şu uygulamada bir pencere açıldığında
+# Where it opens
+rules.where-it-opens = Açılacağı yer
+# Which application?
+rules.which-application = Hangi uygulama?
+# Wins over the rule above, about the same windows.
+rules.wins-above = Aynı pencereler için bu kural yukarıdakinden önceliklidir.
+# Wins over the rule below, about the same windows.
+rules.wins-below = Aynı pencereler için bu kural aşağıdakinden önceliklidir.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = Sol alt köşe
+# Bottom right corner
+inputs.corner.bottom-right = Sağ alt köşe
+# Top left corner
+inputs.corner.top-left = Sol üst köşe
+# Top right corner
+inputs.corner.top-right = Sağ üst köşe
+# Time to rest there:
+inputs.corners.delay = Bekleme süresi:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = Sürükleme sırasında, oyun oynarken veya film izlerken çalışmaz.
+# Corners of the screen
+inputs.corners.head = Ekran köşeleri
+# The pointer rests in a corner
+inputs.corners.toggle = İşaretçi köşede beklediğinde
+# Long
+inputs.delay.long = Uzun
+# Normal
+inputs.delay.normal = Normal
+# Short
+inputs.delay.short = Kısa
+# Very long
+inputs.delay.very-long = Çok uzun
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = Fareyle çalıştırabileceğiniz komutlar. Siz açana kadar tümü kapalıdır.
+# This direction does nothing.
+inputs.direction-free = Bu yöne bir eylem atanmamış.
+# Long
+inputs.distance.long = Uzun
+# Normal
+inputs.distance.normal = Normal
+# Short
+inputs.distance.short = Kısa
+# The window under the pointer does not scroll then.
+inputs.edges.detail = Bu durumda işaretçinin altındaki pencere kaydırılmaz.
+# Edges of the screen
+inputs.edges.head = Ekran kenarları
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = İşaretçi kenardayken tekerlek döndürüldüğünde
+# Move down
+inputs.gesture.down = Aşağı hareket
+# Move left
+inputs.gesture.left = Sola hareket
+# Move right
+inputs.gesture.right = Sağa hareket
+# Move up
+inputs.gesture.up = Yukarı hareket
+# Choose the keys to hold…
+inputs.gestures.choose-keys = Basılı tutulacak tuşları seçin…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = Tuşları basılı tutun, fareyi hareket ettirin ve tuşları bırakın. Esc ile iptal edin.
+# Gestures
+inputs.gestures.head = Hareketler
+# Keys to hold
+inputs.gestures.keys = Basılı tutulacak tuşlar
+# Length of the movement:
+inputs.gestures.length = Hareket uzunluğu:
+# Nothing
+inputs.hold.nothing = Yok
+# Keys to hold:
+inputs.keys-to-hold = Basılı tutulacak tuşlar:
+# {count} ms
+inputs.milliseconds = {count} ms
+# No corner, edge or gesture is in use.
+inputs.none-in-use = Kullanımda olan köşe, kenar veya hareket yok.
+# Now
+inputs.now = Şimdi
+# Keyboard shortcuts…
+inputs.open-shortcuts = Klavye kısayolları…
+# Everything here is paused.
+inputs.paused = Buradaki tüm eylemler duraklatıldı.
+# {count} pixels
+inputs.pixels = {count} piksel
+# Resume
+inputs.resume = Sürdür
+# The corners, edges and gestures are paused.
+inputs.said.paused = Köşeler, kenarlar ve hareketler duraklatıldı.
+# The corners, edges and gestures work again.
+inputs.said.resumed = Köşeler, kenarlar ve hareketler yeniden çalışıyor.
+# All of them
+inputs.screens.all = Tümü
+# Screens
+inputs.screens.head = Ekranlar
+# Only the main one
+inputs.screens.main = Yalnızca ana ekran
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = İşaretçi iki ekranın birleştiği yerden geçer. Bu bölüm kenar veya köşe sayılmaz.
+# Nothing
+inputs.starts-nothing = Yok
+# Starts nothing.
+inputs.starts-nothing-detail = Hiçbir şey başlatmaz.
+# Corners, edges and gestures
+inputs.title = Köşeler, kenarlar ve hareketler
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = Alt kenar, tekerlek aşağı
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = Alt kenar, tekerlek yukarı
+# Left edge, wheel down
+inputs.wheel.left-down = Sol kenar, tekerlek aşağı
+# Left edge, wheel up
+inputs.wheel.left-up = Sol kenar, tekerlek yukarı
+# Right edge, wheel down
+inputs.wheel.right-down = Sağ kenar, tekerlek aşağı
+# Right edge, wheel up
+inputs.wheel.right-up = Sağ kenar, tekerlek yukarı
+# Top edge, wheel down
+inputs.wheel.top-down = Üst kenar, tekerlek aşağı
+# Top edge, wheel up
+inputs.wheel.top-up = Üst kenar, tekerlek yukarı
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = Uygulama ön plandayken veya işaretçinin altındayken çalışmazlar.
+# Corners
+quiet.corners.name = Köşeler
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[one] = İstisna tanımlanan uygulama: {n}
+quiet.count[other] = İstisna tanımlanan uygulama: {n}
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = Kısayollar, köşeler, kenarlar ve hareketler için istisnalar. Bu uygulamaların pencereleri yine de gruplanabilir.
+# It keeps the wheel for itself.
+quiet.edges.about = Fare tekerleğini uygulama kullanır.
+# Edges
+quiet.edges.name = Kenarlar
+# It receives the keys of the gestures itself.
+quiet.gestures.about = Hareket tuşlarını doğrudan uygulama alır.
+# Gestures
+quiet.gestures.name = Hareketler
+# Applications
+quiet.head = Uygulamalar
+# Leave this application alone by:
+quiet.leave-alone-by = Bu uygulama için devre dışı bırak:
+# None is left alone.
+quiet.none = İstisna yok.
+# Applications left alone
+quiet.open = İstisna tanımlanan uygulamalar
+# Receives everything
+quiet.receives-everything = Tüm girdileri alır
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = Ön plandayken tüm tuşları doğrudan uygulama alır.
+# Shortcuts
+quiet.shortcuts.name = Kısayollar
+# Applications left alone
+quiet.title = İstisna tanımlanan uygulamalar
+# Without: {list}
+quiet.without = Devre dışı: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = Tüm kısayollar kapalı.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = Ön plandaki uygulama istisnalar arasında olduğundan şu anda hiçbir kısayol çalışmıyor.
+# Ask each time
+shortcuts.ask-each-time = Her seferinde sor
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = Seçim için komut paletini açar
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = Yukarıdaki kısayol uygulamayı sorar. Başka bir kısayolu doğrudan bir uygulamaya atayabilirsiniz.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = Yukarıdaki kısayol hangi seçeneği istediğinizi sorar. Başka bir kısayolu doğrudan bir seçeneğe atayabilirsiniz.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = Yukarıdaki kısayol grubu sorar. Başka bir kısayolu doğrudan bir gruba atayabilirsiniz.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = Yukarıdaki kısayol sekme numarasını sorar. Başka bir kısayolu doğrudan bir sekme numarasına atayabilirsiniz.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = Yukarıdaki kısayol alanı sorar. Başka bir kısayolu doğrudan bir alana atayabilirsiniz.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = Yukarıdaki kısayol sekmeyi sorar. Başka bir kısayolu doğrudan bir sekmeye atayabilirsiniz.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = Yukarıdaki kısayol çalışma profilini sorar. Başka bir kısayolu doğrudan bir çalışma profiline atayabilirsiniz.
+# Choose an application…
+shortcuts.choose.application = Uygulama seç…
+# Choose a choice…
+shortcuts.choose.choice = Seçenek belirle…
+# Choose a group…
+shortcuts.choose.group = Grup seç…
+# Choose a tab number…
+shortcuts.choose.place = Sekme numarası seç…
+# Choose a Space…
+shortcuts.choose.space = Alan seç…
+# Choose a tab…
+shortcuts.choose.tab = Sekme seç…
+# Choose a workspace…
+shortcuts.choose.workspace = Çalışma profili seç…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = Bu komut pencere kapatır. Yanlışlıkla basılması zor tuşlar seçin.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = Yalnızca harfler, rakamlar, ok tuşları, F1–F24, Tab, Space, Enter ve ok tuşlarının üstündeki tuşlar kullanılabilir.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Aynı anda Ctrl, Alt veya Windows tuşunu basılı tutun.
+# All
+shortcuts.filter.all = Tümü
+# Problems ({count})
+shortcuts.filter.problems = Sorunlar ({count})
+# With keys
+shortcuts.filter.with = Kısayolu olanlar
+# Without
+shortcuts.filter.without = Kısayolu olmayanlar
+# For one application only
+shortcuts.for-one.application = Tek bir uygulama için
+# For one choice only
+shortcuts.for-one.choice = Tek bir seçenek için
+# For one group only
+shortcuts.for-one.group = Tek bir grup için
+# For one tab number only
+shortcuts.for-one.place = Tek bir sekme numarası için
+# For one Space only
+shortcuts.for-one.space = Tek bir alan için
+# For one tab only
+shortcuts.for-one.tab = Tek bir sekme için
+# For one workspace only
+shortcuts.for-one.workspace = Tek bir çalışma profili için
+# Hold for a mouse gesture
+shortcuts.gesture-hold = Fare hareketi için basılı tutun
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = Fare hareketi yapmak için bu tuşları basılı tutarak fareyi oynatın.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[one] = Atanan: {n}, çalışmayan: {bad}.
+shortcuts.given[other] = Atanan: {n}, çalışmayan: {bad}.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = Yeniden başlatıldığında grup geri yüklenirse adı değişmiş olsa bile bulunur.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[one] = Windows genelinde etkin kısayol sayısı: {n}.
+shortcuts.in-use[other] = Windows genelinde etkin kısayol sayısı: {n}.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = Klavye artık TabSpace'in denetiminde değil. Bu tuşlar Windows'a ayrılmış olabilir.
+# Nothing else has them.
+shortcuts.new.free = Bu tuşlar boşta.
+# New keys: {keys}
+shortcuts.new.keys = Yeni kısayol: {keys}
+# Give them to this one
+shortcuts.new.move = Bu komuta ata
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = Birçok uygulama bu tür tuşları kendisi kullanır. Atamadan sonra bu tuşlar uygulamalara iletilmez.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = Bu tuşları şu anda başka bir program kullanıyor. Burada ancak o program tuşları serbest bıraktığında çalışırlar.
+# These are the present ones.
+shortcuts.new.same = Zaten bu tuşlar atanmış.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = Bu tuşlar şu anda “{name}” komutuna atanmış. Değiştirirseniz o komut kısayolsuz kalır.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = Bu klavyede AltGr ile bu tuşa basarak “{character}” yazılır. Atamadan sonra bu karakteri yazamazsınız.
+# Use these keys
+shortcuts.new.use = Bu tuşları kullan
+# Use them anyway
+shortcuts.new.use-anyway = Yine de kullan
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Windows bu tuşları ayırmış: {why}. Başka tuşlar seçin.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows zaman zaman Windows tuşuyla kullanılan yeni kısayollar ekler. Bu kısayol çalışmayı bırakabilir.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = Şu anda seçilebilecek öğe yok.
+# Enter or click to press new keys
+shortcuts.one.change = Yeni tuşları girmek için Enter tuşuna basın veya tıklayın
+# Default: {keys}
+shortcuts.one.default = Varsayılan: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Esc ile mevcut kısayolu koruyabilirsiniz.
+# Shortcut
+shortcuts.one.head = Kısayol
+# None
+shortcuts.one.none = Yok
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = Kısayol tüm uygulamalarda çalışır. Tuşlar artık uygulamalara iletilmez. TabSpace, uygulamaların kendi içlerinde kullandığı kısayolları göremez.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = Burada hiçbir şey olmuyorsa bu tuşları Windows veya başka bir program kullanıyordur.
+# Press the new keys
+shortcuts.one.press = Yeni tuşlara basın
+# Press the keys with a digit
+shortcuts.one.press-with-digit = Tuşlara bir rakamla birlikte basın
+# Remove
+shortcuts.one.remove = Kaldır
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = Yalnızca açık pencereleri taşır. Uygulama başlatmak için “{command}” komutunu kullanın.
+# Corners, edges, gestures…
+shortcuts.open-inputs = Köşeler, kenarlar ve hareketler…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = Tuşlara 1 ile 9 arasında bir rakamla birlikte basın.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = “{name}” aynı tuşları kullanıyor
+# This Space was removed
+shortcuts.problem.space-removed = Bu alan kaldırıldı
+# Another program has these keys
+shortcuts.problem.taken = Bu tuşları başka bir program kullanıyor
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = Bu çalışma profili silindi
+# What you changed for the commands is lost.
+shortcuts.reset.detail = Komut kısayollarında yaptığınız değişiklikler kaybolacak.
+# Restore the defaults
+shortcuts.reset.do = Varsayılanları geri yükle
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = Belirli bir alana, gruba, sekmeye veya çalışma profiline ait kısayollar değişmez.
+# Every command already has its default.
+shortcuts.reset.nothing = Tüm komutlar zaten varsayılan kısayollarını kullanıyor.
+# Restore the default shortcuts?
+shortcuts.reset.title = Varsayılan kısayollar geri yüklensin mi?
+# Restore the defaults…
+shortcuts.restore-defaults = Varsayılanları geri yükle…
+# Type to find a command or keys
+shortcuts.search = Komut veya tuş aramak için yazın
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = 1–9 numaralı sekmelere git
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = Tuşları basılı tutup bir rakama basarak o numaralı sekmeye geçin.
+# a group that is not open
+shortcuts.target.closed-group = açık olmayan grup
+# a Space that is gone
+shortcuts.target.gone-space = artık var olmayan alan
+# tab {number}
+shortcuts.target.tab = sekme {number}
+# {tab} in {group}
+shortcuts.target.tab-in = “{group}” grubundaki “{tab}” sekmesi
+# Tab {number}
+shortcuts.target.tab-title = Sekme {number}
+# Keyboard shortcuts
+shortcuts.title = Klavye kısayolları
+# Shortcuts work
+shortcuts.toggle = Kısayolları etkinleştir
+# Shortcuts already taken by another program
+shortcuts.warn.taken = Başka bir programın kullandığı kısayollar
+# Shortcuts given twice
+shortcuts.warn.twice = Birden çok kez atanan kısayollar
+# they capture the screen
+shortcuts.windows.capture = ekran görüntüsü alma
+# they change of desktop
+shortcuts.windows.change-desktop = masaüstü değiştirme
+# they open the clipboard
+shortcuts.windows.clipboard = panoyu açma
+# they close a window
+shortcuts.windows.close = pencere kapatma
+# it is the key of the debuggers
+shortcuts.windows.debuggers = hata ayıklayıcı tuşu
+# they show the desktops
+shortcuts.windows.desktops = masaüstlerini gösterme
+# they open the files
+shortcuts.windows.files = dosyaları açma
+# they go through the windows
+shortcuts.windows.go-through = pencereler arasında geçiş yapma
+# they change the language of the keyboard
+shortcuts.windows.keyboard = klavye dilini değiştirme
+# they lock the computer
+shortcuts.windows.lock = bilgisayarı kilitleme
+# they open a menu of Windows
+shortcuts.windows.menu = Windows menüsünü açma
+# they minimize the windows
+shortcuts.windows.minimize = pencereleri simge durumuna küçültme
+# they create a desktop
+shortcuts.windows.new-desktop = masaüstü oluşturma
+# they open the notifications
+shortcuts.windows.notifications = bildirimleri açma
+# they move a window to another screen
+shortcuts.windows.other-screen = pencereyi başka bir ekrana taşıma
+# they place a window
+shortcuts.windows.place = pencereyi yerleştirme
+# they open its quick settings
+shortcuts.windows.quick-settings = hızlı ayarları açma
+# they run a program
+shortcuts.windows.run = program çalıştırma
+# they choose the screens
+shortcuts.windows.screens = ekran seçme
+# they search
+shortcuts.windows.search = arama
+# they open its security screen
+shortcuts.windows.security = Windows güvenlik ekranını açma
+# they open its settings
+shortcuts.windows.settings = Windows ayarlarını açma
+# they show the desktop
+shortcuts.windows.show-desktop = masaüstünü gösterme
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = görev çubuğundaki uygulamaları açma
+# they open the menu of a window
+shortcuts.windows.window-menu = pencere menüsünü açma
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = Oyun oynarken, film izlerken, başka bir bilgisayarda veya TabSpace'ten daha yüksek yetkilerle çalışan bir programda Alt+Tab denetimi Windows'ta kalır.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = Kapalıyken Alt+Tab, Windows'un kendi geçiş menüsünü açar.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows değişikliğe izin vermedi. Alt+Tab hâlâ Windows'un denetiminde.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab, TabSpace geçiş menüsünü açsın
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = Gruplar arasında nasıl geçiş yapılacağını ve TabSpace'in Windows'tan hangi işlevleri devralacağını seçin.
+# Give everything back to Windows
+integration.give-back = Denetimi Windows'a geri ver
+# Applications left alone…
+integration.open-quiet = İstisna tanımlanan uygulamalar…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Alt+Tab, görev çubuğu ve alanlar yeniden Windows'un denetiminde.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Alt+Tab yeniden Windows'un denetiminde.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Alt+Tab artık gruplar arasında geçiş yapıyor.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = Her pencerenin görev çubuğunda yeniden kendi düğmesi var.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = Görev çubuğunda her grup için bir düğme var.
+# Spaces of the screens
+integration.screens.head = Ekran alanları
+# Each screen has its own
+integration.screens.on = Her ekran için ayrı alanlar
+# Every Space
+integration.switcher.every-space = Tüm alanlar
+# Switcher
+integration.switcher.head = Geçiş menüsü
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = Son kullanılandan başlayarak grupları ve pencereleri gösterir. Aşağıdaki seçimlerden bağımsız çalışır.
+# Live previews
+integration.switcher.previews = Canlı önizlemeler
+# Off, only the icons are shown.
+integration.switcher.previews-detail = Kapalıyken yalnızca simgeler görünür.
+# Shortcut of the switcher
+integration.switcher.shortcut = Geçiş menüsü kısayolu
+# Show the groups and windows of:
+integration.switcher.show = Grup ve pencere kapsamı:
+# This Space
+integration.switcher.this-space = Bu alan
+# Taskbar
+integration.taskbar.head = Görev çubuğu
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows, grubun pencerelerini tek düğmede toplar. Tıklayıp tümünü görebilir ve birini seçebilirsiniz. Sabitlenmiş düğmeler değişmez. Tek bir grubun ayarını sekme menüsünden değiştirebilirsiniz.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = Kapalıyken her pencerenin TabSpace yokken olduğu gibi ayrı bir düğmesi olur.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = Bazı pencereler birleştirilemedi. Kendi düğmelerini kullanmaya devam ediyorlar.
+# One button for each group
+integration.taskbar.toggle = Her grup için bir düğme
+# Switcher and Windows
+integration.title = Geçiş menüsü ve Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = Hemen uygulanır. Çevrilmemiş metinler İngilizce gösterilir.
+# Draft
+language.draft = Taslak
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = Dil dosyaları programın yanındaki “locales” klasöründedir. Dil eklemek için TRANSLATING.md dosyasına bakın.
+# {percent} % translated
+language.incomplete = %{percent} çevrildi
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[one] = {n} hatalı satır İngilizce gösteriliyor
+language.problems[other] = {n} hatalı satır İngilizce gösteriliyor
+# Look for languages again
+language.reload = Dilleri yeniden ara
+# Same as Windows
+language.system = Windows ile aynı
+# Now: {name}
+language.system.detail = Şu anda: {name}
+# Language
+language.title = Dil
+# Cannot be used: {why}
+language.unusable = Kullanılamıyor: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = Ayarlar kaydedilemedi.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = Çökmelere karşı koruma kapalı. TabSpace'i yeniden başlatın.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = Kurtarma günlüğüne yazılamadı. Grup taşınmadı.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = Kurtarma günlüğüne yazılamadı. Hiçbir pencere değiştirilmedi.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = Kurtarma günlüğüne yazılamadı. Bazı pencereler görünür durumda kaldı.
+# {n} window returned
+# {n} windows returned
+recovery.returned[one] = {n} pencere geri getirildi
+recovery.returned[other] = {n} pencere geri getirildi
+
+# Names of applications.
+# Store application
+applications.store = Microsoft Store uygulaması
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = Ekrandaki TabSpace sorusunu yanıtlayın.
+# It can run now.
+cli.available = Şimdi çalıştırılabilir.
+# Done.
+cli.done = Tamamlandı.
+# Done, but Windows kept another window in front.
+cli.done-behind = Tamamlandı ancak Windows başka bir pencereyi ön planda tuttu.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = command için bir alt komut gerekli: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = --group sonrasında grup adını girin.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = language için bir alt komut gerekli: list, check FILE, new CODE FORMS NAME. Bkz. TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = {noun} list başka bağımsız değişken almaz.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = {command} için hedef belirtin ({target}): adını veya listedeki numarasını girin.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = {noun} için bir alt komut gerekli: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = {of} kategorisi yok. Kullanılabilir kategoriler: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = Bu kimlikte bir öğe yok.
+# There is no option {option}.
+cli.error.no-option = {option} seçeneği yok.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = Burada “{given}” adında bir öğe yok. Kullanılabilir öğeler için listeye bakın.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = Komut belirtilmedi. Bkz. tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = {command} için 1 veya daha büyük bir sayı girin.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = “{given}” adında {count} öğe var. Listedeki numarayı veya kimliği girin.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = {command} bağımsız değişken almaz. “{given}” ifadesini kaldırın.
+# --titles goes with: tabs list.
+cli.error.titles = --titles seçeneği tabs list ile kullanılır.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = {name} komutu yok. Bkz. tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = {name} komutu yok. Şunu mu demek istediniz: {near}? Bkz. tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = Sözcüklerden birinde klavyeyle yazılamayan bir karakter var.
+# {command} takes one of these words: {words}.
+cli.error.words = {command} için şu sözcüklerden birini kullanın: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = “{code}” geçerli bir dil kodu değil. Örnek: fr veya pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = “{forms}” geçerli bir çoğul kuralı değil. Seçenekler: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = Çevrilen metin: {done}/{all} (%{percent}).
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = Tüm metinler mevcut. Yeniden kontrol ettikten sonra şu ayarı kullanın: @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = {file} zaten var. Olduğu gibi bırakıldı.
+# line {line}: {problem}
+cli.language.line = satır {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[one] = {n} metin eksik. İngilizcesi gösteriliyor.
+cli.language.missing[other] = {n} metin eksik. İngilizce karşılıkları gösteriliyor.
+# The file says it is complete, and is not.
+cli.language.not-complete = Dosya “tamamlandı” olarak işaretlenmiş ancak eksikler var.
+# Nothing is wrong.
+cli.language.nothing-wrong = Sorun bulunamadı.
+# {file} is ready to be translated.
+cli.language.written = {file} çeviriye hazır.
+# a group in use
+cli.needs.group = etkin grup
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = etkin grup ve Windows sanal masaüstleri
+# the virtual desktops of Windows
+cli.needs.spaces = Windows sanal masaüstleri
+# several tabs chosen in the group in use
+cli.needs.tabs = etkin grupta birden çok sekmenin seçili olması
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace yanıt vermedi. İstek yine de yerine getirilebilir.
+# This is not one of the choices.
+cli.not-a-choice = Bu, seçenekler arasında değil.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace çalışmıyor. Önce programı başlatın.
+# Started. It goes on by itself.
+cli.started = Başlatıldı. İşlem otomatik olarak devam eder.
+# This is too long.
+cli.too-long = Bu değer çok uzun.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = Bu komut pencere kapatır. Onaylamak için --yes ekleyin.
+# Usage: {example}
+cli.usage = Kullanım: {example}
+# whether it could run now, and why not
+cli.usage.command-check = komutun şu anda çalışıp çalışamayacağını ve varsa engeli gösterir
+# one command: what it does, needs and is given
+cli.usage.command-help = bir komutun işlevini, gereksinimlerini ve bağımsız değişkenlerini gösterir
+# every command
+cli.usage.command-list = tüm komutları listeler
+# runs it
+cli.usage.command-run = komutu çalıştırır
+# acts on this group instead of the one in use
+cli.usage.group = etkin grup yerine bu gruba uygulanır
+# groups of every Space
+cli.usage.groups-list = tüm alanlardaki gruplar
+# answer for a program
+cli.usage.json = programların işleyebileceği yanıt
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = dil dosyasındaki hatalar ve eksikler. Bkz. TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = bulunan arabirim dilleri
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = çeviri için dosya oluşturur. Örnek: language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = Bu program TabSpace'i hiçbir zaman başlatmaz.
+# Options
+cli.usage.options = Seçenekler
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = Çıkış kodları: 0 tamamlandı, 1 reddedildi, 2 söz dizimi hatası, 3 TabSpace çalışmıyor, 4 yanıt yok, 5 --yes eksik.
+# short for: {command}
+cli.usage.short-for = şu komutun kısaltması: {command}
+# Spaces of this screen
+cli.usage.spaces-list = bu ekranın alanları
+# tabs of every group
+cli.usage.tabs-list = tüm grupların sekmeleri
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = Hedef olarak ad, listedeki numara veya id: ön ekinden sonra listedeki kimliği girin.
+# with tabs list: titles of the windows too
+cli.usage.titles = tabs list ile pencere başlıklarını da gösterir
+# saved workspaces
+cli.usage.workspaces-list = kayıtlı çalışma profilleri
+# confirms a command that closes something
+cli.usage.yes = pencere kapatan bir komutu onaylar

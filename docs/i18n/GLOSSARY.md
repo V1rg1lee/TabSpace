@@ -341,3 +341,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | krawędź |
 | Draft | wersja robocza |
 | Complete | ukończono |
+
+## Turkish (tr)
+
+| English | Türkçe |
+|---|---|
+| Space | Alan |
+| Workspace | Çalışma profili |
+| Group | Grup |
+| Tab | Sekme |
+| Bar | Sekme çubuğu |
+| Split view | Bölünmüş görünüm |
+| Pane | Bölme |
+| Layout | Düzen |
+| Command palette | Komut paleti |
+| Command | Komut |
+| Switcher | Geçiş menüsü |
+| Preview | Önizleme |
+| Rule | Kural |
+| Restore | Geri yükle |
+| Guardian | Gözcü işlem |
+| Independent Spaces | Bağımsız alanlar |
+| Spaces of the screens | Ekran alanları |
+| Pin | Sabitle |
+| Hidden bar | Gizli sekme çubuğu |
+| Hot corner | Etkin köşe |
+| Edge | Kenar |
+| Draft | Taslak |
+| Complete | Tamamlandı |

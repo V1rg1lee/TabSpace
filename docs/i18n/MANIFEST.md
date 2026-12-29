@@ -59,6 +59,7 @@ capitals included.
 | Traditional Chinese (Taiwan) | `zh-TW same 繁體中文` | Windows terminology in Taiwan, full-width punctuation, font fallback |
 | Russian | `ru slavic Русский` | one, few and many, including 11–14 and 21–24 |
 | Polish | `pl polish Polski` | only 1 is singular, 22–24 differ from 12–14 |
+| Turkish | `tr one Türkçe` | dotted and dotless I, suffixes after names and numbers |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 
