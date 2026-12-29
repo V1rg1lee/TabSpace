@@ -1328,7 +1328,20 @@ impl App {
                 let m = l.screens.iter().find(|k| k.seen.key == key).map(|k| k.monitor);
                 let name = l.board.space(shown).map(|s| s.name.clone()).unwrap_or_default();
                 if let Some(m) = m {
-                    let at = (m.work.l + m.work.w() / 2 - scale(100, m.dpi), m.work.t + m.work.h() / 3);
+                    // A direct shortcut has no visible label to edit.
+                    let x = m.work.l + m.work.w() / 2;
+                    let y = m.work.t + m.work.h() / 3;
+                    let half = scale(124, m.dpi);
+                    let h = scale(18, m.dpi);
+                    let at = rename::Label {
+                        standalone: true,
+                        centered: true,
+                        ..rename::Label::new(
+                            Rect::new(x - half, y - h, x + half, y + h),
+                            self.theme.bar,
+                            self.theme.text,
+                        )
+                    };
                     self.open_field(rename::Named::Local(shown), at, m.dpi, &name);
                 }
                 Ok(Outcome::Done)

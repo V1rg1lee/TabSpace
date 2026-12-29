@@ -12,7 +12,9 @@ use crate::platform::startup::{self, Startup};
 use choosing::Which;
 use overview::shown_name;
 use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING};
-use windows_sys::Win32::UI::WindowsAndMessaging::{HMENU, MF_CHECKED, MF_GRAYED, MF_POPUP, MF_SEPARATOR, MF_STRING};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    HMENU, MF_CHECKED, MF_GRAYED, MF_POPUP, MF_SEPARATOR, MF_STRING, TPM_LAYOUTRTL, TPM_RIGHTALIGN,
+};
 
 /// Menu to open once the controller is free, because Windows runs its own loop there.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -85,8 +87,46 @@ pub(super) enum Item {
     Sub(String, Vec<Item>),
 }
 
+pub(super) struct Popup {
+    at: (i32, i32),
+    flags: u32,
+}
+
+impl Popup {
+    fn new(at: (i32, i32), direction: text::Direction, side: Option<Side>) -> Self {
+        let flags = match (direction, side) {
+            (text::Direction::Ltr, _) => 0,
+            // A left-hand strip opens into the group, even in an RTL interface.
+            (text::Direction::Rtl, Some(Side::Left)) => TPM_LAYOUTRTL,
+            (text::Direction::Rtl, _) => TPM_LAYOUTRTL | TPM_RIGHTALIGN,
+        };
+        Self { at, flags }
+    }
+}
+
+fn menu_label(label: &str, direction: text::Direction) -> std::borrow::Cow<'_, str> {
+    if direction == text::Direction::Rtl
+        && let Some((title, keys)) = label.split_once('\t')
+    {
+        return format!("{title}\t{}", bidi::technical_in(direction, keys)).into();
+    }
+    label.into()
+}
+
+#[test]
+fn popup_direction_keeps_physical_sides_and_shortcuts() {
+    use text::Direction::*;
+    let popup = |dir, side| Popup::new((-170, 23), dir, side).flags;
+    assert_eq!(popup(Ltr, None), 0);
+    assert_eq!(popup(Rtl, Some(Side::Left)), TPM_LAYOUTRTL);
+    assert_eq!(popup(Rtl, Some(Side::Right)), TPM_LAYOUTRTL | TPM_RIGHTALIGN);
+    assert_eq!(menu_label("فتح\tCtrl+1", Rtl), "فتح\t\u{2066}Ctrl+1\u{2069}");
+    assert_eq!(menu_label("Open\tCtrl+1", Ltr), "Open\tCtrl+1");
+    assert_eq!(menu_label("فتح", Rtl), "فتح");
+}
+
 /// Fills a menu; `choices` receives the choices in the order of their identifiers (1, 2, 3…).
-fn build(items: &[Item], choices: &mut Vec<Choice>) -> HMENU {
+fn build(items: &[Item], choices: &mut Vec<Choice>, direction: text::Direction) -> HMENU {
     // SAFETY: call without arguments.
     let m = unsafe { CreatePopupMenu() };
     for i in items {
@@ -94,7 +134,7 @@ fn build(items: &[Item], choices: &mut Vec<Choice>) -> HMENU {
             Item::Line => (MF_SEPARATOR, 0, ""),
             Item::Say(text) => (MF_STRING | MF_GRAYED, 0, text.as_str()),
             Item::Off(text) => (MF_STRING | MF_GRAYED, 0, *text),
-            Item::Sub(text, inner) => (MF_POPUP, build(inner, choices) as usize, text.as_str()),
+            Item::Sub(text, inner) => (MF_POPUP, build(inner, choices, direction) as usize, text.as_str()),
             Item::Do(c, text) => {
                 choices.push(c.clone());
                 (MF_STRING, choices.len(), text.as_str())
@@ -104,20 +144,21 @@ fn build(items: &[Item], choices: &mut Vec<Choice>) -> HMENU {
                 (if *on { MF_CHECKED } else { MF_STRING }, choices.len(), text.as_str())
             }
         };
+        let label = menu_label(text, direction);
         // SAFETY: the text lives during the call; a submenu is destroyed with its parent.
-        unsafe { AppendMenuW(m, flags, id, wide(text).as_ptr()) };
+        unsafe { AppendMenuW(m, flags, id, wide(&label).as_ptr()) };
     }
     m
 }
 
 /// Opens a menu and waits for the choice. The controller must not be borrowed meanwhile.
-pub(super) fn open(items: &[Item], (x, y): (i32, i32), control: Win) -> Option<Choice> {
+pub(super) fn open(items: &[Item], Popup { at: (x, y), flags }: Popup, control: Win) -> Option<Choice> {
     let mut choices = Vec::new();
-    let m = build(items, &mut choices);
+    let m = build(items, &mut choices, text::Direction::current());
     control.activate();
     // SAFETY: menu created just above, destroyed here only once.
     let id = unsafe {
-        let r = TrackPopupMenu(m, TPM_RETURNCMD | TPM_NONOTIFY, x, y, 0, control.hwnd(), ptr::null());
+        let r = TrackPopupMenu(m, TPM_RETURNCMD | TPM_NONOTIFY | flags, x, y, 0, control.hwnd(), ptr::null());
         DestroyMenu(m);
         r as usize
     };
@@ -138,7 +179,8 @@ impl App {
     }
 
     /// Where a menu opens: at the pointer, or beside the button that lists the tabs, or beside a tab.
-    pub(super) fn menu_place(&self, menu: Menu) -> (i32, i32) {
+    pub(super) fn menu_place(&self, menu: Menu) -> Popup {
+        let direction = text::Direction::current();
         let beside_bar = || {
             let (gid, w) = match menu {
                 Menu::Tabs(gid) => (gid, None),
@@ -149,14 +191,15 @@ impl App {
             let (bar, (strip, _), l) = (gr.bar.rect()?, gr.strip(), gr.layout());
             let tab = w.and_then(|w| gr.tabs.position(w)).and_then(|i| l.tab(i));
             let r = tab.or(l.more).or(l.tabs.first().map(|t| t.1)).unwrap_or(strip);
-            Some(match gr.stance.side {
-                Side::Top => (bar.l + r.l, bar.t + strip.b),
-                Side::Bottom => (bar.l + r.l, bar.t + strip.t),
+            let at = match gr.stance.side {
+                Side::Top => (bar.l + direction.start(r), bar.t + strip.b),
+                Side::Bottom => (bar.l + direction.start(r), bar.t + strip.t),
                 Side::Left => (bar.l + strip.r, bar.t + r.t),
                 Side::Right => (bar.l + strip.l, bar.t + r.t),
-            })
+            };
+            Some(Popup::new(at, direction, Some(gr.stance.side)))
         };
-        beside_bar().unwrap_or_else(win::cursor)
+        beside_bar().unwrap_or_else(|| Popup::new(win::cursor(), direction, None))
     }
 
     fn tray_items(&self) -> Vec<Item> {
@@ -197,7 +240,7 @@ impl App {
         let excluded: Vec<Item> = if s.excluded().is_empty() {
             vec![Item::Off(tr!("menu.excluded-none"))]
         } else {
-            let undo = |e: &String| Item::Do(Choice::Include(e.clone()), tr!("menu.allow-again", application = e));
+            let undo = |e: &String| Item::Do(Choice::Include(e.clone()), ui_tr!("menu.allow-again", application = e));
             s.excluded().iter().map(undo).collect()
         };
         let themes = vec![
@@ -386,9 +429,9 @@ impl App {
     fn confirm_items(&self) -> Vec<Item> {
         let n = self.to_close.len();
         vec![
-            Item::Say(trn!("close.question", n)),
+            Item::Say(ui_trn!("close.question", n)),
             Item::Line,
-            Item::Do(Choice::CloseThem, trn!("close.many", n)),
+            Item::Do(Choice::CloseThem, ui_trn!("close.many", n)),
             Item::Do(Choice::Nothing, tr!("common.cancel").into()),
         ]
     }
@@ -428,13 +471,13 @@ impl App {
             }
         }
         let pinned = wins.iter().all(|&w| gr.tabs.is_pinned(w));
-        items.push(run(Id::PinTab, &if pinned { trn!("menu.tab.unpin", n) } else { trn!("menu.tab.pin", n) }));
+        items.push(run(Id::PinTab, &if pinned { ui_trn!("menu.tab.unpin", n) } else { ui_trn!("menu.tab.pin", n) }));
         let mut colors = tints(m.and_then(|m| m.tint), |t| with_word(Id::ColorTab, tint_word(t)));
         if n == 1 {
             let tint = m.and_then(|m| self.settings.app_tint(&m.exe));
             colors.extend([
                 Item::Line,
-                sub(&tr!("menu.tabs-of", application = escaped(app)), tints(tint, Choice::AppTint)),
+                sub(&ui_tr!("menu.tabs-of", application = escaped(app)), tints(tint, Choice::AppTint)),
             ]);
         }
         let panes = self.pane_items(g, w, n);
@@ -443,23 +486,24 @@ impl App {
         }
         items.extend([
             sub(tr!("look.color"), colors),
-            sub(&trn!("menu.tab.move-to", n), moves),
-            run(Id::DetachTab, &trn!("menu.tab.detach", n)),
-            run(if n == 1 { Id::CloseTab } else { Id::CloseChosen }, &trn!("menu.tab.close", n)),
+            sub(&ui_trn!("menu.tab.move-to", n), moves),
+            run(Id::DetachTab, &ui_trn!("menu.tab.detach", n)),
+            run(if n == 1 { Id::CloseTab } else { Id::CloseChosen }, &ui_trn!("menu.tab.close", n)),
         ]);
         if n == 1 {
             let upright = gr.stance.side.vertical();
+            let (left, right) = gr.stance.side.visual_pair(text::Direction::current(), Which::Before, Which::After);
             let many = [
                 (Which::Others, tr!("menu.close.others").to_owned()),
-                (Which::After, if upright { tr!("menu.close.below") } else { tr!("menu.close.right") }.into()),
-                (Which::Before, if upright { tr!("menu.close.above") } else { tr!("menu.close.left") }.into()),
-                (Which::Application, tr!("menu.tabs-of", application = escaped(app))),
+                (right, if upright { tr!("menu.close.below") } else { tr!("menu.close.right") }.into()),
+                (left, if upright { tr!("menu.close.above") } else { tr!("menu.close.left") }.into()),
+                (Which::Application, ui_tr!("menu.tabs-of", application = escaped(app))),
             ];
             let close = many.into_iter().filter_map(|(which, text)| {
                 let n = self.meant(which, w).len();
                 let choice =
                     if which == Which::Others { Choice::Run(Id::CloseOthers.into()) } else { Choice::CloseTabs(which) };
-                (n > 0).then(|| Item::Do(choice, format!("{text} ({n})")))
+                (n > 0).then(|| Item::Do(choice, format!("{text} ({})", bidi::technical(&n.to_string()))))
             });
             let close: Vec<Item> = close.collect();
             if !close.is_empty() {
@@ -491,7 +535,7 @@ impl App {
             sub(tr!("menu.group.to-space"), self.space_items(g, Id::GroupToSpace, Id::GroupToNewSpace)),
             run(Id::Dissolve, tr!("menu.group.dissolve")),
             Item::Line,
-            act(Choice::Exclude, &tr!("menu.never-group", application = escaped(app))),
+            act(Choice::Exclude, &ui_tr!("menu.never-group", application = escaped(app))),
         ]);
         if let Some(why) = self.auto.why(w) {
             items.extend([Item::Line, Item::Say(escaped(why))]);
@@ -508,8 +552,8 @@ impl App {
         }
         if n > 1 {
             return vec![
-                run(Id::SplitAcross, &trn!("menu.split.these-across", n)),
-                run(Id::SplitDown, &trn!("menu.split.these-down", n)),
+                run(Id::SplitAcross, &ui_trn!("menu.split.these-across", n)),
+                run(Id::SplitDown, &ui_trn!("menu.split.these-down", n)),
             ];
         }
         let called = |w: Win| {
@@ -529,7 +573,7 @@ impl App {
             if w == gr.tabs.active() {
                 items.push(sub(tr!("menu.split.across-with"), others()));
             } else {
-                items.insert(0, Item::Say(tr!("menu.split.with", tab = escaped(&called(gr.tabs.active())))));
+                items.insert(0, Item::Say(ui_tr!("menu.split.with", tab = escaped(&called(gr.tabs.active())))));
             }
             return items;
         };
@@ -727,7 +771,7 @@ impl App {
             ..Default::default()
         };
         let here = self.layout.as_ref().filter(|l| l.desktops().len() > 1).and_then(|l| l.label(l.current()));
-        fill(&mut d.szTip, &here.map_or_else(|| "TabSpace".to_owned(), |h| tr!("menu.tray-tip", hint = h)));
+        fill(&mut d.szTip, &here.map_or_else(|| "TabSpace".to_owned(), |h| ui_tr!("menu.tray-tip", hint = h)));
         d
     }
 
@@ -781,7 +825,7 @@ fn capital(word: &str) -> String {
 
 /// In a menu, `&` underlines the next letter, and a tab starts the column of the shortcuts.
 fn escaped(text: &str) -> String {
-    text.replace('&', "&&").replace('\t', " ")
+    bidi::name(text).replace('&', "&&").replace('\t', " ")
 }
 
 fn shortened(text: &str) -> String {
@@ -790,8 +834,5 @@ fn shortened(text: &str) -> String {
 
 /// Copies a text into a fixed buffer, cut if needed and always zero-terminated.
 fn fill(to: &mut [u16], text: &str) {
-    let room = to.len() - 1;
-    for (t, c) in to.iter_mut().zip(text.encode_utf16().take(room)) {
-        *t = c;
-    }
+    bidi::copy_label(to, text, text::Direction::current());
 }

@@ -813,8 +813,8 @@ impl App {
         }
         let at = s.position(self.groups[g].tabs.active()).map_or(0, |i| i + 1);
         Some(match s.axis() {
-            Axis::Row => tr!("panes.spoken.row", count = s.len(), place = at),
-            Axis::Column => tr!("panes.spoken.column", count = s.len(), place = at),
+            Axis::Row => ui_tr!("panes.spoken.row", count = s.len(), place = at),
+            Axis::Column => ui_tr!("panes.spoken.column", count = s.len(), place = at),
         })
     }
 

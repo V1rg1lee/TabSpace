@@ -96,10 +96,10 @@ impl App {
         let name = app.id.label();
         if self.is_restoring() || self.launches.waiting.iter().any(|l| same(&l.app.id, &app.id)) {
             // Two at once: the window of one could be taken for the window of the other.
-            return self.tell_launch(&tr!("launch.one-at-a-time", name = name));
+            return self.tell_launch(&ui_tr!("launch.one-at-a-time", name = name));
         }
         let Some(how) = identity::find(&app) else {
-            return self.tell_launch(&tr!("launch.not-found", name = name));
+            return self.tell_launch(&ui_tr!("launch.not-found", name = name));
         };
         self.diary.note(&format!("starting {} for group {gid}", app.id.program));
         let before = win::applications().into_iter().chain(win::applications_elsewhere()).collect();
@@ -116,9 +116,9 @@ impl App {
         self.launches.waiting.retain(|l| l.app.id != *id);
         let name = id.label();
         self.tell_launch(&match why {
-            Failure::NeedsAdministrator => tr!("launch.needs-administrator", name = name),
-            Failure::Refused => tr!("launch.refused", name = name),
-            Failure::NotForTests => tr!("launch.not-by-a-test", name = name),
+            Failure::NeedsAdministrator => ui_tr!("launch.needs-administrator", name = name),
+            Failure::Refused => ui_tr!("launch.refused", name = name),
+            Failure::NotForTests => ui_tr!("launch.not-by-a-test", name = name),
         });
     }
 
@@ -163,9 +163,9 @@ impl App {
                 Some(id) => self.take_started(l.gid, id.win, &name),
                 None if l.since.elapsed() > if l.already { SHOWN } else { LONGEST } => {
                     self.tell_launch(&if l.already {
-                        tr!("launch.window-already-open", name = name)
+                        ui_tr!("launch.window-already-open", name = name)
                     } else {
-                        tr!("launch.no-window", name = name)
+                        ui_tr!("launch.no-window", name = name)
                     })
                 }
                 None => left.push(l),

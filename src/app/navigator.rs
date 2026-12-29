@@ -141,7 +141,8 @@ impl Navigator {
             let icons = row.wins.len().min(ICONS) as i32;
             let right = r.r - s(12) - icons * s(24);
             let line = |t, b| Rect::new(r.l + s(48), r.t + s(t), right - s(8), r.t + s(b));
-            let name = if here { format!("{} (current)", row.name) } else { row.name.clone() };
+            let name =
+                if here { format!("{} (current)", bidi::name(&row.name)) } else { bidi::name(&row.name).into_owned() };
             c.text(&name, line(7, 27), Face::Strong, Align::Left, th.text);
             c.text(&row.groups, line(26, 45), Face::Text, Align::Left, th.dim);
             for (k, &w) in row.wins.iter().take(ICONS).enumerate() {
@@ -219,17 +220,23 @@ impl App {
             }
             return;
         }
-        let field = n.place(n.at).zip(n.win.rect()).map(|(r, w)| r.offset(w.l, w.t));
         let dpi = n.canvas.dpi;
-        self.navigator = None;
+        let field = n.place(n.at).zip(n.win.rect()).map(|(r, w)| r.offset(w.l, w.t));
+        let icons = n.rows.get(n.at).map_or(0, |row| row.wins.len().min(ICONS) as i32);
+        let navigator = self.navigator.take();
         match out {
             Outcome::Go(id) => self.go_to_space(id),
             Outcome::New => self.new_space(String::new()),
             Outcome::Rename(id) => {
                 let name = self.layout.iter().flat_map(Layout::desktops).find(|d| d.id == id).map(|d| d.name.clone());
                 if let (Some(r), Some(name)) = (field, name) {
-                    let at = (r.l + scale(40, dpi), (r.t + r.b) / 2);
-                    self.open_field(rename::Named::Space(id), at, dpi, &name);
+                    let s = |x| scale(x, dpi);
+                    let line = Rect::new(r.l + s(48), r.t + s(7), r.r - s(12) - icons * s(24) - s(8), r.t + s(27));
+                    let label = rename::Label::new(line, self.theme.tab, self.theme.text);
+                    self.open_field(rename::Named::Space(id), label, dpi, &name);
+                    if let Some(editor) = &mut self.rename {
+                        editor.navigator = navigator;
+                    }
                 }
             }
             Outcome::Stay | Outcome::Close => {}

@@ -68,6 +68,7 @@ struct Item {
 
 #[derive(Debug)]
 pub(super) struct Switcher {
+    direction: text::Direction,
     pub win: Win,
     canvas: Canvas,
     screen: Monitor,
@@ -109,6 +110,37 @@ enum Under {
     Tile(usize),
     Tab(usize),
     Nothing,
+}
+
+fn tab_strip(bounds: Rect, dpi: u32, dir: text::Direction, n: usize, front: usize) -> Vec<(usize, Rect)> {
+    let s = |v| scale(v, dpi);
+    let room = bounds.w() - s(PAD * 2);
+    let gap = s(4);
+    let wide = ((room + gap) / n.max(1) as i32 - gap).clamp(s(44), s(CHIP));
+    let shown = (((room + gap) / (wide + gap)).max(1) as usize).min(n);
+    let first = reveal(0, shown, front).min(n - shown);
+    let t = bounds.b - s(PAD + FOOT + STRIP) + s(6);
+    let all = shown as i32 * (wide + gap) - gap;
+    let l = bounds.l + (bounds.w() - all) / 2;
+    let at = |k: usize| l + k as i32 * (wide + gap);
+    (0..shown).map(|k| (first + k, dir.place(bounds, Rect::new(at(k), t, at(k) + wide, t + s(STRIP - 6))))).collect()
+}
+
+#[test]
+fn switcher_tab_targets_follow_the_selected_index_in_both_directions() {
+    use text::Direction::*;
+    let bounds = Rect::new(0, 0, 791, 490);
+    for dpi in [96, 120, 144, 192] {
+        let a = tab_strip(bounds, dpi, Ltr, 39, 26);
+        let b = tab_strip(bounds, dpi, Rtl, 39, 26);
+        assert!(b.iter().any(|t| t.0 == 26));
+        assert_eq!(a.len(), b.len());
+        for ((i, r), (j, s)) in a.into_iter().zip(b) {
+            assert_eq!(i, j);
+            assert_eq!(Rtl.place(bounds, r), s);
+            assert!(s.contains(bounds.r - 1 - r.l, r.t));
+        }
+    }
 }
 
 impl Switcher {
@@ -158,23 +190,20 @@ impl Switcher {
         let b = self.board();
         // The tiles stay in the middle when the panel is wider than they are.
         let l = (self.canvas.w - b.size().0) / 2;
-        b.place(i, self.first).map(|r| r.offset(l, self.s(PAD)))
+        b.place(i, self.first)
+            .map(|r| self.direction.place(Rect::new(0, 0, self.canvas.w, self.canvas.h), r.offset(l, self.s(PAD))))
     }
 
     /// Tabs of the chosen group on screen, with their index.
     fn chips(&self) -> Vec<(usize, Rect)> {
         let Some(i) = self.items.get(self.spot.item).filter(|i| i.card.gid.is_some()) else { return Vec::new() };
-        let (n, s) = (i.card.tabs.len(), |v| self.s(v));
-        let room = self.canvas.w - s(PAD * 2);
-        let gap = s(4);
-        let wide = ((room + gap) / n.max(1) as i32 - gap).clamp(s(44), s(CHIP));
-        let shown = (((room + gap) / (wide + gap)).max(1) as usize).min(n);
-        let first = reveal(0, shown, self.front(self.spot.item)).min(n - shown);
-        let t = self.canvas.h - s(PAD + FOOT + STRIP) + s(6);
-        let all = shown as i32 * (wide + gap) - gap;
-        let l = (self.canvas.w - all) / 2;
-        let at = |k: usize| l + k as i32 * (wide + gap);
-        (0..shown).map(|k| (first + k, Rect::new(at(k), t, at(k) + wide, t + s(STRIP - 6)))).collect()
+        tab_strip(
+            Rect::new(0, 0, self.canvas.w, self.canvas.h),
+            self.screen.dpi,
+            self.direction,
+            i.card.tabs.len(),
+            self.front(self.spot.item),
+        )
     }
 
     fn under(&self, x: i32, y: i32) -> Under {
@@ -249,17 +278,18 @@ impl Switcher {
             c.fill(Rect::new(r.l + s(10), r.t + s(3), r.r - s(10), r.t + s(5)), 0, 0, ink);
         }
         let line = Rect::new(r.l + s(10), r.t + s(4), r.r - s(10), r.t + s(HEAD));
+        let icon = self.direction.place(line, Rect { r: line.l + s(16), ..line });
         match &card.sign {
-            Some(sign) => sign.draw(c, reg, Rect { r: line.l + s(16), ..line }, s(16), ink.unwrap_or(th.text)),
-            None => c.icon(self.icon_of(front.win, reg), line.l, line.t + s(6), s(16)),
+            Some(sign) => sign.draw(c, reg, icon, s(16), ink.unwrap_or(th.text)),
+            None => c.icon(self.icon_of(front.win, reg), icon.l, line.t + s(6), s(16)),
         }
         let count = if card.gid.is_some() { card.tabs.len().to_string() } else { String::new() };
         let wide = if count.is_empty() { 0 } else { c.measure(&count, Face::Strong) + s(14) };
         let name = if card.gid.is_some() { card.name.as_str() } else { front.app.as_str() };
         let room = Rect { l: line.l + s(24), r: line.r - wide - s(4), ..line };
-        c.text(name, room, Face::Strong, Align::Left, th.text);
+        c.text(&bidi::name(name), self.direction.place(line, room), Face::Strong, Align::Start, th.text);
         if !count.is_empty() {
-            let badge = Rect::new(line.r - wide, line.t + s(5), line.r, line.t + s(23));
+            let badge = self.direction.place(line, Rect::new(line.r - wide, line.t + s(5), line.r, line.t + s(23)));
             c.fill(badge, s(9), s(9), th.line);
             c.text(&count, badge, Face::Strong, Align::Center, th.text);
         }
@@ -277,7 +307,7 @@ impl Switcher {
         }
         if let Some(name) = &item.away {
             let at = Rect::new(r.l + s(8), r.b - s(20), r.r - s(8), r.b - s(1));
-            c.text(name, at, Face::Text, Align::Center, th.dim);
+            c.text(&bidi::name(name), at, Face::Text, Align::ReadingCenter, th.dim);
         }
     }
 
@@ -288,8 +318,10 @@ impl Switcher {
         let line = Rect::new(s(PAD), h - s(PAD + FOOT + STRIP) + s(4), w - s(PAD), h - s(PAD + FOOT));
         let chips = self.chips();
         match self.chosen() {
-            None => c.text(tr!("switcher.no-window"), line, Face::Text, Align::Center, th.dim),
-            Some((_, t)) if chips.is_empty() => c.text(t.called(), line, Face::Text, Align::Center, th.text),
+            None => c.text(tr!("switcher.no-window"), line, Face::Text, Align::ReadingCenter, th.dim),
+            Some((_, t)) if chips.is_empty() => {
+                c.text(&bidi::name(t.called()), line, Face::Text, Align::ReadingCenter, th.text)
+            }
             Some((item, _)) => {
                 for (k, r) in chips {
                     let (tab, on) = (&item.card.tabs[k], k == self.front(self.spot.item));
@@ -301,11 +333,16 @@ impl Switcher {
                     let y = (r.t + r.b) / 2 - s(8);
                     let wide = r.w() > s(70);
                     let x = if wide { r.l + s(8) } else { (r.l + r.r) / 2 - s(8) };
-                    c.icon(self.icon_of(tab.win, reg), x, y, s(16));
+                    c.icon(
+                        self.icon_of(tab.win, reg),
+                        self.direction.place(r, Rect { l: x, r: x + s(16), ..r }).l,
+                        y,
+                        s(16),
+                    );
                     if wide {
                         let ink = if on { th.text } else { th.dim };
                         let room = Rect { l: x + s(22), r: r.r - s(6), ..r };
-                        c.text(tab.called(), room, Face::Text, Align::Left, ink);
+                        c.text(&bidi::name(tab.called()), self.direction.place(r, room), Face::Text, Align::Start, ink);
                     }
                     if let Some(t) = tab.tint {
                         c.fill(Rect::new(r.l + s(6), r.b - s(2), r.r - s(6), r.b), 0, 0, t.rgb(th.is_dark()));
@@ -320,8 +357,14 @@ impl Switcher {
         };
         let scope = if self.all { tr!("switcher.every-space") } else { tr!("switcher.this-space") };
         let wide = c.measure(scope, Face::Text) + s(8);
-        c.text(help, Rect { r: foot.r - wide - s(12), ..foot }, Face::Text, Align::Left, th.dim);
-        c.text(scope, Rect { l: foot.r - wide, ..foot }, Face::Text, Align::Left, th.dim);
+        c.text(
+            help,
+            self.direction.place(foot, Rect { r: foot.r - wide - s(12), ..foot }),
+            Face::Text,
+            Align::Start,
+            th.dim,
+        );
+        c.text(scope, self.direction.place(foot, Rect { l: foot.r - wide, ..foot }), Face::Text, Align::Start, th.dim);
     }
 
     /// Live images to put on these places. Those that are no longer shown go at once.
@@ -361,12 +404,21 @@ impl Switcher {
             |(i, t)| {
                 let text = match (i.card.gid, self.spot.tab) {
                     (Some(_), Some(k)) => {
-                        return tr!("switcher.spoken.tab", tab = t.called(), place = k + 1, count = i.card.tabs.len());
+                        return ui_tr!(
+                            "switcher.spoken.tab",
+                            tab = t.called(),
+                            place = k + 1,
+                            count = i.card.tabs.len()
+                        );
                     }
-                    (Some(_), None) => tr!("switcher.spoken.group", group = i.card.name, content = counted(&i.card)),
-                    _ => text::list(&[t.app.as_str(), t.called()]),
+                    (Some(_), None) => {
+                        tr!("switcher.spoken.group", group = bidi::name(&i.card.name), content = counted(&i.card))
+                    }
+                    _ => text::list(&[bidi::name(&t.app), bidi::name(t.called())]),
                 };
-                i.away.as_ref().map_or(text.clone(), |s| tr!("switcher.spoken.elsewhere", what = text, space = s))
+                i.away
+                    .as_ref()
+                    .map_or(text.clone(), |s| tr!("switcher.spoken.elsewhere", what = text, space = bidi::name(s)))
             },
         );
         let name = wide(&tr!("switcher.spoken", what = what));
@@ -545,6 +597,7 @@ impl App {
             DwmSetWindowAttribute(win.hwnd(), DWMWA_WINDOW_CORNER_PREFERENCE as u32, (&raw const round).cast(), 4);
         }
         let mut sw = Switcher {
+            direction: text::Direction::current(),
             win,
             canvas: Canvas::new(1, 1, screen.dpi),
             screen,
@@ -682,6 +735,10 @@ impl App {
                     self.locate_for_switcher();
                 }
                 return;
+            }
+            Tell::Arrow(arrow) => {
+                let to = arrow.go(sw.direction);
+                return self.switcher_told(Tell::Go(to));
             }
             Tell::Go(to) => {
                 let (tabs, cols) = (sw.tabs(), sw.board().cols);

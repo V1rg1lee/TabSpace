@@ -20,12 +20,12 @@ pub(super) struct Offered {
 fn state(r: &Report, complete: bool) -> String {
     let mut parts = Vec::new();
     if !r.missing.is_empty() {
-        parts.push(tr!("language.incomplete", percent = r.percent()));
+        parts.push(ui_tr!("language.incomplete", percent = r.percent()));
     } else if !complete {
         parts.push(tr!("language.draft").to_owned());
     }
     if !r.wrong.is_empty() {
-        parts.push(trn!("language.problems", r.wrong.len()));
+        parts.push(ui_trn!("language.problems", r.wrong.len()));
     }
     text::list(&parts)
 }
@@ -35,16 +35,19 @@ pub(super) fn offered() -> Vec<Offered> {
     let files = locales::all();
     let now = locales::meant(SYSTEM);
     let name = files.iter().find(|f| f.code == now).and_then(|f| f.read.as_ref().ok()).map(|r| r.0.head.name.clone());
-    let system = tr!("language.system.detail", name = name.unwrap_or_else(|| text::english().head.name.clone()));
+    let system = ui_tr!("language.system.detail", name = name.unwrap_or_else(|| text::english().head.name.clone()));
     let mut all = vec![
         Offered { code: ENGLISH.into(), name: text::english().head.name.clone(), detail: String::new(), usable: true },
         Offered { code: SYSTEM.into(), name: tr!("language.system").into(), detail: system, usable: true },
     ];
     all.extend(files.into_iter().map(|f| match f.read {
         Ok((c, r)) => Offered { code: f.code, detail: state(&r, c.head.complete), name: c.head.name, usable: true },
-        Err(why) => {
-            Offered { name: f.code.clone(), code: f.code, detail: tr!("language.unusable", why = why), usable: false }
-        }
+        Err(why) => Offered {
+            name: f.code.clone(),
+            code: f.code,
+            detail: ui_tr!("language.unusable", why = why),
+            usable: false,
+        },
     }));
     all
 }

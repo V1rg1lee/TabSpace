@@ -12,6 +12,7 @@ installer; the users of TabSpace need nothing.
 | `inno/Vietnamese.isl` | [Vietnamese by Memecoder](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Languages/Unofficial/Vietnamese.isl), with three wording corrections under the [Inno Setup License](inno/LICENSE.txt) |
 | `inno/Indonesian.isl` | [Indonesian by MozaikTM and Edward Tie](https://github.com/jrsoftware/issrc/blob/cbea1b6e3e14bf57f315abc1ef7b1af5c21bc744/Files/Languages/Unofficial/Indonesian.isl), adapted under the [Inno Setup License](inno/LICENSE.txt). The copy at `is-6_7_3` lacks 20 entries. |
 | `inno/Ukrainian.isl` | One replacement message after the bundled Ukrainian translation. Remove it when Inno Setup fixes the repeated `%1` in `VerificationKeyNotFound`. |
+| `inno/Arabic.isl` | Replaces `InvalidPath` after the [bundled Arabic translation](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Languages/Arabic.isl). Remove it when Inno Setup restores the missing `n` in the second `%n` after the drive example. |
 | `inno/Hindi.isl` | Hindi for the standard pages, translated for TabSpace from [Default.isl](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Default.isl) under the [Inno Setup License](inno/LICENSE.txt). The contributed Hindi file targets 5.5.3 and lacks required messages. |
 | `images/`, `make-images.ps1` | pictures of the wizard, drawn from the logo |
 
@@ -39,7 +40,15 @@ Another version of Inno Setup is refused. To change it: read its history, change
 - **The identifier `AppId` never changes.** Windows and the updates find the installed version by it.
 - **No update by itself, no MSI, no signature** for now.
 
+## Right-to-left setup
+
+Inno Setup handles [control placement and reading order](https://jrsoftware.org/ishelp/topic_langoptionssection.htm) from the installer's language. The preset and application language pages use native option lists. Leave their logical order unchanged. The application language does not control wizard direction.
+
+Only display copies receive Unicode isolates. The language page and review share the same label, while settings use the original language code. The directory edit, executable checks and startup command comparisons always use the original values. The uninstaller can ask about recovery before its progress form exists, so `InstallerRTL` checks the active language there. Extend that check for any future RTL language beyond Arabic.
+
 ## Tests
+
+Run `tests\installer-rtl.ps1` with Inno Setup 6.7.3 for a compiler-only check. It uses a temporary wrapper to set English to each reading direction, a dummy input file and `ISCC /O-`. It verifies that the Pascal code compiles and every application language has an installer catalogue. It never runs setup. This does not test the visual layout or exercise installer events.
 
 `tests/installer.ps1` installs, updates and removes for real, imitates crashes and a TabSpace that does not answer, and takes pictures of each page. It runs **only on a machine of GitHub**, by the workflow *Installer*, and
 refuses any other computer. Its executables are built there from the same source: they are not those of a release. Its logs and pictures are kept for five days; the installers are not.

@@ -333,13 +333,11 @@ impl App {
                 let w = self.find_tab(group, app, name)?;
                 return self.go_to_window(w);
             }
-            Id::MoveTabRight => {
+            Id::MoveTabRight | Id::MoveTabLeft => {
                 let t = target?;
-                self.shift(t.g, t.w, Step::Next);
-            }
-            Id::MoveTabLeft => {
-                let t = target?;
-                self.shift(t.g, t.w, Step::Previous);
+                let side = self.groups[t.g].stance.side;
+                let (left, right) = side.visual_pair(text::Direction::current(), Step::Previous, Step::Next);
+                self.shift(t.g, t.w, if call.id == Id::MoveTabRight { right } else { left });
             }
             Id::ListTabs => return Ok(Outcome::Ask(Menu::Tabs(self.groups[target?.g].id))),
             Id::TabMenu => {

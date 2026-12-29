@@ -537,3 +537,59 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | किनारा |
 | Draft | ड्राफ़्ट |
 | Complete | पूरा |
+
+## Czech (cs)
+
+| English | Čeština |
+|---|---|
+| Space | Prostor |
+| Workspace | pracovní sada |
+| Group | skupina |
+| Tab | karta |
+| Bar | lišta karet |
+| Split view | rozdělené zobrazení |
+| Pane | podokno |
+| Layout | rozložení |
+| Command palette | paleta příkazů |
+| Command | příkaz |
+| Switcher | přepínač |
+| Preview | náhled |
+| Rule | pravidlo |
+| Restore | obnovit |
+| Guardian | ochranný proces |
+| Independent Spaces | nezávislé Prostory |
+| Spaces of the screens | Prostory jednotlivých obrazovek |
+| Pin | připnout |
+| Hidden bar | skrytá lišta |
+| Hot corner | aktivní roh |
+| Edge | okraj |
+| Draft | rozpracovaný překlad |
+| Complete | úplný překlad |
+
+## Arabic (العربية)
+
+| English | Arabic |
+|---|---|
+| Space | مساحة |
+| Workspace | بيئة عمل |
+| Group | مجموعة |
+| Tab | علامة تبويب |
+| Bar | شريط علامات التبويب |
+| Split view | العرض المقسم |
+| Pane | جزء |
+| Layout | تخطيط |
+| Command palette | لوحة الأوامر |
+| Command | أمر |
+| Switcher | مبدّل النوافذ |
+| Preview | معاينة |
+| Rule | قاعدة |
+| Restore | استعادة |
+| Guardian | عملية الحماية |
+| Independent Spaces | مساحات مستقلة |
+| Spaces of the screens | مساحات الشاشات |
+| Pin | تثبيت |
+| Hidden bar | شريط مخفي |
+| Hot corner | زاوية نشطة |
+| Edge | حافة |
+| Draft | مسودة |
+| Complete | مكتملة |

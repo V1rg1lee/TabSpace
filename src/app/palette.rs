@@ -130,6 +130,48 @@ pub(super) const fn symbol(c: Category) -> &'static str {
     }
 }
 
+struct ResultRow {
+    mark: Rect,
+    label: Rect,
+    shortcut: Option<Rect>,
+    pin: Option<Rect>,
+}
+
+impl ResultRow {
+    fn new(r: Rect, dpi: u32, dir: text::Direction, keys: Option<i32>, pinned: bool) -> Self {
+        let s = |v| scale(v, dpi);
+        let mid = (r.t + r.b) / 2;
+        let mark = Rect::new(r.l + s(10), mid - s(12), r.l + s(34), mid + s(12));
+        let end = r.r - s(12);
+        let shortcut = keys.map(|w| Rect::new(end - w - s(16), mid - s(11), end, mid + s(11)));
+        let end = shortcut.map_or(end, |k| k.l - s(10));
+        let pin = pinned.then(|| Rect::new(end - s(16), mid - s(10), end, mid + s(10)));
+        let end = pin.map_or(end, |p| p.l - s(8));
+        let place = |part| dir.place(r, part);
+        Self {
+            mark: place(mark),
+            label: place(Rect { l: mark.r + s(10), r: end, ..r }),
+            shortcut: shortcut.map(place),
+            pin: pin.map(place),
+        }
+    }
+}
+
+#[test]
+fn palette_keeps_shortcuts_and_pins_clear_of_the_result_label() {
+    use text::Direction::*;
+    let row = Rect::new(8, 53, 723, 113);
+    for dpi in [96, 120, 144, 192] {
+        let a = ResultRow::new(row, dpi, Ltr, Some(105), true);
+        let b = ResultRow::new(row, dpi, Rtl, Some(105), true);
+        assert_eq!(b.label, Rtl.place(row, a.label));
+        assert!(b.shortcut.unwrap().r < b.pin.unwrap().l && b.pin.unwrap().r < b.label.l);
+        assert!(b.label.r < b.mark.l && b.label.w() > 0);
+        let plain = ResultRow::new(row, dpi, Rtl, None, false);
+        assert!(plain.label.w() > b.label.w());
+    }
+}
+
 impl Palette {
     /// What was typed, without the character that chooses what to look for.
     fn wanted(&self) -> (Option<Kind>, &str) {
@@ -177,9 +219,11 @@ impl Palette {
     }
 
     fn draw(&mut self, th: Theme, reg: &Registry) {
+        let dir = text::Direction::current();
         let dpi = self.canvas.dpi;
         let s = |v| scale(v, dpi);
         let whole = Rect::new(0, 0, self.canvas.w, self.canvas.h);
+        let place = |part| dir.place(whole, part);
         let places: Vec<Rect> = (0..self.shown).map(|r| self.place(r)).collect();
         let c = &mut self.canvas;
         c.fill(whole, 0, 0, th.line);
@@ -188,18 +232,18 @@ impl Palette {
         // What is typed.
         let mut left = s(20);
         let mark = Rect::new(left, 0, left + s(20), s(FIELD));
-        c.text("\u{e721}", mark, Face::Symbol, Align::Center, th.dim);
+        c.text("\u{e721}", place(mark), Face::Symbol, Align::Center, th.dim);
         left += s(30);
         if let Some((id, _)) = &self.step {
             let title = id.get().title();
             let w = (c.measure(title, Face::Strong) + s(20)).min(whole.r / 2);
             let chip = Rect::new(left, s(14), left + w, s(FIELD - 14));
-            c.fill(chip, s(6), s(6), th.accent);
+            c.fill(place(chip), s(6), s(6), th.accent);
             c.text(
                 title,
-                Rect::new(chip.l + s(10), chip.t, chip.r - s(6), chip.b),
+                place(Rect::new(chip.l + s(10), chip.t, chip.r - s(6), chip.b)),
                 Face::Strong,
-                Align::Left,
+                Align::Start,
                 th.on_accent,
             );
             left = chip.r + s(10);
@@ -210,10 +254,10 @@ impl Palette {
                 Some((id, _)) => text::of("choose.which", id.get().takes.kind()),
                 None => tr!("palette.search"),
             };
-            c.text(ask, Rect::new(room.l + s(4), room.t, room.r, room.b), Face::Text, Align::Left, th.dim);
+            let prompt = place(Rect { l: room.l + s(4), ..room });
+            c.text(ask, prompt, Face::Text, Align::Start, th.dim);
         }
-        c.text(&self.query, room, Face::Strong, Align::Left, th.text);
-        let x = (room.l + c.measure(&self.query, Face::Strong) + s(1)).min(room.r);
+        let x = c.query(&self.query, place(room), th.text, s(1));
         c.fill(Rect::new(x, s(18), x + s(1).max(1), s(FIELD - 18)), 0, 0, th.accent);
         c.fill(Rect::new(1, s(FIELD) - 1, whole.r - 1, s(FIELD)), 0, 0, th.line);
 
@@ -221,16 +265,18 @@ impl Palette {
             let text =
                 if self.lines.is_empty() { tr!("palette.nothing-to-choose") } else { tr!("common.nothing-matches") };
             let r = Rect::new(s(20), s(FIELD), whole.r - s(20), s(FIELD + ROW));
-            c.text(text, r, Face::Text, Align::Left, th.dim);
+            c.text(text, r, Face::Text, Align::Start, th.dim);
         }
         for (r, (i, &l)) in places.iter().zip(self.found.iter().enumerate().skip(self.first)) {
             let line = &self.lines[l];
+            let place = |part| dir.place(*r, part);
             if i == self.at {
                 c.fill(Rect::new(r.l, r.t + s(2), r.r, r.b - s(2)), s(6), s(6), th.tab);
-                c.fill(Rect::new(r.l, r.t + s(13), r.l + s(3), r.b - s(13)), 0, 0, th.accent);
+                c.fill(place(Rect::new(r.l, r.t + s(13), r.l + s(3), r.b - s(13))), 0, 0, th.accent);
             }
             let mid = (r.t + r.b) / 2;
-            let mark = Rect::new(r.l + s(10), mid - s(12), r.l + s(34), mid + s(12));
+            let keys = (!line.keys.is_empty()).then(|| c.measure(&bidi::technical(&line.keys), Face::Text));
+            let ResultRow { mark, label, shortcut, pin } = ResultRow::new(*r, dpi, dir, keys, line.pinned);
             match line.win.and_then(|w| reg.get(w)).and_then(|m| m.icon.as_ref()) {
                 _ if line.sign.is_some() => {
                     if let Some(sign) = &line.sign {
@@ -243,39 +289,35 @@ impl Palette {
                     c.text(line.symbol, mark, Face::Symbol, Align::Center, ink);
                 }
             }
-            let mut right = r.r - s(12);
-            if !line.keys.is_empty() {
-                let w = c.measure(&line.keys, Face::Text) + s(16);
-                let chip = Rect::new(right - w, mid - s(11), right, mid + s(11));
+            if let Some(chip) = shortcut {
                 c.fill(chip, s(4), s(4), th.line);
-                c.text(&line.keys, chip, Face::Text, Align::Center, th.text);
-                right = chip.l - s(10);
+                c.text(&bidi::technical(&line.keys), chip, Face::Text, Align::Center, th.text);
             }
-            if line.pinned {
-                let pin = Rect::new(right - s(16), mid - s(10), right, mid + s(10));
+            if let Some(pin) = pin {
                 c.text("\u{e718}", pin, Face::Symbol, Align::Center, th.dim);
-                right = pin.l - s(8);
             }
             let ink = if line.why.is_some() { th.dim } else { th.text };
+            // Keep the search entry and command target in their original form.
+            let title = if matches!(&line.goal, Goal::Run(Call { arg: Some(Arg::Place(_)), .. }))
+                && let Some((number, name)) = line.title.split_once("  ")
+            {
+                std::borrow::Cow::Owned(format!("{}  {}", bidi::technical(number), bidi::name(name)))
+            } else {
+                bidi::name(&line.title)
+            };
             let detail = line.why.as_ref().unwrap_or(&line.detail);
             if detail.is_empty() {
-                c.text(&line.title, Rect::new(mark.r + s(10), r.t, right, r.b), Face::Strong, Align::Left, ink);
+                c.text(&title, label, Face::Strong, Align::Start, ink);
                 continue;
             }
-            c.text(
-                &line.title,
-                Rect::new(mark.r + s(10), r.t + s(4), right, mid + s(1)),
-                Face::Strong,
-                Align::Left,
-                ink,
-            );
-            c.text(detail, Rect::new(mark.r + s(10), mid, right, r.b - s(4)), Face::Text, Align::Left, th.dim);
+            c.text(&title, Rect { t: r.t + s(4), b: mid + s(1), ..label }, Face::Strong, Align::Start, ink);
+            c.text(detail, Rect { t: mid, b: r.b - s(4), ..label }, Face::Text, Align::Start, th.dim);
         }
 
         let foot = Rect::new(1, whole.b - s(FOOT), whole.r - 1, whole.b - 1);
         c.fill(Rect::new(1, foot.t, whole.r - 1, foot.t + 1), 0, 0, th.line);
         let help = if self.step.is_some() { tr!("palette.help.choose") } else { tr!("palette.help") };
-        c.text(help, Rect::new(s(20), foot.t, foot.r - s(20), foot.b), Face::Text, Align::Left, th.dim);
+        c.text(help, place(Rect::new(s(20), foot.t, foot.r - s(20), foot.b)), Face::Text, Align::Start, th.dim);
         c.present(self.win, None, whole, s(10), s(10));
         self.tell();
     }
@@ -286,7 +328,7 @@ impl Palette {
             || tr!("common.nothing-found").to_owned(),
             |l| {
                 let more = l.why.as_ref().map_or_else(|| l.detail.clone(), |w| tr!("palette.unavailable", why = w));
-                format!("{}. {more} {}", l.title, l.keys)
+                format!("{}. {more} {}", bidi::name(&l.title), bidi::technical(&l.keys))
             },
         );
         let name = wide(&tr!("palette.spoken", choice = what.trim_end()));
@@ -464,7 +506,7 @@ impl App {
         for (g, w) in (0..self.groups.len()).flat_map(|g| self.groups[g].tabs.items().iter().map(move |w| (g, *w))) {
             let (Some(m), Some(id)) = (self.reg.get(w), win::Identity::of(w)) else { continue };
             let (app, name) = (shown_name(stem(&m.exe)), if m.name.is_empty() { &m.title } else { &m.name });
-            let detail = tr!("palette.tab", application = app, group = self.label(g));
+            let detail = ui_tr!("palette.tab", application = app, group = self.label(g));
             let mut l = simple(Kind::Window, symbol(Category::Tabs), name.clone(), detail, Goal::Window(id));
             l.win = Some(w);
             out.push((l, format!("tab {} {app} {} {}", tr!("palette.words.tab"), m.title, self.label(g))));
@@ -480,7 +522,7 @@ impl App {
                 Kind::Window,
                 symbol(Category::Windows),
                 w.title(),
-                tr!("palette.window", application = app),
+                ui_tr!("palette.window", application = app),
                 Goal::Window(id),
             );
             out.push((l, format!("window {} {app}", tr!("palette.words.window"))));
@@ -516,7 +558,7 @@ impl App {
             let n = gr.tabs.len();
             Offer {
                 title: self.label(g),
-                detail: trn!("count.tabs", n) + &self.where_is(gr.space),
+                detail: ui_trn!("count.tabs", n) + &self.where_is(gr.space),
                 arg: Arg::Group(GroupRef { key: gr.key, name: gr.name.clone() }),
                 win: Some(gr.tabs.active()),
                 sign: self.sign_of(g),
@@ -562,7 +604,7 @@ impl App {
                 let all = self.layout.iter().flat_map(Layout::desktops).filter(|d| d.id != not);
                 all.map(|d| {
                     let n = self.groups.iter().filter(|g| g.space == d.id).count();
-                    let detail = trn!("count.groups", n);
+                    let detail = ui_trn!("count.groups", n);
                     let arg = Arg::Space { id: d.id, name: d.name.clone() };
                     Offer { title: self.space_label(d.id), detail, arg, win: None, sign: None }
                 })
@@ -609,7 +651,11 @@ impl App {
 
     /// Space of a group, in a few words, unless it is the present one.
     fn where_is(&self, id: u128) -> String {
-        if id == 0 || id == self.here() { String::new() } else { format!(" \u{b7} {}", self.space_label(id)) }
+        if id == 0 || id == self.here() {
+            String::new()
+        } else {
+            format!(" \u{b7} {}", bidi::name(&self.space_label(id)))
+        }
     }
 
     fn choice_lines(&self, id: Id, ctx: &Context) -> Vec<(Line, String)> {
@@ -657,10 +703,8 @@ impl App {
                 return None;
             }
             WM_CHAR => {
-                let c = char::from_u32(w as u32).filter(|c| !c.is_control())?;
-                if p.query.len() < LONGEST {
-                    typed = Some(format!("{}{c}", p.query));
-                }
+                let c = char::from_u32(w as u32)?;
+                typed = search::append(&p.query, c, LONGEST, text::Direction::current());
             }
             WM_KEYDOWN => {
                 // SAFETY: call without pointer.
@@ -674,10 +718,7 @@ impl App {
                     VK_ESCAPE => return self.step_back(),
                     VK_BACK if p.query.is_empty() && p.step.is_some() => return self.step_back(),
                     VK_BACK if ctrl => typed = Some(String::new()),
-                    VK_BACK => {
-                        let mut q = p.query.clone();
-                        typed = q.pop().map(|_| q);
-                    }
+                    VK_BACK => typed = search::backspace(&p.query, text::Direction::current()),
                     VK_P if ctrl => return self.pin_line(),
                     VK_DOWN => p.at = if p.at >= last { 0 } else { p.at + 1 },
                     VK_UP => p.at = p.at.checked_sub(1).unwrap_or(last),

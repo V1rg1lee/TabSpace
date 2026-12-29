@@ -13,6 +13,8 @@
 - Ukrainian is available in the interface, the installer and the six introductory guides.
 - Thai is available in the interface, the installer and the six introductory guides.
 - Hindi is available in the interface, the installer and the six introductory guides.
+- Czech is available in the interface, the installer and the six introductory guides.
+- Arabic is available in the interface, the installer and the six introductory guides. Arabic uses right-to-left layout and six plural forms.
 
 ## 0.6.1-alpha.1 (28 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1))
 

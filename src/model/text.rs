@@ -427,6 +427,26 @@ fn current() -> Option<&'static Catalog> {
     *CURRENT.read().expect("nothing panics while it holds this lock")
 }
 
+/// Reading order of the interface. Physical screen coordinates never depend on this.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum Direction {
+    Ltr,
+    Rtl,
+}
+
+impl Direction {
+    pub(crate) fn of(code: &str) -> Self {
+        match code.split('-').next() {
+            Some("ar") => Self::Rtl,
+            _ => Self::Ltr,
+        }
+    }
+
+    pub(crate) fn current() -> Self {
+        Self::of(code())
+    }
+}
+
 /// Code of the language in use.
 pub fn code() -> &'static str {
     current().map_or("en", |c| &c.head.code)
@@ -507,7 +527,12 @@ pub fn filled(key: &str, given: Given) -> String {
 
 /// The text of a key for a number, given as `{n}`, with its other values.
 pub fn counted(key: &str, n: usize, given: Given) -> String {
-    let mut all: Vec<(&str, &dyn Display)> = vec![("n", &n)];
+    counted_as(key, n, &n, given)
+}
+
+/// Choose the plural from the original number even when its visible form is isolated.
+pub(crate) fn counted_as(key: &str, n: usize, shown: &dyn Display, given: Given) -> String {
+    let mut all: Vec<(&str, &dyn Display)> = vec![("n", shown)];
     all.extend_from_slice(given);
     let of = |c: &'static Catalog| c.get(&format!("{key}[{}]", c.head.plural.form(n).name()));
     let english = || of(english()).unwrap_or_default();
@@ -591,6 +616,19 @@ mod tests {
     use super::*;
 
     const HEAD: &str = "@format = 1\n@code = xx\n@name = X\n@plural = one\n";
+
+    #[test]
+    fn reading_order_follows_the_selected_language() {
+        for code in [
+            "en", "fr", "zh-CN", "ja", "de", "es", "pt-BR", "ko", "nl", "zh-TW", "ru", "pl", "tr", "it", "vi", "id",
+            "uk", "th", "hi", "cs", "qps", "arn", "xx",
+        ] {
+            assert_eq!(Direction::of(code), Direction::Ltr, "{code}");
+        }
+        for code in ["ar", "ar-EG", "ar-SA"] {
+            assert_eq!(Direction::of(code), Direction::Rtl);
+        }
+    }
 
     fn small() -> Catalog {
         read_english(&format!(
