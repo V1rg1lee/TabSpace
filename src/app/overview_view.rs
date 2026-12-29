@@ -162,6 +162,35 @@ impl View {
         Rect { b: tile.b - scale(UNDER, self.dpi), ..tile }
     }
 
+    pub fn space_name(&self, tile: Rect) -> Rect {
+        let y = self.picture(tile).b;
+        Rect::new(tile.l, y + scale(4, self.dpi), tile.r, y + scale(24, self.dpi))
+    }
+
+    fn title_line(&self, r: Rect) -> Rect {
+        let s = |n| scale(n, self.dpi);
+        Rect::new(r.l + s(14), r.t + s(8), r.r - s(14), r.t + s(36))
+    }
+
+    pub fn title_name(&self, r: Rect, icon: bool, side_width: i32) -> Rect {
+        let line = self.title_line(r);
+        let l = line.l + if icon { scale(24, self.dpi) } else { 0 };
+        let end = line.r - side_width.min(line.w() / 3) - scale(10, self.dpi);
+        self.direction.place(line, Rect { l, r: end, ..line })
+    }
+
+    pub fn chip_name(&self, chip: Rect, pinned: bool) -> Rect {
+        let s = |n| scale(n, self.dpi);
+        let (start, end) = if chip.w() < s(72) {
+            (4, 4)
+        } else if pinned {
+            (28, 22)
+        } else {
+            (28, 6)
+        };
+        self.direction.place(chip, Rect { l: chip.l + s(start), r: chip.r - s(end), ..chip })
+    }
+
     /// Tabs of card `i` drawn in `r`, with their index: all of them, or those around the one in front.
     pub fn chips(&self, o: &Overview, i: usize, r: Rect) -> Vec<(usize, Rect)> {
         let card = &o.space().cards[i];
@@ -411,7 +440,7 @@ impl Overview {
                 );
             }
             let here = space.id == self.current || space.shown;
-            let name = Rect::new(r.l, p.b + s(4), r.r, p.b + s(24));
+            let name = v.space_name(r);
             let mut label = bidi::name(&space.name).into_owned();
             if here {
                 // A dot, and not only a color.
@@ -521,10 +550,9 @@ impl Overview {
                     s(16),
                 );
                 if wide {
-                    let room = Rect::new(chip.l + s(28), chip.t, chip.r - s(6), chip.b);
-                    let room = Rect { r: if tab.pinned { room.r - s(16) } else { room.r }, ..room };
+                    let room = v.chip_name(chip, tab.pinned);
                     let face = if tab.name.is_empty() { Face::Text } else { Face::Strong };
-                    c.text(&bidi::name(tab.called()), v.direction.place(chip, room), face, Align::Start, ink);
+                    c.text(&bidi::name(tab.called()), room, face, Align::Start, ink);
                 }
                 if tab.pinned {
                     let l = if wide { chip.r - s(20) } else { x + s(9) };
@@ -555,15 +583,14 @@ impl Overview {
     #[expect(clippy::too_many_arguments, reason = "drawing context shared by the parts of a card")]
     fn draw_title(&self, c: &mut Canvas, v: &View, th: Theme, reg: &Registry, card: &CardOf, front: &Tile, r: Rect) {
         let s = |x| scale(x, v.dpi);
-        let line = Rect::new(r.l + s(14), r.t + s(8), r.r - s(14), r.t + s(36));
-        let (name, side, l) = if card.gid.is_some() {
-            let mut l = line.l;
+        let line = v.title_line(r);
+        let (name, side) = if card.gid.is_some() {
+            let l = line.l;
             if let Some(sign) = &card.sign {
                 let ink = card.tint.map_or(th.text, |t| t.rgb(th.is_dark()));
                 sign.draw(c, reg, v.direction.place(line, Rect { r: l + s(16), ..line }), s(16), ink);
-                l += s(24);
             }
-            (card.name.as_str(), counted(card), l)
+            (card.name.as_str(), counted(card))
         } else {
             c.icon(
                 self.icon_of(front.win, reg),
@@ -571,7 +598,7 @@ impl Overview {
                 line.t + s(6),
                 s(16),
             );
-            (front.called(), bidi::name(&front.app).into_owned(), line.l + s(24))
+            (front.called(), bidi::name(&front.app).into_owned())
         };
         if let Some(t) = card.tint {
             // The whole width: a Space with many groups is read at a glance.
@@ -580,7 +607,7 @@ impl Overview {
         let w = c.measure(&side, Face::Text).min(line.w() / 3);
         c.text(
             &bidi::name(name),
-            v.direction.place(line, Rect { l, r: line.r - w - s(10), ..line }),
+            v.title_name(r, card.gid.is_none() || card.sign.is_some(), w),
             Face::Strong,
             Align::Start,
             th.text,
@@ -698,6 +725,28 @@ mod tests {
             assert!(tabs.iter().any(|t| t.0 == 32));
             assert_eq!(tabs, a.tab_strip(r, 45, 32).into_iter().map(|(i, r)| (i, flip(r))).collect::<Vec<_>>());
             assert!(tabs.windows(2).all(|p| p[1].1.r < p[0].1.l));
+        }
+    }
+
+    #[test]
+    fn inline_names_cover_the_label_without_hiding_counts_or_icons() {
+        for dpi in [96, 120, 144, 192] {
+            let s = |n| scale(n, dpi);
+            let layout = |dir| View::layout((1919, 1080, dpi), (3, 1), (4, 1), false, dir);
+            let (a, b) = (layout(Ltr), layout(Rtl));
+            let card = Rect::new(-1200, 40, -1200 + s(740), 40 + s(300));
+            let name = a.title_name(card, true, s(60));
+            assert!(name.w() > s(180));
+            assert_eq!(name.l, card.l + s(14) + s(24));
+            assert_eq!(name.r, card.r - s(14) - s(60) - s(10));
+            assert_eq!(b.title_name(card, true, s(60)), Rtl.place(card, name));
+            let tile = a.tiles[1].unwrap();
+            assert!(a.space_name(tile).t > a.picture(tile).b);
+            assert!(a.space_name(tile).b < tile.b);
+            for chip in [Rect::new(0, 0, s(34), s(28)), Rect::new(0, 0, s(145), s(28))] {
+                assert!(chip.covers(a.chip_name(chip, true)));
+                assert_eq!(b.chip_name(chip, true), Rtl.place(chip, a.chip_name(chip, true)));
+            }
         }
     }
 

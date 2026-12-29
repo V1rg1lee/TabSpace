@@ -37,6 +37,7 @@ pub(super) struct Drawn {
     close: CloseButton,
     square: bool,
     name: String,
+    editing_width: Option<i32>,
     look: Look,
     /// Its picture, as it can be shown now.
     sign: Option<Sign>,
@@ -48,6 +49,39 @@ pub(super) struct Drawn {
     active: usize,
     pinned: usize,
     tabs: Vec<TabFace>,
+}
+
+pub(super) fn bar_cell(r: Rect, stance: Stance, dpi: u32) -> Rect {
+    let s = |x| scale(x, dpi);
+    // In a compact bar, the space around the tabs shrinks first.
+    let gap = s(if stance.size == BarSize::Compact { 2 } else { 5 });
+    let (four, one) = (s(4), s(1));
+    match stance.side {
+        Side::Top => Rect { t: r.t + gap, ..r },
+        Side::Bottom => Rect { b: r.b - gap, ..r },
+        Side::Left => Rect::new(r.l + four, r.t + one, r.r, r.b - one),
+        Side::Right => Rect::new(r.l, r.t + one, r.r - four, r.b - one),
+    }
+}
+
+pub(super) fn group_label(cell: Rect, picture: bool, dpi: u32, dir: text::Direction) -> Rect {
+    dir.place(
+        cell,
+        Rect {
+            l: cell.l + scale(10, dpi) + if picture { scale(20, dpi) } else { 0 },
+            r: cell.r - scale(6, dpi),
+            ..cell
+        },
+    )
+}
+
+/// Text area, shared by the renderer and the native editor. On icon-only tabs
+/// the icon temporarily gives way to the name.
+pub(super) fn tab_label(cell: Rect, r: Rect, dpi: u32, dir: text::Direction, mark: bool) -> Rect {
+    let s = |n| scale(n, dpi);
+    let edge = if dir == text::Direction::Rtl { cell.r } else { r.r };
+    let text = Rect::new(cell.l + s(36), cell.t, edge - s(if mark { 28 } else { 8 }), cell.b);
+    dir.place(cell, if r.w() < s(56) { Rect { l: cell.l + s(4), r: cell.r - s(4), ..cell } } else { text })
 }
 
 fn close_area(r: Rect, dpi: u32, dir: text::Direction) -> Rect {
@@ -100,6 +134,9 @@ impl Group {
     /// Width taken by the name and the icon, if the group has one of them.
     pub(super) fn name_width(&self) -> Option<i32> {
         let (strip, dpi) = self.strip();
+        if let Some(w) = self.editing_width {
+            return Some(w);
+        }
         let c = self.canvas.as_ref().filter(|_| !self.name.is_empty() || self.look.picture.is_some())?;
         let icon = if self.look.picture.is_some() { scale(20, dpi) } else { 0 };
         Some((c.measure(&bidi::name(&self.name), Face::Strong) + icon + scale(20, dpi)).min(strip.w() / 4))
@@ -291,6 +328,7 @@ impl App {
             close: self.settings.close_button,
             square: gr.maximized.is_some(),
             name: gr.name.clone(),
+            editing_width: gr.editing_width,
             look: gr.look.clone(),
             sign,
             first: gr.first,
@@ -571,15 +609,7 @@ impl Pen<'_> {
 
     /// Part of `r` left once the air along the outer side of the bar is taken away.
     fn cell(&self, r: Rect) -> Rect {
-        // In a compact bar, the space around the tabs shrinks first.
-        let gap = self.s(if self.face.stance.size == BarSize::Compact { 2 } else { 5 });
-        let (four, one) = (self.s(4), self.s(1));
-        match self.face.stance.side {
-            Side::Top => Rect { t: r.t + gap, ..r },
-            Side::Bottom => Rect { b: r.b - gap, ..r },
-            Side::Left => Rect::new(r.l + four, r.t + one, r.r, r.b - one),
-            Side::Right => Rect::new(r.l, r.t + one, r.r - four, r.b - one),
-        }
+        bar_cell(r, self.face.stance, self.dpi)
     }
 
     fn bar(&mut self, layout: &BarLayout, icons: &[Option<&icon::Icon>]) {
@@ -648,7 +678,7 @@ impl Pen<'_> {
 
     fn name(&mut self, r: Rect) {
         let (th, face) = (self.th, self.face);
-        if face.hover == Some(Hit::Name) {
+        if face.editing_width.is_none() && face.hover == Some(Hit::Name) {
             let (cell, five, half) = (self.cell(r), self.s(5), self.s(12));
             let mid = (cell.t + cell.b) / 2;
             self.c.fill(Rect::new(r.l, mid - half, r.r, mid + half), five, five, th.hover);
@@ -663,20 +693,22 @@ impl Pen<'_> {
                 _ => {}
             };
         }
-        let mut inner = Rect::new(cell.l + self.s(10), cell.t, cell.r - self.s(6), cell.b);
-        if face.look.picture.is_some() {
-            if let Some(sign) = &face.sign {
-                sign.draw(
-                    self.c,
-                    self.reg,
-                    face.direction.place(cell, Rect { r: inner.l + self.s(16), ..inner }),
-                    self.s(16),
-                    ink,
-                );
-            }
-            inner.l += self.s(20);
+        let inner = Rect::new(cell.l + self.s(10), cell.t, cell.r - self.s(6), cell.b);
+        if face.look.picture.is_some()
+            && let Some(sign) = &face.sign
+        {
+            sign.draw(
+                self.c,
+                self.reg,
+                face.direction.place(cell, Rect { r: inner.l + self.s(16), ..inner }),
+                self.s(16),
+                ink,
+            );
         }
-        self.c.text(&bidi::name(&face.name), face.direction.place(cell, inner), Face::Strong, Align::Start, ink);
+        if face.editing_width.is_none() {
+            let label = group_label(cell, face.look.picture.is_some(), self.dpi, face.direction);
+            self.c.text(&bidi::name(&face.name), label, Face::Strong, Align::Start, ink);
+        }
     }
 
     fn tab(&mut self, i: usize, r: Rect, icon: Option<&icon::Icon>) {
@@ -759,13 +791,12 @@ impl Pen<'_> {
                 CloseButton::Hover => hover,
                 CloseButton::Never => false,
             };
-        let edge = if face.direction == text::Direction::Rtl { cell.r } else { r.r };
-        let end = edge - if cross || pinned { s(28) } else { s(8) };
-        let text = Rect::new(cell.l + s(36), cell.t, end, cell.b);
+        let label = tab_label(cell, r, dpi, face.direction, cross || pinned);
+        let text = place(label);
         if look.name.is_empty() {
-            self.c.text(&bidi::name(&look.title), place(text), Face::Text, Align::Start, ink);
+            self.c.text(&bidi::name(&look.title), label, Face::Text, Align::Start, ink);
         } else {
-            self.c.text(&bidi::name(&look.name), place(text), Face::Strong, Align::Start, ink);
+            self.c.text(&bidi::name(&look.name), label, Face::Strong, Align::Start, ink);
             // The own title of the window follows if there is room: nobody forgets what is behind a name.
             let after = text.l + self.c.measure(&bidi::name(&look.name), Face::Strong) + s(8);
             if text.r - after > s(48) {

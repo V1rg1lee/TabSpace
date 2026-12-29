@@ -212,6 +212,7 @@ impl App {
             bar,
             canvas: None,
             drawn: None,
+            editing_width: None,
             frame,
             settled: frame,
             maximized: None,

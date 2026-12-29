@@ -1150,29 +1150,42 @@ impl App {
         let Some(o) = self.overview.as_ref() else { return };
         let v = View::of(o);
         let dpi = o.canvas.dpi;
-        let s = |v| scale(v, dpi);
-        let (l, t0) = (o.screen.l, o.screen.t);
-        let left = |r, pad| l + rename::field_left(r, pad, dpi, v.direction);
+        let th = self.theme;
+        let screen = |r: Rect| r.offset(o.screen.l, o.screen.t);
+        let space_label = |r| rename::Label {
+            centered: true,
+            ..rename::Label::new(screen(v.space_name(r)), gfx::mix(th.bar, th.text, 8), th.text)
+        };
         match o.focus {
             Focus::Space => {
                 let id = o.space().id;
                 if let (Some(r), Some(id)) = (v.tiles[o.at], local::screen_space(id)) {
                     let name = self.local_name(id);
-                    return self.open_field(rename::Named::Local(id), (left(r, 0), t0 + r.b - s(28)), dpi, &name);
+                    return self.open_field(rename::Named::Local(id), space_label(r), dpi, &name);
                 }
                 let name = self.layout.iter().flat_map(Layout::desktops).find(|d| d.id == id).map(|d| d.name.clone());
                 if let (Some(r), Some(name)) = (v.tiles[o.at], name) {
-                    let at = (left(r, 0), t0 + r.b - s(28));
+                    let at = space_label(r);
                     self.open_field(rename::Named::Space(id), at, dpi, &name);
                 }
             }
             Focus::Card(c, t) if w.is_some() => {
                 let Some((w, r)) = w.zip(v.card(c, o.first_row)) else { return };
-                let chip = v.chips(o, c, r).into_iter().find(|x| x.0 == t).map_or(r, |x| x.1);
+                let Some((_, chip)) = v.chips(o, c, r).into_iter().find(|x| x.0 == t) else { return };
                 if let Some(name) =
                     self.reg.get(w).filter(|_| self.group_of(w).is_some()).map(|m| m.called().to_owned())
                 {
-                    self.open_field(rename::Named::Tab(w), (left(chip, 0), t0 + (chip.t + chip.b) / 2), dpi, &name);
+                    let tab = &o.space().cards[c].tabs[t];
+                    let room = v.chip_name(chip, tab.pinned);
+                    let mut label = rename::Label::new(
+                        screen(Rect { t: room.t + scale(3, dpi), b: room.b - scale(3, dpi), ..room }),
+                        th.accent,
+                        th.on_accent,
+                    );
+                    if tab.name.is_empty() {
+                        label.face = Face::Text;
+                    }
+                    self.open_field(rename::Named::Tab(w), label, dpi, &name);
                 }
             }
             Focus::Card(c, _) => {
@@ -1180,7 +1193,11 @@ impl App {
                 if let Some((r, gid)) = place
                     && let Some(g) = self.index(gid)
                 {
-                    let (at, name) = ((left(r, s(6)), t0 + r.t + s(20)), self.groups[g].name.clone());
+                    let card = &o.space().cards[c];
+                    let side = o.canvas.measure(&view::counted(card), Face::Text);
+                    let room = v.title_name(r, card.sign.is_some(), side);
+                    let at = rename::Label::new(screen(room), th.tab, th.text);
+                    let name = self.groups[g].name.clone();
                     self.open_field(rename::Named::Group(gid), at, dpi, &name);
                 }
             }

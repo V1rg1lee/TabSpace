@@ -817,11 +817,31 @@ impl App {
         m.draw(th);
     }
 
-    /// Middle of the left side of the element that has the focus, on screen, to type a name there.
-    pub(super) fn manager_field(&self) -> Option<((i32, i32), u32)> {
-        let m = self.manager.as_ref()?;
-        let (r, at) = (m.place(m.items.get(m.at)?), m.win.rect()?);
-        Some(((at.l + rename::field_left(r, m.s(8), m.canvas.dpi, m.direction), at.t + (r.t + r.b) / 2), m.canvas.dpi))
+    /// Edit the name itself, even when F2 was pressed on an adjacent action.
+    pub(super) fn manager_field(&mut self) -> Option<(rename::Label, u32)> {
+        let m = self.manager.as_mut()?;
+        let at = m.win.rect()?;
+        let th = self.theme;
+        let label = if matches!(m.page, Page::Detail(_)) {
+            rename::Label {
+                face: Face::Title,
+                ..rename::Label::new(m.header().title.offset(at.l, at.t), th.bar, th.text)
+            }
+        } else {
+            if let Some(Act::Prepare(stem)) = &m.items.get(m.at)?.act {
+                m.at =
+                    m.items.iter().position(|i| matches!(&i.act, Some(Act::Show(Page::Detail(id))) if id == stem))?;
+            }
+            m.reveal();
+            m.draw(th);
+            let i = m.items.get(m.at)?;
+            let r = m.place(i);
+            let left = r.l + m.s(12) + if i.symbol.is_empty() { 0 } else { m.s(34) };
+            let mid = (r.t + r.b) / 2;
+            let name = Rect::new(left, mid - m.s(19), r.r - m.s(8), mid);
+            rename::Label::new(m.direction.place(r, name).offset(at.l, at.t), th.tab, th.text)
+        };
+        Some((label, m.canvas.dpi))
     }
 }
 

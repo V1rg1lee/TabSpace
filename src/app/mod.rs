@@ -280,6 +280,7 @@ enum Event {
     PaintCard,
     /// End of the edition of a name, kept or not.
     Rename(bool),
+    NameChanged(Win),
     /// Mouse wheel over a bar: up or down.
     Wheel(Win, i32),
     Chosen(Menu, Option<Choice>),
@@ -370,6 +371,8 @@ struct Group {
     bar: Win,
     canvas: Option<Canvas>,
     drawn: Option<bar::Drawn>,
+    /// Temporary space for the group editor, never persisted.
+    editing_width: Option<i32>,
     /// Visible part shared by the windows of the group.
     frame: Rect,
     /// Last frame decided at the end of a movement.
@@ -992,6 +995,7 @@ impl App {
             Event::Full(w) => self.full_moved(w),
             Event::PaintCard => self.card.iter().for_each(Card::paint),
             Event::Rename(keep) => self.end_rename(keep),
+            Event::NameChanged(field) => self.fit_group_name(field),
             Event::Wheel(bar, up) => self.scroll(bar, up),
             Event::Chosen(menu, choice) => {
                 self.menu_open = false;

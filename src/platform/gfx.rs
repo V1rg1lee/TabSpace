@@ -254,6 +254,18 @@ impl Canvas {
         }
         kept.get()
     }
+    /// Height used by a single-line native edit with the same font as the canvas.
+    pub fn line_height(&self, face: Face) -> i32 {
+        use windows_sys::Win32::Graphics::Gdi::{GetTextMetricsW, TEXTMETRICW};
+        let mut metrics = TEXTMETRICW::default();
+        // SAFETY: this canvas owns the font and DC. The output lives through the call.
+        unsafe {
+            SelectObject(self.dc, self.font(face));
+            GetTextMetricsW(self.dc, &mut metrics);
+        }
+        metrics.tmHeight.max(1)
+    }
+
     /// Width of a text on one line.
     pub fn measure(&self, s: &str, face: Face) -> i32 {
         if s.is_empty() {
