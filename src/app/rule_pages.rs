@@ -68,7 +68,7 @@ impl App {
                 }
             }
             if r.on && !r.space.is_empty() && !r.create && !self.has_space(&r.space) {
-                s.report(false, &tr!("rules.no-space", space = r.space));
+                s.report(false, &ui_tr!("rules.no-space", space = r.space));
             }
         }
         if all.len() > 1 {
@@ -119,7 +119,7 @@ impl App {
         if !d.class.is_empty() {
             let only = !r.id.class.is_empty();
             let text = tr!("rules.only-class");
-            s.toggle(only, text, &tr!("rules.class", name = d.class), Act::Rule(Change::OnlyClass(!only)));
+            s.toggle(only, text, &ui_tr!("rules.class", name = d.class), Act::Rule(Change::OnlyClass(!only)));
         }
         s.head(tr!("rules.then"));
         let group = if let Wish::Group(g) = &r.action { g.clone() } else { app };

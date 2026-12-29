@@ -4,6 +4,8 @@
 //! same place and the bar sits just behind the active one. None is hidden, reparented or modified from the
 //! inside. During a drag, the inactive ones wait off-screen.
 
+#[macro_use]
+mod bidi;
 mod automatic;
 mod bar;
 mod card;

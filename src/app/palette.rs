@@ -275,7 +275,7 @@ impl Palette {
                 c.fill(place(Rect::new(r.l, r.t + s(13), r.l + s(3), r.b - s(13))), 0, 0, th.accent);
             }
             let mid = (r.t + r.b) / 2;
-            let keys = (!line.keys.is_empty()).then(|| c.measure(&line.keys, Face::Text));
+            let keys = (!line.keys.is_empty()).then(|| c.measure(&bidi::technical(&line.keys), Face::Text));
             let ResultRow { mark, label, shortcut, pin } = ResultRow::new(*r, dpi, dir, keys, line.pinned);
             match line.win.and_then(|w| reg.get(w)).and_then(|m| m.icon.as_ref()) {
                 _ if line.sign.is_some() => {
@@ -291,18 +291,26 @@ impl Palette {
             }
             if let Some(chip) = shortcut {
                 c.fill(chip, s(4), s(4), th.line);
-                c.text(&line.keys, chip, Face::Text, Align::Center, th.text);
+                c.text(&bidi::technical(&line.keys), chip, Face::Text, Align::Center, th.text);
             }
             if let Some(pin) = pin {
                 c.text("\u{e718}", pin, Face::Symbol, Align::Center, th.dim);
             }
             let ink = if line.why.is_some() { th.dim } else { th.text };
+            // Keep the search entry and command target in their original form.
+            let title = if matches!(&line.goal, Goal::Run(Call { arg: Some(Arg::Place(_)), .. }))
+                && let Some((number, name)) = line.title.split_once("  ")
+            {
+                std::borrow::Cow::Owned(format!("{}  {}", bidi::technical(number), bidi::name(name)))
+            } else {
+                bidi::name(&line.title)
+            };
             let detail = line.why.as_ref().unwrap_or(&line.detail);
             if detail.is_empty() {
-                c.text(&line.title, label, Face::Strong, Align::Start, ink);
+                c.text(&title, label, Face::Strong, Align::Start, ink);
                 continue;
             }
-            c.text(&line.title, Rect { t: r.t + s(4), b: mid + s(1), ..label }, Face::Strong, Align::Start, ink);
+            c.text(&title, Rect { t: r.t + s(4), b: mid + s(1), ..label }, Face::Strong, Align::Start, ink);
             c.text(detail, Rect { t: mid, b: r.b - s(4), ..label }, Face::Text, Align::Start, th.dim);
         }
 
@@ -320,7 +328,7 @@ impl Palette {
             || tr!("common.nothing-found").to_owned(),
             |l| {
                 let more = l.why.as_ref().map_or_else(|| l.detail.clone(), |w| tr!("palette.unavailable", why = w));
-                format!("{}. {more} {}", l.title, l.keys)
+                format!("{}. {more} {}", bidi::name(&l.title), bidi::technical(&l.keys))
             },
         );
         let name = wide(&tr!("palette.spoken", choice = what.trim_end()));
@@ -498,7 +506,7 @@ impl App {
         for (g, w) in (0..self.groups.len()).flat_map(|g| self.groups[g].tabs.items().iter().map(move |w| (g, *w))) {
             let (Some(m), Some(id)) = (self.reg.get(w), win::Identity::of(w)) else { continue };
             let (app, name) = (shown_name(stem(&m.exe)), if m.name.is_empty() { &m.title } else { &m.name });
-            let detail = tr!("palette.tab", application = app, group = self.label(g));
+            let detail = ui_tr!("palette.tab", application = app, group = self.label(g));
             let mut l = simple(Kind::Window, symbol(Category::Tabs), name.clone(), detail, Goal::Window(id));
             l.win = Some(w);
             out.push((l, format!("tab {} {app} {} {}", tr!("palette.words.tab"), m.title, self.label(g))));
@@ -514,7 +522,7 @@ impl App {
                 Kind::Window,
                 symbol(Category::Windows),
                 w.title(),
-                tr!("palette.window", application = app),
+                ui_tr!("palette.window", application = app),
                 Goal::Window(id),
             );
             out.push((l, format!("window {} {app}", tr!("palette.words.window"))));
@@ -550,7 +558,7 @@ impl App {
             let n = gr.tabs.len();
             Offer {
                 title: self.label(g),
-                detail: trn!("count.tabs", n) + &self.where_is(gr.space),
+                detail: ui_trn!("count.tabs", n) + &self.where_is(gr.space),
                 arg: Arg::Group(GroupRef { key: gr.key, name: gr.name.clone() }),
                 win: Some(gr.tabs.active()),
                 sign: self.sign_of(g),
@@ -596,7 +604,7 @@ impl App {
                 let all = self.layout.iter().flat_map(Layout::desktops).filter(|d| d.id != not);
                 all.map(|d| {
                     let n = self.groups.iter().filter(|g| g.space == d.id).count();
-                    let detail = trn!("count.groups", n);
+                    let detail = ui_trn!("count.groups", n);
                     let arg = Arg::Space { id: d.id, name: d.name.clone() };
                     Offer { title: self.space_label(d.id), detail, arg, win: None, sign: None }
                 })
@@ -643,7 +651,11 @@ impl App {
 
     /// Space of a group, in a few words, unless it is the present one.
     fn where_is(&self, id: u128) -> String {
-        if id == 0 || id == self.here() { String::new() } else { format!(" \u{b7} {}", self.space_label(id)) }
+        if id == 0 || id == self.here() {
+            String::new()
+        } else {
+            format!(" \u{b7} {}", bidi::name(&self.space_label(id)))
+        }
     }
 
     fn choice_lines(&self, id: Id, ctx: &Context) -> Vec<(Line, String)> {

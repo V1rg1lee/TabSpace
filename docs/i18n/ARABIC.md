@@ -9,13 +9,13 @@ The first implementation covers the append-only fields in the palette, Mission C
 - [The query renderer](../../src/platform/gfx/bidi.rs) uses one Uniscribe analysis for glyphs and caret edges on the canvas memory DC. It clips the shaped line and scrolls the active end into view. If analysis fails, the original GDI path remains available without guaranteed RTL caret placement.
 - [Query editing](../../src/model/search.rs) keeps the original logical text. Arabic input counts Unicode scalars and Backspace removes a base with its common Arabic vowel signs. Existing languages retain their byte limits and single-scalar deletion.
 - Run `cargo test --lib platform::gfx::bidi` and `cargo test --lib model::search` without opening a window. The tests check caret positions, clipping, editing and sample LTR output. They cannot establish glyph legibility or real keyboard behavior.
-- Mid-string editing, selection, full grapheme segmentation, surrogate-pair assembly from WM_CHAR, and isolation of dynamic values still need separate work. The prototype does not change window placement or physical shortcuts.
+- Mid-string editing, selection, full grapheme segmentation, surrogate-pair assembly from WM_CHAR, and further input method testing still need separate work. The prototype does not change window placement or physical shortcuts.
 
 ## Component geometry prototype
 
 - [Bar layout](../../src/model/bar.rs) reflects horizontal cells after sizing. Logical indices, pinned ranges and scroll offsets stay unchanged. Hit testing, drop slots and insertion marks use the reflected layout. Columns keep their vertical order. Move and close commands use the visible side of the tab. Window, monitor and split directions remain physical.
 - [Settings](../../src/app/manager.rs) use the same rectangles for drawing, pointer input and arrow navigation. The header, scroll indicator, controls and row contents follow reading order. Shortcut chips keep their original text order. [Native menus](../../src/app/menu.rs) request RTL layout and add direction marks only to displayed shortcuts. [Rename fields](../../src/app/rename.rs) request RTL reading and right alignment.
-- Noninteractive tests exercise both directions with explicit inputs. Before shipping, check native submenu placement, edit selection and mixed-script text, live language changes, clipping and drag targets at multiple DPI settings. Exercise destructive actions only in an isolated test session. Mixed values within a single label still need directional isolation.
+- Noninteractive tests exercise both directions with explicit inputs. Before shipping, check native submenu placement, edit selection and mixed-script text, live language changes, clipping and drag targets at multiple DPI settings. Exercise destructive actions only in an isolated test session. See below for the treatment of mixed values.
 
 ## Palette, Mission Control and switcher
 
@@ -23,6 +23,14 @@ The first implementation covers the append-only fields in the palette, Mission C
 - [Mission Control](../../src/app/overview_view.rs) mirrors the Space strip, actions, card grid, tabs, search list and preview destination. The same positions drive pointer targets, insertion markers and rename fields. The contents of desktop miniatures and split panes keep their physical positions.
 - [The switcher](../../src/app/switcher.rs) mirrors tiles and tab targets. The UI resolves physical arrows separately from Alt+Tab, Shift+Tab, wheel and numeric selection. History order stays unchanged.
 - Automated checks cover geometry and key mapping. Live previews, pointer capture, real keyboard hooks, mixed titles and ellipsis still need visual and interactive verification.
+
+## Dynamic values in RTL labels
+
+[Display helpers](../../src/app/bidi.rs) wrap technical values in LRI … PDI and names in FSI … PDI. Paths are shortened before isolation. Directional controls and paragraph boundaries from external values cannot end a display isolate. Joining characters and Arabic marks are retained. The wrapper is skipped for LTR languages.
+
+- Use `ui_tr!` and `ui_trn!` for labels with raw arguments. Pass already formatted phrases through ordinary `tr!` to retain their inner isolates. Keep the unformatted number for plural selection. Each wrapped settings line and fixed-size notification buffer closes outstanding runs.
+- Search entries, command arguments, editable names, files and CLI output use the original data. The command palette and shortcut settings display command titles separately from their targets. Console output and shared diagnostic strings remain outside this UI formatting layer.
+- Noninteractive tests cover mixed input, embedded controls, plural selection, wrapped lines and UTF-16 limits. Verify native menu, GDI ellipsis, notification and screen reader behavior on Windows before shipping. Include long paths with Arabic folders, punctuation, shortcuts, emoji and titles containing overrides.
 
 ## Baseline findings at `e31dd45`
 

@@ -287,7 +287,7 @@ impl Switcher {
         let wide = if count.is_empty() { 0 } else { c.measure(&count, Face::Strong) + s(14) };
         let name = if card.gid.is_some() { card.name.as_str() } else { front.app.as_str() };
         let room = Rect { l: line.l + s(24), r: line.r - wide - s(4), ..line };
-        c.text(name, self.direction.place(line, room), Face::Strong, Align::Start, th.text);
+        c.text(&bidi::name(name), self.direction.place(line, room), Face::Strong, Align::Start, th.text);
         if !count.is_empty() {
             let badge = self.direction.place(line, Rect::new(line.r - wide, line.t + s(5), line.r, line.t + s(23)));
             c.fill(badge, s(9), s(9), th.line);
@@ -307,7 +307,7 @@ impl Switcher {
         }
         if let Some(name) = &item.away {
             let at = Rect::new(r.l + s(8), r.b - s(20), r.r - s(8), r.b - s(1));
-            c.text(name, at, Face::Text, Align::ReadingCenter, th.dim);
+            c.text(&bidi::name(name), at, Face::Text, Align::ReadingCenter, th.dim);
         }
     }
 
@@ -319,7 +319,9 @@ impl Switcher {
         let chips = self.chips();
         match self.chosen() {
             None => c.text(tr!("switcher.no-window"), line, Face::Text, Align::ReadingCenter, th.dim),
-            Some((_, t)) if chips.is_empty() => c.text(t.called(), line, Face::Text, Align::ReadingCenter, th.text),
+            Some((_, t)) if chips.is_empty() => {
+                c.text(&bidi::name(t.called()), line, Face::Text, Align::ReadingCenter, th.text)
+            }
             Some((item, _)) => {
                 for (k, r) in chips {
                     let (tab, on) = (&item.card.tabs[k], k == self.front(self.spot.item));
@@ -340,7 +342,7 @@ impl Switcher {
                     if wide {
                         let ink = if on { th.text } else { th.dim };
                         let room = Rect { l: x + s(22), r: r.r - s(6), ..r };
-                        c.text(tab.called(), self.direction.place(r, room), Face::Text, Align::Start, ink);
+                        c.text(&bidi::name(tab.called()), self.direction.place(r, room), Face::Text, Align::Start, ink);
                     }
                     if let Some(t) = tab.tint {
                         c.fill(Rect::new(r.l + s(6), r.b - s(2), r.r - s(6), r.b), 0, 0, t.rgb(th.is_dark()));
@@ -402,12 +404,21 @@ impl Switcher {
             |(i, t)| {
                 let text = match (i.card.gid, self.spot.tab) {
                     (Some(_), Some(k)) => {
-                        return tr!("switcher.spoken.tab", tab = t.called(), place = k + 1, count = i.card.tabs.len());
+                        return ui_tr!(
+                            "switcher.spoken.tab",
+                            tab = t.called(),
+                            place = k + 1,
+                            count = i.card.tabs.len()
+                        );
                     }
-                    (Some(_), None) => tr!("switcher.spoken.group", group = i.card.name, content = counted(&i.card)),
-                    _ => text::list(&[t.app.as_str(), t.called()]),
+                    (Some(_), None) => {
+                        tr!("switcher.spoken.group", group = bidi::name(&i.card.name), content = counted(&i.card))
+                    }
+                    _ => text::list(&[bidi::name(&t.app), bidi::name(t.called())]),
                 };
-                i.away.as_ref().map_or(text.clone(), |s| tr!("switcher.spoken.elsewhere", what = text, space = s))
+                i.away
+                    .as_ref()
+                    .map_or(text.clone(), |s| tr!("switcher.spoken.elsewhere", what = text, space = bidi::name(s)))
             },
         );
         let name = wide(&tr!("switcher.spoken", what = what));

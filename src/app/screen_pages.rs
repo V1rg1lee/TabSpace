@@ -31,7 +31,7 @@ impl App {
         s.note(tr!("screen-spaces.note"));
         s.head(tr!("screen-spaces.what.head"));
         let (groups, windows) = self.screens_preview();
-        let (groups, windows) = (trn!("count.groups", groups), trn!("count.windows", windows.len()));
+        let (groups, windows) = (ui_trn!("count.groups", groups), ui_trn!("count.windows", windows.len()));
         s.note(&match (set.on, set.every_window) {
             (true, _) => tr!("screen-spaces.what.now", groups = groups, windows = windows),
             (false, true) => {
@@ -49,7 +49,7 @@ impl App {
             &if set.apart().is_empty() {
                 tr!("common.none").to_owned()
             } else {
-                trn!("count.applications", set.apart().len())
+                ui_trn!("count.applications", set.apart().len())
             },
             Some(Act::Show(Page::Staying)),
             Vec::new(),
@@ -60,7 +60,7 @@ impl App {
             &if set.full().is_empty() {
                 tr!("common.none").to_owned()
             } else {
-                trn!("count.applications", set.full().len())
+                ui_trn!("count.applications", set.full().len())
             },
             Some(Act::Show(Page::FullScreens)),
             Vec::new(),
@@ -116,7 +116,7 @@ impl App {
             let name = guest.map_or_else(|| shown_name(stem(&exe)), |g| g.name.to_owned());
             let detail = match guest {
                 Some(g) => match g.release() {
-                    Some(k) => tr!("full-screens.machine.keys", keys = k),
+                    Some(k) => ui_tr!("full-screens.machine.keys", keys = k),
                     None => tr!("full-screens.machine").to_owned(),
                 },
                 None if on => tr!("full-screens.on").to_owned(),

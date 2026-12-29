@@ -88,7 +88,7 @@ impl Card {
         let mut c = Canvas::new(w, h, dpi);
         c.fill(Rect::new(0, 0, w, h), 0, 0, th.tab);
         c.icon(icon, s(12), s(10), s(16));
-        c.text(title, Rect::new(s(36), 0, w - s(12), s(HEAD)), Face::Text, Align::Left, th.text);
+        c.text(&bidi::name(title), Rect::new(s(36), 0, w - s(12), s(HEAD)), Face::Text, Align::Left, th.text);
         if shown {
             let l = (w - size.0) / 2;
             let place = RECT { left: l, top: s(HEAD), right: l + size.0, bottom: s(HEAD) + size.1 };
@@ -103,7 +103,7 @@ impl Card {
             unsafe { DwmUpdateThumbnailProperties(image, &p) };
         }
         if foot > 0 {
-            c.text(note, Rect::new(s(12), h - foot, w - s(12), h), Face::Strong, Align::Left, th.text);
+            c.text(note, Rect::new(s(12), h - foot, w - s(12), h), Face::Strong, Align::Start, th.text);
         }
         Self { win, of, note: note.to_owned(), canvas: c, image }
     }

@@ -412,7 +412,7 @@ impl Overview {
             }
             let here = space.id == self.current || space.shown;
             let name = Rect::new(r.l, p.b + s(4), r.r, p.b + s(24));
-            let mut label = space.name.clone();
+            let mut label = bidi::name(&space.name).into_owned();
             if here {
                 // A dot, and not only a color.
                 label.insert_str(0, "\u{25cf} ");
@@ -438,12 +438,12 @@ impl Overview {
         } else {
             None
         };
-        c.text(&space.name, v.head, Face::Title, Align::Start, th.text);
-        let x = v.head.l + c.measure(&space.name, Face::Title) + s(14);
+        c.text(&bidi::name(&space.name), v.head, Face::Title, Align::Start, th.text);
+        let x = v.head.l + c.measure(&bidi::name(&space.name), Face::Title) + s(14);
         let (hidden, sub) = (v.grid.rows().saturating_sub(v.grid.shown), Rect { l: x, t: v.head.t + s(5), ..v.head });
         let more = (hidden > 0).then(|| {
             let last = (self.first_row + v.grid.shown).min(v.grid.rows());
-            tr!("mission-control.rows", first = self.first_row + 1, last = last, all = v.grid.rows())
+            ui_tr!("mission-control.rows", first = self.first_row + 1, last = last, all = v.grid.rows())
         });
         let parts: Vec<String> = [Some(space.count()), here.map(str::to_owned), more].into_iter().flatten().collect();
         c.text(&parts.join(" \u{b7} "), v.direction.place(v.head, sub), Face::Text, Align::Start, th.dim);
@@ -524,7 +524,7 @@ impl Overview {
                     let room = Rect::new(chip.l + s(28), chip.t, chip.r - s(6), chip.b);
                     let room = Rect { r: if tab.pinned { room.r - s(16) } else { room.r }, ..room };
                     let face = if tab.name.is_empty() { Face::Text } else { Face::Strong };
-                    c.text(tab.called(), v.direction.place(chip, room), face, Align::Start, ink);
+                    c.text(&bidi::name(tab.called()), v.direction.place(chip, room), face, Align::Start, ink);
                 }
                 if tab.pinned {
                     let l = if wide { chip.r - s(20) } else { x + s(9) };
@@ -571,7 +571,7 @@ impl Overview {
                 line.t + s(6),
                 s(16),
             );
-            (front.called(), front.app.clone(), line.l + s(24))
+            (front.called(), bidi::name(&front.app).into_owned(), line.l + s(24))
         };
         if let Some(t) = card.tint {
             // The whole width: a Space with many groups is read at a glance.
@@ -579,7 +579,7 @@ impl Overview {
         }
         let w = c.measure(&side, Face::Text).min(line.w() / 3);
         c.text(
-            name,
+            &bidi::name(name),
             v.direction.place(line, Rect { l, r: line.r - w - s(10), ..line }),
             Face::Strong,
             Align::Start,
@@ -604,7 +604,7 @@ impl Overview {
         let n = self.hits.len();
         let head = match n {
             0 => tr!("common.nothing-found").to_owned(),
-            n => trn!("mission-control.results", n),
+            n => ui_trn!("mission-control.results", n),
         };
         c.text(&head, v.head, Face::Title, Align::Start, th.text);
         if n == 0 {
@@ -621,7 +621,10 @@ impl Overview {
                 Hit::Space(k) => {
                     let mark = Rect::new(r.l + s(12), r.t + s(8), r.l + s(44), r.t + s(40));
                     c.text("\u{e7c4}", v.direction.place(r, mark), Face::Symbol, Align::Center, th.text);
-                    (self.spaces[k].name.clone(), tr!("mission-control.result.space", content = self.spaces[k].count()))
+                    (
+                        bidi::name(&self.spaces[k].name).into_owned(),
+                        tr!("mission-control.result.space", content = self.spaces[k].count()),
+                    )
                 }
                 h @ Hit::Tab(k, card, _) => {
                     let Some(t) = self.tile(h) else { continue };
@@ -632,8 +635,12 @@ impl Overview {
                         s(24),
                     );
                     let card = &self.spaces[k].cards[card];
-                    let group = if card.gid.is_some() { format!("{} \u{b7} ", card.name) } else { String::new() };
-                    (format!("{} \u{2014} {}", t.app, t.called()), format!("{group}{}", self.spaces[k].name))
+                    let group =
+                        if card.gid.is_some() { format!("{} \u{b7} ", bidi::name(&card.name)) } else { String::new() };
+                    (
+                        format!("{} \u{2014} {}", bidi::name(&t.app), bidi::name(t.called())),
+                        format!("{group}{}", bidi::name(&self.spaces[k].name)),
+                    )
                 }
             };
             c.text(&name, line(5, 25), Face::Strong, Align::Start, th.text);
@@ -653,8 +660,8 @@ impl Overview {
 /// "3 tabs", or "3 tabs, 2 visible".
 pub(super) fn counted(card: &CardOf) -> String {
     match card.visible().len() {
-        1 => trn!("count.tabs", card.tabs.len()),
-        n => tr!("mission-control.tabs-visible", count = card.tabs.len(), visible = n),
+        1 => ui_trn!("count.tabs", card.tabs.len()),
+        n => ui_tr!("mission-control.tabs-visible", count = card.tabs.len(), visible = n),
     }
 }
 

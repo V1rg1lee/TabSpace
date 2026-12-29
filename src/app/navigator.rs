@@ -141,7 +141,8 @@ impl Navigator {
             let icons = row.wins.len().min(ICONS) as i32;
             let right = r.r - s(12) - icons * s(24);
             let line = |t, b| Rect::new(r.l + s(48), r.t + s(t), right - s(8), r.t + s(b));
-            let name = if here { format!("{} (current)", row.name) } else { row.name.clone() };
+            let name =
+                if here { format!("{} (current)", bidi::name(&row.name)) } else { bidi::name(&row.name).into_owned() };
             c.text(&name, line(7, 27), Face::Strong, Align::Left, th.text);
             c.text(&row.groups, line(26, 45), Face::Text, Align::Left, th.dim);
             for (k, &w) in row.wins.iter().take(ICONS).enumerate() {

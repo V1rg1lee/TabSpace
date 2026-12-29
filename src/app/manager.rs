@@ -256,6 +256,7 @@ fn lines_of(text: &str, fits: impl Fn(&str) -> bool) -> Vec<String> {
         }
     }
     lines.push(line);
+    bidi::balance(&mut lines, text::Direction::current());
     lines
 }
 
@@ -471,7 +472,7 @@ impl Manager {
                 _ => None,
             };
             let text = state.map_or_else(|| i.text.clone(), |s| text::list(&[i.text.as_str(), s]));
-            format!("{text}. {} {}", i.keys, i.detail)
+            format!("{text}. {} {}", bidi::technical(&i.keys), i.detail)
         };
         let focus = self.items.get(self.at).filter(|i| i.act.is_some()).map(of).unwrap_or_default();
         let name = wide(&format!("{} \u{2014} {focus}", self.title));
@@ -540,10 +541,10 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool, dir: text::D
             }
             let mut right = r.r - s(8);
             if !i.keys.is_empty() {
-                let w = c.measure(&i.keys, Face::Text) + s(16);
+                let w = c.measure(&bidi::technical(&i.keys), Face::Text) + s(16);
                 let chip = Rect::new(right - w, mid - s(11), right, mid + s(11));
                 c.fill(place(chip), s(4), s(4), th.line);
-                c.text(&i.keys, place(chip), Face::Text, Align::Center, th.text);
+                c.text(&bidi::technical(&i.keys), place(chip), Face::Text, Align::Center, th.text);
                 right = chip.l - s(8);
             }
             two_lines(c, th, i, place(Rect::new(left, r.t, right, r.b)));

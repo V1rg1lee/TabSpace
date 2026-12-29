@@ -58,7 +58,7 @@ const KINDS: [(Kind, &str, &str); 4] = [
 /// Corner, edge or gesture, as its line says it.
 fn trigger_title(t: Trigger) -> String {
     match t {
-        Trigger::Keys(k) => k.to_string(),
+        Trigger::Keys(k) => bidi::technical(&k.to_string()).into_owned(),
         Trigger::Corner(Corner::TopLeft) => tr!("inputs.corner.top-left").into(),
         Trigger::Corner(Corner::TopRight) => tr!("inputs.corner.top-right").into(),
         Trigger::Corner(Corner::BottomLeft) => tr!("inputs.corner.bottom-left").into(),
@@ -127,7 +127,7 @@ impl App {
             s.buttons(choices(
                 &DELAYS,
                 i.corner_delay,
-                tr!("inputs.milliseconds", count = i.corner_delay),
+                ui_tr!("inputs.milliseconds", count = i.corner_delay),
                 Change::Delay,
             ));
             s.note(tr!("inputs.keys-to-hold"));
@@ -157,12 +157,12 @@ impl App {
         if i.gesture_keys.is_some() {
             Way::ALL.iter().for_each(|w| self.trigger_row(Trigger::Gesture(w.1), s));
             s.note(tr!("inputs.gestures.length"));
-            let own = tr!("inputs.pixels", count = i.gesture_distance);
+            let own = ui_tr!("inputs.pixels", count = i.gesture_distance);
             s.buttons(choices(&DISTANCES, i.gesture_distance, own, Change::Distance));
         }
         s.head(tr!("quiet.head"));
         let n = self.settings.quiet().len();
-        let detail = if n == 0 { tr!("quiet.none").into() } else { trn!("quiet.count", n) };
+        let detail = if n == 0 { tr!("quiet.none").into() } else { ui_trn!("quiet.count", n) };
         s.row("\u{e737}", tr!("quiet.open"), &detail, Some(Act::Show(Page::Alone)), Vec::new());
         s.foot(Look::Button, tr!("inputs.open-shortcuts"), Act::Show(Page::Keys));
     }

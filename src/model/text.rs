@@ -527,7 +527,12 @@ pub fn filled(key: &str, given: Given) -> String {
 
 /// The text of a key for a number, given as `{n}`, with its other values.
 pub fn counted(key: &str, n: usize, given: Given) -> String {
-    let mut all: Vec<(&str, &dyn Display)> = vec![("n", &n)];
+    counted_as(key, n, &n, given)
+}
+
+/// Choose the plural from the original number even when its visible form is isolated.
+pub(crate) fn counted_as(key: &str, n: usize, shown: &dyn Display, given: Given) -> String {
+    let mut all: Vec<(&str, &dyn Display)> = vec![("n", shown)];
     all.extend_from_slice(given);
     let of = |c: &'static Catalog| c.get(&format!("{key}[{}]", c.head.plural.form(n).name()));
     let english = || of(english()).unwrap_or_default();

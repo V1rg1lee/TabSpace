@@ -174,8 +174,8 @@ impl App {
         let Some(l) = self.local.as_mut().filter(|l| !l.followed.warned.contains(&g.name)) else { return };
         l.followed.warned.push(g.name);
         let text = match g.release() {
-            Some(k) => tr!("full-screens.warning.keys", name = g.name, keys = k),
-            None => tr!("full-screens.warning", name = g.name),
+            Some(k) => ui_tr!("full-screens.warning.keys", name = g.name, keys = k),
+            None => ui_tr!("full-screens.warning", name = g.name),
         };
         self.warn(&text, WARN_MS);
     }

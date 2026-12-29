@@ -163,8 +163,8 @@ impl Restoring {
     pub fn status(&self) -> Vec<(Option<bool>, String)> {
         let of = |(name, p): &(String, Place)| match p {
             Place::Ready(_) => (Some(true), name.clone()),
-            Place::Queued(_) => (None, tr!("restoring.waiting-to-start", name = name)),
-            Place::Starting(..) => (None, tr!("restoring.starting", name = name)),
+            Place::Queued(_) => (None, ui_tr!("restoring.waiting-to-start", name = name)),
+            Place::Starting(..) => (None, ui_tr!("restoring.starting", name = name)),
             Place::Lost(why) => (Some(false), format!("{name}: {why}")),
         };
         self.jobs.iter().flat_map(|j| j.places.iter().map(of)).collect()
@@ -728,7 +728,7 @@ impl App {
         };
         match problem {
             Some(p) => Line { ok: false, text: format!("{}: {p}", j.label()) },
-            None => Line { ok: true, text: tr!("restoring.in-place", name = j.label()) },
+            None => Line { ok: true, text: ui_tr!("restoring.in-place", name = j.label()) },
         }
     }
 

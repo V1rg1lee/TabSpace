@@ -102,7 +102,7 @@ impl Group {
         let (strip, dpi) = self.strip();
         let c = self.canvas.as_ref().filter(|_| !self.name.is_empty() || self.look.picture.is_some())?;
         let icon = if self.look.picture.is_some() { scale(20, dpi) } else { 0 };
-        Some((c.measure(&self.name, Face::Strong) + icon + scale(20, dpi)).min(strip.w() / 4))
+        Some((c.measure(&bidi::name(&self.name), Face::Strong) + icon + scale(20, dpi)).min(strip.w() / 4))
     }
     pub(super) fn layout(&self) -> BarLayout {
         let (strip, dpi) = self.strip();
@@ -326,11 +326,11 @@ impl App {
         let title = self.reg.get(active).map_or("", Member::called);
         let (i, n) = (gr.tabs.active_index() + 1, gr.tabs.len());
         let chosen = gr.tabs.items().iter().filter(|w| self.selected.contains(**w)).count();
-        let mut parts = vec![tr!("tabs.spoken", group = self.label(g), place = i, count = n)];
+        let mut parts = vec![ui_tr!("tabs.spoken", group = self.label(g), place = i, count = n)];
         parts.extend(gr.tabs.is_pinned(active).then(|| tr!("tabs.spoken.pinned").to_owned()));
-        parts.extend((chosen > 0).then(|| trn!("tabs.spoken.chosen", chosen)));
+        parts.extend((chosen > 0).then(|| ui_trn!("tabs.spoken.chosen", chosen)));
         parts.extend(self.spoken_split(g));
-        parts.push(title.to_owned());
+        parts.push(bidi::name(title).into_owned());
         let text = text::list(&parts);
         if gr.spoken != text {
             // SAFETY: zero-terminated text, window of this thread.
@@ -490,8 +490,8 @@ impl App {
         let (strip, dpi) = gr.strip();
         let (Some(bar), Some(r), Some(m)) = (gr.bar.rect(), gr.layout().tab(i), self.reg.get(w)) else { return };
         // The own title of a window named by the user is never lost.
-        let note = if m.name.is_empty() { "" } else { &m.title };
-        let card = Card::new(w, (m.icon.as_ref(), m.called()), note, dpi, self.theme, Picture::Live);
+        let note = bidi::name(if m.name.is_empty() { "" } else { &m.title });
+        let card = Card::new(w, (m.icon.as_ref(), m.called()), &note, dpi, self.theme, Picture::Live);
         let (strip, r, (cw, ch)) = (strip.offset(bar.l, bar.t), r.offset(bar.l, bar.t), card.size());
         let gap = scale(6, dpi);
         let (x, y) = match gr.stance.side {
@@ -676,7 +676,7 @@ impl Pen<'_> {
             }
             inner.l += self.s(20);
         }
-        self.c.text(&face.name, face.direction.place(cell, inner), Face::Strong, Align::Start, ink);
+        self.c.text(&bidi::name(&face.name), face.direction.place(cell, inner), Face::Strong, Align::Start, ink);
     }
 
     fn tab(&mut self, i: usize, r: Rect, icon: Option<&icon::Icon>) {
@@ -763,14 +763,14 @@ impl Pen<'_> {
         let end = edge - if cross || pinned { s(28) } else { s(8) };
         let text = Rect::new(cell.l + s(36), cell.t, end, cell.b);
         if look.name.is_empty() {
-            self.c.text(&look.title, place(text), Face::Text, Align::Start, ink);
+            self.c.text(&bidi::name(&look.title), place(text), Face::Text, Align::Start, ink);
         } else {
-            self.c.text(&look.name, place(text), Face::Strong, Align::Start, ink);
+            self.c.text(&bidi::name(&look.name), place(text), Face::Strong, Align::Start, ink);
             // The own title of the window follows if there is room: nobody forgets what is behind a name.
-            let after = text.l + self.c.measure(&look.name, Face::Strong) + s(8);
+            let after = text.l + self.c.measure(&bidi::name(&look.name), Face::Strong) + s(8);
             if text.r - after > s(48) {
                 self.c.text(
-                    &look.title,
+                    &bidi::name(&look.title),
                     place(Rect { l: after, ..text }),
                     Face::Text,
                     Align::Start,

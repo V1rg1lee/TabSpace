@@ -159,17 +159,19 @@ impl Picker {
             c.icon(row.icon.as_ref(), r.l + s(44), r.t + s(12), s(20));
             let ink = if row.refused.is_none() { th.text } else { th.dim };
             c.text(
-                &row.title,
+                &bidi::name(&row.title),
                 Rect::new(r.l + s(76), r.t + s(4), r.r - s(8), r.t + s(24)),
                 Face::Text,
                 Align::Left,
                 ink,
             );
-            let sub = row.refused.map_or_else(|| row.app.clone(), |why| format!("{} ({why})", row.app));
+            let sub = row
+                .refused
+                .map_or_else(|| bidi::name(&row.app).into_owned(), |why| format!("{} ({why})", bidi::name(&row.app)));
             c.text(&sub, Rect::new(r.l + s(76), r.t + s(22), r.r - s(8), r.t + s(41)), Face::Text, Align::Left, th.dim);
         }
         c.fill(button, s(5), s(5), if ready { th.accent } else { th.line });
-        let label = tr!("picker.group", count = self.picked.len());
+        let label = ui_tr!("picker.group", count = self.picked.len());
         c.text(&label, button, Face::Strong, Align::Center, if ready { th.on_accent } else { th.dim });
         c.present(self.win, None, whole, s(10), s(10));
     }

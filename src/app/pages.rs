@@ -126,9 +126,9 @@ pub(super) enum Act {
 
 fn summary(p: &Profile) -> String {
     let spaces = p.rooms.iter().filter(|r| r.space.is_some()).count();
-    let mut parts = vec![trn!("count.groups", p.groups()), trn!("count.applications", p.apps())];
+    let mut parts = vec![ui_trn!("count.groups", p.groups()), ui_trn!("count.applications", p.apps())];
     if spaces > 0 {
-        parts.insert(0, trn!("count.spaces", spaces));
+        parts.insert(0, ui_trn!("count.spaces", spaces));
     }
     text::list(&parts)
 }
@@ -138,11 +138,11 @@ fn layout_sentence(s: &Split<usize>, there: &dyn Fn(usize) -> bool) -> String {
     let row = s.axis() == Axis::Row;
     let (all, left) = (s.len(), s.panes().filter(|&i| there(i)).count());
     match left {
-        _ if left == all && row => tr!("workspaces.split.row", count = all),
-        _ if left == all => tr!("workspaces.split.column", count = all),
+        _ if left == all && row => ui_tr!("workspaces.split.row", count = all),
+        _ if left == all => ui_tr!("workspaces.split.column", count = all),
         0 | 1 => tr!("workspaces.split.too-few").into(),
-        _ if row => tr!("workspaces.split.row-fewer", count = left, all = all),
-        _ => tr!("workspaces.split.column-fewer", count = left, all = all),
+        _ if row => ui_tr!("workspaces.split.row-fewer", count = left, all = all),
+        _ => ui_tr!("workspaces.split.column-fewer", count = left, all = all),
     }
 }
 
@@ -150,7 +150,7 @@ fn title_of(set: &Set) -> String {
     match (set.name.as_str(), set.apps.as_slice()) {
         ("", [one]) => shown_name(&one.id.label()),
         ("", _) => tr!("workspaces.group.unnamed").into(),
-        (name, _) => tr!("workspaces.group.named", name = name),
+        (name, _) => ui_tr!("workspaces.group.named", name = name),
     }
 }
 
@@ -173,7 +173,7 @@ impl App {
             Page::Delete(stem) => {
                 let name = m.stored(stem).map_or("", |p| p.name.as_str());
                 s.title = tr!("workspaces.delete.title").into();
-                s.note(&tr!("workspaces.delete.note", name = name));
+                s.note(&ui_tr!("workspaces.delete.note", name = name));
                 s.note(tr!("workspaces.delete.stay"));
                 s.foot(Look::Main, tr!("workspaces.delete.do"), Act::Delete(stem.clone()));
                 s.foot(Look::Button, tr!("workspaces.delete.keep"), Act::Back);
@@ -216,14 +216,14 @@ impl App {
             }
             s.row(
                 ICONS[x.profile.icon].1,
-                &x.profile.name,
+                &bidi::name(&x.profile.name),
                 &detail,
                 Some(Act::Show(Page::Detail(x.stem.clone()))),
                 vec![Extra::button(tr!("workspaces.restore-dots"), Act::Prepare(x.stem.clone()))],
             );
         }
         if m.unreadable > 0 {
-            s.note(&trn!("workspaces.unreadable-files", m.unreadable));
+            s.note(&ui_trn!("workspaces.unreadable-files", m.unreadable));
         }
         if let Some(r) = &self.restoring {
             s.gap(6);
@@ -234,7 +234,7 @@ impl App {
         let detail = match (self.auto.rules.len(), self.auto.paused) {
             (0, _) => tr!("workspaces.rules.none").into(),
             (_, true) => tr!("workspaces.rules.paused").into(),
-            (n, false) => tr!("workspaces.rules.active", count = on, all = n),
+            (n, false) => ui_tr!("workspaces.rules.active", count = on, all = n),
         };
         s.gap(6);
         s.row("\u{e945}", tr!("rules.title"), &detail, Some(Act::Show(Page::Rules)), Vec::new());
@@ -245,7 +245,7 @@ impl App {
     fn detail_page(&self, m: &Manager, stem: &str, s: &mut Sheet<'_>) {
         let Some(p) = m.stored(stem) else { return };
         let of = || stem.to_owned();
-        s.title.clone_from(&p.name);
+        s.title = bidi::name(&p.name).into_owned();
         s.detail = summary(p);
         let icon = |(i, x): (usize, &(&str, &'static str, &'static str))| {
             Extra::symbol(i == p.icon, x.1, text::text(x.2), Act::Icon(of(), i))
@@ -329,7 +329,7 @@ impl App {
             "" => tr!("workspaces.space.unnamed").into(),
             // Windows numbers those that have no name.
             _ if name.is_empty() && self.is_unnamed(id) => label,
-            _ => tr!("workspaces.space.named", name = shown),
+            _ => ui_tr!("workspaces.space.named", name = shown),
         }
     }
 
@@ -349,21 +349,21 @@ impl App {
         s.title = tr!("workspaces.save.title").into();
         s.detail = tr!("workspaces.save.detail").into();
         s.head(tr!("common.name"));
-        s.row("\u{e70f}", name, tr!("common.click-to-change"), Some(Act::Name), Vec::new());
+        s.row("\u{e70f}", &bidi::name(name), tr!("common.click-to-change"), Some(Act::Name), Vec::new());
         s.head(tr!("workspaces.save.spaces"));
         let ticked = |id: u128| matches!(what, Scope::Spaces(ids) if ids.contains(&id));
         for d in self.layout.iter().flat_map(Layout::desktops) {
             let n = self.groups.iter().filter(|g| g.space == d.id).count();
-            let groups = trn!("count.groups", n);
+            let groups = ui_trn!("count.groups", n);
             let detail = if d.id == self.here() { tr!("workspaces.save.current", content = groups) } else { groups };
-            s.toggle(ticked(d.id), &self.space_label(d.id), &detail, Act::TickSpace(d.id));
+            s.toggle(ticked(d.id), &bidi::name(&self.space_label(d.id)), &detail, Act::TickSpace(d.id));
         }
         if !self.groups.is_empty() {
             s.head(tr!("workspaces.save.group"));
         }
         for (g, gr) in self.groups.iter().enumerate() {
             let on = *what == Scope::Group(gr.id);
-            s.toggle(on, &self.label(g), &trn!("count.windows", gr.tabs.len()), Act::TickGroup(gr.id));
+            s.toggle(on, &bidi::name(&self.label(g)), &ui_trn!("count.windows", gr.tabs.len()), Act::TickGroup(gr.id));
         }
         s.gap(6);
         s.note(tr!("workspaces.save.note"));
@@ -376,12 +376,12 @@ impl App {
     fn preview_page(&self, s: &mut Sheet<'_>) {
         let Some(d) = &self.draft else { return };
         let (t, o) = (d.plan.tally(), d.options);
-        s.title = tr!("workspaces.preview.title", name = d.profile.name);
+        s.title = ui_tr!("workspaces.preview.title", name = d.profile.name);
         s.detail = tr!("workspaces.preview.nothing-moved").into();
-        let mut parts = vec![trn!("workspaces.preview.open-already", t.reused)];
-        parts.extend((t.launched > 0).then(|| trn!("workspaces.preview.to-start", t.launched)));
-        parts.extend((t.missing > 0).then(|| trn!("workspaces.preview.missing", t.missing)));
-        parts.extend((t.spaces > 0).then(|| trn!("workspaces.preview.spaces", t.spaces)));
+        let mut parts = vec![ui_trn!("workspaces.preview.open-already", t.reused)];
+        parts.extend((t.launched > 0).then(|| ui_trn!("workspaces.preview.to-start", t.launched)));
+        parts.extend((t.missing > 0).then(|| ui_trn!("workspaces.preview.missing", t.missing)));
+        parts.extend((t.spaces > 0).then(|| ui_trn!("workspaces.preview.spaces", t.spaces)));
         s.head(&tr!("workspaces.preview.applications", list = text::list(&parts)));
         let allow = |f: &dyn Fn(&mut Options)| {
             let mut new = o;
@@ -414,7 +414,7 @@ impl App {
                         if !others.is_empty() {
                             after.push(Extra::button(tr!("workspaces.preview.another-window"), Act::Next(n, i)));
                         }
-                        ("\u{e73e}", tr!("workspaces.preview.open", window = short(&Win(*win).title())))
+                        ("\u{e73e}", ui_tr!("workspaces.preview.open", window = short(&Win(*win).title())))
                     }
                     Seat::Launch => {
                         after.push(Extra::toggle(
@@ -427,7 +427,7 @@ impl App {
                             "\u{e768}",
                             how.map_or_else(
                                 || tr!("workspaces.preview.not-found").into(),
-                                |h| tr!("workspaces.preview.will-start", application = end_of(&h.to_string())),
+                                |h| ui_tr!("workspaces.preview.will-start", application = end_of(&h.to_string())),
                             ),
                         )
                     }
@@ -463,13 +463,13 @@ impl App {
         s.title = match (r.name.is_empty(), r.over) {
             (true, false) => tr!("workspaces.progress.undoing").into(),
             (true, true) => tr!("workspaces.progress.undone").into(),
-            (false, false) => tr!("workspaces.progress.restoring", name = name),
-            (false, true) => tr!("workspaces.progress.restored", name = name),
+            (false, false) => ui_tr!("workspaces.progress.restoring", name = name),
+            (false, true) => ui_tr!("workspaces.progress.restored", name = name),
         };
         s.detail = match (r.over, bad) {
-            (false, _) => tr!("workspaces.progress.count", done = done, all = all),
+            (false, _) => ui_tr!("workspaces.progress.count", done = done, all = all),
             (true, 0) => tr!("workspaces.progress.all-in-place").into(),
-            (true, n) => trn!("workspaces.progress.problems", n),
+            (true, n) => ui_trn!("workspaces.progress.problems", n),
         };
         for l in &r.lines {
             s.report(l.ok, &l.text);

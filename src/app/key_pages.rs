@@ -134,11 +134,16 @@ impl App {
     }
 
     pub(super) fn use_title(&self, what: &Use) -> String {
+        let (title, arg) = self.command_title(what);
+        bidi::command(text::Direction::current(), title, arg.as_deref())
+    }
+
+    /// Keep the parts separate until a search entry or a visible label is needed.
+    fn command_title(&self, what: &Use) -> (&'static str, Option<String>) {
         match what {
-            Use::Command(Call { id, arg: None }) => title_of(id.get()).to_owned(),
-            Use::Command(Call { id, arg: Some(a) }) => format!("{}: {}", title_of(id.get()), self.arg_title(*id, a)),
-            Use::TabNumber(_) => tr!("shortcuts.tabs-by-number").into(),
-            Use::Gestures => tr!("shortcuts.gesture-hold").into(),
+            Use::Command(Call { id, arg }) => (title_of(id.get()), arg.as_ref().map(|a| self.arg_title(*id, a))),
+            Use::TabNumber(_) => (tr!("shortcuts.tabs-by-number"), None),
+            Use::Gestures => (tr!("shortcuts.gesture-hold"), None),
         }
     }
 
@@ -206,13 +211,13 @@ impl App {
         s.title = tr!("shortcuts.title").into();
         s.detail = match bad {
             _ if !self.settings.hotkeys => tr!("shortcuts.all-off").into(),
-            0 => trn!("shortcuts.in-use", n),
-            _ => trn!("shortcuts.given", n, bad = bad),
+            0 => ui_trn!("shortcuts.in-use", n),
+            _ => ui_trn!("shortcuts.given", n, bad = bad),
         };
         s.field(query, tr!("shortcuts.search"));
         let on = self.settings.hotkeys;
         s.toggle(on, tr!("shortcuts.toggle"), "", Act::Key(Change::On(!on)));
-        let wrong_ones = tr!("shortcuts.filter.problems", count = bad);
+        let wrong_ones = ui_tr!("shortcuts.filter.problems", count = bad);
         let choice = |o: Only, text: &str| Extra::toggle(only == o, text.to_owned(), Act::Key(Change::Only(o)));
         s.buttons(vec![
             choice(Only::All, tr!("shortcuts.filter.all")),
@@ -229,7 +234,7 @@ impl App {
             Only::Without => keys[i].is_empty(),
             Only::Wrong => wrong(i),
         };
-        let titles: Vec<String> = all.iter().map(|(_, u)| self.use_title(u)).collect();
+        let titles: Vec<_> = all.iter().map(|(_, u)| self.command_title(u)).collect();
         let searching = !query.trim().is_empty();
         let shown: Vec<usize> = if searching {
             let words = |i: usize| {
@@ -237,7 +242,13 @@ impl App {
                 let more = if let Use::Command(call) = u { call.id.get().words() } else { String::new() };
                 format!("{more} {} {} {}", c.title(), keys[i], keys[i].replace('+', " "))
             };
-            let entries: Vec<Entry> = titles.iter().enumerate().map(|(i, t)| Entry::new(t, &words(i))).collect();
+            let entries: Vec<Entry> = titles
+                .iter()
+                .enumerate()
+                .map(|(i, (title, arg))| {
+                    Entry::new(&bidi::command(text::Direction::Ltr, title, arg.as_deref()), &words(i))
+                })
+                .collect();
             search::find(query, &entries).into_iter().filter(fits).collect()
         } else {
             (0..all.len()).filter(fits).collect()
@@ -258,9 +269,9 @@ impl App {
                 _ => "",
             };
             let detail = trouble[i].as_ref().map_or(about, |t| t.1.as_str());
-            s.row(symbol(*category), &titles[i], detail, Some(edit(what.clone())), Vec::new())
-                .keys
-                .clone_from(&keys[i]);
+            let (title, arg) = &titles[i];
+            let label = bidi::command(text::Direction::current(), title, arg.as_deref());
+            s.row(symbol(*category), &label, detail, Some(edit(what.clone())), Vec::new()).keys.clone_from(&keys[i]);
         }
         s.foot(Look::Button, tr!("shortcuts.restore-defaults"), Act::Show(Page::KeysReset));
         s.foot(Look::Button, tr!("shortcuts.open-inputs"), Act::Show(Page::Inputs));
@@ -279,7 +290,13 @@ impl App {
             if old != new {
                 same = false;
                 let text = |k: Option<Shortcut>| k.map_or_else(|| "none".to_owned(), |k| k.to_string());
-                s.row(symbol(c.category), title_of(c), &format!("{} \u{2192} {}", text(old), text(new)), None, vec![]);
+                s.row(
+                    symbol(c.category),
+                    title_of(c),
+                    &format!("{} \u{2192} {}", bidi::technical(&text(old)), bidi::technical(&text(new))),
+                    None,
+                    vec![],
+                );
             }
         }
         s.note(if same { tr!("shortcuts.reset.nothing") } else { tr!("shortcuts.reset.note") });
@@ -309,7 +326,11 @@ impl App {
             s.note(tr!("shortcuts.one.nothing-happens"));
         } else {
             let text = self.keys_text(&d.what);
-            let text = if text.is_empty() { tr!("shortcuts.one.none").to_owned() } else { text };
+            let text = if text.is_empty() {
+                tr!("shortcuts.one.none").to_owned()
+            } else {
+                bidi::technical(&text).into_owned()
+            };
             s.row(KEYBOARD, &text, tr!("shortcuts.one.change"), Some(Act::Key(Change::Listen)), Vec::new());
             let trouble = now.and_then(|_| self.use_trouble(&d.what));
             if let Some((_, why)) = trouble.filter(|_| d.new.is_none()) {
@@ -328,7 +349,7 @@ impl App {
         }
         let usual = command.filter(|c| c.arg.is_none()).and_then(|c| Shortcut::parse(c.id.get().shortcut));
         if let Some(k) = usual.filter(|k| Some(*k) != now) {
-            more.push(Extra::button(tr!("shortcuts.one.default", keys = k), Act::Key(Change::Try(k))));
+            more.push(Extra::button(ui_tr!("shortcuts.one.default", keys = k), Act::Key(Change::Try(k))));
         }
         if !more.is_empty() {
             s.gap(4);
@@ -344,7 +365,7 @@ impl App {
 
     /// What the new keys would do, and the button that keeps them.
     fn verdict_lines(&self, k: Shortcut, v: &Verdict, s: &mut Sheet<'_>) {
-        s.head(&tr!("shortcuts.new.keys", keys = k));
+        s.head(&ui_tr!("shortcuts.new.keys", keys = k));
         match v {
             Verdict::Free => s.report(true, tr!("shortcuts.new.free")),
             Verdict::Same => s.report(true, tr!("shortcuts.new.same")),
@@ -354,13 +375,13 @@ impl App {
                     s.report(false, &tr!("shortcuts.new.taken-from", name = name));
                 }
             }
-            Verdict::Windows(why) => s.report(false, &tr!("shortcuts.new.windows-keeps", why = why)),
+            Verdict::Windows(why) => s.report(false, &ui_tr!("shortcuts.new.windows-keeps", why = why)),
             Verdict::Taken => {
                 s.report(false, tr!("shortcuts.new.other-program"));
             }
         }
         if let Some(c) = keyboard::altgr_char(k.key).filter(|_| k.ctrl && k.alt && !k.shift && !k.win) {
-            s.report(false, &tr!("shortcuts.new.typed", character = c));
+            s.report(false, &ui_tr!("shortcuts.new.typed", character = c));
         }
         if k.is_common() {
             s.report(false, tr!("shortcuts.new.often-used"));
@@ -383,7 +404,7 @@ impl App {
         let c = call.id.get();
         if call.arg.is_some() {
             if call.id == Id::RestoreWorkspace {
-                s.note(&tr!("shortcuts.only-moves", command = title_of(Id::PreviewWorkspace.get())));
+                s.note(&ui_tr!("shortcuts.only-moves", command = title_of(Id::PreviewWorkspace.get())));
             }
             return;
         }
@@ -401,7 +422,7 @@ impl App {
             let u = Use::Command(b.call.clone());
             let why = self.use_trouble(&u).map(|t| t.1).unwrap_or_default();
             let title = b.call.arg.as_ref().map_or_else(String::new, |a| self.arg_title(call.id, a));
-            s.row(symbol(c.category), &title, &why, Some(edit(u)), Vec::new()).keys = keys.to_string();
+            s.row(symbol(c.category), &bidi::name(&title), &why, Some(edit(u)), Vec::new()).keys = keys.to_string();
         }
         s.buttons(vec![Extra::button(text::of("shortcuts.choose", what), Act::Show(Page::Targets(call.id, None)))]);
     }
@@ -410,7 +431,7 @@ impl App {
     pub(super) fn targets(&self, id: Id) -> Vec<Offer> {
         match id.get().takes {
             Takes::Place => {
-                (1..=9).map(|n| Offer::new(tr!("shortcuts.target.tab-title", number = n), Arg::Place(n))).collect()
+                (1..=9).map(|n| Offer::new(ui_tr!("shortcuts.target.tab-title", number = n), Arg::Place(n))).collect()
             }
             Takes::Space => {
                 let all = self.layout.iter().flat_map(Layout::desktops);

@@ -121,8 +121,8 @@ impl SpaceOf {
         let (groups, wins) = (self.groups(), self.cards.iter().map(|c| c.tabs.len()).sum());
         match (groups, wins) {
             (_, 0) => tr!("mission-control.empty").into(),
-            (0, _) => trn!("count.windows", wins),
-            _ => text::list(&[trn!("count.groups", groups), trn!("count.windows", wins)]),
+            (0, _) => ui_trn!("count.windows", wins),
+            _ => text::list(&[ui_trn!("count.groups", groups), ui_trn!("count.windows", wins)]),
         }
     }
     fn groups(&self) -> usize {
@@ -508,7 +508,9 @@ impl Overview {
         let space = &self.space().name;
         let text = match self.focus {
             Focus::New => tr!("spaces.new").to_owned(),
-            Focus::Space => tr!("mission-control.spoken.space", space = space, content = self.space().count()),
+            Focus::Space => {
+                tr!("mission-control.spoken.space", space = bidi::name(space), content = self.space().count())
+            }
             Focus::Card(c, _) => {
                 let name = self
                     .space()
@@ -517,19 +519,26 @@ impl Overview {
                     .filter(|c| c.gid.is_some())
                     .map_or(tr!("mission-control.spoken.no-group"), |c| &c.name);
                 self.focused().map_or_else(String::new, |t| {
-                    let mut parts = vec![t.called().to_owned()];
+                    let mut parts = vec![bidi::name(t.called()).into_owned()];
                     parts.extend(t.pinned.then(|| tr!("tabs.spoken.pinned").to_owned()));
                     parts.extend(
                         self.chosen.contains(&t.win).then(|| tr!("mission-control.spoken.selected").to_owned()),
                     );
-                    parts.push(tr!("mission-control.spoken.place", application = t.app, group = name, space = space));
+                    parts.push(ui_tr!(
+                        "mission-control.spoken.place",
+                        application = t.app,
+                        group = name,
+                        space = space
+                    ));
                     text::list(&parts)
                 })
             }
             Focus::Hit(i) => match self.hits.get(i) {
                 None => tr!("common.nothing-found").to_owned(),
-                Some(&Hit::Space(s)) => tr!("mission-control.spoken.one-space", space = self.spaces[s].name),
-                Some(&h) => self.tile(h).map_or_else(String::new, |t| format!("{}, {}", t.called(), t.app)),
+                Some(&Hit::Space(s)) => ui_tr!("mission-control.spoken.one-space", space = self.spaces[s].name),
+                Some(&h) => self
+                    .tile(h)
+                    .map_or_else(String::new, |t| format!("{}, {}", bidi::name(t.called()), bidi::name(&t.app))),
             },
         };
         // SAFETY: zero-terminated text, alive during the call.
@@ -1015,7 +1024,7 @@ impl App {
         let name = self.layout.as_ref().and_then(|l| l.label(id)).unwrap_or_default();
         let Some(o) = self.overview.as_mut() else { return };
         if o.heading.replace(to).is_none() {
-            o.note = Some(tr!("mission-control.going-to", name = name));
+            o.note = Some(ui_tr!("mission-control.going-to", name = name));
             self.ask(move || Reply::Switched(id, Helper::switch(id)));
             self.redraw_overview();
         }
@@ -1120,7 +1129,7 @@ impl App {
             tr!("mission-control.not-on-screen")
         } else if doomed != Some(id) {
             o.doomed = Some(id);
-            o.note = Some(tr!("mission-control.delete-again", name = name));
+            o.note = Some(ui_tr!("mission-control.delete-again", name = name));
             return;
         } else {
             return self.ask(move || Reply::Removed(Helper::remove(&[id], here)));
@@ -1333,16 +1342,16 @@ impl App {
         let name = |id: u128| o.spaces.iter().find(|s| s.id == id).map_or("", |s| &s.name);
         let note = match drop {
             Some(Onto::Space(id)) if id == p.on => tr!("mission-control.drop.take-out").to_owned(),
-            Some(Onto::Space(id)) => tr!("mission-control.drop.move-to", space = name(id)),
+            Some(Onto::Space(id)) => ui_tr!("mission-control.drop.move-to", space = name(id)),
             Some(Onto::NewSpace) => tr!("mission-control.drop.move-to-new").to_owned(),
             Some(Onto::Slot(..)) => String::new(),
             Some(Onto::Card(c)) if matches!(p.load, Load::Group(_)) => {
-                tr!("mission-control.drop.join", window = shown.cards[c].name)
+                ui_tr!("mission-control.drop.join", window = shown.cards[c].name)
             }
             Some(Onto::Card(c)) if shown.cards[c].gid.is_some() => {
-                tr!("mission-control.drop.into", group = shown.cards[c].name)
+                ui_tr!("mission-control.drop.into", group = shown.cards[c].name)
             }
-            Some(Onto::Card(c)) => tr!("mission-control.drop.new-group", window = shown.cards[c].name),
+            Some(Onto::Card(c)) => ui_tr!("mission-control.drop.new-group", window = shown.cards[c].name),
             None => String::from(tr!("mission-control.drop.nowhere")),
         };
         if entered && matches!(spot, Spot::Space(i) if i != o.at) {
@@ -1386,14 +1395,14 @@ impl App {
         };
         let name = |id: u128| o.spaces.iter().find(|s| s.id == id).map_or("", |s| &s.name);
         let note = match drop {
-            Some(Onto::Space(id)) if here && id == shown.id => trn!("mission-control.drop.many.take-out", n),
-            Some(Onto::Space(id)) => trn!("mission-control.drop.many.move-to", n, space = name(id)),
-            Some(Onto::NewSpace) => trn!("mission-control.drop.many.move-to-new", n),
+            Some(Onto::Space(id)) if here && id == shown.id => ui_trn!("mission-control.drop.many.take-out", n),
+            Some(Onto::Space(id)) => ui_trn!("mission-control.drop.many.move-to", n, space = name(id)),
+            Some(Onto::NewSpace) => ui_trn!("mission-control.drop.many.move-to-new", n),
             Some(Onto::Card(c)) if shown.cards[c].gid.is_some() => {
-                trn!("mission-control.drop.many.into", n, group = shown.cards[c].name)
+                ui_trn!("mission-control.drop.many.into", n, group = shown.cards[c].name)
             }
-            Some(Onto::Card(c)) => trn!("mission-control.drop.many.new-group", n, window = shown.cards[c].name),
-            _ => trn!("mission-control.drop.many.nowhere", n),
+            Some(Onto::Card(c)) => ui_trn!("mission-control.drop.many.new-group", n, window = shown.cards[c].name),
+            _ => ui_trn!("mission-control.drop.many.nowhere", n),
         };
         if entered && matches!(spot, Spot::Space(i) if i != o.at) {
             self.arm_shared(Shared::Spring, SPRING_MS);
