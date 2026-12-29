@@ -62,6 +62,7 @@ capitals included.
 | Turkish | `tr one Türkçe` | dotted and dotless I, suffixes after names and numbers |
 | Italian | `it one Italiano` | articles, gender agreement and long labels |
 | Vietnamese | `vi same Tiếng Việt` | diacritics and short labels |
+| Indonesian | `id same Bahasa Indonesia` | invariant counts and concise action labels |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 

@@ -425,3 +425,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | Cạnh |
 | Draft | Bản nháp |
 | Complete | Hoàn tất |
+
+## Indonesian (id)
+
+| English | Bahasa Indonesia |
+|---|---|
+| Space | Ruang |
+| Workspace | Ruang kerja |
+| Group | Grup |
+| Tab | Tab |
+| Bar | Bilah tab |
+| Split view | Tampilan terbagi |
+| Pane | Panel |
+| Layout | Tata letak |
+| Command palette | Palet perintah |
+| Command | Perintah |
+| Switcher | Pengalih |
+| Preview | Pratinjau |
+| Rule | Aturan |
+| Restore | Pulihkan |
+| Guardian | Proses pengawas |
+| Independent Spaces | Ruang independen |
+| Spaces of the screens | Ruang per layar |
+| Pin | Sematkan |
+| Hidden bar | Bilah tersembunyi |
+| Hot corner | Sudut aktif |
+| Edge | Tepi |
+| Draft | Draf |
+| Complete | Lengkap |

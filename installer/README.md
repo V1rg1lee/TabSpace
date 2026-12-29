@@ -10,6 +10,7 @@ installer; the users of TabSpace need nothing.
 | `languages/ChineseSimplified.isl` | texts of Inno Setup in Simplified Chinese, from its folder of unofficial translations, tag `is-6_7_3`, unchanged |
 | `inno/ChineseTraditional.isl` | Traditional Chinese (Taiwan) for the standard pages, translated from [Default.isl](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Default.isl). The unofficial translation lacks messages required by 6.7.3. |
 | `inno/Vietnamese.isl` | [Vietnamese by Memecoder](https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Languages/Unofficial/Vietnamese.isl), with three wording corrections under the [Inno Setup License](inno/LICENSE.txt) |
+| `inno/Indonesian.isl` | [Indonesian by MozaikTM and Edward Tie](https://github.com/jrsoftware/issrc/blob/cbea1b6e3e14bf57f315abc1ef7b1af5c21bc744/Files/Languages/Unofficial/Indonesian.isl), adapted under the [Inno Setup License](inno/LICENSE.txt). The copy at `is-6_7_3` lacks 20 entries. |
 | `images/`, `make-images.ps1` | pictures of the wizard, drawn from the logo |
 
 ## Make it
