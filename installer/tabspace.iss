@@ -199,6 +199,92 @@ begin
   Result := not FileExists(Journal);
 end;
 
+{ Inno flips the wizard and its native option pages once, according to [LangOptions].
+  The uninstaller can ask for confirmation before its progress form exists. }
+function InstallerRTL: Boolean;
+begin
+  if IsUninstaller then
+    Result := ActiveLanguage = 'ar'
+  else
+    Result := WizardForm.RightToLeft;
+end;
+
+{ Only display copies receive Unicode isolates. Keep commands, paths and settings raw.
+  A value from the registry cannot close its own isolate or start another paragraph. }
+function Isolated(const Value: String; FirstStrong: Boolean): String;
+var
+  I, N: Integer;
+  C: Char;
+begin
+  Result := Value;
+  if (Value = '') or not InstallerRTL then
+    exit;
+  N := 0;
+  for I := 1 to Length(Value) do begin
+    C := Value[I];
+    case Ord(C) of
+      $061C, $200E, $200F, $202A..$202E, $2066..$206F: continue;
+      0..31, $007F..$009F, $2028, $2029: C := ' ';
+    end;
+    N := N + 1;
+    Result[N] := C;
+  end;
+  SetLength(Result, N);
+  if FirstStrong then
+    Result := #$2068 + Result + #$2069
+  else
+    Result := #$2066 + Result + #$2069;
+end;
+
+function DisplayPath(const Value: String): String;
+begin
+  Result := Isolated(Value, False);
+end;
+
+function LanguageNameAt(Index: Integer): String;
+begin
+  Result := Isolated(AppLanguages[2 * Index + 1], True);
+end;
+
+function InterfaceCaption(const Caption: String): String;
+begin
+  Result := Caption;
+  { The task page can be revisited, and its captions reused in the summary. }
+  if InstallerRTL and (Pos(#$2066, Caption) = 0) then begin
+    StringChangeEx(Result, 'Ctrl+Alt+Shift+Q', Isolated('Ctrl+Alt+Shift+Q', False), True);
+    StringChangeEx(Result, 'TabSpace', Isolated('TabSpace', False), True);
+    StringChangeEx(Result, 'Alt+Tab', Isolated('Alt+Tab', False), True);
+  end;
+end;
+
+{ The memo contains Inno's localized heading, indentation and the directory edit.
+  Preserve the heading and never change the edit itself. }
+function DirectoryMemo(const Memo: String): String;
+var
+  Folder: String;
+  Prefix: Integer;
+begin
+  Result := Memo;
+  if (Memo = '') or not InstallerRTL then
+    exit;
+  Folder := WizardForm.DirEdit.Text;
+  Prefix := Length(Memo) - Length(Folder);
+  if (Prefix >= 0) and (Copy(Memo, Prefix + 1, Length(Folder)) = Folder) then
+    Result := Copy(Memo, 1, Prefix) + DisplayPath(Folder);
+end;
+
+procedure LogIssue(const Prefix, Issue: String);
+var
+  Plain: String;
+begin
+  Plain := Issue;
+  if InstallerRTL then begin
+    StringChangeEx(Plain, #$2066, '', True);
+    StringChangeEx(Plain, #$2069, '', True);
+  end;
+  Log(Prefix + Plain);
+end;
+
 { Asks whichever TabSpace runs to put the windows back and to quit, by the same order as its menu. Never ends it by
   force. Gives what is wrong, or nothing: then no TabSpace runs, and no window waits to be put back. }
 function Stop(const Folder: String): String;
@@ -223,14 +309,14 @@ begin
       Sleep(250);
     end;
     if Alive(Mine, Other) then begin
-      Result := CustomMessage('NotStopped');
+      Result := InterfaceCaption(CustomMessage('NotStopped'));
       exit;
     end;
   end;
   if not Recovered(Folder) then
-    Result := FmtMessage(CustomMessage('NotRestored'), [AddBackslash(Folder) + 'restore-windows.cmd'])
+    Result := FmtMessage(InterfaceCaption(CustomMessage('NotRestored')), [DisplayPath(AddBackslash(Folder) + 'restore-windows.cmd')])
   else if (Other <> '') and not Recovered(ExtractFileDir(Other)) then
-    Result := FmtMessage(CustomMessage('NotRestored'), [AddBackslash(ExtractFileDir(Other)) + 'tabspace.exe']);
+    Result := FmtMessage(InterfaceCaption(CustomMessage('NotRestored')), [DisplayPath(AddBackslash(ExtractFileDir(Other)) + 'tabspace.exe')]);
 end;
 
 { ---- Installation ---- }
@@ -260,13 +346,18 @@ begin
   StringChangeEx(Mine, '_', '-', True);
   AppLanguages := StringSplit('{#AppLanguages}', ['|'], stAll);
   PresetPage := CreateInputOptionPage(wpSelectDir, CustomMessage('PresetTitle'), CustomMessage('PresetAbout'), '', True, False);
-  PresetPage.Add(CustomMessage('PresetStandard'));
-  PresetPage.Add(CustomMessage('PresetEnhanced'));
+  { Use the native wrapping radio buttons and leave extra room for Arabic marks. }
+  if InstallerRTL then
+    PresetPage.CheckListBox.MinItemHeight := ScaleY(30);
+  PresetPage.Add(InterfaceCaption(CustomMessage('PresetStandard')));
+  PresetPage.Add(InterfaceCaption(CustomMessage('PresetEnhanced')));
   PresetPage.SelectedValueIndex := 0;
   AppliedPreset := 0;
   LanguagePage := CreateInputOptionPage(PresetPage.ID, CustomMessage('LanguageTitle'), CustomMessage('LanguageAbout'), '', True, True);
+  if InstallerRTL then
+    LanguagePage.CheckListBox.MinItemHeight := ScaleY(26);
   for I := 0 to GetArrayLength(AppLanguages) div 2 - 1 do begin
-    LanguagePage.Add(AppLanguages[2 * I + 1]);
+    LanguagePage.Add(LanguageNameAt(I));
     { English comes first, and is taken when TabSpace does not speak the language of the installer. }
     if (I = 0) or (AppLanguages[2 * I] = Mine) then
       LanguagePage.SelectedValueIndex := I;
@@ -280,7 +371,16 @@ begin
 end;
 
 procedure CurPageChanged(CurPageID: Integer);
+var
+  I: Integer;
+  Caption: String;
 begin
+  if (CurPageID = wpSelectTasks) and InstallerRTL then
+    for I := 0 to WizardForm.TasksList.Items.Count - 1 do begin
+      Caption := WizardForm.TasksList.ItemCaption[I];
+      if Pos(#$2066, Caption) = 0 then
+        WizardForm.TasksList.ItemCaption[I] := InterfaceCaption(Caption);
+    end;
   { Only when the choice changed: what was ticked by hand is kept when going back and forth. }
   if (CurPageID = wpSelectTasks) and NoSettings and (AppliedPreset <> PresetPage.SelectedValueIndex) then begin
     AppliedPreset := PresetPage.SelectedValueIndex;
@@ -302,7 +402,7 @@ begin
   Result := '';
   if not FirstTime then begin
     if CompareText(RemoveBackslashUnlessRoot(Folder), RemoveBackslashUnlessRoot(InstalledIn)) <> 0 then
-      Result := FmtMessage(CustomMessage('FolderOther'), [InstalledIn]);
+      Result := FmtMessage(CustomMessage('FolderOther'), [DisplayPath(InstalledIn)]);
   end else if FileExists(AddBackslash(Folder) + 'tabspace.exe') then
     Result := CustomMessage('FolderPortable')
   else if Below(Folder, ExpandConstant('{commonpf64}')) or Below(Folder, ExpandConstant('{commonpf32}')) or Below(Folder, ExpandConstant('{win}')) then
@@ -339,19 +439,19 @@ function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoType
 var
   Running, Mine: String;
 begin
-  Result := MemoDirInfo;
+  Result := DirectoryMemo(MemoDirInfo);
   if MemoTasksInfo <> '' then
-    Result := Result + NewLine + NewLine + MemoTasksInfo;
+    Result := Result + NewLine + NewLine + InterfaceCaption(MemoTasksInfo);
   if not ShouldSkipPage(LanguagePage.ID) then
-    Result := Result + Part(CustomMessage('MemoLanguage'), AppLanguages[2 * LanguagePage.SelectedValueIndex + 1], NewLine, Space);
+    Result := Result + Part(CustomMessage('MemoLanguage'), LanguageNameAt(LanguagePage.SelectedValueIndex), NewLine, Space);
   Mine := AddBackslash(WizardDirValue) + 'tabspace.exe';
   Running := RunningProgram;
   if CompareText(Running, Mine) = 0 then
-    Result := Result + Part(CustomMessage('MemoRunning'), CustomMessage('MemoRunningText'), NewLine, Space)
+    Result := Result + Part(InterfaceCaption(CustomMessage('MemoRunning')), InterfaceCaption(CustomMessage('MemoRunningText')), NewLine, Space)
   else if Running <> '' then
-    Result := Result + Part(CustomMessage('MemoOther'), FmtMessage(CustomMessage('MemoOtherText'), [Running]), NewLine, Space);
+    Result := Result + Part(InterfaceCaption(CustomMessage('MemoOther')), FmtMessage(CustomMessage('MemoOtherText'), [DisplayPath(Running)]), NewLine, Space);
   if WizardIsTaskSelected('startup') and (StartupProgram <> '') and (CompareText(StartupProgram, '"' + Mine + '"') <> 0) then
-    Result := Result + Part(CustomMessage('MemoStartup'), FmtMessage(CustomMessage('MemoStartupText'), [StartupProgram]), NewLine, Space);
+    Result := Result + Part(CustomMessage('MemoStartup'), FmtMessage(CustomMessage('MemoStartupText'), [DisplayPath(StartupProgram)]), NewLine, Space);
 end;
 
 { The last moment before a file changes. A text here stops the installation, and is shown. }
@@ -361,7 +461,7 @@ begin
   if Result = '' then
     Result := Stop(WizardDirValue);
   if Result <> '' then
-    Log('Not installed: ' + Result);
+    LogIssue('Not installed: ', Result);
 end;
 
 { The first settings, in the file of TabSpace itself. It holds only what differs: TabSpace gives the rest its usual value,
@@ -429,14 +529,14 @@ begin
     { Nothing is removed before every window is back: the guardian, the journal and the recovery file are still there. }
     Wrong := Stop(ExpandConstant('{app}'));
     while Wrong <> '' do begin
-      Log('Not uninstalled: ' + Wrong);
+      LogIssue('Not uninstalled: ', Wrong);
       if SuppressibleMsgBox(Wrong, mbError, MB_RETRYCANCEL, IDCANCEL) <> IDRETRY then
         Abort;
       Wrong := Stop(ExpandConstant('{app}'));
     end;
     RemoveSettings := ExpandConstant('{param:REMOVESETTINGS|no}') = 'yes';
     if DirExists(State) and not RemoveSettings then
-      RemoveSettings := SuppressibleMsgBox(FmtMessage(CustomMessage('UninstallSettings'), [State]), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES;
+      RemoveSettings := SuppressibleMsgBox(FmtMessage(CustomMessage('UninstallSettings'), [DisplayPath(State)]), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES;
   end else if CurUninstallStep = usUninstall then begin
     if CompareText(StartupProgram, '"' + ExpandConstant('{app}\tabspace.exe') + '"') = 0 then
       RegDeleteValue(HKCU, RunKey, 'TabSpace');

@@ -32,6 +32,12 @@ The first implementation covers the append-only fields in the palette, Mission C
 - Search entries, command arguments, editable names, files and CLI output use the original data. The command palette and shortcut settings display command titles separately from their targets. Console output and shared diagnostic strings remain outside this UI formatting layer.
 - Noninteractive tests cover mixed input, embedded controls, plural selection, wrapped lines and UTF-16 limits. Verify native menu, GDI ellipsis, notification and screen reader behavior on Windows before shipping. Include long paths with Arabic folders, punctuation, shortcuts, emoji and titles containing overrides.
 
+## Installer geometry and mixed text
+
+[Setup](../../installer/tabspace.iss) now uses Inno's native RTL layout for both option pages. In RTL mode it reserves extra height for text, isolates technical terms in preset captions, and isolates native language names in the list and the review. Displayed paths and startup commands are isolated separately from the original values. [The compilation check](../../tests/installer-rtl.ps1) changes the direction of English in a temporary wrapper. It does not enable Arabic.
+
+Still required for Arabic: fix the upstream `InvalidPath` message described below, register the language with its translated custom messages, and inspect installation and removal on a disposable Windows machine. Check mixed names, keyboard focus, multiline presets, task selection after going back, long drive and UNC paths, and recovery errors at several DPI settings.
+
 ## Baseline findings at `e31dd45`
 
 | Area | Evidence and failure | Required change |
