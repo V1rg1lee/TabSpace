@@ -1,0 +1,2637 @@
+# हिन्दी. How to translate: TRANSLATING.md
+@format = 1
+@code = hi
+@name = हिन्दी
+@plural = zero-one
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = पीछे
+# Cancel
+common.cancel = रद्द करें
+# Enter or click to change it
+common.click-to-change = बदलने के लिए Enter दबाएँ या क्लिक करें
+# Close
+common.close = बंद करें
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = नाम
+# None
+common.none = कोई नहीं
+# Nothing found
+common.nothing-found = कुछ नहीं मिला
+# Nothing matches.
+common.nothing-matches = कोई मेल नहीं मिला।
+# Off
+common.off = बंद
+# Open an application first if it is not in the list.
+common.open-first = अगर ऐप सूची में नहीं है, तो पहले उसे खोलें।
+# off
+common.spoken.off = बंद
+# on
+common.spoken.on = चालू
+# There is none.
+common.there-is-none = कोई नहीं है।
+# Try again
+common.try-again = फिर कोशिश करें
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = प्रोग्राम चुनें…
+# Add open windows…
+menu.add-open-windows = खुली विंडो जोड़ें…
+# Allow {application} again
+menu.allow-again = {application} को फिर से समूह में शामिल करने दें
+# Animations
+menu.animations = ऐनिमेशन
+# At startup, send groups back to their Space
+menu.back-to-spaces = शुरू होने पर समूहों को उनके स्पेस में वापस भेजें
+# Tab bars
+menu.bars = टैब बार
+# Close several windows
+menu.close-several = कई विंडो बंद करें
+# The tabs above
+menu.close.above = ऊपर के टैब
+# The tabs below
+menu.close.below = नीचे के टैब
+# The tabs to the left
+menu.close.left = बाईं ओर के टैब
+# The other tabs
+menu.close.others = बाकी टैब
+# The tabs to the right
+menu.close.right = दाईं ओर के टैब
+# Excluded applications
+menu.excluded = शामिल न किए जाने वाले ऐप
+# None. Right-click a tab to add one.
+menu.excluded-none = अभी कोई ऐप नहीं है। जोड़ने के लिए किसी टैब पर राइट-क्लिक करें।
+# Go with a group moved to another Space
+menu.follow-group = समूह दूसरे स्पेस में जाने पर उसके साथ जाएँ
+# Add windows to the group…
+menu.group.add-windows = समूह में विंडो जोड़ें…
+# Dissolve the group
+menu.group.dissolve = समूह भंग करें
+# Look of the group
+menu.group.look = समूह का रूप
+# Merge the group into
+menu.group.merge = समूह को इसमें मिलाएँ
+# Name the group…
+menu.group.name = समूह को नाम दें…
+# Keep the group on top
+menu.group.on-top = समूह को हमेशा ऊपर रखें
+# Open in the group
+menu.group.open-in = समूह में खोलें
+# Rename the group…
+menu.group.rename = समूह का नाम बदलें…
+# Sort the tabs
+menu.group.sort = टैब क्रम से लगाएँ
+# Move the group to Space
+menu.group.to-space = समूह को इस स्पेस में ले जाएँ
+# Corners, edges and gestures…
+menu.inputs = कोने, किनारे और जेस्चर…
+# Switcher and Windows…
+menu.integration = स्विचर और Windows…
+# Language…
+menu.language = भाषा…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = नया समूह
+# New group with other windows…
+menu.move.new-group-with = दूसरी विंडो के साथ समूह बनाएँ…
+# New Space
+menu.move.new-space = नया स्पेस
+# Space
+menu.move.space = स्पेस
+# Never group {application}
+menu.never-group = {application} की विंडो कभी समूह में न जोड़ें
+# New group…
+menu.new-group = नया समूह…
+# Virtual desktops do not respond
+menu.no-answer = वर्चुअल डेस्कटॉप जवाब नहीं दे रहे हैं
+# One button in the taskbar
+menu.one-taskbar-button = टास्कबार पर एक बटन
+# Open a new window of
+menu.open-new-window-of = इस ऐप की नई विंडो खोलें
+# Pause the automatic rules
+menu.pause-rules = अपने आप लागू होने वाले नियम रोकें
+# Preview tabs under the pointer
+menu.previews = टैब पर पॉइंटर रखने पर पूर्वावलोकन दिखाएँ
+# Restore everything and quit
+menu.quit = सब कुछ बहाल करके बाहर निकलें
+# At startup, restore groups
+menu.regroup = शुरू होने पर समूह बहाल करें
+# With the same applications
+menu.regroup.applications = उन्हीं ऐप के साथ
+# Never
+menu.regroup.never = कभी नहीं
+# Only if the windows are still open
+menu.regroup.same-windows = सिर्फ़ तब जब वही विंडो खुली हों
+# Restore the last dissolved group
+menu.restore-dissolved = पिछला भंग किया गया समूह बहाल करें
+# Automatic rules…
+menu.rules = अपने आप लागू होने वाले नियम…
+# Spaces of the screens…
+menu.screen-spaces = हर स्क्रीन के अलग स्पेस…
+# On the screen of the active window
+menu.screen.active = सक्रिय विंडो वाली स्क्रीन पर
+# On the screen of the pointer
+menu.screen.pointer = पॉइंटर वाली स्क्रीन पर
+# Keyboard shortcuts…
+menu.shortcuts = कीबोर्ड शॉर्टकट…
+# Show every window of the Spaces
+menu.show-every-window = सभी स्पेस की हर विंडो दिखाएँ
+# Spaces…
+menu.spaces = स्पेस…
+# Spaces
+menu.spaces-options = स्पेस
+# Split view
+menu.split = विभाजित दृश्य
+# Side by side
+menu.split.across = साथ-साथ
+# Side by side with
+menu.split.across-with = इसके साथ दिखाएँ
+# Show one tab at a time
+menu.split.close = एक बार में एक टैब दिखाएँ
+# One above the other
+menu.split.down = ऊपर-नीचे
+# Same size for all
+menu.split.equal = सभी का आकार बराबर करें
+# Expand the pane in use
+menu.split.expand = सक्रिय फलक बड़ा करें
+# Hide this pane
+menu.split.hide-pane = यह फलक छिपाएँ
+# Show another tab beside
+menu.split.show-beside = साथ में एक और टैब दिखाएँ
+# Show this tab too
+menu.split.show-too = यह टैब भी दिखाएँ
+# Swap the panes
+menu.split.swap = फलकों की जगह आपस में बदलें
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[one] = {n} टैब साथ-साथ दिखाएँ
+menu.split.these-across[other] = {n} टैब साथ-साथ दिखाएँ
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[one] = {n} टैब ऊपर-नीचे दिखाएँ
+menu.split.these-down[other] = {n} टैब ऊपर-नीचे दिखाएँ
+# With {tab}:
+menu.split.with = {tab} के साथ:
+# Start with Windows
+menu.startup = Windows के साथ शुरू करें
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Windows की सेटिंग्स में अपने आप शुरू होना बंद है
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows ने स्टार्टअप ऐप बदलने की अनुमति नहीं दी।
+# Stop waiting for missing windows
+menu.stop-waiting = न मिली विंडो का इंतज़ार बंद करें
+# Switcher…
+menu.switcher = स्विचर…
+# Close this window
+# Close these {n} windows
+menu.tab.close[one] = {n} विंडो बंद करें
+menu.tab.close[other] = {n} विंडो बंद करें
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[one] = {n} विंडो अलग करें
+menu.tab.detach[other] = {n} विंडो अलग करें
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[one] = {n} टैब यहाँ ले जाएँ
+menu.tab.move-to[other] = {n} टैब यहाँ ले जाएँ
+# Name this tab…
+menu.tab.name = इस टैब को नाम दें…
+# Show the title of the window again
+menu.tab.own-title = विंडो का शीर्षक फिर दिखाएँ
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[one] = {n} टैब पिन करें
+menu.tab.pin[other] = {n} टैब पिन करें
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[one] = {n} टैब अनपिन करें
+menu.tab.unpin[other] = {n} टैब अनपिन करें
+# All the tabs of {application}
+menu.tabs-of = {application} के सभी टैब
+# Theme
+menu.theme = थीम
+# Dark
+menu.theme.dark = गहरी
+# Light
+menu.theme.light = हल्की
+# Same as Windows
+menu.theme.system = Windows जैसी
+# this application
+menu.this-application = यह ऐप
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = कीबोर्ड शॉर्टकट इस्तेमाल करें
+# Applications of the workspaces
+menu.workspace-applications = वर्कस्पेस के ऐप
+# Workspaces…
+menu.workspaces = वर्कस्पेस…
+# After the last tab, go to the first
+menu.wrap = आखिरी टैब के बाद पहले पर जाएँ
+
+# Look of the tab bars.
+# Color
+look.color = रंग
+# None
+look.color.none = कोई रंग नहीं
+# Close button
+look.cross = बंद करने का बटन
+# On the active tab and under the pointer
+look.cross.active = सक्रिय टैब और पॉइंटर के नीचे वाले टैब पर
+# Under the pointer only
+look.cross.hover = सिर्फ़ पॉइंटर के नीचे
+# Never
+look.cross.never = कभी नहीं
+# Hide the bar
+look.hide = टैब बार छिपाएँ
+# Hide until the pointer comes
+look.hide-until-pointer = पॉइंटर आने तक छिपाएँ
+# Until the pointer comes
+look.hide.always = पॉइंटर आने तक
+# Never
+look.hide.never = कभी नहीं
+# Icon
+look.icon = आइकन
+# The application in front
+look.icon.active = सबसे आगे वाला ऐप
+# Choose a file…
+look.icon.file = फ़ाइल चुनें…
+# None
+look.icon.none = कोई आइकन नहीं
+# Same as the other bars
+look.same = बाकी टैब बार जैसा
+# Place of the bar
+look.side = टैब बार की जगह
+# At the bottom
+look.side.bottom = नीचे
+# On the left
+look.side.left = बाईं ओर
+# On the right
+look.side.right = दाईं ओर
+# On top
+look.side.top = ऊपर
+# Size of the bar
+look.size = टैब बार का आकार
+# Compact
+look.size.compact = कॉम्पैक्ट
+# Icons only
+look.size.icons = सिर्फ़ आइकन
+# Normal
+look.size.normal = सामान्य
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = अगला टैब
+# Goes to the tab on the right, or below.
+command.tabs.next.about = दाईं ओर या नीचे वाले टैब पर जाएँ।
+# switch forward
+command.tabs.next.words = बदलें आगे
+# Previous tab
+command.tabs.previous.title = पिछला टैब
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = बाईं ओर या ऊपर वाले टैब पर जाएँ।
+# switch back
+command.tabs.previous.words = बदलें पीछे
+# Last used tab
+command.tabs.last-used.title = पिछली बार इस्तेमाल किया गया टैब
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = इससे पहले इस्तेमाल किए गए टैब पर लौटें।
+# recent toggle
+command.tabs.last-used.words = हालिया बदलें
+# Go to tab number
+command.tabs.go-to.title = नंबर से टैब पर जाएँ
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = इस समूह में टैब के क्रमांक से उस पर जाएँ।
+# index position
+command.tabs.go-to.words = क्रमांक स्थिति
+# Go to a tab
+command.tabs.activate.title = टैब पर जाएँ
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = किसी भी स्पेस के किसी भी समूह में टैब पर जाएँ।
+# find window switch
+command.tabs.activate.words = खोजें विंडो बदलें
+# Move the tab right
+command.tabs.move-right.title = टैब दाईं ओर ले जाएँ
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = इस टैब और अगले टैब की जगह आपस में बदलें।
+# reorder down
+command.tabs.move-right.words = क्रम नीचे
+# Move the tab left
+command.tabs.move-left.title = टैब बाईं ओर ले जाएँ
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = इस टैब और पिछले टैब की जगह आपस में बदलें।
+# reorder up
+command.tabs.move-left.words = क्रम ऊपर
+# List the tabs
+command.tabs.show-list.title = टैब की सूची
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = इस समूह के टैब की सूची खोलें।
+# menu all
+command.tabs.show-list.words = मेनू सभी
+# Menu of the tab
+command.tabs.show-menu.title = टैब का मेनू
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = सक्रिय टैब का मेनू खोलें।
+# context
+command.tabs.show-menu.words = संदर्भ राइट क्लिक
+# Name the tab
+command.tabs.rename.title = टैब को नाम दें
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = विंडो का शीर्षक बदले बिना टैब को अलग नाम दें।
+# title label rename
+command.tabs.rename.words = शीर्षक लेबल नाम बदलें
+# Pin or unpin the tab
+command.tabs.pin.title = टैब पिन या अनपिन करें
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = पिन किया गया टैब शुरू में रहता है और सिर्फ़ उसका आइकन दिखता है।
+# keep unpin
+command.tabs.pin.words = रखें अनपिन
+# Color the tab
+command.tabs.color.title = टैब का रंग चुनें
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = इस टैब या चुने गए टैब को रंग दें।
+# tint
+command.tabs.color.words = रंगत
+# Sort the tabs
+command.tabs.sort.title = टैब क्रम से लगाएँ
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = इस समूह के टैब एक बार क्रम से लगाएँ। पिन किए गए टैब शुरू में ही रहेंगे।
+# order arrange
+command.tabs.sort.words = क्रम सजाएँ
+# New group with the chosen tabs
+command.tabs.new-group.title = चुने गए टैब का नया समूह बनाएँ
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = चुने गए सभी टैब को एक साथ इस समूह से अलग करें।
+# split selected extract
+command.tabs.new-group.words = बाँटें चयन निकालें
+# Move the tab to a group
+command.tabs.move-to-group.title = टैब को समूह में ले जाएँ
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = इस टैब या चुने गए टैब को इसी स्पेस के दूसरे समूह में ले जाएँ।
+# transfer send selected
+command.tabs.move-to-group.words = भेजें स्थानांतरित चयन
+# Move the tab to a Space
+command.tabs.move-to-space.title = टैब को स्पेस में ले जाएँ
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = इस टैब या चुने गए टैब को दूसरे स्पेस में ले जाएँ।
+# transfer send selected desktop
+command.tabs.move-to-space.words = भेजें स्थानांतरित चयन डेस्कटॉप
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = टैब को नए स्पेस में ले जाएँ
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = स्पेस बनाएँ और इस टैब या चुने गए टैब को वहाँ ले जाएँ।
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = भेजें स्थानांतरित चयन डेस्कटॉप बनाएँ
+# Detach the tab
+command.tabs.detach.title = टैब अलग करें
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = इस टैब या चुने गए टैब को फिर से अलग विंडो बनाएँ।
+# ungroup remove selected
+command.tabs.detach.words = समूह हटाएँ चयन
+# Close the window
+command.tabs.close.title = विंडो बंद करें
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = ऐप से यह विंडो बंद करने को कहें। ऐप बदलाव सहेजने के लिए पूछ सकता है।
+# exit
+command.tabs.close.words = बाहर निकलें
+# Close the chosen tabs
+command.tabs.close-selected.title = चुने गए टैब बंद करें
+# Asks each chosen window to close.
+command.tabs.close-selected.about = हर चुनी हुई विंडो को बंद करने का अनुरोध भेजें।
+# exit
+command.tabs.close-selected.words = बाहर निकलें
+# Close the other tabs
+command.tabs.close-others.title = बाकी टैब बंद करें
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = पिन किए गए टैब छोड़कर समूह की बाकी सभी विंडो को बंद करने का अनुरोध भेजें।
+# exit only
+command.tabs.close-others.words = बाहर निकलें सिर्फ़
+# New group
+command.groups.new.title = नया समूह
+# Opens the list of the windows that can be put together.
+command.groups.new.about = उन विंडो की सूची खोलें जिन्हें एक समूह में रखा जा सकता है।
+# create merge windows picker
+command.groups.new.words = बनाएँ मिलाएँ विंडो चुनें
+# Go to a group
+command.groups.activate.title = समूह पर जाएँ
+# Brings a group to the front, in any Space.
+command.groups.activate.about = किसी भी स्पेस के समूह को सामने लाएँ।
+# switch find
+command.groups.activate.words = बदलें खोजें
+# Go to the last group
+command.groups.last-used.title = पिछले इस्तेमाल किए गए समूह पर लौटें
+# Goes back to the group in use before this one.
+command.groups.last-used.about = इससे पहले इस्तेमाल किए गए समूह पर लौटें।
+# previous recent back toggle
+command.groups.last-used.words = पिछला हालिया वापस बदलें
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = इस समूह के लिए एक बटन या हर विंडो के लिए अलग बटन
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = बाकी सेटिंग्स चाहे जो हों, यह बदलाव सिर्फ़ इस समूह पर लागू होगा।
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer मिलाएँ
+# Next group
+command.switcher.next-group.title = अगला समूह
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = हमेशा एक ही क्रम में एक समूह से दूसरे पर जाएँ।
+# cycle forward
+command.switcher.next-group.words = क्रम आगे
+# Previous group
+command.switcher.previous-group.title = पिछला समूह
+# Goes through the groups the other way.
+command.switcher.previous-group.about = समूहों में उलटे क्रम में जाएँ।
+# cycle back
+command.switcher.previous-group.words = क्रम पीछे
+# Add windows to the group
+command.groups.add-windows.title = समूह में विंडो जोड़ें
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = उन विंडो की सूची खोलें जिन्हें इस समूह में जोड़ा जा सकता है।
+# picker
+command.groups.add-windows.words = चुनें
+# Open an application in the group
+command.groups.open-application.title = समूह में ऐप खोलें
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = ऐप खोलें और उसकी विंडो को समूह में टैब बनाएँ।
+# launch start new plus
+command.groups.open-application.words = शुरू चलाएँ नया जोड़ें
+# Name the group
+command.groups.rename.title = समूह को नाम दें
+# Gives this group a name.
+command.groups.rename.about = इस समूह का नाम तय करें।
+# title label rename
+command.groups.rename.words = शीर्षक लेबल नाम बदलें
+# Merge the group into another
+command.groups.merge.title = समूह को दूसरे समूह में मिलाएँ
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = इस समूह के सभी टैब इसी स्पेस के दूसरे समूह में ले जाएँ।
+# join combine
+command.groups.merge.words = जोड़ें मिलाएँ
+# Move the group to a Space
+command.groups.move-to-space.title = समूह को स्पेस में ले जाएँ
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = पूरा समूह दूसरे स्पेस में ले जाएँ। अगर कोई विंडो नहीं जा सकी, तो सभी वापस आ जाएँगी।
+# transfer send desktop
+command.groups.move-to-space.words = भेजें स्थानांतरित डेस्कटॉप
+# Move the group to a new Space
+command.groups.move-to-new-space.title = समूह को नए स्पेस में ले जाएँ
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = स्पेस बनाएँ और इस समूह को वहाँ ले जाएँ।
+# transfer send desktop create
+command.groups.move-to-new-space.words = भेजें स्थानांतरित डेस्कटॉप बनाएँ
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = समूह को हमेशा ऊपर रखना चालू या बंद करें
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = समूह को दूसरे ऐप की विंडो के ऊपर रखें।
+# always pin above topmost
+command.groups.toggle-topmost.words = हमेशा पिन ऊपर सबसे आगे
+# Color the group
+command.groups.color.title = समूह का रंग चुनें
+# Gives a color to this group.
+command.groups.color.about = इस समूह को रंग दें।
+# tint
+command.groups.color.words = रंगत
+# Icon of the group
+command.groups.set-icon.title = समूह का आइकन
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = टैब बार, स्विचर, Mission Control, कमांड पैलेट और टास्कबार में दिखता है।
+# picture emblem logo
+command.groups.set-icon.words = चित्र चिह्न लोगो
+# Dissolve the group
+command.groups.dissolve.title = समूह भंग करें
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = हर टैब फिर से अलग विंडो बन जाएगा। कोई विंडो बंद नहीं होगी।
+# ungroup separate
+command.groups.dissolve.words = समूह तोड़ें अलग
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = पिछला भंग किया गया समूह बहाल करें
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = अभी भी खुली विंडो को फिर से समूह में जोड़ें।
+# undo reform
+command.groups.restore-dissolved.words = पूर्ववत फिर बनाएँ
+# Show two tabs side by side
+command.layout.split-left-right.title = दो टैब साथ-साथ दिखाएँ
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = सक्रिय टैब बाईं ओर और पिछली बार इस्तेमाल किया गया टैब दाईं ओर दिखाएँ या चुने गए टैब दिखाएँ।
+# split view pane columns vertical tile
+command.layout.split-left-right.words = विभाजित दृश्य फलक कॉलम लंबवत टाइल
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = दो टैब ऊपर-नीचे दिखाएँ
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = सक्रिय टैब ऊपर और पिछली बार इस्तेमाल किया गया टैब नीचे दिखाएँ या चुने गए टैब दिखाएँ।
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = विभाजित दृश्य फलक पंक्ति क्षैतिज टाइल
+# Show another tab beside
+command.layout.add-pane.title = साथ में एक और टैब दिखाएँ
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = दिख रहे टैब के साथ दिखाने के लिए एक और टैब चुनें।
+# split view pane companion second
+command.layout.add-pane.words = विभाजित दृश्य फलक साथी दूसरा
+# Hide this pane
+command.layout.remove-pane.title = यह फलक छिपाएँ
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = टैब समूह में रहेगा और बाकी टैब उसकी जगह ले लेंगे।
+# split view remove
+command.layout.remove-pane.words = विभाजित दृश्य हटाएँ
+# Show one tab at a time
+command.layout.close-split.title = एक बार में एक टैब दिखाएँ
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = विभाजित दृश्य बंद करें। सभी टैब समूह में रहेंगे।
+# split view pane end single unsplit
+command.layout.close-split.words = विभाजित दृश्य फलक समाप्त एकल जोड़ें
+# Swap the panes
+command.layout.swap-panes.title = फलकों की जगह आपस में बदलें
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = सक्रिय फलक और अगले फलक की जगह आपस में बदलें।
+# split view exchange
+command.layout.swap-panes.words = विभाजित दृश्य अदला बदली
+# Give the panes the same size
+command.layout.equalize.title = फलकों का आकार बराबर करें
+# As a double click on a separator does.
+command.layout.equalize.about = वही काम करें जो विभाजक पर डबल-क्लिक करने से होता है।
+# split view equal balance half
+command.layout.equalize.words = विभाजित दृश्य बराबर संतुलन आधा
+# Turn the split view
+command.layout.rotate.title = विभाजन की दिशा बदलें
+# From side by side to one above the other, and back.
+command.layout.rotate.about = साथ-साथ रखे टैब को ऊपर-नीचे दिखाएँ और इसके उलट।
+# pane orientation direction flip
+command.layout.rotate.words = फलक दिशा घुमाएँ पलटें
+# Next pane
+command.layout.focus-next.title = अगला फलक
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = कीबोर्ड का फ़ोकस अगले दिखाई देने वाले टैब पर ले जाएँ।
+# split view focus switch
+command.layout.focus-next.words = विभाजित दृश्य फ़ोकस बदलें
+# Previous pane
+command.layout.focus-previous.title = पिछला फलक
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = कीबोर्ड का फ़ोकस पिछले दिखाई देने वाले टैब पर ले जाएँ।
+# split view focus switch
+command.layout.focus-previous.words = विभाजित दृश्य फ़ोकस बदलें
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = फलक बड़ा करें या विभाजित दृश्य बहाल करें
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = कुछ देर के लिए सक्रिय फलक को पूरे समूह में फैलाएँ।
+# zoom full maximize focus
+command.layout.toggle-expanded.words = ज़ूम पूरा बड़ा फ़ोकस
+# Next Space
+command.spaces.next.title = अगला स्पेस
+# Goes to the Space on the right.
+command.spaces.next.about = दाईं ओर के स्पेस में जाएँ।
+# desktop virtual switch
+command.spaces.next.words = डेस्कटॉप वर्चुअल बदलें
+# Previous Space
+command.spaces.previous.title = पिछला स्पेस
+# Goes to the Space on the left.
+command.spaces.previous.about = बाईं ओर के स्पेस में जाएँ।
+# desktop virtual switch
+command.spaces.previous.words = डेस्कटॉप वर्चुअल बदलें
+# Go to a Space
+command.spaces.switch.title = स्पेस में जाएँ
+# Goes to one Space.
+command.spaces.switch.about = किसी एक स्पेस में जाएँ।
+# desktop virtual
+command.spaces.switch.words = डेस्कटॉप वर्चुअल
+# New Space
+command.spaces.create.title = नया स्पेस
+# Creates a Space and goes there.
+command.spaces.create.about = स्पेस बनाएँ और उसमें जाएँ।
+# desktop virtual add
+command.spaces.create.words = डेस्कटॉप वर्चुअल जोड़ें
+# Navigate the Spaces
+command.spaces.navigator.title = स्पेस चुनें
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = स्पेस और उनके समूहों की छोटी सूची खोलें।
+# desktop virtual list
+command.spaces.navigator.words = डेस्कटॉप वर्चुअल सूची
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = हर स्क्रीन को अलग स्पेस दें
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = हर स्क्रीन पर स्पेस अलग से बदलता है। Windows के वर्चुअल डेस्कटॉप वैसे ही रहते हैं।
+# independent monitor display
+command.screen-spaces.enable.words = स्वतंत्र मॉनिटर डिस्प्ले
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = हर स्क्रीन के अलग स्पेस बंद करें
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = सभी विंडो लौट आएँगी। TabSpace को स्पेस और उनमें रखी चीज़ें याद रहेंगी।
+# independent monitor display native
+command.screen-spaces.disable.words = स्वतंत्र मॉनिटर डिस्प्ले मूल
+# Next Space of the screen
+command.screen-spaces.next.title = स्क्रीन का अगला स्पेस
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = सिर्फ़ इसी स्क्रीन का स्पेस बदलेगा, जब तक स्क्रीन आपस में जुड़ी न हों।
+# independent monitor display switch right
+command.screen-spaces.next.words = स्वतंत्र मॉनिटर डिस्प्ले बदलें दायाँ
+# Previous Space of the screen
+command.screen-spaces.previous.title = स्क्रीन का पिछला स्पेस
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = सिर्फ़ इसी स्क्रीन का स्पेस बदलेगा, जब तक स्क्रीन आपस में जुड़ी न हों।
+# independent monitor display switch left
+command.screen-spaces.previous.words = स्वतंत्र मॉनिटर डिस्प्ले बदलें बायाँ
+# Go to a Space of a screen
+command.screen-spaces.switch.title = स्क्रीन के स्पेस में जाएँ
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = स्पेस अपनी स्क्रीन पर दिखेगा। बाकी स्क्रीन नहीं बदलेंगी।
+# independent monitor display
+command.screen-spaces.switch.words = स्वतंत्र मॉनिटर डिस्प्ले
+# New Space on the screen
+command.screen-spaces.create.title = स्क्रीन पर नया स्पेस
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = इस स्क्रीन पर स्पेस जोड़ें और उसे दिखाएँ।
+# independent monitor display add
+command.screen-spaces.create.words = स्वतंत्र मॉनिटर डिस्प्ले जोड़ें
+# Name the Space of the screen
+command.screen-spaces.rename.title = स्क्रीन के स्पेस को नाम दें
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = इस स्क्रीन पर दिख रहे स्पेस को नाम दें।
+# independent monitor display title label
+command.screen-spaces.rename.words = स्वतंत्र मॉनिटर डिस्प्ले शीर्षक लेबल
+# Remove a Space of a screen
+command.screen-spaces.remove.title = स्क्रीन का स्पेस हटाएँ
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = सिर्फ़ खाली स्पेस हटाया जा सकता है। हर स्क्रीन पर कम से कम एक स्पेस रहना चाहिए।
+# independent monitor display delete close
+command.screen-spaces.remove.words = स्वतंत्र मॉनिटर डिस्प्ले हटाएँ बंद
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = स्क्रीन का स्पेस दाईं ओर ले जाएँ
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = इस स्क्रीन पर दिख रहे स्पेस और अगले स्पेस की जगह आपस में बदलें।
+# independent monitor display reorder
+command.screen-spaces.move-right.words = स्वतंत्र मॉनिटर डिस्प्ले क्रम
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = स्क्रीन का स्पेस बाईं ओर ले जाएँ
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = इस स्क्रीन पर दिख रहे स्पेस और पिछले स्पेस की जगह आपस में बदलें।
+# independent monitor display reorder
+command.screen-spaces.move-left.words = स्वतंत्र मॉनिटर डिस्प्ले क्रम
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = समूह को स्क्रीन के स्पेस में ले जाएँ
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = पूरे समूह को उसके लेआउट के साथ वहाँ ले जाएँ।
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = स्वतंत्र मॉनिटर डिस्प्ले भेजें स्थानांतरित
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = विंडो को स्क्रीन के स्पेस में ले जाएँ
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = सक्रिय विंडो को वहाँ ले जाएँ। अगर वह समूह में है, तो पूरा समूह साथ जाएगा।
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = स्वतंत्र मॉनिटर डिस्प्ले भेजें स्थानांतरित ऐप
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = विंडो को हर स्पेस में दिखाना चालू या बंद करें
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = स्क्रीन पर स्पेस बदलने पर भी सक्रिय विंडो या उसका समूह दिखता रहेगा।
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = स्वतंत्र मॉनिटर डिस्प्ले पिन सभी हमेशा दिखाई
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = स्क्रीन को जोड़ें या अलग करें
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = जुड़ी हुई सभी स्क्रीन एक साथ एक ही क्रमांक वाले स्पेस में जाती हैं।
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = स्वतंत्र मॉनिटर डिस्प्ले साथ
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = स्पेस को उनकी स्क्रीन पर वापस भेजें
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = स्क्रीन दोबारा जुड़ने पर उसके स्पेस मुख्य स्क्रीन से वापस भेजें।
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = स्वतंत्र मॉनिटर डिस्प्ले जोड़ें बहाल
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = फ़ुल स्क्रीन और पिछले स्पेस के बीच स्विच करें
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = वर्चुअल मशीन जैसे किसी फ़ुल स्क्रीन ऐप के स्पेस में जाएँ या वहाँ से वापस लौटें।
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = स्वतंत्र मॉनिटर डिस्प्ले वर्चुअल मशीन vm होस्ट गेस्ट हाइपरवाइज़र रिमोट फ़िल्म वीडियो फ़ुलस्क्रीन
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = सभी स्पेस की हर विंडो दिखाएँ
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = दूसरे स्पेस की सभी विंडो वापस लाएँ। किसी स्क्रीन पर स्पेस फिर बदलने तक ये दिखेंगी।
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = स्वतंत्र मॉनिटर डिस्प्ले आपातकाल खोई गुम वापस
+# Spaces of the screens
+command.settings.screen-spaces.title = हर स्क्रीन के अलग स्पेस
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = चुनें कि स्पेस में क्या रहेगा और कमांड किस स्क्रीन पर लागू होंगी।
+# independent monitor display options preferences
+command.settings.screen-spaces.words = स्वतंत्र मॉनिटर डिस्प्ले विकल्प सेटिंग्स
+# Workspaces
+command.workspaces.manage.title = वर्कस्पेस
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = सहेजे गए वर्कस्पेस की सूची खोलें।
+# manager profiles
+command.workspaces.manage.words = प्रबंधक प्रोफ़ाइल
+# Save a workspace
+command.workspaces.save.title = वर्कस्पेस सहेजें
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = चुनें कि सिर्फ़ यह स्पेस सहेजना है या कई स्पेस।
+# profile store remember
+command.workspaces.save.words = प्रोफ़ाइल सहेजें याद
+# Open a workspace…
+command.workspaces.preview.title = वर्कस्पेस खोलें…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = पहले देखें कि क्या खिसकेगा, क्या खुलेगा और क्या बनेगा। आपकी पुष्टि के बाद ही बदलाव होंगे।
+# profile launch start
+command.workspaces.preview.words = प्रोफ़ाइल चलाएँ शुरू
+# Restore a workspace
+command.workspaces.restore.title = वर्कस्पेस बहाल करें
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = खुली विंडो तुरंत उनकी जगह पर लौटाएँ। कोई ऐप नहीं खुलेगा और कोई स्पेस नहीं बनेगा।
+# profile regroup
+command.workspaces.restore.words = प्रोफ़ाइल फिर समूह
+# Stop the restoration
+command.workspaces.cancel.title = बहाल करना रोकें
+# Stops the restoration under way.
+command.workspaces.cancel.about = बहाल करने की मौजूदा प्रक्रिया रोकें।
+# abort
+command.workspaces.cancel.words = रद्द
+# Undo the last restoration
+command.workspaces.undo.title = पिछली बहाली पूर्ववत करें
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = विंडो को बहाल करने से पहले वाली जगहों पर वापस ले जाएँ।
+# back revert
+command.workspaces.undo.words = वापस लौटाएँ
+# Automatic rules
+command.workspaces.rules.title = अपने आप लागू होने वाले नियम
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = नई विंडो को व्यवस्थित करने वाले नियम खोलें।
+# automation
+command.workspaces.rules.words = स्वचालित
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = नियम रोकें या फिर लागू करें
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = नियम रुके होने पर नई विंडो में कोई बदलाव नहीं होता।
+# automation stop
+command.workspaces.pause-rules.words = स्वचालित रोकें
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = सभी स्पेस, समूह और विंडो दिखाएँ।
+# overview expose search
+command.mission-control.open.words = अवलोकन दिखाएँ खोजें
+# Command palette
+command.palette.open.title = कमांड पैलेट
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = कमांड, टैब, समूह, स्पेस और वर्कस्पेस खोजें।
+# search find run
+command.palette.open.words = खोजें ढूँढें चलाएँ
+# Switcher
+command.switcher.open.title = स्विचर
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = समूह या विंडो पर जाएँ। सबसे हाल में इस्तेमाल किए गए पहले दिखेंगे।
+# alt tab recent windows
+command.switcher.open.words = alt tab हालिया विंडो
+# Minimize the group
+command.windows.minimize-group.title = समूह छोटा करें
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = समूह को उसके सभी टैब के साथ छोटा करें।
+# hide
+command.windows.minimize-group.words = छिपाएँ मिनिमाइज़
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = समूह बड़ा करें या पुराना आकार बहाल करें
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = समूह को पूरी स्क्रीन पर फैलाएँ या उसका पिछला आकार वापस लाएँ।
+# full size
+command.windows.toggle-maximized.words = पूरा आकार मैक्सिमाइज़
+# Show the desktop
+command.windows.show-desktop.title = डेस्कटॉप दिखाएँ
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Win+D की तरह। दोबारा इस्तेमाल करने पर विंडो लौट आती हैं।
+# minimize all
+command.windows.show-desktop.words = सभी छोटा मिनिमाइज़
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = लंबवत टैब चालू या बंद करें
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = इस समूह के टैब बाईं ओर या वापस उनकी सामान्य जगह पर ले जाएँ।
+# side column
+command.appearance.toggle-vertical-tabs.words = किनारा कॉलम
+# Side of the tabs
+command.appearance.bar-side.title = टैब की जगह
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = चुनें कि इस समूह के टैब किस तरफ़ दिखेंगे।
+# position vertical
+command.appearance.bar-side.words = स्थिति लंबवत
+# Size of the tabs
+command.appearance.bar-size.title = टैब का आकार
+# Size of the tabs of this group.
+command.appearance.bar-size.about = इस समूह के टैब का आकार चुनें।
+# density compact
+command.appearance.bar-size.words = घनत्व कॉम्पैक्ट
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = टैब छिपाना चालू या बंद करें
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = पॉइंटर आने तक इस समूह के टैब छिपाकर रखें।
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = अपने आप छिपाएँ
+# Show the hidden tabs
+command.appearance.show-tabs.title = छिपे हुए टैब दिखाएँ
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = काम पूरा होने तक अपने आप छिपने वाले टैब दिखाएँ।
+# reveal bar
+command.appearance.show-tabs.words = दिखाएँ टैब बार
+# Theme
+command.appearance.theme.title = थीम
+# Colors of TabSpace.
+command.appearance.theme.about = TabSpace के रंग चुनें।
+# dark light mode
+command.appearance.theme.words = गहरी हल्की मोड
+# Keyboard shortcuts
+command.settings.shortcuts.title = कीबोर्ड शॉर्टकट
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = हर कमांड का शॉर्टकट देखें और बदलें।
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = कुंजी हॉटकी असाइन विकल्प सेटिंग्स
+# Corners, edges and gestures
+command.settings.inputs.title = कोने, किनारे और जेस्चर
+# Chooses what the mouse can start.
+command.settings.inputs.about = चुनें कि माउस से कौन सी कमांड चलेंगी।
+# mouse hot options preferences
+command.settings.inputs.words = माउस सक्रिय कोना विकल्प सेटिंग्स
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = कोने, किनारे और जेस्चर रोकें या फिर चलाएँ
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = ये तब तक काम नहीं करेंगे जब तक आप इन्हें फिर चालू न करें या TabSpace दोबारा शुरू न करें।
+# mouse stop suspend
+command.settings.pause-inputs.words = माउस रोकें विराम
+# Switcher and Windows
+command.settings.integration.title = स्विचर और Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = स्विचर की सेटिंग्स और Windows की जगह TabSpace के काम चुनें।
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab टास्कबार विकल्प सेटिंग्स
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Alt+Tab का नियंत्रण TabSpace या Windows को दें
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = TabSpace में Alt+Tab से समूह बदलते हैं।
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = स्विचर कीबोर्ड बदलें
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = टास्कबार पर हर समूह या हर विंडो का अलग बटन
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = उन सभी समूहों पर लागू करें जिनके लिए अलग विकल्प नहीं चुना गया है।
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer समूह मिलाएँ
+# Give everything back to Windows
+command.settings.reset-integration.title = सारा नियंत्रण Windows को लौटाएँ
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, टास्कबार और स्पेस Windows की तरह काम करेंगे। समूह और वर्कस्पेस बने रहेंगे।
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = बंद रोकें टास्कबार alt tab
+# Forget the recent commands
+command.application.forget-recent.title = हाल की कमांड का इतिहास मिटाएँ
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = कमांड पैलेट में हाल में इस्तेमाल की गई कमांड की सूची खाली करें।
+# clear history privacy
+command.application.forget-recent.words = साफ़ इतिहास गोपनीयता
+# Restore everything and quit
+command.application.quit.title = सब कुछ बहाल करके बाहर निकलें
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = हर विंडो अपनी जगह लौटेगी। कोई विंडो बंद नहीं होगी।
+# exit stop
+command.application.quit.words = बाहर निकलें रोकें
+# Language
+command.settings.language.title = भाषा
+# Chooses the language of TabSpace.
+command.settings.language.about = TabSpace की भाषा चुनें।
+# translation locale english options preferences
+command.settings.language.words = अनुवाद भाषा अंग्रेज़ी विकल्प सेटिंग्स
+
+# Categories of the commands.
+# Appearance
+category.appearance = रूप
+# Application
+category.application = ऐप
+# Groups
+category.groups = समूह
+# Layout
+category.layout = लेआउट
+# Navigation
+category.navigation = नेविगेशन
+# Settings
+category.settings = सेटिंग्स
+# Spaces
+category.spaces = स्पेस
+# Tabs
+category.tabs = टैब
+# Windows
+category.windows = विंडो
+# Workspaces
+category.workspaces = वर्कस्पेस
+
+# Choices given by a command.
+# Blue
+choice.color.blue = नीला
+# Green
+choice.color.green = हरा
+# No color
+choice.color.none = कोई रंग नहीं
+# Orange
+choice.color.orange = नारंगी
+# Pink
+choice.color.pink = गुलाबी
+# Purple
+choice.color.purple = बैंगनी
+# Red
+choice.color.red = लाल
+# Teal
+choice.color.teal = हरा-नीला
+# Yellow
+choice.color.yellow = पीला
+# The application in front
+choice.icon.active = सबसे आगे वाला ऐप
+# The present application, whichever is in front
+choice.icon.application = जो ऐप अभी सबसे आगे है उसका आइकन
+# Code
+choice.icon.code = कोड
+# An icon file…
+choice.icon.file = आइकन फ़ाइल…
+# Files
+choice.icon.files = फ़ाइलें
+# Game
+choice.icon.game = गेम
+# Home
+choice.icon.home = घर
+# Mail
+choice.icon.mail = मेल
+# Music
+choice.icon.music = संगीत
+# No icon
+choice.icon.none = कोई आइकन नहीं
+# Star
+choice.icon.star = तारा
+# Study
+choice.icon.study = पढ़ाई
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = वेब
+# Work
+choice.icon.work = काम
+# At the bottom
+choice.side.bottom = नीचे
+# Same as the other bars
+choice.side.default = बाकी टैब बार जैसा
+# On the left
+choice.side.left = बाईं ओर
+# On the right
+choice.side.right = दाईं ओर
+# On top
+choice.side.top = ऊपर
+# Compact
+choice.size.compact = कॉम्पैक्ट
+# Same as the other bars
+choice.size.default = बाकी टैब बार जैसा
+# Icons only
+choice.size.icons = सिर्फ़ आइकन
+# Normal
+choice.size.normal = सामान्य
+# By application
+choice.sort.application = ऐप के अनुसार
+# By application, from Z to A
+choice.sort.application-down = ऐप के अनुसार, Z से A तक
+# By name
+choice.sort.name = नाम के अनुसार
+# By name, from Z to A
+choice.sort.name-down = नाम के अनुसार, Z से A तक
+# Last used first
+choice.sort.use = हाल में इस्तेमाल किए गए पहले
+# Last used last
+choice.sort.use-down = हाल में इस्तेमाल किए गए आखिर में
+# Dark
+choice.theme.dark = गहरी
+# Light
+choice.theme.light = हल्की
+# Same as Windows
+choice.theme.system = Windows जैसी
+
+# What a command acts on.
+# application
+target.application = ऐप
+# choice
+target.choice = विकल्प
+# group
+target.group = समूह
+# tab number
+target.place = टैब नंबर
+# Space
+target.space = स्पेस
+# tab
+target.tab = टैब
+# workspace
+target.workspace = वर्कस्पेस
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = पहले ऐप चुनें।
+# This application is not one of those offered.
+choose.application-not-offered = यह ऐप दिए गए विकल्पों में नहीं है।
+# An application must be chosen first.
+choose.first.application = पहले ऐप चुनें।
+# A choice must be chosen first.
+choose.first.choice = पहले कोई विकल्प चुनें।
+# A group must be chosen first.
+choose.first.group = पहले समूह चुनें।
+# A tab number must be chosen first.
+choose.first.place = पहले टैब नंबर चुनें।
+# A Space must be chosen first.
+choose.first.space = पहले स्पेस चुनें।
+# A tab must be chosen first.
+choose.first.tab = पहले टैब चुनें।
+# A workspace must be chosen first.
+choose.first.workspace = पहले वर्कस्पेस चुनें।
+# A group must be chosen first.
+choose.group-first = पहले समूह चुनें।
+# Something must be chosen first.
+choose.something-first = पहले कुछ चुनें।
+# A Space must be chosen first.
+choose.space-first = पहले स्पेस चुनें।
+# A tab must be chosen first.
+choose.tab-first = पहले टैब चुनें।
+# The number of a tab must be given.
+choose.tab-number = टैब नंबर देना ज़रूरी है।
+# Which application?
+choose.which.application = कौन सा ऐप?
+# Which choice?
+choose.which.choice = कौन सा विकल्प?
+# Which group?
+choose.which.group = कौन सा समूह?
+# Which tab number?
+choose.which.place = कौन सा टैब नंबर?
+# Which Space?
+choose.which.space = कौन सा स्पेस?
+# Which tab?
+choose.which.tab = कौन सा टैब?
+# Which workspace?
+choose.which.workspace = कौन सा वर्कस्पेस?
+# A workspace must be chosen first.
+choose.workspace-first = पहले वर्कस्पेस चुनें।
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[one] = {n} ऐप
+count.applications[other] = {n} ऐप
+# {n} group
+# {n} groups
+count.groups[one] = {n} समूह
+count.groups[other] = {n} समूह
+# {n} Space
+# {n} Spaces
+count.spaces[one] = {n} स्पेस
+count.spaces[other] = {n} स्पेस
+# {n} tab
+# {n} tabs
+count.tabs[one] = {n} टैब
+count.tabs[other] = {n} टैब
+# {n} window
+# {n} windows
+count.windows[one] = {n} विंडो
+count.windows[other] = {n} विंडो
+
+# Command palette.
+# Group · {content}
+palette.group = समूह · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter चलाएँ · Ctrl+P पिन करें · > कमांड · @ विंडो और समूह · # स्पेस और वर्कस्पेस
+# Enter to choose · Esc to go back
+palette.help.choose = Enter चुनें · Esc पीछे जाएँ
+# There is nothing to choose from.
+palette.nothing-to-choose = चुनने के लिए कुछ नहीं है।
+# Space of a screen · {content}
+palette.screen-space = स्क्रीन का स्पेस · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = कमांड या टैब, समूह, स्पेस या वर्कस्पेस का नाम लिखें
+# Space · {content}
+palette.space = स्पेस · {content}
+# Command palette — {choice}
+palette.spoken = कमांड पैलेट — {choice}
+# Tab · {application} · {group}
+palette.tab = टैब · {application} · {group}
+# unavailable: {why}
+palette.unavailable = उपलब्ध नहीं: {why}
+# Window · {application}
+palette.window = विंडो · {application}
+# group
+palette.words.group = समूह
+# space monitor screen
+palette.words.screen-space = स्पेस मॉनिटर स्क्रीन
+# space desktop
+palette.words.space = स्पेस डेस्कटॉप
+# tab
+palette.words.tab = टैब
+# window
+palette.words.window = विंडो
+# workspace profile
+palette.words.workspace = वर्कस्पेस प्रोफ़ाइल
+# Workspace · Shows what would move before anything is done.
+palette.workspace = वर्कस्पेस · बदलाव से पहले देखें कि क्या कहाँ जाएगा।
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = वर्चुअल डेस्कटॉप जवाब नहीं दे रहे हैं। टास्क व्यू (Win+Tab) से नया डेस्कटॉप बनाएँ।
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = यह इसी डेस्कटॉप पर दिख रहे स्पेस में आएगा। दूसरा स्पेस चुनने के लिए फिर खींचकर छोड़ें।
+# current Space
+mission-control.current-space = मौजूदा स्पेस
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = {name} को हटाने के लिए फिर Delete दबाएँ। वहाँ बची विंडो यहाँ आ जाएँगी।
+# Into {group}
+mission-control.drop.into = {group} समूह में
+# Join with {window}
+mission-control.drop.join = {window} के साथ जोड़ें
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[one] = {n} विंडो {group} समूह में जोड़ें
+mission-control.drop.many.into[other] = {n} विंडो {group} समूह में जोड़ें
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[one] = {n} विंडो नए स्पेस में ले जाएँ
+mission-control.drop.many.move-to-new[other] = {n} विंडो नए स्पेस में ले जाएँ
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[one] = {n} विंडो {space} में ले जाएँ
+mission-control.drop.many.move-to[other] = {n} विंडो {space} में ले जाएँ
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[one] = {window} के साथ {n} विंडो का नया समूह बनाएँ
+mission-control.drop.many.new-group[other] = {window} के साथ {n} विंडो का नया समूह बनाएँ
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[one] = {n} विंडो किसी स्पेस या समूह पर छोड़ें
+mission-control.drop.many.nowhere[other] = {n} विंडो किसी स्पेस या समूह पर छोड़ें
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[one] = {n} विंडो को समूह से अलग करें
+mission-control.drop.many.take-out[other] = {n} विंडो को उनके समूहों से अलग करें
+# Move to {space}
+mission-control.drop.move-to = {space} में ले जाएँ
+# Move to a new Space
+mission-control.drop.move-to-new = नए स्पेस में ले जाएँ
+# New group with {window}
+mission-control.drop.new-group = {window} के साथ नया समूह बनाएँ
+# Drop on a Space or a group
+mission-control.drop.nowhere = किसी स्पेस या समूह पर छोड़ें
+# Take out of its group
+mission-control.drop.take-out = समूह से अलग करें
+# Empty
+mission-control.empty = खाली
+# Going to {name}…
+mission-control.going-to = {name} पर जा रहे हैं…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = खोजने के लिए लिखें · तीर और Enter से खोलें · समूह या टैब को स्पेस, समूह या दूसरी जगह खींचें · F2 नाम बदलें · Ctrl+S स्पेस सहेजें · Esc बंद करें
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter वहाँ जाएँ · तीर चुनें · Esc साफ़ करें
+# This application hides its content
+mission-control.hides-content = यह ऐप अपनी सामग्री छिपाता है
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = स्क्रीन पर दिख रहे स्पेस को यहाँ से नहीं हटा सकते।
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = स्पेस हटाया नहीं जा सका। टास्क व्यू (Win+Tab) से हटाएँ।
+# Nothing is open here
+mission-control.nothing-open = यहाँ कुछ नहीं खुला है
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = यहाँ समूह या विंडो छोड़ें या इस स्पेस में जाने के लिए Enter दबाएँ।
+# on its screen
+mission-control.on-its-screen = अपनी स्क्रीन पर
+# Only an empty Space can be removed here.
+mission-control.only-empty = यहाँ सिर्फ़ खाली स्पेस हटा सकते हैं।
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Windows के डेस्कटॉप का क्रम टास्क व्यू (Win+Tab) में बदलें।
+# Space · {content}
+mission-control.result.space = स्पेस · {content}
+# {n} result
+# {n} results
+mission-control.results[one] = {n} नतीजा
+mission-control.results[other] = {n} नतीजे
+# rows {first} to {last} of {all}
+mission-control.rows = {all} में से पंक्तियाँ {first} से {last} तक
+# Save this Space…
+mission-control.save = यह स्पेस सहेजें…
+# Search windows, groups and Spaces
+mission-control.search = विंडो, समूह और स्पेस खोजें
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = ऐप, विंडो, समूह या स्पेस का नाम लिखकर देखें।
+# no group
+mission-control.spoken.no-group = कोई समूह नहीं
+# Space {space}
+mission-control.spoken.one-space = स्पेस {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, स्पेस {space}
+# selected
+mission-control.spoken.selected = चुना गया
+# Space {space}, {content}
+mission-control.spoken.space = स्पेस {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = {count} टैब, {visible} दिख रहे हैं
+# Workspaces…
+mission-control.workspaces = वर्कस्पेस…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = सभी स्पेस
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  अगला    ↓  समूह के टैब    Space  सभी स्पेस या सिर्फ़ यह    Esc  रद्द करें
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  टैब    ↑  समूहों पर लौटें    1…9  टैब पर जाएँ
+# There is no window here.
+switcher.no-window = यहाँ कोई विंडो नहीं है।
+# Switcher — {what}
+switcher.spoken = स्विचर — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, {space} में
+# group {group}, {content}
+switcher.spoken.group = समूह {group}, {content}
+# nothing
+switcher.spoken.nothing = कुछ नहीं
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, {count} में से टैब {place}
+# This Space
+switcher.this-space = यह स्पेस
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter से जाएँ, F2 से नाम बदलें, पहले नौ के लिए 1 से 9 दबाएँ।
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = वर्चुअल डेस्कटॉप जवाब नहीं दे रहे हैं। यहाँ जाने के लिए Win+Ctrl+arrows दबाएँ।
+# No group
+navigator.no-group = कोई समूह नहीं
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows से वर्चुअल डेस्कटॉप की जानकारी अभी नहीं मिली है। एक बार टास्क व्यू खोलें (Win+Tab)।
+# Spaces
+navigator.title = स्पेस
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = सभी टैब चुने हुए हैं। कुछ नहीं बदलेगा।
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = पहले Ctrl या Shift दबाकर क्लिक करें और कई टैब चुनें।
+# This tab is gone.
+tabs.gone = यह टैब अब नहीं है।
+# This group has no tab number {number}.
+tabs.no-number = इस समूह में टैब नंबर {number} नहीं है।
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = पिन किए गए टैब के अलावा कोई और टैब नहीं है।
+# This tab is not open in its group.
+tabs.not-open = यह टैब अपने समूह में खुला नहीं है।
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: {count} में से टैब {place}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[one] = {n} टैब चुना गया
+tabs.spoken.chosen[other] = {n} टैब चुने गए
+# pinned
+tabs.spoken.pinned = पिन किया गया
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = समूह पहले से वहाँ है।
+# {applications} and {count} more
+groups.applications-and-more = {applications} और {count} अन्य
+# The tabs of this group do not hide.
+groups.bar-not-hidden = इस समूह के टैब अपने आप नहीं छिपते।
+# This group is gone.
+groups.gone = यह समूह अब नहीं है।
+# This group is still moving.
+groups.moving = समूह को अभी ले जाया जा रहा है।
+# The group “{name}” is not open.
+groups.named-not-open = “{name}” समूह खुला नहीं है।
+# There is no other group here.
+groups.no-other = यहाँ कोई दूसरा समूह नहीं है।
+# There is no other group in this Space.
+groups.no-other-in-space = इस स्पेस में कोई दूसरा समूह नहीं है।
+# There is no group.
+groups.none = कोई समूह नहीं है।
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = TabSpace शुरू होने के बाद से कोई समूह भंग नहीं हुआ है।
+# The window in front is not in a group.
+groups.not-in-one = सबसे आगे वाली विंडो किसी समूह में नहीं है।
+# This group is not open any more.
+groups.not-open = यह समूह अब खुला नहीं है।
+# This group is on another Space.
+groups.other-space = यह समूह दूसरे स्पेस में है।
+# This is the same group.
+groups.same = यह वही समूह है।
+# Several groups are named “{name}”.
+groups.several-named = “{name}” नाम के कई समूह हैं।
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = रिकवरी लॉग नहीं लिखा जा सका, इसलिए समूह हमेशा ऊपर नहीं रहेगा।
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = यह विंडो अब नहीं है।
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = यह ऐप व्यवस्थापक के रूप में चल रहा है। Windows इसकी विंडो को खिसकाने की अनुमति नहीं देता।
+# This application is in the list of excluded applications.
+windows.is-excluded = यह ऐप समूह से बाहर रखे गए ऐप की सूची में है।
+# No window is in use.
+windows.none-in-use = कोई विंडो सक्रिय नहीं है।
+# runs as administrator
+windows.why.administrator = व्यवस्थापक के रूप में चल रहा है
+# shown on all desktops
+windows.why.all-desktops = सभी डेस्कटॉप पर दिखती है
+# excluded application
+windows.why.excluded = शामिल न किया गया ऐप
+# full screen
+windows.why.full-screen = फ़ुल स्क्रीन
+# not responding
+windows.why.not-responding = जवाब नहीं दे रहा है
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = जितने टैब दिखाए जा सकते हैं, वे सभी दिख रहे हैं।
+# A group shows {most} tabs at most.
+panes.at-most = एक समूह में एक साथ अधिकतम {most} टैब दिख सकते हैं।
+# A group shows 2 to {most} tabs at once.
+panes.between = एक समूह में एक साथ 2 से {most} टैब दिख सकते हैं।
+# The group is busy: try again in a moment.
+panes.busy = समूह व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।
+# Show at the bottom
+panes.drop.bottom = नीचे दिखाएँ
+# Show on the left
+panes.drop.left = बाईं ओर दिखाएँ
+# Show on the right
+panes.drop.right = दाईं ओर दिखाएँ
+# Show on top
+panes.drop.top = ऊपर दिखाएँ
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = {name} का आकार तय है, इसलिए इसे दूसरे टैब के साथ नहीं दिखा सकते।
+# {name} does not respond.
+panes.no-answer = {name} जवाब नहीं दे रहा है।
+# No other tab can be shown beside this one.
+panes.no-other = इसके साथ कोई और टैब नहीं दिखाया जा सकता।
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = {applications} के लिए पर्याप्त जगह नहीं है। कुल {width} × {height} पिक्सेल चाहिए, लेकिन स्क्रीन का आकार {screen_width} × {screen_height} है।
+# This tab is not visible.
+panes.not-visible = यह टैब दिख नहीं रहा है।
+# This group shows one tab at a time.
+panes.one-tab = इस समूह में एक बार में एक टैब दिखता है।
+# This group has only one tab.
+panes.only-one-tab = इस समूह में सिर्फ़ एक टैब है।
+# {count} tabs one above another, pane {place}
+panes.spoken.column = {count} टैब ऊपर-नीचे, फलक {place}
+# split view expanded
+panes.spoken.expanded = विभाजित दृश्य में फलक बड़ा किया गया
+# {count} tabs side by side, pane {place}
+panes.spoken.row = {count} टैब साथ-साथ, फलक {place}
+# This tab is visible already.
+panes.visible-already = यह टैब पहले से दिख रहा है।
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = {tab} के बाद
+# Into {group}, {place}
+drag.into = {group} समूह में, {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[one] = {n} टैब {space} में ले जाएँ
+drag.move-many-to[other] = {n} टैब {space} में ले जाएँ
+# Move to {space}
+drag.move-to = {space} में ले जाएँ
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[one] = {n} टैब का नया समूह
+drag.new-group-of[other] = {n} टैब का नया समूह
+# New group with {window}
+drag.new-group-with = {window} के साथ नया समूह बनाएँ
+# Separate window
+drag.separate-window = अलग विंडो
+# The whole group
+drag.whole-group = पूरा समूह
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[one] = {n} विंडो बंद करें
+close.many[other] = {n} विंडो बंद करें
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[one] = {n} विंडो को बंद करने का अनुरोध भेजा जाएगा। वह बदलाव सहेजने के लिए पूछ सकती है।
+close.question[other] = {n} विंडो को बंद करने का अनुरोध भेजा जाएगा। हर विंडो बदलाव सहेजने के लिए पूछ सकती है।
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = समूह में विंडो जोड़ें
+# administrator: not supported
+picker.administrator = व्यवस्थापक के रूप में चल रहे ऐप समर्थित नहीं हैं
+# excluded application
+picker.excluded = शामिल न किया गया ऐप
+# Group ({count})
+picker.group = समूह बनाएँ ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = मनचाहे क्रम में क्लिक करें या तीर वाली कुंजियों और Space से चुनें। पुष्टि के लिए Enter दबाएँ।
+# Group windows into tabs
+picker.title = विंडो को टैब में समूहबद्ध करें
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = वर्कस्पेस निर्यात करें
+# Choose an icon for the group
+files.icon = समूह का आइकन चुनें
+# Import a workspace
+files.import = वर्कस्पेस आयात करें
+# Choose a program
+files.program = प्रोग्राम चुनें
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = यह आइकन कॉपी नहीं किया जा सका।
+# This file cannot be read.
+icon-file.cannot-read = यह फ़ाइल पढ़ी नहीं जा सकी।
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = TabSpace इस फ़ाइल को आइकन के रूप में इस्तेमाल नहीं कर सकता। अधिकतम 1 MB की .ico फ़ाइल चुनें।
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = डेस्कटॉप {number}
+# This is the first Space.
+spaces.first = यह पहला स्पेस है।
+# This Space does not exist any more.
+spaces.gone = यह स्पेस अब मौजूद नहीं है।
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = समूह को दूसरे डेस्कटॉप पर नहीं ले जा सके। यह अपनी जगह पर ही है।
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = इस समूह की विंडो सभी डेस्कटॉप पर दिखती हैं। ले जाने के लिए कुछ नहीं है।
+# This is the last Space.
+spaces.last = यह आखिरी स्पेस है।
+# The Space “{name}” does not exist any more.
+spaces.named-gone = “{name}” स्पेस अब मौजूद नहीं है।
+# New Space
+spaces.new = नया स्पेस
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = नया स्पेस। नाम देने के लिए F2 और वहाँ जाने के लिए Enter दबाएँ।
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = नया स्पेस तैयार है। Windows वहाँ नहीं गया।
+# Virtual desktops do not respond
+spaces.no-answer = वर्चुअल डेस्कटॉप जवाब नहीं दे रहे हैं
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = वर्चुअल डेस्कटॉप जवाब नहीं दे रहे हैं। कुछ भी नहीं खिसकाया गया।
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = वर्चुअल डेस्कटॉप जवाब नहीं दे रहे हैं। टैब अभी भी काम कर रहे हैं।
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = स्पेस का नाम नहीं बदला जा सका। टास्क व्यू (Win+Tab) से बदलें।
+# Windows did not show the desktop.
+spaces.not-shown = Windows ने डेस्कटॉप नहीं दिखाया।
+# Space {number}
+spaces.numbered = स्पेस {number}
+# This desktop
+spaces.this-desktop = यह डेस्कटॉप
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = इस विंडो को दूसरे स्पेस में नहीं ले जा सके। यह अपनी जगह पर ही है।
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows से वर्चुअल डेस्कटॉप के बारे में जवाब नहीं मिल रहा है।
+
+# Names of the screens.
+# Main screen
+screens.main = मुख्य स्क्रीन
+# Screen {number}
+screens.numbered = स्क्रीन {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = सक्रिय विंडो
+# Always the main one
+screen-spaces.aim.main = हमेशा मुख्य स्क्रीन
+# The commands are for the screen of:
+screen-spaces.aim.note = कमांड के लिए स्क्रीन चुनें:
+# The pointer
+screen-spaces.aim.pointer = पॉइंटर
+# It is already there.
+screen-spaces.already-there = यह पहले से वहाँ है।
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = हर स्क्रीन पर स्पेस अलग से बदलता है।
+# Every window is back.
+screen-spaces.every-window-back = सभी विंडो लौट आई हैं।
+# It belongs to one Space again.
+screen-spaces.everywhere-off = अब यह फिर एक ही स्पेस में है।
+# It stays whatever the Space.
+screen-spaces.everywhere-on = यह हर स्पेस में दिखेगी।
+# This is the first Space of this screen.
+screen-spaces.first = यह इस स्क्रीन का पहला स्पेस है।
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = स्क्रीन फिर जुड़ने पर उसके स्पेस वापस भेजें
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = बंद होने पर TabSpace आपसे पूछेगा। तब तक स्पेस मुख्य स्क्रीन पर रहेंगे।
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[one] = {n} समूह या विंडो
+screen-spaces.holds[other] = कुल {n} समूह और विंडो
+# A screen keeps at least one Space.
+screen-spaces.keep-one = हर स्क्रीन पर कम से कम एक स्पेस रहना चाहिए।
+# This is the last Space of this screen.
+screen-spaces.last = यह इस स्क्रीन का आखिरी स्पेस है।
+# The screens change together
+screen-spaces.link = सभी स्क्रीन पर एक साथ स्पेस बदलें
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = सभी स्क्रीन एक ही क्रमांक वाले स्पेस में जाएँगी।
+# The screens change together.
+screen-spaces.linked = सभी स्क्रीन पर स्पेस एक साथ बदलता है।
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = इस तरफ़ कोई और स्पेस नहीं है।
+# No Space waits for its screen.
+screen-spaces.none-waits = कोई स्पेस अपनी स्क्रीन के जुड़ने का इंतज़ार नहीं कर रहा है।
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = यह स्पेस खाली नहीं है। पहले इसमें मौजूद चीज़ें कहीं और ले जाएँ।
+# Each screen changes alone.
+screen-spaces.not-linked = हर स्क्रीन पर स्पेस अलग से बदलता है।
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = ये स्पेस TabSpace बनाता है। Windows इन्हें नहीं पहचानता और अब भी अपने वर्चुअल डेस्कटॉप सभी स्क्रीन पर एक साथ बदलता है। दूसरे स्पेस की विंडो स्क्रीन के बाहर रहती हैं। वे Alt+Tab और टास्कबार में दिखती हैं। विंडो चुनने पर उसका स्पेस खुलता है।
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = स्क्रीन के अपने स्पेस नहीं हैं। पहले हर स्क्रीन के अलग स्पेस चालू करें।
+# Each screen has its own Spaces already.
+screen-spaces.on-already = हर स्क्रीन के अलग स्पेस पहले से हैं।
+# Each screen has its own Spaces now.
+screen-spaces.on-now = अब हर स्क्रीन के अलग स्पेस हैं।
+# {content} · on screen
+screen-spaces.on-screen = {content} · स्क्रीन पर
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = कीबोर्ड शॉर्टकट…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = स्क्रीन फिर जुड़ गई है। उसके स्पेस लौटाने के लिए “स्पेस को उनकी स्क्रीन पर वापस भेजें” चुनें।
+# Screens
+screen-spaces.screens.head = स्क्रीन
+# Applications that stay
+screen-spaces.staying = हमेशा दिखने वाले ऐप
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = इन ऐप की विंडो हर स्पेस में दिखती हैं। समूह में होने पर वे समूह के साथ जाती हैं।
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = अपने स्पेस के साथ बदलता है
+# Stays
+screen-spaces.staying.on = हमेशा दिखता है
+# Spaces of the screens
+screen-spaces.title = हर स्क्रीन के अलग स्पेस
+# Each screen has its own Spaces
+screen-spaces.toggle = हर स्क्रीन को अलग स्पेस दें
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = बंद होने पर सब कुछ Windows की तरह काम करता है।
+# This screen has too many Spaces already.
+screen-spaces.too-many = इस स्क्रीन पर पहले ही बहुत ज़्यादा स्पेस हैं।
+# Every window
+screen-spaces.what.all = हर विंडो
+# Groups, and what I put there
+screen-spaces.what.chosen = समूह और वे विंडो जिन्हें मैं जोड़ूँ
+# What belongs to them
+screen-spaces.what.head = स्पेस में क्या रखें
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = अब चालू है: {groups} और {windows}।
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = अब चालू है: {groups} और कोई अन्य विंडो नहीं।
+# Now: {groups} and {windows}.
+screen-spaces.what.now = अभी: {groups} और {windows}।
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = इस विंडो को नहीं खिसका सकते। ऐप को बाहर रखा गया है या वह व्यवस्थापक के रूप में चल रहा है।
+# A window is being moved.
+screen-spaces.window-moving = एक विंडो खिसकाई जा रही है।
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = एक सेकंड तक फ़ुल स्क्रीन पर रहने के बाद ऐप को बाकी स्पेस के साथ अपना स्पेस मिलता है। फ़ुल स्क्रीन से निकलते ही वह स्पेस हट जाता है।
+# Another computer. It may hold the keyboard
+full-screens.machine = दूसरा कंप्यूटर कीबोर्ड का नियंत्रण ले सकता है
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = अगर कीबोर्ड दूसरे कंप्यूटर के नियंत्रण में है, तो {keys} दबाएँ
+# No application has a Space for its full screen now.
+full-screens.none-left = अभी किसी फ़ुल स्क्रीन ऐप का अपना स्पेस नहीं है।
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = अगर ऐप सूची में नहीं है, तो पहले उसे खोलें। स्क्रीन का पूरा नियंत्रण लेने वाले गेम में कोई बदलाव नहीं होता।
+# Stays where it is in full screen
+full-screens.off = फ़ुल स्क्रीन होने पर यहीं रहे
+# Has its own Space in full screen
+full-screens.on = फ़ुल स्क्रीन होने पर अलग स्पेस मिले
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break, जिससे फ़ुल स्क्रीन भी बंद होगी
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = Host कुंजी (अगर आपने न बदली हो तो दायाँ Ctrl)
+# Full screens with their own Space
+full-screens.title = अपने स्पेस वाले फ़ुल स्क्रीन ऐप
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = {name} का अपना स्पेस है। यह शॉर्टकट सहित पूरे कीबोर्ड का नियंत्रण ले सकता है।
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = {name} का अपना स्पेस है। यह शॉर्टकट सहित पूरे कीबोर्ड का नियंत्रण ले सकता है। नियंत्रण वापस लेने के लिए {keys} दबाएँ।
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = वर्कस्पेस बहाल हो रहा है।
+# My workspace
+workspaces.default-name = मेरा वर्कस्पेस
+# Delete…
+workspaces.delete-dots = हटाएँ…
+# Delete
+workspaces.delete.do = हटाएँ
+# Keep it
+workspaces.delete.keep = रखें
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = “{name}” मिट जाएगा। यह कार्रवाई पूर्ववत नहीं की जा सकती।
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = आपकी विंडो, समूह और स्पेस वैसे ही रहेंगे।
+# Delete this workspace?
+workspaces.delete.title = यह वर्कस्पेस हटाएँ?
+# This workspace was deleted.
+workspaces.deleted = यह वर्कस्पेस हटा दिया गया है।
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = स्पेस, समूह और ऐप सहेजें ताकि बाद में फिर मिल सकें।
+# Duplicate
+workspaces.duplicate = कॉपी बनाएँ
+# Export…
+workspaces.export = निर्यात करें…
+# this workspace holds no application
+workspaces.fault.empty = इस वर्कस्पेस में कोई ऐप नहीं है
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = यह वर्कस्पेस TabSpace के नए संस्करण में बना है
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = यह फ़ाइल TabSpace का वर्कस्पेस नहीं है
+# this file is too large to be a workspace
+workspaces.fault.too-large = यह फ़ाइल वर्कस्पेस के लिए बहुत बड़ी है
+# Group “{name}”
+workspaces.group.named = समूह “{name}”
+# Group without a name
+workspaces.group.unnamed = बिना नाम का समूह
+# Code
+workspaces.icon.code = कोडिंग
+# Communication
+workspaces.icon.communication = बातचीत
+# Games
+workspaces.icon.games = गेम
+# Home
+workspaces.icon.home = घर
+# Media
+workspaces.icon.media = मीडिया
+# Research
+workspaces.icon.research = शोध
+# Study
+workspaces.icon.study = पढ़ाई
+# Work
+workspaces.icon.work = काम
+# Import…
+workspaces.import = आयात करें…
+# Workspace
+workspaces.imported-name = वर्कस्पेस
+# {content} · being restored
+workspaces.is-restored = {content} · बहाल हो रहा है
+# Results of the last restoration
+workspaces.last-results = पिछली बहाली के नतीजे
+# May be started
+workspaces.may-start = खोलने की अनुमति है
+# There is no workspace with this name.
+workspaces.no-such-name = इस नाम का कोई वर्कस्पेस नहीं है।
+# No workspace is being restored.
+workspaces.none-being-restored = अभी कोई वर्कस्पेस बहाल नहीं हो रहा है।
+# Nothing is saved yet.
+workspaces.none-yet = अभी कुछ नहीं सहेजा गया है।
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = विंडो मनचाहे ढंग से लगाएँ और यहाँ सहेजें। TabSpace ऐप, उनके समूह और उनकी जगहें याद रखता है। दस्तावेज़ या विंडो के शीर्षक नहीं सहेजे जाते।
+# The workspace could not be deleted.
+workspaces.not-deleted = वर्कस्पेस हटाया नहीं जा सका।
+# The workspace could not be exported there.
+workspaces.not-exported = वर्कस्पेस वहाँ निर्यात नहीं किया जा सका।
+# Nothing was imported: {why}.
+workspaces.not-imported = कुछ भी आयात नहीं हुआ: {why}।
+# The workspace could not be saved.
+workspaces.not-saved = वर्कस्पेस सहेजा नहीं जा सका।
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = इस वर्कस्पेस की कोई विंडो खुली नहीं है। वर्कस्पेस को वैसे ही रखा गया है।
+# There is no window to save here.
+workspaces.nothing-to-save = यहाँ सहेजने के लिए कोई विंडो नहीं है।
+# There is no restoration to undo.
+workspaces.nothing-to-undo = पूर्ववत करने के लिए कोई बहाली नहीं है।
+# A workspace is being restored
+workspaces.one-is-restored = वर्कस्पेस बहाल हो रहा है
+# Offer to create the Spaces that are missing
+workspaces.option.create = जो स्पेस मौजूद नहीं हैं उन्हें बनाने के लिए पूछें
+# Offer to start the applications that are missing
+workspaces.option.start = जो ऐप खुले नहीं हैं उन्हें खोलने के लिए पूछें
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = सिर्फ़ नीचे चुने गए ऐप। आपको पहले सूची दिखाई जाएगी।
+# When it is restored
+workspaces.options = बहाल करते समय
+# Automatic rules that go with it
+workspaces.own-rules = साथ में सहेजे गए स्वचालित नियम
+# Add them to my rules
+workspaces.own-rules.add = मेरे नियमों में जोड़ें
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = अपनी स्क्रीन के {space} स्पेस में। वहाँ जाने तक नहीं दिखेगी।
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = अपनी स्क्रीन के {space} स्पेस में सहेजी गई थी। हर स्क्रीन के अलग स्पेस बंद हैं, इसलिए यह दिखती रहेगी।
+# In {space} of its screen, which will show it.
+workspaces.place.shown = अपनी स्क्रीन के {space} स्पेस में। स्क्रीन वही स्पेस दिखाएगी।
+# Another window
+workspaces.preview.another-window = दूसरी विंडो
+# Applications: {list}
+workspaces.preview.applications = ऐप: {list}
+# Create the missing Spaces
+workspaces.preview.create = जो स्पेस नहीं हैं उन्हें बनाएँ
+# here
+workspaces.preview.here = यहाँ
+# {n} missing
+# {n} missing
+workspaces.preview.missing[one] = {n} नहीं मिला
+workspaces.preview.missing[other] = {n} नहीं मिले
+# Not found on this computer
+workspaces.preview.not-found = इस कंप्यूटर पर नहीं मिला
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = ऐप बिना किसी दस्तावेज़ के खुलेंगे। पूर्ववत करने पर भी वे खुले रहेंगे।
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = अभी कुछ नहीं खिसकाया गया है।
+# Already open: {window}
+workspaces.preview.open = पहले से खुली है: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[one] = {n} पहले से खुला है
+workspaces.preview.open-already[other] = {n} पहले से खुले हैं
+# Take windows out of other groups
+workspaces.preview.regroup = विंडो को दूसरे समूहों से अलग करें
+# Restore
+workspaces.preview.restore = बहाल करें
+# {space}, which is missing
+workspaces.preview.space-missing = {space} (मौजूद नहीं है)
+# {space} (new)
+workspaces.preview.space-new = {space} (नया)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[one] = {n} स्पेस बनाना है
+workspaces.preview.spaces[other] = {n} स्पेस बनाने हैं
+# Start the missing applications
+workspaces.preview.start = जो ऐप खुले नहीं हैं उन्हें खोलें
+# Start
+workspaces.preview.start-one = शुरू करें
+# Restore “{name}”?
+workspaces.preview.title = “{name}” बहाल करें?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[one] = {n} खोलना है
+workspaces.preview.to-start[other] = {n} खोलने हैं
+# Will start {application}
+workspaces.preview.will-start = {application} खुलेगा
+# Everything is in place.
+workspaces.progress.all-in-place = सब कुछ अपनी जगह पर है।
+# Applications
+workspaces.progress.applications = ऐप
+# {done} of {all} in place
+workspaces.progress.count = {all} में से {done} अपनी जगह पर
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[one] = ध्यान देने की {n} बात
+workspaces.progress.problems[other] = ध्यान देने की {n} बातें
+# {name} is restored
+workspaces.progress.restored = {name} बहाल हो गया
+# Restoring {name}…
+workspaces.progress.restoring = {name} बहाल हो रहा है…
+# Undo
+workspaces.progress.undo = पूर्ववत करें
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = पूर्ववत करने पर विंडो अपनी पुरानी जगहों पर लौटेंगी। खोले गए ऐप खुले रहेंगे।
+# Undoing…
+workspaces.progress.undoing = पूर्ववत किया जा रहा है…
+# Undone
+workspaces.progress.undone = पूर्ववत किया गया
+# Rename
+workspaces.rename = नाम बदलें
+# Restore…
+workspaces.restore-dots = बहाल करें…
+# {count} of {all} active
+workspaces.rules.active = {all} में से {count} सक्रिय
+# None: no window is ever grouped by itself.
+workspaces.rules.none = कोई नियम नहीं है। विंडो अपने आप समूह में नहीं जुड़ेंगी।
+# Paused
+workspaces.rules.paused = रुका हुआ
+# Save what is open…
+workspaces.save-dots = खुली विंडो सहेजें…
+# current, {content}
+workspaces.save.current = मौजूदा स्पेस, {content}
+# Your windows do not move.
+workspaces.save.detail = आपकी विंडो अपनी जगह पर रहेंगी।
+# Save
+workspaces.save.do = सहेजें
+# Or a single group
+workspaces.save.group = या सिर्फ़ एक समूह
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = ऐप, समूह, टैब का क्रम और उनकी जगहें सहेजी जाती हैं। शीर्षक, दस्तावेज़ और पते नहीं सहेजे जाते।
+# Whole Spaces
+workspaces.save.spaces = पूरे स्पेस
+# Save a workspace
+workspaces.save.title = वर्कस्पेस सहेजें
+# Put its windows back at once
+workspaces.shortcut.back = इसकी विंडो तुरंत वापस लाएँ
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = सिर्फ़ खुली विंडो। कोई ऐप नहीं खुलेगा।
+# Open it
+workspaces.shortcut.open = इसे खोलें
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = दिखाएँ कि क्या खिसकेगा, क्या खुलेगा और क्या बनेगा, फिर पुष्टि के लिए पूछें।
+# Shortcuts
+workspaces.shortcuts = शॉर्टकट
+# Space “{name}”
+workspaces.space.named = स्पेस “{name}”
+# Space without a name
+workspaces.space.unnamed = बिना नाम का स्पेस
+# Split view: {count} tabs one above the other.
+workspaces.split.column = विभाजित दृश्य: {count} टैब ऊपर-नीचे।
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = विभाजित दृश्य: {all} में से {count} टैब ऊपर-नीचे। बाकी नहीं मिले।
+# Split view: {count} tabs side by side.
+workspaces.split.row = विभाजित दृश्य: {count} टैब साथ-साथ।
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = विभाजित दृश्य: {all} में से {count} टैब साथ-साथ। बाकी नहीं मिले।
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = विभाजित दृश्य के लिए पर्याप्त ऐप नहीं मिले। सिर्फ़ एक टैब दिखेगा।
+# Tab
+workspaces.tab = टैब
+# Tab in front
+workspaces.tab.active = सक्रिय टैब
+# Tab, visible beside the one in front
+workspaces.tab.visible = सक्रिय टैब के साथ दिखने वाला टैब
+# Workspaces
+workspaces.title = वर्कस्पेस
+# This workspace could not be read: {why}.
+workspaces.unreadable = यह वर्कस्पेस पढ़ा नहीं जा सका: {why}।
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[one] = {n} फ़ाइल पढ़ी नहीं जा सकी। उसे वैसे ही रखा गया है।
+workspaces.unreadable-files[other] = {n} फ़ाइलें पढ़ी नहीं जा सकीं। उन्हें वैसे ही रखा गया है।
+# Update from what is open
+workspaces.update = खुली विंडो के अनुसार अपडेट करें
+# Wherever you are
+workspaces.wherever = आप जहाँ भी हों
+# Window alone
+workspaces.window = अलग विंडो
+# Window alone, maximized
+workspaces.window.maximized = अलग विंडो, अधिकतम आकार में
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = वर्कस्पेस बहाल हो रहा है। पूरा होने तक इंतज़ार करें या रद्द करें।
+# Cancelled.
+restoring.cancelled = रद्द किया गया।
+# {name}: in place
+restoring.in-place = {name}: अपनी जगह पर
+# needs administrator rights: start it yourself
+restoring.lost.administrator = व्यवस्थापक के अधिकार चाहिए, खुद खोलें
+# cancelled, its window may still open
+restoring.lost.cancelled = रद्द किया गया, लेकिन विंडो अब भी खुल सकती है
+# closed meanwhile
+restoring.lost.closed = इस बीच बंद हो गई
+# left out
+restoring.lost.left-out = छोड़ दिया गया
+# its Space does not exist
+restoring.lost.no-space = इसका स्पेस मौजूद नहीं है
+# started, but no new window in 30 seconds
+restoring.lost.no-window = ऐप खुला लेकिन 30 सेकंड में नई विंडो नहीं खुली
+# could not be created
+restoring.lost.not-created = बनाया नहीं जा सका
+# not found on this computer
+restoring.lost.not-found = इस कंप्यूटर पर नहीं मिला
+# not open
+restoring.lost.not-open = खुला नहीं है
+# already in another group
+restoring.lost.other-group = पहले से दूसरे समूह में है
+# Windows could not start it
+restoring.lost.refused = Windows इसे शुरू नहीं कर सका
+# not started by a test
+restoring.lost.test = परीक्षण के दौरान नहीं खोला जाता
+# some windows could not be grouped
+restoring.not-grouped = कुछ विंडो को समूह में नहीं जोड़ सके
+# Windows did not move it to its Space
+restoring.not-moved = Windows इसे इसके स्पेस में नहीं ले जा सका
+# its Space is missing
+restoring.own-space-missing = इसका स्पेस नहीं मिला
+# Space “{space}” is missing
+restoring.space-missing = “{space}” स्पेस नहीं मिला
+# {name}: starting…
+restoring.starting = {name}: खुल रहा है…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: शुरू होने का इंतज़ार है
+
+# Starting an application.
+# {name} joined
+launch.joined = {name} समूह में जुड़ गया
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = {name} के लिए व्यवस्थापक के अधिकार चाहिए। इसे खुद खोलें
+# {name} opened no new window
+launch.no-window = {name} ने नई विंडो नहीं खोली
+# {name} is not started by a test
+launch.not-by-a-test = परीक्षण के दौरान {name} नहीं खोला जाता
+# {name} was not found on this computer
+launch.not-found = इस कंप्यूटर पर {name} नहीं मिला
+# {name} is not started: one thing at a time
+launch.one-at-a-time = {name} नहीं खोला गया। पहले मौजूदा काम पूरा होने दें
+# Windows could not start {name}
+launch.refused = Windows {name} को शुरू नहीं कर सका
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = {name} ने पहले से खुली विंडो दिखाई। इसे यहाँ लाने के लिए “खुली विंडो जोड़ें” चुनें
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = स्पेस में अलग रखें
+# Put it in a group
+rules.action.group = समूह में जोड़ें
+# Never touch this application
+rules.action.ignore = इस ऐप पर कभी कोई नियम लागू न करें
+# Wins over the other rules.
+rules.action.ignore.detail = बाकी नियमों से पहले लागू होता है।
+# Apply before the previous one
+rules.before = पिछले नियम से पहले लागू करें
+# Enter or click to choose another application
+rules.choose-application = दूसरा ऐप चुनने के लिए Enter दबाएँ या क्लिक करें
+# Class {name}
+rules.class = क्लास {name}
+# Create this Space if it is missing
+rules.create-space = यह स्पेस न हो तो बनाएँ
+# Delete
+rules.delete = हटाएँ
+# They apply once, to windows that have just opened.
+rules.detail = अभी खुली विंडो पर नियम सिर्फ़ एक बार लागू होते हैं।
+# Edit a rule
+rules.edit = नियम बदलें
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = पहला मेल खाने वाला नियम लागू होता है। ऐप को बाहर रखने वाले नियम को हमेशा प्राथमिकता मिलती है।
+# Name of the group
+rules.group-name = समूह का नाम
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = बदलने के लिए Enter दबाएँ या क्लिक करें। दूसरी विंडो खुलते ही समूह बनेगा।
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = ये नियम TabSpace के नए संस्करण में सहेजे गए हैं। इन्हें वैसे ही रखा गया है।
+# The rule above wins for the same windows.
+rules.loses-above = इन्हीं विंडो पर ऊपर वाले नियम को प्राथमिकता मिलती है।
+# The rule below wins for the same windows.
+rules.loses-below = इन्हीं विंडो पर नीचे वाले नियम को प्राथमिकता मिलती है।
+# New rule
+rules.new = नया नियम
+# New rule…
+rules.new-dots = नया नियम…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = अभी “{space}” स्पेस नहीं है। विंडो जहाँ खुलेंगी वहीं रहेंगी।
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = कोई नियम नहीं है। TabSpace किसी विंडो को अपने आप समूह में नहीं जोड़ेगा।
+# There is no active rule.
+rules.none-active = कोई नियम सक्रिय नहीं है।
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = नियम से किसी ऐप की नई विंडो को तय नाम वाले समूह में जोड़ सकते हैं, किसी स्पेस में खोल सकते हैं या उस ऐप को बाकी सभी नियमों से बाहर रख सकते हैं। फ़ुल स्क्रीन विंडो और डायलॉग बॉक्स पर नियम लागू नहीं होते।
+# The rules could not be saved.
+rules.not-saved = नियम सहेजे नहीं जा सके।
+# On
+rules.on = चालू
+# On the Space
+rules.on-space = इस स्पेस में
+# Only for this kind of window
+rules.only-class = सिर्फ़ इस तरह की विंडो के लिए
+# Open it first if it is not in the list.
+rules.open-first = अगर ऐप सूची में नहीं है, तो पहले उसे खोलें।
+# Pause all the rules until TabSpace restarts
+rules.pause = TabSpace फिर शुरू होने तक सभी नियम रोकें
+# Placed by the rule “{name}”
+rules.placed-by = “{name}” नियम के अनुसार रखा गया
+# Save the rule
+rules.save = नियम सहेजें
+# Say what it does.
+rules.say = बताएँ कि यह नियम क्या करता है।
+# New {application} windows open
+rules.sentence.alone = {application} की नई विंडो खुलती हैं
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = {application} की नई विंडो “{space}” स्पेस में खुलती हैं
+# New {application} windows join the group “{group}”
+rules.sentence.group = {application} की नई विंडो “{group}” समूह में जुड़ती हैं
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = {application} की नई विंडो “{space}” स्पेस के “{group}” समूह में जुड़ती हैं
+# {application} windows are left alone
+rules.sentence.ignore = {application} की विंडो पर नियम लागू नहीं होते
+# Then
+rules.then = तो यह करें
+# Automatic rules
+rules.title = अपने आप लागू होने वाले नियम
+# When a window opens in
+rules.when = इस ऐप की विंडो खुलने पर
+# Where it opens
+rules.where-it-opens = जहाँ खुलती है
+# Which application?
+rules.which-application = कौन सा ऐप?
+# Wins over the rule above, about the same windows.
+rules.wins-above = इन्हीं विंडो के लिए ऊपर वाले नियम से पहले लागू होता है।
+# Wins over the rule below, about the same windows.
+rules.wins-below = इन्हीं विंडो के लिए नीचे वाले नियम से पहले लागू होता है।
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = निचला बायाँ कोना
+# Bottom right corner
+inputs.corner.bottom-right = निचला दायाँ कोना
+# Top left corner
+inputs.corner.top-left = ऊपरी बायाँ कोना
+# Top right corner
+inputs.corner.top-right = ऊपरी दायाँ कोना
+# Time to rest there:
+inputs.corners.delay = पॉइंटर कितनी देर रखें:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = खींचते समय, गेम खेलते समय या फ़िल्म देखते समय काम नहीं करता।
+# Corners of the screen
+inputs.corners.head = स्क्रीन के कोने
+# The pointer rests in a corner
+inputs.corners.toggle = पॉइंटर किसी कोने में रुके
+# Long
+inputs.delay.long = देर तक
+# Normal
+inputs.delay.normal = सामान्य
+# Short
+inputs.delay.short = थोड़ी देर
+# Very long
+inputs.delay.very-long = बहुत देर तक
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = चुनें कि माउस से क्या चलाना है। जब तक आप चालू नहीं करते, सब बंद रहता है।
+# This direction does nothing.
+inputs.direction-free = इस दिशा में कोई कार्रवाई नहीं होती।
+# Long
+inputs.distance.long = ज़्यादा
+# Normal
+inputs.distance.normal = सामान्य
+# Short
+inputs.distance.short = कम
+# The window under the pointer does not scroll then.
+inputs.edges.detail = तब पॉइंटर के नीचे की विंडो स्क्रॉल नहीं होगी।
+# Edges of the screen
+inputs.edges.head = स्क्रीन के किनारे
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = पॉइंटर किनारे पर रखकर माउस का पहिया घुमाएँ
+# Move down
+inputs.gesture.down = नीचे ले जाएँ
+# Move left
+inputs.gesture.left = बाईं ओर ले जाएँ
+# Move right
+inputs.gesture.right = दाईं ओर ले जाएँ
+# Move up
+inputs.gesture.up = ऊपर ले जाएँ
+# Choose the keys to hold…
+inputs.gestures.choose-keys = दबाए रखने वाली कुंजियाँ चुनें…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = कुंजियाँ दबाए रखें, माउस हिलाएँ और कुंजियाँ छोड़ें। रद्द करने के लिए Esc दबाएँ।
+# Gestures
+inputs.gestures.head = जेस्चर
+# Keys to hold
+inputs.gestures.keys = दबाए रखने वाली कुंजियाँ
+# Length of the movement:
+inputs.gestures.length = माउस कितनी दूर ले जाएँ:
+# Nothing
+inputs.hold.nothing = कुछ नहीं
+# Keys to hold:
+inputs.keys-to-hold = दबाए रखने वाली कुंजियाँ:
+# {count} ms
+inputs.milliseconds = {count} मिलीसेकंड
+# No corner, edge or gesture is in use.
+inputs.none-in-use = कोई कोना, किनारा या जेस्चर इस्तेमाल में नहीं है।
+# Now
+inputs.now = अभी
+# Keyboard shortcuts…
+inputs.open-shortcuts = कीबोर्ड शॉर्टकट…
+# Everything here is paused.
+inputs.paused = यहाँ सब कुछ रोक दिया गया है।
+# {count} pixels
+inputs.pixels = {count} पिक्सेल
+# Resume
+inputs.resume = फिर शुरू करें
+# The corners, edges and gestures are paused.
+inputs.said.paused = कोने, किनारे और जेस्चर रोक दिए गए हैं।
+# The corners, edges and gestures work again.
+inputs.said.resumed = कोने, किनारे और जेस्चर फिर काम कर रहे हैं।
+# All of them
+inputs.screens.all = सभी
+# Screens
+inputs.screens.head = स्क्रीन
+# Only the main one
+inputs.screens.main = सिर्फ़ मुख्य स्क्रीन
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = जहाँ दो स्क्रीन मिलती हैं, पॉइंटर आर-पार जा सकता है। वहाँ न किनारा है, न कोना।
+# Nothing
+inputs.starts-nothing = कुछ नहीं
+# Starts nothing.
+inputs.starts-nothing-detail = कोई कमांड नहीं चलती।
+# Corners, edges and gestures
+inputs.title = कोने, किनारे और जेस्चर
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = निचला किनारा, पहिया नीचे
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = निचला किनारा, पहिया ऊपर
+# Left edge, wheel down
+inputs.wheel.left-down = बायाँ किनारा, पहिया नीचे
+# Left edge, wheel up
+inputs.wheel.left-up = बायाँ किनारा, पहिया ऊपर
+# Right edge, wheel down
+inputs.wheel.right-down = दायाँ किनारा, पहिया नीचे
+# Right edge, wheel up
+inputs.wheel.right-up = दायाँ किनारा, पहिया ऊपर
+# Top edge, wheel down
+inputs.wheel.top-down = ऊपरी किनारा, पहिया नीचे
+# Top edge, wheel up
+inputs.wheel.top-up = ऊपरी किनारा, पहिया ऊपर
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = ऐप सबसे आगे या पॉइंटर के नीचे हो तो ये काम नहीं करते।
+# Corners
+quiet.corners.name = कोने
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[one] = {n} ऐप में कुछ सुविधाएँ बंद हैं
+quiet.count[other] = {n} ऐप में कुछ सुविधाएँ बंद हैं
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = शॉर्टकट, कोने, किनारे और जेस्चर के लिए अपवाद। इन ऐप की विंडो को समूह में अब भी जोड़ सकते हैं।
+# It keeps the wheel for itself.
+quiet.edges.about = माउस का पहिया ऐप के लिए ही काम करता है।
+# Edges
+quiet.edges.name = किनारे
+# It receives the keys of the gestures itself.
+quiet.gestures.about = जेस्चर की कुंजियाँ सीधे ऐप को मिलती हैं।
+# Gestures
+quiet.gestures.name = जेस्चर
+# Applications
+quiet.head = ऐप
+# Leave this application alone by:
+quiet.leave-alone-by = इस ऐप के लिए क्या बंद रखें:
+# None is left alone.
+quiet.none = कोई ऐप बाहर नहीं रखा गया है।
+# Applications left alone
+quiet.open = अपवाद वाले ऐप
+# Receives everything
+quiet.receives-everything = सभी इनपुट मिलते हैं
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = सबसे आगे रहने पर सभी कुंजियों का इनपुट सीधे ऐप को मिलता है।
+# Shortcuts
+quiet.shortcuts.name = शॉर्टकट
+# Applications left alone
+quiet.title = अपवाद वाले ऐप
+# Without: {list}
+quiet.without = बंद: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = सभी बंद हैं।
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = अभी कोई शॉर्टकट काम नहीं करता क्योंकि सबसे आगे वाला ऐप अपवाद है।
+# Ask each time
+shortcuts.ask-each-time = हर बार पूछें
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = चुनने के लिए कमांड पैलेट खोलें
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = ऊपर वाला शॉर्टकट ऐप पूछता है। किसी ऐप पर सीधे जाने के लिए दूसरा शॉर्टकट बना सकते हैं।
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = ऊपर वाला शॉर्टकट विकल्प पूछता है। किसी विकल्प के लिए अलग शॉर्टकट बना सकते हैं।
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = ऊपर वाला शॉर्टकट समूह पूछता है। किसी समूह पर सीधे जाने के लिए दूसरा शॉर्टकट बना सकते हैं।
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = ऊपर वाला शॉर्टकट टैब नंबर पूछता है। किसी नंबर के लिए अलग शॉर्टकट बना सकते हैं।
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = ऊपर वाला शॉर्टकट स्पेस पूछता है। किसी स्पेस में सीधे जाने के लिए दूसरा शॉर्टकट बना सकते हैं।
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = ऊपर वाला शॉर्टकट टैब पूछता है। किसी टैब पर सीधे जाने के लिए दूसरा शॉर्टकट बना सकते हैं।
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = ऊपर वाला शॉर्टकट वर्कस्पेस पूछता है। किसी वर्कस्पेस के लिए अलग शॉर्टकट बना सकते हैं।
+# Choose an application…
+shortcuts.choose.application = ऐप चुनें…
+# Choose a choice…
+shortcuts.choose.choice = विकल्प चुनें…
+# Choose a group…
+shortcuts.choose.group = समूह चुनें…
+# Choose a tab number…
+shortcuts.choose.place = टैब नंबर चुनें…
+# Choose a Space…
+shortcuts.choose.space = स्पेस चुनें…
+# Choose a tab…
+shortcuts.choose.tab = टैब चुनें…
+# Choose a workspace…
+shortcuts.choose.workspace = वर्कस्पेस चुनें…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = यह बंद करने की कमांड है। ऐसी कुंजियाँ चुनें जो गलती से न दबें।
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = सिर्फ़ अक्षर, अंक, तीर वाली कुंजियाँ, F1 से F24, Tab, Space, Enter और तीरों के ऊपर की कुंजियाँ इस्तेमाल कर सकते हैं।
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = इसके साथ Ctrl, Alt या Windows दबाए रखें।
+# All
+shortcuts.filter.all = सभी
+# Problems ({count})
+shortcuts.filter.problems = समस्याएँ ({count})
+# With keys
+shortcuts.filter.with = शॉर्टकट सहित
+# Without
+shortcuts.filter.without = बिना शॉर्टकट
+# For one application only
+shortcuts.for-one.application = सिर्फ़ एक ऐप के लिए
+# For one choice only
+shortcuts.for-one.choice = सिर्फ़ एक विकल्प के लिए
+# For one group only
+shortcuts.for-one.group = सिर्फ़ एक समूह के लिए
+# For one tab number only
+shortcuts.for-one.place = सिर्फ़ एक टैब नंबर के लिए
+# For one Space only
+shortcuts.for-one.space = सिर्फ़ एक स्पेस के लिए
+# For one tab only
+shortcuts.for-one.tab = सिर्फ़ एक टैब के लिए
+# For one workspace only
+shortcuts.for-one.workspace = सिर्फ़ एक वर्कस्पेस के लिए
+# Hold for a mouse gesture
+shortcuts.gesture-hold = माउस जेस्चर के लिए दबाए रखें
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = जेस्चर के लिए माउस हिलाते समय ये कुंजियाँ दबाए रखें।
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[one] = तय किए गए शॉर्टकट: {n}। अनुपलब्ध: {bad}।
+shortcuts.given[other] = तय किए गए शॉर्टकट: {n}। अनुपलब्ध: {bad}।
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = दोबारा शुरू होने पर समूह बहाल हुआ तो TabSpace उसे पहचान लेगा, भले ही नाम बदल गया हो।
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[one] = पूरे Windows में {n} शॉर्टकट सक्रिय है।
+shortcuts.in-use[other] = पूरे Windows में {n} शॉर्टकट सक्रिय हैं।
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = कीबोर्ड का नियंत्रण किसी और के पास है। ये कुंजियाँ Windows की हो सकती हैं।
+# Nothing else has them.
+shortcuts.new.free = ये कुंजियाँ खाली हैं।
+# New keys: {keys}
+shortcuts.new.keys = नई कुंजियाँ: {keys}
+# Give them to this one
+shortcuts.new.move = इस कमांड को दें
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = कई ऐप इन कुंजियों का इस्तेमाल करते हैं। अब उन्हें इनका इनपुट नहीं मिलेगा।
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = दूसरा प्रोग्राम इन कुंजियों का इस्तेमाल कर रहा है। उसके छोड़ने के बाद ही ये यहाँ काम करेंगी।
+# These are the present ones.
+shortcuts.new.same = अभी यही कुंजियाँ इस्तेमाल हो रही हैं।
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = अभी ये “{name}” को मिली हुई हैं। बदलने पर उस कमांड का कोई शॉर्टकट नहीं रहेगा।
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = इस कीबोर्ड पर AltGr के साथ यह कुंजी दबाने से “{character}” लिखा जाता है। फिर आप यह वर्ण नहीं लिख पाएँगे।
+# Use these keys
+shortcuts.new.use = ये कुंजियाँ इस्तेमाल करें
+# Use them anyway
+shortcuts.new.use-anyway = फिर भी इस्तेमाल करें
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Windows ने ये कुंजियाँ अपने लिए रखी हैं: {why}। दूसरी कुंजियाँ चुनें।
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = Windows समय-समय पर Windows कुंजी वाले नए शॉर्टकट जोड़ता है। यह शॉर्टकट आगे चलकर काम करना बंद कर सकता है।
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = अभी चुनने के लिए कुछ नहीं है।
+# Enter or click to press new keys
+shortcuts.one.change = नई कुंजियाँ तय करने के लिए Enter दबाएँ या क्लिक करें
+# Default: {keys}
+shortcuts.one.default = डिफ़ॉल्ट: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Esc दबाने पर मौजूदा कुंजियाँ बनी रहेंगी।
+# Shortcut
+shortcuts.one.head = शॉर्टकट
+# None
+shortcuts.one.none = कोई नहीं
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = शॉर्टकट हर ऐप में काम करता है। इसका इनपुट ऐप के बजाय TabSpace को मिलता है। TabSpace को ऐप के अपने शॉर्टकट का पता नहीं चलता।
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = अगर यहाँ कुछ नहीं होता, तो इन कुंजियों का इस्तेमाल Windows या कोई दूसरा प्रोग्राम कर रहा है।
+# Press the new keys
+shortcuts.one.press = नई कुंजियाँ दबाएँ
+# Press the keys with a digit
+shortcuts.one.press-with-digit = किसी अंक के साथ कुंजियाँ दबाएँ
+# Remove
+shortcuts.one.remove = हटाएँ
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = सिर्फ़ खुली विंडो को खिसकाता है। ऐप खोलने के लिए “{command}” इस्तेमाल करें।
+# Corners, edges, gestures…
+shortcuts.open-inputs = कोने, किनारे और जेस्चर…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = 1 से 9 तक के किसी अंक के साथ कुंजियाँ दबाएँ।
+# “{name}” has the same keys
+shortcuts.problem.same-keys = “{name}” की भी यही कुंजियाँ हैं
+# This Space was removed
+shortcuts.problem.space-removed = यह स्पेस हटा दिया गया है
+# Another program has these keys
+shortcuts.problem.taken = दूसरा प्रोग्राम ये कुंजियाँ इस्तेमाल कर रहा है
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = यह वर्कस्पेस हटा दिया गया है
+# What you changed for the commands is lost.
+shortcuts.reset.detail = कमांड के शॉर्टकट में किए गए बदलाव मिट जाएँगे।
+# Restore the defaults
+shortcuts.reset.do = डिफ़ॉल्ट बहाल करें
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = किसी खास स्पेस, समूह, टैब या वर्कस्पेस के शॉर्टकट नहीं बदलेंगे।
+# Every command already has its default.
+shortcuts.reset.nothing = हर कमांड का शॉर्टकट पहले से डिफ़ॉल्ट है।
+# Restore the default shortcuts?
+shortcuts.reset.title = डिफ़ॉल्ट शॉर्टकट बहाल करें?
+# Restore the defaults…
+shortcuts.restore-defaults = डिफ़ॉल्ट बहाल करें…
+# Type to find a command or keys
+shortcuts.search = कमांड या कुंजियाँ खोजने के लिए लिखें
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = टैब 1 से 9 पर जाएँ
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = ये कुंजियाँ दबाए रखकर कोई अंक दबाएँ। उसी नंबर का टैब खुलेगा।
+# a group that is not open
+shortcuts.target.closed-group = ऐसा समूह जो खुला नहीं है
+# a Space that is gone
+shortcuts.target.gone-space = ऐसा स्पेस जो अब नहीं है
+# tab {number}
+shortcuts.target.tab = टैब {number}
+# {tab} in {group}
+shortcuts.target.tab-in = {group} में {tab}
+# Tab {number}
+shortcuts.target.tab-title = टैब {number}
+# Keyboard shortcuts
+shortcuts.title = कीबोर्ड शॉर्टकट
+# Shortcuts work
+shortcuts.toggle = शॉर्टकट काम कर रहे हैं
+# Shortcuts already taken by another program
+shortcuts.warn.taken = दूसरे प्रोग्राम के इस्तेमाल में मौजूद शॉर्टकट
+# Shortcuts given twice
+shortcuts.warn.twice = दो बार तय किए गए शॉर्टकट
+# they capture the screen
+shortcuts.windows.capture = इनसे स्क्रीनशॉट लिया जाता है
+# they change of desktop
+shortcuts.windows.change-desktop = इनसे डेस्कटॉप बदलता है
+# they open the clipboard
+shortcuts.windows.clipboard = इनसे क्लिपबोर्ड खुलता है
+# they close a window
+shortcuts.windows.close = इनसे विंडो बंद होती है
+# it is the key of the debuggers
+shortcuts.windows.debuggers = यह डीबगर की कुंजी है
+# they show the desktops
+shortcuts.windows.desktops = इनसे डेस्कटॉप दिखते हैं
+# they open the files
+shortcuts.windows.files = इनसे फ़ाइलें खुलती हैं
+# they go through the windows
+shortcuts.windows.go-through = इनसे विंडो बदलती है
+# they change the language of the keyboard
+shortcuts.windows.keyboard = इनसे कीबोर्ड की भाषा बदलती है
+# they lock the computer
+shortcuts.windows.lock = इनसे कंप्यूटर लॉक होता है
+# they open a menu of Windows
+shortcuts.windows.menu = इनसे Windows का मेनू खुलता है
+# they minimize the windows
+shortcuts.windows.minimize = इनसे विंडो छोटी होती हैं
+# they create a desktop
+shortcuts.windows.new-desktop = इनसे डेस्कटॉप बनता है
+# they open the notifications
+shortcuts.windows.notifications = इनसे सूचनाएँ खुलती हैं
+# they move a window to another screen
+shortcuts.windows.other-screen = इनसे विंडो दूसरी स्क्रीन पर जाती है
+# they place a window
+shortcuts.windows.place = इनसे विंडो की जगह तय होती है
+# they open its quick settings
+shortcuts.windows.quick-settings = इनसे त्वरित सेटिंग्स खुलती हैं
+# they run a program
+shortcuts.windows.run = इनसे प्रोग्राम चलता है
+# they choose the screens
+shortcuts.windows.screens = इनसे स्क्रीन चुनी जाती हैं
+# they search
+shortcuts.windows.search = इनसे खोज होती है
+# they open its security screen
+shortcuts.windows.security = इनसे सुरक्षा स्क्रीन खुलती है
+# they open its settings
+shortcuts.windows.settings = इनसे सेटिंग्स खुलती हैं
+# they show the desktop
+shortcuts.windows.show-desktop = इनसे डेस्कटॉप दिखता है
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = इनसे टास्कबार के ऐप खुलते हैं
+# they open the menu of a window
+shortcuts.windows.window-menu = इनसे विंडो का मेनू खुलता है
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = गेम, फ़िल्म, दूसरे कंप्यूटर या TabSpace से ज़्यादा अधिकार वाले प्रोग्राम में इसका नियंत्रण Windows के पास रहता है।
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = बंद होने पर Windows का Alt+Tab काम करेगा।
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows ने अनुमति नहीं दी। Alt+Tab अभी भी उसी के नियंत्रण में है।
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab से TabSpace का स्विचर खोलें
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = समूह कैसे बदलें और Windows के कौन से काम TabSpace को दें।
+# Give everything back to Windows
+integration.give-back = सारा नियंत्रण Windows को लौटाएँ
+# Applications left alone…
+integration.open-quiet = अपवाद वाले ऐप…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Alt+Tab, टास्कबार और स्पेस का नियंत्रण फिर Windows के पास है।
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Alt+Tab का नियंत्रण फिर Windows के पास है।
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = अब Alt+Tab से समूह बदलते हैं।
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = टास्कबार पर फिर हर विंडो का अपना बटन है।
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = टास्कबार पर हर समूह का एक बटन है।
+# Spaces of the screens
+integration.screens.head = हर स्क्रीन के अलग स्पेस
+# Each screen has its own
+integration.screens.on = हर स्क्रीन के अपने स्पेस
+# Every Space
+integration.switcher.every-space = सभी स्पेस
+# Switcher
+integration.switcher.head = स्विचर
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = समूह और विंडो, हाल में इस्तेमाल किए गए पहले। नीचे कुछ भी चुनें, यह काम करेगा।
+# Live previews
+integration.switcher.previews = लाइव पूर्वावलोकन
+# Off, only the icons are shown.
+integration.switcher.previews-detail = बंद होने पर सिर्फ़ आइकन दिखते हैं।
+# Shortcut of the switcher
+integration.switcher.shortcut = स्विचर का शॉर्टकट
+# Show the groups and windows of:
+integration.switcher.show = कहाँ के समूह और विंडो दिखाएँ:
+# This Space
+integration.switcher.this-space = यह स्पेस
+# Taskbar
+integration.taskbar.head = टास्कबार
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows समूह की सभी विंडो के लिए एक बटन बनाता है। क्लिक करके सभी विंडो देखें और कोई एक चुनें। पिन किए गए बटन नहीं बदलते। किसी एक समूह के लिए टैब के मेनू से इसे बदलें।
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = बंद होने पर हर विंडो का अपना बटन होगा, जैसे TabSpace के बिना होता है।
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = कुछ विंडो को जोड़ा नहीं जा सका। उनके बटन अलग ही हैं।
+# One button for each group
+integration.taskbar.toggle = हर समूह का एक बटन
+# Switcher and Windows
+integration.title = स्विचर और Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = भाषा तुरंत बदलती है। जिन संदेशों का अनुवाद नहीं है वे अंग्रेज़ी में दिखेंगे।
+# Draft
+language.draft = ड्राफ़्ट
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = भाषा की फ़ाइलें प्रोग्राम के पास “locales” फ़ोल्डर में हैं। नई भाषा जोड़ने के लिए TRANSLATING.md देखें।
+# {percent} % translated
+language.incomplete = {percent}% अनुवाद हुआ
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[one] = {n} पंक्ति में गलती है, इसलिए वह अंग्रेज़ी में दिख रही है
+language.problems[other] = {n} पंक्तियों में गलती है, इसलिए वे अंग्रेज़ी में दिख रही हैं
+# Look for languages again
+language.reload = भाषाएँ फिर खोजें
+# Same as Windows
+language.system = Windows जैसी
+# Now: {name}
+language.system.detail = अभी: {name}
+# Language
+language.title = भाषा
+# Cannot be used: {why}
+language.unusable = इस्तेमाल नहीं कर सकते: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = सेटिंग्स सहेजी नहीं जा सकीं।
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = क्रैश से सुरक्षा बंद है। TabSpace को फिर शुरू करें।
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = रिकवरी लॉग नहीं लिखा जा सका। समूह को नहीं खिसकाया गया।
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = रिकवरी लॉग नहीं लिखा जा सका। किसी विंडो में बदलाव नहीं हुआ।
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = रिकवरी लॉग नहीं लिखा जा सका। कुछ विंडो दिखती रहेंगी।
+# {n} window returned
+# {n} windows returned
+recovery.returned[one] = {n} विंडो लौट आई
+recovery.returned[other] = {n} विंडो लौट आईं
+
+# Names of applications.
+# Store application
+applications.store = Microsoft Store का ऐप
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace स्क्रीन पर आपके जवाब का इंतज़ार कर रहा है।
+# It can run now.
+cli.available = अभी चलाया जा सकता है।
+# Done.
+cli.done = हो गया।
+# Done, but Windows kept another window in front.
+cli.done-behind = हो गया, लेकिन Windows ने दूसरी विंडो सामने रखी है।
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = command के बाद कार्रवाई दें: list, help NAME, check NAME, run NAME।
+# --group needs the name of a group.
+cli.error.group-name = --group के बाद समूह का नाम दें।
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = language के बाद कार्रवाई दें: list, check FILE, new CODE FORMS NAME। TRANSLATING.md देखें।
+# {noun} list takes nothing more.
+cli.error.list-alone = {noun} list के बाद कुछ और न दें।
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = {command} के लिए {target} का नाम या सूची में उसका नंबर दें।
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = {noun} के बाद कार्रवाई दें: {verbs}।
+# There is no category {of}. There are: {name}.
+cli.error.no-category = {of} श्रेणी नहीं है। उपलब्ध श्रेणियाँ: {name}।
+# Nothing has this identifier.
+cli.error.no-identifier = इस पहचानकर्ता वाली कोई चीज़ नहीं है।
+# There is no option {option}.
+cli.error.no-option = {option} विकल्प नहीं है।
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = यहाँ “{given}” नाम की कोई चीज़ नहीं है। उपलब्ध नाम सूची में देखें।
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = कोई कमांड नहीं दी गई। देखें: tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = {command} के लिए 1 या उससे बड़ी संख्या दें।
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = “{given}” नाम की {count} प्रविष्टियाँ हैं। सूची से नंबर या आईडी दें।
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = {command} कोई आर्ग्युमेंट नहीं लेती। “{given}” हटाएँ।
+# --titles goes with: tabs list.
+cli.error.titles = --titles को tabs list के साथ इस्तेमाल करें।
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = {name} कमांड नहीं है। देखें: tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = {name} कमांड नहीं है। क्या आपका मतलब {near} था? देखें: tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = एक शब्द में ऐसा वर्ण है जिसे टाइप नहीं किया जा सकता।
+# {command} takes one of these words: {words}.
+cli.error.words = {command} के लिए इनमें से एक शब्द दें: {words}।
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = “{code}” fr या pt-BR जैसा भाषा कोड नहीं है।
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = “{forms}” गिनती का नियम नहीं है। उपलब्ध नियम: {all}।
+# {done} texts out of {all}, {percent} %.
+cli.language.done = {all} में से {done} संदेशों का अनुवाद हुआ, {percent}%।
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = सभी संदेश मौजूद हैं। दोबारा पढ़ने के बाद लिखें: @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = {file} पहले से मौजूद है। इसे नहीं बदला गया।
+# line {line}: {problem}
+cli.language.line = पंक्ति {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[one] = {n} संदेश नहीं मिला। अंग्रेज़ी दिखाई जा रही है।
+cli.language.missing[other] = {n} संदेश नहीं मिले। अंग्रेज़ी दिखाई जा रही है।
+# The file says it is complete, and is not.
+cli.language.not-complete = फ़ाइल में अनुवाद पूरा बताया गया है, लेकिन वह अधूरा है।
+# Nothing is wrong.
+cli.language.nothing-wrong = कोई समस्या नहीं मिली।
+# {file} is ready to be translated.
+cli.language.written = {file} अनुवाद के लिए तैयार है।
+# a group in use
+cli.needs.group = सक्रिय समूह
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = सक्रिय समूह और Windows के वर्चुअल डेस्कटॉप
+# the virtual desktops of Windows
+cli.needs.spaces = Windows के वर्चुअल डेस्कटॉप
+# several tabs chosen in the group in use
+cli.needs.tabs = सक्रिय समूह में चुने गए कई टैब
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace ने जवाब नहीं दिया। अनुरोध अभी भी पूरा हो सकता है।
+# This is not one of the choices.
+cli.not-a-choice = यह दिए गए विकल्पों में नहीं है।
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace नहीं चल रहा है। पहले इसे शुरू करें।
+# Started. It goes on by itself.
+cli.started = शुरू हो गया। आगे का काम अपने आप होगा।
+# This is too long.
+cli.too-long = यह बहुत लंबा है।
+# This closes something: add --yes to confirm.
+cli.unconfirmed = यह बंद करने की कमांड है। पुष्टि के लिए --yes जोड़ें।
+# Usage: {example}
+cli.usage = इस्तेमाल: {example}
+# whether it could run now, and why not
+cli.usage.command-check = क्या अभी चल सकता है और अगर नहीं, तो क्यों
+# one command: what it does, needs and is given
+cli.usage.command-help = एक कमांड का काम, ज़रूरतें और आर्ग्युमेंट
+# every command
+cli.usage.command-list = सभी कमांड
+# runs it
+cli.usage.command-run = कमांड चलाएँ
+# acts on this group instead of the one in use
+cli.usage.group = सक्रिय समूह के बजाय इस समूह पर लागू करें
+# groups of every Space
+cli.usage.groups-list = सभी स्पेस के समूह
+# answer for a program
+cli.usage.json = प्रोग्राम के लिए जवाब
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = भाषा फ़ाइल में गलतियाँ या छूटे हुए संदेश। TRANSLATING.md देखें।
+# languages of the interface that were found
+cli.usage.language-list = इंटरफ़ेस के लिए मिली भाषाएँ
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = अनुवाद के लिए फ़ाइल बनाएँ, जैसे: language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = यह प्रोग्राम कभी TabSpace शुरू नहीं करता।
+# Options
+cli.usage.options = विकल्प
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = नतीजे: 0 पूरा हुआ, 1 अस्वीकार, 2 गलत आर्ग्युमेंट, 3 TabSpace नहीं चल रहा, 4 जवाब नहीं मिला, 5 --yes नहीं दिया गया।
+# short for: {command}
+cli.usage.short-for = इसका छोटा रूप: {command}
+# Spaces of this screen
+cli.usage.spaces-list = इस स्क्रीन के स्पेस
+# tabs of every group
+cli.usage.tabs-list = हर समूह के टैब
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = लक्ष्य के लिए नाम, सूची का नंबर या id: के बाद सूची से पहचानकर्ता दें।
+# with tabs list: titles of the windows too
+cli.usage.titles = tabs list के साथ विंडो के शीर्षक भी दिखाएँ
+# saved workspaces
+cli.usage.workspaces-list = सहेजे गए वर्कस्पेस
+# confirms a command that closes something
+cli.usage.yes = बंद करने की कमांड की पुष्टि करें

@@ -509,3 +509,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | ขอบ |
 | Draft | ฉบับร่าง |
 | Complete | เสร็จสมบูรณ์ |
+
+## Hindi (hi)
+
+| English | हिन्दी |
+|---|---|
+| Space | स्पेस |
+| Workspace | वर्कस्पेस |
+| Group | समूह |
+| Tab | टैब |
+| Bar | टैब बार |
+| Split view | विभाजित दृश्य |
+| Pane | फलक |
+| Layout | लेआउट |
+| Command palette | कमांड पैलेट |
+| Command | कमांड |
+| Switcher | स्विचर |
+| Preview | पूर्वावलोकन |
+| Rule | नियम |
+| Restore | बहाल करें |
+| Guardian | निगरानी प्रक्रिया |
+| Independent Spaces | स्वतंत्र स्पेस |
+| Spaces of the screens | हर स्क्रीन के अलग स्पेस |
+| Pin | पिन करें |
+| Hidden bar | छिपा हुआ टैब बार |
+| Hot corner | सक्रिय कोना |
+| Edge | किनारा |
+| Draft | ड्राफ़्ट |
+| Complete | पूरा |

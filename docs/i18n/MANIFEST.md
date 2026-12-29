@@ -65,6 +65,7 @@ capitals included.
 | Indonesian | `id same Bahasa Indonesia` | invariant counts and concise action labels |
 | Ukrainian | `uk slavic Українська` | case after numerals, especially 11–14 and 21–24 |
 | Thai | `th same ไทย` | word boundaries, combining marks and line wrapping |
+| Hindi | `hi zero-one हिन्दी` | 0 is singular; signs above and below the letters, genders of the borrowed words |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 
