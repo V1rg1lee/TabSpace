@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@ Karty różnych aplikacji, widok podzielony, Mission Control i osobne przestrzen
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · Polski · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Pokaz działania: terminal przeciągnięty na grupę staje się kartą, dwie karty są widoczne obok siebie, okno trafia do innej przestrzeni w Mission Control, oba ekrany niezależnie zmieniają przestrzenie, film pełnoekranowy ma własną przestrzeń, a paleta poleceń pozwala przywrócić zapisany profil pracy](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Program w działaniu na dwóch ekranach, w rzeczywistym tempie. [Obejrzyj film](../../images/tabspace.mp4).*
+*Animowana prezentacja z dźwiękiem.*
 
 Masz otwartych dziesięć okien, a na wierzchu ciągle jest nie to, którego szukasz. TabSpace zbiera powiązane okna na jednym pasku kart, **nawet jeśli należą do różnych aplikacji**. Możesz razem przesuwać okna edytora, terminala i dokumentacji, zmieniać ich rozmiar i przenosić je do innej przestrzeni. Każde znajdziesz po nazwie, a wszystkie naraz zobaczysz na jednym ekranie.
 

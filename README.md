@@ -23,9 +23,9 @@ Tabs across applications, split view, Mission Control and Spaces for each screen
 <p align="center">English · <a href="docs/i18n/fr/README.md">Français</a> · <a href="docs/i18n/zh-CN/README.md">简体中文</a> · <a href="docs/i18n/ja/README.md">日本語</a> · <a href="docs/i18n/de/README.md">Deutsch</a> · <a href="docs/i18n/es/README.md">Español</a> · <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/i18n/ko/README.md">한국어</a> · <a href="docs/i18n/nl/README.md">Nederlands</a> · <a href="docs/i18n/zh-TW/README.md">繁體中文</a> · <a href="docs/i18n/ru/README.md">Русский</a> · <a href="docs/i18n/pl/README.md">Polski</a> · <a href="docs/i18n/tr/README.md">Türkçe</a> · <a href="docs/i18n/it/README.md">Italiano</a> · <a href="docs/i18n/vi/README.md">Tiếng Việt</a> · <a href="docs/i18n/id/README.md">Bahasa Indonesia</a> · <a href="docs/i18n/uk/README.md">Українська</a> · <a href="docs/i18n/th/README.md">ไทย</a> · <a href="docs/i18n/hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Demonstration: a terminal dropped on a group becomes a tab, two tabs shown side by side, a window dragged to another Space in Mission Control, each of two screens changing Space alone, a video in full screen that keeps a Space of its own, a saved workspace put back from the command palette](docs/images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*The real program, on two screens, at its real speed. [As a video](docs/images/tabspace.mp4).*
+*An animated presentation, with sound.*
 
 Ten windows open, and always the wrong one in front. TabSpace puts the windows that belong together under one bar, **even from different applications**: your editor, its terminal and
 its documentation move, resize and change Space as one. You then find any of them by its name, or see everything on one screen.

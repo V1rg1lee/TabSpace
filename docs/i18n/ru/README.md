@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Логотип TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · Русский · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Демонстрация: терминал становится вкладкой группы, две вкладки видны рядом, окно перемещается в другое пространство через Mission Control, экраны переключаются независимо, полноэкранное видео получает отдельное пространство, а из палитры команд восстанавливается рабочий профиль](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Программа в действии на двух экранах, без ускорения. [Смотреть видео](../../images/tabspace.mp4).*
+*Анимированная презентация со звуком.*
 
 Открыто десять окон, а впереди всё время не то. TabSpace собирает связанные окна на одной панели вкладок, **даже если они из разных приложений**. Редактор, терминал и документацию можно вместе перемещать, переносить в другое пространство и менять их размер. Найдите любое окно по имени или посмотрите сразу все на одном экране.
 

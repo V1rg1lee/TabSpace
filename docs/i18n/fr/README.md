@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version d72083eed706. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo de TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@ Réunissez plusieurs applications sous une même barre d’onglets. Profitez de 
 <p align="center"><a href="../../../README.md">English</a> · Français · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Un terminal déposé sur un groupe devient un onglet. Deux onglets s’affichent côte à côte. Dans Mission Control, une fenêtre change d’Espace. Deux écrans changent d’Espace indépendamment. Une vidéo en plein écran garde son propre Espace. La palette de commandes permet de restaurer un profil de travail.](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*TabSpace sur deux écrans, en temps réel. [Voir la vidéo](../../images/tabspace.mp4).*
+*Présentation animée, avec du son.*
 
 Dix fenêtres ouvertes, et jamais la bonne au premier plan. TabSpace réunit celles qui vont ensemble sous une même barre, **même si elles appartiennent à des applications différentes**. Votre éditeur, son terminal et sa documentation se déplacent, changent de taille et passent d’un Espace à l’autre ensemble. Retrouvez une fenêtre par son nom ou affichez tout sur un seul écran.
 
