@@ -4,14 +4,20 @@
 
 ## Search input prototype
 
-The first implementation covers the append-only fields in the palette and Mission Control. The findings below describe the baseline at `e31dd45`. Selecting an Arabic catalog now sets the paragraph direction of those fields. No Arabic catalog is shipped yet.
+The first implementation covers the append-only fields in the palette, Mission Control and shortcut settings. The findings below describe the baseline at `e31dd45`. Selecting an Arabic catalog now sets the paragraph direction of those fields. No Arabic catalog is shipped yet.
 
 - [The query renderer](../../src/platform/gfx/bidi.rs) uses one Uniscribe analysis for glyphs and caret edges on the canvas memory DC. It clips the shaped line and scrolls the active end into view. If analysis fails, the original GDI path remains available without guaranteed RTL caret placement.
 - [Query editing](../../src/model/search.rs) keeps the original logical text. Arabic input counts Unicode scalars and Backspace removes a base with its common Arabic vowel signs. Existing languages retain their byte limits and single-scalar deletion.
 - Run `cargo test --lib platform::gfx::bidi` and `cargo test --lib model::search` without opening a window. The tests check caret positions, clipping, editing and sample LTR output. They cannot establish glyph legibility or real keyboard behavior.
-- Mid-string editing, selection, full grapheme segmentation, surrogate-pair assembly from WM_CHAR, rename controls, mirrored result rows and isolation of dynamic values still need separate work. The prototype does not change window placement or physical shortcuts.
+- Mid-string editing, selection, full grapheme segmentation, surrogate-pair assembly from WM_CHAR, mirrored result rows and isolation of dynamic values still need separate work. The prototype does not change window placement or physical shortcuts.
 
-## What must change first
+## Component geometry prototype
+
+- [Bar layout](../../src/model/bar.rs) reflects horizontal cells after sizing. Logical indices, pinned ranges and scroll offsets stay unchanged. Hit testing, drop slots and insertion marks use the reflected layout. Columns keep their vertical order. Move and close commands use the visible side of the tab. Window, monitor and split directions remain physical.
+- [Settings](../../src/app/manager.rs) use the same rectangles for drawing, pointer input and arrow navigation. The header, scroll indicator, controls and row contents follow reading order. Shortcut chips keep their original text order. [Native menus](../../src/app/menu.rs) request RTL layout and add direction marks only to displayed shortcuts. [Rename fields](../../src/app/rename.rs) request RTL reading and right alignment.
+- Noninteractive tests exercise both directions with explicit inputs. Before shipping, check native submenu placement, edit selection and mixed-script text, live language changes, clipping and drag targets at multiple DPI settings. Exercise destructive actions only in an isolated test session. The palette and Mission Control result layouts, switcher and remaining mixed values still need work.
+
+## Baseline findings at `e31dd45`
 
 | Area | Evidence and failure | Required change |
 |---|---|---|

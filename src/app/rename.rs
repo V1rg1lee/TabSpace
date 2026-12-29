@@ -3,6 +3,7 @@
 //! The text field is the one of Windows: selection, clipboard, input methods and screen readers work in it.
 
 use super::*;
+use crate::model::text::Direction;
 use std::cell::Cell;
 use windows_sys::Win32::Foundation::RECT;
 use windows_sys::Win32::Graphics::Gdi::{
@@ -10,11 +11,29 @@ use windows_sys::Win32::Graphics::Gdi::{
 };
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{SetFocus, VK_ESCAPE, VK_RETURN};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    ES_AUTOHSCROLL, GetClientRect, GetWindowTextW, SendMessageW, WM_CTLCOLOREDIT, WM_SETFONT, WS_CHILD, WS_EX_TOPMOST,
-    WS_VISIBLE,
+    ES_AUTOHSCROLL, ES_RIGHT, GetClientRect, GetWindowTextW, SendMessageW, WM_CTLCOLOREDIT, WM_SETFONT, WS_CHILD,
+    WS_EX_RTLREADING, WS_EX_TOPMOST, WS_VISIBLE,
 };
 
 const WIDTH: i32 = 180;
+
+/// Left edge of a native edit over a logical component. Keep the existing LTR anchor.
+pub(super) fn field_left(bounds: Rect, pad: i32, dpi: u32, dir: Direction) -> i32 {
+    match dir {
+        Direction::Ltr => bounds.l + pad,
+        Direction::Rtl => bounds.r - pad - scale(WIDTH, dpi),
+    }
+}
+
+#[test]
+fn edit_starts_at_the_padded_reading_edge() {
+    let r = Rect::new(-601, 0, -201, 40);
+    for dpi in [96, 120, 144, 192] {
+        let pad = scale(8, dpi);
+        assert_eq!(field_left(r, pad, dpi, Direction::Ltr), r.l + pad);
+        assert_eq!(field_left(r, pad, dpi, Direction::Rtl) + scale(WIDTH, dpi), r.r - pad);
+    }
+}
 /// EM_SETSEL and EM_LIMITTEXT.
 const SELECT: u32 = 0x00b1;
 const LIMIT: u32 = 0x00c5;
@@ -119,7 +138,7 @@ impl App {
         let Some(bar) = gr.bar.rect().filter(|_| gr.bar_shown) else { return };
         let (strip, dpi) = gr.strip();
         let first = gr.layout().name.unwrap_or(Rect { b: strip.b.min(strip.t + scale(36, dpi)), ..strip });
-        let at = (bar.l + strip.l + scale(6, dpi), bar.t + (first.t + first.b) / 2);
+        let at = (bar.l + field_left(strip, scale(6, dpi), dpi, Direction::current()), bar.t + (first.t + first.b) / 2);
         self.open_field(Named::Group(gr.id), at, dpi, &gr.name.clone());
     }
 
@@ -133,7 +152,12 @@ impl App {
         let ((strip, dpi), text) = (gr.strip(), m.called().to_owned());
         // Scrolled away, it is renamed at the start of the bar.
         let r = gr.layout().tab(i).unwrap_or(Rect { b: strip.b.min(strip.t + scale(36, dpi)), ..strip });
-        self.open_field(Named::Tab(w), (bar.l + r.l, bar.t + (r.t + r.b) / 2), dpi, &text);
+        self.open_field(
+            Named::Tab(w),
+            (bar.l + field_left(r, 0, dpi, Direction::current()), bar.t + (r.t + r.b) / 2),
+            dpi,
+            &text,
+        );
     }
 
     /// Opens the field on this text. `at`: middle of its left side.
@@ -147,20 +171,26 @@ impl App {
         let frame = create_window("TabSpaceRename", WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
         let h = s(26);
         let (l, t) = (at.0, at.1 - h / 2);
-        frame.place_own(Rect::new(l, t, l + s(WIDTH), t + h), ZOrder::Keep);
+        let rtl = Direction::current() == Direction::Rtl;
+        let mut bounds = Rect::new(l, t, l + s(WIDTH), t + h);
+        if rtl {
+            let work = Monitor::at_point(bounds.r - 1, at.1).work;
+            bounds = crate::model::geom::bring_into(bounds, work);
+        }
+        frame.place_own(bounds, ZOrder::Keep);
         let font = Canvas::new(1, 1, dpi);
-        let style = WS_CHILD | WS_VISIBLE | ES_AUTOHSCROLL as u32;
+        let style = WS_CHILD | WS_VISIBLE | ES_AUTOHSCROLL as u32 | if rtl { ES_RIGHT as u32 } else { 0 };
         let (class, text) = (wide("EDIT"), wide(text));
         // SAFETY: strings alive during the calls, windows of this thread.
         let field = unsafe {
             let field = CreateWindowExW(
-                0,
+                if rtl { WS_EX_RTLREADING } else { 0 },
                 class.as_ptr(),
                 text.as_ptr(),
                 style,
                 s(8),
                 s(5),
-                s(WIDTH) - s(16),
+                bounds.w() - s(16),
                 h - s(9),
                 frame.hwnd(),
                 ptr::null_mut(),

@@ -3,6 +3,7 @@
 //! Pure computations, without any call to Windows.
 
 use crate::model::geom::{Rect, bring_into, scale};
+use crate::model::text::Direction;
 
 /// Side of the windows where the bar of a group stands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -15,6 +16,11 @@ pub enum Side {
 }
 
 impl Side {
+    /// Physical left/right (above/below for a column), given logical neighbours.
+    pub(crate) fn visual_pair<T>(self, direction: Direction, before: T, after: T) -> (T, T) {
+        if !self.vertical() && direction == Direction::Rtl { (after, before) } else { (before, after) }
+    }
+
     /// Tabs one above the other.
     pub const fn vertical(self) -> bool {
         matches!(self, Self::Left | Self::Right)
@@ -224,6 +230,8 @@ const TAB_PINNED: i32 = 40;
 /// Places of everything in a bar.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct BarLayout {
+    /// Original row for mapping pointer pixels back to logical tab order.
+    reflected: Option<Rect>,
     pub vertical: bool,
     /// Name of the group.
     pub name: Option<Rect>,
@@ -239,6 +247,17 @@ pub struct BarLayout {
 }
 
 impl BarLayout {
+    fn reflect(&mut self, bar: Rect) {
+        let place = |r| Direction::Rtl.place(bar, r);
+        self.reflected = Some(bar);
+        self.name = self.name.map(place);
+        self.more = self.more.map(place);
+        self.plus = place(self.plus);
+        for (_, r) in &mut self.tabs {
+            *r = place(*r);
+        }
+    }
+
     /// Place of tab `i`, if it is shown.
     pub fn tab(&self, i: usize) -> Option<Rect> {
         self.tabs.iter().find(|t| t.0 == i).map(|t| t.1)
@@ -251,7 +270,15 @@ impl BarLayout {
         self.tabs.len() - self.fixed
     }
     fn before(&self, r: Rect, (x, y): (i32, i32)) -> bool {
-        if self.vertical { (r.t + r.b) / 2 < y } else { (r.l + r.r) / 2 < x }
+        if self.vertical {
+            return (r.t + r.b) / 2 < y;
+        }
+        let (r, x) = match self.reflected {
+            // Right edges are exclusive, so a pixel maps one short of the reflected edge.
+            Some(bar) => (Direction::Rtl.place(bar, r), bar.l + (bar.r - 1 - x)),
+            None => (r, x),
+        };
+        (r.l + r.r) / 2 < x
     }
     /// Index where a tab dropped at a point would go, from 0 to the number of tabs.
     pub fn gap_at(&self, at: (i32, i32)) -> usize {
@@ -267,7 +294,15 @@ impl BarLayout {
     }
     /// Place of the mark of gap `i`, along the bar.
     pub fn gap(&self, i: usize) -> i32 {
-        let ends = |r: Rect| if self.vertical { (r.t, r.b) } else { (r.l, r.r) };
+        let ends = |r: Rect| {
+            if self.vertical {
+                (r.t, r.b)
+            } else if self.reflected.is_some() {
+                (r.r, r.l)
+            } else {
+                (r.l, r.r)
+            }
+        };
         let start = self.tab(i).map(|r| ends(r).0);
         start.or_else(|| self.tabs.last().map(|t| ends(t.1).1)).unwrap_or_default()
     }
@@ -291,7 +326,18 @@ pub struct Contents {
 impl Contents {
     /// Lays a bar out in `bar`.
     pub fn layout(self, bar: Rect, dpi: u32) -> BarLayout {
-        if self.vertical { self.column(bar, dpi) } else { self.row(bar, dpi) }
+        self.layout_for(bar, dpi, Direction::Ltr)
+    }
+
+    pub(crate) fn layout_for(self, bar: Rect, dpi: u32, direction: Direction) -> BarLayout {
+        if self.vertical {
+            return self.column(bar, dpi);
+        }
+        let mut layout = self.row(bar, dpi);
+        if direction == Direction::Rtl {
+            layout.reflect(bar);
+        }
+        layout
     }
 
     fn row(self, bar: Rect, dpi: u32) -> BarLayout {
@@ -350,6 +396,7 @@ impl Contents {
         let more = more.then(|| Rect::new(after, bar.t, after + s(36), bar.b));
         let after = more.map_or(after, |m| m.r);
         BarLayout {
+            reflected: None,
             vertical: false,
             name,
             first,
@@ -384,7 +431,7 @@ impl Contents {
         let after = from + shown as i32 * row;
         let more = (shown < self.count).then(|| line(after, s(28)));
         let after = more.map_or(after, |m| m.b);
-        BarLayout { vertical: true, name, first, tabs, fixed, more, plus: line(after, s(36)) }
+        BarLayout { reflected: None, vertical: true, name, first, tabs, fixed, more, plus: line(after, s(36)) }
     }
 }
 
@@ -402,6 +449,45 @@ mod tests {
     fn plain(count: usize, active: usize, first: usize, name: Option<i32>) -> Contents {
         Contents { count, pinned: 0, active, first, name, vertical: false, size: BarSize::Normal }
     }
+    #[test]
+    fn physical_tab_commands_follow_the_visible_order_only_in_rows() {
+        for side in SIDES {
+            assert_eq!(side.visual_pair(Direction::Ltr, "before", "after"), ("before", "after"));
+            let expected = if side.vertical() { ("before", "after") } else { ("after", "before") };
+            assert_eq!(side.visual_pair(Direction::Rtl, "before", "after"), expected);
+        }
+    }
+
+    #[test]
+    fn reflected_rows_keep_hits_and_drop_slots_in_logical_order() {
+        for dpi in [96, 120, 144, 192] {
+            for width in [371, 812, 1471] {
+                let bar = Rect::new(-83, 4, width - 83, 64);
+                let content = Contents { pinned: 2, ..plain(24, 7, 3, Some(56)) };
+                let a = content.layout(bar, dpi);
+                let b = content.layout_for(bar, dpi, Direction::Rtl);
+                let flip = |r| Direction::Rtl.place(bar, r);
+                assert_eq!((b.name, b.more, b.plus), (a.name.map(flip), a.more.map(flip), flip(a.plus)));
+                assert_eq!((a.first, a.fixed), (b.first, b.fixed));
+                for &(i, r) in &a.tabs {
+                    assert_eq!(b.tab(i), Some(flip(r)));
+                    assert_eq!(flip(flip(r)), r);
+                }
+                for i in 0..=content.count {
+                    assert_eq!(a.gap(i) + b.gap(i), bar.l + bar.r);
+                }
+                for x in bar.l..bar.r {
+                    let y = bar.l + bar.r - 1 - x;
+                    assert_eq!(a.tab_at(x, 12), b.tab_at(y, 12));
+                    assert_eq!(a.gap_at((x, 12)), b.gap_at((y, 12)));
+                    assert_eq!(a.slot_for((x, 12), &[1, 6]), b.slot_for((y, 12), &[1, 6]));
+                }
+                let column = Contents { vertical: true, ..content };
+                assert_eq!(column.layout(bar, dpi), column.layout_for(bar, dpi, Direction::Rtl));
+            }
+        }
+    }
+
     fn rects(l: &BarLayout) -> Vec<Rect> {
         l.tabs.iter().map(|t| t.1).collect()
     }

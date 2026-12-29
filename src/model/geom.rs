@@ -9,6 +9,24 @@ pub struct Rect {
     pub b: i32,
 }
 
+impl crate::model::text::Direction {
+    /// Reflect logical component bounds once, before both painting and hit testing.
+    /// Window positions and screen edges always stay in physical coordinates.
+    pub(crate) const fn place(self, parent: Rect, child: Rect) -> Rect {
+        match self {
+            Self::Ltr => child,
+            Self::Rtl => Rect { l: parent.l + (parent.r - child.r), r: parent.r - (child.l - parent.l), ..child },
+        }
+    }
+
+    pub(crate) const fn start(self, r: Rect) -> i32 {
+        match self {
+            Self::Ltr => r.l,
+            Self::Rtl => r.r,
+        }
+    }
+}
+
 impl Rect {
     pub const fn new(l: i32, t: i32, r: i32, b: i32) -> Self {
         Self { l, t, r, b }

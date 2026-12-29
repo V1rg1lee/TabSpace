@@ -281,7 +281,37 @@ impl Extra {
 }
 
 #[derive(Debug)]
+struct Header {
+    back: Rect,
+    close: Rect,
+    title: Rect,
+    detail: Rect,
+}
+
+impl Header {
+    fn new(view: Rect, dpi: u32, has_back: bool, dir: text::Direction) -> Self {
+        let s = |v| scale(v, dpi);
+        let back = Rect::new(view.l + s(14), s(14), view.l + s(44), s(44));
+        let close = Rect::new(view.r - s(44), s(12), view.r - s(14), s(42));
+        let start = if has_back { back.r + s(8) } else { view.l + s(SIDE) };
+        let title = Rect::new(start, s(8), close.l - s(8), s(36));
+        let detail = Rect { t: s(36), b: s(56), ..title };
+        Self {
+            back: dir.place(view, back),
+            close: dir.place(view, close),
+            title: dir.place(view, title),
+            detail: dir.place(view, detail),
+        }
+    }
+}
+
+fn item_place(view: Rect, scroll: i32, direction: text::Direction, r: Rect, foot: bool) -> Rect {
+    direction.place(view, r).offset(0, if foot { view.b } else { view.t - scroll })
+}
+
+#[derive(Debug)]
 pub(super) struct Manager {
+    direction: text::Direction,
     pub win: Win,
     pub page: Page,
     /// Saved workspaces, and how many files could not be read.
@@ -319,6 +349,7 @@ impl Manager {
         let canvas = Canvas::new(w, h, m.dpi);
         let (shelf, unreadable) = profiles::shelf();
         Self {
+            direction: text::Direction::current(),
             win,
             page,
             shelf,
@@ -345,15 +376,10 @@ impl Manager {
         Rect::new(0, self.s(HEAD), self.canvas.w, self.canvas.h - self.s(FOOT))
     }
     fn place(&self, i: &Item) -> Rect {
-        if i.foot { i.r.offset(0, self.view().b) } else { i.r.offset(0, self.view().t - self.scroll) }
+        item_place(self.view(), self.scroll, self.direction, i.r, i.foot)
     }
-    fn close_button(&self) -> Rect {
-        let (s, w) = (|v| self.s(v), self.canvas.w);
-        Rect::new(w - s(44), s(12), w - s(14), s(42))
-    }
-    fn back_button(&self) -> Rect {
-        let s = |v| self.s(v);
-        Rect::new(s(14), s(14), s(44), s(44))
+    fn header(&self) -> Header {
+        Header::new(self.view(), self.canvas.dpi, !self.page.is_first(), self.direction)
     }
     fn item_at(&self, x: i32, y: i32) -> Option<usize> {
         let seen = |i: &Item| i.foot || self.view().contains(x, y);
@@ -400,7 +426,8 @@ impl Manager {
         let dpi = self.canvas.dpi;
         let s = |v| scale(v, dpi);
         let whole = Rect::new(0, 0, self.canvas.w, self.canvas.h);
-        let (view, close, back) = (self.view(), self.close_button(), self.back_button());
+        let view = self.view();
+        let Header { close, back, title, detail } = self.header();
         let places: Vec<Rect> = self.items.iter().map(|i| self.place(i)).collect();
         let has_back = !self.page.is_first();
         let long = view.h() + self.depth();
@@ -409,27 +436,27 @@ impl Manager {
         c.fill(Rect::new(1, 1, whole.r - 1, whole.b - 1), s(10), s(10), th.bar);
         let shown = |r: &Rect| r.b > view.t && r.t < view.b;
         for (n, (i, r)) in self.items.iter().zip(&places).enumerate().filter(|(_, (i, r))| !i.foot && shown(r)) {
-            paint(c, th, i, *r, n == self.at);
+            paint(c, th, i, *r, n == self.at, self.direction);
         }
         // Over what scrolls.
         c.fill(Rect::new(1, 1, whole.r - 1, view.t), s(10), 0, th.bar);
         c.fill(Rect::new(1, view.b, whole.r - 1, whole.b - 1), 0, s(10), th.bar);
         c.fill(Rect::new(1, view.b, whole.r - 1, view.b + 1), 0, 0, th.line);
-        let left = if has_back { back.r + s(8) } else { s(SIDE) };
         if has_back {
-            c.text("\u{e72b}", back, Face::Symbol, Align::Center, th.text);
+            let arrow = if self.direction == text::Direction::Rtl { "\u{e72a}" } else { "\u{e72b}" };
+            c.text(arrow, back, Face::Symbol, Align::Center, th.text);
         }
-        c.text(&self.title, Rect::new(left, s(8), close.l - s(8), s(36)), Face::Title, Align::Left, th.text);
-        c.text(&self.detail, Rect::new(left, s(36), close.l - s(8), s(56)), Face::Text, Align::Left, th.dim);
+        c.text(&self.title, title, Face::Title, Align::Start, th.text);
+        c.text(&self.detail, detail, Face::Text, Align::Start, th.dim);
         c.text("\u{e8bb}", close, Face::Symbol, Align::Center, th.dim);
         for (n, (i, r)) in self.items.iter().zip(&places).enumerate().filter(|(_, (i, _))| i.foot) {
-            paint(c, th, i, *r, n == self.at);
+            paint(c, th, i, *r, n == self.at, self.direction);
         }
         // How far the page is scrolled.
         if long > view.h() {
             let (h, t) = (view.h() * view.h() / long, view.h() * self.scroll / long);
             let bar = Rect::new(whole.r - s(8), view.t + t, whole.r - s(4), (view.t + t + h).min(view.b));
-            c.fill(bar, s(2), s(2), th.line);
+            c.fill(self.direction.place(whole, bar), s(2), s(2), th.line);
         }
         c.present(self.win, None, whole, s(10), s(10));
         self.tell();
@@ -482,15 +509,16 @@ impl Manager {
 }
 
 /// Draws an element.
-fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool) {
+fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool, dir: text::Direction) {
+    let place = |part| dir.place(r, part);
     let dpi = c.dpi;
     let s = |v| scale(v, dpi);
     let (mid, live) = ((r.t + r.b) / 2, focus && i.act.is_some());
     let square = |l: i32, side: i32| Rect::new(l, mid - s(side) / 2, l + s(side), mid + s(side) / 2);
     match i.look {
-        Look::Head => c.text(&i.text, r, Face::Strong, Align::Left, th.text),
+        Look::Head => c.text(&i.text, r, Face::Strong, Align::Start, th.text),
         Look::Note | Look::Good | Look::Bad | Look::Busy => {
-            let mark = Rect::new(r.l, r.t, r.l + s(20), r.b);
+            let mark = place(Rect::new(r.l, r.t, r.l + s(20), r.b));
             match i.look {
                 Look::Good => c.text("\u{e73e}", mark, Face::Symbol, Align::Center, th.accent),
                 Look::Bad => c.text("\u{e7ba}", mark, Face::Symbol, Align::Center, th.text),
@@ -498,37 +526,42 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool) {
                 _ => {}
             }
             let ink = if i.look == Look::Note { th.dim } else { th.text };
-            c.text(&i.text, Rect::new(r.l + s(24), r.t, r.r, r.b), Face::Text, Align::Left, ink);
+            c.text(&i.text, place(Rect::new(r.l + s(24), r.t, r.r, r.b)), Face::Text, Align::Start, ink);
         }
         Look::Row => {
             c.fill(r, s(6), s(6), if live { th.tab } else { th.hover });
             if live {
-                c.fill(Rect::new(r.l, r.t + s(8), r.l + s(3), r.b - s(8)), 0, 0, th.accent);
+                c.fill(place(Rect::new(r.l, r.t + s(8), r.l + s(3), r.b - s(8))), 0, 0, th.accent);
             }
             let mut left = r.l + s(12);
             if !i.symbol.is_empty() {
-                c.text(i.symbol, square(left, 24), Face::Symbol, Align::Center, th.accent);
+                c.text(i.symbol, place(square(left, 24)), Face::Symbol, Align::Center, th.accent);
                 left += s(34);
             }
             let mut right = r.r - s(8);
             if !i.keys.is_empty() {
                 let w = c.measure(&i.keys, Face::Text) + s(16);
                 let chip = Rect::new(right - w, mid - s(11), right, mid + s(11));
-                c.fill(chip, s(4), s(4), th.line);
-                c.text(&i.keys, chip, Face::Text, Align::Center, th.text);
+                c.fill(place(chip), s(4), s(4), th.line);
+                c.text(&i.keys, place(chip), Face::Text, Align::Center, th.text);
                 right = chip.l - s(8);
             }
-            two_lines(c, th, i, Rect::new(left, r.t, right, r.b));
+            two_lines(c, th, i, place(Rect::new(left, r.t, right, r.b)));
         }
         Look::Field => {
             c.fill(r, s(6), s(6), th.line);
             c.fill(Rect::new(r.l + 1, r.t + 1, r.r - 1, r.b - 1), s(5), s(5), th.tab);
-            c.text("\u{e721}", square(r.l + s(8), 20), Face::Symbol, Align::Center, th.dim);
+            c.text("\u{e721}", place(square(r.l + s(8), 20)), Face::Symbol, Align::Center, th.dim);
             let room = Rect::new(r.l + s(36), r.t, r.r - s(10), r.b);
-            let x = (room.l + c.measure(&i.text, Face::Strong) + s(1)).min(room.r);
-            c.text(&i.text, room, Face::Strong, Align::Left, th.text);
+            let x = c.query(&i.text, place(room), th.text, s(1));
             if i.text.is_empty() {
-                c.text(&i.detail, Rect::new(room.l + s(5), room.t, room.r, room.b), Face::Text, Align::Left, th.dim);
+                c.text(
+                    &i.detail,
+                    place(Rect::new(room.l + s(5), room.t, room.r, room.b)),
+                    Face::Text,
+                    Align::Start,
+                    th.dim,
+                );
             }
             c.fill(Rect::new(x, r.t + s(9), x + s(1).max(1), r.b - s(9)), 0, 0, th.accent);
         }
@@ -537,6 +570,8 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool) {
                 c.fill(r, s(6), s(6), th.tab);
             }
             let b = square(r.l + s(8), 16);
+            let label = place(Rect::new(b.r + s(10), r.t, r.r, r.b));
+            let b = place(b);
             c.fill(b, s(3), s(3), if on { th.accent } else { th.dim });
             if on {
                 c.text("\u{e73e}", b, Face::Symbol, Align::Center, th.on_accent);
@@ -544,7 +579,7 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool) {
                 let inner = Rect::new(b.l + 1, b.t + 1, b.r - 1, b.b - 1);
                 c.fill(inner, s(3), s(3), if live { th.tab } else { th.bar });
             }
-            two_lines(c, th, i, Rect::new(b.r + s(10), r.t, r.r, r.b));
+            two_lines(c, th, i, label);
         }
         Look::Button | Look::Main | Look::Symbol(_) => {
             let main = matches!(i.look, Look::Main | Look::Symbol(true));
@@ -566,7 +601,7 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool) {
             if matches!(i.look, Look::Symbol(_)) {
                 c.text(i.symbol, r, Face::Symbol, Align::Center, ink);
             } else {
-                c.text(&i.text, r, if main { Face::Strong } else { Face::Text }, Align::Center, ink);
+                c.text(&i.text, r, if main { Face::Strong } else { Face::Text }, Align::ReadingCenter, ink);
             }
         }
     }
@@ -574,11 +609,11 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool) {
 
 fn two_lines(c: &mut Canvas, th: Theme, i: &Item, r: Rect) {
     if i.detail.is_empty() {
-        return c.text(&i.text, r, Face::Text, Align::Left, th.text);
+        return c.text(&i.text, r, Face::Text, Align::Start, th.text);
     }
     let (mid, h) = ((r.t + r.b) / 2, scale(19, c.dpi));
-    c.text(&i.text, Rect::new(r.l, mid - h, r.r, mid), Face::Strong, Align::Left, th.text);
-    c.text(&i.detail, Rect::new(r.l, mid, r.r, mid + h), Face::Text, Align::Left, th.dim);
+    c.text(&i.text, Rect::new(r.l, mid - h, r.r, mid), Face::Strong, Align::Start, th.text);
+    c.text(&i.detail, Rect::new(r.l, mid, r.r, mid + h), Face::Text, Align::Start, th.dim);
 }
 
 impl App {
@@ -647,12 +682,12 @@ impl App {
         let measure = |t: &str| m.canvas.measure(t, Face::Strong);
         let mut sheet = Sheet::new(&m.canvas, &measure);
         self.fill_page(m, &mut sheet);
-        let left = if m.page.is_first() { m.s(SIDE) } else { m.back_button().r + m.s(8) };
-        if m.canvas.measure(&sheet.detail, Face::Text) > m.close_button().l - m.s(8) - left {
+        let direction = text::Direction::current();
+        if m.canvas.measure(&sheet.detail, Face::Text) > m.header().detail.w() {
             sheet.unfold_detail();
         }
         let Sheet { title, detail, items, .. } = sheet;
-        if items == m.items && title == m.title && detail == m.detail {
+        if direction == m.direction && items == m.items && title == m.title && detail == m.detail {
             return;
         }
         let th = self.theme;
@@ -664,6 +699,7 @@ impl App {
         let first = || items.iter().position(|i| i.act.is_some());
         let near = Some(m.at).filter(|&at| items.get(at).is_some_and(|i| i.act.is_some()));
         m.at = same.or(near).or_else(main).or_else(first).unwrap_or(0);
+        m.direction = direction;
         (m.title, m.detail, m.items) = (title, detail, items);
         m.reveal();
         m.draw(th);
@@ -680,7 +716,7 @@ impl App {
                 }
             }
             WM_LBUTTONDOWN if y < m.s(HEAD) => {
-                let button = m.close_button().contains(x, y) || !m.page.is_first() && m.back_button().contains(x, y);
+                let button = m.header().close.contains(x, y) || !m.page.is_first() && m.header().back.contains(x, y);
                 if !button {
                     // By its title, the window moves as any other. Posted: Windows runs its own loop meanwhile.
                     // SAFETY: calls without pointer on a window of this thread.
@@ -691,10 +727,10 @@ impl App {
                 }
             }
             WM_LBUTTONUP => {
-                if m.close_button().contains(x, y) {
+                if m.header().close.contains(x, y) {
                     return self.close_manager();
                 }
-                if !m.page.is_first() && m.back_button().contains(x, y) {
+                if !m.page.is_first() && m.header().back.contains(x, y) {
                     return self.act(Act::Back);
                 }
                 if let Some(i) = m.item_at(x, y) {
@@ -715,9 +751,10 @@ impl App {
             }
             WM_KEYDOWN => return self.manager_key(w as u16),
             WM_CHAR if m.page == Page::Keys => {
-                let c = char::from_u32(w as u32).filter(|c| !c.is_control() && m.sought.len() < 60);
-                if let Some(c) = c {
-                    self.seek_keys(|q| q.push(c));
+                if let Some(next) =
+                    char::from_u32(w as u32).and_then(|c| crate::model::search::append(&m.sought, c, 60, m.direction))
+                {
+                    self.seek_keys(|q| *q = next);
                 }
                 return;
             }
@@ -743,7 +780,12 @@ impl App {
         let shift = unsafe { GetKeyState(i32::from(VK_SHIFT)) } < 0;
         let page = m.view().h() - m.s(40);
         match vk {
-            VK_BACK if m.page == Page::Keys => return self.seek_keys(|q| _ = q.pop()),
+            VK_BACK if m.page == Page::Keys => {
+                if let Some(next) = crate::model::search::backspace(&m.sought, m.direction) {
+                    self.seek_keys(|q| *q = next);
+                }
+                return;
+            }
             VK_ESCAPE if m.page == Page::Keys && !m.sought.is_empty() => return self.seek_keys(String::clear),
             // Written by the message that follows.
             VK_SPACE if m.page == Page::Keys && !m.sought.is_empty() => return,
@@ -778,13 +820,35 @@ impl App {
     pub(super) fn manager_field(&self) -> Option<((i32, i32), u32)> {
         let m = self.manager.as_ref()?;
         let (r, at) = (m.place(m.items.get(m.at)?), m.win.rect()?);
-        Some(((at.l + r.l + m.s(8), at.t + (r.t + r.b) / 2), m.canvas.dpi))
+        Some(((at.l + rename::field_left(r, m.s(8), m.canvas.dpi, m.direction), at.t + (r.t + r.b) / 2), m.canvas.dpi))
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::lines_of;
+    use super::*;
+
+    #[test]
+    fn header_and_scrolling_items_share_the_same_horizontal_bounds() {
+        use text::Direction::*;
+        let view = Rect::new(0, 64, 701, 480);
+        for dpi in [96, 120, 144, 192] {
+            for back in [false, true] {
+                let a = Header::new(view, dpi, back, Ltr);
+                let b = Header::new(view, dpi, back, Rtl);
+                assert_eq!(b.close, Rtl.place(view, a.close));
+                assert_eq!(b.back, Rtl.place(view, a.back));
+                assert_eq!(b.detail.w(), a.detail.w());
+                assert!(b.close.r < b.title.l && (!back || b.title.r < b.back.l));
+            }
+        }
+        let button = Rect::new(20, 30, 120, 60);
+        let body = item_place(view, 12, Rtl, button, false);
+        assert_eq!(body, Rect::new(581, 82, 681, 112));
+        assert!(body.contains(680, 90) && !body.contains(20, 90));
+        assert_eq!(item_place(view, 12, Ltr, button, false), button.offset(0, 52));
+        assert_eq!(item_place(view, 12, Rtl, button, true), item_place(view, 0, Rtl, button, true));
+    }
 
     #[test]
     fn a_text_is_cut_where_it_must() {

@@ -29,6 +29,7 @@ struct TabFace {
 /// Everything the drawing of the bar depends on. Same as before: nothing to redraw.
 #[derive(Debug, PartialEq)]
 pub(super) struct Drawn {
+    direction: text::Direction,
     size: (i32, i32, u32),
     theme: Theme,
     stance: Stance,
@@ -47,6 +48,24 @@ pub(super) struct Drawn {
     active: usize,
     pinned: usize,
     tabs: Vec<TabFace>,
+}
+
+fn close_area(r: Rect, dpi: u32, dir: text::Direction) -> Rect {
+    dir.place(r, Rect { l: r.r - scale(28, dpi), ..r })
+}
+
+#[test]
+fn close_hit_keeps_the_exclusive_edge_on_both_sides() {
+    use text::Direction::*;
+    let tab = Rect::new(13, 0, 173, 42);
+    for dpi in [96, 120, 144, 192] {
+        let w = scale(28, dpi);
+        let left = close_area(tab, dpi, Rtl);
+        let right = close_area(tab, dpi, Ltr);
+        assert!(left.contains(tab.l, 10) && !left.contains(tab.l + w, 10));
+        assert!(right.contains(tab.r - w, 10) && !right.contains(tab.r, 10));
+        assert!(!right.contains(tab.l, 10) && !left.contains(tab.r - 1, 10));
+    }
 }
 
 impl Group {
@@ -99,7 +118,7 @@ impl Group {
             vertical: self.stance.side.vertical(),
             size: self.stance.shown(self.out),
         }
-        .layout(strip, dpi)
+        .layout_for(strip, dpi, text::Direction::current())
     }
     /// True if tab `i`, shown at `r`, has room for a close button beside its icon and a part of its title.
     fn closable(&self, i: usize, r: Rect, dpi: u32) -> bool {
@@ -113,7 +132,9 @@ impl Group {
         let l = self.layout();
         let inside = |r: Option<Rect>| r.is_some_and(|r| r.contains(x, y));
         Some(if let Some((i, r)) = l.tab_at(x, y).and_then(|i| Some((i, l.tab(i)?))) {
-            let cross = close != CloseButton::Never && self.closable(i, r, dpi) && x >= r.r - scale(28, dpi);
+            let cross = close != CloseButton::Never
+                && self.closable(i, r, dpi)
+                && close_area(r, dpi, text::Direction::current()).contains(x, y);
             if cross { Hit::Close(i) } else { Hit::Tab(i) }
         } else if inside(l.name) {
             Hit::Name
@@ -262,6 +283,7 @@ impl App {
             gr.first = layout.first;
         }
         let face = Drawn {
+            direction: text::Direction::current(),
             size,
             theme: th,
             stance: gr.stance,
@@ -582,7 +604,7 @@ impl Pen<'_> {
                 Rect::new(at.l + self.s(8), at.b - 1, at.r - self.s(8), at.b + 1)
             } else {
                 let cell = self.cell(at);
-                Rect::new(at.r - 1, cell.t + self.s(4), at.r + 1, cell.b - self.s(4))
+                face.direction.place(at, Rect::new(at.r - 1, cell.t + self.s(4), at.r + 1, cell.b - self.s(4)))
             };
             self.c.fill(r, 0, 0, th.dim);
         }
@@ -596,7 +618,11 @@ impl Pen<'_> {
         }
         if face.look.on_top {
             let (p, n) = (layout.plus, self.s(24));
-            let r = if layout.vertical { Rect { t: p.b, b: p.b + n, ..p } } else { Rect { l: p.r, r: p.r + n, ..p } };
+            let r = if layout.vertical {
+                Rect { t: p.b, b: p.b + n, ..p }
+            } else {
+                face.direction.place(p, Rect { l: p.r, r: p.r + n, ..p })
+            };
             let r = self.button(r);
             self.c.text("\u{e74a}", r, Face::Symbol, Align::Center, th.dim);
         }
@@ -640,11 +666,17 @@ impl Pen<'_> {
         let mut inner = Rect::new(cell.l + self.s(10), cell.t, cell.r - self.s(6), cell.b);
         if face.look.picture.is_some() {
             if let Some(sign) = &face.sign {
-                sign.draw(self.c, self.reg, Rect { r: inner.l + self.s(16), ..inner }, self.s(16), ink);
+                sign.draw(
+                    self.c,
+                    self.reg,
+                    face.direction.place(cell, Rect { r: inner.l + self.s(16), ..inner }),
+                    self.s(16),
+                    ink,
+                );
             }
             inner.l += self.s(20);
         }
-        self.c.text(&face.name, inner, Face::Strong, Align::Left, ink);
+        self.c.text(&face.name, face.direction.place(cell, inner), Face::Strong, Align::Start, ink);
     }
 
     fn tab(&mut self, i: usize, r: Rect, icon: Option<&icon::Icon>) {
@@ -653,6 +685,7 @@ impl Pen<'_> {
         let t = &face.tabs[i];
         let (cell, vertical) = (self.cell(r), face.stance.side.vertical());
         let mid = (cell.t + cell.b) / 2;
+        let place = |part| face.direction.place(cell, part);
         let (active, pinned) = (i == face.active, i < face.pinned);
         let hover = matches!(face.hover, Some(Hit::Tab(h) | Hit::Close(h)) if h == i);
         // The active tab goes on into its window.
@@ -682,7 +715,7 @@ impl Pen<'_> {
         } else if active || hover || seen {
             self.c.fill(shape, top, bottom, back);
         } else if !vertical && i + 1 != face.active {
-            self.c.fill(Rect::new(r.r - 1, mid - s(8), r.r, mid + s(8)), 0, 0, th.line);
+            self.c.fill(place(Rect::new(r.r - 1, mid - s(8), r.r, mid + s(8))), 0, 0, th.line);
         }
         if let Some(tint) = t.tint {
             // Along the outer side, where the mark of the active tab never is.
@@ -700,12 +733,13 @@ impl Pen<'_> {
             // Same mark as in the lists of Windows 11: a short line in the accent color. Grey for a tab that is on the
             // screen without having the keyboard.
             let ink = if active { th.accent } else { th.dim };
-            self.c.fill(Rect::new(cell.l + s(4), mid - s(7), cell.l + s(7), mid + s(7)), 1, 1, ink);
+            self.c.fill(place(Rect::new(cell.l + s(4), mid - s(7), cell.l + s(7), mid + s(7))), 1, 1, ink);
         }
         // A tab reduced to its icon has it in the middle.
         let narrow = r.w() < s(56);
         let left = if narrow { cell.l + (cell.w() - s(16)) / 2 } else { cell.l + s(12) };
-        self.c.icon(icon, left, mid - s(8), s(16));
+        let icon_x = place(Rect { l: left, r: left + s(16), ..cell }).l;
+        self.c.icon(icon, icon_x, mid - s(8), s(16));
         let ink = if (active || seen) && !face.lifted { th.text } else { th.dim };
         if pinned {
             let at = if narrow {
@@ -713,7 +747,7 @@ impl Pen<'_> {
             } else {
                 Rect::new(cell.r - s(26), mid - s(10), cell.r - s(6), mid + s(10))
             };
-            self.c.text("\u{e840}", at, Face::Symbol, Align::Center, ink);
+            self.c.text("\u{e840}", place(at), Face::Symbol, Align::Center, ink);
         }
         if narrow {
             return;
@@ -725,20 +759,27 @@ impl Pen<'_> {
                 CloseButton::Hover => hover,
                 CloseButton::Never => false,
             };
-        let end = if cross || pinned { r.r - s(28) } else { r.r - s(8) };
+        let edge = if face.direction == text::Direction::Rtl { cell.r } else { r.r };
+        let end = edge - if cross || pinned { s(28) } else { s(8) };
         let text = Rect::new(cell.l + s(36), cell.t, end, cell.b);
         if look.name.is_empty() {
-            self.c.text(&look.title, text, Face::Text, Align::Left, ink);
+            self.c.text(&look.title, place(text), Face::Text, Align::Start, ink);
         } else {
-            self.c.text(&look.name, text, Face::Strong, Align::Left, ink);
+            self.c.text(&look.name, place(text), Face::Strong, Align::Start, ink);
             // The own title of the window follows if there is room: nobody forgets what is behind a name.
             let after = text.l + self.c.measure(&look.name, Face::Strong) + s(8);
             if text.r - after > s(48) {
-                self.c.text(&look.title, Rect { l: after, ..text }, Face::Text, Align::Left, mix(back, th.dim, 200));
+                self.c.text(
+                    &look.title,
+                    place(Rect { l: after, ..text }),
+                    Face::Text,
+                    Align::Start,
+                    mix(back, th.dim, 200),
+                );
             }
         }
         if cross {
-            let x = Rect::new(r.r - s(26), mid - s(10), r.r - s(6), mid + s(10));
+            let x = face.direction.place(r, Rect::new(r.r - s(26), mid - s(10), r.r - s(6), mid + s(10)));
             if face.hover == Some(Hit::Close(i)) {
                 self.c.fill(x, s(4), s(4), th.line);
             }

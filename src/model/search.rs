@@ -12,7 +12,7 @@ pub(crate) fn append(query: &str, c: char, limit: usize, direction: Direction) -
     (used < limit && !c.is_control()).then(|| format!("{query}{c}"))
 }
 
-/// The palette and Mission Control only edit the end. In Arabic, remove the final
+/// Search fields only edit the end. In Arabic, remove the final
 /// base and its vowel signs together. This covers Arabic vocalization, not general
 /// grapheme segmentation. Other languages keep their single-scalar backspace.
 pub(crate) fn backspace(query: &str, direction: Direction) -> Option<String> {

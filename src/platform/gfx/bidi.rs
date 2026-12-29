@@ -1,4 +1,4 @@
-//! Single-line input for the two append-only searches. The query stays in logical order.
+//! Single-line input for append-only searches. The query stays in logical order.
 //! Use the trailing edge of the last character, including when a Latin run ends an Arabic paragraph.
 
 use super::{Align, Canvas, Color, Face, Rect, bgr};

@@ -43,6 +43,8 @@ pub enum Align {
     Left,
     /// Logical start of a line in the selected interface language.
     Start,
+    /// Center translated labels, keeping symbols and shortcut chips independent.
+    ReadingCenter,
     Center,
 }
 
@@ -213,7 +215,8 @@ impl Canvas {
         let mut rc = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
         let s: Vec<u16> = s.encode_utf16().collect();
         let side = match align {
-            Align::Center => DT_CENTER,
+            Align::ReadingCenter if text::Direction::current() == text::Direction::Rtl => DT_CENTER | DT_RTLREADING,
+            Align::Center | Align::ReadingCenter => DT_CENTER,
             Align::Start if text::Direction::current() == text::Direction::Rtl => DT_RIGHT | DT_RTLREADING,
             Align::Left | Align::Start => DT_LEFT,
         };
