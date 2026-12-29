@@ -20,7 +20,7 @@ Guias de vários aplicativos, exibição dividida, Mission Control e Espaços po
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · Português (Brasil) · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a></p>
+<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · Português (Brasil) · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a></p>
 <!-- end of the languages -->
 
 ![Demonstração de um terminal que vira guia ao ser solto em um grupo, duas guias lado a lado, uma janela arrastada para outro Espaço no Mission Control, dois monitores mudando de Espaço separadamente, um vídeo em tela cheia com Espaço próprio e um perfil de trabalho restaurado pela paleta de comandos](../../images/tabspace.gif)

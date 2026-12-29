@@ -1,0 +1,2674 @@
+# Русский. How to translate: TRANSLATING.md
+@format = 1
+@code = ru
+@name = Русский
+@plural = slavic
+# draft, then complete once every text is there and was read again
+@state = complete
+
+# Words used in many places.
+# Back
+common.back = Назад
+# Cancel
+common.cancel = Отмена
+# Enter or click to change it
+common.click-to-change = Нажмите Enter или щёлкните, чтобы изменить
+# Close
+common.close = Закрыть
+# {list}, {next}
+common.list = {list}, {next}
+# Name
+common.name = Имя
+# None
+common.none = Нет
+# Nothing found
+common.nothing-found = Ничего не найдено
+# Nothing matches.
+common.nothing-matches = Нет совпадений.
+# Off
+common.off = Выкл.
+# Open an application first if it is not in the list.
+common.open-first = Если приложения нет в списке, сначала откройте его.
+# off
+common.spoken.off = выключено
+# on
+common.spoken.on = включено
+# There is none.
+common.there-is-none = Список пуст.
+# Try again
+common.try-again = Повторить
+
+# Menu of the icon near the clock, and menu of a tab.
+# A program…
+menu.a-program = Выбрать программу…
+# Add open windows…
+menu.add-open-windows = Добавить открытые окна…
+# Allow {application} again
+menu.allow-again = Снова разрешить группировку окон {application}
+# Animations
+menu.animations = Анимация
+# At startup, send groups back to their Space
+menu.back-to-spaces = При запуске возвращать группы в их пространства
+# Tab bars
+menu.bars = Панели вкладок
+# Close several windows
+menu.close-several = Закрыть несколько окон
+# The tabs above
+menu.close.above = Вкладки выше
+# The tabs below
+menu.close.below = Вкладки ниже
+# The tabs to the left
+menu.close.left = Вкладки слева
+# The other tabs
+menu.close.others = Остальные вкладки
+# The tabs to the right
+menu.close.right = Вкладки справа
+# Excluded applications
+menu.excluded = Исключённые приложения
+# None. Right-click a tab to add one.
+menu.excluded-none = Исключений нет. Чтобы добавить приложение, щёлкните вкладку правой кнопкой мыши.
+# Go with a group moved to another Space
+menu.follow-group = Переходить в другое пространство вслед за группой
+# Add windows to the group…
+menu.group.add-windows = Добавить окна в группу…
+# Dissolve the group
+menu.group.dissolve = Распустить группу
+# Look of the group
+menu.group.look = Оформление группы
+# Merge the group into
+menu.group.merge = Объединить группу с другой
+# Name the group…
+menu.group.name = Дать группе имя…
+# Keep the group on top
+menu.group.on-top = Поверх всех окон
+# Open in the group
+menu.group.open-in = Открыть в группе
+# Rename the group…
+menu.group.rename = Переименовать группу…
+# Sort the tabs
+menu.group.sort = Упорядочить вкладки
+# Move the group to Space
+menu.group.to-space = Переместить группу в пространство
+# Corners, edges and gestures…
+menu.inputs = Углы, края и жесты…
+# Switcher and Windows…
+menu.integration = Переключатель и Windows…
+# Language…
+menu.language = Язык…
+# Mission Control…
+menu.mission-control = Mission Control…
+# Mission Control
+menu.mission-control-options = Mission Control
+# New group
+menu.move.new-group = Новая группа
+# New group with other windows…
+menu.move.new-group-with = Создать группу с другими окнами…
+# New Space
+menu.move.new-space = Новое пространство
+# Space
+menu.move.space = Пространство
+# Never group {application}
+menu.never-group = Не группировать окна {application}
+# New group…
+menu.new-group = Новая группа…
+# Virtual desktops do not respond
+menu.no-answer = Виртуальные рабочие столы не отвечают
+# One button in the taskbar
+menu.one-taskbar-button = Одна кнопка на панели задач
+# Open a new window of
+menu.open-new-window-of = Открыть новое окно приложения
+# Pause the automatic rules
+menu.pause-rules = Приостановить автоматические правила
+# Preview tabs under the pointer
+menu.previews = Показывать содержимое вкладок при наведении
+# Restore everything and quit
+menu.quit = Восстановить всё и выйти
+# At startup, restore groups
+menu.regroup = Восстанавливать группы при запуске
+# With the same applications
+menu.regroup.applications = С теми же приложениями
+# Never
+menu.regroup.never = Никогда
+# Only if the windows are still open
+menu.regroup.same-windows = Только если окна ещё открыты
+# Restore the last dissolved group
+menu.restore-dissolved = Восстановить последнюю распущенную группу
+# Automatic rules…
+menu.rules = Автоматические правила…
+# Spaces of the screens…
+menu.screen-spaces = Пространства экранов…
+# On the screen of the active window
+menu.screen.active = На экране с активным окном
+# On the screen of the pointer
+menu.screen.pointer = На экране с указателем мыши
+# Keyboard shortcuts…
+menu.shortcuts = Сочетания клавиш…
+# Show every window of the Spaces
+menu.show-every-window = Показать окна всех пространств
+# Spaces…
+menu.spaces = Пространства…
+# Spaces
+menu.spaces-options = Пространства
+# Split view
+menu.split = Разделённый вид
+# Side by side
+menu.split.across = Рядом по горизонтали
+# Side by side with
+menu.split.across-with = Рядом со вкладкой
+# Show one tab at a time
+menu.split.close = Показывать по одной вкладке
+# One above the other
+menu.split.down = Друг под другом
+# Same size for all
+menu.split.equal = Выровнять размеры
+# Expand the pane in use
+menu.split.expand = Развернуть активную область
+# Hide this pane
+menu.split.hide-pane = Скрыть эту область
+# Show another tab beside
+menu.split.show-beside = Показать рядом ещё одну вкладку
+# Show this tab too
+menu.split.show-too = Показать и эту вкладку
+# Swap the panes
+menu.split.swap = Поменять области местами
+# Show this tab beside the others
+# Show these {n} tabs side by side
+menu.split.these-across[one] = Показать рядом {n} вкладку
+menu.split.these-across[few] = Показать рядом {n} вкладки
+menu.split.these-across[many] = Показать рядом {n} вкладок
+# Show this tab above the others
+# Show these {n} tabs one above another
+menu.split.these-down[one] = Показать сверху {n} вкладку
+menu.split.these-down[few] = Расположить по вертикали {n} вкладки
+menu.split.these-down[many] = Расположить по вертикали {n} вкладок
+# With {tab}:
+menu.split.with = Со вкладкой «{tab}»:
+# Start with Windows
+menu.startup = Запускать вместе с Windows
+# Start with Windows: turned off in the settings of Windows
+menu.startup-blocked = Автозапуск отключён в параметрах Windows
+# Windows refused to change what starts with it.
+menu.startup-refused = Windows не разрешила изменить параметры автозапуска.
+# Stop waiting for missing windows
+menu.stop-waiting = Больше не ждать недостающих окон
+# Switcher…
+menu.switcher = Переключатель…
+# Close this window
+# Close these {n} windows
+menu.tab.close[one] = Закрыть {n} окно
+menu.tab.close[few] = Закрыть {n} окна
+menu.tab.close[many] = Закрыть {n} окон
+# Detach this window
+# Detach these {n} windows
+menu.tab.detach[one] = Отделить {n} окно
+menu.tab.detach[few] = Отделить {n} окна
+menu.tab.detach[many] = Отделить {n} окон
+# Move this tab to
+# Move these {n} tabs to
+menu.tab.move-to[one] = Переместить {n} вкладку в
+menu.tab.move-to[few] = Переместить {n} вкладки в
+menu.tab.move-to[many] = Переместить {n} вкладок в
+# Name this tab…
+menu.tab.name = Дать вкладке имя…
+# Show the title of the window again
+menu.tab.own-title = Снова показывать заголовок окна
+# Pin this tab
+# Pin these {n} tabs
+menu.tab.pin[one] = Закрепить {n} вкладку
+menu.tab.pin[few] = Закрепить {n} вкладки
+menu.tab.pin[many] = Закрепить {n} вкладок
+# Unpin this tab
+# Unpin these {n} tabs
+menu.tab.unpin[one] = Открепить {n} вкладку
+menu.tab.unpin[few] = Открепить {n} вкладки
+menu.tab.unpin[many] = Открепить {n} вкладок
+# All the tabs of {application}
+menu.tabs-of = Все вкладки приложения {application}
+# Theme
+menu.theme = Тема
+# Dark
+menu.theme.dark = Тёмная
+# Light
+menu.theme.light = Светлая
+# Same as Windows
+menu.theme.system = Как в Windows
+# this application
+menu.this-application = это приложение
+# TabSpace: {hint}
+menu.tray-tip = TabSpace: {hint}
+# Use the keyboard shortcuts
+menu.use-shortcuts = Использовать сочетания клавиш
+# Applications of the workspaces
+menu.workspace-applications = Приложения из рабочих профилей
+# Workspaces…
+menu.workspaces = Рабочие профили…
+# After the last tab, go to the first
+menu.wrap = После последней вкладки переходить к первой
+
+# Look of the tab bars.
+# Color
+look.color = Цвет
+# None
+look.color.none = Без цвета
+# Close button
+look.cross = Кнопка закрытия
+# On the active tab and under the pointer
+look.cross.active = На активной вкладке и при наведении
+# Under the pointer only
+look.cross.hover = Только при наведении
+# Never
+look.cross.never = Никогда
+# Hide the bar
+look.hide = Скрывать панель вкладок
+# Hide until the pointer comes
+look.hide-until-pointer = Скрывать до наведения указателя
+# Until the pointer comes
+look.hide.always = До наведения указателя
+# Never
+look.hide.never = Никогда
+# Icon
+look.icon = Значок
+# The application in front
+look.icon.active = Активное приложение
+# Choose a file…
+look.icon.file = Выбрать файл…
+# None
+look.icon.none = Без значка
+# Same as the other bars
+look.same = Как у других панелей
+# Place of the bar
+look.side = Положение панели вкладок
+# At the bottom
+look.side.bottom = Снизу
+# On the left
+look.side.left = Слева
+# On the right
+look.side.right = Справа
+# On top
+look.side.top = Сверху
+# Size of the bar
+look.size = Размер панели вкладок
+# Compact
+look.size.compact = Компактный
+# Icons only
+look.size.icons = Только значки
+# Normal
+look.size.normal = Обычный
+
+# Commands: the palette, the shortcuts, the command line. `words` are other words that find the command: write those that people would type in your language. The English ones always work too.
+# Next tab
+command.tabs.next.title = Следующая вкладка
+# Goes to the tab on the right, or below.
+command.tabs.next.about = Переход к вкладке справа или снизу.
+# switch forward
+command.tabs.next.words = переключить вперёд
+# Previous tab
+command.tabs.previous.title = Предыдущая вкладка
+# Goes to the tab on the left, or above.
+command.tabs.previous.about = Переход к вкладке слева или сверху.
+# switch back
+command.tabs.previous.words = переключить назад
+# Last used tab
+command.tabs.last-used.title = Последняя активная вкладка
+# Goes back to the tab used before this one.
+command.tabs.last-used.about = Возврат к вкладке, с которой вы перешли на текущую.
+# recent toggle
+command.tabs.last-used.words = недавняя переключить
+# Go to tab number
+command.tabs.go-to.title = Перейти к вкладке по номеру
+# Goes to a tab of this group by its place.
+command.tabs.go-to.about = Переход к вкладке по её порядковому номеру в группе.
+# index position
+command.tabs.go-to.words = индекс позиция
+# Go to a tab
+command.tabs.activate.title = Перейти к вкладке
+# Goes to one tab, in any group and any Space.
+command.tabs.activate.about = Переход к вкладке в любой группе и любом пространстве.
+# find window switch
+command.tabs.activate.words = найти окно переключить
+# Move the tab right
+command.tabs.move-right.title = Сдвинуть вкладку вправо
+# Exchanges the tab with the next one.
+command.tabs.move-right.about = Меняет вкладку местами со следующей.
+# reorder down
+command.tabs.move-right.words = порядок вниз
+# Move the tab left
+command.tabs.move-left.title = Сдвинуть вкладку влево
+# Exchanges the tab with the previous one.
+command.tabs.move-left.about = Меняет вкладку местами с предыдущей.
+# reorder up
+command.tabs.move-left.words = порядок вверх
+# List the tabs
+command.tabs.show-list.title = Список вкладок
+# Opens the list of the tabs of this group.
+command.tabs.show-list.about = Открывает список вкладок этой группы.
+# menu all
+command.tabs.show-list.words = меню все
+# Menu of the tab
+command.tabs.show-menu.title = Меню вкладки
+# Opens the menu of the tab in use.
+command.tabs.show-menu.about = Открывает меню активной вкладки.
+# context
+command.tabs.show-menu.words = контекстное
+# Name the tab
+command.tabs.rename.title = Дать вкладке имя
+# Gives the tab a name of its own. The window keeps its title.
+command.tabs.rename.about = Задаёт вкладке имя, не меняя заголовок окна.
+# title label rename
+command.tabs.rename.words = название метка переименовать
+# Pin or unpin the tab
+command.tabs.pin.title = Закрепить или открепить вкладку
+# A pinned tab stays first, reduced to its icon.
+command.tabs.pin.about = Закреплённая вкладка остаётся в начале панели в виде значка.
+# keep unpin
+command.tabs.pin.words = оставить открепить
+# Color the tab
+command.tabs.color.title = Выбрать цвет вкладки
+# Gives a color to the tab, or to the chosen ones.
+command.tabs.color.about = Назначает цвет текущей вкладке или всем выбранным.
+# tint
+command.tabs.color.words = окраска оттенок
+# Sort the tabs
+command.tabs.sort.title = Упорядочить вкладки
+# Sorts the tabs of this group once. Pinned ones stay first.
+command.tabs.sort.about = Сортирует вкладки этой группы один раз. Закреплённые остаются в начале.
+# order arrange
+command.tabs.sort.words = порядок сортировка
+# New group with the chosen tabs
+command.tabs.new-group.title = Новая группа из выбранных вкладок
+# Takes the chosen tabs out of this group, together.
+command.tabs.new-group.about = Выделяет выбранные вкладки в отдельную группу.
+# split selected extract
+command.tabs.new-group.words = разделить выделенные извлечь
+# Move the tab to a group
+command.tabs.move-to-group.title = Переместить вкладку в группу
+# Moves the tab, or the chosen ones, to another group of this Space.
+command.tabs.move-to-group.about = Переносит текущую вкладку или все выбранные вкладки в другую группу этого пространства.
+# transfer send selected
+command.tabs.move-to-group.words = отправить перенести выделенные
+# Move the tab to a Space
+command.tabs.move-to-space.title = Переместить вкладку в пространство
+# Moves the tab, or the chosen ones, to another Space.
+command.tabs.move-to-space.about = Переносит текущую вкладку или все выбранные вкладки в другое пространство.
+# transfer send selected desktop
+command.tabs.move-to-space.words = отправить перенести выделенные рабочий стол
+# Move the tab to a new Space
+command.tabs.move-to-new-space.title = Переместить вкладку в новое пространство
+# Creates a Space and moves the tab, or the chosen ones, there.
+command.tabs.move-to-new-space.about = Создаёт пространство и переносит туда текущую вкладку или все выбранные вкладки.
+# transfer send selected desktop create
+command.tabs.move-to-new-space.words = отправить перенести выделенные рабочий стол создать
+# Detach the tab
+command.tabs.detach.title = Отделить вкладку
+# The tab, or the chosen ones, become independent windows again.
+command.tabs.detach.about = Возвращает текущей вкладке или всем выбранным вкладкам вид отдельных окон.
+# ungroup remove selected
+command.tabs.detach.words = разгруппировать убрать выделенные
+# Close the window
+command.tabs.close.title = Закрыть окно
+# Asks the application to close this window. It may offer to save.
+command.tabs.close.about = Просит приложение закрыть это окно. Оно может предложить сохранить изменения.
+# exit
+command.tabs.close.words = выйти завершить
+# Close the chosen tabs
+command.tabs.close-selected.title = Закрыть выбранные вкладки
+# Asks each chosen window to close.
+command.tabs.close-selected.about = Отправляет запрос на закрытие каждому выбранному окну.
+# exit
+command.tabs.close-selected.words = выйти завершить
+# Close the other tabs
+command.tabs.close-others.title = Закрыть остальные вкладки
+# Asks every other window of this group to close, except the pinned ones.
+command.tabs.close-others.about = Запрашивает закрытие остальных окон группы, кроме закреплённых.
+# exit only
+command.tabs.close-others.words = выйти оставить одну
+# New group
+command.groups.new.title = Новая группа
+# Opens the list of the windows that can be put together.
+command.groups.new.about = Открывает список окон, которые можно объединить.
+# create merge windows picker
+command.groups.new.words = создать объединить окна выбор
+# Go to a group
+command.groups.activate.title = Перейти к группе
+# Brings a group to the front, in any Space.
+command.groups.activate.about = Выводит группу на передний план в любом пространстве.
+# switch find
+command.groups.activate.words = переключить найти
+# Go to the last group
+command.groups.last-used.title = Вернуться к последней группе
+# Goes back to the group in use before this one.
+command.groups.last-used.about = Возврат к группе, с которой вы перешли на текущую.
+# previous recent back toggle
+command.groups.last-used.words = предыдущая недавняя назад переключить
+# One taskbar button for the group, or one per window
+command.groups.toggle-taskbar-grouping.title = Кнопка на панели задач для группы или для каждого окна
+# Only for this group, whatever the settings say.
+command.groups.toggle-taskbar-grouping.about = Действует только для этой группы независимо от общих параметров.
+# explorer combine
+command.groups.toggle-taskbar-grouping.words = Explorer объединить
+# Next group
+command.switcher.next-group.title = Следующая группа
+# Goes through the groups, always in the same order.
+command.switcher.next-group.about = Переключает группы по кругу в одном и том же порядке.
+# cycle forward
+command.switcher.next-group.words = цикл вперёд
+# Previous group
+command.switcher.previous-group.title = Предыдущая группа
+# Goes through the groups the other way.
+command.switcher.previous-group.about = Переключает группы в обратном порядке.
+# cycle back
+command.switcher.previous-group.words = цикл назад
+# Add windows to the group
+command.groups.add-windows.title = Добавить окна в группу
+# Opens the list of the windows that can join this group.
+command.groups.add-windows.about = Открывает список окон, которые можно добавить в эту группу.
+# picker
+command.groups.add-windows.words = выбор
+# Open an application in the group
+command.groups.open-application.title = Открыть приложение в группе
+# Starts an application whose window becomes a tab.
+command.groups.open-application.about = Запускает приложение и добавляет его окно как вкладку.
+# launch start new plus
+command.groups.open-application.words = запустить открыть новое плюс
+# Name the group
+command.groups.rename.title = Дать группе имя
+# Gives this group a name.
+command.groups.rename.about = Задаёт имя этой группы.
+# title label rename
+command.groups.rename.words = заголовок метка переименовать
+# Merge the group into another
+command.groups.merge.title = Объединить группу с другой
+# All the tabs of this group go to another group of this Space.
+command.groups.merge.about = Переносит все вкладки в другую группу этого пространства.
+# join combine
+command.groups.merge.words = соединить добавить
+# Move the group to a Space
+command.groups.move-to-space.title = Переместить группу в пространство
+# Moves the whole group to another Space. If a window does not follow, all come back.
+command.groups.move-to-space.about = Переносит всю группу в другое пространство. Если хотя бы одно окно не удастся перенести, все вернутся обратно.
+# transfer send desktop
+command.groups.move-to-space.words = перенос отправить рабочий стол
+# Move the group to a new Space
+command.groups.move-to-new-space.title = Переместить группу в новое пространство
+# Creates a Space and moves this group there.
+command.groups.move-to-new-space.about = Создаёт пространство и переносит туда эту группу.
+# transfer send desktop create
+command.groups.move-to-new-space.words = перенос отправить рабочий стол создать
+# Keep the group on top, or not
+command.groups.toggle-topmost.title = Включить или отключить режим «Поверх всех окон»
+# The group stays above the windows of the other applications.
+command.groups.toggle-topmost.about = Оставляет группу поверх окон других приложений.
+# always pin above topmost
+command.groups.toggle-topmost.words = всегда закрепить сверху
+# Color the group
+command.groups.color.title = Выбрать цвет группы
+# Gives a color to this group.
+command.groups.color.about = Назначает цвет этой группе.
+# tint
+command.groups.color.words = окраска оттенок
+# Icon of the group
+command.groups.set-icon.title = Значок группы
+# Shown in the bar, the switcher, Mission Control, the palette and the taskbar.
+command.groups.set-icon.about = Отображается на панели вкладок, в переключателе, Mission Control, палитре команд и на панели задач.
+# picture emblem logo
+command.groups.set-icon.words = картинка эмблема логотип иконка
+# Dissolve the group
+command.groups.dissolve.title = Распустить группу
+# Every tab becomes an independent window again. Nothing is closed.
+command.groups.dissolve.about = Каждая вкладка снова становится отдельным окном. Все окна остаются открытыми.
+# ungroup separate
+command.groups.dissolve.words = разгруппировать разделить
+# Restore the last dissolved group
+command.groups.restore-dissolved.title = Восстановить последнюю распущенную группу
+# Puts together again the windows that are still open.
+command.groups.restore-dissolved.about = Заново объединяет те окна, которые ещё открыты.
+# undo reform
+command.groups.restore-dissolved.words = отменить собрать
+# Show two tabs side by side
+command.layout.split-left-right.title = Показать две вкладки рядом
+# The tab in use on the left, the last used one on the right, or the chosen tabs.
+command.layout.split-left-right.about = Слева будет активная вкладка, справа — последняя использованная. Можно выбрать обе вкладки вручную.
+# split view pane columns vertical tile
+command.layout.split-left-right.words = разделённый вид область столбцы вертикально плитка
+# Show two tabs one above the other
+command.layout.split-top-bottom.title = Показать две вкладки друг под другом
+# The tab in use on top, the last used one below, or the chosen tabs.
+command.layout.split-top-bottom.about = Сверху будет активная вкладка, снизу — последняя использованная. Можно выбрать обе вкладки вручную.
+# split view pane rows horizontal tile
+command.layout.split-top-bottom.words = разделённый вид область строки горизонтально плитка
+# Show another tab beside
+command.layout.add-pane.title = Показать рядом ещё одну вкладку
+# Chooses the tab to show beside the visible ones.
+command.layout.add-pane.about = Позволяет выбрать вкладку, которая появится рядом с видимыми.
+# split view pane companion second
+command.layout.add-pane.words = разделённый вид область вторая
+# Hide this pane
+command.layout.remove-pane.title = Скрыть эту область
+# The tab stays in the group, and the others take its room.
+command.layout.remove-pane.about = Вкладка останется в группе, а её место займут другие области.
+# split view remove
+command.layout.remove-pane.words = разделённый вид убрать
+# Show one tab at a time
+command.layout.close-split.title = Показывать по одной вкладке
+# Closes the split view. Every tab stays in the group.
+command.layout.close-split.about = Закрывает разделённый вид. Все вкладки остаются в группе.
+# split view pane end single unsplit
+command.layout.close-split.words = разделённый вид область одна отменить разделение
+# Swap the panes
+command.layout.swap-panes.title = Поменять области местами
+# The pane in use changes places with the next one.
+command.layout.swap-panes.about = Меняет активную область местами со следующей.
+# split view exchange
+command.layout.swap-panes.words = разделённый вид обмен
+# Give the panes the same size
+command.layout.equalize.title = Выровнять размеры областей
+# As a double click on a separator does.
+command.layout.equalize.about = Действует так же, как двойной щелчок по разделителю.
+# split view equal balance half
+command.layout.equalize.words = разделённый вид поровну пополам
+# Turn the split view
+command.layout.rotate.title = Изменить направление разделения
+# From side by side to one above the other, and back.
+command.layout.rotate.about = Меняет расположение вкладок с горизонтального на вертикальное и наоборот.
+# pane orientation direction flip
+command.layout.rotate.words = область ориентация повернуть
+# Next pane
+command.layout.focus-next.title = Следующая область
+# Gives the keyboard to the next visible tab.
+command.layout.focus-next.about = Передаёт фокус клавиатуры следующей видимой вкладке.
+# split view focus switch
+command.layout.focus-next.words = разделённый вид фокус переключить
+# Previous pane
+command.layout.focus-previous.title = Предыдущая область
+# Gives the keyboard to the previous visible tab.
+command.layout.focus-previous.about = Передаёт фокус клавиатуры предыдущей видимой вкладке.
+# split view focus switch
+command.layout.focus-previous.words = разделённый вид фокус переключить
+# Expand the pane, or restore the split view
+command.layout.toggle-expanded.title = Развернуть область или вернуть разделённый вид
+# The pane in use takes the whole group for a while.
+command.layout.toggle-expanded.about = Активная область временно занимает всю группу.
+# zoom full maximize focus
+command.layout.toggle-expanded.words = масштаб увеличить фокус на весь экран
+# Next Space
+command.spaces.next.title = Следующее пространство
+# Goes to the Space on the right.
+command.spaces.next.about = Переход в пространство справа.
+# desktop virtual switch
+command.spaces.next.words = рабочий стол виртуальный переключить
+# Previous Space
+command.spaces.previous.title = Предыдущее пространство
+# Goes to the Space on the left.
+command.spaces.previous.about = Переход в пространство слева.
+# desktop virtual switch
+command.spaces.previous.words = рабочий стол виртуальный переключить
+# Go to a Space
+command.spaces.switch.title = Перейти в пространство
+# Goes to one Space.
+command.spaces.switch.about = Переход в указанное пространство.
+# desktop virtual
+command.spaces.switch.words = рабочий стол виртуальный
+# New Space
+command.spaces.create.title = Новое пространство
+# Creates a Space and goes there.
+command.spaces.create.about = Создаёт пространство и переключается на него.
+# desktop virtual add
+command.spaces.create.words = рабочий стол виртуальный добавить
+# Navigate the Spaces
+command.spaces.navigator.title = Обзор пространств
+# Opens the small list of the Spaces and their groups.
+command.spaces.navigator.about = Открывает компактный список пространств и их групп.
+# desktop virtual list
+command.spaces.navigator.words = рабочий стол виртуальный список
+# Give each screen its own Spaces
+command.screen-spaces.enable.title = Включить независимые пространства экранов
+# Each screen changes alone. The virtual desktops of Windows stay as they are.
+command.screen-spaces.enable.about = Каждый экран переключается отдельно. Виртуальные рабочие столы Windows работают как прежде.
+# independent monitor display
+command.screen-spaces.enable.words = независимые монитор дисплей
+# Turn the Spaces of the screens off
+command.screen-spaces.disable.title = Отключить пространства экранов
+# Every window comes back. The Spaces and what they hold are remembered.
+command.screen-spaces.disable.about = Все окна вернутся. TabSpace запомнит пространства и их содержимое.
+# independent monitor display native
+command.screen-spaces.disable.words = независимые монитор дисплей система
+# Next Space of the screen
+command.screen-spaces.next.title = Следующее пространство экрана
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.next.about = Переключается только этот экран, если экраны не связаны.
+# independent monitor display switch right
+command.screen-spaces.next.words = независимые монитор дисплей переключить вправо
+# Previous Space of the screen
+command.screen-spaces.previous.title = Предыдущее пространство экрана
+# Only this screen changes, unless the screens are linked.
+command.screen-spaces.previous.about = Переключается только этот экран, если экраны не связаны.
+# independent monitor display switch left
+command.screen-spaces.previous.words = независимые монитор дисплей переключить влево
+# Go to a Space of a screen
+command.screen-spaces.switch.title = Перейти в пространство экрана
+# The screen of this Space shows it. The others do not change.
+command.screen-spaces.switch.about = Показывает пространство на том экране, которому оно принадлежит. Остальные экраны не меняются.
+# independent monitor display
+command.screen-spaces.switch.words = независимые монитор дисплей
+# New Space on the screen
+command.screen-spaces.create.title = Новое пространство на экране
+# Adds a Space to this screen and shows it.
+command.screen-spaces.create.about = Добавляет на этот экран пространство и показывает его.
+# independent monitor display add
+command.screen-spaces.create.words = независимые монитор дисплей добавить
+# Name the Space of the screen
+command.screen-spaces.rename.title = Дать имя пространству экрана
+# Gives a name to the Space that this screen shows.
+command.screen-spaces.rename.about = Задаёт имя пространству, которое сейчас видно на этом экране.
+# independent monitor display title label
+command.screen-spaces.rename.words = независимые монитор дисплей название метка
+# Remove a Space of a screen
+command.screen-spaces.remove.title = Удалить пространство экрана
+# Only an empty Space can be removed, and a screen keeps at least one.
+command.screen-spaces.remove.about = Удалить можно только пустое пространство. На каждом экране должно остаться хотя бы одно.
+# independent monitor display delete close
+command.screen-spaces.remove.words = независимые монитор дисплей убрать закрыть
+# Move the Space of the screen right
+command.screen-spaces.move-right.title = Сдвинуть пространство экрана вправо
+# Exchanges the Space that this screen shows with the next one.
+command.screen-spaces.move-right.about = Меняет текущее пространство этого экрана местами со следующим.
+# independent monitor display reorder
+command.screen-spaces.move-right.words = независимые монитор дисплей порядок
+# Move the Space of the screen left
+command.screen-spaces.move-left.title = Сдвинуть пространство экрана влево
+# Exchanges the Space that this screen shows with the previous one.
+command.screen-spaces.move-left.about = Меняет текущее пространство этого экрана местами с предыдущим.
+# independent monitor display reorder
+command.screen-spaces.move-left.words = независимые монитор дисплей порядок
+# Move the group to a Space of a screen
+command.screen-spaces.move-group.title = Переместить группу в пространство экрана
+# The whole group goes there, with its layout.
+command.screen-spaces.move-group.about = Переносит всю группу вместе с её раскладкой.
+# independent monitor display send transfer
+command.screen-spaces.move-group.words = независимые монитор дисплей отправить перенести
+# Move the window to a Space of a screen
+command.screen-spaces.move-window.title = Переместить окно в пространство экрана
+# The window in use goes there, with its group if it has one.
+command.screen-spaces.move-window.about = Переносит активное окно. Если оно в группе, переносит всю группу.
+# independent monitor display send transfer application
+command.screen-spaces.move-window.words = независимые монитор дисплей отправить перенести приложение
+# Keep the window whatever the Space, or not
+command.screen-spaces.toggle-everywhere.title = Включить или отключить показ окна во всех пространствах
+# The window in use, or its group, stays when its screen changes.
+command.screen-spaces.toggle-everywhere.about = При смене пространства на экране активное окно или его группа остаётся на месте.
+# independent monitor display sticky all always visible
+command.screen-spaces.toggle-everywhere.words = независимые монитор дисплей закрепить все всегда видно
+# Link the screens, or not
+command.screen-spaces.toggle-linked.title = Связать экраны или отменить связь
+# Linked, all the screens go to the Space of the same place together.
+command.screen-spaces.toggle-linked.about = Связанные экраны вместе переходят в пространства с одинаковым порядковым номером.
+# independent monitor display together
+command.screen-spaces.toggle-linked.words = независимые монитор дисплей вместе
+# Take the Spaces back to their screen
+command.screen-spaces.go-back.title = Вернуть пространства на свой экран
+# For a screen that is plugged in again: its Spaces waited on the main one.
+command.screen-spaces.go-back.about = Возвращает пространства с основного экрана на экран, который подключили снова.
+# independent monitor display reconnect restore
+command.screen-spaces.go-back.words = независимые монитор дисплей подключение восстановить
+# Between the full screen and the rest
+command.screen-spaces.toggle-full.title = Перейти к полноэкранному приложению или обратно
+# Goes to the Space of an application in full screen, such as a virtual machine, or back to what was there.
+command.screen-spaces.toggle-full.about = Переход в пространство полноэкранного приложения, например виртуальной машины, или обратно.
+# independent monitor display virtual machine vm host guest hypervisor remote film video fullscreen
+command.screen-spaces.toggle-full.words = независимые монитор дисплей виртуальная машина вм хост гость гипервизор удалённый фильм видео полный экран
+# Show every window of the Spaces
+command.screen-spaces.show-all.title = Показать окна всех пространств
+# Brings back all that waits in another Space, until a screen changes again.
+command.screen-spaces.show-all.about = Возвращает окна из других пространств до следующего переключения на любом экране.
+# independent monitor display emergency lost recover
+command.screen-spaces.show-all.words = независимые монитор дисплей аварийный потерялись вернуть
+# Spaces of the screens
+command.settings.screen-spaces.title = Пространства экранов
+# What belongs to them, and which screen the commands are for.
+command.settings.screen-spaces.about = Позволяет выбрать, какие окна входят в пространства и к какому экрану относятся команды.
+# independent monitor display options preferences
+command.settings.screen-spaces.words = независимые монитор дисплей параметры настройки
+# Workspaces
+command.workspaces.manage.title = Рабочие профили
+# Opens the list of the saved workspaces.
+command.workspaces.manage.about = Открывает список сохранённых рабочих профилей.
+# manager profiles
+command.workspaces.manage.words = управление конфигурации
+# Save a workspace
+command.workspaces.save.title = Сохранить рабочий профиль
+# Chooses what to save: this Space, or several.
+command.workspaces.save.about = Позволяет сохранить это пространство или несколько пространств.
+# profile store remember
+command.workspaces.save.words = профиль запись запомнить
+# Open a workspace…
+command.workspaces.preview.title = Открыть рабочий профиль…
+# Shows what would move, start and be created. Nothing is done before you say so.
+command.workspaces.preview.about = Показывает, что будет перемещено, запущено и создано. Дожидается вашего подтверждения.
+# profile launch start
+command.workspaces.preview.words = профиль загрузить запуск
+# Restore a workspace
+command.workspaces.restore.title = Восстановить рабочий профиль
+# Puts the open windows back at once. Starts no application and creates no Space.
+command.workspaces.restore.about = Сразу расставляет открытые окна. Не запускает приложения и не создаёт пространства.
+# profile regroup
+command.workspaces.restore.words = профиль собрать
+# Stop the restoration
+command.workspaces.cancel.title = Остановить восстановление
+# Stops the restoration under way.
+command.workspaces.cancel.about = Прерывает текущее восстановление.
+# abort
+command.workspaces.cancel.words = отменить прервать
+# Undo the last restoration
+command.workspaces.undo.title = Отменить последнее восстановление
+# Puts the windows back where they were before it.
+command.workspaces.undo.about = Возвращает окна туда, где они были до восстановления.
+# back revert
+command.workspaces.undo.words = назад вернуть
+# Automatic rules
+command.workspaces.rules.title = Автоматические правила
+# Opens the rules that sort new windows.
+command.workspaces.rules.about = Открывает правила распределения новых окон.
+# automation
+command.workspaces.rules.words = автоматизация
+# Pause or resume the automatic rules
+command.workspaces.pause-rules.title = Приостановить или возобновить действие правил
+# New windows are left alone while the rules are paused.
+command.workspaces.pause-rules.about = Пока правила приостановлены, TabSpace не трогает новые окна.
+# automation stop
+command.workspaces.pause-rules.words = автоматизация остановить
+# Mission Control
+command.mission-control.open.title = Mission Control
+# Shows every Space, group and window.
+command.mission-control.open.about = Показывает все пространства, группы и окна.
+# overview expose search
+command.mission-control.open.words = обзор поиск все окна
+# Command palette
+command.palette.open.title = Палитра команд
+# Finds commands, tabs, groups, Spaces and workspaces.
+command.palette.open.about = Находит команды, вкладки, группы, пространства и рабочие профили.
+# search find run
+command.palette.open.words = поиск найти выполнить
+# Switcher
+command.switcher.open.title = Переключатель
+# Goes to a group or a window, the last used first.
+command.switcher.open.about = Переход к группе или окну. В начале списка — недавно использованные.
+# alt tab recent windows
+command.switcher.open.words = alt tab недавние окна
+# Minimize the group
+command.windows.minimize-group.title = Свернуть группу
+# Minimizes the group with all its tabs.
+command.windows.minimize-group.about = Сворачивает группу со всеми вкладками.
+# hide
+command.windows.minimize-group.words = скрыть
+# Maximize the group, or restore it
+command.windows.toggle-maximized.title = Развернуть группу или вернуть прежний размер
+# The group fills the screen, or takes its size back.
+command.windows.toggle-maximized.about = Группа займёт весь экран или вернётся к прежнему размеру.
+# full size
+command.windows.toggle-maximized.words = полный экран размер
+# Show the desktop
+command.windows.show-desktop.title = Показать рабочий стол
+# As Win+D does. Once more, the windows come back.
+command.windows.show-desktop.about = Действует как Win+D. При повторном вызове окна вернутся.
+# minimize all
+command.windows.show-desktop.words = свернуть всё
+# Vertical tabs, or not
+command.appearance.toggle-vertical-tabs.title = Включить или отключить вертикальные вкладки
+# The tabs of this group go to the left, or back to their usual side.
+command.appearance.toggle-vertical-tabs.about = Перемещает вкладки группы влево или возвращает их на обычную сторону.
+# side column
+command.appearance.toggle-vertical-tabs.words = сбоку столбец
+# Side of the tabs
+command.appearance.bar-side.title = Положение вкладок
+# Side where the tabs of this group are.
+command.appearance.bar-side.about = С какой стороны показывать вкладки этой группы.
+# position vertical
+command.appearance.bar-side.words = сторона вертикально
+# Size of the tabs
+command.appearance.bar-size.title = Размер вкладок
+# Size of the tabs of this group.
+command.appearance.bar-size.about = Размер вкладок этой группы.
+# density compact
+command.appearance.bar-size.words = плотность компактные
+# Hide the tabs, or not
+command.appearance.toggle-hidden-tabs.title = Включить или отключить скрытие вкладок
+# The tabs of this group hide until the pointer comes.
+command.appearance.toggle-hidden-tabs.about = Вкладки группы скрыты, пока вы не наведёте указатель.
+# auto-hide
+command.appearance.toggle-hidden-tabs.words = автоскрытие
+# Show the hidden tabs
+command.appearance.show-tabs.title = Показать скрытые вкладки
+# Brings out tabs that hide, until you are done.
+command.appearance.show-tabs.about = Временно показывает скрытые вкладки, пока вы с ними работаете.
+# reveal bar
+command.appearance.show-tabs.words = открыть панель
+# Theme
+command.appearance.theme.title = Тема
+# Colors of TabSpace.
+command.appearance.theme.about = Цвета TabSpace.
+# dark light mode
+command.appearance.theme.words = тёмная светлая режим
+# Keyboard shortcuts
+command.settings.shortcuts.title = Сочетания клавиш
+# Lists every command with its shortcut, and changes them.
+command.settings.shortcuts.about = Показывает все команды и позволяет изменить их сочетания клавиш.
+# keys hotkeys bindings options preferences
+command.settings.shortcuts.words = горячие клавиши назначение параметры настройки
+# Corners, edges and gestures
+command.settings.inputs.title = Углы, края и жесты
+# Chooses what the mouse can start.
+command.settings.inputs.about = Позволяет выбрать команды для мыши.
+# mouse hot options preferences
+command.settings.inputs.words = мышь активные параметры настройки
+# Pause or resume corners, edges and gestures
+command.settings.pause-inputs.title = Приостановить или снова включить углы, края и жесты
+# They do nothing until you resume them, or restart TabSpace.
+command.settings.pause-inputs.about = Они не будут работать, пока вы не включите их снова или не перезапустите TabSpace.
+# mouse stop suspend
+command.settings.pause-inputs.words = мышь остановить пауза
+# Switcher and Windows
+command.settings.integration.title = Переключатель и Windows
+# Settings of the switcher, and what TabSpace takes over from Windows.
+command.settings.integration.about = Настройки переключателя и выбор функций Windows, которыми будет управлять TabSpace.
+# alt tab taskbar options preferences
+command.settings.integration.words = alt tab панель задач параметры настройки
+# Give Alt+Tab to TabSpace, or back to Windows
+command.settings.toggle-alt-tab.title = Передать Alt+Tab программе TabSpace или вернуть Windows
+# With TabSpace, Alt+Tab goes through the groups.
+command.settings.toggle-alt-tab.about = В TabSpace сочетание Alt+Tab переключает группы.
+# switcher keyboard replace
+command.settings.toggle-alt-tab.words = переключатель клавиатура заменить
+# One taskbar button per group, or per window
+command.settings.toggle-taskbar.title = Кнопка на панели задач для группы или для каждого окна
+# Applies to every group that has no choice of its own.
+command.settings.toggle-taskbar.about = Действует для всех групп без собственных настроек.
+# explorer grouping combine
+command.settings.toggle-taskbar.words = Explorer группировка объединить
+# Give everything back to Windows
+command.settings.reset-integration.title = Вернуть управление Windows
+# Alt+Tab, the taskbar and the Spaces are as without TabSpace. Groups and workspaces stay.
+command.settings.reset-integration.about = Alt+Tab, панель задач и пространства работают как до запуска TabSpace. Группы и рабочие профили сохраняются.
+# disable stop taskbar alt tab
+command.settings.reset-integration.words = отключить остановить панель задач alt tab
+# Forget the recent commands
+command.application.forget-recent.title = Очистить список недавних команд
+# Empties the list of the commands last used in the palette.
+command.application.forget-recent.about = Очищает список последних команд в палитре команд.
+# clear history privacy
+command.application.forget-recent.words = стереть история конфиденциальность
+# Restore everything and quit
+command.application.quit.title = Восстановить всё и выйти
+# Every window goes back to its own place. Nothing is closed.
+command.application.quit.about = Все окна вернутся на свои места и останутся открытыми.
+# exit stop
+command.application.quit.words = выход остановить
+# Language
+command.settings.language.title = Язык
+# Chooses the language of TabSpace.
+command.settings.language.about = Выбор языка TabSpace.
+# translation locale english options preferences
+command.settings.language.words = перевод локализация английский русский параметры настройки
+
+# Categories of the commands.
+# Appearance
+category.appearance = Оформление
+# Application
+category.application = Приложение
+# Groups
+category.groups = Группы
+# Layout
+category.layout = Раскладка
+# Navigation
+category.navigation = Навигация
+# Settings
+category.settings = Параметры
+# Spaces
+category.spaces = Пространства
+# Tabs
+category.tabs = Вкладки
+# Windows
+category.windows = Окна
+# Workspaces
+category.workspaces = Рабочие профили
+
+# Choices given by a command.
+# Blue
+choice.color.blue = Синий
+# Green
+choice.color.green = Зелёный
+# No color
+choice.color.none = Без цвета
+# Orange
+choice.color.orange = Оранжевый
+# Pink
+choice.color.pink = Розовый
+# Purple
+choice.color.purple = Фиолетовый
+# Red
+choice.color.red = Красный
+# Teal
+choice.color.teal = Бирюзовый
+# Yellow
+choice.color.yellow = Жёлтый
+# The application in front
+choice.icon.active = Активное приложение
+# The present application, whichever is in front
+choice.icon.application = Значок текущего активного приложения
+# Code
+choice.icon.code = Код
+# An icon file…
+choice.icon.file = Файл значка…
+# Files
+choice.icon.files = Файлы
+# Game
+choice.icon.game = Игра
+# Home
+choice.icon.home = Дом
+# Mail
+choice.icon.mail = Почта
+# Music
+choice.icon.music = Музыка
+# No icon
+choice.icon.none = Без значка
+# Star
+choice.icon.star = Звезда
+# Study
+choice.icon.study = Учёба
+# TabSpace
+choice.icon.tabspace = TabSpace
+# Web
+choice.icon.web = Интернет
+# Work
+choice.icon.work = Работа
+# At the bottom
+choice.side.bottom = Снизу
+# Same as the other bars
+choice.side.default = Как у других панелей
+# On the left
+choice.side.left = Слева
+# On the right
+choice.side.right = Справа
+# On top
+choice.side.top = Сверху
+# Compact
+choice.size.compact = Компактный
+# Same as the other bars
+choice.size.default = Как у других панелей
+# Icons only
+choice.size.icons = Только значки
+# Normal
+choice.size.normal = Обычный
+# By application
+choice.sort.application = По приложению
+# By application, from Z to A
+choice.sort.application-down = По приложению в обратном порядке
+# By name
+choice.sort.name = По имени
+# By name, from Z to A
+choice.sort.name-down = По имени в обратном порядке
+# Last used first
+choice.sort.use = Сначала недавние
+# Last used last
+choice.sort.use-down = Недавние в конце
+# Dark
+choice.theme.dark = Тёмная
+# Light
+choice.theme.light = Светлая
+# Same as Windows
+choice.theme.system = Как в Windows
+
+# What a command acts on.
+# application
+target.application = приложение
+# choice
+target.choice = вариант
+# group
+target.group = группа
+# tab number
+target.place = номер вкладки
+# Space
+target.space = пространство
+# tab
+target.tab = вкладка
+# workspace
+target.workspace = рабочий профиль
+
+# Questions of the palette, and what is missing to run a command.
+# An application must be chosen first.
+choose.application-first = Сначала выберите приложение.
+# This application is not one of those offered.
+choose.application-not-offered = Этого приложения нет среди предложенных.
+# An application must be chosen first.
+choose.first.application = Сначала выберите приложение.
+# A choice must be chosen first.
+choose.first.choice = Сначала выберите вариант.
+# A group must be chosen first.
+choose.first.group = Сначала выберите группу.
+# A tab number must be chosen first.
+choose.first.place = Сначала выберите номер вкладки.
+# A Space must be chosen first.
+choose.first.space = Сначала выберите пространство.
+# A tab must be chosen first.
+choose.first.tab = Сначала выберите вкладку.
+# A workspace must be chosen first.
+choose.first.workspace = Сначала выберите рабочий профиль.
+# A group must be chosen first.
+choose.group-first = Сначала выберите группу.
+# Something must be chosen first.
+choose.something-first = Сначала выберите один из вариантов.
+# A Space must be chosen first.
+choose.space-first = Сначала выберите пространство.
+# A tab must be chosen first.
+choose.tab-first = Сначала выберите вкладку.
+# The number of a tab must be given.
+choose.tab-number = Укажите номер вкладки.
+# Which application?
+choose.which.application = Какое приложение?
+# Which choice?
+choose.which.choice = Какой вариант?
+# Which group?
+choose.which.group = Какая группа?
+# Which tab number?
+choose.which.place = Какой номер вкладки?
+# Which Space?
+choose.which.space = Какое пространство?
+# Which tab?
+choose.which.tab = Какая вкладка?
+# Which workspace?
+choose.which.workspace = Какой рабочий профиль?
+# A workspace must be chosen first.
+choose.workspace-first = Сначала выберите рабочий профиль.
+
+# Counts put into other texts.
+# {n} application
+# {n} applications
+count.applications[one] = {n} приложение
+count.applications[few] = {n} приложения
+count.applications[many] = {n} приложений
+# {n} group
+# {n} groups
+count.groups[one] = {n} группа
+count.groups[few] = {n} группы
+count.groups[many] = {n} групп
+# {n} Space
+# {n} Spaces
+count.spaces[one] = {n} пространство
+count.spaces[few] = {n} пространства
+count.spaces[many] = {n} пространств
+# {n} tab
+# {n} tabs
+count.tabs[one] = {n} вкладка
+count.tabs[few] = {n} вкладки
+count.tabs[many] = {n} вкладок
+# {n} window
+# {n} windows
+count.windows[one] = {n} окно
+count.windows[few] = {n} окна
+count.windows[many] = {n} окон
+
+# Command palette.
+# Group · {content}
+palette.group = Группа · {content}
+# Enter to run · Ctrl+P to pin · > commands · @ windows and groups · # Spaces and workspaces
+palette.help = Enter — выполнить · Ctrl+P — закрепить · > команды · @ окна и группы · # пространства и рабочие профили
+# Enter to choose · Esc to go back
+palette.help.choose = Enter — выбрать · Esc — назад
+# There is nothing to choose from.
+palette.nothing-to-choose = Нет доступных вариантов.
+# Space of a screen · {content}
+palette.screen-space = Пространство экрана · {content}
+# Type a command, a tab, a group, a Space or a workspace
+palette.search = Введите название команды, вкладки, группы, пространства или рабочего профиля
+# Space · {content}
+palette.space = Пространство · {content}
+# Command palette — {choice}
+palette.spoken = Палитра команд — {choice}
+# Tab · {application} · {group}
+palette.tab = Вкладка · {application} · {group}
+# unavailable: {why}
+palette.unavailable = недоступно: {why}
+# Window · {application}
+palette.window = Окно · {application}
+# group
+palette.words.group = группа
+# space monitor screen
+palette.words.screen-space = пространство монитор экран
+# space desktop
+palette.words.space = пространство рабочий стол
+# tab
+palette.words.tab = вкладка
+# window
+palette.words.window = окно
+# workspace profile
+palette.words.workspace = рабочий профиль конфигурация
+# Workspace · Shows what would move before anything is done.
+palette.workspace = Рабочий профиль · Сначала покажет, что переместится.
+
+# Mission Control: every Space, group and window.
+# Virtual desktops do not respond. The Task View (Win+Tab) can make one.
+mission-control.cannot-create = Виртуальные рабочие столы не отвечают. Создать рабочий стол можно в представлении задач (Win+Tab).
+# It comes to this desktop, in the Space on screen. Drop it again to choose another.
+mission-control.comes-here = Сначала перенос на этот рабочий стол, в текущее пространство экрана. Чтобы выбрать другое пространство, повторите перетаскивание.
+# current Space
+mission-control.current-space = текущее пространство
+# Press Delete again to remove {name}. A window left there would come here.
+mission-control.delete-again = Нажмите Delete ещё раз, чтобы удалить «{name}». Оставшиеся там окна перейдут сюда.
+# Into {group}
+mission-control.drop.into = В группу «{group}»
+# Join with {window}
+mission-control.drop.join = Объединить с окном «{window}»
+# {n} window into {group}
+# {n} windows into {group}
+mission-control.drop.many.into[one] = {n} окно в группу «{group}»
+mission-control.drop.many.into[few] = {n} окна в группу «{group}»
+mission-control.drop.many.into[many] = {n} окон в группу «{group}»
+# Move {n} window to a new Space
+# Move {n} windows to a new Space
+mission-control.drop.many.move-to-new[one] = Переместить {n} окно в новое пространство
+mission-control.drop.many.move-to-new[few] = Переместить {n} окна в новое пространство
+mission-control.drop.many.move-to-new[many] = Переместить {n} окон в новое пространство
+# Move {n} window to {space}
+# Move {n} windows to {space}
+mission-control.drop.many.move-to[one] = Переместить {n} окно в «{space}»
+mission-control.drop.many.move-to[few] = Переместить {n} окна в «{space}»
+mission-control.drop.many.move-to[many] = Переместить {n} окон в «{space}»
+# New group of {n} window with {window}
+# New group of {n} windows with {window}
+mission-control.drop.many.new-group[one] = Объединить {n} окно с окном «{window}» в новую группу
+mission-control.drop.many.new-group[few] = Объединить {n} окна с окном «{window}» в новую группу
+mission-control.drop.many.new-group[many] = Объединить {n} окон с окном «{window}» в новую группу
+# Drop {n} window on a Space or a group
+# Drop {n} windows on a Space or a group
+mission-control.drop.many.nowhere[one] = Перетащите {n} окно на пространство или группу
+mission-control.drop.many.nowhere[few] = Перетащите {n} окна на пространство или группу
+mission-control.drop.many.nowhere[many] = Перетащите {n} окон на пространство или группу
+# Take {n} window out of its group
+# Take {n} windows out of their groups
+mission-control.drop.many.take-out[one] = Убрать {n} окно из группы
+mission-control.drop.many.take-out[few] = Убрать {n} окна из групп
+mission-control.drop.many.take-out[many] = Убрать {n} окон из групп
+# Move to {space}
+mission-control.drop.move-to = Переместить в «{space}»
+# Move to a new Space
+mission-control.drop.move-to-new = Переместить в новое пространство
+# New group with {window}
+mission-control.drop.new-group = Создать группу с окном «{window}»
+# Drop on a Space or a group
+mission-control.drop.nowhere = Перетащите на пространство или группу
+# Take out of its group
+mission-control.drop.take-out = Убрать из группы
+# Empty
+mission-control.empty = Пусто
+# Going to {name}…
+mission-control.going-to = Переход в «{name}»…
+# Type to search · arrows and Enter to open · drag a group or a tab onto a Space, a group or another place · F2 to rename · Ctrl+S to save the Space · Esc to close
+mission-control.help = Ввод — поиск · Стрелки и Enter — открыть · Перетащите группу или вкладку в пространство, группу или на другое место · F2 — имя · Ctrl+S — сохранить пространство · Esc — закрыть
+# Enter to go there · arrows to choose · Esc to clear
+mission-control.help.search = Enter — перейти · Стрелки — выбрать · Esc — очистить
+# This application hides its content
+mission-control.hides-content = Приложение скрывает содержимое
+# The Space on screen cannot be removed here.
+mission-control.not-on-screen = Здесь нельзя удалить пространство, которое сейчас на экране.
+# The Space could not be removed. The Task View (Win+Tab) can do it.
+mission-control.not-removed = Не удалось удалить пространство. Попробуйте сделать это в представлении задач (Win+Tab).
+# Nothing is open here
+mission-control.nothing-open = Здесь нет открытых окон
+# Drop a group or a window here, or press Enter to go to this Space.
+mission-control.nothing-open.detail = Перетащите сюда группу или окно либо нажмите Enter, чтобы перейти в это пространство.
+# on its screen
+mission-control.on-its-screen = на своём экране
+# Only an empty Space can be removed here.
+mission-control.only-empty = Здесь можно удалить только пустое пространство.
+# The desktops of Windows are put in order in the Task View (Win+Tab).
+mission-control.order-is-windows = Изменить порядок рабочих столов Windows можно в представлении задач (Win+Tab).
+# Space · {content}
+mission-control.result.space = Пространство · {content}
+# {n} result
+# {n} results
+mission-control.results[one] = {n} результат
+mission-control.results[few] = {n} результата
+mission-control.results[many] = {n} результатов
+# rows {first} to {last} of {all}
+mission-control.rows = строки с {first} по {last} из {all}
+# Save this Space…
+mission-control.save = Сохранить это пространство…
+# Search windows, groups and Spaces
+mission-control.search = Поиск окон, групп и пространств
+# Try the name of an application, a window, a group or a Space.
+mission-control.search.advice = Введите название приложения, окна, группы или пространства.
+# no group
+mission-control.spoken.no-group = без группы
+# Space {space}
+mission-control.spoken.one-space = Пространство {space}
+# {application}, {group}, Space {space}
+mission-control.spoken.place = {application}, {group}, пространство {space}
+# selected
+mission-control.spoken.selected = выбрано
+# Space {space}, {content}
+mission-control.spoken.space = Пространство {space}, {content}
+# {count} tabs, {visible} visible
+mission-control.tabs-visible = Вкладок: {count}, видно: {visible}
+# Workspaces…
+mission-control.workspaces = Рабочие профили…
+
+# Switcher. ← → ↑ ↓ and 1…9 are keys.
+# Every Space
+switcher.every-space = Все пространства
+# Tab  next    ↓  tabs of the group    Space  every Space or this one    Esc  cancel
+switcher.help = Tab  дальше    ↓  вкладки группы    Space  все пространства или текущее    Esc  отмена
+# ← →  tab    ↑  back to the groups    1…9  go to a tab
+switcher.help.tabs = ← →  вкладка    ↑  к группам    1…9  перейти к вкладке
+# There is no window here.
+switcher.no-window = Здесь нет окон.
+# Switcher — {what}
+switcher.spoken = Переключатель — {what}
+# {what}, in {space}
+switcher.spoken.elsewhere = {what}, в пространстве «{space}»
+# group {group}, {content}
+switcher.spoken.group = группа «{group}», {content}
+# nothing
+switcher.spoken.nothing = ничего
+# {tab}, tab {place} of {count}
+switcher.spoken.tab = {tab}, вкладка {place} из {count}
+# This Space
+switcher.this-space = Это пространство
+
+# Small list of the Spaces.
+# Enter to go there, F2 to rename, 1 to 9 for the first ones.
+navigator.help = Enter — перейти, F2 — переименовать, 1–9 — выбрать одно из первых пространств.
+# Virtual desktops do not respond. Use Win+Ctrl+arrows to go to this one.
+navigator.no-answer = Виртуальные рабочие столы не отвечают. Для перехода используйте Win+Ctrl+arrows.
+# No group
+navigator.no-group = Без группы
+# Windows tells nothing about its virtual desktops yet. Open the Task View once (Win+Tab).
+navigator.no-spaces-yet = Windows ещё не передала сведения о виртуальных рабочих столах. Откройте представление задач (Win+Tab).
+# Spaces
+navigator.title = Пространства
+
+# Tabs. The texts with `spoken` are read aloud by a screen reader.
+# All the tabs are chosen: nothing would change.
+tabs.all-chosen = Выбраны все вкладки. Ничего не изменится.
+# Choose several tabs first: Ctrl or Shift, and a click.
+tabs.choose-several = Сначала выберите несколько вкладок щелчком мыши с нажатой клавишей Ctrl или Shift.
+# This tab is gone.
+tabs.gone = Этой вкладки больше нет.
+# This group has no tab number {number}.
+tabs.no-number = В группе нет вкладки с номером {number}.
+# There is no other tab, apart from the pinned ones.
+tabs.no-other = Кроме закреплённых, других вкладок нет.
+# This tab is not open in its group.
+tabs.not-open = Эта вкладка не открыта в своей группе.
+# TabSpace, {group}: tab {place} of {count}
+tabs.spoken = TabSpace, {group}: вкладка {place} из {count}
+# {n} selected
+# {n} selected
+tabs.spoken.chosen[one] = Выбрано: {n}
+tabs.spoken.chosen[few] = Выбрано: {n}
+tabs.spoken.chosen[many] = Выбрано: {n}
+# pinned
+tabs.spoken.pinned = закреплена
+
+# Groups of tabs.
+# The group is already there.
+groups.already-there = Группа уже там.
+# {applications} and {count} more
+groups.applications-and-more = {applications} и ещё {count}
+# The tabs of this group do not hide.
+groups.bar-not-hidden = Вкладки этой группы не скрываются.
+# This group is gone.
+groups.gone = Этой группы больше нет.
+# This group is still moving.
+groups.moving = Перемещение группы ещё не завершено.
+# The group “{name}” is not open.
+groups.named-not-open = Группа «{name}» не открыта.
+# There is no other group here.
+groups.no-other = Здесь нет другой группы.
+# There is no other group in this Space.
+groups.no-other-in-space = В этом пространстве нет другой группы.
+# There is no group.
+groups.none = Нет групп.
+# No group was dissolved since TabSpace started.
+groups.none-dissolved = После запуска TabSpace ни одну группу ещё не распускали.
+# The window in front is not in a group.
+groups.not-in-one = Активное окно не входит в группу.
+# This group is not open any more.
+groups.not-open = Эта группа уже закрыта.
+# This group is on another Space.
+groups.other-space = Группа находится в другом пространстве.
+# This is the same group.
+groups.same = Это та же группа.
+# Several groups are named “{name}”.
+groups.several-named = Имя «{name}» есть у нескольких групп.
+# The recovery journal could not be written: the group does not stay on top.
+groups.topmost-refused = Не удалось сохранить журнал восстановления. Группа не останется поверх других окон.
+
+# Windows, and why one cannot be used.
+# This window is gone.
+windows.gone = Этого окна больше нет.
+# This application runs as administrator: Windows does not allow moving it.
+windows.is-administrator = Приложение запущено от имени администратора. Windows не разрешает перемещать его окна.
+# This application is in the list of excluded applications.
+windows.is-excluded = Приложение в списке исключений.
+# No window is in use.
+windows.none-in-use = Нет активного окна.
+# runs as administrator
+windows.why.administrator = запущено от имени администратора
+# shown on all desktops
+windows.why.all-desktops = на всех рабочих столах
+# excluded application
+windows.why.excluded = приложение в списке исключений
+# full screen
+windows.why.full-screen = полноэкранный режим
+# not responding
+windows.why.not-responding = не отвечает
+
+# Split view: several tabs of a group visible at once.
+# Every tab that can be shown is visible.
+panes.all-visible = Все доступные для показа вкладки уже видны.
+# A group shows {most} tabs at most.
+panes.at-most = Максимум видимых вкладок в группе: {most}.
+# A group shows 2 to {most} tabs at once.
+panes.between = Одновременно в группе можно показать от 2 до {most} вкладок.
+# The group is busy: try again in a moment.
+panes.busy = Группа занята. Повторите попытку чуть позже.
+# Show at the bottom
+panes.drop.bottom = Показать снизу
+# Show on the left
+panes.drop.left = Показать слева
+# Show on the right
+panes.drop.right = Показать справа
+# Show on top
+panes.drop.top = Показать сверху
+# {name} has a fixed size: it cannot be shown beside another tab.
+panes.fixed-size = У окна «{name}» фиксированный размер. Его нельзя показать рядом с другой вкладкой.
+# {name} does not respond.
+panes.no-answer = «{name}» не отвечает.
+# No other tab can be shown beside this one.
+panes.no-other = Нет других вкладок, которые можно показать рядом с этой.
+# Not enough room for {applications}: together they need {width} x {height} pixels, and the screen has {screen_width} x {screen_height}.
+panes.no-room = Недостаточно места для {applications}. Требуется {width} × {height} пикс., на экране — {screen_width} × {screen_height}.
+# This tab is not visible.
+panes.not-visible = Эта вкладка сейчас не видна.
+# This group shows one tab at a time.
+panes.one-tab = В этой группе вкладки показаны по одной.
+# This group has only one tab.
+panes.only-one-tab = В группе всего одна вкладка.
+# {count} tabs one above another, pane {place}
+panes.spoken.column = Вкладок по вертикали: {count}, область {place}
+# split view expanded
+panes.spoken.expanded = область разделённого вида развёрнута
+# {count} tabs side by side, pane {place}
+panes.spoken.row = Вкладок по горизонтали: {count}, область {place}
+# This tab is visible already.
+panes.visible-already = Эта вкладка уже видна.
+
+# What a tab becomes when it is dropped, shown beside the pointer.
+# after {tab}
+drag.after = после «{tab}»
+# Into {group}, {place}
+drag.into = В группу «{group}», {place}
+# Move {n} tab to {space}
+# Move {n} tabs to {space}
+drag.move-many-to[one] = Переместить {n} вкладку в «{space}»
+drag.move-many-to[few] = Переместить {n} вкладки в «{space}»
+drag.move-many-to[many] = Переместить {n} вкладок в «{space}»
+# Move to {space}
+drag.move-to = Переместить в «{space}»
+# New group of {n} tab
+# New group of {n} tabs
+drag.new-group-of[one] = Новая группа. Вкладок: {n}
+drag.new-group-of[few] = Новая группа. Вкладок: {n}
+drag.new-group-of[many] = Новая группа. Вкладок: {n}
+# New group with {window}
+drag.new-group-with = Создать группу с окном «{window}»
+# Separate window
+drag.separate-window = Отдельное окно
+# The whole group
+drag.whole-group = Вся группа
+
+# Closing several windows.
+# Close {n} window
+# Close {n} windows
+close.many[one] = Закрыть {n} окно
+close.many[few] = Закрыть {n} окна
+close.many[many] = Закрыть {n} окон
+# {n} window will be asked to close. It may offer to save.
+# {n} windows will be asked to close. Each one may offer to save.
+close.question[one] = Запрос на закрытие получит {n} окно. Может появиться предложение сохранить изменения.
+close.question[few] = Запрос на закрытие получат {n} окна. Каждое может предложить сохранить изменения.
+close.question[many] = Запрос на закрытие получат {n} окон. Каждое может предложить сохранить изменения.
+
+# Choosing the windows of a group.
+# Add windows to the group
+picker.add.title = Добавить окна в группу
+# administrator: not supported
+picker.administrator = запуск от имени администратора не поддерживается
+# excluded application
+picker.excluded = приложение в списке исключений
+# Group ({count})
+picker.group = Объединить ({count})
+# Click, or use the arrows and Space, in the order you want. Enter to confirm.
+picker.help = Выберите окна в нужном порядке мышью или клавишами со стрелками и Space. Нажмите Enter для подтверждения.
+# Group windows into tabs
+picker.title = Объединить окна во вкладки
+
+# Titles of the file dialogs.
+# Export a workspace
+files.export = Экспорт рабочего профиля
+# Choose an icon for the group
+files.icon = Выбор значка группы
+# Import a workspace
+files.import = Импорт рабочего профиля
+# Choose a program
+files.program = Выбор программы
+
+# Icon of a group taken from a file.
+# This icon cannot be copied.
+icon-file.cannot-copy = Не удаётся скопировать значок.
+# This file cannot be read.
+icon-file.cannot-read = Не удаётся прочитать файл.
+# This file is not an icon that TabSpace can use. It needs an .ico file of at most 1 MB.
+icon-file.not-an-icon = Этот значок не подходит для TabSpace. Выберите файл .ico размером не более 1 МБ.
+
+# Spaces: the virtual desktops of Windows.
+# Desktop {number}
+spaces.desktop-numbered = Рабочий стол {number}
+# This is the first Space.
+spaces.first = Это первое пространство.
+# This Space does not exist any more.
+spaces.gone = Этого пространства больше нет.
+# The group could not be moved to the other desktop. It stays where it was.
+spaces.group-not-moved = Не удалось перенести группу на другой рабочий стол. Она осталась на месте.
+# The windows of this group are shown on all desktops: there is nothing to move.
+spaces.group-on-all = Окна этой группы видны на всех рабочих столах. Перемещать нечего.
+# This is the last Space.
+spaces.last = Это последнее пространство.
+# The Space “{name}” does not exist any more.
+spaces.named-gone = Пространства «{name}» больше нет.
+# New Space
+spaces.new = Новое пространство
+# New Space. Press F2 to name it, Enter to go there.
+spaces.new-hint = Новое пространство. Нажмите F2, чтобы дать ему имя, или Enter, чтобы перейти в него.
+# The new Space is ready. Windows did not go there.
+spaces.new-not-shown = Пространство создано, но Windows на него не переключилась.
+# Virtual desktops do not respond
+spaces.no-answer = Виртуальные рабочие столы не отвечают
+# Virtual desktops do not respond. Nothing was moved.
+spaces.no-answer-nothing-moved = Виртуальные рабочие столы не отвечают. Всё осталось на месте.
+# Virtual desktops do not respond. Tabs keep working.
+spaces.no-answer-tabs-work = Виртуальные рабочие столы не отвечают. Вкладки по-прежнему работают.
+# The Space could not be renamed. The Task View (Win+Tab) can do it.
+spaces.not-renamed = Не удалось переименовать пространство. Попробуйте сделать это в представлении задач (Win+Tab).
+# Windows did not show the desktop.
+spaces.not-shown = Windows не показала рабочий стол.
+# Space {number}
+spaces.numbered = Пространство {number}
+# This desktop
+spaces.this-desktop = Этот рабочий стол
+# This window could not be moved to another Space. It stays where it was.
+spaces.window-stays = Не удалось перенести окно в другое пространство. Оно осталось на месте.
+# Windows does not answer about its virtual desktops.
+spaces.windows-silent = Windows не отвечает на запрос о виртуальных рабочих столах.
+
+# Names of the screens.
+# Main screen
+screens.main = Основной экран
+# Screen {number}
+screens.numbered = Экран {number}
+
+# Independent Spaces: each screen has its own, made by TabSpace.
+# The window in use
+screen-spaces.aim.active = Активное окно
+# Always the main one
+screen-spaces.aim.main = Всегда основной экран
+# The commands are for the screen of:
+screen-spaces.aim.note = Как выбрать экран для команд:
+# The pointer
+screen-spaces.aim.pointer = Указатель мыши
+# It is already there.
+screen-spaces.already-there = Уже на месте.
+# Each screen goes from one Space to another alone.
+screen-spaces.detail = На каждом экране пространства переключаются отдельно.
+# Every window is back.
+screen-spaces.every-window-back = Все окна вернулись.
+# It belongs to one Space again.
+screen-spaces.everywhere-off = Теперь видно только в одном пространстве.
+# It stays whatever the Space.
+screen-spaces.everywhere-on = Остаётся на месте при смене пространства.
+# This is the first Space of this screen.
+screen-spaces.first = Это первое пространство на данном экране.
+# A screen that returns takes its Spaces back
+screen-spaces.go-back = Возвращать пространства при подключении экрана
+# Off, TabSpace offers it. Meanwhile, they are on the main screen.
+screen-spaces.go-back.detail = Если отключить, TabSpace предложит вернуть их. До тех пор они останутся на основном экране.
+# {n} group or window
+# {n} groups and windows
+screen-spaces.holds[one] = Групп и отдельных окон: {n}
+screen-spaces.holds[few] = Групп и отдельных окон: {n}
+screen-spaces.holds[many] = Групп и отдельных окон: {n}
+# A screen keeps at least one Space.
+screen-spaces.keep-one = На экране должно остаться хотя бы одно пространство.
+# This is the last Space of this screen.
+screen-spaces.last = Это последнее пространство на данном экране.
+# The screens change together
+screen-spaces.link = Переключать экраны вместе
+# All of them go to the Space of the same place.
+screen-spaces.link.detail = Все экраны переходят в пространства с одинаковым порядковым номером.
+# The screens change together.
+screen-spaces.linked = Экраны переключаются вместе.
+# There is no other Space on this side.
+screen-spaces.none-on-this-side = С этой стороны больше нет пространств.
+# No Space waits for its screen.
+screen-spaces.none-waits = Нет пространств, ожидающих подключения экрана.
+# This Space is not empty: move what it holds first.
+screen-spaces.not-empty = В пространстве ещё есть окна. Сначала переместите их.
+# Each screen changes alone.
+screen-spaces.not-linked = Каждый экран переключается отдельно.
+# Made by TabSpace: Windows knows nothing of them, and its virtual desktops still change on every screen at once. The windows of the other Spaces wait outside the screens. Alt+Tab and the taskbar still show them, and choosing one goes to its Space.
+screen-spaces.note = Эти пространства создаёт TabSpace. Windows о них не знает и по-прежнему меняет виртуальный рабочий стол сразу на всех экранах. Окна других пространств ждут за границами экранов. Они видны в Alt+Tab и на панели задач. Выберите окно, чтобы перейти в его пространство.
+# The screens have no Spaces of their own. Turn them on first.
+screen-spaces.off = Сначала включите независимые пространства экранов.
+# Each screen has its own Spaces already.
+screen-spaces.on-already = У каждого экрана уже есть свои пространства.
+# Each screen has its own Spaces now.
+screen-spaces.on-now = Теперь у каждого экрана свои пространства.
+# {content} · on screen
+screen-spaces.on-screen = {content} · на экране
+# Keyboard shortcuts…
+screen-spaces.open-shortcuts = Сочетания клавиш…
+# A screen is back. “Take the Spaces back to their screen” returns its Spaces.
+screen-spaces.screen-back = Экран снова подключён. Выполните команду «Вернуть пространства на свой экран».
+# Screens
+screen-spaces.screens.head = Экраны
+# Applications that stay
+screen-spaces.staying = Приложения во всех пространствах
+# Their windows are visible whatever the Space. In a group, they follow their group.
+screen-spaces.staying.detail = Их окна видны в любом пространстве. В группе они перемещаются вместе с ней.
+# Changes with the Spaces it belongs to
+screen-spaces.staying.off = Переключается вместе со своим пространством
+# Stays
+screen-spaces.staying.on = Остаётся на месте
+# Spaces of the screens
+screen-spaces.title = Пространства экранов
+# Each screen has its own Spaces
+screen-spaces.toggle = Свои пространства для каждого экрана
+# When off, nothing changes from Windows.
+screen-spaces.toggle.detail = Если отключить, всё работает как обычно в Windows.
+# This screen has too many Spaces already.
+screen-spaces.too-many = На этом экране уже достигнут предел числа пространств.
+# Every window
+screen-spaces.what.all = Все окна
+# Groups, and what I put there
+screen-spaces.what.chosen = Все группы и добавленные вручную окна
+# What belongs to them
+screen-spaces.what.head = Что входит в пространства
+# Turned on now: {groups} and {windows}.
+screen-spaces.what.if-on = Теперь включено: {groups} и {windows}.
+# Turned on now: {groups}, and no other window.
+screen-spaces.what.if-on-groups = Теперь включено: {groups}, других окон нет.
+# Now: {groups} and {windows}.
+screen-spaces.what.now = Сейчас: {groups} и {windows}.
+# This window cannot be moved: it is excluded, or runs as administrator.
+screen-spaces.window-cannot-move = Не удаётся переместить окно. Приложение в списке исключений или запущено от имени администратора.
+# A window is being moved.
+screen-spaces.window-moving = Идёт перемещение окна.
+
+# Applications in full screen with a Space of their own, such as a virtual machine.
+# In full screen for one second, the application gets a Space beside the others. It ends with it.
+full-screens.detail = Через секунду после перехода в полноэкранный режим у приложения появится своё пространство рядом с остальными. При выходе из этого режима оно исчезнет.
+# Another computer. It may hold the keyboard
+full-screens.machine = Другой компьютер. Может перехватить клавиатуру
+# Another computer. If it holds the keyboard: {keys}
+full-screens.machine.keys = Другой компьютер. Чтобы вернуть клавиатуру: {keys}
+# No application has a Space for its full screen now.
+full-screens.none-left = Сейчас ни у одного полноэкранного приложения нет своего пространства.
+# Open an application first if it is not in the list. Games that take the screen for themselves alone are left alone.
+full-screens.note = Если приложения нет в списке, сначала откройте его. TabSpace не трогает игры в монопольном полноэкранном режиме.
+# Stays where it is in full screen
+full-screens.off = В полноэкранном режиме остаётся на месте
+# Has its own Space in full screen
+full-screens.on = В полноэкранном режиме получает своё пространство
+# Ctrl+Alt
+full-screens.release.ctrl-alt = Ctrl+Alt
+# Ctrl+Alt+Break, which also leaves the full screen
+full-screens.release.ctrl-alt-break = Ctrl+Alt+Break (также выход из полноэкранного режима)
+# Ctrl+Alt+G
+full-screens.release.ctrl-alt-g = Ctrl+Alt+G
+# Ctrl+Alt+Left arrow
+full-screens.release.ctrl-alt-left = Ctrl+Alt+Left arrow
+# the Host key, right Ctrl unless you changed it
+full-screens.release.host-key = клавиша Host (по умолчанию правый Ctrl)
+# Full screens with their own Space
+full-screens.title = Пространства для полноэкранных приложений
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included.
+full-screens.warning = У приложения «{name}» своё пространство. Оно может перехватить все нажатия клавиш, включая сочетания.
+# {name} has its own Space. It may keep the whole keyboard, shortcuts included. To give it back: {keys}.
+full-screens.warning.keys = У приложения «{name}» своё пространство. Оно может перехватить все нажатия клавиш, включая сочетания. Возврат управления: {keys}.
+
+# Workspaces: an arrangement saved to be found again. Not a Space.
+# A workspace is being restored.
+workspaces.being-restored = Восстанавливается рабочий профиль.
+# My workspace
+workspaces.default-name = Мой рабочий профиль
+# Delete…
+workspaces.delete-dots = Удалить…
+# Delete
+workspaces.delete.do = Удалить
+# Keep it
+workspaces.delete.keep = Оставить
+# “{name}” will be forgotten. This cannot be undone.
+workspaces.delete.note = Профиль «{name}» будет удалён. Отменить это действие нельзя.
+# Your windows, groups and Spaces stay as they are.
+workspaces.delete.stay = Окна, группы и пространства останутся как есть.
+# Delete this workspace?
+workspaces.delete.title = Удалить рабочий профиль?
+# This workspace was deleted.
+workspaces.deleted = Рабочий профиль удалён.
+# Spaces, groups and applications, saved to be found again.
+workspaces.detail = Сохраните пространства, группы и приложения, чтобы вернуться к ним позже.
+# Duplicate
+workspaces.duplicate = Создать копию
+# Export…
+workspaces.export = Экспорт…
+# this workspace holds no application
+workspaces.fault.empty = в рабочем профиле нет приложений
+# this workspace was made by a later version of TabSpace
+workspaces.fault.later = рабочий профиль создан в более новой версии TabSpace
+# this file is not a TabSpace workspace
+workspaces.fault.not-one = этот файл не является рабочим профилем TabSpace
+# this file is too large to be a workspace
+workspaces.fault.too-large = файл слишком велик для рабочего профиля
+# Group “{name}”
+workspaces.group.named = Группа «{name}»
+# Group without a name
+workspaces.group.unnamed = Группа без имени
+# Code
+workspaces.icon.code = Код
+# Communication
+workspaces.icon.communication = Общение
+# Games
+workspaces.icon.games = Игры
+# Home
+workspaces.icon.home = Дом
+# Media
+workspaces.icon.media = Мультимедиа
+# Research
+workspaces.icon.research = Исследования
+# Study
+workspaces.icon.study = Учёба
+# Work
+workspaces.icon.work = Работа
+# Import…
+workspaces.import = Импорт…
+# Workspace
+workspaces.imported-name = Рабочий профиль
+# {content} · being restored
+workspaces.is-restored = {content} · восстановление
+# Results of the last restoration
+workspaces.last-results = Результаты последнего восстановления
+# May be started
+workspaces.may-start = Можно запускать
+# There is no workspace with this name.
+workspaces.no-such-name = Рабочего профиля с таким именем нет.
+# No workspace is being restored.
+workspaces.none-being-restored = Сейчас ни один рабочий профиль не восстанавливается.
+# Nothing is saved yet.
+workspaces.none-yet = Пока ничего не сохранено.
+# Arrange your windows as you like, then save them here. TabSpace remembers the applications, their groups and their places, never their documents or titles.
+workspaces.none-yet.note = Расставьте окна по своему усмотрению и сохраните раскладку здесь. TabSpace запомнит приложения, их группы и расположение, но не документы и заголовки окон.
+# The workspace could not be deleted.
+workspaces.not-deleted = Не удалось удалить рабочий профиль.
+# The workspace could not be exported there.
+workspaces.not-exported = Не удалось экспортировать рабочий профиль в выбранную папку.
+# Nothing was imported: {why}.
+workspaces.not-imported = Ничего не импортировано: {why}.
+# The workspace could not be saved.
+workspaces.not-saved = Не удалось сохранить рабочий профиль.
+# Nothing of this workspace is open: it stays as it was.
+workspaces.nothing-open = Ни одно окно из рабочего профиля не открыто. Профиль остался без изменений.
+# There is no window to save here.
+workspaces.nothing-to-save = Здесь нет окон для сохранения.
+# There is no restoration to undo.
+workspaces.nothing-to-undo = Нет восстановления, которое можно отменить.
+# A workspace is being restored
+workspaces.one-is-restored = Восстанавливается рабочий профиль
+# Offer to create the Spaces that are missing
+workspaces.option.create = Предлагать создать недостающие пространства
+# Offer to start the applications that are missing
+workspaces.option.start = Предлагать запустить недостающие приложения
+# Only those ticked below. You see the list first.
+workspaces.option.start.detail = Только отмеченные ниже. Сначала вы увидите список.
+# When it is restored
+workspaces.options = При восстановлении
+# Automatic rules that go with it
+workspaces.own-rules = Автоматические правила профиля
+# Add them to my rules
+workspaces.own-rules.add = Добавить к моим правилам
+# In {space} of its screen, out of sight until you go there.
+workspaces.place.hidden = В пространстве «{space}» на своём экране. Окно станет видно, когда вы туда перейдёте.
+# Saved in {space} of its screen. These Spaces are off: it stays on screen.
+workspaces.place.off = Сохранено в пространстве «{space}» своего экрана. Пространства экранов отключены, поэтому окно останется на экране.
+# In {space} of its screen, which will show it.
+workspaces.place.shown = В пространстве «{space}» своего экрана. Окно будет видно на этом экране.
+# Another window
+workspaces.preview.another-window = Другое окно
+# Applications: {list}
+workspaces.preview.applications = Приложения: {list}
+# Create the missing Spaces
+workspaces.preview.create = Создать недостающие пространства
+# here
+workspaces.preview.here = здесь
+# {n} missing
+# {n} missing
+workspaces.preview.missing[one] = Не хватает: {n}
+workspaces.preview.missing[few] = Не хватает: {n}
+workspaces.preview.missing[many] = Не хватает: {n}
+# Not found on this computer
+workspaces.preview.not-found = Не найдено на этом компьютере
+# Applications start without any document, and are not closed if you undo.
+workspaces.preview.note = Приложения запустятся без документов и останутся открытыми после отмены.
+# Nothing has moved yet.
+workspaces.preview.nothing-moved = Пока ничего не перемещено.
+# Already open: {window}
+workspaces.preview.open = Уже открыто: {window}
+# {n} already open
+# {n} already open
+workspaces.preview.open-already[one] = Уже открыто: {n}
+workspaces.preview.open-already[few] = Уже открыто: {n}
+workspaces.preview.open-already[many] = Уже открыто: {n}
+# Take windows out of other groups
+workspaces.preview.regroup = Убрать окна из других групп
+# Restore
+workspaces.preview.restore = Восстановить
+# {space}, which is missing
+workspaces.preview.space-missing = {space} (отсутствует)
+# {space} (new)
+workspaces.preview.space-new = {space} (новое)
+# {n} Space to create
+# {n} Spaces to create
+workspaces.preview.spaces[one] = Создать {n} пространство
+workspaces.preview.spaces[few] = Создать {n} пространства
+workspaces.preview.spaces[many] = Создать {n} пространств
+# Start the missing applications
+workspaces.preview.start = Запустить недостающие приложения
+# Start
+workspaces.preview.start-one = Запустить
+# Restore “{name}”?
+workspaces.preview.title = Восстановить «{name}»?
+# {n} to start
+# {n} to start
+workspaces.preview.to-start[one] = К запуску: {n}
+workspaces.preview.to-start[few] = К запуску: {n}
+workspaces.preview.to-start[many] = К запуску: {n}
+# Will start {application}
+workspaces.preview.will-start = Будет запущено приложение {application}
+# Everything is in place.
+workspaces.progress.all-in-place = Всё на месте.
+# Applications
+workspaces.progress.applications = Приложения
+# {done} of {all} in place
+workspaces.progress.count = На месте: {done} из {all}
+# {n} thing to know about
+# {n} things to know about
+workspaces.progress.problems[one] = {n} замечание
+workspaces.progress.problems[few] = {n} замечания
+workspaces.progress.problems[many] = {n} замечаний
+# {name} is restored
+workspaces.progress.restored = Профиль «{name}» восстановлен
+# Restoring {name}…
+workspaces.progress.restoring = Восстановление «{name}»…
+# Undo
+workspaces.progress.undo = Отменить
+# Undoing puts the windows back where they were. Applications that were started stay open.
+workspaces.progress.undo-note = Окна вернутся на прежние места. Запущенные приложения останутся открытыми.
+# Undoing…
+workspaces.progress.undoing = Отмена…
+# Undone
+workspaces.progress.undone = Восстановление отменено
+# Rename
+workspaces.rename = Переименовать
+# Restore…
+workspaces.restore-dots = Восстановить…
+# {count} of {all} active
+workspaces.rules.active = Активно: {count} из {all}
+# None: no window is ever grouped by itself.
+workspaces.rules.none = Правил нет. Окна не объединяются автоматически.
+# Paused
+workspaces.rules.paused = Приостановлено
+# Save what is open…
+workspaces.save-dots = Сохранить открытые окна…
+# current, {content}
+workspaces.save.current = текущее, {content}
+# Your windows do not move.
+workspaces.save.detail = Окна останутся на месте.
+# Save
+workspaces.save.do = Сохранить
+# Or a single group
+workspaces.save.group = Или отдельная группа
+# Kept: applications, groups, order of the tabs, places. Never kept: titles, documents, addresses.
+workspaces.save.note = Сохраняются приложения, группы, порядок вкладок и расположение окон. Заголовки, документы и адреса не сохраняются.
+# Whole Spaces
+workspaces.save.spaces = Пространства целиком
+# Save a workspace
+workspaces.save.title = Сохранить рабочий профиль
+# Put its windows back at once
+workspaces.shortcut.back = Сразу расставить окна
+# Only those that are open. Starts nothing.
+workspaces.shortcut.back.detail = Только открытые окна. Ничего не запускает.
+# Open it
+workspaces.shortcut.open = Открыть профиль
+# Shows what would move, start and be created, and asks.
+workspaces.shortcut.open.detail = Показывает, что будет перемещено, запущено и создано, и запрашивает подтверждение.
+# Shortcuts
+workspaces.shortcuts = Сочетания клавиш
+# Space “{name}”
+workspaces.space.named = Пространство «{name}»
+# Space without a name
+workspaces.space.unnamed = Пространство без имени
+# Split view: {count} tabs one above the other.
+workspaces.split.column = Разделённый вид. Вкладок по вертикали: {count}.
+# Split view: {count} tabs one above the other, instead of {all}. The others are missing.
+workspaces.split.column-fewer = Разделённый вид. Вкладок по вертикали: {count} из {all}. Остальные отсутствуют.
+# Split view: {count} tabs side by side.
+workspaces.split.row = Разделённый вид. Вкладок по горизонтали: {count}.
+# Split view: {count} tabs side by side, instead of {all}. The others are missing.
+workspaces.split.row-fewer = Разделённый вид. Вкладок по горизонтали: {count} из {all}. Остальные отсутствуют.
+# Split view: too many of its applications are missing, a single tab will be visible.
+workspaces.split.too-few = Разделённый вид недоступен. Не хватает приложений, поэтому будет видна только одна вкладка.
+# Tab
+workspaces.tab = Вкладка
+# Tab in front
+workspaces.tab.active = Активная вкладка
+# Tab, visible beside the one in front
+workspaces.tab.visible = Вкладка рядом с активной
+# Workspaces
+workspaces.title = Рабочие профили
+# This workspace could not be read: {why}.
+workspaces.unreadable = Не удалось прочитать рабочий профиль: {why}.
+# {n} file could not be read, and was left as it is.
+# {n} files could not be read, and were left as they are.
+workspaces.unreadable-files[one] = Не удалось прочитать {n} файл. Изменений нет.
+workspaces.unreadable-files[few] = Не удалось прочитать {n} файла. Изменений нет.
+workspaces.unreadable-files[many] = Не удалось прочитать {n} файлов. Изменений нет.
+# Update from what is open
+workspaces.update = Обновить по открытым окнам
+# Wherever you are
+workspaces.wherever = В любом пространстве
+# Window alone
+workspaces.window = Отдельное окно
+# Window alone, maximized
+workspaces.window.maximized = Отдельное окно, развёрнутое на весь экран
+
+# Restoration of a workspace: `lost` says why a window is not back, after its name.
+# A workspace is being restored. Wait for the end, or cancel it.
+restoring.busy = Восстанавливается рабочий профиль. Дождитесь окончания или отмените восстановление.
+# Cancelled.
+restoring.cancelled = Отменено.
+# {name}: in place
+restoring.in-place = {name}: на месте
+# needs administrator rights: start it yourself
+restoring.lost.administrator = нужны права администратора, запустите вручную
+# cancelled, its window may still open
+restoring.lost.cancelled = запуск отменён, но окно ещё может открыться
+# closed meanwhile
+restoring.lost.closed = окно уже закрылось
+# left out
+restoring.lost.left-out = пропущено
+# its Space does not exist
+restoring.lost.no-space = пространство не существует
+# started, but no new window in 30 seconds
+restoring.lost.no-window = приложение запустилось, но за 30 секунд новое окно не появилось
+# could not be created
+restoring.lost.not-created = не удалось создать
+# not found on this computer
+restoring.lost.not-found = не найдено на этом компьютере
+# not open
+restoring.lost.not-open = не открыто
+# already in another group
+restoring.lost.other-group = уже в другой группе
+# Windows could not start it
+restoring.lost.refused = системе Windows не удалось запустить приложение
+# not started by a test
+restoring.lost.test = при тестировании не запускается
+# some windows could not be grouped
+restoring.not-grouped = некоторые окна не удалось объединить
+# Windows did not move it to its Space
+restoring.not-moved = Windows не переместила окно в его пространство
+# its Space is missing
+restoring.own-space-missing = нет нужного пространства
+# Space “{space}” is missing
+restoring.space-missing = Нет пространства «{space}»
+# {name}: starting…
+restoring.starting = {name}: запуск…
+# {name}: waiting to be started
+restoring.waiting-to-start = {name}: ожидание запуска
+
+# Starting an application.
+# {name} joined
+launch.joined = Приложение «{name}» добавлено в группу
+# {name} needs administrator rights: start it yourself
+launch.needs-administrator = Для «{name}» нужны права администратора. Запустите приложение вручную
+# {name} opened no new window
+launch.no-window = Приложение «{name}» не открыло новое окно
+# {name} is not started by a test
+launch.not-by-a-test = При тестировании «{name}» не запускается
+# {name} was not found on this computer
+launch.not-found = Приложение «{name}» не найдено на этом компьютере
+# {name} is not started: one thing at a time
+launch.one-at-a-time = Приложение «{name}» не запущено. Дождитесь завершения предыдущей операции
+# Windows could not start {name}
+launch.refused = Системе Windows не удалось запустить «{name}»
+# {name} showed a window that was already open. “Add open windows” can bring it here
+launch.window-already-open = Приложение «{name}» показало уже открытое окно. Чтобы перенести его сюда, выберите «Добавить открытые окна»
+
+# Automatic rules.
+# Leave it alone, on a Space
+rules.action.alone = Оставить отдельным окном в пространстве
+# Put it in a group
+rules.action.group = Добавить в группу
+# Never touch this application
+rules.action.ignore = Всегда пропускать это приложение
+# Wins over the other rules.
+rules.action.ignore.detail = Имеет приоритет перед другими правилами.
+# Apply before the previous one
+rules.before = Применять раньше предыдущего правила
+# Enter or click to choose another application
+rules.choose-application = Нажмите Enter или щёлкните, чтобы выбрать другое приложение
+# Class {name}
+rules.class = Класс {name}
+# Create this Space if it is missing
+rules.create-space = Создать пространство, если его нет
+# Delete
+rules.delete = Удалить
+# They apply once, to windows that have just opened.
+rules.detail = Применяются один раз, сразу после открытия окна.
+# Edit a rule
+rules.edit = Изменить правило
+# The first rule that fits wins. A rule that leaves an application alone always wins.
+rules.first-wins = Действует первое подходящее правило. Исключение приложения всегда имеет приоритет.
+# Name of the group
+rules.group-name = Имя группы
+# Enter or click to change it. The group is made with the second window.
+rules.group-name.detail = Нажмите Enter или щёлкните, чтобы изменить. Группа появится при открытии второго окна.
+# The rules were written by a later version of TabSpace. They were left as they are.
+rules.later-version = Правила сохранены более новой версией TabSpace и оставлены без изменений.
+# The rule above wins for the same windows.
+rules.loses-above = Для этих окон приоритет у правила выше.
+# The rule below wins for the same windows.
+rules.loses-below = Для этих окон приоритет у правила ниже.
+# New rule
+rules.new = Новое правило
+# New rule…
+rules.new-dots = Новое правило…
+# There is no Space “{space}” now: the windows stay where they open.
+rules.no-space = Пространства «{space}» сейчас нет. Окна останутся там, где откроются.
+# There is no rule: TabSpace never groups a window by itself.
+rules.none = Правил нет. TabSpace не объединяет окна автоматически.
+# There is no active rule.
+rules.none-active = Нет активных правил.
+# A rule can put the new windows of an application in a named group, open them on a Space, or keep an application out of all the others. Full screen windows and dialog boxes are always left alone.
+rules.none.note = Правило может добавлять новые окна приложения в группу с заданным именем, открывать их в определённом пространстве или исключать приложение из других правил. Полноэкранные и диалоговые окна всегда пропускаются.
+# The rules could not be saved.
+rules.not-saved = Не удалось сохранить правила.
+# On
+rules.on = Включено
+# On the Space
+rules.on-space = В пространстве
+# Only for this kind of window
+rules.only-class = Только для окон этого типа
+# Open it first if it is not in the list.
+rules.open-first = Если приложения нет в списке, сначала откройте его.
+# Pause all the rules until TabSpace restarts
+rules.pause = Приостановить все правила до перезапуска TabSpace
+# Placed by the rule “{name}”
+rules.placed-by = Размещено по правилу «{name}»
+# Save the rule
+rules.save = Сохранить правило
+# Say what it does.
+rules.say = Опишите действие правила.
+# New {application} windows open
+rules.sentence.alone = Открываются новые окна приложения {application}
+# New {application} windows open on the Space “{space}”
+rules.sentence.alone-on = Новые окна приложения {application} открываются в пространстве «{space}»
+# New {application} windows join the group “{group}”
+rules.sentence.group = Новые окна приложения {application} попадают в группу «{group}»
+# New {application} windows join the group “{group}” on the Space “{space}”
+rules.sentence.group-on = Новые окна приложения {application} попадают в группу «{group}» в пространстве «{space}»
+# {application} windows are left alone
+rules.sentence.ignore = Пропускать окна приложения {application}
+# Then
+rules.then = Действие
+# Automatic rules
+rules.title = Автоматические правила
+# When a window opens in
+rules.when = При открытии окна в приложении
+# Where it opens
+rules.where-it-opens = Где откроется окно
+# Which application?
+rules.which-application = Какое приложение?
+# Wins over the rule above, about the same windows.
+rules.wins-above = Для этих окон приоритет у этого правила, а не у предыдущего.
+# Wins over the rule below, about the same windows.
+rules.wins-below = Для этих окон приоритет у этого правила, а не у следующего.
+
+# Corners, edges and gestures.
+# Bottom left corner
+inputs.corner.bottom-left = Левый нижний угол
+# Bottom right corner
+inputs.corner.bottom-right = Правый нижний угол
+# Top left corner
+inputs.corner.top-left = Левый верхний угол
+# Top right corner
+inputs.corner.top-right = Правый верхний угол
+# Time to rest there:
+inputs.corners.delay = Задержка:
+# Never while something is dragged, nor over a game or a film.
+inputs.corners.detail = Не срабатывает при перетаскивании, в играх и при просмотре видео.
+# Corners of the screen
+inputs.corners.head = Углы экрана
+# The pointer rests in a corner
+inputs.corners.toggle = Когда указатель задерживается в углу
+# Long
+inputs.delay.long = Долгая
+# Normal
+inputs.delay.normal = Обычная
+# Short
+inputs.delay.short = Короткая
+# Very long
+inputs.delay.very-long = Очень долгая
+# What the mouse can start. All of it is off until you turn it on.
+inputs.detail = Команды, которые можно вызывать мышью. По умолчанию всё отключено.
+# This direction does nothing.
+inputs.direction-free = Для этого направления действие не задано.
+# Long
+inputs.distance.long = Большая
+# Normal
+inputs.distance.normal = Обычная
+# Short
+inputs.distance.short = Малая
+# The window under the pointer does not scroll then.
+inputs.edges.detail = При этом содержимое окна под указателем не прокручивается.
+# Edges of the screen
+inputs.edges.head = Края экрана
+# The wheel turns with the pointer against an edge
+inputs.edges.toggle = При прокрутке колеса у края экрана
+# Move down
+inputs.gesture.down = Движение вниз
+# Move left
+inputs.gesture.left = Движение влево
+# Move right
+inputs.gesture.right = Движение вправо
+# Move up
+inputs.gesture.up = Движение вверх
+# Choose the keys to hold…
+inputs.gestures.choose-keys = Выбрать клавиши для жеста…
+# Hold them, move the mouse, release them. Esc cancels.
+inputs.gestures.detail = Удерживая клавиши, переместите мышь и отпустите клавиши. Esc — отмена.
+# Gestures
+inputs.gestures.head = Жесты
+# Keys to hold
+inputs.gestures.keys = Клавиши для жеста
+# Length of the movement:
+inputs.gestures.length = Длина движения:
+# Nothing
+inputs.hold.nothing = Нет
+# Keys to hold:
+inputs.keys-to-hold = Удерживать клавиши:
+# {count} ms
+inputs.milliseconds = {count} мс
+# No corner, edge or gesture is in use.
+inputs.none-in-use = Углы, края и жесты не используются.
+# Now
+inputs.now = Сейчас
+# Keyboard shortcuts…
+inputs.open-shortcuts = Сочетания клавиш…
+# Everything here is paused.
+inputs.paused = Все действия на этой странице приостановлены.
+# {count} pixels
+inputs.pixels = {count} пикс.
+# Resume
+inputs.resume = Возобновить
+# The corners, edges and gestures are paused.
+inputs.said.paused = Действия для углов, краёв и жестов приостановлены.
+# The corners, edges and gestures work again.
+inputs.said.resumed = Углы, края и жесты снова работают.
+# All of them
+inputs.screens.all = Все
+# Screens
+inputs.screens.head = Экраны
+# Only the main one
+inputs.screens.main = Только основной
+# Where two screens touch, the pointer goes through: this is neither an edge nor a corner.
+inputs.screens.note = На стыке экранов указатель свободно переходит с одного на другой. Здесь нет ни края, ни угла.
+# Nothing
+inputs.starts-nothing = Нет
+# Starts nothing.
+inputs.starts-nothing-detail = Ничего не запускает.
+# Corners, edges and gestures
+inputs.title = Углы, края и жесты
+# Bottom edge, wheel down
+inputs.wheel.bottom-down = Нижний край, колесо вниз
+# Bottom edge, wheel up
+inputs.wheel.bottom-up = Нижний край, колесо вверх
+# Left edge, wheel down
+inputs.wheel.left-down = Левый край, колесо вниз
+# Left edge, wheel up
+inputs.wheel.left-up = Левый край, колесо вверх
+# Right edge, wheel down
+inputs.wheel.right-down = Правый край, колесо вниз
+# Right edge, wheel up
+inputs.wheel.right-up = Правый край, колесо вверх
+# Top edge, wheel down
+inputs.wheel.top-down = Верхний край, колесо вниз
+# Top edge, wheel up
+inputs.wheel.top-up = Верхний край, колесо вверх
+
+# Applications left alone by the shortcuts and the mouse.
+# They do nothing while it is in front or under the pointer.
+quiet.corners.about = Углы не срабатывают, когда приложение активно или находится под указателем.
+# Corners
+quiet.corners.name = Углы
+# {n} left alone by some of this
+# {n} left alone by some of this
+quiet.count[one] = Приложений с исключениями: {n}
+quiet.count[few] = Приложений с исключениями: {n}
+quiet.count[many] = Приложений с исключениями: {n}
+# By the shortcuts, corners, edges and gestures. Their windows can still be grouped.
+quiet.detail = Исключения для сочетаний клавиш, углов, краёв и жестов. Окна этих приложений по-прежнему можно объединять.
+# It keeps the wheel for itself.
+quiet.edges.about = Приложение само обрабатывает прокрутку колеса.
+# Edges
+quiet.edges.name = Края
+# It receives the keys of the gestures itself.
+quiet.gestures.about = Приложение само получает нажатия клавиш для жестов.
+# Gestures
+quiet.gestures.name = Жесты
+# Applications
+quiet.head = Приложения
+# Leave this application alone by:
+quiet.leave-alone-by = Не использовать в этом приложении:
+# None is left alone.
+quiet.none = Исключений нет.
+# Applications left alone
+quiet.open = Приложения с исключениями
+# Receives everything
+quiet.receives-everything = Получает весь ввод
+# While it is in front, it receives all the keys itself.
+quiet.shortcuts.about = Когда приложение активно, оно получает все нажатия клавиш.
+# Shortcuts
+quiet.shortcuts.name = Сочетания клавиш
+# Applications left alone
+quiet.title = Приложения с исключениями
+# Without: {list}
+quiet.without = Отключено: {list}
+
+# Keyboard shortcuts. `windows` says why Windows keeps some keys.
+# They are all turned off.
+shortcuts.all-off = Все сочетания отключены.
+# None of them works now: the application in front is left alone.
+shortcuts.application-left-alone = Сочетания не работают, пока активно приложение из списка исключений.
+# Ask each time
+shortcuts.ask-each-time = Спрашивать каждый раз
+# Opens the palette to choose
+shortcuts.ask-each-time.detail = Открывает палитру команд для выбора
+# The shortcut above asks which application. Another one can go straight to it.
+shortcuts.asks-which.application = Сочетание выше предлагает выбрать приложение. Другое сочетание можно назначить конкретному приложению.
+# The shortcut above asks which choice. Another one can go straight to it.
+shortcuts.asks-which.choice = Сочетание выше предлагает выбрать вариант. Другое сочетание можно назначить конкретному варианту.
+# The shortcut above asks which group. Another one can go straight to it.
+shortcuts.asks-which.group = Сочетание выше предлагает выбрать группу. Другое сочетание можно назначить конкретной группе.
+# The shortcut above asks which tab number. Another one can go straight to it.
+shortcuts.asks-which.place = Сочетание выше предлагает выбрать номер вкладки. Для конкретного номера можно задать другое сочетание.
+# The shortcut above asks which Space. Another one can go straight to it.
+shortcuts.asks-which.space = Сочетание выше предлагает выбрать пространство. Другое сочетание можно назначить конкретному пространству.
+# The shortcut above asks which tab. Another one can go straight to it.
+shortcuts.asks-which.tab = Сочетание выше предлагает выбрать вкладку. Другое сочетание можно назначить конкретной вкладке.
+# The shortcut above asks which workspace. Another one can go straight to it.
+shortcuts.asks-which.workspace = Сочетание выше предлагает выбрать рабочий профиль. Другое сочетание можно назначить конкретному профилю.
+# Choose an application…
+shortcuts.choose.application = Выбрать приложение…
+# Choose a choice…
+shortcuts.choose.choice = Выбрать вариант…
+# Choose a group…
+shortcuts.choose.group = Выбрать группу…
+# Choose a tab number…
+shortcuts.choose.place = Выбрать номер вкладки…
+# Choose a Space…
+shortcuts.choose.space = Выбрать пространство…
+# Choose a tab…
+shortcuts.choose.tab = Выбрать вкладку…
+# Choose a workspace…
+shortcuts.choose.workspace = Выбрать рабочий профиль…
+# This command closes something: choose keys that are hard to press by mistake.
+shortcuts.closes-something = Это команда закрытия. Выберите сочетание, которое трудно нажать случайно.
+# Only letters, digits, arrows, F1 to F24, Tab, Space, Enter and the keys above the arrows can be used.
+shortcuts.fault.key = Можно использовать только буквы, цифры, стрелки, F1–F24, Tab, Space, Enter и клавиши над стрелками.
+# Hold Ctrl, Alt or Windows with it.
+shortcuts.fault.modifier = Одновременно удерживайте Ctrl, Alt или клавишу Windows.
+# All
+shortcuts.filter.all = Все
+# Problems ({count})
+shortcuts.filter.problems = Проблемы ({count})
+# With keys
+shortcuts.filter.with = Назначены
+# Without
+shortcuts.filter.without = Не назначены
+# For one application only
+shortcuts.for-one.application = Для одного приложения
+# For one choice only
+shortcuts.for-one.choice = Для одного варианта
+# For one group only
+shortcuts.for-one.group = Для одной группы
+# For one tab number only
+shortcuts.for-one.place = Для одного номера вкладки
+# For one Space only
+shortcuts.for-one.space = Для одного пространства
+# For one tab only
+shortcuts.for-one.tab = Для одной вкладки
+# For one workspace only
+shortcuts.for-one.workspace = Для одного рабочего профиля
+# Hold for a mouse gesture
+shortcuts.gesture-hold = Удерживать для жеста мышью
+# Held while the mouse moves, these keys make a gesture.
+shortcuts.gesture-hold.detail = Удерживайте эти клавиши при движении мышью, чтобы выполнить жест.
+# {n} given, {bad} that cannot work.
+# {n} given, {bad} that cannot work.
+shortcuts.given[one] = Назначено: {n}. Не работают: {bad}.
+shortcuts.given[few] = Назначено: {n}. Не работают: {bad}.
+shortcuts.given[many] = Назначено: {n}. Не работают: {bad}.
+# The group is found again after a restart, even with another name, as long as it is restored.
+shortcuts.group-found-again = После перезапуска TabSpace найдёт группу даже под другим именем, если она будет восстановлена.
+# {n} in use, everywhere in Windows.
+# {n} in use, everywhere in Windows.
+shortcuts.in-use[one] = Действуют во всей системе Windows: {n}.
+shortcuts.in-use[few] = Действуют во всей системе Windows: {n}.
+shortcuts.in-use[many] = Действуют во всей системе Windows: {n}.
+# Something else took the keyboard: these keys may belong to Windows.
+shortcuts.lost-keyboard = Ввод с клавиатуры перехвачен. Возможно, это сочетание зарезервировано Windows.
+# Nothing else has them.
+shortcuts.new.free = Сочетание свободно.
+# New keys: {keys}
+shortcuts.new.keys = Новое сочетание: {keys}
+# Give them to this one
+shortcuts.new.move = Назначить этой команде
+# Many applications use such keys for themselves: they would not receive them any more.
+shortcuts.new.often-used = Многие приложения используют такие сочетания. После назначения они перестанут их получать.
+# Another program has these keys now. They work here only once it gives them back.
+shortcuts.new.other-program = Сочетание занято другой программой. Здесь оно заработает, когда программа его освободит.
+# These are the present ones.
+shortcuts.new.same = Это текущее сочетание.
+# “{name}” has them now, and would be left without any.
+shortcuts.new.taken-from = Сейчас сочетание назначено команде «{name}». Она останется без сочетания клавиш.
+# On this keyboard, AltGr and this key type “{character}”: it could not be typed.
+shortcuts.new.typed = На этой клавиатуре сочетание AltGr с этой клавишей вводит «{character}». После назначения ввести этот символ не получится.
+# Use these keys
+shortcuts.new.use = Использовать сочетание
+# Use them anyway
+shortcuts.new.use-anyway = Всё равно использовать
+# Windows keeps these keys: {why}. Choose others.
+shortcuts.new.windows-keeps = Сочетание зарезервировано Windows: {why}. Выберите другое.
+# Windows adds shortcuts with the Windows key from time to time: this one may stop working.
+shortcuts.new.windows-may-take = В Windows иногда появляются новые сочетания с клавишей Windows. Это сочетание может перестать работать.
+# There is nothing to choose from now.
+shortcuts.nothing-to-choose = Сейчас нет доступных вариантов.
+# Enter or click to press new keys
+shortcuts.one.change = Нажмите Enter или щёлкните, затем введите новое сочетание
+# Default: {keys}
+shortcuts.one.default = По умолчанию: {keys}
+# Esc keeps the present ones.
+shortcuts.one.escape = Esc — оставить текущее сочетание.
+# Shortcut
+shortcuts.one.head = Сочетание клавиш
+# None
+shortcuts.one.none = Нет
+# A shortcut works in every application, and is taken away from all of them. TabSpace cannot see the shortcuts that applications use for themselves.
+shortcuts.one.note = TabSpace перехватывает сочетание во всех приложениях. Проверить, какие сочетания используют сами приложения, невозможно.
+# If nothing happens here, Windows or another program has these keys.
+shortcuts.one.nothing-happens = Если здесь ничего не происходит, сочетание занято Windows или другой программой.
+# Press the new keys
+shortcuts.one.press = Нажмите новое сочетание клавиш
+# Press the keys with a digit
+shortcuts.one.press-with-digit = Нажмите сочетание с цифрой
+# Remove
+shortcuts.one.remove = Убрать
+# Only moves windows that are open. To start applications, use “{command}”.
+shortcuts.only-moves = Перемещает только открытые окна. Для запуска приложений используйте команду «{command}».
+# Corners, edges, gestures…
+shortcuts.open-inputs = Углы, края и жесты…
+# Press the keys together with a digit from 1 to 9.
+shortcuts.press-digit = Нажмите клавиши вместе с цифрой от 1 до 9.
+# “{name}” has the same keys
+shortcuts.problem.same-keys = То же сочетание у команды «{name}»
+# This Space was removed
+shortcuts.problem.space-removed = Пространство удалено
+# Another program has these keys
+shortcuts.problem.taken = Сочетание занято другой программой
+# This workspace was deleted
+shortcuts.problem.workspace-deleted = Рабочий профиль удалён
+# What you changed for the commands is lost.
+shortcuts.reset.detail = Ваши изменения сочетаний для команд будут потеряны.
+# Restore the defaults
+shortcuts.reset.do = Вернуть исходные значения
+# Shortcuts to one Space, group, tab or workspace stay as they are.
+shortcuts.reset.note = Сочетания для отдельных пространств, групп, вкладок и рабочих профилей не изменятся.
+# Every command already has its default.
+shortcuts.reset.nothing = У всех команд уже исходные сочетания.
+# Restore the default shortcuts?
+shortcuts.reset.title = Вернуть исходные сочетания клавиш?
+# Restore the defaults…
+shortcuts.restore-defaults = Вернуть исходные значения…
+# Type to find a command or keys
+shortcuts.search = Введите команду или сочетание клавиш для поиска
+# Go to tabs 1 to 9
+shortcuts.tabs-by-number = Перейти к вкладкам 1–9
+# Keys held with a digit: each one goes to the tab of this number.
+shortcuts.tabs-by-number.detail = Удерживайте клавиши и нажмите цифру, чтобы перейти к вкладке с этим номером.
+# a group that is not open
+shortcuts.target.closed-group = группа, которая сейчас не открыта
+# a Space that is gone
+shortcuts.target.gone-space = удалённое пространство
+# tab {number}
+shortcuts.target.tab = вкладка {number}
+# {tab} in {group}
+shortcuts.target.tab-in = «{tab}» в группе «{group}»
+# Tab {number}
+shortcuts.target.tab-title = Вкладка {number}
+# Keyboard shortcuts
+shortcuts.title = Сочетания клавиш
+# Shortcuts work
+shortcuts.toggle = Включить сочетания клавиш
+# Shortcuts already taken by another program
+shortcuts.warn.taken = Сочетания, занятые другими программами
+# Shortcuts given twice
+shortcuts.warn.twice = Повторяющиеся сочетания
+# they capture the screen
+shortcuts.windows.capture = снимок экрана
+# they change of desktop
+shortcuts.windows.change-desktop = смена рабочего стола
+# they open the clipboard
+shortcuts.windows.clipboard = буфер обмена
+# they close a window
+shortcuts.windows.close = закрытие окна
+# it is the key of the debuggers
+shortcuts.windows.debuggers = клавиша отладчика
+# they show the desktops
+shortcuts.windows.desktops = обзор рабочих столов
+# they open the files
+shortcuts.windows.files = открытие файлов
+# they go through the windows
+shortcuts.windows.go-through = переключение окон
+# they change the language of the keyboard
+shortcuts.windows.keyboard = смена языка ввода
+# they lock the computer
+shortcuts.windows.lock = блокировка компьютера
+# they open a menu of Windows
+shortcuts.windows.menu = меню Windows
+# they minimize the windows
+shortcuts.windows.minimize = сворачивание окон
+# they create a desktop
+shortcuts.windows.new-desktop = создание рабочего стола
+# they open the notifications
+shortcuts.windows.notifications = уведомления
+# they move a window to another screen
+shortcuts.windows.other-screen = перенос окна на другой экран
+# they place a window
+shortcuts.windows.place = размещение окна
+# they open its quick settings
+shortcuts.windows.quick-settings = быстрые параметры
+# they run a program
+shortcuts.windows.run = запуск программы
+# they choose the screens
+shortcuts.windows.screens = выбор экранов
+# they search
+shortcuts.windows.search = поиск
+# they open its security screen
+shortcuts.windows.security = экран безопасности Windows
+# they open its settings
+shortcuts.windows.settings = параметры Windows
+# they show the desktop
+shortcuts.windows.show-desktop = показ рабочего стола
+# they open the applications of the taskbar
+shortcuts.windows.taskbar = запуск приложений с панели задач
+# they open the menu of a window
+shortcuts.windows.window-menu = меню окна
+
+# Alt+Tab, the taskbar, and what TabSpace takes over from Windows.
+# Alt+Tab
+integration.alt-tab.head = Alt+Tab
+# Windows keeps it over a game, a film, another computer, or a program with more rights than TabSpace.
+integration.alt-tab.note = Windows управляет Alt+Tab в играх, при просмотре видео, работе с другим компьютером или с программой, у которой больше прав, чем у TabSpace.
+# Off, Alt+Tab is the one of Windows.
+integration.alt-tab.off = Если отключить, Alt+Tab работает как обычно в Windows.
+# Windows refused: Alt+Tab is still its own.
+integration.alt-tab.refused = Windows не разрешила передать управление Alt+Tab.
+# Alt+Tab opens the switcher of TabSpace
+integration.alt-tab.toggle = Alt+Tab открывает переключатель TabSpace
+# How to go from one group to another, and what TabSpace takes over from Windows.
+integration.detail = Как переключаться между группами и какие функции Windows передать TabSpace.
+# Give everything back to Windows
+integration.give-back = Вернуть управление Windows
+# Applications left alone…
+integration.open-quiet = Приложения с исключениями…
+# Alt+Tab, the taskbar and the Spaces are the ones of Windows again.
+integration.said.all-back = Управление Alt+Tab, панелью задач и пространствами возвращено Windows.
+# Alt+Tab is the one of Windows again.
+integration.said.alt-tab-off = Управление Alt+Tab возвращено Windows.
+# Alt+Tab now goes through the groups.
+integration.said.alt-tab-on = Теперь Alt+Tab переключает группы.
+# Each window has its own button in the taskbar again.
+integration.said.taskbar-off = У каждого окна снова своя кнопка на панели задач.
+# Each group has one button in the taskbar.
+integration.said.taskbar-on = У каждой группы одна кнопка на панели задач.
+# Spaces of the screens
+integration.screens.head = Пространства экранов
+# Each screen has its own
+integration.screens.on = Для каждого экрана свои
+# Every Space
+integration.switcher.every-space = Все пространства
+# Switcher
+integration.switcher.head = Переключатель
+# Groups and windows, the last used first. Works whatever is chosen below.
+integration.switcher.note = Группы и окна в порядке последнего использования. Работает при любых настройках ниже.
+# Live previews
+integration.switcher.previews = Живые миниатюры
+# Off, only the icons are shown.
+integration.switcher.previews-detail = Если отключить, будут видны только значки.
+# Shortcut of the switcher
+integration.switcher.shortcut = Сочетание для переключателя
+# Show the groups and windows of:
+integration.switcher.show = Какие группы и окна показывать:
+# This Space
+integration.switcher.this-space = Это пространство
+# Taskbar
+integration.taskbar.head = Панель задач
+# Made by Windows from the windows of the group: a click shows them all, and lets you choose. Pinned buttons do not change. The menu of a tab says otherwise for one group.
+integration.taskbar.note = Windows объединяет окна группы в одну кнопку. Щёлкните её, чтобы увидеть все окна и выбрать нужное. Закреплённые кнопки не меняются. Для отдельной группы настройку можно изменить в меню вкладки.
+# Off, each window has its own, as without TabSpace.
+integration.taskbar.off = Если отключить, у каждого окна будет своя кнопка, как обычно в Windows.
+# Some windows refused, and keep their own button.
+integration.taskbar.refused = Некоторые окна не удалось объединить. У них остались отдельные кнопки.
+# One button for each group
+integration.taskbar.toggle = Одна кнопка на группу
+# Switcher and Windows
+integration.title = Переключатель и Windows
+
+# Choice of the language.
+# Applies at once. What a language does not say stays in English.
+language.detail = Изменения вступают в силу сразу. Непереведённый текст останется на английском.
+# Draft
+language.draft = Черновик
+# Languages are files of the folder “locales”, beside the program. To add one, see TRANSLATING.md.
+language.folder = Языковые файлы находятся в папке locales рядом с программой. Как добавить язык, см. в TRANSLATING.md.
+# {percent} % translated
+language.incomplete = Переведено: {percent} %
+# {n} line is wrong, shown in English
+# {n} lines are wrong, shown in English
+language.problems[one] = Строк с ошибками: {n}. Показан английский текст
+language.problems[few] = Строк с ошибками: {n}. Показан английский текст
+language.problems[many] = Строк с ошибками: {n}. Показан английский текст
+# Look for languages again
+language.reload = Повторить поиск языков
+# Same as Windows
+language.system = Как в Windows
+# Now: {name}
+language.system.detail = Сейчас: {name}
+# Language
+language.title = Язык
+# Cannot be used: {why}
+language.unusable = Недоступно: {why}
+
+# Settings.
+# The settings could not be saved.
+settings.not-saved = Не удалось сохранить параметры.
+
+# Recovery after an abnormal end.
+# Crash protection is off. Restart TabSpace.
+recovery.guardian-off = Защита от сбоев отключена. Перезапустите TabSpace.
+# The recovery journal could not be written: the group was not moved.
+recovery.journal-refused-group-stays = Не удалось сохранить журнал восстановления. Группа осталась на месте.
+# The recovery journal could not be written: no window was changed.
+recovery.journal-refused-nothing-changed = Не удалось сохранить журнал восстановления. Окна не изменены.
+# The recovery journal could not be written: some windows stay visible.
+recovery.journal-refused-windows-stay = Не удалось сохранить журнал восстановления. Некоторые окна остались на экране.
+# {n} window returned
+# {n} windows returned
+recovery.returned[one] = На место вернулось {n} окно
+recovery.returned[few] = На место вернулись {n} окна
+recovery.returned[many] = На место вернулись {n} окон
+
+# Names of applications.
+# Store application
+applications.store = Приложение из Microsoft Store
+
+# Command line. Names of commands, options and words in capitals stay in English.
+# TabSpace asks a question on the screen.
+cli.asking = TabSpace ожидает ответа на вопрос на экране.
+# It can run now.
+cli.available = Сейчас можно выполнить.
+# Done.
+cli.done = Готово.
+# Done, but Windows kept another window in front.
+cli.done-behind = Готово, но Windows оставила другое окно на переднем плане.
+# command needs a verb: list, help NAME, check NAME, run NAME.
+cli.error.command-verb = После command нужна подкоманда: list, help NAME, check NAME, run NAME.
+# --group needs the name of a group.
+cli.error.group-name = После --group укажите имя группы.
+# language needs a verb: list, check FILE, new CODE FORMS NAME. See TRANSLATING.md
+cli.error.language-verb = После language нужна подкоманда: list, check FILE, new CODE FORMS NAME. См. TRANSLATING.md
+# {noun} list takes nothing more.
+cli.error.list-alone = После {noun} list ничего указывать не нужно.
+# {command} needs a {target}: its name, or its number in the list.
+cli.error.needs = Для {command} укажите цель ({target}): имя или номер в списке.
+# {noun} needs a verb: {verbs}.
+cli.error.needs-verb = После {noun} нужна подкоманда: {verbs}.
+# There is no category {of}. There are: {name}.
+cli.error.no-category = Нет категории {of}. Доступные категории: {name}.
+# Nothing has this identifier.
+cli.error.no-identifier = Элемент с таким идентификатором не найден.
+# There is no option {option}.
+cli.error.no-option = Нет параметра {option}.
+# Nothing is named “{given}” here. The list shows what there is.
+cli.error.not-named = Здесь нет элемента с именем «{given}». Проверьте список.
+# Nothing is asked. See: tabspace-cli --help
+cli.error.nothing = Команда не указана. См. tabspace-cli --help
+# {command} takes a number, from 1.
+cli.error.number = Для {command} укажите номер не меньше 1.
+# {count} things are named “{given}”: give the number or the id of the list.
+cli.error.several-named = Элементов с именем «{given}»: {count}. Укажите номер или id из списка.
+# {command} takes nothing: what is “{given}” for?
+cli.error.takes-nothing = Команда {command} не принимает аргументы. Уберите «{given}».
+# --titles goes with: tabs list.
+cli.error.titles = Параметр --titles используется с tabs list.
+# There is no command {name}. See: tabspace-cli command list
+cli.error.unknown = Нет команды {name}. См. tabspace-cli command list
+# There is no command {name}. Did you mean {near}? See: tabspace-cli command list
+cli.error.unknown-near = Нет команды {name}. Возможно, вы имели в виду {near}? См. tabspace-cli command list
+# A word holds a character that cannot be typed.
+cli.error.untypeable = В слове есть символ, который нельзя ввести с клавиатуры.
+# {command} takes one of these words: {words}.
+cli.error.words = Для {command} укажите одно из значений: {words}.
+# “{code}” is not a code such as fr or pt-BR.
+cli.language.bad-code = Неверный код языка «{code}». Примеры кодов: fr, pt-BR.
+# “{forms}” is not a way of counting. There are: {all}.
+cli.language.bad-forms = Неизвестное правило множественного числа «{forms}». Доступны: {all}.
+# {done} texts out of {all}, {percent} %.
+cli.language.done = Переведено сообщений: {done} из {all} ({percent} %).
+# Every text is there. Once it was read again: @state = complete
+cli.language.draft-complete = Все сообщения переведены. После повторной проверки укажите @state = complete
+# {file} is already there: it was left as it is.
+cli.language.exists = Файл {file} уже существует и оставлен без изменений.
+# line {line}: {problem}
+cli.language.line = строка {line}: {problem}
+# {n} text is missing: English is shown.
+# {n} texts are missing: English is shown.
+cli.language.missing[one] = Пропущено сообщений: {n}. Показан английский текст.
+cli.language.missing[few] = Пропущено сообщений: {n}. Показан английский текст.
+cli.language.missing[many] = Пропущено сообщений: {n}. Показан английский текст.
+# The file says it is complete, and is not.
+cli.language.not-complete = Перевод помечен как готовый, но в нём есть пропуски.
+# Nothing is wrong.
+cli.language.nothing-wrong = Ошибок нет.
+# {file} is ready to be translated.
+cli.language.written = Файл {file} готов к переводу.
+# a group in use
+cli.needs.group = активная группа
+# a group in use, and the virtual desktops of Windows
+cli.needs.group-and-spaces = активная группа и виртуальные рабочие столы Windows
+# the virtual desktops of Windows
+cli.needs.spaces = виртуальные рабочие столы Windows
+# several tabs chosen in the group in use
+cli.needs.tabs = несколько выбранных вкладок в активной группе
+# TabSpace did not answer. What was asked may still happen.
+cli.no-answer = TabSpace не отвечает. Запрос ещё может быть выполнен.
+# This is not one of the choices.
+cli.not-a-choice = Такого варианта нет.
+# TabSpace is not running. Start it first.
+cli.not-running = TabSpace не запущена. Сначала запустите программу.
+# Started. It goes on by itself.
+cli.started = Запущено. Дальше операция продолжится автоматически.
+# This is too long.
+cli.too-long = Слишком длинное значение.
+# This closes something: add --yes to confirm.
+cli.unconfirmed = Это команда закрытия. Для подтверждения добавьте --yes.
+# Usage: {example}
+cli.usage = Использование: {example}
+# whether it could run now, and why not
+cli.usage.command-check = можно ли выполнить команду сейчас и что этому мешает
+# one command: what it does, needs and is given
+cli.usage.command-help = действие команды, условия выполнения и аргументы
+# every command
+cli.usage.command-list = все команды
+# runs it
+cli.usage.command-run = выполнить команду
+# acts on this group instead of the one in use
+cli.usage.group = применить к указанной группе вместо активной
+# groups of every Space
+cli.usage.groups-list = группы всех пространств
+# answer for a program
+cli.usage.json = ответ для программы
+# what is wrong or missing in a language file. See TRANSLATING.md
+cli.usage.language-check = ошибки и пропуски в языковом файле. См. TRANSLATING.md
+# languages of the interface that were found
+cli.usage.language-list = найденные языки интерфейса
+# writes a file to translate, such as: language new fr zero-one Français
+cli.usage.language-new = создать файл для перевода, например: language new fr zero-one Français
+# TabSpace is never started by this program.
+cli.usage.never-starts = Эта программа никогда не запускает TabSpace.
+# Options
+cli.usage.options = Параметры
+# Results: 0 done, 1 refused, 2 wrong words, 3 TabSpace is not running, 4 no answer, 5 --yes is missing.
+cli.usage.results = Коды возврата: 0 — готово, 1 — отказ, 2 — неверный синтаксис, 3 — TabSpace не запущена, 4 — нет ответа, 5 — не указан --yes.
+# short for: {command}
+cli.usage.short-for = сокращение для {command}
+# Spaces of this screen
+cli.usage.spaces-list = пространства этого экрана
+# tabs of every group
+cli.usage.tabs-list = вкладки всех групп
+# A target is a name, a number of the list, or id: and an identifier of the list.
+cli.usage.target = Цель — имя, номер в списке или префикс id: с идентификатором из списка.
+# with tabs list: titles of the windows too
+cli.usage.titles = с tabs list также показать заголовки окон
+# saved workspaces
+cli.usage.workspaces-list = сохранённые рабочие профили
+# confirms a command that closes something
+cli.usage.yes = подтвердить команду закрытия

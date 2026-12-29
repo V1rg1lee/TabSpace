@@ -285,3 +285,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | 邊緣 |
 | Draft | 草稿 |
 | Complete | 完成 |
+
+## Russian (ru)
+
+| English | Русский |
+|---|---|
+| Space | пространство |
+| Workspace | рабочий профиль |
+| Group | группа |
+| Tab | вкладка |
+| Bar | панель вкладок |
+| Split view | разделённый вид |
+| Pane | область |
+| Layout | раскладка |
+| Command palette | палитра команд |
+| Command | команда |
+| Switcher | переключатель |
+| Preview | предварительный просмотр |
+| Rule | правило |
+| Restore | восстановить |
+| Guardian | сторожевой процесс |
+| Independent Spaces | независимые пространства |
+| Spaces of the screens | пространства экранов |
+| Pin | закрепить |
+| Hidden bar | скрытая панель вкладок |
+| Hot corner | активный угол |
+| Edge | край |
+| Draft | черновик |
+| Complete | готово |

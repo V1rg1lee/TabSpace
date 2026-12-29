@@ -63,6 +63,7 @@ SolidCompression=yes
 {#Lang("ko", "compiler:Languages\Korean.isl")}
 {#Lang("nl", "compiler:Languages\Dutch.isl")}
 {#Lang("zh-TW", "inno\ChineseTraditional.isl")}
+{#Lang("ru", "compiler:Languages\Russian.isl")}
 
 [Tasks]
 Name: "startmenu"; Description: "{cm:TaskStartMenu}"; GroupDescription: "{cm:GroupShortcuts}"; Check: FirstTime

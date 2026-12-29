@@ -57,6 +57,7 @@ capitals included.
 | Korean | `ko same 한국어` | another font; particles that depend on the word before `{name}`: write around them |
 | Dutch | `nl one Nederlands` | long words |
 | Traditional Chinese (Taiwan) | `zh-TW same 繁體中文` | Windows terminology in Taiwan, full-width punctuation, font fallback |
+| Russian | `ru slavic Русский` | one, few and many, including 11–14 and 21–24 |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 

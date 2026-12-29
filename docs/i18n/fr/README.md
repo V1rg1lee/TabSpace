@@ -20,7 +20,7 @@ Réunissez plusieurs applications sous une même barre d’onglets. Profitez de 
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · Français · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a></p>
+<p align="center"><a href="../../../README.md">English</a> · Français · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a></p>
 <!-- end of the languages -->
 
 ![Un terminal déposé sur un groupe devient un onglet. Deux onglets s’affichent côte à côte. Dans Mission Control, une fenêtre change d’Espace. Deux écrans changent d’Espace indépendamment. Une vidéo en plein écran garde son propre Espace. La palette de commandes permet de restaurer un profil de travail.](../../images/tabspace.gif)
