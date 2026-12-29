@@ -453,3 +453,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | Tepi |
 | Draft | Draf |
 | Complete | Lengkap |
+
+## Ukrainian (uk)
+
+| English | Українська |
+|---|---|
+| Space | Простір |
+| Workspace | Робоче середовище |
+| Group | Група |
+| Tab | Вкладка |
+| Bar | Панель вкладок |
+| Split view | Розділений перегляд |
+| Pane | Область |
+| Layout | Макет |
+| Command palette | Палітра команд |
+| Command | Команда |
+| Switcher | Перемикач |
+| Preview | Попередній перегляд |
+| Rule | Правило |
+| Restore | Відновити |
+| Guardian | Процес-наглядач |
+| Independent Spaces | Незалежні простори |
+| Spaces of the screens | Простори екранів |
+| Pin | Закріпити |
+| Hidden bar | Прихована панель |
+| Hot corner | Активний кут |
+| Edge | Край |
+| Draft | Чернетка |
+| Complete | Завершено |

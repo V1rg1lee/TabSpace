@@ -63,6 +63,7 @@ capitals included.
 | Italian | `it one Italiano` | articles, gender agreement and long labels |
 | Vietnamese | `vi same Tiếng Việt` | diacritics and short labels |
 | Indonesian | `id same Bahasa Indonesia` | invariant counts and concise action labels |
+| Ukrainian | `uk slavic Українська` | case after numerals, especially 11–14 and 21–24 |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 
