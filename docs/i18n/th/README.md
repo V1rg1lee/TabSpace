@@ -9,14 +9,14 @@
 <p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1"><img alt="ดาวน์โหลด TabSpace 0.6.1-alpha.1" src="https://img.shields.io/badge/Download-v0.6.1--alpha.1-brightgreen?style=for-the-badge"></a></p>
 
 <p align="center">
-<a href="QUICKSTART.md#สิงทีตองมี"><img alt="Windows 11 แบบ 64 บิต" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
+<a href="QUICKSTART.md#สิ่งที่ต้องมี"><img alt="Windows 11 แบบ 64 บิต" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
 <a href="../../../ARCHITECTURE.md"><img alt="เขียนด้วย Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
 <a href="../../../LICENSE"><img alt="สัญญาอนุญาต MIT" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
 <a href="KNOWN-ISSUES.md"><img alt="สถานะ: อัลฟา" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
 </p>
 
 <p align="center">
-<a href="#ดาวนโหลด"><b>ดาวน์โหลด</b></a> · <a href="QUICKSTART.md"><b>เริ่มใช้งานอย่างรวดเร็ว</b></a> · <a href="USER_GUIDE.md"><b>คู่มือผู้ใช้</b></a> · <a href="KNOWN-ISSUES.md">ปัญหาที่ทราบ</a> · <a href="#อานตอ">คู่มือทั้งหมด</a>
+<a href="#ดาวน์โหลด"><b>ดาวน์โหลด</b></a> · <a href="QUICKSTART.md"><b>เริ่มใช้งานอย่างรวดเร็ว</b></a> · <a href="USER_GUIDE.md"><b>คู่มือผู้ใช้</b></a> · <a href="KNOWN-ISSUES.md">ปัญหาที่ทราบ</a> · <a href="#อ่านต่อ">คู่มือทั้งหมด</a>
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
@@ -30,7 +30,7 @@
 เปิดสิบหน้าต่างทีไร หน้าต่างที่อยู่ข้างหน้ากลับไม่ใช่หน้าต่างที่ต้องการ TabSpace รวมหน้าต่างที่ใช้ด้วยกันไว้ใต้แถบเดียว **แม้จะมาจากคนละแอป** คุณจึงย้าย ปรับขนาด และสลับพื้นที่ให้โปรแกรมแก้ไขโค้ด เทอร์มินัล และเอกสารประกอบไปพร้อมกันได้ จากนั้นจะค้นหาแต่ละหน้าต่างตามชื่อหรือดูทั้งหมดในจอเดียวก็ได้
 
 - **หน้าต่างของคุณยังเป็นหน้าต่างปกติ** ไม่มีการแทรกโค้ดเข้าไปในหน้าต่าง ผูกหน้าต่างเข้ากับโปรแกรมอื่น หรือเรียกใช้โปรแกรมในฐานะผู้ดูแลระบบ เมื่อออกจาก TabSpace หน้าต่างจะกลับเข้าที่เดิม
-- **ใช้ทรัพยากรน้อย** โปรแกรมเดียวเขียนด้วย Rust ขนาด 2 MB ใช้หน่วยความจำส่วนตัวประมาณ 7 MB เมื่อมีหนึ่งกลุ่ม และเมื่อไม่ได้ใช้งานก็ตรวจไม่พบภาระงานที่วัดได้ [ดูตัวเลข](#ตัวเลขการใชทรัพยากร)
+- **ใช้ทรัพยากรน้อย** โปรแกรมเดียวเขียนด้วย Rust ขนาด 2 MB ใช้หน่วยความจำส่วนตัวประมาณ 7 MB เมื่อมีหนึ่งกลุ่ม และเมื่อไม่ได้ใช้งานก็ตรวจไม่พบภาระงานที่วัดได้ [ดูตัวเลข](#ตัวเลขการใช้ทรัพยากร)
 - **ทำงานเฉพาะในเครื่อง** ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบหรือบัญชีผู้ใช้ ไม่มีโค้ดเชื่อมต่อเครือข่ายหรือส่งข้อมูลการใช้งาน รุ่นพกพาใช้ได้โดยไม่ต้องติดตั้ง
 
 > **รุ่นอัลฟา** ทดสอบบนคอมพิวเตอร์เพียงเครื่องเดียว จำวิธีออกไว้ก่อน กด **`Ctrl+Alt+Shift+Q`** เพื่อนำทุกหน้าต่างกลับเข้าที่แล้วออกจากโปรแกรม

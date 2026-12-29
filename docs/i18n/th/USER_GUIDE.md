@@ -9,7 +9,7 @@
 
 | การกระทำ | ผลที่ได้ |
 |---|---|
-| **`Ctrl+Alt+P`** | เปิด [ชุดคำสั่ง](#คำสังและแปนพิมพลัด) พิมพ์สิ่งที่ต้องการทำหรือตำแหน่งที่ต้องการไป |
+| **`Ctrl+Alt+P`** | เปิด [ชุดคำสั่ง](#คำสั่งและแป้นพิมพ์ลัด) พิมพ์สิ่งที่ต้องการทำหรือตำแหน่งที่ต้องการไป |
 | `Ctrl+Alt+G` หรือคลิกไอคอน | เลือกหน้าต่างที่จะรวมกลุ่ม (แป้นลูกศร Space, Enter, Escape) |
 | คลิกแท็บ หรือกด `Ctrl+Alt+→` / `Ctrl+Alt+←` | สลับแท็บ |
 | ลากแท็บ หรือกด `Ctrl+Alt+Shift+→` / `←` | ย้ายแท็บภายในแถบ |
@@ -125,7 +125,7 @@ TabSpace จะสร้าง เปลี่ยนชื่อ หรือส
 | `mission-control-screen` | `pointer`, `active-window` เลือกจอที่จะเปิด Mission Control | `pointer` |
 | `animations` | `yes`, `no` ปิดด้วยหาก Windows ไม่แสดงภาพเคลื่อนไหว | `yes` |
 | `language` | `en`, `system` หรือรหัสของไฟล์ในโฟลเดอร์ `locales` | `en` |
-| `next-tab`, `previous-tab`, `move-tab-right`, `move-tab-left`, `list-tabs`, `new-group`, `spaces`, `mission-control`, `quit` | แป้นลัด เช่น `Ctrl+Alt+Right` หรือ `Win+F6` หรือใช้ `none` | ดู [ด้านบน](#แทบและกลุม) |
+| `next-tab`, `previous-tab`, `move-tab-right`, `move-tab-left`, `list-tabs`, `new-group`, `spaces`, `mission-control`, `quit` | แป้นลัด เช่น `Ctrl+Alt+Right` หรือ `Win+F6` หรือใช้ `none` | ดู [ด้านบน](#แท็บและกลุ่ม) |
 | `palette` | เช่นเดียวกัน | `Ctrl+Alt+P` |
 | `recent-tab`, `tab-menu`, `rename-tab`, `pin-tab`, `show-bar` | เช่นเดียวกัน | `none` |
 | `tab-keys` | เช่น `Ctrl+Win` ใช้ร่วมกับตัวเลข 1 ถึง 9 เพื่อไปยังแท็บหมายเลขนั้น หรือใช้ `none` | `none` |

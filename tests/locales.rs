@@ -218,6 +218,11 @@ fn documents() -> Vec<(String, String)> {
         .collect()
 }
 
+/// Signs written above, below or after a letter, which `is_alphanumeric` does not all count: accents apart from their letter, Devanagari, Thai.
+fn is_mark(c: char) -> bool {
+    matches!(c, '\u{300}'..='\u{36f}' | '\u{900}'..='\u{903}' | '\u{93a}'..='\u{94f}' | '\u{e31}' | '\u{e34}'..='\u{e3a}' | '\u{e47}'..='\u{e4e}')
+}
+
 /// What GitHub makes of a heading, for the part of a link after `#`.
 fn anchor(heading: &str) -> String {
     let mut plain = String::new();
@@ -232,7 +237,7 @@ fn anchor(heading: &str) -> String {
         .trim()
         .to_lowercase()
         .chars()
-        .filter(|c| c.is_alphanumeric() || matches!(c, ' ' | '-' | '_'))
+        .filter(|c| c.is_alphanumeric() || is_mark(*c) || matches!(c, ' ' | '-' | '_'))
         .map(|c| if c == ' ' { '-' } else { c })
         .collect()
 }
@@ -259,6 +264,9 @@ fn headings_become_the_anchors_of_github() {
     assert_eq!(anchor(" 0.5.1: Tab (done)"), "051-tab-done");
     assert_eq!(anchor(" Démarrage rapide"), "démarrage-rapide");
     assert_eq!(anchor(" See [the guide](a.md) now"), "see-the-guide-now");
+    // Marks above and below the letters stay: read on the pages that GitHub made of the Thai guides.
+    assert_eq!(anchor(" ดาวน์โหลด"), "ดาวน์โหลด");
+    assert_eq!(anchor(" टैब और विंडो"), "टैब-और-विंडो");
     let twice = anchors("# A\n## B\n```\n# no\n```\n## B\n");
     assert_eq!(twice.into_iter().collect::<Vec<_>>(), ["a", "b", "b-1"]);
 }
