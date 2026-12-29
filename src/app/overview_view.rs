@@ -318,11 +318,10 @@ impl Overview {
         c.text("\u{e721}", Rect::new(r.l + s(8), r.t, r.l + s(36), r.b), Face::Symbol, Align::Center, th.dim);
         let room = Rect::new(r.l + s(38), r.t, r.r - s(12), r.b);
         if self.searching() {
-            c.text(&self.query, room, Face::Strong, Align::Left, th.text);
-            let x = (room.l + c.measure(&self.query, Face::Strong) + s(2)).min(room.r);
+            let x = c.query(&self.query, room, th.text, s(2));
             c.fill(Rect::new(x, r.t + s(10), x + s(1).max(1), r.b - s(10)), 0, 0, th.text);
         } else {
-            c.text(tr!("mission-control.search"), room, Face::Text, Align::Left, th.dim);
+            c.text(tr!("mission-control.search"), room, Face::Text, Align::Start, th.dim);
         }
     }
 

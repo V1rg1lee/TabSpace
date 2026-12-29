@@ -210,10 +210,13 @@ impl Palette {
                 Some((id, _)) => text::of("choose.which", id.get().takes.kind()),
                 None => tr!("palette.search"),
             };
-            c.text(ask, Rect::new(room.l + s(4), room.t, room.r, room.b), Face::Text, Align::Left, th.dim);
+            let prompt = match text::Direction::current() {
+                text::Direction::Ltr => Rect { l: room.l + s(4), ..room },
+                text::Direction::Rtl => Rect { r: room.r - s(4), ..room },
+            };
+            c.text(ask, prompt, Face::Text, Align::Start, th.dim);
         }
-        c.text(&self.query, room, Face::Strong, Align::Left, th.text);
-        let x = (room.l + c.measure(&self.query, Face::Strong) + s(1)).min(room.r);
+        let x = c.query(&self.query, room, th.text, s(1));
         c.fill(Rect::new(x, s(18), x + s(1).max(1), s(FIELD - 18)), 0, 0, th.accent);
         c.fill(Rect::new(1, s(FIELD) - 1, whole.r - 1, s(FIELD)), 0, 0, th.line);
 
@@ -657,10 +660,8 @@ impl App {
                 return None;
             }
             WM_CHAR => {
-                let c = char::from_u32(w as u32).filter(|c| !c.is_control())?;
-                if p.query.len() < LONGEST {
-                    typed = Some(format!("{}{c}", p.query));
-                }
+                let c = char::from_u32(w as u32)?;
+                typed = search::append(&p.query, c, LONGEST, text::Direction::current());
             }
             WM_KEYDOWN => {
                 // SAFETY: call without pointer.
@@ -674,10 +675,7 @@ impl App {
                     VK_ESCAPE => return self.step_back(),
                     VK_BACK if p.query.is_empty() && p.step.is_some() => return self.step_back(),
                     VK_BACK if ctrl => typed = Some(String::new()),
-                    VK_BACK => {
-                        let mut q = p.query.clone();
-                        typed = q.pop().map(|_| q);
-                    }
+                    VK_BACK => typed = search::backspace(&p.query, text::Direction::current()),
                     VK_P if ctrl => return self.pin_line(),
                     VK_DOWN => p.at = if p.at >= last { 0 } else { p.at + 1 },
                     VK_UP => p.at = p.at.checked_sub(1).unwrap_or(last),

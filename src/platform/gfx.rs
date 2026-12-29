@@ -2,6 +2,8 @@
 //!
 //! Nothing is redrawn continuously: the image is produced on a change, then Windows keeps it.
 
+mod bidi;
+
 use crate::model::geom::{Rect, scale};
 use crate::model::text;
 use crate::platform::icon::Icon;
@@ -12,9 +14,9 @@ use windows_sys::Win32::Foundation::{POINT, RECT, SIZE};
 use windows_sys::Win32::Graphics::Gdi::{
     AC_SRC_ALPHA, AC_SRC_OVER, ANTIALIASED_QUALITY, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION, BitBlt,
     CreateCompatibleDC, CreateDIBSection, CreateFontW, DIB_RGB_COLORS, DT_CALCRECT, DT_CENTER, DT_END_ELLIPSIS,
-    DT_LEFT, DT_NOPREFIX, DT_SINGLELINE, DT_VCENTER, DeleteDC, DeleteObject, DrawTextW, FW_BOLD, FW_NORMAL,
-    FW_SEMIBOLD, GdiFlush, GetDC, HBITMAP, HDC, HFONT, HGDIOBJ, ReleaseDC, SRCCOPY, SelectObject, SetBkMode,
-    SetTextColor, TRANSPARENT,
+    DT_LEFT, DT_NOPREFIX, DT_RIGHT, DT_RTLREADING, DT_SINGLELINE, DT_VCENTER, DeleteDC, DeleteObject, DrawTextW,
+    FW_BOLD, FW_NORMAL, FW_SEMIBOLD, GdiFlush, GetDC, HBITMAP, HDC, HFONT, HGDIOBJ, ReleaseDC, SRCCOPY, SelectObject,
+    SetBkMode, SetTextColor, TRANSPARENT,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{DI_NORMAL, DrawIconEx, ULW_ALPHA, UpdateLayeredWindow};
 
@@ -31,10 +33,16 @@ pub enum Face {
     Title,
 }
 
+fn bgr(color: Color) -> u32 {
+    (color & 0xff) << 16 | (color & 0xff00) | (color >> 16 & 0xff)
+}
+
 /// Horizontal alignment of the text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Align {
     Left,
+    /// Logical start of a line in the selected interface language.
+    Start,
     Center,
 }
 
@@ -204,14 +212,17 @@ impl Canvas {
         }
         let mut rc = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
         let s: Vec<u16> = s.encode_utf16().collect();
-        let side = if align == Align::Center { DT_CENTER } else { DT_LEFT };
+        let side = match align {
+            Align::Center => DT_CENTER,
+            Align::Start if text::Direction::current() == text::Direction::Rtl => DT_RIGHT | DT_RTLREADING,
+            Align::Left | Align::Start => DT_LEFT,
+        };
         let flags = DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX | side;
-        let bgr = (color & 0xff) << 16 | (color & 0xff00) | (color >> 16 & 0xff);
         // SAFETY: the length of the text is given; DT_END_ELLIPSIS without MODIFYSTRING does not
         // write into it.
         unsafe {
             SelectObject(self.dc, self.font(face));
-            SetTextColor(self.dc, bgr);
+            SetTextColor(self.dc, bgr(color));
             DrawTextW(self.dc, s.as_ptr(), s.len() as i32, &mut rc, flags);
         }
     }

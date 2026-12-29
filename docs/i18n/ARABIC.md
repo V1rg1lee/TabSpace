@@ -2,6 +2,15 @@
 
 **Decision for `ar` (العربية, Modern Standard Arabic)** — Keep the language out of the list of completed translations. At `e31dd45` the program can load Arabic strings and count in Arabic. It cannot place the insertion caret correctly for even a simple right-to-left query. A catalog cannot repair the position, the layout or the handling of mixed text. This assessment is based on source and resource inspection. No application, installer or visual test was run.
 
+## Search input prototype
+
+The first implementation covers the append-only fields in the palette and Mission Control. The findings below describe the baseline at `e31dd45`. Selecting an Arabic catalog now sets the paragraph direction of those fields. No Arabic catalog is shipped yet.
+
+- [The query renderer](../../src/platform/gfx/bidi.rs) uses one Uniscribe analysis for glyphs and caret edges on the canvas memory DC. It clips the shaped line and scrolls the active end into view. If analysis fails, the original GDI path remains available without guaranteed RTL caret placement.
+- [Query editing](../../src/model/search.rs) keeps the original logical text. Arabic input counts Unicode scalars and Backspace removes a base with its common Arabic vowel signs. Existing languages retain their byte limits and single-scalar deletion.
+- Run `cargo test --lib platform::gfx::bidi` and `cargo test --lib model::search` without opening a window. The tests check caret positions, clipping, editing and sample LTR output. They cannot establish glyph legibility or real keyboard behavior.
+- Mid-string editing, selection, full grapheme segmentation, surrogate-pair assembly from WM_CHAR, rename controls, mirrored result rows and isolation of dynamic values still need separate work. The prototype does not change window placement or physical shortcuts.
+
 ## What must change first
 
 | Area | Evidence and failure | Required change |

@@ -844,9 +844,9 @@ impl App {
             WM_ACTIVATE => return self.leave_overview(),
             WM_KEYDOWN => return self.overview_key(w as u16),
             WM_CHAR => {
-                let typed = char::from_u32(w as u32).filter(|c| !c.is_control());
-                if let Some(c) = typed.filter(|c| o.query.len() < LONGEST && (*c != ' ' || o.searching())) {
-                    let query = format!("{}{c}", o.query);
+                if let Some(c) = char::from_u32(w as u32).filter(|c| *c != ' ' || o.searching())
+                    && let Some(query) = crate::model::search::append(&o.query, c, LONGEST, text::Direction::current())
+                {
                     o.typed(query);
                     self.redraw_overview();
                 }
@@ -926,9 +926,9 @@ impl App {
             VK_ESCAPE => return self.close_overview(),
             VK_RETURN => return self.overview_accept(),
             VK_BACK if o.searching() => {
-                let mut query = o.query.clone();
-                query.pop();
-                o.typed(query);
+                if let Some(query) = crate::model::search::backspace(&o.query, text::Direction::current()) {
+                    o.typed(query);
+                }
             }
             VK_TAB if !o.searching() => match o.focus {
                 Focus::Card(..) => o.focus = Focus::Space,

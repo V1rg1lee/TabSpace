@@ -1,5 +1,34 @@
 //! Finding something with a few letters: shared by the palette and by Mission Control.
 
+use super::text::Direction;
+
+/// Keep the existing byte limit for LTR input. For Arabic, count Unicode scalars
+/// so a letter does not consume two positions just because it takes two UTF-8 bytes.
+pub(crate) fn append(query: &str, c: char, limit: usize, direction: Direction) -> Option<String> {
+    let used = match direction {
+        Direction::Ltr => query.len(),
+        Direction::Rtl => query.chars().count(),
+    };
+    (used < limit && !c.is_control()).then(|| format!("{query}{c}"))
+}
+
+/// The palette and Mission Control only edit the end. In Arabic, remove the final
+/// base and its vowel signs together. This covers Arabic vocalization, not general
+/// grapheme segmentation. Other languages keep their single-scalar backspace.
+pub(crate) fn backspace(query: &str, direction: Direction) -> Option<String> {
+    let mut chars = query.char_indices().rev();
+    let (mut cut, mut c) = chars.next()?;
+    if direction == Direction::Rtl {
+        while matches!(c, '\u{610}'..='\u{61a}' | '\u{64b}'..='\u{65f}' | '\u{670}' | '\u{6d6}'..='\u{6dc}'
+            | '\u{6df}'..='\u{6e4}' | '\u{6e7}'..='\u{6e8}' | '\u{6ea}'..='\u{6ed}')
+        {
+            let Some(previous) = chars.next() else { break };
+            (cut, c) = previous;
+        }
+    }
+    Some(query[..cut].to_owned())
+}
+
 /// Lower case, without the accents of the Latin alphabet: "Éditeur" is found by "editeur".
 pub fn plain(text: &str) -> String {
     let base = |c: char| match c {
@@ -146,6 +175,48 @@ mod tests {
     }
     fn first(query: &str) -> &'static str {
         find(query, &commands()).first().map_or("", |&i| ALL[i].name)
+    }
+
+    #[test]
+    fn mixed_queries_keep_logical_order_and_respect_the_limit() {
+        let sample = r"ابحث في TabSpace عن C:\Apps\Tools ثم Ctrl+Alt+G";
+        let mut query = String::new();
+        let limit = sample.chars().count();
+        for c in sample.chars() {
+            query = append(&query, c, limit, Direction::Rtl).unwrap();
+        }
+        assert_eq!(query, sample);
+        assert!(append(&query, 'س', limit, Direction::Rtl).is_none());
+        assert!(append("é", 'a', 2, Direction::Ltr).is_none());
+        assert!(append("ع", 'ب', 2, Direction::Rtl).is_some());
+        assert!(append("", '\n', limit, Direction::Rtl).is_none());
+        while let Some(shorter) = backspace(&query, Direction::Rtl) {
+            assert!(sample.starts_with(&shorter));
+            assert!(shorter.len() < query.len());
+            query = shorter;
+        }
+        assert!(query.is_empty());
+    }
+
+    #[test]
+    fn backspace_at_the_logical_end_of_a_query() {
+        for (before, after) in [
+            ("TabSpace بَّ", "TabSpace "),
+            ("سَلَام", "سَلَا"),
+            ("بحث 12", "بحث 1"),
+            ("بحث A", "بحث "),
+            ("لا", "ل"),
+            ("ب", ""),
+            ("َ", ""),
+        ] {
+            assert_eq!(backspace(before, Direction::Rtl).as_deref(), Some(after));
+        }
+        assert_eq!(backspace("", Direction::Rtl), None);
+        for before in ["TabSpace", "čeština", "日本語", "हिन्दी", "ไทย", "بَّ", "🔎"] {
+            let mut original = before.to_owned();
+            original.pop();
+            assert_eq!(backspace(before, Direction::Ltr), Some(original));
+        }
     }
 
     #[test]

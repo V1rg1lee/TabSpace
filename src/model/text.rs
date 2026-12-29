@@ -427,6 +427,26 @@ fn current() -> Option<&'static Catalog> {
     *CURRENT.read().expect("nothing panics while it holds this lock")
 }
 
+/// Reading order of the interface. Physical screen coordinates never depend on this.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum Direction {
+    Ltr,
+    Rtl,
+}
+
+impl Direction {
+    pub(crate) fn of(code: &str) -> Self {
+        match code.split('-').next() {
+            Some("ar") => Self::Rtl,
+            _ => Self::Ltr,
+        }
+    }
+
+    pub(crate) fn current() -> Self {
+        Self::of(code())
+    }
+}
+
 /// Code of the language in use.
 pub fn code() -> &'static str {
     current().map_or("en", |c| &c.head.code)
@@ -591,6 +611,19 @@ mod tests {
     use super::*;
 
     const HEAD: &str = "@format = 1\n@code = xx\n@name = X\n@plural = one\n";
+
+    #[test]
+    fn reading_order_follows_the_selected_language() {
+        for code in [
+            "en", "fr", "zh-CN", "ja", "de", "es", "pt-BR", "ko", "nl", "zh-TW", "ru", "pl", "tr", "it", "vi", "id",
+            "uk", "th", "hi", "cs", "qps", "arn", "xx",
+        ] {
+            assert_eq!(Direction::of(code), Direction::Ltr, "{code}");
+        }
+        for code in ["ar", "ar-EG", "ar-SA"] {
+            assert_eq!(Direction::of(code), Direction::Rtl);
+        }
+    }
 
     fn small() -> Catalog {
         read_english(&format!(
