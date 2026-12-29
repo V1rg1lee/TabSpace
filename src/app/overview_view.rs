@@ -4,6 +4,7 @@ use super::overview::{CardOf, FADE, Focus, Hit, Onto, Overview, Spot, Tile};
 use super::*;
 use crate::model::bar::reveal;
 use crate::model::overview::{Grid, fit, miniature, strip};
+use crate::model::text::Direction;
 use crate::platform::gfx::mix;
 use windows_sys::Win32::Foundation::{RECT, SIZE};
 use windows_sys::Win32::Graphics::Dwm::{
@@ -73,6 +74,7 @@ impl Shot {
 /// Where everything is, for the present contents.
 #[derive(Debug)]
 pub(super) struct View {
+    pub direction: Direction,
     dpi: u32,
     field: Rect,
     /// Spaces; `None` for those that do not fit.
@@ -88,12 +90,27 @@ pub(super) struct View {
 
 impl View {
     pub fn of(o: &Overview) -> Self {
-        let (w, h, dpi) = (o.canvas.w, o.canvas.h, o.canvas.dpi);
+        Self::layout(
+            (o.canvas.w, o.canvas.h, o.canvas.dpi),
+            (o.spaces.len(), o.at),
+            (o.space().cards.len(), o.first_row),
+            o.searching(),
+            Direction::current(),
+        )
+    }
+
+    fn layout(
+        (w, h, dpi): (i32, i32, u32),
+        (spaces, selected): (usize, usize),
+        (cards, first_row): (usize, usize),
+        searching: bool,
+        direction: Direction,
+    ) -> Self {
         let s = |v| scale(v, dpi);
         let field = Rect::new((w - s(FIELD.0)) / 2, s(20), (w + s(FIELD.0)) / 2, s(20 + FIELD.1));
         let (gap, plus) = (s(14), s(56));
         let row = Rect::new(s(EDGE), field.b + s(16), w - s(EDGE) - plus - gap, 0);
-        let mut tiles = strip(row, o.spaces.len(), o.at, (s(TILE.0), s(TILE.1)), gap);
+        let mut tiles = strip(row, spaces, selected, (s(TILE.0), s(TILE.1)), gap);
         // The picture of a Space has the shape of the screen, but a very narrow or tall one must leave room.
         let width = tiles.iter().flatten().next().map_or(s(TILE.0), |r| r.w());
         let bottom = row.t + (width * h / w.max(1)).min(h / 5) + s(UNDER);
@@ -103,16 +120,42 @@ impl View {
         let head = Rect::new(s(EDGE), bottom + s(14), w - s(EDGE), bottom + s(14 + HEAD));
         let main = Rect::new(s(EDGE), head.b + s(8), w - s(EDGE), h - s(FOOT + 8));
         let foot = Rect::new(s(EDGE), h - s(FOOT), w - s(EDGE), h - s(8));
-        let grid = Grid::new(main, o.space().cards.len(), dpi);
+        let grid = Grid::new(main, cards, dpi);
         // The heading starts where the cards do.
-        let first = grid.place(o.first_row * grid.cols, o.first_row).filter(|_| !o.searching());
+        let first = grid.place(first_row * grid.cols, first_row).filter(|_| !searching);
         let head = Rect { l: first.map_or(head.l, |r| r.l), ..head };
         // Two buttons at the end of the heading, if there is room for them and the name.
         let end = grid.place(grid.cols - 1, 0).map_or(head.r, |r| r.r.max(head.l + s(560))).min(w - s(EDGE));
         let workspaces = Rect::new(end - s(132), head.t, end, head.t + s(32));
         let save = Rect::new(workspaces.l - s(8 + 160), workspaces.t, workspaces.l - s(8), workspaces.b);
         let head = Rect { r: save.l - s(12), ..head };
-        Self { dpi, field, tiles, new, head, save, workspaces, main, foot, grid }
+        let place = |r| direction.place(main, r);
+        for tile in tiles.iter_mut().flatten() {
+            *tile = place(*tile);
+        }
+        Self {
+            direction,
+            dpi,
+            field: place(field),
+            tiles,
+            new: place(new),
+            head: place(head),
+            save: place(save),
+            workspaces: place(workspaces),
+            main,
+            foot,
+            grid,
+        }
+    }
+
+    /// Mirror the container only. Pane and monitor coordinates inside it are physical.
+    pub fn card(&self, i: usize, first: usize) -> Option<Rect> {
+        self.grid.place(i, first).map(|r| self.direction.place(self.main, r))
+    }
+
+    fn preview(&self) -> Rect {
+        let r = self.main;
+        self.direction.place(r, Rect { l: r.l + r.w() * 52 / 100, b: r.t + r.h() * 3 / 4, ..r })
     }
 
     fn picture(&self, tile: Rect) -> Rect {
@@ -125,14 +168,18 @@ impl View {
         if card.gid.is_none() {
             return Vec::new();
         }
+        self.tab_strip(r, card.tabs.len(), o.front(i))
+    }
+
+    fn tab_strip(&self, r: Rect, n: usize, front: usize) -> Vec<(usize, Rect)> {
         let s = |v| scale(v, self.dpi);
-        let (n, gap, room) = (card.tabs.len(), s(4), r.w() - s(20));
+        let (gap, room) = (s(4), r.w() - s(20));
         let shown = (((room + gap) / (s(34) + gap)).max(1) as usize).min(n);
-        let first = reveal(0, shown, o.front(i)).min(n - shown);
+        let first = reveal(0, shown, front).min(n - shown);
         let w = ((room + gap) / shown as i32 - gap).min(s(168));
         let at = |k: usize| {
             let l = r.l + s(10) + k as i32 * (w + gap);
-            (first + k, Rect::new(l, r.b - s(10 + CHIP), l + w, r.b - s(10)))
+            (first + k, self.direction.place(r, Rect::new(l, r.b - s(10 + CHIP), l + w, r.b - s(10))))
         };
         (0..shown).map(at).collect()
     }
@@ -152,22 +199,27 @@ impl View {
 
     /// Tab whose picture is there, for a card that shows several.
     pub fn pane(&self, o: &Overview, i: usize, (x, y): (i32, i32)) -> Option<usize> {
-        let all = self.panes(o, i, self.grid.place(i, o.first_row)?);
+        let all = self.panes(o, i, self.card(i, o.first_row)?);
         all.into_iter().find(|p| p.1.contains(x, y)).map(|p| p.0).filter(|_| o.space().cards[i].layout.is_some())
     }
 
     /// Results on screen, from the one that keeps the selection visible.
     pub fn hits(&self, o: &Overview) -> Vec<(usize, Rect)> {
+        let at = if let Focus::Hit(i) = o.focus { i } else { 0 };
+        self.results(o.hits.len(), at)
+    }
+
+    fn results(&self, count: usize, at: usize) -> Vec<(usize, Rect)> {
         let row = scale(ROW, self.dpi);
         let shown = (self.main.h() / row).max(1) as usize;
-        let at = if let Focus::Hit(i) = o.focus { i } else { 0 };
+
         let first = reveal(0, shown, at);
         let right = self.main.l + self.main.w() * 48 / 100;
         let place = |k: usize| {
             let t = self.main.t + k as i32 * row;
-            Rect::new(self.main.l, t, right, t + row)
+            self.direction.place(self.main, Rect::new(self.main.l, t, right, t + row))
         };
-        (first..o.hits.len()).take(shown).enumerate().map(|(k, i)| (i, place(k))).collect()
+        (first..count).take(shown).enumerate().map(|(k, i)| (i, place(k))).collect()
     }
 
     pub fn spot(&self, o: &Overview, (x, y): (i32, i32)) -> Spot {
@@ -188,7 +240,7 @@ impl View {
             return Spot::Workspaces;
         }
         for i in 0..o.space().cards.len() {
-            let Some(r) = self.grid.place(i, o.first_row).filter(on) else { continue };
+            let Some(r) = self.card(i, o.first_row).filter(on) else { continue };
             let chip = self.chips(o, i, r).into_iter().find(|c| on(&c.1));
             return chip.map_or(Spot::Card(i), |c| Spot::Tab(i, c.0));
         }
@@ -301,7 +353,7 @@ impl Overview {
             self.draw_cards(&mut c, &v, th, reg, &mut wanted);
         }
         let help = if self.searching() { tr!("mission-control.help.search") } else { tr!("mission-control.help") };
-        c.text(self.note.as_deref().unwrap_or(help), v.foot, Face::Text, Align::Center, th.dim);
+        c.text(self.note.as_deref().unwrap_or(help), v.foot, Face::Text, Align::ReadingCenter, th.dim);
         self.canvas = c;
         self.plan_shots(wanted);
         self.plan_minis(&v);
@@ -315,8 +367,14 @@ impl Overview {
         let s = |x| scale(x, v.dpi);
         let r = v.field;
         framed(c, r, s(8), if self.searching() { th.accent } else { th.line }, th.tab, s(1).max(1));
-        c.text("\u{e721}", Rect::new(r.l + s(8), r.t, r.l + s(36), r.b), Face::Symbol, Align::Center, th.dim);
-        let room = Rect::new(r.l + s(38), r.t, r.r - s(12), r.b);
+        c.text(
+            "\u{e721}",
+            v.direction.place(r, Rect::new(r.l + s(8), r.t, r.l + s(36), r.b)),
+            Face::Symbol,
+            Align::Center,
+            th.dim,
+        );
+        let room = v.direction.place(r, Rect::new(r.l + s(38), r.t, r.r - s(12), r.b));
         if self.searching() {
             let x = c.query(&self.query, room, th.text, s(2));
             c.fill(Rect::new(x, r.t + s(10), x + s(1).max(1), r.b - s(10)), 0, 0, th.text);
@@ -345,7 +403,12 @@ impl Overview {
             let l = (p.l + p.r - icons.len() as i32 * s(24)) / 2;
             for (k, w) in icons.into_iter().enumerate() {
                 let x = l + k as i32 * s(24) + s(4);
-                c.icon(self.icon_of(w, reg), x, (p.t + p.b) / 2 - s(8), s(16));
+                c.icon(
+                    self.icon_of(w, reg),
+                    v.direction.place(p, Rect { l: x, r: x + s(16), ..p }).l,
+                    (p.t + p.b) / 2 - s(8),
+                    s(16),
+                );
             }
             let here = space.id == self.current || space.shown;
             let name = Rect::new(r.l, p.b + s(4), r.r, p.b + s(24));
@@ -354,9 +417,9 @@ impl Overview {
                 // A dot, and not only a color.
                 label.insert_str(0, "\u{25cf} ");
             }
-            c.text(&label, name, Face::Strong, Align::Center, if here || chosen { th.text } else { th.dim });
+            c.text(&label, name, Face::Strong, Align::ReadingCenter, if here || chosen { th.text } else { th.dim });
             let count = Rect::new(r.l, p.b + s(22), r.r, p.b + s(40));
-            c.text(&space.count(), count, Face::Text, Align::Center, th.dim);
+            c.text(&space.count(), count, Face::Text, Align::ReadingCenter, th.dim);
         }
         let on = self.focus == Focus::New || self.drop == Some(Onto::NewSpace);
         let edge = if on { th.accent } else { th.line };
@@ -375,7 +438,7 @@ impl Overview {
         } else {
             None
         };
-        c.text(&space.name, v.head, Face::Title, Align::Left, th.text);
+        c.text(&space.name, v.head, Face::Title, Align::Start, th.text);
         let x = v.head.l + c.measure(&space.name, Face::Title) + s(14);
         let (hidden, sub) = (v.grid.rows().saturating_sub(v.grid.shown), Rect { l: x, t: v.head.t + s(5), ..v.head });
         let more = (hidden > 0).then(|| {
@@ -383,7 +446,7 @@ impl Overview {
             tr!("mission-control.rows", first = self.first_row + 1, last = last, all = v.grid.rows())
         });
         let parts: Vec<String> = [Some(space.count()), here.map(str::to_owned), more].into_iter().flatten().collect();
-        c.text(&parts.join(" \u{b7} "), sub, Face::Text, Align::Left, th.dim);
+        c.text(&parts.join(" \u{b7} "), v.direction.place(v.head, sub), Face::Text, Align::Start, th.dim);
         for (r, spot, text) in [
             (v.save, Spot::Save, tr!("mission-control.save")),
             (v.workspaces, Spot::Workspaces, tr!("mission-control.workspaces")),
@@ -397,19 +460,19 @@ impl Overview {
                 if hover { th.tab } else { th.hover },
                 s(1).max(1),
             );
-            c.text(text, r, Face::Text, Align::Center, th.text);
+            c.text(text, r, Face::Text, Align::ReadingCenter, th.text);
         }
         if space.cards.is_empty() {
             let on = matches!(self.drop, Some(Onto::Space(id)) if id == space.id);
             let mid = (v.main.t + v.main.b) / 2;
             let line = |t| Rect::new(v.main.l, mid + s(t), v.main.r, mid + s(t + 26));
             let ink = if on { th.accent } else { th.text };
-            c.text(tr!("mission-control.nothing-open"), line(-30), Face::Title, Align::Center, ink);
+            c.text(tr!("mission-control.nothing-open"), line(-30), Face::Title, Align::ReadingCenter, ink);
             let hint = tr!("mission-control.nothing-open.detail");
-            c.text(hint, line(4), Face::Text, Align::Center, th.dim);
+            c.text(hint, line(4), Face::Text, Align::ReadingCenter, th.dim);
         }
         for (i, card) in space.cards.iter().enumerate() {
-            let Some(r) = v.grid.place(i, self.first_row) else { continue };
+            let Some(r) = v.card(i, self.first_row) else { continue };
             let focused = matches!(self.focus, Focus::Card(f, _) if f == i);
             let target = self.drop == Some(Onto::Card(i));
             let (edge, width) = match () {
@@ -451,17 +514,22 @@ impl Overview {
                 let ink = if on { th.on_accent } else { th.text };
                 let wide = chip.w() >= s(72);
                 let x = if wide { chip.l + s(7) } else { (chip.l + chip.r) / 2 - s(8) };
-                c.icon(self.icon_of(tab.win, reg), x, chip.t + s(6), s(16));
+                c.icon(
+                    self.icon_of(tab.win, reg),
+                    v.direction.place(chip, Rect { l: x, r: x + s(16), ..chip }).l,
+                    chip.t + s(6),
+                    s(16),
+                );
                 if wide {
                     let room = Rect::new(chip.l + s(28), chip.t, chip.r - s(6), chip.b);
                     let room = Rect { r: if tab.pinned { room.r - s(16) } else { room.r }, ..room };
                     let face = if tab.name.is_empty() { Face::Text } else { Face::Strong };
-                    c.text(tab.called(), room, face, Align::Left, ink);
+                    c.text(tab.called(), v.direction.place(chip, room), face, Align::Start, ink);
                 }
                 if tab.pinned {
                     let l = if wide { chip.r - s(20) } else { x + s(9) };
                     let at = Rect::new(l, chip.b - s(17), l + s(14), chip.b - s(3));
-                    c.text("\u{e840}", at, Face::Symbol, Align::Center, ink);
+                    c.text("\u{e840}", v.direction.place(chip, at), Face::Symbol, Align::Center, ink);
                 }
                 if let Some(t) = tab.tint {
                     let line = Rect::new(chip.l + s(6), chip.b - s(2), chip.r - s(6), chip.b);
@@ -472,7 +540,12 @@ impl Overview {
                     let after =
                         self.held().and_then(|w| card.tabs.iter().position(|x| x.win == w)).is_some_and(|k| k < t);
                     let x = if after { chip.r } else { chip.l - s(4) };
-                    c.fill(Rect::new(x, chip.t - s(3), x + s(4), chip.b + s(3)), s(2), s(2), th.accent);
+                    c.fill(
+                        v.direction.place(chip, Rect::new(x, chip.t - s(3), x + s(4), chip.b + s(3))),
+                        s(2),
+                        s(2),
+                        th.accent,
+                    );
                 }
             }
         }
@@ -487,12 +560,17 @@ impl Overview {
             let mut l = line.l;
             if let Some(sign) = &card.sign {
                 let ink = card.tint.map_or(th.text, |t| t.rgb(th.is_dark()));
-                sign.draw(c, reg, Rect { r: l + s(16), ..line }, s(16), ink);
+                sign.draw(c, reg, v.direction.place(line, Rect { r: l + s(16), ..line }), s(16), ink);
                 l += s(24);
             }
             (card.name.as_str(), counted(card), l)
         } else {
-            c.icon(self.icon_of(front.win, reg), line.l, line.t + s(6), s(16));
+            c.icon(
+                self.icon_of(front.win, reg),
+                v.direction.place(line, Rect { r: line.l + s(16), ..line }).l,
+                line.t + s(6),
+                s(16),
+            );
             (front.called(), front.app.clone(), line.l + s(24))
         };
         if let Some(t) = card.tint {
@@ -500,8 +578,14 @@ impl Overview {
             c.fill(Rect::new(r.l + s(14), r.t + s(3), r.r - s(14), r.t + s(6)), 0, 0, t.rgb(th.is_dark()));
         }
         let w = c.measure(&side, Face::Text).min(line.w() / 3);
-        c.text(name, Rect { l, r: line.r - w - s(10), ..line }, Face::Strong, Align::Left, th.text);
-        c.text(&side, Rect { l: line.r - w, ..line }, Face::Text, Align::Left, th.dim);
+        c.text(
+            name,
+            v.direction.place(line, Rect { l, r: line.r - w - s(10), ..line }),
+            Face::Strong,
+            Align::Start,
+            th.text,
+        );
+        c.text(&side, v.direction.place(line, Rect { l: line.r - w, ..line }), Face::Text, Align::Start, th.dim);
     }
 
     /// Seen when there is no live image, and covered by it otherwise.
@@ -511,7 +595,7 @@ impl Overview {
         c.icon(self.icon_of(of.win, reg), x - s(16), y - s(16), s(32));
         if !card::may_show(of.win) && stage.h() > s(110) {
             let line = Rect::new(stage.l, y + s(22), stage.r, y + s(44));
-            c.text(tr!("mission-control.hides-content"), line, Face::Text, Align::Center, th.dim);
+            c.text(tr!("mission-control.hides-content"), line, Face::Text, Align::ReadingCenter, th.dim);
         }
     }
 
@@ -522,40 +606,44 @@ impl Overview {
             0 => tr!("common.nothing-found").to_owned(),
             n => trn!("mission-control.results", n),
         };
-        c.text(&head, v.head, Face::Title, Align::Left, th.text);
+        c.text(&head, v.head, Face::Title, Align::Start, th.text);
         if n == 0 {
             let line = Rect { b: v.main.t + s(30), ..v.main };
-            c.text(tr!("mission-control.search.advice"), line, Face::Text, Align::Left, th.dim);
+            c.text(tr!("mission-control.search.advice"), line, Face::Text, Align::Start, th.dim);
         }
         for (i, r) in v.hits(self) {
             let on = self.focus == Focus::Hit(i);
             if on {
                 framed(c, Rect { b: r.b - s(4), ..r }, s(8), th.accent, th.tab, s(2));
             }
-            let line = |t, b| Rect::new(r.l + s(52), r.t + s(t), r.r - s(12), r.t + s(b));
+            let line = |t, b| v.direction.place(r, Rect::new(r.l + s(52), r.t + s(t), r.r - s(12), r.t + s(b)));
             let (name, sub) = match self.hits[i] {
                 Hit::Space(k) => {
                     let mark = Rect::new(r.l + s(12), r.t + s(8), r.l + s(44), r.t + s(40));
-                    c.text("\u{e7c4}", mark, Face::Symbol, Align::Center, th.text);
+                    c.text("\u{e7c4}", v.direction.place(r, mark), Face::Symbol, Align::Center, th.text);
                     (self.spaces[k].name.clone(), tr!("mission-control.result.space", content = self.spaces[k].count()))
                 }
                 h @ Hit::Tab(k, card, _) => {
                     let Some(t) = self.tile(h) else { continue };
-                    c.icon(self.icon_of(t.win, reg), r.l + s(16), r.t + s(12), s(24));
+                    c.icon(
+                        self.icon_of(t.win, reg),
+                        v.direction.place(r, Rect { l: r.l + s(16), r: r.l + s(16) + s(24), ..r }).l,
+                        r.t + s(12),
+                        s(24),
+                    );
                     let card = &self.spaces[k].cards[card];
                     let group = if card.gid.is_some() { format!("{} \u{b7} ", card.name) } else { String::new() };
                     (format!("{} \u{2014} {}", t.app, t.called()), format!("{group}{}", self.spaces[k].name))
                 }
             };
-            c.text(&name, line(5, 25), Face::Strong, Align::Left, th.text);
-            c.text(&sub, line(24, 44), Face::Text, Align::Left, th.dim);
+            c.text(&name, line(5, 25), Face::Strong, Align::Start, th.text);
+            c.text(&sub, line(24, 44), Face::Text, Align::Start, th.dim);
         }
         // The chosen window, large, beside the list.
         if let Focus::Hit(i) = self.focus
             && let Some(t) = self.hits.get(i).and_then(|&h| self.tile(h))
         {
-            let l = v.main.l + v.main.w() * 52 / 100;
-            let stage = Rect { l, b: v.main.t + v.main.h() * 3 / 4, ..v.main };
+            let stage = v.preview();
             self.draw_stand_in(c, v, th, reg, t, stage);
             wanted.push((t.win, stage));
         }
@@ -576,4 +664,46 @@ pub(super) fn framed(c: &mut Canvas, r: Rect, radius: i32, edge: u32, inside: u3
     let r = Rect::new(r.l + width, r.t + width, r.r - width, r.b - width);
     let radius = (radius - width).max(0);
     c.fill(r, radius, radius, inside);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use Direction::*;
+
+    #[test]
+    fn cards_tabs_and_space_actions_keep_their_indices_when_mirrored() {
+        for dpi in [96, 120, 144, 192] {
+            let layout = |dir| View::layout((1919, 1080, dpi), (24, 17), (39, 1), false, dir);
+            let (a, b) = (layout(Ltr), layout(Rtl));
+            let flip = |r| Rtl.place(a.main, r);
+            assert_eq!(b.tiles, a.tiles.iter().map(|r| r.map(flip)).collect::<Vec<_>>());
+            assert!(b.tiles[17].is_some());
+            assert_eq!(
+                (b.new, b.save, b.workspaces, b.head),
+                (flip(a.new), flip(a.save), flip(a.workspaces), flip(a.head))
+            );
+            for i in 0..39 {
+                assert_eq!(b.card(i, 1), a.card(i, 1).map(flip));
+            }
+            let r = a.card(a.grid.cols, 1).unwrap();
+            let tabs = b.tab_strip(flip(r), 45, 32);
+            assert!(tabs.iter().any(|t| t.0 == 32));
+            assert_eq!(tabs, a.tab_strip(r, 45, 32).into_iter().map(|(i, r)| (i, flip(r))).collect::<Vec<_>>());
+            assert!(tabs.windows(2).all(|p| p[1].1.r < p[0].1.l));
+        }
+    }
+
+    #[test]
+    fn selected_search_result_stays_visible_opposite_the_preview() {
+        for dir in [Ltr, Rtl] {
+            let v = View::layout((1439, 900, 120), (3, 1), (0, 0), true, dir);
+            let hits = v.results(88, 64);
+            let &(i, r) = hits.last().unwrap();
+            assert_eq!(i, 64);
+            assert!(v.main.covers(r));
+            let preview = v.preview();
+            assert!(if dir == Rtl { preview.r < r.l } else { r.r < preview.l });
+        }
+    }
 }

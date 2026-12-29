@@ -318,6 +318,27 @@ fn windows_animates() -> bool {
     on != 0
 }
 
+/// Only for navigation and reordering in Mission Control. Never remap window commands.
+fn reading_key(key: u16, dir: text::Direction) -> u16 {
+    match (dir, key) {
+        (text::Direction::Rtl, VK_LEFT) => VK_RIGHT,
+        (text::Direction::Rtl, VK_RIGHT) => VK_LEFT,
+        _ => key,
+    }
+}
+
+#[test]
+fn only_horizontal_navigation_changes_with_reading_order() {
+    use text::Direction::*;
+    for key in [VK_UP, VK_DOWN, VK_TAB, VK_F2, VK_DELETE] {
+        assert_eq!(reading_key(key, Rtl), key);
+    }
+    assert_eq!(reading_key(VK_LEFT, Rtl), VK_RIGHT);
+    assert_eq!(reading_key(VK_RIGHT, Rtl), VK_LEFT);
+    assert_eq!(reading_key(VK_LEFT, Ltr), VK_LEFT);
+    assert_eq!(reading_key(VK_RIGHT, Ltr), VK_RIGHT);
+}
+
 impl Overview {
     pub fn space(&self) -> &SpaceOf {
         &self.spaces[self.at]
@@ -548,7 +569,7 @@ impl Overview {
             let _ = writeln!(s, "ov-save {}\nov-workspaces {}", at(v.save), at(v.workspaces));
         }
         for (i, c) in sp.cards.iter().enumerate().filter(|_| !self.searching()) {
-            let Some(r) = v.grid.place(i, self.first_row) else { continue };
+            let Some(r) = v.card(i, self.first_row) else { continue };
             let _ = writeln!(s, "ov-card {} {}", c.gid.unwrap_or(0), at(r));
             for (t, r) in v.chips(self, i, r) {
                 let _ = writeln!(s, "ov-tab {} {}", c.tabs[t].win.0, at(r));
@@ -892,6 +913,7 @@ impl App {
     fn overview_key(&mut self, vk: u16) {
         let Some(o) = self.overview.as_mut() else { return };
         let v = View::of(o);
+        let vk = reading_key(vk, v.direction);
         let doomed = o.doomed.take();
         if o.note.is_some() && o.heading.is_none() {
             o.note = None;
@@ -1121,34 +1143,35 @@ impl App {
         let dpi = o.canvas.dpi;
         let s = |v| scale(v, dpi);
         let (l, t0) = (o.screen.l, o.screen.t);
+        let left = |r, pad| l + rename::field_left(r, pad, dpi, v.direction);
         match o.focus {
             Focus::Space => {
                 let id = o.space().id;
                 if let (Some(r), Some(id)) = (v.tiles[o.at], local::screen_space(id)) {
                     let name = self.local_name(id);
-                    return self.open_field(rename::Named::Local(id), (l + r.l, t0 + r.b - s(28)), dpi, &name);
+                    return self.open_field(rename::Named::Local(id), (left(r, 0), t0 + r.b - s(28)), dpi, &name);
                 }
                 let name = self.layout.iter().flat_map(Layout::desktops).find(|d| d.id == id).map(|d| d.name.clone());
                 if let (Some(r), Some(name)) = (v.tiles[o.at], name) {
-                    let at = (l + r.l, t0 + r.b - s(28));
+                    let at = (left(r, 0), t0 + r.b - s(28));
                     self.open_field(rename::Named::Space(id), at, dpi, &name);
                 }
             }
             Focus::Card(c, t) if w.is_some() => {
-                let Some((w, r)) = w.zip(v.grid.place(c, o.first_row)) else { return };
+                let Some((w, r)) = w.zip(v.card(c, o.first_row)) else { return };
                 let chip = v.chips(o, c, r).into_iter().find(|x| x.0 == t).map_or(r, |x| x.1);
                 if let Some(name) =
                     self.reg.get(w).filter(|_| self.group_of(w).is_some()).map(|m| m.called().to_owned())
                 {
-                    self.open_field(rename::Named::Tab(w), (l + chip.l, t0 + (chip.t + chip.b) / 2), dpi, &name);
+                    self.open_field(rename::Named::Tab(w), (left(chip, 0), t0 + (chip.t + chip.b) / 2), dpi, &name);
                 }
             }
             Focus::Card(c, _) => {
-                let place = v.grid.place(c, o.first_row).zip(o.space().cards[c].gid);
+                let place = v.card(c, o.first_row).zip(o.space().cards[c].gid);
                 if let Some((r, gid)) = place
                     && let Some(g) = self.index(gid)
                 {
-                    let (at, name) = ((l + r.l + s(6), t0 + r.t + s(20)), self.groups[g].name.clone());
+                    let (at, name) = ((left(r, s(6)), t0 + r.t + s(20)), self.groups[g].name.clone());
                     self.open_field(rename::Named::Group(gid), at, dpi, &name);
                 }
             }

@@ -33,6 +33,8 @@ pub enum Tell {
         back: bool,
     },
     Go(Go),
+    /// Resolve physical arrows on the UI thread, outside the keyboard hook.
+    Arrow(Arrow),
     /// Goes to this tab of the group, from 1.
     Tab(u8),
     /// The other Spaces too, or not.
@@ -40,6 +42,22 @@ pub enum Tell {
     /// Goes to what is chosen.
     Accept,
     Cancel,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Arrow {
+    Left,
+    Right,
+}
+
+impl Arrow {
+    pub(crate) fn go(self, dir: crate::model::text::Direction) -> Go {
+        use crate::model::text::Direction::*;
+        match (self, dir) {
+            (Self::Right, Ltr) | (Self::Left, Rtl) => Go::Next,
+            _ => Go::Previous,
+        }
+    }
 }
 
 /// What becomes of a key.
@@ -62,8 +80,8 @@ pub struct Watch {
 pub fn meaning(p: Press) -> Option<Tell> {
     Some(match p.key {
         TAB if p.shift => Tell::Go(Go::Previous),
-        TAB | 0x27 => Tell::Go(Go::Next),
-        0x25 => Tell::Go(Go::Previous),
+        TAB => Tell::Go(Go::Next),
+        0x25 | 0x27 => Tell::Arrow(if p.key == 0x27 { Arrow::Right } else { Arrow::Left }),
         0x26 => Tell::Go(Go::Up),
         0x28 => Tell::Go(Go::Down),
         0x24 => Tell::Go(Go::First),
@@ -209,10 +227,31 @@ mod tests {
     }
 
     #[test]
+    fn rtl_reverses_arrows_but_preserves_tab_and_number_order() {
+        use crate::model::text::Direction::*;
+        let resolve = |p, dir| match meaning(p).unwrap() {
+            Tell::Arrow(a) => Tell::Go(a.go(dir)),
+            other => other,
+        };
+        for (key, ltr, rtl) in [
+            (0x25, Go::Previous, Go::Next),
+            (0x27, Go::Next, Go::Previous),
+            (TAB, Go::Next, Go::Next),
+            (0x28, Go::Down, Go::Down),
+        ] {
+            let t = down(key);
+            assert_eq!(resolve(t, Ltr), Tell::Go(ltr));
+            assert_eq!(resolve(t, Rtl), Tell::Go(rtl));
+        }
+        assert_eq!(resolve(shift(down(TAB)), Rtl), Tell::Go(Go::Previous));
+        assert_eq!(resolve(down(0x33), Rtl), Tell::Tab(3));
+    }
+
+    #[test]
     fn a_digit_goes_to_a_tab_and_arrows_move() {
         let got = play(&[down(TAB), down(0x28), down(0x27), down(0x33)]);
         let tells: Vec<Option<Tell>> = got.iter().map(|g| g.1).collect();
-        let want = [Tell::Open { back: false }, Tell::Go(Go::Down), Tell::Go(Go::Next), Tell::Tab(3)];
+        let want = [Tell::Open { back: false }, Tell::Go(Go::Down), Tell::Arrow(Arrow::Right), Tell::Tab(3)];
         assert_eq!(tells, want.map(Some));
         assert!(got.iter().all(|g| g.0));
     }
