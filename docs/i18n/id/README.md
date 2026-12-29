@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@ Tab lintas aplikasi, tampilan terbagi, Mission Control, dan ruang tersendiri unt
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · Bahasa Indonesia · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Demo menyeret terminal ke grup agar menjadi tab, menampilkan dua tab berdampingan, menyeret jendela ke ruang lain di Mission Control, beralih ruang secara terpisah di dua layar, memutar video layar penuh di ruang tersendiri, dan memulihkan ruang kerja dari palet perintah](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*TabSpace berjalan di dua layar dengan kecepatan sebenarnya. [Tonton videonya](../../images/tabspace.mp4).*
+*Presentasi animasi dengan suara. [Lihat program aslinya, direkam di dua layar](../../images/tabspace.mp4).*
 
 Sepuluh jendela terbuka, tetapi yang di depan selalu saja jendela yang salah. TabSpace menyatukan jendela yang sering Anda gunakan bersama dalam satu bilah tab, **meski berasal dari aplikasi yang berbeda**. Anda bisa memindahkan editor, terminal, dan dokumentasinya sekaligus, mengubah ukurannya bersama-sama, atau membawanya ke ruang lain. Cari jendela berdasarkan nama atau lihat semuanya di satu layar.
 

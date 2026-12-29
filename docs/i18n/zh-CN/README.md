@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 徽标" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · 简体中文 · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![演示：将终端拖入窗口组作为标签页，左右并排显示两个标签页，在 Mission Control 中将窗口拖到其他空间，在两个屏幕上分别切换空间，让全屏视频保留在专属空间中，最后从命令面板还原已保存的工作方案。](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*在两个屏幕上以实际速度运行的 TabSpace。[观看视频](../../images/tabspace.mp4)。*
+*带声音的动画介绍。[观看在两个屏幕上录制的真实程序](../../images/tabspace.mp4)。*
 
 开了十个窗口，最上面的却总不是你想要的那个。TabSpace 能把相关窗口放在同一条标签栏下，**即使它们来自不同应用**。编辑器、终端和文档可以一起移动、调整大小和切换空间。你既可以按名称查找其中一个窗口，也可以在一个屏幕上查看全部内容。
 

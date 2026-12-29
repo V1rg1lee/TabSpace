@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo de TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@ Pestañas de distintas aplicaciones, vista dividida, Mission Control y Espacios 
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · Español · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Demostración en la que un terminal se convierte en pestaña al soltarlo en un grupo, se ven dos pestañas en paralelo, se mueve una ventana a otro Espacio desde Mission Control, cada pantalla cambia de Espacio por separado, un vídeo a pantalla completa conserva su propio Espacio y se restaura un perfil de trabajo desde la paleta de comandos](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*TabSpace en funcionamiento en dos pantallas, a velocidad real. [Ver en vídeo](../../images/tabspace.mp4).*
+*Presentación animada, con sonido. [Ver el programa real, grabado en dos pantallas](../../images/tabspace.mp4).*
 
 Diez ventanas abiertas y siempre tienes delante la que no necesitas. TabSpace reúne las ventanas relacionadas en una sola barra de pestañas, **aunque sean de aplicaciones distintas**. Puedes mover el editor, el terminal y la documentación en bloque, cambiar su tamaño o llevarlos juntos a otro Espacio. Encuentra cualquier ventana por su nombre o échales un vistazo a todas en una sola pantalla.
 

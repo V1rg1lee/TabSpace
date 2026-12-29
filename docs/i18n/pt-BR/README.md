@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo do TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@ Guias de vários aplicativos, exibição dividida, Mission Control e Espaços po
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · Português (Brasil) · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Demonstração de um terminal que vira guia ao ser solto em um grupo, duas guias lado a lado, uma janela arrastada para outro Espaço no Mission Control, dois monitores mudando de Espaço separadamente, um vídeo em tela cheia com Espaço próprio e um perfil de trabalho restaurado pela paleta de comandos](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*O programa em uso em dois monitores, em velocidade real. [Assista ao vídeo](../../images/tabspace.mp4).*
+*Apresentação animada, com som. [Veja o programa real, gravado em dois monitores](../../images/tabspace.mp4).*
 
 Dez janelas abertas e a que você precisa nunca está na frente. O TabSpace reúne as janelas relacionadas em uma barra de guias, **mesmo que sejam de aplicativos diferentes**. Você pode mover o editor, o terminal e a documentação juntos, redimensionar o conjunto ou levá-lo para outro Espaço. Depois, basta procurar uma janela pelo nome ou ver tudo em uma só tela.
 

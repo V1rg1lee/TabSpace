@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · 한국어 · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![터미널을 그룹에 놓아 탭으로 만들고 두 탭을 나란히 표시하는 모습, Mission Control에서 창을 다른 공간으로 옮기고 모니터 두 대의 공간을 따로 전환하고 전체 화면 동영상을 전용 공간에 둔 뒤 명령 팔레트에서 저장한 작업 프로필을 복원하는 모습](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*모니터 두 대에서 실제 프로그램을 실행 속도 그대로 녹화했습니다. [동영상으로 보기](../../images/tabspace.mp4)*
+*소리가 있는 소개 애니메이션입니다. [모니터 두 대에서 녹화한 실제 프로그램 보기](../../images/tabspace.mp4)*
 
 창은 열 개나 열려 있는데 정작 필요한 창은 늘 뒤에 숨어 있나요? TabSpace로 **서로 다른 앱의 창도** 하나의 탭 표시줄에 모을 수 있습니다. 편집기와 터미널, 참고 문서를 함께 옮기고 크기를 조절하거나 다른 공간으로 보낼 수 있습니다. 창 이름으로 검색하거나 한 화면에서 전체를 둘러보세요.
 

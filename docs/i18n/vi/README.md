@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Biểu trưng TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@ Gộp các ứng dụng thành thẻ, chia ô, dùng Mission Control và tạo k
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · Tiếng Việt · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Minh họa cách thả cửa sổ dòng lệnh vào nhóm để tạo thẻ, xếp hai thẻ cạnh nhau, kéo cửa sổ sang không gian khác trong Mission Control, chuyển không gian độc lập trên hai màn hình, dành riêng một không gian cho video toàn màn hình và khôi phục vùng làm việc từ bảng lệnh](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*TabSpace chạy thực tế trên hai màn hình, ở tốc độ gốc. [Xem video](../../images/tabspace.mp4).*
+*Phần giới thiệu bằng hoạt hình, có âm thanh. [Xem chương trình thật, quay trên hai màn hình](../../images/tabspace.mp4).*
 
 Mở mười cửa sổ mà cửa sổ cần dùng lại luôn bị che khuất? TabSpace gom các cửa sổ bạn hay dùng cùng nhau vào một thanh thẻ, **kể cả khi chúng thuộc các ứng dụng khác nhau**. Bạn có thể di chuyển, đổi kích thước và chuyển cả trình soạn thảo, cửa sổ dòng lệnh và tài liệu hướng dẫn sang không gian khác cùng lúc. Tìm từng cửa sổ theo tên hoặc xem tất cả trên một màn hình.
 

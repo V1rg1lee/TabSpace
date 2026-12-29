@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Логотип TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · Українська · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Демонстрація. Термінал стає вкладкою групи, дві вкладки видно поруч, вікно перетягують до іншого простору в Mission Control, на двох екранах незалежно перемикають простори, повноекранне відео має власний простір, а збережене робоче середовище відновлюють з палітри команд](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*Запис роботи програми на двох екранах без прискорення. [Переглянути відео](../../images/tabspace.mp4).*
+*Анімована презентація зі звуком. [Переглянути запис справжньої програми на двох екранах](../../images/tabspace.mp4).*
 
 Відкрито десять вікон, а на передньому плані завжди не те, що треба. TabSpace об’єднує пов’язані вікна під однією панеллю, **навіть якщо це різні програми**. Редактор, термінал і документацію можна разом переміщувати, змінювати їхній розмір і переносити до іншого простору. Кожне вікно легко знайти за назвою або побачити всі на одному екрані.
 

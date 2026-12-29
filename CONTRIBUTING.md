@@ -59,7 +59,10 @@ To change an English text, keep its key: [the translations are told by themselve
 
 `cargo test --test locales` checks the links between documents, their headings, and that each new document is in the [list of what is translated](docs/i18n/MANIFEST.md) or not.
 
-The animation of the README is a recording, never a montage of still pictures, and shows invented content only. On a computer with VS Code and Git for Windows, from an ordinary terminal:
+The film at the top of the README is a drawn illustration, attached to GitHub: its address is alone on its line, without which it is not played. It is made outside of this repository, and
+its caption says that it is animated.
+
+The recording linked under it, `docs/images/tabspace.mp4`, shows the real program: never a montage of still pictures, and invented content only. On a computer with VS Code and Git for Windows, from an ordinary terminal:
 
 1. `tests\real-apps.ps1 -demo` opens the applications, each with an empty profile, on the content of `tests\demo-content.ps1`, and gives `BENCH_WINDOWS`. The video of the film is drawn
    there by `tests\demo-video.cs`: nothing is downloaded;

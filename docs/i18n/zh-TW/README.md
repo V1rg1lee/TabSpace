@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · 繁體中文 · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![操作示範：將終端機拖放到群組中變成分頁、左右並排顯示兩個分頁、在 Mission Control 將視窗拖到另一個空間、讓兩個螢幕各自切換空間、將全螢幕影片保留在專屬空間，以及從命令選擇區還原已儲存的工作設定檔](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*在雙螢幕上實際操作，原速播放。[觀看影片](../../images/tabspace.mp4)。*
+*有聲動畫介紹。[觀看在雙螢幕上錄製的實際程式](../../images/tabspace.mp4)。*
 
 開了十個視窗，想用的那個卻總是被擋住。TabSpace 能把相關的視窗放到同一個分頁列，**即使來自不同的應用程式也可以**。編輯器、終端機和說明文件可以一起移動、調整大小、切換空間。您可以依名稱找到任一視窗，也可以在同一個畫面上一覽全貌。
 

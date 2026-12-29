@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 4128d425d43a. The English page prevails. -->
+<!-- Translation of README.md, version 3fc20c75845d. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-Logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -24,9 +24,9 @@ App-übergreifende Tabs, geteilte Ansicht, Mission Control und eigene Räume fü
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · Deutsch · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a></p>
 <!-- end of the languages -->
 
-![Vorführung mit einem Terminal, das beim Ablegen auf einer Gruppe zum Tab wird, zwei Tabs nebeneinander, einem Raumwechsel per Ziehen in Mission Control, unabhängigen Raumwechseln auf zwei Bildschirmen, einem Vollbildvideo mit eigenem Raum und der Wiederherstellung eines Arbeitsprofils über die Befehlspalette](../../images/tabspace.gif)
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
-*TabSpace auf zwei Bildschirmen in Originalgeschwindigkeit. [Als Video ansehen](../../images/tabspace.mp4).*
+*Animierte Vorstellung mit Ton. [Das echte Programm ansehen, aufgenommen auf zwei Bildschirmen](../../images/tabspace.mp4).*
 
 Zehn Fenster offen und immer das falsche im Vordergrund? TabSpace bündelt verwandte Fenster unter einer Tableiste, **auch wenn sie zu verschiedenen Apps gehören**. Editor, Terminal und Dokumentation lassen sich gemeinsam verschieben, in der Größe ändern oder in einen anderen Raum bringen. Sie finden jedes Fenster über seinen Namen oder sehen auf einem Bildschirm alles im Überblick.
 
