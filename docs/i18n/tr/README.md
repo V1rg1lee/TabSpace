@@ -20,7 +20,7 @@ Farklı uygulamalardan sekmeler, bölünmüş görünüm, Mission Control ve her
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · Türkçe</p>
+<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · Türkçe · <a href="../it/README.md">Italiano</a></p>
 <!-- end of the languages -->
 
 ![Gösterim: Gruba bırakılan terminal sekmeye dönüşüyor, iki sekme yan yana gösteriliyor, Mission Control üzerinden bir pencere başka alana taşınıyor, iki ekranda bağımsız olarak alan değiştiriliyor, tam ekran video kendi alanında kalıyor ve kayıtlı bir çalışma profili komut paletinden geri yükleniyor](../../images/tabspace.gif)

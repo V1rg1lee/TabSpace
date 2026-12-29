@@ -20,7 +20,7 @@ App-übergreifende Tabs, geteilte Ansicht, Mission Control und eigene Räume fü
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · Deutsch · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a></p>
+<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · Deutsch · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a></p>
 <!-- end of the languages -->
 
 ![Vorführung mit einem Terminal, das beim Ablegen auf einer Gruppe zum Tab wird, zwei Tabs nebeneinander, einem Raumwechsel per Ziehen in Mission Control, unabhängigen Raumwechseln auf zwei Bildschirmen, einem Vollbildvideo mit eigenem Raum und der Wiederherstellung eines Arbeitsprofils über die Befehlspalette](../../images/tabspace.gif)

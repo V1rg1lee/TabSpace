@@ -7,6 +7,7 @@
 - Russian is available in the interface, the installer and the six introductory guides.
 - Polish is available in the interface, the installer and the six introductory guides.
 - Turkish is available in the interface, the installer and the six introductory guides.
+- Italian is available in the interface, the installer and the six introductory guides.
 
 ## 0.6.1-alpha.1 (28 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1))
 

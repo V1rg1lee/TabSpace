@@ -369,3 +369,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | Kenar |
 | Draft | Taslak |
 | Complete | Tamamlandı |
+
+## Italian (it)
+
+| English | Italiano |
+|---|---|
+| Space | Spazio |
+| Workspace | Area di lavoro |
+| Group | Gruppo |
+| Tab | Scheda |
+| Bar | Barra delle schede |
+| Split view | Vista divisa |
+| Pane | Riquadro |
+| Layout | Disposizione |
+| Command palette | Tavolozza dei comandi |
+| Command | Comando |
+| Switcher | Selettore |
+| Preview | Anteprima |
+| Rule | Regola |
+| Restore | Ripristina |
+| Guardian | Processo di sorveglianza |
+| Independent Spaces | Spazi indipendenti |
+| Spaces of the screens | Spazi degli schermi |
+| Pin | Fissa |
+| Hidden bar | Barra nascosta |
+| Hot corner | Angolo attivo |
+| Edge | Bordo |
+| Draft | Bozza |
+| Complete | Completa |
