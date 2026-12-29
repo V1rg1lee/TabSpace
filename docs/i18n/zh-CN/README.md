@@ -20,7 +20,7 @@
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · 简体中文 · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a></p>
+<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · 简体中文 · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a></p>
 <!-- end of the languages -->
 
 ![演示：将终端拖入窗口组作为标签页，左右并排显示两个标签页，在 Mission Control 中将窗口拖到其他空间，在两个屏幕上分别切换空间，让全屏视频保留在专属空间中，最后从命令面板还原已保存的工作方案。](../../images/tabspace.gif)

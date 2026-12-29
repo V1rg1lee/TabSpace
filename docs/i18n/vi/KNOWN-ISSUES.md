@@ -1,0 +1,41 @@
+<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
+# Các sự cố đã biết của phiên bản 0.6.1-alpha.1
+
+Bản alpha này có ít người dùng và mới được thử trên **một máy tính** (Windows 11 bản dựng 26300, hai màn hình ở 120 và 96 dpi). Hãy nhớ [cách thoát](RECOVERY.md) và lưu công việc như thường lệ.
+
+## Những vấn đề có thể gặp
+
+|  |  |
+|---|---|
+| Chương trình chưa có chữ ký số | Trình cài đặt và TabSpace đều chưa có chứng chỉ. SmartScreen có thể cảnh báo ở lần chạy đầu tiên và tính năng Kiểm soát ứng dụng thông minh có thể chặn cả hai |
+| Ứng dụng chạy với quyền quản trị viên | Windows không cho phép TabSpace di chuyển cửa sổ của các ứng dụng này nên TabSpace bỏ qua chúng |
+| Trình cài đặt | Đã kiểm thử tự động trên máy của GitHub (Windows Server 2025, một màn hình) và có một người thử thủ công trên Windows 11 |
+| Windows 10, ARM và các bản dựng Windows 11 khác | Chưa thử |
+| Khởi động lại Windows thực tế rồi tạo lại nhóm | Chưa thử |
+| Windows cập nhật | Việc chuyển nhóm sang không gian khác phụ thuộc vào các thành phần Windows chưa có tài liệu công khai. Nếu các thành phần này thay đổi, việc chuyển nhóm sẽ ngừng hoạt động nhưng các thẻ vẫn dùng được |
+| TabSpace và tiến trình giám sát dừng cùng lúc | Cửa sổ có thể nằm ngoài màn hình cho đến khi bạn chạy `restore-windows.cmd` hoặc khởi động lại TabSpace |
+| Ngay sau khi mở menu Start | Nếu bạn bấm vào thẻ trong vòng một phần mười giây, menu có thể nhận cú bấm đó |
+| Nhấn `Win+→` ngay sau `Win+←` với một nhóm | Đôi khi nhóm vẫn ở bên trái. Đã gặp khi kiểm thử, chưa rõ nguyên nhân. Hãy nhấn lại tổ hợp phím |
+| Mở ứng dụng trong nhóm bằng `+` | Trong một lần kiểm thử, cửa sổ đã mở bên ngoài nhóm. Chưa rõ nguyên nhân |
+| Thanh thẻ hiện chậm 0,2 giây | Chỉ gặp một lần, chưa rõ nguyên nhân |
+| Đổi nhanh kích thước trong chế độ chia bốn ô | Nền thoáng hiện gần các đường phân cách. Ứng dụng cập nhật hình ảnh chậm có thể hiện vùng trống |
+| Trò chơi toàn màn hình | TabSpace bỏ qua. Chưa thử với trò chơi có cơ chế chống gian lận |
+| Trình duyệt toàn màn hình có không gian riêng | Chưa thử với Chrome, Edge hay Firefox. Đã thử với video trong VS Code |
+| Trình tường thuật và các trình đọc màn hình khác | Thanh thẻ được đọc thành một đoạn văn bản duy nhất. Trong Mission Control, chỉ mục được chọn mới được đọc |
+
+## Tính năng mặc định tắt
+
+Các tính năng sau thay đổi cách Windows hoạt động hoặc chưa được thử nhiều. Chúng chỉ hoạt động khi bạn bật và [từng tính năng đều có cách tắt](RECOVERY.md#cách-trả-lại-quyền-điều-khiển-cho-windows).
+
+- **Không gian theo màn hình** và **không gian riêng cho ứng dụng toàn màn hình** là các tính năng thử nghiệm. Windows không có sẵn các tính năng này nên TabSpace mô phỏng bằng cách đưa cửa sổ ra ngoài màn hình. Thanh tác vụ và Alt+Tab của Windows vẫn liệt kê mọi cửa sổ. Mới chỉ mô phỏng việc ngắt kết nối màn hình, chưa thử rút cáp thực tế.
+- **Máy ảo** được nhận diện theo tên chương trình. **Chưa thử trên máy ảo thực tế dùng VirtualBox, VMware, Hyper-V hay trong phiên làm việc từ xa thực tế.**
+- **Alt+Tab** do TabSpace xử lý và **mỗi nhóm một nút** trên thanh tác vụ.
+- Góc, cạnh, cử chỉ, quy tắc tự động và khởi động cùng Windows.
+
+## Ngôn ngữ
+
+Phiên bản 0.6.1-alpha.1 có tiếng Anh và chín bản dịch gồm tiếng Pháp, tiếng Trung giản thể và phồn thể, tiếng Nhật, tiếng Đức, tiếng Tây Ban Nha, tiếng Bồ Đào Nha (Brazil), tiếng Hàn và tiếng Hà Lan. Các bản dịch đã được kiểm tra tự động và xem trên một máy tính nhưng **chưa có người bản ngữ nào đọc lại**. [Rất mong bạn góp ý chỉnh sửa](../../../TRANSLATING.md). Tên phím vẫn bằng tiếng Anh. Với ngôn ngữ viết từ phải sang trái, bố cục giao diện sẽ không tự đảo chiều.
+
+## Xem thêm
+
+[Khả năng tương thích theo ứng dụng](../../COMPATIBILITY.md) · [Trạng thái và ưu tiên](../../STATUS.md) · [Số liệu đo](../../BENCHMARKS.md)

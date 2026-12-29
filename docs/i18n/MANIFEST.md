@@ -61,6 +61,7 @@ capitals included.
 | Polish | `pl polish Polski` | only 1 is singular, 22–24 differ from 12–14 |
 | Turkish | `tr one Türkçe` | dotted and dotless I, suffixes after names and numbers |
 | Italian | `it one Italiano` | articles, gender agreement and long labels |
+| Vietnamese | `vi same Tiếng Việt` | diacritics and short labels |
 
 A language is announced, in the README or elsewhere, only once its first eight files are there and complete.
 

@@ -397,3 +397,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | Bordo |
 | Draft | Bozza |
 | Complete | Completa |
+
+## Vietnamese (vi)
+
+| English | Tiếng Việt |
+|---|---|
+| Space | Không gian |
+| Workspace | Vùng làm việc |
+| Group | Nhóm |
+| Tab | Thẻ |
+| Bar | Thanh thẻ |
+| Split view | Chế độ chia ô |
+| Pane | Ô |
+| Layout | Bố cục |
+| Command palette | Bảng lệnh |
+| Command | Lệnh |
+| Switcher | Bộ chuyển đổi |
+| Preview | Xem trước |
+| Rule | Quy tắc |
+| Restore | Khôi phục |
+| Guardian | Tiến trình giám sát |
+| Independent Spaces | Không gian độc lập |
+| Spaces of the screens | Không gian theo màn hình |
+| Pin | Ghim |
+| Hidden bar | Thanh thẻ ẩn |
+| Hot corner | Góc nóng |
+| Edge | Cạnh |
+| Draft | Bản nháp |
+| Complete | Hoàn tất |
