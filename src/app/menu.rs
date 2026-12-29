@@ -120,7 +120,7 @@ fn popup_direction_keeps_physical_sides_and_shortcuts() {
     assert_eq!(popup(Ltr, None), 0);
     assert_eq!(popup(Rtl, Some(Side::Left)), TPM_LAYOUTRTL);
     assert_eq!(popup(Rtl, Some(Side::Right)), TPM_LAYOUTRTL | TPM_RIGHTALIGN);
-    assert_eq!(menu_label("فتح\tCtrl+1", Rtl), "فتح\t\u{2066}Ctrl+1\u{2069}");
+    assert_eq!(menu_label("فتح\tCtrl+1", Rtl), "فتح\t\u{200f}\u{202a}Ctrl+1\u{202c}\u{200f}");
     assert_eq!(menu_label("Open\tCtrl+1", Ltr), "Open\tCtrl+1");
     assert_eq!(menu_label("فتح", Rtl), "فتح");
 }

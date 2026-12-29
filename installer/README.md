@@ -44,7 +44,7 @@ Another version of Inno Setup is refused. To change it: read its history, change
 
 Inno Setup handles [control placement and reading order](https://jrsoftware.org/ishelp/topic_langoptionssection.htm) from the installer's language. The preset and application language pages use native option lists. Leave their logical order unchanged. The application language does not control wizard direction.
 
-Only display copies receive Unicode isolates. The language page and review share the same label, while settings use the original language code. The directory edit, executable checks and startup command comparisons always use the original values. The uninstaller can ask about recovery before its progress form exists, so `InstallerRTL` checks the active language there. Extend that check for any future RTL language beyond Arabic.
+Only display copies receive the marks of a direction (U+202A to U+202C, U+200F). Windows draws the isolates of Unicode as boxes. The language page and review share the same label, while settings use the original language code. The directory edit, executable checks and startup command comparisons always use the original values. The uninstaller can ask about recovery before its progress form exists, so `InstallerRTL` checks the active language there. Extend that check for any future RTL language beyond Arabic.
 
 ## Tests
 

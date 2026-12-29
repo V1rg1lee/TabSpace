@@ -210,19 +210,31 @@ begin
     Result := WizardForm.RightToLeft;
 end;
 
-{ Only display copies receive Unicode isolates. Keep commands, paths and settings raw.
-  A value from the registry cannot close its own isolate or start another paragraph. }
+{ Only display copies receive the marks of a direction. The isolates of Unicode are not used: Windows draws them as boxes
+  in these labels. Keep commands, paths and settings raw.
+  A value from the registry cannot close its own run or start another paragraph. }
 function Isolated(const Value: String; FirstStrong: Boolean): String;
 var
   I, N: Integer;
-  C: Char;
+  C, Mark: Char;
+  Found: Boolean;
 begin
   Result := Value;
   if (Value = '') or not InstallerRTL then
     exit;
   N := 0;
+  Mark := #$202A;
+  Found := not FirstStrong;
   for I := 1 to Length(Value) do begin
     C := Value[I];
+    if not Found then
+      case Ord(C) of
+        $0041..$005A, $0061..$007A, $00C0..$058F, $0900..$1FFF, $3040..$D7FF: Found := True;
+        $05D0..$08FF, $FB1D..$FDFF, $FE70..$FEFE: begin
+          Found := True;
+          Mark := #$202B;
+        end;
+      end;
     case Ord(C) of
       $061C, $200E, $200F, $202A..$202E, $2066..$206F: continue;
       0..31, $007F..$009F, $2028, $2029: C := ' ';
@@ -231,10 +243,7 @@ begin
     Result[N] := C;
   end;
   SetLength(Result, N);
-  if FirstStrong then
-    Result := #$2068 + Result + #$2069
-  else
-    Result := #$2066 + Result + #$2069;
+  Result := #$200F + Mark + Result + #$202C + #$200F;
 end;
 
 function DisplayPath(const Value: String): String;
@@ -251,7 +260,7 @@ function InterfaceCaption(const Caption: String): String;
 begin
   Result := Caption;
   { The task page can be revisited, and its captions reused in the summary. }
-  if InstallerRTL and (Pos(#$2066, Caption) = 0) then begin
+  if InstallerRTL and (Pos(#$202A, Caption) = 0) then begin
     StringChangeEx(Result, 'Ctrl+Alt+Shift+Q', Isolated('Ctrl+Alt+Shift+Q', False), True);
     StringChangeEx(Result, 'TabSpace', Isolated('TabSpace', False), True);
     StringChangeEx(Result, 'Alt+Tab', Isolated('Alt+Tab', False), True);
@@ -280,8 +289,9 @@ var
 begin
   Plain := Issue;
   if InstallerRTL then begin
-    StringChangeEx(Plain, #$2066, '', True);
-    StringChangeEx(Plain, #$2069, '', True);
+    StringChangeEx(Plain, #$202A, '', True);
+    StringChangeEx(Plain, #$202C, '', True);
+    StringChangeEx(Plain, #$200F, '', True);
   end;
   Log(Prefix + Plain);
 end;
@@ -379,7 +389,7 @@ begin
   if (CurPageID = wpSelectTasks) and InstallerRTL then
     for I := 0 to WizardForm.TasksList.Items.Count - 1 do begin
       Caption := WizardForm.TasksList.ItemCaption[I];
-      if Pos(#$2066, Caption) = 0 then
+      if Pos(#$202A, Caption) = 0 then
         WizardForm.TasksList.ItemCaption[I] := InterfaceCaption(Caption);
     end;
   { Only when the choice changed: what was ticked by hand is kept when going back and forth. }
