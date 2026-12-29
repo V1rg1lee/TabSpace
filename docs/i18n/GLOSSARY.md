@@ -313,3 +313,31 @@ One section for each language, once it exists: Space, Workspace, Group, Tab, Spl
 | Edge | край |
 | Draft | черновик |
 | Complete | готово |
+
+## Polish (pl)
+
+| English | Polski |
+|---|---|
+| Space | przestrzeń |
+| Workspace | profil pracy |
+| Group | grupa |
+| Tab | karta |
+| Bar | pasek kart |
+| Split view | widok podzielony |
+| Pane | okienko |
+| Layout | układ |
+| Command palette | paleta poleceń |
+| Command | polecenie |
+| Switcher | przełącznik |
+| Preview | podgląd |
+| Rule | reguła |
+| Restore | przywróć |
+| Guardian | proces nadzorujący |
+| Independent Spaces | niezależne przestrzenie |
+| Spaces of the screens | przestrzenie ekranów |
+| Pin | przypnij |
+| Hidden bar | ukryty pasek kart |
+| Hot corner | aktywny narożnik |
+| Edge | krawędź |
+| Draft | wersja robocza |
+| Complete | ukończono |

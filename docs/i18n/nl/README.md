@@ -20,7 +20,7 @@ Tabbladen voor verschillende apps, gesplitste weergave, Mission Control en Ruimt
 </p>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
-<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · Nederlands · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a></p>
+<p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · Nederlands · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a></p>
 <!-- end of the languages -->
 
 ![Demonstratie van een terminal die als tabblad aan een groep wordt toegevoegd, twee tabbladen naast elkaar, een venster dat in Mission Control naar een andere Ruimte verhuist, twee schermen die afzonderlijk van Ruimte wisselen, een video op volledig scherm met een eigen Ruimte en een werkprofiel dat vanuit het opdrachtpalet wordt hersteld](../../images/tabspace.gif)
