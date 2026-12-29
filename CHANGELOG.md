@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.6.1-alpha.2 (30 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.2))
+
+### Names
+
+- The name of a group, a tab, a Space or a workspace is edited in its place, in the colors around it, without a frame of its own. The tabs move while the name of their group is typed.
 
 ### Languages
 
@@ -15,6 +19,8 @@
 - Hindi is available in the interface, the installer and the six introductory guides.
 - Czech is available in the interface, the installer and the six introductory guides.
 - Arabic is available in the interface, the installer and the six introductory guides. Arabic uses right-to-left layout and six plural forms.
+- In Arabic, the interface and the installer go from right to left: bars, menus, pages, palette, Mission Control, switcher. The arrow keys follow what is seen; moving a window to the left still moves it to the left.
+- Names, paths and keys inside an Arabic sentence keep their own direction.
 
 ## 0.6.1-alpha.1 (28 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1))
 

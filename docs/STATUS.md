@@ -258,7 +258,7 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | Answers with `--json` | the same in every language, verified on a list and a refusal |
 | Texts longer than English, other alphabets | ten pages and the palette looked at, nothing out of the window (`language-long`) |
 | Nine translations: French, Simplified and Traditional Chinese, Japanese, German, Spanish, Brazilian Portuguese, Korean, Dutch | complete, and nothing behind English. **On the screen**: every page, the menus, the palette, the switcher and Mission Control looked at for each (`language-real`), and the wizard of the installer. **The words**: compared with English, **not read by native speakers**. The messages of a recovery and of the command line were not looked at on a screen |
-| Languages from right to left | not mirrored, not tried |
+| Languages from right to left | mirrored for Arabic, looked at on test windows (`language-real`): bar, renaming, menus, palette, switcher, Mission Control, pages. An Arabic keyboard, a reader of Arabic and the installer on screen: **not verified** |
 
 ## Items to handle, by priority
 

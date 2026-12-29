@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# Bekannte Probleme in 0.6.1-alpha.1
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# Bekannte Probleme in 0.6.1-alpha.2
 
 Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem Computer** getestet (Windows 11 Build 26300, zwei Bildschirme mit 120 und 96 dpi). Merken Sie sich die [Schritte zur Wiederherstellung](RECOVERY.md) und speichern Sie Ihre Arbeit wie gewohnt.
 
@@ -34,7 +34,7 @@ Diese Funktionen ändern das Verhalten von Windows oder wurden weniger ausgiebig
 
 ## Sprachen
 
-Die Benutzeroberfläche gibt es auf Englisch und in neun Übersetzungen: Französisch, vereinfachtes und traditionelles Chinesisch, Japanisch, Deutsch, Spanisch, brasilianisches Portugiesisch, Koreanisch und Niederländisch. Programme haben sie geprüft, und ihre Darstellung wurde auf einem Computer angesehen. **Muttersprachler haben sie jedoch noch nicht gelesen.** [Korrekturen sind willkommen](../../../TRANSLATING.md). Tastennamen bleiben auf Englisch. Für Sprachen mit Schreibrichtung von rechts nach links wird die Anordnung nicht gespiegelt.
+Die Benutzeroberfläche gibt es auf Englisch und in zwanzig Übersetzungen. Programme haben sie geprüft, und ihre Darstellung wurde auf einem Computer angesehen. **Muttersprachler haben sie jedoch noch nicht gelesen.** [Korrekturen sind willkommen](../../../TRANSLATING.md). Tastennamen bleiben auf Englisch. Auf Arabisch ist die Oberfläche von rechts nach links angeordnet. Das wurde nur mit Testfenstern und ohne arabische Tastatur ausprobiert.
 
 ## Weitere Informationen
 

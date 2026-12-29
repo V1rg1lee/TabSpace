@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# Bekende problemen in 0.6.1-alpha.1
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# Bekende problemen in 0.6.1-alpha.2
 
 Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **één computer** (Windows 11 build 26300, twee schermen met 120 en 96 dpi). Onthoud [hoe je je vensters terughaalt](RECOVERY.md) en sla je werk zoals gewoonlijk op.
 
@@ -34,7 +34,7 @@ Deze functies veranderen hoe Windows werkt of zijn minder uitgebreid getest. Je 
 
 ## Talen
 
-De interface is er in het Engels en in negen vertalingen: Frans, vereenvoudigd en traditioneel Chinees, Japans, Duits, Spaans, Braziliaans Portugees, Koreaans en Nederlands. Programma’s hebben ze gecontroleerd en de weergave is op één computer bekeken, maar **ze zijn nog niet door moedertaalsprekers gelezen**. [Verbeteringen zijn welkom](../../../TRANSLATING.md). De namen van toetsen blijven Engels. Voor talen die van rechts naar links worden geschreven, wordt de indeling niet gespiegeld.
+De interface is er in het Engels en in twintig vertalingen. Programma's hebben ze gecontroleerd en ze zijn op één computer bekeken, maar **nog geen moedertaalspreker heeft ze gelezen**. [Verbeteringen zijn welkom](../../../TRANSLATING.md). De namen van de toetsen blijven Engels. In het Arabisch staat de interface van rechts naar links; dat is alleen met testvensters geprobeerd, zonder Arabisch toetsenbord.
 
 ## Meer informatie
 

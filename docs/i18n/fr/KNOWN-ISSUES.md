@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# Problèmes connus de la version 0.6.1-alpha.1
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# Problèmes connus de la version 0.6.1-alpha.2
 
 Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build 26300, deux écrans à 120 et 96 ppp) et compte peu d’utilisateurs. Gardez à l’esprit la [procédure de récupération](RECOVERY.md) et enregistrez votre travail comme d’habitude.
 
@@ -34,7 +34,7 @@ Ces fonctions modifient le comportement de Windows ou ont fait l’objet de moin
 
 ## Langues
 
-L’interface existe en anglais et en neuf traductions : français, chinois simplifié et traditionnel, japonais, allemand, espagnol, portugais du Brésil, coréen et néerlandais. Des programmes les ont vérifiées et leur affichage a été contrôlé sur un ordinateur, mais **aucune personne dont c’est la langue maternelle ne les a encore relues**. [Vos corrections sont les bienvenues](../../../TRANSLATING.md). Les noms des touches restent en anglais. La disposition ne s’inverse pas pour les langues qui s’écrivent de droite à gauche.
+L’interface existe en anglais et en vingt traductions. Des programmes les ont vérifiées et leur affichage a été contrôlé sur un ordinateur, mais **aucune personne dont c’est la langue maternelle ne les a encore relues**. [Vos corrections sont les bienvenues](../../../TRANSLATING.md). Les noms des touches restent en anglais. En arabe, l’interface est disposée de droite à gauche ; elle n’a été essayée qu’avec des fenêtres de test, sans clavier arabe.
 
 ## Pour en savoir plus
 

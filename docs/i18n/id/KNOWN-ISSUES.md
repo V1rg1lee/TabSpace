@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# Masalah yang diketahui di 0.6.1-alpha.1
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# Masalah yang diketahui di 0.6.1-alpha.2
 
 Versi alfa ini baru diuji di **satu komputer** (Windows 11 build 26300, dua layar dengan 120 dan 96 dpi) dan baru digunakan oleh beberapa orang. Ingat [cara keluar](RECOVERY.md) dan simpan pekerjaan Anda seperti biasa.
 
@@ -34,7 +34,7 @@ Fitur ini mengubah cara kerja Windows atau belum banyak diuji. Semuanya nonaktif
 
 ## Bahasa
 
-Versi 0.6.1-alpha.1 menyertakan bahasa Inggris dan sembilan terjemahan, yaitu bahasa Prancis, Mandarin (aksara sederhana dan tradisional), Jepang, Jerman, Spanyol, Portugis Brasil, Korea, dan Belanda. Terjemahan telah diperiksa secara otomatis dan dilihat di satu komputer, tetapi **belum ditinjau oleh penutur asli**. [Kami menyambut koreksi](../../../TRANSLATING.md). Nama tombol tetap dalam bahasa Inggris. Tata letak antarmuka tidak dibalik untuk bahasa yang ditulis dari kanan ke kiri.
+Antarmuka tersedia dalam bahasa Inggris dan dua puluh terjemahan. Terjemahan telah diperiksa secara otomatis dan dilihat di satu komputer, tetapi **belum ditinjau oleh penutur asli**. [Kami menyambut koreksi](../../../TRANSLATING.md). Nama tombol tetap dalam bahasa Inggris. Dalam bahasa Arab, antarmuka disusun dari kanan ke kiri; ini baru dicoba dengan jendela uji, tanpa papan ketik Arab.
 
 ## Selengkapnya
 

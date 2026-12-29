@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# Problemas conocidos de la versión 0.6.1-alpha.1
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# Problemas conocidos de la versión 0.6.1-alpha.2
 
 Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (Windows 11, compilación 26300, dos pantallas de 120 y 96 ppp). Recuerda [cómo recuperar las ventanas](RECOVERY.md) y guarda tu trabajo como de costumbre.
 
@@ -34,7 +34,7 @@ Estas funciones cambian el comportamiento de Windows o se han probado menos. Per
 
 ## Idiomas
 
-La interfaz está en inglés y tiene nueve traducciones: francés, chino simplificado y tradicional, japonés, alemán, español, portugués de Brasil, coreano y neerlandés. Se han comprobado con programas y se ha revisado su aspecto en un ordenador, pero **todavía no las ha leído ningún hablante nativo**. [Las correcciones son bienvenidas](../../../TRANSLATING.md). Los nombres de las teclas siguen en inglés. La distribución no se invierte en idiomas que se escriben de derecha a izquierda.
+La interfaz está en inglés y tiene veinte traducciones. Se han comprobado con programas y se ha revisado su aspecto en un ordenador, pero **todavía no las ha leído ningún hablante nativo**. [Las correcciones son bienvenidas](../../../TRANSLATING.md). Los nombres de las teclas siguen en inglés. En árabe, la interfaz se dispone de derecha a izquierda; solo se ha probado con ventanas de prueba, sin un teclado árabe.
 
 ## Más información
 

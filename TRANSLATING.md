@@ -247,7 +247,7 @@ programs. Someone must still look at the pictures. All need the [conditions of t
 
 ## Limits
 
-- **Languages written from right to left** can be loaded, and Windows draws their words correctly, but the interface is not mirrored: lists, buttons and arrows keep their English places. Not tried with a reader of such a language.
+- **Languages written from right to left**: the interface is mirrored for Arabic (`ar`). Names, paths and keys inside a sentence get invisible marks by themselves: write none in a translation. Another such language needs its code in `Direction` and in the installer. [What was tried](docs/i18n/ARABIC.md).
 - Other alphabets use the fonts that Windows chooses in place of Segoe UI. Chinese has its own, simplified or traditional.
   Seen with the nine translations, on a Windows in another language than Chinese, Japanese or Korean. Greek and Cyrillic: with invented texts only.
 - The language of Windows decides the texts of its own dialogs, such as the choice of a file.

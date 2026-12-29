@@ -86,9 +86,10 @@ No large function is added. The steps come one after the other, and 0.6.1 itself
 2. **0.6.1-alpha.0, ready for languages** (step inside the project, not published): every text in one file, languages added without compiling, a check for translators, guides that
    can be translated. [How](TRANSLATING.md).
 3. **0.6.1-alpha.1, first public alpha** ([published](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1) on 28 December 2026): an installer and a portable archive, a quick start, a recovery guide, known issues, notices of licenses. In English and nine other languages.
-4. **0.6.1**: after what the alphas teach.
+4. **0.6.1-alpha.2, more languages** (30 December 2026): eleven more languages, Arabic with an interface mirrored from right to left, and names edited in their place.
+5. **0.6.1**: after what the alphas teach.
 
-Left for later: an interface mirrored for languages written from right to left, names of keys in the language of the user, translations read by native speakers, more languages.
+Left for later: names of keys in the language of the user, translations read by native speakers, more languages.
 
 ## 0.7.0: Advanced Gestures, and the rest of Advanced Spaces
 

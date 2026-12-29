@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# Các sự cố đã biết của phiên bản 0.6.1-alpha.1
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# Các sự cố đã biết của phiên bản 0.6.1-alpha.2
 
 Bản alpha này có ít người dùng và mới được thử trên **một máy tính** (Windows 11 bản dựng 26300, hai màn hình ở 120 và 96 dpi). Hãy nhớ [cách thoát](RECOVERY.md) và lưu công việc như thường lệ.
 
@@ -34,7 +34,7 @@ Các tính năng sau thay đổi cách Windows hoạt động hoặc chưa đư�
 
 ## Ngôn ngữ
 
-Phiên bản 0.6.1-alpha.1 có tiếng Anh và chín bản dịch gồm tiếng Pháp, tiếng Trung giản thể và phồn thể, tiếng Nhật, tiếng Đức, tiếng Tây Ban Nha, tiếng Bồ Đào Nha (Brazil), tiếng Hàn và tiếng Hà Lan. Các bản dịch đã được kiểm tra tự động và xem trên một máy tính nhưng **chưa có người bản ngữ nào đọc lại**. [Rất mong bạn góp ý chỉnh sửa](../../../TRANSLATING.md). Tên phím vẫn bằng tiếng Anh. Với ngôn ngữ viết từ phải sang trái, bố cục giao diện sẽ không tự đảo chiều.
+Giao diện có tiếng Anh và hai mươi bản dịch. Các bản dịch đã được kiểm tra tự động và xem trên một máy tính nhưng **chưa có người bản ngữ nào đọc lại**. [Rất mong bạn góp ý chỉnh sửa](../../../TRANSLATING.md). Tên phím vẫn bằng tiếng Anh. Với tiếng Ả Rập, giao diện được bố trí từ phải sang trái; mới chỉ thử với các cửa sổ kiểm thử, chưa thử với bàn phím tiếng Ả Rập.
 
 ## Xem thêm
 
