@@ -251,6 +251,10 @@ look.cross.active = Op het actieve en het aangewezen tabblad
 look.cross.hover = Alleen op het aangewezen tabblad
 # Never
 look.cross.never = Nooit
+# Snap layouts on maximize hover
+look.snap-picker = Indelingen bij aanwijzen van Maximaliseren
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Houd Shift ingedrukt voordat je de knop Maximaliseren aanwijst om de andere indelingskiezer te gebruiken.
 # Hide the bar
 look.hide = Tabbladbalk verbergen
 # Hide until the pointer comes
@@ -2647,6 +2651,52 @@ command.settings.open.words = voorkeuren configuratie aanpassen opties
 preferences.general = Algemeen
 # Search settings
 preferences.search = Instellingen doorzoeken
+# Tab bar themes
+themes.title = Thema’s voor de tabbladbalk
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Wijs een thema aan voor een voorbeeld. Selecteer het om het toe te passen op alle groepen zonder eigen thema.
+# Follow app
+themes.default = Zoals in de app
+# Theme editor
+themes.editor = Thema-editor
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Selecteer een kleur om die te wijzigen. Bij te weinig contrast past TabSpace dit aan om de tekst leesbaar te houden.
+# Gradient start
+themes.start = Begin van kleurverloop
+# Gradient middle
+themes.middle = Midden van kleurverloop
+# Gradient end
+themes.end = Einde van kleurverloop
+# Active tab
+themes.active = Actief tabblad
+# Tab under the pointer
+themes.hover = Aangewezen tabblad
+# Active text
+themes.text = Tekst van actief tabblad
+# Inactive text
+themes.secondary = Tekst van inactieve tabbladen
+# Accent
+themes.accent = Accentkleur
+# Save and apply
+themes.apply = Opslaan en toepassen
+# Delete theme…
+themes.remove = Thema verwijderen…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = De tabbladbalk volgt standaard weer het thema van de app. Groepen met een eigen kopie van dit thema behouden die kopie.
+# Create a theme
+themes.create = Thema maken
+# Custom theme
+themes.custom = Aangepast thema
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Kies een unieke themanaam van maximaal 40 tekens.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Kan dit thema niet openen. Kies een geldig .tabspace-theme-bestand van maximaal 8 kB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Kan het thema niet opslaan. Controleer de map en de bestandsextensie .tabspace-theme.
+# Import a tab bar theme
+themes.import = Thema voor de tabbladbalk importeren
+# Export the current tab bar theme
+themes.export = Huidig thema van de tabbladbalk exporteren
 # Tab colors
 preferences.colors = Tabbladkleuren
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

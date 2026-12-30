@@ -244,6 +244,10 @@ look.cross.active = 활성 탭과 포인터 아래 탭에 표시
 look.cross.hover = 포인터 아래 탭에만 표시
 # Never
 look.cross.never = 표시 안 함
+# Snap layouts on maximize hover
+look.snap-picker = 최대화 단추에 포인터를 올릴 때 표시할 맞춤 레이아웃
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = 다른 레이아웃 선택기를 사용하려면 Shift 키를 누른 채 최대화 단추에 포인터를 올리세요.
 # Hide the bar
 look.hide = 탭 표시줄 숨기기
 # Hide until the pointer comes
@@ -2610,6 +2614,52 @@ command.settings.open.words = 환경설정 구성 사용자 지정 옵션
 preferences.general = 일반
 # Search settings
 preferences.search = 설정 검색
+# Tab bar themes
+themes.title = 탭 표시줄 테마
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = 테마에 포인터를 올리면 미리 볼 수 있습니다. 테마를 선택하면 별도의 테마가 없는 모든 그룹에 적용됩니다.
+# Follow app
+themes.default = 앱 테마 사용
+# Theme editor
+themes.editor = 테마 편집기
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = 변경할 색을 선택하세요. 대비가 낮으면 TabSpace에서 텍스트를 읽기 쉽도록 대비를 조정합니다.
+# Gradient start
+themes.start = 그라데이션 시작 색
+# Gradient middle
+themes.middle = 그라데이션 중간 색
+# Gradient end
+themes.end = 그라데이션 끝 색
+# Active tab
+themes.active = 활성 탭
+# Tab under the pointer
+themes.hover = 포인터 아래의 탭
+# Active text
+themes.text = 활성 탭 텍스트
+# Inactive text
+themes.secondary = 비활성 탭 텍스트
+# Accent
+themes.accent = 강조 색
+# Save and apply
+themes.apply = 저장 및 적용
+# Delete theme…
+themes.remove = 테마 삭제…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = 기본 탭 표시줄에 앱 테마가 다시 적용됩니다. 이 테마의 복사본이 있는 그룹은 해당 복사본을 유지합니다.
+# Create a theme
+themes.create = 테마 만들기
+# Custom theme
+themes.custom = 사용자 지정 테마
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = 다른 테마와 겹치지 않는 이름을 40자 이내로 입력하세요.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = 이 테마를 열 수 없습니다. 8KB 이하의 유효한 .tabspace-theme 파일을 선택하세요.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = 테마를 저장할 수 없습니다. 폴더와 .tabspace-theme 확장자를 확인하세요.
+# Import a tab bar theme
+themes.import = 탭 표시줄 테마 가져오기
+# Export the current tab bar theme
+themes.export = 현재 탭 표시줄 테마 내보내기
 # Tab colors
 preferences.colors = 탭 색
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

@@ -251,6 +251,10 @@ look.cross.active = Auf dem aktiven Tab und unter dem Mauszeiger
 look.cross.hover = Nur unter dem Mauszeiger
 # Never
 look.cross.never = Nie
+# Snap layouts on maximize hover
+look.snap-picker = Andocklayouts beim Zeigen auf „Maximieren“
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Für die andere Layoutauswahl halten Sie Shift gedrückt, bevor Sie auf „Maximieren“ zeigen.
 # Hide the bar
 look.hide = Tableiste ausblenden
 # Hide until the pointer comes
@@ -2647,6 +2651,52 @@ command.settings.open.words = Voreinstellungen Konfiguration anpassen Optionen
 preferences.general = Allgemein
 # Search settings
 preferences.search = Einstellungen durchsuchen
+# Tab bar themes
+themes.title = Designs für die Tableiste
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Zeigen Sie auf ein Design, um eine Vorschau zu sehen. Wenn Sie es auswählen, gilt es für alle Gruppen ohne eigenes Design.
+# Follow app
+themes.default = Wie die App
+# Theme editor
+themes.editor = Designeditor
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Wählen Sie eine Farbe aus, um sie zu ändern. TabSpace erhöht bei Bedarf den Kontrast für bessere Lesbarkeit.
+# Gradient start
+themes.start = Verlaufsanfang
+# Gradient middle
+themes.middle = Verlaufsmitte
+# Gradient end
+themes.end = Verlaufsende
+# Active tab
+themes.active = Aktiver Tab
+# Tab under the pointer
+themes.hover = Tab unter dem Mauszeiger
+# Active text
+themes.text = Text des aktiven Tabs
+# Inactive text
+themes.secondary = Text inaktiver Tabs
+# Accent
+themes.accent = Akzentfarbe
+# Save and apply
+themes.apply = Speichern und anwenden
+# Delete theme…
+themes.remove = Design löschen…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Die Tableiste verwendet standardmäßig wieder das Design der App. Gruppen mit einer eigenen Kopie behalten diese.
+# Create a theme
+themes.create = Design erstellen
+# Custom theme
+themes.custom = Eigenes Design
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Wählen Sie einen noch nicht vergebenen Designnamen mit höchstens 40 Zeichen.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Dieses Design konnte nicht geöffnet werden. Wählen Sie eine gültige .tabspace-theme-Datei mit höchstens 8 KB aus.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Das Design konnte nicht gespeichert werden. Prüfen Sie den Ordner und die Dateiendung .tabspace-theme.
+# Import a tab bar theme
+themes.import = Design für die Tableiste importieren
+# Export the current tab bar theme
+themes.export = Aktuelles Design der Tableiste exportieren
 # Tab colors
 preferences.colors = Tabfarben
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

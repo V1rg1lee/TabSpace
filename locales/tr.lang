@@ -251,6 +251,10 @@ look.cross.active = Etkin sekmede ve işaretçinin altındaki sekmede
 look.cross.hover = Yalnızca işaretçinin altında
 # Never
 look.cross.never = Hiçbir zaman
+# Snap layouts on maximize hover
+look.snap-picker = Ekranı Kapla düğmesinin üzerine gelince gösterilen düzenler
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Diğer düzen seçiciyi kullanmak için önce Shift tuşunu basılı tutun, ardından işaretçiyi Ekranı Kapla düğmesinin üzerine getirin.
 # Hide the bar
 look.hide = Sekme çubuğunu gizle
 # Hide until the pointer comes
@@ -2647,6 +2651,52 @@ command.settings.open.words = tercihler yapılandırma özelleştir seçenekler
 preferences.general = Genel
 # Search settings
 preferences.search = Ayarlarda ara
+# Tab bar themes
+themes.title = Sekme çubuğu temaları
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Önizlemek için işaretçiyi temanın üzerine getirin. Seçtiğiniz tema, kendi teması olmayan tüm gruplara uygulanır.
+# Follow app
+themes.default = Uygulamayla aynı
+# Theme editor
+themes.editor = Tema düzenleyicisi
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Değiştirmek istediğiniz rengi seçin. Karşıtlık düşükse TabSpace metnin daha kolay okunması için karşıtlığı artırır.
+# Gradient start
+themes.start = Geçişin başlangıç rengi
+# Gradient middle
+themes.middle = Geçişin orta rengi
+# Gradient end
+themes.end = Geçişin bitiş rengi
+# Active tab
+themes.active = Etkin sekme
+# Tab under the pointer
+themes.hover = İşaretçinin altındaki sekme
+# Active text
+themes.text = Etkin sekme metni
+# Inactive text
+themes.secondary = Etkin olmayan sekme metni
+# Accent
+themes.accent = Vurgu rengi
+# Save and apply
+themes.apply = Kaydet ve uygula
+# Delete theme…
+themes.remove = Temayı sil…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Varsayılan sekme çubuğu yeniden uygulamanın temasını kullanır. Bu temayı ayrı kaydeden gruplar kendi kopyalarını kullanmaya devam eder.
+# Create a theme
+themes.create = Tema oluştur
+# Custom theme
+themes.custom = Özel tema
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = En fazla 40 karakterden oluşan ve henüz kullanılmayan bir tema adı seçin.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Bu tema açılamadı. En fazla 8 KB boyutunda geçerli bir .tabspace-theme dosyası seçin.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Tema kaydedilemedi. Klasörü ve .tabspace-theme dosya uzantısını kontrol edin.
+# Import a tab bar theme
+themes.import = Sekme çubuğu temasını içeri aktar
+# Export the current tab bar theme
+themes.export = Geçerli sekme çubuğu temasını dışarı aktar
 # Tab colors
 preferences.colors = Sekme renkleri
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

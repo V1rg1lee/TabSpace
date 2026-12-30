@@ -251,6 +251,10 @@ look.cross.active = Na guia ativa e na guia sob o ponteiro
 look.cross.hover = Só sob o ponteiro
 # Never
 look.cross.never = Nunca
+# Snap layouts on maximize hover
+look.snap-picker = Layouts de ajuste ao apontar para Maximizar
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Para usar o outro seletor, mantenha a tecla Shift pressionada antes de apontar para o botão Maximizar.
 # Hide the bar
 look.hide = Ocultar barra de guias
 # Hide until the pointer comes
@@ -2647,6 +2651,52 @@ command.settings.open.words = preferências configuração personalizar opções
 preferences.general = Geral
 # Search settings
 preferences.search = Pesquisar nas configurações
+# Tab bar themes
+themes.title = Temas da barra de guias
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Passe o ponteiro sobre um tema para visualizá-lo. Selecione-o para aplicá-lo a todos os grupos sem tema próprio.
+# Follow app
+themes.default = Seguir o aplicativo
+# Theme editor
+themes.editor = Editor de temas
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Selecione uma cor para alterá-la. Se o contraste estiver baixo, o TabSpace o ajustará para facilitar a leitura.
+# Gradient start
+themes.start = Início do gradiente
+# Gradient middle
+themes.middle = Meio do gradiente
+# Gradient end
+themes.end = Fim do gradiente
+# Active tab
+themes.active = Guia ativa
+# Tab under the pointer
+themes.hover = Guia sob o ponteiro
+# Active text
+themes.text = Texto da guia ativa
+# Inactive text
+themes.secondary = Texto das guias inativas
+# Accent
+themes.accent = Cor de destaque
+# Save and apply
+themes.apply = Salvar e aplicar
+# Delete theme…
+themes.remove = Excluir tema…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = A barra padrão voltará a usar o tema do aplicativo. Os grupos com uma cópia própria do tema manterão essa cópia.
+# Create a theme
+themes.create = Criar um tema
+# Custom theme
+themes.custom = Tema personalizado
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Escolha um nome de tema que ainda não esteja em uso, com até 40 caracteres.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Não foi possível abrir este tema. Escolha um arquivo .tabspace-theme válido de até 8 KB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Não foi possível salvar o tema. Verifique a pasta e a extensão .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importar um tema da barra de guias
+# Export the current tab bar theme
+themes.export = Exportar o tema atual da barra de guias
 # Tab colors
 preferences.colors = Cores das guias
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

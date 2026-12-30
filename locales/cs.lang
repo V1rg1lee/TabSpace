@@ -258,6 +258,10 @@ look.cross.active = Na aktivní kartě a pod ukazatelem
 look.cross.hover = Jen pod ukazatelem
 # Never
 look.cross.never = Nikdy
+# Snap layouts on maximize hover
+look.snap-picker = Rozložení po najetí na tlačítko Maximalizovat
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Pokud chcete použít druhou nabídku rozložení, podržte Shift a pak najeďte ukazatelem na tlačítko Maximalizovat.
 # Hide the bar
 look.hide = Skrývat lištu
 # Hide until the pointer comes
@@ -2684,6 +2688,52 @@ command.settings.open.words = předvolby konfigurace přizpůsobení možnosti
 preferences.general = Obecné
 # Search settings
 preferences.search = Hledat v nastavení
+# Tab bar themes
+themes.title = Motivy lišty karet
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Náhled motivu zobrazíte tak, že na něj najedete ukazatelem. Vybraný motiv se použije pro všechny skupiny bez vlastního motivu.
+# Follow app
+themes.default = Podle aplikace
+# Theme editor
+themes.editor = Editor motivů
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Vyberte barvu, kterou chcete změnit. Pokud je kontrast příliš nízký, TabSpace ho zvýší, aby se text lépe četl.
+# Gradient start
+themes.start = Začátek přechodu
+# Gradient middle
+themes.middle = Střed přechodu
+# Gradient end
+themes.end = Konec přechodu
+# Active tab
+themes.active = Aktivní karta
+# Tab under the pointer
+themes.hover = Karta pod ukazatelem
+# Active text
+themes.text = Text aktivní karty
+# Inactive text
+themes.secondary = Text neaktivních karet
+# Accent
+themes.accent = Barva zvýraznění
+# Save and apply
+themes.apply = Uložit a použít
+# Delete theme…
+themes.remove = Odstranit motiv…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Výchozí lišta karet znovu převezme motiv aplikace. Skupinám s vlastní kopií motivu tato kopie zůstane.
+# Create a theme
+themes.create = Vytvořit motiv
+# Custom theme
+themes.custom = Vlastní motiv
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Zvolte dosud nepoužitý název motivu o délce nejvýše 40 znaků.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Tento motiv se nepodařilo otevřít. Vyberte platný soubor .tabspace-theme o velikosti nejvýše 8 kB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Motiv se nepodařilo uložit. Zkontrolujte složku a příponu souboru .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importovat motiv lišty karet
+# Export the current tab bar theme
+themes.export = Exportovat aktuální motiv lišty karet
 # Tab colors
 preferences.colors = Barvy karet
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

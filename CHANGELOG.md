@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Tab bar themes and the snap layout picker settings are translated into all 20 supported languages.
+
 - Preview ten tab bar themes, edit colors and gradients, and import or export a `.tabspace-theme` file.
   A group can keep its own theme in its appearance menu, including when saved to a workspace.
 

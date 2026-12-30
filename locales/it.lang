@@ -251,6 +251,10 @@ look.cross.active = Sulla scheda attiva e su quella sotto il puntatore
 look.cross.hover = Solo sotto il puntatore
 # Never
 look.cross.never = Mai
+# Snap layouts on maximize hover
+look.snap-picker = Layout al passaggio del puntatore su Ingrandisci
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Per usare l’altro selettore, tieni premuto Shift prima di spostare il puntatore sul pulsante Ingrandisci.
 # Hide the bar
 look.hide = Nascondi la barra
 # Hide until the pointer comes
@@ -2647,6 +2651,52 @@ command.settings.open.words = preferenze configurazione personalizza opzioni
 preferences.general = Generale
 # Search settings
 preferences.search = Cerca nelle impostazioni
+# Tab bar themes
+themes.title = Temi della barra delle schede
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Passa il puntatore su un tema per vederne l’anteprima. Selezionalo per applicarlo a tutti i gruppi che non hanno un tema proprio.
+# Follow app
+themes.default = Come nell’app
+# Theme editor
+themes.editor = Editor dei temi
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Seleziona un colore per modificarlo. Se il contrasto è insufficiente, TabSpace lo aumenta per facilitare la lettura.
+# Gradient start
+themes.start = Inizio sfumatura
+# Gradient middle
+themes.middle = Centro sfumatura
+# Gradient end
+themes.end = Fine sfumatura
+# Active tab
+themes.active = Scheda attiva
+# Tab under the pointer
+themes.hover = Scheda sotto il puntatore
+# Active text
+themes.text = Testo della scheda attiva
+# Inactive text
+themes.secondary = Testo delle schede inattive
+# Accent
+themes.accent = Colore principale
+# Save and apply
+themes.apply = Salva e applica
+# Delete theme…
+themes.remove = Elimina tema…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = La barra predefinita tornerà a usare il tema dell’app. I gruppi con una propria copia del tema la conserveranno.
+# Create a theme
+themes.create = Crea un tema
+# Custom theme
+themes.custom = Tema personalizzato
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Scegli un nome univoco per il tema, fino a 40 caratteri.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Impossibile aprire il tema. Scegli un file .tabspace-theme valido di dimensioni non superiori a 8 KB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Impossibile salvare il tema. Controlla la cartella e l’estensione .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importa un tema per la barra delle schede
+# Export the current tab bar theme
+themes.export = Esporta il tema attuale della barra delle schede
 # Tab colors
 preferences.colors = Colori delle schede
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

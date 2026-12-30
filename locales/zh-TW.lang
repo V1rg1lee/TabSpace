@@ -244,6 +244,10 @@ look.cross.active = 顯示在作用中分頁及指標所在的分頁
 look.cross.hover = 僅顯示在指標所在的分頁
 # Never
 look.cross.never = 永不顯示
+# Snap layouts on maximize hover
+look.snap-picker = 指向最大化按鈕時顯示的貼齊配置
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = 若要使用另一個配置選擇器，請先按住 Shift，再將指標移到最大化按鈕上。
 # Hide the bar
 look.hide = 隱藏分頁列
 # Hide until the pointer comes
@@ -2610,6 +2614,52 @@ command.settings.open.words = 偏好設定 組態 自訂 選項
 preferences.general = 一般
 # Search settings
 preferences.search = 搜尋設定
+# Tab bar themes
+themes.title = 分頁列佈景主題
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = 將指標移到佈景主題上即可預覽。選取後，所有未個別設定佈景主題的群組都會套用此佈景主題。
+# Follow app
+themes.default = 跟隨應用程式
+# Theme editor
+themes.editor = 佈景主題編輯器
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = 選取要變更的色彩。對比不足時，TabSpace 會自動調整，讓文字更容易閱讀。
+# Gradient start
+themes.start = 漸層起點
+# Gradient middle
+themes.middle = 漸層中點
+# Gradient end
+themes.end = 漸層終點
+# Active tab
+themes.active = 作用中分頁
+# Tab under the pointer
+themes.hover = 指標所在的分頁
+# Active text
+themes.text = 作用中分頁的文字
+# Inactive text
+themes.secondary = 非作用中分頁的文字
+# Accent
+themes.accent = 輔色
+# Save and apply
+themes.apply = 儲存並套用
+# Delete theme…
+themes.remove = 刪除佈景主題…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = 預設分頁列將恢復使用應用程式的佈景主題。已個別儲存此佈景主題副本的群組會保留該副本。
+# Create a theme
+themes.create = 建立佈景主題
+# Custom theme
+themes.custom = 自訂佈景主題
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = 請輸入與其他佈景主題不同的名稱，最多 40 個字元。
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = 無法開啟此佈景主題。請選取不超過 8 KB 的有效 .tabspace-theme 檔案。
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = 無法儲存佈景主題。請檢查資料夾和副檔名 .tabspace-theme。
+# Import a tab bar theme
+themes.import = 匯入分頁列佈景主題
+# Export the current tab bar theme
+themes.export = 匯出目前的分頁列佈景主題
 # Tab colors
 preferences.colors = 分頁色彩
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

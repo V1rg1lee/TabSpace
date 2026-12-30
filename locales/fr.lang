@@ -251,6 +251,10 @@ look.cross.active = Sur l’onglet actif et au survol
 look.cross.hover = Au survol uniquement
 # Never
 look.cross.never = Jamais
+# Snap layouts on maximize hover
+look.snap-picker = Dispositions au survol du bouton Agrandir
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Pour utiliser l’autre sélecteur, maintenez la touche Shift enfoncée avant de survoler le bouton Agrandir.
 # Hide the bar
 look.hide = Masquer la barre
 # Hide until the pointer comes
@@ -2647,6 +2651,52 @@ command.settings.open.words = préférences configuration personnaliser options
 preferences.general = Général
 # Search settings
 preferences.search = Rechercher un paramètre
+# Tab bar themes
+themes.title = Thèmes de la barre d’onglets
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Survolez un thème pour en voir un aperçu. Sélectionnez-le pour l’appliquer à tous les groupes qui n’ont pas leur propre thème.
+# Follow app
+themes.default = Thème de l’application
+# Theme editor
+themes.editor = Éditeur de thèmes
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Sélectionnez une couleur pour la modifier. TabSpace renforce le contraste si nécessaire pour faciliter la lecture.
+# Gradient start
+themes.start = Début du dégradé
+# Gradient middle
+themes.middle = Milieu du dégradé
+# Gradient end
+themes.end = Fin du dégradé
+# Active tab
+themes.active = Onglet actif
+# Tab under the pointer
+themes.hover = Onglet survolé
+# Active text
+themes.text = Texte de l’onglet actif
+# Inactive text
+themes.secondary = Texte des onglets inactifs
+# Accent
+themes.accent = Couleur d’accentuation
+# Save and apply
+themes.apply = Enregistrer et appliquer
+# Delete theme…
+themes.remove = Supprimer le thème…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = La barre par défaut reprendra le thème de l’application. Les groupes qui ont leur propre copie du thème la conserveront.
+# Create a theme
+themes.create = Créer un thème
+# Custom theme
+themes.custom = Thème personnalisé
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Choisissez un nom de thème unique de 40 caractères maximum.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Impossible d’ouvrir ce thème. Choisissez un fichier .tabspace-theme valide de 8 Ko maximum.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Impossible d’enregistrer le thème. Vérifiez le dossier et l’extension .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importer un thème de barre d’onglets
+# Export the current tab bar theme
+themes.export = Exporter le thème actuel de la barre d’onglets
 # Tab colors
 preferences.colors = Couleurs des onglets
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

@@ -244,6 +244,10 @@ look.cross.active = 在活动标签页和指针悬停的标签页上显示
 look.cross.hover = 仅在悬停时显示
 # Never
 look.cross.never = 从不
+# Snap layouts on maximize hover
+look.snap-picker = 悬停在最大化按钮上时显示的贴靠布局
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = 如需使用另一种布局选择器，请先按住 Shift，再将指针移到最大化按钮上。
 # Hide the bar
 look.hide = 隐藏标签栏
 # Hide until the pointer comes
@@ -2610,6 +2614,52 @@ command.settings.open.words = 首选项 配置 自定义 选项
 preferences.general = 常规
 # Search settings
 preferences.search = 搜索设置
+# Tab bar themes
+themes.title = 标签栏主题
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = 将指针移到主题上即可预览。选择主题后，所有未单独设置主题的窗口组都会使用该主题。
+# Follow app
+themes.default = 跟随应用
+# Theme editor
+themes.editor = 主题编辑器
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = 选择要更改的颜色。对比度不足时，TabSpace 会自动调整，让文字更易阅读。
+# Gradient start
+themes.start = 渐变起点
+# Gradient middle
+themes.middle = 渐变中点
+# Gradient end
+themes.end = 渐变终点
+# Active tab
+themes.active = 活动标签页
+# Tab under the pointer
+themes.hover = 指针悬停的标签页
+# Active text
+themes.text = 活动标签页文字
+# Inactive text
+themes.secondary = 非活动标签页文字
+# Accent
+themes.accent = 强调色
+# Save and apply
+themes.apply = 保存并应用
+# Delete theme…
+themes.remove = 删除主题…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = 默认标签栏将重新使用应用主题。已单独保存此主题副本的窗口组会保留该副本。
+# Create a theme
+themes.create = 创建主题
+# Custom theme
+themes.custom = 自定义主题
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = 请为主题指定一个未使用的名称，最多 40 个字符。
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = 无法打开此主题。请选择不超过 8 KB 的有效 .tabspace-theme 文件。
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = 无法保存主题。请检查文件夹和 .tabspace-theme 文件扩展名。
+# Import a tab bar theme
+themes.import = 导入标签栏主题
+# Export the current tab bar theme
+themes.export = 导出当前标签栏主题
 # Tab colors
 preferences.colors = 标签页颜色
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

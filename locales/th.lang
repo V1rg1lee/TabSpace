@@ -244,6 +244,10 @@ look.cross.active = บนแท็บที่ใช้งานอยู่แ
 look.cross.hover = เฉพาะแท็บที่ชี้
 # Never
 look.cross.never = ไม่แสดง
+# Snap layouts on maximize hover
+look.snap-picker = เค้าโครงเมื่อชี้ที่ปุ่มขยายใหญ่สุด
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = หากต้องการใช้ตัวเลือกเค้าโครงอีกแบบ ให้กด Shift ค้างไว้ก่อนเลื่อนตัวชี้ไปที่ปุ่มขยายใหญ่สุด
 # Hide the bar
 look.hide = ซ่อนแถบแท็บ
 # Hide until the pointer comes
@@ -2610,6 +2614,52 @@ command.settings.open.words = กำหนดค่า ปรับแต่ง 
 preferences.general = ทั่วไป
 # Search settings
 preferences.search = ค้นหาการตั้งค่า
+# Tab bar themes
+themes.title = ธีมแถบแท็บ
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = ชี้ที่ธีมเพื่อดูตัวอย่าง เลือกธีมเพื่อใช้กับทุกกลุ่มที่ไม่ได้ตั้งธีมของตัวเองไว้
+# Follow app
+themes.default = ตามแอป
+# Theme editor
+themes.editor = ตัวแก้ไขธีม
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = เลือกสีที่ต้องการเปลี่ยน หากสีตัดกันน้อยเกินไป TabSpace จะปรับให้ข้อความอ่านง่ายขึ้น
+# Gradient start
+themes.start = สีเริ่มต้นของการไล่ระดับสี
+# Gradient middle
+themes.middle = สีกลางของการไล่ระดับสี
+# Gradient end
+themes.end = สีสุดท้ายของการไล่ระดับสี
+# Active tab
+themes.active = แท็บที่ใช้งานอยู่
+# Tab under the pointer
+themes.hover = แท็บที่ชี้อยู่
+# Active text
+themes.text = ข้อความบนแท็บที่ใช้งานอยู่
+# Inactive text
+themes.secondary = ข้อความบนแท็บที่ไม่ได้ใช้งาน
+# Accent
+themes.accent = สีเน้น
+# Save and apply
+themes.apply = บันทึกและนำไปใช้
+# Delete theme…
+themes.remove = ลบธีม…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = แถบแท็บเริ่มต้นจะกลับไปใช้ธีมของแอป กลุ่มที่มีสำเนาธีมของตัวเองจะยังคงใช้สำเนานั้น
+# Create a theme
+themes.create = สร้างธีม
+# Custom theme
+themes.custom = ธีมแบบกำหนดเอง
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = ตั้งชื่อธีมให้ไม่ซ้ำกับชื่อที่มีอยู่ โดยใช้ไม่เกิน 40 อักขระ
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = เปิดธีมนี้ไม่ได้ โปรดเลือกไฟล์ .tabspace-theme ที่ถูกต้องและมีขนาดไม่เกิน 8 KB
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = บันทึกธีมไม่ได้ โปรดตรวจสอบโฟลเดอร์และนามสกุลไฟล์ .tabspace-theme
+# Import a tab bar theme
+themes.import = นำเข้าธีมแถบแท็บ
+# Export the current tab bar theme
+themes.export = ส่งออกธีมแถบแท็บปัจจุบัน
 # Tab colors
 preferences.colors = สีแท็บ
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

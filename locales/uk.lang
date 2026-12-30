@@ -258,6 +258,10 @@ look.cross.active = На активній вкладці й під вказів�
 look.cross.hover = Лише під вказівником
 # Never
 look.cross.never = Ніколи
+# Snap layouts on maximize hover
+look.snap-picker = Макети під час наведення на кнопку «Розгорнути»
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Щоб відкрити інше меню макетів, натисніть і утримуйте Shift, а потім наведіть вказівник на кнопку «Розгорнути».
 # Hide the bar
 look.hide = Приховувати панель
 # Hide until the pointer comes
@@ -2684,6 +2688,52 @@ command.settings.open.words = параметри конфігурація нал
 preferences.general = Загальні
 # Search settings
 preferences.search = Пошук у настройках
+# Tab bar themes
+themes.title = Теми панелі вкладок
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Наведіть вказівник на тему для попереднього перегляду. Виберіть її, щоб застосувати до всіх груп без власної теми.
+# Follow app
+themes.default = Як у програмі
+# Theme editor
+themes.editor = Редактор тем
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Виберіть колір, який потрібно змінити. Якщо контрастність низька, TabSpace підвищить її, щоб текст було легше читати.
+# Gradient start
+themes.start = Початок градієнта
+# Gradient middle
+themes.middle = Середина градієнта
+# Gradient end
+themes.end = Кінець градієнта
+# Active tab
+themes.active = Активна вкладка
+# Tab under the pointer
+themes.hover = Вкладка під вказівником
+# Active text
+themes.text = Текст активної вкладки
+# Inactive text
+themes.secondary = Текст неактивних вкладок
+# Accent
+themes.accent = Колір акценту
+# Save and apply
+themes.apply = Зберегти й застосувати
+# Delete theme…
+themes.remove = Видалити тему…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Стандартна панель вкладок знову використовуватиме тему програми. Групи з власною копією теми збережуть її.
+# Create a theme
+themes.create = Створити тему
+# Custom theme
+themes.custom = Власна тема
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Виберіть унікальну назву теми завдовжки до 40 символів.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Не вдалося відкрити цю тему. Виберіть дійсний файл .tabspace-theme розміром до 8 КБ.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Не вдалося зберегти тему. Перевірте папку й розширення файлу .tabspace-theme.
+# Import a tab bar theme
+themes.import = Імпорт теми панелі вкладок
+# Export the current tab bar theme
+themes.export = Експорт поточної теми панелі вкладок
 # Tab colors
 preferences.colors = Кольори вкладок
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

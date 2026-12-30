@@ -258,6 +258,10 @@ look.cross.active = Na aktywnej karcie i po wskazaniu
 look.cross.hover = Tylko po wskazaniu
 # Never
 look.cross.never = Nigdy
+# Snap layouts on maximize hover
+look.snap-picker = Układy po wskazaniu przycisku Maksymalizuj
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Aby użyć drugiego menu układów, przytrzymaj Shift, a następnie wskaż przycisk Maksymalizuj.
 # Hide the bar
 look.hide = Ukryj pasek kart
 # Hide until the pointer comes
@@ -2684,6 +2688,52 @@ command.settings.open.words = preferencje konfiguracja dostosuj opcje
 preferences.general = Ogólne
 # Search settings
 preferences.search = Wyszukaj w ustawieniach
+# Tab bar themes
+themes.title = Motywy paska kart
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Wskaż motyw, aby zobaczyć jego podgląd. Po wybraniu motywu zostanie on zastosowany do wszystkich grup bez własnego motywu.
+# Follow app
+themes.default = Jak w aplikacji
+# Theme editor
+themes.editor = Edytor motywów
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Wybierz kolor, aby go zmienić. Jeśli kontrast jest zbyt niski, TabSpace zwiększy go, aby ułatwić czytanie.
+# Gradient start
+themes.start = Początek gradientu
+# Gradient middle
+themes.middle = Środek gradientu
+# Gradient end
+themes.end = Koniec gradientu
+# Active tab
+themes.active = Aktywna karta
+# Tab under the pointer
+themes.hover = Karta pod wskaźnikiem
+# Active text
+themes.text = Tekst aktywnej karty
+# Inactive text
+themes.secondary = Tekst nieaktywnych kart
+# Accent
+themes.accent = Kolor wiodący
+# Save and apply
+themes.apply = Zapisz i zastosuj
+# Delete theme…
+themes.remove = Usuń motyw…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Domyślny pasek kart znów będzie korzystać z motywu aplikacji. Grupy z własną kopią motywu zachowają ją.
+# Create a theme
+themes.create = Utwórz motyw
+# Custom theme
+themes.custom = Motyw niestandardowy
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Wybierz niepowtarzalną nazwę motywu o długości do 40 znaków.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Nie można otworzyć tego motywu. Wybierz prawidłowy plik .tabspace-theme o rozmiarze do 8 KB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Nie można zapisać motywu. Sprawdź folder i rozszerzenie pliku .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importuj motyw paska kart
+# Export the current tab bar theme
+themes.export = Eksportuj bieżący motyw paska kart
 # Tab colors
 preferences.colors = Kolory kart
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

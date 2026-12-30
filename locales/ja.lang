@@ -244,6 +244,10 @@ look.cross.active = アクティブなタブとポインターの下のタブ
 look.cross.hover = ポインターを合わせたときのみ
 # Never
 look.cross.never = 表示しない
+# Snap layouts on maximize hover
+look.snap-picker = 最大化ボタンにポインターを合わせたときのスナップ レイアウト
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = もう一方の選択画面を使うには、Shift キーを押したまま最大化ボタンにポインターを合わせます。
 # Hide the bar
 look.hide = タブバーを隠す
 # Hide until the pointer comes
@@ -2610,6 +2614,52 @@ command.settings.open.words = 環境設定 構成 カスタマイズ オプシ�
 preferences.general = 全般
 # Search settings
 preferences.search = 設定を検索
+# Tab bar themes
+themes.title = タブバーのテーマ
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = テーマにポインターを合わせるとプレビューが表示されます。選択すると、個別にテーマを設定していないすべてのグループに適用されます。
+# Follow app
+themes.default = アプリに合わせる
+# Theme editor
+themes.editor = テーマ エディター
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = 変更する色を選択します。コントラストが低い場合は、文字が読みやすくなるように TabSpace が調整します。
+# Gradient start
+themes.start = グラデーションの開始色
+# Gradient middle
+themes.middle = グラデーションの中間色
+# Gradient end
+themes.end = グラデーションの終了色
+# Active tab
+themes.active = アクティブなタブ
+# Tab under the pointer
+themes.hover = ポインターの下のタブ
+# Active text
+themes.text = アクティブなタブの文字
+# Inactive text
+themes.secondary = 非アクティブなタブの文字
+# Accent
+themes.accent = アクセント カラー
+# Save and apply
+themes.apply = 保存して適用
+# Delete theme…
+themes.remove = テーマを削除…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = 既定のタブバーには再びアプリのテーマが適用されます。このテーマのコピーを持つグループには、そのコピーが残ります。
+# Create a theme
+themes.create = テーマを作成
+# Custom theme
+themes.custom = カスタム テーマ
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = 他のテーマと重複しない名前を 40 文字以内で入力してください。
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = このテーマを開けませんでした。8 KB 以下の有効な .tabspace-theme ファイルを選択してください。
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = テーマを保存できませんでした。保存先のフォルダーと拡張子 .tabspace-theme を確認してください。
+# Import a tab bar theme
+themes.import = タブバーのテーマをインポート
+# Export the current tab bar theme
+themes.export = 現在のタブバーのテーマをエクスポート
 # Tab colors
 preferences.colors = タブの色
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

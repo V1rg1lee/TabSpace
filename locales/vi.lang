@@ -244,6 +244,10 @@ look.cross.active = Trên thẻ hiện hoạt và thẻ dưới con trỏ
 look.cross.hover = Chỉ khi trỏ chuột
 # Never
 look.cross.never = Không bao giờ
+# Snap layouts on maximize hover
+look.snap-picker = Bố cục khi trỏ vào nút Phóng to
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Để dùng bộ chọn bố cục còn lại, hãy nhấn giữ Shift rồi trỏ vào nút Phóng to.
 # Hide the bar
 look.hide = Ẩn thanh thẻ
 # Hide until the pointer comes
@@ -2610,6 +2614,52 @@ command.settings.open.words = tùy chọn cấu hình tùy chỉnh thiết lập
 preferences.general = Chung
 # Search settings
 preferences.search = Tìm trong cài đặt
+# Tab bar themes
+themes.title = Chủ đề thanh thẻ
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Trỏ vào một chủ đề để xem trước. Chọn chủ đề đó để áp dụng cho tất cả các nhóm chưa có chủ đề riêng.
+# Follow app
+themes.default = Theo ứng dụng
+# Theme editor
+themes.editor = Trình chỉnh sửa chủ đề
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Chọn màu bạn muốn thay đổi. Nếu độ tương phản thấp, TabSpace sẽ điều chỉnh để văn bản dễ đọc hơn.
+# Gradient start
+themes.start = Màu đầu dải chuyển sắc
+# Gradient middle
+themes.middle = Màu giữa dải chuyển sắc
+# Gradient end
+themes.end = Màu cuối dải chuyển sắc
+# Active tab
+themes.active = Thẻ hiện hoạt
+# Tab under the pointer
+themes.hover = Thẻ dưới con trỏ
+# Active text
+themes.text = Chữ trên thẻ hiện hoạt
+# Inactive text
+themes.secondary = Chữ trên thẻ không hiện hoạt
+# Accent
+themes.accent = Màu nhấn
+# Save and apply
+themes.apply = Lưu và áp dụng
+# Delete theme…
+themes.remove = Xóa chủ đề…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Thanh thẻ mặc định sẽ dùng lại chủ đề của ứng dụng. Các nhóm có bản sao riêng của chủ đề này vẫn giữ bản sao đó.
+# Create a theme
+themes.create = Tạo chủ đề
+# Custom theme
+themes.custom = Chủ đề tùy chỉnh
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Chọn tên chủ đề chưa được dùng, dài tối đa 40 ký tự.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Không thể mở chủ đề này. Hãy chọn tệp .tabspace-theme hợp lệ có dung lượng tối đa 8 KB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Không thể lưu chủ đề. Hãy kiểm tra thư mục và phần mở rộng .tabspace-theme của tệp.
+# Import a tab bar theme
+themes.import = Nhập chủ đề thanh thẻ
+# Export the current tab bar theme
+themes.export = Xuất chủ đề hiện tại của thanh thẻ
 # Tab colors
 preferences.colors = Màu thẻ
 # Choose a default tab color for an application. A color set on an individual tab takes priority.

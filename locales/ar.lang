@@ -279,6 +279,10 @@ look.cross.active = على علامة التبويب النشطة وعند تم�
 look.cross.hover = عند تمرير المؤشر فقط
 # Never
 look.cross.never = أبدًا
+# Snap layouts on maximize hover
+look.snap-picker = تخطيطات المحاذاة عند تمرير المؤشر فوق زر التكبير
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = لاستخدام قائمة التخطيطات الأخرى، اضغط باستمرار على Shift ثم مرّر المؤشر فوق زر التكبير.
 # Hide the bar
 look.hide = إخفاء الشريط
 # Hide until the pointer comes
@@ -2795,6 +2799,52 @@ command.settings.open.words = تفضيلات تكوين تخصيص خيارات
 preferences.general = عام
 # Search settings
 preferences.search = البحث في الإعدادات
+# Tab bar themes
+themes.title = نُسق شريط علامات التبويب
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = مرّر المؤشر فوق نسق لمعاينته. اختره لتطبيقه على كل المجموعات التي ليس لها نسق خاص بها.
+# Follow app
+themes.default = مثل التطبيق
+# Theme editor
+themes.editor = محرر النسق
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = اختر لونًا لتغييره. إذا كان التباين منخفضًا، يضبطه TabSpace لتسهيل القراءة.
+# Gradient start
+themes.start = بداية التدرج
+# Gradient middle
+themes.middle = منتصف التدرج
+# Gradient end
+themes.end = نهاية التدرج
+# Active tab
+themes.active = علامة التبويب النشطة
+# Tab under the pointer
+themes.hover = علامة التبويب تحت المؤشر
+# Active text
+themes.text = نص علامة التبويب النشطة
+# Inactive text
+themes.secondary = نص علامات التبويب غير النشطة
+# Accent
+themes.accent = لون التمييز
+# Save and apply
+themes.apply = حفظ وتطبيق
+# Delete theme…
+themes.remove = حذف النسق…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = سيعود شريط علامات التبويب الافتراضي إلى استخدام نسق التطبيق. وستحتفظ المجموعات التي لديها نسخة خاصة من هذا النسق بنسختها.
+# Create a theme
+themes.create = إنشاء نسق
+# Custom theme
+themes.custom = نسق مخصص
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = اختر للنسق اسمًا غير مستخدم لا يتجاوز 40 حرفًا.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = تعذر فتح هذا النسق. اختر ملفًا صالحًا بامتداد ‎.tabspace-theme لا يتجاوز حجمه 8 كيلوبايت.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = تعذر حفظ النسق. تحقق من المجلد ومن امتداد الملف ‎.tabspace-theme.
+# Import a tab bar theme
+themes.import = استيراد نسق لشريط علامات التبويب
+# Export the current tab bar theme
+themes.export = تصدير النسق الحالي لشريط علامات التبويب
 # Tab colors
 preferences.colors = ألوان علامات التبويب
 # Choose a default tab color for an application. A color set on an individual tab takes priority.
