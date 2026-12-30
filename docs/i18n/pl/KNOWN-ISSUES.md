@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# Znane problemy w wersji 0.6.1-alpha.1
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# Znane problemy w wersji 0.6.1-alpha.2
 
 To wersja alfa, z której korzysta niewiele osób. Sprawdzono ją na **jednym komputerze** (Windows 11, kompilacja 26300, dwa ekrany z ustawieniami 120 i 96 dpi). Zapamiętaj, [jak zakończyć program](RECOVERY.md), i jak zwykle zapisuj swoją pracę.
 
@@ -34,7 +34,7 @@ Te funkcje zmieniają działanie systemu Windows lub były rzadziej testowane. D
 
 ## Języki
 
-Wersja 0.6.1-alpha.1 zawiera angielski i dziewięć tłumaczeń: francuskie, chińskie uproszczone i tradycyjne, japońskie, niemieckie, hiszpańskie, portugalskie (Brazylia), koreańskie i niderlandzkie. Sprawdzono je automatycznie i obejrzano na jednym komputerze, ale **nie przeczytali ich jeszcze rodzimi użytkownicy tych języków**. [Chętnie przyjmiemy poprawki](../../../TRANSLATING.md). Nazwy klawiszy pozostają angielskie. W językach pisanych od prawej do lewej układ interfejsu nie jest odwracany.
+Interfejs jest dostępny po angielsku i w dwudziestu tłumaczeniach. Sprawdzono je automatycznie i obejrzano na jednym komputerze, ale **nie przeczytał ich jeszcze żaden rodzimy użytkownik języka**. [Poprawki są mile widziane](../../../TRANSLATING.md). Nazwy klawiszy pozostają po angielsku. W języku arabskim interfejs jest ułożony od prawej do lewej; wypróbowano go tylko z oknami testowymi, bez klawiatury arabskiej.
 
 ## Więcej informacji
 

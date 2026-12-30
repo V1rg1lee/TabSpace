@@ -1,4 +1,4 @@
-# Known issues of 0.6.1-alpha.1
+# Known issues of 0.6.1-alpha.2
 
 An alpha: tried on **one computer** (Windows 11 build 26300, two screens at 120 and 96 dpi), used by few people. Keep the [way out](RECOVERY.md) in mind, and save your work as usual.
 
@@ -34,8 +34,8 @@ These features change what Windows does, or are less tried. They are off until y
 
 ## Languages
 
-English, and nine translations: French, Simplified and Traditional Chinese, Japanese, German, Spanish, Brazilian Portuguese, Korean and Dutch. Programs checked them, and they were looked at on one computer, but **no native speaker
-has read them yet**. [Corrections are welcome](../TRANSLATING.md). The names of the keys stay in English. Languages written from right to left would not be mirrored.
+English, and twenty translations. Programs checked them, and they were looked at on one computer, but **no native speaker has read them yet**. [Corrections are welcome](../TRANSLATING.md).
+The names of the keys stay in English. In Arabic, the interface goes from right to left; this was tried with test windows only, without an Arabic keyboard.
 
 ## More
 

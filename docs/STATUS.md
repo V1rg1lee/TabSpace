@@ -1,10 +1,19 @@
-# Status on 28 December 2026, version 0.6.1-alpha.1
+# Status on 30 December 2026, version 0.6.1-alpha.2
 
 ## In short
 
 TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Spaces of the screens](SCREEN-SPACES.md), off by default. Guides: [Virtual machines](VIRTUAL-MACHINES.md),
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
 [Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
+
+**0.6.1-alpha.2, 30 December 2026**, built from `1f0e447`: `tabspace.exe`, SHA-256 `85724209fc5287a36614be809a6def8b493e737e8f18ac680e9dddf338d61d52`; `tabspace-cli.exe`, SHA-256
+`129cec8504708178850399ffc6b9969292326c398ee29659962bdc5249c531f3`. On these files: 314 unit tests of the same source passed, and 185 of the 187 scenarios.
+
+- `taskbar-others` **failed**, each time. The files of 0.6.1-alpha.1 failed in the same way on the same day, though they passed before. Cause not found.
+- `shell-panel` **did not finish**: a panel of Windows was in front of the test window, and the bench refuses to click there.
+- `language-real` passed in Czech and **failed** in the ten other new languages, before the renaming: the test window was not in front. In French, 0.6.1-alpha.1 failed at the same place. On
+  builds made just before, the Arabic interface was walked through up to the saved workspaces, and looked at.
+- Endurance, real applications and benchmarks: **not run**. The installer passed on machines of GitHub.
 
 **0.6.1-alpha.1, 28 December 2026, first public alpha, [published](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1) as a pre-release.** Tag `v0.6.1-alpha.1`, on `f6d5a26`. Built from `0a87177`, whose source is the same. `tabspace.exe`, SHA-256
 `f7cd77d6d94cfdbfbe1dd8c701bd2656e1e79568779ec4de807b60de7b350251`; `tabspace-cli.exe`, SHA-256
@@ -258,7 +267,7 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | Answers with `--json` | the same in every language, verified on a list and a refusal |
 | Texts longer than English, other alphabets | ten pages and the palette looked at, nothing out of the window (`language-long`) |
 | Nine translations: French, Simplified and Traditional Chinese, Japanese, German, Spanish, Brazilian Portuguese, Korean, Dutch | complete, and nothing behind English. **On the screen**: every page, the menus, the palette, the switcher and Mission Control looked at for each (`language-real`), and the wizard of the installer. **The words**: compared with English, **not read by native speakers**. The messages of a recovery and of the command line were not looked at on a screen |
-| Languages from right to left | not mirrored, not tried |
+| Languages from right to left | mirrored for Arabic, looked at on test windows (`language-real`): bar, renaming, menus, palette, switcher, Mission Control, pages. An Arabic keyboard, a reader of Arabic and the installer on screen: **not verified** |
 
 ## Items to handle, by priority
 

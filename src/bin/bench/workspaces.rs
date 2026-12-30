@@ -476,7 +476,9 @@ pub fn items() -> Vec<Item> {
         let mut w = l.strip_prefix("item ")?.splitn(4, ' ');
         let (focus, kind, r) = (w.next()? == "*", w.next()?.to_owned(), rect(w.next()?));
         let (text, detail) = w.next()?.split_once(" | ")?;
-        Some(Item { focus, kind, r, text: text.into(), detail: detail.into() })
+        // Invisible marks around a name, in a language read from right to left.
+        let bare = |t: &str| t.replace(['\u{200f}', '\u{202a}', '\u{202b}', '\u{202c}'], "");
+        Some(Item { focus, kind, r, text: bare(text), detail: bare(detail) })
     };
     dump().lines().filter_map(one).collect()
 }

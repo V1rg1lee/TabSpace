@@ -26,9 +26,9 @@ The first implementation covers the append-only fields in the palette, Mission C
 
 ## Dynamic values in RTL labels
 
-[Display helpers](../../src/app/bidi.rs) wrap technical values in LRI … PDI and names in FSI … PDI. Paths are shortened before isolation. Directional controls and paragraph boundaries from external values cannot end a display isolate. Joining characters and Arabic marks are retained. The wrapper is skipped for LTR languages.
+[Display helpers](../../src/app/bidi.rs) wrap technical values in RLM LRE … PDF RLM. Names take LRE or RLE from their first letter. The isolates of Unicode (LRI, FSI, PDI) are not used: GDI drew them as boxes around every name and did not follow them, which was only seen on screen. Paths are shortened before they are wrapped. Directional controls and paragraph boundaries from external values cannot end a run. Joining characters and Arabic marks are retained. The wrapper is skipped for LTR languages.
 
-- Use `ui_tr!` and `ui_trn!` for labels with raw arguments. Pass already formatted phrases through ordinary `tr!` to retain their inner isolates. Keep the unformatted number for plural selection. Each wrapped settings line and fixed-size notification buffer closes outstanding runs.
+- Use `ui_tr!` and `ui_trn!` for labels with raw arguments. Pass already formatted phrases through ordinary `tr!` to retain their inner runs. Keep the unformatted number for plural selection. Each wrapped settings line and fixed-size notification buffer closes outstanding runs.
 - Search entries, command arguments, editable names, files and CLI output use the original data. The command palette and shortcut settings display command titles separately from their targets. Console output and shared diagnostic strings remain outside this UI formatting layer.
 - Noninteractive tests cover mixed input, embedded controls, plural selection, wrapped lines and UTF-16 limits. Verify native menu, GDI ellipsis, notification and screen reader behavior on Windows before shipping. Include long paths with Arabic folders, punctuation, shortcuts, emoji and titles containing overrides.
 

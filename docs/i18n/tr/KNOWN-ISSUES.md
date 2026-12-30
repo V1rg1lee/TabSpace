@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# 0.6.1-alpha.1 sürümündeki bilinen sorunlar
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# 0.6.1-alpha.2 sürümündeki bilinen sorunlar
 
 Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** denendi (Windows 11 derleme 26300, 120 ve 96 dpi değerlerine ayarlanmış iki ekran). [Nasıl çıkacağınızı](RECOVERY.md) unutmayın ve çalışmanızı her zamanki gibi kaydedin.
 
@@ -34,7 +34,7 @@ Bu özellikler Windows'un çalışma biçimini değiştirir veya daha az denenmi
 
 ## Diller
 
-0.6.1-alpha.1 sürümünde İngilizce ve dokuz çeviri bulunur: Fransızca, Basitleştirilmiş ve Geleneksel Çince, Japonca, Almanca, İspanyolca, Brezilya Portekizcesi, Korece ve Felemenkçe. Çeviriler otomatik olarak kontrol edildi ve bir bilgisayarda görüntülendi ancak **henüz bu dilleri ana dili olarak konuşan kişilerce okunmadı**. [Düzeltmelerinizi bekliyoruz](../../../TRANSLATING.md). Tuş adları İngilizce kalır. Sağdan sola yazılan dillerde arabirim düzeni tersine çevrilmez.
+Arabirim İngilizce olarak ve yirmi çeviriyle sunulur. Çeviriler otomatik olarak kontrol edildi ve bir bilgisayarda görüntülendi ancak **henüz bu dilleri ana dili olarak konuşan kişilerce okunmadı**. [Düzeltmelerinizi bekliyoruz](../../../TRANSLATING.md). Tuş adları İngilizce kalır. Arapçada arabirim sağdan sola yerleştirilir; bu yalnızca test pencereleriyle, Arapça klavye olmadan denendi.
 
 ## Daha fazla bilgi
 

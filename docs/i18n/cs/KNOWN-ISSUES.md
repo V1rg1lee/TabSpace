@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 31d4ef118e76. The English page prevails. -->
-# Známé problémy verze 0.6.1-alpha.1
+<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
+# Známé problémy verze 0.6.1-alpha.2
 
 Alfa verze vyzkoušená na **jednom počítači** (Windows 11, sestavení 26300, dvě obrazovky se 120 a 96 dpi). Používá ji zatím málo lidí. Pamatujte si, [jak bezpečně skončit](RECOVERY.md), a ukládejte si práci jako obvykle.
 
@@ -34,7 +34,7 @@ Tyto funkce mění chování Windows nebo jsou méně vyzkoušené. Začnou fung
 
 ## Jazyky
 
-Verze 0.6.1-alpha.1 obsahuje angličtinu a devět překladů do francouzštiny, zjednodušené a tradiční čínštiny, japonštiny, němčiny, španělštiny, brazilské portugalštiny, korejštiny a nizozemštiny. Prošly automatickou kontrolou a vizuální kontrolou na jednom počítači, ale **zatím je nečetli rodilí mluvčí**. [Opravy vítáme](../../../TRANSLATING.md). Názvy kláves zůstávají v angličtině. U jazyků psaných zprava doleva se rozhraní nezrcadlí.
+Rozhraní je k dispozici v angličtině a ve dvaceti překladech. Prošly automatickou kontrolou a vizuální kontrolou na jednom počítači, ale **zatím je nečetli rodilí mluvčí**. [Opravy vítáme](../../../TRANSLATING.md). Názvy kláves zůstávají v angličtině. V arabštině je rozhraní uspořádané zprava doleva; vyzkoušeno bylo jen s testovacími okny, bez arabské klávesnice.
 
 ## Další informace
 

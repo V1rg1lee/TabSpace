@@ -6,7 +6,9 @@ use super::spaces::{chord, started_with};
 use super::workspaces::{items, manager, open, picture, press_on, titled};
 use super::*;
 use tabspace::model::text::{self, Catalog, english};
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP, VK_END, VK_ESCAPE};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
+    MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP, VK_END, VK_ESCAPE, VK_RETURN,
+};
 use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowExW, FindWindowW, PostMessageW, WM_APP, WM_RBUTTONUP};
 
 /// What the language of the tests says for this key.
@@ -209,6 +211,44 @@ fn menu_picture(name: &str) -> Check {
     Ok(())
 }
 
+/// The name of the group and the one of a tab, typed in their place: the field stays in the bar, and the tabs move with it.
+fn names_in_place(a: &TestWindow, shot: &impl Fn(&str) -> String) -> Check {
+    let bar = |name: &str| -> Check {
+        pause(200);
+        let f = one()?.frame;
+        demo::shot(&shot(name), Rect::new(f.l, f.t - 60, f.r, f.t + 70))
+    };
+    let field = || Some(win::foreground()).filter(|w| w.class() == "TabSpaceRename");
+    let typed = |text: &str| -> Result<Rect, String> {
+        ensure!(until(|| field().is_some()), "no field: {}", front());
+        super::commanding::write(text);
+        pause(200);
+        field().and_then(Win::rect).ok_or_else(|| "the field is gone".into())
+    };
+    click_title(a);
+    let (x, y) = one()?.tab_point(0);
+    order(&format!("rename {} Work", a.win.0));
+    bar("bar")?;
+    asks(&["command", "run", "groups.rename"])?;
+    let short = typed("AB")?;
+    bar("rename-short")?;
+    let long = typed(" مشروع 2026 مهم")?;
+    bar("rename-long")?;
+    let f = one()?.frame;
+    ensure!(long.w() > short.w(), "the field does not grow: {short:?} {long:?}");
+    ensure!(long.l >= f.l && long.r <= f.r, "the field leaves the bar: {long:?} {f:?}");
+    keys(&[VK_RETURN]);
+    ensure!(until(|| one().is_ok_and(|g| g.name == "AB مشروع 2026 مهم")), "name not kept: {:?}", one()?.name);
+    bar("renamed")?;
+    asks(&["command", "run", "tabs.rename"])?;
+    typed("تقرير Q4")?;
+    bar("rename-tab")?;
+    keys(&[VK_ESCAPE]);
+    ensure!(until(|| field().is_none()), "the field stays");
+    move_to(x, y + 200);
+    Ok(())
+}
+
 /// Every page, menu and panel in the languages that are delivered, for the eyes: `BENCH_LOCALES` is the folder of their
 /// files, `BENCH_LANGUAGE` their codes, `BENCH_SHOTS` the folder of the pictures. It also checks what a program can: the
 /// commands are found by their translated name, the answers for programs do not change, and nothing leaves the pages.
@@ -271,6 +311,7 @@ fn one_language(folder: &std::path::Path, code: &str, plain: &(i32, String)) -> 
     }
     menu_picture(&shot("menu-icon"))?;
 
+    names_in_place(&a, &shot)?;
     click_title(&a);
     chord(0x77);
     ensure!(until(|| win::foreground().class() == "TabSpaceSwitcher"), "no switcher: {}", front());
@@ -280,6 +321,10 @@ fn one_language(folder: &std::path::Path, code: &str, plain: &(i32, String)) -> 
     let s = super::mission::opened()?;
     pause(400);
     demo::shot(&shot("mission"), Win(s.win).rect().ok_or("closed")?)?;
+    super::commanding::write("تقرير Shell");
+    pause(300);
+    demo::shot(&shot("mission-search"), Win(s.win).rect().ok_or("closed")?)?;
+    keys(&[VK_ESCAPE]);
     keys(&[VK_ESCAPE]);
     ensure!(until(|| super::mission::seen().is_none()), "Mission Control stays");
 
