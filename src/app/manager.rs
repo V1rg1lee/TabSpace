@@ -322,6 +322,7 @@ pub(super) struct Manager {
     pub query: String,
     pub color_request: Option<String>,
     last_theme: Option<Theme>,
+    logo: std::cell::OnceCell<Option<icon::Icon>>,
     /// Saved workspaces, and how many files could not be read.
     pub shelf: Vec<Stored>,
     pub unreadable: usize,
@@ -366,6 +367,7 @@ impl Manager {
             query: String::new(),
             color_request: None,
             last_theme: None,
+            logo: std::cell::OnceCell::new(),
             shelf,
             unreadable,
             sought: String::new(),
@@ -488,9 +490,12 @@ impl Manager {
                     th.text,
                 );
             }
-            let tile = self.direction.place(brand, Rect::new(brand.l + s(15), s(19), brand.l + s(39), s(43)));
-            c.fill(tile, s(6), s(6), th.accent);
-            c.text("\u{e8a9}", tile, Face::Symbol, Align::Center, th.on_accent);
+            let size = s(24);
+            let left = brand.l + (s(54) - size) / 2;
+            let top = (brand.t + brand.b - size) / 2;
+            let tile = self.direction.place(brand, Rect::new(left, top, left + size, top + size));
+            let logo = self.logo.get_or_init(|| icon::Icon::logo(size));
+            c.icon(logo.as_ref(), tile.l, tile.t, size);
         }
         if has_back {
             let arrow = if self.direction == text::Direction::Rtl { "\u{e72a}" } else { "\u{e72b}" };
