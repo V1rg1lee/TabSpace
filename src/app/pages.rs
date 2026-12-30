@@ -17,6 +17,8 @@ use rule_pages::{Change, Draft as Written};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Page {
     Preferences(preferences::Section),
+    ThemeEditor(crate::model::bar_theme::SavedTheme),
+    RemoveTheme(crate::model::bar_theme::SavedTheme),
     ConfirmExclusion(String),
     List,
     /// A saved workspace: what it holds and its preferences.
@@ -82,6 +84,7 @@ pub(super) enum Field {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Act {
     Preference(preferences::Change),
+    Theme(themes::Action),
     Back,
     Close,
     Show(Page),
@@ -168,6 +171,14 @@ impl App {
     /// Fills the present page.
     pub(super) fn fill_page(&self, m: &Manager, s: &mut Sheet<'_>) {
         match &m.page {
+            Page::ThemeEditor(t) => themes::editor(&self.settings, t, s),
+            Page::RemoveTheme(t) => {
+                s.title = tr!("themes.remove").into();
+                s.note(&bidi::name(&t.name));
+                s.note(tr!("themes.remove.help"));
+                s.foot(Look::Button, tr!("common.cancel"), Act::Back);
+                s.foot(Look::Button, tr!("workspaces.delete.do"), Act::Theme(themes::Action::Delete(t.palette)));
+            }
             Page::ConfirmExclusion(app) => {
                 s.title = ui_tr!("menu.never-group", application = app);
                 s.note(tr!("preferences.exclude.help"));
@@ -509,10 +520,12 @@ impl App {
         let Some(page) = self.manager.as_ref().map(|m| m.page.clone()) else { return };
         match act {
             Act::Preference(change) => self.preference(change),
+            Act::Theme(action) => self.theme_action(action, page),
             Act::Back => {
                 self.draft = None;
                 self.turn_to(match page {
                     Page::Language => Page::GENERAL,
+                    Page::ThemeEditor(_) | Page::RemoveTheme(_) => Page::Preferences(preferences::Section::Themes),
                     Page::ConfirmExclusion(_) => Page::Preferences(preferences::Section::Exclusions),
                     Page::Delete(stem) => Page::Detail(stem),
                     Page::Rule(_) => Page::Rules,
@@ -635,6 +648,7 @@ impl App {
     fn type_name(&mut self, field: Field) {
         let m = self.manager.as_ref();
         let text = match (&field, m.map(|m| &m.page)) {
+            (Field::New, Some(Page::ThemeEditor(t))) => Some(t.name.clone()),
             (Field::New, Some(Page::Save { name, .. })) => Some(name.clone()),
             (Field::Profile(stem), _) => m.and_then(|m| m.stored(stem)).map(|p| p.name.clone()),
             (Field::Group, Some(Page::Rule(d))) => match &d.rule.action {
@@ -654,6 +668,7 @@ impl App {
         let field = self.naming.take().filter(|_| keep && !name.is_empty());
         match (field, self.manager.as_mut().map(|m| &mut m.page)) {
             (Some(Field::Profile(stem)), _) => self.edit(&stem, |p| p.name = name),
+            (Some(Field::New), Some(Page::ThemeEditor(t))) => t.name = name,
             (Some(Field::New), Some(Page::Save { name: old, .. })) => *old = name,
             (Some(Field::Group), _) => self.change_rule(Change::Wish(Wish::Group(name))),
             _ => {}

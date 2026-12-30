@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Preview ten tab bar themes, edit colors and gradients, and import or export a `.tabspace-theme` file.
+  A group can keep its own theme in its appearance menu, including when saved to a workspace.
+
 - Choose Windows 11 or TabSpace snap layouts in Appearance. Hold Shift before hovering over the group maximize button
   to use the other picker. Windows 11 suggestions are experimental and enabled by default.
 

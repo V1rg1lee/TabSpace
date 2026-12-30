@@ -145,6 +145,7 @@ impl Section {
     fn parent(page: &Page) -> Page {
         match page {
             Page::Language => Page::GENERAL,
+            Page::ThemeEditor(_) | Page::RemoveTheme(_) => Page::Preferences(Self::Themes),
             Page::ConfirmExclusion(_) => Page::Preferences(Self::Exclusions),
             Page::Rule(_) | Page::Apps(_) => Page::Rules,
             Page::Staying | Page::FullScreens => Page::Screens,
@@ -234,6 +235,7 @@ impl App {
             Section::Themes => {
                 s.detail = tr!("themes.help").into();
                 gallery(set, s);
+                self.theme_buttons(s);
             }
             Section::Grouping => {
                 s.head(tr!("menu.regroup"));
@@ -344,7 +346,7 @@ impl App {
             Change::Column(width) => self.set(|s| s.column = width.clamp(120, 400)),
             Change::Pick(app) => {
                 if let Some(m) = &mut self.manager {
-                    m.color_request = Some(app);
+                    m.color_request = Some(manager::ColorRequest::App(app));
                 }
             }
             Change::Clear(app) => self.set(|s| s.set_app_tint(&app, None)),
@@ -373,7 +375,7 @@ fn gallery(set: &Settings, s: &mut Sheet<'_>) {
     s.preview(set);
     let card = |label, p| (label, Sample::Palette(p), set.palette == p, Act::Preference(Change::Palette(p)));
     let mut list = vec![card(tr!("themes.default"), None)];
-    list.extend(PRESETS.map(|(name, p)| card(name, Some(p))));
+    list.extend(set.themes().map(|(name, p)| card(name, Some(p))));
     s.cards(list);
 }
 

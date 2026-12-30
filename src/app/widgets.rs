@@ -201,6 +201,11 @@ fn preview(c: &mut Canvas, th: Theme, r: Rect, side: Side, size: BarSize, colors
         let tab = Rect::new(tab.l + 1, tab.t + 1, tab.r - 1, tab.b - 1);
         if n == 0 {
             c.fill(tab, s(5), s(5), th.tab);
+            let mid = (tab.t + tab.b) / 2;
+            let mark = dir.place(tab, Rect::new(tab.l + s(3), mid - s(6), tab.l + s(6), mid + s(6)));
+            c.fill(mark, s(1), s(1), th.accent);
+        } else if n == 1 {
+            c.fill(tab, s(5), s(5), th.hover);
         }
         let ink = if n == 0 { th.accent } else { th.dim };
         let icon = if icons { tab } else { dir.place(tab, Rect { r: tab.l + s(32), ..tab }) };
@@ -223,9 +228,12 @@ fn preview(c: &mut Canvas, th: Theme, r: Rect, side: Side, size: BarSize, colors
 
 impl Sheet<'_> {
     pub fn preview(&mut self, set: &Settings) {
+        self.preview_palette(set, set.palette);
+    }
+    pub fn preview_palette(&mut self, set: &Settings, palette: Option<BarTheme>) {
         let colors = std::array::from_fn(|n| set.colored_apps().nth(n).and_then(|app| set.app_tint(app)));
         let r = self.line(if set.side.vertical() { 118 } else { 86 });
-        self.push(r, Look::Widget(Widget::Preview(set.side, set.bar, colors, set.palette)), "", None);
+        self.push(r, Look::Widget(Widget::Preview(set.side, set.bar, colors, palette)), "", None);
         self.gap(6);
     }
     pub fn switch(&mut self, label: &str, on: bool, act: Act) {
@@ -235,11 +243,14 @@ impl Sheet<'_> {
     }
     pub fn swatch(&mut self, label: &str, tint: Option<Tint>, act: Act) {
         let r = self.line(52);
+        self.swatch_at(r, label, tint, act);
+        self.gap(5);
+    }
+    pub fn swatch_at(&mut self, r: Rect, label: &str, tint: Option<Tint>, act: Act) {
         let item = self.push(r, Look::Widget(Widget::Swatch(tint)), label, Some(act));
         if let Some(t) = tint {
             item.detail = bidi::technical(&t.word()).into_owned();
         }
-        self.gap(5);
     }
     pub fn cards(&mut self, options: Vec<(&str, Sample, bool, Act)>) {
         let gap = self.s(8);

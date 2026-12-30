@@ -1,0 +1,10 @@
+tabspace-theme = 1
+name = Blue Hour
+start = #181836
+middle = #342B64
+end = #0E455E
+active = #394D78
+hover = #283A59
+text = #FFFFFF
+secondary = #C9D8F4
+accent = #78EBFF

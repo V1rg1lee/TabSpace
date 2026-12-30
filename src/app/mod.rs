@@ -54,6 +54,7 @@ mod snap;
 mod space;
 mod steer;
 mod switcher;
+mod themes;
 mod watch;
 mod widgets;
 
@@ -1023,9 +1024,19 @@ impl App {
                 self.on_manager(m, w, x, y);
                 if !self.menu_open
                     && let Some(manager) = &self.manager
-                    && let Some(app) = &manager.color_request
+                    && let Some(request) = &manager.color_request
                 {
-                    let rgb = self.settings.app_tint(app).map_or(self.theme.accent, |t| t.rgb(self.theme.is_dark()));
+                    let rgb = match request {
+                        manager::ColorRequest::App(app) => {
+                            self.settings.app_tint(app).map_or(self.theme.accent, |t| t.rgb(self.theme.is_dark()))
+                        }
+                        manager::ColorRequest::Theme(i) => {
+                            let pages::Page::ThemeEditor(t) = &manager.page else {
+                                return None;
+                            };
+                            *t.palette.0.get(*i)?
+                        }
+                    };
                     return Some(Menu::Swatch(manager.win, rgb));
                 }
             }

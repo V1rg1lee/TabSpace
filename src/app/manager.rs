@@ -312,12 +312,18 @@ fn item_place(view: Rect, scroll: i32, direction: text::Direction, r: Rect, foot
 }
 
 #[derive(Debug)]
+pub(super) enum ColorRequest {
+    App(String),
+    Theme(usize),
+}
+
+#[derive(Debug)]
 pub(super) struct Manager {
     direction: text::Direction,
     pub win: Win,
     pub page: Page,
     pub query: String,
-    pub color_request: Option<String>,
+    pub color_request: Option<ColorRequest>,
     previewing: bool,
     last_theme: Option<Theme>,
     logo: Option<icon::Icon>,

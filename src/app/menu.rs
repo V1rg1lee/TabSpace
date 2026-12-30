@@ -457,7 +457,12 @@ impl App {
         let same = tr!("look.same");
         let theme = |name: &str, p| Item::Option(Choice::GroupTheme(p), escaped(name), look.palette == p);
         let mut themes = vec![theme(same, None), Item::Line];
-        themes.extend(PRESETS.map(|(name, p)| theme(name, Some(p))));
+        themes.extend(self.settings.themes().map(|(name, p)| theme(name, Some(p))));
+        if let Some(p) = look.palette
+            && !self.settings.themes().any(|(_, v)| v == p)
+        {
+            themes.push(theme(tr!("themes.custom"), Some(p)));
+        }
         vec![
             sub(tr!("themes.title"), themes),
             sub(tr!("look.color"), tints(look.tint, TintTarget::Group)),
@@ -733,10 +738,22 @@ impl App {
     /// What the user chose, or nothing. A choice may need one more question.
     pub(super) fn on_choice(&mut self, menu: Menu, choice: Option<Choice>) -> Option<Menu> {
         if matches!(menu, Menu::Swatch(..)) {
-            if let Some(app) = self.manager.as_mut().and_then(|m| m.color_request.take())
+            if let Some(request) = self.manager.as_mut().and_then(|m| m.color_request.take())
                 && let Some(Choice::Tint(TintTarget::Application, t)) = choice
             {
-                self.set(|s| s.set_app_tint(&app, t));
+                match request {
+                    manager::ColorRequest::App(app) => self.set(|s| s.set_app_tint(&app, t)),
+                    manager::ColorRequest::Theme(index) => {
+                        if let Some(manager) = &mut self.manager
+                            && let pages::Page::ThemeEditor(draft) = &mut manager.page
+                            && let Some(Tint::Custom(rgb)) = t
+                            && let Some(field) = draft.palette.0.get_mut(index)
+                        {
+                            *field = rgb;
+                            self.refresh_manager();
+                        }
+                    }
+                }
             }
             return None;
         }
