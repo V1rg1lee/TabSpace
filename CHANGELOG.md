@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The group icon menu previews application icons, the TabSpace logo and built-in symbols.
+
 - The active tab marker and split handles follow the group color. The full-length line beside the active pane is gone.
 
 - Group bars now have minimize, maximize or restore, and close buttons. Hide the group close button in Appearance.

@@ -187,7 +187,7 @@ impl App {
         out
     }
 
-    fn tab_of(&self, g: usize, program: &str) -> Option<Win> {
+    pub(super) fn tab_of(&self, g: usize, program: &str) -> Option<Win> {
         let runs = |w: &&Win| self.reg.get(**w).is_some_and(|m| program_of(&m.exe).eq_ignore_ascii_case(program));
         self.groups[g].tabs.items().iter().find(runs).copied()
     }

@@ -66,7 +66,7 @@ pub(super) enum Choice {
     PickTint(TintTarget, Option<Tint>),
     CloseTabs(Which),
     CloseThem,
-    Picture(Option<Picture>),
+    Picture(Option<Picture>, Option<Win>),
     /// Asks for an icon file.
     PictureFile,
     GroupHiding(Option<Hiding>),
@@ -146,31 +146,46 @@ impl MenuArt {
         use windows_sys::Win32::Graphics::Gdi::{COLOR_MENUTEXT, GetSysColor};
         use windows_sys::Win32::UI::WindowsAndMessaging::{MENUITEMINFOW, MIIM_BITMAP, SetMenuItemInfoW};
         let Some(c) = self.canvas.as_mut() else { return };
-        let glyph = match item {
-            Item::Do(Choice::Run(call), _) => match call.id {
-                Id::RenameTab | Id::RenameGroup => "\u{e70f}",
-                Id::PinTab => "\u{e718}",
-                Id::AddWindows => "\u{e710}",
-                Id::CloseTab | Id::CloseChosen => "\u{e8bb}",
-                _ => return,
-            },
-            Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Tint(..), ..))) => "\u{e790}",
-            Item::Option(Choice::PickTint(..), _, false) => "\u{e790}",
-            Item::Option(Choice::Tint(_, Some(_)), _, false) => "",
-            _ => return,
+        let image = match item {
+            Item::Option(Choice::Picture(Some(Picture::TabSpace), _), ..) => icon::Icon::logo(c.w),
+            Item::Option(Choice::Picture(_, Some(w)), ..) => icon::Icon::of(*w),
+            _ => None,
         };
-        let r = Rect { l: 0, t: 0, r: c.w, b: c.h };
-        c.fill(r, 0, 0, 0);
-        let color = if let Item::Option(Choice::Tint(_, Some(t)), ..) = item {
-            let d = c.w / 6;
-            c.fill(Rect { l: d, t: d, r: c.w - d, b: c.h - d }, c.w / 2 - d, c.h / 2 - d, 0xffffff);
-            t.rgb(self.theme.is_dark())
+        let bitmap = if let Some(image) = image {
+            c.menu_icon(&image)
         } else {
-            c.text(glyph, r, Face::Symbol, Align::Center, 0xffffff);
-            // SAFETY: valid system color index.
-            gfx::bgr(unsafe { GetSysColor(COLOR_MENUTEXT) })
+            let glyph = match item {
+                Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Picture(..), ..))) => {
+                    "\u{e91b}"
+                }
+                Item::Option(Choice::Picture(Some(Picture::Emblem(e)), _), ..) => e.glyph(),
+                Item::Option(Choice::PictureFile, ..) => "\u{e8e5}",
+                Item::Do(Choice::Run(call), _) => match call.id {
+                    Id::RenameTab | Id::RenameGroup => "\u{e70f}",
+                    Id::PinTab => "\u{e718}",
+                    Id::AddWindows => "\u{e710}",
+                    Id::CloseTab | Id::CloseChosen => "\u{e8bb}",
+                    _ => return,
+                },
+                Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Tint(..), ..))) => "\u{e790}",
+                Item::Option(Choice::PickTint(..), _, false) => "\u{e790}",
+                Item::Option(Choice::Tint(_, Some(_)), _, false) => "",
+                _ => return,
+            };
+            let r = Rect { l: 0, t: 0, r: c.w, b: c.h };
+            c.fill(r, 0, 0, 0);
+            let color = if let Item::Option(Choice::Tint(_, Some(t)), ..) = item {
+                let d = c.w / 6;
+                c.fill(Rect { l: d, t: d, r: c.w - d, b: c.h - d }, c.w / 2 - d, c.h / 2 - d, 0xffffff);
+                t.rgb(self.theme.is_dark())
+            } else {
+                c.text(glyph, r, Face::Symbol, Align::Center, 0xffffff);
+                // SAFETY: valid system color index.
+                gfx::bgr(unsafe { GetSysColor(COLOR_MENUTEXT) })
+            };
+            c.menu_bitmap(color)
         };
-        let Some(bitmap) = c.menu_bitmap(color) else { return };
+        let Some(bitmap) = bitmap else { return };
         let info = MENUITEMINFOW {
             cbSize: mem::size_of::<MENUITEMINFOW>() as u32,
             fMask: MIIM_BITMAP,
@@ -413,7 +428,12 @@ impl App {
         let hide = |v, text: &str| Item::Option(Choice::GroupHiding(v), text.into(), look.hiding == v);
         let picture = |v: Option<Picture>, text: String| {
             let on = look.picture == v;
-            Item::Option(Choice::Picture(v), text, on)
+            let source = match &v {
+                Some(Picture::Active) => Some(self.groups[g].tabs.active()),
+                Some(Picture::Application(p)) => self.tab_of(g, p),
+                _ => None,
+            };
+            Item::Option(Choice::Picture(v, source), text, on)
         };
         let mut pictures = vec![
             picture(None, tr!("look.icon.none").into()),
@@ -763,7 +783,7 @@ impl App {
                     self.set(|s| s.set_app_tint(&exe, t));
                 }
             }
-            (Some(Choice::Picture(p)), Some((g, ..))) => self.change_look(g, |l| l.picture = p),
+            (Some(Choice::Picture(p, _)), Some((g, ..))) => self.change_look(g, |l| l.picture = p),
             (Some(Choice::PictureFile), Some((g, ..))) => self.set_picture(g, "file"),
             (Some(Choice::GroupHiding(v)), Some((g, ..))) => self.change_look(g, |l| l.hiding = v),
             (Some(Choice::NewWith), Some(_)) => self.open_picker(None, &chosen),

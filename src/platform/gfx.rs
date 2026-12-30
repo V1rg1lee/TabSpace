@@ -191,6 +191,26 @@ impl Canvas {
         self.pixels().chunks(stride).take(h).flat_map(|line| line[..w].iter().map(|p| *p as u8)).collect()
     }
 
+    /// Draw on white and black to recover coverage even for classic masked icons without alpha.
+    pub(crate) fn menu_icon(&mut self, icon: &Icon) -> Option<MenuBitmap> {
+        let (w, h, stride) = (self.w, self.h, self.room.0 as usize);
+        let rect = Rect::new(0, 0, w, h);
+        self.fill(rect, 0, 0, 0xffffff);
+        self.icon(Some(icon), 0, 0, w);
+        let white = self.levels();
+        self.fill(rect, 0, 0, 0);
+        self.icon(Some(icon), 0, 0, w);
+        let (bitmap, bits) = Self::bitmap(self.dc, (w, h))?;
+        // SAFETY: the new DIB has exactly w * h pixels and does not alias the canvas.
+        let out = unsafe { slice::from_raw_parts_mut(bits, white.len()) };
+        let black = self.pixels().chunks(stride).flat_map(|line| &line[..w as usize]);
+        for ((pixel, light), &dark) in out.iter_mut().zip(white).zip(black) {
+            let alpha = 255 - light.saturating_sub(dark as u8);
+            *pixel = (u32::from(alpha) << 24) | (dark & 0xffffff);
+        }
+        Some(MenuBitmap(bitmap))
+    }
+
     pub(crate) fn menu_bitmap(&mut self, color: Color) -> Option<MenuBitmap> {
         let mask = self.levels();
         let (bitmap, bits) = Self::bitmap(self.dc, (self.w, self.h))?;
