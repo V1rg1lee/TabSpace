@@ -242,6 +242,7 @@ enum Event {
     /// The order of the windows on the desktop changed.
     Reordered,
     /// Mouse message of a bar: place in the bar, then on screen, at the time of the message, and the keys held.
+    NativePress(Win, (i32, i32)),
     Bar(u32, Win, (i32, i32), (i32, i32), u32),
     Captured(u32, (i32, i32)),
     /// Mouse message of a separator between two visible tabs, and the place of the pointer on screen.
@@ -568,6 +569,7 @@ struct App {
     pressed: Option<Win>,
     caption_press: Option<(u32, Caption)>,
     snap: Option<snap::Flyout>,
+    native_snap: Option<snap::Native>,
     trace: Option<PathBuf>,
     born: Instant,
     theme: Theme,
@@ -917,6 +919,7 @@ impl App {
                 }
             }
             Event::Reordered => self.arm_shared(Shared::Front, FRONT_MS),
+            Event::NativePress(win, at) => self.native_press(win, at),
             Event::Bar(m, bar, at, screen, held) => return self.on_bar(m, bar, at, screen, held),
             Event::Captured(m, at) => self.on_captured(m, at),
             Event::Divider(m, win, at) => return self.on_divider(m, win, at),
@@ -1304,7 +1307,7 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 13] = [
+    let classes: [(&str, Proc); 14] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
@@ -1313,6 +1316,7 @@ pub fn run() {
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
         ("TabSpaceSnap", bar_proc),
+        ("TabSpaceNativeSnap", snap::native_proc),
         ("TabSpaceSplit", panes::divider_proc),
         ("TabSpaceCard", card_proc),
         ("TabSpacePicker", picker_proc),
@@ -1415,6 +1419,7 @@ pub fn run() {
         pressed: None,
         caption_press: None,
         snap: None,
+        native_snap: None,
         trace: std::env::var_os("TABSPACE_TRACE").map(PathBuf::from),
         born: Instant::now(),
         stats: Stats::default(),

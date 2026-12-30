@@ -107,7 +107,160 @@ impl Flyout {
     }
 }
 
+/// A temporary, resizable top-level window gives Windows a real maximize hit target.
+/// Never change the styles or message procedures of the user's applications.
+#[derive(Debug)]
+pub(super) struct Native {
+    win: Win,
+    gid: u32,
+    active: Win,
+    anchor: Rect,
+    work: Rect,
+    started: Instant,
+}
+
+impl Drop for Native {
+    fn drop(&mut self) {
+        // SAFETY: created and destroyed only on our UI thread.
+        unsafe { DestroyWindow(self.win.hwnd()) };
+    }
+}
+
+pub(super) unsafe extern "system" fn native_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        HTMAXBUTTON, MINMAXINFO, WM_GETMINMAXINFO, WM_NCCALCSIZE, WM_NCHITTEST, WM_NCLBUTTONDOWN,
+    };
+    match m {
+        WM_NCCALCSIZE => return 0,
+        WM_GETMINMAXINFO => {
+            // SAFETY: Windows passes a writable MINMAXINFO for the duration of this message.
+            let limits = unsafe { &mut *(l as *mut MINMAXINFO) };
+            limits.ptMinTrackSize.x = 1;
+            limits.ptMinTrackSize.y = 1;
+            return 0;
+        }
+        WM_NCHITTEST => return HTMAXBUTTON as LRESULT,
+        WM_MOUSEACTIVATE => return MA_NOACTIVATE as LRESULT,
+        WM_NCLBUTTONDOWN if w == HTMAXBUTTON as usize => {
+            dispatch(Event::NativePress(Win::from_hwnd(h), low(l)));
+            return 0;
+        }
+        WM_CLOSE => {
+            // SAFETY: the timer drops the hidden window. Keep ownership with Native.
+            unsafe { ShowWindow(h, SW_HIDE) };
+            return 0;
+        }
+        _ => {}
+    }
+    // SAFETY: pass the original non-client hover messages to Windows.
+    unsafe { DefWindowProcW(h, m, w, l) }
+}
+
+impl Native {
+    fn new(gr: &Group, anchor: Rect, work: Rect) -> Option<Self> {
+        use windows_sys::Win32::UI::WindowsAndMessaging::{LWA_ALPHA, SetLayeredWindowAttributes, WS_OVERLAPPEDWINDOW};
+        let class = wide("TabSpaceNativeSnap");
+        let title = wide("TabSpace");
+        // SAFETY: registered class, live strings and no borrowed window data.
+        let h = unsafe {
+            CreateWindowExW(
+                WS_EX_LAYERED,
+                class.as_ptr(),
+                title.as_ptr(),
+                WS_OVERLAPPEDWINDOW,
+                anchor.l,
+                anchor.t,
+                anchor.w(),
+                anchor.h(),
+                ptr::null_mut(),
+                ptr::null_mut(),
+                GetModuleHandleW(ptr::null()),
+                ptr::null(),
+            )
+        };
+        if h.is_null() {
+            return None;
+        }
+        let win = Win::from_hwnd(h);
+        let proxy = Self { win, gid: gr.id, active: gr.tabs.active(), anchor, work, started: Instant::now() };
+        // Zero alpha passes input through. One keeps the hit target without obscuring the caption.
+        // SAFETY: our own layered window. Never activate it on hover.
+        unsafe {
+            if SetLayeredWindowAttributes(h, 0, 1, LWA_ALPHA) == 0 || win.rect() != Some(anchor) {
+                return None;
+            }
+            win.place_own(anchor, ZOrder::Above(gr.bar));
+            ShowWindow(h, SW_SHOWNOACTIVATE);
+        }
+        (win.visible()
+            && win.rect() == Some(anchor)
+            && win::top_at(anchor.l + anchor.w() / 2, anchor.t + anchor.h() / 2, &[]) == Some(win))
+        .then_some(proxy)
+    }
+}
+
+/// Reject intermediate moves, stale monitor coordinates and undersized zones.
+fn accepted_zone(work: Rect, target: Rect, edge: Edge, minimum: (i32, i32)) -> Option<Rect> {
+    let cell = edge.inner(target);
+    (work.covers(target) && cell.w() >= minimum.0 && cell.h() >= minimum.1).then_some(cell)
+}
+
 impl App {
+    fn apply_zone(&mut self, g: usize, target: Rect) {
+        let gr = &self.groups[g];
+        let m = gr.monitor();
+        let Some(cell) = accepted_zone(m.work, target, gr.stance.edge(m.dpi), self.snap_minimum(g)) else { return };
+        let before = Home::of(gr).own();
+        self.put(g, cell);
+        self.groups[g].docked = Some(Docked { cell, before });
+        self.save_session();
+    }
+
+    fn native_group(&self, n: &Native) -> Option<usize> {
+        let g = self.index(n.gid)?;
+        let gr = &self.groups[g];
+        (self.snap_ready(g)
+            && gr.tabs.active() == n.active
+            && gr.monitor().work == n.work
+            && self.snap_anchor(g) == Some(n.anchor))
+        .then_some(g)
+    }
+
+    pub(super) fn native_press(&mut self, win: Win, (x, y): (i32, i32)) {
+        let Some(n) = self.native_snap.as_ref().filter(|n| n.win == win) else { return };
+        let group = self.native_group(n).filter(|_| n.anchor.contains(x, y));
+        self.native_snap = None;
+        // The real bar receives the release and checks both the group and the button.
+        if let Some(g) = group {
+            self.caption_press = Some((self.groups[g].id, Caption::Maximize));
+        }
+    }
+
+    fn poll_native(&mut self, n: Native, x: i32, y: i32) {
+        let Some(g) = self.native_group(&n) else { return };
+        if !n.win.visible() || n.win.cloaked() || n.win.zoomed() {
+            return;
+        }
+        if n.win.arranged() {
+            let target = n.win.visible_rect();
+            drop(n);
+            if let Some(target) = target {
+                self.apply_zone(g, target);
+            }
+            return;
+        }
+        let a = n.anchor;
+        let dpi = self.groups[g].monitor().dpi;
+        let s = |v| scale(v, dpi);
+        // Allow travel from the button into the shell flyout, including above a bottom bar.
+        let nearby = Rect::new(a.l - s(480), a.t - s(420), a.r + s(480), a.b + s(420));
+        if !nearby.contains(x, y) || n.started.elapsed() > Duration::from_secs(15) || n.win.rect() != Some(a) {
+            return;
+        }
+        self.native_snap = Some(n);
+        self.arm_shared(Shared::Snap, 40);
+    }
+
     fn snap_ready(&self, g: usize) -> bool {
         let gr = &self.groups[g];
         !self.menu_open
@@ -141,8 +294,13 @@ impl App {
         let escape = unsafe { GetAsyncKeyState(VK_ESCAPE.into()) } < 0;
         let Some((x, y)) = win::pointer().filter(|_| !escape) else {
             self.snap = None;
+            self.native_snap = None;
             return;
         };
+        if let Some(n) = self.native_snap.take() {
+            self.poll_native(n, x, y);
+            return;
+        }
         if let Some(f) = &self.snap {
             let staying = self.index(f.gid).is_some_and(|g| {
                 self.snap_ready(g)
@@ -174,6 +332,13 @@ impl App {
             return;
         }
         let m = gr.monitor();
+        if !win::shift_held()
+            && let Some(n) = Native::new(gr, anchor, m.work)
+        {
+            self.native_snap = Some(n);
+            self.arm_shared(Shared::Snap, 40);
+            return;
+        }
         let bounds = popup(anchor, m.work, m.dpi);
         let least = self.snap_minimum(g);
         let areas = choices(bounds, m.work, m.dpi, gr.stance.edge(m.dpi), least);
@@ -240,15 +405,7 @@ impl App {
                 {
                     return;
                 }
-                let cell = gr.stance.edge(m.dpi).inner(target);
-                let (min_w, min_h) = self.snap_minimum(g);
-                if cell.w() < min_w || cell.h() < min_h {
-                    return;
-                }
-                let before = Home::of(gr).own();
-                self.put(g, cell);
-                self.groups[g].docked = Some(Docked { cell, before });
-                self.save_session();
+                self.apply_zone(g, target);
             }
             WM_RBUTTONUP => self.snap = None,
             _ => {}
@@ -259,6 +416,19 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn shell_zones_reserve_the_bar_and_reject_invalid_group_sizes() {
+        let work = Rect::new(-1600, 0, 0, 900);
+        let zone = Rect::new(-1600, 0, -800, 900);
+        for side in [Side::Top, Side::Left, Side::Right, Side::Bottom] {
+            let edge = Edge { side, thick: 36 };
+            let cell = accepted_zone(work, zone, edge, (600, 400)).unwrap();
+            assert_eq!(edge.outer(cell), zone);
+            assert_eq!(accepted_zone(work, zone.offset(-1, 0), edge, (600, 400)), None);
+            assert_eq!(accepted_zone(work, zone, edge, (801, 600)), None);
+        }
+    }
+
     #[test]
     fn every_layout_tiles_the_work_area_exactly() {
         let work = Rect::new(-1919, -25, 0, 1016);

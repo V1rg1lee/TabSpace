@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Experimental Windows 11 snap suggestions on group maximize hover. Hold Shift before hovering to use the TabSpace layouts instead.
+
 - The group icon menu previews application icons, the TabSpace logo and built-in symbols.
 
 - The active tab marker and split handles follow the group color. The full-length line beside the active pane is gone.

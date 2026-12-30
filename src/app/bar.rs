@@ -403,6 +403,7 @@ impl App {
             self.caption_press = None;
             if m != WM_MOUSELEAVE {
                 self.snap = None;
+                self.native_snap = None;
             }
         }
         let g = self.groups.iter().position(|g| g.bar == bar)?;
@@ -542,7 +543,7 @@ impl App {
         }
         self.render(g);
         if hover == Some(Hit::Caption(Caption::Maximize)) {
-            self.arm_shared(Shared::Snap, 450);
+            self.arm_shared(Shared::Snap, if win::shift_held() { 450 } else { 100 });
         }
         match self.previewed(g) {
             // From one tab to the next, the preview follows at once.
