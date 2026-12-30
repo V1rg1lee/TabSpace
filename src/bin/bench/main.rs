@@ -642,6 +642,22 @@ fn move_and_resize() -> Check {
     Ok(())
 }
 
+fn background_resize() -> Check {
+    let s = trio()?;
+    let before = one()?.frame;
+    let c = (before.r - 1, before.b - 1);
+    drag(c, (c.0 - 120, c.1 - 90), 20);
+    let smaller = steady()?.frame;
+    ensure!(smaller.w() < before.w() && smaller.h() < before.h(), "resize did not shrink the group");
+    pause(900);
+    // Simulate an inactive application restoring its stale bounds after verification.
+    s.b.win.place(before, ZOrder::Below(s.a.win));
+    let after = steady()?;
+    ensure!(after.frame.close_to(smaller, 1), "inactive tab enlarged the group: {after:?}");
+    ensure!(win::foreground() == s.a.win, "inactive tab took focus");
+    Ok(())
+}
+
 fn activation_geometry() -> Check {
     let s = trio()?;
     let initial = one()?.frame;
@@ -1340,6 +1356,7 @@ fn main() {
         ("move", move_and_resize),
         ("maximize", maximize_restore),
         ("activation-geometry", activation_geometry),
+        ("background-resize", background_resize),
         ("minimize", minimize_restore),
         ("quick-return", quick_return),
         ("detach", detach_and_rejoin),

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recheck background tabs that extend beyond the group after a resize.
+
 - Keep group bounds during tab activation and recheck delayed window placements (#38).
 - Double-click empty tab bar space or use the tab menu to maximize or restore a group. Choose the size of new groups
   in Settings > Groups. Sessions remember maximization separately from normal bounds.

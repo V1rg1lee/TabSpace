@@ -222,6 +222,12 @@ pub(super) fn one() -> &'static str {
     tr!("panes.one-tab")
 }
 
+/// A covered tab may finish an old resize after the group has settled.
+/// Allow the same one-pixel DWM rounding as the placement check.
+fn protrudes(frame: Rect, window: Rect) -> bool {
+    !Rect::new(frame.l - 1, frame.t - 1, frame.r + 1, frame.b + 1).covers(window)
+}
+
 impl App {
     /// Smallest size that a window accepts: the only one it has, for a window of fixed size.
     fn least_of(&self, w: Win) -> (i32, i32) {
@@ -261,13 +267,21 @@ impl App {
         if x > slot.w() || y > slot.h() { gr.frame } else { slot }
     }
 
-    /// True if a tab that is not the active one left its place by itself: a visible one, or any that someone maximized.
+    /// Recheck a displaced pane or a background tab that has become visible outside the group.
     pub(super) fn strayed(&self, g: usize, w: Win) -> bool {
         let gr = &self.groups[g];
         let quiet = !gr.settling && !gr.away && !gr.minimized && !gr.fullscreen && !self.is_busy(g);
         let maximized = || w.zoomed() && gr.maximized.and_then(|m| m.owner) != Some(w);
-        let moved = || w.visible_rect().is_some_and(|v| !v.close_to(gr.slot(w), 1));
-        quiet && (maximized() || gr.split.is_some() && gr.shows(w) && !self.reg.rigid(w) && moved())
+        if !quiet {
+            return false;
+        }
+        if maximized() {
+            return true;
+        }
+        if gr.parked.is_some() || self.reg.rigid(w) || w.minimized() || w.hung() {
+            return false;
+        }
+        w.visible_rect().is_some_and(|v| if gr.shows(w) { !v.close_to(gr.slot(w), 1) } else { protrudes(gr.frame, v) })
     }
 
     /// The user takes the active tab by its title bar or its border.
@@ -1026,7 +1040,20 @@ fn draw(win: Win, f: Face, at: (i32, i32)) {
 
 #[cfg(test)]
 mod tests {
-    use super::dense;
+    use super::{Rect, dense, protrudes};
+
+    #[test]
+    fn late_background_resize_exposes_the_old_right_and_bottom_edges() {
+        let smaller = Rect::new(30, 65, 1332, 554);
+        for dx in [0, -1920] {
+            let frame = smaller.offset(dx, 0);
+            assert!(protrudes(frame, Rect::new(30, 65, 1640, 1016).offset(dx, 0)));
+            assert!(protrudes(frame, frame.offset(-2, 0)));
+            assert!(protrudes(frame, frame.offset(0, -2)));
+            assert!(!protrudes(frame, frame.offset(1, -1)));
+            assert!(!protrudes(frame, Rect::new(frame.l, frame.t, frame.r - 80, frame.b)));
+        }
+    }
 
     /// From one screen to the other and back, as often as one likes: at most one pixel, once.
     #[test]

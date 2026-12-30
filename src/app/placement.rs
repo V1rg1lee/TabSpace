@@ -158,7 +158,15 @@ impl App {
 
     /// End of a drag: the inactive windows come back under the active one.
     pub(super) fn drop_group(&mut self, g: usize) {
-        self.groups[g].interactive = false;
+        let gr = &mut self.groups[g];
+        if gr.interactive && (gr.frame.w() < gr.settled.w() || gr.frame.h() < gr.settled.h()) {
+            // Retry resizable background windows once per shrink, never on a placement echo.
+            gr.tries = 0;
+            for &w in gr.tabs.items().iter().filter(|&&w| !gr.shows(w)) {
+                self.reg.retry_resize(w);
+            }
+        }
+        gr.interactive = false;
         self.follow(g);
         self.end_movement(g);
         self.settle(g);
