@@ -2635,3 +2635,33 @@ cli.usage.titles = tabs list ile pencere başlıklarını da gösterir
 cli.usage.workspaces-list = kayıtlı çalışma profilleri
 # confirms a command that closes something
 cli.usage.yes = pencere kapatan bir komutu onaylar
+
+# Settings window.
+# Open settings
+command.settings.open.title = Ayarları aç
+# Opens TabSpace settings.
+command.settings.open.about = TabSpace ayarlarını açar.
+# preferences configuration customize options
+command.settings.open.words = tercihler yapılandırma özelleştir seçenekler
+# General
+preferences.general = Genel
+# Search settings
+preferences.search = Ayarlarda ara
+# Tab colors
+preferences.colors = Sekme renkleri
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Uygulamanın sekmeleri için varsayılan bir renk seçin. Tek bir sekmeye atadığınız renk önceliklidir.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Bir uygulamayı dışladığınızda pencereleri mevcut gruplarından çıkarılır ve yeni gruplara eklenemez.
+# Exclude application
+preferences.exclude.confirm = Uygulamayı dışla
+# Advanced
+preferences.advanced = Gelişmiş
+# Remember recent commands in the palette
+preferences.recent = Komut paletinde son kullanılan komutları hatırla
+# About
+preferences.about = Hakkında
+# Width of vertical bars in logical pixels
+preferences.width = Dikey çubukların mantıksal piksel cinsinden genişliği
+# Reset tab appearance
+preferences.reset = Sekme görünümünü sıfırla

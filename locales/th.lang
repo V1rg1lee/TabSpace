@@ -2598,3 +2598,33 @@ cli.usage.titles = เมื่อใช้กับ tabs list จะแสด�
 cli.usage.workspaces-list = ชุดงานที่บันทึกไว้
 # confirms a command that closes something
 cli.usage.yes = ยืนยันคำสั่งที่ใช้ปิดรายการ
+
+# Settings window.
+# Open settings
+command.settings.open.title = เปิดการตั้งค่า
+# Opens TabSpace settings.
+command.settings.open.about = เปิดการตั้งค่าของ TabSpace
+# preferences configuration customize options
+command.settings.open.words = กำหนดค่า ปรับแต่ง ตัวเลือก การกำหนดลักษณะ
+# General
+preferences.general = ทั่วไป
+# Search settings
+preferences.search = ค้นหาการตั้งค่า
+# Tab colors
+preferences.colors = สีแท็บ
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = เลือกสีเริ่มต้นของแท็บสำหรับแต่ละแอป หากกำหนดสีให้แท็บใดโดยเฉพาะ แท็บนั้นจะใช้สีที่กำหนดไว้แทน
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = เมื่อยกเว้นแอป หน้าต่างของแอปนั้นจะออกจากกลุ่มปัจจุบันและจะเพิ่มเข้ากลุ่มใหม่ไม่ได้
+# Exclude application
+preferences.exclude.confirm = ยกเว้นแอป
+# Advanced
+preferences.advanced = ขั้นสูง
+# Remember recent commands in the palette
+preferences.recent = จดจำคำสั่งที่ใช้ล่าสุดในชุดคำสั่ง
+# About
+preferences.about = เกี่ยวกับ
+# Width of vertical bars in logical pixels
+preferences.width = ความกว้างของแถบแนวตั้งเป็นพิกเซลเชิงตรรกะ
+# Reset tab appearance
+preferences.reset = รีเซ็ตลักษณะแท็บ

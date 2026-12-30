@@ -2598,3 +2598,33 @@ cli.usage.titles = dùng với tabs list để hiện cả tiêu đề cửa s�
 cli.usage.workspaces-list = vùng làm việc đã lưu
 # confirms a command that closes something
 cli.usage.yes = xác nhận lệnh đóng một hoặc nhiều mục
+
+# Settings window.
+# Open settings
+command.settings.open.title = Mở cài đặt
+# Opens TabSpace settings.
+command.settings.open.about = Mở phần cài đặt của TabSpace.
+# preferences configuration customize options
+command.settings.open.words = tùy chọn cấu hình tùy chỉnh thiết lập
+# General
+preferences.general = Chung
+# Search settings
+preferences.search = Tìm trong cài đặt
+# Tab colors
+preferences.colors = Màu thẻ
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Chọn màu mặc định cho các thẻ của ứng dụng. Màu đặt riêng cho từng thẻ sẽ được ưu tiên.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Khi bạn loại trừ một ứng dụng, các cửa sổ của ứng dụng đó sẽ rời khỏi nhóm hiện tại và không thể tham gia nhóm mới.
+# Exclude application
+preferences.exclude.confirm = Loại trừ ứng dụng
+# Advanced
+preferences.advanced = Nâng cao
+# Remember recent commands in the palette
+preferences.recent = Ghi nhớ các lệnh gần đây trong bảng lệnh
+# About
+preferences.about = Giới thiệu
+# Width of vertical bars in logical pixels
+preferences.width = Chiều rộng thanh dọc tính bằng pixel logic
+# Reset tab appearance
+preferences.reset = Đặt lại giao diện thẻ

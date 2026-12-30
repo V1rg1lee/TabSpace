@@ -2598,3 +2598,33 @@ cli.usage.titles = 与 tabs list 一起使用时也显示窗口标题
 cli.usage.workspaces-list = 已保存的工作方案
 # confirms a command that closes something
 cli.usage.yes = 确认会执行关闭操作的命令
+
+# Settings window.
+# Open settings
+command.settings.open.title = 打开设置
+# Opens TabSpace settings.
+command.settings.open.about = 打开 TabSpace 设置。
+# preferences configuration customize options
+command.settings.open.words = 首选项 配置 自定义 选项
+# General
+preferences.general = 常规
+# Search settings
+preferences.search = 搜索设置
+# Tab colors
+preferences.colors = 标签页颜色
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = 为应用设置默认的标签页颜色。单独为某个标签页设置的颜色优先。
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = 排除应用后，该应用的窗口会退出所在的窗口组，也无法再加入新的窗口组。
+# Exclude application
+preferences.exclude.confirm = 排除应用
+# Advanced
+preferences.advanced = 高级
+# Remember recent commands in the palette
+preferences.recent = 在命令面板中保留最近使用的命令
+# About
+preferences.about = 关于
+# Width of vertical bars in logical pixels
+preferences.width = 垂直标签栏宽度（逻辑像素）
+# Reset tab appearance
+preferences.reset = 重置标签页外观

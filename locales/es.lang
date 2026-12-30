@@ -2635,3 +2635,33 @@ cli.usage.titles = con tabs list, incluye también los títulos de las ventanas
 cli.usage.workspaces-list = perfiles de trabajo guardados
 # confirms a command that closes something
 cli.usage.yes = confirma un comando que cierra ventanas
+
+# Settings window.
+# Open settings
+command.settings.open.title = Abrir configuración
+# Opens TabSpace settings.
+command.settings.open.about = Abre la configuración de TabSpace.
+# preferences configuration customize options
+command.settings.open.words = preferencias configurar personalizar opciones
+# General
+preferences.general = General
+# Search settings
+preferences.search = Buscar en la configuración
+# Tab colors
+preferences.colors = Colores de pestañas
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Elige el color predeterminado de las pestañas de una aplicación. El color asignado a una pestaña concreta tiene prioridad.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Si excluyes una aplicación, sus ventanas salen de sus grupos y ya no pueden añadirse a grupos nuevos.
+# Exclude application
+preferences.exclude.confirm = Excluir aplicación
+# Advanced
+preferences.advanced = Opciones avanzadas
+# Remember recent commands in the palette
+preferences.recent = Recordar los comandos recientes en la paleta de comandos
+# About
+preferences.about = Acerca de
+# Width of vertical bars in logical pixels
+preferences.width = Ancho de las barras verticales en píxeles lógicos
+# Reset tab appearance
+preferences.reset = Restablecer el aspecto de las pestañas

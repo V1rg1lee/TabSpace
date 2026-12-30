@@ -2635,3 +2635,33 @@ cli.usage.titles = bij tabs list ook de venstertitels tonen
 cli.usage.workspaces-list = opgeslagen werkprofielen
 # confirms a command that closes something
 cli.usage.yes = bevestigt een opdracht die vensters sluit
+
+# Settings window.
+# Open settings
+command.settings.open.title = Instellingen openen
+# Opens TabSpace settings.
+command.settings.open.about = Opent de instellingen van TabSpace.
+# preferences configuration customize options
+command.settings.open.words = voorkeuren configuratie aanpassen opties
+# General
+preferences.general = Algemeen
+# Search settings
+preferences.search = Instellingen doorzoeken
+# Tab colors
+preferences.colors = Tabbladkleuren
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Kies de standaardkleur voor de tabbladen van een app. De kleur die je voor een afzonderlijk tabblad instelt, heeft voorrang.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Als je een app uitsluit, worden de vensters uit hun huidige groepen verwijderd en kun je ze niet meer aan nieuwe groepen toevoegen.
+# Exclude application
+preferences.exclude.confirm = App uitsluiten
+# Advanced
+preferences.advanced = Geavanceerd
+# Remember recent commands in the palette
+preferences.recent = Recente opdrachten in het opdrachtpalet onthouden
+# About
+preferences.about = Info
+# Width of vertical bars in logical pixels
+preferences.width = Breedte van verticale tabbladbalken in logische pixels
+# Reset tab appearance
+preferences.reset = Standaardweergave van tabbladen herstellen

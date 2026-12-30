@@ -2635,3 +2635,33 @@ cli.usage.titles = tabs list के साथ विंडो के शीर�
 cli.usage.workspaces-list = सहेजे गए वर्कस्पेस
 # confirms a command that closes something
 cli.usage.yes = बंद करने की कमांड की पुष्टि करें
+
+# Settings window.
+# Open settings
+command.settings.open.title = सेटिंग्स खोलें
+# Opens TabSpace settings.
+command.settings.open.about = TabSpace की सेटिंग्स खोलें।
+# preferences configuration customize options
+command.settings.open.words = प्राथमिकताएँ कॉन्फ़िगरेशन अनुकूलित करें विकल्प
+# General
+preferences.general = सामान्य
+# Search settings
+preferences.search = सेटिंग्स में खोजें
+# Tab colors
+preferences.colors = टैब के रंग
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = किसी ऐप के टैब का डिफ़ॉल्ट रंग चुनें। किसी टैब के लिए अलग से चुने गए रंग को प्राथमिकता मिलती है।
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = अगर आप किसी ऐप को समूहों से बाहर रखते हैं, तो उसकी विंडो मौजूदा समूहों से हट जाती हैं और उन्हें नए समूहों में नहीं जोड़ा जा सकता।
+# Exclude application
+preferences.exclude.confirm = ऐप को बाहर रखें
+# Advanced
+preferences.advanced = उन्नत
+# Remember recent commands in the palette
+preferences.recent = कमांड पैलेट में हाल की कमांड याद रखें
+# About
+preferences.about = परिचय
+# Width of vertical bars in logical pixels
+preferences.width = वर्टिकल टैब बार की चौड़ाई लॉजिकल पिक्सेल में
+# Reset tab appearance
+preferences.reset = टैब का रूप रीसेट करें

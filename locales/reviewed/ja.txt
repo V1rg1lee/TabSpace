@@ -309,6 +309,9 @@ app command.settings.integration.words 96f65abca18961c9
 app command.settings.language.about 5148db926479659e
 app command.settings.language.title a02913cf516e3a27
 app command.settings.language.words d6534d8a2853681f
+app command.settings.open.about cf09481f5349af21
+app command.settings.open.title 0bd23256b10478c9
+app command.settings.open.words 72808633fd66a0e3
 app command.settings.pause-inputs.about 1907540cb25bf502
 app command.settings.pause-inputs.title a93ecbfff5707853
 app command.settings.pause-inputs.words e9f2d47cd19b409a
@@ -821,6 +824,17 @@ app picker.excluded 2a08b170cbff14d8
 app picker.group 7eb7816b44f52247
 app picker.help 8eadf2dfc37008ab
 app picker.title e5b2fd9e59c1eeb7
+app preferences.about b33cf2ef8c4003ef
+app preferences.advanced 02c5eb699f516cd5
+app preferences.colors 597b10c8190f9531
+app preferences.colors.help 63cde5d65b726b89
+app preferences.exclude.confirm c918fdcd235ef0db
+app preferences.exclude.help 7e1c403f69497f1b
+app preferences.general cf11ae378d88e026
+app preferences.recent 010c9660ea8f3dd6
+app preferences.reset bcca6252d35968eb
+app preferences.search 535026e5fcdc0d38
+app preferences.width 40c0251030c677b4
 app quiet.corners.about c08548b40824d3c2
 app quiet.corners.name 40eee1b76c0a2528
 app quiet.count 6913bc792bc36447

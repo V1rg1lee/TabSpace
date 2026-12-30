@@ -2672,3 +2672,33 @@ cli.usage.titles = с tabs list также показать заголовки �
 cli.usage.workspaces-list = сохранённые рабочие профили
 # confirms a command that closes something
 cli.usage.yes = подтвердить команду закрытия
+
+# Settings window.
+# Open settings
+command.settings.open.title = Открыть параметры
+# Opens TabSpace settings.
+command.settings.open.about = Открывает параметры TabSpace.
+# preferences configuration customize options
+command.settings.open.words = настройки конфигурация настроить опции
+# General
+preferences.general = Общие
+# Search settings
+preferences.search = Поиск по параметрам
+# Tab colors
+preferences.colors = Цвета вкладок
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Выберите цвет вкладок по умолчанию для приложения. Цвет, заданный для отдельной вкладки, имеет приоритет.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Если исключить приложение, его окна покинут текущие группы и их нельзя будет добавить в новые группы.
+# Exclude application
+preferences.exclude.confirm = Исключить приложение
+# Advanced
+preferences.advanced = Дополнительно
+# Remember recent commands in the palette
+preferences.recent = Запоминать недавние команды в палитре команд
+# About
+preferences.about = О программе
+# Width of vertical bars in logical pixels
+preferences.width = Ширина вертикальных панелей в логических пикселях
+# Reset tab appearance
+preferences.reset = Сбросить оформление вкладок

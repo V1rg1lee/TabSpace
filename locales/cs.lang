@@ -2672,3 +2672,33 @@ cli.usage.titles = s příkazem tabs list zobrazí i názvy oken
 cli.usage.workspaces-list = uložené pracovní sady
 # confirms a command that closes something
 cli.usage.yes = potvrdí příkaz, který něco zavře
+
+# Settings window.
+# Open settings
+command.settings.open.title = Otevřít nastavení
+# Opens TabSpace settings.
+command.settings.open.about = Otevře nastavení aplikace TabSpace.
+# preferences configuration customize options
+command.settings.open.words = předvolby konfigurace přizpůsobení možnosti
+# General
+preferences.general = Obecné
+# Search settings
+preferences.search = Hledat v nastavení
+# Tab colors
+preferences.colors = Barvy karet
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Vyberte výchozí barvu karet aplikace. Barva nastavená pro jednotlivou kartu má přednost.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Když aplikaci vyloučíte, její okna se odeberou ze stávajících skupin a nepůjdou přidat do nových skupin.
+# Exclude application
+preferences.exclude.confirm = Vyloučit aplikaci
+# Advanced
+preferences.advanced = Pokročilé
+# Remember recent commands in the palette
+preferences.recent = Pamatovat si nedávné příkazy v paletě příkazů
+# About
+preferences.about = O aplikaci
+# Width of vertical bars in logical pixels
+preferences.width = Šířka svislých lišt v logických pixelech
+# Reset tab appearance
+preferences.reset = Obnovit výchozí vzhled karet

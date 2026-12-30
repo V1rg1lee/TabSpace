@@ -2598,3 +2598,33 @@ cli.usage.titles = tabs list でウィンドウのタイトルも表示
 cli.usage.workspaces-list = 保存済みの作業プロファイル
 # confirms a command that closes something
 cli.usage.yes = 閉じる操作を伴うコマンドの実行を確認
+
+# Settings window.
+# Open settings
+command.settings.open.title = 設定を開く
+# Opens TabSpace settings.
+command.settings.open.about = TabSpace の設定を開きます。
+# preferences configuration customize options
+command.settings.open.words = 環境設定 構成 カスタマイズ オプション
+# General
+preferences.general = 全般
+# Search settings
+preferences.search = 設定を検索
+# Tab colors
+preferences.colors = タブの色
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = アプリごとにタブの既定の色を選べます。タブに個別の色を設定した場合は、その色が優先されます。
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = アプリを除外すると、そのアプリのウィンドウは現在のグループから外れ、新しいグループにも追加できなくなります。
+# Exclude application
+preferences.exclude.confirm = アプリを除外
+# Advanced
+preferences.advanced = 詳細設定
+# Remember recent commands in the palette
+preferences.recent = コマンドパレットに最近使ったコマンドを保存する
+# About
+preferences.about = バージョン情報
+# Width of vertical bars in logical pixels
+preferences.width = 縦型タブバーの幅（論理ピクセル）
+# Reset tab appearance
+preferences.reset = タブの外観をリセット

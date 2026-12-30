@@ -5,6 +5,7 @@
 - Left-click the TabSpace notification icon to open settings. Right-click for quick actions, including New group.
   The command palette offers `settings.open` and it can be assigned a shortcut. Press Ctrl+F in settings to
   search the categories. Appearance cards, per-application colors and exclusions use the same preferences as the menus.
+- The new settings window and its command are translated into all 20 supported languages alongside English.
 
 - The tab menu has icons for common actions and swatches for the preset colors. Choose any custom color
   in the Windows color picker for a tab, a group or all tabs of an application.

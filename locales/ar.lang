@@ -2783,3 +2783,33 @@ cli.usage.titles = تضمين عناوين النوافذ أيضًا عند اس
 cli.usage.workspaces-list = بيئات العمل المحفوظة
 # confirms a command that closes something
 cli.usage.yes = تأكيد أمر يؤدي إلى الإغلاق
+
+# Settings window.
+# Open settings
+command.settings.open.title = فتح الإعدادات
+# Opens TabSpace settings.
+command.settings.open.about = يفتح إعدادات TabSpace.
+# preferences configuration customize options
+command.settings.open.words = تفضيلات تكوين تخصيص خيارات
+# General
+preferences.general = عام
+# Search settings
+preferences.search = البحث في الإعدادات
+# Tab colors
+preferences.colors = ألوان علامات التبويب
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = اختر اللون الافتراضي لعلامات تبويب التطبيق. إذا حددت لونًا لعلامة تبويب بعينها، فسيُستخدم هذا اللون بدلًا من اللون الافتراضي.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = عند استبعاد تطبيق، تُزال نوافذه من مجموعاتها الحالية ولا يمكن إضافتها إلى مجموعات جديدة.
+# Exclude application
+preferences.exclude.confirm = استبعاد التطبيق
+# Advanced
+preferences.advanced = إعدادات متقدمة
+# Remember recent commands in the palette
+preferences.recent = تذكّر الأوامر الأخيرة في لوحة الأوامر
+# About
+preferences.about = حول التطبيق
+# Width of vertical bars in logical pixels
+preferences.width = عرض الأشرطة العمودية بالبكسل المنطقي
+# Reset tab appearance
+preferences.reset = إعادة ضبط مظهر علامات التبويب

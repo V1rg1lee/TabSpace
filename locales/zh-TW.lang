@@ -2598,3 +2598,33 @@ cli.usage.titles = 搭配 tabs list 使用時，一併顯示視窗標題
 cli.usage.workspaces-list = 已儲存的工作設定檔
 # confirms a command that closes something
 cli.usage.yes = 確認執行會關閉項目的命令
+
+# Settings window.
+# Open settings
+command.settings.open.title = 開啟設定
+# Opens TabSpace settings.
+command.settings.open.about = 開啟 TabSpace 的設定。
+# preferences configuration customize options
+command.settings.open.words = 偏好設定 組態 自訂 選項
+# General
+preferences.general = 一般
+# Search settings
+preferences.search = 搜尋設定
+# Tab colors
+preferences.colors = 分頁色彩
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = 選擇應用程式的預設分頁色彩。若您為個別分頁指定色彩，會優先套用該色彩。
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = 排除應用程式後，該應用程式的視窗會從目前的群組中移除，也無法再加入新群組。
+# Exclude application
+preferences.exclude.confirm = 排除應用程式
+# Advanced
+preferences.advanced = 進階
+# Remember recent commands in the palette
+preferences.recent = 在命令選擇區中保留最近使用的命令
+# About
+preferences.about = 關於
+# Width of vertical bars in logical pixels
+preferences.width = 垂直分頁列寬度（邏輯像素）
+# Reset tab appearance
+preferences.reset = 重設分頁外觀

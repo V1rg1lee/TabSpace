@@ -2598,3 +2598,33 @@ cli.usage.titles = bersama tabs list: sertakan juga judul jendela
 cli.usage.workspaces-list = ruang kerja yang disimpan
 # confirms a command that closes something
 cli.usage.yes = konfirmasi perintah penutupan
+
+# Settings window.
+# Open settings
+command.settings.open.title = Buka pengaturan
+# Opens TabSpace settings.
+command.settings.open.about = Membuka pengaturan TabSpace.
+# preferences configuration customize options
+command.settings.open.words = preferensi konfigurasi sesuaikan opsi
+# General
+preferences.general = Umum
+# Search settings
+preferences.search = Cari di pengaturan
+# Tab colors
+preferences.colors = Warna tab
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Pilih warna bawaan untuk tab aplikasi. Warna yang diatur khusus untuk satu tab akan diutamakan.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Jika Anda mengecualikan aplikasi, jendelanya akan dikeluarkan dari grup saat ini dan tidak dapat ditambahkan ke grup baru.
+# Exclude application
+preferences.exclude.confirm = Kecualikan aplikasi
+# Advanced
+preferences.advanced = Tingkat lanjut
+# Remember recent commands in the palette
+preferences.recent = Ingat perintah terbaru di palet perintah
+# About
+preferences.about = Tentang
+# Width of vertical bars in logical pixels
+preferences.width = Lebar bilah vertikal dalam piksel logis
+# Reset tab appearance
+preferences.reset = Atur ulang tampilan tab

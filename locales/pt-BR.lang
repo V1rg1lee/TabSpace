@@ -2635,3 +2635,33 @@ cli.usage.titles = com tabs list, inclui também os títulos das janelas
 cli.usage.workspaces-list = perfis de trabalho salvos
 # confirms a command that closes something
 cli.usage.yes = confirma um comando que fecha janelas
+
+# Settings window.
+# Open settings
+command.settings.open.title = Abrir configurações
+# Opens TabSpace settings.
+command.settings.open.about = Abre as configurações do TabSpace.
+# preferences configuration customize options
+command.settings.open.words = preferências configuração personalizar opções
+# General
+preferences.general = Geral
+# Search settings
+preferences.search = Pesquisar nas configurações
+# Tab colors
+preferences.colors = Cores das guias
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Escolha a cor padrão das guias de um aplicativo. A cor definida para uma guia específica tem prioridade.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Ao excluir um aplicativo, as janelas dele saem dos grupos atuais e não podem mais ser adicionadas a novos grupos.
+# Exclude application
+preferences.exclude.confirm = Excluir aplicativo
+# Advanced
+preferences.advanced = Avançado
+# Remember recent commands in the palette
+preferences.recent = Lembrar os comandos recentes na paleta de comandos
+# About
+preferences.about = Sobre
+# Width of vertical bars in logical pixels
+preferences.width = Largura das barras verticais em pixels lógicos
+# Reset tab appearance
+preferences.reset = Restaurar a aparência padrão das guias

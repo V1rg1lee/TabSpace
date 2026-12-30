@@ -2635,3 +2635,33 @@ cli.usage.titles = con tabs list mostra anche i titoli delle finestre
 cli.usage.workspaces-list = aree di lavoro salvate
 # confirms a command that closes something
 cli.usage.yes = conferma un comando che chiude finestre
+
+# Settings window.
+# Open settings
+command.settings.open.title = Apri impostazioni
+# Opens TabSpace settings.
+command.settings.open.about = Apre le impostazioni di TabSpace.
+# preferences configuration customize options
+command.settings.open.words = preferenze configurazione personalizza opzioni
+# General
+preferences.general = Generale
+# Search settings
+preferences.search = Cerca nelle impostazioni
+# Tab colors
+preferences.colors = Colori delle schede
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Scegli il colore predefinito delle schede di un’app. Il colore assegnato a una singola scheda ha la precedenza.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Se escludi un’app, le sue finestre vengono rimosse dai gruppi attuali e non possono più essere aggiunte a nuovi gruppi.
+# Exclude application
+preferences.exclude.confirm = Escludi app
+# Advanced
+preferences.advanced = Avanzate
+# Remember recent commands in the palette
+preferences.recent = Ricorda i comandi recenti nella tavolozza dei comandi
+# About
+preferences.about = Informazioni
+# Width of vertical bars in logical pixels
+preferences.width = Larghezza delle barre verticali in pixel logici
+# Reset tab appearance
+preferences.reset = Ripristina l’aspetto delle schede
