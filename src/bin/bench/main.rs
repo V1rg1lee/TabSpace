@@ -642,6 +642,29 @@ fn move_and_resize() -> Check {
     Ok(())
 }
 
+fn activation_geometry() -> Check {
+    let s = trio()?;
+    let initial = one()?.frame;
+    let m = Monitor::at_rect(initial);
+    let stretched = Rect::new(m.work.l, m.work.t + scale(36, m.dpi), m.work.r, m.work.b);
+    // Let the last activation in trio finish. Resize without issuing a maximize command.
+    pause(900);
+    s.a.win.place(stretched, ZOrder::Keep);
+    let g = steady()?;
+    ensure!(!g.max && g.frame.close_to(stretched, 2), "manual resize lost: {g:?}");
+    let (x, y) = g.tab_point(1);
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.b.win), "could not activate Beta");
+    // Simulate an application applying an old placement after the first verification.
+    pause(220);
+    s.b.win.place(initial, ZOrder::Keep);
+    pause(900);
+    let after = steady()?;
+    ensure!(!after.max && after.frame.close_to(stretched, 2), "stale placement adopted: {after:?}");
+    ensure!(win::foreground() == s.b.win, "lost foreground after placement");
+    Ok(())
+}
+
 fn maximize_restore() -> Check {
     let s = trio()?;
     let before = one()?.frame;
@@ -1316,6 +1339,7 @@ fn main() {
         ("tabs", group_and_click),
         ("move", move_and_resize),
         ("maximize", maximize_restore),
+        ("activation-geometry", activation_geometry),
         ("minimize", minimize_restore),
         ("quick-return", quick_return),
         ("detach", detach_and_rejoin),
