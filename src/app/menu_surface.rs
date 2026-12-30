@@ -17,6 +17,26 @@ fn parts(label: &str) -> (String, String) {
     (title.replace("&&", "&"), keys.to_owned())
 }
 
+// The tray can have over 25 actions. Keep the final commands within reach
+// on short displays, allowing Windows to scroll if even compact rows do not fit.
+fn fit_height(dpi: u32, available: Option<i32>, rows: i32, lines: i32) -> i32 {
+    let s = |v| scale(v, dpi);
+    let Some(h) = available else { return s(34) };
+    ((h - s(20) - lines * s(9)) / rows.max(1)).clamp(s(24), s(34))
+}
+
+#[test]
+fn tray_density_preserves_room_for_separators_and_scales_with_dpi() {
+    for dpi in [96, 144, 192] {
+        let s = |v| scale(v, dpi);
+        let h = fit_height(dpi, Some(s(720)), 25, 3);
+        assert!(25 * h + 3 * s(9) + s(20) <= s(720));
+        assert_eq!(fit_height(dpi, Some(s(450)), 25, 3), s(24));
+        assert_eq!(fit_height(dpi, Some(s(720)), 6, 0), s(34));
+        assert_eq!(fit_height(dpi, None, 25, 3), s(34));
+    }
+}
+
 struct Row {
     title: String,
     keys: String,
@@ -26,6 +46,7 @@ struct Row {
     checked: bool,
     disabled: bool,
     line: bool,
+    height: i32,
 }
 
 pub(super) struct Surface {
@@ -34,6 +55,7 @@ pub(super) struct Surface {
     brush: HBRUSH,
     rows: Vec<Row>,
     direction: Direction,
+    available: Option<i32>,
 }
 
 impl Drop for Surface {
@@ -46,7 +68,7 @@ impl Drop for Surface {
 }
 
 impl Surface {
-    pub fn new(theme: Theme, dpi: u32) -> Option<Self> {
+    pub fn new(theme: Theme, dpi: u32, available: Option<i32>) -> Option<Self> {
         if theme.high_contrast {
             return None;
         }
@@ -56,7 +78,11 @@ impl Surface {
         if brush.is_null() {
             return None;
         }
-        Some(Self { canvas, theme, brush, rows: Vec::new(), direction: Direction::current() })
+        Some(Self { canvas, theme, brush, available, rows: Vec::new(), direction: Direction::current() })
+    }
+    pub fn row_height(&self, items: &[Item]) -> i32 {
+        let lines = items.iter().filter(|item| matches!(item, Item::Line)).count();
+        fit_height(self.canvas.dpi, self.available, (items.len() - lines) as i32, lines as i32)
     }
     pub fn background(&self, menu: HMENU) {
         let info = MENUINFO {
@@ -70,7 +96,7 @@ impl Surface {
             SetMenuInfo(menu, &info);
         }
     }
-    pub fn attach(&mut self, m: HMENU, pos: usize, item: &Item, label: &str) {
+    pub fn attach(&mut self, m: HMENU, pos: usize, item: &Item, label: &str, height: i32) {
         let (title, keys) = parts(label);
         let image = menu::image(item, scale(16, self.canvas.dpi));
         let tint = match item {
@@ -78,6 +104,7 @@ impl Surface {
             _ => None,
         };
         self.rows.push(Row {
+            height,
             title,
             keys,
             image,
@@ -105,7 +132,7 @@ impl Surface {
         let s = |v| scale(v, c.dpi);
         let keys = if row.keys.is_empty() { 0 } else { c.measure(&row.keys, Face::Text) + s(20) };
         data.itemWidth = (s(78) + c.measure(&row.title, Face::Text) + keys).clamp(s(154), s(570)) as u32;
-        data.itemHeight = s(if row.line { 9 } else { 34 }) as u32;
+        data.itemHeight = if row.line { s(9) } else { row.height } as u32;
         Some(())
     }
     fn draw(&mut self, data: &DRAWITEMSTRUCT) -> Option<()> {

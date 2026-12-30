@@ -150,12 +150,26 @@ pub(super) fn glyph(item: &Item) -> Option<&'static str> {
         Item::Option(Choice::Picture(Some(Picture::Emblem(e)), _), ..) => e.glyph(),
         Item::Option(Choice::PictureFile, ..) => "\u{e8e5}",
         Item::Do(Choice::Run(call), _) => match call.id {
+            Id::Preferences => "\u{e713}",
+            Id::Palette => "\u{e721}",
+            Id::MissionControl => "\u{e80a}",
+            Id::Switcher => "\u{e7c4}",
+            Id::Navigator => "\u{e8b2}",
+            Id::ScreenSpaces => "\u{e7f4}",
+            Id::Workspaces => "\u{e8b7}",
+            Id::Rules => "\u{e945}",
+            Id::Shortcuts => "\u{e765}",
+            Id::Inputs => "\u{e962}",
+            Id::Integration => "\u{e7c4}",
+            Id::Language => "\u{e774}",
+            Id::Reform => "\u{e7a7}",
+            Id::Quit => "\u{e7e8}",
             Id::RenameTab | Id::RenameGroup => "\u{e70f}",
             Id::SplitAcross | Id::SplitDown | Id::RotatePanes => "\u{e89f}",
             Id::SwapPanes => "\u{e8ab}",
             Id::DetachTab => "\u{e8a7}",
             Id::PinTab => "\u{e718}",
-            Id::AddWindows => "\u{e710}",
+            Id::NewGroup | Id::AddWindows => "\u{e710}",
             Id::CloseTab | Id::CloseChosen => "\u{e8bb}",
             _ => return None,
         },
@@ -220,6 +234,7 @@ fn build(items: &[Item], choices: &mut Vec<Choice>, direction: text::Direction, 
     if let Some(s) = &art.surface {
         s.background(m);
     }
+    let height = art.surface.as_ref().map_or(0, |s| s.row_height(items));
     for (position, i) in items.iter().enumerate() {
         let (flags, id, text) = match i {
             Item::Line => (if art.surface.is_some() { MF_GRAYED } else { MF_SEPARATOR }, 0, ""),
@@ -239,7 +254,7 @@ fn build(items: &[Item], choices: &mut Vec<Choice>, direction: text::Direction, 
         // SAFETY: the text lives during the call; a submenu is destroyed with its parent.
         unsafe { AppendMenuW(m, flags, id, wide(&label).as_ptr()) };
         if let Some(s) = &mut art.surface {
-            s.attach(m, position, i, &label);
+            s.attach(m, position, i, &label, height);
         } else {
             art.attach(m, position, i);
         }
@@ -257,22 +272,27 @@ pub(super) fn open(
     animations: bool,
 ) -> Option<Choice> {
     let mut choices = Vec::new();
-    let dpi = Monitor::at_point(x, y).dpi;
+    let monitor = Monitor::at_point(x, y);
+    let dpi = monitor.dpi;
     let size = scale(16, dpi);
     let surface = match menu {
-        Menu::Tab(..) | Menu::TabKeys(..) | Menu::Mission(..) | Menu::Plus(_) | Menu::Tabs(_) => {
-            menu_surface::Surface::new(theme, dpi)
+        Menu::Tray | Menu::Tab(..) | Menu::TabKeys(..) | Menu::Mission(..) | Menu::Plus(_) | Menu::Tabs(_) => {
+            menu_surface::Surface::new(theme, dpi, (menu == Menu::Tray).then_some(monitor.work.h()))
         }
         _ => None,
     };
     let mut art = MenuArt { surface, canvas: Canvas::try_new(size, size, dpi * 13 / 10), bitmaps: Vec::new(), theme };
     let m = build(items, &mut choices, text::Direction::current(), &mut art);
     control.activate();
-    use windows_sys::Win32::UI::WindowsAndMessaging::{TPM_NOANIMATION, TPM_VERPOSANIMATION};
+    use windows_sys::Win32::UI::WindowsAndMessaging::{TPM_NOANIMATION, TPM_VERNEGANIMATION, TPM_VERPOSANIMATION};
     let effect = if art.surface.is_none() {
         TPM_NONOTIFY
     } else if animations && overview::windows_animates() {
-        TPM_VERPOSANIMATION
+        if menu == Menu::Tray && y > monitor.work.t + monitor.work.h() / 2 {
+            TPM_VERNEGANIMATION
+        } else {
+            TPM_VERPOSANIMATION
+        }
     } else {
         TPM_NOANIMATION
     };
