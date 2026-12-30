@@ -282,10 +282,12 @@ impl App {
         };
         let mut items = vec![
             with_keys(Id::Preferences, tr!("category.settings")),
+            with_keys(Id::Palette, Id::Palette.get().title()),
             with_keys(Id::NewGroup, tr!("menu.new-group")),
             with_keys(Id::MissionControl, tr!("menu.mission-control")),
             with_keys(Id::Switcher, tr!("menu.switcher")),
             with_keys(Id::Navigator, tr!("menu.spaces")),
+            Item::Line,
             with_keys(Id::ScreenSpaces, tr!("menu.screen-spaces")),
             with_keys(Id::Workspaces, tr!("menu.workspaces")),
             with_keys(Id::Rules, tr!("menu.rules")),
@@ -845,9 +847,7 @@ impl App {
             self.restance(g);
             self.render(g);
         }
-        if self.manager.as_ref().is_some_and(|m| m.hub) {
-            self.refresh_manager();
-        }
+        self.refresh_manager();
     }
 
     /// Turned on or off by the user only.

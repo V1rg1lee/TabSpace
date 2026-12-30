@@ -139,7 +139,7 @@ impl Section {
     }
     fn parent(page: &Page) -> Page {
         match page {
-            Page::Language => Page::Preferences(Self::General),
+            Page::Language => Page::GENERAL,
             Page::ConfirmExclusion(_) => Page::Preferences(Self::Exclusions),
             Page::Rule(_) | Page::Apps(_) => Page::Rules,
             Page::Staying | Page::FullScreens => Page::Screens,
@@ -183,17 +183,6 @@ fn search_page(query: &str, s: &mut Sheet<'_>) {
 }
 
 impl App {
-    pub(super) fn open_preferences(&mut self) {
-        if let Some(m) = &mut self.manager {
-            // Keep an unfinished rule, rename or workspace preview intact.
-            m.hub = true;
-            m.win.activate();
-            self.refresh_manager();
-            return;
-        }
-        self.open_manager(Page::Preferences(Section::General));
-    }
-
     pub(super) fn preferences_page(&self, section: Section, m: &Manager, s: &mut Sheet<'_>) {
         let set = &self.settings;
         let page = Page::Preferences(section);
@@ -435,6 +424,26 @@ mod tests {
         }
         assert_eq!(Section::parent(&Page::Language), Page::Preferences(Section::General));
         assert_eq!(Section::parent(&Page::ConfirmExclusion("a.exe".into())), Page::Preferences(Section::Exclusions));
+    }
+
+    #[test]
+    fn direct_settings_pages_highlight_their_sidebar_destination() {
+        for page in [
+            Page::GENERAL,
+            Page::Screens,
+            Page::List,
+            Page::Rules,
+            Page::Keys,
+            Page::Inputs,
+            Page::Integration,
+            Page::Language,
+        ] {
+            let mut sheet = Sheet::new(738, 96, &|_| 60);
+            sheet.navigation(&page, 226, 704);
+            let active = sheet.items.iter().find(|i| i.look == Look::Widget(Widget::Nav(true))).unwrap();
+            let root = if page == Page::Language { Page::GENERAL } else { page };
+            assert_eq!(active.act, Some(Act::Show(root)));
+        }
     }
 
     #[test]

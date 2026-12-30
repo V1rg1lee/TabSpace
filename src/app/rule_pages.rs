@@ -75,7 +75,7 @@ impl App {
             s.note(tr!("rules.first-wins"));
         }
         s.foot(Look::Main, tr!("rules.new-dots"), Act::Show(Page::Apps(Box::default())));
-        s.foot(Look::Button, tr!("common.back"), Act::Back);
+        s.foot(Look::Button, tr!("common.close"), Act::Close);
     }
 
     fn has_space(&self, name: &str) -> bool {

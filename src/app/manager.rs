@@ -1,4 +1,4 @@
-//! Workspace manager: the window. What it shows is in `pages`.
+//! Settings window and workspace manager. What it shows is in `pages`.
 //!
 //! A page is a list of elements, made again after each change: the same list serves the drawing, the mouse, the keyboard
 //! and the tests. The window exists only while it is open, and is drawn only when an element changes.
@@ -15,12 +15,10 @@ use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetKeyState, VK_BACK, VK_DELETE, VK_END, VK_ESCAPE, VK_F2, VK_HOME, VK_LEFT, VK_NEXT, VK_PRIOR, VK_RETURN,
     VK_RIGHT, VK_SHIFT, VK_SPACE, VK_TAB, VK_UP,
 };
-use windows_sys::Win32::UI::WindowsAndMessaging::{
-    HTCAPTION, OBJID_CLIENT, SetWindowTextW, WM_NCLBUTTONDOWN, WS_EX_TOPMOST,
-};
+use windows_sys::Win32::UI::WindowsAndMessaging::{HTCAPTION, OBJID_CLIENT, SetWindowTextW, WM_NCLBUTTONDOWN};
 
-const WIDTH: i32 = 640;
-const HEIGHT: i32 = 620;
+const WIDTH: i32 = 964;
+const HEIGHT: i32 = 704;
 /// Title and return button, always in view.
 const HEAD: i32 = 64;
 /// Main buttons, always in view.
@@ -318,11 +316,10 @@ pub(super) struct Manager {
     direction: text::Direction,
     pub win: Win,
     pub page: Page,
-    pub hub: bool,
     pub query: String,
     pub color_request: Option<String>,
     last_theme: Option<Theme>,
-    logo: std::cell::OnceCell<Option<icon::Icon>>,
+    logo: Option<icon::Icon>,
     /// Saved workspaces, and how many files could not be read.
     pub shelf: Vec<Stored>,
     pub unreadable: usize,
@@ -352,9 +349,7 @@ impl Manager {
         let (x, y) = win::cursor();
         let m = Monitor::at_point(x, y);
         let s = |v| scale(v, m.dpi);
-        let hub = matches!(page, Page::Preferences(_));
-        let (width, height) = if hub { (964, 704) } else { (WIDTH, HEIGHT) };
-        let (w, h) = (s(width).min(m.work.w()), s(height).min(m.work.h()));
+        let (w, h) = (s(WIDTH).min(m.work.w()), s(HEIGHT).min(m.work.h()));
         let (l, t) = (m.work.l + (m.work.w() - w) / 2, m.work.t + (m.work.h() - h) / 2);
         win.place_own(Rect::new(l, t, l + w, t + h), ZOrder::Keep);
         let canvas = Canvas::new(w, h, m.dpi);
@@ -363,11 +358,10 @@ impl Manager {
             direction: text::Direction::current(),
             win,
             page,
-            hub,
             query: String::new(),
             color_request: None,
             last_theme: None,
-            logo: std::cell::OnceCell::new(),
+            logo: icon::Icon::logo(s(24)),
             shelf,
             unreadable,
             sought: String::new(),
@@ -388,16 +382,10 @@ impl Manager {
         scale(v, self.canvas.dpi)
     }
     fn rail(&self) -> i32 {
-        if !self.hub {
-            0
-        } else if self.canvas.w < self.s(820) {
-            self.s(56)
-        } else {
-            self.s(226)
-        }
+        if self.canvas.w < self.s(820) { self.s(56) } else { self.s(226) }
     }
     fn has_back(&self) -> bool {
-        if self.hub { !Section::is_root(&self.page) } else { !self.page.is_first() }
+        !Section::is_root(&self.page)
     }
     /// Part of the window where the page scrolls.
     fn view(&self) -> Rect {
@@ -477,26 +465,23 @@ impl Manager {
         c.fill(Rect::new(1, 1, whole.r - 1, view.t), s(10), 0, th.bar);
         c.fill(Rect::new(1, view.b, whole.r - 1, whole.b - 1), 0, s(10), th.bar);
         c.fill(Rect::new(1, view.b, whole.r - 1, view.b + 1), 0, 0, th.line);
-        if rail > 0 {
-            let area = self.direction.place(whole, Rect::new(1, 1, rail, whole.b - 1));
-            c.fill(area, s(9), s(9), gfx::mix(th.bar, th.tab, 104));
-            let brand = Rect { t: s(10), b: s(55), ..area };
-            if rail > s(80) {
-                c.text(
-                    "TabSpace",
-                    self.direction.place(brand, Rect { l: brand.l + s(46), ..brand }),
-                    Face::Title,
-                    Align::Start,
-                    th.text,
-                );
-            }
-            let size = s(24);
-            let left = brand.l + (s(54) - size) / 2;
-            let top = (brand.t + brand.b - size) / 2;
-            let tile = self.direction.place(brand, Rect::new(left, top, left + size, top + size));
-            let logo = self.logo.get_or_init(|| icon::Icon::logo(size));
-            c.icon(logo.as_ref(), tile.l, tile.t, size);
+        let area = self.direction.place(whole, Rect::new(1, 1, rail, whole.b - 1));
+        c.fill(area, s(9), s(9), gfx::mix(th.bar, th.tab, 104));
+        let brand = Rect { t: s(10), b: s(55), ..area };
+        if rail > s(80) {
+            c.text(
+                "TabSpace",
+                self.direction.place(brand, Rect { l: brand.l + s(46), ..brand }),
+                Face::Title,
+                Align::Start,
+                th.text,
+            );
         }
+        let size = s(24);
+        let left = brand.l + (s(54) - size) / 2;
+        let top = (brand.t + brand.b - size) / 2;
+        let tile = self.direction.place(brand, Rect::new(left, top, left + size, top + size));
+        c.icon(self.logo.as_ref(), tile.l, tile.t, size);
         if has_back {
             let arrow = if self.direction == text::Direction::Rtl { "\u{e72a}" } else { "\u{e72b}" };
             c.text(arrow, back, Face::Symbol, Align::Center, th.text);
@@ -685,12 +670,7 @@ impl App {
         self.close_overview();
         self.layout = Layout::read();
         if self.manager.is_none() {
-            let style = if matches!(page, Page::Preferences(_)) {
-                WS_EX_LAYERED
-            } else {
-                WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW
-            };
-            let w = create_window("TabSpaceManager", style);
+            let w = create_window("TabSpaceManager", WS_EX_LAYERED);
             self.manager = Some(Manager::new(w, page.clone()));
         }
         self.turn_to(page);
@@ -713,7 +693,7 @@ impl App {
     pub(super) fn turn_to(&mut self, page: Page) {
         self.listen(false);
         let Some(m) = self.manager.as_mut() else { return };
-        if page == Page::Language || (page == Page::Preferences(Section::General) && self.languages.is_empty()) {
+        if page == Page::Language || (page == Page::GENERAL && self.languages.is_empty()) {
             self.languages = language_page::offered();
         }
         if page != Page::Preferences(Section::Search) {
@@ -752,9 +732,7 @@ impl App {
         let measure = |t: &str| m.canvas.measure(t, Face::Strong);
         let mut sheet = Sheet::new(m.view().w(), m.canvas.dpi, &measure);
         self.fill_page(m, &mut sheet);
-        if m.hub {
-            sheet.navigation(&m.page, m.rail(), m.canvas.h);
-        }
+        sheet.navigation(&m.page, m.rail(), m.canvas.h);
         let direction = text::Direction::current();
         if m.canvas.measure(&sheet.detail, Face::Text) > m.header().detail.w() {
             sheet.unfold_detail();
@@ -869,7 +847,7 @@ impl App {
         let shift = unsafe { GetKeyState(i32::from(VK_SHIFT)) } < 0;
         use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_CONTROL, VK_F};
         // SAFETY: reads the keyboard state of the calling thread.
-        if m.hub && vk == VK_F && unsafe { GetKeyState(i32::from(VK_CONTROL)) } < 0 {
+        if vk == VK_F && unsafe { GetKeyState(i32::from(VK_CONTROL)) } < 0 {
             return self.turn_to(Page::Preferences(Section::Search));
         }
         let page = m.view().h() - m.s(40);

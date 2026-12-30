@@ -939,7 +939,7 @@ impl App {
             Event::Command(c) => self.command(&c),
             Event::Asked(text, from) => return self.asked(&text, from),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
-            Event::Tray(m) if m == WM_LBUTTONUP => self.open_preferences(),
+            Event::Tray(m) if m == WM_LBUTTONUP => self.open_manager(pages::Page::GENERAL),
             Event::Tray(_) | Event::Nothing => {}
             Event::TaskbarCreated => {
                 self.tray(NIM_ADD);

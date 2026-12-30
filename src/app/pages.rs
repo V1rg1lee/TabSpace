@@ -65,10 +65,7 @@ pub(super) enum Page {
 }
 
 impl Page {
-    /// Nothing comes before it.
-    pub(super) const fn is_first(&self) -> bool {
-        matches!(self, Self::List | Self::Keys | Self::Inputs | Self::Integration | Self::Language | Self::Screens)
-    }
+    pub(super) const GENERAL: Self = Self::Preferences(preferences::Section::General);
 }
 
 /// What a name typed over the manager is for.
@@ -513,12 +510,9 @@ impl App {
         match act {
             Act::Preference(change) => self.preference(change),
             Act::Back => {
-                if self.manager.as_ref().is_some_and(|m| m.hub) && matches!(page, Page::Language | Page::Preferences(_))
-                {
-                    return self.turn_to(Page::Preferences(preferences::Section::General));
-                }
                 self.draft = None;
                 self.turn_to(match page {
+                    Page::Language => Page::GENERAL,
                     Page::ConfirmExclusion(_) => Page::Preferences(preferences::Section::Exclusions),
                     Page::Delete(stem) => Page::Detail(stem),
                     Page::Rule(_) => Page::Rules,
