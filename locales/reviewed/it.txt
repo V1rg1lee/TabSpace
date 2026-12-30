@@ -706,7 +706,9 @@ app menu.split.close d132ce7cf080c23a
 app menu.split.down 59b0ddb18d7f150c
 app menu.split.equal 0d11fb8d556cef09
 app menu.split.expand e4f6dc3fd3be0189
+app menu.split.grid 7efed3819d85772a
 app menu.split.hide-pane b7002a0683291f32
+app menu.split.ratios daa49db370601256
 app menu.split.show-beside 1a71d4ff78f58970
 app menu.split.show-too 2098bb2e8f5c0336
 app menu.split.swap 664695ef2b9cc313
@@ -810,6 +812,7 @@ app panes.drop.left 5aa329681ce43019
 app panes.drop.right d48b9d3b550ad0b6
 app panes.drop.top 958d2f1a666e0694
 app panes.fixed-size fd1013f14823152e
+app panes.grid-needs-four 2a50f3b2fac40251
 app panes.no-answer f6a62486c08f277e
 app panes.no-other 5c263a00c45b2ca2
 app panes.no-room c99ff3178a498fe9
@@ -818,6 +821,7 @@ app panes.one-tab 283469a592910a3e
 app panes.only-one-tab c6ccb7efb99ef861
 app panes.spoken.column bdd582c280b0d454
 app panes.spoken.expanded 537da6f940e9eb8e
+app panes.spoken.grid 2d1a61d89fbbbf6e
 app panes.spoken.row 19e96235426ddd26
 app panes.visible-already 19ce18ae6ad9062f
 app picker.add.title 5070928d979debe8
@@ -830,6 +834,8 @@ app preferences.about b33cf2ef8c4003ef
 app preferences.advanced 02c5eb699f516cd5
 app preferences.colors 597b10c8190f9531
 app preferences.colors.help 63cde5d65b726b89
+app preferences.demo-color cd196a65c83b6568
+app preferences.demo-reset 43ebbacbcd09abc4
 app preferences.exclude.confirm c918fdcd235ef0db
 app preferences.exclude.help 7e1c403f69497f1b
 app preferences.general cf11ae378d88e026
@@ -1278,6 +1284,22 @@ app workspaces.update 053f68f7b595edca
 app workspaces.wherever 1249462379137fc4
 app workspaces.window eab4e2faa824ecf6
 app workspaces.window.maximized 1433fe1901075671
+app zones.add bf4e207b5e8d6517
+app zones.cell ae3fe58372d0b95a
+app zones.clear 00fafe4aad42381a
+app zones.confirm ed5edf3d2a5a7497
+app zones.delete 3375770dff5070c4
+app zones.direct 1b573c12546e9b2f
+app zones.edit 35a576b38aa0ba30
+app zones.help dde757e6a0ed400e
+app zones.horizontal 794235b01bd2dd0a
+app zones.limit 1ec66ef00b896de4
+app zones.number a2197f089450571b
+app zones.save 0f101a1018720179
+app zones.shift 61b4e970ff463355
+app zones.title 904bd6d0a336e705
+app zones.undo f09b66c6baed3831
+app zones.vertical 9bc6c53b0109b579
 installer FolderOther 33efc670eee59b81
 installer FolderPortable 9924b9f2f310256a
 installer FolderProtected a2fb0276b39f17c2

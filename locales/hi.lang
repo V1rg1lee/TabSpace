@@ -2715,3 +2715,48 @@ preferences.about = परिचय
 preferences.width = वर्टिकल टैब बार की चौड़ाई लॉजिकल पिक्सेल में
 # Reset tab appearance
 preferences.reset = टैब का रूप रीसेट करें
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2 ग्रिड
+# Pane proportions
+menu.split.ratios = फलकों का अनुपात
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = 2 × 2 ग्रिड के लिए चार टैब चाहिए।
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2 ग्रिड, फलक {place}
+# Custom layouts
+zones.title = कस्टम लेआउट
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = TabSpace के लेआउट मेन्यू में अपने लेआउट देखने के लिए Shift दबाए रखते हुए ‘अधिकतम करें’ बटन पर पॉइंटर रखें।
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = TabSpace के लेआउट मेन्यू में अपने लेआउट देखने के लिए ‘अधिकतम करें’ बटन पर पॉइंटर रखें।
+# Layout {number}
+zones.number = लेआउट {number}
+# Zone {number}
+zones.cell = ज़ोन {number}
+# Edit this layout
+zones.edit = यह लेआउट संपादित करें
+# New layout
+zones.add = नया लेआउट
+# You can save up to six layouts.
+zones.limit = आप ज़्यादा से ज़्यादा छह लेआउट सहेज सकते हैं।
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = दिशा चुनें और ज़ोन को जहाँ बाँटना चाहते हैं, वहाँ क्लिक करें। ज़ोन को दो बराबर हिस्सों में बाँटने के लिए Enter दबाएँ। आप ज़्यादा से ज़्यादा छह ज़ोन बना सकते हैं।
+# Split vertically
+zones.vertical = लंबवत बाँटें
+# Split horizontally
+zones.horizontal = क्षैतिज रूप से बाँटें
+# Undo last cut
+zones.undo = पिछला विभाजन पूर्ववत करें
+# Start over
+zones.clear = फिर से शुरू करें
+# Delete layout…
+zones.delete = लेआउट हटाएँ…
+# Delete this layout?
+zones.confirm = क्या यह लेआउट हटाएँ?
+# Save layout
+zones.save = लेआउट सहेजें
+# Try a color on the selected sample tab
+preferences.demo-color = पूर्वावलोकन में चुने गए टैब पर रंग आज़माएँ
+# Clear sample colors
+preferences.demo-reset = पूर्वावलोकन के रंग हटाएँ

@@ -2715,3 +2715,48 @@ preferences.about = À propos
 preferences.width = Largeur des barres verticales en pixels logiques
 # Reset tab appearance
 preferences.reset = Réinitialiser l’apparence des onglets
+
+# 2 × 2 grid
+menu.split.grid = Grille 2 × 2
+# Pane proportions
+menu.split.ratios = Proportions des volets
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Une grille 2 × 2 nécessite quatre onglets.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Grille 2 × 2, volet {place}
+# Custom layouts
+zones.title = Dispositions personnalisées
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Maintenez la touche Shift enfoncée, puis survolez le bouton Agrandir pour voir vos dispositions dans le sélecteur TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Survolez le bouton Agrandir pour voir vos dispositions dans le sélecteur TabSpace.
+# Layout {number}
+zones.number = Disposition {number}
+# Zone {number}
+zones.cell = Zone {number}
+# Edit this layout
+zones.edit = Modifier cette disposition
+# New layout
+zones.add = Nouvelle disposition
+# You can save up to six layouts.
+zones.limit = Vous pouvez enregistrer jusqu’à six dispositions.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Choisissez une direction, puis cliquez dans une zone à l’endroit où vous souhaitez la diviser. La touche Enter la divise en deux parts égales. Vous pouvez créer jusqu’à six zones.
+# Split vertically
+zones.vertical = Diviser verticalement
+# Split horizontally
+zones.horizontal = Diviser horizontalement
+# Undo last cut
+zones.undo = Annuler la dernière division
+# Start over
+zones.clear = Recommencer
+# Delete layout…
+zones.delete = Supprimer la disposition…
+# Delete this layout?
+zones.confirm = Supprimer cette disposition ?
+# Save layout
+zones.save = Enregistrer la disposition
+# Try a color on the selected sample tab
+preferences.demo-color = Essayer une couleur sur l’onglet sélectionné dans l’aperçu
+# Clear sample colors
+preferences.demo-reset = Effacer les couleurs de l’aperçu

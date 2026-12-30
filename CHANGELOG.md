@@ -8,6 +8,7 @@
 - Try colors on sample tabs and preview tab size and position in Appearance.
 - Tab and group menus use themed rows, icons and rounded highlights. High contrast keeps system menus.
 
+- All 20 translations now cover custom layouts, split grids, pane proportions and sample tab colors.
 - Tab bar themes and the snap layout picker settings are translated into all 20 supported languages.
 
 - Preview ten tab bar themes, edit colors and gradients, and import or export a `.tabspace-theme` file.

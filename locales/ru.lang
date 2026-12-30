@@ -2752,3 +2752,48 @@ preferences.about = О программе
 preferences.width = Ширина вертикальных панелей в логических пикселях
 # Reset tab appearance
 preferences.reset = Сбросить оформление вкладок
+
+# 2 × 2 grid
+menu.split.grid = Сетка 2 × 2
+# Pane proportions
+menu.split.ratios = Пропорции областей
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Для сетки 2 × 2 нужны четыре вкладки.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Сетка 2 × 2, область {place}
+# Custom layouts
+zones.title = Свои раскладки
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Зажмите Shift и наведите указатель на кнопку «Развернуть», чтобы увидеть свои раскладки в меню TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Наведите указатель на кнопку «Развернуть», чтобы увидеть свои раскладки в меню TabSpace.
+# Layout {number}
+zones.number = Раскладка {number}
+# Zone {number}
+zones.cell = Зона {number}
+# Edit this layout
+zones.edit = Изменить эту раскладку
+# New layout
+zones.add = Новая раскладка
+# You can save up to six layouts.
+zones.limit = Можно сохранить до шести раскладок.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Выберите направление и щёлкните в том месте, где хотите разделить зону. Нажмите Enter, чтобы разделить её пополам. Можно создать до шести зон.
+# Split vertically
+zones.vertical = Разделить по вертикали
+# Split horizontally
+zones.horizontal = Разделить по горизонтали
+# Undo last cut
+zones.undo = Отменить последнее разделение
+# Start over
+zones.clear = Начать заново
+# Delete layout…
+zones.delete = Удалить раскладку…
+# Delete this layout?
+zones.confirm = Удалить эту раскладку?
+# Save layout
+zones.save = Сохранить раскладку
+# Try a color on the selected sample tab
+preferences.demo-color = Попробовать цвет на выбранной вкладке в примере
+# Clear sample colors
+preferences.demo-reset = Сбросить цвета в примере

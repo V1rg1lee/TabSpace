@@ -2752,3 +2752,48 @@ preferences.about = O aplikaci
 preferences.width = Šířka svislých lišt v logických pixelech
 # Reset tab appearance
 preferences.reset = Obnovit výchozí vzhled karet
+
+# 2 × 2 grid
+menu.split.grid = Mřížka 2 × 2
+# Pane proportions
+menu.split.ratios = Poměr velikostí podoken
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Pro mřížku 2 × 2 potřebujete čtyři karty.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Mřížka 2 × 2, podokno {place}
+# Custom layouts
+zones.title = Vlastní rozložení
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Podržte Shift a pak najeďte ukazatelem na tlačítko Maximalizovat. V nabídce TabSpace se zobrazí vaše rozložení.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Najeďte ukazatelem na tlačítko Maximalizovat. V nabídce TabSpace se zobrazí vaše rozložení.
+# Layout {number}
+zones.number = Rozložení {number}
+# Zone {number}
+zones.cell = Zóna {number}
+# Edit this layout
+zones.edit = Upravit toto rozložení
+# New layout
+zones.add = Nové rozložení
+# You can save up to six layouts.
+zones.limit = Můžete uložit až šest rozložení.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Vyberte směr a klikněte na místo, kde chcete zónu rozdělit. Klávesou Enter ji rozdělíte na poloviny. Můžete vytvořit až šest zón.
+# Split vertically
+zones.vertical = Rozdělit svisle
+# Split horizontally
+zones.horizontal = Rozdělit vodorovně
+# Undo last cut
+zones.undo = Vrátit poslední rozdělení
+# Start over
+zones.clear = Začít znovu
+# Delete layout…
+zones.delete = Odstranit rozložení…
+# Delete this layout?
+zones.confirm = Odstranit toto rozložení?
+# Save layout
+zones.save = Uložit rozložení
+# Try a color on the selected sample tab
+preferences.demo-color = Vyzkoušet barvu na vybrané kartě v náhledu
+# Clear sample colors
+preferences.demo-reset = Vymazat barvy náhledu

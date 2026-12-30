@@ -2678,3 +2678,48 @@ preferences.about = เกี่ยวกับ
 preferences.width = ความกว้างของแถบแนวตั้งเป็นพิกเซลเชิงตรรกะ
 # Reset tab appearance
 preferences.reset = รีเซ็ตลักษณะแท็บ
+
+# 2 × 2 grid
+menu.split.grid = ตาราง 2 × 2
+# Pane proportions
+menu.split.ratios = สัดส่วนบานหน้าต่าง
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = ตาราง 2 × 2 ต้องใช้สี่แท็บ
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = ตาราง 2 × 2 บานหน้าต่างที่ {place}
+# Custom layouts
+zones.title = เค้าโครงแบบกำหนดเอง
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = กด Shift ค้างไว้แล้วเลื่อนตัวชี้ไปที่ปุ่มขยายใหญ่สุดเพื่อดูเค้าโครงของคุณในตัวเลือกเค้าโครงของ TabSpace
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = เลื่อนตัวชี้ไปที่ปุ่มขยายใหญ่สุดเพื่อดูเค้าโครงของคุณในตัวเลือกเค้าโครงของ TabSpace
+# Layout {number}
+zones.number = เค้าโครง {number}
+# Zone {number}
+zones.cell = โซน {number}
+# Edit this layout
+zones.edit = แก้ไขเค้าโครงนี้
+# New layout
+zones.add = เค้าโครงใหม่
+# You can save up to six layouts.
+zones.limit = คุณบันทึกเค้าโครงได้สูงสุดหกแบบ
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = เลือกทิศทางแล้วคลิกตรงจุดที่ต้องการแบ่งโซน กด Enter เพื่อแบ่งโซนเป็นสองส่วนเท่า ๆ กัน คุณสร้างได้สูงสุดหกโซน
+# Split vertically
+zones.vertical = แบ่งตามแนวตั้ง
+# Split horizontally
+zones.horizontal = แบ่งตามแนวนอน
+# Undo last cut
+zones.undo = เลิกทำการแบ่งครั้งล่าสุด
+# Start over
+zones.clear = เริ่มใหม่
+# Delete layout…
+zones.delete = ลบเค้าโครง…
+# Delete this layout?
+zones.confirm = ลบเค้าโครงนี้หรือไม่
+# Save layout
+zones.save = บันทึกเค้าโครง
+# Try a color on the selected sample tab
+preferences.demo-color = ลองใช้สีกับแท็บที่เลือกในตัวอย่าง
+# Clear sample colors
+preferences.demo-reset = ล้างสีในตัวอย่าง

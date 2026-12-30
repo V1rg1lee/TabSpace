@@ -2678,3 +2678,48 @@ preferences.about = 关于
 preferences.width = 垂直标签栏宽度（逻辑像素）
 # Reset tab appearance
 preferences.reset = 重置标签页外观
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2 网格
+# Pane proportions
+menu.split.ratios = 窗格比例
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = 2 × 2 网格需要四个标签页。
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2 网格，第 {place} 个窗格
+# Custom layouts
+zones.title = 自定义布局
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = 先按住 Shift，再将指针移到最大化按钮上，即可在 TabSpace 布局选择器中查看你的布局。
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = 将指针移到最大化按钮上，即可在 TabSpace 布局选择器中查看你的布局。
+# Layout {number}
+zones.number = 布局 {number}
+# Zone {number}
+zones.cell = 区域 {number}
+# Edit this layout
+zones.edit = 编辑此布局
+# New layout
+zones.add = 新建布局
+# You can save up to six layouts.
+zones.limit = 最多可保存六种布局。
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = 选择拆分方向，然后在区域内单击要拆分的位置。按 Enter 可将区域平分为两部分。最多可创建六个区域。
+# Split vertically
+zones.vertical = 垂直拆分
+# Split horizontally
+zones.horizontal = 水平拆分
+# Undo last cut
+zones.undo = 撤销上次拆分
+# Start over
+zones.clear = 重新开始
+# Delete layout…
+zones.delete = 删除布局…
+# Delete this layout?
+zones.confirm = 要删除此布局吗？
+# Save layout
+zones.save = 保存布局
+# Try a color on the selected sample tab
+preferences.demo-color = 在预览中为选中的标签页试用颜色
+# Clear sample colors
+preferences.demo-reset = 清除预览中的颜色

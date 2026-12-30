@@ -2715,3 +2715,48 @@ preferences.about = Hakkında
 preferences.width = Dikey çubukların mantıksal piksel cinsinden genişliği
 # Reset tab appearance
 preferences.reset = Sekme görünümünü sıfırla
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2 ızgara
+# Pane proportions
+menu.split.ratios = Bölme oranları
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = 2 × 2 ızgara için dört sekme gerekir.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2 ızgara, bölme {place}
+# Custom layouts
+zones.title = Özel düzenler
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Düzenlerinizi TabSpace düzen seçicisinde görmek için Shift tuşunu basılı tutup işaretçiyi Ekranı Kapla düğmesinin üzerine getirin.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Düzenlerinizi TabSpace düzen seçicisinde görmek için işaretçiyi Ekranı Kapla düğmesinin üzerine getirin.
+# Layout {number}
+zones.number = Düzen {number}
+# Zone {number}
+zones.cell = Bölge {number}
+# Edit this layout
+zones.edit = Bu düzeni değiştir
+# New layout
+zones.add = Yeni düzen
+# You can save up to six layouts.
+zones.limit = En fazla altı düzen kaydedebilirsiniz.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Bir yön seçin ve bölgeyi bölmek istediğiniz noktaya tıklayın. Bölgeyi iki eşit parçaya ayırmak için Enter tuşuna basın. En fazla altı bölge oluşturabilirsiniz.
+# Split vertically
+zones.vertical = Dikey böl
+# Split horizontally
+zones.horizontal = Yatay böl
+# Undo last cut
+zones.undo = Son bölmeyi geri al
+# Start over
+zones.clear = Baştan başla
+# Delete layout…
+zones.delete = Düzeni sil…
+# Delete this layout?
+zones.confirm = Bu düzen silinsin mi?
+# Save layout
+zones.save = Düzeni kaydet
+# Try a color on the selected sample tab
+preferences.demo-color = Önizlemede seçili sekmede bir renk dene
+# Clear sample colors
+preferences.demo-reset = Önizleme renklerini temizle

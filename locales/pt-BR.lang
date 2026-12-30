@@ -2715,3 +2715,48 @@ preferences.about = Sobre
 preferences.width = Largura das barras verticais em pixels lógicos
 # Reset tab appearance
 preferences.reset = Restaurar a aparência padrão das guias
+
+# 2 × 2 grid
+menu.split.grid = Grade 2 × 2
+# Pane proportions
+menu.split.ratios = Proporções dos painéis
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = São necessárias quatro guias para uma grade 2 × 2.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Grade 2 × 2, painel {place}
+# Custom layouts
+zones.title = Layouts personalizados
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Mantenha a tecla Shift pressionada e aponte para o botão Maximizar para ver seus layouts no seletor do TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Aponte para o botão Maximizar para ver seus layouts no seletor do TabSpace.
+# Layout {number}
+zones.number = Layout {number}
+# Zone {number}
+zones.cell = Zona {number}
+# Edit this layout
+zones.edit = Editar este layout
+# New layout
+zones.add = Novo layout
+# You can save up to six layouts.
+zones.limit = Você pode salvar até seis layouts.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Escolha uma direção e clique no ponto em que deseja dividir a zona. Pressione Enter para dividi-la em duas partes iguais. Você pode criar até seis zonas.
+# Split vertically
+zones.vertical = Dividir verticalmente
+# Split horizontally
+zones.horizontal = Dividir horizontalmente
+# Undo last cut
+zones.undo = Desfazer a última divisão
+# Start over
+zones.clear = Recomeçar
+# Delete layout…
+zones.delete = Excluir layout…
+# Delete this layout?
+zones.confirm = Excluir este layout?
+# Save layout
+zones.save = Salvar layout
+# Try a color on the selected sample tab
+preferences.demo-color = Testar uma cor na guia selecionada da prévia
+# Clear sample colors
+preferences.demo-reset = Limpar as cores da prévia

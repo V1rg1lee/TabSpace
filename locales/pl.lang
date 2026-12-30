@@ -2752,3 +2752,48 @@ preferences.about = Informacje
 preferences.width = Szerokość pionowych pasków w pikselach logicznych
 # Reset tab appearance
 preferences.reset = Przywróć domyślny wygląd kart
+
+# 2 × 2 grid
+menu.split.grid = Siatka 2 × 2
+# Pane proportions
+menu.split.ratios = Proporcje okienek
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Siatka 2 × 2 wymaga czterech kart.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Siatka 2 × 2, okienko {place}
+# Custom layouts
+zones.title = Własne układy
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Przytrzymaj Shift, a następnie wskaż przycisk Maksymalizuj, aby zobaczyć swoje układy w menu TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Wskaż przycisk Maksymalizuj, aby zobaczyć swoje układy w menu TabSpace.
+# Layout {number}
+zones.number = Układ {number}
+# Zone {number}
+zones.cell = Strefa {number}
+# Edit this layout
+zones.edit = Edytuj ten układ
+# New layout
+zones.add = Nowy układ
+# You can save up to six layouts.
+zones.limit = Możesz zapisać maksymalnie sześć układów.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Wybierz kierunek i kliknij w miejscu, w którym chcesz podzielić strefę. Naciśnij Enter, aby podzielić ją na pół. Możesz utworzyć do sześciu stref.
+# Split vertically
+zones.vertical = Podziel w pionie
+# Split horizontally
+zones.horizontal = Podziel w poziomie
+# Undo last cut
+zones.undo = Cofnij ostatni podział
+# Start over
+zones.clear = Zacznij od nowa
+# Delete layout…
+zones.delete = Usuń układ…
+# Delete this layout?
+zones.confirm = Usunąć ten układ?
+# Save layout
+zones.save = Zapisz układ
+# Try a color on the selected sample tab
+preferences.demo-color = Wypróbuj kolor na karcie wybranej w podglądzie
+# Clear sample colors
+preferences.demo-reset = Wyczyść kolory podglądu

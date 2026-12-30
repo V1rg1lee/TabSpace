@@ -2863,3 +2863,48 @@ preferences.about = حول التطبيق
 preferences.width = عرض الأشرطة العمودية بالبكسل المنطقي
 # Reset tab appearance
 preferences.reset = إعادة ضبط مظهر علامات التبويب
+
+# 2 × 2 grid
+menu.split.grid = شبكة 2 × 2
+# Pane proportions
+menu.split.ratios = نسب أحجام الأجزاء
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = تتطلب شبكة 2 × 2 أربع علامات تبويب.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = شبكة 2 × 2، الجزء {place}
+# Custom layouts
+zones.title = تخطيطات مخصصة
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = اضغط باستمرار على Shift ثم مرّر المؤشر فوق زر التكبير لعرض تخطيطاتك في قائمة تخطيطات TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = مرّر المؤشر فوق زر التكبير لعرض تخطيطاتك في قائمة تخطيطات TabSpace.
+# Layout {number}
+zones.number = التخطيط {number}
+# Zone {number}
+zones.cell = المنطقة {number}
+# Edit this layout
+zones.edit = تعديل هذا التخطيط
+# New layout
+zones.add = تخطيط جديد
+# You can save up to six layouts.
+zones.limit = يمكنك حفظ ما يصل إلى ستة تخطيطات.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = اختر اتجاه التقسيم، ثم انقر في الموضع الذي تريد تقسيم المنطقة عنده. اضغط على Enter لتقسيمها إلى نصفين متساويين. يمكنك إنشاء ما يصل إلى ست مناطق.
+# Split vertically
+zones.vertical = تقسيم عمودي
+# Split horizontally
+zones.horizontal = تقسيم أفقي
+# Undo last cut
+zones.undo = التراجع عن آخر تقسيم
+# Start over
+zones.clear = البدء من جديد
+# Delete layout…
+zones.delete = حذف التخطيط…
+# Delete this layout?
+zones.confirm = هل تريد حذف هذا التخطيط؟
+# Save layout
+zones.save = حفظ التخطيط
+# Try a color on the selected sample tab
+preferences.demo-color = تجربة لون على علامة التبويب المحددة في المعاينة
+# Clear sample colors
+preferences.demo-reset = مسح ألوان المعاينة

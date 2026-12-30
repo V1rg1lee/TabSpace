@@ -2715,3 +2715,48 @@ preferences.about = Info
 preferences.width = Breedte van verticale tabbladbalken in logische pixels
 # Reset tab appearance
 preferences.reset = Standaardweergave van tabbladen herstellen
+
+# 2 × 2 grid
+menu.split.grid = Raster van 2 × 2
+# Pane proportions
+menu.split.ratios = Verhouding tussen deelvensters
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Voor een raster van 2 × 2 heb je vier tabbladen nodig.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Raster van 2 × 2, deelvenster {place}
+# Custom layouts
+zones.title = Aangepaste indelingen
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Houd Shift ingedrukt en wijs de knop Maximaliseren aan om je indelingen in de indelingskiezer van TabSpace te zien.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Wijs de knop Maximaliseren aan om je indelingen in de indelingskiezer van TabSpace te zien.
+# Layout {number}
+zones.number = Indeling {number}
+# Zone {number}
+zones.cell = Zone {number}
+# Edit this layout
+zones.edit = Deze indeling bewerken
+# New layout
+zones.add = Nieuwe indeling
+# You can save up to six layouts.
+zones.limit = Je kunt maximaal zes indelingen opslaan.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Kies een richting en klik in de zone op de plek waar je deze wilt splitsen. Druk op Enter om de zone in twee gelijke delen te splitsen. Je kunt maximaal zes zones maken.
+# Split vertically
+zones.vertical = Verticaal splitsen
+# Split horizontally
+zones.horizontal = Horizontaal splitsen
+# Undo last cut
+zones.undo = Laatste splitsing ongedaan maken
+# Start over
+zones.clear = Opnieuw beginnen
+# Delete layout…
+zones.delete = Indeling verwijderen…
+# Delete this layout?
+zones.confirm = Deze indeling verwijderen?
+# Save layout
+zones.save = Indeling opslaan
+# Try a color on the selected sample tab
+preferences.demo-color = Een kleur uitproberen op het geselecteerde voorbeeldtabblad
+# Clear sample colors
+preferences.demo-reset = Voorbeeldkleuren wissen

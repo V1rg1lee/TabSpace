@@ -2678,3 +2678,48 @@ preferences.about = Tentang
 preferences.width = Lebar bilah vertikal dalam piksel logis
 # Reset tab appearance
 preferences.reset = Atur ulang tampilan tab
+
+# 2 × 2 grid
+menu.split.grid = Kisi 2 × 2
+# Pane proportions
+menu.split.ratios = Proporsi panel
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Kisi 2 × 2 memerlukan empat tab.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Kisi 2 × 2, panel {place}
+# Custom layouts
+zones.title = Tata letak kustom
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Tahan Shift, lalu arahkan penunjuk ke tombol Maksimalkan untuk melihat tata letak Anda di pemilih tata letak TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Arahkan penunjuk ke tombol Maksimalkan untuk melihat tata letak Anda di pemilih tata letak TabSpace.
+# Layout {number}
+zones.number = Tata letak {number}
+# Zone {number}
+zones.cell = Zona {number}
+# Edit this layout
+zones.edit = Edit tata letak ini
+# New layout
+zones.add = Tata letak baru
+# You can save up to six layouts.
+zones.limit = Anda dapat menyimpan hingga enam tata letak.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Pilih arah, lalu klik titik tempat Anda ingin membagi zona. Tekan Enter untuk membaginya menjadi dua bagian sama besar. Anda dapat membuat hingga enam zona.
+# Split vertically
+zones.vertical = Bagi secara vertikal
+# Split horizontally
+zones.horizontal = Bagi secara horizontal
+# Undo last cut
+zones.undo = Urungkan pembagian terakhir
+# Start over
+zones.clear = Mulai dari awal
+# Delete layout…
+zones.delete = Hapus tata letak…
+# Delete this layout?
+zones.confirm = Hapus tata letak ini?
+# Save layout
+zones.save = Simpan tata letak
+# Try a color on the selected sample tab
+preferences.demo-color = Coba warna pada tab yang dipilih di pratinjau
+# Clear sample colors
+preferences.demo-reset = Hapus warna pratinjau

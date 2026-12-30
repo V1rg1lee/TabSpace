@@ -2678,3 +2678,48 @@ preferences.about = バージョン情報
 preferences.width = 縦型タブバーの幅（論理ピクセル）
 # Reset tab appearance
 preferences.reset = タブの外観をリセット
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2 のグリッド
+# Pane proportions
+menu.split.ratios = ペインの比率
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = 2 × 2 のグリッドにはタブが 4 つ必要です。
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2 のグリッド、ペイン {place}
+# Custom layouts
+zones.title = カスタム レイアウト
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Shift キーを押したまま最大化ボタンにポインターを合わせると、TabSpace の選択画面に作成したレイアウトが表示されます。
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = 最大化ボタンにポインターを合わせると、TabSpace の選択画面に作成したレイアウトが表示されます。
+# Layout {number}
+zones.number = レイアウト {number}
+# Zone {number}
+zones.cell = ゾーン {number}
+# Edit this layout
+zones.edit = このレイアウトを編集
+# New layout
+zones.add = 新しいレイアウト
+# You can save up to six layouts.
+zones.limit = レイアウトは 6 つまで保存できます。
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = 分割する方向を選び、ゾーン内の分割したい位置をクリックします。Enter キーを押すと、ゾーンが 2 等分されます。ゾーンは 6 つまで作成できます。
+# Split vertically
+zones.vertical = 垂直に分割
+# Split horizontally
+zones.horizontal = 水平に分割
+# Undo last cut
+zones.undo = 直前の分割を元に戻す
+# Start over
+zones.clear = 最初からやり直す
+# Delete layout…
+zones.delete = レイアウトを削除…
+# Delete this layout?
+zones.confirm = このレイアウトを削除しますか？
+# Save layout
+zones.save = レイアウトを保存
+# Try a color on the selected sample tab
+preferences.demo-color = プレビューで選択したタブの色を試す
+# Clear sample colors
+preferences.demo-reset = プレビューの色をクリア

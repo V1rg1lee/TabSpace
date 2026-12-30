@@ -2752,3 +2752,48 @@ preferences.about = Про програму
 preferences.width = Ширина вертикальних панелей у логічних пікселях
 # Reset tab appearance
 preferences.reset = Скинути оформлення вкладок
+
+# 2 × 2 grid
+menu.split.grid = Сітка 2 × 2
+# Pane proportions
+menu.split.ratios = Пропорції областей
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Для сітки 2 × 2 потрібні чотири вкладки.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Сітка 2 × 2, область {place}
+# Custom layouts
+zones.title = Власні макети
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Утримуючи Shift, наведіть вказівник на кнопку «Розгорнути», щоб побачити свої макети в меню TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Наведіть вказівник на кнопку «Розгорнути», щоб побачити свої макети в меню TabSpace.
+# Layout {number}
+zones.number = Макет {number}
+# Zone {number}
+zones.cell = Зона {number}
+# Edit this layout
+zones.edit = Змінити цей макет
+# New layout
+zones.add = Новий макет
+# You can save up to six layouts.
+zones.limit = Можна зберегти до шести макетів.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Виберіть напрямок і клацніть там, де хочете розділити зону. Натисніть Enter, щоб розділити її навпіл. Можна створити до шести зон.
+# Split vertically
+zones.vertical = Розділити по вертикалі
+# Split horizontally
+zones.horizontal = Розділити по горизонталі
+# Undo last cut
+zones.undo = Скасувати останній поділ
+# Start over
+zones.clear = Почати спочатку
+# Delete layout…
+zones.delete = Видалити макет…
+# Delete this layout?
+zones.confirm = Видалити цей макет?
+# Save layout
+zones.save = Зберегти макет
+# Try a color on the selected sample tab
+preferences.demo-color = Спробувати колір на вибраній вкладці в зразку
+# Clear sample colors
+preferences.demo-reset = Скинути кольори зразка

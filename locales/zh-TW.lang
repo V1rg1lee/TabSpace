@@ -2678,3 +2678,48 @@ preferences.about = 關於
 preferences.width = 垂直分頁列寬度（邏輯像素）
 # Reset tab appearance
 preferences.reset = 重設分頁外觀
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2 格線
+# Pane proportions
+menu.split.ratios = 窗格比例
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = 2 × 2 格線需要四個分頁。
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2 格線，第 {place} 個窗格
+# Custom layouts
+zones.title = 自訂版面配置
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = 先按住 Shift，再將指標移到最大化按鈕上，即可在 TabSpace 配置選擇器中查看您建立的版面配置。
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = 將指標移到最大化按鈕上，即可在 TabSpace 配置選擇器中查看您建立的版面配置。
+# Layout {number}
+zones.number = 版面配置 {number}
+# Zone {number}
+zones.cell = 區域 {number}
+# Edit this layout
+zones.edit = 編輯此版面配置
+# New layout
+zones.add = 新增版面配置
+# You can save up to six layouts.
+zones.limit = 最多可儲存六種版面配置。
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = 選擇分割方向，然後在區域內按一下要分割的位置。按 Enter 鍵可將區域平分成兩部分。最多可建立六個區域。
+# Split vertically
+zones.vertical = 垂直分割
+# Split horizontally
+zones.horizontal = 水平分割
+# Undo last cut
+zones.undo = 復原上次分割
+# Start over
+zones.clear = 重新開始
+# Delete layout…
+zones.delete = 刪除版面配置…
+# Delete this layout?
+zones.confirm = 要刪除此版面配置嗎？
+# Save layout
+zones.save = 儲存版面配置
+# Try a color on the selected sample tab
+preferences.demo-color = 在預覽中為選取的分頁試用色彩
+# Clear sample colors
+preferences.demo-reset = 清除預覽中的色彩

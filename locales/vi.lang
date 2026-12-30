@@ -2678,3 +2678,48 @@ preferences.about = Giới thiệu
 preferences.width = Chiều rộng thanh dọc tính bằng pixel logic
 # Reset tab appearance
 preferences.reset = Đặt lại giao diện thẻ
+
+# 2 × 2 grid
+menu.split.grid = Lưới 2 × 2
+# Pane proportions
+menu.split.ratios = Tỷ lệ các ô
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Cần bốn thẻ để tạo lưới 2 × 2.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Lưới 2 × 2, ô {place}
+# Custom layouts
+zones.title = Bố cục tùy chỉnh
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Nhấn giữ Shift rồi trỏ vào nút Phóng to để xem các bố cục của bạn trong bộ chọn bố cục của TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Trỏ vào nút Phóng to để xem các bố cục của bạn trong bộ chọn bố cục của TabSpace.
+# Layout {number}
+zones.number = Bố cục {number}
+# Zone {number}
+zones.cell = Vùng {number}
+# Edit this layout
+zones.edit = Chỉnh sửa bố cục này
+# New layout
+zones.add = Bố cục mới
+# You can save up to six layouts.
+zones.limit = Bạn có thể lưu tối đa sáu bố cục.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Chọn hướng chia rồi bấm vào vị trí bạn muốn chia trong vùng. Nhấn Enter để chia đôi vùng đó. Bạn có thể tạo tối đa sáu vùng.
+# Split vertically
+zones.vertical = Chia theo chiều dọc
+# Split horizontally
+zones.horizontal = Chia theo chiều ngang
+# Undo last cut
+zones.undo = Hoàn tác lần chia cuối
+# Start over
+zones.clear = Làm lại từ đầu
+# Delete layout…
+zones.delete = Xóa bố cục…
+# Delete this layout?
+zones.confirm = Xóa bố cục này?
+# Save layout
+zones.save = Lưu bố cục
+# Try a color on the selected sample tab
+preferences.demo-color = Thử màu trên thẻ đã chọn trong bản xem trước
+# Clear sample colors
+preferences.demo-reset = Xóa màu trong bản xem trước

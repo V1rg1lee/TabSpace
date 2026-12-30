@@ -2715,3 +2715,48 @@ preferences.about = Informazioni
 preferences.width = Larghezza delle barre verticali in pixel logici
 # Reset tab appearance
 preferences.reset = Ripristina l’aspetto delle schede
+
+# 2 × 2 grid
+menu.split.grid = Griglia 2 × 2
+# Pane proportions
+menu.split.ratios = Proporzioni dei riquadri
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Per una griglia 2 × 2 servono quattro schede.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Griglia 2 × 2, riquadro {place}
+# Custom layouts
+zones.title = Disposizioni personalizzate
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Tieni premuto Shift e sposta il puntatore su Ingrandisci per vedere le tue disposizioni nel selettore di TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Sposta il puntatore su Ingrandisci per vedere le tue disposizioni nel selettore di TabSpace.
+# Layout {number}
+zones.number = Disposizione {number}
+# Zone {number}
+zones.cell = Zona {number}
+# Edit this layout
+zones.edit = Modifica questa disposizione
+# New layout
+zones.add = Nuova disposizione
+# You can save up to six layouts.
+zones.limit = Puoi salvare fino a sei disposizioni.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Scegli una direzione e fai clic nel punto in cui vuoi dividere la zona. Premi Enter per dividerla a metà. Puoi creare fino a sei zone.
+# Split vertically
+zones.vertical = Dividi verticalmente
+# Split horizontally
+zones.horizontal = Dividi orizzontalmente
+# Undo last cut
+zones.undo = Annulla l’ultima divisione
+# Start over
+zones.clear = Ricomincia
+# Delete layout…
+zones.delete = Elimina disposizione…
+# Delete this layout?
+zones.confirm = Eliminare questa disposizione?
+# Save layout
+zones.save = Salva disposizione
+# Try a color on the selected sample tab
+preferences.demo-color = Prova un colore sulla scheda selezionata nell’anteprima
+# Clear sample colors
+preferences.demo-reset = Cancella i colori dell’anteprima
