@@ -543,7 +543,8 @@ impl App {
         }
         self.render(g);
         if hover == Some(Hit::Caption(Caption::Maximize)) {
-            self.arm_shared(Shared::Snap, if win::shift_held() { 450 } else { 100 });
+            let native = self.settings.use_native_snap(win::shift_held());
+            self.arm_shared(Shared::Snap, if native { 100 } else { 450 });
         }
         match self.previewed(g) {
             // From one tab to the next, the preview follows at once.

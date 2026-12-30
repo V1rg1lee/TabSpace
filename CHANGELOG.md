@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Experimental Windows 11 snap suggestions on group maximize hover. Hold Shift before hovering to use the TabSpace layouts instead.
+- Choose Windows 11 or TabSpace snap layouts in Appearance. Hold Shift before hovering over the group maximize button
+  to use the other picker. Windows 11 suggestions are experimental and enabled by default.
 
 - The group icon menu previews application icons, the TabSpace logo and built-in symbols.
 

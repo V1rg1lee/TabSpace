@@ -164,6 +164,7 @@ pub struct Settings {
     pub column: i32,
     pub close_button: CloseButton,
     pub group_close: bool,
+    pub native_snap: bool,
     pub regroup: Regroup,
     pub hotkeys: bool,
     /// Shortcuts of the commands that have a line of their own, in the order of [`ALL`].
@@ -224,6 +225,7 @@ impl Default for Settings {
             column: 200,
             close_button: CloseButton::default(),
             group_close: true,
+            native_snap: true,
             regroup: Regroup::default(),
             hotkeys: true,
             shortcuts: keyed().map(|(c, _)| (c.id, Shortcut::parse(c.shortcut))).collect(),
@@ -273,6 +275,7 @@ const AIMED: [(&str, Aimed); 3] =
     [("pointer", Aimed::Pointer), ("active-window", Aimed::Active), ("main", Aimed::Main)];
 const TAKEN: [(&str, bool); 2] = [("all", true), ("chosen", false)];
 const SCREENS_USED: [(&str, Screens); 2] = [("all", Screens::All), ("main", Screens::Main)];
+const SNAP_PICKERS: [(&str, bool); 2] = [("windows", true), ("tabspace", false)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
 const REACH: [(&str, bool); 2] = [("all", true), ("current", false)];
 /// Commands that came with a shortcut after 0.5.1, when files were already written.
@@ -315,6 +318,11 @@ fn take<T>(new: Option<T>, into: &mut T) -> bool {
 }
 
 impl Settings {
+    /// Shift temporarily switches to the other picker without changing the saved preference.
+    pub fn use_native_snap(&self, shift: bool) -> bool {
+        self.native_snap != shift
+    }
+
     pub fn parse(text: &str) -> Self {
         let mut s = Self::default();
         let mut said: Vec<Id> = Vec::new();
@@ -343,6 +351,7 @@ impl Settings {
                     width.is_some()
                 }
                 "group-close-button" => read(&SWITCH, word, &mut s.group_close),
+                "snap-picker" => read(&SNAP_PICKERS, word, &mut s.native_snap),
                 "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
                 "tab-keys" => {
                     let keys = Shortcut::parse(&format!("{word}+1"));
@@ -432,6 +441,7 @@ impl Settings {
              # bar-width of the bars on the left or on the right, from 120 to 400\nbar-width = {}\n\
              # close-button on the tabs: active (and under the pointer), hover, never\nclose-button = {}\n\
              group-close-button = {}\n\
+             # snap-picker on maximize hover: windows, tabspace\nsnap-picker = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\
              # wrap: the first tab comes after the last one\nwrap = {}\n\
@@ -475,6 +485,7 @@ impl Settings {
             self.column,
             name(&CLOSE_BUTTONS, &self.close_button),
             name(&SWITCH, &self.group_close),
+            name(&SNAP_PICKERS, &self.native_snap),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
             name(&ENDS, &self.ends),
@@ -801,6 +812,18 @@ mod tests {
         assert_eq!(Settings::parse(&s.to_text()), s);
         s.set_app_tint("a.exe", None);
         assert_eq!(s.app_tint("a.exe"), None);
+    }
+
+    #[test]
+    fn shift_reverses_the_saved_snap_picker() {
+        assert!(Settings::parse("").native_snap);
+        assert!(Settings::parse("snap-picker = unknown").native_snap);
+        for (word, native) in SNAP_PICKERS {
+            let settings = Settings::parse(&format!("snap-picker = {word}"));
+            assert_eq!(settings.use_native_snap(false), native);
+            assert_eq!(settings.use_native_snap(true), !native);
+            assert_eq!(Settings::parse(&settings.to_text()), settings);
+        }
     }
 
     #[test]

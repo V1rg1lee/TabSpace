@@ -332,7 +332,7 @@ impl App {
             return;
         }
         let m = gr.monitor();
-        if !win::shift_held()
+        if self.settings.use_native_snap(win::shift_held())
             && let Some(n) = Native::new(gr, anchor, m.work)
         {
             self.native_snap = Some(n);

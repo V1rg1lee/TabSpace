@@ -33,6 +33,7 @@ pub(super) enum Change {
     Recent(bool),
     Forget,
     GroupClose(bool),
+    NativeSnap(bool),
     ResetAppearance,
 }
 fn option(choice: Choice) -> Act {
@@ -347,9 +348,11 @@ impl App {
             Change::Recent(on) => self.set(|s| s.recent = on),
             Change::Forget => self.forget_recent(),
             Change::GroupClose(on) => self.set(|s| s.group_close = on),
+            Change::NativeSnap(on) => self.set(|s| s.native_snap = on),
             Change::ResetAppearance => self.set(|s| {
                 let d = Settings::default();
                 s.group_close = d.group_close;
+                s.native_snap = d.native_snap;
                 (s.side, s.bar, s.column, s.hiding, s.close_button, s.previews) =
                     (d.side, d.bar, d.column, d.hiding, d.close_button, d.previews);
             }),
@@ -401,6 +404,11 @@ fn appearance(set: &Settings, s: &mut Sheet<'_>) {
     s.switch(tr!("menu.previews"), set.previews, option(Choice::Previews(!set.previews)));
     s.head(tr!("category.groups"));
     s.switch(tr!("look.cross"), set.group_close, Act::Preference(Change::GroupClose(!set.group_close)));
+    s.head(tr!("look.snap-picker"));
+    let picker =
+        |native, label| (label, Sample::Plain, set.native_snap == native, Act::Preference(Change::NativeSnap(native)));
+    s.cards(vec![picker(true, "Windows 11"), picker(false, "TabSpace")]);
+    s.note(tr!("look.snap-picker.help"));
     s.foot(Look::Button, tr!("preferences.reset"), Act::Preference(Change::ResetAppearance));
 }
 
@@ -475,7 +483,11 @@ mod tests {
                 appearance(&settings, &mut s);
                 let cards: Vec<_> =
                     s.items.iter().filter(|i| matches!(i.look, Look::Widget(Widget::Card(..)))).collect();
-                assert_eq!(cards.len(), 10);
+                assert_eq!(cards.len(), 12);
+                for native in [true, false] {
+                    assert!(cards.iter().any(|i| i.act == Some(Act::Preference(Change::NativeSnap(native)))
+                        && i.look == Look::Widget(Widget::Card(Sample::Plain, native))));
+                }
                 for (n, item) in cards.iter().enumerate() {
                     assert!(item.r.l >= 0 && item.r.r <= px(width) && item.r.w() > 0);
                     assert!(cards[..n].iter().all(|other| other.r.b <= item.r.t || other.r.r <= item.r.l));
