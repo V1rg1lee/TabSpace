@@ -17,6 +17,8 @@ pub enum Tint {
     Blue,
     Purple,
     Pink,
+    /// An exact 24-bit sRGB value chosen in the Windows dialog.
+    Custom(u32),
 }
 
 impl Tint {
@@ -31,9 +33,27 @@ impl Tint {
         ("purple", Self::Purple),
         ("pink", Self::Pink),
     ];
-    /// 0xRRGGBB, readable on a light or a dark bar.
+    pub fn parse(value: &str) -> Option<Self> {
+        if let Some(hex) = value.strip_prefix('#') {
+            if hex.len() != 6 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+                return None;
+            }
+            return u32::from_str_radix(hex, 16).ok().map(Self::Custom);
+        }
+        named(&Self::ALL, value)
+    }
+
+    pub fn word(self) -> String {
+        match self {
+            Self::Custom(rgb) => format!("#{rgb:06X}"),
+            _ => name_of(&Self::ALL, &self).to_owned(),
+        }
+    }
+
+    /// Presets adapt to the theme. A custom swatch keeps its exact color.
     pub const fn rgb(self, dark: bool) -> u32 {
         let (on_light, on_dark) = match self {
+            Self::Custom(rgb) => return rgb,
             Self::Red => (0xc4_2b1c, 0xff_7b72),
             Self::Orange => (0xb7_4d00, 0xff_a657),
             Self::Yellow => (0x8a_6a00, 0xf2_cc60),
@@ -162,7 +182,7 @@ impl Marks {
             out.push(("pinned", "yes".to_owned()));
         }
         if let Some(t) = &self.tint {
-            out.push(("color", name_of(&Tint::ALL, t).to_owned()));
+            out.push(("color", t.word()));
         }
         if !self.name.is_empty() {
             out.push(("name", clean_name(&self.name)));
@@ -173,7 +193,7 @@ impl Marks {
     pub fn read(&mut self, key: &str, value: &str) -> bool {
         match key {
             "pinned" => self.pinned = value == "yes",
-            "color" => self.tint = named(&Tint::ALL, value),
+            "color" => self.tint = Tint::parse(value),
             "name" => self.name = clean_name(value),
             _ => return false,
         }
@@ -199,7 +219,7 @@ impl Look {
     pub fn lines(&self) -> Vec<(&'static str, String)> {
         let own = |v: &'static str| v.to_owned();
         let all = [
-            ("color", self.tint.map(|t| own(name_of(&Tint::ALL, &t)))),
+            ("color", self.tint.map(Tint::word)),
             ("icon", self.picture.as_ref().map(Picture::word)),
             ("side", self.side.map(|t| own(name_of(&SIDES, &t)))),
             ("bar", self.size.map(|t| own(name_of(&SIZES, &t)))),
@@ -212,7 +232,7 @@ impl Look {
     /// Same as [`Marks::read`].
     pub fn read(&mut self, key: &str, value: &str) -> bool {
         match key {
-            "color" => self.tint = named(&Tint::ALL, value),
+            "color" => self.tint = Tint::parse(value),
             "icon" => self.picture = Picture::read(value),
             "side" => self.side = named(&SIDES, value),
             "bar" => self.size = named(&SIZES, value),
@@ -295,6 +315,29 @@ mod tests {
         };
         let (a, b) = (light(a), light(b));
         a.max(b) / a.min(b)
+    }
+
+    #[test]
+    fn exact_colors_round_trip_with_named_presets() {
+        for t in Tint::ALL.map(|(_, t)| t).into_iter().chain([
+            Tint::Custom(0),
+            Tint::Custom(0x00ab09),
+            Tint::Custom(0xffffff),
+        ]) {
+            assert_eq!(Tint::parse(&t.word()), Some(t));
+            let (mut marks, mut look) = (Marks::default(), Look::default());
+            for (k, v) in (Marks { tint: Some(t), ..Default::default() }).lines() {
+                assert!(marks.read(k, &v));
+            }
+            for (k, v) in (Look { tint: Some(t), ..Default::default() }).lines() {
+                assert!(look.read(k, &v));
+            }
+            assert_eq!((marks.tint, look.tint), (Some(t), Some(t)));
+        }
+        assert_eq!(Tint::parse("#00ab09"), Some(Tint::Custom(0x00ab09)));
+        for bad in ["#abc", "#+abcd1", "#0011zz", "#ffffffff", "00ab09"] {
+            assert_eq!(Tint::parse(bad), None);
+        }
     }
 
     #[test]

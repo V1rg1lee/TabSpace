@@ -33,6 +33,13 @@ pub(super) enum Menu {
     Tabs(u32),
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum TintTarget {
+    Tabs,
+    Group,
+    Application,
+}
+
 /// Choice of the user in a menu.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Choice {
@@ -54,7 +61,8 @@ pub(super) enum Choice {
     Select(Win),
     /// The tab shows the title of its window again.
     OwnTitle,
-    AppTint(Option<Tint>),
+    Tint(TintTarget, Option<Tint>),
+    PickTint(TintTarget, Option<Tint>),
     CloseTabs(Which),
     CloseThem,
     Picture(Option<Picture>),
@@ -125,16 +133,65 @@ fn popup_direction_keeps_physical_sides_and_shortcuts() {
     assert_eq!(menu_label("فتح", Rtl), "فتح");
 }
 
+/// Keep native menu layout, keyboard navigation and check marks. Windows borrows the bitmaps.
+struct MenuArt {
+    canvas: Option<Canvas>,
+    bitmaps: Vec<gfx::MenuBitmap>,
+    theme: Theme,
+}
+
+impl MenuArt {
+    fn attach(&mut self, menu: HMENU, position: usize, item: &Item) {
+        use windows_sys::Win32::Graphics::Gdi::{COLOR_MENUTEXT, GetSysColor};
+        use windows_sys::Win32::UI::WindowsAndMessaging::{MENUITEMINFOW, MIIM_BITMAP, SetMenuItemInfoW};
+        let Some(c) = self.canvas.as_mut() else { return };
+        let glyph = match item {
+            Item::Do(Choice::Run(call), _) => match call.id {
+                Id::RenameTab | Id::RenameGroup => "\u{e70f}",
+                Id::PinTab => "\u{e718}",
+                Id::AddWindows => "\u{e710}",
+                Id::CloseTab | Id::CloseChosen => "\u{e8bb}",
+                _ => return,
+            },
+            Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Tint(..), ..))) => "\u{e790}",
+            Item::Option(Choice::PickTint(..), _, false) => "\u{e790}",
+            Item::Option(Choice::Tint(_, Some(_)), _, false) => "",
+            _ => return,
+        };
+        let r = Rect { l: 0, t: 0, r: c.w, b: c.h };
+        c.fill(r, 0, 0, 0);
+        let color = if let Item::Option(Choice::Tint(_, Some(t)), ..) = item {
+            let d = c.w / 6;
+            c.fill(Rect { l: d, t: d, r: c.w - d, b: c.h - d }, c.w / 2 - d, c.h / 2 - d, 0xffffff);
+            t.rgb(self.theme.is_dark())
+        } else {
+            c.text(glyph, r, Face::Symbol, Align::Center, 0xffffff);
+            // SAFETY: valid system color index.
+            gfx::bgr(unsafe { GetSysColor(COLOR_MENUTEXT) })
+        };
+        let Some(bitmap) = c.menu_bitmap(color) else { return };
+        let info = MENUITEMINFOW {
+            cbSize: mem::size_of::<MENUITEMINFOW>() as u32,
+            fMask: MIIM_BITMAP,
+            hbmpItem: bitmap.0,
+            ..Default::default()
+        };
+        self.bitmaps.push(bitmap);
+        // SAFETY: this item was just appended and the bitmap lives until after DestroyMenu.
+        unsafe { SetMenuItemInfoW(menu, position as u32, 1, &info) };
+    }
+}
+
 /// Fills a menu; `choices` receives the choices in the order of their identifiers (1, 2, 3…).
-fn build(items: &[Item], choices: &mut Vec<Choice>, direction: text::Direction) -> HMENU {
+fn build(items: &[Item], choices: &mut Vec<Choice>, direction: text::Direction, art: &mut MenuArt) -> HMENU {
     // SAFETY: call without arguments.
     let m = unsafe { CreatePopupMenu() };
-    for i in items {
+    for (position, i) in items.iter().enumerate() {
         let (flags, id, text) = match i {
             Item::Line => (MF_SEPARATOR, 0, ""),
             Item::Say(text) => (MF_STRING | MF_GRAYED, 0, text.as_str()),
             Item::Off(text) => (MF_STRING | MF_GRAYED, 0, *text),
-            Item::Sub(text, inner) => (MF_POPUP, build(inner, choices, direction) as usize, text.as_str()),
+            Item::Sub(text, inner) => (MF_POPUP, build(inner, choices, direction, art) as usize, text.as_str()),
             Item::Do(c, text) => {
                 choices.push(c.clone());
                 (MF_STRING, choices.len(), text.as_str())
@@ -147,14 +204,18 @@ fn build(items: &[Item], choices: &mut Vec<Choice>, direction: text::Direction) 
         let label = menu_label(text, direction);
         // SAFETY: the text lives during the call; a submenu is destroyed with its parent.
         unsafe { AppendMenuW(m, flags, id, wide(&label).as_ptr()) };
+        art.attach(m, position, i);
     }
     m
 }
 
 /// Opens a menu and waits for the choice. The controller must not be borrowed meanwhile.
-pub(super) fn open(items: &[Item], Popup { at: (x, y), flags }: Popup, control: Win) -> Option<Choice> {
+pub(super) fn open(items: &[Item], Popup { at: (x, y), flags }: Popup, control: Win, theme: Theme) -> Option<Choice> {
     let mut choices = Vec::new();
-    let m = build(items, &mut choices, text::Direction::current());
+    let dpi = Monitor::at_point(x, y).dpi;
+    let size = scale(16, dpi);
+    let mut art = MenuArt { canvas: Canvas::try_new(size, size, dpi * 13 / 10), bitmaps: Vec::new(), theme };
+    let m = build(items, &mut choices, text::Direction::current(), &mut art);
     control.activate();
     // SAFETY: menu created just above, destroyed here only once.
     let id = unsafe {
@@ -162,7 +223,14 @@ pub(super) fn open(items: &[Item], Popup { at: (x, y), flags }: Popup, control: 
         DestroyMenu(m);
         r as usize
     };
-    (id > 0).then(|| choices.swap_remove(id - 1))
+    drop(art);
+    match (id > 0).then(|| choices.swap_remove(id - 1))? {
+        Choice::PickTint(target, now) => {
+            let initial = now.map_or(theme.accent, |t| t.rgb(theme.is_dark()));
+            pick_color(control, initial).map(|t| Choice::Tint(target, Some(t)))
+        }
+        choice => Some(choice),
+    }
 }
 
 impl App {
@@ -362,7 +430,7 @@ impl App {
         pictures.push(Item::Option(Choice::PictureFile, tr!("look.icon.file").into(), file));
         let same = tr!("look.same");
         vec![
-            sub(tr!("look.color"), tints(look.tint, |t| with_word(Id::ColorGroup, tint_word(t)))),
+            sub(tr!("look.color"), tints(look.tint, TintTarget::Group)),
             sub(tr!("look.icon"), pictures),
             sub(
                 tr!("look.side"),
@@ -472,12 +540,12 @@ impl App {
         }
         let pinned = wins.iter().all(|&w| gr.tabs.is_pinned(w));
         items.push(run(Id::PinTab, &if pinned { ui_trn!("menu.tab.unpin", n) } else { ui_trn!("menu.tab.pin", n) }));
-        let mut colors = tints(m.and_then(|m| m.tint), |t| with_word(Id::ColorTab, tint_word(t)));
+        let mut colors = tints(m.and_then(|m| m.tint), TintTarget::Tabs);
         if n == 1 {
             let tint = m.and_then(|m| self.settings.app_tint(&m.exe));
             colors.extend([
                 Item::Line,
-                sub(&ui_tr!("menu.tabs-of", application = escaped(app)), tints(tint, Choice::AppTint)),
+                sub(&ui_tr!("menu.tabs-of", application = escaped(app)), tints(tint, TintTarget::Application)),
             ]);
         }
         let panes = self.pane_items(g, w, n);
@@ -684,7 +752,9 @@ impl App {
                 }
             }
             (Some(Choice::OwnTitle), Some((_, _, w))) => self.name_tab(w, ""),
-            (Some(Choice::AppTint(t)), Some((_, _, w))) => {
+            (Some(Choice::Tint(TintTarget::Tabs, t)), Some(_)) => self.tint_tabs(&chosen, t),
+            (Some(Choice::Tint(TintTarget::Group, t)), Some((g, ..))) => self.change_look(g, |l| l.tint = t),
+            (Some(Choice::Tint(TintTarget::Application, t)), Some((_, _, w))) => {
                 if let Some(exe) = self.reg.get(w).map(|m| m.exe.clone()) {
                     self.set(|s| s.set_app_tint(&exe, t));
                 }
@@ -807,15 +877,42 @@ fn with_word(id: Id, word: &str) -> Choice {
     Choice::Run(Call::with(id, Arg::Word(word.to_owned())))
 }
 
-fn tint_word(t: Option<Tint>) -> &'static str {
-    t.map_or("none", |t| name_of(&Tint::ALL, &t))
+fn tints(now: Option<Tint>, target: TintTarget) -> Vec<Item> {
+    let choice = |t| Choice::Tint(target, t);
+    let mut items = vec![Item::Option(choice(None), tr!("look.color.none").into(), now.is_none()), Item::Line];
+    let Takes::Word(colors) = Id::ColorTab.get().takes else { unreachable!() };
+    for &(word, key) in colors.iter().skip(1) {
+        let t = Tint::parse(word).expect("color command preset");
+        items.push(Item::Option(choice(Some(t)), text::text(key).into(), now == Some(t)));
+    }
+    let mut label = format!("{}…", tr!("look.color"));
+    let custom = now.filter(|t| matches!(t, Tint::Custom(_)));
+    if let Some(t) = custom {
+        label.push_str(&format!("\t{}", t.word()));
+    }
+    items.push(Item::Line);
+    items.push(Item::Option(Choice::PickTint(target, now), label, custom.is_some()));
+    items
 }
 
-/// Every color, and none.
-fn tints(now: Option<Tint>, choice: fn(Option<Tint>) -> Choice) -> Vec<Item> {
-    let mut items = vec![Item::Option(choice(None), tr!("look.color.none").into(), now.is_none()), Item::Line];
-    items.extend(Tint::ALL.map(|(name, t)| Item::Option(choice(Some(t)), capital(name), now == Some(t))));
-    items
+fn pick_color(control: Win, initial: u32) -> Option<Tint> {
+    use windows_sys::Win32::UI::Controls::Dialogs::{CC_FULLOPEN, CC_RGBINIT, CHOOSECOLORW, ChooseColorW};
+    thread_local! {
+        static CUSTOM: std::cell::Cell<[u32;16]> = const { std::cell::Cell::new([0xffffff;16]) };
+    }
+    let mut colors = CUSTOM.get();
+    let mut dialog = CHOOSECOLORW {
+        lStructSize: mem::size_of::<CHOOSECOLORW>() as u32,
+        hwndOwner: control.hwnd(),
+        rgbResult: gfx::bgr(initial),
+        lpCustColors: colors.as_mut_ptr(),
+        Flags: CC_FULLOPEN | CC_RGBINIT,
+        ..Default::default()
+    };
+    // SAFETY: the owner and all sixteen custom colors live throughout this modal call.
+    let ok = unsafe { ChooseColorW(&mut dialog) };
+    CUSTOM.set(colors);
+    (ok != 0).then(|| Tint::Custom(gfx::bgr(dialog.rgbResult)))
 }
 
 fn capital(word: &str) -> String {

@@ -99,7 +99,7 @@ fn contrast(a: Color, b: Color) -> f32 {
 }
 
 /// Black or white, whichever is more readable on `under`.
-fn ink_on(under: Color) -> Color {
+pub(crate) fn ink_on(under: Color) -> Color {
     if contrast(0xffffff, under) >= contrast(0, under) { 0xffffff } else { 0 }
 }
 
@@ -136,6 +136,14 @@ impl Theme {
         }
         let ink = ink_on(accent);
         Self { bar: accent, hover: mix(accent, ink, 30), dim: ink, line: mix(accent, ink, 70), ..t }
+    }
+
+    /// Keep a custom group name legible even when the swatch matches the bar.
+    pub fn name_ink(&self, tint: crate::model::look::Tint) -> Color {
+        match tint {
+            crate::model::look::Tint::Custom(rgb) => readable(rgb, self.bar),
+            _ => tint.rgb(self.is_dark()),
+        }
     }
 
     /// Light text on a dark bar.

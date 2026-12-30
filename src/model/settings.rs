@@ -348,7 +348,7 @@ impl Settings {
                     }
                     keys.is_some() || word == "none"
                 }
-                "color" => match value.rsplit_once(' ').map(|(app, t)| (app, named(&Tint::ALL, &t.to_lowercase()))) {
+                "color" => match value.rsplit_once(' ').map(|(app, t)| (app, Tint::parse(&t.to_lowercase()))) {
                     Some((app, Some(t))) => {
                         s.set_app_tint(app, Some(t));
                         true
@@ -511,7 +511,7 @@ impl Settings {
             t += &format!("quiet = {q}\n");
         }
         for (app, tint) in &self.tints {
-            t += &format!("color = {app} {}\n", name(&Tint::ALL, tint));
+            t += &format!("color = {app} {}\n", tint.word());
         }
         for e in &self.excluded {
             t += &format!("exclude = {e}\n");
@@ -789,6 +789,7 @@ mod tests {
         let mut s = Settings::parse("color = My App.exe blue\ncolor = a.exe pink\ncolor = b.exe mauve\n");
         assert_eq!((s.app_tint(r"C:\x\MY APP.exe"), s.app_tint("b.exe")), (Some(Tint::Blue), None));
         s.set_app_tint("a.exe", Some(Tint::Red));
+        s.set_app_tint("custom.exe", Some(Tint::Custom(0x00bcde)));
         assert_eq!(Settings::parse(&s.to_text()), s);
         s.set_app_tint("a.exe", None);
         assert_eq!(s.app_tint("a.exe"), None);

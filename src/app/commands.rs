@@ -140,7 +140,7 @@ impl App {
                 }
             }
             ("tab-color", Some(w)) => {
-                self.tint_tabs(&[w], rest.get(1).and_then(|t| named(&Tint::ALL, t)));
+                self.tint_tabs(&[w], rest.get(1).and_then(|t| Tint::parse(t)));
             }
             ("sort", Some(w)) => {
                 let by = match rest.get(1).copied() {
@@ -296,7 +296,7 @@ impl App {
                     v.b,
                     self.reg.rigid(*w),
                     self.selected.contains(*w),
-                    self.tint_of(*w).map_or("none", |t| name_of(&Tint::ALL, &t)),
+                    self.tint_of(*w).map_or_else(|| "none".to_owned(), Tint::word),
                     m.map_or("", |m| m.name.as_str())
                 );
             }

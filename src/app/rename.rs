@@ -49,7 +49,7 @@ fn group_slot(gr: &Group, theme: Theme) -> Option<Label> {
     let (strip, dpi) = gr.strip();
     let cell = bar::bar_cell(gr.layout().name?, gr.stance, dpi);
     let room = bar::group_label(cell, gr.look.picture.is_some(), dpi, Direction::current());
-    let ink = gr.look.tint.map_or(theme.text, |t| t.rgb(theme.is_dark()));
+    let ink = gr.look.tint.map_or(theme.text, |t| theme.name_ink(t));
     let mut bounds = room;
     if room.w() < scale(8, dpi) || strip.w() < scale(60, dpi) {
         bounds = cell;

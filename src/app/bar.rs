@@ -45,6 +45,7 @@ pub(super) struct Drawn {
     mark: Option<usize>,
     /// Tabs being carried away.
     lifted: bool,
+    motion: Option<Vec<(usize, Rect)>>,
     hover: Option<Hit>,
     active: usize,
     pinned: usize,
@@ -334,6 +335,7 @@ impl App {
             first: gr.first,
             mark: gr.mark,
             lifted,
+            motion: self.slide.as_ref().and_then(|s| s.frame(gr.id, &layout, gr.tabs.items())),
             hover: gr.hover,
             active,
             pinned: gr.tabs.pinned(),
@@ -624,7 +626,7 @@ impl Pen<'_> {
         if let Some(r) = layout.name {
             self.name(r);
         }
-        for &(i, r) in &layout.tabs {
+        for &(i, r) in face.motion.as_deref().unwrap_or(&layout.tabs) {
             self.tab(i, r, icons.get(i).copied().flatten());
         }
         if layout.fixed > 0 && layout.fixed < face.tabs.len() {
@@ -683,7 +685,7 @@ impl Pen<'_> {
             let mid = (cell.t + cell.b) / 2;
             self.c.fill(Rect::new(r.l, mid - half, r.r, mid + half), five, five, th.hover);
         }
-        let ink = face.look.tint.map_or(th.text, |t| self.ink(t));
+        let ink = face.look.tint.map_or(th.text, |t| th.name_ink(t));
         let cell = self.cell(r);
         if r.w() < self.s(60) && face.stance.side.vertical() {
             // No room for a name: its icon, or its first letter.

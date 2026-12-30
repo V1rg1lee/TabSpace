@@ -48,6 +48,7 @@ mod restoring;
 mod rule_pages;
 mod run;
 mod screen_pages;
+mod slide;
 mod space;
 mod steer;
 mod switcher;
@@ -227,6 +228,7 @@ enum Shared {
     Screens = 22,
     /// A window that may have a Space of its own for its full screen moved.
     Full = 23,
+    Slide = 24,
 }
 
 #[derive(Debug)]
@@ -478,6 +480,7 @@ struct App {
     drag: Option<Drag>,
     /// Order of the tabs when the button was pressed on one of them.
     order: Vec<Win>,
+    slide: Option<slide::Slide>,
     /// Tabs chosen together: in one group at most, or anywhere in Mission Control.
     selected: Selection<Win>,
     /// Escape is borrowed from the application in front.
@@ -581,13 +584,13 @@ fn dispatch(ev: Event) {
                 app.menu_open |= menu.is_some();
                 app.borrow_escape();
                 if let Some(menu) = menu {
-                    return Some((menu, app.menu_items(menu), app.menu_place(menu), app.control));
+                    return Some((menu, app.menu_items(menu), app.menu_place(menu), app.control, app.theme));
                 }
             }
             None
         });
-        let Some((menu, items, at, control)) = menu else { return };
-        let choice = menu::open(&items, at, control);
+        let Some((menu, items, at, control, theme)) = menu else { return };
+        let choice = menu::open(&items, at, control, theme);
         QUEUE.with(|q| q.borrow_mut().push_back(Event::Chosen(menu, choice)));
     }
 }
@@ -1342,6 +1345,7 @@ pub fn run() {
         local: None,
         drag: None,
         order: Vec::new(),
+        slide: None,
         selected: Selection::default(),
         escape: false,
         menu_open: false,

@@ -33,7 +33,17 @@ pub enum Face {
     Title,
 }
 
-fn bgr(color: Color) -> u32 {
+/// Exact-sized premultiplied DIB borrowed by a native menu until it closes.
+pub(crate) struct MenuBitmap(pub HBITMAP);
+
+impl Drop for MenuBitmap {
+    fn drop(&mut self) {
+        // SAFETY: this bitmap was never selected into a DC and its menu has been destroyed.
+        unsafe { DeleteObject(self.0) };
+    }
+}
+
+pub(crate) fn bgr(color: Color) -> u32 {
     (color & 0xff) << 16 | (color & 0xff00) | (color >> 16 & 0xff)
 }
 
@@ -179,6 +189,17 @@ impl Canvas {
     pub fn levels(&mut self) -> Vec<u8> {
         let (w, h, stride) = (self.w as usize, self.h as usize, self.room.0 as usize);
         self.pixels().chunks(stride).take(h).flat_map(|line| line[..w].iter().map(|p| *p as u8)).collect()
+    }
+
+    pub(crate) fn menu_bitmap(&mut self, color: Color) -> Option<MenuBitmap> {
+        let mask = self.levels();
+        let (bitmap, bits) = Self::bitmap(self.dc, (self.w, self.h))?;
+        // SAFETY: the freshly allocated DIB has exactly w * h pixels, like the packed mask.
+        let pixels = unsafe { slice::from_raw_parts_mut(bits, mask.len()) };
+        for (pixel, a) in pixels.iter_mut().zip(mask) {
+            *pixel = (u32::from(a) << 24) | mix(0, color, a.into());
+        }
+        Some(MenuBitmap(bitmap))
     }
 
     /// Fills a rectangle with rounded top and bottom corners and smooth edges.

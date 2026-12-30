@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The tab menu has icons for common actions and swatches for the preset colors. Choose any custom color
+  in the Windows color picker for a tab, a group or all tabs of an application.
+- Dragging a tab moves it with the pointer while neighboring tabs slide into place. This follows the
+  animation preferences in TabSpace and Windows.
+
 ## 0.6.1-alpha.2 (30 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.2))
 
 ### Names

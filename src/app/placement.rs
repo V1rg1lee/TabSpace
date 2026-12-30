@@ -618,6 +618,7 @@ impl App {
             x if x == Shared::Space as usize => return self.check_spaces(),
             x if x == Shared::Front as usize => return self.check_front(),
             x if x == Shared::Overview as usize => return self.refresh_overview(),
+            x if x == Shared::Slide as usize => return self.advance_slide(),
             x if x == Shared::Frame as usize => return self.animate_overview(),
             x if x == Shared::Spring as usize => return self.overview_spring(),
             x if x == Shared::Restore as usize => return self.step_restoration(),

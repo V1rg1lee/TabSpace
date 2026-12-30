@@ -136,12 +136,13 @@ fn tidy() {
 
 /// File with a sign of TabSpace on a tile of this color: the taskbar only takes files.
 fn tile(name: &str, e: Emblem, tint: Option<Tint>) -> Option<PathBuf> {
-    let color = tint.map_or("plain", |t| look::name_of(&Tint::ALL, &t));
+    let color = tint.map_or_else(|| "plain".to_owned(), Tint::word);
     let path = folder().join(format!("{name}-{color}.ico"));
     if path.exists() {
         return Some(path);
     }
     let back = tint.map_or(0x44_546a, |t| t.rgb(false));
+    let ink = if matches!(tint, Some(Tint::Custom(_))) { crate::platform::theme::ink_on(back) } else { 0xffffff };
     let image = |side: i32| {
         let all = Rect::new(0, 0, side, side);
         // At this density, the sign takes six tenths of the tile.
@@ -153,7 +154,7 @@ fn tile(name: &str, e: Emblem, tint: Option<Tint>) -> Option<PathBuf> {
         };
         let shape = mask(&|c| c.fill(all, side / 5, side / 5, 0xff_ffff));
         let sign = mask(&|c| c.text(e.glyph(), all, Face::Symbol, Align::Center, 0xff_ffff));
-        let point = |(a, s): (u8, u8)| u32::from(a) << 24 | gfx::mix(back, 0xff_ffff, s.into()) & 0xff_ffff;
+        let point = |(a, s): (u8, u8)| u32::from(a) << 24 | gfx::mix(back, ink, s.into()) & 0xff_ffff;
         (side as u32, shape.into_iter().zip(sign).map(point).collect())
     };
     write(&path, &ico::build(&[16, 24, 32, 48].map(image))).ok()?;
