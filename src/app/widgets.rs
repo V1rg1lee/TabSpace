@@ -346,8 +346,12 @@ impl Sheet<'_> {
         self.gap(6);
     }
     pub fn switch(&mut self, label: &str, on: bool, act: Act) {
+        self.switch_with_hint(label, String::new(), on, act);
+    }
+    /// The screen reader announces the hint after the switch state.
+    pub fn switch_with_hint(&mut self, label: &str, hint: String, on: bool, act: Act) {
         let r = self.line(48);
-        self.push(r, Look::Widget(Widget::Switch(on)), label, Some(act));
+        self.push(r, Look::Widget(Widget::Switch(on)), label, Some(act)).detail = hint;
         self.gap(5);
     }
     pub fn swatch(&mut self, label: &str, tint: Option<Tint>, act: Act) {

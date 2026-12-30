@@ -8,7 +8,7 @@ use crate::model::settings::{CloseButton, Screen};
 use crate::model::split::Axis;
 use crate::model::tabs::Ends;
 use crate::model::text;
-use crate::platform::startup::{self, Startup};
+use crate::platform::startup;
 use choosing::Which;
 use overview::shown_name;
 use windows_sys::Win32::UI::Shell::{NIF_INFO, NIIF_WARNING};
@@ -155,13 +155,8 @@ pub(super) fn glyph(item: &Item) -> Option<&'static str> {
             Id::MissionControl => "\u{e80a}",
             Id::Switcher => "\u{e7c4}",
             Id::Navigator => "\u{e8b2}",
-            Id::ScreenSpaces => "\u{e7f4}",
+            Id::ShowAllWindows => "\u{e7f4}",
             Id::Workspaces => "\u{e8b7}",
-            Id::Rules => "\u{e945}",
-            Id::Shortcuts => "\u{e765}",
-            Id::Inputs => "\u{e962}",
-            Id::Integration => "\u{e7c4}",
-            Id::Language => "\u{e774}",
             Id::Reform => "\u{e7a7}",
             Id::Quit => "\u{e7e8}",
             Id::RenameTab | Id::RenameGroup => "\u{e70f}",
@@ -174,6 +169,8 @@ pub(super) fn glyph(item: &Item) -> Option<&'static str> {
             _ => return None,
         },
         Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Tint(..), ..))) => "\u{e790}",
+        Item::Option(Choice::Run(call), ..) if call.id == Id::PauseRules => "\u{e769}",
+        Item::Do(Choice::ForgetWaiting, _) => "\u{e71a}",
         Item::Do(Choice::CloseThem, _) => "\u{e8bb}",
         Item::Do(Choice::Nothing, _) => "\u{e72b}",
         Item::Do(Choice::GridPanes, _) => "\u{e80a}",
@@ -324,7 +321,15 @@ pub(super) fn open(
 impl App {
     pub(super) fn menu_items(&self, menu: Menu) -> Vec<Item> {
         match menu {
-            Menu::Tray => self.tray_items(),
+            Menu::Tray => tray_items(
+                &self.settings,
+                TrayContext {
+                    rules_paused: self.auto.rules.iter().any(|r| r.on).then_some(self.auto.paused),
+                    waiting: self.waiting.iter().any(|a| !a.missing().is_empty()),
+                    dissolved: self.dissolved.is_some(),
+                    local_spaces: self.local.is_some(),
+                },
+            ),
             Menu::Swatch(..) => Vec::new(),
             Menu::Tab(gid, w) | Menu::TabKeys(gid, w) | Menu::Mission(gid, w) => {
                 self.index(gid).map_or_else(Vec::new, |g| self.tab_items(g, w))
@@ -357,133 +362,6 @@ impl App {
             Some(Popup::new(at, direction, Some(gr.stance.side)))
         };
         beside_bar().unwrap_or_else(|| Popup::new(win::cursor(), direction, None))
-    }
-
-    fn tray_items(&self) -> Vec<Item> {
-        let act = |c, text: &str| Item::Do(c, text.to_owned());
-        let s = &self.settings;
-        // The column of the shortcuts says what really works.
-        let with_keys = |id: Id, text: &str| {
-            let keys = (s.hotkeys && s.shortcut(id).is_some()).then(|| s.keys(id));
-            Item::Do(Choice::Run(id.into()), keys.map_or_else(|| text.to_owned(), |k| format!("{text}\t{k}")))
-        };
-        let mut items = vec![
-            with_keys(Id::Preferences, tr!("category.settings")),
-            with_keys(Id::Palette, Id::Palette.get().title()),
-            with_keys(Id::NewGroup, tr!("menu.new-group")),
-            with_keys(Id::MissionControl, tr!("menu.mission-control")),
-            with_keys(Id::Switcher, tr!("menu.switcher")),
-            with_keys(Id::Navigator, tr!("menu.spaces")),
-            Item::Line,
-            with_keys(Id::ScreenSpaces, tr!("menu.screen-spaces")),
-            with_keys(Id::Workspaces, tr!("menu.workspaces")),
-            with_keys(Id::Rules, tr!("menu.rules")),
-            with_keys(Id::Shortcuts, tr!("menu.shortcuts")),
-            with_keys(Id::Inputs, tr!("menu.inputs")),
-            with_keys(Id::Integration, tr!("menu.integration")),
-            with_keys(Id::Language, tr!("menu.language")),
-        ];
-        if self.auto.rules.iter().any(|r| r.on) {
-            let pause = Choice::Run(Id::PauseRules.into());
-            items.push(Item::Option(pause, tr!("menu.pause-rules").into(), self.auto.paused));
-        }
-        if self.waiting.iter().any(|a| !a.missing().is_empty()) {
-            items.push(act(Choice::ForgetWaiting, tr!("menu.stop-waiting")));
-        }
-        if self.dissolved.is_some() {
-            items.push(with_keys(Id::Reform, tr!("menu.restore-dissolved")));
-        }
-        let theme =
-            |t, text| Item::Option(with_word(Id::ThemeOf, name_of(&THEMES, &t)), String::from(text), s.theme == t);
-        let regroup = |r, text| Item::Option(Choice::Regroup(r), String::from(text), s.regroup == r);
-        let screen = |w, text| Item::Option(Choice::Screen(w), String::from(text), s.screen == w);
-        let excluded: Vec<Item> = if s.excluded().is_empty() {
-            vec![Item::Off(tr!("menu.excluded-none"))]
-        } else {
-            let undo = |e: &String| Item::Do(Choice::Include(e.clone()), ui_tr!("menu.allow-again", application = e));
-            s.excluded().iter().map(undo).collect()
-        };
-        let themes = vec![
-            theme(ThemeChoice::System, tr!("menu.theme.system")),
-            theme(ThemeChoice::Light, tr!("menu.theme.light")),
-            theme(ThemeChoice::Dark, tr!("menu.theme.dark")),
-        ];
-        let regroups = vec![
-            regroup(Regroup::Applications, tr!("menu.regroup.applications")),
-            regroup(Regroup::SameWindows, tr!("menu.regroup.same-windows")),
-            regroup(Regroup::Never, tr!("menu.regroup.never")),
-        ];
-        items.extend([
-            Item::Line,
-            sub(tr!("menu.theme"), themes),
-            sub(tr!("menu.bars"), self.bars_items()),
-            sub(tr!("menu.regroup"), regroups),
-            sub(
-                tr!("menu.spaces-options"),
-                vec![
-                    Item::Option(Choice::Follow(!s.follow), tr!("menu.follow-group").into(), s.follow),
-                    Item::Option(Choice::ToSpaces(!s.to_spaces), tr!("menu.back-to-spaces").into(), s.to_spaces),
-                ],
-            ),
-            sub(
-                tr!("menu.mission-control-options"),
-                vec![
-                    screen(Screen::Pointer, tr!("menu.screen.pointer")),
-                    screen(Screen::Active, tr!("menu.screen.active")),
-                    Item::Line,
-                    Item::Option(Choice::Animations(!s.animations), tr!("menu.animations").into(), s.animations),
-                ],
-            ),
-            sub(tr!("menu.excluded"), excluded),
-            Item::Option(Choice::Hotkeys(!s.hotkeys), tr!("menu.use-shortcuts").into(), s.hotkeys),
-            Item::Option(
-                Choice::Ends(if s.ends == Ends::Wrap { Ends::Stop } else { Ends::Wrap }),
-                tr!("menu.wrap").into(),
-                s.ends == Ends::Wrap,
-            ),
-            Item::Option(Choice::Previews(!s.previews), tr!("menu.previews").into(), s.previews),
-            match startup::state() {
-                Startup::Blocked => Item::Off(tr!("menu.startup-blocked")),
-                now => {
-                    Item::Option(Choice::Startup(now == Startup::Off), tr!("menu.startup").into(), now == Startup::On)
-                }
-            },
-            Item::Line,
-        ]);
-        if self.local.is_some() {
-            items.push(with_keys(Id::ShowAllWindows, tr!("menu.show-every-window")));
-        }
-        items.push(with_keys(Id::Quit, tr!("menu.quit")));
-        items
-    }
-
-    /// Settings of all the bars.
-    fn bars_items(&self) -> Vec<Item> {
-        let s = &self.settings;
-        let side = |v, text: &str| Item::Option(Choice::Side(v), text.into(), s.side == v);
-        let size = |v, text: &str| Item::Option(Choice::Bar(v), text.into(), s.bar == v);
-        let cross = |v, text: &str| Item::Option(Choice::CloseButton(v), text.into(), s.close_button == v);
-        let hides = s.hiding == Hiding::Always;
-        vec![
-            side(Side::Top, tr!("look.side.top")),
-            side(Side::Bottom, tr!("look.side.bottom")),
-            side(Side::Left, tr!("look.side.left")),
-            side(Side::Right, tr!("look.side.right")),
-            Item::Line,
-            size(BarSize::Normal, tr!("look.size.normal")),
-            size(BarSize::Compact, tr!("look.size.compact")),
-            size(BarSize::Icons, tr!("look.size.icons")),
-            Item::Line,
-            Item::Option(Choice::Hiding(other(hides)), tr!("look.hide-until-pointer").into(), hides),
-            sub(
-                tr!("look.cross"),
-                vec![
-                    cross(CloseButton::Active, tr!("look.cross.active")),
-                    cross(CloseButton::Hover, tr!("look.cross.hover")),
-                    cross(CloseButton::Never, tr!("look.cross.never")),
-                ],
-            ),
-        ]
     }
 
     /// Settings of one group, over those of all the bars.
@@ -1050,9 +928,101 @@ fn sub(text: &str, items: Vec<Item>) -> Item {
     Item::Sub(text.to_owned(), items)
 }
 
-/// What the option "hide" becomes once pressed.
-const fn other(hides: bool) -> Hiding {
-    if hides { Hiding::Never } else { Hiding::Always }
+/// Only commands that are useful without opening settings belong in the tray.
+#[derive(Default)]
+struct TrayContext {
+    rules_paused: Option<bool>,
+    waiting: bool,
+    dissolved: bool,
+    local_spaces: bool,
+}
+
+fn tray_items(s: &Settings, context: TrayContext) -> Vec<Item> {
+    // The column of the shortcuts says what really works.
+    let with_keys = |id: Id, text: &str| {
+        let keys = (s.hotkeys && s.shortcut(id).is_some()).then(|| s.keys(id));
+        Item::Do(Choice::Run(id.into()), keys.map_or_else(|| text.to_owned(), |k| format!("{text}\t{k}")))
+    };
+    let mut items = vec![
+        with_keys(Id::Preferences, tr!("category.settings")),
+        Item::Line,
+        with_keys(Id::Palette, Id::Palette.get().title()),
+        with_keys(Id::NewGroup, tr!("menu.new-group")),
+        with_keys(Id::MissionControl, tr!("menu.mission-control")),
+        with_keys(Id::Switcher, tr!("menu.switcher")),
+        with_keys(Id::Navigator, tr!("menu.spaces")),
+        with_keys(Id::Workspaces, tr!("menu.workspaces")),
+        Item::Line,
+    ];
+    let before = items.len();
+    if context.dissolved {
+        items.push(with_keys(Id::Reform, tr!("menu.restore-dissolved")));
+    }
+    if let Some(paused) = context.rules_paused {
+        items.push(Item::Option(Choice::Run(Id::PauseRules.into()), tr!("menu.pause-rules").into(), paused));
+    }
+    if context.local_spaces {
+        items.push(with_keys(Id::ShowAllWindows, tr!("menu.show-every-window")));
+    }
+    if context.waiting {
+        items.push(Item::Do(Choice::ForgetWaiting, tr!("menu.stop-waiting").into()));
+    }
+    if items.len() > before {
+        items.push(Item::Line);
+    }
+    items.push(with_keys(Id::Quit, tr!("menu.quit")));
+    items
+}
+
+#[test]
+fn tray_keeps_eight_commands_and_only_relevant_actions() {
+    let settings = Settings::default();
+    for mask in 0u8..32 {
+        let context = TrayContext {
+            dissolved: mask & 1 != 0,
+            rules_paused: (mask & 2 != 0).then_some(mask & 16 != 0),
+            local_spaces: mask & 4 != 0,
+            waiting: mask & 8 != 0,
+        };
+        let items = tray_items(&settings, context);
+        let mut expected = [
+            Id::Preferences,
+            Id::Palette,
+            Id::NewGroup,
+            Id::MissionControl,
+            Id::Switcher,
+            Id::Navigator,
+            Id::Workspaces,
+        ]
+        .map(|id| Choice::Run(id.into()))
+        .to_vec();
+        for (bit, choice) in [
+            (1, Choice::Run(Id::Reform.into())),
+            (2, Choice::Run(Id::PauseRules.into())),
+            (4, Choice::Run(Id::ShowAllWindows.into())),
+            (8, Choice::ForgetWaiting),
+        ] {
+            if mask & bit != 0 {
+                expected.push(choice);
+            }
+        }
+        expected.push(Choice::Run(Id::Quit.into()));
+        let actual: Vec<_> = items
+            .iter()
+            .filter_map(|item| match item {
+                Item::Line => None,
+                Item::Do(c, _) => Some(c.clone()),
+                Item::Option(c, _, on) => {
+                    assert_eq!(*on, mask & 16 != 0);
+                    assert_eq!(*c, Choice::Run(Id::PauseRules.into()));
+                    Some(c.clone())
+                }
+                _ => panic!("unexpected tray item"),
+            })
+            .collect();
+        assert_eq!(actual, expected);
+        assert!(items.split(|item| *item == Item::Line).all(|section| !section.is_empty()));
+    }
 }
 
 /// A command and the word it takes.

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The notification area menu keeps eight everyday commands and shows extra actions only when available.
+  Find configuration pages by their previous menu names in Settings search.
+
 - Create custom snap layouts in Appearance or directly in the TabSpace picker.
 - Arrange four panes in a grid, choose two-pane ratios and reuse proportions in the same group.
   Pane swaps animate when motion is enabled.

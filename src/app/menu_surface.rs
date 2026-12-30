@@ -17,7 +17,7 @@ fn parts(label: &str) -> (String, String) {
     (title.replace("&&", "&"), keys.to_owned())
 }
 
-// The tray can have over 25 actions. Keep the final commands within reach
+// Keep the final tray commands within reach
 // on short displays, allowing Windows to scroll if even compact rows do not fit.
 fn fit_height(dpi: u32, available: Option<i32>, rows: i32, lines: i32) -> i32 {
     let s = |v| scale(v, dpi);

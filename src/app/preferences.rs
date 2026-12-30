@@ -1,4 +1,4 @@
-//! Settings are another view of the same commands and pages as the tray.
+//! Settings pages and search share the same destinations.
 use super::*;
 use crate::model::{
     search,
@@ -179,8 +179,32 @@ impl Sheet<'_> {
 
 fn search_page(query: &str, s: &mut Sheet<'_>) {
     s.field(query, tr!("preferences.search"));
-    let links: Vec<_> = destinations().into_iter().skip(1).collect();
-    let entries: Vec<_> = links.iter().map(|d| search::Entry::new(d.label, &d.terms.join(" "))).collect();
+    let mut links: Vec<_> = destinations().into_iter().skip(1).collect();
+    // Keep former tray shortcuts searchable by their localized menu names.
+    if !query.trim().is_empty() {
+        links.push(Destination { page: Page::Language, icon: "\u{e774}", label: tr!("menu.language"), terms: vec![] });
+    }
+    let entries: Vec<_> = links
+        .iter()
+        .map(|d| {
+            let alias = match d.page {
+                Page::Screens => tr!("menu.screen-spaces"),
+                Page::Rules => tr!("menu.rules"),
+                Page::Keys => tr!("menu.shortcuts"),
+                Page::Inputs => tr!("menu.inputs"),
+                Page::Integration => tr!("menu.integration"),
+                Page::Language => tr!("language.title"),
+                _ => "",
+            };
+            let terms = d.terms.join(" ");
+            if alias.is_empty() {
+                search::Entry::new(d.label, &terms)
+            } else {
+                // A menu label can include punctuation that keyword matching strips.
+                search::Entry::new(alias, &format!("{} {terms}", d.label))
+            }
+        })
+        .collect();
     let matches = if query.trim().is_empty() { (0..links.len()).collect() } else { search::find(query, &entries) };
     if matches.is_empty() {
         s.note(tr!("common.nothing-found"));
@@ -275,6 +299,9 @@ impl App {
                 if colors {
                     apps.extend(set.colored_apps().map(String::from));
                 } else {
+                    if set.excluded().is_empty() {
+                        s.note(tr!("menu.excluded-none"));
+                    }
                     apps.extend(set.excluded().iter().cloned());
                 }
                 for w in win::applications().into_iter().filter(|w| isolation::may_touch(*w)) {
@@ -298,8 +325,11 @@ impl App {
                         }
                     } else {
                         let on = set.excludes(&app);
-                        s.switch(
+                        let hint =
+                            if on { ui_tr!("menu.allow-again", application = app.as_str()) } else { String::new() };
+                        s.switch_with_hint(
                             &label,
+                            hint,
                             on,
                             if on { option(Choice::Include(app)) } else { Act::Show(Page::ConfirmExclusion(app)) },
                         );
@@ -517,10 +547,16 @@ mod tests {
             ("", Page::Preferences(Section::General)),
             (tr!("look.cross"), Page::Preferences(Section::Appearance)),
             (tr!("integration.taskbar.head"), Page::Integration),
+            (tr!("menu.language"), Page::Language),
+            (tr!("menu.rules"), Page::Rules),
+            (tr!("menu.screen-spaces"), Page::Screens),
+            (tr!("menu.inputs"), Page::Inputs),
+            (tr!("menu.shortcuts"), Page::Keys),
+            (tr!("menu.integration"), Page::Integration),
         ] {
             let mut s = Sheet::new(700, 96, &|_| 60);
             search_page(query, &mut s);
-            assert!(s.items.iter().any(|i| i.act == Some(Act::Show(wanted.clone()))));
+            assert!(s.items.iter().any(|i| i.act == Some(Act::Show(wanted.clone()))), "missing result for {query}");
         }
     }
 
