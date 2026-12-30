@@ -16,6 +16,7 @@ pub(super) enum Sample {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Widget {
     Nav(bool),
+    Zone(bool, i32),
     Switch(bool),
     Card(Sample, bool),
     Swatch(Option<Tint>),
@@ -26,7 +27,7 @@ impl Widget {
     pub fn state(self) -> Option<bool> {
         match self {
             Self::Switch(on) | Self::Nav(on) | Self::Card(_, on) => Some(on),
-            Self::Swatch(_) | Self::Preview(..) => None,
+            Self::Zone(..) | Self::Swatch(_) | Self::Preview(..) => None,
         }
     }
 
@@ -40,6 +41,12 @@ impl Widget {
         let surface = if focus { gfx::mix(th.tab, th.accent, 24) } else { th.tab };
         if let Self::Preview(side, size, colors, _) = self {
             preview(c, th, r, side, size, colors, dir);
+            return;
+        }
+        if let Self::Zone(..) = self {
+            c.fill(inset(s(2)), s(6), s(6), if focus { th.accent } else { th.dim });
+            c.fill(inset(s(4)), s(5), s(5), if focus { gfx::mix(th.tab, th.accent, 50) } else { th.tab });
+            c.text(&i.detail, r, Face::Strong, Align::Center, th.text);
             return;
         }
         if let Self::Nav(_) = self {

@@ -17,6 +17,9 @@ use rule_pages::{Change, Draft as Written};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Page {
     Preferences(preferences::Section),
+    Layouts,
+    EditLayout(zones::Draft),
+    DeleteLayout(zones::Draft),
     ThemeEditor(crate::model::bar_theme::SavedTheme),
     RemoveTheme(crate::model::bar_theme::SavedTheme),
     ConfirmExclusion(String),
@@ -85,6 +88,7 @@ pub(super) enum Field {
 pub(super) enum Act {
     Preference(preferences::Change),
     Theme(themes::Action),
+    Zone(zones::Edit),
     Back,
     Close,
     Show(Page),
@@ -172,6 +176,14 @@ impl App {
     /// Fills the present page.
     pub(super) fn fill_page(&self, m: &Manager, s: &mut Sheet<'_>) {
         match &m.page {
+            Page::Layouts => zones::list(&self.settings, s),
+            Page::EditLayout(d) => zones::editor(d, &self.settings, s),
+            Page::DeleteLayout(d) => {
+                s.title = tr!("zones.confirm").into();
+                s.note(&ui_tr!("zones.number", number = d.index + 1));
+                s.foot(Look::Button, tr!("common.cancel"), Act::Back);
+                s.foot(Look::Button, tr!("workspaces.delete.do"), Act::Zone(zones::Edit::Delete));
+            }
             Page::ThemeEditor(t) => themes::editor(&self.settings, t, s),
             Page::RemoveTheme(t) => {
                 s.title = tr!("themes.remove").into();
@@ -521,11 +533,15 @@ impl App {
         let Some(page) = self.manager.as_ref().map(|m| m.page.clone()) else { return };
         match act {
             Act::Preference(change) => self.preference(change),
+            Act::Zone(action) => self.edit_layout(action, 50),
             Act::Theme(action) => self.theme_action(action, page),
             Act::Back => {
                 self.draft = None;
                 self.turn_to(match page {
                     Page::Language => Page::GENERAL,
+                    Page::Layouts => Page::Preferences(preferences::Section::Appearance),
+                    Page::EditLayout(_) => Page::Layouts,
+                    Page::DeleteLayout(d) => Page::EditLayout(d),
                     Page::ThemeEditor(_) | Page::RemoveTheme(_) => Page::Preferences(preferences::Section::Themes),
                     Page::ConfirmExclusion(_) => Page::Preferences(preferences::Section::Exclusions),
                     Page::Delete(stem) => Page::Detail(stem),

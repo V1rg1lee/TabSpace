@@ -86,6 +86,7 @@ fn destinations() -> Vec<Destination> {
                 tr!("look.hide-until-pointer"),
                 tr!("menu.previews"),
                 tr!("preferences.width"),
+                tr!("zones.title"),
             ],
         ),
         link(P(Themes), "\u{e771}", tr!("themes.title"), PRESETS.iter().map(|p| p.0).collect()),
@@ -145,6 +146,7 @@ impl Section {
     fn parent(page: &Page) -> Page {
         match page {
             Page::Language => Page::GENERAL,
+            Page::Layouts | Page::EditLayout(_) | Page::DeleteLayout(_) => Page::Preferences(Self::Appearance),
             Page::ThemeEditor(_) | Page::RemoveTheme(_) => Page::Preferences(Self::Themes),
             Page::ConfirmExclusion(_) => Page::Preferences(Self::Exclusions),
             Page::Rule(_) | Page::Apps(_) => Page::Rules,
@@ -427,6 +429,7 @@ fn appearance(set: &Settings, s: &mut Sheet<'_>) {
         |native, label| (label, Sample::Plain, set.native_snap == native, Act::Preference(Change::NativeSnap(native)));
     s.cards(vec![picker(true, "Windows 11"), picker(false, "TabSpace")]);
     s.note(tr!("look.snap-picker.help"));
+    s.row("\u{e8a9}", tr!("zones.title"), "TabSpace", Some(Act::Show(Page::Layouts)), vec![]);
     s.foot(Look::Button, tr!("preferences.reset"), Act::Preference(Change::ResetAppearance));
 }
 

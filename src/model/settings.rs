@@ -168,6 +168,7 @@ pub struct Settings {
     pub close_button: CloseButton,
     pub group_close: bool,
     pub native_snap: bool,
+    pub layouts: Vec<super::zones::Layout>,
     pub regroup: Regroup,
     pub hotkeys: bool,
     /// Shortcuts of the commands that have a line of their own, in the order of [`ALL`].
@@ -231,6 +232,7 @@ impl Default for Settings {
             close_button: CloseButton::default(),
             group_close: true,
             native_snap: true,
+            layouts: Vec::new(),
             regroup: Regroup::default(),
             hotkeys: true,
             shortcuts: keyed().map(|(c, _)| (c.id, Shortcut::parse(c.shortcut))).collect(),
@@ -363,6 +365,9 @@ impl Settings {
                     s.add_theme(SavedTheme { name: name.into(), palette })
                 }),
                 "bar-theme" => BarTheme::parse(word).map(|p| s.palette = Some(p)).is_some(),
+                "snap-layout" if s.layouts.len() < super::zones::MAX_LAYOUTS => {
+                    super::zones::Layout::parse(word).map(|layout| s.layouts.push(layout)).is_some()
+                }
                 "snap-picker" => read(&SNAP_PICKERS, word, &mut s.native_snap),
                 "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
                 "tab-keys" => {
@@ -526,6 +531,9 @@ impl Settings {
             name(&AIMED, &self.screens.aimed),
             name(&SWITCH, &self.screens.go_back),
         );
+        for layout in &self.layouts {
+            t += &format!("snap-layout = {}\n", layout.word());
+        }
         for theme in &self.saved_themes {
             t += &format!("saved-theme = {} {}\n", theme.palette.word(), theme.name);
         }
@@ -875,6 +883,12 @@ mod tests {
         assert_eq!(settings.bar_theme(&look), look.palette);
     }
 
+    #[test]
+    fn snap_layouts_round_trip() {
+        let s = Settings::parse("snap-layout = 0:x:18 1:y:30\nsnap-layout = 0:y:48");
+        assert_eq!(s.layouts.len(), 2);
+        assert_eq!(Settings::parse(&s.to_text()), s);
+    }
     #[test]
     fn shift_reverses_the_saved_snap_picker() {
         assert!(Settings::parse("").native_snap);

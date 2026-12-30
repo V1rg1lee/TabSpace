@@ -1,5 +1,6 @@
 //! The bar is a separate, non-activating window. Place the group, never the bar alone.
 use super::*;
+use crate::model::zones::{Layout, scale_zone};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_ESCAPE};
 
 // Physical edges in twelfths. Adjacent zones share exactly the same boundary, even on odd-sized screens.
@@ -19,9 +20,12 @@ fn zone(r: Rect, (l, t, right, b): Tile) -> Rect {
     Rect::new(x(l), y(t), x(right), y(b))
 }
 
-fn popup(button: Rect, work: Rect, dpi: u32) -> Rect {
+fn rows(n: usize) -> i32 {
+    3 + n.div_ceil(2) as i32
+}
+fn popup(button: Rect, work: Rect, dpi: u32, custom: usize) -> Rect {
     let w = scale(270, dpi).min(work.w());
-    let h = scale(232, dpi).min(work.h());
+    let h = scale(44 + 74 * rows(custom), dpi).min(work.h());
     let x = ((button.l + button.r - w) / 2).clamp(work.l, work.r - w);
     let y = if button.b + h <= work.b { button.b } else { button.t - h }.clamp(work.t, work.b - h);
     Rect::new(x, y, x + w, y + h)
@@ -34,19 +38,23 @@ struct ChoiceArea {
     enabled: bool,
 }
 
-fn choices(bounds: Rect, work: Rect, dpi: u32, edge: Edge, least: (i32, i32)) -> Vec<ChoiceArea> {
+fn choices(bounds: Rect, work: Rect, dpi: u32, edge: Edge, least: (i32, i32), custom: &[Layout]) -> Vec<ChoiceArea> {
     let s = |v| scale(v, dpi);
     let mut list = Vec::new();
-    for (n, layout) in LAYOUTS.iter().enumerate() {
+    for n in 0..custom.len() + LAYOUTS.len() {
         let (x, y) = (n as i32 % 2, n as i32 / 2);
         let col = |i| s(6) + i * (bounds.w() - s(12)) / 2;
-        let row = |i| s(6) + i * (bounds.h() - s(12)) / 3;
+        let row = |i| s(6) + i * (bounds.h() - s(44)) / rows(custom.len());
         let r = Rect::new(col(x) + s(5), row(y) + s(5), col(x + 1) - s(5), row(y + 1) - s(5));
-        for &tile in *layout {
-            let target = zone(work, tile);
+        let cells: Vec<_> = if let Some(layout) = custom.get(n) {
+            layout.cells().into_iter().map(|c| (scale_zone(c, r), scale_zone(c, work))).collect()
+        } else {
+            LAYOUTS[n - custom.len()].iter().map(|&tile| (zone(r, tile), zone(work, tile))).collect()
+        };
+        for (sample, target) in cells {
             let frame = edge.inner(target);
             let enabled = frame.w() >= least.0 && frame.h() >= least.1;
-            list.push(ChoiceArea { sample: zone(r, tile), target, enabled });
+            list.push(ChoiceArea { sample, target, enabled });
         }
     }
     list
@@ -103,6 +111,9 @@ impl Flyout {
             };
             c.fill(inset(r, 1), s(4), s(4), fill);
         }
+        let edit = Rect::new(s(6), all.b - s(33), all.r - s(6), all.b - s(4));
+        c.fill(edit, s(5), s(5), if self.hot == Some(self.areas.len()) { th.hover } else { th.bar });
+        c.text(tr!("zones.title"), edit, Face::Strong, Align::Center, th.text);
         c.present(self.win, None, all, s(10), s(10));
     }
 }
@@ -339,12 +350,9 @@ impl App {
             self.arm_shared(Shared::Snap, 40);
             return;
         }
-        let bounds = popup(anchor, m.work, m.dpi);
+        let bounds = popup(anchor, m.work, m.dpi, self.settings.layouts.len());
         let least = self.snap_minimum(g);
-        let areas = choices(bounds, m.work, m.dpi, gr.stance.edge(m.dpi), least);
-        if !areas.iter().any(|a| a.enabled) {
-            return;
-        }
+        let areas = choices(bounds, m.work, m.dpi, gr.stance.edge(m.dpi), least, &self.settings.layouts);
         let Some(canvas) = Canvas::try_new(bounds.w(), bounds.h(), m.dpi) else { return };
         let win = create_window("TabSpaceSnap", WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
         if win.hwnd().is_null() {
@@ -373,7 +381,11 @@ impl App {
 
     pub(super) fn on_snap(&mut self, msg: u32, x: i32, y: i32) {
         let Some(f) = &mut self.snap else { return };
-        let hit = f.areas.iter().position(|a| a.enabled && a.sample.contains(x, y));
+        let hit = f
+            .areas
+            .iter()
+            .position(|a| a.enabled && a.sample.contains(x, y))
+            .or_else(|| (y >= f.canvas.h - scale(33, f.canvas.dpi)).then_some(f.areas.len()));
         match msg {
             WM_MOUSEMOVE | WM_MOUSELEAVE => {
                 if msg == WM_MOUSEMOVE {
@@ -389,12 +401,18 @@ impl App {
                     return;
                 }
                 f.hot = hit;
-                f.preview = hit.map(|i| dock::Preview::new(f.areas[i].target, ZOrder::Below(f.win)));
+                f.preview =
+                    hit.and_then(|i| f.areas.get(i)).map(|a| dock::Preview::new(a.target, ZOrder::Below(f.win)));
                 f.draw(self.theme);
             }
             WM_LBUTTONDOWN => f.pressed = hit,
             WM_LBUTTONUP => {
                 let Some(i) = hit.filter(|_| hit == f.pressed.take()) else { return };
+                if i == f.areas.len() {
+                    self.snap = None;
+                    self.open_manager(pages::Page::Layouts);
+                    return;
+                }
                 let (gid, w, work, anchor, target) = (f.gid, f.active, f.work, f.anchor, f.areas[i].target);
                 self.snap = None;
                 self.sweep();
@@ -448,10 +466,12 @@ mod tests {
         let work = Rect::new(-1920, 0, 0, 1040);
         for dpi in [96, 120, 144, 192] {
             for y in [0, 1000] {
-                let b = popup(Rect::new(-96, y, -48, y + 40), work, dpi);
+                let b = popup(Rect::new(-96, y, -48, y + 40), work, dpi, 1);
                 assert!(work.covers(b));
                 let edge = Edge { side: Side::Top, thick: scale(36, dpi) };
-                let cells = choices(b, work, dpi, edge, (800, 500));
+                let cells = choices(b, work, dpi, edge, (800, 500), &[Layout::parse("0:x:18").unwrap()]);
+                assert_eq!(cells[0].target.w(), 576);
+                assert_eq!(cells[1].target.w(), 1344);
                 assert!(cells.iter().any(|c| c.enabled));
                 assert!(cells.iter().any(|c| !c.enabled));
                 for c in cells {

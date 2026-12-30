@@ -27,3 +27,4 @@ pub mod switcher;
 pub mod tabs;
 pub mod text;
 pub mod vm;
+pub mod zones;

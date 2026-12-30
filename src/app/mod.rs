@@ -58,6 +58,7 @@ mod switcher;
 mod themes;
 mod watch;
 mod widgets;
+mod zones;
 
 use crate::model::alt_tab::Tell;
 use crate::model::bar::{BarLayout, BarSize, Caption, Edge, Hiding, Side, Stance};
