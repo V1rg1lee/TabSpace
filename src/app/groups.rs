@@ -199,6 +199,7 @@ impl App {
             name: String::new(),
             look,
             stance,
+            group_close: self.settings.group_close,
             out: false,
             away: false,
             returning: false,

@@ -1,0 +1,295 @@
+//! The bar is a separate, non-activating window. Place the group, never the bar alone.
+use super::*;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_ESCAPE};
+
+// Physical edges in twelfths. Adjacent zones share exactly the same boundary, even on odd-sized screens.
+type Tile = (i32, i32, i32, i32);
+const LAYOUTS: [&[Tile]; 6] = [
+    &[(0, 0, 6, 12), (6, 0, 12, 12)],
+    &[(0, 0, 8, 12), (8, 0, 12, 12)],
+    &[(0, 0, 4, 12), (4, 0, 8, 12), (8, 0, 12, 12)],
+    &[(0, 0, 6, 12), (6, 0, 12, 6), (6, 6, 12, 12)],
+    &[(0, 0, 6, 6), (6, 0, 12, 6), (0, 6, 6, 12), (6, 6, 12, 12)],
+    &[(0, 0, 3, 12), (3, 0, 9, 12), (9, 0, 12, 12)],
+];
+
+fn zone(r: Rect, (l, t, right, b): Tile) -> Rect {
+    let x = |n| r.l + r.w() * n / 12;
+    let y = |n| r.t + r.h() * n / 12;
+    Rect::new(x(l), y(t), x(right), y(b))
+}
+
+fn popup(button: Rect, work: Rect, dpi: u32) -> Rect {
+    let w = scale(270, dpi).min(work.w());
+    let h = scale(232, dpi).min(work.h());
+    let x = ((button.l + button.r - w) / 2).clamp(work.l, work.r - w);
+    let y = if button.b + h <= work.b { button.b } else { button.t - h }.clamp(work.t, work.b - h);
+    Rect::new(x, y, x + w, y + h)
+}
+
+#[derive(Debug)]
+struct ChoiceArea {
+    sample: Rect,
+    target: Rect,
+    enabled: bool,
+}
+
+fn choices(bounds: Rect, work: Rect, dpi: u32, edge: Edge, least: (i32, i32)) -> Vec<ChoiceArea> {
+    let s = |v| scale(v, dpi);
+    let mut list = Vec::new();
+    for (n, layout) in LAYOUTS.iter().enumerate() {
+        let (x, y) = (n as i32 % 2, n as i32 / 2);
+        let col = |i| s(6) + i * (bounds.w() - s(12)) / 2;
+        let row = |i| s(6) + i * (bounds.h() - s(12)) / 3;
+        let r = Rect::new(col(x) + s(5), row(y) + s(5), col(x + 1) - s(5), row(y + 1) - s(5));
+        for &tile in *layout {
+            let target = zone(work, tile);
+            let frame = edge.inner(target);
+            let enabled = frame.w() >= least.0 && frame.h() >= least.1;
+            list.push(ChoiceArea { sample: zone(r, tile), target, enabled });
+        }
+    }
+    list
+}
+
+#[derive(Debug)]
+pub(super) struct Flyout {
+    pub win: Win,
+    gid: u32,
+    active: Win,
+    bounds: Rect,
+    anchor: Rect,
+    work: Rect,
+    canvas: Canvas,
+    areas: Vec<ChoiceArea>,
+    hot: Option<usize>,
+    pressed: Option<usize>,
+    preview: Option<dock::Preview>,
+}
+
+impl Drop for Flyout {
+    fn drop(&mut self) {
+        // SAFETY: this window is owned exclusively by the flyout on the UI thread.
+        unsafe { DestroyWindow(self.win.hwnd()) };
+    }
+}
+
+impl Flyout {
+    fn draw(&mut self, th: Theme) {
+        let c = &mut self.canvas;
+        let all = Rect::new(0, 0, c.w, c.h);
+        let dpi = c.dpi;
+        let s = |v| scale(v, dpi);
+        let inset = |r: Rect, n| Rect::new(r.l + n, r.t + n, r.r - n, r.b - n);
+        c.fill(all, 0, 0, th.line);
+        c.fill(inset(all, 1), s(10), s(10), th.tab);
+        for (i, area) in self.areas.iter().enumerate() {
+            let r = inset(area.sample, s(2));
+            let hot = self.hot == Some(i);
+            let line = if hot {
+                th.accent
+            } else if area.enabled {
+                th.dim
+            } else {
+                th.line
+            };
+            c.fill(r, s(5), s(5), line);
+            let fill = if hot {
+                th.accent
+            } else if area.enabled {
+                gfx::mix(th.tab, th.dim, 48)
+            } else {
+                th.tab
+            };
+            c.fill(inset(r, 1), s(4), s(4), fill);
+        }
+        c.present(self.win, None, all, s(10), s(10));
+    }
+}
+
+impl App {
+    fn snap_ready(&self, g: usize) -> bool {
+        let gr = &self.groups[g];
+        !self.menu_open
+            && self.drag.is_none()
+            && self.overview.is_none()
+            && self.rename.is_none()
+            && self.palette.is_none()
+            && self.switcher.is_none()
+            && self.picker.is_none()
+            && gr.bar_shown
+            && !gr.away
+            && !gr.minimized
+            && !gr.fullscreen
+            && !gr.interactive
+            && !gr.folded()
+            && gr.bar.visible()
+            && !gr.bar.cloaked()
+            && !win::windows_key_down()
+            && gr.tabs.active().resizable()
+            && !self.reg.rigid(gr.tabs.active())
+    }
+
+    fn snap_anchor(&self, g: usize) -> Option<Rect> {
+        let gr = &self.groups[g];
+        let at = gr.bar.rect()?;
+        gr.layout().caption.into_iter().find(|(k, _)| *k == Caption::Maximize).map(|(_, r)| r.offset(at.l, at.t))
+    }
+
+    pub(super) fn snap_timer(&mut self) {
+        // SAFETY: read the current state without taking a key away from another application.
+        let escape = unsafe { GetAsyncKeyState(VK_ESCAPE.into()) } < 0;
+        let Some((x, y)) = win::pointer().filter(|_| !escape) else {
+            self.snap = None;
+            return;
+        };
+        if let Some(f) = &self.snap {
+            let staying = self.index(f.gid).is_some_and(|g| {
+                self.snap_ready(g)
+                    && self.groups[g].tabs.active() == f.active
+                    && self.groups[g].monitor().work == f.work
+                    && self.snap_anchor(g) == Some(f.anchor)
+            });
+            if !staying || !(f.bounds.contains(x, y) || f.anchor.contains(x, y)) {
+                self.snap = None;
+                return;
+            }
+            self.arm_shared(Shared::Snap, 80);
+            return;
+        }
+        if win::mouse_held() {
+            return;
+        }
+        let Some(g) = self.groups.iter().position(|gr| {
+            gr.hover == Some(Hit::Caption(Caption::Maximize)) && gr.bar.rect().is_some_and(|r| r.contains(x, y))
+        }) else {
+            return;
+        };
+        if !self.snap_ready(g) {
+            return;
+        }
+        let Some(anchor) = self.snap_anchor(g).filter(|r| r.contains(x, y)) else { return };
+        let gr = &self.groups[g];
+        if win::top_at(x, y, &[]) != Some(gr.bar) {
+            return;
+        }
+        let m = gr.monitor();
+        let bounds = popup(anchor, m.work, m.dpi);
+        let least = self.snap_minimum(g);
+        let areas = choices(bounds, m.work, m.dpi, gr.stance.edge(m.dpi), least);
+        if !areas.iter().any(|a| a.enabled) {
+            return;
+        }
+        let Some(canvas) = Canvas::try_new(bounds.w(), bounds.h(), m.dpi) else { return };
+        let win = create_window("TabSpaceSnap", WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
+        if win.hwnd().is_null() {
+            return;
+        }
+        let mut f = Flyout {
+            win,
+            gid: gr.id,
+            active: gr.tabs.active(),
+            bounds,
+            anchor,
+            work: m.work,
+            canvas,
+            areas,
+            hot: None,
+            pressed: None,
+            preview: None,
+        };
+        win.place_own(bounds, ZOrder::Front);
+        f.draw(self.theme);
+        // SAFETY: this is our popup. Hover never takes focus from the active tab.
+        unsafe { ShowWindow(win.hwnd(), SW_SHOWNOACTIVATE) };
+        self.snap = Some(f);
+        self.arm_shared(Shared::Snap, 80);
+    }
+
+    pub(super) fn on_snap(&mut self, msg: u32, x: i32, y: i32) {
+        let Some(f) = &mut self.snap else { return };
+        let hit = f.areas.iter().position(|a| a.enabled && a.sample.contains(x, y));
+        match msg {
+            WM_MOUSEMOVE | WM_MOUSELEAVE => {
+                if msg == WM_MOUSEMOVE {
+                    bar::track_leave(f.win);
+                }
+                let hit = if msg == WM_MOUSELEAVE {
+                    f.pressed = None;
+                    None
+                } else {
+                    hit
+                };
+                if hit == f.hot {
+                    return;
+                }
+                f.hot = hit;
+                f.preview = hit.map(|i| dock::Preview::new(f.areas[i].target, ZOrder::Below(f.win)));
+                f.draw(self.theme);
+            }
+            WM_LBUTTONDOWN => f.pressed = hit,
+            WM_LBUTTONUP => {
+                let Some(i) = hit.filter(|_| hit == f.pressed.take()) else { return };
+                let (gid, w, work, anchor, target) = (f.gid, f.active, f.work, f.anchor, f.areas[i].target);
+                self.snap = None;
+                self.sweep();
+                let Some(g) = self.index(gid) else { return };
+                let gr = &self.groups[g];
+                let m = gr.monitor();
+                if gr.tabs.active() != w || !self.snap_ready(g) || m.work != work || self.snap_anchor(g) != Some(anchor)
+                {
+                    return;
+                }
+                let cell = gr.stance.edge(m.dpi).inner(target);
+                let (min_w, min_h) = self.snap_minimum(g);
+                if cell.w() < min_w || cell.h() < min_h {
+                    return;
+                }
+                let before = Home::of(gr).own();
+                self.put(g, cell);
+                self.groups[g].docked = Some(Docked { cell, before });
+                self.save_session();
+            }
+            WM_RBUTTONUP => self.snap = None,
+            _ => {}
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn every_layout_tiles_the_work_area_exactly() {
+        let work = Rect::new(-1919, -25, 0, 1016);
+        for layout in LAYOUTS {
+            let cells: Vec<_> = layout.iter().map(|&tile| zone(work, tile)).collect();
+            for (i, r) in cells.iter().enumerate() {
+                assert!(work.covers(*r));
+                for q in &cells[..i] {
+                    assert!(q.r <= r.l || r.r <= q.l || q.b <= r.t || r.b <= q.t);
+                }
+            }
+            assert_eq!(cells.iter().map(|c| c.w() * c.h()).sum::<i32>(), work.w() * work.h());
+        }
+    }
+    #[test]
+    fn popup_and_targets_stay_on_screen_and_respect_minimum_sizes() {
+        let work = Rect::new(-1920, 0, 0, 1040);
+        for dpi in [96, 120, 144, 192] {
+            for y in [0, 1000] {
+                let b = popup(Rect::new(-96, y, -48, y + 40), work, dpi);
+                assert!(work.covers(b));
+                let edge = Edge { side: Side::Top, thick: scale(36, dpi) };
+                let cells = choices(b, work, dpi, edge, (800, 500));
+                assert!(cells.iter().any(|c| c.enabled));
+                assert!(cells.iter().any(|c| !c.enabled));
+                for c in cells {
+                    assert!(Rect::new(0, 0, b.w(), b.h()).covers(c.sample));
+                    let r = edge.inner(c.target);
+                    assert_eq!(c.enabled, r.w() >= 800 && r.h() >= 500);
+                }
+            }
+        }
+    }
+}

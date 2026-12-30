@@ -225,6 +225,15 @@ impl App {
         own.map_or_else(|| self.reg.least(w), |v| (v.w(), v.h()))
     }
 
+    pub(super) fn snap_minimum(&self, g: usize) -> (i32, i32) {
+        let gr = &self.groups[g];
+        let Some(split) = gr.split.as_ref().filter(|s| !s.is_expanded()) else {
+            return self.least_of(gr.tabs.active());
+        };
+        let leasts = self.leasts(g, split);
+        split.least(gr.gap(), |w| leasts.iter().find(|x| x.0 == w).map_or((0, 0), |x| x.1))
+    }
+
     /// Smallest size of a pane for each visible tab of `s`.
     fn leasts(&self, g: usize, s: &Split<Win>) -> Vec<(Win, (i32, i32))> {
         let n = scale(SMALLEST, self.groups[g].monitor().dpi);

@@ -35,6 +35,7 @@ pub(super) struct Drawn {
     stance: Stance,
     out: bool,
     close: CloseButton,
+    group_close: bool,
     square: bool,
     name: String,
     editing_width: Option<i32>,
@@ -156,7 +157,7 @@ impl Group {
             vertical: self.stance.side.vertical(),
             size: self.stance.shown(self.out),
         }
-        .layout_for(strip, dpi, text::Direction::current())
+        .group_layout_for(strip, dpi, self.group_close, text::Direction::current())
     }
     /// True if tab `i`, shown at `r`, has room for a close button beside its icon and a part of its title.
     fn closable(&self, i: usize, r: Rect, dpi: u32) -> bool {
@@ -168,6 +169,9 @@ impl Group {
             return None;
         }
         let l = self.layout();
+        if let Some(&(key, _)) = l.caption.iter().find(|(_, r)| r.contains(x, y)) {
+            return Some(Hit::Caption(key));
+        }
         let inside = |r: Option<Rect>| r.is_some_and(|r| r.contains(x, y));
         Some(if let Some((i, r)) = l.tab_at(x, y).and_then(|i| Some((i, l.tab(i)?))) {
             let cross = close != CloseButton::Never
@@ -327,6 +331,7 @@ impl App {
             stance: gr.stance,
             out: gr.out,
             close: self.settings.close_button,
+            group_close: gr.group_close,
             square: gr.maximized.is_some(),
             name: gr.name.clone(),
             editing_width: gr.editing_width,
@@ -390,6 +395,16 @@ impl App {
         (cx, cy): (i32, i32),
         held: u32,
     ) -> Option<Menu> {
+        if self.snap.as_ref().is_some_and(|p| p.win == bar) {
+            self.on_snap(m, x, y);
+            return None;
+        }
+        if matches!(m, WM_LBUTTONDOWN | WM_RBUTTONUP | WM_MBUTTONDOWN | WM_MOUSELEAVE) {
+            self.caption_press = None;
+            if m != WM_MOUSELEAVE {
+                self.snap = None;
+            }
+        }
         let g = self.groups.iter().position(|g| g.bar == bar)?;
         if self.pointer_on_bar(g, m) {
             return None;
@@ -408,12 +423,36 @@ impl App {
         if m == WM_LBUTTONDOWN && (pick.is_some() || !matches!(hit, Some(Hit::Tab(_) | Hit::Name))) {
             self.named = None;
         }
+        if m == WM_LBUTTONUP
+            && let Some((id, key)) = self.caption_press.take()
+        {
+            if id != gid || hit != Some(Hit::Caption(key)) {
+                return None;
+            }
+            let gr = &self.groups[g];
+            let command = match key {
+                Caption::Close => {
+                    let wins = gr.tabs.items().to_vec();
+                    if wins.len() > 1 {
+                        self.to_close = wins;
+                        return Some(Menu::Confirm);
+                    }
+                    return self.close_all(wins);
+                }
+                Caption::Minimize => Id::MinimizeGroup,
+                Caption::Maximize => Id::MaximizeGroup,
+            };
+            let ctx = self.context_of(gr.tabs.active());
+            let ran = self.run(&command.into(), &ctx, Source::Menu);
+            return self.after(ran);
+        }
         let tab = |i: usize| self.groups[g].tabs.items()[i];
         match (m, hit) {
             (WM_MOUSEMOVE | WM_MOUSELEAVE, _) => {
                 bar.allow_activation(m == WM_MOUSEMOVE && shell_panel_in_front());
                 self.hover(g, if m == WM_MOUSELEAVE { None } else { hit });
             }
+            (WM_LBUTTONDOWN, Some(Hit::Caption(key))) => self.caption_press = Some((gid, key)),
             (WM_LBUTTONDOWN, Some(Hit::Tab(i) | Hit::Close(i))) if pick.is_some() => {
                 let w = tab(i);
                 pick.into_iter().for_each(|p| self.choose(w, p));
@@ -502,6 +541,9 @@ impl App {
             track_leave(bar);
         }
         self.render(g);
+        if hover == Some(Hit::Caption(Caption::Maximize)) {
+            self.arm_shared(Shared::Snap, 450);
+        }
         match self.previewed(g) {
             // From one tab to the next, the preview follows at once.
             Some(_) if self.card.is_some() => self.preview(),
@@ -647,6 +689,20 @@ impl Pen<'_> {
                 self.c.fill(r, five, five, th.hover);
             }
             self.c.text(glyph, r, Face::Symbol, Align::Center, th.dim);
+        }
+        for &(key, r) in &layout.caption {
+            let hot = face.hover == Some(Hit::Caption(key));
+            let close = key == Caption::Close && hot;
+            if hot {
+                self.c.fill(r, 0, 0, if close { 0xc42b1c } else { th.hover });
+            }
+            let glyph = match key {
+                Caption::Close => "\u{e8bb}",
+                Caption::Maximize if face.square => "\u{e923}",
+                Caption::Maximize => "\u{e922}",
+                Caption::Minimize => "\u{e921}",
+            };
+            self.c.text(glyph, r, Face::Symbol, Align::Center, if close { 0xffffff } else { th.text });
         }
         if face.look.on_top {
             let (p, n) = (layout.plus, self.s(24));

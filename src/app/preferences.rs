@@ -32,6 +32,7 @@ pub(super) enum Change {
     Exclude(String),
     Recent(bool),
     Forget,
+    GroupClose(bool),
     ResetAppearance,
 }
 fn option(choice: Choice) -> Act {
@@ -345,8 +346,10 @@ impl App {
             }
             Change::Recent(on) => self.set(|s| s.recent = on),
             Change::Forget => self.forget_recent(),
+            Change::GroupClose(on) => self.set(|s| s.group_close = on),
             Change::ResetAppearance => self.set(|s| {
                 let d = Settings::default();
+                s.group_close = d.group_close;
                 (s.side, s.bar, s.column, s.hiding, s.close_button, s.previews) =
                     (d.side, d.bar, d.column, d.hiding, d.close_button, d.previews);
             }),
@@ -396,6 +399,8 @@ fn appearance(set: &Settings, s: &mut Sheet<'_>) {
         option(Choice::Hiding(if hidden { Hiding::Never } else { Hiding::Always })),
     );
     s.switch(tr!("menu.previews"), set.previews, option(Choice::Previews(!set.previews)));
+    s.head(tr!("category.groups"));
+    s.switch(tr!("look.cross"), set.group_close, Act::Preference(Change::GroupClose(!set.group_close)));
     s.foot(Look::Button, tr!("preferences.reset"), Act::Preference(Change::ResetAppearance));
 }
 

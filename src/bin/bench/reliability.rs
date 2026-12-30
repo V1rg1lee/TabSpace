@@ -287,9 +287,9 @@ pub fn close_cross() -> Check {
     let s = trio()?;
     let g = one()?;
     let cross = |g: &GroupView, i: usize| {
-        let (x, y) = g.tab_point(i);
-        let w = tab_rects(g.tabs.len(), g.frame, g.dpi())[i].w();
-        (x - scale(50, g.dpi()).min(w / 2) + w - scale(16, g.dpi()), y)
+        let (_, y) = g.tab_point(i);
+        let r = g.layout().tab(i).expect("tab with a close button");
+        (r.r - scale(16, g.dpi()), y)
     };
     let (x, y) = cross(&g, 1);
     // Pressed on the close button, released elsewhere: given up.

@@ -163,6 +163,7 @@ pub struct Settings {
     /// Width of the bars on the sides, in logical pixels.
     pub column: i32,
     pub close_button: CloseButton,
+    pub group_close: bool,
     pub regroup: Regroup,
     pub hotkeys: bool,
     /// Shortcuts of the commands that have a line of their own, in the order of [`ALL`].
@@ -222,6 +223,7 @@ impl Default for Settings {
             hiding: Hiding::default(),
             column: 200,
             close_button: CloseButton::default(),
+            group_close: true,
             regroup: Regroup::default(),
             hotkeys: true,
             shortcuts: keyed().map(|(c, _)| (c.id, Shortcut::parse(c.shortcut))).collect(),
@@ -340,6 +342,7 @@ impl Settings {
                     s.column = width.unwrap_or(s.column);
                     width.is_some()
                 }
+                "group-close-button" => read(&SWITCH, word, &mut s.group_close),
                 "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
                 "tab-keys" => {
                     let keys = Shortcut::parse(&format!("{word}+1"));
@@ -428,6 +431,7 @@ impl Settings {
              # bar-hide: never, always. Hidden, a bar leaves a thin line that shows it under the pointer\nbar-hide = {}\n\
              # bar-width of the bars on the left or on the right, from 120 to 400\nbar-width = {}\n\
              # close-button on the tabs: active (and under the pointer), hover, never\nclose-button = {}\n\
+             group-close-button = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\
              # wrap: the first tab comes after the last one\nwrap = {}\n\
@@ -470,6 +474,7 @@ impl Settings {
             name(&HIDINGS, &self.hiding),
             self.column,
             name(&CLOSE_BUTTONS, &self.close_button),
+            name(&SWITCH, &self.group_close),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
             name(&ENDS, &self.ends),
@@ -796,6 +801,15 @@ mod tests {
         assert_eq!(Settings::parse(&s.to_text()), s);
         s.set_app_tint("a.exe", None);
         assert_eq!(s.app_tint("a.exe"), None);
+    }
+
+    #[test]
+    fn group_cross_is_independent_of_tab_crosses() {
+        assert!(Settings::parse("close-button = never").group_close);
+        let settings = Settings::parse("group-close-button = no");
+        assert!(!settings.group_close);
+        assert_eq!(settings.close_button, CloseButton::Active);
+        assert_eq!(Settings::parse(&settings.to_text()), settings);
     }
 
     #[test]

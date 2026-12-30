@@ -192,7 +192,19 @@ pub fn instruments() -> Check {
 /// Point to click for tab `i`, from the public geometry of each product.
 fn tab_at(p: &Product, bar: Rect, n: usize, i: usize, dpi: u32) -> (i32, i32) {
     if p.is_tabspace {
-        let r = tab_rects(n, Rect { b: bar.t + scale(36, dpi), ..bar }, dpi)[i];
+        let contents = Contents {
+            count: n,
+            active: 0,
+            first: 0,
+            pinned: 0,
+            name: None,
+            vertical: false,
+            size: Default::default(),
+        };
+        let r = contents
+            .group_layout(Rect { b: bar.t + scale(36, dpi), ..bar }, dpi, true)
+            .tab(i)
+            .expect("visible comparison tab");
         (r.l + scale(60, dpi).min(r.w() / 3), (r.t + r.b) / 2)
     } else {
         let w = scale(160, dpi).min(bar.w() / n as i32);

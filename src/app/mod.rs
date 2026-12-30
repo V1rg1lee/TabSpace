@@ -50,6 +50,7 @@ mod rule_pages;
 mod run;
 mod screen_pages;
 mod slide;
+mod snap;
 mod space;
 mod steer;
 mod switcher;
@@ -57,7 +58,7 @@ mod watch;
 mod widgets;
 
 use crate::model::alt_tab::Tell;
-use crate::model::bar::{BarLayout, BarSize, Edge, Hiding, Side, Stance};
+use crate::model::bar::{BarLayout, BarSize, Caption, Edge, Hiding, Side, Stance};
 use crate::model::command::{Arg, Call, Id};
 use crate::model::geom::{Rect, bring_into, parking_spot, scale, under_pointer};
 use crate::model::history::History;
@@ -231,6 +232,7 @@ enum Shared {
     /// A window that may have a Space of its own for its full screen moved.
     Full = 23,
     Slide = 24,
+    Snap = 25,
 }
 
 #[derive(Debug)]
@@ -299,6 +301,7 @@ enum Event {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Hit {
+    Caption(Caption),
     Tab(usize),
     Close(usize),
     /// Name of the group.
@@ -355,6 +358,7 @@ struct Group {
     look: Look,
     /// How its bar stands: its look, completed by the settings.
     stance: Stance,
+    group_close: bool,
     /// A bar that hides is entirely shown, over the windows if there is no room beside them.
     out: bool,
     /// Its Space is not on its screen: the windows wait outside the screens, and `frame` is where they come back.
@@ -562,6 +566,8 @@ struct App {
     closing: Option<Win>,
     /// Tab on whose close button the mouse is pressed.
     pressed: Option<Win>,
+    caption_press: Option<(u32, Caption)>,
+    snap: Option<snap::Flyout>,
     trace: Option<PathBuf>,
     born: Instant,
     theme: Theme,
@@ -1298,7 +1304,7 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 12] = [
+    let classes: [(&str, Proc); 13] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
@@ -1306,6 +1312,7 @@ pub fn run() {
         ("TabSpaceSwitcher", switcher_proc),
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
+        ("TabSpaceSnap", bar_proc),
         ("TabSpaceSplit", panes::divider_proc),
         ("TabSpaceCard", card_proc),
         ("TabSpacePicker", picker_proc),
@@ -1406,6 +1413,8 @@ pub fn run() {
         front: win::foreground(),
         closing: None,
         pressed: None,
+        caption_press: None,
+        snap: None,
         trace: std::env::var_os("TABSPACE_TRACE").map(PathBuf::from),
         born: Instant::now(),
         stats: Stats::default(),

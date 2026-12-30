@@ -326,6 +326,11 @@ impl App {
     pub(super) fn restance(&mut self, g: usize) {
         let stance = self.settings.stance(&self.groups[g].look);
         let gr = &mut self.groups[g];
+        if gr.group_close != self.settings.group_close {
+            gr.group_close = self.settings.group_close;
+            gr.drawn = None;
+            gr.hover = None;
+        }
         let old = mem::replace(&mut gr.stance, stance);
         if old == stance {
             return;

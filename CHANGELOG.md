@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Group bars now have minimize, maximize or restore, and close buttons. Hide the group close button in Appearance.
+  Closing several windows asks for confirmation. Hover over maximize to preview and choose a screen layout.
+
 - Left-click the TabSpace notification icon to open settings. Right-click for quick actions, including New group.
   The command palette offers `settings.open` and it can be assigned a shortcut. Press Ctrl+F in settings to
   search the categories. Appearance cards, per-application colors and exclusions use the same preferences as the menus.

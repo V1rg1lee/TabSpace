@@ -13,7 +13,7 @@ use std::sync::mpsc::{Receiver, channel};
 use std::thread::{sleep, spawn};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use std::{env, fs, mem};
-use tabspace::model::bar::{BarLayout, Contents, Side, Stance, tab_rects};
+use tabspace::model::bar::{BarLayout, Contents, Side, Stance};
 use tabspace::model::geom::{Rect, scale};
 use tabspace::model::look::{HIDINGS, SIDES, SIZES, named};
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
@@ -414,6 +414,7 @@ struct GroupView {
     first: usize,
     name: String,
     name_width: i32,
+    group_close: bool,
     stance: Stance,
     /// A bar that hides is on screen.
     out: bool,
@@ -461,6 +462,7 @@ fn groups() -> Vec<GroupView> {
                 first: get("first=").parse().unwrap_or(0),
                 name: l.split_once(" name=").map_or("", |(_, n)| n).to_owned(),
                 name_width: get("name_w=").parse().unwrap_or(0),
+                group_close: get("group_close=") != "false",
                 stance: Stance {
                     side: named(&SIDES, &get("side=")).unwrap_or_default(),
                     size: named(&SIZES, &get("size=")).unwrap_or_default(),
@@ -513,7 +515,7 @@ impl GroupView {
             vertical: self.stance.side.vertical(),
             size: self.stance.shown(self.out),
         }
-        .layout(self.strip(), self.dpi())
+        .group_layout(self.strip(), self.dpi(), self.group_close)
     }
     fn tab_point(&self, i: usize) -> (i32, i32) {
         let r = self.layout().tab(i).expect("tab shown in the bar");
@@ -886,7 +888,7 @@ fn closing() -> Check {
     let s = trio()?;
     let g = one()?;
     let (x, y) = g.tab_point(0);
-    let right = tab_rects(3, Rect::new(g.frame.l, 0, g.frame.r, 45), g.dpi())[0].r;
+    let right = g.layout().tab(0).expect("first tab visible").r;
     move_to(x, y);
     pause(60);
     click(right - scale(16, g.dpi()), y);
