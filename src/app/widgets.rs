@@ -9,6 +9,7 @@ pub(super) enum Sample {
     Side(Side),
     Size(BarSize),
     Theme(ThemeChoice),
+    Palette(Option<BarTheme>),
     Plain,
 }
 
@@ -18,7 +19,7 @@ pub(super) enum Widget {
     Switch(bool),
     Card(Sample, bool),
     Swatch(Option<Tint>),
-    Preview(Side, BarSize, [Option<Tint>; 3]),
+    Preview(Side, BarSize, [Option<Tint>; 3], Option<BarTheme>),
 }
 
 impl Widget {
@@ -37,7 +38,7 @@ impl Widget {
         let inset = |n| Rect::new(r.l + n, r.t + n, r.r - n, r.b - n);
         let selected = matches!(self, Self::Nav(true) | Self::Card(_, true));
         let surface = if focus { gfx::mix(th.tab, th.accent, 24) } else { th.tab };
-        if let Self::Preview(side, size, colors) = self {
+        if let Self::Preview(side, size, colors, _) = self {
             preview(c, th, r, side, size, colors, dir);
             return;
         }
@@ -120,6 +121,16 @@ impl Widget {
 fn miniature(c: &mut Canvas, th: Theme, r: Rect, sample: Sample) {
     let dpi = c.dpi;
     let s = |v| scale(v, dpi);
+    if let Sample::Palette(p) = sample {
+        let th = th.for_bar(p);
+        c.bar_background(r, false, th);
+        let tab = Rect::new(r.l + s(6), r.t + s(7), r.l + r.w() * 3 / 5, r.b - s(7));
+        c.fill(tab, s(5), s(5), th.tab);
+        c.fill(Rect::new(tab.l + s(4), tab.t + s(5), tab.l + s(7), tab.b - s(5)), s(1), s(1), th.accent);
+        c.text("Aa", tab, Face::Strong, Align::Center, th.text);
+        c.text("\u{e710}", Rect { l: tab.r, ..r }, Face::Symbol, Align::Center, th.dim);
+        return;
+    }
     let (paper, bar) = match sample {
         Sample::Theme(ThemeChoice::Dark) => (0x24262b, 0x44464b),
         Sample::Theme(ThemeChoice::Light) => (0xffffff, 0xdbe2ed),
@@ -170,7 +181,7 @@ fn preview(c: &mut Canvas, th: Theme, r: Rect, side: Side, size: BarSize, colors
         s(34)
     };
     let band = Edge { side, thick }.inside(frame);
-    c.fill(band, s(5), s(5), th.bar);
+    c.bar_background(band, vertical, th);
     let span = if vertical {
         band.h() / 3
     } else if icons {
@@ -200,7 +211,7 @@ fn preview(c: &mut Canvas, th: Theme, r: Rect, side: Side, size: BarSize, colors
                 dir.place(tab, Rect { l: tab.l + s(32), ..tab }),
                 Face::Text,
                 Align::Start,
-                th.text,
+                if n == 0 { th.text } else { th.dim },
             );
         }
         if let Some(color) = colors[n] {
@@ -214,7 +225,7 @@ impl Sheet<'_> {
     pub fn preview(&mut self, set: &Settings) {
         let colors = std::array::from_fn(|n| set.colored_apps().nth(n).and_then(|app| set.app_tint(app)));
         let r = self.line(if set.side.vertical() { 118 } else { 86 });
-        self.push(r, Look::Widget(Widget::Preview(set.side, set.bar, colors)), "", None);
+        self.push(r, Look::Widget(Widget::Preview(set.side, set.bar, colors, set.palette)), "", None);
         self.gap(6);
     }
     pub fn switch(&mut self, label: &str, on: bool, act: Act) {

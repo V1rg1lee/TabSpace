@@ -480,6 +480,9 @@ category.settings = Settings
 
 preferences.general = General
 preferences.search = Search settings
+themes.title = Tab bar themes
+themes.help = Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.default = Follow app
 preferences.colors = Tab colors
 preferences.colors.help = Choose a default tab color for an application. A color set on an individual tab takes priority.
 preferences.exclude.help = Excluding an application removes its windows from their groups and prevents them from joining new groups.

@@ -70,6 +70,7 @@ pub(super) enum Choice {
     /// Asks for an icon file.
     PictureFile,
     GroupHiding(Option<Hiding>),
+    GroupTheme(Option<BarTheme>),
     /// New group with this tab and windows to choose.
     NewWith,
     Include(String),
@@ -454,7 +455,11 @@ impl App {
         let file = matches!(look.picture, Some(Picture::File(_)));
         pictures.push(Item::Option(Choice::PictureFile, tr!("look.icon.file").into(), file));
         let same = tr!("look.same");
+        let theme = |name: &str, p| Item::Option(Choice::GroupTheme(p), escaped(name), look.palette == p);
+        let mut themes = vec![theme(same, None), Item::Line];
+        themes.extend(PRESETS.map(|(name, p)| theme(name, Some(p))));
         vec![
+            sub(tr!("themes.title"), themes),
             sub(tr!("look.color"), tints(look.tint, TintTarget::Group)),
             sub(tr!("look.icon"), pictures),
             sub(
@@ -785,6 +790,7 @@ impl App {
             }
             (Some(Choice::Picture(p, _)), Some((g, ..))) => self.change_look(g, |l| l.picture = p),
             (Some(Choice::PictureFile), Some((g, ..))) => self.set_picture(g, "file"),
+            (Some(Choice::GroupTheme(p)), Some((g, ..))) => self.change_look(g, |l| l.palette = p),
             (Some(Choice::GroupHiding(v)), Some((g, ..))) => self.change_look(g, |l| l.hiding = v),
             (Some(Choice::NewWith), Some(_)) => self.open_picker(None, &chosen),
             (Some(Choice::RetrySpaces), _) => self.spaces_ok = true,

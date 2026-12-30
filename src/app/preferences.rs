@@ -15,6 +15,7 @@ pub(super) enum Section {
     Search,
     General,
     Appearance,
+    Themes,
     Colors,
     Grouping,
     Exclusions,
@@ -34,6 +35,7 @@ pub(super) enum Change {
     Forget,
     GroupClose(bool),
     NativeSnap(bool),
+    Palette(Option<BarTheme>),
     ResetAppearance,
 }
 fn option(choice: Choice) -> Act {
@@ -86,6 +88,7 @@ fn destinations() -> Vec<Destination> {
                 tr!("preferences.width"),
             ],
         ),
+        link(P(Themes), "\u{e771}", tr!("themes.title"), PRESETS.iter().map(|p| p.0).collect()),
         link(
             P(Colors),
             "\u{e790}",
@@ -228,6 +231,10 @@ impl App {
                 );
             }
             Section::Appearance => appearance(set, s),
+            Section::Themes => {
+                s.detail = tr!("themes.help").into();
+                gallery(set, s);
+            }
             Section::Grouping => {
                 s.head(tr!("menu.regroup"));
                 let regroup = |r, label| (label, Sample::Plain, set.regroup == r, option(Choice::Regroup(r)));
@@ -348,6 +355,7 @@ impl App {
             Change::Recent(on) => self.set(|s| s.recent = on),
             Change::Forget => self.forget_recent(),
             Change::GroupClose(on) => self.set(|s| s.group_close = on),
+            Change::Palette(p) => self.set(|s| s.palette = p),
             Change::NativeSnap(on) => self.set(|s| s.native_snap = on),
             Change::ResetAppearance => self.set(|s| {
                 let d = Settings::default();
@@ -359,6 +367,14 @@ impl App {
         }
         self.refresh_manager();
     }
+}
+
+fn gallery(set: &Settings, s: &mut Sheet<'_>) {
+    s.preview(set);
+    let card = |label, p| (label, Sample::Palette(p), set.palette == p, Act::Preference(Change::Palette(p)));
+    let mut list = vec![card(tr!("themes.default"), None)];
+    list.extend(PRESETS.map(|(name, p)| card(name, Some(p))));
+    s.cards(list);
 }
 
 fn appearance(set: &Settings, s: &mut Sheet<'_>) {
@@ -415,6 +431,21 @@ fn appearance(set: &Settings, s: &mut Sheet<'_>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn gallery_has_one_selected_card_and_one_action_per_theme() {
+        for p in [None, Some(PRESETS[3].1)] {
+            let set = Settings::parse(&p.map_or_else(String::new, |p| format!("bar-theme = {}", p.word())));
+            let mut s = Sheet::new(560, 96, &|_| 75);
+            gallery(&set, &mut s);
+            let cards: Vec<_> = s.items.iter().filter(|i| matches!(i.look, Look::Widget(Widget::Card(..)))).collect();
+            assert_eq!(cards.len(), PRESETS.len() + 1);
+            let selected: Vec<_> =
+                cards.iter().filter(|i| matches!(i.look, Look::Widget(Widget::Card(_, true)))).collect();
+            assert_eq!(selected.len(), 1);
+            assert_eq!(selected[0].act, Some(Act::Preference(Change::Palette(p))));
+        }
+    }
+
     #[test]
     fn navigation_keeps_one_selected_destination_and_does_not_scroll() {
         for dpi in [96, 120, 144, 192] {

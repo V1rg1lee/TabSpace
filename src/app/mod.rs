@@ -59,6 +59,7 @@ mod widgets;
 
 use crate::model::alt_tab::Tell;
 use crate::model::bar::{BarLayout, BarSize, Caption, Edge, Hiding, Side, Stance};
+use crate::model::bar_theme::{BarTheme, PRESETS};
 use crate::model::command::{Arg, Call, Id};
 use crate::model::geom::{Rect, bring_into, parking_spot, scale, under_pointer};
 use crate::model::history::History;
@@ -718,7 +719,17 @@ unsafe extern "system" fn manager_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
     let left = m == WM_ACTIVATE && w as u32 & 0xffff == WA_INACTIVE;
     if alt
         || left
-        || matches!(m, WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL | WM_CLOSE)
+        || matches!(
+            m,
+            WM_MOUSEMOVE
+                | WM_MOUSELEAVE
+                | WM_LBUTTONDOWN
+                | WM_LBUTTONUP
+                | WM_KEYDOWN
+                | WM_CHAR
+                | WM_MOUSEWHEEL
+                | WM_CLOSE
+        )
     {
         let (x, y) = low(l);
         dispatch(Event::Manager(m, w, x, y));

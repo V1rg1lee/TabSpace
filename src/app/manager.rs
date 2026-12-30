@@ -318,6 +318,7 @@ pub(super) struct Manager {
     pub page: Page,
     pub query: String,
     pub color_request: Option<String>,
+    previewing: bool,
     last_theme: Option<Theme>,
     logo: Option<icon::Icon>,
     /// Saved workspaces, and how many files could not be read.
@@ -360,6 +361,7 @@ impl Manager {
             page,
             query: String::new(),
             color_request: None,
+            previewing: false,
             last_theme: None,
             logo: icon::Icon::logo(s(24)),
             shelf,
@@ -459,7 +461,17 @@ impl Manager {
         c.fill(Rect::new(1, 1, whole.r - 1, whole.b - 1), s(10), s(10), th.bar);
         let shown = |r: &Rect| r.b > view.t && r.t < view.b;
         for (n, (i, r)) in self.items.iter().zip(&places).enumerate().filter(|(_, (i, r))| !i.foot && shown(r)) {
-            paint(c, th, i, *r, n == self.at, self.direction);
+            let colors = if let Look::Widget(Widget::Preview(_, _, _, saved)) = i.look {
+                let active = self.items.get(self.at).map(|item| item.look);
+                let palette = match active {
+                    Some(Look::Widget(Widget::Card(widgets::Sample::Palette(p), _))) if self.previewing => p,
+                    _ => saved,
+                };
+                th.for_bar(palette)
+            } else {
+                th
+            };
+            paint(c, colors, i, *r, n == self.at, self.direction);
         }
         // Over what scrolls.
         c.fill(Rect::new(1, 1, whole.r - 1, view.t), s(10), 0, th.bar);
@@ -700,6 +712,7 @@ impl App {
             m.query.clear();
         }
         m.page = page;
+        m.previewing = false;
         (m.at, m.scroll) = (usize::MAX, 0);
         m.items.clear();
         self.refresh_manager();
@@ -764,13 +777,21 @@ impl App {
     pub(super) fn on_manager(&mut self, msg: u32, w: usize, x: i32, y: i32) {
         let th = self.theme;
         let Some(m) = self.manager.as_mut() else { return };
-        let before = (m.at, m.scroll);
+        let before = (m.at, m.scroll, m.previewing);
         match msg {
             WM_MOUSEMOVE => {
                 if mem::replace(&mut m.pointer, win::cursor()) != win::cursor() {
-                    m.at = m.item_at(x, y).unwrap_or(m.at);
+                    let hit = m.item_at(x, y);
+                    if m.page == Page::Preferences(Section::Themes) {
+                        if !m.previewing {
+                            bar::track_leave(m.win);
+                        }
+                        m.previewing = hit.is_some();
+                    }
+                    m.at = hit.unwrap_or(m.at);
                 }
             }
+            WM_MOUSELEAVE => m.previewing = false,
             WM_LBUTTONDOWN if y < m.s(HEAD) => {
                 let button = m.header().close.contains(x, y) || m.has_back() && m.header().back.contains(x, y);
                 if !button {
@@ -829,7 +850,7 @@ impl App {
             WM_CLOSE => return self.close_manager(),
             _ => {}
         }
-        if (m.at, m.scroll) != before {
+        if (m.at, m.scroll, m.previewing) != before {
             m.draw(th);
         }
     }
@@ -895,6 +916,7 @@ impl App {
             }
             _ => return,
         }
+        m.previewing = true;
         m.reveal();
         m.draw(th);
     }
