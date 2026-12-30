@@ -22,6 +22,43 @@ enum Response {
     Verify,
 }
 
+/// A maximize or restore may briefly put another member in front.
+#[derive(Debug)]
+pub(super) struct ZoomFocus {
+    tab: Win,
+    since: Instant,
+    retried: bool,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum FocusDecision {
+    Follow,
+    Ignore,
+    Refocus,
+}
+
+impl ZoomFocus {
+    fn decide(&mut self, now: Instant, active: Win, event: Win, front: Win, user_input: bool) -> FocusDecision {
+        if active != self.tab || now.duration_since(self.since) >= STALE || event == active {
+            return FocusDecision::Follow;
+        }
+        // Never take focus back from another application on a late notification.
+        if event != front {
+            return FocusDecision::Ignore;
+        }
+        if user_input {
+            return FocusDecision::Follow;
+        }
+        // Duplicate notifications can arrive before SetForegroundWindow takes effect.
+        // Verification will accept the actual foreground when the original deadline expires.
+        if self.retried {
+            return FocusDecision::Ignore;
+        }
+        self.retried = true;
+        FocusDecision::Refocus
+    }
+}
+
 fn native_owner(max: Option<Maximized>, w: Win) -> bool {
     max.and_then(|m| m.owner) == Some(w)
 }
@@ -47,7 +84,36 @@ impl Activation {
     }
 }
 impl Group {
+    pub(super) fn remember_zoom_focus(&mut self) {
+        self.zoom_focus = Some(ZoomFocus { tab: self.tabs.active(), since: Instant::now(), retried: false });
+    }
+
+    pub(super) fn keep_zoom_focus(&mut self, event: Win) -> bool {
+        let Some(guard) = &mut self.zoom_focus else { return false };
+        let active = self.tabs.active();
+        if guard.tab != active || guard.since.elapsed() >= STALE || self.minimized || self.away {
+            self.zoom_focus = None;
+            return false;
+        }
+        if event == active || self.tabs.position(event).is_none() {
+            return false;
+        }
+        let front = win::foreground();
+        let held = crate::platform::keyboard::held_now();
+        // Leave dialogs, pane clicks and native task switching alone.
+        let input = front != event || win::mouse_held() || held.alt || held.win;
+        match guard.decide(Instant::now(), active, event, root_owner(front), input) {
+            FocusDecision::Ignore => true,
+            FocusDecision::Refocus if !active.minimized() && !active.hung() && active.activate() => true,
+            _ => {
+                self.zoom_focus = None;
+                false
+            }
+        }
+    }
+
     pub(super) fn protect_activation(&mut self) {
+        self.zoom_focus = None;
         let win = self.tabs.active();
         self.activation = Some(Activation { win, since: Instant::now(), arranged: win.arranged() });
         self.tries = 0;
@@ -91,6 +157,7 @@ impl App {
     // --- Placement ---------------------------------------------------------------------------
 
     pub(super) fn select(&mut self, g: usize, w: Win) {
+        self.groups[g].zoom_focus = None;
         if self.groups[g].away {
             // The user follows the group to its Space.
             self.reveal(w);
@@ -560,7 +627,10 @@ impl App {
         if self.pending.is_some_and(|(next, at)| next == lead && front != lead && at.elapsed() < STALE) {
             return self.arm(g, Timer::Verify, SETTLE_MS);
         }
-        if gr.activate(front) {
+        let refocused = gr.keep_zoom_focus(front);
+        if refocused {
+            self.arm(g, Timer::Verify, SETTLE_MS);
+        } else if gr.activate(front) {
             self.pending = None;
             self.fit_active(g);
         }
@@ -767,6 +837,26 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn zoom_preserves_the_tab_without_fighting_user_selection() {
+        use FocusDecision::*;
+        let start = Instant::now();
+        let (a, b, outside) = (Win(1), Win(2), Win(3));
+        for (tab, other) in [(a, b), (b, a)] {
+            let mut guard = ZoomFocus { tab, since: start, retried: false };
+            assert_eq!(guard.decide(start, tab, other, outside, false), Ignore);
+            assert_eq!(guard.decide(start, tab, other, tab, false), Ignore);
+            assert_eq!(guard.decide(start, tab, tab, tab, false), Follow);
+            assert_eq!(guard.decide(start, tab, other, other, true), Follow);
+            assert_eq!(guard.decide(start, other, tab, tab, false), Follow);
+            assert_eq!(guard.decide(start + STALE, tab, other, other, false), Follow);
+            assert_eq!(guard.decide(start, tab, other, other, false), Refocus);
+            assert_eq!(guard.decide(start, tab, other, other, false), Ignore);
+            assert_eq!(guard.decide(start, tab, other, other, true), Follow);
+            assert_eq!(guard.decide(start + STALE, tab, other, other, false), Follow);
+        }
+    }
+
     #[test]
     fn activation_rechecks_old_bounds_even_after_the_first_success() {
         let since = Instant::now();

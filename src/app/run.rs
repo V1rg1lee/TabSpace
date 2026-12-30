@@ -523,6 +523,7 @@ impl App {
             Id::MaximizeGroup => {
                 let g = target?.g;
                 let (active, max) = (self.groups[g].tabs.active(), self.groups[g].maximized);
+                self.groups[g].remember_zoom_focus();
                 match max {
                     Some(m) if !active.zoomed() => self.put(g, m.before),
                     Some(_) => active.show_async(SW_RESTORE),

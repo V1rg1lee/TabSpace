@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep the selected tab when the group bar maximizes or restores the group.
+
 - Recheck background tabs that extend beyond the group after a resize.
 
 - Keep group bounds during tab activation and recheck delayed window placements (#38).

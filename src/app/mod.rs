@@ -399,6 +399,7 @@ struct Group {
     /// Realignment in progress: the frame is the authority and the positions read are temporary.
     settling: bool,
     activation: Option<placement::Activation>,
+    zoom_focus: Option<placement::ZoomFocus>,
     minimized: bool,
     fullscreen: bool,
     interactive: bool,
@@ -1183,6 +1184,14 @@ impl App {
             }
             let w = root_owner(w);
             self.left_behind(self.group_of(w));
+            if let Some(g) = self.group_of(w)
+                && self.groups[g].keep_zoom_focus(w)
+            {
+                if !self.groups[g].settling {
+                    self.arm(g, Timer::Settle, SETTLE_MS);
+                }
+                return;
+            }
             self.note_used(w);
             if let Some((_, t)) = self.pending.take_if(|p| p.0 == w) {
                 if self.stats.switches.len() < 1000 {
@@ -1287,6 +1296,7 @@ impl App {
             }
             EVENT_SYSTEM_MOVESIZESTART if active => {
                 self.groups[g].activation = None;
+                self.groups[g].zoom_focus = None;
                 self.groups[g].interactive = true;
                 self.groups[g].settling = false;
                 self.take_grip(g);
