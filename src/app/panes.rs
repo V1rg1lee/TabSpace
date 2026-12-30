@@ -172,6 +172,9 @@ impl Group {
     pub(super) fn activate(&mut self, w: Win) -> bool {
         let before = self.tabs.active();
         let changed = self.tabs.activate(w);
+        if changed {
+            self.protect_activation();
+        }
         if changed && let Some(s) = self.split.as_mut() {
             s.replace(before, w);
         }

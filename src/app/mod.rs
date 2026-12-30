@@ -398,6 +398,7 @@ struct Group {
     unzooming: Option<Win>,
     /// Realignment in progress: the frame is the authority and the positions read are temporary.
     settling: bool,
+    activation: Option<placement::Activation>,
     minimized: bool,
     fullscreen: bool,
     interactive: bool,
@@ -1284,6 +1285,7 @@ impl App {
                 }
             }
             EVENT_SYSTEM_MOVESIZESTART if active => {
+                self.groups[g].activation = None;
                 self.groups[g].interactive = true;
                 self.groups[g].settling = false;
                 self.take_grip(g);

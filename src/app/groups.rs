@@ -219,6 +219,7 @@ impl App {
             maximized: None,
             unzooming: None,
             settling: false,
+            activation: None,
             minimized: false,
             fullscreen: false,
             interactive: false,
@@ -529,6 +530,14 @@ impl App {
             self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.gid = None);
         } else {
             self.groups[g].tabs.remove(w);
+            if let Some(max) = &mut self.groups[g].maximized
+                && max.owner == Some(w)
+            {
+                max.owner = None;
+            }
+            if was_active {
+                self.groups[g].protect_activation();
+            }
             let rearranged = self.groups[g].mend();
             if lead == Some(w) {
                 // The dragged window is gone, and its end-of-drag event with it.

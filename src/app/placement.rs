@@ -6,7 +6,75 @@ use super::*;
 /// Requests to a window that is maximized again and again, about one second apart.
 const MOST_TRIES: u8 = 20;
 
+/// DWM may still report the previous window placement after foreground and
+/// even after a successful verification. Never extend this interval on a move.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct Activation {
+    win: Win,
+    since: Instant,
+    arranged: bool,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum Response {
+    Follow,
+    Wait,
+    Verify,
+}
+
+impl Activation {
+    fn response(self, now: Instant, slot: Rect, reported: Rect, verifying: bool, native_change: bool) -> Response {
+        if native_change || now.duration_since(self.since) >= STALE * 2 {
+            Response::Follow
+        } else if verifying || reported.close_to(slot, 1) {
+            Response::Wait
+        } else {
+            Response::Verify
+        }
+    }
+}
+impl Group {
+    pub(super) fn protect_activation(&mut self) {
+        let win = self.tabs.active();
+        self.activation = Some(Activation { win, since: Instant::now(), arranged: win.arranged() });
+        self.tries = 0;
+    }
+}
+
 impl App {
+    /// Keep the current slot, not a second copy of the frame: a split or a
+    /// custom snap may have been applied since the tab was selected.
+    fn activation_owns_frame(&mut self, g: usize, v: Rect) -> bool {
+        let gr = &self.groups[g];
+        let Some(a) = gr.activation else { return false };
+        let active = gr.tabs.active();
+        if a.since.elapsed() >= STALE * 2
+            || active != a.win
+            || gr.interactive
+            || gr.landing.is_some()
+            || gr.parked.is_some()
+        {
+            self.groups[g].activation = None;
+            return false;
+        }
+        let owner = gr.maximized.and_then(|m| m.owner) == Some(active);
+        // Keep native maximize/restore and Windows snap transitions authoritative.
+        let changed = active.zoomed() != owner || (!a.arranged && active.arranged()) || win::windows_key_down();
+        match a.response(Instant::now(), gr.slot(active), v, gr.settling, changed) {
+            Response::Follow => {
+                self.groups[g].activation = None;
+                false
+            }
+            Response::Wait => true,
+            Response::Verify => {
+                if !self.reg.rigid(active) {
+                    self.arm(g, Timer::Verify, SETTLE_MS);
+                }
+                true
+            }
+        }
+    }
+
     // --- Placement ---------------------------------------------------------------------------
 
     pub(super) fn select(&mut self, g: usize, w: Win) {
@@ -15,7 +83,8 @@ impl App {
             self.reveal(w);
         }
         let before = self.groups[g].tabs.active();
-        if self.groups[g].activate(w) || win::foreground() != w {
+        let switched = self.groups[g].activate(w);
+        if switched || win::foreground() != w {
             self.pending = Some((w, Instant::now()));
         }
         self.fit_active(g);
@@ -36,6 +105,9 @@ impl App {
             // refuses, the bar must not announce a tab that is not shown.
             self.pending = None;
             self.groups[g].activate(before);
+        }
+        if switched {
+            self.arm(g, Timer::Verify, SETTLE_MS);
         }
         self.refresh(g);
     }
@@ -257,6 +329,9 @@ impl App {
         if self.still_unzooming(g, active) {
             return;
         }
+        if self.activation_owns_frame(g, v) {
+            return;
+        }
         if let Some((w, h)) = self.groups[g].regains.take().filter(|&s| s != (v.w(), v.h())) {
             active.place(Rect::new(v.l, v.t, v.l + w, v.t + h), ZOrder::Keep);
         }
@@ -362,6 +437,9 @@ impl App {
             return self.arm(g, Timer::Settle, SETTLE_MS);
         }
         let Some(v) = active.visible_rect() else { return };
+        if self.activation_owns_frame(g, v) {
+            return;
+        }
         if self.outgrew(g, v) {
             return;
         }
@@ -423,8 +501,10 @@ impl App {
 
     /// Checks the result once: some applications refuse a size or react to the DPI.
     pub(super) fn verify(&mut self, g: usize) {
+        let gid = self.groups[g].id;
         self.sweep();
-        let Some(gr) = self.groups.get_mut(g) else { return };
+        let Some(g) = self.index(gid) else { return };
+        let gr = &mut self.groups[g];
         gr.settling = false;
         if gr.minimized {
             return self.finish_minimizing(g);
@@ -455,8 +535,13 @@ impl App {
         }
         // The real foreground is the authority if an event was lost.
         let front = root_owner(win::foreground());
+        // A placement check can run before the asynchronous foreground request completes.
+        if self.pending.is_some_and(|(next, at)| next == lead && front != lead && at.elapsed() < STALE) {
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        }
         if gr.activate(front) {
             self.pending = None;
+            self.fit_active(g);
         }
         let gr = &self.groups[g];
         let frame = gr.frame;
@@ -654,6 +739,26 @@ impl App {
                 self.groups[g].following = false;
                 self.align(g);
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn activation_rechecks_old_bounds_even_after_the_first_success() {
+        let since = Instant::now();
+        let a = Activation { win: Win(1), since, arranged: false };
+        let old = Rect::new(40, 70, 840, 650);
+        // Hand-stretched window, second pane, negative-coordinate custom zone.
+        for slot in [Rect::new(0, 34, 1920, 1040), Rect::new(961, 34, 1920, 1040), Rect::new(-1880, 52, -920, 1000)] {
+            assert_eq!(a.response(since, slot, old, true, false), Response::Wait);
+            assert_eq!(a.response(since, slot, slot, false, false), Response::Wait);
+            assert_eq!(a.response(since + STALE, slot, old, false, false), Response::Verify);
+            assert_eq!(a.response(since + STALE, slot, slot.offset(1, 0), false, false), Response::Wait);
+            assert_eq!(a.response(since + STALE * 2, slot, old, false, false), Response::Follow);
+            assert_eq!(a.response(since, slot, old, true, true), Response::Follow);
         }
     }
 }

@@ -350,6 +350,7 @@ impl App {
         if still && starts {
             return;
         }
+        self.groups[g].activation = None;
         self.groups[g].interactive = true;
         self.groups[g].settling = false;
         self.park(g);
