@@ -2760,3 +2760,10 @@ zones.save = लेआउट सहेजें
 preferences.demo-color = पूर्वावलोकन में चुने गए टैब पर रंग आज़माएँ
 # Clear sample colors
 preferences.demo-reset = पूर्वावलोकन के रंग हटाएँ
+
+# New group size
+groups.initial-size = नए समूहों का आकार
+# Keep original window size
+groups.original = विंडो का मूल आकार बनाए रखें
+# Maximized
+groups.maximized = अधिकतम करें

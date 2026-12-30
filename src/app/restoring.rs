@@ -625,7 +625,7 @@ impl App {
             }
             gid
         } else {
-            self.regroup(wins, Some(active), Some(j.frame), j.look.clone());
+            self.regroup(wins, Some(active), groups::InitialFrame::Placed(j.frame, j.maximized), j.look.clone());
             let g = self.group_of(active).or_else(|| wins.iter().find_map(|&w| self.group_of(w)))?;
             self.groups[g].id
         };
@@ -695,10 +695,12 @@ impl App {
             // The group follows when Windows announces it.
             active.unminimize();
         }
-        // Stretched rather than maximized: maximizing activates, and would take the user to another Space.
-        let owner = Some(active).filter(|w| w.zoomed());
-        gr.maximized = j.maximized.then_some(Maximized { owner, before: j.frame });
-        gr.frame = if j.maximized { bar.inner(m.work) } else { bar.fit(j.frame, m.work) };
+        // Use the saved choice even if the global default has changed.
+        (gr.frame, gr.maximized) = groups::geometry(j.frame, bar, m.work, j.maximized);
+        if let Some(max) = &mut gr.maximized {
+            max.owner = Some(active).filter(|w| w.zoomed());
+        }
+        gr.protect_activation();
         gr.settled = gr.frame;
         gr.docked = None;
         gr.tries = 0;

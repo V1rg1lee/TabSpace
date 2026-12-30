@@ -2723,3 +2723,10 @@ zones.save = Simpan tata letak
 preferences.demo-color = Coba warna pada tab yang dipilih di pratinjau
 # Clear sample colors
 preferences.demo-reset = Hapus warna pratinjau
+
+# New group size
+groups.initial-size = Ukuran grup baru
+# Keep original window size
+groups.original = Pertahankan ukuran asli jendela
+# Maximized
+groups.maximized = Maksimalkan

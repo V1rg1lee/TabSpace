@@ -2760,3 +2760,10 @@ zones.save = Düzeni kaydet
 preferences.demo-color = Önizlemede seçili sekmede bir renk dene
 # Clear sample colors
 preferences.demo-reset = Önizleme renklerini temizle
+
+# New group size
+groups.initial-size = Yeni grupların boyutu
+# Keep original window size
+groups.original = Özgün pencere boyutunu koru
+# Maximized
+groups.maximized = Ekranı kapla

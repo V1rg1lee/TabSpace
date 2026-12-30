@@ -2760,3 +2760,10 @@ zones.save = Salva disposizione
 preferences.demo-color = Prova un colore sulla scheda selezionata nell’anteprima
 # Clear sample colors
 preferences.demo-reset = Cancella i colori dell’anteprima
+
+# New group size
+groups.initial-size = Dimensioni dei nuovi gruppi
+# Keep original window size
+groups.original = Mantieni le dimensioni originali della finestra
+# Maximized
+groups.maximized = Ingrandisci

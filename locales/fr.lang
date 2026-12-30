@@ -2760,3 +2760,10 @@ zones.save = Enregistrer la disposition
 preferences.demo-color = Essayer une couleur sur l’onglet sélectionné dans l’aperçu
 # Clear sample colors
 preferences.demo-reset = Effacer les couleurs de l’aperçu
+
+# New group size
+groups.initial-size = Taille des nouveaux groupes
+# Keep original window size
+groups.original = Conserver la taille d’origine de la fenêtre
+# Maximized
+groups.maximized = Agrandir

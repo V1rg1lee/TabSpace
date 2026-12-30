@@ -2760,3 +2760,10 @@ zones.save = Anordnung speichern
 preferences.demo-color = Farbe am ausgewählten Tab in der Vorschau ausprobieren
 # Clear sample colors
 preferences.demo-reset = Vorschaufarben zurücksetzen
+
+# New group size
+groups.initial-size = Größe neuer Gruppen
+# Keep original window size
+groups.original = Ursprüngliche Fenstergröße beibehalten
+# Maximized
+groups.maximized = Maximiert

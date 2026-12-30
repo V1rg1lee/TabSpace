@@ -428,6 +428,27 @@ impl App {
         if m == WM_LBUTTONDOWN && (pick.is_some() || !matches!(hit, Some(Hit::Tab(_) | Hit::Name))) {
             self.named = None;
         }
+        if matches!(m, WM_LBUTTONDOWN | WM_RBUTTONUP | WM_MBUTTONDOWN) {
+            let previous = self.empty_press.take();
+            if m == WM_LBUTTONDOWN && hit == Some(Hit::Empty) && pick.is_none() {
+                use windows_sys::Win32::UI::WindowsAndMessaging::{GetSystemMetrics, SM_CXDOUBLECLK, SM_CYDOUBLECLK};
+                // SAFETY: read-only system input settings.
+                let (delay, dx, dy) = unsafe {
+                    (GetDoubleClickTime(), GetSystemMetrics(SM_CXDOUBLECLK), GetSystemMetrics(SM_CYDOUBLECLK))
+                };
+                if previous.is_some_and(|(b, t, (px, py))| {
+                    b == bar
+                        && t.elapsed() < Duration::from_millis(delay.into())
+                        && (px - cx).abs() <= dx / 2
+                        && (py - cy).abs() <= dy / 2
+                }) {
+                    let ctx = self.context_of(self.groups[g].tabs.active());
+                    let ran = self.run(&Id::MaximizeGroup.into(), &ctx, Source::Menu);
+                    return self.after(ran);
+                }
+                self.empty_press = Some((bar, Instant::now(), (cx, cy)));
+            }
+        }
         if m == WM_LBUTTONUP
             && let Some((id, key)) = self.caption_press.take()
         {

@@ -2797,3 +2797,10 @@ zones.save = Zapisz układ
 preferences.demo-color = Wypróbuj kolor na karcie wybranej w podglądzie
 # Clear sample colors
 preferences.demo-reset = Wyczyść kolory podglądu
+
+# New group size
+groups.initial-size = Rozmiar nowych grup
+# Keep original window size
+groups.original = Zachowaj pierwotny rozmiar okna
+# Maximized
+groups.maximized = Maksymalizuj

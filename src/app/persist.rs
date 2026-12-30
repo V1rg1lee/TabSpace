@@ -57,7 +57,7 @@ impl App {
         if let Some(a) = self.waiting.iter().find(|a| a.gid == Some(g.id)) {
             slots.extend(a.missing());
         }
-        // A maximized group will come back to its previous size.
+        // Store the normal rectangle even while the work area is filled.
         SavedGroup {
             key: g.key,
             name: g.name.clone(),
@@ -70,6 +70,7 @@ impl App {
                 .map(|d| session::Space { id: d.id, name: d.name.clone() }),
             active: g.tabs.active_index(),
             frame: g.maximized.map_or(g.frame, |m| m.before),
+            maximized: g.maximized.is_some(),
             split: g.split.as_ref().and_then(|s| s.map(|w| slots.iter().position(|o| o.handle == w.0))),
             slots,
         }
@@ -144,9 +145,9 @@ impl App {
         let wins: Vec<Win> = a.members().into_iter().map(Win).filter(|w| w.is_application_somewhere()).collect();
         if a.gid.is_none() && wins.len() > 1 {
             let (active, frame) = (a.active().map(Win), a.frame());
-            let SavedGroup { key, name, space, look, .. } = a.saved().clone();
+            let SavedGroup { key, name, space, look, maximized, .. } = a.saved().clone();
             let frame = bring_into(frame, Monitor::at_rect(frame).work);
-            let gid = self.form(&wins, active, Some(frame), look);
+            let gid = self.form(&wins, active, groups::InitialFrame::Placed(frame, maximized), look);
             if let Some(g) = gid.and_then(|id| self.index(id)) {
                 self.groups[g].name = name;
                 if key != 0 {

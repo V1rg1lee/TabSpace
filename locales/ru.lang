@@ -2797,3 +2797,10 @@ zones.save = Сохранить раскладку
 preferences.demo-color = Попробовать цвет на выбранной вкладке в примере
 # Clear sample colors
 preferences.demo-reset = Сбросить цвета в примере
+
+# New group size
+groups.initial-size = Размер новых групп
+# Keep original window size
+groups.original = Сохранять исходный размер окна
+# Maximized
+groups.maximized = Разворачивать

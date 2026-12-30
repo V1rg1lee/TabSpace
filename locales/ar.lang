@@ -2908,3 +2908,10 @@ zones.save = حفظ التخطيط
 preferences.demo-color = تجربة لون على علامة التبويب المحددة في المعاينة
 # Clear sample colors
 preferences.demo-reset = مسح ألوان المعاينة
+
+# New group size
+groups.initial-size = حجم المجموعات الجديدة
+# Keep original window size
+groups.original = الاحتفاظ بحجم النافذة الأصلي
+# Maximized
+groups.maximized = تكبير

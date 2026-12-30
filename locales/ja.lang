@@ -2723,3 +2723,10 @@ zones.save = レイアウトを保存
 preferences.demo-color = プレビューで選択したタブの色を試す
 # Clear sample colors
 preferences.demo-reset = プレビューの色をクリア
+
+# New group size
+groups.initial-size = 新しいグループのサイズ
+# Keep original window size
+groups.original = 元のウィンドウ サイズを維持
+# Maximized
+groups.maximized = 最大化

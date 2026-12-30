@@ -501,6 +501,8 @@ app groups.already-there 8d2135d7ea87204b
 app groups.applications-and-more 0238043a3698dec8
 app groups.bar-not-hidden 1a2fa1a26bce7eb6
 app groups.gone e75f4ea78e526711
+app groups.initial-size 2fd88b765fefae62
+app groups.maximized 54f7c82c243185d4
 app groups.moving 227a640c4955b463
 app groups.named-not-open b59b0607405c0a30
 app groups.no-other 9a5c0d7d86b25cbb
@@ -509,6 +511,7 @@ app groups.none 94b9b0ac43088630
 app groups.none-dissolved e8789a2bc23857c8
 app groups.not-in-one f3f49e6144c31455
 app groups.not-open c6fde46c521042f9
+app groups.original dc5f59cd11a22439
 app groups.other-space 286ab5bf8f78730e
 app groups.same 30da24c2e15c3d73
 app groups.several-named d9f30b128107d6d5

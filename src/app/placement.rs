@@ -22,6 +22,19 @@ enum Response {
     Verify,
 }
 
+fn native_owner(max: Option<Maximized>, w: Win) -> bool {
+    max.and_then(|m| m.owner) == Some(w)
+}
+
+#[test]
+fn only_the_native_owner_is_expected_to_be_zoomed() {
+    let normal = Rect::new(50, 80, 900, 760);
+    let state = Some(Maximized { before: normal, owner: Some(Win(1)) });
+    for tab in [Win(1), Win(2), Win(3), Win(1)] {
+        assert_eq!(native_owner(state, tab), tab == Win(1));
+        assert!(!native_owner(Some(Maximized { before: normal, owner: None }), tab));
+    }
+}
 impl Activation {
     fn response(self, now: Instant, slot: Rect, reported: Rect, verifying: bool, native_change: bool) -> Response {
         if native_change || now.duration_since(self.since) >= STALE * 2 {
@@ -57,7 +70,7 @@ impl App {
             self.groups[g].activation = None;
             return false;
         }
-        let owner = gr.maximized.and_then(|m| m.owner) == Some(active);
+        let owner = native_owner(gr.maximized, active);
         // Keep native maximize/restore and Windows snap transitions authoritative.
         let changed = active.zoomed() != owner || (!a.arranged && active.arranged()) || win::windows_key_down();
         match a.response(Instant::now(), gr.slot(active), v, gr.settling, changed) {
@@ -266,7 +279,7 @@ impl App {
         if gr.minimized {
             return;
         }
-        if active.zoomed() && max.is_none() {
+        if active.zoomed() && !native_owner(max, active) {
             gr.unzooming = Some(active);
         }
         let lead = gr.parked.take();
@@ -286,7 +299,7 @@ impl App {
                 continue;
             }
             // Only the window that maximized the group may stay so.
-            if w.zoomed() && (max.and_then(|m| m.owner) != Some(w) || gr.unzooming == Some(w)) {
+            if w.zoomed() && (!native_owner(max, w) || gr.unzooming == Some(w)) {
                 self.reg.unzoom(w);
                 continue;
             }

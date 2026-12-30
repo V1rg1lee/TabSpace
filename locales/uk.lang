@@ -2797,3 +2797,10 @@ zones.save = Зберегти макет
 preferences.demo-color = Спробувати колір на вибраній вкладці в зразку
 # Clear sample colors
 preferences.demo-reset = Скинути кольори зразка
+
+# New group size
+groups.initial-size = Розмір нових груп
+# Keep original window size
+groups.original = Зберігати початковий розмір вікна
+# Maximized
+groups.maximized = Розгортати

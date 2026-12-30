@@ -2723,3 +2723,10 @@ zones.save = บันทึกเค้าโครง
 preferences.demo-color = ลองใช้สีกับแท็บที่เลือกในตัวอย่าง
 # Clear sample colors
 preferences.demo-reset = ล้างสีในตัวอย่าง
+
+# New group size
+groups.initial-size = ขนาดกลุ่มใหม่
+# Keep original window size
+groups.original = คงขนาดหน้าต่างเดิม
+# Maximized
+groups.maximized = ขยายใหญ่สุด

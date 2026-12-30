@@ -4,6 +4,15 @@
 Test equipment: Windows 11 Home 26300. Up to 0.5.1, screens of 1920×1080 and 3440×1440, both at 96 dpi (the second one through DisplayLink); since 0.5.2, 1920×1080 at 120 dpi
 and 1280×1024 at 96 dpi.
 
+## Issue 38 — manual checks pending
+
+Not verified on a live desktop. In a disposable Windows account or VM, group two fresh File Explorer windows and a test editor.
+Stretch the group to the work area by its borders. Switch tabs rapidly and via Alt+Tab, then wait for late placement events.
+Repeat after native maximize, restore, a custom snap, a split and a move between monitors at different scales.
+Check bar access and restoration with the taskbar visible and with auto-hide. Test each configuration separately.
+Restore a saved normal workspace with the new-group default set to maximized, then reverse both settings.
+Check session recovery separately from the crash guard, which restores individual application windows.
+
 ## Applications
 
 | Application | State | Peculiarities |

@@ -2760,3 +2760,10 @@ zones.save = Guardar distribución
 preferences.demo-color = Probar un color en la pestaña seleccionada de la vista previa
 # Clear sample colors
 preferences.demo-reset = Borrar los colores de la vista previa
+
+# New group size
+groups.initial-size = Tamaño de los grupos nuevos
+# Keep original window size
+groups.original = Conservar el tamaño original de la ventana
+# Maximized
+groups.maximized = Maximizar

@@ -2760,3 +2760,10 @@ zones.save = Salvar layout
 preferences.demo-color = Testar uma cor na guia selecionada da prévia
 # Clear sample colors
 preferences.demo-reset = Limpar as cores da prévia
+
+# New group size
+groups.initial-size = Tamanho dos novos grupos
+# Keep original window size
+groups.original = Manter o tamanho original da janela
+# Maximized
+groups.maximized = Maximizar

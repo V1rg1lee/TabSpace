@@ -168,6 +168,7 @@ pub struct Settings {
     pub close_button: CloseButton,
     pub group_close: bool,
     pub native_snap: bool,
+    pub maximize_new: bool,
     pub layouts: Vec<super::zones::Layout>,
     pub regroup: Regroup,
     pub hotkeys: bool,
@@ -232,6 +233,7 @@ impl Default for Settings {
             close_button: CloseButton::default(),
             group_close: true,
             native_snap: true,
+            maximize_new: false,
             layouts: Vec::new(),
             regroup: Regroup::default(),
             hotkeys: true,
@@ -282,6 +284,7 @@ const AIMED: [(&str, Aimed); 3] =
     [("pointer", Aimed::Pointer), ("active-window", Aimed::Active), ("main", Aimed::Main)];
 const TAKEN: [(&str, bool); 2] = [("all", true), ("chosen", false)];
 const SCREENS_USED: [(&str, Screens); 2] = [("all", Screens::All), ("main", Screens::Main)];
+const GROUP_SIZES: [(&str, bool); 2] = [("original", false), ("maximized", true)];
 const SNAP_PICKERS: [(&str, bool); 2] = [("windows", true), ("tabspace", false)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
 const REACH: [(&str, bool); 2] = [("all", true), ("current", false)];
@@ -368,6 +371,7 @@ impl Settings {
                 "snap-layout" if s.layouts.len() < super::zones::MAX_LAYOUTS => {
                     super::zones::Layout::parse(word).map(|layout| s.layouts.push(layout)).is_some()
                 }
+                "new-group-size" => read(&GROUP_SIZES, word, &mut s.maximize_new),
                 "snap-picker" => read(&SNAP_PICKERS, word, &mut s.native_snap),
                 "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
                 "tab-keys" => {
@@ -458,6 +462,7 @@ impl Settings {
              # bar-width of the bars on the left or on the right, from 120 to 400\nbar-width = {}\n\
              # close-button on the tabs: active (and under the pointer), hover, never\nclose-button = {}\n\
              group-close-button = {}\n\
+             # new-group-size: original, maximized\nnew-group-size = {}\n\
              # snap-picker on maximize hover: windows, tabspace\nsnap-picker = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\
@@ -502,6 +507,7 @@ impl Settings {
             self.column,
             name(&CLOSE_BUTTONS, &self.close_button),
             name(&SWITCH, &self.group_close),
+            name(&GROUP_SIZES, &self.maximize_new),
             name(&SNAP_PICKERS, &self.native_snap),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
@@ -889,6 +895,19 @@ mod tests {
         assert_eq!(s.layouts.len(), 2);
         assert_eq!(Settings::parse(&s.to_text()), s);
     }
+    #[test]
+    fn group_size_and_custom_maximize_shortcut_round_trip() {
+        assert!(!Settings::parse("").maximize_new);
+        assert!(!Settings::parse("new-group-size = unknown").maximize_new);
+        for (word, maximize) in GROUP_SIZES {
+            let settings =
+                Settings::parse(&format!("new-group-size = {word}\nbind = Ctrl+Alt+F9 windows.toggle-maximized\n"));
+            assert_eq!(settings.maximize_new, maximize);
+            assert!(settings.shortcut(Id::MaximizeGroup).is_some());
+            assert_eq!(Settings::parse(&settings.to_text()), settings);
+        }
+    }
+
     #[test]
     fn shift_reverses_the_saved_snap_picker() {
         assert!(Settings::parse("").native_snap);

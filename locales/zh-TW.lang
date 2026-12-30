@@ -2723,3 +2723,10 @@ zones.save = 儲存版面配置
 preferences.demo-color = 在預覽中為選取的分頁試用色彩
 # Clear sample colors
 preferences.demo-reset = 清除預覽中的色彩
+
+# New group size
+groups.initial-size = 新群組的大小
+# Keep original window size
+groups.original = 保留視窗原始大小
+# Maximized
+groups.maximized = 最大化

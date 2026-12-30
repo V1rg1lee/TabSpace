@@ -34,6 +34,7 @@ pub(super) enum Change {
     Recent(bool),
     Forget,
     GroupClose(bool),
+    NewSize(bool),
     NativeSnap(bool),
     DemoColor,
     ResetDemo,
@@ -103,6 +104,9 @@ fn destinations() -> Vec<Destination> {
             "\u{e8fd}",
             tr!("category.groups"),
             vec![
+                tr!("groups.initial-size"),
+                tr!("groups.original"),
+                tr!("groups.maximized"),
                 tr!("menu.regroup"),
                 tr!("menu.wrap"),
                 tr!("menu.follow-group"),
@@ -266,6 +270,10 @@ impl App {
                 self.theme_buttons(s);
             }
             Section::Grouping => {
+                s.head(tr!("groups.initial-size"));
+                let size =
+                    |on, label| (label, Sample::Plain, set.maximize_new == on, Act::Preference(Change::NewSize(on)));
+                s.cards(vec![size(false, tr!("groups.original")), size(true, tr!("groups.maximized"))]);
                 s.head(tr!("menu.regroup"));
                 let regroup = |r, label| (label, Sample::Plain, set.regroup == r, option(Choice::Regroup(r)));
                 s.cards(vec![
@@ -390,6 +398,7 @@ impl App {
             }
             Change::Recent(on) => self.set(|s| s.recent = on),
             Change::Forget => self.forget_recent(),
+            Change::NewSize(on) => self.set(|s| s.maximize_new = on),
             Change::GroupClose(on) => self.set(|s| s.group_close = on),
             Change::Palette(p) => self.set(|s| s.palette = p),
             Change::DemoColor => {

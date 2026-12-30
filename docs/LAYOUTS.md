@@ -68,6 +68,14 @@ if the group has none. In Mission Control and in the switcher, each pane has its
 
 ## Sizes
 
+**Settings > Groups > New group size** applies only to new groups. **Keep original window size** is the default.
+**Maximized** fills the monitor work area, including room for the tab bar. TabSpace leaves taskbar visibility to Windows.
+The setting is `new-group-size = original` or `new-group-size = maximized`. An explicit drop, a saved session or a workspace uses its own geometry.
+The session stores the maximized flag separately from the normal bounds. Older sessions without that flag open at normal size.
+
+A hand-resized group remains a normal group, even when it fills the work area. A snap places the group in a cell.
+Double-click an empty part of the bar to maximize or restore the group. Application full screen (for example F11) is separate.
+
 - The proportions belong to the group, not to the screen: they stay when it is resized, moved to another screen or maximized.
 - An application says how small it accepts to be. A separator stops there, and never under 160 logical pixels.
 - If the chosen tabs do not fit in the group, the group grows. If the screen is too small, nothing changes and TabSpace says which size

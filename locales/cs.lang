@@ -2797,3 +2797,10 @@ zones.save = Uložit rozložení
 preferences.demo-color = Vyzkoušet barvu na vybrané kartě v náhledu
 # Clear sample colors
 preferences.demo-reset = Vymazat barvy náhledu
+
+# New group size
+groups.initial-size = Velikost nových skupin
+# Keep original window size
+groups.original = Zachovat původní velikost okna
+# Maximized
+groups.maximized = Maximalizovat

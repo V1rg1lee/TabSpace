@@ -568,6 +568,7 @@ struct App {
     draft: Option<Draft>,
     /// Bar whose name was last pressed, and when: two presses in a row rename the group.
     named: Option<(Win, Instant)>,
+    empty_press: Option<(Win, Instant, (i32, i32))>,
     pending: Option<(Win, Instant)>,
     /// Last window known to be in front.
     front: Win,
@@ -1457,6 +1458,7 @@ pub fn run() {
         undo: Vec::new(),
         draft: None,
         named: None,
+        empty_press: None,
         pending: None,
         front: win::foreground(),
         closing: None,

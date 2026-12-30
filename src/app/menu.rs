@@ -159,6 +159,7 @@ pub(super) fn glyph(item: &Item) -> Option<&'static str> {
             Id::Workspaces => "\u{e8b7}",
             Id::Reform => "\u{e7a7}",
             Id::Quit => "\u{e7e8}",
+            Id::MaximizeGroup => "\u{e922}",
             Id::RenameTab | Id::RenameGroup => "\u{e70f}",
             Id::SplitAcross | Id::SplitDown | Id::RotatePanes => "\u{e89f}",
             Id::SwapPanes => "\u{e8ab}",
@@ -564,6 +565,7 @@ impl App {
         }
         items.extend([
             Item::Line,
+            run(Id::MaximizeGroup, Id::MaximizeGroup.get().title()),
             run(Id::RenameGroup, if gr.name.is_empty() { tr!("menu.group.name") } else { tr!("menu.group.rename") }),
             run(Id::AddWindows, tr!("menu.group.add-windows")),
             sub(tr!("menu.group.open-in"), self.opening_items(g)),

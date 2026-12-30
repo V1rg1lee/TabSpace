@@ -2723,3 +2723,10 @@ zones.save = Lưu bố cục
 preferences.demo-color = Thử màu trên thẻ đã chọn trong bản xem trước
 # Clear sample colors
 preferences.demo-reset = Xóa màu trong bản xem trước
+
+# New group size
+groups.initial-size = Kích thước nhóm mới
+# Keep original window size
+groups.original = Giữ kích thước cửa sổ ban đầu
+# Maximized
+groups.maximized = Phóng to

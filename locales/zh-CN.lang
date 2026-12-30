@@ -2723,3 +2723,10 @@ zones.save = 保存布局
 preferences.demo-color = 在预览中为选中的标签页试用颜色
 # Clear sample colors
 preferences.demo-reset = 清除预览中的颜色
+
+# New group size
+groups.initial-size = 新窗口组的大小
+# Keep original window size
+groups.original = 保持窗口原始大小
+# Maximized
+groups.maximized = 最大化

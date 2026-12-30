@@ -61,6 +61,7 @@ pub struct SavedGroup {
     pub space: Option<Space>,
     pub active: usize,
     pub frame: Rect,
+    pub maximized: bool,
     /// Tabs shown at once, by their place in `slots`. `None`: only the active one, as in the versions before 0.5.4.
     pub split: Option<Split<usize>>,
     pub slots: Vec<Slot>,
@@ -74,6 +75,9 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
         let f = g.frame;
         s += &format!("g\t{}\t{}\t{}\t{}\t{}\n", g.active, f.l, f.t, f.r, f.b);
         // Lines of their own: older versions ignore them.
+        if g.maximized {
+            s += "z\t1\n";
+        }
         if g.key != 0 {
             s += &format!("k\t{:x}\n", g.key);
         }
@@ -130,9 +134,15 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
                     space: None,
                     active: active.parse().unwrap_or(0),
                     frame,
+                    maximized: false,
                     split: None,
                     slots: Vec::new(),
                 });
+            }
+            ["z", "1"] => {
+                if let Some(g) = out.last_mut() {
+                    g.maximized = true;
+                }
             }
             ["k", key] => {
                 if let (Some(g), Ok(key)) = (out.last_mut(), u64::from_str_radix(key, 16)) {
@@ -300,6 +310,7 @@ mod tests {
             space: None,
             active: 1,
             frame: Rect::new(-10, 20, 300, 400),
+            maximized: false,
             split: None,
             slots,
         }
@@ -455,6 +466,17 @@ mod tests {
         assert!(a.missing().is_empty() && a.active() == Some(2));
         a.remove(1);
         assert_eq!(a.members(), [2, 3]);
+    }
+
+    #[test]
+    fn restart_preserves_normal_bounds_of_maximized_split_groups() {
+        let mut g = group(vec![slot(1, "a.exe"), slot(2, "b.exe")]);
+        g.split = Split::read("row 0:3000 1:7000");
+        g.maximized = true;
+        let saved = to_text(std::slice::from_ref(&g));
+        assert_eq!(parse(&saved), [g.clone()]);
+        g.maximized = false;
+        assert_eq!(parse(&saved.replace("z\t1\n", "")), [g]);
     }
 
     #[test]

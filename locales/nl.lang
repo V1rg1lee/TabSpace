@@ -2760,3 +2760,10 @@ zones.save = Indeling opslaan
 preferences.demo-color = Een kleur uitproberen op het geselecteerde voorbeeldtabblad
 # Clear sample colors
 preferences.demo-reset = Voorbeeldkleuren wissen
+
+# New group size
+groups.initial-size = Grootte van nieuwe groepen
+# Keep original window size
+groups.original = Oorspronkelijke venstergrootte behouden
+# Maximized
+groups.maximized = Gemaximaliseerd

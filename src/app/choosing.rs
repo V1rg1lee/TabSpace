@@ -102,7 +102,7 @@ impl App {
         }
         // It looks like the one it comes from, but its name and its color say what that one is.
         let look = Look { tint: None, picture: None, ..self.groups[g].look.clone() };
-        self.regroup(wins, Some(lead), Some(frame), look)
+        self.regroup(wins, Some(lead), groups::InitialFrame::Placed(frame, false), look)
     }
 
     /// Several tabs let go away from any bar: a new group under the pointer, or the whole group if they are all there.
