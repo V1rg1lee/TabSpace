@@ -829,9 +829,12 @@ app panes.spoken.row 19e96235426ddd26
 app panes.visible-already 19ce18ae6ad9062f
 app picker.add.title 5070928d979debe8
 app picker.administrator dba4b92d0bb5672f
+app picker.all 661a957c7b6a1d0f
 app picker.excluded 2a08b170cbff14d8
 app picker.group 7eb7816b44f52247
 app picker.help 8eadf2dfc37008ab
+app picker.none 4d51acb2e6c3f7b2
+app picker.selected a5523f02042f3ca4
 app picker.title e5b2fd9e59c1eeb7
 app preferences.about b33cf2ef8c4003ef
 app preferences.advanced 02c5eb699f516cd5

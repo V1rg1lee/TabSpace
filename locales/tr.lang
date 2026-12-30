@@ -2767,3 +2767,10 @@ groups.initial-size = Yeni grupların boyutu
 groups.original = Özgün pencere boyutunu koru
 # Maximized
 groups.maximized = Ekranı kapla
+
+# Select all in list (Ctrl+A)
+picker.all = Tümünü seç (Ctrl+A)
+# Deselect all
+picker.none = Tüm seçimleri kaldır
+# Selected: {count}
+picker.selected = Seçilen: {count}

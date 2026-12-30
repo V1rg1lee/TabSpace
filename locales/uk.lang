@@ -2804,3 +2804,10 @@ groups.initial-size = Розмір нових груп
 groups.original = Зберігати початковий розмір вікна
 # Maximized
 groups.maximized = Розгортати
+
+# Select all in list (Ctrl+A)
+picker.all = Вибрати все (Ctrl+A)
+# Deselect all
+picker.none = Зняти виділення
+# Selected: {count}
+picker.selected = Вибрано: {count}

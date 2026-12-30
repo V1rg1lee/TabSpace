@@ -586,11 +586,21 @@ pub fn exclusive_full_screen() -> bool {
 
 /// True if the process has more rights than we do: Windows will not let us move its windows.
 pub fn is_elevated(pid: u32) -> bool {
+    restricted_integrity(pid, false)
+}
+
+/// Bulk selection must not include elevated peers even if TabSpace itself runs elevated.
+pub(crate) fn restricted_in_picker(pid: u32) -> bool {
+    restricted_integrity(pid, true)
+}
+
+fn restricted_integrity(pid: u32, deny_high: bool) -> bool {
+    const SECURITY_MANDATORY_HIGH_RID: u32 = 0x3000;
     // SAFETY: pseudo-handle of the current process, not to be closed.
     let mine = integrity(unsafe { GetCurrentProcess() });
     let theirs = open_process(pid).and_then(|h| integrity(h.0));
     match (mine, theirs) {
-        (Some(m), Some(t)) => t > m,
+        (Some(m), Some(t)) => t > m || (deny_high && t >= SECURITY_MANDATORY_HIGH_RID),
         _ => true,
     }
 }

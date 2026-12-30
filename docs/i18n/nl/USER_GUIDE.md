@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Gebruikershandleiding
 
 Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin met de [snelstartgids](QUICKSTART.md). Gaat er iets mis, lees dan [Herstel](RECOVERY.md).
@@ -8,7 +8,9 @@ Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin me
 | Actie | Resultaat |
 |---|---|
 | **`Ctrl+Alt+P`** | Open het [opdrachtpalet](#opdrachten-en-sneltoetsen) en typ wat je wilt doen of waar je naartoe wilt. |
-| `Ctrl+Alt+G` of klik op het pictogram | Kies welke vensters je wilt groeperen (pijltoetsen, Space, Enter, Escape). |
+| `Ctrl+Alt+G` | Kies welke vensters je wilt groeperen (pijltoetsen, Space, Enter, Escape).  |
+| `Ctrl+A` | Selecteer in de lijst alle vensters die je kunt groeperen, ook als je moet scrollen om ze te zien. Klik of druk op Space om een venster te deselecteren. |
+| Dubbelklik op een leeg deel van de tabbladbalk | Maximaliseer de groep of herstel de vorige grootte |
 | Klik op een tabblad, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Wissel van tabblad. |
 | Versleep een tabblad, `Ctrl+Alt+Shift+→` / `←` | Verplaats het binnen de balk. |
 | Zet een tabblad op **een andere balk** | Verplaats het naar die groep. |
@@ -112,6 +114,7 @@ Klik met de rechtermuisknop op het pictogram of bewerk `state\settings.txt`. Dit
 | `bar-hide` | `never`, `always` (wijs het dunne lijntje aan om de balk te tonen) | `never` |
 | `bar-width` | Breedte van de balk links of rechts, van 120 tot 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

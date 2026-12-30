@@ -2730,3 +2730,10 @@ groups.initial-size = 새 그룹 크기
 groups.original = 원래 창 크기 유지
 # Maximized
 groups.maximized = 최대화
+
+# Select all in list (Ctrl+A)
+picker.all = 모두 선택(Ctrl+A)
+# Deselect all
+picker.none = 모두 선택 취소
+# Selected: {count}
+picker.selected = 선택한 창: {count}개

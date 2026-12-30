@@ -2767,3 +2767,10 @@ groups.initial-size = नए समूहों का आकार
 groups.original = विंडो का मूल आकार बनाए रखें
 # Maximized
 groups.maximized = अधिकतम करें
+
+# Select all in list (Ctrl+A)
+picker.all = सभी चुनें (Ctrl+A)
+# Deselect all
+picker.none = सभी का चयन हटाएँ
+# Selected: {count}
+picker.selected = चुनी गई विंडो: {count}

@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # ユーザーガイド
 
 マウスやキーボードでできる操作と各種設定を紹介します。初めての方は[クイックスタート](QUICKSTART.md)、困ったときは[復旧手順](RECOVERY.md)をご覧ください。
@@ -8,7 +8,9 @@
 | 操作 | 動作 |
 |---|---|
 | **`Ctrl+Alt+P`** | [コマンドパレット](#コマンドとショートカット)を開きます。操作や移動先を入力してください |
-| `Ctrl+Alt+G` またはアイコンをクリック | まとめるウィンドウを選択（方向キー、Space、Enter、Escape） |
+| `Ctrl+Alt+G` | まとめるウィンドウを選択（方向キー、Space、Enter、Escape）  |
+| `Ctrl+A` | 一覧でグループ化できるウィンドウをすべて選択します。スクロールしないと見えない項目も含まれます。クリックまたは Space キーで個別に選択を解除できます。 |
+| タブ バーの空いている部分をダブルクリック | グループを最大化するか、元のサイズに戻す |
 | タブをクリック、`Ctrl+Alt+→` / `Ctrl+Alt+←` | タブを切り替え |
 | タブをドラッグ、`Ctrl+Alt+Shift+→` / `←` | タブバー内で移動 |
 | タブを**別のタブバー**にドロップ | そのグループに移動 |
@@ -112,6 +114,7 @@ TabSpace がデスクトップを作成、改名、切り替えるのはユー�
 | `bar-hide` | `never`、`always`（細い線にポインターを合わせるとタブバーを表示） | `never` |
 | `bar-width` | 左または右に置くタブバーの幅。120～400 | `200` |
 | `close-button` | `active`、`hover`、`never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

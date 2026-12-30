@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Uživatelská příručka
 
 Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek doporučujeme [Rychlý start](QUICKSTART.md). Při potížích přejděte na stránku [Obnovení](RECOVERY.md).
@@ -8,7 +8,9 @@ Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek do
 | Akce | Výsledek |
 |---|---|
 | **`Ctrl+Alt+P`** | [Paleta příkazů](#příkazy-a-zkratky). Napište, co chcete udělat nebo kam přejít. |
-| `Ctrl+Alt+G` nebo kliknutí na ikonu | Výběr oken do skupiny (šipky, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | Výběr oken do skupiny (šipky, Space, Enter, Escape)  |
+| `Ctrl+A` | Vybere všechna okna v seznamu, která lze seskupit, včetně těch, která uvidíte až po posunutí seznamu. Výběr jednotlivých oken zrušíte kliknutím nebo klávesou Space. |
+| Poklepejte na prázdné místo na panelu karet | Maximalizuje skupinu nebo obnoví její předchozí velikost |
 | Kliknutí na kartu, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Přepnutí karty |
 | Přetažení karty, `Ctrl+Alt+Shift+→` / `←` | Přesun karty po liště |
 | Přetažení karty na **jinou lištu** | Přesun do dané skupiny |
@@ -112,6 +114,7 @@ Klikněte na ikonu pravým tlačítkem nebo upravte soubor `state\settings.txt`,
 | `bar-hide` | `never`, `always` (najetím na tenkou čáru zobrazíte lištu) | `never` |
 | `bar-width` | Šířka lišty vlevo nebo vpravo, 120 až 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

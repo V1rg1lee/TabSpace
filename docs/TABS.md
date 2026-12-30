@@ -3,6 +3,16 @@
 Everything here works with the mouse from the bar, and most of it from the menu of a tab (right click). A new group is
 plain: what follows is there when you ask for it.
 
+## Select windows for a group
+
+Open the window picker with Ctrl+Alt+G for a new group or use **Add windows to the group…** for an existing group.
+**Select all in list** (Ctrl+A) selects every eligible row in the current list, including rows outside the
+scroll area. Windows filtered out of the list, excluded applications, elevated windows and TabSpace's own
+windows are never added by this action. Existing selections keep their order. New selections follow list order.
+
+Check the selected count, click a row or use the arrow keys and Space to change one selection.
+**Deselect all** clears the selection. Enter confirms and Escape cancels.
+
 ## Pinned tabs
 
 Right-click a tab, **Pin**. Pinned tabs stay together at the start of the bar and show only their icon; in a

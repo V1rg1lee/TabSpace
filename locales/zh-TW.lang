@@ -2730,3 +2730,10 @@ groups.initial-size = 新群組的大小
 groups.original = 保留視窗原始大小
 # Maximized
 groups.maximized = 最大化
+
+# Select all in list (Ctrl+A)
+picker.all = 全選 (Ctrl+A)
+# Deselect all
+picker.none = 取消全選
+# Selected: {count}
+picker.selected = 已選取：{count}

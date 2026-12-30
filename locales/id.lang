@@ -2730,3 +2730,10 @@ groups.initial-size = Ukuran grup baru
 groups.original = Pertahankan ukuran asli jendela
 # Maximized
 groups.maximized = Maksimalkan
+
+# Select all in list (Ctrl+A)
+picker.all = Pilih semua (Ctrl+A)
+# Deselect all
+picker.none = Batalkan semua pilihan
+# Selected: {count}
+picker.selected = Dipilih: {count}

@@ -2767,3 +2767,10 @@ groups.initial-size = Grootte van nieuwe groepen
 groups.original = Oorspronkelijke venstergrootte behouden
 # Maximized
 groups.maximized = Gemaximaliseerd
+
+# Select all in list (Ctrl+A)
+picker.all = Alles selecteren (Ctrl+A)
+# Deselect all
+picker.none = Selectie opheffen
+# Selected: {count}
+picker.selected = Geselecteerd: {count}

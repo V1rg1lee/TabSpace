@@ -803,6 +803,9 @@ close.question[other] = {n} windows will be asked to close. Each one may offer t
 
 # Choosing the windows of a group.
 picker.add.title = Add windows to the group
+picker.all = Select all in list (Ctrl+A)
+picker.none = Deselect all
+picker.selected = Selected: {count}
 picker.administrator = administrator: not supported
 picker.excluded = excluded application
 picker.group = Group ({count})

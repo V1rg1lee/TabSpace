@@ -7,7 +7,9 @@ Everything the mouse, the keyboard and the settings can do. To begin: [Quick sta
 | Action | Effect |
 |---|---|
 | **`Ctrl+Alt+P`** | [command palette](#commands-and-shortcuts): type what you want to do, or where to go |
-| `Ctrl+Alt+G`, or click the icon | choose the windows to gather (arrows, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | choose the windows to gather (arrows, Space, Enter, Escape)  |
+| `Ctrl+A` | In the picker, select every eligible window in the list, including rows outside the viewport. Click or press Space to deselect one. |
+| Double-click an empty part of the tab bar | Maximize the group or restore its previous size |
 | Click a tab, `Ctrl+Alt+→` / `Ctrl+Alt+←` | change tab |
 | Drag a tab, `Ctrl+Alt+Shift+→` / `←` | move it within the bar |
 | Drop a tab on **another bar** | move it to that group |
@@ -118,6 +120,7 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `bar-hide` | `never`, `always`: a thin line shows the bar under the pointer | `never` |
 | `bar-width` | width of the bars on the left or right, 120 to 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

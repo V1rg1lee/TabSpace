@@ -5,6 +5,8 @@
 - Keep group bounds during tab activation and recheck delayed window placements (#38).
 - Double-click empty tab bar space or use the tab menu to maximize or restore a group. Choose the size of new groups
   in Settings > Groups. Sessions remember maximization separately from normal bounds.
+- Select all eligible windows in the list with Ctrl+A, clear the selection or adjust individual rows when creating
+  a group or adding windows. The picker shows the selected count.
 
 - The notification area menu keeps eight everyday commands and shows extra actions only when available.
   Find configuration pages by their previous menu names in Settings search.

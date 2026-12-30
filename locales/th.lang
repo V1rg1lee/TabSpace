@@ -2730,3 +2730,10 @@ groups.initial-size = ขนาดกลุ่มใหม่
 groups.original = คงขนาดหน้าต่างเดิม
 # Maximized
 groups.maximized = ขยายใหญ่สุด
+
+# Select all in list (Ctrl+A)
+picker.all = เลือกทั้งหมด (Ctrl+A)
+# Deselect all
+picker.none = ยกเลิกการเลือกทั้งหมด
+# Selected: {count}
+picker.selected = เลือกแล้ว: {count}

@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Kullanım kılavuzu
 
 Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başlangıç](QUICKSTART.md), sorun yaşarsanız [Kurtarma](RECOVERY.md) bölümüne bakın.
@@ -8,7 +8,9 @@ Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başl
 | Eylem | Sonuç |
 |---|---|
 | **`Ctrl+Alt+P`** | [Komut paleti](#komutlar-ve-kısayollar). Yapmak istediğiniz işlemi veya gitmek istediğiniz yeri yazın |
-| `Ctrl+Alt+G` tuşlarına basın veya simgeye tıklayın | Gruplanacak pencereleri seçebilirsiniz (ok tuşları, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | Gruplanacak pencereleri seçebilirsiniz (ok tuşları, Space, Enter, Escape)  |
+| `Ctrl+A` | Listede gruplanabilen tüm pencereleri seçer. Görmek için kaydırmanız gereken pencereler de seçilir. Bir pencerenin seçimini kaldırmak için tıklayın veya Space tuşuna basın. |
+| Sekme çubuğunda boş bir yere çift tıklayın | Grup ekranı kaplar veya önceki boyutuna döner |
 | Sekmeye tıklayın veya `Ctrl+Alt+→` / `Ctrl+Alt+←` tuşlarına basın | Sekme değişir |
 | Sekmeyi sürükleyin veya `Ctrl+Alt+Shift+→` / `←` tuşlarına basın | Sekme çubukta yer değiştirir |
 | Sekmeyi **başka bir çubuğa** bırakın | Sekme o gruba taşınır |
@@ -112,6 +114,7 @@ Simgeye sağ tıklayın veya başlangıçta okunan `state\settings.txt` dosyası
 | `bar-hide` | `never`, `always` (işaretçiyi ince çizginin üzerine getirince çubuk görünür) | `never` |
 | `bar-width` | Sol veya sağ çubuğun genişliği, 120 ile 400 arası | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Manual do usuário
 
 Veja como usar o mouse, o teclado e as configurações. Para começar, consulte [Início rápido](QUICKSTART.md). Se algo der errado, veja [Recuperação](RECOVERY.md).
@@ -8,7 +8,9 @@ Veja como usar o mouse, o teclado e as configurações. Para começar, consulte 
 | Ação | Efeito |
 |---|---|
 | **`Ctrl+Alt+P`** | Abre a [paleta de comandos](#comandos-e-atalhos). Digite o que quer fazer ou para onde quer ir. |
-| `Ctrl+Alt+G` ou clique no ícone | Escolher as janelas para agrupar (setas, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | Escolher as janelas para agrupar (setas, Space, Enter, Escape)  |
+| `Ctrl+A` | Seleciona todas as janelas da lista que podem ser agrupadas, inclusive as que estão fora da área visível. Clique ou pressione Space para desmarcar uma janela. |
+| Clique duas vezes em uma área vazia da barra de guias | Maximiza o grupo ou restaura o tamanho anterior |
 | Clicar em uma guia, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Mudar de guia |
 | Arrastar uma guia, `Ctrl+Alt+Shift+→` / `←` | Movê-la dentro da barra |
 | Soltar uma guia em **outra barra** | Mover a guia para esse grupo |
@@ -112,6 +114,7 @@ Clique com o botão direito do mouse no ícone ou edite `state\settings.txt`. O 
 | `bar-hide` | `never`, `always` (passe o ponteiro sobre a linha fina para exibir a barra) | `never` |
 | `bar-width` | Largura das barras à esquerda ou à direita, de 120 a 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

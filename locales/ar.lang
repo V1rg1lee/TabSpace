@@ -2915,3 +2915,10 @@ groups.initial-size = حجم المجموعات الجديدة
 groups.original = الاحتفاظ بحجم النافذة الأصلي
 # Maximized
 groups.maximized = تكبير
+
+# Select all in list (Ctrl+A)
+picker.all = تحديد الكل (Ctrl+A)
+# Deselect all
+picker.none = إلغاء تحديد الكل
+# Selected: {count}
+picker.selected = عدد النوافذ المحددة: {count}

@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Hướng dẫn sử dụng
 
 Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Để bắt đầu, xem [Hướng dẫn nhanh](QUICKSTART.md). Nếu gặp sự cố, xem [Khôi phục](RECOVERY.md).
@@ -8,7 +8,9 @@ Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Đ�
 | Thao tác | Kết quả |
 |---|---|
 | **`Ctrl+Alt+P`** | Mở [bảng lệnh](#lệnh-và-phím-tắt). Gõ việc bạn muốn làm hoặc nơi bạn muốn đến |
-| Nhấn `Ctrl+Alt+G` hoặc bấm vào biểu tượng | Chọn các cửa sổ để nhóm lại bằng phím mũi tên, Space, Enter và Escape |
+| `Ctrl+Alt+G` | Chọn các cửa sổ để nhóm lại bằng phím mũi tên, Space, Enter và Escape  |
+| `Ctrl+A` | Chọn tất cả cửa sổ có thể nhóm trong danh sách, kể cả những cửa sổ phải cuộn mới thấy. Bấm hoặc nhấn Space để bỏ chọn từng cửa sổ. |
+| Bấm đúp vào chỗ trống trên thanh thẻ | Phóng to nhóm hoặc khôi phục kích thước trước đó |
 | Bấm vào thẻ hoặc nhấn `Ctrl+Alt+→` / `Ctrl+Alt+←` | Chuyển thẻ |
 | Kéo thẻ hoặc nhấn `Ctrl+Alt+Shift+→` / `←` | Di chuyển thẻ dọc theo thanh thẻ |
 | Thả thẻ lên **thanh thẻ khác** | Chuyển thẻ vào nhóm đó |
@@ -112,6 +114,7 @@ Bấm chuột phải vào biểu tượng hoặc chỉnh sửa tệp `state\sett
 | `bar-hide` | `never`, `always` (trỏ vào đường mảnh để hiện thanh thẻ) | `never` |
 | `bar-width` | Chiều rộng thanh thẻ bên trái hoặc phải, từ 120 đến 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

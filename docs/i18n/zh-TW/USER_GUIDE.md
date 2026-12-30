@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # 使用手冊
 
 這裡介紹滑鼠、鍵盤和各項設定的用法。初次使用，請先看[快速入門](QUICKSTART.md)。遇到問題，請參閱[復原](RECOVERY.md)。
@@ -8,7 +8,9 @@
 | 操作 | 效果 |
 |---|---|
 | **`Ctrl+Alt+P`** | 開啟[命令選擇區](#命令與快速鍵)，輸入要執行的動作或要前往的位置 |
-| 按 `Ctrl+Alt+G` 或按一下圖示 | 選擇要組成群組的視窗（方向鍵、Space、Enter、Escape） |
+| `Ctrl+Alt+G` | 選擇要組成群組的視窗（方向鍵、Space、Enter、Escape）  |
+| `Ctrl+A` | 在選擇器中選取清單內所有可加入群組的視窗，包括必須捲動才能看到的視窗。按一下或按 Space 鍵可取消選取個別視窗。 |
+| 按兩下分頁列的空白處 | 將群組最大化或還原至先前的大小 |
 | 按一下分頁，或按 `Ctrl+Alt+→` / `Ctrl+Alt+←` | 切換分頁 |
 | 拖曳分頁，或按 `Ctrl+Alt+Shift+→` / `←` | 在分頁列中移動分頁 |
 | 將分頁拖放到**另一個分頁列** | 移至該群組 |
@@ -112,6 +114,7 @@ Mission Control 會在指標所在的螢幕上開啟，關閉後就會停止運�
 | `bar-hide` | `never`、`always`（將指標移到細線上即可顯示分頁列） | `never` |
 | `bar-width` | 左側或右側分頁列的寬度，範圍為 120 至 400 | `200` |
 | `close-button` | `active`、`hover`、`never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

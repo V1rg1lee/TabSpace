@@ -2730,3 +2730,10 @@ groups.initial-size = Kích thước nhóm mới
 groups.original = Giữ kích thước cửa sổ ban đầu
 # Maximized
 groups.maximized = Phóng to
+
+# Select all in list (Ctrl+A)
+picker.all = Chọn tất cả (Ctrl+A)
+# Deselect all
+picker.none = Bỏ chọn tất cả
+# Selected: {count}
+picker.selected = Đã chọn: {count}

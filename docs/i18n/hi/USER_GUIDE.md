@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # उपयोगकर्ता गाइड
 
 माउस, कीबोर्ड और सेटिंग्स से जो कुछ किया जा सकता है, सब यहाँ है। शुरुआत के लिए: [झटपट शुरुआत](QUICKSTART.md)। कुछ गड़बड़ हो तो: [रिकवरी](RECOVERY.md)।
@@ -8,7 +8,9 @@
 | कार्रवाई | असर |
 |---|---|
 | **`Ctrl+Alt+P`** | [कमांड पैलेट](#कमांड-और-शॉर्टकट): लिखें कि क्या करना है या कहाँ जाना है |
-| `Ctrl+Alt+G`, या आइकन पर क्लिक | एक साथ रखने के लिए विंडो चुनें (तीर, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | एक साथ रखने के लिए विंडो चुनें (तीर, Space, Enter, Escape)  |
+| `Ctrl+A` | सूची में मौजूद सभी विंडो चुनें जिन्हें समूह में जोड़ा जा सकता है। इनमें वे विंडो भी शामिल हैं जिन्हें देखने के लिए स्क्रॉल करना पड़ता है। किसी विंडो का चयन हटाने के लिए क्लिक करें या Space दबाएँ। |
+| टैब बार की खाली जगह पर डबल-क्लिक करें | समूह को अधिकतम करें या उसका पिछला आकार बहाल करें |
 | टैब पर क्लिक, `Ctrl+Alt+→` / `Ctrl+Alt+←` | टैब बदलें |
 | टैब खींचें, `Ctrl+Alt+Shift+→` / `←` | टैब को टैब बार के भीतर खिसकाएँ |
 | टैब को **दूसरे टैब बार** पर छोड़ें | उसे उस समूह में ले जाएँ |
@@ -119,6 +121,7 @@ TabSpace आपके कहने पर ही डेस्कटॉप बन
 | `bar-hide` | `never`, `always`: एक पतली रेखा पर पॉइंटर ले जाने से टैब बार दिखता है | `never` |
 | `bar-width` | बाईं या दाईं ओर के टैब बार की चौड़ाई, 120 से 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

@@ -2804,3 +2804,10 @@ groups.initial-size = Velikost nových skupin
 groups.original = Zachovat původní velikost okna
 # Maximized
 groups.maximized = Maximalizovat
+
+# Select all in list (Ctrl+A)
+picker.all = Vybrat vše (Ctrl+A)
+# Deselect all
+picker.none = Zrušit výběr
+# Selected: {count}
+picker.selected = Vybráno: {count}
