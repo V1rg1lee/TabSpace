@@ -41,6 +41,7 @@ mod picker;
 mod picture;
 mod placement;
 mod pointing;
+mod preferences;
 mod profiles;
 mod registry;
 mod rename;
@@ -53,6 +54,7 @@ mod space;
 mod steer;
 mod switcher;
 mod watch;
+mod widgets;
 
 use crate::model::alt_tab::Tell;
 use crate::model::bar::{BarLayout, BarSize, Edge, Hiding, Side, Stance};
@@ -590,7 +592,11 @@ fn dispatch(ev: Event) {
             None
         });
         let Some((menu, items, at, control, theme)) = menu else { return };
-        let choice = menu::open(&items, at, control, theme);
+        let choice = if let Menu::Swatch(owner, initial) = menu {
+            menu::pick_color(owner, initial).map(|t| Choice::Tint(menu::TintTarget::Application, Some(t)))
+        } else {
+            menu::open(&items, at, control, theme)
+        };
         QUEUE.with(|q| q.borrow_mut().push_back(Event::Chosen(menu, choice)));
     }
 }
@@ -933,7 +939,7 @@ impl App {
             Event::Command(c) => self.command(&c),
             Event::Asked(text, from) => return self.asked(&text, from),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
-            Event::Tray(m) if m == WM_LBUTTONUP => self.open_picker(None, &[]),
+            Event::Tray(m) if m == WM_LBUTTONUP => self.open_preferences(),
             Event::Tray(_) | Event::Nothing => {}
             Event::TaskbarCreated => {
                 self.tray(NIM_ADD);
@@ -982,6 +988,7 @@ impl App {
                 let theme = Theme::current(self.settings.theme);
                 if theme != self.theme {
                     self.theme = theme;
+                    self.refresh_manager();
                     (0..self.groups.len()).for_each(|g| self.render(g));
                 }
                 // The work area may have changed (taskbar, screen).
@@ -992,7 +999,16 @@ impl App {
             Event::Palette(m, w, x, y) => return self.on_palette(m, w, x, y),
             Event::Switcher(m, w, x, y) => self.on_switcher(m, w, x, y),
             Event::AltTab(t) => self.on_alt_tab(t),
-            Event::Manager(m, w, x, y) => self.on_manager(m, w, x, y),
+            Event::Manager(m, w, x, y) => {
+                self.on_manager(m, w, x, y);
+                if !self.menu_open
+                    && let Some(manager) = &self.manager
+                    && let Some(app) = &manager.color_request
+                {
+                    let rgb = self.settings.app_tint(app).map_or(self.theme.accent, |t| t.rgb(self.theme.is_dark()));
+                    return Some(Menu::Swatch(manager.win, rgb));
+                }
+            }
             Event::Overview(m, w, at) => return self.on_overview(m, w, at),
             Event::Around(ev, w) => self.around(ev, w),
             Event::Full(w) => self.full_moved(w),

@@ -576,10 +576,8 @@ impl App {
             Id::ForgetRecent => self.forget_recent(),
             Id::ScreenSpaces => self.open_manager(Page::Screens),
             Id::Integration => self.open_manager(Page::Integration),
-            Id::Language => {
-                self.languages = language_page::offered();
-                self.open_manager(Page::Language);
-            }
+            Id::Preferences => self.open_preferences(),
+            Id::Language => self.open_manager(Page::Language),
             Id::ToggleTaskbar => {
                 self.set(|s| s.taskbar = !s.taskbar);
                 self.refresh_manager();

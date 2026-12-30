@@ -172,6 +172,7 @@ This part is written from the program itself, and a test fails when it is out of
 | Command | What it does | Given | Needs | Keys |
 |---|---|---|---|---|
 | `settings.screen-spaces` | Spaces of the screens. What belongs to them, and which screen the commands are for |  |  |  |
+| `settings.open` | Open settings. Opens TabSpace settings |  |  |  |
 | `settings.shortcuts` | Keyboard shortcuts. Lists every command with its shortcut, and changes them |  |  |  |
 | `settings.inputs` | Corners, edges and gestures. Chooses what the mouse can start |  |  |  |
 | `settings.pause-inputs` | Pause or resume corners, edges and gestures. They do nothing until you resume them, or restart TabSpace |  |  |  |

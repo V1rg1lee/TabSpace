@@ -255,7 +255,7 @@ fn keyed() -> impl Iterator<Item = (&'static Command, &'static str)> {
 }
 
 /// Name of an executable in lower case, from a full path or a simple name.
-fn exe_name(path: &str) -> String {
+pub(crate) fn exe_name(path: &str) -> String {
     path.rsplit(['\\', '/']).next().unwrap_or(path).trim().to_lowercase()
 }
 
@@ -650,6 +650,9 @@ impl Settings {
         }
     }
 
+    pub fn colored_apps(&self) -> impl Iterator<Item = &str> {
+        self.tints.iter().map(|(app, _)| app.as_str())
+    }
     pub fn app_tint(&self, path: &str) -> Option<Tint> {
         if self.tints.is_empty() {
             return None;

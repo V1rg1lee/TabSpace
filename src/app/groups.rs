@@ -680,7 +680,11 @@ impl App {
     /// Excludes an application: its windows leave their groups and will not come back.
     pub(super) fn exclude(&mut self, w: Win) {
         let Some(exe) = self.reg.get(w).map(|m| m.exe.clone()) else { return };
-        self.settings.exclude(&exe);
+        self.exclude_application(&exe);
+    }
+
+    pub(super) fn exclude_application(&mut self, exe: &str) {
+        self.settings.exclude(exe);
         self.save_settings();
         let theirs: Vec<Win> = self
             .groups

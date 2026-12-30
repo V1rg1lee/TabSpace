@@ -20,6 +20,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Menu {
     Tray,
+    Swatch(Win, u32),
     Tab(u32, Win),
     /// The same, opened by the keyboard: beside the tab, not at the pointer.
     TabKeys(u32, Win),
@@ -237,6 +238,7 @@ impl App {
     pub(super) fn menu_items(&self, menu: Menu) -> Vec<Item> {
         match menu {
             Menu::Tray => self.tray_items(),
+            Menu::Swatch(..) => Vec::new(),
             Menu::Tab(gid, w) | Menu::TabKeys(gid, w) | Menu::Mission(gid, w) => {
                 self.index(gid).map_or_else(Vec::new, |g| self.tab_items(g, w))
             }
@@ -279,6 +281,7 @@ impl App {
             Item::Do(Choice::Run(id.into()), keys.map_or_else(|| text.to_owned(), |k| format!("{text}\t{k}")))
         };
         let mut items = vec![
+            with_keys(Id::Preferences, tr!("category.settings")),
             with_keys(Id::NewGroup, tr!("menu.new-group")),
             with_keys(Id::MissionControl, tr!("menu.mission-control")),
             with_keys(Id::Switcher, tr!("menu.switcher")),
@@ -702,6 +705,14 @@ impl App {
 
     /// What the user chose, or nothing. A choice may need one more question.
     pub(super) fn on_choice(&mut self, menu: Menu, choice: Option<Choice>) -> Option<Menu> {
+        if matches!(menu, Menu::Swatch(..)) {
+            if let Some(app) = self.manager.as_mut().and_then(|m| m.color_request.take())
+                && let Some(Choice::Tint(TintTarget::Application, t)) = choice
+            {
+                self.set(|s| s.set_app_tint(&app, t));
+            }
+            return None;
+        }
         let next = self.chosen_in_menu(menu, choice);
         if self.overview.is_some() && next.is_none() {
             self.menu_closed_over_overview();
@@ -713,12 +724,17 @@ impl App {
         let tab = match menu {
             Menu::Tab(gid, w) | Menu::TabKeys(gid, w) | Menu::Mission(gid, w) => self.index(gid).map(|g| (g, gid, w)),
             Menu::Tabs(gid) | Menu::Plus(gid) => self.index(gid).map(|g| (g, gid, self.groups[g].tabs.active())),
-            Menu::Tray | Menu::Confirm => None,
+            Menu::Tray | Menu::Confirm | Menu::Swatch(..) => None,
         };
         let ctx = tab.map(|(_, _, w)| self.context_of(w)).unwrap_or_default();
         let chosen = tab.map(|(_, _, w)| self.chosen(w)).unwrap_or_default();
         if choice.is_some() {
             self.unselect();
+        }
+        if let Some(c) = &choice
+            && self.apply_setting(c.clone())
+        {
+            return None;
         }
         match (choice, tab) {
             (Some(Choice::Run(call)), _) => {
@@ -727,25 +743,11 @@ impl App {
                 let ran = self.run(&call, &ctx, Source::Menu);
                 return self.after(ran);
             }
-            (Some(Choice::Animations(on)), _) => self.set(|s| s.animations = on),
-            (Some(Choice::Screen(w)), _) => self.set(|s| s.screen = w),
-            (Some(Choice::Ends(e)), _) => self.set(|s| s.ends = e),
-            (Some(Choice::Follow(on)), _) => self.set(|s| s.follow = on),
-            (Some(Choice::ToSpaces(on)), _) => self.set(|s| s.to_spaces = on),
-            (Some(Choice::Startup(on)), _) => self.start_with_windows(on),
             (Some(Choice::OpenOther), Some((_, gid, _))) => self.choose_program(gid),
             (Some(Choice::ForgetWaiting), _) => {
                 self.waiting.clear();
                 self.save_session();
             }
-            (Some(Choice::Bar(b)), _) => self.set(|s| s.bar = b),
-            (Some(Choice::Side(v)), _) => self.set(|s| s.side = v),
-            (Some(Choice::Hiding(v)), _) => self.set(|s| s.hiding = v),
-            (Some(Choice::CloseButton(v)), _) => self.set(|s| s.close_button = v),
-            (Some(Choice::Regroup(r)), _) => self.set(|s| s.regroup = r),
-            (Some(Choice::Hotkeys(on)), _) => self.set(|s| s.hotkeys = on),
-            (Some(Choice::Include(e)), _) => self.set(|s| s.include(&e)),
-            (Some(Choice::Previews(on)), _) => self.set(|s| s.previews = on),
             (Some(Choice::Select(w)), Some((g, ..))) => {
                 if self.groups[g].tabs.position(w).is_some() {
                     self.select(g, w);
@@ -785,6 +787,32 @@ impl App {
         None
     }
 
+    /// Shared by the tray and the settings window.
+    pub(super) fn apply_setting(&mut self, choice: Choice) -> bool {
+        match choice {
+            Choice::Animations(on) => self.set(|s| s.animations = on),
+            Choice::Screen(w) => self.set(|s| s.screen = w),
+            Choice::Ends(e) => self.set(|s| s.ends = e),
+            Choice::Follow(on) => self.set(|s| s.follow = on),
+            Choice::ToSpaces(on) => self.set(|s| s.to_spaces = on),
+            Choice::Startup(on) => {
+                self.start_with_windows(on);
+                self.refresh_manager();
+            }
+            Choice::Bar(b) => self.set(|s| s.bar = b),
+            Choice::Side(v) => self.set(|s| s.side = v),
+            Choice::Hiding(v) => self.set(|s| s.hiding = v),
+            Choice::CloseButton(v) => self.set(|s| s.close_button = v),
+            Choice::Regroup(r) => self.set(|s| s.regroup = r),
+            Choice::Hotkeys(on) => self.set(|s| s.hotkeys = on),
+            Choice::Include(e) => self.set(|s| s.include(&e)),
+            Choice::Previews(on) => self.set(|s| s.previews = on),
+
+            _ => return false,
+        }
+        true
+    }
+
     /// Changes a setting, saves it and applies it at once.
     pub(super) fn set(&mut self, change: impl FnOnce(&mut Settings)) {
         let before = self.settings.clone();
@@ -816,6 +844,9 @@ impl App {
         for g in 0..self.groups.len() {
             self.restance(g);
             self.render(g);
+        }
+        if self.manager.as_ref().is_some_and(|m| m.hub) {
+            self.refresh_manager();
         }
     }
 
@@ -895,7 +926,7 @@ fn tints(now: Option<Tint>, target: TintTarget) -> Vec<Item> {
     items
 }
 
-fn pick_color(control: Win, initial: u32) -> Option<Tint> {
+pub(super) fn pick_color(control: Win, initial: u32) -> Option<Tint> {
     use windows_sys::Win32::UI::Controls::Dialogs::{CC_FULLOPEN, CC_RGBINIT, CHOOSECOLORW, ChooseColorW};
     thread_local! {
         static CUSTOM: std::cell::Cell<[u32;16]> = const { std::cell::Cell::new([0xffffff;16]) };

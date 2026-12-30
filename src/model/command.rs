@@ -239,6 +239,7 @@ ids!(
     HideBar,
     ShowBar,
     ThemeOf,
+    Preferences,
     Shortcuts,
     Inputs,
     HoldInputs,
@@ -494,6 +495,7 @@ pub const ALL: &[Command] = &{
     new(Id::ShowBar, "appearance.show-tabs", Appearance).needs(Needs::Group).key("show-bar", "none"),
     new(Id::ThemeOf, "appearance.theme", Appearance).takes(THEMES),
 
+    new(Id::Preferences, "settings.open", Settings),
     new(Id::Shortcuts, "settings.shortcuts", Settings),
     new(Id::Inputs, "settings.inputs", Settings),
     new(Id::HoldInputs, "settings.pause-inputs", Settings),

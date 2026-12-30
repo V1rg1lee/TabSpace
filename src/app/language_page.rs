@@ -9,9 +9,9 @@ use pages::Act;
 /// What the page shows about a language, read when it opens and not at each drawing.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct Offered {
-    code: String,
+    pub(super) code: String,
     /// In the language itself.
-    name: String,
+    pub(super) name: String,
     detail: String,
     usable: bool,
 }

@@ -16,6 +16,8 @@ use rule_pages::{Change, Draft as Written};
 /// Page of the manager.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Page {
+    Preferences(preferences::Section),
+    ConfirmExclusion(String),
     List,
     /// A saved workspace: what it holds and its preferences.
     Detail(String),
@@ -82,6 +84,7 @@ pub(super) enum Field {
 /// Effect of an element.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Act {
+    Preference(preferences::Change),
     Back,
     Close,
     Show(Page),
@@ -168,6 +171,17 @@ impl App {
     /// Fills the present page.
     pub(super) fn fill_page(&self, m: &Manager, s: &mut Sheet<'_>) {
         match &m.page {
+            Page::ConfirmExclusion(app) => {
+                s.title = ui_tr!("menu.never-group", application = app);
+                s.note(tr!("preferences.exclude.help"));
+                s.foot(Look::Button, tr!("common.cancel"), Act::Back);
+                s.foot(
+                    Look::Button,
+                    tr!("preferences.exclude.confirm"),
+                    Act::Preference(preferences::Change::Exclude(app.clone())),
+                );
+            }
+            Page::Preferences(section) => self.preferences_page(*section, m, s),
             Page::List => self.list_page(m, s),
             Page::Detail(stem) => self.detail_page(m, stem, s),
             Page::Delete(stem) => {
@@ -497,9 +511,15 @@ impl App {
     pub(super) fn act(&mut self, act: Act) {
         let Some(page) = self.manager.as_ref().map(|m| m.page.clone()) else { return };
         match act {
+            Act::Preference(change) => self.preference(change),
             Act::Back => {
+                if self.manager.as_ref().is_some_and(|m| m.hub) && matches!(page, Page::Language | Page::Preferences(_))
+                {
+                    return self.turn_to(Page::Preferences(preferences::Section::General));
+                }
                 self.draft = None;
                 self.turn_to(match page {
+                    Page::ConfirmExclusion(_) => Page::Preferences(preferences::Section::Exclusions),
                     Page::Delete(stem) => Page::Detail(stem),
                     Page::Rule(_) => Page::Rules,
                     Page::Apps(d) if d.rule.id.program.is_empty() => Page::Rules,
