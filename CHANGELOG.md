@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The active tab marker and split handles follow the group color. The full-length line beside the active pane is gone.
+
 - Group bars now have minimize, maximize or restore, and close buttons. Hide the group close button in Appearance.
   Closing several windows asks for confirmation. Hover over maximize to preview and choose a screen layout.
 

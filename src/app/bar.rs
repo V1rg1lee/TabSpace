@@ -723,7 +723,7 @@ impl Pen<'_> {
                 let (x, cell) = (at.clamp(strip.l + two, strip.r - two), self.cell(strip));
                 Rect::new(x - two, cell.t, x + two, cell.b - two)
             };
-            self.c.fill(r, two, two, th.accent);
+            self.c.fill(r, two, two, th.group_mark(face.look.tint, None, th.bar, th.accent));
         }
     }
 
@@ -798,10 +798,11 @@ impl Pen<'_> {
         };
         if t.chosen {
             // Its outline cannot be taken for the active tab nor for the one under the pointer.
-            self.c.fill(shape, top, bottom, th.accent);
+            let accent = th.group_mark(face.look.tint, None, back, th.accent);
+            self.c.fill(shape, top, bottom, accent);
             let n = s(1).max(1);
             let inner = Rect::new(shape.l + n, shape.t + n, shape.r - n, shape.b - n);
-            self.c.fill(inner, (top - n).max(0), (bottom - n).max(0), mix(back, th.accent, 40));
+            self.c.fill(inner, (top - n).max(0), (bottom - n).max(0), mix(back, accent, 40));
         } else if active || hover || seen {
             self.c.fill(shape, top, bottom, back);
         } else if !vertical && i + 1 != face.active {
@@ -822,7 +823,7 @@ impl Pen<'_> {
         if active || seen {
             // Same mark as in the lists of Windows 11: a short line in the accent color. Grey for a tab that is on the
             // screen without having the keyboard.
-            let ink = if active { th.accent } else { th.dim };
+            let ink = if active { th.group_mark(face.look.tint, t.tint, back, th.accent) } else { th.dim };
             self.c.fill(place(Rect::new(cell.l + s(4), mid - s(7), cell.l + s(7), mid + s(7))), 1, 1, ink);
         }
         // A tab reduced to its icon has it in the middle.

@@ -93,9 +93,7 @@ struct Face {
     axis: Axis,
     /// Under the pointer, or held.
     lit: bool,
-    /// The pane in use is before it, or after it.
-    before: bool,
-    after: bool,
+    tint: Option<Tint>,
 }
 
 /// Separator on the screen, removed with its value.
@@ -840,7 +838,7 @@ impl App {
         let split = gr.split.as_ref().filter(|_| shown);
         let places = split.map(|s| s.separators(gr.frame, gap)).unwrap_or_default();
         let axis = split.map_or_else(Axis::default, Split::axis);
-        let at = split.and_then(|s| s.position(active));
+        let tint = gr.look.tint.or_else(|| self.tint_of(active));
         let held = match self.drag {
             Some(Drag::Separator { gid, index, .. }) if gid == gr.id => Some(index),
             _ => None,
@@ -857,14 +855,7 @@ impl App {
         }
         let over: Vec<Win> = win::above(active).take(places.len()).collect();
         for (i, (d, r)) in gr.dividers.iter_mut().zip(places).enumerate() {
-            let face = Face {
-                size: (r.w(), r.h(), dpi),
-                theme,
-                axis,
-                lit: d.lit || held == Some(i),
-                before: at == Some(i),
-                after: at == Some(i + 1),
-            };
+            let face = Face { size: (r.w(), r.h(), dpi), theme, axis, lit: d.lit || held == Some(i), tint };
             let new = d.face.is_none();
             if d.face != Some(face) {
                 draw(d.win, face, (r.l, r.t));
@@ -959,30 +950,23 @@ impl App {
     }
 }
 
-/// Same ground as the bar, a handle in the middle, and a line in the accent color along the pane in use.
+/// Keep the separator neutral at rest. The centered handle carries the group color.
 fn draw(win: Win, f: Face, at: (i32, i32)) {
     let (w, h, dpi) = f.size;
     let s = |v| scale(v, dpi);
     let th = f.theme;
     let mut c = Canvas::new(w, h, dpi);
     let whole = Rect::new(0, 0, w, h);
-    c.fill(whole, 0, 0, if f.lit { mix(th.bar, th.accent, 90) } else { th.bar });
+    let accent = th.group_mark(f.tint, None, th.bar, th.accent);
+    let background = if f.lit { mix(th.bar, accent, 60) } else { th.bar };
+    c.fill(whole, 0, 0, background);
     let (mid, long, thick) = ((w / 2, h / 2), s(18), (s(3) / 2).max(1));
     let handle = match f.axis {
         Axis::Row => Rect::new(mid.0 - thick, mid.1 - long, mid.0 + thick, mid.1 + long),
         Axis::Column => Rect::new(mid.0 - long, mid.1 - thick, mid.0 + long, mid.1 + thick),
     };
-    c.fill(handle, thick, thick, if f.lit { th.accent } else { th.dim });
-    let line = s(2);
-    let edge = |first: bool| match (f.axis, first) {
-        (Axis::Row, true) => Rect { r: line, ..whole },
-        (Axis::Row, false) => Rect { l: w - line, ..whole },
-        (Axis::Column, true) => Rect { b: line, ..whole },
-        (Axis::Column, false) => Rect { t: h - line, ..whole },
-    };
-    for (_, first) in [(f.before, true), (f.after, false)].into_iter().filter(|x| x.0) {
-        c.fill(edge(first), 0, 0, th.accent);
-    }
+    let ink = th.group_mark(f.tint, None, background, if f.lit { th.accent } else { th.dim });
+    c.fill(handle, thick, thick, ink);
     c.present(win, Some(at), whole, 0, 0);
 }
 

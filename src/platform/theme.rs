@@ -138,6 +138,17 @@ impl Theme {
         Self { bar: accent, hover: mix(accent, ink, 30), dim: ink, line: mix(accent, ink, 70), ..t }
     }
 
+    /// Group controls share the active tab's tint when the group has no color of its own.
+    pub fn group_mark(
+        &self,
+        group: Option<crate::model::look::Tint>,
+        tab: Option<crate::model::look::Tint>,
+        background: Color,
+        fallback: Color,
+    ) -> Color {
+        group.or(tab).map_or(fallback, |t| readable(t.rgb(self.is_dark()), background))
+    }
+
     /// Keep a custom group name legible even when the swatch matches the bar.
     pub fn name_ink(&self, tint: crate::model::look::Tint) -> Color {
         match tint {
@@ -192,6 +203,20 @@ mod tests {
                     assert!(contrast(t.on_accent, t.accent) >= 4.5, "{c:06x}: text on accent");
                     assert!(contrast(t.dim, t.bar) >= 4.5, "{c:06x}: text of the bar");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn group_marks_share_the_group_color_and_stay_visible() {
+        use crate::model::look::Tint;
+        for theme in [LIGHT, DARK] {
+            for bg in [theme.tab, theme.bar] {
+                let mark = |group, tab| theme.group_mark(group, tab, bg, theme.dim);
+                assert_eq!(mark(Some(Tint::Pink), Some(Tint::Blue)), Tint::Pink.rgb(theme.is_dark()));
+                assert_eq!(mark(None, Some(Tint::Pink)), Tint::Pink.rgb(theme.is_dark()));
+                assert_eq!(mark(None, None), theme.dim);
+                assert!(contrast(mark(Some(Tint::Custom(bg)), None), bg) >= 3.0);
             }
         }
     }

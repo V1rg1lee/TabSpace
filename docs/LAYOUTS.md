@@ -42,8 +42,8 @@ Layout. The list: [Commands](COMMANDS.md).
 | `Win+←`, `Win+→` in a pane | the whole group takes that half of the screen |
 | *Expand the pane* | the pane in use takes the whole group for a while; again to come back. The layout is kept |
 
-In the bar, a visible tab has a mark, and the one in use is the brightest. The separators beside the pane in use have an
-accent line. In Mission Control and in the switcher, each pane has its own live picture: click it to go straight to it.
+Visible tabs have a short mark. The active mark and separator handles use the group color, or the active tab's color
+if the group has none. In Mission Control and in the switcher, each pane has its own live picture: click it to go straight to it.
 
 ![In the dark theme, three tabs](images/split-three-dark.png)
 
