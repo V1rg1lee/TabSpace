@@ -843,7 +843,7 @@ impl App {
             Some(Drag::Separator { gid, index, .. }) if gid == gr.id => Some(index),
             _ => None,
         };
-        let (led, theme, on_top) = (self.is_led(g), self.theme, gr.look.on_top);
+        let (led, theme, on_top) = (self.is_led(g), self.bar_theme(g), gr.look.on_top);
         let gr = &mut self.groups[g];
         gr.dividers.truncate(places.len());
         while gr.dividers.len() < places.len() {

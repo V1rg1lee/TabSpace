@@ -291,8 +291,12 @@ impl App {
     }
 
     /// Draws the bar if it looks different from last time, and places it at `at` in the same step.
+    pub(super) fn bar_theme(&self, g: usize) -> Theme {
+        self.theme.for_bar(self.settings.bar_theme(&self.groups[g].look))
+    }
+
     fn draw(&mut self, g: usize, at: Option<(i32, i32)>) {
-        let th = self.theme;
+        let th = self.bar_theme(g);
         let lifted = matches!(self.drag, Some(Drag::Tab { win, out: true, .. })
             if self.groups[g].tabs.position(win).is_some());
         let tabs: Vec<TabFace> = self.groups[g]
@@ -660,7 +664,7 @@ impl Pen<'_> {
 
     fn bar(&mut self, layout: &BarLayout, icons: &[Option<&icon::Icon>]) {
         let (th, face) = (self.th, self.face);
-        self.c.fill(self.whole(), 0, 0, th.bar);
+        self.c.bar_background(self.whole(), layout.vertical, th);
         if let Some(t) = face.look.tint {
             // The whole outer side: the group is seen from far, whatever its name.
             let edge = Edge { side: face.stance.side, thick: self.s(2) };

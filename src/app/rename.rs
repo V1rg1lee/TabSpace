@@ -242,7 +242,7 @@ impl App {
         let w = reserved_width(strip, dpi, gr.look.picture.is_some(), c.measure(&bidi::name(&name), Face::Strong));
         self.groups[g].editing_width = Some(w);
         self.render(g);
-        if let Some(label) = group_slot(&self.groups[g], self.theme) {
+        if let Some(label) = group_slot(&self.groups[g], self.bar_theme(g)) {
             self.open_field(Named::Group(id), label, dpi, &name);
         }
         if self.rename.is_none() {
@@ -274,7 +274,7 @@ impl App {
         let line = edit.font.line_height(Face::Strong);
         self.groups[g].editing_width = Some(w);
         self.render(g);
-        if let Some(label) = group_slot(&self.groups[g], self.theme) {
+        if let Some(label) = group_slot(&self.groups[g], self.bar_theme(g)) {
             let r = label.fit(dpi, Monitor::at_rect(label.bounds).work);
             frame.place_own(r, ZOrder::Keep);
             // SAFETY: resize our child without replacing its text, caret or IME context.
@@ -308,7 +308,7 @@ impl App {
         let cell = bar::bar_cell(r, gr.stance, dpi);
         let active = gr.tabs.active_index() == i;
         let seen = gr.split.is_some() && gr.shows(w);
-        let th = self.theme;
+        let th = self.bar_theme(g);
         let back = if active {
             th.tab
         } else if seen {

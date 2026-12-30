@@ -1,6 +1,7 @@
 //! Settings: a `key = value` text file, readable and editable by hand.
 
 use crate::model::bar::{BarSize, Hiding, Side, Stance};
+use crate::model::bar_theme::BarTheme;
 use crate::model::command::{ALL, Arg, Call, Command, Id};
 use crate::model::input::{Binding, Held, Kind, Quiet, Trigger};
 use crate::model::look::{HIDINGS, Look, SIDES, SIZES, Tint, name_of as name, named};
@@ -156,6 +157,7 @@ impl Default for Inputs {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Settings {
     pub theme: ThemeChoice,
+    pub palette: Option<BarTheme>,
     pub bar: BarSize,
     /// Where the bars stand, unless their group says otherwise.
     pub side: Side,
@@ -219,6 +221,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             theme: ThemeChoice::default(),
+            palette: None,
             bar: BarSize::default(),
             side: Side::default(),
             hiding: Hiding::default(),
@@ -351,6 +354,7 @@ impl Settings {
                     width.is_some()
                 }
                 "group-close-button" => read(&SWITCH, word, &mut s.group_close),
+                "bar-theme" => BarTheme::parse(word).map(|p| s.palette = Some(p)).is_some(),
                 "snap-picker" => read(&SNAP_PICKERS, word, &mut s.native_snap),
                 "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
                 "tab-keys" => {
@@ -514,6 +518,9 @@ impl Settings {
             name(&AIMED, &self.screens.aimed),
             name(&SWITCH, &self.screens.go_back),
         );
+        if let Some(p) = self.palette {
+            t += &format!("bar-theme = {}\n", p.word());
+        }
         for b in &self.bindings {
             t += &format!("bind = {b}\n");
         }
@@ -654,6 +661,10 @@ impl Settings {
     /// Shortcut of tab `n`, from 1 to 9.
     pub fn tab_shortcut(&self, n: u16) -> Option<Shortcut> {
         self.tab_keys.map(|k| Shortcut { key: k.key + n - 1, ..k })
+    }
+
+    pub fn bar_theme(&self, look: &Look) -> Option<BarTheme> {
+        look.palette.or(self.palette)
     }
 
     /// How the bar of a group with this look stands.
@@ -812,6 +823,19 @@ mod tests {
         assert_eq!(Settings::parse(&s.to_text()), s);
         s.set_app_tint("a.exe", None);
         assert_eq!(s.app_tint("a.exe"), None);
+    }
+
+    #[test]
+    fn group_theme_overrides_the_global_palette() {
+        let themes = crate::model::bar_theme::PRESETS;
+        let mut settings = Settings::default();
+        let mut look = Look::default();
+        assert_eq!(settings.bar_theme(&look), None);
+        settings.palette = Some(themes[0].1);
+        assert_eq!(Settings::parse(&settings.to_text()), settings);
+        assert_eq!(settings.bar_theme(&look), settings.palette);
+        look.palette = Some(themes[1].1);
+        assert_eq!(settings.bar_theme(&look), look.palette);
     }
 
     #[test]

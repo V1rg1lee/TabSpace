@@ -3,6 +3,7 @@
 pub mod alt_tab;
 pub mod app_id;
 pub mod bar;
+pub mod bar_theme;
 pub mod board;
 pub mod command;
 pub mod geom;

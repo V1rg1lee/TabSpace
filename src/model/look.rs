@@ -204,6 +204,7 @@ impl Marks {
 /// What the user gave to a group, apart from its name. `None`: as in the settings.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Look {
+    pub palette: Option<crate::model::bar_theme::BarTheme>,
     pub tint: Option<Tint>,
     pub picture: Option<Picture>,
     pub side: Option<Side>,
@@ -220,6 +221,7 @@ impl Look {
         let own = |v: &'static str| v.to_owned();
         let all = [
             ("color", self.tint.map(Tint::word)),
+            ("bar-theme", self.palette.map(|p| p.word())),
             ("icon", self.picture.as_ref().map(Picture::word)),
             ("side", self.side.map(|t| own(name_of(&SIDES, &t)))),
             ("bar", self.size.map(|t| own(name_of(&SIZES, &t)))),
@@ -233,6 +235,7 @@ impl Look {
     pub fn read(&mut self, key: &str, value: &str) -> bool {
         match key {
             "color" => self.tint = Tint::parse(value),
+            "bar-theme" => self.palette = crate::model::bar_theme::BarTheme::parse(value),
             "icon" => self.picture = Picture::read(value),
             "side" => self.side = named(&SIDES, value),
             "bar" => self.size = named(&SIZES, value),
@@ -257,6 +260,7 @@ mod tests {
         assert_eq!(back, marks);
         assert!(Marks::default().lines().is_empty() && Look::default().lines().is_empty());
         let look = Look {
+            palette: Some(crate::model::bar_theme::PRESETS[0].1),
             tint: Some(Tint::Pink),
             picture: Some(Picture::Emblem(Emblem::Code)),
             side: Some(Side::Left),

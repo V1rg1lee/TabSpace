@@ -222,6 +222,36 @@ impl Canvas {
         Some(MenuBitmap(bitmap))
     }
 
+    /// Three evenly spaced stops along the physical length of a tab bar.
+    pub fn bar_background(&mut self, r: Rect, vertical: bool, th: crate::platform::theme::Theme) {
+        let Some([a, b, c]) = th.gradient else { return self.fill(r, 0, 0, th.bar) };
+        let span = (if vertical { r.h() } else { r.w() } - 1).max(1);
+        let sample = |i: i32| {
+            let at = (i * 510 / span) as u32;
+            if at <= 255 { mix(a, b, at) } else { mix(b, c, at - 255) }
+        };
+        let (left, right) = (r.l.max(0), r.r.min(self.w));
+        if left >= right {
+            return;
+        }
+        let stride = self.room.0 as usize;
+        let rows = r.t.max(0)..r.b.min(self.h);
+        let px = self.pixels();
+        for y in rows {
+            let i = y as usize * stride + left as usize;
+            let len = (right - left) as usize;
+            if vertical {
+                px[i..i + len].fill(sample(y - r.t));
+            } else if y == r.t.max(0) {
+                for x in left..right {
+                    px[i + (x - left) as usize] = sample(x - r.l);
+                }
+            } else {
+                px.copy_within(i - stride..i - stride + len, i);
+            }
+        }
+    }
+
     /// Fills a rectangle with rounded top and bottom corners and smooth edges.
     pub fn fill(&mut self, r: Rect, top: i32, bottom: i32, color: Color) {
         let (w, h, stride) = (self.w, self.h, self.room.0);
