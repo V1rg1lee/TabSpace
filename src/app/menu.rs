@@ -174,6 +174,8 @@ pub(super) fn glyph(item: &Item) -> Option<&'static str> {
             _ => return None,
         },
         Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Tint(..), ..))) => "\u{e790}",
+        Item::Do(Choice::CloseThem, _) => "\u{e8bb}",
+        Item::Do(Choice::Nothing, _) => "\u{e72b}",
         Item::Do(Choice::GridPanes, _) => "\u{e80a}",
         Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::GroupTheme(..), ..))) => "\u{e790}",
         Item::Option(Choice::PickTint(..), _, false) => "\u{e790}",
@@ -181,6 +183,15 @@ pub(super) fn glyph(item: &Item) -> Option<&'static str> {
         _ => return None,
     })
 }
+#[test]
+fn confirmation_icons_distinguish_close_from_cancel_without_matching_labels() {
+    let close = glyph(&Item::Do(Choice::CloseThem, String::new()));
+    let cancel = glyph(&Item::Do(Choice::Nothing, String::new()));
+    assert!(close.is_some() && cancel.is_some());
+    assert_ne!(close, cancel);
+    assert_eq!(glyph(&Item::Say(String::new())), None);
+}
+
 /// Keep native menu layout, keyboard navigation and check marks. Windows borrows the bitmaps.
 struct MenuArt {
     surface: Option<menu_surface::Surface>,
@@ -275,12 +286,8 @@ pub(super) fn open(
     let monitor = Monitor::at_point(x, y);
     let dpi = monitor.dpi;
     let size = scale(16, dpi);
-    let surface = match menu {
-        Menu::Tray | Menu::Tab(..) | Menu::TabKeys(..) | Menu::Mission(..) | Menu::Plus(_) | Menu::Tabs(_) => {
-            menu_surface::Surface::new(theme, dpi, (menu == Menu::Tray).then_some(monitor.work.h()))
-        }
-        _ => None,
-    };
+    // Every popup uses the shared surface. The color dialog bypasses open().
+    let surface = menu_surface::Surface::new(theme, dpi, (menu == Menu::Tray).then_some(monitor.work.h()));
     let mut art = MenuArt { surface, canvas: Canvas::try_new(size, size, dpi * 13 / 10), bitmaps: Vec::new(), theme };
     let m = build(items, &mut choices, text::Direction::current(), &mut art);
     control.activate();
