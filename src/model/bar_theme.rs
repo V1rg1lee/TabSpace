@@ -33,9 +33,95 @@ impl BarTheme {
     }
 }
 
+/// A portable theme cannot reference files, run scripts or inject settings lines.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SavedTheme {
+    pub name: String,
+    pub palette: BarTheme,
+}
+
+const FIELDS: [&str; 8] = ["start", "middle", "end", "active", "hover", "text", "secondary", "accent"];
+pub const LIMIT: usize = 8192;
+
+impl SavedTheme {
+    pub fn valid_name(name: &str) -> bool {
+        !name.is_empty()
+            && name.trim() == name
+            && name.chars().count() <= 40
+            && !name
+                .chars()
+                .any(|c| c.is_control() || matches!(c,'\u{2028}'..='\u{202e}'|'\u{2066}'..='\u{2069}'|'\u{feff}'))
+    }
+
+    pub fn file(&self) -> String {
+        let mut text = format!("tabspace-theme = 1\nname = {}\n", self.name);
+        for (field, color) in FIELDS.into_iter().zip(self.palette.0) {
+            text += &format!("{field} = #{color:06X}\n");
+        }
+        text
+    }
+
+    pub fn from_file(text: &str) -> Option<Self> {
+        if text.len() > LIMIT {
+            return None;
+        }
+        let mut lines =
+            text.trim_start_matches('\u{feff}').lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';'));
+        let (key, version) = lines.next()?.split_once('=')?;
+        if key.trim() != "tabspace-theme" || version.trim() != "1" {
+            return None;
+        }
+        let mut name = None;
+        let mut base = None;
+        let mut fields = [None; 8];
+        for line in lines {
+            let (key, value) = line.split_once('=')?;
+            let value = value.trim();
+            match key.trim() {
+                "name" if name.is_none() && Self::valid_name(value) => name = Some(value.to_owned()),
+                "base" if base.is_none() => base = Some(PRESETS.iter().find(|p| p.0.eq_ignore_ascii_case(value))?.1),
+                field => {
+                    let index = FIELDS.iter().position(|k| *k == field)?;
+                    let rgb = value.strip_prefix('#')?;
+                    if fields[index].is_some() || rgb.len() != 6 || !rgb.bytes().all(|b| b.is_ascii_hexdigit()) {
+                        return None;
+                    }
+                    fields[index] = Some(u32::from_str_radix(rgb, 16).ok()?);
+                }
+            }
+        }
+        let mut palette = BarTheme([0; 8]);
+        for (i, field) in fields.into_iter().enumerate() {
+            palette.0[i] = field.or_else(|| base.map(|p| p.0[i]))?;
+        }
+        Some(Self { name: name?, palette })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn portable_files_are_versioned_and_bounded() {
+        for (name, palette) in PRESETS {
+            let item = SavedTheme { name: name.into(), palette };
+            assert_eq!(SavedTheme::from_file(&item.file()), Some(item));
+        }
+        let base = "tabspace-theme = 1\nname = 空と海\nbase = Aurora\naccent = #ee99aa\n";
+        let item = SavedTheme::from_file(base).unwrap();
+        assert_eq!(item.palette.0[7], 0xee99aa);
+        assert_eq!(item.palette.0[0], PRESETS[6].1.0[0]);
+        for extra in
+            ["accent = #FFFFFF", "name = another", "script = run", "end = #xyz000", "end = #aa", "image = path"]
+        {
+            assert!(SavedTheme::from_file(&format!("{base}{extra}")).is_none());
+        }
+        assert!(SavedTheme::from_file(&base.replace(" = 1", " = 2")).is_none());
+        assert!(SavedTheme::from_file(&base.replace("base = Aurora", "")).is_none());
+        assert!(SavedTheme::from_file(&format!("{base};{}", "a".repeat(LIMIT))).is_none());
+        assert!(!SavedTheme::valid_name("a\nbar = compact"));
+    }
+
     #[test]
     fn only_complete_palettes_round_trip() {
         for (_, theme) in PRESETS {

@@ -1,7 +1,7 @@
 //! Settings: a `key = value` text file, readable and editable by hand.
 
 use crate::model::bar::{BarSize, Hiding, Side, Stance};
-use crate::model::bar_theme::BarTheme;
+use crate::model::bar_theme::{BarTheme, PRESETS, SavedTheme};
 use crate::model::command::{ALL, Arg, Call, Command, Id};
 use crate::model::input::{Binding, Held, Kind, Quiet, Trigger};
 use crate::model::look::{HIDINGS, Look, SIDES, SIZES, Tint, name_of as name, named};
@@ -158,6 +158,7 @@ impl Default for Inputs {
 pub struct Settings {
     pub theme: ThemeChoice,
     pub palette: Option<BarTheme>,
+    pub saved_themes: Vec<SavedTheme>,
     pub bar: BarSize,
     /// Where the bars stand, unless their group says otherwise.
     pub side: Side,
@@ -222,6 +223,7 @@ impl Default for Settings {
         Self {
             theme: ThemeChoice::default(),
             palette: None,
+            saved_themes: Vec::new(),
             bar: BarSize::default(),
             side: Side::default(),
             hiding: Hiding::default(),
@@ -354,6 +356,12 @@ impl Settings {
                     width.is_some()
                 }
                 "group-close-button" => read(&SWITCH, word, &mut s.group_close),
+                "saved-theme" => value.split_once(' ').is_some_and(|(rgb, name)| {
+                    let Some(palette) = BarTheme::parse(rgb) else {
+                        return false;
+                    };
+                    s.add_theme(SavedTheme { name: name.into(), palette })
+                }),
                 "bar-theme" => BarTheme::parse(word).map(|p| s.palette = Some(p)).is_some(),
                 "snap-picker" => read(&SNAP_PICKERS, word, &mut s.native_snap),
                 "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
@@ -518,6 +526,9 @@ impl Settings {
             name(&AIMED, &self.screens.aimed),
             name(&SWITCH, &self.screens.go_back),
         );
+        for theme in &self.saved_themes {
+            t += &format!("saved-theme = {} {}\n", theme.palette.word(), theme.name);
+        }
         if let Some(p) = self.palette {
             t += &format!("bar-theme = {}\n", p.word());
         }
@@ -661,6 +672,20 @@ impl Settings {
     /// Shortcut of tab `n`, from 1 to 9.
     pub fn tab_shortcut(&self, n: u16) -> Option<Shortcut> {
         self.tab_keys.map(|k| Shortcut { key: k.key + n - 1, ..k })
+    }
+
+    pub fn themes(&self) -> impl Iterator<Item = (&str, BarTheme)> {
+        PRESETS.into_iter().chain(self.saved_themes.iter().map(|t| (t.name.as_str(), t.palette)))
+    }
+
+    pub fn add_theme(&mut self, theme: SavedTheme) -> bool {
+        if !SavedTheme::valid_name(&theme.name)
+            || self.themes().any(|(name, p)| p == theme.palette || name.to_lowercase() == theme.name.to_lowercase())
+        {
+            return false;
+        }
+        self.saved_themes.push(theme);
+        true
     }
 
     pub fn bar_theme(&self, look: &Look) -> Option<BarTheme> {
@@ -823,6 +848,18 @@ mod tests {
         assert_eq!(Settings::parse(&s.to_text()), s);
         s.set_app_tint("a.exe", None);
         assert_eq!(s.app_tint("a.exe"), None);
+    }
+
+    #[test]
+    fn saved_themes_preserve_names_without_overwriting_existing_colors() {
+        let mut s = Settings::default();
+        let mut theme = SavedTheme { name: "Nuit = 星".into(), palette: PRESETS[1].1 };
+        assert!(!s.add_theme(theme.clone()));
+        theme.palette.0[7] = 0x123456;
+        assert!(s.add_theme(theme.clone()));
+        theme.palette.0[7] = 0x654321;
+        assert!(!s.add_theme(theme));
+        assert_eq!(Settings::parse(&s.to_text()), s);
     }
 
     #[test]
