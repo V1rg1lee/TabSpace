@@ -137,8 +137,39 @@ fn popup_direction_keeps_physical_sides_and_shortcuts() {
     assert_eq!(menu_label("فتح", Rtl), "فتح");
 }
 
+pub(super) fn image(item: &Item, size: i32) -> Option<icon::Icon> {
+    match item {
+        Item::Option(Choice::Picture(Some(Picture::TabSpace), _), ..) => icon::Icon::logo(size),
+        Item::Option(Choice::Picture(_, Some(w)), ..) => icon::Icon::of(*w),
+        _ => None,
+    }
+}
+pub(super) fn glyph(item: &Item) -> Option<&'static str> {
+    Some(match item {
+        Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Picture(..), ..))) => "\u{e91b}",
+        Item::Option(Choice::Picture(Some(Picture::Emblem(e)), _), ..) => e.glyph(),
+        Item::Option(Choice::PictureFile, ..) => "\u{e8e5}",
+        Item::Do(Choice::Run(call), _) => match call.id {
+            Id::RenameTab | Id::RenameGroup => "\u{e70f}",
+            Id::SplitAcross | Id::SplitDown | Id::RotatePanes => "\u{e89f}",
+            Id::SwapPanes => "\u{e8ab}",
+            Id::DetachTab => "\u{e8a7}",
+            Id::PinTab => "\u{e718}",
+            Id::AddWindows => "\u{e710}",
+            Id::CloseTab | Id::CloseChosen => "\u{e8bb}",
+            _ => return None,
+        },
+        Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Tint(..), ..))) => "\u{e790}",
+        Item::Do(Choice::GridPanes, _) => "\u{e80a}",
+        Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::GroupTheme(..), ..))) => "\u{e790}",
+        Item::Option(Choice::PickTint(..), _, false) => "\u{e790}",
+        Item::Option(Choice::Tint(_, Some(_)), _, false) => "",
+        _ => return None,
+    })
+}
 /// Keep native menu layout, keyboard navigation and check marks. Windows borrows the bitmaps.
 struct MenuArt {
+    surface: Option<menu_surface::Surface>,
     canvas: Option<Canvas>,
     bitmaps: Vec<gfx::MenuBitmap>,
     theme: Theme,
@@ -149,31 +180,12 @@ impl MenuArt {
         use windows_sys::Win32::Graphics::Gdi::{COLOR_MENUTEXT, GetSysColor};
         use windows_sys::Win32::UI::WindowsAndMessaging::{MENUITEMINFOW, MIIM_BITMAP, SetMenuItemInfoW};
         let Some(c) = self.canvas.as_mut() else { return };
-        let image = match item {
-            Item::Option(Choice::Picture(Some(Picture::TabSpace), _), ..) => icon::Icon::logo(c.w),
-            Item::Option(Choice::Picture(_, Some(w)), ..) => icon::Icon::of(*w),
-            _ => None,
-        };
+        let image = image(item, c.w);
         let bitmap = if let Some(image) = image {
             c.menu_icon(&image)
         } else {
-            let glyph = match item {
-                Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Picture(..), ..))) => {
-                    "\u{e91b}"
-                }
-                Item::Option(Choice::Picture(Some(Picture::Emblem(e)), _), ..) => e.glyph(),
-                Item::Option(Choice::PictureFile, ..) => "\u{e8e5}",
-                Item::Do(Choice::Run(call), _) => match call.id {
-                    Id::RenameTab | Id::RenameGroup => "\u{e70f}",
-                    Id::PinTab => "\u{e718}",
-                    Id::AddWindows => "\u{e710}",
-                    Id::CloseTab | Id::CloseChosen => "\u{e8bb}",
-                    _ => return,
-                },
-                Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Tint(..), ..))) => "\u{e790}",
-                Item::Option(Choice::PickTint(..), _, false) => "\u{e790}",
-                Item::Option(Choice::Tint(_, Some(_)), _, false) => "",
-                _ => return,
+            let Some(glyph) = glyph(item) else {
+                return;
             };
             let r = Rect { l: 0, t: 0, r: c.w, b: c.h };
             c.fill(r, 0, 0, 0);
@@ -205,9 +217,12 @@ impl MenuArt {
 fn build(items: &[Item], choices: &mut Vec<Choice>, direction: text::Direction, art: &mut MenuArt) -> HMENU {
     // SAFETY: call without arguments.
     let m = unsafe { CreatePopupMenu() };
+    if let Some(s) = &art.surface {
+        s.background(m);
+    }
     for (position, i) in items.iter().enumerate() {
         let (flags, id, text) = match i {
-            Item::Line => (MF_SEPARATOR, 0, ""),
+            Item::Line => (if art.surface.is_some() { MF_GRAYED } else { MF_SEPARATOR }, 0, ""),
             Item::Say(text) => (MF_STRING | MF_GRAYED, 0, text.as_str()),
             Item::Off(text) => (MF_STRING | MF_GRAYED, 0, *text),
             Item::Sub(text, inner) => (MF_POPUP, build(inner, choices, direction, art) as usize, text.as_str()),
@@ -223,25 +238,52 @@ fn build(items: &[Item], choices: &mut Vec<Choice>, direction: text::Direction, 
         let label = menu_label(text, direction);
         // SAFETY: the text lives during the call; a submenu is destroyed with its parent.
         unsafe { AppendMenuW(m, flags, id, wide(&label).as_ptr()) };
-        art.attach(m, position, i);
+        if let Some(s) = &mut art.surface {
+            s.attach(m, position, i, &label);
+        } else {
+            art.attach(m, position, i);
+        }
     }
     m
 }
 
 /// Opens a menu and waits for the choice. The controller must not be borrowed meanwhile.
-pub(super) fn open(items: &[Item], Popup { at: (x, y), flags }: Popup, control: Win, theme: Theme) -> Option<Choice> {
+pub(super) fn open(
+    items: &[Item],
+    Popup { at: (x, y), flags }: Popup,
+    control: Win,
+    theme: Theme,
+    menu: Menu,
+    animations: bool,
+) -> Option<Choice> {
     let mut choices = Vec::new();
     let dpi = Monitor::at_point(x, y).dpi;
     let size = scale(16, dpi);
-    let mut art = MenuArt { canvas: Canvas::try_new(size, size, dpi * 13 / 10), bitmaps: Vec::new(), theme };
+    let surface = match menu {
+        Menu::Tab(..) | Menu::TabKeys(..) | Menu::Mission(..) | Menu::Plus(_) | Menu::Tabs(_) => {
+            menu_surface::Surface::new(theme, dpi)
+        }
+        _ => None,
+    };
+    let mut art = MenuArt { surface, canvas: Canvas::try_new(size, size, dpi * 13 / 10), bitmaps: Vec::new(), theme };
     let m = build(items, &mut choices, text::Direction::current(), &mut art);
     control.activate();
+    use windows_sys::Win32::UI::WindowsAndMessaging::{TPM_NOANIMATION, TPM_VERPOSANIMATION};
+    let effect = if art.surface.is_none() {
+        TPM_NONOTIFY
+    } else if animations && overview::windows_animates() {
+        TPM_VERPOSANIMATION
+    } else {
+        TPM_NOANIMATION
+    };
+    menu_surface::install(art.surface.take());
     // SAFETY: menu created just above, destroyed here only once.
     let id = unsafe {
-        let r = TrackPopupMenu(m, TPM_RETURNCMD | TPM_NONOTIFY | flags, x, y, 0, control.hwnd(), ptr::null());
+        let r = TrackPopupMenu(m, TPM_RETURNCMD | effect | flags, x, y, 0, control.hwnd(), ptr::null());
         DestroyMenu(m);
         r as usize
     };
+    menu_surface::install(None);
     drop(art);
     match (id > 0).then(|| choices.swap_remove(id - 1))? {
         Choice::PickTint(target, now) => {

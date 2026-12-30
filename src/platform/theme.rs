@@ -17,7 +17,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{SPI_GETHIGHCONTRAST, SystemPar
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Theme {
     pub gradient: Option<[Color; 3]>,
-    high_contrast: bool,
+    pub(crate) high_contrast: bool,
     pub bar: Color,
     pub tab: Color,
     pub hover: Color,

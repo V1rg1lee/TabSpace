@@ -31,6 +31,7 @@ mod local;
 pub mod locales;
 mod manager;
 mod menu;
+mod menu_surface;
 mod navigator;
 mod overview;
 mod overview_view;
@@ -600,16 +601,23 @@ fn dispatch(ev: Event) {
                 app.menu_open |= menu.is_some();
                 app.borrow_escape();
                 if let Some(menu) = menu {
-                    return Some((menu, app.menu_items(menu), app.menu_place(menu), app.control, app.theme));
+                    return Some((
+                        menu,
+                        app.menu_items(menu),
+                        app.menu_place(menu),
+                        app.control,
+                        app.theme,
+                        app.settings.animations,
+                    ));
                 }
             }
             None
         });
-        let Some((menu, items, at, control, theme)) = menu else { return };
+        let Some((menu, items, at, control, theme, animations)) = menu else { return };
         let choice = if let Menu::Swatch(owner, initial) = menu {
             menu::pick_color(owner, initial).map(|t| Choice::Tint(menu::TintTarget::Application, Some(t)))
         } else {
-            menu::open(&items, at, control, theme)
+            menu::open(&items, at, control, theme, menu, animations)
         };
         QUEUE.with(|q| q.borrow_mut().push_back(Event::Chosen(menu, choice)));
     }
@@ -779,6 +787,10 @@ unsafe extern "system" fn picker_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> 
 }
 
 unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    // SAFETY: forward original menu message parameters synchronously.
+    if w == 0 && unsafe { menu_surface::handle(m, l) } {
+        return 1;
+    }
     thread_local!(static CREATED: u32 = {
         // SAFETY: zero-terminated name.
         unsafe { RegisterWindowMessageW(wide("TaskbarCreated").as_ptr()) }

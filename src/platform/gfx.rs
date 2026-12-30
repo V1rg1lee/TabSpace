@@ -361,6 +361,21 @@ impl Canvas {
         }
     }
 
+    pub(crate) fn copy_into(&self, to: HDC, x: i32, y: i32) {
+        use windows_sys::Win32::Graphics::Gdi::{GetLayout, SetLayout};
+        // SAFETY: the owner-draw DC is borrowed during WM_DRAWITEM. Canvas already
+        // mirrors the content, so restore the system layout after a physical copy.
+        unsafe {
+            let layout = GetLayout(to);
+            if layout & 1 != 0 {
+                SetLayout(to, 0);
+            }
+            BitBlt(to, x, y, self.w, self.h, self.dc, 0, 0, SRCCOPY);
+            if layout & 1 != 0 {
+                SetLayout(to, layout);
+            }
+        }
+    }
     pub fn icon(&mut self, icon: Option<&Icon>, x: i32, y: i32, size: i32) {
         let Some(icon) = icon else { return };
         // SAFETY: the icon belongs to us and lives during the call.
