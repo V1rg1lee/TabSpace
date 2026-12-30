@@ -14,6 +14,7 @@ mod commands;
 mod dock;
 mod drag;
 mod errand;
+mod exchange;
 mod full;
 mod groups;
 pub mod guard;
@@ -235,6 +236,7 @@ enum Shared {
     Full = 23,
     Slide = 24,
     Snap = 25,
+    Exchange = 26,
 }
 
 #[derive(Debug)]
@@ -490,6 +492,7 @@ struct App {
     /// Order of the tabs when the button was pressed on one of them.
     order: Vec<Win>,
     slide: Option<slide::Slide>,
+    exchange: Option<exchange::Exchange>,
     /// Tabs chosen together: in one group at most, or anywhere in Mission Control.
     selected: Selection<Win>,
     /// Escape is borrowed from the application in front.
@@ -1395,6 +1398,7 @@ pub fn run() {
         drag: None,
         order: Vec::new(),
         slide: None,
+        exchange: None,
         selected: Selection::default(),
         escape: false,
         menu_open: false,

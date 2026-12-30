@@ -204,6 +204,7 @@ impl Marks {
 /// What the user gave to a group, apart from its name. `None`: as in the settings.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Look {
+    pub proportions: Vec<crate::model::split::Split<usize>>,
     pub palette: Option<crate::model::bar_theme::BarTheme>,
     pub tint: Option<Tint>,
     pub picture: Option<Picture>,
@@ -217,10 +218,25 @@ pub struct Look {
 }
 
 impl Look {
+    pub fn remember<T: Copy + PartialEq>(&mut self, s: &crate::model::split::Split<T>) {
+        self.proportions.retain(|p| p.len() != s.len() || p.is_grid() != s.is_grid());
+        self.proportions.push(s.proportions());
+    }
+    pub fn recall<T: Copy + PartialEq>(&self, mut s: crate::model::split::Split<T>) -> crate::model::split::Split<T> {
+        for p in &self.proportions {
+            s.restore_parts(p);
+        }
+        s
+    }
     pub fn lines(&self) -> Vec<(&'static str, String)> {
         let own = |v: &'static str| v.to_owned();
         let all = [
             ("color", self.tint.map(Tint::word)),
+            (
+                "pane-shares",
+                (!self.proportions.is_empty())
+                    .then(|| self.proportions.iter().map(|p| p.to_text()).collect::<Vec<_>>().join(";")),
+            ),
             ("bar-theme", self.palette.map(|p| p.word())),
             ("icon", self.picture.as_ref().map(Picture::word)),
             ("side", self.side.map(|t| own(name_of(&SIDES, &t)))),
@@ -235,6 +251,11 @@ impl Look {
     pub fn read(&mut self, key: &str, value: &str) -> bool {
         match key {
             "color" => self.tint = Tint::parse(value),
+            "pane-shares" => {
+                for p in value.split(';').filter_map(crate::model::split::Split::read) {
+                    self.remember(&p);
+                }
+            }
             "bar-theme" => self.palette = crate::model::bar_theme::BarTheme::parse(value),
             "icon" => self.picture = Picture::read(value),
             "side" => self.side = named(&SIDES, value),
@@ -253,6 +274,22 @@ mod tests {
     use super::*;
 
     #[test]
+    fn group_remembers_size_per_pane_count() {
+        use crate::model::split::{Axis, Split};
+        let mut look = Look::default();
+        let mut two = Split::new(Axis::Row, &[1, 2]).unwrap();
+        assert!(two.preset(3000));
+        look.remember(&two);
+        look.remember(&Split::grid(&[1, 2, 3, 4]).unwrap());
+        let mut back = Look::default();
+        for (key, value) in look.lines() {
+            assert!(back.read(key, &value));
+        }
+        let s = back.recall(Split::new(Axis::Column, &[7, 9]).unwrap());
+        assert_eq!(s.parts().collect::<Vec<_>>(), vec![(7, 3000), (9, 7000)]);
+        assert_eq!(s.axis(), Axis::Column);
+    }
+    #[test]
     fn everything_given_by_the_user_is_read_back() {
         let marks = Marks { name: "Budget 2027".into(), pinned: true, tint: Some(Tint::Teal) };
         let mut back = Marks::default();
@@ -260,6 +297,7 @@ mod tests {
         assert_eq!(back, marks);
         assert!(Marks::default().lines().is_empty() && Look::default().lines().is_empty());
         let look = Look {
+            proportions: vec![crate::model::split::Split::grid(&[0, 1, 2, 3]).unwrap()],
             palette: Some(crate::model::bar_theme::PRESETS[0].1),
             tint: Some(Tint::Pink),
             picture: Some(Picture::Emblem(Emblem::Code)),

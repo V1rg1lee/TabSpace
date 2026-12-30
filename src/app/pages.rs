@@ -141,6 +141,7 @@ fn layout_sentence(s: &Split<usize>, there: &dyn Fn(usize) -> bool) -> String {
     let row = s.axis() == Axis::Row;
     let (all, left) = (s.len(), s.panes().filter(|&i| there(i)).count());
     match left {
+        4 if s.is_grid() => tr!("menu.split.grid").into(),
         _ if left == all && row => ui_tr!("workspaces.split.row", count = all),
         _ if left == all => ui_tr!("workspaces.split.column", count = all),
         0 | 1 => tr!("workspaces.split.too-few").into(),

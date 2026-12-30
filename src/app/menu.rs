@@ -71,6 +71,8 @@ pub(super) enum Choice {
     PictureFile,
     GroupHiding(Option<Hiding>),
     GroupTheme(Option<BarTheme>),
+    GridPanes,
+    PaneShare(u32),
     /// New group with this tab and windows to choose.
     NewWith,
     Include(String),
@@ -653,11 +655,16 @@ impl App {
         if gr.tabs.len() < 2 {
             return Vec::new();
         }
+        let grid = || Item::Do(Choice::GridPanes, tr!("menu.split.grid").into());
         if n > 1 {
-            return vec![
+            let mut list = vec![
                 run(Id::SplitAcross, &ui_trn!("menu.split.these-across", n)),
                 run(Id::SplitDown, &ui_trn!("menu.split.these-down", n)),
             ];
+            if n == 4 {
+                list.push(grid());
+            }
+            return list;
         }
         let called = |w: Win| {
             let name = |m: &registry::Member| if m.name.is_empty() { m.title.clone() } else { m.name.clone() };
@@ -673,6 +680,9 @@ impl App {
         let Some(s) = &gr.split else {
             let mut items =
                 vec![run(Id::SplitAcross, tr!("menu.split.across")), run(Id::SplitDown, tr!("menu.split.down"))];
+            if gr.tabs.len() >= 4 {
+                items.push(grid());
+            }
             if w == gr.tabs.active() {
                 items.push(sub(tr!("menu.split.across-with"), others()));
             } else {
@@ -688,6 +698,20 @@ impl App {
             items.push(Item::Do(
                 Choice::Run(Call::with(Id::AddPane, Arg::Place(at))),
                 tr!("menu.split.show-too").into(),
+            ));
+        }
+        if gr.tabs.len() >= 4 && !s.is_grid() {
+            items.push(grid());
+        }
+        if s.len() == 2 {
+            let current = s.parts().next().map(|p| p.1);
+            items.push(sub(
+                tr!("menu.split.ratios"),
+                [(3000, "30 / 70"), (5000, "50 / 50"), (7000, "70 / 30")]
+                    .map(|(p, label)| {
+                        Item::Option(Choice::PaneShare(p), bidi::technical(label).into_owned(), current == Some(p))
+                    })
+                    .to_vec(),
             ));
         }
         let more = others();
@@ -786,6 +810,16 @@ impl App {
                 let ctx = if tab.is_some() { ctx } else { self.context() };
                 let ran = self.run(&call, &ctx, Source::Menu);
                 return self.after(ran);
+            }
+            (Some(Choice::GridPanes), Some((g, ..))) => {
+                if let Err(why) = self.grid_panes(g, &chosen) {
+                    self.notify(&why);
+                }
+            }
+            (Some(Choice::PaneShare(p)), Some((g, ..))) => {
+                if let Err(why) = self.preset_panes(g, p) {
+                    self.notify(&why);
+                }
             }
             (Some(Choice::OpenOther), Some((_, gid, _))) => self.choose_program(gid),
             (Some(Choice::ForgetWaiting), _) => {

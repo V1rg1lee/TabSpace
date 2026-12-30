@@ -181,6 +181,9 @@ impl Group {
     pub(super) fn mend(&mut self) -> bool {
         let Some(s) = self.split.as_mut() else { return false };
         let gone: Vec<Win> = s.panes().filter(|&w| self.tabs.position(w).is_none()).collect();
+        if !gone.is_empty() {
+            self.look.remember(s);
+        }
         for &w in &gone {
             // Its neighbour is the one the eye goes to.
             let next = s.beside(w, false).filter(|n| self.tabs.position(*n).is_some());
@@ -320,6 +323,11 @@ impl App {
         }
         let frame = self.make_room(g, &mut s)?;
         let gr = &mut self.groups[g];
+        if let Some(old) = &gr.split
+            && (old.len() != s.len() || old.is_grid() != s.is_grid())
+        {
+            gr.look.remember(old);
+        }
         if !s.holds(gr.tabs.active())
             && let Some(first) = s.panes().next()
         {
@@ -390,7 +398,7 @@ impl App {
         let wanted = w.filter(|&w| !gr.shows(w)).or_else(|| if gr.split.is_none() { self.candidate(g) } else { None });
         let made = match (gr.split.clone(), wanted) {
             (None, None) => Err(tr!("panes.no-other").into()),
-            (None, Some(w)) => Split::new(axis, &[active, w]).ok_or_else(String::new),
+            (None, Some(w)) => Split::new(axis, &[active, w]).map(|s| gr.look.recall(s)).ok_or_else(String::new),
             (Some(mut s), None) => {
                 // Everything asked for is visible: only the direction may change.
                 s.expand(false);
@@ -400,7 +408,7 @@ impl App {
             (Some(mut s), Some(w)) => {
                 s.turn(axis);
                 let at = s.position(active).map_or(s.len(), |i| i + 1);
-                if s.add(w, at) { Ok(s) } else { Err(tr!("panes.at-most", most = MOST)) }
+                if s.add(w, at) { Ok(gr.look.recall(s)) } else { Err(tr!("panes.at-most", most = MOST)) }
             }
         };
         let done = made.and_then(|s| self.compose(g, s));
@@ -412,7 +420,9 @@ impl App {
         // In the order of the bar, whatever the order they were chosen in.
         let tabs = self.groups[g].tabs.items().iter().copied();
         let wins: Vec<Win> = tabs.filter(|w| wins.contains(w)).collect();
-        let made = Split::new(axis, &wins).ok_or_else(|| tr!("panes.between", most = MOST));
+        let made = Split::new(axis, &wins)
+            .map(|s| self.groups[g].look.recall(s))
+            .ok_or_else(|| tr!("panes.between", most = MOST));
         let done = made.and_then(|s| self.compose(g, s));
         self.arranged(g, done)
     }
@@ -455,8 +465,9 @@ impl App {
             return Err(tr!("panes.not-visible").into());
         };
         let next = if gr.tabs.active() == w { s.beside(w, false) } else { None };
+        self.groups[g].look.remember(&s);
         if s.remove(w) {
-            self.groups[g].split = Some(s);
+            self.groups[g].split = Some(self.groups[g].look.recall(s));
         } else {
             self.groups[g].split = None;
         }
@@ -470,17 +481,51 @@ impl App {
 
     /// Back to one visible tab: the active one.
     pub(super) fn close_split(&mut self, g: usize) -> Result<(), Refused> {
-        if self.groups[g].split.take().is_none() {
+        let Some(old) = self.groups[g].split.take() else {
             return Err(one().into());
-        }
+        };
+        self.groups[g].look.remember(&old);
         self.rearranged(g);
         self.uncover(g);
         self.arranged(g, Ok(()))
     }
 
+    pub(super) fn grid_panes(&mut self, g: usize, chosen: &[Win]) -> Result<(), Refused> {
+        let gr = &self.groups[g];
+        let mut wins = Vec::new();
+        if chosen.len() == 4 {
+            wins.extend(gr.tabs.items().iter().copied().filter(|w| chosen.contains(w)));
+        } else {
+            wins.extend(gr.split.iter().flat_map(Split::panes));
+            for &w in chosen.iter().chain([gr.tabs.active()].iter()).chain(gr.tabs.items()) {
+                if wins.len() < 4 && !wins.contains(&w) && gr.tabs.position(w).is_some() {
+                    wins.push(w);
+                }
+            }
+        }
+        let mut s = Split::grid(&wins).ok_or_else(|| tr!("panes.grid-needs-four").to_owned())?;
+        if let Some(old) = &gr.split
+            && old.is_grid()
+        {
+            s.restore_parts(&old.proportions());
+        } else {
+            s = gr.look.recall(s);
+        }
+        let done = self.compose(g, s);
+        self.arranged(g, done)
+    }
+
+    pub(super) fn preset_panes(&mut self, g: usize, share: u32) -> Result<(), Refused> {
+        self.alter(g, |s, _| s.preset(share))
+    }
+
     /// The active pane changes places with the next one, and stays active.
     pub(super) fn swap_panes(&mut self, g: usize) -> Result<(), Refused> {
-        self.alter(g, |s, active| s.beside(active, true).is_some_and(|o| s.swap(active, o)))
+        let gr = &self.groups[g];
+        let old = gr.shown().into_iter().map(|w| (w, gr.slot(w))).collect();
+        self.alter(g, |s, active| s.beside(active, true).is_some_and(|o| s.swap(active, o)))?;
+        self.animate_swap(g, old);
+        Ok(())
     }
     pub(super) fn equalize(&mut self, g: usize) -> Result<(), Refused> {
         self.alter(g, |s, _| {
@@ -567,7 +612,7 @@ impl App {
         let Some(mut s) = self.parted.as_ref().and_then(|s| s.map(there)) else {
             let active = gr.tabs.active();
             let other = if active == w { self.candidate(g)? } else { active };
-            return Split::new(axis, &if first { [w, other] } else { [other, w] });
+            return Split::new(axis, &if first { [w, other] } else { [other, w] }).map(|s| gr.look.recall(s));
         };
         s.expand(false);
         s.turn(axis);
@@ -819,6 +864,9 @@ impl App {
             return Some(tr!("panes.spoken.expanded").into());
         }
         let at = s.position(self.groups[g].tabs.active()).map_or(0, |i| i + 1);
+        if s.is_grid() {
+            return Some(ui_tr!("panes.spoken.grid", place = at));
+        }
         Some(match s.axis() {
             Axis::Row => ui_tr!("panes.spoken.row", count = s.len(), place = at),
             Axis::Column => ui_tr!("panes.spoken.column", count = s.len(), place = at),
@@ -837,7 +885,7 @@ impl App {
         let shown = gr.bar_shown && !gr.minimized && !gr.fullscreen;
         let split = gr.split.as_ref().filter(|_| shown);
         let places = split.map(|s| s.separators(gr.frame, gap)).unwrap_or_default();
-        let axis = split.map_or_else(Axis::default, Split::axis);
+        let axes: Vec<_> = (0..places.len()).map(|i| split.map_or(Axis::Row, |s| s.separator_axis(i))).collect();
         let tint = gr.look.tint.or_else(|| self.tint_of(active));
         let held = match self.drag {
             Some(Drag::Separator { gid, index, .. }) if gid == gr.id => Some(index),
@@ -855,7 +903,7 @@ impl App {
         }
         let over: Vec<Win> = win::above(active).take(places.len()).collect();
         for (i, (d, r)) in gr.dividers.iter_mut().zip(places).enumerate() {
-            let face = Face { size: (r.w(), r.h(), dpi), theme, axis, lit: d.lit || held == Some(i), tint };
+            let face = Face { size: (r.w(), r.h(), dpi), theme, axis: axes[i], lit: d.lit || held == Some(i), tint };
             let new = d.face.is_none();
             if d.face != Some(face) {
                 draw(d.win, face, (r.l, r.t));
@@ -884,7 +932,7 @@ impl App {
             }
             WM_LBUTTONDOWN if !self.is_busy(g) => {
                 let gr = &self.groups[g];
-                let panes: Vec<Win> = gr.split.iter().flat_map(Split::panes).skip(index).take(2).collect();
+                let panes: Vec<Win> = gr.split.iter().flat_map(Split::panes).collect();
                 panes.into_iter().for_each(|w| self.reg.measure(w));
                 self.slid = self.groups[g].split.clone();
                 self.start_drag(Drag::Separator { gid, index, x: at.0, y: at.1 });
@@ -916,14 +964,17 @@ impl App {
         if gr.split.as_ref().is_none_or(|now| !now.panes().eq(s.panes())) {
             return self.cancel_drag();
         }
-        let moved = if s.axis() == Axis::Row { at.0 - x } else { at.1 - y };
+        let moved = if s.separator_axis(index) == Axis::Row { at.0 - x } else { at.1 - y };
         if !gr.interactive && moved.abs() <= SLACK {
             return;
         }
         let (frame, gap) = (gr.frame, gr.gap());
         let leasts = self.leasts(g, &s);
         let least = |w| leasts.iter().find(|l| l.0 == w).map_or((0, 0), |l| l.1);
-        let start = s.separators(frame, gap).get(index).map_or(0, |r| if s.axis() == Axis::Row { r.l } else { r.t });
+        let start = s
+            .separators(frame, gap)
+            .get(index)
+            .map_or(0, |r| if s.separator_axis(index) == Axis::Row { r.l } else { r.t });
         s.slide(index, start + moved, frame, gap, least);
         let gr = &mut self.groups[g];
         (gr.interactive, gr.settling) = (true, false);
