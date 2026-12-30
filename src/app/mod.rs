@@ -1031,6 +1031,9 @@ impl App {
                     && let Some(request) = &manager.color_request
                 {
                     let rgb = match request {
+                        manager::ColorRequest::Preview(i) => {
+                            manager.demo.tints[*i].map_or(self.theme.accent, |t| t.rgb(self.theme.is_dark()))
+                        }
                         manager::ColorRequest::App(app) => {
                             self.settings.app_tint(app).map_or(self.theme.accent, |t| t.rgb(self.theme.is_dark()))
                         }

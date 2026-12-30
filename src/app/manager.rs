@@ -70,6 +70,8 @@ pub(super) struct Sheet<'a> {
     pub title: String,
     pub detail: String,
     pub items: Vec<Item>,
+    pub demo: widgets::Sandbox,
+    pub try_colors: bool,
     pub(super) measure: &'a dyn Fn(&str) -> i32,
     dpi: u32,
     pub(super) width: i32,
@@ -83,6 +85,8 @@ impl<'a> Sheet<'a> {
             title: String::new(),
             detail: String::new(),
             items: Vec::new(),
+            demo: Default::default(),
+            try_colors: false,
             measure,
             dpi,
             width,
@@ -313,6 +317,7 @@ fn item_place(view: Rect, scroll: i32, direction: text::Direction, r: Rect, foot
 
 #[derive(Debug)]
 pub(super) enum ColorRequest {
+    Preview(usize),
     App(String),
     Theme(usize),
 }
@@ -323,6 +328,7 @@ pub(super) struct Manager {
     pub win: Win,
     pub page: Page,
     pub query: String,
+    pub demo: widgets::Sandbox,
     pub color_request: Option<ColorRequest>,
     previewing: bool,
     guide: Option<(usize, i32)>,
@@ -367,6 +373,7 @@ impl Manager {
             win,
             page,
             query: String::new(),
+            demo: Default::default(),
             color_request: None,
             previewing: false,
             guide: None,
@@ -469,17 +476,16 @@ impl Manager {
         c.fill(Rect::new(1, 1, whole.r - 1, whole.b - 1), s(10), s(10), th.bar);
         let shown = |r: &Rect| r.b > view.t && r.t < view.b;
         for (n, (i, r)) in self.items.iter().zip(&places).enumerate().filter(|(_, (i, r))| !i.foot && shown(r)) {
-            let colors = if let Look::Widget(Widget::Preview(_, _, _, saved)) = i.look {
-                let active = self.items.get(self.at).map(|item| item.look);
-                let palette = match active {
-                    Some(Look::Widget(Widget::Card(widgets::Sample::Palette(p), _))) if self.previewing => p,
-                    _ => saved,
-                };
-                th.for_bar(palette)
-            } else {
-                th
-            };
-            paint(c, colors, i, *r, n == self.at, self.direction);
+            if let Look::Widget(Widget::Preview(mut demo)) = i.look {
+                if self.previewing
+                    && let Some(Look::Widget(w)) = self.items.get(self.at).map(|i| i.look)
+                {
+                    demo.explore(w);
+                }
+                demo.paint(c, th, *r, self.direction);
+                continue;
+            }
+            paint(c, th, i, *r, n == self.at, self.direction);
             if let Some((index, p)) = self.guide
                 && index == n
                 && let Look::Widget(Widget::Zone(vertical, len)) = i.look
@@ -768,6 +774,8 @@ impl App {
         let Some(m) = &self.manager else { return };
         let measure = |t: &str| m.canvas.measure(t, Face::Strong);
         let mut sheet = Sheet::new(m.view().w(), m.canvas.dpi, &measure);
+        sheet.demo = m.demo;
+        sheet.try_colors = m.page == Page::Preferences(Section::Appearance);
         self.fill_page(m, &mut sheet);
         sheet.navigation(&m.page, m.rail(), m.canvas.h);
         let direction = text::Direction::current();
@@ -817,7 +825,7 @@ impl App {
                             None
                         }
                     });
-                    if m.page == Page::Preferences(Section::Themes) {
+                    if matches!(m.page, Page::Preferences(_) | Page::ThemeEditor(_)) {
                         if !m.previewing {
                             bar::track_leave(m.win);
                         }

@@ -86,6 +86,7 @@ pub(super) enum Field {
 /// Effect of an element.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Act {
+    Demo(usize),
     Preference(preferences::Change),
     Theme(themes::Action),
     Zone(zones::Edit),
@@ -532,6 +533,14 @@ impl App {
     pub(super) fn act(&mut self, act: Act) {
         let Some(page) = self.manager.as_ref().map(|m| m.page.clone()) else { return };
         match act {
+            Act::Demo(index) => {
+                if let Some(m) = &mut self.manager
+                    && index < 3
+                {
+                    m.demo.active = index;
+                }
+                self.refresh_manager();
+            }
             Act::Preference(change) => self.preference(change),
             Act::Zone(action) => self.edit_layout(action, 50),
             Act::Theme(action) => self.theme_action(action, page),

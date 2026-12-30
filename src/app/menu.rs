@@ -767,6 +767,12 @@ impl App {
             {
                 match request {
                     manager::ColorRequest::App(app) => self.set(|s| s.set_app_tint(&app, t)),
+                    manager::ColorRequest::Preview(index) => {
+                        if let Some(m) = &mut self.manager {
+                            m.demo.tints[index] = t;
+                        }
+                        self.refresh_manager();
+                    }
                     manager::ColorRequest::Theme(index) => {
                         if let Some(manager) = &mut self.manager
                             && let pages::Page::ThemeEditor(draft) = &mut manager.page

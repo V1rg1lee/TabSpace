@@ -20,13 +20,14 @@ pub(super) enum Widget {
     Switch(bool),
     Card(Sample, bool),
     Swatch(Option<Tint>),
-    Preview(Side, BarSize, [Option<Tint>; 3], Option<BarTheme>),
+    Preview(Demo),
+    DemoTab(usize, bool),
 }
 
 impl Widget {
     pub fn state(self) -> Option<bool> {
         match self {
-            Self::Switch(on) | Self::Nav(on) | Self::Card(_, on) => Some(on),
+            Self::DemoTab(_, on) | Self::Switch(on) | Self::Nav(on) | Self::Card(_, on) => Some(on),
             Self::Zone(..) | Self::Swatch(_) | Self::Preview(..) => None,
         }
     }
@@ -39,8 +40,7 @@ impl Widget {
         let inset = |n| Rect::new(r.l + n, r.t + n, r.r - n, r.b - n);
         let selected = matches!(self, Self::Nav(true) | Self::Card(_, true));
         let surface = if focus { gfx::mix(th.tab, th.accent, 24) } else { th.tab };
-        if let Self::Preview(side, size, colors, _) = self {
-            preview(c, th, r, side, size, colors, dir);
+        if matches!(self, Self::Preview(_) | Self::DemoTab(..)) {
             return;
         }
         if let Self::Zone(..) = self {
@@ -171,64 +171,145 @@ fn miniature(c: &mut Canvas, th: Theme, r: Rect, sample: Sample) {
     }
 }
 
-/// A sample group drawn from the preferences, without inspecting any window titles.
-fn preview(c: &mut Canvas, th: Theme, r: Rect, side: Side, size: BarSize, colors: [Option<Tint>; 3], dir: Direction) {
-    let dpi = c.dpi;
-    let s = |v| scale(v, dpi);
-    c.fill(r, s(10), s(10), gfx::mix(th.bar, th.accent, 24));
-    let frame = Rect::new(r.l + s(18), r.t + s(11), r.r - s(18), r.b - s(11));
-    c.fill(frame, s(6), s(6), th.tab);
-    let vertical = side.vertical();
-    let icons = size == BarSize::Icons;
-    let thick = if vertical && !icons {
-        s(150).min(frame.w() / 2)
-    } else if size == BarSize::Compact {
-        s(26)
-    } else {
-        s(34)
+/// A sample group drawn from the preferences. No real window, title or file is used.
+const APPS: [(&str, &str); 3] = [("\u{e756}", "PowerShell"), ("\u{e8a5}", "TabSpace"), ("\u{e790}", "Paint")];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub(super) struct Sandbox {
+    pub active: usize,
+    pub tints: [Option<Tint>; 3],
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct Demo {
+    pub palette: Option<BarTheme>,
+    side: Side,
+    size: BarSize,
+    column: i32,
+    sample: Sandbox,
+    hover: Option<usize>,
+}
+#[test]
+fn preview_keeps_physical_edges_and_sample_colors() {
+    let r = Rect::new(0, 0, 500, 122);
+    let mut demo = Demo {
+        palette: None,
+        side: Side::Top,
+        size: BarSize::Normal,
+        column: 120,
+        sample: Sandbox::default(),
+        hover: None,
     };
-    let band = Edge { side, thick }.inside(frame);
-    c.bar_background(band, vertical, th);
-    let span = if vertical {
-        band.h() / 3
-    } else if icons {
-        s(38)
-    } else {
-        (band.w() / 3).min(s(180))
-    };
-    for (n, (glyph, label)) in
-        [("\u{e8b7}", "PowerShell"), ("\u{e8a5}", "TabSpace"), ("\u{e70f}", "Paint")].into_iter().enumerate()
-    {
-        let x = span * n as i32;
-        let tab = if vertical {
-            Rect { t: band.t + x, b: band.t + x + span, ..band }
+    demo.sample.tints[0] = Some(Tint::Custom(0xff8899));
+    for side in [Side::Top, Side::Left, Side::Bottom, Side::Right] {
+        demo.explore(Widget::Card(Sample::Side(side), false));
+        for size in [BarSize::Icons, BarSize::Normal, BarSize::Compact] {
+            demo.explore(Widget::Card(Sample::Size(size), false));
+            let (bar, body, tabs) = demo.geometry(r, 96, Direction::Ltr);
+            let (rtl, inside, reverse) = demo.geometry(r, 96, Direction::Rtl);
+            assert_eq!((bar, body), (rtl, inside));
+            assert!(tabs[0].l <= reverse[2].l);
+            if side.vertical() {
+                assert_eq!(tabs, reverse);
+                assert!(tabs[0].b <= tabs[1].t);
+            } else {
+                assert!(reverse[1].r <= reverse[0].l);
+            }
+            assert_eq!(demo.sample.tints[0], Some(Tint::Custom(0xff8899)));
+        }
+    }
+}
+impl Demo {
+    pub fn explore(&mut self, widget: Widget) {
+        match widget {
+            Widget::Card(Sample::Side(side), _) => self.side = side,
+            Widget::Card(Sample::Size(size), _) => self.size = size,
+            Widget::Card(Sample::Palette(p), _) => self.palette = p,
+            Widget::DemoTab(n, _) => self.hover = Some(n),
+
+            _ => {}
+        }
+    }
+
+    fn geometry(self, r: Rect, dpi: u32, dir: Direction) -> (Rect, Rect, [Rect; 3]) {
+        let s = |v| scale(v, dpi);
+        let frame = Rect::new(r.l + s(12), r.t + s(8), r.r - s(12), r.b - s(8));
+        let vertical = self.side.vertical();
+        let icons = self.size == BarSize::Icons;
+        let thick = if vertical && !icons {
+            s(self.column).min(frame.w() * 2 / 3)
+        } else if self.size == BarSize::Compact {
+            s(26)
         } else {
-            dir.place(band, Rect { l: band.l + x, r: band.l + x + span, ..band })
+            s(34)
         };
-        let tab = Rect::new(tab.l + 1, tab.t + 1, tab.r - 1, tab.b - 1);
-        if n == 0 {
-            c.fill(tab, s(5), s(5), th.tab);
-            let mid = (tab.t + tab.b) / 2;
-            let mark = dir.place(tab, Rect::new(tab.l + s(3), mid - s(6), tab.l + s(6), mid + s(6)));
-            c.fill(mark, s(1), s(1), th.accent);
-        } else if n == 1 {
-            c.fill(tab, s(5), s(5), th.hover);
+        let band = Edge { side: self.side, thick }.inside(frame);
+        let body = Edge { side: self.side, thick }.inner(frame);
+        let width = (band.w() / 3).min(s(if icons { 38 } else { 182 }));
+        let tabs = std::array::from_fn(|i| {
+            let n = i as i32;
+            if vertical {
+                let h = (band.h() / 3).min(s(if self.size == BarSize::Compact { 26 } else { 34 }));
+                Rect { t: band.t + n * h, b: band.t + (n + 1) * h, ..band }
+            } else {
+                dir.place(band, Rect { l: band.l + n * width, r: band.l + (n + 1) * width, ..band })
+            }
+        });
+        (band, body, tabs)
+    }
+
+    pub fn paint(self, c: &mut Canvas, base: Theme, r: Rect, dir: Direction) {
+        let th = base.for_bar(self.palette);
+        let dpi = c.dpi;
+        let s = |v| scale(v, dpi);
+        let (band, body, tabs) = self.geometry(r, dpi, dir);
+        c.fill(r, s(9), s(9), gfx::mix(base.bar, base.accent, 24));
+        c.fill(body, 0, 0, th.tab);
+        c.bar_background(band, self.side.vertical(), th);
+        let active = self.sample.active;
+        let accent = th.group_mark(None, self.sample.tints[active], th.tab, th.accent);
+        let mid = (body.t + body.b) / 2;
+        let logo = dir.place(body, Rect::new(body.l + s(12), mid - s(14), body.l + s(40), mid + s(14)));
+        c.fill(logo, s(7), s(7), accent);
+        c.text(APPS[active].0, logo, Face::Symbol, Align::Center, crate::platform::theme::ink_on(accent));
+        for j in 0..3 {
+            let left = body.l + s(50);
+            let width = (body.r - left - s(12)).min(s(180)) * (5 - (j + active as i32) % 3) / 5;
+            if width > 0 {
+                let top = mid + s(j * 9 - 11);
+                c.fill(
+                    dir.place(body, Rect::new(left, top, left + width, top + s(4))),
+                    s(2),
+                    s(2),
+                    gfx::mix(th.tab, if j == 0 { accent } else { th.dim }, 100),
+                );
+            }
         }
-        let ink = if n == 0 { th.accent } else { th.dim };
-        let icon = if icons { tab } else { dir.place(tab, Rect { r: tab.l + s(32), ..tab }) };
-        c.text(glyph, icon, Face::Symbol, Align::Center, ink);
-        if !icons {
-            c.text(
-                &bidi::name(label),
-                dir.place(tab, Rect { l: tab.l + s(32), ..tab }),
-                Face::Text,
-                Align::Start,
-                if n == 0 { th.text } else { th.dim },
-            );
-        }
-        if let Some(color) = colors[n] {
-            let stripe = Edge { side, thick: s(3) }.inside(tab);
-            c.fill(stripe, 0, 0, color.rgb(th.is_dark()));
+        for (n, tab) in tabs.into_iter().enumerate() {
+            let (glyph, label) = APPS[n];
+            let tab = Rect::new(tab.l + 1, tab.t + 1, tab.r - 1, tab.b - 1);
+            if n == active {
+                c.fill(tab, s(5), s(5), th.tab);
+                let mid = (tab.t + tab.b) / 2;
+                let mark = dir.place(tab, Rect::new(tab.l + s(3), mid - s(6), tab.l + s(6), mid + s(6)));
+                c.fill(mark, s(1), s(1), accent);
+            } else if self.hover == Some(n) {
+                c.fill(tab, s(5), s(5), th.hover);
+            }
+            let icons = self.size == BarSize::Icons || tab.w() < s(68);
+            let icon = if icons { tab } else { dir.place(tab, Rect { r: tab.l + s(34), ..tab }) };
+            c.text(glyph, icon, Face::Symbol, Align::Center, if n == active { accent } else { th.dim });
+            if !icons {
+                c.text(
+                    &bidi::name(label),
+                    dir.place(tab, Rect { l: tab.l + s(34), ..tab }),
+                    Face::Text,
+                    Align::Start,
+                    if n == active { th.text } else { th.dim },
+                );
+            }
+            if let Some(color) = self.sample.tints[n] {
+                c.fill(Edge { side: self.side, thick: s(3) }.inside(tab), 0, 0, color.rgb(th.is_dark()));
+            }
         }
     }
 }
@@ -238,9 +319,30 @@ impl Sheet<'_> {
         self.preview_palette(set, set.palette);
     }
     pub fn preview_palette(&mut self, set: &Settings, palette: Option<BarTheme>) {
-        let colors = std::array::from_fn(|n| set.colored_apps().nth(n).and_then(|app| set.app_tint(app)));
-        let r = self.line(if set.side.vertical() { 118 } else { 86 });
-        self.push(r, Look::Widget(Widget::Preview(set.side, set.bar, colors, palette)), "", None);
+        let mut sample = self.demo;
+        if !self.try_colors {
+            sample.tints = std::array::from_fn(|n| set.colored_apps().nth(n).and_then(|app| set.app_tint(app)));
+        }
+        let demo = Demo {
+            palette,
+            side: set.side,
+            size: set.bar,
+            column: set.column,
+            sample,
+            hover: (!self.try_colors).then_some((sample.active + 1) % 3),
+        };
+        let r = self.line(122);
+        self.push(r, Look::Widget(Widget::Preview(demo)), "", None);
+        let dir = Direction::current();
+        let (_, _, tabs) = demo.geometry(r, self.s(96) as u32, dir);
+        for (i, tab) in tabs.into_iter().enumerate() {
+            self.push(
+                dir.place(r, tab),
+                Look::Widget(Widget::DemoTab(i, i == sample.active)),
+                APPS[i].1,
+                Some(Act::Demo(i)),
+            );
+        }
         self.gap(6);
     }
     pub fn switch(&mut self, label: &str, on: bool, act: Act) {

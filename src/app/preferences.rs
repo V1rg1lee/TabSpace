@@ -35,6 +35,8 @@ pub(super) enum Change {
     Forget,
     GroupClose(bool),
     NativeSnap(bool),
+    DemoColor,
+    ResetDemo,
     Palette(Option<BarTheme>),
     ResetAppearance,
 }
@@ -360,6 +362,16 @@ impl App {
             Change::Forget => self.forget_recent(),
             Change::GroupClose(on) => self.set(|s| s.group_close = on),
             Change::Palette(p) => self.set(|s| s.palette = p),
+            Change::DemoColor => {
+                if let Some(m) = &mut self.manager {
+                    m.color_request = Some(manager::ColorRequest::Preview(m.demo.active));
+                }
+            }
+            Change::ResetDemo => {
+                if let Some(m) = &mut self.manager {
+                    m.demo.tints = [None; 3];
+                }
+            }
             Change::NativeSnap(on) => self.set(|s| s.native_snap = on),
             Change::ResetAppearance => self.set(|s| {
                 let d = Settings::default();
@@ -383,6 +395,10 @@ fn gallery(set: &Settings, s: &mut Sheet<'_>) {
 
 fn appearance(set: &Settings, s: &mut Sheet<'_>) {
     s.preview(set);
+    s.swatch(tr!("preferences.demo-color"), s.demo.tints[s.demo.active], Act::Preference(Change::DemoColor));
+    if s.demo.tints.iter().any(Option::is_some) {
+        s.buttons(vec![Extra::button(tr!("preferences.demo-reset"), Act::Preference(Change::ResetDemo))]);
+    }
     s.head(tr!("look.side"));
     let side = |v, label| (label, Sample::Side(v), set.side == v, option(Choice::Side(v)));
     s.cards(vec![
