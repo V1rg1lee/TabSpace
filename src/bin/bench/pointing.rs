@@ -53,7 +53,7 @@ fn covered(settings: &str) -> Result<(Places, TestWindow, TestWindow, Instance),
 fn activate(w: Win) -> Check {
     let g = one()?;
     let i = g.tabs.iter().position(|t| t.0 == w).ok_or("tab lost")?;
-    let (x, y) = g.tab_point(i);
+    let (x, y) = g.tab_point(i)?;
     click(x, y);
     ensure!(until(|| win::foreground() == w && one().is_ok_and(|g| g.active == Some(w))), "not active: {}", front());
     Ok(())

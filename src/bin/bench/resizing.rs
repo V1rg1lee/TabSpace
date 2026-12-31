@@ -24,14 +24,17 @@ struct Seen {
 }
 
 /// Point near the lower right corner that the application itself declares stretchable.
-fn corner(w: Win, v: Rect) -> Option<(i32, i32)> {
+pub(crate) fn corner(w: Win, v: Rect) -> Option<(i32, i32)> {
     (-6..10).map(|d| (v.r + d, v.b + d)).find(|&(x, y)| {
         // SAFETY: bounded wait; the answer is written to a local variable.
         unsafe {
             let at = WindowFromPoint(POINT { x, y });
+            if Win::from_hwnd(GetAncestor(at, GA_ROOT)) != w {
+                return false;
+            }
             let mut hit = 0;
             SendMessageTimeoutW(at, WM_NCHITTEST, 0, (y << 16 | x & 0xffff) as isize, SMTO_ABORTIFHUNG, 200, &mut hit);
-            Win::from_hwnd(GetAncestor(at, GA_ROOT)) == w && hit == HTBOTTOMRIGHT as usize
+            hit == HTBOTTOMRIGHT as usize
         }
     })
 }

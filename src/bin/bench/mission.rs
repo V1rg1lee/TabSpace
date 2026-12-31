@@ -121,7 +121,7 @@ pub fn pictures() -> Check {
         }
         ensure!(desks.sp.move_window(wins[8].win, web), "window not moved");
         let g = group_with(wins[0].win).ok_or("group lost")?;
-        let (x, y) = g.tab_point(1);
+        let (x, y) = g.tab_point(1)?;
         click(x, y);
         pause(400);
         let s = opened()?;
@@ -192,7 +192,7 @@ fn scene(n: &str) -> Result<Scene, String> {
     arrived(&desks, d.win, there)?;
     let (solo, far) = (open("Solo", 900, 200), open("Faraway", 1000, 260));
     ensure!(desks.sp.move_window(far.win, there), "window not moved");
-    let (x, y) = group_with(a.win).ok_or("group lost")?.tab_point(0);
+    let (x, y) = group_with(a.win).ok_or("group lost")?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active");
     Ok(Scene { desks, there, a, b, c, d, e, solo, far, _app })
@@ -778,7 +778,7 @@ pub fn failures() -> Check {
     }
     // Without the helper, TabSpace only knows that the group is no longer here.
     ensure!(until(|| group_with(near[0].win).is_some_and(|g| !g.shown)), "bar of a group that left");
-    let (x, y) = group_with(s.a.win).ok_or("group lost")?.tab_point(0);
+    let (x, y) = group_with(s.a.win).ok_or("group lost")?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
     opened()?;
@@ -1037,7 +1037,7 @@ fn trio_on(m: Monitor, more: &str) -> Result<Set, String> {
     let open = |n, x, y| TestWindow::new(n, (m.work.l + x, m.work.t + y, 640, 420), &[]);
     let (a, b, c) = (open("Alpha", 150, 220), open("Beta", 420, 300), open("Gamma", 90, 330));
     let app = started_with(&format!("{KEYS}{more}"), &[&a, &b, &c])?;
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active");
     Ok(Set { a, b, c, app })

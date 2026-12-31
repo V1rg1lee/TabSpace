@@ -147,7 +147,7 @@ pub fn one_button() -> Check {
     s.returned("as the settings say")?;
 
     // By the commands: the group, then everything at once.
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a), "Alpha not active: {}", front());
     commanding::asks(&["groups", "toggle-taskbar-grouping"])?;
@@ -370,7 +370,7 @@ pub fn pictures() -> Check {
     ensure!(until(|| icon().is_empty()), "an application that is not there: {:?}", says(a));
     look("active");
     shot("icon-active")?;
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a), "Alpha not active: {}", front());
     commanding::asks(&["groups", "set-icon", "application"])?;

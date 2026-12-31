@@ -139,7 +139,7 @@ pub fn restore() -> Check {
     order(&format!("group {} {} {}", e.win.0, t.win.0, b.win.0));
     order(&format!("rename {} Development", e.win.0));
     let g = aligned(e.win)?;
-    let (x, y) = g.tab_point(1);
+    let (x, y) = g.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == t.win), "Two not active");
     saved("workspace save Dev")?;
@@ -388,7 +388,7 @@ pub fn open_in_group() -> Check {
     ensure!(until(|| last().contains("waiting=1")), "not offered: {}", last());
     order(&format!("open-in {} test-silent.exe", e.win.0));
     ensure!(until(|| last().contains("one thing at a time")), "started twice: {}", last());
-    let (x, y) = group_with(e.win).ok_or("group lost")?.tab_point(0);
+    let (x, y) = group_with(e.win).ok_or("group lost")?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == e.win), "the tabs wait for the application: {}, {}", front(), last());
     let t = Instant::now();

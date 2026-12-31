@@ -352,7 +352,7 @@ impl Contents {
     pub fn group_layout(self, bar: Rect, dpi: u32, close: bool) -> BarLayout {
         self.group_layout_for(bar, dpi, close, Direction::Ltr)
     }
-    pub(crate) fn group_layout_for(mut self, bar: Rect, dpi: u32, close: bool, dir: Direction) -> BarLayout {
+    pub fn group_layout_for(mut self, bar: Rect, dpi: u32, close: bool, dir: Direction) -> BarLayout {
         let s = |v| scale(v, dpi);
         let count = if close { 3 } else { 2 };
         let stack = self.vertical && bar.w() < count * s(30);

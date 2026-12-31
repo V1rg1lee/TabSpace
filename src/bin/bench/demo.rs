@@ -76,14 +76,14 @@ pub fn demo() -> Check {
         pause(400);
         let g = groups();
         for (g, i) in [(&g[1], 0), (&g[0], 0)] {
-            let (x, y) = g.tab_point(i);
+            let (x, y) = g.tab_point(i)?;
             click(x, y);
             pause(300);
         }
         let name = |s: &str| format!("{s}-{theme}");
         let g = groups();
         let near = |g: &GroupView, h: i32| Rect::new(g.frame.l - 20, g.frame.t - 56, g.frame.r + 20, g.frame.t + h);
-        let (x, y) = g[0].tab_point(1);
+        let (x, y) = g[0].tab_point(1)?;
         move_to(x, y);
         pause(150);
         shot(&name("bar"), near(&g[0], 90))?;
@@ -91,7 +91,7 @@ pub fn demo() -> Check {
         shot(&name("preview"), near(&g[0], 280))?;
         // A tab carried to the other group.
         let all = Rect::new(100, 130, 1860, 840);
-        let mut h = Hold::on(g[0].tab_point(1));
+        let mut h = Hold::on(g[0].tab_point(1)?);
         h.to((g[1].layout().gap(1), g[1].frame.t - 14), 25);
         pause(150);
         shot(&name("move"), all)?;
@@ -102,7 +102,7 @@ pub fn demo() -> Check {
         keys(&[windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_ESCAPE]);
         pause(80);
         h.rest();
-        let mut h = Hold::on(g[1].empty_point());
+        let mut h = Hold::on(g[1].empty_point()?);
         h.to((g[0].layout().gap(2), g[0].frame.t - 14), 25);
         pause(250);
         shot(&name("merge"), Rect::new(0, 130, 1100, 840))?;
@@ -149,15 +149,15 @@ pub fn demo_tabs() -> Check {
         order(&format!("tab-color {} blue", left[2].win.0));
         pause(300);
         let find = |w: Win| groups().into_iter().find(|g| g.tabs.iter().any(|t| t.0 == w)).ok_or("group lost");
-        let (x, y) = find(left[2].win)?.tab_point(2);
+        let (x, y) = find(left[2].win)?.tab_point(2)?;
         click(x, y);
         pause(300);
         let g = find(left[0].win)?;
         let name = |s: &str| format!("{s}-{theme}");
         shot(&name("tabs"), Rect::new(g.frame.l - 20, g.frame.t - 56, g.frame.r + 20, g.frame.t + 90))?;
         // Two tabs in hand.
-        super::experience::click_with(&[VK_CONTROL], g.tab_point(4));
-        let mut h = Hold::on(g.tab_point(4));
+        super::experience::click_with(&[VK_CONTROL], g.tab_point(4)?);
+        let mut h = Hold::on(g.tab_point(4)?);
         let to = find(right[0].win)?;
         h.to((to.layout().gap(1), to.frame.t - 14), 25);
         pause(200);
@@ -208,7 +208,7 @@ pub fn demo_split() -> Check {
         move_to(f.l + 300, f.b + 30);
         frame()?;
         // The second tab, to the right of its group.
-        let mut h = Hold::on(one()?.tab_point(1));
+        let mut h = Hold::on(one()?.tab_point(1)?);
         h.to((f.r - 90, (f.t + f.b) / 2), 20);
         pause(600);
         shot(&name("drop"), area)?;

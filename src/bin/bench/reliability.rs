@@ -179,12 +179,12 @@ fn order_of(g: &GroupView) -> Vec<Win> {
 /// Groups survive an exit, a crash, then the replacement of a window by another one.
 pub fn remembered() -> Check {
     let Set { a, b, c, mut app } = trio()?;
-    let (from, to) = (one()?.tab_point(2), one()?.tab_point(0));
+    let (from, to) = (one()?.tab_point(2)?, one()?.tab_point(0)?);
     drag(from, (to.0 - 20, to.1), 20);
     let want = steady()?;
     ensure!(order_of(&want) == [c.win, a.win, b.win], "initial order: {want:?}");
     // A simple change of tab is written only at exit: it must be.
-    let (x, y) = want.tab_point(1);
+    let (x, y) = want.tab_point(1)?;
     click(x, y);
     ensure!(until(|| one().is_ok_and(|g| g.active == Some(a.win))), "click without effect ({})", front());
     let want = steady()?;
@@ -286,22 +286,17 @@ pub fn excluded() -> Check {
 pub fn close_cross() -> Check {
     let s = trio()?;
     let g = one()?;
-    let cross = |g: &GroupView, i: usize| {
-        let (_, y) = g.tab_point(i);
-        let r = g.layout().tab(i).expect("tab with a close button");
-        (r.r - scale(16, g.dpi()), y)
-    };
-    let (x, y) = cross(&g, 1);
+    let (x, y) = g.close_point(1)?;
     // Pressed on the close button, released elsewhere: given up.
     drag((x, y), (x, y + 200), 6);
     pause(200);
     ensure!(s.b.win.exists() && one()?.tabs.len() == 3, "closed although the user gave up");
     // Pressed elsewhere, released on the close button.
-    let e = g.empty_point();
+    let e = g.empty_point()?;
     drag(e, (e.0 - 1, e.1), 1);
     ensure!(s.b.win.exists(), "closed without a click on the close button");
     // Middle button pressed outside the tabs, released on one of them.
-    let ((ex, ey), (tx, ty)) = (g.empty_point(), one()?.tab_point(1));
+    let ((ex, ey), (tx, ty)) = (g.empty_point()?, one()?.tab_point(1)?);
     move_to(ex, ey);
     pause(30);
     button(MOUSEEVENTF_MIDDLEDOWN);
@@ -311,7 +306,7 @@ pub fn close_cross() -> Check {
     pause(300);
     ensure!(s.b.win.exists(), "closed by a middle click started elsewhere");
     let log = diary_len();
-    let (x, y) = cross(&one()?, 1);
+    let (x, y) = one()?.close_point(1)?;
     click(x, y);
     ensure!(until(|| !s.b.win.exists()), "the close button does not close");
     ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "closed tab still there");
@@ -344,7 +339,7 @@ pub fn minimize_unannounced() -> Check {
         let g = steady()?;
         let place = |w: Win| g.tabs.iter().position(|t| t.0 == w).ok_or("tab lost");
         for w in [b.win, a.win] {
-            let (x, y) = g.tab_point(place(w)?);
+            let (x, y) = g.tab_point(place(w)?)?;
             click(x, y);
             ensure!(until(|| win::foreground() == w), "{ms} ms: tab not in use");
         }
@@ -381,7 +376,7 @@ pub fn minimize_storm() -> Check {
         seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
         let r = (seed >> 16) as usize;
         let g = one()?;
-        let (x, y) = g.tab_point(r % 3);
+        let (x, y) = g.tab_point(r % 3)?;
         click(x, y);
         if r & 8 != 0 {
             all[r / 16 % 3].show_async(SW_MAXIMIZE);
@@ -596,7 +591,7 @@ pub fn snap() -> Check {
         if !whole.close_to(cell.unwrap_or(home), 2) {
             wrong.push(name);
         }
-        let (x, y) = g.tab_point(1);
+        let (x, y) = g.tab_point(1)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.b.win), "{name}: tab inactive once snapped");
         ensure!(steady()?.frame == g.frame, "{name}: the frame changes with the tab");
@@ -608,7 +603,7 @@ pub fn snap() -> Check {
 
 /// Dragged by its title bar to an edge of the screen: the group takes the same cell as a single window.
 pub fn snap_by_mouse() -> Check {
-    snap_dragged(|g| (g.frame.l + 300, g.frame.t + 14), false)
+    snap_dragged(|g| Ok((g.frame.l + 300, g.frame.t + 14)), false)
 }
 
 /// Same, dragged by the empty part of the bar.
@@ -617,7 +612,7 @@ pub fn snap_by_bar() -> Check {
 }
 
 /// `by_bar`: TabSpace moves the group, not Windows. An edge shared with another screen is then only a way through.
-fn snap_dragged(grip: fn(&GroupView) -> (i32, i32), by_bar: bool) -> Check {
+fn snap_dragged(grip: fn(&GroupView) -> Result<(i32, i32), String>, by_bar: bool) -> Check {
     let iso = Isolated::enter()?;
     let dropped = |w: Win, from: (i32, i32), to: (i32, i32)| {
         let mut h = Hold::on(from);
@@ -647,7 +642,7 @@ fn snap_dragged(grip: fn(&GroupView) -> (i32, i32), by_bar: bool) -> Check {
         drop(w);
         let s = trio()?;
         let g = steady()?;
-        dropped(s.a.win, grip(&g), to)?;
+        dropped(s.a.win, grip(&g)?, to)?;
         let now = steady()?;
         let whole = Rect { t: now.frame.t - scale(36, now.dpi()), ..now.frame };
         println!("    group {name}: bar included {whole:?}");
@@ -667,7 +662,7 @@ fn snap_dragged(grip: fn(&GroupView) -> (i32, i32), by_bar: bool) -> Check {
         }
         ensure!(whole.close_to(cell, 2), "{name}: cell different from that of a single window");
         // Pulled away from there, it finds its size again.
-        let mut h = Hold::on(grip(&now));
+        let mut h = Hold::on(grip(&now)?);
         h.to((700, 460), 30);
         h.rest();
         let back = steady()?;
@@ -748,7 +743,7 @@ pub fn shell_panel() -> Check {
         let front_before = front();
         let g = one()?;
         // The first tab: the others may be hidden by the menu.
-        let (x, y) = g.tab_point(0);
+        let (x, y) = g.tab_point(0)?;
         uncovered(g.bar, (x, y))?;
         click(x, y);
         let done = until(|| win::foreground() == g.tabs[0].0);
@@ -756,8 +751,8 @@ pub fn shell_panel() -> Check {
         ensure!(open, "the Start menu did not open ({front_before})");
         ensure!(done, "attempt {i}: tab not activated (in front: {})", front());
         steady()?;
-        println!("    after tab 0: {}; tabs at {:?} and {:?}", front(), g.tab_point(0), g.tab_point(2));
-        let (x, y) = g.tab_point(2);
+        println!("    after tab 0: {}; tabs at {:?} and {:?}", front(), g.tab_point(0)?, g.tab_point(2)?);
+        let (x, y) = g.tab_point(2)?;
         uncovered(g.bar, (x, y))?;
         click(x, y);
         ensure!(until(|| win::foreground() == g.tabs[2].0), "attempt {i}: next click without effect");
@@ -782,11 +777,11 @@ pub fn shell_panel_still() -> Check {
     // Sooner, the opening menu may take the click for itself: the bar then hears nothing of it.
     for wait in [100, 200, 400, 700] {
         let g = one()?;
-        let (x, y) = g.tab_point(2);
+        let (x, y) = g.tab_point(2)?;
         uncovered(g.bar, (x, y))?;
         click(x, y);
         ensure!(until(|| win::foreground() == g.tabs[2].0), "Gamma not active ({})", front());
-        let (x, y) = one()?.tab_point(0);
+        let (x, y) = one()?.tab_point(0)?;
         move_to(x, y);
         pause(400);
         keys(&[VK_LWIN]);
@@ -840,7 +835,7 @@ fn desktop_shown(away: &dyn Fn() -> Check, back: &dyn Fn() -> Check) -> Check {
         pause(1200);
         let g = steady()?;
         ensure!(g.frame.close_to(f, 1) && g.tabs.iter().all(|t| !t.0.minimized()), "return {turn}: {g:?}");
-        let (x, y) = g.tab_point(turn % 3);
+        let (x, y) = g.tab_point(turn % 3)?;
         click(x, y);
         ensure!(until(|| win::foreground() == g.tabs[turn % 3].0), "tabs inactive afterwards");
         steady()?;
@@ -912,7 +907,7 @@ pub fn endurance() -> Check {
                     // A window of the user may have come to the front during a
                     // minimization.
                     g.bar.into_iter().chain(g.active).for_each(raise);
-                    let (x, y) = g.tab_point(r % g.tabs.len());
+                    let (x, y) = g.tab_point(r % g.tabs.len())?;
                     click(x, y);
                 }
             }
@@ -1050,7 +1045,7 @@ pub fn maximized_under() -> Check {
     while t.elapsed() < Duration::from_secs(4) {
         // Something must happen in the group for TabSpace to look at its windows.
         if i % 12 == 0 {
-            let (x, y) = g.tab_point(if i % 24 == 0 { 2 } else { 0 });
+            let (x, y) = g.tab_point(if i % 24 == 0 { 2 } else { 0 })?;
             click(x, y);
         }
         i += 1;
@@ -1059,7 +1054,7 @@ pub fn maximized_under() -> Check {
     }
     s.b.win.show_async(SW_MAXIMIZE);
     pause(200);
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     click(x, y);
     ensure!(until_aligned(6), "Beta stayed at {:?}: {:?}", s.b.win.rect(), one());
     let frame = one()?.frame;

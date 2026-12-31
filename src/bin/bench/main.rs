@@ -414,7 +414,9 @@ struct GroupView {
     first: usize,
     name: String,
     name_width: i32,
-    group_close: bool,
+    /// Absent in dumps from the alpha.2 baseline, before group caption buttons.
+    group_close: Option<bool>,
+    rtl: bool,
     stance: Stance,
     /// A bar that hides is on screen.
     out: bool,
@@ -462,12 +464,13 @@ fn groups() -> Vec<GroupView> {
                 first: get("first=").parse().unwrap_or(0),
                 name: l.split_once(" name=").map_or("", |(_, n)| n).to_owned(),
                 name_width: get("name_w=").parse().unwrap_or(0),
-                group_close: get("group_close=") != "false",
+                rtl: get("rtl=") == "true",
+                group_close: get("group_close=").parse().ok(),
                 stance: Stance {
                     side: named(&SIDES, &get("side=")).unwrap_or_default(),
                     size: named(&SIZES, &get("size=")).unwrap_or_default(),
                     hiding: named(&HIDINGS, &get("hide=")).unwrap_or_default(),
-                    column: 200,
+                    column: get("column=").parse().unwrap_or(200),
                 },
                 out: get("out=") == "true",
                 pinned: get("pinned=").parse().unwrap_or(0),
@@ -493,6 +496,36 @@ fn groups() -> Vec<GroupView> {
     out
 }
 
+/// Use the widest free interval across the middle of the strip, in physical pixels.
+fn grip_point(strip: Rect, layout: &BarLayout) -> Option<(i32, i32)> {
+    let v = layout.vertical;
+    let project = |r: Rect| if v { (r.t, r.b) } else { (r.l, r.r) };
+    let (mut start, end) = project(strip);
+    let mut occupied: Vec<_> = layout
+        .tabs
+        .iter()
+        .map(|t| t.1)
+        .chain(layout.caption.iter().map(|c| c.1))
+        .chain(layout.name)
+        .chain(layout.more)
+        .chain([layout.plus])
+        .map(project)
+        .collect();
+    occupied.sort_unstable();
+    let mut best = None;
+    let mut widest = 0;
+    for (lo, hi) in occupied.into_iter().chain([(end, end)]) {
+        let width = lo.min(end) - start;
+        if width > widest {
+            widest = width;
+            let mid = start + width / 2;
+            best = Some(if v { (strip.l + strip.w() / 2, mid) } else { (mid, strip.t + strip.h() / 2) });
+        }
+        start = start.max(hi);
+    }
+    best.filter(|&(x, y)| strip.contains(x, y))
+}
+
 impl GroupView {
     fn dpi(&self) -> u32 {
         Monitor::at_rect(self.frame).dpi
@@ -506,7 +539,7 @@ impl GroupView {
     }
     /// Places in the bar, on screen.
     fn layout(&self) -> BarLayout {
-        Contents {
+        let contents = Contents {
             count: self.tabs.len(),
             pinned: self.pinned,
             active: self.tabs.iter().position(|t| Some(t.0) == self.active).unwrap_or(0),
@@ -514,20 +547,70 @@ impl GroupView {
             name: (self.name_width > 0).then_some(self.name_width),
             vertical: self.stance.side.vertical(),
             size: self.stance.shown(self.out),
+        };
+        use tabspace::model::text::Direction;
+        let dir = if self.rtl { Direction::Rtl } else { Direction::Ltr };
+        match self.group_close {
+            Some(close) => contents.group_layout_for(self.strip(), self.dpi(), close, dir),
+            None => contents.layout(self.strip(), self.dpi()),
         }
-        .group_layout(self.strip(), self.dpi(), self.group_close)
     }
-    fn tab_point(&self, i: usize) -> (i32, i32) {
-        let r = self.layout().tab(i).expect("tab shown in the bar");
-        (r.l + scale(50, self.dpi()).min(r.w() / 2), (r.t + r.b) / 2 + 2)
+    fn tab_point(&self, i: usize) -> Result<(i32, i32), String> {
+        let r = self.reveal_tab(i)?;
+        let inset = scale(50, self.dpi()).min(r.w() / 2);
+        let x = if self.rtl { r.r - 1 - inset } else { r.l + inset };
+        Ok((x, r.t + r.h() / 2))
     }
-    fn empty_point(&self) -> (i32, i32) {
-        let s = self.strip();
-        if self.stance.side.vertical() {
-            ((s.l + s.r) / 2, s.b - scale(20, self.dpi()))
-        } else {
-            (s.r - scale(20, self.dpi()), (s.t + s.b) / 2)
+
+    fn close_point(&self, i: usize) -> Result<(i32, i32), String> {
+        let r = self.reveal_tab(i)?;
+        ensure!(i >= self.pinned && r.w() > scale(80, self.dpi()), "no close button on tab {i}");
+        let offset = scale(16, self.dpi());
+        Ok((if self.rtl { r.l + offset } else { r.r - offset }, r.t + r.h() / 2))
+    }
+
+    fn reveal_tab(&self, i: usize) -> Result<Rect, String> {
+        let target = self.tabs.get(i).ok_or_else(|| format!("no tab {i} in group {}", self.id))?.0;
+        let mut layout = self.layout();
+        if layout.more.is_none() {
+            return layout.tab(i).ok_or_else(|| format!("tab {i} absent without overflow: {layout:?}"));
         }
+        // A previous call may already have scrolled this snapshot. Never click a different tab.
+        let current = || groups().into_iter().find(|g| g.id == self.id && g.bar == self.bar);
+        let mut view = current().ok_or("group disappeared before scrolling")?;
+        for _ in 0..=self.tabs.len() {
+            ensure!(view.tabs.get(i).map(|t| t.0) == Some(target), "tab {i} changed during scroll");
+            layout = view.layout();
+            if let Some(at) = layout.tab(i) {
+                return Ok(at);
+            }
+            ensure!(!win::mouse_held(), "cannot reveal tab {i} during a drag: {layout:?}");
+            let more = layout.more.ok_or_else(|| format!("tab {i} missing without overflow: {layout:?}"))?;
+            let (x, y) = (more.l + more.w() / 2, more.t + more.h() / 2);
+            move_to(x, y);
+            // SAFETY: no pointer, only the recipient of the wheel event is queried.
+            let under = Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
+            ensure!(Some(under) == self.bar, "overflow button covered for group {}", self.id);
+            only_ours(under, "a wheel event");
+            let up = i < layout.fixed + layout.first;
+            tabs::wheel(if up { 120 } else { -120 });
+            let changed = until(|| {
+                if let Some(next) = current()
+                    && next.first != view.first
+                {
+                    view = next;
+                    true
+                } else {
+                    false
+                }
+            });
+            ensure!(changed, "wheel did not reveal tab {i} in group {}: {layout:?}", self.id);
+        }
+        Err(format!("tab {i} still hidden after scrolling group {}", self.id))
+    }
+    fn empty_point(&self) -> Result<(i32, i32), String> {
+        let layout = self.layout();
+        grip_point(self.strip(), &layout).ok_or_else(|| format!("no draggable space on group {}: {layout:?}", self.id))
     }
     fn aligned(&self) -> bool {
         self.tabs.iter().all(|t| t.1.close_to(self.frame, 1))
@@ -552,7 +635,13 @@ fn bar_ok(g: &GroupView) -> Check {
     ensure!(inside, "bar off the screen: {r:?}");
     let lead = g.active.ok_or("no active tab")?;
     let seen = || g.tabs.iter().all(|t| t.0 == lead || t.0.minimized() || in_front(lead, t.0));
-    ensure!(until(seen), "another tab covers the active one: {g:?}");
+    ensure!(
+        until(seen),
+        "another tab covers the active one: {g:?}, foreground {:?}, covering tabs {:?}, latest group {:?}",
+        win::foreground(),
+        g.tabs.iter().filter(|t| t.0 != lead && !t.0.minimized() && !in_front(lead, t.0)).collect::<Vec<_>>(),
+        groups().iter().find(|now| now.id == g.id)
+    );
     Ok(())
 }
 
@@ -588,7 +677,7 @@ fn trio() -> Result<Set, String> {
     // Windows often refuses the foreground to a group created by command. A click on every tab restores
     // the real situation, where the user has just clicked in the picker.
     for (i, w) in [(2, c.win), (1, b.win), (0, a.win)] {
-        let (x, y) = one()?.tab_point(i);
+        let (x, y) = one()?.tab_point(i)?;
         click(x, y);
         ensure!(until(|| win::foreground() == w), "tab {i} not activated at the start ({})", front());
     }
@@ -600,7 +689,7 @@ fn group_and_click() -> Check {
     let s = trio()?;
     for i in [1, 2, 0, 2, 1] {
         let g = one()?;
-        let (x, y) = g.tab_point(i);
+        let (x, y) = g.tab_point(i)?;
         click(x, y);
         let want = g.tabs[i].0;
         ensure!(until(|| win::foreground() == want), "click on tab {i}: wrong active window");
@@ -629,15 +718,16 @@ fn move_and_resize() -> Check {
     let g = steady()?;
     ensure!((g.frame.l, g.frame.t) == (f.l + 120, f.t + 60), "move: {f:?} to {:?}", g.frame);
     // Empty part of the bar.
-    let e = g.empty_point();
+    let e = g.empty_point()?;
     drag(e, (e.0 - 100, e.1 - 40), 20);
     let g2 = steady()?;
     ensure!(g2.frame == g.frame.offset(-100, -40), "by the bar: {:?} to {:?}", g.frame, g2.frame);
     // Bottom right corner.
-    let c = (g2.frame.r - 1, g2.frame.b - 1);
+    let c = movement::resizing::corner(s.a.win, g2.frame).ok_or("no bottom-right resize handle")?;
     drag(c, (c.0 + 130, c.1 + 90), 20);
     let g3 = steady()?;
     ensure!((g3.frame.w() - g2.frame.w() - 130).abs() <= 2, "width {} then {}", g2.frame.w(), g3.frame.w());
+    ensure!((g3.frame.h() - g2.frame.h() - 90).abs() <= 2, "height {} then {}", g2.frame.h(), g3.frame.h());
     drop(s);
     Ok(())
 }
@@ -645,10 +735,13 @@ fn move_and_resize() -> Check {
 fn background_resize() -> Check {
     let s = trio()?;
     let before = one()?.frame;
-    let c = (before.r - 1, before.b - 1);
+    let c = movement::resizing::corner(s.a.win, before).ok_or("no bottom-right resize handle")?;
     drag(c, (c.0 - 120, c.1 - 90), 20);
     let smaller = steady()?.frame;
-    ensure!(smaller.w() < before.w() && smaller.h() < before.h(), "resize did not shrink the group");
+    ensure!(
+        smaller.w() < before.w() && smaller.h() < before.h(),
+        "resize did not shrink both axes: {before:?} to {smaller:?}"
+    );
     pause(900);
     // Simulate an inactive application restoring its stale bounds after verification.
     s.b.win.place(before, ZOrder::Below(s.a.win));
@@ -668,7 +761,7 @@ fn activation_geometry() -> Check {
     s.a.win.place(stretched, ZOrder::Keep);
     let g = steady()?;
     ensure!(!g.max && g.frame.close_to(stretched, 2), "manual resize lost: {g:?}");
-    let (x, y) = g.tab_point(1);
+    let (x, y) = g.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.b.win), "could not activate Beta");
     // Simulate an application applying an old placement after the first verification.
@@ -678,6 +771,37 @@ fn activation_geometry() -> Check {
     let after = steady()?;
     ensure!(!after.max && after.frame.close_to(stretched, 2), "stale placement adopted: {after:?}");
     ensure!(win::foreground() == s.b.win, "lost foreground after placement");
+    Ok(())
+}
+
+fn group_caption() -> Check {
+    use tabspace::model::bar::Caption;
+    let s = trio()?;
+    let before = steady()?;
+    let (x, y) = before.tab_point(1)?;
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.b.win), "could not select Beta");
+    for (button, maximized) in [(Caption::Maximize, true), (Caption::Maximize, false), (Caption::Minimize, false)] {
+        let g = steady()?;
+        let (_, r) = g
+            .layout()
+            .caption
+            .into_iter()
+            .find(|(k, _)| *k == button)
+            .ok_or_else(|| format!("missing {button:?}: {g:?}"))?;
+        click(r.l + r.w() / 2, r.t + r.h() / 2);
+        if button == Caption::Minimize {
+            ensure!(
+                until(|| [s.a.win, s.b.win, s.c.win].iter().all(|w| w.minimized())),
+                "caption did not minimize all tabs"
+            );
+        } else {
+            ensure!(until(|| one().is_ok_and(|g| g.max == maximized)), "caption did not toggle maximize");
+            let g = steady()?;
+            ensure!(g.active == Some(s.b.win) && win::foreground() == s.b.win, "caption changed the active tab: {g:?}");
+            ensure!(maximized || g.frame.close_to(before.frame, 1), "wrong restored bounds: {g:?}");
+        }
+    }
     Ok(())
 }
 
@@ -692,7 +816,7 @@ fn maximize_restore() -> Check {
         g.max && g.frame == Rect::new(m.work.l, m.work.t + scale(36, m.dpi), m.work.r, m.work.b),
         "maximized: {g:?}"
     );
-    let (x, y) = g.tab_point(2);
+    let (x, y) = g.tab_point(2)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.c.win), "tab change once maximized");
     ensure!(steady()?.max, "the maximized state is lost when changing tab");
@@ -782,7 +906,7 @@ fn quick_return() -> Check {
 fn detach_and_rejoin() -> Check {
     let s = trio()?;
     let g = one()?;
-    let p = g.tab_point(1);
+    let p = g.tab_point(1)?;
     drag(p, (p.0 + 60, p.1 + 260), 30);
     pause(200);
     let g = steady()?;
@@ -791,14 +915,14 @@ fn detach_and_rejoin() -> Check {
     ensure!(at.contains(p.0 + 60, p.1 + 262), "Beta did not follow the pointer: {at:?}");
     // Any window dropped on the bar joins the group.
     order(&format!("select {}", s.a.win.0));
-    let e = g.empty_point();
+    let e = g.empty_point()?;
     let c = TestWindow::new("Delta", (1000, 560, 500, 300), &[]);
     drag((c.win.visible_rect().unwrap_or_default().l + 200, 574), e, 30);
     pause(250);
     let g = steady()?;
     ensure!(g.tabs.len() == 3 && g.active == Some(c.win), "Delta should join the group: {g:?}");
     // Reorder inside the bar.
-    let (from, to) = (g.tab_point(2), g.tab_point(0));
+    let (from, to) = (g.tab_point(2)?, g.tab_point(0)?);
     drag(from, (to.0 - 20, to.1), 20);
     let g = steady()?;
     ensure!(g.tabs[0].0 == c.win && g.active == Some(c.win), "reordering: {g:?}");
@@ -926,11 +1050,11 @@ fn in_front(a: Win, b: Win) -> bool {
 fn closing() -> Check {
     let s = trio()?;
     let g = one()?;
-    let (x, y) = g.tab_point(0);
-    let right = g.layout().tab(0).expect("first tab visible").r;
+    let (x, y) = g.tab_point(0)?;
+    let close = g.close_point(0)?;
     move_to(x, y);
     pause(60);
-    click(right - scale(16, g.dpi()), y);
+    click(close.0, close.1);
     ensure!(until(|| !s.a.win.exists()), "the close button did not close Alpha");
     let g = steady()?;
     ensure!(g.active == Some(s.b.win) && win::foreground() == s.b.win, "Beta should follow: {g:?}");
@@ -961,7 +1085,7 @@ fn awkward_windows() -> Check {
     let f = get(fixed.win);
     ensure!((f.l, f.t) == (g.frame.l, g.frame.t) && f.w() < g.frame.w(), "fixed window: {f:?}");
     let i = g.tabs.iter().position(|t| t.0 == fixed.win).ok_or("no fixed tab")?;
-    let (x, y) = g.tab_point(i);
+    let (x, y) = g.tab_point(i)?;
     click(x, y);
     ensure!(until(|| win::foreground() == fixed.win), "click without effect on the fixed window");
     pause(400);
@@ -987,10 +1111,10 @@ fn monitors() -> Check {
         pause(500);
         let g = steady()?;
         ensure!(Monitor::at_rect(g.frame) == m, "expected screen {m:?}, frame {:?}", g.frame);
-        let (cx, cy) = g.tab_point(2);
+        let (cx, cy) = g.tab_point(2)?;
         click(cx, cy);
         ensure!(until(|| win::foreground() == s.c.win), "click on the screen at {x},{y}");
-        let (cx, cy) = g.tab_point(0);
+        let (cx, cy) = g.tab_point(0)?;
         click(cx, cy);
         steady()?;
         seen.push(format!("{} x {} at {} dpi", m.full.w(), m.full.h(), m.dpi));
@@ -1003,7 +1127,7 @@ fn rapid() -> Check {
     let s = trio()?;
     let g = one()?;
     for i in 0..60 {
-        let (x, y) = g.tab_point(i % 3);
+        let (x, y) = g.tab_point(i % 3)?;
         click(x, y);
     }
     let last = g.tabs[59 % 3].0;
@@ -1050,7 +1174,7 @@ fn click_and_leave() -> Check {
     let before = one()?.tabs.iter().map(|t| t.0).collect::<Vec<_>>();
     for i in 0..12 {
         let g = one()?;
-        let (from, away) = (g.tab_point(i % 3), g.tab_point((i + 1) % 3));
+        let (from, away) = (g.tab_point(i % 3)?, g.tab_point((i + 1) % 3)?);
         // Every other time, far below the bar: a tab dragged there is detached.
         let away = if i % 2 == 0 { away } else { (away.0, away.1 + 200) };
         only_ours(g.bar.ok_or("no bar")?, "a click");
@@ -1075,7 +1199,7 @@ fn latency() -> Check {
     let mut ms = Vec::new();
     for i in 0..60 {
         let want = g.tabs[(i + 1) % 3].0;
-        let (x, y) = g.tab_point((i + 1) % 3);
+        let (x, y) = g.tab_point((i + 1) % 3)?;
         move_to(x, y);
         pause(70);
         only_ours(g.bar.ok_or("no bar")?, "a click");
@@ -1146,7 +1270,7 @@ fn real_apps() -> Check {
     let click_all = |when: &str| {
         let g = one()?;
         for (i, t) in g.tabs.iter().enumerate() {
-            let (x, y) = g.tab_point(i);
+            let (x, y) = g.tab_point(i)?;
             click(x, y);
             let began = Instant::now();
             ensure!(until(|| win::foreground() == t.0), "{when}: click without effect on {}", name(t.0));
@@ -1157,7 +1281,7 @@ fn real_apps() -> Check {
     };
     click_all("normal")?;
     check("tabs");
-    let e = one()?.empty_point();
+    let e = one()?.empty_point()?;
     drag(e, (e.0 + 60, e.1 + 30), 20);
     check("moved");
     for &w in &wins {
@@ -1241,7 +1365,7 @@ fn dialogs_and_new_windows() -> Check {
     let n = TestWindow::new("Nouvelle", (500, 400, 500, 300), &[]);
     pause(300);
     ensure!(one()?.tabs.len() == 3 && n.win.rect() == Some(n.start), "the new window was touched");
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     steady()?;
     Ok(())
@@ -1355,6 +1479,7 @@ fn main() {
         ("tabs", group_and_click),
         ("move", move_and_resize),
         ("maximize", maximize_restore),
+        ("group-caption", group_caption),
         ("activation-geometry", activation_geometry),
         ("background-resize", background_resize),
         ("minimize", minimize_restore),
@@ -1461,6 +1586,7 @@ fn main() {
         ("tab-app-dies", tabs::move_and_die),
         ("tab-crash", tabs::move_and_crash),
         ("tab-screens", tabs::move_across_screens),
+        ("tab-successor", tabs::successor),
         ("overflow", tabs::overflow),
         ("name", tabs::naming),
         ("preview", tabs::preview),
@@ -1632,4 +1758,76 @@ fn main() {
         println!("state kept in {}", state.file_name().unwrap_or_default().display());
     }
     std::process::exit(failed);
+}
+
+#[cfg(test)]
+mod bar_targets {
+    use super::*;
+    use tabspace::model::{bar::BarSize, text::Direction};
+
+    #[test]
+    fn drag_handle_avoids_every_control() {
+        for dpi in [96, 120, 144, 192] {
+            for dir in [Direction::Ltr, Direction::Rtl] {
+                for vertical in [false, true] {
+                    for size in [BarSize::Normal, BarSize::Compact, BarSize::Icons] {
+                        for close in [false, true] {
+                            for (count, name) in [(2, None), (16, Some(scale(106, dpi)))] {
+                                let (w, h) = if vertical {
+                                    (if size == BarSize::Icons { 42 } else { 200 }, 440)
+                                } else {
+                                    (520, 36)
+                                };
+                                let strip = Rect::new(-1520, -340, -1520 + scale(w, dpi), -340 + scale(h, dpi));
+                                let layout = Contents { count, name, vertical, size, pinned: 1, active: 1, first: 0 }
+                                    .group_layout_for(strip, dpi, close, dir);
+                                let (x, y) = grip_point(strip, &layout).expect("reserved handle");
+                                assert!(strip.contains(x, y));
+                                assert!(layout.tab_at(x, y).is_none());
+                                assert!(!layout.plus.contains(x, y));
+                                assert!(!layout.name.is_some_and(|r| r.contains(x, y)));
+                                assert!(!layout.more.is_some_and(|r| r.contains(x, y)));
+                                assert!(!layout.caption.iter().any(|(_, r)| r.contains(x, y)));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn narrow_group_scrolls_to_the_selected_pair() {
+        for dpi in [120, 144, 192] {
+            for dir in [Direction::Ltr, Direction::Rtl] {
+                let mut c = Contents {
+                    count: 4,
+                    name: None,
+                    vertical: false,
+                    size: BarSize::Normal,
+                    pinned: 0,
+                    active: 2,
+                    first: 0,
+                };
+                let strip = Rect::new(0, 0, 520, scale(36, dpi));
+                for i in [1, 2, 1] {
+                    let mut l = c.group_layout_for(strip, dpi, true, dir);
+                    for _ in 0..c.count {
+                        if l.tab(i).is_some() {
+                            break;
+                        }
+                        assert!(l.more.is_some());
+                        if i < l.first + l.fixed {
+                            c.first -= 1;
+                        } else {
+                            c.first += 1;
+                        }
+                        l = c.group_layout_for(strip, dpi, true, dir);
+                    }
+                    let r = l.tab(i).expect("reachable tab");
+                    assert_eq!(l.tab_at(r.l + r.w() / 2, r.t + r.h() / 2), Some(i));
+                }
+            }
+        }
+    }
 }

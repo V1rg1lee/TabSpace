@@ -112,7 +112,7 @@ pub fn manage() -> Check {
     );
 
     // They work at once, and the former ones do nothing any more.
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a), "Alpha not active");
     keys(&[VK_CONTROL, VK_MENU, VK_RIGHT]);
@@ -239,7 +239,7 @@ pub fn targets() -> Check {
     let front_is = |w: Win| until(|| win::foreground() == w);
     let on_gamma = || -> Check {
         let g = group_with(c.win).ok_or("group lost")?;
-        let (x, y) = g.tab_point(0);
+        let (x, y) = g.tab_point(0)?;
         click(x, y);
         ensure!(front_is(c.win), "Gamma not active: {}", front());
         Ok(())

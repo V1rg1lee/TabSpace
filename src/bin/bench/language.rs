@@ -226,7 +226,7 @@ fn names_in_place(a: &TestWindow, shot: &impl Fn(&str) -> String) -> Check {
         field().and_then(Win::rect).ok_or_else(|| "the field is gone".into())
     };
     click_title(a);
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     order(&format!("rename {} Work", a.win.0));
     bar("bar")?;
     asks(&["command", "run", "groups.rename"])?;
@@ -298,7 +298,7 @@ fn one_language(folder: &std::path::Path, code: &str, plain: &(i32, String)) -> 
     ensure!(until(|| palette().is_none()), "the palette stays");
 
     // The menu of a tab, then the one of the icon, asked for as the notification area does.
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     move_to(x, y);
     button(MOUSEEVENTF_RIGHTDOWN);
     button(MOUSEEVENTF_RIGHTUP);

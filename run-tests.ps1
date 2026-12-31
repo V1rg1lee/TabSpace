@@ -7,8 +7,8 @@ if ($series -in 'quick', 'crashes', 'all' -and (Get-Process tabspace -ErrorActio
     throw 'Quit TabSpace (Ctrl+Alt+Shift+Q) before this series.'
 }
 $all = [ordered]@{
-    quick      = 'isolation', 'isolation-desktops', 'tabs', 'move', 'maximize', 'minimize', 'quick-return', 'detach', 'close', 'close-button', 'keyboard', 'compact'
-    tabs       = 'stacking', 'stacking-silent', 'tab-move', 'tab-cancel', 'tab-detach', 'tab-guest', 'tab-pair', 'tab-merge', 'tab-app-dies', 'tab-crash', 'tab-screens', 'overflow', 'name', 'preview', 'reform', 'shuffle', 'pinned', 'choose', 'carry', 'tab-names', 'close-many', 'recent', 'sort', 'sides', 'hide', 'on-top', 'file-drag', 'open-in', 'startup', 'mission-choose'
+    quick      = 'isolation', 'isolation-desktops', 'tabs', 'move', 'activation-geometry', 'background-resize', 'maximize', 'group-caption', 'minimize', 'quick-return', 'detach', 'close', 'close-button', 'keyboard', 'compact'
+    tabs       = 'stacking', 'stacking-silent', 'tab-move', 'tab-cancel', 'tab-detach', 'tab-guest', 'tab-pair', 'tab-merge', 'tab-app-dies', 'tab-crash', 'tab-screens', 'tab-successor', 'overflow', 'name', 'preview', 'reform', 'shuffle', 'pinned', 'choose', 'carry', 'tab-names', 'close-many', 'recent', 'sort', 'sides', 'hide', 'on-top', 'file-drag', 'open-in', 'startup', 'mission-choose'
     commands   = 'refusals', 'palette', 'palette-spaces', 'palette-lasting', 'command-line', 'shortcut-manager', 'shortcut-targets', 'shortcut-workspace', 'corners', 'edges', 'gestures', 'inputs-manager', 'left-alone', 'inputs-cost'
     integration = 'switcher', 'switcher-mouse', 'switcher-groups', 'switcher-spaces', 'switcher-screens', 'switcher-lasting', 'alt-tab', 'alt-tab-left', 'alt-tab-crash', 'taskbar', 'taskbar-merge', 'taskbar-crash', 'taskbar-refused', 'taskbar-others', 'taskbar-spaces', 'taskbar-cost', 'group-icon'
     drag       = 'drag-switch', 'drag-cancel', 'drag-edges', 'drag-density', 'drag-change', 'drag-app-dies', 'drag-crash', 'drag-double-crash', 'drag-tree-kill', 'drag-hung', 'drag-hung-bar', 'drag-hung-title', 'grab-frozen', 'frozen', 'drag-maximized', 'drag-bar', 'drag-heavy', 'drag-two-groups'

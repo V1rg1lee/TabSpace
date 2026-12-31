@@ -293,7 +293,7 @@ pub fn palette_spaces() -> Check {
     let [d, e] = [("Delta", 300), ("Epsilon", 340)].map(|(n, x)| TestWindow::new(n, (x, 300, 640, 420), &[]));
     order(&format!("group {} {}", d.win.0, e.win.0));
     tabs::settled(2)?;
-    let (x, y) = groups().iter().find(|g| g.tabs[0].0 == a.win).ok_or("group lost")?.tab_point(0);
+    let (x, y) = groups().iter().find(|g| g.tabs[0].0 == a.win).ok_or("group lost")?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active");
 
@@ -311,7 +311,7 @@ pub fn palette_spaces() -> Check {
     ensure!(desks.sp.current() == Some(desks.home()), "the user went along");
 
     // A tab that is on another Space.
-    let (x, y) = groups().iter().find(|g| g.tabs[0].0 == d.win).ok_or("group lost")?.tab_point(1);
+    let (x, y) = groups().iter().find(|g| g.tabs[0].0 == d.win).ok_or("group lost")?.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == e.win), "Epsilon not active");
     let on = |id: u128, w: Win| until(|| Layout::read().is_some_and(|l| l.current() == id) && win::foreground() == w);

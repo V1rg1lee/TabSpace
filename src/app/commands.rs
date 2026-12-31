@@ -257,7 +257,7 @@ impl App {
             let f = g.frame;
             let _ = writeln!(
                 s,
-                "group {} bar={} shown={} max={} min={} full={} space={:x} moving={} frame={},{},{},{} active={} first={} name_w={} side={} size={} hide={} out={} pinned={} top={} group_close={} chosen={} name={}",
+                "group {} bar={} shown={} max={} min={} full={} space={:x} moving={} frame={},{},{},{} active={} first={} name_w={} side={} size={} hide={} out={} pinned={} top={} group_close={} rtl={} column={} chosen={} name={}",
                 g.id,
                 g.bar.0,
                 g.bar_shown,
@@ -280,6 +280,8 @@ impl App {
                 g.tabs.pinned(),
                 g.look.on_top,
                 g.group_close,
+                crate::model::text::Direction::current() == crate::model::text::Direction::Rtl,
+                g.stance.column,
                 g.tabs.items().iter().filter(|w| self.selected.contains(**w)).count(),
                 g.name
             );

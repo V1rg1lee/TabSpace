@@ -114,13 +114,13 @@ pub fn two_panes() -> Check {
         let heard = s.b.heard();
         ensure!(heard.iter().any(|l| l.starts_with("key")), "key not received: {heard:?}");
         // A tab that was hidden takes the place of the one in use.
-        let (x, y) = g.tab_point(2);
+        let (x, y) = g.tab_point(2)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.c.win), "Gamma does not have the keyboard ({})", front());
         let g = laid()?;
         ensure!(view(&g)?.split.panes().eq([s.a.win, s.c.win]), "Gamma did not replace Beta: {g:?}");
         // The tab of a visible window only gives it the keyboard.
-        let (x, y) = g.tab_point(0);
+        let (x, y) = g.tab_point(0)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.a.win), "Alpha does not have the keyboard ({})", front());
         let g = laid()?;
@@ -196,13 +196,13 @@ pub fn moved() -> Check {
     let home = one()?;
     let parts = view(&home)?.split.clone();
     let same = |g: &GroupView| view(g).is_ok_and(|v| v.split == parts);
-    let mut h = Hold::on(home.empty_point());
+    let mut h = Hold::on(home.empty_point()?);
     h.by(130, 90, 16);
     h.by(-40, -30, 4);
     h.rest();
     let g = laid()?;
     ensure!(g.frame == home.frame.offset(90, 60) && same(&g), "by the bar: {g:?}");
-    let mut h = Hold::on(g.empty_point());
+    let mut h = Hold::on(g.empty_point()?);
     h.by(-150, 40, 12);
     keys(&[VK_ESCAPE]);
     pause(100);
@@ -264,14 +264,14 @@ pub fn states() -> Check {
     // To the left edge by the bar, or to the right one if another screen touches the left, then away from it.
     let shared = Monitor::all().iter().any(|s| s.contains(m.full.l - 1, m.full.t + 500));
     let (middle, x) = ((m.work.l + m.work.r) / 2, if shared { m.full.r - 1 } else { m.full.l });
-    let mut h = Hold::on(g.empty_point());
+    let mut h = Hold::on(g.empty_point()?);
     h.to((x, 400), 16);
     pause(250);
     drop(h);
     let g = laid()?;
     let half = if shared { Rect { l: middle, ..full } } else { Rect { r: middle, ..full } };
     ensure!(g.frame.close_to(half, 1), "on a half: {:?} instead of {half:?}", g.frame);
-    let mut h = Hold::on(g.empty_point());
+    let mut h = Hold::on(g.empty_point()?);
     h.by(if shared { -300 } else { 300 }, 200, 16);
     h.rest();
     let g = laid()?;
@@ -375,7 +375,7 @@ pub fn sizes() -> Check {
     ensure!(places(&g).iter().all(|r| r.w() >= 570), "too small: {:?}", places(&g));
     // Beta gives its place to Delta, which accepts less: the separator goes further. Then Beta comes back.
     let press = |i: usize, w: &TestWindow| {
-        let (x, y) = one()?.tab_point(i);
+        let (x, y) = one()?.tab_point(i)?;
         click(x, y);
         ensure!(until(|| win::foreground() == w.win), "tab {i} not in use ({})", front());
         laid()
@@ -391,7 +391,7 @@ pub fn sizes() -> Check {
     let g = press(1, &b)?;
     ensure!(places(&g)[1].w() >= 570, "Beta needs more: {:?}", places(&g));
     // A window of fixed size keeps it in the pane of the one it replaces.
-    let (x, y) = g.tab_point(2);
+    let (x, y) = g.tab_point(2)?;
     click(x, y);
     ensure!(until(|| win::foreground() == c.win), "Gamma not in use ({})", front());
     pause(700);
@@ -412,7 +412,7 @@ pub fn frozen() -> Check {
         hang(w, 1800);
         pause(60);
         let t = Instant::now();
-        let mut h = Hold::on(one()?.empty_point());
+        let mut h = Hold::on(one()?.empty_point()?);
         h.by(60, 40, 12);
         h.by(-20, 20, 8);
         drop(h);
@@ -628,20 +628,20 @@ pub fn across_screens() -> Check {
     // The empty part of the bar is at its right end.
     let goal = (other.work.r - 60, other.work.t + 220);
 
-    let mut h = Hold::on(home.empty_point());
+    let mut h = Hold::on(home.empty_point()?);
     h.to(goal, 40);
     h.rest();
     let g = laid()?;
     ensure!(on(&g, &other) && same(&g), "by the bar: {g:?}");
     ensure!(near(size(g.frame), small), "size there {:?} instead of {small:?}", size(g.frame));
-    let mut h = Hold::on(g.empty_point());
-    h.to(home.empty_point(), 40);
+    let mut h = Hold::on(g.empty_point()?);
+    h.to(home.empty_point()?, 40);
     h.rest();
     let g = laid()?;
     ensure!(on(&g, &first) && same(&g) && near(size(g.frame), size(home.frame)), "back by the bar: {g:?}");
 
     let from = g.frame;
-    let mut h = Hold::on(g.empty_point());
+    let mut h = Hold::on(g.empty_point()?);
     h.to(goal, 40);
     keys(&[VK_ESCAPE]);
     pause(150);
@@ -813,10 +813,10 @@ pub fn dialog() -> Check {
     let g = laid()?;
     ensure!(in_front(dialog, s.a.win) && in_front(dialog, s.b.win), "the dialog box is covered: {g:?}");
     // To the other pane and back, by the tabs then by the panes.
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "Alpha not in use: {}", front());
-    let (x, y) = one()?.tab_point(1);
+    let (x, y) = one()?.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == dialog), "by its tab, the keyboard is not in the dialog box: {}", front());
     order(&format!("pane next {}", s.a.win.0));
@@ -832,7 +832,7 @@ pub fn dialog() -> Check {
     keys(&[VK_LWIN]);
     ensure!(until(panel), "the Start menu did not open: {}", front());
     pause(400);
-    let (x, y) = before.tab_point(0);
+    let (x, y) = before.tab_point(0)?;
     uncovered(before.bar, (x, y))?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "after Start: {}", front());
@@ -853,7 +853,7 @@ pub fn dropped() -> Check {
     let panes = |g: &GroupView| view(g).map(|v| v.split.panes().collect::<Vec<Win>>());
     let right = (f.r - 40, (f.t + f.b) / 2);
     // Beta to the right: the tab used before it takes the other half.
-    let mut h = Hold::on(g.tab_point(1));
+    let mut h = Hold::on(g.tab_point(1)?);
     h.to(right, 16);
     ensure!(until(preview), "nothing announced on the right");
     h.rest();
@@ -861,7 +861,7 @@ pub fn dropped() -> Check {
     ensure!(panes(&g)? == [s.a.win, s.b.win] && view(&g)?.split.axis() == Axis::Row, "on the right: {g:?}");
     ensure!(g.active == Some(s.b.win) && g.frame == f, "Beta should be in use: {g:?}");
     // Gamma at the bottom, then Escape: the press gave it the pane in use, nothing more.
-    let mut h = Hold::on(g.tab_point(2));
+    let mut h = Hold::on(g.tab_point(2)?);
     h.to(((f.l + f.r) / 2, f.b - 40), 16);
     ensure!(until(preview), "nothing announced at the bottom");
     keys(&[VK_ESCAPE]);
@@ -871,21 +871,21 @@ pub fn dropped() -> Check {
     let g = laid()?;
     ensure!(panes(&g)? == [s.a.win, s.c.win] && view(&g)?.split.axis() == Axis::Row, "after Escape: {g:?}");
     // Beta on the left of the two others.
-    let mut h = Hold::on(g.tab_point(1));
+    let mut h = Hold::on(g.tab_point(1)?);
     h.to((f.l + 40, (f.t + f.b) / 2), 16);
     ensure!(until(preview), "nothing announced on the left");
     h.rest();
     let g = laid()?;
     ensure!(panes(&g)? == [s.b.win, s.a.win, s.c.win], "on the left of the two others: {g:?}");
     // A visible tab goes to the other end.
-    let mut h = Hold::on(g.tab_point(1));
+    let mut h = Hold::on(g.tab_point(1)?);
     h.to(right, 16);
     ensure!(until(preview), "nothing announced on the right, for a visible tab");
     h.rest();
     let g = laid()?;
     ensure!(panes(&g)? == [s.a.win, s.c.win, s.b.win], "to the other end: {g:?}");
     // Not held there long enough: out of the group.
-    let mut h = Hold::on(g.tab_point(1));
+    let mut h = Hold::on(g.tab_point(1)?);
     h.to(right, 16);
     drop(h);
     ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "Beta should leave the group: {:?}", one());
@@ -922,9 +922,9 @@ pub fn crash() -> Check {
         let r = s.a.win.visible_rect().unwrap_or_default();
         let hold = match what {
             "separator" => Some(on_separator(&g, 0)?),
-            "bar" => Some(g.empty_point()),
+            "bar" => Some(g.empty_point()?),
             "title" => Some((r.l + 120, r.t + 14)),
-            "offer" => Some(g.tab_point(0)),
+            "offer" => Some(g.tab_point(0)?),
             _ => None,
         };
         let hold = hold.map(|at| {

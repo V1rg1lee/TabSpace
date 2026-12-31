@@ -37,17 +37,17 @@ pub fn pinned() -> Check {
     let (icon, other) = (l.tab(0).unwrap_or_default(), l.tab(1).unwrap_or_default());
     ensure!(icon.w() * 2 < other.w(), "a pinned tab is supposed to be reduced to its icon: {icon:?} {other:?}");
     // An ordinary tab cannot go before it, nor a pinned one after the others.
-    let mut h = Hold::on(g.tab_point(2));
-    h.to((icon.l + 2, g.tab_point(0).1), 20);
+    let mut h = Hold::on(g.tab_point(2)?);
+    h.to((icon.l + 2, g.tab_point(0)?.1), 20);
     h.rest();
     ordered(&[c.win, b.win, a.win], "dragged before a pinned tab")?;
     let g = steady()?;
-    let mut h = Hold::on(g.tab_point(0));
-    h.to(g.tab_point(2), 20);
+    let mut h = Hold::on(g.tab_point(0)?);
+    h.to(g.tab_point(2)?, 20);
     h.rest();
     ordered(&[c.win, b.win, a.win], "pinned tab dragged after the others")?;
     // The middle button closes nothing here; the shape of the tab has no close button.
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     move_to(x, y);
     pause(40);
     button(MOUSEEVENTF_MIDDLEDOWN);
@@ -88,14 +88,14 @@ pub fn choosing() -> Check {
         Ok(())
     };
     let at = |i: usize| g[0].tab_point(i);
-    click_with(&[VK_CONTROL], at(2));
+    click_with(&[VK_CONTROL], at(2)?);
     chosen(&[a, c], "Ctrl+click")?;
     ensure!(win::foreground() == a, "Ctrl+click changed the tab in use: {}", front());
-    click_with(&[VK_CONTROL], at(2));
+    click_with(&[VK_CONTROL], at(2)?);
     chosen(&[a], "Ctrl+click again")?;
     keys(&[VK_ESCAPE]);
     chosen(&[], "Escape with one tab chosen")?;
-    click_with(&[VK_SHIFT], at(2));
+    click_with(&[VK_SHIFT], at(2)?);
     chosen(&[a, b, c], "Shift+click")?;
     p.s.a.heard();
     keys(&[VK_ESCAPE]);
@@ -104,24 +104,24 @@ pub fn choosing() -> Check {
     ensure!(!p.s.a.heard().iter().any(|l| l.starts_with("key")), "Escape reached the application too");
     keys(&[VK_ESCAPE]);
     ensure!(until(|| p.s.a.heard().iter().any(|l| l.starts_with("key"))), "Escape was not given back");
-    click_with(&[VK_CONTROL], at(1));
+    click_with(&[VK_CONTROL], at(1)?);
     chosen(&[a, b], "chosen again")?;
-    let (x, y) = at(2);
+    let (x, y) = at(2)?;
     click(x, y);
     chosen(&[], "ordinary click")?;
     ensure!(until(|| win::foreground() == c), "ordinary click lost: {}", front());
     // One of the chosen tabs pressed and released: a click like any other.
-    click_with(&[VK_CONTROL], at(0));
-    let (x, y) = at(0);
+    click_with(&[VK_CONTROL], at(0)?);
+    let (x, y) = at(0)?;
     click(x, y);
     chosen(&[], "click on a chosen tab")?;
     ensure!(until(|| win::foreground() == a), "click on a chosen tab lost: {}", front());
     // Chosen in the other group: that group comes to the front, and the first choice is forgotten.
-    click_with(&[VK_CONTROL], at(1));
+    click_with(&[VK_CONTROL], at(1)?);
     let (first, second) = (groups()[1].tabs[0].0, groups()[1].tabs[1].0);
     let other = groups()[1].clone();
     let i = usize::from(other.active == Some(first));
-    click_with(&[VK_CONTROL], other.tab_point(i));
+    click_with(&[VK_CONTROL], other.tab_point(i)?);
     chosen(&[first, second], "chosen in another group")?;
     ensure!(until(|| Some(win::foreground()) == other.active), "the other group is not in front: {}", front());
     let f = groups()[0].frame;
@@ -136,8 +136,8 @@ pub fn carried() -> Check {
     let (a, b, c, d, e) = (p.s.a.win, p.s.b.win, p.s.c.win, p.d.win, p.e.win);
     let g = settled(2)?;
     let host = g[0].frame;
-    click_with(&[VK_CONTROL], g[0].tab_point(2));
-    let mut h = Hold::on(g[0].tab_point(2));
+    click_with(&[VK_CONTROL], g[0].tab_point(2)?);
+    let mut h = Hold::on(g[0].tab_point(2)?);
     h.to(gap(&g[1], 1), 30);
     // Given up: nothing changed.
     keys(&[VK_ESCAPE]);
@@ -146,9 +146,9 @@ pub fn carried() -> Check {
     let g = settled(2)?;
     ensure!(order_of(&g[0]) == [a, b, c] && order_of(&g[1]) == [d, e], "Escape changed something: {g:?}");
     if g[0].chosen.is_empty() {
-        click_with(&[VK_CONTROL], g[0].tab_point(0));
+        click_with(&[VK_CONTROL], g[0].tab_point(0)?);
     }
-    let mut h = Hold::on(g[0].tab_point(2));
+    let mut h = Hold::on(g[0].tab_point(2)?);
     h.to(gap(&g[1], 1), 30);
     h.rest();
     pause(300);
@@ -158,13 +158,13 @@ pub fn carried() -> Check {
     ensure!(g[0].chosen.is_empty(), "still chosen after the move");
     ensure!(b.visible(), "Beta disappeared");
     // Two of the four, away from any bar.
-    let (x, y) = g[0].tab_point(1);
+    let (x, y) = g[0].tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a), "Alpha not active: {}", front());
     // In a narrow bar, the active tab is wider: the others are not where they were.
-    click_with(&[VK_SHIFT], one()?.tab_point(2));
+    click_with(&[VK_SHIFT], one()?.tab_point(2)?);
     ensure!(one()?.chosen.len() == 2, "not two chosen tabs: {:?}", one()?.chosen);
-    let mut h = Hold::on(one()?.tab_point(1));
+    let mut h = Hold::on(one()?.tab_point(1)?);
     // High enough for the whole window: lower, it would be brought back inside the screen, away from the pointer.
     let to = (700, 560);
     h.to((700, 250), 25);
@@ -195,7 +195,7 @@ pub fn carried() -> Check {
 pub fn tab_names() -> Check {
     let Set { a, b, c, app } = trio()?;
     let named = |i: usize| one().map(|g| g.marks[i].0.clone()).unwrap_or_default();
-    let (x, y) = one()?.tab_point(1);
+    let (x, y) = one()?.tab_point(1)?;
     click(x, y);
     pause(60);
     click(x, y);
@@ -240,7 +240,7 @@ pub fn closing_many() -> Check {
     let _p = Instance::start();
     order(&format!("group {}", ids(&[a.win, b.win, c.win, d.win])));
     steady()?;
-    let (x, y) = one()?.tab_point(3);
+    let (x, y) = one()?.tab_point(3)?;
     click(x, y);
     ensure!(until(|| win::foreground() == d.win), "Delta not active: {}", front());
     order(&format!("close-all {}", ids(&[b.win, c.win])));
@@ -317,7 +317,7 @@ pub fn sorted() -> Check {
     order(&format!("name-tab {} Zulu", a.0));
     sort("name");
     ordered(&[b, c, a], "by the name given to a tab")?;
-    let (x, y) = one()?.tab_point(1);
+    let (x, y) = one()?.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == c), "Gamma not active");
     sort("use");
@@ -340,7 +340,7 @@ pub fn sides() -> Check {
         ensure!(format!("{:?}", g.stance.side).eq_ignore_ascii_case(side), "{side}: the bar is {:?}", g.stance.side);
         ensure!(whole(&g) == whole(&before), "{side}: the group moved: {:?} {:?}", whole(&before), whole(&g));
         for (i, w) in [(1, s.b.win), (2, s.c.win), (0, s.a.win)] {
-            let (x, y) = one()?.tab_point(i);
+            let (x, y) = one()?.tab_point(i)?;
             click(x, y);
             ensure!(until(|| win::foreground() == w), "{side}: tab {i} not reached: {}", front());
         }
@@ -349,13 +349,13 @@ pub fn sides() -> Check {
         drag((f.l + 300, f.t + 14), (f.l + 380, f.t + 54), 20);
         let g = steady().map_err(at)?;
         ensure!(g.frame == f.offset(80, 40), "{side}: by the title bar: {:?}", g.frame);
-        let e = g.empty_point();
+        let e = g.empty_point()?;
         drag(e, (e.0 - 60, e.1 - 30), 20);
         let g2 = steady().map_err(at)?;
         ensure!(g2.frame == g.frame.offset(-60, -30), "{side}: by the bar: {:?} to {:?}", g.frame, g2.frame);
         // Reordered, then taken out and put back.
-        let mut h = Hold::on(g2.tab_point(0));
-        let to = g2.tab_point(2);
+        let mut h = Hold::on(g2.tab_point(0)?);
+        let to = g2.tab_point(2)?;
         h.to(if g2.stance.side.vertical() { (to.0, to.1 + 12) } else { (to.0 + 90, to.1) }, 20);
         h.rest();
         ordered(&[s.b.win, s.c.win, s.a.win], side)?;
@@ -433,7 +433,7 @@ pub fn hiding() -> Check {
         }
         let g = one()?;
         ensure!(g.frame == f && g.aligned(), "{side}: the windows moved: {:?}", g.frame);
-        let (x, y) = g.tab_point(1);
+        let (x, y) = g.tab_point(1)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.b.win), "{side}: tab not reached: {}", front());
         move_to(f.l + 400, f.t + 300);
@@ -467,7 +467,7 @@ pub fn on_top() -> Check {
         click(1300, 800);
         ensure!(until(|| win::foreground() == out.win), "Stranger not active: {}", front());
         ensure!(in_front(s.a.win, out.win), "another application covers the group");
-        let (x, y) = one()?.tab_point(1);
+        let (x, y) = one()?.tab_point(1)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.b.win), "tab not reached: {}", front());
         steady()?;
@@ -534,7 +534,7 @@ fn with_file(file: &std::path::Path) -> Check {
 
     // Crossed on the way: nothing opens.
     let mut h = Hold::on(from);
-    let (x, y) = g.tab_point(1);
+    let (x, y) = g.tab_point(1)?;
     h.to((x, y + 160), 30);
     h.to((x, y - 60), 12);
     pause(500);
@@ -554,14 +554,14 @@ fn with_file(file: &std::path::Path) -> Check {
 
     // Released on the bar: refused, and nothing changes.
     let mut h = Hold::on(from);
-    h.to(g.tab_point(2), 30);
+    h.to(g.tab_point(2)?, 30);
     ensure!(until(|| one().is_ok_and(|g| g.active == Some(c.win))), "Gamma did not open");
     drop(h);
     released("on the bar", 0)?;
     ordered(&[a.win, b.win, c.win], "released on the bar")?;
 
     // The group works as before.
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active: {}", front());
     // A hidden bar comes out first, then the tab under it.
@@ -576,7 +576,7 @@ fn with_file(file: &std::path::Path) -> Check {
     let mut h = Hold::on(from);
     h.to(((bar.l + bar.r) / 2, bar.t + 2), 30);
     ensure!(until(|| one().is_ok_and(|g| g.out)), "the hidden bar did not come");
-    let (x, y) = one()?.tab_point(1);
+    let (x, y) = one()?.tab_point(1)?;
     h.to((x, y), 10);
     ensure!(until(|| one().is_ok_and(|g| g.active == Some(b.win))), "no tab opened on the hidden bar");
     keys(&[VK_ESCAPE]);
@@ -674,14 +674,14 @@ pub fn measured() -> Check {
         let formed = whole(count)?;
         // Two tabs in turn, chosen by command, from the order to the window in front.
         let g = one()?;
-        let (x, y) = g.tab_point(g.first);
+        let (x, y) = g.tab_point(g.first)?;
         click(x, y);
         pause(400);
         let mut switch = Vec::new();
         let cpu = usage(&[pid]).0;
         for i in 0..24 {
             let g = one()?;
-            let (x, y) = g.tab_point(g.first + (i + 1) % 2);
+            let (x, y) = g.tab_point(g.first + (i + 1) % 2)?;
             let want = g.tabs[g.first + (i + 1) % 2].0;
             move_to(x, y);
             pause(60);
