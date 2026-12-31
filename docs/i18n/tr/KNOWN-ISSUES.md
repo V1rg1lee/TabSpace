@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
-# 0.6.1-alpha.2 sürümündeki bilinen sorunlar
+<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
+# 0.6.1-alpha.3 sürümündeki bilinen sorunlar
 
 Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** denendi (Windows 11 derleme 26300, 120 ve 96 dpi değerlerine ayarlanmış iki ekran). [Nasıl çıkacağınızı](RECOVERY.md) unutmayın ve çalışmanızı her zamanki gibi kaydedin.
 
@@ -16,6 +16,7 @@ Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** dene
 | TabSpace ve gözcü işlemin aynı anda sonlandırılması | `restore-windows.cmd` dosyasını çalıştırana veya programı yeniden başlatana kadar pencereler ekran dışında kalabilir |
 | Başlat menüsü açılır açılmaz | Saniyenin onda biri geçmeden bir sekmeye tıklarsanız tıklamayı menü alabilir |
 | Bir grupta `Win+→` kısayolunu `Win+←` kısayolunun hemen ardından kullanma | Grup bazen solda kalıyor. Testlerde gözlendi, nedeni bilinmiyor. Kısayola yeniden basın |
+| Ekranların değişmesi veya ekranlara özel alanlar açıkken TabSpace'in çökmesi | Bu iki durumun testleri 5 denemenin yalnızca 2'sinde başarılı oldu, nedeni bilinmiyor. Bir pencere görünmez kalırsa [kurtarma kılavuzunu](RECOVERY.md) izleyin |
 | `+` ile grupta uygulama açma | Testlerde bir kez pencere grubun dışında açıldı. Nedeni bilinmiyor |
 | Sekme çubuğunun 0,2 sn gecikmesi | Bir kez görüldü, tekrarlanmadı. Nedeni bilinmiyor |
 | Dört bölmeli görünümü hızla yeniden boyutlandırma | Ayırıcıların yanında kısa süreliğine arka plan, yavaş yenilenen uygulamalarda boş alanlar görünür |

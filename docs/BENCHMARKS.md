@@ -3,8 +3,32 @@
 Windows 11 Home build 26300, 26 to 28 December 2026. Raw output in [`results/0.5.4/`](results/0.5.4/), [`results/0.5.3/`](results/0.5.3/), [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
 [`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
-Contents: [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
+Contents: [appearance and windows, 0.6.1-alpha.3](#appearance-and-windows-061-alpha3), [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
+
+## Appearance and windows (0.6.1-alpha.3)
+
+31 December 2026, Windows 11, one computer, optimized build of `9ca21b3`, one group of three test windows. Median of three runs of `compare`:
+
+| | |
+|---|---|
+| Private memory, working set | 7.0 MB, 31.8 MB |
+| Processor at rest | 0 ms in 15 s |
+| Start | 108 ms |
+| Click to active window | 10.2 ms |
+| Click to displayed pixels | 63.8 ms |
+| Processor for each change of tab | 7.5 ms |
+| Delay of the bar in a movement | 1.2 ms |
+
+Other scenarios:
+
+- Latency: 8.5 ms for an activation, median.
+- Resize: 24.2 ms from the pointer to the edge, median. No black frame, aligned 10 ms after the release.
+- Movement by the bar of TabSpace: 18.2 ms median, 22.2 ms at the 95th percentile. No window seen behind the others in 261 frames, aligned after 10 ms, 7.1 MB of private memory.
+- Split view: 18 ms in a movement, median. No gap seen in the tested frames, 5.7 MB of private memory at rest.
+- Movement by the title bar of Windows: **no measure**. The capture of the screen (DXGI) gave only "the screen stays black". This says nothing about the application.
+
+The display after a click took 47.5 to 48.3 ms in 0.6.1-alpha.1. The present figure is higher. It was not compared with 0.6.1-alpha.2 under the same conditions, so the part of the program in it is not known.
 
 ## Languages (0.6.1-alpha.1)
 

@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
-# Problemi noti della versione 0.6.1-alpha.2
+<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
+# Problemi noti della versione 0.6.1-alpha.3
 
 Questa versione alfa è usata da poche persone ed è stata provata su **un solo computer** (Windows 11 build 26300, due schermi a 120 e 96 dpi). Ricorda [come uscire](RECOVERY.md) e salva il lavoro come di consueto.
 
@@ -16,6 +16,7 @@ Questa versione alfa è usata da poche persone ed è stata provata su **un solo 
 | Arresto simultaneo di TabSpace e del processo di sorveglianza | Le finestre possono restare fuori dallo schermo finché non esegui `restore-windows.cmd` o riavvii il programma |
 | Subito dopo l'apertura del menu Start | Se fai clic su una scheda entro un decimo di secondo, il clic può arrivare al menu |
 | `Win+→` subito dopo `Win+←` su un gruppo | A volte il gruppo resta a sinistra. È successo durante i test, per motivi sconosciuti. Ripeti la combinazione |
+| Cambio degli schermi, o arresto anomalo di TabSpace con gli spazi per schermo attivi | I test di questi due casi sono riusciti solo 2 volte su 5, causa sconosciuta. Se una finestra resta fuori vista, segui la [guida al ripristino](RECOVERY.md) |
 | Apertura di un'app nel gruppo tramite `+` | Una volta durante i test la finestra si è aperta fuori dal gruppo. Causa sconosciuta |
 | Barra in ritardo di 0,2 s | È successo una sola volta. Causa sconosciuta |
 | Ridimensionamento rapido della vista divisa con quattro riquadri | Vicino ai separatori si intravede lo sfondo per un istante. Nelle app più lente ad aggiornarsi compaiono zone vuote |

@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
-# 0.6.1-alpha.2 已知问题
+<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
+# 0.6.1-alpha.3 已知问题
 
 这是 Alpha 版，仅在**一台计算机**上测试过（Windows 11 内部版本 26300，两块屏幕分别为 120 和 96 dpi），用户还很少。请记住[如何恢复窗口](RECOVERY.md)，并像往常一样保存工作。
 
@@ -16,6 +16,7 @@
 | TabSpace 和守护进程同时结束 | 窗口可能留在屏幕外，直到运行 `restore-windows.cmd` 或再次启动 TabSpace |
 | 开始菜单刚打开时 | 在不到 0.1 秒内单击标签页，点击可能被开始菜单接收 |
 | 对窗口组按 `Win+→`（紧接在 `Win+←` 之后） | 窗口组有时会停在左侧。测试中观察到此现象，原因不明。请再按一次 |
+| 屏幕发生变化，或在启用各屏幕独立空间时 TabSpace 崩溃 | 这两种情况的测试 5 次中只通过 2 次，原因不明。如果有窗口一直看不到，请按[恢复指南](RECOVERY.md)操作 |
 | 通过 `+` 在窗口组中打开应用 | 测试中出现过一次窗口在组外打开的情况，原因不明 |
 | 标签栏延迟 0.2 秒 | 仅出现过一次，之后未再出现，原因不明 |
 | 快速调整四个窗格的拆分视图大小 | 分隔线附近会短暂露出背景，绘制较慢的应用会出现空白区域 |

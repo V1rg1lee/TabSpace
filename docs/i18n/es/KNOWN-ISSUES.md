@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
-# Problemas conocidos de la versión 0.6.1-alpha.2
+<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
+# Problemas conocidos de la versión 0.6.1-alpha.3
 
 Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (Windows 11, compilación 26300, dos pantallas de 120 y 96 ppp). Recuerda [cómo recuperar las ventanas](RECOVERY.md) y guarda tu trabajo como de costumbre.
 
@@ -16,6 +16,7 @@ Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (W
 | TabSpace y su proceso de protección se detienen a la vez | Las ventanas pueden quedar fuera de la pantalla hasta que ejecutes `restore-windows.cmd` o vuelvas a iniciar TabSpace. |
 | Justo después de abrir el menú Inicio | Si haces clic en una pestaña en la primera décima de segundo, el menú puede recibir el clic. |
 | `Win+→` justo después de `Win+←` en un grupo | A veces el grupo se queda a la izquierda. Se ha observado en las pruebas y se desconoce la causa. Vuelve a pulsar el atajo. |
+| Cambio de pantallas, o fallo de TabSpace con los Espacios por pantalla activados | Las pruebas de estos dos casos solo salieron bien 2 de 5 veces, causa desconocida. Si una ventana no vuelve a verse, siga la [guía de recuperación](RECOVERY.md) |
 | Abrir una aplicación en un grupo desde `+` | En una prueba, la ventana se abrió fuera del grupo. Se desconoce la causa. |
 | Retraso de 0,2 s en la barra de pestañas | Se observó una vez y no ha vuelto a ocurrir. Se desconoce la causa. |
 | Cambio rápido de tamaño en la vista dividida con cuatro paneles | El fondo se ve un instante junto a los separadores. Las aplicaciones que tardan en dibujar su contenido muestran zonas vacías. |

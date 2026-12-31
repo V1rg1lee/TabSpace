@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
-# Bekannte Probleme in 0.6.1-alpha.2
+<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
+# Bekannte Probleme in 0.6.1-alpha.3
 
 Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem Computer** getestet (Windows 11 Build 26300, zwei Bildschirme mit 120 und 96 dpi). Merken Sie sich die [Schritte zur Wiederherstellung](RECOVERY.md) und speichern Sie Ihre Arbeit wie gewohnt.
 
@@ -16,6 +16,7 @@ Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem 
 | TabSpace und Überwachungsprozess enden gleichzeitig | Fenster können bis zur Ausführung von `restore-windows.cmd` oder bis zum nächsten Start außerhalb des sichtbaren Bereichs bleiben. |
 | Unmittelbar nach dem Öffnen des Startmenüs | Ein Klick auf einen Tab innerhalb der ersten Zehntelsekunde kann beim Menü landen. |
 | `Win+→` unmittelbar nach `Win+←` bei einer Gruppe | Manchmal bleibt die Gruppe links. In Tests beobachtet, Ursache unbekannt. Drücken Sie die Tastenkombination erneut. |
+| Änderung der Bildschirme oder Absturz von TabSpace, während jeder Bildschirm eigene Spaces hat | Die Tests dieser beiden Fälle gelangen nur in 2 von 5 Durchläufen, Ursache unbekannt. Bleibt ein Fenster verschwunden, hilft die [Anleitung zur Wiederherstellung](RECOVERY.md) |
 | App über `+` in einer Gruppe öffnen | Bei einem Test öffnete sich das Fenster einmal außerhalb der Gruppe. Ursache unbekannt. |
 | Tableiste reagiert 0,2 s verzögert | Einmal beobachtet, seither nicht mehr. Ursache unbekannt. |
 | Schnelle Größenänderung in der geteilten Ansicht mit vier Teilfenstern | An den Trennlinien ist kurz der Hintergrund zu sehen. Bei Apps mit langsamer Bildschirmausgabe entstehen leere Flächen. |

@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
-# Známé problémy verze 0.6.1-alpha.2
+<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
+# Známé problémy verze 0.6.1-alpha.3
 
 Alfa verze vyzkoušená na **jednom počítači** (Windows 11, sestavení 26300, dvě obrazovky se 120 a 96 dpi). Používá ji zatím málo lidí. Pamatujte si, [jak bezpečně skončit](RECOVERY.md), a ukládejte si práci jako obvykle.
 
@@ -16,6 +16,7 @@ Alfa verze vyzkoušená na **jednom počítači** (Windows 11, sestavení 26300,
 | Současné ukončení aplikace TabSpace a ochranného procesu | Okna mohou zůstat mimo obrazovku až do spuštění `restore-windows.cmd` nebo příštího spuštění aplikace. |
 | Těsně po otevření nabídky Start | Kliknete-li na kartu za méně než desetinu sekundy po otevření nabídky, může kliknutí zachytit nabídka. |
 | `Win+→` hned po `Win+←` u skupiny | Skupina občas zůstane vlevo. Pozorováno při testech, příčina neznámá. Stiskněte zkratku znovu. |
+| Změna obrazovek nebo pád TabSpace se zapnutými plochami jednotlivých obrazovek | Testy těchto dvou případů prošly jen 2krát z 5, příčina není známa. Pokud okno zůstane mimo dohled, postupujte podle [návodu k obnovení](RECOVERY.md) |
 | Otevření aplikace ve skupině přes `+` | Při testech se jednou okno otevřelo mimo skupinu. Příčina není známá. |
 | Zpoždění lišty o 0,2 s | Vyskytlo se jednou, od té doby už ne. Příčina není známá. |
 | Rychlá změna velikosti v rozděleném zobrazení se čtyřmi podokny | U oddělovačů na chvíli prosvítá pozadí. U aplikací s pomalým vykreslováním se objevují prázdná místa. |
