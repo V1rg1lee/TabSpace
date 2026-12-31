@@ -5,6 +5,64 @@ use crate::platform::window::Identity;
 use crate::recovery::journal::Show;
 use registry::Presence;
 
+/// A saved workspace, a session or an explicit drop already has a size.
+#[derive(Clone, Copy)]
+pub(super) enum InitialFrame {
+    New(Option<Rect>),
+    Placed(Rect, bool),
+}
+impl InitialFrame {
+    fn rect(self) -> Option<Rect> {
+        match self {
+            Self::New(r) => r,
+            Self::Placed(r, _) => Some(r),
+        }
+    }
+    fn maximized(self, default: bool) -> bool {
+        match self {
+            Self::New(_) => default,
+            Self::Placed(_, max) => max,
+        }
+    }
+}
+
+/// Keep native ownership separate from the size of the group. The restore
+/// rectangle is always in visible screen pixels, without the bar.
+pub(super) fn geometry(normal: Rect, edge: Edge, work: Rect, maximize: bool) -> (Rect, Option<Maximized>) {
+    let before = edge.fit(normal, work);
+    if maximize { (edge.inner(work), Some(Maximized { before, owner: None })) } else { (before, None) }
+}
+
+#[test]
+fn saved_placement_overrides_defaults_and_round_trips_on_both_monitors() {
+    let normal = Rect::new(100, 120, 810, 620);
+    for default in [true, false] {
+        for host in [None, Some(normal)] {
+            assert_eq!(InitialFrame::New(host).maximized(default), default);
+        }
+        for saved in [true, false] {
+            assert_eq!(InitialFrame::Placed(normal, saved).maximized(default), saved);
+        }
+    }
+    for (work, dpi) in
+        [(Rect::new(0, 0, 1920, 1080), 96), (Rect::new(0, 0, 1920, 1040), 96), (Rect::new(-2560, -240, 0, 1160), 144)]
+    {
+        for side in [Side::Top, Side::Bottom, Side::Left, Side::Right] {
+            let edge = Stance { side, ..Default::default() }.edge(dpi);
+            let original = normal.offset(work.l, work.t);
+            let mut r = original;
+            for _ in 0..5 {
+                let (full, state) = geometry(r, edge, work, true);
+                assert_eq!(edge.outer(full), work);
+                let state = state.unwrap();
+                assert!(state.owner.is_none());
+                r = geometry(state.before, edge, work, false).0;
+                assert_eq!(r, original);
+            }
+        }
+    }
+}
+
 /// Number of windows outside any group whose name is remembered.
 const KEPT: usize = 64;
 
@@ -159,11 +217,11 @@ impl App {
     }
 
     pub(super) fn create(&mut self, wins: &[Win]) {
-        self.regroup(wins, None, None, Look::default());
+        self.regroup(wins, None, InitialFrame::New(None), Look::default());
     }
 
     /// Creates a group of at least two windows. `frame`, `active` and `look` may come from a remembered group.
-    pub(super) fn form(&mut self, wins: &[Win], active: Option<Win>, frame: Option<Rect>, look: Look) -> Option<u32> {
+    pub(super) fn form(&mut self, wins: &[Win], active: Option<Win>, frame: InitialFrame, look: Look) -> Option<u32> {
         let taken: Vec<Win> = wins.iter().copied().filter(|&w| self.known_or_admitted(w)).collect();
         let mut tabs = match Tabs::new(&taken) {
             Some(t) if t.len() > 1 => t,
@@ -175,7 +233,8 @@ impl App {
         if let Some(a) = active {
             tabs.activate(a);
         }
-        let frame = frame.unwrap_or_else(|| {
+        let maximize = frame.maximized(self.settings.maximize_new);
+        let frame = frame.rect().unwrap_or_else(|| {
             taken
                 .iter()
                 .find(|w| !w.minimized() && !w.zoomed() && !w.fullscreen())
@@ -190,7 +249,7 @@ impl App {
         let id = self.next_id;
         self.next_id += 1;
         let stance = self.settings.stance(&look);
-        let frame = stance.edge(m.dpi).fit(frame, m.work);
+        let (frame, maximized) = geometry(frame, stance.edge(m.dpi), m.work, maximize);
         let bar = create_window("TabSpaceBar", WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW);
         dropping::watch(bar);
         self.groups.push(Group {
@@ -199,6 +258,7 @@ impl App {
             name: String::new(),
             look,
             stance,
+            group_close: self.settings.group_close,
             out: false,
             away: false,
             returning: false,
@@ -215,9 +275,11 @@ impl App {
             editing_width: None,
             frame,
             settled: frame,
-            maximized: None,
+            maximized,
             unzooming: None,
             settling: false,
+            activation: None,
+            zoom_focus: None,
             minimized: false,
             fullscreen: false,
             interactive: false,
@@ -352,7 +414,7 @@ impl App {
         if self.admit(host) {
             let frame = host.visible_rect().filter(|_| !host.zoomed());
             let all: Vec<Win> = [host].iter().chain(tabs).copied().collect();
-            self.regroup(&all, Some(lead), frame, Look::default());
+            self.regroup(&all, Some(lead), InitialFrame::New(frame), Look::default());
         }
     }
 
@@ -361,7 +423,7 @@ impl App {
         &mut self,
         wins: &[Win],
         active: Option<Win>,
-        frame: Option<Rect>,
+        frame: InitialFrame,
         look: Look,
     ) -> Option<u32> {
         let fit: Vec<Win> =
@@ -379,7 +441,7 @@ impl App {
             self.add_all(&others, gid);
             let g = self.index(gid)?;
             self.groups[g].tabs.set_order(&fit);
-            if let Some(f) = frame {
+            if let Some(f) = frame.rect() {
                 self.put(g, f);
             }
             if let Some(w) = active.filter(|_| self.overview.is_none()) {
@@ -528,6 +590,14 @@ impl App {
             self.waiting.iter_mut().filter(|a| a.gid == Some(gid)).for_each(|a| a.gid = None);
         } else {
             self.groups[g].tabs.remove(w);
+            if let Some(max) = &mut self.groups[g].maximized
+                && max.owner == Some(w)
+            {
+                max.owner = None;
+            }
+            if was_active {
+                self.groups[g].protect_activation();
+            }
             let rearranged = self.groups[g].mend();
             if lead == Some(w) {
                 // The dragged window is gone, and its end-of-drag event with it.
@@ -551,7 +621,11 @@ impl App {
             }
             self.groups[g].tries = 0;
             self.refresh(g);
-            self.arm(g, Timer::Settle, SETTLE_MS);
+            // The successor already has the right bounds in the common case. A protected
+            // activation can therefore finish Settle without ever checking stacking.
+            // Verify also uncovers the successor, without activating the remaining group.
+            let timer = if was_active { Timer::Verify } else { Timer::Settle };
+            self.arm(g, timer, SETTLE_MS);
         }
     }
 
@@ -680,7 +754,11 @@ impl App {
     /// Excludes an application: its windows leave their groups and will not come back.
     pub(super) fn exclude(&mut self, w: Win) {
         let Some(exe) = self.reg.get(w).map(|m| m.exe.clone()) else { return };
-        self.settings.exclude(&exe);
+        self.exclude_application(&exe);
+    }
+
+    pub(super) fn exclude_application(&mut self, exe: &str) {
+        self.settings.exclude(exe);
         self.save_settings();
         let theirs: Vec<Win> = self
             .groups

@@ -14,6 +14,7 @@ mod commands;
 mod dock;
 mod drag;
 mod errand;
+mod exchange;
 mod full;
 mod groups;
 pub mod guard;
@@ -30,6 +31,7 @@ mod local;
 pub mod locales;
 mod manager;
 mod menu;
+mod menu_surface;
 mod navigator;
 mod overview;
 mod overview_view;
@@ -41,6 +43,7 @@ mod picker;
 mod picture;
 mod placement;
 mod pointing;
+mod preferences;
 mod profiles;
 mod registry;
 mod rename;
@@ -48,13 +51,19 @@ mod restoring;
 mod rule_pages;
 mod run;
 mod screen_pages;
+mod slide;
+mod snap;
 mod space;
 mod steer;
 mod switcher;
+mod themes;
 mod watch;
+mod widgets;
+mod zones;
 
 use crate::model::alt_tab::Tell;
-use crate::model::bar::{BarLayout, BarSize, Edge, Hiding, Side, Stance};
+use crate::model::bar::{BarLayout, BarSize, Caption, Edge, Hiding, Side, Stance};
+use crate::model::bar_theme::{BarTheme, PRESETS};
 use crate::model::command::{Arg, Call, Id};
 use crate::model::geom::{Rect, bring_into, parking_spot, scale, under_pointer};
 use crate::model::history::History;
@@ -227,6 +236,9 @@ enum Shared {
     Screens = 22,
     /// A window that may have a Space of its own for its full screen moved.
     Full = 23,
+    Slide = 24,
+    Snap = 25,
+    Exchange = 26,
 }
 
 #[derive(Debug)]
@@ -236,6 +248,7 @@ enum Event {
     /// The order of the windows on the desktop changed.
     Reordered,
     /// Mouse message of a bar: place in the bar, then on screen, at the time of the message, and the keys held.
+    NativePress(Win, (i32, i32)),
     Bar(u32, Win, (i32, i32), (i32, i32), u32),
     Captured(u32, (i32, i32)),
     /// Mouse message of a separator between two visible tabs, and the place of the pointer on screen.
@@ -295,6 +308,7 @@ enum Event {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Hit {
+    Caption(Caption),
     Tab(usize),
     Close(usize),
     /// Name of the group.
@@ -351,6 +365,7 @@ struct Group {
     look: Look,
     /// How its bar stands: its look, completed by the settings.
     stance: Stance,
+    group_close: bool,
     /// A bar that hides is entirely shown, over the windows if there is no room beside them.
     out: bool,
     /// Its Space is not on its screen: the windows wait outside the screens, and `frame` is where they come back.
@@ -383,6 +398,8 @@ struct Group {
     unzooming: Option<Win>,
     /// Realignment in progress: the frame is the authority and the positions read are temporary.
     settling: bool,
+    activation: Option<placement::Activation>,
+    zoom_focus: Option<placement::ZoomFocus>,
     minimized: bool,
     fullscreen: bool,
     interactive: bool,
@@ -478,6 +495,8 @@ struct App {
     drag: Option<Drag>,
     /// Order of the tabs when the button was pressed on one of them.
     order: Vec<Win>,
+    slide: Option<slide::Slide>,
+    exchange: Option<exchange::Exchange>,
     /// Tabs chosen together: in one group at most, or anywhere in Mission Control.
     selected: Selection<Win>,
     /// Escape is borrowed from the application in front.
@@ -550,6 +569,7 @@ struct App {
     draft: Option<Draft>,
     /// Bar whose name was last pressed, and when: two presses in a row rename the group.
     named: Option<(Win, Instant)>,
+    empty_press: Option<(Win, Instant, (i32, i32))>,
     pending: Option<(Win, Instant)>,
     /// Last window known to be in front.
     front: Win,
@@ -557,6 +577,9 @@ struct App {
     closing: Option<Win>,
     /// Tab on whose close button the mouse is pressed.
     pressed: Option<Win>,
+    caption_press: Option<(u32, Caption)>,
+    snap: Option<snap::Flyout>,
+    native_snap: Option<snap::Native>,
     trace: Option<PathBuf>,
     born: Instant,
     theme: Theme,
@@ -581,13 +604,24 @@ fn dispatch(ev: Event) {
                 app.menu_open |= menu.is_some();
                 app.borrow_escape();
                 if let Some(menu) = menu {
-                    return Some((menu, app.menu_items(menu), app.menu_place(menu), app.control));
+                    return Some((
+                        menu,
+                        app.menu_items(menu),
+                        app.menu_place(menu),
+                        app.control,
+                        app.theme,
+                        app.settings.animations,
+                    ));
                 }
             }
             None
         });
-        let Some((menu, items, at, control)) = menu else { return };
-        let choice = menu::open(&items, at, control);
+        let Some((menu, items, at, control, theme, animations)) = menu else { return };
+        let choice = if let Menu::Swatch(owner, initial) = menu {
+            menu::pick_color(owner, initial).map(|t| Choice::Tint(menu::TintTarget::Application, Some(t)))
+        } else {
+            menu::open(&items, at, control, theme, menu, animations)
+        };
         QUEUE.with(|q| q.borrow_mut().push_back(Event::Chosen(menu, choice)));
     }
 }
@@ -701,7 +735,17 @@ unsafe extern "system" fn manager_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
     let left = m == WM_ACTIVATE && w as u32 & 0xffff == WA_INACTIVE;
     if alt
         || left
-        || matches!(m, WM_MOUSEMOVE | WM_LBUTTONDOWN | WM_LBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL | WM_CLOSE)
+        || matches!(
+            m,
+            WM_MOUSEMOVE
+                | WM_MOUSELEAVE
+                | WM_LBUTTONDOWN
+                | WM_LBUTTONUP
+                | WM_KEYDOWN
+                | WM_CHAR
+                | WM_MOUSEWHEEL
+                | WM_CLOSE
+        )
     {
         let (x, y) = low(l);
         dispatch(Event::Manager(m, w, x, y));
@@ -746,6 +790,10 @@ unsafe extern "system" fn picker_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> 
 }
 
 unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
+    // SAFETY: forward original menu message parameters synchronously.
+    if w == 0 && unsafe { menu_surface::handle(m, l) } {
+        return 1;
+    }
     thread_local!(static CREATED: u32 = {
         // SAFETY: zero-terminated name.
         unsafe { RegisterWindowMessageW(wide("TaskbarCreated").as_ptr()) }
@@ -902,6 +950,7 @@ impl App {
                 }
             }
             Event::Reordered => self.arm_shared(Shared::Front, FRONT_MS),
+            Event::NativePress(win, at) => self.native_press(win, at),
             Event::Bar(m, bar, at, screen, held) => return self.on_bar(m, bar, at, screen, held),
             Event::Captured(m, at) => self.on_captured(m, at),
             Event::Divider(m, win, at) => return self.on_divider(m, win, at),
@@ -930,7 +979,7 @@ impl App {
             Event::Command(c) => self.command(&c),
             Event::Asked(text, from) => return self.asked(&text, from),
             Event::Tray(m) if m == WM_RBUTTONUP => return Some(Menu::Tray),
-            Event::Tray(m) if m == WM_LBUTTONUP => self.open_picker(None, &[]),
+            Event::Tray(m) if m == WM_LBUTTONUP => self.open_manager(pages::Page::GENERAL),
             Event::Tray(_) | Event::Nothing => {}
             Event::TaskbarCreated => {
                 self.tray(NIM_ADD);
@@ -979,6 +1028,7 @@ impl App {
                 let theme = Theme::current(self.settings.theme);
                 if theme != self.theme {
                     self.theme = theme;
+                    self.refresh_manager();
                     (0..self.groups.len()).for_each(|g| self.render(g));
                 }
                 // The work area may have changed (taskbar, screen).
@@ -989,7 +1039,29 @@ impl App {
             Event::Palette(m, w, x, y) => return self.on_palette(m, w, x, y),
             Event::Switcher(m, w, x, y) => self.on_switcher(m, w, x, y),
             Event::AltTab(t) => self.on_alt_tab(t),
-            Event::Manager(m, w, x, y) => self.on_manager(m, w, x, y),
+            Event::Manager(m, w, x, y) => {
+                self.on_manager(m, w, x, y);
+                if !self.menu_open
+                    && let Some(manager) = &self.manager
+                    && let Some(request) = &manager.color_request
+                {
+                    let rgb = match request {
+                        manager::ColorRequest::Preview(i) => {
+                            manager.demo.tints[*i].map_or(self.theme.accent, |t| t.rgb(self.theme.is_dark()))
+                        }
+                        manager::ColorRequest::App(app) => {
+                            self.settings.app_tint(app).map_or(self.theme.accent, |t| t.rgb(self.theme.is_dark()))
+                        }
+                        manager::ColorRequest::Theme(i) => {
+                            let pages::Page::ThemeEditor(t) = &manager.page else {
+                                return None;
+                            };
+                            *t.palette.0.get(*i)?
+                        }
+                    };
+                    return Some(Menu::Swatch(manager.win, rgb));
+                }
+            }
             Event::Overview(m, w, at) => return self.on_overview(m, w, at),
             Event::Around(ev, w) => self.around(ev, w),
             Event::Full(w) => self.full_moved(w),
@@ -1112,6 +1184,14 @@ impl App {
             }
             let w = root_owner(w);
             self.left_behind(self.group_of(w));
+            if let Some(g) = self.group_of(w)
+                && self.groups[g].keep_zoom_focus(w)
+            {
+                if !self.groups[g].settling {
+                    self.arm(g, Timer::Settle, SETTLE_MS);
+                }
+                return;
+            }
             self.note_used(w);
             if let Some((_, t)) = self.pending.take_if(|p| p.0 == w) {
                 if self.stats.switches.len() < 1000 {
@@ -1215,6 +1295,8 @@ impl App {
                 }
             }
             EVENT_SYSTEM_MOVESIZESTART if active => {
+                self.groups[g].activation = None;
+                self.groups[g].zoom_focus = None;
                 self.groups[g].interactive = true;
                 self.groups[g].settling = false;
                 self.take_grip(g);
@@ -1279,7 +1361,7 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 12] = [
+    let classes: [(&str, Proc); 14] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
@@ -1287,6 +1369,8 @@ pub fn run() {
         ("TabSpaceSwitcher", switcher_proc),
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
+        ("TabSpaceSnap", bar_proc),
+        ("TabSpaceNativeSnap", snap::native_proc),
         ("TabSpaceSplit", panes::divider_proc),
         ("TabSpaceCard", card_proc),
         ("TabSpacePicker", picker_proc),
@@ -1342,6 +1426,8 @@ pub fn run() {
         local: None,
         drag: None,
         order: Vec::new(),
+        slide: None,
+        exchange: None,
         selected: Selection::default(),
         escape: false,
         menu_open: false,
@@ -1382,10 +1468,14 @@ pub fn run() {
         undo: Vec::new(),
         draft: None,
         named: None,
+        empty_press: None,
         pending: None,
         front: win::foreground(),
         closing: None,
         pressed: None,
+        caption_press: None,
+        snap: None,
+        native_snap: None,
         trace: std::env::var_os("TABSPACE_TRACE").map(PathBuf::from),
         born: Instant::now(),
         stats: Stats::default(),

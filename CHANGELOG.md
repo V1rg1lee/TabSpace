@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.6.1-alpha.3 (31 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.3))
+
+Some defects remain that do not happen each time: [known issues](docs/KNOWN-ISSUES.md), [what was tested](docs/STATUS.md).
+
+- Recheck the stacking order of the remaining tabs when the active tab leaves a group.
+- Keep the selected tab when the group bar maximizes or restores the group.
+- Recheck background tabs that extend beyond the group after a resize.
+- Keep group bounds during tab activation and recheck delayed window placements (#38).
+- Double-click empty tab bar space or use the tab menu to maximize or restore a group. Choose the size of new groups
+  in Settings > Groups. Sessions remember maximization separately from normal bounds.
+- Select all eligible windows in the list with Ctrl+A, clear the selection or adjust individual rows when creating
+  a group or adding windows. The picker shows the selected count.
+- The notification area menu keeps eight everyday commands and shows extra actions only when available.
+  Find configuration pages by their previous menu names in Settings search.
+- Create custom snap layouts in Appearance or directly in the TabSpace picker.
+- Arrange four panes in a grid, choose two-pane ratios and reuse proportions in the same group.
+  Pane swaps animate when motion is enabled.
+- Try colors on sample tabs and preview tab size and position in Appearance.
+- TabSpace menus, including the notification area and close confirmation, use themed rows, icons and rounded highlights.
+  High contrast keeps system menus.
+- All 20 translations now cover custom layouts, split grids, pane proportions and sample tab colors.
+- Tab bar themes and the snap layout picker settings are translated into all 20 supported languages.
+- Preview ten tab bar themes, edit colors and gradients, and import or export a `.tabspace-theme` file.
+  A group can keep its own theme in its appearance menu, including when saved to a workspace.
+- Choose Windows 11 or TabSpace snap layouts in Appearance. Hold Shift before hovering over the group maximize button
+  to use the other picker. Windows 11 suggestions are experimental and enabled by default.
+- The group icon menu previews application icons, the TabSpace logo and built-in symbols.
+- The active tab marker and split handles follow the group color. The full-length line beside the active pane is gone.
+- Group bars now have minimize, maximize or restore, and close buttons. Hide the group close button in Appearance.
+  Closing several windows asks for confirmation. Hover over maximize to preview and choose a screen layout.
+- Left-click the TabSpace notification icon to open settings. Right-click for quick actions, including New group.
+  The command palette offers `settings.open` and it can be assigned a shortcut. Press Ctrl+F in settings to
+  search the categories. Appearance cards, per-application colors and exclusions use the same preferences as the menus.
+- Tray commands, shortcuts and the command palette open their pages in the same settings window.
+  The command palette is also available from the tray menu.
+- The new settings window and its command are translated into all 20 supported languages alongside English.
+- The tab menu has icons for common actions and swatches for the preset colors. Choose any custom color
+  in the Windows color picker for a tab, a group or all tabs of an application.
+- Dragging a tab moves it with the pointer while neighboring tabs slide into place. This follows the
+  animation preferences in TabSpace and Windows.
+
 ## 0.6.1-alpha.2 (30 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.2))
 
 ### Names

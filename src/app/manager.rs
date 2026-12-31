@@ -1,4 +1,4 @@
-//! Workspace manager: the window. What it shows is in `pages`.
+//! Settings window and workspace manager. What it shows is in `pages`.
 //!
 //! A page is a list of elements, made again after each change: the same list serves the drawing, the mouse, the keyboard
 //! and the tests. The window exists only while it is open, and is drawn only when an element changes.
@@ -7,18 +7,18 @@ use super::*;
 use crate::model::profile::Profile;
 use crate::model::text;
 use pages::{Act, Page};
+use preferences::Section;
 use profiles::Stored;
+use widgets::Widget;
 use windows_sys::Win32::UI::Accessibility::NotifyWinEvent;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetKeyState, VK_BACK, VK_DELETE, VK_END, VK_ESCAPE, VK_F2, VK_HOME, VK_LEFT, VK_NEXT, VK_PRIOR, VK_RETURN,
     VK_RIGHT, VK_SHIFT, VK_SPACE, VK_TAB, VK_UP,
 };
-use windows_sys::Win32::UI::WindowsAndMessaging::{
-    HTCAPTION, OBJID_CLIENT, SetWindowTextW, WM_NCLBUTTONDOWN, WS_EX_TOPMOST,
-};
+use windows_sys::Win32::UI::WindowsAndMessaging::{HTCAPTION, OBJID_CLIENT, SetWindowTextW, WM_NCLBUTTONDOWN};
 
-const WIDTH: i32 = 640;
-const HEIGHT: i32 = 620;
+const WIDTH: i32 = 964;
+const HEIGHT: i32 = 704;
 /// Title and return button, always in view.
 const HEAD: i32 = 64;
 /// Main buttons, always in view.
@@ -30,6 +30,7 @@ const REPEATED: i32 = 0x4000;
 /// How an element looks.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Look {
+    Widget(Widget),
     /// Name of a part of the page.
     Head,
     Note,
@@ -69,35 +70,39 @@ pub(super) struct Sheet<'a> {
     pub title: String,
     pub detail: String,
     pub items: Vec<Item>,
-    measure: &'a dyn Fn(&str) -> i32,
+    pub demo: widgets::Sandbox,
+    pub try_colors: bool,
+    pub(super) measure: &'a dyn Fn(&str) -> i32,
     dpi: u32,
-    width: i32,
+    pub(super) width: i32,
     y: i32,
     foot: i32,
 }
 
 impl<'a> Sheet<'a> {
-    fn new(canvas: &Canvas, measure: &'a dyn Fn(&str) -> i32) -> Self {
+    pub(super) fn new(width: i32, dpi: u32, measure: &'a dyn Fn(&str) -> i32) -> Self {
         Self {
             title: String::new(),
             detail: String::new(),
             items: Vec::new(),
+            demo: Default::default(),
+            try_colors: false,
             measure,
-            dpi: canvas.dpi,
-            width: canvas.w,
+            dpi,
+            width,
             y: 0,
-            foot: scale(SIDE, canvas.dpi),
+            foot: scale(SIDE, dpi),
         }
     }
-    const fn s(&self, v: i32) -> i32 {
+    pub(super) const fn s(&self, v: i32) -> i32 {
         scale(v, self.dpi)
     }
-    fn line(&mut self, height: i32) -> Rect {
+    pub(super) fn line(&mut self, height: i32) -> Rect {
         let r = Rect::new(self.s(SIDE), self.y, self.width - self.s(SIDE), self.y + self.s(height));
         self.y = r.b;
         r
     }
-    fn push(&mut self, r: Rect, look: Look, text: &str, act: Option<Act>) -> &mut Item {
+    pub(super) fn push(&mut self, r: Rect, look: Look, text: &str, act: Option<Act>) -> &mut Item {
         let (text, detail) = (text.to_owned(), String::new());
         self.items.push(Item { r, look, text, detail, symbol: "", keys: String::new(), act, foot: false });
         self.items.last_mut().expect("element just added")
@@ -311,10 +316,24 @@ fn item_place(view: Rect, scroll: i32, direction: text::Direction, r: Rect, foot
 }
 
 #[derive(Debug)]
+pub(super) enum ColorRequest {
+    Preview(usize),
+    App(String),
+    Theme(usize),
+}
+
+#[derive(Debug)]
 pub(super) struct Manager {
     direction: text::Direction,
     pub win: Win,
     pub page: Page,
+    pub query: String,
+    pub demo: widgets::Sandbox,
+    pub color_request: Option<ColorRequest>,
+    previewing: bool,
+    guide: Option<(usize, i32)>,
+    last_theme: Option<Theme>,
+    logo: Option<icon::Icon>,
     /// Saved workspaces, and how many files could not be read.
     pub shelf: Vec<Stored>,
     pub unreadable: usize,
@@ -353,6 +372,13 @@ impl Manager {
             direction: text::Direction::current(),
             win,
             page,
+            query: String::new(),
+            demo: Default::default(),
+            color_request: None,
+            previewing: false,
+            guide: None,
+            last_theme: None,
+            logo: icon::Icon::logo(s(24)),
             shelf,
             unreadable,
             sought: String::new(),
@@ -372,15 +398,26 @@ impl Manager {
     const fn s(&self, v: i32) -> i32 {
         scale(v, self.canvas.dpi)
     }
+    fn rail(&self) -> i32 {
+        if self.canvas.w < self.s(820) { self.s(56) } else { self.s(226) }
+    }
+    fn has_back(&self) -> bool {
+        !Section::is_root(&self.page)
+    }
     /// Part of the window where the page scrolls.
     fn view(&self) -> Rect {
-        Rect::new(0, self.s(HEAD), self.canvas.w, self.canvas.h - self.s(FOOT))
+        let whole = Rect::new(0, self.s(HEAD), self.canvas.w, self.canvas.h - self.s(FOOT));
+        self.direction.place(whole, Rect { l: self.rail(), ..whole })
     }
     fn place(&self, i: &Item) -> Rect {
-        item_place(self.view(), self.scroll, self.direction, i.r, i.foot)
+        let view = self.view();
+        if matches!(i.look, Look::Widget(Widget::Nav(_))) {
+            return self.direction.place(Rect::new(0, 0, self.canvas.w, self.canvas.h), i.r);
+        }
+        item_place(view, self.scroll, self.direction, i.r.offset(view.l, 0), i.foot)
     }
     fn header(&self) -> Header {
-        Header::new(self.view(), self.canvas.dpi, !self.page.is_first(), self.direction)
+        Header::new(self.view(), self.canvas.dpi, self.has_back(), self.direction)
     }
     fn item_at(&self, x: i32, y: i32) -> Option<usize> {
         let seen = |i: &Item| i.foot || self.view().contains(x, y);
@@ -430,19 +467,62 @@ impl Manager {
         let view = self.view();
         let Header { close, back, title, detail } = self.header();
         let places: Vec<Rect> = self.items.iter().map(|i| self.place(i)).collect();
-        let has_back = !self.page.is_first();
+        let has_back = self.has_back();
+        let rail = self.rail();
+        self.last_theme = Some(th);
         let long = view.h() + self.depth();
         let c = &mut self.canvas;
         c.fill(whole, 0, 0, th.line);
         c.fill(Rect::new(1, 1, whole.r - 1, whole.b - 1), s(10), s(10), th.bar);
         let shown = |r: &Rect| r.b > view.t && r.t < view.b;
         for (n, (i, r)) in self.items.iter().zip(&places).enumerate().filter(|(_, (i, r))| !i.foot && shown(r)) {
+            if let Look::Widget(Widget::Preview(mut demo)) = i.look {
+                if self.previewing
+                    && let Some(Look::Widget(w)) = self.items.get(self.at).map(|i| i.look)
+                {
+                    demo.explore(w);
+                }
+                demo.paint(c, th, *r, self.direction);
+                continue;
+            }
             paint(c, th, i, *r, n == self.at, self.direction);
+            if let Some((index, p)) = self.guide
+                && index == n
+                && let Look::Widget(Widget::Zone(vertical, len)) = i.look
+                && let Some(cut) = crate::model::zones::cut_offset(len, p)
+            {
+                let w = s(1).max(1);
+                let guide = if vertical {
+                    let x = r.l + r.w() * cut / len;
+                    Rect::new(x - w, r.t + s(4), x + w, r.b - s(4))
+                } else {
+                    let y = r.t + r.h() * cut / len;
+                    Rect::new(r.l + s(4), y - w, r.r - s(4), y + w)
+                };
+                c.fill(guide, w, w, th.accent);
+            }
         }
         // Over what scrolls.
         c.fill(Rect::new(1, 1, whole.r - 1, view.t), s(10), 0, th.bar);
         c.fill(Rect::new(1, view.b, whole.r - 1, whole.b - 1), 0, s(10), th.bar);
         c.fill(Rect::new(1, view.b, whole.r - 1, view.b + 1), 0, 0, th.line);
+        let area = self.direction.place(whole, Rect::new(1, 1, rail, whole.b - 1));
+        c.fill(area, s(9), s(9), gfx::mix(th.bar, th.tab, 104));
+        let brand = Rect { t: s(10), b: s(55), ..area };
+        if rail > s(80) {
+            c.text(
+                "TabSpace",
+                self.direction.place(brand, Rect { l: brand.l + s(46), ..brand }),
+                Face::Title,
+                Align::Start,
+                th.text,
+            );
+        }
+        let size = s(24);
+        let left = brand.l + (s(54) - size) / 2;
+        let top = (brand.t + brand.b - size) / 2;
+        let tile = self.direction.place(brand, Rect::new(left, top, left + size, top + size));
+        c.icon(self.logo.as_ref(), tile.l, tile.t, size);
         if has_back {
             let arrow = if self.direction == text::Direction::Rtl { "\u{e72a}" } else { "\u{e72b}" };
             c.text(arrow, back, Face::Symbol, Align::Center, th.text);
@@ -456,8 +536,8 @@ impl Manager {
         // How far the page is scrolled.
         if long > view.h() {
             let (h, t) = (view.h() * view.h() / long, view.h() * self.scroll / long);
-            let bar = Rect::new(whole.r - s(8), view.t + t, whole.r - s(4), (view.t + t + h).min(view.b));
-            c.fill(self.direction.place(whole, bar), s(2), s(2), th.line);
+            let bar = Rect::new(view.r - s(8), view.t + t, view.r - s(4), (view.t + t + h).min(view.b));
+            c.fill(self.direction.place(view, bar), s(2), s(2), th.line);
         }
         c.present(self.win, None, whole, s(10), s(10));
         self.tell();
@@ -467,6 +547,9 @@ impl Manager {
     fn tell(&self) {
         let of = |i: &Item| {
             let state = match i.look {
+                Look::Widget(widget) => {
+                    widget.state().map(|on| if on { tr!("common.spoken.on") } else { tr!("common.spoken.off") })
+                }
                 Look::Toggle(true) | Look::Symbol(true) => Some(tr!("common.spoken.on")),
                 Look::Toggle(false) => Some(tr!("common.spoken.off")),
                 _ => None,
@@ -501,6 +584,11 @@ impl Manager {
                 _ if i.act.is_some() => "act",
                 _ => "text",
             };
+            if let Look::Widget(widget) = i.look
+                && widget.state() == Some(true)
+            {
+                let _ = writeln!(out, "selected {}", i.text);
+            }
             let focus = if n == self.at { "*" } else { "-" };
             let keys = if i.keys.is_empty() { String::new() } else { format!(" | {}", i.keys) };
             let _ =
@@ -517,6 +605,7 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool, dir: text::D
     let (mid, live) = ((r.t + r.b) / 2, focus && i.act.is_some());
     let square = |l: i32, side: i32| Rect::new(l, mid - s(side) / 2, l + s(side), mid + s(side) / 2);
     match i.look {
+        Look::Widget(widget) => widget.paint(c, th, i, r, live, dir),
         Look::Head => c.text(&i.text, r, Face::Strong, Align::Start, th.text),
         Look::Note | Look::Good | Look::Bad | Look::Busy => {
             let mark = place(Rect::new(r.l, r.t, r.l + s(20), r.b));
@@ -608,7 +697,7 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool, dir: text::D
     }
 }
 
-fn two_lines(c: &mut Canvas, th: Theme, i: &Item, r: Rect) {
+pub(super) fn two_lines(c: &mut Canvas, th: Theme, i: &Item, r: Rect) {
     if i.detail.is_empty() {
         return c.text(&i.text, r, Face::Text, Align::Start, th.text);
     }
@@ -627,7 +716,7 @@ impl App {
         self.close_overview();
         self.layout = Layout::read();
         if self.manager.is_none() {
-            let w = create_window("TabSpaceManager", WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW);
+            let w = create_window("TabSpaceManager", WS_EX_LAYERED);
             self.manager = Some(Manager::new(w, page.clone()));
         }
         self.turn_to(page);
@@ -650,7 +739,15 @@ impl App {
     pub(super) fn turn_to(&mut self, page: Page) {
         self.listen(false);
         let Some(m) = self.manager.as_mut() else { return };
+        if page == Page::Language || (page == Page::GENERAL && self.languages.is_empty()) {
+            self.languages = language_page::offered();
+        }
+        if page != Page::Preferences(Section::Search) {
+            m.query.clear();
+        }
         m.page = page;
+        m.guide = None;
+        m.previewing = false;
         (m.at, m.scroll) = (usize::MAX, 0);
         m.items.clear();
         self.refresh_manager();
@@ -681,14 +778,22 @@ impl App {
     pub(super) fn refresh_manager(&mut self) {
         let Some(m) = &self.manager else { return };
         let measure = |t: &str| m.canvas.measure(t, Face::Strong);
-        let mut sheet = Sheet::new(&m.canvas, &measure);
+        let mut sheet = Sheet::new(m.view().w(), m.canvas.dpi, &measure);
+        sheet.demo = m.demo;
+        sheet.try_colors = m.page == Page::Preferences(Section::Appearance);
         self.fill_page(m, &mut sheet);
+        sheet.navigation(&m.page, m.rail(), m.canvas.h);
         let direction = text::Direction::current();
         if m.canvas.measure(&sheet.detail, Face::Text) > m.header().detail.w() {
             sheet.unfold_detail();
         }
         let Sheet { title, detail, items, .. } = sheet;
-        if direction == m.direction && items == m.items && title == m.title && detail == m.detail {
+        if m.last_theme == Some(self.theme)
+            && direction == m.direction
+            && items == m.items
+            && title == m.title
+            && detail == m.detail
+        {
             return;
         }
         let th = self.theme;
@@ -709,15 +814,34 @@ impl App {
     pub(super) fn on_manager(&mut self, msg: u32, w: usize, x: i32, y: i32) {
         let th = self.theme;
         let Some(m) = self.manager.as_mut() else { return };
-        let before = (m.at, m.scroll);
+        let before = (m.at, m.scroll, m.previewing, m.guide);
+        if msg != WM_MOUSEMOVE {
+            m.guide = None;
+        }
         match msg {
             WM_MOUSEMOVE => {
                 if mem::replace(&mut m.pointer, win::cursor()) != win::cursor() {
-                    m.at = m.item_at(x, y).unwrap_or(m.at);
+                    let hit = m.item_at(x, y);
+                    m.guide = hit.and_then(|i| {
+                        if let Look::Widget(Widget::Zone(v, _)) = m.items[i].look {
+                            bar::track_leave(m.win);
+                            Some((i, zones::percent(m.place(&m.items[i]), v, x, y)))
+                        } else {
+                            None
+                        }
+                    });
+                    if matches!(m.page, Page::Preferences(_) | Page::ThemeEditor(_)) {
+                        if !m.previewing {
+                            bar::track_leave(m.win);
+                        }
+                        m.previewing = hit.is_some();
+                    }
+                    m.at = hit.unwrap_or(m.at);
                 }
             }
+            WM_MOUSELEAVE => m.previewing = false,
             WM_LBUTTONDOWN if y < m.s(HEAD) => {
-                let button = m.header().close.contains(x, y) || !m.page.is_first() && m.header().back.contains(x, y);
+                let button = m.header().close.contains(x, y) || m.has_back() && m.header().back.contains(x, y);
                 if !button {
                     // By its title, the window moves as any other. Posted: Windows runs its own loop meanwhile.
                     // SAFETY: calls without pointer on a window of this thread.
@@ -731,11 +855,17 @@ impl App {
                 if m.header().close.contains(x, y) {
                     return self.close_manager();
                 }
-                if !m.page.is_first() && m.header().back.contains(x, y) {
+                if m.has_back() && m.header().back.contains(x, y) {
                     return self.act(Act::Back);
                 }
                 if let Some(i) = m.item_at(x, y) {
                     m.at = i;
+                    if let Some(Act::Zone(zones::Edit::Cut(index))) = m.items[i].act
+                        && let Look::Widget(Widget::Zone(v, _)) = m.items[i].look
+                    {
+                        let p = zones::percent(m.place(&m.items[i]), v, x, y);
+                        return self.edit_layout(zones::Edit::Cut(index), p);
+                    }
                     return self.press_item(i);
                 }
             }
@@ -751,6 +881,17 @@ impl App {
                 return;
             }
             WM_KEYDOWN => return self.manager_key(w as u16),
+            WM_CHAR if m.page == Page::Preferences(Section::Search) => {
+                if let Some(q) =
+                    char::from_u32(w as u32).and_then(|c| crate::model::search::append(&m.query, c, 60, m.direction))
+                {
+                    m.query = q;
+                    m.at = usize::MAX;
+                    m.scroll = 0;
+                    self.refresh_manager();
+                }
+                return;
+            }
             WM_CHAR if m.page == Page::Keys => {
                 if let Some(next) =
                     char::from_u32(w as u32).and_then(|c| crate::model::search::append(&m.sought, c, 60, m.direction))
@@ -763,7 +904,7 @@ impl App {
             WM_CLOSE => return self.close_manager(),
             _ => {}
         }
-        if (m.at, m.scroll) != before {
+        if (m.at, m.scroll, m.previewing, m.guide) != before {
             m.draw(th);
         }
     }
@@ -779,8 +920,24 @@ impl App {
         let Some(m) = self.manager.as_mut() else { return };
         // SAFETY: call without pointer.
         let shift = unsafe { GetKeyState(i32::from(VK_SHIFT)) } < 0;
+        use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_CONTROL, VK_F};
+        // SAFETY: reads the keyboard state of the calling thread.
+        if vk == VK_F && unsafe { GetKeyState(i32::from(VK_CONTROL)) } < 0 {
+            return self.turn_to(Page::Preferences(Section::Search));
+        }
         let page = m.view().h() - m.s(40);
         match vk {
+            VK_BACK | VK_ESCAPE if m.page == Page::Preferences(Section::Search) && !m.query.is_empty() => {
+                m.query = if vk == VK_BACK {
+                    crate::model::search::backspace(&m.query, m.direction).unwrap_or_default()
+                } else {
+                    String::new()
+                };
+                m.at = usize::MAX;
+                m.scroll = 0;
+                return self.refresh_manager();
+            }
+            VK_SPACE if m.page == Page::Preferences(Section::Search) => return,
             VK_BACK if m.page == Page::Keys => {
                 if let Some(next) = crate::model::search::backspace(&m.sought, m.direction) {
                     self.seek_keys(|q| *q = next);
@@ -790,7 +947,7 @@ impl App {
             VK_ESCAPE if m.page == Page::Keys && !m.sought.is_empty() => return self.seek_keys(String::clear),
             // Written by the message that follows.
             VK_SPACE if m.page == Page::Keys && !m.sought.is_empty() => return,
-            VK_ESCAPE | VK_BACK if !m.page.is_first() => return self.act(Act::Back),
+            VK_ESCAPE | VK_BACK if m.has_back() => return self.act(Act::Back),
             VK_ESCAPE => return self.close_manager(),
             VK_RETURN | VK_SPACE => {
                 let at = m.at;
@@ -813,6 +970,7 @@ impl App {
             }
             _ => return,
         }
+        m.previewing = true;
         m.reveal();
         m.draw(th);
     }

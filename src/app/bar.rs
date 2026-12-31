@@ -35,6 +35,7 @@ pub(super) struct Drawn {
     stance: Stance,
     out: bool,
     close: CloseButton,
+    group_close: bool,
     square: bool,
     name: String,
     editing_width: Option<i32>,
@@ -45,6 +46,7 @@ pub(super) struct Drawn {
     mark: Option<usize>,
     /// Tabs being carried away.
     lifted: bool,
+    motion: Option<Vec<(usize, Rect)>>,
     hover: Option<Hit>,
     active: usize,
     pinned: usize,
@@ -155,7 +157,7 @@ impl Group {
             vertical: self.stance.side.vertical(),
             size: self.stance.shown(self.out),
         }
-        .layout_for(strip, dpi, text::Direction::current())
+        .group_layout_for(strip, dpi, self.group_close, text::Direction::current())
     }
     /// True if tab `i`, shown at `r`, has room for a close button beside its icon and a part of its title.
     fn closable(&self, i: usize, r: Rect, dpi: u32) -> bool {
@@ -167,6 +169,9 @@ impl Group {
             return None;
         }
         let l = self.layout();
+        if let Some(&(key, _)) = l.caption.iter().find(|(_, r)| r.contains(x, y)) {
+            return Some(Hit::Caption(key));
+        }
         let inside = |r: Option<Rect>| r.is_some_and(|r| r.contains(x, y));
         Some(if let Some((i, r)) = l.tab_at(x, y).and_then(|i| Some((i, l.tab(i)?))) {
             let cross = close != CloseButton::Never
@@ -286,8 +291,12 @@ impl App {
     }
 
     /// Draws the bar if it looks different from last time, and places it at `at` in the same step.
+    pub(super) fn bar_theme(&self, g: usize) -> Theme {
+        self.theme.for_bar(self.settings.bar_theme(&self.groups[g].look))
+    }
+
     fn draw(&mut self, g: usize, at: Option<(i32, i32)>) {
-        let th = self.theme;
+        let th = self.bar_theme(g);
         let lifted = matches!(self.drag, Some(Drag::Tab { win, out: true, .. })
             if self.groups[g].tabs.position(win).is_some());
         let tabs: Vec<TabFace> = self.groups[g]
@@ -326,6 +335,7 @@ impl App {
             stance: gr.stance,
             out: gr.out,
             close: self.settings.close_button,
+            group_close: gr.group_close,
             square: gr.maximized.is_some(),
             name: gr.name.clone(),
             editing_width: gr.editing_width,
@@ -334,6 +344,7 @@ impl App {
             first: gr.first,
             mark: gr.mark,
             lifted,
+            motion: self.slide.as_ref().and_then(|s| s.frame(gr.id, &layout, gr.tabs.items())),
             hover: gr.hover,
             active,
             pinned: gr.tabs.pinned(),
@@ -388,6 +399,17 @@ impl App {
         (cx, cy): (i32, i32),
         held: u32,
     ) -> Option<Menu> {
+        if self.snap.as_ref().is_some_and(|p| p.win == bar) {
+            self.on_snap(m, x, y);
+            return None;
+        }
+        if matches!(m, WM_LBUTTONDOWN | WM_RBUTTONUP | WM_MBUTTONDOWN | WM_MOUSELEAVE) {
+            self.caption_press = None;
+            if m != WM_MOUSELEAVE {
+                self.snap = None;
+                self.native_snap = None;
+            }
+        }
         let g = self.groups.iter().position(|g| g.bar == bar)?;
         if self.pointer_on_bar(g, m) {
             return None;
@@ -406,12 +428,57 @@ impl App {
         if m == WM_LBUTTONDOWN && (pick.is_some() || !matches!(hit, Some(Hit::Tab(_) | Hit::Name))) {
             self.named = None;
         }
+        if matches!(m, WM_LBUTTONDOWN | WM_RBUTTONUP | WM_MBUTTONDOWN) {
+            let previous = self.empty_press.take();
+            if m == WM_LBUTTONDOWN && hit == Some(Hit::Empty) && pick.is_none() {
+                use windows_sys::Win32::UI::WindowsAndMessaging::{GetSystemMetrics, SM_CXDOUBLECLK, SM_CYDOUBLECLK};
+                // SAFETY: read-only system input settings.
+                let (delay, dx, dy) = unsafe {
+                    (GetDoubleClickTime(), GetSystemMetrics(SM_CXDOUBLECLK), GetSystemMetrics(SM_CYDOUBLECLK))
+                };
+                if previous.is_some_and(|(b, t, (px, py))| {
+                    b == bar
+                        && t.elapsed() < Duration::from_millis(delay.into())
+                        && (px - cx).abs() <= dx / 2
+                        && (py - cy).abs() <= dy / 2
+                }) {
+                    let ctx = self.context_of(self.groups[g].tabs.active());
+                    let ran = self.run(&Id::MaximizeGroup.into(), &ctx, Source::Menu);
+                    return self.after(ran);
+                }
+                self.empty_press = Some((bar, Instant::now(), (cx, cy)));
+            }
+        }
+        if m == WM_LBUTTONUP
+            && let Some((id, key)) = self.caption_press.take()
+        {
+            if id != gid || hit != Some(Hit::Caption(key)) {
+                return None;
+            }
+            let gr = &self.groups[g];
+            let command = match key {
+                Caption::Close => {
+                    let wins = gr.tabs.items().to_vec();
+                    if wins.len() > 1 {
+                        self.to_close = wins;
+                        return Some(Menu::Confirm);
+                    }
+                    return self.close_all(wins);
+                }
+                Caption::Minimize => Id::MinimizeGroup,
+                Caption::Maximize => Id::MaximizeGroup,
+            };
+            let ctx = self.context_of(gr.tabs.active());
+            let ran = self.run(&command.into(), &ctx, Source::Menu);
+            return self.after(ran);
+        }
         let tab = |i: usize| self.groups[g].tabs.items()[i];
         match (m, hit) {
             (WM_MOUSEMOVE | WM_MOUSELEAVE, _) => {
                 bar.allow_activation(m == WM_MOUSEMOVE && shell_panel_in_front());
                 self.hover(g, if m == WM_MOUSELEAVE { None } else { hit });
             }
+            (WM_LBUTTONDOWN, Some(Hit::Caption(key))) => self.caption_press = Some((gid, key)),
             (WM_LBUTTONDOWN, Some(Hit::Tab(i) | Hit::Close(i))) if pick.is_some() => {
                 let w = tab(i);
                 pick.into_iter().for_each(|p| self.choose(w, p));
@@ -500,6 +567,10 @@ impl App {
             track_leave(bar);
         }
         self.render(g);
+        if hover == Some(Hit::Caption(Caption::Maximize)) {
+            let native = self.settings.use_native_snap(win::shift_held());
+            self.arm_shared(Shared::Snap, if native { 100 } else { 450 });
+        }
         match self.previewed(g) {
             // From one tab to the next, the preview follows at once.
             Some(_) if self.card.is_some() => self.preview(),
@@ -614,7 +685,7 @@ impl Pen<'_> {
 
     fn bar(&mut self, layout: &BarLayout, icons: &[Option<&icon::Icon>]) {
         let (th, face) = (self.th, self.face);
-        self.c.fill(self.whole(), 0, 0, th.bar);
+        self.c.bar_background(self.whole(), layout.vertical, th);
         if let Some(t) = face.look.tint {
             // The whole outer side: the group is seen from far, whatever its name.
             let edge = Edge { side: face.stance.side, thick: self.s(2) };
@@ -624,7 +695,7 @@ impl Pen<'_> {
         if let Some(r) = layout.name {
             self.name(r);
         }
-        for &(i, r) in &layout.tabs {
+        for &(i, r) in face.motion.as_deref().unwrap_or(&layout.tabs) {
             self.tab(i, r, icons.get(i).copied().flatten());
         }
         if layout.fixed > 0 && layout.fixed < face.tabs.len() {
@@ -646,6 +717,20 @@ impl Pen<'_> {
             }
             self.c.text(glyph, r, Face::Symbol, Align::Center, th.dim);
         }
+        for &(key, r) in &layout.caption {
+            let hot = face.hover == Some(Hit::Caption(key));
+            let close = key == Caption::Close && hot;
+            if hot {
+                self.c.fill(r, 0, 0, if close { 0xc42b1c } else { th.hover });
+            }
+            let glyph = match key {
+                Caption::Close => "\u{e8bb}",
+                Caption::Maximize if face.square => "\u{e923}",
+                Caption::Maximize => "\u{e922}",
+                Caption::Minimize => "\u{e921}",
+            };
+            self.c.text(glyph, r, Face::Symbol, Align::Center, if close { 0xffffff } else { th.text });
+        }
         if face.look.on_top {
             let (p, n) = (layout.plus, self.s(24));
             let r = if layout.vertical {
@@ -665,7 +750,7 @@ impl Pen<'_> {
                 let (x, cell) = (at.clamp(strip.l + two, strip.r - two), self.cell(strip));
                 Rect::new(x - two, cell.t, x + two, cell.b - two)
             };
-            self.c.fill(r, two, two, th.accent);
+            self.c.fill(r, two, two, th.group_mark(face.look.tint, None, th.bar, th.accent));
         }
     }
 
@@ -683,7 +768,7 @@ impl Pen<'_> {
             let mid = (cell.t + cell.b) / 2;
             self.c.fill(Rect::new(r.l, mid - half, r.r, mid + half), five, five, th.hover);
         }
-        let ink = face.look.tint.map_or(th.text, |t| self.ink(t));
+        let ink = face.look.tint.map_or(th.text, |t| th.name_ink(t));
         let cell = self.cell(r);
         if r.w() < self.s(60) && face.stance.side.vertical() {
             // No room for a name: its icon, or its first letter.
@@ -740,10 +825,11 @@ impl Pen<'_> {
         };
         if t.chosen {
             // Its outline cannot be taken for the active tab nor for the one under the pointer.
-            self.c.fill(shape, top, bottom, th.accent);
+            let accent = th.group_mark(face.look.tint, None, back, th.accent);
+            self.c.fill(shape, top, bottom, accent);
             let n = s(1).max(1);
             let inner = Rect::new(shape.l + n, shape.t + n, shape.r - n, shape.b - n);
-            self.c.fill(inner, (top - n).max(0), (bottom - n).max(0), mix(back, th.accent, 40));
+            self.c.fill(inner, (top - n).max(0), (bottom - n).max(0), mix(back, accent, 40));
         } else if active || hover || seen {
             self.c.fill(shape, top, bottom, back);
         } else if !vertical && i + 1 != face.active {
@@ -764,7 +850,7 @@ impl Pen<'_> {
         if active || seen {
             // Same mark as in the lists of Windows 11: a short line in the accent color. Grey for a tab that is on the
             // screen without having the keyboard.
-            let ink = if active { th.accent } else { th.dim };
+            let ink = if active { th.group_mark(face.look.tint, t.tint, back, th.accent) } else { th.dim };
             self.c.fill(place(Rect::new(cell.l + s(4), mid - s(7), cell.l + s(7), mid + s(7))), 1, 1, ink);
         }
         // A tab reduced to its icon has it in the middle.

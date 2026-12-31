@@ -1,6 +1,6 @@
 # Split view: several tabs visible at once
 
-A group shows one tab at a time. In split view it shows two, three or four, side by side or one above the other. The other
+A group shows one tab at a time. In split view it shows two, three or four, side by side, one above the other or in a 2 × 2 grid. The other
 tabs stay in the group, behind. It is still one group: one bar, one name, one entry in Mission Control and in the switcher.
 
 ![Two tabs side by side, the separator, three tabs, one above the other](images/split.gif)
@@ -24,6 +24,12 @@ Released before that time, or in the middle of the window, a tab leaves its grou
 No command of this page has a shortcut at first. Give them yours in the [window of the shortcuts](INPUTS.md#shortcuts), category
 Layout. The list: [Commands](COMMANDS.md).
 
+For four tabs, choose **2 × 2 grid** from **Split view**. Drag either horizontal handle to change the height of both rows.
+The vertical handle changes both columns. When a pane leaves the grid, the three others form a row.
+For two tabs, **Pane proportions** offers 30/70, 50/50 and 70/30. The first number is the left or upper pane.
+The group remembers the proportions when you close and reopen a split. Swapping panes uses live previews
+when animation is enabled and all applications allow previews.
+
 ## Use it
 
 | Action | Effect |
@@ -42,8 +48,8 @@ Layout. The list: [Commands](COMMANDS.md).
 | `Win+←`, `Win+→` in a pane | the whole group takes that half of the screen |
 | *Expand the pane* | the pane in use takes the whole group for a while; again to come back. The layout is kept |
 
-In the bar, a visible tab has a mark, and the one in use is the brightest. The separators beside the pane in use have an
-accent line. In Mission Control and in the switcher, each pane has its own live picture: click it to go straight to it.
+Visible tabs have a short mark. The active mark and separator handles use the group color, or the active tab's color
+if the group has none. In Mission Control and in the switcher, each pane has its own live picture: click it to go straight to it.
 
 ![In the dark theme, three tabs](images/split-three-dark.png)
 
@@ -61,6 +67,14 @@ accent line. In Mission Control and in the switcher, each pane has its own live 
 | TabSpace stops or is killed | windows go back to their places, separators disappear: see [Recovery](#recovery) |
 
 ## Sizes
+
+**Settings > Groups > New group size** applies only to new groups. **Keep original window size** is the default.
+**Maximized** fills the monitor work area, including room for the tab bar. TabSpace leaves taskbar visibility to Windows.
+The setting is `new-group-size = original` or `new-group-size = maximized`. An explicit drop, a saved session or a workspace uses its own geometry.
+The session stores the maximized flag separately from the normal bounds. Older sessions without that flag open at normal size.
+
+A hand-resized group remains a normal group, even when it fills the work area. A snap places the group in a cell.
+Double-click an empty part of the bar to maximize or restore the group. Application full screen (for example F11) is separate.
 
 - The proportions belong to the group, not to the screen: they stay when it is resized, moved to another screen or maximized.
 - An application says how small it accepts to be. A separator stops there, and never under 160 logical pixels.
@@ -105,8 +119,7 @@ a pane, during a move to another Space, and with the guardian killed too (`split
 
 ## Not done
 
-- **Panes inside panes** (a grid, or one large and two small). The model is a single row or column, up to four. A tree would touch the drag of
-  separators, the minimum sizes, the files and Mission Control, for a need not met yet.
+- Nested layouts beyond a 2 × 2 grid.
 - **Layouts saved by name**, to apply to any group. A workspace already keeps the layout of its groups.
 - **A size for each tab** without split view. Everything that hides an inactive window relies on the active one covering it; a
   smaller active window would show the others behind. It needs its own design.

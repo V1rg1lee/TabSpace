@@ -1,4 +1,4 @@
-# Known issues of 0.6.1-alpha.2
+# Known issues of 0.6.1-alpha.3
 
 An alpha: tried on **one computer** (Windows 11 build 26300, two screens at 120 and 96 dpi), used by few people. Keep the [way out](RECOVERY.md) in mind, and save your work as usual.
 
@@ -15,6 +15,7 @@ An alpha: tried on **one computer** (Windows 11 build 26300, two screens at 120 
 | TabSpace and its guardian ended at the same instant | windows can stay out of the screen until `restore-windows.cmd` or the next start |
 | Right after the Start menu opens | a click on a tab less than a tenth of a second later may go to the menu |
 | `Win+→` right after `Win+←` on a group | the group sometimes stays on the left. Seen in tests, cause not known. Press it again |
+| The screens change, or TabSpace crashes while the Spaces of the screens are on | tests of these two cases passed only 2 times of 5, cause not known. If a window stays out of sight, follow [Recovery](RECOVERY.md) |
 | Opening an application in a group from `+` | seen to fail once in tests, cause not known. The window opens, outside the group |
 | Bar late by 0.2 s | seen once, not since, cause not known |
 | Split view with four panes, resized fast | the background shows for a moment near the separators, and applications slow to draw show empty areas |

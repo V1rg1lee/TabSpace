@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
-# Các sự cố đã biết của phiên bản 0.6.1-alpha.2
+<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
+# Các sự cố đã biết của phiên bản 0.6.1-alpha.3
 
 Bản alpha này có ít người dùng và mới được thử trên **một máy tính** (Windows 11 bản dựng 26300, hai màn hình ở 120 và 96 dpi). Hãy nhớ [cách thoát](RECOVERY.md) và lưu công việc như thường lệ.
 
@@ -16,6 +16,7 @@ Bản alpha này có ít người dùng và mới được thử trên **một m
 | TabSpace và tiến trình giám sát dừng cùng lúc | Cửa sổ có thể nằm ngoài màn hình cho đến khi bạn chạy `restore-windows.cmd` hoặc khởi động lại TabSpace |
 | Ngay sau khi mở menu Start | Nếu bạn bấm vào thẻ trong vòng một phần mười giây, menu có thể nhận cú bấm đó |
 | Nhấn `Win+→` ngay sau `Win+←` với một nhóm | Đôi khi nhóm vẫn ở bên trái. Đã gặp khi kiểm thử, chưa rõ nguyên nhân. Hãy nhấn lại tổ hợp phím |
+| Màn hình thay đổi, hoặc TabSpace gặp sự cố khi đang bật không gian riêng cho từng màn hình | Các bài kiểm thử cho hai trường hợp này chỉ đạt 2 trên 5 lần, chưa rõ nguyên nhân. Nếu một cửa sổ vẫn bị khuất, hãy làm theo [hướng dẫn khôi phục](RECOVERY.md) |
 | Mở ứng dụng trong nhóm bằng `+` | Trong một lần kiểm thử, cửa sổ đã mở bên ngoài nhóm. Chưa rõ nguyên nhân |
 | Thanh thẻ hiện chậm 0,2 giây | Chỉ gặp một lần, chưa rõ nguyên nhân |
 | Đổi nhanh kích thước trong chế độ chia bốn ô | Nền thoáng hiện gần các đường phân cách. Ứng dụng cập nhật hình ảnh chậm có thể hiện vùng trống |

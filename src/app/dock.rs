@@ -63,7 +63,7 @@ impl Home {
         Self { frame: g.frame, maximized: g.maximized, docked }
     }
     /// Frame the group has when it is neither maximized nor on a half of the screen.
-    fn own(&self) -> Rect {
+    pub(super) fn own(&self) -> Rect {
         self.maximized.map(|m| m.before).or(self.docked.map(|d| d.before)).unwrap_or(self.frame)
     }
     fn stretched(&self) -> bool {
@@ -89,7 +89,7 @@ impl Preview {
     pub const fn win(&self) -> Win {
         self.win
     }
-    fn new(place: Rect, order: ZOrder) -> Self {
+    pub(super) fn new(place: Rect, order: ZOrder) -> Self {
         let win =
             create_window("TabSpaceDock", WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT);
         // SAFETY: window of this thread, attribute of the announced size.

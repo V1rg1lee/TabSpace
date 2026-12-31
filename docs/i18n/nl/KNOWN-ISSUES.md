@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 6a372b47afe6. The English page prevails. -->
-# Bekende problemen in 0.6.1-alpha.2
+<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
+# Bekende problemen in 0.6.1-alpha.3
 
 Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **één computer** (Windows 11 build 26300, twee schermen met 120 en 96 dpi). Onthoud [hoe je je vensters terughaalt](RECOVERY.md) en sla je werk zoals gewoonlijk op.
 
@@ -16,6 +16,7 @@ Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **éé
 | TabSpace en het bewakingsproces stoppen op precies hetzelfde moment | Vensters kunnen buiten beeld blijven totdat je `restore-windows.cmd` uitvoert of TabSpace opnieuw start. |
 | Meteen na het openen van het startmenu | Klik je binnen een tiende seconde op een tabblad, dan kan die klik bij het menu terechtkomen. |
 | `Win+→` direct na `Win+←` bij een groep | De groep blijft soms links staan. Dit gebeurde tijdens tests. De oorzaak is onbekend. Druk nogmaals op de sneltoets. |
+| Schermen die veranderen, of een crash van TabSpace terwijl elk scherm eigen Spaces heeft | De tests van deze twee gevallen slaagden maar 2 van de 5 keer, oorzaak onbekend. Blijft een venster uit beeld, volg dan de [herstelgids](RECOVERY.md) |
 | Via `+` een app openen in een groep | Tijdens een test ging het venster één keer buiten de groep open. De oorzaak is onbekend. |
 | Tabbladbalk 0,2 seconde te laat | Eén keer gezien en daarna niet meer. De oorzaak is onbekend. |
 | Snel de grootte wijzigen in gesplitste weergave met vier deelvensters | Bij de scheidingslijnen is heel even de achtergrond zichtbaar. Bij apps die het beeld langzaam verversen, zie je lege vlakken. |

@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Panduan pengguna
 
 Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memulai, lihat [Panduan cepat](QUICKSTART.md). Jika terjadi masalah, lihat [Pemulihan](RECOVERY.md).
@@ -8,7 +8,9 @@ Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memu
 | Tindakan | Hasil |
 |---|---|
 | **`Ctrl+Alt+P`** | Buka [palet perintah](#perintah-dan-pintasan). Ketik tindakan atau tujuan Anda |
-| Tekan `Ctrl+Alt+G` atau klik ikon | Pilih jendela yang ingin dikelompokkan dengan tombol panah, Space, Enter, dan Escape |
+| `Ctrl+Alt+G` | Pilih jendela yang ingin dikelompokkan dengan tombol panah, Space, Enter, dan Escape  |
+| `Ctrl+A` | Pilih semua jendela dalam daftar yang dapat dikelompokkan, termasuk yang baru terlihat setelah menggulir. Klik atau tekan Space untuk membatalkan pilihan satu jendela. |
+| Klik dua kali area kosong pada bilah tab | Maksimalkan grup atau pulihkan ukuran sebelumnya |
 | Klik tab atau tekan `Ctrl+Alt+→` / `Ctrl+Alt+←` | Beralih tab |
 | Seret tab atau tekan `Ctrl+Alt+Shift+→` / `←` | Geser tab di sepanjang bilah |
 | Letakkan tab di **bilah lain** | Pindahkan tab ke grup tersebut |
@@ -112,6 +114,7 @@ Klik kanan ikon atau edit `state\settings.txt`. TabSpace membaca berkas ini saat
 | `bar-hide` | `never`, `always` (arahkan penunjuk ke garis tipis untuk menampilkan bilah) | `never` |
 | `bar-width` | Lebar bilah di kiri atau kanan, 120 hingga 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

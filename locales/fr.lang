@@ -251,6 +251,10 @@ look.cross.active = Sur l’onglet actif et au survol
 look.cross.hover = Au survol uniquement
 # Never
 look.cross.never = Jamais
+# Snap layouts on maximize hover
+look.snap-picker = Dispositions au survol du bouton Agrandir
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Pour utiliser l’autre sélecteur, maintenez la touche Shift enfoncée avant de survoler le bouton Agrandir.
 # Hide the bar
 look.hide = Masquer la barre
 # Hide until the pointer comes
@@ -2635,3 +2639,138 @@ cli.usage.titles = avec tabs list, affiche aussi les titres des fenêtres
 cli.usage.workspaces-list = profils de travail enregistrés
 # confirms a command that closes something
 cli.usage.yes = confirme une commande qui entraîne une fermeture
+
+# Settings window.
+# Open settings
+command.settings.open.title = Ouvrir les paramètres
+# Opens TabSpace settings.
+command.settings.open.about = Ouvre les paramètres de TabSpace.
+# preferences configuration customize options
+command.settings.open.words = préférences configuration personnaliser options
+# General
+preferences.general = Général
+# Search settings
+preferences.search = Rechercher un paramètre
+# Tab bar themes
+themes.title = Thèmes de la barre d’onglets
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Survolez un thème pour en voir un aperçu. Sélectionnez-le pour l’appliquer à tous les groupes qui n’ont pas leur propre thème.
+# Follow app
+themes.default = Thème de l’application
+# Theme editor
+themes.editor = Éditeur de thèmes
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Sélectionnez une couleur pour la modifier. TabSpace renforce le contraste si nécessaire pour faciliter la lecture.
+# Gradient start
+themes.start = Début du dégradé
+# Gradient middle
+themes.middle = Milieu du dégradé
+# Gradient end
+themes.end = Fin du dégradé
+# Active tab
+themes.active = Onglet actif
+# Tab under the pointer
+themes.hover = Onglet survolé
+# Active text
+themes.text = Texte de l’onglet actif
+# Inactive text
+themes.secondary = Texte des onglets inactifs
+# Accent
+themes.accent = Couleur d’accentuation
+# Save and apply
+themes.apply = Enregistrer et appliquer
+# Delete theme…
+themes.remove = Supprimer le thème…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = La barre par défaut reprendra le thème de l’application. Les groupes qui ont leur propre copie du thème la conserveront.
+# Create a theme
+themes.create = Créer un thème
+# Custom theme
+themes.custom = Thème personnalisé
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Choisissez un nom de thème unique de 40 caractères maximum.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Impossible d’ouvrir ce thème. Choisissez un fichier .tabspace-theme valide de 8 Ko maximum.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Impossible d’enregistrer le thème. Vérifiez le dossier et l’extension .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importer un thème de barre d’onglets
+# Export the current tab bar theme
+themes.export = Exporter le thème actuel de la barre d’onglets
+# Tab colors
+preferences.colors = Couleurs des onglets
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Choisissez la couleur par défaut des onglets d’une application. La couleur définie pour un onglet en particulier est prioritaire.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Si vous excluez une application, ses fenêtres quittent leurs groupes et ne peuvent plus rejoindre de nouveaux groupes.
+# Exclude application
+preferences.exclude.confirm = Exclure l’application
+# Advanced
+preferences.advanced = Avancé
+# Remember recent commands in the palette
+preferences.recent = Mémoriser les commandes récentes dans la palette de commandes
+# About
+preferences.about = À propos
+# Width of vertical bars in logical pixels
+preferences.width = Largeur des barres verticales en pixels logiques
+# Reset tab appearance
+preferences.reset = Réinitialiser l’apparence des onglets
+
+# 2 × 2 grid
+menu.split.grid = Grille 2 × 2
+# Pane proportions
+menu.split.ratios = Proportions des volets
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Une grille 2 × 2 nécessite quatre onglets.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Grille 2 × 2, volet {place}
+# Custom layouts
+zones.title = Dispositions personnalisées
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Maintenez la touche Shift enfoncée, puis survolez le bouton Agrandir pour voir vos dispositions dans le sélecteur TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Survolez le bouton Agrandir pour voir vos dispositions dans le sélecteur TabSpace.
+# Layout {number}
+zones.number = Disposition {number}
+# Zone {number}
+zones.cell = Zone {number}
+# Edit this layout
+zones.edit = Modifier cette disposition
+# New layout
+zones.add = Nouvelle disposition
+# You can save up to six layouts.
+zones.limit = Vous pouvez enregistrer jusqu’à six dispositions.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Choisissez une direction, puis cliquez dans une zone à l’endroit où vous souhaitez la diviser. La touche Enter la divise en deux parts égales. Vous pouvez créer jusqu’à six zones.
+# Split vertically
+zones.vertical = Diviser verticalement
+# Split horizontally
+zones.horizontal = Diviser horizontalement
+# Undo last cut
+zones.undo = Annuler la dernière division
+# Start over
+zones.clear = Recommencer
+# Delete layout…
+zones.delete = Supprimer la disposition…
+# Delete this layout?
+zones.confirm = Supprimer cette disposition ?
+# Save layout
+zones.save = Enregistrer la disposition
+# Try a color on the selected sample tab
+preferences.demo-color = Essayer une couleur sur l’onglet sélectionné dans l’aperçu
+# Clear sample colors
+preferences.demo-reset = Effacer les couleurs de l’aperçu
+
+# New group size
+groups.initial-size = Taille des nouveaux groupes
+# Keep original window size
+groups.original = Conserver la taille d’origine de la fenêtre
+# Maximized
+groups.maximized = Agrandir
+
+# Select all in list (Ctrl+A)
+picker.all = Tout sélectionner (Ctrl+A)
+# Deselect all
+picker.none = Tout désélectionner
+# Selected: {count}
+picker.selected = Sélection : {count}

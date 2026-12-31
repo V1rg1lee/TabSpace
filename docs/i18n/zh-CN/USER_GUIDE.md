@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # 用户指南
 
 本指南介绍鼠标、键盘操作和各项设置。初次使用请参阅[快速入门](QUICKSTART.md)。遇到问题时请参阅[恢复窗口](RECOVERY.md)。
@@ -8,7 +8,9 @@
 | 操作 | 效果 |
 |---|---|
 | **`Ctrl+Alt+P`** | 打开[命令面板](#命令和快捷键)，输入想执行的操作或要前往的位置 |
-| `Ctrl+Alt+G` 或单击图标 | 选择要分组的窗口（方向键、Space、Enter、Escape） |
+| `Ctrl+Alt+G` | 选择要分组的窗口（方向键、Space、Enter、Escape）  |
+| `Ctrl+A` | 在选择器中选中列表里所有可分组的窗口，包括需要滚动才能看到的窗口。单击或按 Space 可取消选择某个窗口。 |
+| 双击标签栏的空白处 | 最大化窗口组或还原到之前的大小 |
 | 单击标签页，`Ctrl+Alt+→` / `Ctrl+Alt+←` | 切换标签页 |
 | 拖动标签页，`Ctrl+Alt+Shift+→` / `←` | 在标签栏中移动标签页 |
 | 将标签页放到**另一条标签栏**上 | 移入对应的窗口组 |
@@ -112,6 +114,7 @@ TabSpace 仅在你要求时才创建、重命名或切换桌面，并且只允�
 | `bar-hide` | `never`、`always`（指针悬停在细线上时显示标签栏） | `never` |
 | `bar-width` | 左侧或右侧标签栏的宽度，范围为 120 到 400 | `200` |
 | `close-button` | `active`、`hover`、`never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

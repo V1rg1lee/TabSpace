@@ -4,7 +4,7 @@ All of them start the same [commands](COMMANDS.md). Shortcuts are on; **everythi
 
 ## Shortcuts
 
-Right-click the icon > **Keyboard shortcuts…**
+Click the notification area icon and choose **Keyboard shortcuts**. To bind **Maximize the group, or restore it**, select it in the Windows category and choose an unused shortcut, for example `Ctrl+Alt+F9`.
 
 | Every command, its keys, and the problems | Keys already used |
 |---|---|

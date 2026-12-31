@@ -251,6 +251,10 @@ look.cross.active = En la pestaña activa y bajo el puntero
 look.cross.hover = Solo bajo el puntero
 # Never
 look.cross.never = Nunca
+# Snap layouts on maximize hover
+look.snap-picker = Diseños de acoplamiento al apuntar a Maximizar
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Para usar el otro selector, mantén pulsada la tecla Shift antes de colocar el puntero sobre Maximizar.
 # Hide the bar
 look.hide = Ocultar barra de pestañas
 # Hide until the pointer comes
@@ -2635,3 +2639,138 @@ cli.usage.titles = con tabs list, incluye también los títulos de las ventanas
 cli.usage.workspaces-list = perfiles de trabajo guardados
 # confirms a command that closes something
 cli.usage.yes = confirma un comando que cierra ventanas
+
+# Settings window.
+# Open settings
+command.settings.open.title = Abrir configuración
+# Opens TabSpace settings.
+command.settings.open.about = Abre la configuración de TabSpace.
+# preferences configuration customize options
+command.settings.open.words = preferencias configurar personalizar opciones
+# General
+preferences.general = General
+# Search settings
+preferences.search = Buscar en la configuración
+# Tab bar themes
+themes.title = Temas de la barra de pestañas
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Pasa el puntero sobre un tema para ver una vista previa. Selecciónalo para aplicarlo a todos los grupos que no tengan un tema propio.
+# Follow app
+themes.default = Igual que la aplicación
+# Theme editor
+themes.editor = Editor de temas
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Selecciona un color para cambiarlo. Si el contraste es bajo, TabSpace lo ajusta para facilitar la lectura.
+# Gradient start
+themes.start = Inicio del degradado
+# Gradient middle
+themes.middle = Centro del degradado
+# Gradient end
+themes.end = Fin del degradado
+# Active tab
+themes.active = Pestaña activa
+# Tab under the pointer
+themes.hover = Pestaña bajo el puntero
+# Active text
+themes.text = Texto de la pestaña activa
+# Inactive text
+themes.secondary = Texto de pestañas inactivas
+# Accent
+themes.accent = Color de énfasis
+# Save and apply
+themes.apply = Guardar y aplicar
+# Delete theme…
+themes.remove = Eliminar tema…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = La barra predeterminada volverá a usar el tema de la aplicación. Los grupos que tengan su propia copia del tema la conservarán.
+# Create a theme
+themes.create = Crear un tema
+# Custom theme
+themes.custom = Tema personalizado
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Elige un nombre de tema que no esté en uso y tenga un máximo de 40 caracteres.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = No se pudo abrir este tema. Elige un archivo .tabspace-theme válido de hasta 8 KB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = No se pudo guardar el tema. Comprueba la carpeta y la extensión .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importar un tema de la barra de pestañas
+# Export the current tab bar theme
+themes.export = Exportar el tema actual de la barra de pestañas
+# Tab colors
+preferences.colors = Colores de pestañas
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Elige el color predeterminado de las pestañas de una aplicación. El color asignado a una pestaña concreta tiene prioridad.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Si excluyes una aplicación, sus ventanas salen de sus grupos y ya no pueden añadirse a grupos nuevos.
+# Exclude application
+preferences.exclude.confirm = Excluir aplicación
+# Advanced
+preferences.advanced = Opciones avanzadas
+# Remember recent commands in the palette
+preferences.recent = Recordar los comandos recientes en la paleta de comandos
+# About
+preferences.about = Acerca de
+# Width of vertical bars in logical pixels
+preferences.width = Ancho de las barras verticales en píxeles lógicos
+# Reset tab appearance
+preferences.reset = Restablecer el aspecto de las pestañas
+
+# 2 × 2 grid
+menu.split.grid = Cuadrícula de 2 × 2
+# Pane proportions
+menu.split.ratios = Proporciones de los paneles
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Se necesitan cuatro pestañas para una cuadrícula de 2 × 2.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Cuadrícula de 2 × 2, panel {place}
+# Custom layouts
+zones.title = Distribuciones personalizadas
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Mantén pulsada la tecla Shift y coloca el puntero sobre Maximizar para ver tus distribuciones en el selector de TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Coloca el puntero sobre Maximizar para ver tus distribuciones en el selector de TabSpace.
+# Layout {number}
+zones.number = Distribución {number}
+# Zone {number}
+zones.cell = Zona {number}
+# Edit this layout
+zones.edit = Editar esta distribución
+# New layout
+zones.add = Nueva distribución
+# You can save up to six layouts.
+zones.limit = Puedes guardar hasta seis distribuciones.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Elige una dirección y haz clic en el punto donde quieras dividir la zona. Pulsa Enter para dividirla en dos partes iguales. Puedes crear hasta seis zonas.
+# Split vertically
+zones.vertical = Dividir verticalmente
+# Split horizontally
+zones.horizontal = Dividir horizontalmente
+# Undo last cut
+zones.undo = Deshacer la última división
+# Start over
+zones.clear = Volver a empezar
+# Delete layout…
+zones.delete = Eliminar distribución…
+# Delete this layout?
+zones.confirm = ¿Quieres eliminar esta distribución?
+# Save layout
+zones.save = Guardar distribución
+# Try a color on the selected sample tab
+preferences.demo-color = Probar un color en la pestaña seleccionada de la vista previa
+# Clear sample colors
+preferences.demo-reset = Borrar los colores de la vista previa
+
+# New group size
+groups.initial-size = Tamaño de los grupos nuevos
+# Keep original window size
+groups.original = Conservar el tamaño original de la ventana
+# Maximized
+groups.maximized = Maximizar
+
+# Select all in list (Ctrl+A)
+picker.all = Seleccionar todo (Ctrl+A)
+# Deselect all
+picker.none = Deseleccionar todo
+# Selected: {count}
+picker.selected = Selección: {count}

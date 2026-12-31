@@ -222,6 +222,12 @@ impl Registry {
     pub fn stubborn(&self, w: Win) -> bool {
         self.members.get(&w).is_some_and(|m| m.stubborn)
     }
+    /// A slow response to a previous size request need not apply to a new user resize.
+    pub fn retry_resize(&mut self, w: Win) {
+        if let Some(m) = self.members.get_mut(&w).filter(|m| m.rigid && w.resizable()) {
+            m.rigid = false;
+        }
+    }
     pub fn set_rigid(&mut self, w: Win) {
         if let Some(m) = self.members.get_mut(&w) {
             m.rigid = true;

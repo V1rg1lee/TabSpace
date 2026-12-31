@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Guide d’utilisation
 
 Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. Pour commencer, consultez le [guide de démarrage](QUICKSTART.md). En cas de problème, consultez le [guide de récupération](RECOVERY.md).
@@ -8,7 +8,9 @@ Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. 
 | Action | Effet |
 |---|---|
 | **`Ctrl+Alt+P`** | Ouvrir la [palette de commandes](#commandes-et-raccourcis). Tapez l’action ou la destination souhaitée. |
-| `Ctrl+Alt+G` ou clic sur l’icône | Choisir les fenêtres à regrouper (flèches, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | Choisir les fenêtres à regrouper (flèches, Space, Enter, Escape)  |
+| `Ctrl+A` | Dans le sélecteur, sélectionner toutes les fenêtres admissibles de la liste, même hors de la zone visible. Un clic ou la touche Space permet d’en désélectionner une. |
+| Double-cliquer sur une partie vide de la barre d’onglets | Agrandir le groupe ou rétablir sa taille précédente |
 | Clic sur un onglet, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Changer d’onglet |
 | Faire glisser un onglet, `Ctrl+Alt+Shift+→` / `←` | Le déplacer dans la barre |
 | Déposer un onglet sur **une autre barre** | Le transférer dans ce groupe |
@@ -112,6 +114,7 @@ Faites un clic droit sur l’icône ou modifiez le fichier `state\settings.txt`,
 | `bar-hide` | `never`, `always` (survolez la ligne fine pour afficher la barre) | `never` |
 | `bar-width` | Largeur des barres latérales, de 120 à 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

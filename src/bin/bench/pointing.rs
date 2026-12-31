@@ -41,6 +41,17 @@ fn places() -> Result<Places, String> {
     Ok(p)
 }
 
+// The grouped windows leave the corner exposed. A fullscreen application
+// underneath would correctly suppress hot corners. Cover only a narrow strip
+// before starting the group, so the group keeps the foreground.
+fn corner_backdrop() -> Result<TestWindow, String> {
+    let p = places()?;
+    let w = TestWindow::new("Corner backdrop", (p.s.r - 180, 0, 240, p.s.h()), &[]);
+    w.win.place(Rect::new(p.s.r - 180, -40, p.s.r + 60, p.s.b + 40), ZOrder::Keep);
+    ensure!(until(|| win::top_at(p.top.0, p.top.1, &[]) == Some(w.win)), "test corner not covered");
+    Ok(w)
+}
+
 /// Two test windows in a group, over the right edge and the top right corner.
 fn covered(settings: &str) -> Result<(Places, TestWindow, TestWindow, Instance), String> {
     let p = places()?;
@@ -53,7 +64,7 @@ fn covered(settings: &str) -> Result<(Places, TestWindow, TestWindow, Instance),
 fn activate(w: Win) -> Check {
     let g = one()?;
     let i = g.tabs.iter().position(|t| t.0 == w).ok_or("tab lost")?;
-    let (x, y) = g.tab_point(i);
+    let (x, y) = g.tab_point(i)?;
     click(x, y);
     ensure!(until(|| win::foreground() == w && one().is_ok_and(|g| g.active == Some(w))), "not active: {}", front());
     Ok(())
@@ -95,6 +106,7 @@ fn at_rest(w: Win, ms: u64) -> bool {
 
 /// A corner starts its command once, after a rest, and never by accident.
 pub fn corners() -> Check {
+    let _backdrop = corner_backdrop()?;
     let text = "corners = yes\ncorner-delay = 350\nbind = corner-top-right tabs.next\n\
                 bind = corner-bottom-right mission-control.open\n";
     let (p, a, b, app) = covered(text)?;
@@ -381,6 +393,7 @@ pub fn gestures() -> Check {
 
 /// The page where all of it is chosen, with the keyboard and the mouse.
 pub fn inputs_managed() -> Check {
+    let _backdrop = corner_backdrop()?;
     let (p, a, b, app) = covered("")?;
     asks(&["settings", "inputs"])?;
     ensure!(until(|| titled("Corners, edges and gestures") && manager().is_some_and(Win::visible)), "no page");

@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 83a71285e231. The English page prevails. -->
+<!-- Translation of README.md, version 1a424a5693a5. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -6,7 +6,7 @@
 <p align="center"><b>Windows 바탕 화면을 깔끔하게 정리하세요.</b><br>
 여러 앱을 한데 묶는 탭, 분할 보기, Mission Control, 모니터별 공간을 가벼운 네이티브 프로그램 하나로 사용하세요.</p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.2"><img alt="TabSpace 0.6.1-alpha.2 다운로드" src="https://img.shields.io/badge/Download-v0.6.1--alpha.2-brightgreen?style=for-the-badge"></a>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.3"><img alt="TabSpace 0.6.1-alpha.3 다운로드" src="https://img.shields.io/badge/Download-v0.6.1--alpha.3-brightgreen?style=for-the-badge"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img alt="GitHub에서 TabSpace에 스타 주기" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
 
 <p align="center">

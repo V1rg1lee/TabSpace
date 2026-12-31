@@ -29,6 +29,13 @@ start the same commands: they do the same thing, are refused for the same reason
   commands at most, in `state\commands.txt`: no title, no target, no time. *Forget the recent commands* empties the list, `recent-commands = no` turns it off.
 - Titles of windows are searched on screen only. They are never written to a file.
 
+## Maximize or restore a group
+
+Double-click an empty part of the tab bar, use its maximize button or right-click a tab and choose **Maximize the group, or restore it**.
+The same command is in the palette (`Ctrl+Alt+P`) and in **Settings > Keyboard shortcuts**. It has no default shortcut.
+With the group in front, run `tabspace-cli command run windows.toggle-maximized`. This uses the monitor work area and keeps the group bar accessible.
+Dragging a border to the edge does not set the maximized flag. See [group sizes](LAYOUTS.md#sizes).
+
 ## Reference
 
 This part is written from the program itself, and a test fails when it is out of date. The keys are those of a new installation.
@@ -172,6 +179,7 @@ This part is written from the program itself, and a test fails when it is out of
 | Command | What it does | Given | Needs | Keys |
 |---|---|---|---|---|
 | `settings.screen-spaces` | Spaces of the screens. What belongs to them, and which screen the commands are for |  |  |  |
+| `settings.open` | Open settings. Opens TabSpace settings |  |  |  |
 | `settings.shortcuts` | Keyboard shortcuts. Lists every command with its shortcut, and changes them |  |  |  |
 | `settings.inputs` | Corners, edges and gestures. Chooses what the mouse can start |  |  |  |
 | `settings.pause-inputs` | Pause or resume corners, edges and gestures. They do nothing until you resume them, or restart TabSpace |  |  |  |

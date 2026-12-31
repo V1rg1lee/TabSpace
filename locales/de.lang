@@ -251,6 +251,10 @@ look.cross.active = Auf dem aktiven Tab und unter dem Mauszeiger
 look.cross.hover = Nur unter dem Mauszeiger
 # Never
 look.cross.never = Nie
+# Snap layouts on maximize hover
+look.snap-picker = Andocklayouts beim Zeigen auf „Maximieren“
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Für die andere Layoutauswahl halten Sie Shift gedrückt, bevor Sie auf „Maximieren“ zeigen.
 # Hide the bar
 look.hide = Tableiste ausblenden
 # Hide until the pointer comes
@@ -2635,3 +2639,138 @@ cli.usage.titles = mit tabs list auch die Fenstertitel anzeigen
 cli.usage.workspaces-list = gespeicherte Arbeitsprofile
 # confirms a command that closes something
 cli.usage.yes = bestätigt einen Befehl zum Schließen von Fenstern
+
+# Settings window.
+# Open settings
+command.settings.open.title = Einstellungen öffnen
+# Opens TabSpace settings.
+command.settings.open.about = Öffnet die Einstellungen von TabSpace.
+# preferences configuration customize options
+command.settings.open.words = Voreinstellungen Konfiguration anpassen Optionen
+# General
+preferences.general = Allgemein
+# Search settings
+preferences.search = Einstellungen durchsuchen
+# Tab bar themes
+themes.title = Designs für die Tableiste
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Zeigen Sie auf ein Design, um eine Vorschau zu sehen. Wenn Sie es auswählen, gilt es für alle Gruppen ohne eigenes Design.
+# Follow app
+themes.default = Wie die App
+# Theme editor
+themes.editor = Designeditor
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Wählen Sie eine Farbe aus, um sie zu ändern. TabSpace erhöht bei Bedarf den Kontrast für bessere Lesbarkeit.
+# Gradient start
+themes.start = Verlaufsanfang
+# Gradient middle
+themes.middle = Verlaufsmitte
+# Gradient end
+themes.end = Verlaufsende
+# Active tab
+themes.active = Aktiver Tab
+# Tab under the pointer
+themes.hover = Tab unter dem Mauszeiger
+# Active text
+themes.text = Text des aktiven Tabs
+# Inactive text
+themes.secondary = Text inaktiver Tabs
+# Accent
+themes.accent = Akzentfarbe
+# Save and apply
+themes.apply = Speichern und anwenden
+# Delete theme…
+themes.remove = Design löschen…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Die Tableiste verwendet standardmäßig wieder das Design der App. Gruppen mit einer eigenen Kopie behalten diese.
+# Create a theme
+themes.create = Design erstellen
+# Custom theme
+themes.custom = Eigenes Design
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Wählen Sie einen noch nicht vergebenen Designnamen mit höchstens 40 Zeichen.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Dieses Design konnte nicht geöffnet werden. Wählen Sie eine gültige .tabspace-theme-Datei mit höchstens 8 KB aus.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Das Design konnte nicht gespeichert werden. Prüfen Sie den Ordner und die Dateiendung .tabspace-theme.
+# Import a tab bar theme
+themes.import = Design für die Tableiste importieren
+# Export the current tab bar theme
+themes.export = Aktuelles Design der Tableiste exportieren
+# Tab colors
+preferences.colors = Tabfarben
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Wählen Sie die Standardfarbe für die Tabs einer App. Die Farbe eines einzelnen Tabs hat Vorrang.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Wenn Sie eine App ausschließen, werden ihre Fenster aus den aktuellen Gruppen entfernt und können keinen neuen Gruppen hinzugefügt werden.
+# Exclude application
+preferences.exclude.confirm = App ausschließen
+# Advanced
+preferences.advanced = Erweitert
+# Remember recent commands in the palette
+preferences.recent = Zuletzt verwendete Befehle in der Befehlspalette speichern
+# About
+preferences.about = Info
+# Width of vertical bars in logical pixels
+preferences.width = Breite vertikaler Tableisten in logischen Pixeln
+# Reset tab appearance
+preferences.reset = Tabdarstellung zurücksetzen
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2-Raster
+# Pane proportions
+menu.split.ratios = Größenverhältnis der Teilfenster
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Für ein 2 × 2-Raster sind vier Tabs erforderlich.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2-Raster, Teilfenster {place}
+# Custom layouts
+zones.title = Eigene Anordnungen
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Halten Sie Shift gedrückt und zeigen Sie dann auf „Maximieren“, um Ihre Anordnungen in der TabSpace-Auswahl zu sehen.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Zeigen Sie auf „Maximieren“, um Ihre Anordnungen in der TabSpace-Auswahl zu sehen.
+# Layout {number}
+zones.number = Anordnung {number}
+# Zone {number}
+zones.cell = Zone {number}
+# Edit this layout
+zones.edit = Diese Anordnung bearbeiten
+# New layout
+zones.add = Neue Anordnung
+# You can save up to six layouts.
+zones.limit = Sie können bis zu sechs Anordnungen speichern.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Wählen Sie eine Richtung und klicken Sie in der Zone auf die Stelle, an der Sie sie teilen möchten. Mit Enter halbieren Sie die Zone. Sie können bis zu sechs Zonen erstellen.
+# Split vertically
+zones.vertical = Vertikal teilen
+# Split horizontally
+zones.horizontal = Horizontal teilen
+# Undo last cut
+zones.undo = Letzte Teilung rückgängig machen
+# Start over
+zones.clear = Neu beginnen
+# Delete layout…
+zones.delete = Anordnung löschen…
+# Delete this layout?
+zones.confirm = Diese Anordnung löschen?
+# Save layout
+zones.save = Anordnung speichern
+# Try a color on the selected sample tab
+preferences.demo-color = Farbe am ausgewählten Tab in der Vorschau ausprobieren
+# Clear sample colors
+preferences.demo-reset = Vorschaufarben zurücksetzen
+
+# New group size
+groups.initial-size = Größe neuer Gruppen
+# Keep original window size
+groups.original = Ursprüngliche Fenstergröße beibehalten
+# Maximized
+groups.maximized = Maximiert
+
+# Select all in list (Ctrl+A)
+picker.all = Alle auswählen (Ctrl+A)
+# Deselect all
+picker.none = Auswahl aufheben
+# Selected: {count}
+picker.selected = Ausgewählt: {count}

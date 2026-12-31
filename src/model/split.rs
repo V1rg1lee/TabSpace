@@ -67,9 +67,15 @@ const LEAST: u32 = 500;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Split<T> {
     axis: Axis,
+    /// Left and top shares of a four-pane grid, in row-major order.
+    grid: Option<[u32; 2]>,
     panes: Vec<(T, u32)>,
     /// One pane takes the whole frame for a while. The others keep their part.
     expanded: bool,
+}
+
+fn track_limits(min: [i32; 2]) -> impl Fn(usize) -> (i32, i32) {
+    move |j| (min[j], min[j])
 }
 
 impl<T: Copy + PartialEq> Split<T> {
@@ -83,10 +89,70 @@ impl<T: Copy + PartialEq> Split<T> {
         if twice || !(2..=MOST).contains(&panes.len()) {
             return None;
         }
-        let mut it = Self { axis, panes: panes.to_vec(), expanded: false };
+        let mut it = Self { axis, grid: None, panes: panes.to_vec(), expanded: false };
         it.even_out();
         Some(it)
     }
+    pub fn is_grid(&self) -> bool {
+        self.grid.is_some()
+    }
+
+    pub fn grid(panes: &[T]) -> Option<Self> {
+        if panes.len() != 4 {
+            return None;
+        }
+        let mut s = Self::new(Axis::Row, panes)?;
+        s.grid = Some([WHOLE / 2; 2]);
+        Some(s)
+    }
+
+    pub fn separator_axis(&self, index: usize) -> Axis {
+        if self.is_grid() && index > 0 { Axis::Column } else { self.axis }
+    }
+
+    /// The two tracks of each axis share their boundary across both rows or columns.
+    fn tracks(axis: Axis, share: u32) -> Split<usize> {
+        Split { axis, panes: vec![(0, share), (1, WHOLE - share)], expanded: false, grid: None }
+    }
+
+    fn limits(&self, least: impl Fn(T) -> (i32, i32)) -> [[i32; 2]; 2] {
+        let mut min = [[0; 2]; 2];
+        for (i, p) in self.panes().enumerate() {
+            let (w, h) = least(p);
+            min[0][i % 2] = min[0][i % 2].max(w);
+            min[1][i / 2] = min[1][i / 2].max(h);
+        }
+        min
+    }
+
+    pub fn proportions(&self) -> Split<usize> {
+        Split {
+            axis: self.axis,
+            grid: self.grid,
+            expanded: false,
+            panes: self.parts().enumerate().map(|(i, (_, p))| (i, p)).collect(),
+        }
+    }
+
+    pub fn restore_parts(&mut self, saved: &Split<usize>) {
+        if self.len() == saved.len() && self.is_grid() == saved.is_grid() {
+            self.grid = saved.grid;
+            for (p, (_, n)) in self.panes.iter_mut().zip(saved.parts()) {
+                p.1 = n;
+            }
+        }
+    }
+
+    pub fn preset(&mut self, first: u32) -> bool {
+        if self.len() != 2 || !(LEAST..=WHOLE - LEAST).contains(&first) {
+            return false;
+        }
+        self.expanded = false;
+        self.panes[0].1 = first;
+        self.panes[1].1 = WHOLE - first;
+        true
+    }
+
     pub fn axis(&self) -> Axis {
         self.axis
     }
@@ -140,6 +206,9 @@ impl<T: Copy + PartialEq> Split<T> {
     pub fn map<U: Copy + PartialEq>(&self, f: impl Fn(T) -> Option<U>) -> Option<Split<U>> {
         let panes: Vec<(U, u32)> = self.panes.iter().filter_map(|&(p, n)| Some((f(p)?, n))).collect();
         let mut s = Split::with_parts(self.axis, &panes)?;
+        if s.len() == 4 {
+            s.grid = self.grid;
+        }
         s.expanded = self.expanded;
         Some(s)
     }
@@ -148,9 +217,12 @@ impl<T: Copy + PartialEq> Split<T> {
 
     pub fn turn(&mut self, axis: Axis) -> bool {
         let before = std::mem::replace(&mut self.axis, axis);
-        before != axis
+        self.grid.take().is_some() || before != axis
     }
     pub fn equalize(&mut self) {
+        if self.is_grid() {
+            self.grid = Some([WHOLE / 2; 2]);
+        }
         let n = self.panes.len() as u32;
         self.panes.iter_mut().for_each(|p| p.1 = WHOLE / n);
         self.panes[0].1 += WHOLE % n;
@@ -199,6 +271,10 @@ impl<T: Copy + PartialEq> Split<T> {
             return false;
         }
         let (_, part) = self.panes.remove(i);
+        if self.grid.take().is_some() {
+            self.equalize();
+            return true;
+        }
         match (i.checked_sub(1), self.panes.get(i).is_some()) {
             (Some(before), true) => {
                 self.panes[before].1 += part / 2;
@@ -231,6 +307,19 @@ impl<T: Copy + PartialEq> Split<T> {
     }
     /// Places of the panes in `frame`, in order, as if none was expanded.
     pub fn places(&self, frame: Rect, gap: i32) -> Vec<(T, Rect)> {
+        if let Some([x, y]) = self.grid {
+            let left = Self::tracks(Axis::Row, x).lengths((frame.w() - gap).max(0))[0] + frame.l;
+            let top = Self::tracks(Axis::Column, y).lengths((frame.h() - gap).max(0))[0] + frame.t;
+            return self
+                .panes()
+                .enumerate()
+                .map(|(i, p)| {
+                    let (l, r) = if i % 2 == 0 { (frame.l, left) } else { (left + gap, frame.r) };
+                    let (t, b) = if i < 2 { (frame.t, top) } else { (top + gap, frame.b) };
+                    (p, Rect::new(l, t, r, b))
+                })
+                .collect();
+        }
         let mut at = self.axis.span(frame).0;
         let lengths = self.lengths(self.room(frame, gap));
         let place = |(p, n): (&(T, u32), i32)| {
@@ -253,6 +342,14 @@ impl<T: Copy + PartialEq> Split<T> {
             return Vec::new();
         }
         let mut places = self.places(frame, gap);
+        if self.is_grid() {
+            let a = places[0].1;
+            return vec![
+                Rect::new(a.r, frame.t, a.r + gap, frame.b),
+                Rect::new(frame.l, a.b, a.r, a.b + gap),
+                Rect::new(a.r + gap, a.b, frame.r, a.b + gap),
+            ];
+        }
         places.pop();
         let after = |(_, r): (T, Rect)| {
             let (start, n) = self.axis.span(r);
@@ -263,6 +360,10 @@ impl<T: Copy + PartialEq> Split<T> {
 
     /// Size that the frame needs for each pane to have at least its own, given in `least`.
     pub fn least(&self, gap: i32, least: impl Fn(T) -> (i32, i32)) -> (i32, i32) {
+        if self.is_grid() {
+            let [[l, r], [t, b]] = self.limits(least);
+            return (l + gap + r, t + gap + b);
+        }
         let gaps = gap * (self.panes.len() as i32 - 1);
         self.panes().map(least).fold(
             match self.axis {
@@ -277,6 +378,18 @@ impl<T: Copy + PartialEq> Split<T> {
     }
     /// Gives each pane at least its own length, taken from those that have some to spare. False if the frame is too small.
     pub fn respect(&mut self, frame: Rect, gap: i32, least: impl Fn(T) -> (i32, i32)) -> bool {
+        if let Some(mut ratios) = self.grid {
+            let limits = self.limits(least);
+            for (i, axis) in [Axis::Row, Axis::Column].into_iter().enumerate() {
+                let mut tracks = Self::tracks(axis, ratios[i]);
+                if !tracks.respect(frame, gap, track_limits(limits[i])) {
+                    return false;
+                }
+                ratios[i] = tracks.panes[0].1;
+            }
+            self.grid = Some(ratios);
+            return true;
+        }
         let room = self.room(frame, gap);
         let least: Vec<i32> = self.panes().map(|p| self.axis.along(least(p))).collect();
         let mut n = self.lengths(room);
@@ -302,6 +415,20 @@ impl<T: Copy + PartialEq> Split<T> {
     /// Moves separator `i` so that it starts at `at`, on the screen. It stops where one of its two neighbours reaches its
     /// smallest size. The other panes do not change.
     pub fn slide(&mut self, i: usize, at: i32, frame: Rect, gap: i32, least: impl Fn(T) -> (i32, i32)) -> bool {
+        if let Some(mut ratios) = self.grid {
+            if i >= 3 {
+                return false;
+            }
+            let n = usize::from(i > 0);
+            let limits = self.limits(least)[n];
+            let mut tracks = Self::tracks(self.separator_axis(i), ratios[n]);
+            if !tracks.slide(0, at, frame, gap, track_limits(limits)) {
+                return false;
+            }
+            ratios[n] = tracks.panes[0].1;
+            self.grid = Some(ratios);
+            return true;
+        }
         let Some([a, b]) = self.panes.get(i..i + 2).map(|p| [p[0].0, p[1].0]) else { return false };
         let mut n = self.lengths(self.room(frame, gap));
         let start = self.axis.span(frame).0 + n[..i].iter().sum::<i32>() + gap * i as i32;
@@ -339,6 +466,22 @@ impl<T: Copy + PartialEq> Split<T> {
         if self.expanded {
             return now;
         }
+        if let Some(mut ratios) = self.grid {
+            let limits = self.limits(least);
+            let mut result = frame;
+            for (n, axis) in [Axis::Row, Axis::Column].into_iter().enumerate() {
+                let mut tracks = Self::tracks(axis, ratios[n]);
+                let (start, len) = axis.span(now);
+                let projection = axis.cut(frame, start, len);
+                let to =
+                    tracks.follow(if n == 0 { i % 2 } else { i / 2 }, projection, frame, gap, track_limits(limits[n]));
+                let (start, len) = axis.span(to);
+                result = axis.cut(result, start, len);
+                ratios[n] = tracks.panes[0].1;
+            }
+            self.grid = Some(ratios);
+            return result;
+        }
         let (first, last) = (i == 0, i + 1 == self.panes.len());
         let mut to = frame;
         // Across the axis, all the panes have the edges of the group.
@@ -373,7 +516,7 @@ impl<T: Copy + PartialEq> Split<T> {
 impl Split<usize> {
     /// Such as `row 0:5000 2:5000`, with `expanded` at the end if one pane takes the whole group for a while.
     pub fn to_text(&self) -> String {
-        let mut s = self.axis.word().to_owned();
+        let mut s = self.grid.map_or_else(|| self.axis.word().to_owned(), |[x, y]| format!("grid:{x}:{y}"));
         for (i, part) in self.parts() {
             let _ = write!(s, " {i}:{part}");
         }
@@ -382,7 +525,17 @@ impl Split<usize> {
     /// Reads a layout. A damaged pane loses only itself.
     pub fn read(text: &str) -> Option<Self> {
         let mut words = text.split_whitespace();
-        let axis = Axis::parse(words.next()?)?;
+        let head = words.next()?;
+        let (axis, grid) = if let Some(spec) = head.strip_prefix("grid:") {
+            let (x, y) = spec.split_once(':')?;
+            let ratios = [x.parse::<u32>().ok()?, y.parse::<u32>().ok()?];
+            if ratios.iter().any(|n| !(1..WHOLE).contains(n)) {
+                return None;
+            }
+            (Axis::Row, Some(ratios))
+        } else {
+            (Axis::parse(head)?, None)
+        };
         let (mut panes, mut expanded) = (Vec::new(), false);
         for w in words {
             expanded |= w == "expanded";
@@ -390,6 +543,9 @@ impl Split<usize> {
             panes.extend(pane.filter(|p: &(usize, u32)| p.1 <= WHOLE));
         }
         let mut s = Self::with_parts(axis, &panes)?;
+        if s.len() == 4 {
+            s.grid = grid;
+        }
         s.expanded = expanded;
         Some(s)
     }
@@ -415,6 +571,32 @@ mod tests {
     fn none(_: char) -> (i32, i32) {
         (0, 0)
     }
+    #[test]
+    fn grid_tracks_resize_together_and_survive_restore() {
+        let mut s = Split::grid(&[0usize, 1, 2, 3]).unwrap();
+        let r = Rect::new(-900, 10, 109, 719);
+        let least = |i| if i == 3 { (300, 220) } else { (100, 100) };
+        assert_eq!(s.least(8, least), (408, 328));
+        assert!(s.slide(0, 0, r, 8, least));
+        assert!(s.slide(2, 700, r, 8, least));
+        let p = s.places(r, 8);
+        assert_eq!(p[3].1, Rect::new(-191, 499, 109, 719));
+        assert_eq!(p[0].1.r, p[2].1.r);
+        assert_eq!(p[1].1.b, p[0].1.b);
+        let area = |r: Rect| r.w() * r.h();
+        assert_eq!(
+            p.iter().map(|p| area(p.1)).sum::<i32>() + s.separators(r, 8).into_iter().map(area).sum::<i32>(),
+            area(r)
+        );
+        assert_eq!(Split::read(&s.to_text()), Some(s.clone()));
+        assert!(!s.without(1).unwrap().is_grid());
+        assert!(!s.respect(Rect::new(0, 0, 400, 300), 8, least));
+        s.equalize();
+        assert!(s.swap(0, 3));
+        assert_eq!(s.place_of(3, r, 8).unwrap().w(), 500);
+        assert!(Split::read("grid:0:1 0:1 1:1 2:1 3:1").is_none());
+    }
+
     fn two() -> Split<char> {
         Split::new(Axis::Row, &['a', 'b']).expect("two panes")
     }

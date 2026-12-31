@@ -251,6 +251,10 @@ look.cross.active = Op het actieve en het aangewezen tabblad
 look.cross.hover = Alleen op het aangewezen tabblad
 # Never
 look.cross.never = Nooit
+# Snap layouts on maximize hover
+look.snap-picker = Indelingen bij aanwijzen van Maximaliseren
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Houd Shift ingedrukt voordat je de knop Maximaliseren aanwijst om de andere indelingskiezer te gebruiken.
 # Hide the bar
 look.hide = Tabbladbalk verbergen
 # Hide until the pointer comes
@@ -2635,3 +2639,138 @@ cli.usage.titles = bij tabs list ook de venstertitels tonen
 cli.usage.workspaces-list = opgeslagen werkprofielen
 # confirms a command that closes something
 cli.usage.yes = bevestigt een opdracht die vensters sluit
+
+# Settings window.
+# Open settings
+command.settings.open.title = Instellingen openen
+# Opens TabSpace settings.
+command.settings.open.about = Opent de instellingen van TabSpace.
+# preferences configuration customize options
+command.settings.open.words = voorkeuren configuratie aanpassen opties
+# General
+preferences.general = Algemeen
+# Search settings
+preferences.search = Instellingen doorzoeken
+# Tab bar themes
+themes.title = Thema’s voor de tabbladbalk
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Wijs een thema aan voor een voorbeeld. Selecteer het om het toe te passen op alle groepen zonder eigen thema.
+# Follow app
+themes.default = Zoals in de app
+# Theme editor
+themes.editor = Thema-editor
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Selecteer een kleur om die te wijzigen. Bij te weinig contrast past TabSpace dit aan om de tekst leesbaar te houden.
+# Gradient start
+themes.start = Begin van kleurverloop
+# Gradient middle
+themes.middle = Midden van kleurverloop
+# Gradient end
+themes.end = Einde van kleurverloop
+# Active tab
+themes.active = Actief tabblad
+# Tab under the pointer
+themes.hover = Aangewezen tabblad
+# Active text
+themes.text = Tekst van actief tabblad
+# Inactive text
+themes.secondary = Tekst van inactieve tabbladen
+# Accent
+themes.accent = Accentkleur
+# Save and apply
+themes.apply = Opslaan en toepassen
+# Delete theme…
+themes.remove = Thema verwijderen…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = De tabbladbalk volgt standaard weer het thema van de app. Groepen met een eigen kopie van dit thema behouden die kopie.
+# Create a theme
+themes.create = Thema maken
+# Custom theme
+themes.custom = Aangepast thema
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Kies een unieke themanaam van maximaal 40 tekens.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Kan dit thema niet openen. Kies een geldig .tabspace-theme-bestand van maximaal 8 kB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Kan het thema niet opslaan. Controleer de map en de bestandsextensie .tabspace-theme.
+# Import a tab bar theme
+themes.import = Thema voor de tabbladbalk importeren
+# Export the current tab bar theme
+themes.export = Huidig thema van de tabbladbalk exporteren
+# Tab colors
+preferences.colors = Tabbladkleuren
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Kies de standaardkleur voor de tabbladen van een app. De kleur die je voor een afzonderlijk tabblad instelt, heeft voorrang.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Als je een app uitsluit, worden de vensters uit hun huidige groepen verwijderd en kun je ze niet meer aan nieuwe groepen toevoegen.
+# Exclude application
+preferences.exclude.confirm = App uitsluiten
+# Advanced
+preferences.advanced = Geavanceerd
+# Remember recent commands in the palette
+preferences.recent = Recente opdrachten in het opdrachtpalet onthouden
+# About
+preferences.about = Info
+# Width of vertical bars in logical pixels
+preferences.width = Breedte van verticale tabbladbalken in logische pixels
+# Reset tab appearance
+preferences.reset = Standaardweergave van tabbladen herstellen
+
+# 2 × 2 grid
+menu.split.grid = Raster van 2 × 2
+# Pane proportions
+menu.split.ratios = Verhouding tussen deelvensters
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Voor een raster van 2 × 2 heb je vier tabbladen nodig.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Raster van 2 × 2, deelvenster {place}
+# Custom layouts
+zones.title = Aangepaste indelingen
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Houd Shift ingedrukt en wijs de knop Maximaliseren aan om je indelingen in de indelingskiezer van TabSpace te zien.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Wijs de knop Maximaliseren aan om je indelingen in de indelingskiezer van TabSpace te zien.
+# Layout {number}
+zones.number = Indeling {number}
+# Zone {number}
+zones.cell = Zone {number}
+# Edit this layout
+zones.edit = Deze indeling bewerken
+# New layout
+zones.add = Nieuwe indeling
+# You can save up to six layouts.
+zones.limit = Je kunt maximaal zes indelingen opslaan.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Kies een richting en klik in de zone op de plek waar je deze wilt splitsen. Druk op Enter om de zone in twee gelijke delen te splitsen. Je kunt maximaal zes zones maken.
+# Split vertically
+zones.vertical = Verticaal splitsen
+# Split horizontally
+zones.horizontal = Horizontaal splitsen
+# Undo last cut
+zones.undo = Laatste splitsing ongedaan maken
+# Start over
+zones.clear = Opnieuw beginnen
+# Delete layout…
+zones.delete = Indeling verwijderen…
+# Delete this layout?
+zones.confirm = Deze indeling verwijderen?
+# Save layout
+zones.save = Indeling opslaan
+# Try a color on the selected sample tab
+preferences.demo-color = Een kleur uitproberen op het geselecteerde voorbeeldtabblad
+# Clear sample colors
+preferences.demo-reset = Voorbeeldkleuren wissen
+
+# New group size
+groups.initial-size = Grootte van nieuwe groepen
+# Keep original window size
+groups.original = Oorspronkelijke venstergrootte behouden
+# Maximized
+groups.maximized = Gemaximaliseerd
+
+# Select all in list (Ctrl+A)
+picker.all = Alles selecteren (Ctrl+A)
+# Deselect all
+picker.none = Selectie opheffen
+# Selected: {count}
+picker.selected = Geselecteerd: {count}

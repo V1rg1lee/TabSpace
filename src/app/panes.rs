@@ -93,9 +93,7 @@ struct Face {
     axis: Axis,
     /// Under the pointer, or held.
     lit: bool,
-    /// The pane in use is before it, or after it.
-    before: bool,
-    after: bool,
+    tint: Option<Tint>,
 }
 
 /// Separator on the screen, removed with its value.
@@ -174,6 +172,9 @@ impl Group {
     pub(super) fn activate(&mut self, w: Win) -> bool {
         let before = self.tabs.active();
         let changed = self.tabs.activate(w);
+        if changed {
+            self.protect_activation();
+        }
         if changed && let Some(s) = self.split.as_mut() {
             s.replace(before, w);
         }
@@ -183,6 +184,9 @@ impl Group {
     pub(super) fn mend(&mut self) -> bool {
         let Some(s) = self.split.as_mut() else { return false };
         let gone: Vec<Win> = s.panes().filter(|&w| self.tabs.position(w).is_none()).collect();
+        if !gone.is_empty() {
+            self.look.remember(s);
+        }
         for &w in &gone {
             // Its neighbour is the one the eye goes to.
             let next = s.beside(w, false).filter(|n| self.tabs.position(*n).is_some());
@@ -218,11 +222,26 @@ pub(super) fn one() -> &'static str {
     tr!("panes.one-tab")
 }
 
+/// A covered tab may finish an old resize after the group has settled.
+/// Allow the same one-pixel DWM rounding as the placement check.
+fn protrudes(frame: Rect, window: Rect) -> bool {
+    !Rect::new(frame.l - 1, frame.t - 1, frame.r + 1, frame.b + 1).covers(window)
+}
+
 impl App {
     /// Smallest size that a window accepts: the only one it has, for a window of fixed size.
     fn least_of(&self, w: Win) -> (i32, i32) {
         let own = w.visible_rect().filter(|_| self.reg.rigid(w));
         own.map_or_else(|| self.reg.least(w), |v| (v.w(), v.h()))
+    }
+
+    pub(super) fn snap_minimum(&self, g: usize) -> (i32, i32) {
+        let gr = &self.groups[g];
+        let Some(split) = gr.split.as_ref().filter(|s| !s.is_expanded()) else {
+            return self.least_of(gr.tabs.active());
+        };
+        let leasts = self.leasts(g, split);
+        split.least(gr.gap(), |w| leasts.iter().find(|x| x.0 == w).map_or((0, 0), |x| x.1))
     }
 
     /// Smallest size of a pane for each visible tab of `s`.
@@ -248,13 +267,21 @@ impl App {
         if x > slot.w() || y > slot.h() { gr.frame } else { slot }
     }
 
-    /// True if a tab that is not the active one left its place by itself: a visible one, or any that someone maximized.
+    /// Recheck a displaced pane or a background tab that has become visible outside the group.
     pub(super) fn strayed(&self, g: usize, w: Win) -> bool {
         let gr = &self.groups[g];
         let quiet = !gr.settling && !gr.away && !gr.minimized && !gr.fullscreen && !self.is_busy(g);
         let maximized = || w.zoomed() && gr.maximized.and_then(|m| m.owner) != Some(w);
-        let moved = || w.visible_rect().is_some_and(|v| !v.close_to(gr.slot(w), 1));
-        quiet && (maximized() || gr.split.is_some() && gr.shows(w) && !self.reg.rigid(w) && moved())
+        if !quiet {
+            return false;
+        }
+        if maximized() {
+            return true;
+        }
+        if gr.parked.is_some() || self.reg.rigid(w) || w.minimized() || w.hung() {
+            return false;
+        }
+        w.visible_rect().is_some_and(|v| if gr.shows(w) { !v.close_to(gr.slot(w), 1) } else { protrudes(gr.frame, v) })
     }
 
     /// The user takes the active tab by its title bar or its border.
@@ -313,6 +340,11 @@ impl App {
         }
         let frame = self.make_room(g, &mut s)?;
         let gr = &mut self.groups[g];
+        if let Some(old) = &gr.split
+            && (old.len() != s.len() || old.is_grid() != s.is_grid())
+        {
+            gr.look.remember(old);
+        }
         if !s.holds(gr.tabs.active())
             && let Some(first) = s.panes().next()
         {
@@ -383,7 +415,7 @@ impl App {
         let wanted = w.filter(|&w| !gr.shows(w)).or_else(|| if gr.split.is_none() { self.candidate(g) } else { None });
         let made = match (gr.split.clone(), wanted) {
             (None, None) => Err(tr!("panes.no-other").into()),
-            (None, Some(w)) => Split::new(axis, &[active, w]).ok_or_else(String::new),
+            (None, Some(w)) => Split::new(axis, &[active, w]).map(|s| gr.look.recall(s)).ok_or_else(String::new),
             (Some(mut s), None) => {
                 // Everything asked for is visible: only the direction may change.
                 s.expand(false);
@@ -393,7 +425,7 @@ impl App {
             (Some(mut s), Some(w)) => {
                 s.turn(axis);
                 let at = s.position(active).map_or(s.len(), |i| i + 1);
-                if s.add(w, at) { Ok(s) } else { Err(tr!("panes.at-most", most = MOST)) }
+                if s.add(w, at) { Ok(gr.look.recall(s)) } else { Err(tr!("panes.at-most", most = MOST)) }
             }
         };
         let done = made.and_then(|s| self.compose(g, s));
@@ -405,7 +437,9 @@ impl App {
         // In the order of the bar, whatever the order they were chosen in.
         let tabs = self.groups[g].tabs.items().iter().copied();
         let wins: Vec<Win> = tabs.filter(|w| wins.contains(w)).collect();
-        let made = Split::new(axis, &wins).ok_or_else(|| tr!("panes.between", most = MOST));
+        let made = Split::new(axis, &wins)
+            .map(|s| self.groups[g].look.recall(s))
+            .ok_or_else(|| tr!("panes.between", most = MOST));
         let done = made.and_then(|s| self.compose(g, s));
         self.arranged(g, done)
     }
@@ -448,8 +482,9 @@ impl App {
             return Err(tr!("panes.not-visible").into());
         };
         let next = if gr.tabs.active() == w { s.beside(w, false) } else { None };
+        self.groups[g].look.remember(&s);
         if s.remove(w) {
-            self.groups[g].split = Some(s);
+            self.groups[g].split = Some(self.groups[g].look.recall(s));
         } else {
             self.groups[g].split = None;
         }
@@ -463,17 +498,51 @@ impl App {
 
     /// Back to one visible tab: the active one.
     pub(super) fn close_split(&mut self, g: usize) -> Result<(), Refused> {
-        if self.groups[g].split.take().is_none() {
+        let Some(old) = self.groups[g].split.take() else {
             return Err(one().into());
-        }
+        };
+        self.groups[g].look.remember(&old);
         self.rearranged(g);
         self.uncover(g);
         self.arranged(g, Ok(()))
     }
 
+    pub(super) fn grid_panes(&mut self, g: usize, chosen: &[Win]) -> Result<(), Refused> {
+        let gr = &self.groups[g];
+        let mut wins = Vec::new();
+        if chosen.len() == 4 {
+            wins.extend(gr.tabs.items().iter().copied().filter(|w| chosen.contains(w)));
+        } else {
+            wins.extend(gr.split.iter().flat_map(Split::panes));
+            for &w in chosen.iter().chain([gr.tabs.active()].iter()).chain(gr.tabs.items()) {
+                if wins.len() < 4 && !wins.contains(&w) && gr.tabs.position(w).is_some() {
+                    wins.push(w);
+                }
+            }
+        }
+        let mut s = Split::grid(&wins).ok_or_else(|| tr!("panes.grid-needs-four").to_owned())?;
+        if let Some(old) = &gr.split
+            && old.is_grid()
+        {
+            s.restore_parts(&old.proportions());
+        } else {
+            s = gr.look.recall(s);
+        }
+        let done = self.compose(g, s);
+        self.arranged(g, done)
+    }
+
+    pub(super) fn preset_panes(&mut self, g: usize, share: u32) -> Result<(), Refused> {
+        self.alter(g, |s, _| s.preset(share))
+    }
+
     /// The active pane changes places with the next one, and stays active.
     pub(super) fn swap_panes(&mut self, g: usize) -> Result<(), Refused> {
-        self.alter(g, |s, active| s.beside(active, true).is_some_and(|o| s.swap(active, o)))
+        let gr = &self.groups[g];
+        let old = gr.shown().into_iter().map(|w| (w, gr.slot(w))).collect();
+        self.alter(g, |s, active| s.beside(active, true).is_some_and(|o| s.swap(active, o)))?;
+        self.animate_swap(g, old);
+        Ok(())
     }
     pub(super) fn equalize(&mut self, g: usize) -> Result<(), Refused> {
         self.alter(g, |s, _| {
@@ -560,7 +629,7 @@ impl App {
         let Some(mut s) = self.parted.as_ref().and_then(|s| s.map(there)) else {
             let active = gr.tabs.active();
             let other = if active == w { self.candidate(g)? } else { active };
-            return Split::new(axis, &if first { [w, other] } else { [other, w] });
+            return Split::new(axis, &if first { [w, other] } else { [other, w] }).map(|s| gr.look.recall(s));
         };
         s.expand(false);
         s.turn(axis);
@@ -796,12 +865,13 @@ impl App {
         let bars: Vec<String> = gr.dividers.iter().map(|d| d.win.0.to_string()).collect();
         let _ = writeln!(
             s,
-            "split axis={} expanded={} gap={} panes={} dividers={}",
+            "split axis={} expanded={} gap={} panes={} dividers={} shape={}",
             split.axis().word(),
             split.is_expanded(),
             gr.gap(),
             parts.join(","),
-            bars.join(",")
+            bars.join(","),
+            split.proportions().to_text().replace(' ', ",")
         );
     }
 
@@ -812,6 +882,9 @@ impl App {
             return Some(tr!("panes.spoken.expanded").into());
         }
         let at = s.position(self.groups[g].tabs.active()).map_or(0, |i| i + 1);
+        if s.is_grid() {
+            return Some(ui_tr!("panes.spoken.grid", place = at));
+        }
         Some(match s.axis() {
             Axis::Row => ui_tr!("panes.spoken.row", count = s.len(), place = at),
             Axis::Column => ui_tr!("panes.spoken.column", count = s.len(), place = at),
@@ -830,13 +903,13 @@ impl App {
         let shown = gr.bar_shown && !gr.minimized && !gr.fullscreen;
         let split = gr.split.as_ref().filter(|_| shown);
         let places = split.map(|s| s.separators(gr.frame, gap)).unwrap_or_default();
-        let axis = split.map_or_else(Axis::default, Split::axis);
-        let at = split.and_then(|s| s.position(active));
+        let axes: Vec<_> = (0..places.len()).map(|i| split.map_or(Axis::Row, |s| s.separator_axis(i))).collect();
+        let tint = gr.look.tint.or_else(|| self.tint_of(active));
         let held = match self.drag {
             Some(Drag::Separator { gid, index, .. }) if gid == gr.id => Some(index),
             _ => None,
         };
-        let (led, theme, on_top) = (self.is_led(g), self.theme, gr.look.on_top);
+        let (led, theme, on_top) = (self.is_led(g), self.bar_theme(g), gr.look.on_top);
         let gr = &mut self.groups[g];
         gr.dividers.truncate(places.len());
         while gr.dividers.len() < places.len() {
@@ -848,14 +921,7 @@ impl App {
         }
         let over: Vec<Win> = win::above(active).take(places.len()).collect();
         for (i, (d, r)) in gr.dividers.iter_mut().zip(places).enumerate() {
-            let face = Face {
-                size: (r.w(), r.h(), dpi),
-                theme,
-                axis,
-                lit: d.lit || held == Some(i),
-                before: at == Some(i),
-                after: at == Some(i + 1),
-            };
+            let face = Face { size: (r.w(), r.h(), dpi), theme, axis: axes[i], lit: d.lit || held == Some(i), tint };
             let new = d.face.is_none();
             if d.face != Some(face) {
                 draw(d.win, face, (r.l, r.t));
@@ -884,7 +950,7 @@ impl App {
             }
             WM_LBUTTONDOWN if !self.is_busy(g) => {
                 let gr = &self.groups[g];
-                let panes: Vec<Win> = gr.split.iter().flat_map(Split::panes).skip(index).take(2).collect();
+                let panes: Vec<Win> = gr.split.iter().flat_map(Split::panes).collect();
                 panes.into_iter().for_each(|w| self.reg.measure(w));
                 self.slid = self.groups[g].split.clone();
                 self.start_drag(Drag::Separator { gid, index, x: at.0, y: at.1 });
@@ -916,14 +982,17 @@ impl App {
         if gr.split.as_ref().is_none_or(|now| !now.panes().eq(s.panes())) {
             return self.cancel_drag();
         }
-        let moved = if s.axis() == Axis::Row { at.0 - x } else { at.1 - y };
+        let moved = if s.separator_axis(index) == Axis::Row { at.0 - x } else { at.1 - y };
         if !gr.interactive && moved.abs() <= SLACK {
             return;
         }
         let (frame, gap) = (gr.frame, gr.gap());
         let leasts = self.leasts(g, &s);
         let least = |w| leasts.iter().find(|l| l.0 == w).map_or((0, 0), |l| l.1);
-        let start = s.separators(frame, gap).get(index).map_or(0, |r| if s.axis() == Axis::Row { r.l } else { r.t });
+        let start = s
+            .separators(frame, gap)
+            .get(index)
+            .map_or(0, |r| if s.separator_axis(index) == Axis::Row { r.l } else { r.t });
         s.slide(index, start + moved, frame, gap, least);
         let gr = &mut self.groups[g];
         (gr.interactive, gr.settling) = (true, false);
@@ -950,36 +1019,42 @@ impl App {
     }
 }
 
-/// Same ground as the bar, a handle in the middle, and a line in the accent color along the pane in use.
+/// Keep the separator neutral at rest. The centered handle carries the group color.
 fn draw(win: Win, f: Face, at: (i32, i32)) {
     let (w, h, dpi) = f.size;
     let s = |v| scale(v, dpi);
     let th = f.theme;
     let mut c = Canvas::new(w, h, dpi);
     let whole = Rect::new(0, 0, w, h);
-    c.fill(whole, 0, 0, if f.lit { mix(th.bar, th.accent, 90) } else { th.bar });
+    let accent = th.group_mark(f.tint, None, th.bar, th.accent);
+    let background = if f.lit { mix(th.bar, accent, 60) } else { th.bar };
+    c.fill(whole, 0, 0, background);
     let (mid, long, thick) = ((w / 2, h / 2), s(18), (s(3) / 2).max(1));
     let handle = match f.axis {
         Axis::Row => Rect::new(mid.0 - thick, mid.1 - long, mid.0 + thick, mid.1 + long),
         Axis::Column => Rect::new(mid.0 - long, mid.1 - thick, mid.0 + long, mid.1 + thick),
     };
-    c.fill(handle, thick, thick, if f.lit { th.accent } else { th.dim });
-    let line = s(2);
-    let edge = |first: bool| match (f.axis, first) {
-        (Axis::Row, true) => Rect { r: line, ..whole },
-        (Axis::Row, false) => Rect { l: w - line, ..whole },
-        (Axis::Column, true) => Rect { b: line, ..whole },
-        (Axis::Column, false) => Rect { t: h - line, ..whole },
-    };
-    for (_, first) in [(f.before, true), (f.after, false)].into_iter().filter(|x| x.0) {
-        c.fill(edge(first), 0, 0, th.accent);
-    }
+    let ink = th.group_mark(f.tint, None, background, if f.lit { th.accent } else { th.dim });
+    c.fill(handle, thick, thick, ink);
     c.present(win, Some(at), whole, 0, 0);
 }
 
 #[cfg(test)]
 mod tests {
-    use super::dense;
+    use super::{Rect, dense, protrudes};
+
+    #[test]
+    fn late_background_resize_exposes_the_old_right_and_bottom_edges() {
+        let smaller = Rect::new(30, 65, 1332, 554);
+        for dx in [0, -1920] {
+            let frame = smaller.offset(dx, 0);
+            assert!(protrudes(frame, Rect::new(30, 65, 1640, 1016).offset(dx, 0)));
+            assert!(protrudes(frame, frame.offset(-2, 0)));
+            assert!(protrudes(frame, frame.offset(0, -2)));
+            assert!(!protrudes(frame, frame.offset(1, -1)));
+            assert!(!protrudes(frame, Rect::new(frame.l, frame.t, frame.r - 80, frame.b)));
+        }
+    }
 
     /// From one screen to the other and back, as often as one likes: at most one pixel, once.
     #[test]

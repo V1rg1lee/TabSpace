@@ -28,9 +28,14 @@ pub fn take_keyboard() -> Check {
 
 /// Goes down to an element with the keyboard, wherever the page is scrolled, and presses it.
 pub fn reach(text: &str) -> Check {
+    focus_item(text)?;
+    keys(&[VK_RETURN]);
+    Ok(())
+}
+
+pub fn focus_item(text: &str) -> Check {
     for _ in 0..80 {
         if items().iter().any(|i| i.focus && i.text == text) {
-            keys(&[VK_RETURN]);
             return Ok(());
         }
         keys(&[VK_TAB]);
@@ -112,7 +117,7 @@ pub fn manage() -> Check {
     );
 
     // They work at once, and the former ones do nothing any more.
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a), "Alpha not active");
     keys(&[VK_CONTROL, VK_MENU, VK_RIGHT]);
@@ -239,7 +244,7 @@ pub fn targets() -> Check {
     let front_is = |w: Win| until(|| win::foreground() == w);
     let on_gamma = || -> Check {
         let g = group_with(c.win).ok_or("group lost")?;
-        let (x, y) = g.tab_point(0);
+        let (x, y) = g.tab_point(0)?;
         click(x, y);
         ensure!(front_is(c.win), "Gamma not active: {}", front());
         Ok(())

@@ -429,7 +429,7 @@ fn current() -> Option<&'static Catalog> {
 
 /// Reading order of the interface. Physical screen coordinates never depend on this.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum Direction {
+pub enum Direction {
     Ltr,
     Rtl,
 }

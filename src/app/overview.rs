@@ -311,7 +311,7 @@ impl Drop for Opening {
 }
 
 /// True if Windows shows its own animations.
-fn windows_animates() -> bool {
+pub(super) fn windows_animates() -> bool {
     let mut on = 1i32;
     // SAFETY: `on` is valid for writing, as this parameter requires.
     unsafe { SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, (&raw mut on).cast(), 0) };

@@ -251,6 +251,10 @@ look.cross.active = Na guia ativa e na guia sob o ponteiro
 look.cross.hover = Só sob o ponteiro
 # Never
 look.cross.never = Nunca
+# Snap layouts on maximize hover
+look.snap-picker = Layouts de ajuste ao apontar para Maximizar
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Para usar o outro seletor, mantenha a tecla Shift pressionada antes de apontar para o botão Maximizar.
 # Hide the bar
 look.hide = Ocultar barra de guias
 # Hide until the pointer comes
@@ -2635,3 +2639,138 @@ cli.usage.titles = com tabs list, inclui também os títulos das janelas
 cli.usage.workspaces-list = perfis de trabalho salvos
 # confirms a command that closes something
 cli.usage.yes = confirma um comando que fecha janelas
+
+# Settings window.
+# Open settings
+command.settings.open.title = Abrir configurações
+# Opens TabSpace settings.
+command.settings.open.about = Abre as configurações do TabSpace.
+# preferences configuration customize options
+command.settings.open.words = preferências configuração personalizar opções
+# General
+preferences.general = Geral
+# Search settings
+preferences.search = Pesquisar nas configurações
+# Tab bar themes
+themes.title = Temas da barra de guias
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Passe o ponteiro sobre um tema para visualizá-lo. Selecione-o para aplicá-lo a todos os grupos sem tema próprio.
+# Follow app
+themes.default = Seguir o aplicativo
+# Theme editor
+themes.editor = Editor de temas
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Selecione uma cor para alterá-la. Se o contraste estiver baixo, o TabSpace o ajustará para facilitar a leitura.
+# Gradient start
+themes.start = Início do gradiente
+# Gradient middle
+themes.middle = Meio do gradiente
+# Gradient end
+themes.end = Fim do gradiente
+# Active tab
+themes.active = Guia ativa
+# Tab under the pointer
+themes.hover = Guia sob o ponteiro
+# Active text
+themes.text = Texto da guia ativa
+# Inactive text
+themes.secondary = Texto das guias inativas
+# Accent
+themes.accent = Cor de destaque
+# Save and apply
+themes.apply = Salvar e aplicar
+# Delete theme…
+themes.remove = Excluir tema…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = A barra padrão voltará a usar o tema do aplicativo. Os grupos com uma cópia própria do tema manterão essa cópia.
+# Create a theme
+themes.create = Criar um tema
+# Custom theme
+themes.custom = Tema personalizado
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Escolha um nome de tema que ainda não esteja em uso, com até 40 caracteres.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Não foi possível abrir este tema. Escolha um arquivo .tabspace-theme válido de até 8 KB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Não foi possível salvar o tema. Verifique a pasta e a extensão .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importar um tema da barra de guias
+# Export the current tab bar theme
+themes.export = Exportar o tema atual da barra de guias
+# Tab colors
+preferences.colors = Cores das guias
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Escolha a cor padrão das guias de um aplicativo. A cor definida para uma guia específica tem prioridade.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Ao excluir um aplicativo, as janelas dele saem dos grupos atuais e não podem mais ser adicionadas a novos grupos.
+# Exclude application
+preferences.exclude.confirm = Excluir aplicativo
+# Advanced
+preferences.advanced = Avançado
+# Remember recent commands in the palette
+preferences.recent = Lembrar os comandos recentes na paleta de comandos
+# About
+preferences.about = Sobre
+# Width of vertical bars in logical pixels
+preferences.width = Largura das barras verticais em pixels lógicos
+# Reset tab appearance
+preferences.reset = Restaurar a aparência padrão das guias
+
+# 2 × 2 grid
+menu.split.grid = Grade 2 × 2
+# Pane proportions
+menu.split.ratios = Proporções dos painéis
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = São necessárias quatro guias para uma grade 2 × 2.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Grade 2 × 2, painel {place}
+# Custom layouts
+zones.title = Layouts personalizados
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Mantenha a tecla Shift pressionada e aponte para o botão Maximizar para ver seus layouts no seletor do TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Aponte para o botão Maximizar para ver seus layouts no seletor do TabSpace.
+# Layout {number}
+zones.number = Layout {number}
+# Zone {number}
+zones.cell = Zona {number}
+# Edit this layout
+zones.edit = Editar este layout
+# New layout
+zones.add = Novo layout
+# You can save up to six layouts.
+zones.limit = Você pode salvar até seis layouts.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Escolha uma direção e clique no ponto em que deseja dividir a zona. Pressione Enter para dividi-la em duas partes iguais. Você pode criar até seis zonas.
+# Split vertically
+zones.vertical = Dividir verticalmente
+# Split horizontally
+zones.horizontal = Dividir horizontalmente
+# Undo last cut
+zones.undo = Desfazer a última divisão
+# Start over
+zones.clear = Recomeçar
+# Delete layout…
+zones.delete = Excluir layout…
+# Delete this layout?
+zones.confirm = Excluir este layout?
+# Save layout
+zones.save = Salvar layout
+# Try a color on the selected sample tab
+preferences.demo-color = Testar uma cor na guia selecionada da prévia
+# Clear sample colors
+preferences.demo-reset = Limpar as cores da prévia
+
+# New group size
+groups.initial-size = Tamanho dos novos grupos
+# Keep original window size
+groups.original = Manter o tamanho original da janela
+# Maximized
+groups.maximized = Maximizar
+
+# Select all in list (Ctrl+A)
+picker.all = Selecionar tudo (Ctrl+A)
+# Deselect all
+picker.none = Desmarcar tudo
+# Selected: {count}
+picker.selected = Selecionadas: {count}

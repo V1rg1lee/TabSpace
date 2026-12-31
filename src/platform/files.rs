@@ -26,6 +26,12 @@ pub fn ask(save: Option<&str>) -> Option<PathBuf> {
     dialog(&format!("TabSpace workspace (*.{EXTENSION})\0*.{EXTENSION}\0"), EXTENSION, title, save)
 }
 
+/// Themes use their own extension, separate from workspace files.
+pub fn theme(save: bool) -> Option<PathBuf> {
+    let title = if save { tr!("themes.export") } else { tr!("themes.import") };
+    dialog("TabSpace (*.tabspace-theme)\0*.tabspace-theme\0", "tabspace-theme", title, save.then_some("TabSpace"))
+}
+
 /// Asks the user for an icon file. `None` if they give up. Same warning.
 pub fn icon() -> Option<PathBuf> {
     dialog("Icon (*.ico)\0*.ico\0", "ico", tr!("files.icon"), None)

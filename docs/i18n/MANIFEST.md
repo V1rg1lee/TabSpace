@@ -18,6 +18,7 @@ In this order. **First** is the least for a language to be linked from the [READ
 | `docs/USER_GUIDE.md` | `docs/i18n/<code>/USER_GUIDE.md` | first |
 | `docs/KNOWN-ISSUES.md` | `docs/i18n/<code>/KNOWN-ISSUES.md` | first |
 | `docs/TABS.md` | `docs/i18n/<code>/TABS.md` | then |
+| `docs/THEMES.md` | `docs/i18n/<code>/THEMES.md` | then |
 | `docs/LAYOUTS.md` | `docs/i18n/<code>/LAYOUTS.md` | then |
 | `docs/WORKSPACES.md` | `docs/i18n/<code>/WORKSPACES.md` | then |
 | `docs/SCREEN-SPACES.md` | `docs/i18n/<code>/SCREEN-SPACES.md` | then |

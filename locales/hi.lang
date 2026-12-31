@@ -251,6 +251,10 @@ look.cross.active = सक्रिय टैब और पॉइंटर क�
 look.cross.hover = सिर्फ़ पॉइंटर के नीचे
 # Never
 look.cross.never = कभी नहीं
+# Snap layouts on maximize hover
+look.snap-picker = ‘अधिकतम करें’ पर पॉइंटर रखने पर स्नैप लेआउट
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = दूसरा लेआउट मेन्यू खोलने के लिए, Shift दबाए रखते हुए ‘अधिकतम करें’ बटन पर पॉइंटर रखें।
 # Hide the bar
 look.hide = टैब बार छिपाएँ
 # Hide until the pointer comes
@@ -2635,3 +2639,138 @@ cli.usage.titles = tabs list के साथ विंडो के शीर�
 cli.usage.workspaces-list = सहेजे गए वर्कस्पेस
 # confirms a command that closes something
 cli.usage.yes = बंद करने की कमांड की पुष्टि करें
+
+# Settings window.
+# Open settings
+command.settings.open.title = सेटिंग्स खोलें
+# Opens TabSpace settings.
+command.settings.open.about = TabSpace की सेटिंग्स खोलें।
+# preferences configuration customize options
+command.settings.open.words = प्राथमिकताएँ कॉन्फ़िगरेशन अनुकूलित करें विकल्प
+# General
+preferences.general = सामान्य
+# Search settings
+preferences.search = सेटिंग्स में खोजें
+# Tab bar themes
+themes.title = टैब बार की थीम
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = थीम का पूर्वावलोकन देखने के लिए उस पर पॉइंटर रखें। थीम चुनने पर वह उन सभी समूहों पर लागू होगी जिनकी अपनी कोई थीम नहीं है।
+# Follow app
+themes.default = ऐप की थीम अपनाएँ
+# Theme editor
+themes.editor = थीम संपादक
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = जिस रंग को बदलना है, उसे चुनें। कंट्रास्ट कम होने पर TabSpace उसे बढ़ा देता है ताकि टेक्स्ट पढ़ना आसान हो।
+# Gradient start
+themes.start = ग्रेडिएंट का शुरुआती रंग
+# Gradient middle
+themes.middle = ग्रेडिएंट का बीच का रंग
+# Gradient end
+themes.end = ग्रेडिएंट का आखिरी रंग
+# Active tab
+themes.active = सक्रिय टैब
+# Tab under the pointer
+themes.hover = पॉइंटर के नीचे वाला टैब
+# Active text
+themes.text = सक्रिय टैब का टेक्स्ट
+# Inactive text
+themes.secondary = निष्क्रिय टैब का टेक्स्ट
+# Accent
+themes.accent = एक्सेंट रंग
+# Save and apply
+themes.apply = सहेजें और लागू करें
+# Delete theme…
+themes.remove = थीम हटाएँ…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = डिफ़ॉल्ट टैब बार पर फिर से ऐप की थीम लागू होगी। जिन समूहों के पास इस थीम की अपनी कॉपी है, वे उसे बनाए रखेंगे।
+# Create a theme
+themes.create = थीम बनाएँ
+# Custom theme
+themes.custom = कस्टम थीम
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = थीम के लिए 40 अक्षरों तक का ऐसा नाम चुनें जो पहले से इस्तेमाल में न हो।
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = यह थीम नहीं खोली जा सकी। 8 KB तक की मान्य .tabspace-theme फ़ाइल चुनें।
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = थीम नहीं सहेजी जा सकी। फ़ोल्डर और .tabspace-theme फ़ाइल एक्सटेंशन की जाँच करें।
+# Import a tab bar theme
+themes.import = टैब बार की थीम आयात करें
+# Export the current tab bar theme
+themes.export = टैब बार की मौजूदा थीम निर्यात करें
+# Tab colors
+preferences.colors = टैब के रंग
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = किसी ऐप के टैब का डिफ़ॉल्ट रंग चुनें। किसी टैब के लिए अलग से चुने गए रंग को प्राथमिकता मिलती है।
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = अगर आप किसी ऐप को समूहों से बाहर रखते हैं, तो उसकी विंडो मौजूदा समूहों से हट जाती हैं और उन्हें नए समूहों में नहीं जोड़ा जा सकता।
+# Exclude application
+preferences.exclude.confirm = ऐप को बाहर रखें
+# Advanced
+preferences.advanced = उन्नत
+# Remember recent commands in the palette
+preferences.recent = कमांड पैलेट में हाल की कमांड याद रखें
+# About
+preferences.about = परिचय
+# Width of vertical bars in logical pixels
+preferences.width = वर्टिकल टैब बार की चौड़ाई लॉजिकल पिक्सेल में
+# Reset tab appearance
+preferences.reset = टैब का रूप रीसेट करें
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2 ग्रिड
+# Pane proportions
+menu.split.ratios = फलकों का अनुपात
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = 2 × 2 ग्रिड के लिए चार टैब चाहिए।
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2 ग्रिड, फलक {place}
+# Custom layouts
+zones.title = कस्टम लेआउट
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = TabSpace के लेआउट मेन्यू में अपने लेआउट देखने के लिए Shift दबाए रखते हुए ‘अधिकतम करें’ बटन पर पॉइंटर रखें।
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = TabSpace के लेआउट मेन्यू में अपने लेआउट देखने के लिए ‘अधिकतम करें’ बटन पर पॉइंटर रखें।
+# Layout {number}
+zones.number = लेआउट {number}
+# Zone {number}
+zones.cell = ज़ोन {number}
+# Edit this layout
+zones.edit = यह लेआउट संपादित करें
+# New layout
+zones.add = नया लेआउट
+# You can save up to six layouts.
+zones.limit = आप ज़्यादा से ज़्यादा छह लेआउट सहेज सकते हैं।
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = दिशा चुनें और ज़ोन को जहाँ बाँटना चाहते हैं, वहाँ क्लिक करें। ज़ोन को दो बराबर हिस्सों में बाँटने के लिए Enter दबाएँ। आप ज़्यादा से ज़्यादा छह ज़ोन बना सकते हैं।
+# Split vertically
+zones.vertical = लंबवत बाँटें
+# Split horizontally
+zones.horizontal = क्षैतिज रूप से बाँटें
+# Undo last cut
+zones.undo = पिछला विभाजन पूर्ववत करें
+# Start over
+zones.clear = फिर से शुरू करें
+# Delete layout…
+zones.delete = लेआउट हटाएँ…
+# Delete this layout?
+zones.confirm = क्या यह लेआउट हटाएँ?
+# Save layout
+zones.save = लेआउट सहेजें
+# Try a color on the selected sample tab
+preferences.demo-color = पूर्वावलोकन में चुने गए टैब पर रंग आज़माएँ
+# Clear sample colors
+preferences.demo-reset = पूर्वावलोकन के रंग हटाएँ
+
+# New group size
+groups.initial-size = नए समूहों का आकार
+# Keep original window size
+groups.original = विंडो का मूल आकार बनाए रखें
+# Maximized
+groups.maximized = अधिकतम करें
+
+# Select all in list (Ctrl+A)
+picker.all = सभी चुनें (Ctrl+A)
+# Deselect all
+picker.none = सभी का चयन हटाएँ
+# Selected: {count}
+picker.selected = चुनी गई विंडो: {count}

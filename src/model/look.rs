@@ -17,6 +17,8 @@ pub enum Tint {
     Blue,
     Purple,
     Pink,
+    /// An exact 24-bit sRGB value chosen in the Windows dialog.
+    Custom(u32),
 }
 
 impl Tint {
@@ -31,9 +33,27 @@ impl Tint {
         ("purple", Self::Purple),
         ("pink", Self::Pink),
     ];
-    /// 0xRRGGBB, readable on a light or a dark bar.
+    pub fn parse(value: &str) -> Option<Self> {
+        if let Some(hex) = value.strip_prefix('#') {
+            if hex.len() != 6 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+                return None;
+            }
+            return u32::from_str_radix(hex, 16).ok().map(Self::Custom);
+        }
+        named(&Self::ALL, value)
+    }
+
+    pub fn word(self) -> String {
+        match self {
+            Self::Custom(rgb) => format!("#{rgb:06X}"),
+            _ => name_of(&Self::ALL, &self).to_owned(),
+        }
+    }
+
+    /// Presets adapt to the theme. A custom swatch keeps its exact color.
     pub const fn rgb(self, dark: bool) -> u32 {
         let (on_light, on_dark) = match self {
+            Self::Custom(rgb) => return rgb,
             Self::Red => (0xc4_2b1c, 0xff_7b72),
             Self::Orange => (0xb7_4d00, 0xff_a657),
             Self::Yellow => (0x8a_6a00, 0xf2_cc60),
@@ -162,7 +182,7 @@ impl Marks {
             out.push(("pinned", "yes".to_owned()));
         }
         if let Some(t) = &self.tint {
-            out.push(("color", name_of(&Tint::ALL, t).to_owned()));
+            out.push(("color", t.word()));
         }
         if !self.name.is_empty() {
             out.push(("name", clean_name(&self.name)));
@@ -173,7 +193,7 @@ impl Marks {
     pub fn read(&mut self, key: &str, value: &str) -> bool {
         match key {
             "pinned" => self.pinned = value == "yes",
-            "color" => self.tint = named(&Tint::ALL, value),
+            "color" => self.tint = Tint::parse(value),
             "name" => self.name = clean_name(value),
             _ => return false,
         }
@@ -184,6 +204,8 @@ impl Marks {
 /// What the user gave to a group, apart from its name. `None`: as in the settings.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Look {
+    pub proportions: Vec<crate::model::split::Split<usize>>,
+    pub palette: Option<crate::model::bar_theme::BarTheme>,
     pub tint: Option<Tint>,
     pub picture: Option<Picture>,
     pub side: Option<Side>,
@@ -196,10 +218,26 @@ pub struct Look {
 }
 
 impl Look {
+    pub fn remember<T: Copy + PartialEq>(&mut self, s: &crate::model::split::Split<T>) {
+        self.proportions.retain(|p| p.len() != s.len() || p.is_grid() != s.is_grid());
+        self.proportions.push(s.proportions());
+    }
+    pub fn recall<T: Copy + PartialEq>(&self, mut s: crate::model::split::Split<T>) -> crate::model::split::Split<T> {
+        for p in &self.proportions {
+            s.restore_parts(p);
+        }
+        s
+    }
     pub fn lines(&self) -> Vec<(&'static str, String)> {
         let own = |v: &'static str| v.to_owned();
         let all = [
-            ("color", self.tint.map(|t| own(name_of(&Tint::ALL, &t)))),
+            ("color", self.tint.map(Tint::word)),
+            (
+                "pane-shares",
+                (!self.proportions.is_empty())
+                    .then(|| self.proportions.iter().map(|p| p.to_text()).collect::<Vec<_>>().join(";")),
+            ),
+            ("bar-theme", self.palette.map(|p| p.word())),
             ("icon", self.picture.as_ref().map(Picture::word)),
             ("side", self.side.map(|t| own(name_of(&SIDES, &t)))),
             ("bar", self.size.map(|t| own(name_of(&SIZES, &t)))),
@@ -212,7 +250,13 @@ impl Look {
     /// Same as [`Marks::read`].
     pub fn read(&mut self, key: &str, value: &str) -> bool {
         match key {
-            "color" => self.tint = named(&Tint::ALL, value),
+            "color" => self.tint = Tint::parse(value),
+            "pane-shares" => {
+                for p in value.split(';').filter_map(crate::model::split::Split::read) {
+                    self.remember(&p);
+                }
+            }
+            "bar-theme" => self.palette = crate::model::bar_theme::BarTheme::parse(value),
             "icon" => self.picture = Picture::read(value),
             "side" => self.side = named(&SIDES, value),
             "bar" => self.size = named(&SIZES, value),
@@ -230,6 +274,22 @@ mod tests {
     use super::*;
 
     #[test]
+    fn group_remembers_size_per_pane_count() {
+        use crate::model::split::{Axis, Split};
+        let mut look = Look::default();
+        let mut two = Split::new(Axis::Row, &[1, 2]).unwrap();
+        assert!(two.preset(3000));
+        look.remember(&two);
+        look.remember(&Split::grid(&[1, 2, 3, 4]).unwrap());
+        let mut back = Look::default();
+        for (key, value) in look.lines() {
+            assert!(back.read(key, &value));
+        }
+        let s = back.recall(Split::new(Axis::Column, &[7, 9]).unwrap());
+        assert_eq!(s.parts().collect::<Vec<_>>(), vec![(7, 3000), (9, 7000)]);
+        assert_eq!(s.axis(), Axis::Column);
+    }
+    #[test]
     fn everything_given_by_the_user_is_read_back() {
         let marks = Marks { name: "Budget 2027".into(), pinned: true, tint: Some(Tint::Teal) };
         let mut back = Marks::default();
@@ -237,6 +297,8 @@ mod tests {
         assert_eq!(back, marks);
         assert!(Marks::default().lines().is_empty() && Look::default().lines().is_empty());
         let look = Look {
+            proportions: vec![crate::model::split::Split::grid(&[0, 1, 2, 3]).unwrap()],
+            palette: Some(crate::model::bar_theme::PRESETS[0].1),
             tint: Some(Tint::Pink),
             picture: Some(Picture::Emblem(Emblem::Code)),
             side: Some(Side::Left),
@@ -295,6 +357,29 @@ mod tests {
         };
         let (a, b) = (light(a), light(b));
         a.max(b) / a.min(b)
+    }
+
+    #[test]
+    fn exact_colors_round_trip_with_named_presets() {
+        for t in Tint::ALL.map(|(_, t)| t).into_iter().chain([
+            Tint::Custom(0),
+            Tint::Custom(0x00ab09),
+            Tint::Custom(0xffffff),
+        ]) {
+            assert_eq!(Tint::parse(&t.word()), Some(t));
+            let (mut marks, mut look) = (Marks::default(), Look::default());
+            for (k, v) in (Marks { tint: Some(t), ..Default::default() }).lines() {
+                assert!(marks.read(k, &v));
+            }
+            for (k, v) in (Look { tint: Some(t), ..Default::default() }).lines() {
+                assert!(look.read(k, &v));
+            }
+            assert_eq!((marks.tint, look.tint), (Some(t), Some(t)));
+        }
+        assert_eq!(Tint::parse("#00ab09"), Some(Tint::Custom(0x00ab09)));
+        for bad in ["#abc", "#+abcd1", "#0011zz", "#ffffffff", "00ab09"] {
+            assert_eq!(Tint::parse(bad), None);
+        }
     }
 
     #[test]

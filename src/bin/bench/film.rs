@@ -296,12 +296,12 @@ pub fn film() -> Check {
     {
         let _film = Film::roll("1-tabs", m.work)?;
         let t = terminal.visible_rect().ok_or("no terminal")?;
-        let to = one()?.empty_point();
+        let to = one()?.empty_point()?;
         carry((t.l + 170, t.t + 16), (to.0.min(one()?.frame.l + 700), to.1), 1000);
         ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "not joined");
         pause(900);
         for i in [1, 0] {
-            touch(one()?.tab_point(i), 450);
+            touch(one()?.tab_point(i)?, 450);
             pause(900);
         }
     }
@@ -309,7 +309,7 @@ pub fn film() -> Check {
         let _film = Film::roll("2-split", m.work)?;
         let g = one()?;
         let f = g.frame;
-        carry(g.tab_point(2), (f.r - 90, (f.t + f.b) / 2), 900);
+        carry(g.tab_point(2)?, (f.r - 90, (f.t + f.b) / 2), 900);
         ensure!(until(|| one().is_ok_and(|g| g.split.is_some())), "not split");
         pause(700);
         let seam = one()?.split.and_then(|s| s.dividers.first()?.rect()).ok_or("no separator")?;

@@ -96,6 +96,7 @@ impl App {
     }
 
     pub(super) fn start_drag(&mut self, drag: Drag) {
+        self.clear_slide();
         self.drag = Some(drag);
         // SAFETY: window of this thread; it receives the mouse until the release.
         unsafe { SetCapture(self.control.hwnd()) };
@@ -128,6 +129,9 @@ impl App {
     /// Ends the drag in progress without doing anything else.
     pub(super) fn stop_drag(&mut self) -> Option<Drag> {
         let drag = self.drag.take()?;
+        if self.slide.as_ref().is_some_and(|s| !s.releasing) {
+            self.clear_slide();
+        }
         // SAFETY: call without argument, without effect if the mouse was already given back.
         unsafe { ReleaseCapture() };
         self.card = None;
@@ -231,12 +235,7 @@ impl App {
             self.card = None;
             self.leave_zone(g);
             self.hint(Target::Nowhere);
-            let gr = &mut self.groups[g];
-            let places: Vec<usize> = held.iter().filter_map(|&w| gr.tabs.position(w)).collect();
-            let before = gr.layout().slot_for((at.0 - bar.l, at.1 - bar.t), &places);
-            if gr.tabs.gather(&held, before) {
-                self.render(g);
-            }
+            self.reorder_drag(g, win, &held, (x - bar.l, y - bar.t), (at.0 - bar.l, at.1 - bar.t));
             return;
         }
         let target = if matches!(target, Target::Bar { g: t, .. } if t == g) { Target::Nowhere } else { target };
@@ -245,6 +244,7 @@ impl App {
             self.unfold(t);
         }
         self.hint(target);
+        self.clear_slide();
         // Its place in this bar is its own until the release.
         self.order_as_before(g);
         let beside = if target == Target::Nowhere && held.len() == 1 { self.aim_zone(g, win, at) } else { None };
@@ -285,6 +285,7 @@ impl App {
     fn drop_tab(&mut self, at: (i32, i32)) {
         // The last move may not have been seen yet.
         self.drag_tab(at);
+        self.release_slide();
         let zone = self.zone.take();
         let Some(Drag::Tab { gid, win, x, moving, out, again, .. }) = self.stop_drag() else { return };
         if !moving {
@@ -349,6 +350,8 @@ impl App {
         if still && starts {
             return;
         }
+        self.empty_press = None;
+        self.groups[g].activation = None;
         self.groups[g].interactive = true;
         self.groups[g].settling = false;
         self.park(g);

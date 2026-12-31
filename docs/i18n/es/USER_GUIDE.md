@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Guía del usuario
 
 Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para empezar, consulta [Inicio rápido](QUICKSTART.md). Si algo sale mal, ve a [Recuperación](RECOVERY.md).
@@ -8,7 +8,9 @@ Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para emp
 | Acción | Efecto |
 |---|---|
 | **`Ctrl+Alt+P`** | Abre la [paleta de comandos](#comandos-y-atajos-de-teclado). Escribe lo que quieres hacer o adónde quieres ir. |
-| `Ctrl+Alt+G` o clic en el icono | Elegir las ventanas que quieres agrupar (flechas, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | Elegir las ventanas que quieres agrupar (flechas, Space, Enter, Escape)  |
+| `Ctrl+A` | Selecciona todas las ventanas de la lista que se puedan agrupar, incluidas las que no están a la vista. Haz clic o pulsa Space para desmarcar una. |
+| Haz doble clic en una zona vacía de la barra de pestañas | Maximiza el grupo o restaura su tamaño anterior |
 | Clic en una pestaña, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Cambiar de pestaña |
 | Arrastrar una pestaña, `Ctrl+Alt+Shift+→` / `←` | Moverla dentro de la barra |
 | Soltar una pestaña en **otra barra** | Moverla a ese grupo |
@@ -112,6 +114,7 @@ Haz clic con el botón derecho en el icono o edita `state\settings.txt`. TabSpac
 | `bar-hide` | `never`, `always` (pasa el puntero por la línea fina para mostrar la barra) | `never` |
 | `bar-width` | Ancho de las barras a la izquierda o derecha, de 120 a 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

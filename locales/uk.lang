@@ -258,6 +258,10 @@ look.cross.active = На активній вкладці й під вказів�
 look.cross.hover = Лише під вказівником
 # Never
 look.cross.never = Ніколи
+# Snap layouts on maximize hover
+look.snap-picker = Макети під час наведення на кнопку «Розгорнути»
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Щоб відкрити інше меню макетів, натисніть і утримуйте Shift, а потім наведіть вказівник на кнопку «Розгорнути».
 # Hide the bar
 look.hide = Приховувати панель
 # Hide until the pointer comes
@@ -2672,3 +2676,138 @@ cli.usage.titles = з tabs list також показує заголовки в�
 cli.usage.workspaces-list = збережені робочі середовища
 # confirms a command that closes something
 cli.usage.yes = підтверджує команду закриття
+
+# Settings window.
+# Open settings
+command.settings.open.title = Відкрити настройки
+# Opens TabSpace settings.
+command.settings.open.about = Відкриває настройки TabSpace.
+# preferences configuration customize options
+command.settings.open.words = параметри конфігурація налаштування опції
+# General
+preferences.general = Загальні
+# Search settings
+preferences.search = Пошук у настройках
+# Tab bar themes
+themes.title = Теми панелі вкладок
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Наведіть вказівник на тему для попереднього перегляду. Виберіть її, щоб застосувати до всіх груп без власної теми.
+# Follow app
+themes.default = Як у програмі
+# Theme editor
+themes.editor = Редактор тем
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Виберіть колір, який потрібно змінити. Якщо контрастність низька, TabSpace підвищить її, щоб текст було легше читати.
+# Gradient start
+themes.start = Початок градієнта
+# Gradient middle
+themes.middle = Середина градієнта
+# Gradient end
+themes.end = Кінець градієнта
+# Active tab
+themes.active = Активна вкладка
+# Tab under the pointer
+themes.hover = Вкладка під вказівником
+# Active text
+themes.text = Текст активної вкладки
+# Inactive text
+themes.secondary = Текст неактивних вкладок
+# Accent
+themes.accent = Колір акценту
+# Save and apply
+themes.apply = Зберегти й застосувати
+# Delete theme…
+themes.remove = Видалити тему…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Стандартна панель вкладок знову використовуватиме тему програми. Групи з власною копією теми збережуть її.
+# Create a theme
+themes.create = Створити тему
+# Custom theme
+themes.custom = Власна тема
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Виберіть унікальну назву теми завдовжки до 40 символів.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Не вдалося відкрити цю тему. Виберіть дійсний файл .tabspace-theme розміром до 8 КБ.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Не вдалося зберегти тему. Перевірте папку й розширення файлу .tabspace-theme.
+# Import a tab bar theme
+themes.import = Імпорт теми панелі вкладок
+# Export the current tab bar theme
+themes.export = Експорт поточної теми панелі вкладок
+# Tab colors
+preferences.colors = Кольори вкладок
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Виберіть стандартний колір вкладок програми. Колір, заданий для окремої вкладки, має пріоритет.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Якщо виключити програму, її вікна буде вилучено з поточних груп і їх не можна буде додати до нових груп.
+# Exclude application
+preferences.exclude.confirm = Виключити програму
+# Advanced
+preferences.advanced = Додатково
+# Remember recent commands in the palette
+preferences.recent = Запам’ятовувати останні команди в палітрі команд
+# About
+preferences.about = Про програму
+# Width of vertical bars in logical pixels
+preferences.width = Ширина вертикальних панелей у логічних пікселях
+# Reset tab appearance
+preferences.reset = Скинути оформлення вкладок
+
+# 2 × 2 grid
+menu.split.grid = Сітка 2 × 2
+# Pane proportions
+menu.split.ratios = Пропорції областей
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Для сітки 2 × 2 потрібні чотири вкладки.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Сітка 2 × 2, область {place}
+# Custom layouts
+zones.title = Власні макети
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Утримуючи Shift, наведіть вказівник на кнопку «Розгорнути», щоб побачити свої макети в меню TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Наведіть вказівник на кнопку «Розгорнути», щоб побачити свої макети в меню TabSpace.
+# Layout {number}
+zones.number = Макет {number}
+# Zone {number}
+zones.cell = Зона {number}
+# Edit this layout
+zones.edit = Змінити цей макет
+# New layout
+zones.add = Новий макет
+# You can save up to six layouts.
+zones.limit = Можна зберегти до шести макетів.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Виберіть напрямок і клацніть там, де хочете розділити зону. Натисніть Enter, щоб розділити її навпіл. Можна створити до шести зон.
+# Split vertically
+zones.vertical = Розділити по вертикалі
+# Split horizontally
+zones.horizontal = Розділити по горизонталі
+# Undo last cut
+zones.undo = Скасувати останній поділ
+# Start over
+zones.clear = Почати спочатку
+# Delete layout…
+zones.delete = Видалити макет…
+# Delete this layout?
+zones.confirm = Видалити цей макет?
+# Save layout
+zones.save = Зберегти макет
+# Try a color on the selected sample tab
+preferences.demo-color = Спробувати колір на вибраній вкладці в зразку
+# Clear sample colors
+preferences.demo-reset = Скинути кольори зразка
+
+# New group size
+groups.initial-size = Розмір нових груп
+# Keep original window size
+groups.original = Зберігати початковий розмір вікна
+# Maximized
+groups.maximized = Розгортати
+
+# Select all in list (Ctrl+A)
+picker.all = Вибрати все (Ctrl+A)
+# Deselect all
+picker.none = Зняти виділення
+# Selected: {count}
+picker.selected = Вибрано: {count}

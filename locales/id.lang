@@ -244,6 +244,10 @@ look.cross.active = Pada tab aktif dan tab yang ditunjuk
 look.cross.hover = Hanya saat ditunjuk
 # Never
 look.cross.never = Jangan pernah
+# Snap layouts on maximize hover
+look.snap-picker = Tata letak saat menunjuk tombol Maksimalkan
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Untuk menggunakan pemilih tata letak lainnya, tahan Shift sebelum mengarahkan penunjuk ke tombol Maksimalkan.
 # Hide the bar
 look.hide = Sembunyikan bilah
 # Hide until the pointer comes
@@ -2598,3 +2602,138 @@ cli.usage.titles = bersama tabs list: sertakan juga judul jendela
 cli.usage.workspaces-list = ruang kerja yang disimpan
 # confirms a command that closes something
 cli.usage.yes = konfirmasi perintah penutupan
+
+# Settings window.
+# Open settings
+command.settings.open.title = Buka pengaturan
+# Opens TabSpace settings.
+command.settings.open.about = Membuka pengaturan TabSpace.
+# preferences configuration customize options
+command.settings.open.words = preferensi konfigurasi sesuaikan opsi
+# General
+preferences.general = Umum
+# Search settings
+preferences.search = Cari di pengaturan
+# Tab bar themes
+themes.title = Tema bilah tab
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Arahkan penunjuk ke tema untuk melihat pratinjau. Pilih tema untuk menerapkannya ke semua grup yang tidak memiliki tema sendiri.
+# Follow app
+themes.default = Ikuti aplikasi
+# Theme editor
+themes.editor = Editor tema
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Pilih warna yang ingin diubah. Jika kontras terlalu rendah, TabSpace akan menyesuaikannya agar teks mudah dibaca.
+# Gradient start
+themes.start = Awal gradien
+# Gradient middle
+themes.middle = Tengah gradien
+# Gradient end
+themes.end = Akhir gradien
+# Active tab
+themes.active = Tab aktif
+# Tab under the pointer
+themes.hover = Tab yang ditunjuk
+# Active text
+themes.text = Teks tab aktif
+# Inactive text
+themes.secondary = Teks tab tidak aktif
+# Accent
+themes.accent = Warna aksen
+# Save and apply
+themes.apply = Simpan dan terapkan
+# Delete theme…
+themes.remove = Hapus tema…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Bilah tab bawaan akan kembali mengikuti tema aplikasi. Grup yang memiliki salinan tema sendiri akan tetap menyimpannya.
+# Create a theme
+themes.create = Buat tema
+# Custom theme
+themes.custom = Tema kustom
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Pilih nama tema yang belum digunakan, maksimal 40 karakter.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Tema ini tidak dapat dibuka. Pilih file .tabspace-theme yang valid dengan ukuran maksimal 8 KB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Tema tidak dapat disimpan. Periksa folder dan ekstensi file .tabspace-theme.
+# Import a tab bar theme
+themes.import = Impor tema bilah tab
+# Export the current tab bar theme
+themes.export = Ekspor tema bilah tab saat ini
+# Tab colors
+preferences.colors = Warna tab
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Pilih warna bawaan untuk tab aplikasi. Warna yang diatur khusus untuk satu tab akan diutamakan.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Jika Anda mengecualikan aplikasi, jendelanya akan dikeluarkan dari grup saat ini dan tidak dapat ditambahkan ke grup baru.
+# Exclude application
+preferences.exclude.confirm = Kecualikan aplikasi
+# Advanced
+preferences.advanced = Tingkat lanjut
+# Remember recent commands in the palette
+preferences.recent = Ingat perintah terbaru di palet perintah
+# About
+preferences.about = Tentang
+# Width of vertical bars in logical pixels
+preferences.width = Lebar bilah vertikal dalam piksel logis
+# Reset tab appearance
+preferences.reset = Atur ulang tampilan tab
+
+# 2 × 2 grid
+menu.split.grid = Kisi 2 × 2
+# Pane proportions
+menu.split.ratios = Proporsi panel
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Kisi 2 × 2 memerlukan empat tab.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Kisi 2 × 2, panel {place}
+# Custom layouts
+zones.title = Tata letak kustom
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Tahan Shift, lalu arahkan penunjuk ke tombol Maksimalkan untuk melihat tata letak Anda di pemilih tata letak TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Arahkan penunjuk ke tombol Maksimalkan untuk melihat tata letak Anda di pemilih tata letak TabSpace.
+# Layout {number}
+zones.number = Tata letak {number}
+# Zone {number}
+zones.cell = Zona {number}
+# Edit this layout
+zones.edit = Edit tata letak ini
+# New layout
+zones.add = Tata letak baru
+# You can save up to six layouts.
+zones.limit = Anda dapat menyimpan hingga enam tata letak.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Pilih arah, lalu klik titik tempat Anda ingin membagi zona. Tekan Enter untuk membaginya menjadi dua bagian sama besar. Anda dapat membuat hingga enam zona.
+# Split vertically
+zones.vertical = Bagi secara vertikal
+# Split horizontally
+zones.horizontal = Bagi secara horizontal
+# Undo last cut
+zones.undo = Urungkan pembagian terakhir
+# Start over
+zones.clear = Mulai dari awal
+# Delete layout…
+zones.delete = Hapus tata letak…
+# Delete this layout?
+zones.confirm = Hapus tata letak ini?
+# Save layout
+zones.save = Simpan tata letak
+# Try a color on the selected sample tab
+preferences.demo-color = Coba warna pada tab yang dipilih di pratinjau
+# Clear sample colors
+preferences.demo-reset = Hapus warna pratinjau
+
+# New group size
+groups.initial-size = Ukuran grup baru
+# Keep original window size
+groups.original = Pertahankan ukuran asli jendela
+# Maximized
+groups.maximized = Maksimalkan
+
+# Select all in list (Ctrl+A)
+picker.all = Pilih semua (Ctrl+A)
+# Deselect all
+picker.none = Batalkan semua pilihan
+# Selected: {count}
+picker.selected = Dipilih: {count}

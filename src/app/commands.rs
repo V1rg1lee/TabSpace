@@ -140,7 +140,7 @@ impl App {
                 }
             }
             ("tab-color", Some(w)) => {
-                self.tint_tabs(&[w], rest.get(1).and_then(|t| named(&Tint::ALL, t)));
+                self.tint_tabs(&[w], rest.get(1).and_then(|t| Tint::parse(t)));
             }
             ("sort", Some(w)) => {
                 let by = match rest.get(1).copied() {
@@ -257,7 +257,7 @@ impl App {
             let f = g.frame;
             let _ = writeln!(
                 s,
-                "group {} bar={} shown={} max={} min={} full={} space={:x} moving={} frame={},{},{},{} active={} first={} name_w={} side={} size={} hide={} out={} pinned={} top={} chosen={} name={}",
+                "group {} bar={} shown={} max={} min={} full={} space={:x} moving={} frame={},{},{},{} active={} first={} name_w={} side={} size={} hide={} out={} pinned={} top={} group_close={} rtl={} column={} chosen={} name={}",
                 g.id,
                 g.bar.0,
                 g.bar_shown,
@@ -279,6 +279,9 @@ impl App {
                 g.out,
                 g.tabs.pinned(),
                 g.look.on_top,
+                g.group_close,
+                crate::model::text::Direction::current() == crate::model::text::Direction::Rtl,
+                g.stance.column,
                 g.tabs.items().iter().filter(|w| self.selected.contains(**w)).count(),
                 g.name
             );
@@ -296,10 +299,13 @@ impl App {
                     v.b,
                     self.reg.rigid(*w),
                     self.selected.contains(*w),
-                    self.tint_of(*w).map_or("none", |t| name_of(&Tint::ALL, &t)),
+                    self.tint_of(*w).map_or_else(|| "none".to_owned(), Tint::word),
                     m.map_or("", |m| m.name.as_str())
                 );
             }
+        }
+        if let Some(picker) = &self.snap {
+            picker.dump(&mut s);
         }
         self.dump_local(&mut s);
         self.dump_draft(&mut s);

@@ -114,7 +114,7 @@ fn five() -> Result<(Set, TestWindow, TestWindow), String> {
     let [d, e] = [("Delta", 60), ("Epsilon", 700)].map(|(n, x)| TestWindow::new(n, (x, 800, 520, 190), &[]));
     use_window(&e)?;
     use_window(&d)?;
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "Alpha not active: {}", front());
     pause(60);
@@ -247,7 +247,7 @@ pub fn groups_in_order() -> Check {
         let g = groups().into_iter().find(|g| g.tabs.iter().any(|t| t.0 == all[i].win)).ok_or("group lost")?;
         raise(g.bar.ok_or("no bar")?);
         let at = g.tabs.iter().position(|t| t.0 == all[i].win).ok_or("tab lost")?;
-        let (x, y) = g.tab_point(at);
+        let (x, y) = g.tab_point(at)?;
         click(x, y);
         ensure!(until(|| win::foreground() == all[i].win), "tab {i} not in front: {}", front());
         pause(60);
@@ -296,7 +296,7 @@ pub fn over_spaces() -> Check {
     let [a, b] = [("Alpha", 150), ("Beta", 420)].map(|(n, x)| TestWindow::new(n, (x, 240, 640, 420), &[]));
     let d = TestWindow::new("Delta", (300, 700, 640, 260), &[]);
     let app = started_with("switcher = Ctrl+Alt+F9\n", &[&a, &b])?;
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active");
     order(&format!("space {} id {there:x}", a.win.0));
@@ -396,7 +396,7 @@ pub fn pictures() -> Check {
             let g = groups().into_iter().find(|g| g.tabs[0].0 == wins[0].win).ok_or("group missing")?;
             // The windows of the next groups are already there, and cover this one.
             g.active.into_iter().chain(g.bar).for_each(raise);
-            let (x, y) = g.tab_point(0);
+            let (x, y) = g.tab_point(0)?;
             click(x, y);
             ensure!(until(|| win::foreground() == wins[0].win), "not in front: {}", front());
         }

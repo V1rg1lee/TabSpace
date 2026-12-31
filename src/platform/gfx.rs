@@ -33,7 +33,17 @@ pub enum Face {
     Title,
 }
 
-fn bgr(color: Color) -> u32 {
+/// Exact-sized premultiplied DIB borrowed by a native menu until it closes.
+pub(crate) struct MenuBitmap(pub HBITMAP);
+
+impl Drop for MenuBitmap {
+    fn drop(&mut self) {
+        // SAFETY: this bitmap was never selected into a DC and its menu has been destroyed.
+        unsafe { DeleteObject(self.0) };
+    }
+}
+
+pub(crate) fn bgr(color: Color) -> u32 {
     (color & 0xff) << 16 | (color & 0xff00) | (color >> 16 & 0xff)
 }
 
@@ -181,6 +191,67 @@ impl Canvas {
         self.pixels().chunks(stride).take(h).flat_map(|line| line[..w].iter().map(|p| *p as u8)).collect()
     }
 
+    /// Draw on white and black to recover coverage even for classic masked icons without alpha.
+    pub(crate) fn menu_icon(&mut self, icon: &Icon) -> Option<MenuBitmap> {
+        let (w, h, stride) = (self.w, self.h, self.room.0 as usize);
+        let rect = Rect::new(0, 0, w, h);
+        self.fill(rect, 0, 0, 0xffffff);
+        self.icon(Some(icon), 0, 0, w);
+        let white = self.levels();
+        self.fill(rect, 0, 0, 0);
+        self.icon(Some(icon), 0, 0, w);
+        let (bitmap, bits) = Self::bitmap(self.dc, (w, h))?;
+        // SAFETY: the new DIB has exactly w * h pixels and does not alias the canvas.
+        let out = unsafe { slice::from_raw_parts_mut(bits, white.len()) };
+        let black = self.pixels().chunks(stride).flat_map(|line| &line[..w as usize]);
+        for ((pixel, light), &dark) in out.iter_mut().zip(white).zip(black) {
+            let alpha = 255 - light.saturating_sub(dark as u8);
+            *pixel = (u32::from(alpha) << 24) | (dark & 0xffffff);
+        }
+        Some(MenuBitmap(bitmap))
+    }
+
+    pub(crate) fn menu_bitmap(&mut self, color: Color) -> Option<MenuBitmap> {
+        let mask = self.levels();
+        let (bitmap, bits) = Self::bitmap(self.dc, (self.w, self.h))?;
+        // SAFETY: the freshly allocated DIB has exactly w * h pixels, like the packed mask.
+        let pixels = unsafe { slice::from_raw_parts_mut(bits, mask.len()) };
+        for (pixel, a) in pixels.iter_mut().zip(mask) {
+            *pixel = (u32::from(a) << 24) | mix(0, color, a.into());
+        }
+        Some(MenuBitmap(bitmap))
+    }
+
+    /// Three evenly spaced stops along the physical length of a tab bar.
+    pub fn bar_background(&mut self, r: Rect, vertical: bool, th: crate::platform::theme::Theme) {
+        let Some([a, b, c]) = th.gradient else { return self.fill(r, 0, 0, th.bar) };
+        let span = (if vertical { r.h() } else { r.w() } - 1).max(1);
+        let sample = |i: i32| {
+            let at = (i * 510 / span) as u32;
+            if at <= 255 { mix(a, b, at) } else { mix(b, c, at - 255) }
+        };
+        let (left, right) = (r.l.max(0), r.r.min(self.w));
+        if left >= right {
+            return;
+        }
+        let stride = self.room.0 as usize;
+        let rows = r.t.max(0)..r.b.min(self.h);
+        let px = self.pixels();
+        for y in rows {
+            let i = y as usize * stride + left as usize;
+            let len = (right - left) as usize;
+            if vertical {
+                px[i..i + len].fill(sample(y - r.t));
+            } else if y == r.t.max(0) {
+                for x in left..right {
+                    px[i + (x - left) as usize] = sample(x - r.l);
+                }
+            } else {
+                px.copy_within(i - stride..i - stride + len, i);
+            }
+        }
+    }
+
     /// Fills a rectangle with rounded top and bottom corners and smooth edges.
     pub fn fill(&mut self, r: Rect, top: i32, bottom: i32, color: Color) {
         let (w, h, stride) = (self.w, self.h, self.room.0);
@@ -290,6 +361,21 @@ impl Canvas {
         }
     }
 
+    pub(crate) fn copy_into(&self, to: HDC, x: i32, y: i32) {
+        use windows_sys::Win32::Graphics::Gdi::{GetLayout, SetLayout};
+        // SAFETY: the owner-draw DC is borrowed during WM_DRAWITEM. Canvas already
+        // mirrors the content, so restore the system layout after a physical copy.
+        unsafe {
+            let layout = GetLayout(to);
+            if layout & 1 != 0 {
+                SetLayout(to, 0);
+            }
+            BitBlt(to, x, y, self.w, self.h, self.dc, 0, 0, SRCCOPY);
+            if layout & 1 != 0 {
+                SetLayout(to, layout);
+            }
+        }
+    }
     pub fn icon(&mut self, icon: Option<&Icon>, x: i32, y: i32, size: i32) {
         let Some(icon) = icon else { return };
         // SAFETY: the icon belongs to us and lives during the call.

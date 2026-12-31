@@ -371,7 +371,7 @@ pub fn movement() -> Check {
     // `BENCH_GRIP=bar` drags the empty part of TabSpace's own bar instead of the title bar of the application.
     let by_bar = env::var("BENCH_GRIP").is_ok_and(|g| g == "bar") && bar.is_some();
     let (gx, gy) =
-        if by_bar { one()?.empty_point() } else { grip(wins[0]).ok_or("no draggable point in the title bar")? };
+        if by_bar { one()?.empty_point()? } else { grip(wins[0]).ok_or("no draggable point in the title bar")? };
     let held = if by_bar { bar.unwrap_or(wins[0]) } else { wins[0] };
     let home = |w: &Win| w.visible_rect().zip(wins[0].visible_rect()).is_some_and(|(a, b)| a == b);
     // One drag for nothing: the first one of a program also pays for its start.

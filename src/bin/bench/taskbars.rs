@@ -147,7 +147,7 @@ pub fn one_button() -> Check {
     s.returned("as the settings say")?;
 
     // By the commands: the group, then everything at once.
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a), "Alpha not active: {}", front());
     commanding::asks(&["groups", "toggle-taskbar-grouping"])?;
@@ -288,7 +288,10 @@ pub fn others() -> Check {
 
     // The journal speaks of processes that are gone: these windows only have the same numbers.
     s.app = {
-        order("quit");
+        ensure!(order("quit"), "quit rejected");
+        // An empty journal can precede process exit. Do not let the old
+        // Instance's destructor send quit to its replacement.
+        ensure!(until(|| matches!(s.app.0.try_wait(), Ok(Some(_)))), "old instance did not exit");
         ensure!(until(|| records() == 0), "not given back");
         with_fault("no-guardian", Instance::again)
     };
@@ -370,7 +373,7 @@ pub fn pictures() -> Check {
     ensure!(until(|| icon().is_empty()), "an application that is not there: {:?}", says(a));
     look("active");
     shot("icon-active")?;
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a), "Alpha not active: {}", front());
     commanding::asks(&["groups", "set-icon", "application"])?;

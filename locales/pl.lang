@@ -258,6 +258,10 @@ look.cross.active = Na aktywnej karcie i po wskazaniu
 look.cross.hover = Tylko po wskazaniu
 # Never
 look.cross.never = Nigdy
+# Snap layouts on maximize hover
+look.snap-picker = Układy po wskazaniu przycisku Maksymalizuj
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Aby użyć drugiego menu układów, przytrzymaj Shift, a następnie wskaż przycisk Maksymalizuj.
 # Hide the bar
 look.hide = Ukryj pasek kart
 # Hide until the pointer comes
@@ -2672,3 +2676,138 @@ cli.usage.titles = z tabs list pokazuje też tytuły okien
 cli.usage.workspaces-list = zapisane profile pracy
 # confirms a command that closes something
 cli.usage.yes = potwierdza polecenie zamknięcia
+
+# Settings window.
+# Open settings
+command.settings.open.title = Otwórz ustawienia
+# Opens TabSpace settings.
+command.settings.open.about = Otwiera ustawienia programu TabSpace.
+# preferences configuration customize options
+command.settings.open.words = preferencje konfiguracja dostosuj opcje
+# General
+preferences.general = Ogólne
+# Search settings
+preferences.search = Wyszukaj w ustawieniach
+# Tab bar themes
+themes.title = Motywy paska kart
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Wskaż motyw, aby zobaczyć jego podgląd. Po wybraniu motywu zostanie on zastosowany do wszystkich grup bez własnego motywu.
+# Follow app
+themes.default = Jak w aplikacji
+# Theme editor
+themes.editor = Edytor motywów
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Wybierz kolor, aby go zmienić. Jeśli kontrast jest zbyt niski, TabSpace zwiększy go, aby ułatwić czytanie.
+# Gradient start
+themes.start = Początek gradientu
+# Gradient middle
+themes.middle = Środek gradientu
+# Gradient end
+themes.end = Koniec gradientu
+# Active tab
+themes.active = Aktywna karta
+# Tab under the pointer
+themes.hover = Karta pod wskaźnikiem
+# Active text
+themes.text = Tekst aktywnej karty
+# Inactive text
+themes.secondary = Tekst nieaktywnych kart
+# Accent
+themes.accent = Kolor wiodący
+# Save and apply
+themes.apply = Zapisz i zastosuj
+# Delete theme…
+themes.remove = Usuń motyw…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Domyślny pasek kart znów będzie korzystać z motywu aplikacji. Grupy z własną kopią motywu zachowają ją.
+# Create a theme
+themes.create = Utwórz motyw
+# Custom theme
+themes.custom = Motyw niestandardowy
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Wybierz niepowtarzalną nazwę motywu o długości do 40 znaków.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Nie można otworzyć tego motywu. Wybierz prawidłowy plik .tabspace-theme o rozmiarze do 8 KB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Nie można zapisać motywu. Sprawdź folder i rozszerzenie pliku .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importuj motyw paska kart
+# Export the current tab bar theme
+themes.export = Eksportuj bieżący motyw paska kart
+# Tab colors
+preferences.colors = Kolory kart
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Wybierz domyślny kolor kart aplikacji. Kolor ustawiony dla pojedynczej karty ma pierwszeństwo.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Po wykluczeniu aplikacji jej okna zostaną usunięte z bieżących grup i nie będzie można ich dodawać do nowych grup.
+# Exclude application
+preferences.exclude.confirm = Wyklucz aplikację
+# Advanced
+preferences.advanced = Zaawansowane
+# Remember recent commands in the palette
+preferences.recent = Zapamiętuj ostatnie polecenia w palecie poleceń
+# About
+preferences.about = Informacje
+# Width of vertical bars in logical pixels
+preferences.width = Szerokość pionowych pasków w pikselach logicznych
+# Reset tab appearance
+preferences.reset = Przywróć domyślny wygląd kart
+
+# 2 × 2 grid
+menu.split.grid = Siatka 2 × 2
+# Pane proportions
+menu.split.ratios = Proporcje okienek
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Siatka 2 × 2 wymaga czterech kart.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Siatka 2 × 2, okienko {place}
+# Custom layouts
+zones.title = Własne układy
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Przytrzymaj Shift, a następnie wskaż przycisk Maksymalizuj, aby zobaczyć swoje układy w menu TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Wskaż przycisk Maksymalizuj, aby zobaczyć swoje układy w menu TabSpace.
+# Layout {number}
+zones.number = Układ {number}
+# Zone {number}
+zones.cell = Strefa {number}
+# Edit this layout
+zones.edit = Edytuj ten układ
+# New layout
+zones.add = Nowy układ
+# You can save up to six layouts.
+zones.limit = Możesz zapisać maksymalnie sześć układów.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Wybierz kierunek i kliknij w miejscu, w którym chcesz podzielić strefę. Naciśnij Enter, aby podzielić ją na pół. Możesz utworzyć do sześciu stref.
+# Split vertically
+zones.vertical = Podziel w pionie
+# Split horizontally
+zones.horizontal = Podziel w poziomie
+# Undo last cut
+zones.undo = Cofnij ostatni podział
+# Start over
+zones.clear = Zacznij od nowa
+# Delete layout…
+zones.delete = Usuń układ…
+# Delete this layout?
+zones.confirm = Usunąć ten układ?
+# Save layout
+zones.save = Zapisz układ
+# Try a color on the selected sample tab
+preferences.demo-color = Wypróbuj kolor na karcie wybranej w podglądzie
+# Clear sample colors
+preferences.demo-reset = Wyczyść kolory podglądu
+
+# New group size
+groups.initial-size = Rozmiar nowych grup
+# Keep original window size
+groups.original = Zachowaj pierwotny rozmiar okna
+# Maximized
+groups.maximized = Maksymalizuj
+
+# Select all in list (Ctrl+A)
+picker.all = Zaznacz wszystko (Ctrl+A)
+# Deselect all
+picker.none = Odznacz wszystko
+# Selected: {count}
+picker.selected = Zaznaczono: {count}

@@ -160,7 +160,7 @@ pub fn native_switch() -> Check {
     let g = groups().get(1).cloned().ok_or("group lost")?;
     ensure!(g.tabs.len() == 2 && g.aligned(), "group of the second desktop: {g:?}");
     bar_ok(&g)?;
-    let (x, y) = g.tab_point(1);
+    let (x, y) = g.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == e.win), "tabs inactive on the second desktop");
     ensure!(hop(VK_LEFT, &|| d.win.cloaked() && !s.a.win.cloaked()), "back to the first desktop");
@@ -182,7 +182,7 @@ pub fn there_and_back() -> Check {
     let there = desks.add("2")?;
     let s = trio()?;
     order(&format!("rename {} Work", s.a.win.0));
-    let (x, y) = one()?.tab_point(1);
+    let (x, y) = one()?.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.b.win), "Beta not active");
     let before = steady()?;
@@ -206,7 +206,7 @@ pub fn there_and_back() -> Check {
     let g = aligned(s.b.win)?;
     ensure!(same(&g), "changed after the switch: {g:?}");
     bar_ok(&g)?;
-    let (x, y) = g.tab_point(2);
+    let (x, y) = g.tab_point(2)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.c.win), "tabs inactive on the other desktop");
 
@@ -439,7 +439,7 @@ pub fn helper_fails() -> Check {
         let s = trio()?;
         order(&format!("space {} new {PREFIX} 10", s.a.win.0));
         // The helper is not answering yet: tabs must not wait for it.
-        let (x, y) = one()?.tab_point(2);
+        let (x, y) = one()?.tab_point(2)?;
         click(x, y);
         let t = Instant::now();
         ensure!(until(|| win::foreground() == s.c.win), "{fault}: tabs wait for the helper");
@@ -449,7 +449,7 @@ pub fn helper_fails() -> Check {
         let same = || Layout::read().as_ref() == Some(&desks.before);
         ensure!(until(same), "{fault}: orphan desktop, {:?}", Layout::read());
         let g = steady()?;
-        let (x, y) = g.tab_point(1);
+        let (x, y) = g.tab_point(1)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.b.win), "{fault}: tabs inactive");
         let Set { a, b, c, app } = s;
@@ -551,7 +551,7 @@ pub fn navigator() -> Check {
     pause(400);
     order(&format!("space {} id {there:x}", d.win.0));
     let front = arrived(&desks, d.win, there)?.active.ok_or("no active tab")?;
-    let (x, y) = group_with(a.win).ok_or("group lost")?.tab_point(0);
+    let (x, y) = group_with(a.win).ok_or("group lost")?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active");
 
@@ -607,8 +607,18 @@ pub fn navigator() -> Check {
     let new = fresh().ok_or("new Space lost")?;
     ensure!(desks.sp.rename(new, &format!("{PREFIX} 12")), "new Space not named, or not made by this test");
     ensure!(until(|| Layout::read().is_some_and(|l| l.current() == new)), "the new Space is not on screen");
-    pause(300);
-    ensure!(groups().iter().all(|g| !g.shown), "a bar followed to the empty Space");
+    // The registry changes before the application receives the desktop event.
+    ensure!(
+        until(|| {
+            let bars = groups();
+            bars.len() == 2
+                && bars.iter().all(|g| !g.shown)
+                && bars.iter().any(|g| g.space == desks.home())
+                && bars.iter().any(|g| g.space == there)
+                && Layout::read().is_some_and(|l| l.current() == new)
+        }),
+        "a bar followed to the empty Space"
+    );
 
     // Go along with a group, only if the settings say so.
     desks.go(there)?;
@@ -627,7 +637,7 @@ pub fn shortcuts() -> Check {
     let [a, b, c] =
         [("Alpha", 150), ("Beta", 420), ("Gamma", 90)].map(|(n, x)| TestWindow::new(n, (x, 240, 640, 420), &[]));
     let app = started_with(&format!("{KEYS}wrap = no\n"), &[&a, &b, &c])?;
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active");
     for (i, (key, goal)) in [(F7, &b), (F7, &c), (F7, &c), (F8, &b), (F8, &a), (F8, &a)].into_iter().enumerate() {
@@ -671,7 +681,7 @@ pub fn saved() -> Check {
     let there = desks.add("14")?;
     let s = trio()?;
     order(&format!("rename {} Work", s.a.win.0));
-    let (x, y) = one()?.tab_point(1);
+    let (x, y) = one()?.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.b.win), "Beta not active");
     order(&format!("space {} id {there:x}", s.a.win.0));
@@ -811,7 +821,7 @@ pub fn pictures() -> Check {
             arrived(&desks, pair[0].win, to)?;
         }
         let g = group_with(wins[0].win).ok_or("group lost")?;
-        let (x, y) = g.tab_point(0);
+        let (x, y) = g.tab_point(0)?;
         click(x, y);
         pause(400);
         let r = opened()?;

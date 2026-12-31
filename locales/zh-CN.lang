@@ -244,6 +244,10 @@ look.cross.active = 在活动标签页和指针悬停的标签页上显示
 look.cross.hover = 仅在悬停时显示
 # Never
 look.cross.never = 从不
+# Snap layouts on maximize hover
+look.snap-picker = 悬停在最大化按钮上时显示的贴靠布局
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = 如需使用另一种布局选择器，请先按住 Shift，再将指针移到最大化按钮上。
 # Hide the bar
 look.hide = 隐藏标签栏
 # Hide until the pointer comes
@@ -2598,3 +2602,138 @@ cli.usage.titles = 与 tabs list 一起使用时也显示窗口标题
 cli.usage.workspaces-list = 已保存的工作方案
 # confirms a command that closes something
 cli.usage.yes = 确认会执行关闭操作的命令
+
+# Settings window.
+# Open settings
+command.settings.open.title = 打开设置
+# Opens TabSpace settings.
+command.settings.open.about = 打开 TabSpace 设置。
+# preferences configuration customize options
+command.settings.open.words = 首选项 配置 自定义 选项
+# General
+preferences.general = 常规
+# Search settings
+preferences.search = 搜索设置
+# Tab bar themes
+themes.title = 标签栏主题
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = 将指针移到主题上即可预览。选择主题后，所有未单独设置主题的窗口组都会使用该主题。
+# Follow app
+themes.default = 跟随应用
+# Theme editor
+themes.editor = 主题编辑器
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = 选择要更改的颜色。对比度不足时，TabSpace 会自动调整，让文字更易阅读。
+# Gradient start
+themes.start = 渐变起点
+# Gradient middle
+themes.middle = 渐变中点
+# Gradient end
+themes.end = 渐变终点
+# Active tab
+themes.active = 活动标签页
+# Tab under the pointer
+themes.hover = 指针悬停的标签页
+# Active text
+themes.text = 活动标签页文字
+# Inactive text
+themes.secondary = 非活动标签页文字
+# Accent
+themes.accent = 强调色
+# Save and apply
+themes.apply = 保存并应用
+# Delete theme…
+themes.remove = 删除主题…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = 默认标签栏将重新使用应用主题。已单独保存此主题副本的窗口组会保留该副本。
+# Create a theme
+themes.create = 创建主题
+# Custom theme
+themes.custom = 自定义主题
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = 请为主题指定一个未使用的名称，最多 40 个字符。
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = 无法打开此主题。请选择不超过 8 KB 的有效 .tabspace-theme 文件。
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = 无法保存主题。请检查文件夹和 .tabspace-theme 文件扩展名。
+# Import a tab bar theme
+themes.import = 导入标签栏主题
+# Export the current tab bar theme
+themes.export = 导出当前标签栏主题
+# Tab colors
+preferences.colors = 标签页颜色
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = 为应用设置默认的标签页颜色。单独为某个标签页设置的颜色优先。
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = 排除应用后，该应用的窗口会退出所在的窗口组，也无法再加入新的窗口组。
+# Exclude application
+preferences.exclude.confirm = 排除应用
+# Advanced
+preferences.advanced = 高级
+# Remember recent commands in the palette
+preferences.recent = 在命令面板中保留最近使用的命令
+# About
+preferences.about = 关于
+# Width of vertical bars in logical pixels
+preferences.width = 垂直标签栏宽度（逻辑像素）
+# Reset tab appearance
+preferences.reset = 重置标签页外观
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2 网格
+# Pane proportions
+menu.split.ratios = 窗格比例
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = 2 × 2 网格需要四个标签页。
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2 网格，第 {place} 个窗格
+# Custom layouts
+zones.title = 自定义布局
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = 先按住 Shift，再将指针移到最大化按钮上，即可在 TabSpace 布局选择器中查看你的布局。
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = 将指针移到最大化按钮上，即可在 TabSpace 布局选择器中查看你的布局。
+# Layout {number}
+zones.number = 布局 {number}
+# Zone {number}
+zones.cell = 区域 {number}
+# Edit this layout
+zones.edit = 编辑此布局
+# New layout
+zones.add = 新建布局
+# You can save up to six layouts.
+zones.limit = 最多可保存六种布局。
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = 选择拆分方向，然后在区域内单击要拆分的位置。按 Enter 可将区域平分为两部分。最多可创建六个区域。
+# Split vertically
+zones.vertical = 垂直拆分
+# Split horizontally
+zones.horizontal = 水平拆分
+# Undo last cut
+zones.undo = 撤销上次拆分
+# Start over
+zones.clear = 重新开始
+# Delete layout…
+zones.delete = 删除布局…
+# Delete this layout?
+zones.confirm = 要删除此布局吗？
+# Save layout
+zones.save = 保存布局
+# Try a color on the selected sample tab
+preferences.demo-color = 在预览中为选中的标签页试用颜色
+# Clear sample colors
+preferences.demo-reset = 清除预览中的颜色
+
+# New group size
+groups.initial-size = 新窗口组的大小
+# Keep original window size
+groups.original = 保持窗口原始大小
+# Maximized
+groups.maximized = 最大化
+
+# Select all in list (Ctrl+A)
+picker.all = 全选 (Ctrl+A)
+# Deselect all
+picker.none = 取消全选
+# Selected: {count}
+picker.selected = 已选择：{count}

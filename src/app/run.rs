@@ -523,6 +523,7 @@ impl App {
             Id::MaximizeGroup => {
                 let g = target?.g;
                 let (active, max) = (self.groups[g].tabs.active(), self.groups[g].maximized);
+                self.groups[g].remember_zoom_focus();
                 match max {
                     Some(m) if !active.zoomed() => self.put(g, m.before),
                     Some(_) => active.show_async(SW_RESTORE),
@@ -576,10 +577,8 @@ impl App {
             Id::ForgetRecent => self.forget_recent(),
             Id::ScreenSpaces => self.open_manager(Page::Screens),
             Id::Integration => self.open_manager(Page::Integration),
-            Id::Language => {
-                self.languages = language_page::offered();
-                self.open_manager(Page::Language);
-            }
+            Id::Preferences => self.open_manager(Page::GENERAL),
+            Id::Language => self.open_manager(Page::Language),
             Id::ToggleTaskbar => {
                 self.set(|s| s.taskbar = !s.taskbar);
                 self.refresh_manager();

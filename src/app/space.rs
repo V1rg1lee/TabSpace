@@ -77,6 +77,7 @@ pub(super) enum Reply {
     },
     /// File chosen by the user, to export this workspace or to import one.
     Picked(Option<String>, Option<PathBuf>),
+    Theme(themes::Transfer),
 }
 
 static REPLIES: Mutex<VecDeque<Reply>> = Mutex::new(VecDeque::new());
@@ -394,6 +395,7 @@ impl App {
             Reply::Picked(Some(stem), Some(path)) => self.export(&stem, &path),
             Reply::Picked(None, Some(path)) => self.import(&path),
             Reply::Picked(_, None) => {}
+            Reply::Theme(t) => self.theme_transfer(t),
             Reply::Neighbours { win, space, near, name } => self.neighbours(win, space, &near, name),
             Reply::Made(room, id) => self.space_made(room, id),
             Reply::Started(job, place, done) => self.program_started(job, place, done),

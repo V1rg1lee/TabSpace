@@ -22,7 +22,7 @@ impl Pair {
         ensure!(until(|| groups().len() == 2), "second group missing");
         settled(2)?;
         order(&format!("select {}", s.a.win.0));
-        let (x, y) = groups()[0].tab_point(0);
+        let (x, y) = groups()[0].tab_point(0)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
         settled(2)?;
@@ -127,7 +127,7 @@ fn stack_and_choose(fault: Option<&str>) -> Check {
         // The one that no other application would leave behind is the neighbour, always ready under the bar.
         let behind = |t: &(Win, Rect)| in_front(other.win, t.0);
         let Some(i) = g.tabs.iter().position(behind) else { continue };
-        let (w, (x, y)) = (g.tabs[i].0, g.tab_point(i));
+        let (w, (x, y)) = (g.tabs[i].0, g.tab_point(i)?);
         click(x, y);
         let t = Instant::now();
         while !in_front(w, other.win) {
@@ -172,7 +172,7 @@ fn stack_and_choose(fault: Option<&str>) -> Check {
 pub fn move_between() -> Check {
     let p = Pair::open()?;
     let g = settled(2)?;
-    let mut h = Hold::on(g[0].tab_point(1));
+    let mut h = Hold::on(g[0].tab_point(1)?);
     let to = gap(&g[1], 1);
     h.to(to, 30);
     ensure!(until(|| card().is_some()), "no card beside the pointer");
@@ -184,7 +184,7 @@ pub fn move_between() -> Check {
     ensure!(until(|| win::foreground() == p.s.b.win), "the moved tab lost the keyboard: {}", front());
     ensure!(g[1].active == Some(p.s.b.win), "the moved tab is not active");
     ensure!(card().is_none(), "card left on screen");
-    let mut h = Hold::on(g[1].tab_point(1));
+    let mut h = Hold::on(g[1].tab_point(1)?);
     h.to(gap(&g[0], 0), 30);
     h.rest();
     let g = settled(2)?;
@@ -204,30 +204,30 @@ pub fn move_cancelled() -> Check {
         ensure!(card().is_none(), "{what}: card left on screen");
         Ok(())
     };
-    let mut h = Hold::on(before[0].tab_point(0));
+    let mut h = Hold::on(before[0].tab_point(0)?);
     h.by(3, 4, 3);
     h.rest();
     same("a click that trembles")?;
-    let mut h = Hold::on(before[0].tab_point(0));
+    let mut h = Hold::on(before[0].tab_point(0)?);
     h.by(10, 40, 10);
     h.by(-10, -40, 10);
     h.rest();
     same("a small wander")?;
-    let mut h = Hold::on(before[0].tab_point(0));
+    let mut h = Hold::on(before[0].tab_point(0)?);
     h.to(gap(&before[1], 1), 25);
     keys(&[VK_ESCAPE]);
     pause(80);
     h.rest();
     same("Escape over another bar")?;
-    let mut h = Hold::on(before[0].tab_point(0));
-    h.to(before[0].tab_point(2), 25);
+    let mut h = Hold::on(before[0].tab_point(0)?);
+    h.to(before[0].tab_point(2)?, 25);
     keys(&[VK_ESCAPE]);
     pause(80);
     h.rest();
     same("Escape in the bar")?;
     // The Escape key belongs to the application again.
     p.s.a.heard();
-    let (x, y) = before[0].tab_point(0);
+    let (x, y) = before[0].tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == p.s.a.win), "Alpha not active");
     keys(&[VK_ESCAPE]);
@@ -245,7 +245,7 @@ pub fn detach_sizes() -> Check {
     order(&format!("add {} {}", s.a.win.0, z.win.0));
     ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 4)), "Zeta not added");
     for (i, w, start) in [(3, &z, (560, 380)), (1, &s.b, (620, 420))] {
-        let mut h = Hold::on(steady()?.tab_point(i));
+        let mut h = Hold::on(steady()?.tab_point(i)?);
         let to = (700, 420);
         h.to(to, 25);
         h.rest();
@@ -302,7 +302,7 @@ pub fn new_pair() -> Check {
     let d = TestWindow::new("Delta", (1000, 500, 520, 360), &[]);
     let g = one()?;
     let v = d.win.visible_rect().unwrap_or_default();
-    let mut h = Hold::on(g.tab_point(1));
+    let mut h = Hold::on(g.tab_point(1)?);
     h.to((v.l + 220, v.t + 12), 30);
     h.rest();
     let g = settled(2)?;
@@ -311,7 +311,7 @@ pub fn new_pair() -> Check {
     ensure!(g[1].active == Some(s.b.win), "the dropped tab is not active");
     ensure!((g[1].frame.l, g[1].frame.r) == (v.l, v.r), "the new group did not take the place of Delta");
     // The last tab but one leaves: its group disappears, both windows live on.
-    let mut h = Hold::on(g[1].tab_point(1));
+    let mut h = Hold::on(g[1].tab_point(1)?);
     h.to((300, 860), 25);
     h.rest();
     settled(1)?;
@@ -329,11 +329,11 @@ pub fn merge() -> Check {
         order(&format!("rename {} Work", p.s.a.win.0));
         let g = settled(2)?;
         // The tab in use is the second one.
-        let (x, y) = g[0].tab_point(1);
+        let (x, y) = g[0].tab_point(1)?;
         click(x, y);
         ensure!(until(|| win::foreground() == p.s.b.win), "Beta not active");
         let g = settled(2)?;
-        let from = if by_title { (g[0].frame.l + 300, g[0].frame.t + 14) } else { g[0].empty_point() };
+        let from = if by_title { (g[0].frame.l + 300, g[0].frame.t + 14) } else { g[0].empty_point()? };
         let mut h = Hold::on(from);
         h.to(gap(&g[1], 1), 30);
         ensure!(groups().len() == 2, "merged before the release");
@@ -358,7 +358,7 @@ pub fn merge() -> Check {
 pub fn move_and_die() -> Check {
     let mut p = Pair::open()?;
     let g = settled(2)?;
-    let mut h = Hold::on(g[0].tab_point(1));
+    let mut h = Hold::on(g[0].tab_point(1)?);
     h.to(gap(&g[1], 1), 25);
     let _ = p.s.b.child.kill();
     ensure!(until(|| card().is_none()), "card of a dead window left on screen");
@@ -366,7 +366,7 @@ pub fn move_and_die() -> Check {
     h.by(-60, 40, 6);
     h.rest();
     let g = settled(2)?;
-    let mut h = Hold::on(g[0].tab_point(0));
+    let mut h = Hold::on(g[0].tab_point(0)?);
     h.to(gap(&g[1], 1), 25);
     let _ = p.e.child.kill();
     ensure!(until(|| groups().len() == 1), "the group of the dead window is still there");
@@ -387,11 +387,11 @@ pub fn move_and_crash() -> Check {
         let g = settled(2)?;
         match step {
             "merged" => {
-                let mut h = Hold::on(g[0].empty_point());
+                let mut h = Hold::on(g[0].empty_point()?);
                 h.to(gap(&g[1], 1), 25);
             }
             _ => {
-                let mut h = Hold::on(g[0].tab_point(1));
+                let mut h = Hold::on(g[0].tab_point(1)?);
                 h.to(gap(&g[1], 1), 25);
                 if step == "carried" {
                     p.s.app.0.kill().map_err(|e| e.to_string())?;
@@ -422,7 +422,7 @@ pub fn overflow() -> Check {
     ensure!(l.more.is_some() && l.tabs.len() < 14, "the bar is supposed to be too short: {l:?}");
     ensure!(l.plus.r <= g.frame.r, "buttons out of the bar: {:?}", l.plus);
     // The last one, by the wheel then a click.
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     move_to(x, y);
     pause(60);
     for _ in 0..14 {
@@ -431,13 +431,13 @@ pub fn overflow() -> Check {
     }
     ensure!(until(|| one().is_ok_and(|g| g.first == 14 - l.tabs.len())), "wheel without effect: {:?}", one()?.first);
     let g = one()?;
-    let (x, y) = g.tab_point(13);
+    let (x, y) = g.tab_point(13)?;
     click(x, y);
     ensure!(until(|| win::foreground() == wins[13].win), "last tab not reached: {}", front());
     // The first one, by the list: Home then Enter.
     let g = steady()?;
     let more = g.layout().more.ok_or("no button for the list")?;
-    click((more.l + more.r) / 2, g.frame.t - scale(16, g.dpi()));
+    click((more.l + more.r) / 2, (more.t + more.b) / 2);
     pause(250);
     key_part(VK_DOWN, true);
     key_part(VK_DOWN, false);
@@ -488,16 +488,16 @@ pub fn naming() -> Check {
 pub fn preview() -> Check {
     let s = trio()?;
     let g = one()?;
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     move_to(x, y);
     pause(800);
     ensure!(card().is_none(), "preview of the tab already on screen");
-    let (x, y) = g.tab_point(1);
+    let (x, y) = g.tab_point(1)?;
     move_to(x, y);
     ensure!(until(|| card().is_some()), "no preview");
     let r = card().and_then(Win::rect).unwrap_or_default();
     ensure!(!r.contains(x, y) && r.t >= g.frame.t, "the preview hides the bar: {r:?}");
-    let (x, y) = g.tab_point(2);
+    let (x, y) = g.tab_point(2)?;
     move_to(x, y);
     pause(60);
     ensure!(card().is_some(), "the preview did not follow to the next tab");
@@ -511,10 +511,31 @@ pub fn preview() -> Check {
     ensure!(card().is_none(), "preview left after the click");
     ensure!(until(|| win::foreground() == s.c.win), "click lost");
     order("set previews no");
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     move_to(x, y);
     pause(800);
     ensure!(card().is_none(), "preview despite the setting");
+    Ok(())
+}
+
+/// Model a late stacking request on the original monitor without needing two monitors.
+/// A tab can be perfectly aligned and still cover the successor after the middle tab leaves.
+pub fn successor() -> Check {
+    let s = trio()?;
+    let (a, b, c) = (s.a.win, s.b.win, s.c.win);
+    let (x, y) = one()?.tab_point(1)?;
+    click(x, y);
+    ensure!(until(|| win::foreground() == b), "Beta did not take focus");
+    let g = steady()?;
+    ensure!(g.active == Some(b), "Beta should be selected");
+    c.stack_below(a);
+    ensure!(until(|| in_front(b, a) && in_front(a, c)), "could not arrange the covered successor");
+    order(&format!("detach {}", b.0));
+    ensure!(until(|| one().is_ok_and(|g| order_of(&g) == [a, c])), "middle tab did not detach");
+    let after = steady()?;
+    ensure!(after.active == Some(c) && in_front(c, a), "successor still covered: {after:?}");
+    ensure!(after.frame.close_to(g.frame, 1), "detaching changed group bounds");
+    ensure!(win::foreground() == b, "the group stole focus from the detached tab");
     Ok(())
 }
 
@@ -530,18 +551,18 @@ pub fn move_across_screens() -> Check {
     let d = TestWindow::new("Delta", (l, t, 620, 420), &[]);
     let e = TestWindow::new("Epsilon", (l + 40, t + 40, 620, 420), &[]);
     order(&format!("group {} {}", d.win.0, e.win.0));
-    let g = settled(2)?;
-    let mut h = Hold::on(g[0].tab_point(1));
+    let g = settled(2).map_err(|why| format!("before transfer: {why}"))?;
+    let mut h = Hold::on(g[0].tab_point(1)?);
     h.to(gap(&g[1], 1), 40);
     h.rest();
     pause(500);
-    let g = settled(2)?;
+    let g = settled(2).map_err(|why| format!("after transfer: {why}"))?;
     ensure!(order_of(&g[1]) == [d.win, s.b.win, e.win], "not moved to the other screen: {:?}", order_of(&g[1]));
-    let mut h = Hold::on(g[1].tab_point(1));
+    let mut h = Hold::on(g[1].tab_point(1)?);
     h.to((400, 860), 40);
     h.rest();
     pause(700);
-    settled(2)?;
+    settled(2).map_err(|why| format!("after detach: {why}"))?;
     let (now, was) = (s.b.win.rect().unwrap_or_default(), s.b.start);
     ensure!((now.w() - was.w()).abs() <= 2 && (now.h() - was.h()).abs() <= 2, "size {now:?} instead of {was:?}");
     Ok(())
@@ -592,7 +613,7 @@ pub fn shuffle() -> Check {
                 let i = all[a].tabs.iter().position(|t| t.0 == w).unwrap_or(0);
                 let (from, to) = (all[a].bar, all[b].bar);
                 to.into_iter().chain(all[b].active).chain(from).chain(all[a].active).for_each(raise);
-                let (at, end) = (all[a].tab_point(i), gap(&all[b], r % 3));
+                let (at, end) = (all[a].tab_point(i)?, gap(&all[b], r % 3));
                 if win::top_at(end.0, end.1, &[]) == to && win::top_at(at.0, at.1, &[]) == from {
                     let mut h = Hold::on(at);
                     h.to(end, 15);

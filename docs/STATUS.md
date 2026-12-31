@@ -1,10 +1,20 @@
-# Status on 30 December 2026, version 0.6.1-alpha.2
+# Status on 31 December 2026, version 0.6.1-alpha.3
 
 ## In short
 
 TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Spaces of the screens](SCREEN-SPACES.md), off by default. Guides: [Virtual machines](VIRTUAL-MACHINES.md),
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
 [Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
+
+**0.6.1-alpha.3, 31 December 2026**. The source of `9ca21b3` was compiled and tried by hand by the owner, on one computer, and went through the complete graphical series: `tabspace.exe`, SHA-256
+`a100505cef66a2556fd729bedbc6a380ffac351720d355162d18440f09a8d647`. The published executables come from the same source with the new version number: **the graphical series did not run again on them**. Their SHA-256 are in `SHA256SUMS.txt` of the release.
+
+- 190 of 195 scenarios passed at first. The five others passed when run alone afterwards.
+- **Not solved, cause not known**, passes among all the runs: `display-change` 2 of 5, `local-crash` 2 of 5, `space-navigator` 4 of 5, `space-saved` 4 of 5. The owner accepts them for this alpha.
+- `workspace-manager`: the bench first refused to click, because Windows Terminal was in the way, then it passed.
+- `taskbar-others` and the tab movements that failed before now pass. So do `activation-geometry`, `background-resize`, `group-caption`, `settings-window`, `custom-layout`, `theme-import` and `split-grid`.
+- The shrinking of a group when one of its windows is chosen (#38) has a scenario that passes. **Its reporter has not confirmed it yet.**
+- [Measures](BENCHMARKS.md#appearance-and-windows-061-alpha3). The movement by the title bar of Windows could not be measured.
 
 **0.6.1-alpha.2, 30 December 2026**, built from `1f0e447`: `tabspace.exe`, SHA-256 `85724209fc5287a36614be809a6def8b493e737e8f18ac680e9dddf338d61d52`; `tabspace-cli.exe`, SHA-256
 `129cec8504708178850399ffc6b9969292326c398ee29659962bdc5249c531f3`. On these files: 314 unit tests of the same source passed, and 185 of the 187 scenarios.

@@ -244,6 +244,10 @@ look.cross.active = บนแท็บที่ใช้งานอยู่แ
 look.cross.hover = เฉพาะแท็บที่ชี้
 # Never
 look.cross.never = ไม่แสดง
+# Snap layouts on maximize hover
+look.snap-picker = เค้าโครงเมื่อชี้ที่ปุ่มขยายใหญ่สุด
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = หากต้องการใช้ตัวเลือกเค้าโครงอีกแบบ ให้กด Shift ค้างไว้ก่อนเลื่อนตัวชี้ไปที่ปุ่มขยายใหญ่สุด
 # Hide the bar
 look.hide = ซ่อนแถบแท็บ
 # Hide until the pointer comes
@@ -2598,3 +2602,138 @@ cli.usage.titles = เมื่อใช้กับ tabs list จะแสด�
 cli.usage.workspaces-list = ชุดงานที่บันทึกไว้
 # confirms a command that closes something
 cli.usage.yes = ยืนยันคำสั่งที่ใช้ปิดรายการ
+
+# Settings window.
+# Open settings
+command.settings.open.title = เปิดการตั้งค่า
+# Opens TabSpace settings.
+command.settings.open.about = เปิดการตั้งค่าของ TabSpace
+# preferences configuration customize options
+command.settings.open.words = กำหนดค่า ปรับแต่ง ตัวเลือก การกำหนดลักษณะ
+# General
+preferences.general = ทั่วไป
+# Search settings
+preferences.search = ค้นหาการตั้งค่า
+# Tab bar themes
+themes.title = ธีมแถบแท็บ
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = ชี้ที่ธีมเพื่อดูตัวอย่าง เลือกธีมเพื่อใช้กับทุกกลุ่มที่ไม่ได้ตั้งธีมของตัวเองไว้
+# Follow app
+themes.default = ตามแอป
+# Theme editor
+themes.editor = ตัวแก้ไขธีม
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = เลือกสีที่ต้องการเปลี่ยน หากสีตัดกันน้อยเกินไป TabSpace จะปรับให้ข้อความอ่านง่ายขึ้น
+# Gradient start
+themes.start = สีเริ่มต้นของการไล่ระดับสี
+# Gradient middle
+themes.middle = สีกลางของการไล่ระดับสี
+# Gradient end
+themes.end = สีสุดท้ายของการไล่ระดับสี
+# Active tab
+themes.active = แท็บที่ใช้งานอยู่
+# Tab under the pointer
+themes.hover = แท็บที่ชี้อยู่
+# Active text
+themes.text = ข้อความบนแท็บที่ใช้งานอยู่
+# Inactive text
+themes.secondary = ข้อความบนแท็บที่ไม่ได้ใช้งาน
+# Accent
+themes.accent = สีเน้น
+# Save and apply
+themes.apply = บันทึกและนำไปใช้
+# Delete theme…
+themes.remove = ลบธีม…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = แถบแท็บเริ่มต้นจะกลับไปใช้ธีมของแอป กลุ่มที่มีสำเนาธีมของตัวเองจะยังคงใช้สำเนานั้น
+# Create a theme
+themes.create = สร้างธีม
+# Custom theme
+themes.custom = ธีมแบบกำหนดเอง
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = ตั้งชื่อธีมให้ไม่ซ้ำกับชื่อที่มีอยู่ โดยใช้ไม่เกิน 40 อักขระ
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = เปิดธีมนี้ไม่ได้ โปรดเลือกไฟล์ .tabspace-theme ที่ถูกต้องและมีขนาดไม่เกิน 8 KB
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = บันทึกธีมไม่ได้ โปรดตรวจสอบโฟลเดอร์และนามสกุลไฟล์ .tabspace-theme
+# Import a tab bar theme
+themes.import = นำเข้าธีมแถบแท็บ
+# Export the current tab bar theme
+themes.export = ส่งออกธีมแถบแท็บปัจจุบัน
+# Tab colors
+preferences.colors = สีแท็บ
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = เลือกสีเริ่มต้นของแท็บสำหรับแต่ละแอป หากกำหนดสีให้แท็บใดโดยเฉพาะ แท็บนั้นจะใช้สีที่กำหนดไว้แทน
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = เมื่อยกเว้นแอป หน้าต่างของแอปนั้นจะออกจากกลุ่มปัจจุบันและจะเพิ่มเข้ากลุ่มใหม่ไม่ได้
+# Exclude application
+preferences.exclude.confirm = ยกเว้นแอป
+# Advanced
+preferences.advanced = ขั้นสูง
+# Remember recent commands in the palette
+preferences.recent = จดจำคำสั่งที่ใช้ล่าสุดในชุดคำสั่ง
+# About
+preferences.about = เกี่ยวกับ
+# Width of vertical bars in logical pixels
+preferences.width = ความกว้างของแถบแนวตั้งเป็นพิกเซลเชิงตรรกะ
+# Reset tab appearance
+preferences.reset = รีเซ็ตลักษณะแท็บ
+
+# 2 × 2 grid
+menu.split.grid = ตาราง 2 × 2
+# Pane proportions
+menu.split.ratios = สัดส่วนบานหน้าต่าง
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = ตาราง 2 × 2 ต้องใช้สี่แท็บ
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = ตาราง 2 × 2 บานหน้าต่างที่ {place}
+# Custom layouts
+zones.title = เค้าโครงแบบกำหนดเอง
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = กด Shift ค้างไว้แล้วเลื่อนตัวชี้ไปที่ปุ่มขยายใหญ่สุดเพื่อดูเค้าโครงของคุณในตัวเลือกเค้าโครงของ TabSpace
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = เลื่อนตัวชี้ไปที่ปุ่มขยายใหญ่สุดเพื่อดูเค้าโครงของคุณในตัวเลือกเค้าโครงของ TabSpace
+# Layout {number}
+zones.number = เค้าโครง {number}
+# Zone {number}
+zones.cell = โซน {number}
+# Edit this layout
+zones.edit = แก้ไขเค้าโครงนี้
+# New layout
+zones.add = เค้าโครงใหม่
+# You can save up to six layouts.
+zones.limit = คุณบันทึกเค้าโครงได้สูงสุดหกแบบ
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = เลือกทิศทางแล้วคลิกตรงจุดที่ต้องการแบ่งโซน กด Enter เพื่อแบ่งโซนเป็นสองส่วนเท่า ๆ กัน คุณสร้างได้สูงสุดหกโซน
+# Split vertically
+zones.vertical = แบ่งตามแนวตั้ง
+# Split horizontally
+zones.horizontal = แบ่งตามแนวนอน
+# Undo last cut
+zones.undo = เลิกทำการแบ่งครั้งล่าสุด
+# Start over
+zones.clear = เริ่มใหม่
+# Delete layout…
+zones.delete = ลบเค้าโครง…
+# Delete this layout?
+zones.confirm = ลบเค้าโครงนี้หรือไม่
+# Save layout
+zones.save = บันทึกเค้าโครง
+# Try a color on the selected sample tab
+preferences.demo-color = ลองใช้สีกับแท็บที่เลือกในตัวอย่าง
+# Clear sample colors
+preferences.demo-reset = ล้างสีในตัวอย่าง
+
+# New group size
+groups.initial-size = ขนาดกลุ่มใหม่
+# Keep original window size
+groups.original = คงขนาดหน้าต่างเดิม
+# Maximized
+groups.maximized = ขยายใหญ่สุด
+
+# Select all in list (Ctrl+A)
+picker.all = เลือกทั้งหมด (Ctrl+A)
+# Deselect all
+picker.none = ยกเลิกการเลือกทั้งหมด
+# Selected: {count}
+picker.selected = เลือกแล้ว: {count}

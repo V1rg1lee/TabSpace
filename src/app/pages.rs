@@ -16,6 +16,13 @@ use rule_pages::{Change, Draft as Written};
 /// Page of the manager.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Page {
+    Preferences(preferences::Section),
+    Layouts,
+    EditLayout(zones::Draft),
+    DeleteLayout(zones::Draft),
+    ThemeEditor(crate::model::bar_theme::SavedTheme),
+    RemoveTheme(crate::model::bar_theme::SavedTheme),
+    ConfirmExclusion(String),
     List,
     /// A saved workspace: what it holds and its preferences.
     Detail(String),
@@ -63,10 +70,7 @@ pub(super) enum Page {
 }
 
 impl Page {
-    /// Nothing comes before it.
-    pub(super) const fn is_first(&self) -> bool {
-        matches!(self, Self::List | Self::Keys | Self::Inputs | Self::Integration | Self::Language | Self::Screens)
-    }
+    pub(super) const GENERAL: Self = Self::Preferences(preferences::Section::General);
 }
 
 /// What a name typed over the manager is for.
@@ -82,6 +86,10 @@ pub(super) enum Field {
 /// Effect of an element.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Act {
+    Demo(usize),
+    Preference(preferences::Change),
+    Theme(themes::Action),
+    Zone(zones::Edit),
     Back,
     Close,
     Show(Page),
@@ -138,6 +146,7 @@ fn layout_sentence(s: &Split<usize>, there: &dyn Fn(usize) -> bool) -> String {
     let row = s.axis() == Axis::Row;
     let (all, left) = (s.len(), s.panes().filter(|&i| there(i)).count());
     match left {
+        4 if s.is_grid() => tr!("menu.split.grid").into(),
         _ if left == all && row => ui_tr!("workspaces.split.row", count = all),
         _ if left == all => ui_tr!("workspaces.split.column", count = all),
         0 | 1 => tr!("workspaces.split.too-few").into(),
@@ -168,6 +177,33 @@ impl App {
     /// Fills the present page.
     pub(super) fn fill_page(&self, m: &Manager, s: &mut Sheet<'_>) {
         match &m.page {
+            Page::Layouts => zones::list(&self.settings, s),
+            Page::EditLayout(d) => zones::editor(d, &self.settings, s),
+            Page::DeleteLayout(d) => {
+                s.title = tr!("zones.confirm").into();
+                s.note(&ui_tr!("zones.number", number = d.index + 1));
+                s.foot(Look::Button, tr!("common.cancel"), Act::Back);
+                s.foot(Look::Button, tr!("workspaces.delete.do"), Act::Zone(zones::Edit::Delete));
+            }
+            Page::ThemeEditor(t) => themes::editor(&self.settings, t, s),
+            Page::RemoveTheme(t) => {
+                s.title = tr!("themes.remove").into();
+                s.note(&bidi::name(&t.name));
+                s.note(tr!("themes.remove.help"));
+                s.foot(Look::Button, tr!("common.cancel"), Act::Back);
+                s.foot(Look::Button, tr!("workspaces.delete.do"), Act::Theme(themes::Action::Delete(t.palette)));
+            }
+            Page::ConfirmExclusion(app) => {
+                s.title = ui_tr!("menu.never-group", application = app);
+                s.note(tr!("preferences.exclude.help"));
+                s.foot(Look::Button, tr!("common.cancel"), Act::Back);
+                s.foot(
+                    Look::Button,
+                    tr!("preferences.exclude.confirm"),
+                    Act::Preference(preferences::Change::Exclude(app.clone())),
+                );
+            }
+            Page::Preferences(section) => self.preferences_page(*section, m, s),
             Page::List => self.list_page(m, s),
             Page::Detail(stem) => self.detail_page(m, stem, s),
             Page::Delete(stem) => {
@@ -497,9 +533,26 @@ impl App {
     pub(super) fn act(&mut self, act: Act) {
         let Some(page) = self.manager.as_ref().map(|m| m.page.clone()) else { return };
         match act {
+            Act::Demo(index) => {
+                if let Some(m) = &mut self.manager
+                    && index < 3
+                {
+                    m.demo.active = index;
+                }
+                self.refresh_manager();
+            }
+            Act::Preference(change) => self.preference(change),
+            Act::Zone(action) => self.edit_layout(action, 50),
+            Act::Theme(action) => self.theme_action(action, page),
             Act::Back => {
                 self.draft = None;
                 self.turn_to(match page {
+                    Page::Language => Page::GENERAL,
+                    Page::Layouts => Page::Preferences(preferences::Section::Appearance),
+                    Page::EditLayout(_) => Page::Layouts,
+                    Page::DeleteLayout(d) => Page::EditLayout(d),
+                    Page::ThemeEditor(_) | Page::RemoveTheme(_) => Page::Preferences(preferences::Section::Themes),
+                    Page::ConfirmExclusion(_) => Page::Preferences(preferences::Section::Exclusions),
                     Page::Delete(stem) => Page::Detail(stem),
                     Page::Rule(_) => Page::Rules,
                     Page::Apps(d) if d.rule.id.program.is_empty() => Page::Rules,
@@ -621,6 +674,7 @@ impl App {
     fn type_name(&mut self, field: Field) {
         let m = self.manager.as_ref();
         let text = match (&field, m.map(|m| &m.page)) {
+            (Field::New, Some(Page::ThemeEditor(t))) => Some(t.name.clone()),
             (Field::New, Some(Page::Save { name, .. })) => Some(name.clone()),
             (Field::Profile(stem), _) => m.and_then(|m| m.stored(stem)).map(|p| p.name.clone()),
             (Field::Group, Some(Page::Rule(d))) => match &d.rule.action {
@@ -640,6 +694,7 @@ impl App {
         let field = self.naming.take().filter(|_| keep && !name.is_empty());
         match (field, self.manager.as_mut().map(|m| &mut m.page)) {
             (Some(Field::Profile(stem)), _) => self.edit(&stem, |p| p.name = name),
+            (Some(Field::New), Some(Page::ThemeEditor(t))) => t.name = name,
             (Some(Field::New), Some(Page::Save { name: old, .. })) => *old = name,
             (Some(Field::Group), _) => self.change_rule(Change::Wish(Wish::Group(name))),
             _ => {}

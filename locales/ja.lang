@@ -244,6 +244,10 @@ look.cross.active = アクティブなタブとポインターの下のタブ
 look.cross.hover = ポインターを合わせたときのみ
 # Never
 look.cross.never = 表示しない
+# Snap layouts on maximize hover
+look.snap-picker = 最大化ボタンにポインターを合わせたときのスナップ レイアウト
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = もう一方の選択画面を使うには、Shift キーを押したまま最大化ボタンにポインターを合わせます。
 # Hide the bar
 look.hide = タブバーを隠す
 # Hide until the pointer comes
@@ -2598,3 +2602,138 @@ cli.usage.titles = tabs list でウィンドウのタイトルも表示
 cli.usage.workspaces-list = 保存済みの作業プロファイル
 # confirms a command that closes something
 cli.usage.yes = 閉じる操作を伴うコマンドの実行を確認
+
+# Settings window.
+# Open settings
+command.settings.open.title = 設定を開く
+# Opens TabSpace settings.
+command.settings.open.about = TabSpace の設定を開きます。
+# preferences configuration customize options
+command.settings.open.words = 環境設定 構成 カスタマイズ オプション
+# General
+preferences.general = 全般
+# Search settings
+preferences.search = 設定を検索
+# Tab bar themes
+themes.title = タブバーのテーマ
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = テーマにポインターを合わせるとプレビューが表示されます。選択すると、個別にテーマを設定していないすべてのグループに適用されます。
+# Follow app
+themes.default = アプリに合わせる
+# Theme editor
+themes.editor = テーマ エディター
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = 変更する色を選択します。コントラストが低い場合は、文字が読みやすくなるように TabSpace が調整します。
+# Gradient start
+themes.start = グラデーションの開始色
+# Gradient middle
+themes.middle = グラデーションの中間色
+# Gradient end
+themes.end = グラデーションの終了色
+# Active tab
+themes.active = アクティブなタブ
+# Tab under the pointer
+themes.hover = ポインターの下のタブ
+# Active text
+themes.text = アクティブなタブの文字
+# Inactive text
+themes.secondary = 非アクティブなタブの文字
+# Accent
+themes.accent = アクセント カラー
+# Save and apply
+themes.apply = 保存して適用
+# Delete theme…
+themes.remove = テーマを削除…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = 既定のタブバーには再びアプリのテーマが適用されます。このテーマのコピーを持つグループには、そのコピーが残ります。
+# Create a theme
+themes.create = テーマを作成
+# Custom theme
+themes.custom = カスタム テーマ
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = 他のテーマと重複しない名前を 40 文字以内で入力してください。
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = このテーマを開けませんでした。8 KB 以下の有効な .tabspace-theme ファイルを選択してください。
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = テーマを保存できませんでした。保存先のフォルダーと拡張子 .tabspace-theme を確認してください。
+# Import a tab bar theme
+themes.import = タブバーのテーマをインポート
+# Export the current tab bar theme
+themes.export = 現在のタブバーのテーマをエクスポート
+# Tab colors
+preferences.colors = タブの色
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = アプリごとにタブの既定の色を選べます。タブに個別の色を設定した場合は、その色が優先されます。
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = アプリを除外すると、そのアプリのウィンドウは現在のグループから外れ、新しいグループにも追加できなくなります。
+# Exclude application
+preferences.exclude.confirm = アプリを除外
+# Advanced
+preferences.advanced = 詳細設定
+# Remember recent commands in the palette
+preferences.recent = コマンドパレットに最近使ったコマンドを保存する
+# About
+preferences.about = バージョン情報
+# Width of vertical bars in logical pixels
+preferences.width = 縦型タブバーの幅（論理ピクセル）
+# Reset tab appearance
+preferences.reset = タブの外観をリセット
+
+# 2 × 2 grid
+menu.split.grid = 2 × 2 のグリッド
+# Pane proportions
+menu.split.ratios = ペインの比率
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = 2 × 2 のグリッドにはタブが 4 つ必要です。
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = 2 × 2 のグリッド、ペイン {place}
+# Custom layouts
+zones.title = カスタム レイアウト
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Shift キーを押したまま最大化ボタンにポインターを合わせると、TabSpace の選択画面に作成したレイアウトが表示されます。
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = 最大化ボタンにポインターを合わせると、TabSpace の選択画面に作成したレイアウトが表示されます。
+# Layout {number}
+zones.number = レイアウト {number}
+# Zone {number}
+zones.cell = ゾーン {number}
+# Edit this layout
+zones.edit = このレイアウトを編集
+# New layout
+zones.add = 新しいレイアウト
+# You can save up to six layouts.
+zones.limit = レイアウトは 6 つまで保存できます。
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = 分割する方向を選び、ゾーン内の分割したい位置をクリックします。Enter キーを押すと、ゾーンが 2 等分されます。ゾーンは 6 つまで作成できます。
+# Split vertically
+zones.vertical = 垂直に分割
+# Split horizontally
+zones.horizontal = 水平に分割
+# Undo last cut
+zones.undo = 直前の分割を元に戻す
+# Start over
+zones.clear = 最初からやり直す
+# Delete layout…
+zones.delete = レイアウトを削除…
+# Delete this layout?
+zones.confirm = このレイアウトを削除しますか？
+# Save layout
+zones.save = レイアウトを保存
+# Try a color on the selected sample tab
+preferences.demo-color = プレビューで選択したタブの色を試す
+# Clear sample colors
+preferences.demo-reset = プレビューの色をクリア
+
+# New group size
+groups.initial-size = 新しいグループのサイズ
+# Keep original window size
+groups.original = 元のウィンドウ サイズを維持
+# Maximized
+groups.maximized = 最大化
+
+# Select all in list (Ctrl+A)
+picker.all = すべて選択 (Ctrl+A)
+# Deselect all
+picker.none = すべて選択解除
+# Selected: {count}
+picker.selected = 選択中：{count}

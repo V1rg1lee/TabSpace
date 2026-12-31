@@ -60,14 +60,14 @@ pub fn density() -> Check {
     let _p = Instance::start();
     order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
     let g = steady()?;
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active: {}", front());
     let home = steady()?.frame;
     let middle = ((there.full.l + there.full.r) / 2, (there.full.t + there.full.b) / 2);
     // Each time, the application takes 60 ms more to follow the density.
     for i in 0..8 {
-        let mut h = Hold::on(steady()?.empty_point());
+        let mut h = Hold::on(steady()?.empty_point()?);
         h.to(middle, 16);
         pause(300);
         keys(&[VK_ESCAPE]);
@@ -127,14 +127,14 @@ pub fn drag_and_switch() -> Check {
         drop(h);
         // Straight to another tab: its window may still be on its way back.
         let now = g.frame;
-        let (x, y) = g.tab_point(1);
-        let (bx, by) = one()?.tab_point(1);
+        let (x, y) = g.tab_point(1)?;
+        let (bx, by) = one()?.tab_point(1)?;
         ensure!((bx, by) == (x, y), "the group should be back at {now:?}, tab at {bx},{by}");
         click(x, y);
         ensure!(until(|| win::foreground() == s.b.win), "round {round}: Beta not active ({})", front());
         ensure!(until(|| s.b.win.visible_rect() == Some(now)), "Beta at {:?}, not {now:?}", s.b.win.visible_rect());
         together()?;
-        let (x, y) = one()?.tab_point(0);
+        let (x, y) = one()?.tab_point(0)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
     }
@@ -179,7 +179,7 @@ pub fn drag_and_change() -> Check {
     ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "Gamma not back");
     order(&format!("select {}", s.a.win.0));
     let g = steady()?;
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
 
@@ -224,7 +224,7 @@ pub fn drag_and_die() -> Check {
     order(&format!("select {}", s.a.win.0));
     let _ = g;
     let g = steady()?;
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
     let mut h = Hold::title_bar(g.frame);
@@ -329,7 +329,7 @@ pub fn drag_maximized() -> Check {
         ensure!(until(|| one().is_ok_and(|g| g.max)), "group not maximized");
         steady()?;
         let g = one()?;
-        let (x, y) = g.tab_point(i);
+        let (x, y) = g.tab_point(i)?;
         click(x, y);
         ensure!(until(|| win::foreground() == w), "tab {i} not active");
         let g = steady()?;
@@ -339,7 +339,7 @@ pub fn drag_maximized() -> Check {
         drop(h);
         let g = together()?;
         ensure!(!g.max && g.frame.t > before.t.min(100), "still maximized: {g:?}");
-        let (x, y) = g.tab_point(0);
+        let (x, y) = g.tab_point(0)?;
         click(x, y);
         ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
         steady()?;
@@ -351,7 +351,7 @@ pub fn drag_maximized() -> Check {
 pub fn drag_by_the_bar() -> Check {
     let s = trio()?;
     let g = one()?;
-    let mut h = Hold::on(g.empty_point());
+    let mut h = Hold::on(g.empty_point()?);
     h.by(90, 70, 14);
     alone(&g, s.a.win)?;
     h.by(-30, 10, 6);
@@ -375,7 +375,7 @@ pub fn docked_and_back() -> Check {
     // SAFETY: class name alive during the call, no window name.
     let announced = || unsafe { !FindWindowW(win::wide("TabSpaceDock").as_ptr(), std::ptr::null()).is_null() };
     let size = |r: Rect| (r.w(), r.h());
-    let mut h = Hold::on(one()?.empty_point());
+    let mut h = Hold::on(one()?.empty_point()?);
     h.to((m.full.l + 900, m.full.t), 16);
     ensure!(until(announced), "the place at the top is not announced");
     h.rest();
@@ -383,7 +383,7 @@ pub fn docked_and_back() -> Check {
     let full = together()?.frame;
     ensure!(!announced(), "the announced place stays on screen");
 
-    let mut h = Hold::on(one()?.empty_point());
+    let mut h = Hold::on(one()?.empty_point()?);
     h.by(-200, 200, 16);
     ensure!(until(|| !s.a.win.zoomed()), "still maximized while dragged");
     keys(&[VK_ESCAPE]);
@@ -393,10 +393,10 @@ pub fn docked_and_back() -> Check {
     ensure!(together()?.frame == full, "maximized elsewhere after Escape");
 
     // With another tab in front, the maximized window is not the one that is dragged.
-    let (x, y) = one()?.tab_point(1);
+    let (x, y) = one()?.tab_point(1)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.b.win), "Beta not active");
-    let mut h = Hold::on(steady()?.empty_point());
+    let mut h = Hold::on(steady()?.empty_point()?);
     h.by(-200, 200, 16);
     alone(&one()?, s.b.win)?;
     keys(&[VK_ESCAPE]);
@@ -404,7 +404,7 @@ pub fn docked_and_back() -> Check {
     drop(h);
     let g = together()?;
     ensure!(g.max && g.frame == full, "Escape with another tab in front: {g:?}");
-    let mut h = Hold::on(g.empty_point());
+    let mut h = Hold::on(g.empty_point()?);
     h.by(-200, 200, 16);
     alone(&one()?, s.b.win)?;
     h.rest();
@@ -416,7 +416,7 @@ pub fn docked_and_back() -> Check {
     let (edge, x) = if shared { ("right", m.full.r - 1) } else { ("left", m.full.l) };
     let side = (x, m.full.t + 500);
     if shared {
-        let mut h = Hold::on(g.empty_point());
+        let mut h = Hold::on(g.empty_point()?);
         h.to((m.full.l, side.1), 16);
         pause(300);
         ensure!(!announced(), "a place is announced on the way to another screen");
@@ -426,7 +426,7 @@ pub fn docked_and_back() -> Check {
         let now = together()?.frame;
         ensure!(now == g.frame, "after Escape on the way to another screen: {now:?} instead of {:?}", g.frame);
     }
-    let mut h = Hold::on(g.empty_point());
+    let mut h = Hold::on(g.empty_point()?);
     h.to(side, 16);
     ensure!(until(announced), "the place on the {edge} is not announced");
     keys(&[VK_ESCAPE]);
@@ -435,14 +435,14 @@ pub fn docked_and_back() -> Check {
     let now = together()?.frame;
     ensure!(now == g.frame && !announced(), "after Escape at the edge: {now:?} instead of {:?}", g.frame);
 
-    let mut h = Hold::on(g.empty_point());
+    let mut h = Hold::on(g.empty_point()?);
     h.to(side, 16);
     h.rest();
     let half = together()?.frame;
     let middle = m.work.l + m.work.w() / 2;
     let (l, r) = if shared { (middle, m.work.r) } else { (m.work.l, middle) };
     ensure!((half.l, half.b, half.r) == (l, m.work.b, r), "not the {edge} half: {half:?}");
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
     let mut h = Hold::title_bar(steady()?.frame);
@@ -464,7 +464,7 @@ pub fn drag_two_groups() -> Check {
     pause(1000);
     let other = groups()[1].clone();
     order(&format!("select {}", s.a.win.0));
-    let (x, y) = one()?.tab_point(0);
+    let (x, y) = one()?.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == s.a.win), "Alpha not active");
     let g = one()?;
@@ -491,7 +491,7 @@ pub fn drag_heavy() -> Check {
     let _p = Instance::start();
     order(&format!("group {} {}", a.win.0, b.win.0));
     let g = steady()?;
-    let (x, y) = g.tab_point(0);
+    let (x, y) = g.tab_point(0)?;
     click(x, y);
     ensure!(until(|| win::foreground() == a.win), "Alpha not active");
     pause(400);
@@ -576,7 +576,7 @@ fn lead_hangs(by_the_bar: bool) -> Check {
     let s = trio()?;
     let g = one()?;
     let others = [s.b.win, s.c.win];
-    let mut h = if by_the_bar { Hold::on(g.empty_point()) } else { Hold::title_bar(g.frame) };
+    let mut h = if by_the_bar { Hold::on(g.empty_point()?) } else { Hold::title_bar(g.frame) };
     h.by(60, 40, 12);
     alone(&g, s.a.win)?;
     // SAFETY: private message of our own test window, without pointer.
@@ -673,7 +673,7 @@ pub fn grab_frozen() -> Check {
     freeze(&s, &g, 12_000)?;
     pause(300);
     let (bar, control) = (g.bar.ok_or("no bar")?, reliability::control());
-    let at = g.empty_point();
+    let at = g.empty_point()?;
     let r = bar.rect().ok_or("no bar")?;
     // SAFETY: mouse messages without pointer, to the windows of the bench's TabSpace.
     let post =

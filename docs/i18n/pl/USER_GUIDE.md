@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Podręcznik użytkownika
 
 Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczytaj [Szybki start](QUICKSTART.md). Jeśli coś pójdzie nie tak, zobacz [Odzyskiwanie](RECOVERY.md).
@@ -8,7 +8,9 @@ Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczy
 | Czynność | Efekt |
 |---|---|
 | **`Ctrl+Alt+P`** | [Paleta poleceń](#polecenia-i-skróty). Wpisz, co chcesz zrobić lub dokąd przejść |
-| Naciśnij `Ctrl+Alt+G` lub kliknij ikonę | Wybór okien do zgrupowania (strzałki, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | Wybór okien do zgrupowania (strzałki, Space, Enter, Escape)  |
+| `Ctrl+A` | Zaznacz wszystkie okna z listy, które można zgrupować, także te widoczne dopiero po przewinięciu. Kliknij okno lub naciśnij Space, aby je odznaczyć. |
+| Kliknij dwukrotnie puste miejsce na pasku kart | Maksymalizuje grupę lub przywraca jej poprzedni rozmiar |
 | Kliknij kartę lub naciśnij `Ctrl+Alt+→` / `Ctrl+Alt+←` | Zmiana karty |
 | Przeciągnij kartę lub naciśnij `Ctrl+Alt+Shift+→` / `←` | Przesunięcie karty na pasku |
 | Upuść kartę na **innym pasku kart** | Przeniesienie do tej grupy |
@@ -112,6 +114,7 @@ Kliknij ikonę prawym przyciskiem myszy lub edytuj plik `state\settings.txt` odc
 | `bar-hide` | `never`, `always` (wskaż cienką linię, aby wyświetlić pasek) | `never` |
 | `bar-width` | Szerokość paska po lewej lub prawej, od 120 do 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

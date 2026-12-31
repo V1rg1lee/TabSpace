@@ -258,6 +258,10 @@ look.cross.active = Na aktivní kartě a pod ukazatelem
 look.cross.hover = Jen pod ukazatelem
 # Never
 look.cross.never = Nikdy
+# Snap layouts on maximize hover
+look.snap-picker = Rozložení po najetí na tlačítko Maximalizovat
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = Pokud chcete použít druhou nabídku rozložení, podržte Shift a pak najeďte ukazatelem na tlačítko Maximalizovat.
 # Hide the bar
 look.hide = Skrývat lištu
 # Hide until the pointer comes
@@ -2672,3 +2676,138 @@ cli.usage.titles = s příkazem tabs list zobrazí i názvy oken
 cli.usage.workspaces-list = uložené pracovní sady
 # confirms a command that closes something
 cli.usage.yes = potvrdí příkaz, který něco zavře
+
+# Settings window.
+# Open settings
+command.settings.open.title = Otevřít nastavení
+# Opens TabSpace settings.
+command.settings.open.about = Otevře nastavení aplikace TabSpace.
+# preferences configuration customize options
+command.settings.open.words = předvolby konfigurace přizpůsobení možnosti
+# General
+preferences.general = Obecné
+# Search settings
+preferences.search = Hledat v nastavení
+# Tab bar themes
+themes.title = Motivy lišty karet
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = Náhled motivu zobrazíte tak, že na něj najedete ukazatelem. Vybraný motiv se použije pro všechny skupiny bez vlastního motivu.
+# Follow app
+themes.default = Podle aplikace
+# Theme editor
+themes.editor = Editor motivů
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = Vyberte barvu, kterou chcete změnit. Pokud je kontrast příliš nízký, TabSpace ho zvýší, aby se text lépe četl.
+# Gradient start
+themes.start = Začátek přechodu
+# Gradient middle
+themes.middle = Střed přechodu
+# Gradient end
+themes.end = Konec přechodu
+# Active tab
+themes.active = Aktivní karta
+# Tab under the pointer
+themes.hover = Karta pod ukazatelem
+# Active text
+themes.text = Text aktivní karty
+# Inactive text
+themes.secondary = Text neaktivních karet
+# Accent
+themes.accent = Barva zvýraznění
+# Save and apply
+themes.apply = Uložit a použít
+# Delete theme…
+themes.remove = Odstranit motiv…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = Výchozí lišta karet znovu převezme motiv aplikace. Skupinám s vlastní kopií motivu tato kopie zůstane.
+# Create a theme
+themes.create = Vytvořit motiv
+# Custom theme
+themes.custom = Vlastní motiv
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = Zvolte dosud nepoužitý název motivu o délce nejvýše 40 znaků.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = Tento motiv se nepodařilo otevřít. Vyberte platný soubor .tabspace-theme o velikosti nejvýše 8 kB.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = Motiv se nepodařilo uložit. Zkontrolujte složku a příponu souboru .tabspace-theme.
+# Import a tab bar theme
+themes.import = Importovat motiv lišty karet
+# Export the current tab bar theme
+themes.export = Exportovat aktuální motiv lišty karet
+# Tab colors
+preferences.colors = Barvy karet
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = Vyberte výchozí barvu karet aplikace. Barva nastavená pro jednotlivou kartu má přednost.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = Když aplikaci vyloučíte, její okna se odeberou ze stávajících skupin a nepůjdou přidat do nových skupin.
+# Exclude application
+preferences.exclude.confirm = Vyloučit aplikaci
+# Advanced
+preferences.advanced = Pokročilé
+# Remember recent commands in the palette
+preferences.recent = Pamatovat si nedávné příkazy v paletě příkazů
+# About
+preferences.about = O aplikaci
+# Width of vertical bars in logical pixels
+preferences.width = Šířka svislých lišt v logických pixelech
+# Reset tab appearance
+preferences.reset = Obnovit výchozí vzhled karet
+
+# 2 × 2 grid
+menu.split.grid = Mřížka 2 × 2
+# Pane proportions
+menu.split.ratios = Poměr velikostí podoken
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = Pro mřížku 2 × 2 potřebujete čtyři karty.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = Mřížka 2 × 2, podokno {place}
+# Custom layouts
+zones.title = Vlastní rozložení
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = Podržte Shift a pak najeďte ukazatelem na tlačítko Maximalizovat. V nabídce TabSpace se zobrazí vaše rozložení.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = Najeďte ukazatelem na tlačítko Maximalizovat. V nabídce TabSpace se zobrazí vaše rozložení.
+# Layout {number}
+zones.number = Rozložení {number}
+# Zone {number}
+zones.cell = Zóna {number}
+# Edit this layout
+zones.edit = Upravit toto rozložení
+# New layout
+zones.add = Nové rozložení
+# You can save up to six layouts.
+zones.limit = Můžete uložit až šest rozložení.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = Vyberte směr a klikněte na místo, kde chcete zónu rozdělit. Klávesou Enter ji rozdělíte na poloviny. Můžete vytvořit až šest zón.
+# Split vertically
+zones.vertical = Rozdělit svisle
+# Split horizontally
+zones.horizontal = Rozdělit vodorovně
+# Undo last cut
+zones.undo = Vrátit poslední rozdělení
+# Start over
+zones.clear = Začít znovu
+# Delete layout…
+zones.delete = Odstranit rozložení…
+# Delete this layout?
+zones.confirm = Odstranit toto rozložení?
+# Save layout
+zones.save = Uložit rozložení
+# Try a color on the selected sample tab
+preferences.demo-color = Vyzkoušet barvu na vybrané kartě v náhledu
+# Clear sample colors
+preferences.demo-reset = Vymazat barvy náhledu
+
+# New group size
+groups.initial-size = Velikost nových skupin
+# Keep original window size
+groups.original = Zachovat původní velikost okna
+# Maximized
+groups.maximized = Maximalizovat
+
+# Select all in list (Ctrl+A)
+picker.all = Vybrat vše (Ctrl+A)
+# Deselect all
+picker.none = Zrušit výběr
+# Selected: {count}
+picker.selected = Vybráno: {count}

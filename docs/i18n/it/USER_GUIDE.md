@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Manuale utente
 
 Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi la [Guida introduttiva](QUICKSTART.md). Se qualcosa va storto vedi [Recupero](RECOVERY.md).
@@ -8,7 +8,9 @@ Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi l
 | Azione | Effetto |
 |---|---|
 | **`Ctrl+Alt+P`** | [Tavolozza dei comandi](#comandi-e-scelte-rapide). Digita cosa vuoi fare o dove vuoi andare |
-| Premi `Ctrl+Alt+G` o fai clic sull'icona | Scegli le finestre da raggruppare con le frecce, Space, Enter ed Escape |
+| `Ctrl+Alt+G` | Scegli le finestre da raggruppare con le frecce, Space, Enter ed Escape  |
+| `Ctrl+A` | Seleziona tutte le finestre raggruppabili nell’elenco, anche quelle visibili solo scorrendo. Fai clic o premi Space per deselezionarne una. |
+| Fai doppio clic su un punto vuoto della barra delle schede | Ingrandisce il gruppo o ne ripristina le dimensioni precedenti |
 | Fai clic su una scheda o premi `Ctrl+Alt+→` / `Ctrl+Alt+←` | Cambi scheda |
 | Trascina una scheda o premi `Ctrl+Alt+Shift+→` / `←` | La sposti lungo la barra |
 | Rilascia una scheda su **un'altra barra** | La sposti in quel gruppo |
@@ -112,6 +114,7 @@ Fai clic con il pulsante destro sull'icona o modifica il file `state\settings.tx
 | `bar-hide` | `never`, `always` (passa con il puntatore sulla linea sottile per vedere la barra) | `never` |
 | `bar-width` | Larghezza delle barre a sinistra o a destra, da 120 a 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

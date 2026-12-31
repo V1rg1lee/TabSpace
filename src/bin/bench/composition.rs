@@ -747,7 +747,7 @@ fn swept(name: &str, wins: &[Win], seam: bool, pid: u32) -> Check {
         let r = g.split.as_ref().and_then(|s| s.dividers.first()?.rect()).ok_or("no separator")?;
         ((r.l + r.r) / 2, (r.t + r.b) / 2 - 60)
     } else {
-        g.empty_point()
+        g.empty_point()?
     };
     let there = || {
         one().is_ok_and(|g| match &g.split {

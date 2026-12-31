@@ -102,7 +102,7 @@ impl App {
         }
         // It looks like the one it comes from, but its name and its color say what that one is.
         let look = Look { tint: None, picture: None, ..self.groups[g].look.clone() };
-        self.regroup(wins, Some(lead), Some(frame), look)
+        self.regroup(wins, Some(lead), groups::InitialFrame::Placed(frame, false), look)
     }
 
     /// Several tabs let go away from any bar: a new group under the pointer, or the whole group if they are all there.
@@ -326,6 +326,11 @@ impl App {
     pub(super) fn restance(&mut self, g: usize) {
         let stance = self.settings.stance(&self.groups[g].look);
         let gr = &mut self.groups[g];
+        if gr.group_close != self.settings.group_close {
+            gr.group_close = self.settings.group_close;
+            gr.drawn = None;
+            gr.hover = None;
+        }
         let old = mem::replace(&mut gr.stance, stance);
         if old == stance {
             return;

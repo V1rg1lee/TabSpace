@@ -77,7 +77,11 @@ impl App {
     /// Hides again the bars that the pointer has left.
     pub(super) fn fold_bars(&mut self) {
         let (x, y) = win::cursor();
-        let busy = self.drag.is_some() || self.menu_open || self.rename.is_some();
+        let busy = self.drag.is_some()
+            || self.menu_open
+            || self.rename.is_some()
+            || self.snap.is_some()
+            || self.native_snap.is_some();
         let mut later = false;
         for g in 0..self.groups.len() {
             if !self.groups[g].out {

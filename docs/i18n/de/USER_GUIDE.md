@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # Benutzerhandbuch
 
 Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen. Für den Einstieg gibt es den [Schnellstart](QUICKSTART.md), bei Problemen die [Anleitung zur Wiederherstellung](RECOVERY.md).
@@ -8,7 +8,9 @@ Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen.
 | Aktion | Wirkung |
 |---|---|
 | **`Ctrl+Alt+P`** | [Befehlspalette](#befehle-und-tastenkombinationen) öffnen und Aktion oder Ziel eingeben |
-| `Ctrl+Alt+G` oder Klick auf das Symbol | Fenster zum Gruppieren auswählen (Pfeiltasten, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | Fenster zum Gruppieren auswählen (Pfeiltasten, Space, Enter, Escape)  |
+| `Ctrl+A` | Im Auswahlfenster alle gruppierbaren Fenster der Liste auswählen, auch außerhalb des sichtbaren Bereichs. Mit einem Klick oder Space einzelne Fenster abwählen. |
+| Auf eine freie Stelle der Tableiste doppelklicken | Gruppe maximieren oder vorherige Größe wiederherstellen |
 | Auf einen Tab klicken, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Tab wechseln |
 | Tab ziehen, `Ctrl+Alt+Shift+→` / `←` | Tab innerhalb der Tableiste verschieben |
 | Tab auf **anderer Tableiste** ablegen | Tab in diese Gruppe verschieben |
@@ -112,6 +114,7 @@ Klicken Sie mit der rechten Maustaste auf das Symbol oder bearbeiten Sie `state\
 | `bar-hide` | `never`, `always` (zum Einblenden der Tableiste mit der Maus auf die dünne Linie zeigen) | `never` |
 | `bar-width` | Breite der Tableiste links oder rechts, 120 bis 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

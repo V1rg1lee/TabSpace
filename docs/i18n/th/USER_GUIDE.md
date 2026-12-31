@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # คู่มือผู้ใช้
 
 รวมวิธีใช้เมาส์ แป้นพิมพ์ และการตั้งค่า หากเพิ่งเริ่มใช้ ให้อ่าน [เริ่มใช้งานอย่างรวดเร็ว](QUICKSTART.md) หากมีปัญหา ดู [การกู้คืน](RECOVERY.md)
@@ -10,7 +10,9 @@
 | การกระทำ | ผลที่ได้ |
 |---|---|
 | **`Ctrl+Alt+P`** | เปิด [ชุดคำสั่ง](#คำสั่งและแป้นพิมพ์ลัด) พิมพ์สิ่งที่ต้องการทำหรือตำแหน่งที่ต้องการไป |
-| `Ctrl+Alt+G` หรือคลิกไอคอน | เลือกหน้าต่างที่จะรวมกลุ่ม (แป้นลูกศร Space, Enter, Escape) |
+| `Ctrl+Alt+G` | เลือกหน้าต่างที่จะรวมกลุ่ม (แป้นลูกศร Space, Enter, Escape)  |
+| `Ctrl+A` | เลือกหน้าต่างทั้งหมดในรายการที่จัดกลุ่มได้ รวมถึงหน้าต่างที่ต้องเลื่อนดู คลิกหรือกด Space เพื่อยกเลิกการเลือกทีละหน้าต่าง |
+| ดับเบิลคลิกที่ว่างบนแถบแท็บ | ขยายกลุ่มให้ใหญ่สุดหรือคืนค่าขนาดเดิม |
 | คลิกแท็บ หรือกด `Ctrl+Alt+→` / `Ctrl+Alt+←` | สลับแท็บ |
 | ลากแท็บ หรือกด `Ctrl+Alt+Shift+→` / `←` | ย้ายแท็บภายในแถบ |
 | วางแท็บบน **อีกแถบหนึ่ง** | ย้ายแท็บเข้ากลุ่มนั้น |
@@ -116,6 +118,7 @@ TabSpace จะสร้าง เปลี่ยนชื่อ หรือส
 | `bar-hide` | `never`, `always` เมื่อชี้ที่เส้นบาง ๆ แถบจะปรากฏ | `never` |
 | `bar-width` | ความกว้างของแถบด้านซ้ายหรือขวา ตั้งแต่ 120 ถึง 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

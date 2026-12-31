@@ -6,16 +6,165 @@ use super::*;
 /// Requests to a window that is maximized again and again, about one second apart.
 const MOST_TRIES: u8 = 20;
 
+/// DWM may still report the previous window placement after foreground and
+/// even after a successful verification. Never extend this interval on a move.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct Activation {
+    win: Win,
+    since: Instant,
+    arranged: bool,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum Response {
+    Follow,
+    Wait,
+    Verify,
+}
+
+/// A maximize or restore may briefly put another member in front.
+#[derive(Debug)]
+pub(super) struct ZoomFocus {
+    tab: Win,
+    since: Instant,
+    retried: bool,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum FocusDecision {
+    Follow,
+    Ignore,
+    Refocus,
+}
+
+impl ZoomFocus {
+    fn decide(&mut self, now: Instant, active: Win, event: Win, front: Win, user_input: bool) -> FocusDecision {
+        if active != self.tab || now.duration_since(self.since) >= STALE || event == active {
+            return FocusDecision::Follow;
+        }
+        // Never take focus back from another application on a late notification.
+        if event != front {
+            return FocusDecision::Ignore;
+        }
+        if user_input {
+            return FocusDecision::Follow;
+        }
+        // Duplicate notifications can arrive before SetForegroundWindow takes effect.
+        // Verification will accept the actual foreground when the original deadline expires.
+        if self.retried {
+            return FocusDecision::Ignore;
+        }
+        self.retried = true;
+        FocusDecision::Refocus
+    }
+}
+
+fn native_owner(max: Option<Maximized>, w: Win) -> bool {
+    max.and_then(|m| m.owner) == Some(w)
+}
+
+#[test]
+fn only_the_native_owner_is_expected_to_be_zoomed() {
+    let normal = Rect::new(50, 80, 900, 760);
+    let state = Some(Maximized { before: normal, owner: Some(Win(1)) });
+    for tab in [Win(1), Win(2), Win(3), Win(1)] {
+        assert_eq!(native_owner(state, tab), tab == Win(1));
+        assert!(!native_owner(Some(Maximized { before: normal, owner: None }), tab));
+    }
+}
+impl Activation {
+    fn response(self, now: Instant, slot: Rect, reported: Rect, verifying: bool, native_change: bool) -> Response {
+        if native_change || now.duration_since(self.since) >= STALE * 2 {
+            Response::Follow
+        } else if verifying || reported.close_to(slot, 1) {
+            Response::Wait
+        } else {
+            Response::Verify
+        }
+    }
+}
+impl Group {
+    pub(super) fn remember_zoom_focus(&mut self) {
+        self.zoom_focus = Some(ZoomFocus { tab: self.tabs.active(), since: Instant::now(), retried: false });
+    }
+
+    pub(super) fn keep_zoom_focus(&mut self, event: Win) -> bool {
+        let Some(guard) = &mut self.zoom_focus else { return false };
+        let active = self.tabs.active();
+        if guard.tab != active || guard.since.elapsed() >= STALE || self.minimized || self.away {
+            self.zoom_focus = None;
+            return false;
+        }
+        if event == active || self.tabs.position(event).is_none() {
+            return false;
+        }
+        let front = win::foreground();
+        let held = crate::platform::keyboard::held_now();
+        // Leave dialogs, pane clicks and native task switching alone.
+        let input = front != event || win::mouse_held() || held.alt || held.win;
+        match guard.decide(Instant::now(), active, event, root_owner(front), input) {
+            FocusDecision::Ignore => true,
+            FocusDecision::Refocus if !active.minimized() && !active.hung() && active.activate() => true,
+            _ => {
+                self.zoom_focus = None;
+                false
+            }
+        }
+    }
+
+    pub(super) fn protect_activation(&mut self) {
+        self.zoom_focus = None;
+        let win = self.tabs.active();
+        self.activation = Some(Activation { win, since: Instant::now(), arranged: win.arranged() });
+        self.tries = 0;
+    }
+}
+
 impl App {
+    /// Keep the current slot, not a second copy of the frame: a split or a
+    /// custom snap may have been applied since the tab was selected.
+    fn activation_owns_frame(&mut self, g: usize, v: Rect) -> bool {
+        let gr = &self.groups[g];
+        let Some(a) = gr.activation else { return false };
+        let active = gr.tabs.active();
+        if a.since.elapsed() >= STALE * 2
+            || active != a.win
+            || gr.interactive
+            || gr.landing.is_some()
+            || gr.parked.is_some()
+        {
+            self.groups[g].activation = None;
+            return false;
+        }
+        let owner = native_owner(gr.maximized, active);
+        // Keep native maximize/restore and Windows snap transitions authoritative.
+        let changed = active.zoomed() != owner || (!a.arranged && active.arranged()) || win::windows_key_down();
+        match a.response(Instant::now(), gr.slot(active), v, gr.settling, changed) {
+            Response::Follow => {
+                self.groups[g].activation = None;
+                false
+            }
+            Response::Wait => true,
+            Response::Verify => {
+                if !self.reg.rigid(active) {
+                    self.arm(g, Timer::Verify, SETTLE_MS);
+                }
+                true
+            }
+        }
+    }
+
     // --- Placement ---------------------------------------------------------------------------
 
     pub(super) fn select(&mut self, g: usize, w: Win) {
+        self.groups[g].zoom_focus = None;
         if self.groups[g].away {
             // The user follows the group to its Space.
             self.reveal(w);
         }
         let before = self.groups[g].tabs.active();
-        if self.groups[g].activate(w) || win::foreground() != w {
+        let switched = self.groups[g].activate(w);
+        if switched || win::foreground() != w {
             self.pending = Some((w, Instant::now()));
         }
         self.fit_active(g);
@@ -36,6 +185,9 @@ impl App {
             // refuses, the bar must not announce a tab that is not shown.
             self.pending = None;
             self.groups[g].activate(before);
+        }
+        if switched {
+            self.arm(g, Timer::Verify, SETTLE_MS);
         }
         self.refresh(g);
     }
@@ -73,7 +225,15 @@ impl App {
 
     /// End of a drag: the inactive windows come back under the active one.
     pub(super) fn drop_group(&mut self, g: usize) {
-        self.groups[g].interactive = false;
+        let gr = &mut self.groups[g];
+        if gr.interactive && (gr.frame.w() < gr.settled.w() || gr.frame.h() < gr.settled.h()) {
+            // Retry resizable background windows once per shrink, never on a placement echo.
+            gr.tries = 0;
+            for &w in gr.tabs.items().iter().filter(|&&w| !gr.shows(w)) {
+                self.reg.retry_resize(w);
+            }
+        }
+        gr.interactive = false;
         self.follow(g);
         self.end_movement(g);
         self.settle(g);
@@ -194,7 +354,7 @@ impl App {
         if gr.minimized {
             return;
         }
-        if active.zoomed() && max.is_none() {
+        if active.zoomed() && !native_owner(max, active) {
             gr.unzooming = Some(active);
         }
         let lead = gr.parked.take();
@@ -214,7 +374,7 @@ impl App {
                 continue;
             }
             // Only the window that maximized the group may stay so.
-            if w.zoomed() && (max.and_then(|m| m.owner) != Some(w) || gr.unzooming == Some(w)) {
+            if w.zoomed() && (!native_owner(max, w) || gr.unzooming == Some(w)) {
                 self.reg.unzoom(w);
                 continue;
             }
@@ -255,6 +415,9 @@ impl App {
             return;
         }
         if self.still_unzooming(g, active) {
+            return;
+        }
+        if self.activation_owns_frame(g, v) {
             return;
         }
         if let Some((w, h)) = self.groups[g].regains.take().filter(|&s| s != (v.w(), v.h())) {
@@ -362,6 +525,9 @@ impl App {
             return self.arm(g, Timer::Settle, SETTLE_MS);
         }
         let Some(v) = active.visible_rect() else { return };
+        if self.activation_owns_frame(g, v) {
+            return;
+        }
         if self.outgrew(g, v) {
             return;
         }
@@ -423,8 +589,10 @@ impl App {
 
     /// Checks the result once: some applications refuse a size or react to the DPI.
     pub(super) fn verify(&mut self, g: usize) {
+        let gid = self.groups[g].id;
         self.sweep();
-        let Some(gr) = self.groups.get_mut(g) else { return };
+        let Some(g) = self.index(gid) else { return };
+        let gr = &mut self.groups[g];
         gr.settling = false;
         if gr.minimized {
             return self.finish_minimizing(g);
@@ -455,8 +623,16 @@ impl App {
         }
         // The real foreground is the authority if an event was lost.
         let front = root_owner(win::foreground());
-        if gr.activate(front) {
+        // A placement check can run before the asynchronous foreground request completes.
+        if self.pending.is_some_and(|(next, at)| next == lead && front != lead && at.elapsed() < STALE) {
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        }
+        let refocused = gr.keep_zoom_focus(front);
+        if refocused {
+            self.arm(g, Timer::Verify, SETTLE_MS);
+        } else if gr.activate(front) {
             self.pending = None;
+            self.fit_active(g);
         }
         let gr = &self.groups[g];
         let frame = gr.frame;
@@ -564,6 +740,9 @@ impl App {
     pub(super) fn on_display(&mut self) {
         self.diary.note("screens changed");
         for g in 0..self.groups.len() {
+            // Windows is repositioning the windows independently. A recent tab
+            // activation must not put the active window back on the old screen.
+            self.groups[g].activation = None;
             self.arm(g, Timer::Display, DISPLAY_MS);
         }
     }
@@ -618,6 +797,9 @@ impl App {
             x if x == Shared::Space as usize => return self.check_spaces(),
             x if x == Shared::Front as usize => return self.check_front(),
             x if x == Shared::Overview as usize => return self.refresh_overview(),
+            x if x == Shared::Snap as usize => return self.snap_timer(),
+            x if x == Shared::Exchange as usize => return self.advance_exchange(),
+            x if x == Shared::Slide as usize => return self.advance_slide(),
             x if x == Shared::Frame as usize => return self.animate_overview(),
             x if x == Shared::Spring as usize => return self.overview_spring(),
             x if x == Shared::Restore as usize => return self.step_restoration(),
@@ -651,6 +833,46 @@ impl App {
                 self.groups[g].following = false;
                 self.align(g);
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn zoom_preserves_the_tab_without_fighting_user_selection() {
+        use FocusDecision::*;
+        let start = Instant::now();
+        let (a, b, outside) = (Win(1), Win(2), Win(3));
+        for (tab, other) in [(a, b), (b, a)] {
+            let mut guard = ZoomFocus { tab, since: start, retried: false };
+            assert_eq!(guard.decide(start, tab, other, outside, false), Ignore);
+            assert_eq!(guard.decide(start, tab, other, tab, false), Ignore);
+            assert_eq!(guard.decide(start, tab, tab, tab, false), Follow);
+            assert_eq!(guard.decide(start, tab, other, other, true), Follow);
+            assert_eq!(guard.decide(start, other, tab, tab, false), Follow);
+            assert_eq!(guard.decide(start + STALE, tab, other, other, false), Follow);
+            assert_eq!(guard.decide(start, tab, other, other, false), Refocus);
+            assert_eq!(guard.decide(start, tab, other, other, false), Ignore);
+            assert_eq!(guard.decide(start, tab, other, other, true), Follow);
+            assert_eq!(guard.decide(start + STALE, tab, other, other, false), Follow);
+        }
+    }
+
+    #[test]
+    fn activation_rechecks_old_bounds_even_after_the_first_success() {
+        let since = Instant::now();
+        let a = Activation { win: Win(1), since, arranged: false };
+        let old = Rect::new(40, 70, 840, 650);
+        // Hand-stretched window, second pane, negative-coordinate custom zone.
+        for slot in [Rect::new(0, 34, 1920, 1040), Rect::new(961, 34, 1920, 1040), Rect::new(-1880, 52, -920, 1000)] {
+            assert_eq!(a.response(since, slot, old, true, false), Response::Wait);
+            assert_eq!(a.response(since, slot, slot, false, false), Response::Wait);
+            assert_eq!(a.response(since + STALE, slot, old, false, false), Response::Verify);
+            assert_eq!(a.response(since + STALE, slot, slot.offset(1, 0), false, false), Response::Wait);
+            assert_eq!(a.response(since + STALE * 2, slot, old, false, false), Response::Follow);
+            assert_eq!(a.response(since, slot, old, true, true), Response::Follow);
         }
     }
 }

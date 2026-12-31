@@ -227,6 +227,13 @@ const TAB_ACTIVE: i32 = 120;
 /// Pinned tab in a row.
 const TAB_PINNED: i32 = 40;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Caption {
+    Minimize,
+    Maximize,
+    Close,
+}
+
 /// Places of everything in a bar.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct BarLayout {
@@ -244,6 +251,7 @@ pub struct BarLayout {
     /// Button that lists all the tabs, if some are not shown.
     pub more: Option<Rect>,
     pub plus: Rect,
+    pub caption: Vec<(Caption, Rect)>,
 }
 
 impl BarLayout {
@@ -340,6 +348,56 @@ impl Contents {
         layout
     }
 
+    /// Reserve the caption before allocating tab widths. A narrow icon column stacks the buttons.
+    pub fn group_layout(self, bar: Rect, dpi: u32, close: bool) -> BarLayout {
+        self.group_layout_for(bar, dpi, close, Direction::Ltr)
+    }
+    pub fn group_layout_for(mut self, bar: Rect, dpi: u32, close: bool, dir: Direction) -> BarLayout {
+        let s = |v| scale(v, dpi);
+        let count = if close { 3 } else { 2 };
+        let stack = self.vertical && bar.w() < count * s(30);
+        let mut body = bar;
+        let mut caption = Vec::new();
+        // Keep the name editable and leave a full icon and the overflow button beside it.
+        let name_room = self.name.unwrap_or(0).min(s(52));
+        let minimum = s(188);
+        let width = if self.vertical {
+            (bar.w() / count).min(s(42))
+        } else {
+            ((bar.w() - minimum - name_room) / count).min(s(46))
+        };
+        let height = if self.vertical { s(30) } else { bar.h() };
+        if self.vertical {
+            body.t += if stack { count * height } else { height };
+            if bar.b - body.t < s(152) {
+                return self.layout_for(bar, dpi, dir);
+            }
+        } else {
+            if width < s(24) {
+                return self.layout_for(bar, dpi, dir);
+            }
+            body.r -= count * width;
+            body = dir.place(bar, body);
+            self.name = self.name.map(|w| w.min(body.w() - minimum));
+        }
+        for (i, key) in
+            [Caption::Minimize, Caption::Maximize, Caption::Close].into_iter().take(count as usize).enumerate()
+        {
+            let i = i as i32;
+            let r = if stack {
+                let t = bar.t + (count - 1 - i) * height;
+                Rect { t, b: t + height, ..bar }
+            } else {
+                let l = bar.r - (count - i) * width;
+                Rect::new(l, bar.t, l + width, bar.t + height)
+            };
+            caption.push((key, dir.place(bar, r)));
+        }
+        let mut layout = self.layout_for(body, dpi, dir);
+        layout.caption = caption;
+        layout
+    }
+
     fn row(self, bar: Rect, dpi: u32) -> BarLayout {
         let s = |v| scale(v, dpi);
         let start = bar.l + s(6);
@@ -396,6 +454,7 @@ impl Contents {
         let more = more.then(|| Rect::new(after, bar.t, after + s(36), bar.b));
         let after = more.map_or(after, |m| m.r);
         BarLayout {
+            caption: Vec::new(),
             reflected: None,
             vertical: false,
             name,
@@ -431,7 +490,17 @@ impl Contents {
         let after = from + shown as i32 * row;
         let more = (shown < self.count).then(|| line(after, s(28)));
         let after = more.map_or(after, |m| m.b);
-        BarLayout { reflected: None, vertical: true, name, first, tabs, fixed, more, plus: line(after, s(36)) }
+        BarLayout {
+            caption: Vec::new(),
+            reflected: None,
+            vertical: true,
+            name,
+            first,
+            tabs,
+            fixed,
+            more,
+            plus: line(after, s(36)),
+        }
     }
 }
 
@@ -449,6 +518,39 @@ mod tests {
     fn plain(count: usize, active: usize, first: usize, name: Option<i32>) -> Contents {
         Contents { count, pinned: 0, active, first, name, vertical: false, size: BarSize::Normal }
     }
+    #[test]
+    fn caption_keeps_tabs_and_buttons_separate() {
+        for dpi in [96, 120, 144, 192] {
+            let s = |v| scale(v, dpi);
+            for close in [true, false] {
+                for dir in [Direction::Ltr, Direction::Rtl] {
+                    for (w, h, vertical) in [(320, 36, false), (960, 36, false), (44, 500, true), (180, 600, true)] {
+                        let c = Contents { vertical, pinned: 2, ..plain(10, 4, 0, Some(s(78))) };
+                        let b = Rect::new(0, 0, s(w), s(h));
+                        let l = c.group_layout_for(b, dpi, close, dir);
+                        assert!(l.name.is_some());
+                        assert_eq!(l.caption.len(), if close { 3 } else { 2 });
+                        assert_eq!(l.caption.iter().any(|(key, _)| *key == Caption::Close), close);
+                        for (i, &(_, r)) in l.caption.iter().enumerate() {
+                            assert!(b.covers(r));
+                            for p in l
+                                .tabs
+                                .iter()
+                                .map(|t| t.1)
+                                .chain(l.name)
+                                .chain(l.more)
+                                .chain([l.plus])
+                                .chain(l.caption[..i].iter().map(|a| a.1))
+                            {
+                                assert!(p.r <= r.l || p.l >= r.r || p.b <= r.t || p.t >= r.b);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     #[test]
     fn physical_tab_commands_follow_the_visible_order_only_in_rows() {
         for side in SIDES {

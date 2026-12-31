@@ -1,6 +1,7 @@
 //! Settings: a `key = value` text file, readable and editable by hand.
 
 use crate::model::bar::{BarSize, Hiding, Side, Stance};
+use crate::model::bar_theme::{BarTheme, PRESETS, SavedTheme};
 use crate::model::command::{ALL, Arg, Call, Command, Id};
 use crate::model::input::{Binding, Held, Kind, Quiet, Trigger};
 use crate::model::look::{HIDINGS, Look, SIDES, SIZES, Tint, name_of as name, named};
@@ -156,6 +157,8 @@ impl Default for Inputs {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Settings {
     pub theme: ThemeChoice,
+    pub palette: Option<BarTheme>,
+    pub saved_themes: Vec<SavedTheme>,
     pub bar: BarSize,
     /// Where the bars stand, unless their group says otherwise.
     pub side: Side,
@@ -163,6 +166,10 @@ pub struct Settings {
     /// Width of the bars on the sides, in logical pixels.
     pub column: i32,
     pub close_button: CloseButton,
+    pub group_close: bool,
+    pub native_snap: bool,
+    pub maximize_new: bool,
+    pub layouts: Vec<super::zones::Layout>,
     pub regroup: Regroup,
     pub hotkeys: bool,
     /// Shortcuts of the commands that have a line of their own, in the order of [`ALL`].
@@ -217,11 +224,17 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             theme: ThemeChoice::default(),
+            palette: None,
+            saved_themes: Vec::new(),
             bar: BarSize::default(),
             side: Side::default(),
             hiding: Hiding::default(),
             column: 200,
             close_button: CloseButton::default(),
+            group_close: true,
+            native_snap: true,
+            maximize_new: false,
+            layouts: Vec::new(),
             regroup: Regroup::default(),
             hotkeys: true,
             shortcuts: keyed().map(|(c, _)| (c.id, Shortcut::parse(c.shortcut))).collect(),
@@ -255,7 +268,7 @@ fn keyed() -> impl Iterator<Item = (&'static Command, &'static str)> {
 }
 
 /// Name of an executable in lower case, from a full path or a simple name.
-fn exe_name(path: &str) -> String {
+pub(crate) fn exe_name(path: &str) -> String {
     path.rsplit(['\\', '/']).next().unwrap_or(path).trim().to_lowercase()
 }
 
@@ -271,6 +284,8 @@ const AIMED: [(&str, Aimed); 3] =
     [("pointer", Aimed::Pointer), ("active-window", Aimed::Active), ("main", Aimed::Main)];
 const TAKEN: [(&str, bool); 2] = [("all", true), ("chosen", false)];
 const SCREENS_USED: [(&str, Screens); 2] = [("all", Screens::All), ("main", Screens::Main)];
+const GROUP_SIZES: [(&str, bool); 2] = [("original", false), ("maximized", true)];
+const SNAP_PICKERS: [(&str, bool); 2] = [("windows", true), ("tabspace", false)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
 const REACH: [(&str, bool); 2] = [("all", true), ("current", false)];
 /// Commands that came with a shortcut after 0.5.1, when files were already written.
@@ -313,6 +328,11 @@ fn take<T>(new: Option<T>, into: &mut T) -> bool {
 }
 
 impl Settings {
+    /// Shift temporarily switches to the other picker without changing the saved preference.
+    pub fn use_native_snap(&self, shift: bool) -> bool {
+        self.native_snap != shift
+    }
+
     pub fn parse(text: &str) -> Self {
         let mut s = Self::default();
         let mut said: Vec<Id> = Vec::new();
@@ -340,6 +360,19 @@ impl Settings {
                     s.column = width.unwrap_or(s.column);
                     width.is_some()
                 }
+                "group-close-button" => read(&SWITCH, word, &mut s.group_close),
+                "saved-theme" => value.split_once(' ').is_some_and(|(rgb, name)| {
+                    let Some(palette) = BarTheme::parse(rgb) else {
+                        return false;
+                    };
+                    s.add_theme(SavedTheme { name: name.into(), palette })
+                }),
+                "bar-theme" => BarTheme::parse(word).map(|p| s.palette = Some(p)).is_some(),
+                "snap-layout" if s.layouts.len() < super::zones::MAX_LAYOUTS => {
+                    super::zones::Layout::parse(word).map(|layout| s.layouts.push(layout)).is_some()
+                }
+                "new-group-size" => read(&GROUP_SIZES, word, &mut s.maximize_new),
+                "snap-picker" => read(&SNAP_PICKERS, word, &mut s.native_snap),
                 "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
                 "tab-keys" => {
                     let keys = Shortcut::parse(&format!("{word}+1"));
@@ -348,7 +381,7 @@ impl Settings {
                     }
                     keys.is_some() || word == "none"
                 }
-                "color" => match value.rsplit_once(' ').map(|(app, t)| (app, named(&Tint::ALL, &t.to_lowercase()))) {
+                "color" => match value.rsplit_once(' ').map(|(app, t)| (app, Tint::parse(&t.to_lowercase()))) {
                     Some((app, Some(t))) => {
                         s.set_app_tint(app, Some(t));
                         true
@@ -428,6 +461,9 @@ impl Settings {
              # bar-hide: never, always. Hidden, a bar leaves a thin line that shows it under the pointer\nbar-hide = {}\n\
              # bar-width of the bars on the left or on the right, from 120 to 400\nbar-width = {}\n\
              # close-button on the tabs: active (and under the pointer), hover, never\nclose-button = {}\n\
+             group-close-button = {}\n\
+             # new-group-size: original, maximized\nnew-group-size = {}\n\
+             # snap-picker on maximize hover: windows, tabspace\nsnap-picker = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\
              # wrap: the first tab comes after the last one\nwrap = {}\n\
@@ -470,6 +506,9 @@ impl Settings {
             name(&HIDINGS, &self.hiding),
             self.column,
             name(&CLOSE_BUTTONS, &self.close_button),
+            name(&SWITCH, &self.group_close),
+            name(&GROUP_SIZES, &self.maximize_new),
+            name(&SNAP_PICKERS, &self.native_snap),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
             name(&ENDS, &self.ends),
@@ -498,6 +537,15 @@ impl Settings {
             name(&AIMED, &self.screens.aimed),
             name(&SWITCH, &self.screens.go_back),
         );
+        for layout in &self.layouts {
+            t += &format!("snap-layout = {}\n", layout.word());
+        }
+        for theme in &self.saved_themes {
+            t += &format!("saved-theme = {} {}\n", theme.palette.word(), theme.name);
+        }
+        if let Some(p) = self.palette {
+            t += &format!("bar-theme = {}\n", p.word());
+        }
         for b in &self.bindings {
             t += &format!("bind = {b}\n");
         }
@@ -511,7 +559,7 @@ impl Settings {
             t += &format!("quiet = {q}\n");
         }
         for (app, tint) in &self.tints {
-            t += &format!("color = {app} {}\n", name(&Tint::ALL, tint));
+            t += &format!("color = {app} {}\n", tint.word());
         }
         for e in &self.excluded {
             t += &format!("exclude = {e}\n");
@@ -640,6 +688,24 @@ impl Settings {
         self.tab_keys.map(|k| Shortcut { key: k.key + n - 1, ..k })
     }
 
+    pub fn themes(&self) -> impl Iterator<Item = (&str, BarTheme)> {
+        PRESETS.into_iter().chain(self.saved_themes.iter().map(|t| (t.name.as_str(), t.palette)))
+    }
+
+    pub fn add_theme(&mut self, theme: SavedTheme) -> bool {
+        if !SavedTheme::valid_name(&theme.name)
+            || self.themes().any(|(name, p)| p == theme.palette || name.to_lowercase() == theme.name.to_lowercase())
+        {
+            return false;
+        }
+        self.saved_themes.push(theme);
+        true
+    }
+
+    pub fn bar_theme(&self, look: &Look) -> Option<BarTheme> {
+        look.palette.or(self.palette)
+    }
+
     /// How the bar of a group with this look stands.
     pub fn stance(&self, look: &Look) -> Stance {
         Stance {
@@ -650,6 +716,9 @@ impl Settings {
         }
     }
 
+    pub fn colored_apps(&self) -> impl Iterator<Item = &str> {
+        self.tints.iter().map(|(app, _)| app.as_str())
+    }
     pub fn app_tint(&self, path: &str) -> Option<Tint> {
         if self.tints.is_empty() {
             return None;
@@ -789,9 +858,75 @@ mod tests {
         let mut s = Settings::parse("color = My App.exe blue\ncolor = a.exe pink\ncolor = b.exe mauve\n");
         assert_eq!((s.app_tint(r"C:\x\MY APP.exe"), s.app_tint("b.exe")), (Some(Tint::Blue), None));
         s.set_app_tint("a.exe", Some(Tint::Red));
+        s.set_app_tint("custom.exe", Some(Tint::Custom(0x00bcde)));
         assert_eq!(Settings::parse(&s.to_text()), s);
         s.set_app_tint("a.exe", None);
         assert_eq!(s.app_tint("a.exe"), None);
+    }
+
+    #[test]
+    fn saved_themes_preserve_names_without_overwriting_existing_colors() {
+        let mut s = Settings::default();
+        let mut theme = SavedTheme { name: "Nuit = 星".into(), palette: PRESETS[1].1 };
+        assert!(!s.add_theme(theme.clone()));
+        theme.palette.0[7] = 0x123456;
+        assert!(s.add_theme(theme.clone()));
+        theme.palette.0[7] = 0x654321;
+        assert!(!s.add_theme(theme));
+        assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+
+    #[test]
+    fn group_theme_overrides_the_global_palette() {
+        let themes = crate::model::bar_theme::PRESETS;
+        let mut settings = Settings::default();
+        let mut look = Look::default();
+        assert_eq!(settings.bar_theme(&look), None);
+        settings.palette = Some(themes[0].1);
+        assert_eq!(Settings::parse(&settings.to_text()), settings);
+        assert_eq!(settings.bar_theme(&look), settings.palette);
+        look.palette = Some(themes[1].1);
+        assert_eq!(settings.bar_theme(&look), look.palette);
+    }
+
+    #[test]
+    fn snap_layouts_round_trip() {
+        let s = Settings::parse("snap-layout = 0:x:18 1:y:30\nsnap-layout = 0:y:48");
+        assert_eq!(s.layouts.len(), 2);
+        assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+    #[test]
+    fn group_size_and_custom_maximize_shortcut_round_trip() {
+        assert!(!Settings::parse("").maximize_new);
+        assert!(!Settings::parse("new-group-size = unknown").maximize_new);
+        for (word, maximize) in GROUP_SIZES {
+            let settings =
+                Settings::parse(&format!("new-group-size = {word}\nbind = Ctrl+Alt+F9 windows.toggle-maximized\n"));
+            assert_eq!(settings.maximize_new, maximize);
+            assert!(settings.shortcut(Id::MaximizeGroup).is_some());
+            assert_eq!(Settings::parse(&settings.to_text()), settings);
+        }
+    }
+
+    #[test]
+    fn shift_reverses_the_saved_snap_picker() {
+        assert!(Settings::parse("").native_snap);
+        assert!(Settings::parse("snap-picker = unknown").native_snap);
+        for (word, native) in SNAP_PICKERS {
+            let settings = Settings::parse(&format!("snap-picker = {word}"));
+            assert_eq!(settings.use_native_snap(false), native);
+            assert_eq!(settings.use_native_snap(true), !native);
+            assert_eq!(Settings::parse(&settings.to_text()), settings);
+        }
+    }
+
+    #[test]
+    fn group_cross_is_independent_of_tab_crosses() {
+        assert!(Settings::parse("close-button = never").group_close);
+        let settings = Settings::parse("group-close-button = no");
+        assert!(!settings.group_close);
+        assert_eq!(settings.close_button, CloseButton::Active);
+        assert_eq!(Settings::parse(&settings.to_text()), settings);
     }
 
     #[test]

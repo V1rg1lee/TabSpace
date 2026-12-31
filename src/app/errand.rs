@@ -171,7 +171,7 @@ impl App {
             },
             Goal::With(host) if host != w && host.exists() && self.group_of(host).is_none() => {
                 let frame = host.visible_rect().filter(|_| !host.zoomed() && !host.minimized());
-                self.regroup(&[host, w], Some(host), frame, Look::default());
+                self.regroup(&[host, w], Some(host), groups::InitialFrame::New(frame), Look::default());
             }
             _ if grouped.is_some() => self.part(w, Why::Detached),
             _ if self.reg.get(w).is_some() => self.release(w),

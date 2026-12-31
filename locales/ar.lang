@@ -279,6 +279,10 @@ look.cross.active = على علامة التبويب النشطة وعند تم�
 look.cross.hover = عند تمرير المؤشر فقط
 # Never
 look.cross.never = أبدًا
+# Snap layouts on maximize hover
+look.snap-picker = تخطيطات المحاذاة عند تمرير المؤشر فوق زر التكبير
+# Hold Shift before hovering over the maximize button to use the other picker.
+look.snap-picker.help = لاستخدام قائمة التخطيطات الأخرى، اضغط باستمرار على Shift ثم مرّر المؤشر فوق زر التكبير.
 # Hide the bar
 look.hide = إخفاء الشريط
 # Hide until the pointer comes
@@ -2783,3 +2787,138 @@ cli.usage.titles = تضمين عناوين النوافذ أيضًا عند اس
 cli.usage.workspaces-list = بيئات العمل المحفوظة
 # confirms a command that closes something
 cli.usage.yes = تأكيد أمر يؤدي إلى الإغلاق
+
+# Settings window.
+# Open settings
+command.settings.open.title = فتح الإعدادات
+# Opens TabSpace settings.
+command.settings.open.about = يفتح إعدادات TabSpace.
+# preferences configuration customize options
+command.settings.open.words = تفضيلات تكوين تخصيص خيارات
+# General
+preferences.general = عام
+# Search settings
+preferences.search = البحث في الإعدادات
+# Tab bar themes
+themes.title = نُسق شريط علامات التبويب
+# Hover over a theme to preview it. Select it to apply it to all groups without their own theme.
+themes.help = مرّر المؤشر فوق نسق لمعاينته. اختره لتطبيقه على كل المجموعات التي ليس لها نسق خاص بها.
+# Follow app
+themes.default = مثل التطبيق
+# Theme editor
+themes.editor = محرر النسق
+# Select a color to change it. TabSpace adjusts low contrast for readability.
+themes.editor.help = اختر لونًا لتغييره. إذا كان التباين منخفضًا، يضبطه TabSpace لتسهيل القراءة.
+# Gradient start
+themes.start = بداية التدرج
+# Gradient middle
+themes.middle = منتصف التدرج
+# Gradient end
+themes.end = نهاية التدرج
+# Active tab
+themes.active = علامة التبويب النشطة
+# Tab under the pointer
+themes.hover = علامة التبويب تحت المؤشر
+# Active text
+themes.text = نص علامة التبويب النشطة
+# Inactive text
+themes.secondary = نص علامات التبويب غير النشطة
+# Accent
+themes.accent = لون التمييز
+# Save and apply
+themes.apply = حفظ وتطبيق
+# Delete theme…
+themes.remove = حذف النسق…
+# The default bar will follow the app again. Groups with their own copy will keep it.
+themes.remove.help = سيعود شريط علامات التبويب الافتراضي إلى استخدام نسق التطبيق. وستحتفظ المجموعات التي لديها نسخة خاصة من هذا النسق بنسختها.
+# Create a theme
+themes.create = إنشاء نسق
+# Custom theme
+themes.custom = نسق مخصص
+# Choose a unique theme name of up to 40 characters.
+themes.bad-name = اختر للنسق اسمًا غير مستخدم لا يتجاوز 40 حرفًا.
+# This theme could not be opened. Choose a valid .tabspace-theme file of at most 8 KB.
+themes.invalid = تعذر فتح هذا النسق. اختر ملفًا صالحًا بامتداد ‎.tabspace-theme لا يتجاوز حجمه 8 كيلوبايت.
+# The theme could not be saved. Check the folder and the .tabspace-theme extension.
+themes.failed = تعذر حفظ النسق. تحقق من المجلد ومن امتداد الملف ‎.tabspace-theme.
+# Import a tab bar theme
+themes.import = استيراد نسق لشريط علامات التبويب
+# Export the current tab bar theme
+themes.export = تصدير النسق الحالي لشريط علامات التبويب
+# Tab colors
+preferences.colors = ألوان علامات التبويب
+# Choose a default tab color for an application. A color set on an individual tab takes priority.
+preferences.colors.help = اختر اللون الافتراضي لعلامات تبويب التطبيق. إذا حددت لونًا لعلامة تبويب بعينها، فسيُستخدم هذا اللون بدلًا من اللون الافتراضي.
+# Excluding an application removes its windows from their groups and prevents them from joining new groups.
+preferences.exclude.help = عند استبعاد تطبيق، تُزال نوافذه من مجموعاتها الحالية ولا يمكن إضافتها إلى مجموعات جديدة.
+# Exclude application
+preferences.exclude.confirm = استبعاد التطبيق
+# Advanced
+preferences.advanced = إعدادات متقدمة
+# Remember recent commands in the palette
+preferences.recent = تذكّر الأوامر الأخيرة في لوحة الأوامر
+# About
+preferences.about = حول التطبيق
+# Width of vertical bars in logical pixels
+preferences.width = عرض الأشرطة العمودية بالبكسل المنطقي
+# Reset tab appearance
+preferences.reset = إعادة ضبط مظهر علامات التبويب
+
+# 2 × 2 grid
+menu.split.grid = شبكة 2 × 2
+# Pane proportions
+menu.split.ratios = نسب أحجام الأجزاء
+# A 2 × 2 grid needs four tabs.
+panes.grid-needs-four = تتطلب شبكة 2 × 2 أربع علامات تبويب.
+# 2 × 2 grid, pane {place}
+panes.spoken.grid = شبكة 2 × 2، الجزء {place}
+# Custom layouts
+zones.title = تخطيطات مخصصة
+# Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.
+zones.shift = اضغط باستمرار على Shift ثم مرّر المؤشر فوق زر التكبير لعرض تخطيطاتك في قائمة تخطيطات TabSpace.
+# Hover over Maximize to see your layouts in the TabSpace picker.
+zones.direct = مرّر المؤشر فوق زر التكبير لعرض تخطيطاتك في قائمة تخطيطات TabSpace.
+# Layout {number}
+zones.number = التخطيط {number}
+# Zone {number}
+zones.cell = المنطقة {number}
+# Edit this layout
+zones.edit = تعديل هذا التخطيط
+# New layout
+zones.add = تخطيط جديد
+# You can save up to six layouts.
+zones.limit = يمكنك حفظ ما يصل إلى ستة تخطيطات.
+# Choose a direction and click a zone where you want to split it. Enter splits it in half. You can create up to six zones.
+zones.help = اختر اتجاه التقسيم، ثم انقر في الموضع الذي تريد تقسيم المنطقة عنده. اضغط على Enter لتقسيمها إلى نصفين متساويين. يمكنك إنشاء ما يصل إلى ست مناطق.
+# Split vertically
+zones.vertical = تقسيم عمودي
+# Split horizontally
+zones.horizontal = تقسيم أفقي
+# Undo last cut
+zones.undo = التراجع عن آخر تقسيم
+# Start over
+zones.clear = البدء من جديد
+# Delete layout…
+zones.delete = حذف التخطيط…
+# Delete this layout?
+zones.confirm = هل تريد حذف هذا التخطيط؟
+# Save layout
+zones.save = حفظ التخطيط
+# Try a color on the selected sample tab
+preferences.demo-color = تجربة لون على علامة التبويب المحددة في المعاينة
+# Clear sample colors
+preferences.demo-reset = مسح ألوان المعاينة
+
+# New group size
+groups.initial-size = حجم المجموعات الجديدة
+# Keep original window size
+groups.original = الاحتفاظ بحجم النافذة الأصلي
+# Maximized
+groups.maximized = تكبير
+
+# Select all in list (Ctrl+A)
+picker.all = تحديد الكل (Ctrl+A)
+# Deselect all
+picker.none = إلغاء تحديد الكل
+# Selected: {count}
+picker.selected = عدد النوافذ المحددة: {count}

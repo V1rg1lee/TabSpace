@@ -1,5 +1,6 @@
 //! Colors: light or dark theme, accent color, high contrast.
 
+use crate::model::bar_theme::BarTheme;
 use crate::model::settings::ThemeChoice;
 use crate::platform::gfx::{Color, mix};
 use crate::platform::window::wide;
@@ -15,6 +16,8 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{SPI_GETHIGHCONTRAST, SystemPar
 /// Colors close to those of the tabs of the Windows 11 File Explorer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Theme {
+    pub gradient: Option<[Color; 3]>,
+    pub(crate) high_contrast: bool,
     pub bar: Color,
     pub tab: Color,
     pub hover: Color,
@@ -28,6 +31,8 @@ pub struct Theme {
 }
 
 const DARK: Theme = Theme {
+    gradient: None,
+    high_contrast: false,
     bar: 0x202020,
     tab: 0x3a3a3a,
     hover: 0x2d2d2d,
@@ -38,6 +43,8 @@ const DARK: Theme = Theme {
     line: 0x454545,
 };
 const LIGHT: Theme = Theme {
+    gradient: None,
+    high_contrast: false,
     bar: 0xe6e9ef,
     tab: 0xfdfdfd,
     hover: 0xf0f2f6,
@@ -99,7 +106,7 @@ fn contrast(a: Color, b: Color) -> f32 {
 }
 
 /// Black or white, whichever is more readable on `under`.
-fn ink_on(under: Color) -> Color {
+pub(crate) fn ink_on(under: Color) -> Color {
     if contrast(0xffffff, under) >= contrast(0, under) { 0xffffff } else { 0 }
 }
 
@@ -138,6 +145,56 @@ impl Theme {
         Self { bar: accent, hover: mix(accent, ink, 30), dim: ink, line: mix(accent, ink, 70), ..t }
     }
 
+    pub fn for_bar(self, palette: Option<BarTheme>) -> Self {
+        let Some(BarTheme([start, middle, end, tab, hover, text, dim, accent])) =
+            palette.filter(|_| !self.high_contrast)
+        else {
+            return self;
+        };
+        // Keep one text polarity over the entire gradient. Correct conflicting custom surfaces.
+        let ink = ink_on(middle);
+        let surface = |c| {
+            (0..=10)
+                .map(|i| mix(c, ink ^ 0xffffff, i * 255 / 10))
+                .find(|&v| contrast(ink, v) >= 4.5)
+                .unwrap_or(ink ^ 0xffffff)
+        };
+        let [start, bar, end, tab, hover] = [start, middle, end, tab, hover].map(surface);
+        let legible = |c| if [start, bar, end, tab, hover].iter().all(|&b| contrast(c, b) >= 4.5) { c } else { ink };
+        let accent = readable(accent, tab);
+        Self {
+            gradient: Some([start, bar, end]),
+            bar,
+            tab,
+            hover,
+            text: legible(text),
+            dim: legible(dim),
+            accent,
+            on_accent: ink_on(accent),
+            line: mix(bar, ink, 65),
+            ..self
+        }
+    }
+
+    /// Group controls share the active tab's tint when the group has no color of its own.
+    pub fn group_mark(
+        &self,
+        group: Option<crate::model::look::Tint>,
+        tab: Option<crate::model::look::Tint>,
+        background: Color,
+        fallback: Color,
+    ) -> Color {
+        group.or(tab).map_or(fallback, |t| readable(t.rgb(self.is_dark()), background))
+    }
+
+    /// Keep a custom group name legible even when the swatch matches the bar.
+    pub fn name_ink(&self, tint: crate::model::look::Tint) -> Color {
+        match tint {
+            crate::model::look::Tint::Custom(rgb) => readable(rgb, self.bar),
+            _ => tint.rgb(self.is_dark()),
+        }
+    }
+
     /// Light text on a dark bar.
     pub fn is_dark(&self) -> bool {
         luminance(self.bar) < 0.18
@@ -148,6 +205,8 @@ impl Theme {
         let c = |i| swap(unsafe { GetSysColor(i) });
         let accent = c(COLOR_HIGHLIGHT);
         Self {
+            gradient: None,
+            high_contrast: true,
             bar: c(COLOR_BTNFACE),
             tab: c(COLOR_WINDOW),
             hover: c(COLOR_WINDOW),
@@ -184,6 +243,33 @@ mod tests {
                     assert!(contrast(t.on_accent, t.accent) >= 4.5, "{c:06x}: text on accent");
                     assert!(contrast(t.dim, t.bar) >= 4.5, "{c:06x}: text of the bar");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn bar_palettes_keep_text_visible_and_respect_high_contrast() {
+        let system = Theme { high_contrast: true, ..LIGHT };
+        for (_, p) in crate::model::bar_theme::PRESETS {
+            assert_eq!(system.for_bar(Some(p)), system);
+            let t = LIGHT.for_bar(Some(p));
+            for bg in t.gradient.unwrap().into_iter().chain([t.tab, t.hover]) {
+                assert!(contrast(t.text, bg) >= 4.5 && contrast(t.dim, bg) >= 4.5);
+            }
+            assert!(contrast(t.accent, t.tab) >= 3.0);
+        }
+    }
+
+    #[test]
+    fn group_marks_share_the_group_color_and_stay_visible() {
+        use crate::model::look::Tint;
+        for theme in [LIGHT, DARK] {
+            for bg in [theme.tab, theme.bar] {
+                let mark = |group, tab| theme.group_mark(group, tab, bg, theme.dim);
+                assert_eq!(mark(Some(Tint::Pink), Some(Tint::Blue)), Tint::Pink.rgb(theme.is_dark()));
+                assert_eq!(mark(None, Some(Tint::Pink)), Tint::Pink.rgb(theme.is_dark()));
+                assert_eq!(mark(None, None), theme.dim);
+                assert!(contrast(mark(Some(Tint::Custom(bg)), None), bg) >= 3.0);
             }
         }
     }

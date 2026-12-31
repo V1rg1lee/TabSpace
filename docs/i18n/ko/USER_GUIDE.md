@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 7f8f07933b6d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
 # 사용자 가이드
 
 마우스와 키보드로 할 수 있는 작업과 각종 설정을 설명합니다. 처음이라면 [빠른 시작](QUICKSTART.md)을, 문제가 생겼다면 [복구](RECOVERY.md)를 읽어 보세요.
@@ -8,7 +8,9 @@
 | 동작 | 결과 |
 |---|---|
 | **`Ctrl+Alt+P`** | [명령 팔레트](#명령-및-바로-가기-키)를 엽니다. 할 일이나 이동할 곳을 입력하세요. |
-| `Ctrl+Alt+G` 또는 아이콘 클릭 | 그룹으로 묶을 창 선택(방향키, Space, Enter, Escape) |
+| `Ctrl+Alt+G` | 그룹으로 묶을 창 선택(방향키, Space, Enter, Escape)  |
+| `Ctrl+A` | 목록에서 그룹으로 묶을 수 있는 창을 모두 선택합니다. 스크롤해야 보이는 창도 포함됩니다. 클릭하거나 Space 키를 눌러 개별 창의 선택을 취소할 수 있습니다. |
+| 탭 표시줄의 빈 곳을 두 번 클릭 | 그룹을 최대화하거나 이전 크기로 복원 |
 | 탭 클릭, `Ctrl+Alt+→` / `Ctrl+Alt+←` | 탭 전환 |
 | 탭 끌기, `Ctrl+Alt+Shift+→` / `←` | 표시줄 안에서 탭 이동 |
 | 탭을 **다른 표시줄**에 놓기 | 해당 그룹으로 이동 |
@@ -112,6 +114,7 @@ TabSpace는 요청할 때만 데스크톱을 만들거나 이름을 바꾸거나
 | `bar-hide` | `never`, `always`(가는 선 위에 포인터를 올리면 탭 표시줄 표시) | `never` |
 | `bar-width` | 왼쪽 또는 오른쪽 표시줄 너비, 120에서 400 사이 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
+| `new-group-size` | `original`, `maximized` | `original` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |
