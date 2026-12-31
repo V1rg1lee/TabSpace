@@ -865,12 +865,13 @@ impl App {
         let bars: Vec<String> = gr.dividers.iter().map(|d| d.win.0.to_string()).collect();
         let _ = writeln!(
             s,
-            "split axis={} expanded={} gap={} panes={} dividers={}",
+            "split axis={} expanded={} gap={} panes={} dividers={} shape={}",
             split.axis().word(),
             split.is_expanded(),
             gr.gap(),
             parts.join(","),
-            bars.join(",")
+            bars.join(","),
+            split.proportions().to_text().replace(' ', ",")
         );
     }
 

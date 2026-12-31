@@ -26,7 +26,15 @@ pub(super) enum Transfer {
 }
 
 fn transfer(save: Option<SavedTheme>) -> space::Reply {
-    let path = files::theme(save.is_some());
+    // The isolated bench supplies the file instead of opening the user's recent folders.
+    // Keep the extension check, file I/O, parser and editor identical to a normal import.
+    let path = if isolation::is_test() {
+        isolation::check()
+            .ok()
+            .map(|()| state_dir().join(if save.is_some() { "export.tabspace-theme" } else { "import.tabspace-theme" }))
+    } else {
+        files::theme(save.is_some())
+    };
     let Some(path) = path else { return space::Reply::Theme(Transfer::Done) };
     let valid = path.extension().is_some_and(|s| s.eq_ignore_ascii_case("tabspace-theme"));
     let result = if let Some(theme) = save {

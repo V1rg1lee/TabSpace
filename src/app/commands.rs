@@ -304,6 +304,9 @@ impl App {
                 );
             }
         }
+        if let Some(picker) = &self.snap {
+            picker.dump(&mut s);
+        }
         self.dump_local(&mut s);
         self.dump_draft(&mut s);
         self.dump_taskbar(&mut s);

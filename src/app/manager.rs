@@ -584,6 +584,11 @@ impl Manager {
                 _ if i.act.is_some() => "act",
                 _ => "text",
             };
+            if let Look::Widget(widget) = i.look
+                && widget.state() == Some(true)
+            {
+                let _ = writeln!(out, "selected {}", i.text);
+            }
             let focus = if n == self.at { "*" } else { "-" };
             let keys = if i.keys.is_empty() { String::new() } else { format!(" | {}", i.keys) };
             let _ =

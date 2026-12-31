@@ -48,6 +48,7 @@ macro_rules! ensure {
     ($cond:expr, $($why:tt)+) => { if !$cond { return Err(format!($($why)+)); } };
 }
 
+mod additions;
 mod commanding;
 mod compare;
 mod demo;
@@ -1599,6 +1600,9 @@ fn main() {
         ("close-many", experience::closing_many),
         ("recent", experience::recent),
         ("refusals", commanding::refusals),
+        ("settings-window", additions::settings),
+        ("custom-layout", additions::layouts),
+        ("theme-import", additions::themes),
         ("palette", commanding::palette_keys),
         ("palette-spaces", commanding::palette_spaces),
         ("palette-lasting", commanding::palette_lasting),
@@ -1652,6 +1656,7 @@ fn main() {
         ("rules", workspaces::rules),
         ("rules-spaces", workspaces::rules_over_spaces),
         ("rules-manager", workspaces::rules_managed),
+        ("split-grid", splitting::grid),
         ("split", splitting::two_panes),
         ("split-separator", splitting::separator),
         ("split-move", splitting::moved),

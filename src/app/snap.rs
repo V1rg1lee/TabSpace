@@ -83,6 +83,13 @@ impl Drop for Flyout {
 }
 
 impl Flyout {
+    pub(super) fn dump(&self, out: &mut String) {
+        for a in &self.areas {
+            let r = a.sample.offset(self.bounds.l, self.bounds.t);
+            let _ = writeln!(out, "snap {} {},{},{},{} {}", self.win.0, r.l, r.t, r.r, r.b, a.enabled);
+        }
+    }
+
     fn draw(&mut self, th: Theme) {
         let c = &mut self.canvas;
         let all = Rect::new(0, 0, c.w, c.h);

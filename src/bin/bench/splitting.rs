@@ -23,6 +23,12 @@ impl SplitView {
         let part = |p: &str| p.split_once(':').and_then(|(w, n)| Some((Win(w.parse().ok()?), n.parse().ok()?)));
         let panes: Vec<(Win, u32)> = get("panes=").split(',').filter_map(part).collect();
         let mut split = Split::with_parts(Axis::parse(get("axis="))?, &panes)?;
+        if let Some(shape) = line.split_whitespace().find_map(|s| s.strip_prefix("shape=")) {
+            let saved = Split::<usize>::read(&shape.replace(',', " "))?;
+            if saved.is_grid() {
+                split = saved.map(|i| Some(panes.get(i)?.0))?;
+            }
+        }
         split.expand(get("expanded=") == "true");
         let dividers = get("dividers=").split(',').filter_map(|w| w.parse().ok()).map(Win).collect();
         Some(Self { split, gap: get("gap=").parse().ok()?, dividers })
@@ -92,6 +98,119 @@ fn halves(axis: &str) -> Result<Set, String> {
     ensure!(g.active == Some(s.a.win) && win::foreground() == s.a.win, "the keyboard moved ({}): {g:?}", front());
     ensure!(view(&g)?.split.panes().eq([s.a.win, s.b.win]), "wrong tabs: {g:?}");
     Ok(s)
+}
+
+/// Use the actual tab menu, then move both tracks of a four-pane grid.
+pub fn grid() -> Check {
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::{MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP};
+    let s = trio()?;
+    let d = TestWindow::new("Delta", (250, 250, 600, 400), &[]);
+    order(&format!("add {} {}", s.a.win.0, d.win.0));
+    let g = steady()?;
+    ensure!(g.tabs.len() == 4, "four tabs expected");
+    let (x, y) = g.tab_point(0)?;
+    click(x, y);
+    ensure!(until(|| win::foreground() == s.a.win), "first tab not active");
+    let g = steady()?;
+    let (x, y) = g.tab_point(0)?;
+    move_to(x, y);
+    // SAFETY: the hit test has no output pointer.
+    let at = Win::from_hwnd(unsafe { WindowFromPoint(POINT { x, y }) });
+    ensure!(Some(at) == g.bar, "tab menu target covered");
+    only_ours(at, "a tab menu");
+    button(MOUSEEVENTF_RIGHTDOWN);
+    button(MOUSEEVENTF_RIGHTUP);
+    let hover_menu = |label: &str| -> Check {
+        use windows_sys::Win32::Foundation::RECT;
+        use windows_sys::Win32::UI::WindowsAndMessaging::{
+            FindWindowExW, GetMenuItemCount, GetMenuItemRect, GetMenuState, GetMenuStringW, HMENU, MF_BYPOSITION,
+            MF_HILITE, MN_GETHMENU, SMTO_ABORTIFHUNG, SendMessageTimeoutW,
+        };
+        let mut found = None;
+        let mut labels = Vec::new();
+        let ready = until(|| {
+            let mut after = std::ptr::null_mut();
+            labels.clear();
+            loop {
+                // SAFETY: class name lives for this call. Ignore all other processes.
+                after = unsafe {
+                    FindWindowExW(std::ptr::null_mut(), after, win::wide("#32768").as_ptr(), std::ptr::null())
+                };
+                if after.is_null() {
+                    return false;
+                }
+                let w = Win::from_hwnd(after);
+                if !w.visible() || w.owner_ids().0 != s.app.0.id() {
+                    continue;
+                }
+                let mut handle = 0;
+                // SAFETY: bounded read of the popup handle. Both buffers are local to the calls.
+                unsafe {
+                    if SendMessageTimeoutW(after, MN_GETHMENU, 0, 0, SMTO_ABORTIFHUNG, 100, &mut handle) == 0 {
+                        continue;
+                    }
+                    let menu = handle as HMENU;
+                    for i in 0..GetMenuItemCount(menu) {
+                        let mut buf = [0u16; 128];
+                        let n = GetMenuStringW(menu, i as u32, buf.as_mut_ptr(), 128, MF_BYPOSITION);
+                        let name = String::from_utf16_lossy(&buf[..n as usize]);
+                        let mut r = RECT::default();
+                        if name == label && GetMenuItemRect(std::ptr::null_mut(), menu, i as u32, &mut r) != 0 {
+                            let (x, y) = ((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+                            if WindowFromPoint(POINT { x, y }) == after {
+                                if found != Some((x, y)) {
+                                    move_to(x, y);
+                                    found = Some((x, y));
+                                }
+                                let state = GetMenuState(menu, i as u32, MF_BYPOSITION);
+                                return state != u32::MAX && state & MF_HILITE != 0;
+                            }
+                        }
+                        labels.push(name);
+                    }
+                }
+            }
+        });
+        ensure!(ready, "menu entry {label} missing: {labels:?}");
+        Ok(())
+    };
+    hover_menu("Split view")?;
+    hover_menu("2 × 2 grid")?;
+    ensure!(win::foreground() == reliability::control(), "menu no longer has the keyboard");
+    keys(&[VK_RETURN]);
+    ensure!(until(|| one().is_ok_and(|g| g.split.is_some_and(|s| s.split.is_grid()))), "grid not selected");
+    let g = laid()?;
+    let v = view(&g)?;
+    ensure!(v.dividers.len() == 3 && v.split.panes().eq([s.a.win, s.b.win, s.c.win, d.win]), "unexpected grid: {g:?}");
+    let before = places(&g);
+    ensure!((before[0].w() - before[1].w()).abs() <= 1 && (before[0].h() - before[2].h()).abs() <= 1, "unequal grid");
+    for (i, dx, dy) in [(0, 40, 0), (1, 0, 24)] {
+        let g = laid()?;
+        let p = on_separator(&g, i)?;
+        drag(p, (p.0 + dx, p.1 + dy), 16);
+        let after = places(&laid()?);
+        ensure!(
+            after.len() == 4
+                && after[0].r == after[2].r
+                && after[1].l == after[3].l
+                && after[0].b == after[1].b
+                && after[2].t == after[3].t,
+            "tracks separated: {after:?}"
+        );
+        ensure!(
+            (after[0].w() - before[0].w() - 40).abs() <= 1 && (after[0].h() - before[0].h() - dy).abs() <= 1,
+            "wrong track movement: {before:?} -> {after:?}"
+        );
+    }
+    let resized = places(&laid()?);
+    let p = middle(d.win);
+    click(p.0, p.1);
+    ensure!(until(|| win::foreground() == d.win), "bottom right pane did not take focus");
+    let g = laid()?;
+    ensure!(g.active == Some(d.win) && places(&g) == resized, "focusing a pane changed the grid");
+    order(&format!("pane close {}", d.win.0));
+    ensure!(steady()?.split.is_none(), "grid still open");
+    Ok(())
 }
 
 /// Two tabs side by side, then one above the other: clicks, a hidden tab that takes a place, and back to one tab.
