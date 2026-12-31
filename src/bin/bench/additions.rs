@@ -45,8 +45,8 @@ fn close() -> Check {
 
 fn hit(w: Win, x: i32, y: i32) -> Check {
     // SAFETY: the screen point is passed by value.
-    let at = Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
-    ensure!(at == w, "expected {w:?} at {x},{y}, got {at:?}");
+    let at = || Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(POINT { x, y }), GA_ROOT) });
+    ensure!(until(|| at() == w), "expected {w:?} at {x},{y}, got {:?}", at());
     click(x, y);
     Ok(())
 }
@@ -102,6 +102,8 @@ pub fn settings() -> Check {
     open()?;
     visit("Appearance")?;
     ensure!(selected("Icons only") && selected("On the left"), "choices lost on reopening");
+    // The last row may be below the viewport after reopening.
+    shortcuts::focus_item("Reset tab appearance")?;
     press_item("Reset tab appearance")?;
     ensure!(until(|| selected("Normal") && selected("On top")), "default cards not selected");
     close()?;

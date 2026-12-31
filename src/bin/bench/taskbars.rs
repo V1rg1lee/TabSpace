@@ -288,7 +288,10 @@ pub fn others() -> Check {
 
     // The journal speaks of processes that are gone: these windows only have the same numbers.
     s.app = {
-        order("quit");
+        ensure!(order("quit"), "quit rejected");
+        // An empty journal can precede process exit. Do not let the old
+        // Instance's destructor send quit to its replacement.
+        ensure!(until(|| matches!(s.app.0.try_wait(), Ok(Some(_)))), "old instance did not exit");
         ensure!(until(|| records() == 0), "not given back");
         with_fault("no-guardian", Instance::again)
     };

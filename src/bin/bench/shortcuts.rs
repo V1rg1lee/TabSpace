@@ -28,9 +28,14 @@ pub fn take_keyboard() -> Check {
 
 /// Goes down to an element with the keyboard, wherever the page is scrolled, and presses it.
 pub fn reach(text: &str) -> Check {
+    focus_item(text)?;
+    keys(&[VK_RETURN]);
+    Ok(())
+}
+
+pub fn focus_item(text: &str) -> Check {
     for _ in 0..80 {
         if items().iter().any(|i| i.focus && i.text == text) {
-            keys(&[VK_RETURN]);
             return Ok(());
         }
         keys(&[VK_TAB]);

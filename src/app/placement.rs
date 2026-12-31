@@ -740,6 +740,9 @@ impl App {
     pub(super) fn on_display(&mut self) {
         self.diary.note("screens changed");
         for g in 0..self.groups.len() {
+            // Windows is repositioning the windows independently. A recent tab
+            // activation must not put the active window back on the old screen.
+            self.groups[g].activation = None;
             self.arm(g, Timer::Display, DISPLAY_MS);
         }
     }

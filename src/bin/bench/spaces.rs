@@ -607,8 +607,18 @@ pub fn navigator() -> Check {
     let new = fresh().ok_or("new Space lost")?;
     ensure!(desks.sp.rename(new, &format!("{PREFIX} 12")), "new Space not named, or not made by this test");
     ensure!(until(|| Layout::read().is_some_and(|l| l.current() == new)), "the new Space is not on screen");
-    pause(300);
-    ensure!(groups().iter().all(|g| !g.shown), "a bar followed to the empty Space");
+    // The registry changes before the application receives the desktop event.
+    ensure!(
+        until(|| {
+            let bars = groups();
+            bars.len() == 2
+                && bars.iter().all(|g| !g.shown)
+                && bars.iter().any(|g| g.space == desks.home())
+                && bars.iter().any(|g| g.space == there)
+                && Layout::read().is_some_and(|l| l.current() == new)
+        }),
+        "a bar followed to the empty Space"
+    );
 
     // Go along with a group, only if the settings say so.
     desks.go(there)?;
