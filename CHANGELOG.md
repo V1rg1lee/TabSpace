@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recheck the stacking order of the remaining tabs when the active tab leaves a group.
+
 - Keep the selected tab when the group bar maximizes or restores the group.
 
 - Recheck background tabs that extend beyond the group after a resize.

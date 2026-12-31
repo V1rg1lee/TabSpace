@@ -621,7 +621,11 @@ impl App {
             }
             self.groups[g].tries = 0;
             self.refresh(g);
-            self.arm(g, Timer::Settle, SETTLE_MS);
+            // The successor already has the right bounds in the common case. A protected
+            // activation can therefore finish Settle without ever checking stacking.
+            // Verify also uncovers the successor, without activating the remaining group.
+            let timer = if was_active { Timer::Verify } else { Timer::Settle };
+            self.arm(g, timer, SETTLE_MS);
         }
     }
 
