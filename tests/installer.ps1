@@ -149,13 +149,16 @@ Check 'TabSpace read them: it writes them again with its own' ('alt-tab = yes', 
 "== Update while windows are grouped"
 New-Item -ItemType Directory -Force "$home1\state\profiles" | Out-Null
 'a workspace' | Set-Content "$home1\state\profiles\kept.txt"
-Set-Content "$home1\state\settings.txt" ($said -replace '^alt-tab = yes', 'alt-tab = no')
+# The tips of a first group are already said: TabSpace writes down each one that it says, and this file must not change.
+Set-Content "$home1\state\settings.txt" ($said -replace '^alt-tab = yes', 'alt-tab = no' -replace '^tips-seen = .*', 'tips-seen = welcome windows group restored')
+$written = Get-Content "$home1\state\settings.txt"
 $settings = (Get-FileHash "$home1\state\settings.txt").Hash
 Open-Windows; $before = Get-Places
 Check 'a group is made, a window waits outside the screens' ((Start-Group $home1) -and "$(Get-Places)" -ne "$before")
 Remove-Item $desktop
 Check 'ends well' ((Invoke-Quietly $Next '/TASKS="desktop,alttab"') -eq 0)
 Check 'both windows are open, back in their place' (Test-Back $before)
+Compare-Object $written (Get-Content "$home1\state\settings.txt") | ForEach-Object { "          $($_.SideIndicator) $($_.InputObject)" }
 Check 'settings and workspaces are the same' ((Get-FileHash "$home1\state\settings.txt").Hash -eq $settings -and (Test-Path "$home1\state\profiles\kept.txt"))
 Check 'one entry, of the later version' ((Get-Entry).Count -eq 1 -and (Get-Entry)[0].GetValue('DisplayVersion') -like '*later*')
 Check 'no shortcut comes back or twice, the start with Windows is the same' (-not (Test-Path $desktop) -and @(Get-ChildItem $menu -Filter *.lnk).Count -eq 2 -and (Get-Startup) -eq "`"$home1\tabspace.exe`"")
