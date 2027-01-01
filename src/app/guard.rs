@@ -4,6 +4,7 @@
 //! guardian is not a child of TabSpace: a third process starts it, gives its number and ends at once.
 
 use super::*;
+use crate::platform::usage;
 use crate::platform::window::Handle;
 use std::os::windows::process::CommandExt;
 use std::process::Command;
@@ -51,6 +52,7 @@ pub(super) fn keep(control: Win) {
             let Ok(exe) = std::env::current_exe() else { break };
             let start = Command::new(exe).args([START, &me]).creation_flags(CREATE_NO_WINDOW).status();
             let Some(guardian) = start.ok().and_then(|s| s.code()).filter(|&pid| pid != 0) else { break };
+            usage::guardian_is(guardian as u32);
             // SAFETY: right to wait only; the handle is closed by `Handle`.
             let guardian = Handle(unsafe { OpenProcess(PROCESS_SYNCHRONIZE, 0, guardian as u32) });
             if turn > 0 {
@@ -61,6 +63,7 @@ pub(super) fn keep(control: Win) {
                 // SAFETY: valid handle.
                 unsafe { WaitForSingleObject(guardian.0, INFINITE) };
             }
+            usage::guardian_is(0);
         }
         tell(News::GivenUp);
     });

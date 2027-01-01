@@ -48,6 +48,12 @@ pub(super) enum Look {
     Toggle(bool),
     /// What is typed to search, or what to type.
     Field,
+    /// A main figure: its value in `keys`, its name in `text`.
+    Figure,
+    /// Bar cut in parts, by where each one ends in thousandths.
+    Share([u16; resources::PARTS]),
+    /// Line with its value in `keys`, and the color of its part in the bar.
+    Part(Option<usize>),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -342,6 +348,8 @@ pub(super) struct Manager {
     pub only: key_pages::Only,
     title: String,
     detail: String,
+    /// What a screen reader was told last.
+    told: String,
     items: Vec<Item>,
     /// Element that has the focus.
     at: usize,
@@ -385,6 +393,7 @@ impl Manager {
             only: key_pages::Only::default(),
             title: String::new(),
             detail: String::new(),
+            told: String::new(),
             items: Vec::new(),
             at: 0,
             scroll: 0,
@@ -544,7 +553,7 @@ impl Manager {
     }
 
     /// Says to a screen reader which element has the focus: the name of the window carries it.
-    fn tell(&self) {
+    fn tell(&mut self) {
         let of = |i: &Item| {
             let state = match i.look {
                 Look::Widget(widget) => {
@@ -558,7 +567,13 @@ impl Manager {
             format!("{text}. {} {}", bidi::technical(&i.keys), i.detail)
         };
         let focus = self.items.get(self.at).filter(|i| i.act.is_some()).map(of).unwrap_or_default();
-        let name = wide(&format!("{} \u{2014} {focus}", self.title));
+        let name = format!("{} \u{2014} {focus}", self.title);
+        // A page that changes by itself is not read aloud again each time.
+        if self.told == name {
+            return;
+        }
+        self.told = name;
+        let name = wide(&self.told);
         // SAFETY: text alive during the call; window of this thread.
         unsafe {
             SetWindowTextW(self.win.hwnd(), name.as_ptr());
@@ -606,6 +621,7 @@ fn paint(c: &mut Canvas, th: Theme, i: &Item, r: Rect, focus: bool, dir: text::D
     let square = |l: i32, side: i32| Rect::new(l, mid - s(side) / 2, l + s(side), mid + s(side) / 2);
     match i.look {
         Look::Widget(widget) => widget.paint(c, th, i, r, live, dir),
+        Look::Figure | Look::Share(_) | Look::Part(_) => resources::paint(c, th, i, r, dir),
         Look::Head => c.text(&i.text, r, Face::Strong, Align::Start, th.text),
         Look::Note | Look::Good | Look::Bad | Look::Busy => {
             let mark = place(Rect::new(r.l, r.t, r.l + s(20), r.b));
@@ -731,6 +747,7 @@ impl App {
         self.stop_listening(false);
         if self.manager.take().is_some() {
             self.draft = None;
+            self.read_resources();
             self.refocus();
         }
     }
@@ -750,6 +767,7 @@ impl App {
         m.previewing = false;
         (m.at, m.scroll) = (usize::MAX, 0);
         m.items.clear();
+        self.read_resources();
         self.refresh_manager();
     }
 

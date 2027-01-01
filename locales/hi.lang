@@ -2752,6 +2752,74 @@ menu.split.ratios = फलकों का अनुपात
 panes.grid-needs-four = 2 × 2 ग्रिड के लिए चार टैब चाहिए।
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = 2 × 2 ग्रिड, फलक {place}
+# Also in use
+resources.also = यह भी इस्तेमाल में
+# Working data
+resources.data = काम का डेटा
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = TabSpace और Windows के जिन हिस्सों को वह बुलाता है, उनके इस्तेमाल में।
+# What TabSpace costs your computer
+resources.detail = TabSpace आपके कंप्यूटर का कितना इस्तेमाल करता है
+# Drawing objects
+resources.gdi = ड्रॉइंग ऑब्जेक्ट
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = फ़ॉन्ट, चित्र और ब्रश, जिन्हें GDI ऑब्जेक्ट कहते हैं।
+# Crash protection
+resources.guardian = क्रैश से सुरक्षा
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = दूसरी प्रोसेस, जो TabSpace के अचानक रुकने पर आपकी विंडो लौटा देती है।
+# Handles
+resources.handles = हैंडल
+# Files, processes and other things of Windows kept open.
+resources.handles.about = फ़ाइलें, प्रोसेस और Windows की दूसरी चीज़ें जो खुली रहती हैं।
+# Images
+resources.images = चित्र
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = टैब बार, यह विंडो और वह सब जो TabSpace बनाता है।
+# Programs and libraries
+resources.libraries = प्रोग्राम और लाइब्रेरी
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = मेमोरी में वह हिस्सा जिसे TabSpace और उसकी लोड की गई Windows फ़ाइलें बदल सकती हैं।
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = निजी मेमोरी
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = यह विंडो भी गिनी जाती है और इसके आँकड़े हर सेकंड पढ़े जाते हैं। इसे बंद करने पर TabSpace कम इस्तेमाल करता है।
+# Processor now
+resources.now = प्रोसेसर अभी
+# Other
+resources.other = अन्य
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Windows इसे गिनता है, पर TabSpace इसका ब्योरा नहीं दे सकता।
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = फ़िज़िकल मेमोरी
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = अभी कंप्यूटर की मेमोरी में। इसका एक हिस्सा दूसरे प्रोग्रामों के साथ साझा है।
+# Processor since the start
+resources.since-start = शुरू होने से अब तक प्रोसेसर
+# Room kept ready
+resources.spare = तैयार रखी जगह
+# Already reserved for the next data.
+resources.spare.about = अगले डेटा के लिए पहले से आरक्षित।
+# Thread stacks
+resources.stacks = थ्रेड स्टैक
+# What each thread needs to run.
+resources.stacks.about = हर थ्रेड को चलने के लिए जो चाहिए।
+# Tabs
+resources.tabs = टैब
+# Threads
+resources.threads = थ्रेड
+# Tasks that can run at the same time.
+resources.threads.about = काम जो एक साथ चल सकते हैं।
+# Resources
+resources.title = संसाधन
+# Window objects
+resources.user = विंडो ऑब्जेक्ट
+# Windows, menus and cursors, called USER objects.
+resources.user.about = विंडो, मेन्यू और कर्सर, जिन्हें USER ऑब्जेक्ट कहते हैं।
 # Custom layouts
 zones.title = कस्टम लेआउट
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

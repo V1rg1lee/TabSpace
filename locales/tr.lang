@@ -2752,6 +2752,74 @@ menu.split.ratios = Bölme oranları
 panes.grid-needs-four = 2 × 2 ızgara için dört sekme gerekir.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = 2 × 2 ızgara, bölme {place}
+# Also in use
+resources.also = Ayrıca kullanılanlar
+# Working data
+resources.data = Çalışma verileri
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = TabSpace'in ve çağırdığı Windows bölümlerinin kullandığı veriler.
+# What TabSpace costs your computer
+resources.detail = TabSpace'in bilgisayarınıza maliyeti
+# Drawing objects
+resources.gdi = Çizim nesneleri
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = Yazı tipleri, görüntüler ve fırçalar; GDI nesneleri denir.
+# Crash protection
+resources.guardian = Çökmelere karşı koruma
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = TabSpace aniden durursa pencerelerinizi geri veren ikinci bir işlem.
+# Handles
+resources.handles = Tanıtıcılar
+# Files, processes and other things of Windows kept open.
+resources.handles.about = Açık tutulan dosyalar, işlemler ve diğer Windows nesneleri.
+# Images
+resources.images = Görüntüler
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = Sekme çubukları, bu pencere ve TabSpace'in çizdiği her şey.
+# Programs and libraries
+resources.libraries = Programlar ve kitaplıklar
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = TabSpace'in ve yüklediği Windows dosyalarının bellekte değiştirebildiği bölüm.
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = Özel bellek
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = Bu pencere de sayılır ve rakamları her saniye okunur. Pencere kapatılınca TabSpace daha az kullanır.
+# Processor now
+resources.now = Şu anda işlemci
+# Other
+resources.other = Diğer
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Windows tarafından sayılır; TabSpace ayrıntısını veremez.
+# {n}%
+resources.percent = %{n}
+# Physical memory
+resources.physical = Fiziksel bellek
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = Şu anda bilgisayarın belleğinde. Bir bölümü diğer programlarla paylaşılır.
+# Processor since the start
+resources.since-start = Başlangıçtan beri işlemci
+# Room kept ready
+resources.spare = Hazır tutulan alan
+# Already reserved for the next data.
+resources.spare.about = Sonraki veriler için şimdiden ayrılmıştır.
+# Thread stacks
+resources.stacks = İş parçacığı yığınları
+# What each thread needs to run.
+resources.stacks.about = Her iş parçacığının çalışmak için ihtiyaç duyduğu alan.
+# Tabs
+resources.tabs = Sekmeler
+# Threads
+resources.threads = İş parçacıkları
+# Tasks that can run at the same time.
+resources.threads.about = Aynı anda çalışabilen görevler.
+# Resources
+resources.title = Kaynaklar
+# Window objects
+resources.user = Pencere nesneleri
+# Windows, menus and cursors, called USER objects.
+resources.user.about = Pencereler, menüler ve imleçler; USER nesneleri denir.
 # Custom layouts
 zones.title = Özel düzenler
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

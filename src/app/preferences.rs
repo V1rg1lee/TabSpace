@@ -162,6 +162,7 @@ impl Section {
     fn parent(page: &Page) -> Page {
         match page {
             Page::Language => Page::GENERAL,
+            Page::Resources => Page::Preferences(Self::About),
             Page::Layouts | Page::EditLayout(_) | Page::DeleteLayout(_) => Page::Preferences(Self::Appearance),
             Page::ThemeEditor(_) | Page::RemoveTheme(_) => Page::Preferences(Self::Themes),
             Page::ConfirmExclusion(_) => Page::Preferences(Self::Exclusions),
@@ -197,6 +198,12 @@ fn search_page(query: &str, s: &mut Sheet<'_>) {
     // Keep former tray shortcuts searchable by their localized menu names.
     if !query.trim().is_empty() {
         links.push(Destination { page: Page::Language, icon: "\u{e774}", label: tr!("menu.language"), terms: vec![] });
+        links.push(Destination {
+            page: Page::Resources,
+            icon: "\u{e9d9}",
+            label: tr!("resources.title"),
+            terms: vec![tr!("resources.memory"), tr!("resources.now")],
+        });
     }
     let entries: Vec<_> = links
         .iter()
@@ -397,6 +404,13 @@ impl App {
                     Some(Act::Show(Page::Language)),
                     vec![],
                 );
+                s.row(
+                    "\u{e9d9}",
+                    tr!("resources.title"),
+                    tr!("resources.detail"),
+                    Some(Act::Show(Page::Resources)),
+                    vec![],
+                );
             }
         }
         s.foot(Look::Button, tr!("common.close"), Act::Close);
@@ -556,6 +570,7 @@ mod tests {
             }
         }
         assert_eq!(Section::parent(&Page::Language), Page::Preferences(Section::General));
+        assert_eq!(Section::parent(&Page::Resources), Page::Preferences(Section::About));
         assert_eq!(Section::parent(&Page::ConfirmExclusion("a.exe".into())), Page::Preferences(Section::Exclusions));
     }
 
@@ -586,6 +601,8 @@ mod tests {
             (tr!("look.cross"), Page::Preferences(Section::Appearance)),
             (tr!("integration.taskbar.head"), Page::Integration),
             (tr!("menu.language"), Page::Language),
+            (tr!("resources.title"), Page::Resources),
+            (tr!("resources.memory"), Page::Resources),
             (tr!("menu.rules"), Page::Rules),
             (tr!("menu.screen-spaces"), Page::Screens),
             (tr!("menu.inputs"), Page::Inputs),

@@ -12,7 +12,7 @@ use tabspace::model::{
     settings::Settings,
     zones::Layout,
 };
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F, VK_RETURN};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F, VK_NEXT, VK_RETURN};
 use windows_sys::Win32::UI::WindowsAndMessaging::{PostMessageW, WM_APP, WM_ENDSESSION, WM_QUERYENDSESSION};
 
 fn saved() -> Option<Settings> {
@@ -117,6 +117,109 @@ pub fn settings() -> Check {
         reset.stance == first.stance && reset.frame.close_to(first.frame, 1),
         "reset lost original appearance or bounds"
     );
+    Ok(())
+}
+
+/// The page says what Windows says, keeps up with it, and stays where it was scrolled.
+pub fn resources() -> Check {
+    let value = |name: &str| -> Result<String, String> {
+        let detail = items().into_iter().find(|i| i.text == name).ok_or_else(|| format!("no line {name:?}"))?.detail;
+        Ok(detail.rsplit("| ").next().unwrap_or_default().to_owned())
+    };
+    // In tenths of the unit shown.
+    let tenths = |v: f64| (v * 10.0).round() as i64;
+    let number = |name: &str| -> Result<i64, String> {
+        let v = value(name)?;
+        let figure = v.split([' ', '%']).next().unwrap_or_default();
+        figure.parse().map(tenths).map_err(|_| format!("{name}: {v:?} is not a figure"))
+    };
+    let s = trio()?;
+    let control = reliability::control().owner_ids().0;
+    for theme in ["light", "dark"] {
+        order(&format!("set theme {theme}"));
+        open()?;
+        visit("About")?;
+        press_item("Resources")?;
+        page("Resources")?;
+        ensure!(until(|| value("Processor now").is_ok_and(|v| v.ends_with('%'))), "{:?}", value("Processor now"));
+        let shown = number("Private memory")?;
+        let windows = tenths(compare::usage(&[control]).1);
+        // The other process is counted with this one: a little more than what Windows says of this one alone.
+        let guardian = number("Crash protection")?;
+        ensure!(guardian > 0, "the other process is not counted");
+        ensure!(
+            (shown - windows - guardian).abs() < 15,
+            "{shown} tenths of MB shown, Windows says {windows} + {guardian}"
+        );
+        let names = [
+            "Images",
+            "Working data",
+            "Room kept ready",
+            "Programs and libraries",
+            "Thread stacks",
+            "Crash protection",
+            "Other",
+        ];
+        let sum = names.iter().map(|n| number(n)).sum::<Result<i64, _>>()?;
+        // Nothing is counted twice: a part of the memory of a program is never explained.
+        ensure!(number("Other")? > 0, "the parts take all: one of them is too large");
+        ensure!((sum - number("Private memory")?).abs() < 10, "the parts make {sum} tenths of MB, not {shown}");
+        ensure!((value("Groups")?, value("Tabs")?) == ("1".into(), "3".into()), "{:?} groups", value("Groups"));
+        println!(
+            "    {theme}: {}, processor {} then {} since the start",
+            value("Private memory")?,
+            value("Processor now")?,
+            value("Processor since the start")?
+        );
+        let photo = |name: &str| match manager().and_then(|w| w.rect()).filter(|_| env::var_os("BENCH_SHOTS").is_some())
+        {
+            Some(r) => demo::shot(&format!("resources-{theme}-{name}"), r),
+            None => Ok(()),
+        };
+        photo("top")?;
+        keys(&[VK_NEXT]);
+        let scroll = || dump().lines().find_map(|l| l.split_once("scroll=")?.1.split(' ').next()?.parse::<i32>().ok());
+        ensure!(until(|| scroll().is_some_and(|v| v > 0)), "the page does not scroll: {:?}", scroll());
+        let before = scroll();
+        photo("bottom")?;
+        pause(2500);
+        ensure!(scroll() == before, "the figures brought the page back: {before:?} then {:?}", scroll());
+        keys(&[VK_ESCAPE]);
+        page("About")?;
+        close()?;
+    }
+    drop(s);
+    // To look at the page in other languages.
+    if env::var_os("BENCH_SHOTS").is_some() {
+        for language in ["ar", "de", "ja"] {
+            resources_in(language)?;
+        }
+    }
+    Ok(())
+}
+
+fn resources_in(language: &str) -> Check {
+    reliability::write_settings(|s| s.language = language.into());
+    let texts = fs::read_to_string(format!("locales/{language}.lang")).map_err(|e| e.to_string())?;
+    let text = |key: &str| {
+        let line = texts.lines().find_map(|l| l.strip_prefix(key)?.strip_prefix(" = "));
+        line.map(str::to_owned).ok_or_else(|| format!("{language}: no {key}"))
+    };
+    let app = Instance::again();
+    asks(&["settings", "open"])?;
+    ensure!(until(|| manager().is_some_and(Win::visible)), "{language}: no settings");
+    // By the search, from the keyboard.
+    shortcuts::take_keyboard()?;
+    let title = text("resources.title")?;
+    keys(&[VK_CONTROL, VK_F]);
+    page(&text("preferences.search")?)?;
+    write(&title);
+    ensure!(until(|| items().iter().any(|i| i.focus && i.text == title)), "{language}: the search does not find it");
+    keys(&[VK_RETURN]);
+    page(&title)?;
+    pause(1300);
+    demo::shot(&format!("resources-{language}"), manager().and_then(|w| w.rect()).ok_or("page lost")?)?;
+    drop(app);
     Ok(())
 }
 

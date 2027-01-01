@@ -2715,6 +2715,74 @@ menu.split.ratios = สัดส่วนบานหน้าต่าง
 panes.grid-needs-four = ตาราง 2 × 2 ต้องใช้สี่แท็บ
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = ตาราง 2 × 2 บานหน้าต่างที่ {place}
+# Also in use
+resources.also = ใช้งานอยู่ด้วย
+# Working data
+resources.data = ข้อมูลที่ใช้ทำงาน
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = ส่วนที่ TabSpace และส่วนของ Windows ที่ถูกเรียกกำลังใช้อยู่
+# What TabSpace costs your computer
+resources.detail = TabSpace ใช้ทรัพยากรของคอมพิวเตอร์คุณเท่าใด
+# Drawing objects
+resources.gdi = ออบเจ็กต์การวาด
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = แบบอักษร รูปภาพ และแปรง เรียกว่าออบเจ็กต์ GDI
+# Crash protection
+resources.guardian = การป้องกันเมื่อโปรแกรมขัดข้อง
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = กระบวนการที่สองซึ่งคืนหน้าต่างให้คุณหาก TabSpace หยุดกะทันหัน
+# Handles
+resources.handles = แฮนเดิล
+# Files, processes and other things of Windows kept open.
+resources.handles.about = ไฟล์ กระบวนการ และออบเจ็กต์อื่นของ Windows ที่เปิดค้างไว้
+# Images
+resources.images = รูปภาพ
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = แถบแท็บ หน้าต่างนี้ และทุกอย่างที่ TabSpace วาด
+# Programs and libraries
+resources.libraries = โปรแกรมและไลบรารี
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = ส่วนในหน่วยความจำที่ TabSpace และไฟล์ของ Windows ที่โหลดไว้เปลี่ยนแปลงได้
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = หน่วยความจำส่วนตัว
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = นับรวมหน้าต่างนี้ด้วย และอ่านตัวเลขทุกวินาที เมื่อปิดแล้ว TabSpace จะใช้น้อยลง
+# Processor now
+resources.now = โปรเซสเซอร์ขณะนี้
+# Other
+resources.other = อื่นๆ
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Windows นับไว้ แต่ TabSpace ให้รายละเอียดไม่ได้
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = หน่วยความจำกายภาพ
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = อยู่ในหน่วยความจำของคอมพิวเตอร์ขณะนี้ บางส่วนใช้ร่วมกับโปรแกรมอื่น
+# Processor since the start
+resources.since-start = โปรเซสเซอร์ตั้งแต่เริ่ม
+# Room kept ready
+resources.spare = พื้นที่ที่เตรียมไว้
+# Already reserved for the next data.
+resources.spare.about = จองไว้แล้วสำหรับข้อมูลถัดไป
+# Thread stacks
+resources.stacks = สแตกของเธรด
+# What each thread needs to run.
+resources.stacks.about = สิ่งที่แต่ละเธรดต้องใช้ในการทำงาน
+# Tabs
+resources.tabs = แท็บ
+# Threads
+resources.threads = เธรด
+# Tasks that can run at the same time.
+resources.threads.about = งานที่ทำพร้อมกันได้
+# Resources
+resources.title = ทรัพยากร
+# Window objects
+resources.user = ออบเจ็กต์หน้าต่าง
+# Windows, menus and cursors, called USER objects.
+resources.user.about = หน้าต่าง เมนู และเคอร์เซอร์ เรียกว่าออบเจ็กต์ USER
 # Custom layouts
 zones.title = เค้าโครงแบบกำหนดเอง
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

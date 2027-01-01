@@ -910,6 +910,7 @@ impl App {
             x if x == Shared::Full as usize => return self.check_full(),
             x if x == Shared::Closing as usize => return self.close_returned(),
             x if x == Shared::Hint as usize => return self.hint = None,
+            x if x == Shared::Resources as usize => return self.resources_timer(),
             _ => {}
         }
         let Some(g) = self.index((id >> 2) as u32) else { return };

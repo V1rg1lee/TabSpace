@@ -2789,6 +2789,74 @@ menu.split.ratios = Пропорции областей
 panes.grid-needs-four = Для сетки 2 × 2 нужны четыре вкладки.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = Сетка 2 × 2, область {place}
+# Also in use
+resources.also = Также используется
+# Working data
+resources.data = Рабочие данные
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = То, что используют TabSpace и вызываемые им части Windows.
+# What TabSpace costs your computer
+resources.detail = Сколько ресурсов компьютера занимает TabSpace
+# Drawing objects
+resources.gdi = Объекты рисования
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = Шрифты, изображения и кисти, так называемые объекты GDI.
+# Crash protection
+resources.guardian = Защита от сбоев
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = Второй процесс, который вернёт ваши окна, если TabSpace внезапно остановится.
+# Handles
+resources.handles = Дескрипторы
+# Files, processes and other things of Windows kept open.
+resources.handles.about = Файлы, процессы и другие объекты Windows, которые остаются открытыми.
+# Images
+resources.images = Изображения
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = Панели вкладок, это окно и всё, что рисует TabSpace.
+# Programs and libraries
+resources.libraries = Программы и библиотеки
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = То, что TabSpace и загруженные им файлы Windows могут менять в памяти.
+# {n} MB
+resources.megabytes = {n} МБ
+# Private memory
+resources.memory = Частная память
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = Это окно тоже учитывается, а его данные считываются каждую секунду. Когда оно закрыто, TabSpace занимает меньше.
+# Processor now
+resources.now = Процессор сейчас
+# Other
+resources.other = Прочее
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Учтено Windows, подробностей TabSpace сообщить не может.
+# {n}%
+resources.percent = {n} %
+# Physical memory
+resources.physical = Физическая память
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = Сейчас в памяти компьютера. Часть используется совместно с другими программами.
+# Processor since the start
+resources.since-start = Процессор с момента запуска
+# Room kept ready
+resources.spare = Готовое место
+# Already reserved for the next data.
+resources.spare.about = Уже выделено для следующих данных.
+# Thread stacks
+resources.stacks = Стеки потоков
+# What each thread needs to run.
+resources.stacks.about = То, что нужно каждому потоку для работы.
+# Tabs
+resources.tabs = Вкладки
+# Threads
+resources.threads = Потоки
+# Tasks that can run at the same time.
+resources.threads.about = Задачи, которые могут выполняться одновременно.
+# Resources
+resources.title = Ресурсы
+# Window objects
+resources.user = Объекты окон
+# Windows, menus and cursors, called USER objects.
+resources.user.about = Окна, меню и курсоры, так называемые объекты USER.
 # Custom layouts
 zones.title = Свои раскладки
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

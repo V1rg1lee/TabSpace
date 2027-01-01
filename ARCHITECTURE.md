@@ -58,6 +58,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `platform/taskbar` | What a window tells the taskbar: read, written, put back | shell32 |
 | `platform/ask` | Question of `tabspace-cli` to the running TabSpace, and its answer | `WM_COPYDATA` |
 | `platform/system` | Version of Windows, and the warning before Windows 11 | registry, user32 |
+| `platform/usage` | Memory, processor time and objects that TabSpace and its guardian use. Read only while the page *Resources* is shown | kernel32, user32 |
 | `platform/startup` | Start with Windows, when the user asks for it | registry |
 | `platform/carrier` | Moves several windows of other programs in one step, on its own thread | user32 |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
@@ -516,6 +517,7 @@ One: `windows-sys`, declarations without code. Parts of it added since 0.5.0, ea
 | `Win32_UI_Shell_PropertiesSystem` | identifier that a window gives to the taskbar: tells a web application from its browser |
 | `Win32_UI_Controls_Dialogs` | the dialogs of Windows to open and save a file |
 | `Win32_System_SystemServices` | keys held during a mouse message: Ctrl+click and Shift+click |
+| `Win32_System_Memory`, `Win32_System_Diagnostics_ToolHelp` | what the memory of TabSpace is made of, and its number of threads, for the page *Resources* |
 | `Win32_System_Ole` | hears a file carried over the bars (`RegisterDragDrop`) |
 | `Win32_UI_Shell_Common` | lets the test window carry a file as the Explorer does. Not used by `tabspace.exe` |
 

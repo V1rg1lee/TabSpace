@@ -48,6 +48,7 @@ mod preferences;
 mod profiles;
 mod registry;
 mod rename;
+mod resources;
 mod restoring;
 mod rule_pages;
 mod run;
@@ -248,6 +249,8 @@ enum Shared {
     Tip = 27,
     /// A window comes back from outside the screens before it is asked to close.
     Closing = 28,
+    /// The figures of the page "Resources" are old.
+    Resources = 29,
 }
 
 #[derive(Debug)]
@@ -570,6 +573,8 @@ struct App {
     /// Window to show once Windows is on its desktop.
     bound_for: Option<(u128, win::Identity)>,
     hint: Option<hint::Hint>,
+    /// What TabSpace costs, while its page is shown.
+    meter: crate::platform::usage::Meter,
     tip: Option<tips::Bubble>,
     tour: Option<tour::Tour>,
     /// Corners, edges and gestures.
@@ -1490,6 +1495,7 @@ pub fn run() {
         told: Vec::new(),
         bound_for: None,
         hint: None,
+        meter: Default::default(),
         pointing: pointing::Pointing::default(),
         manager: None,
         naming: None,
