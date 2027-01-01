@@ -6,6 +6,10 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
 [Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
 
+**Not released, 1 January 2027**: menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10. An incompletely validated candidate: 63 targeted scenarios passed on one optimized
+build (tabs, bar, sessions, languages, crashes, and the new `group-menu`, `fresh-start`, `new-order`, `tips`). The rest of the series, endurance and the other benchmarks did not run. **Windows 10 was not tried.** The shadow of a group is
+[measured, not corrected](BENCHMARKS.md#shadow-of-a-group).
+
 **0.6.1-alpha.3, 31 December 2026**. The source of `9ca21b3` was compiled and tried by hand by the owner, on one computer, and went through the complete graphical series: `tabspace.exe`, SHA-256
 `a100505cef66a2556fd729bedbc6a380ffac351720d355162d18440f09a8d647`. The published executables come from the same source with the new version number: **the graphical series did not run again on them**. Their SHA-256 are in `SHA256SUMS.txt` of the release.
 
