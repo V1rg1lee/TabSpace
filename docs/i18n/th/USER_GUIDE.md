@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
 # คู่มือผู้ใช้
 
 รวมวิธีใช้เมาส์ แป้นพิมพ์ และการตั้งค่า หากเพิ่งเริ่มใช้ ให้อ่าน [เริ่มใช้งานอย่างรวดเร็ว](QUICKSTART.md) หากมีปัญหา ดู [การกู้คืน](RECOVERY.md)
@@ -31,6 +31,7 @@
 | `Ctrl`+คลิก หรือ `Shift`+คลิก | เลือกหลายแท็บเพื่อย้าย ปักหมุด หรือปิดพร้อมกัน |
 | ดับเบิลคลิกแท็บ | ตั้งชื่อแท็บ |
 | คลิกขวาที่ `+` | เปิดแอปในกลุ่ม |
+| คลิก `…` | คำสั่งหลักของกลุ่ม: แยกหน้าต่าง ตั้งชื่อ เรียง ขยายใหญ่สุด ยกเลิกการจัดกลุ่ม |
 | ขณะลากไฟล์ ให้ชี้ค้างไว้ที่แท็บ | แสดงหน้าต่างเพื่อให้วางไฟล์ได้ |
 | คลิกขวาที่แท็บ | ดูตัวเลือกอื่น เช่น ปักหมุด กำหนดสี เรียงแท็บ ปิดหลายแท็บ เลือกด้านและขนาดของแถบ ให้อยู่ด้านบนเสมอ หรือจัดการพื้นที่ |
 | **`Ctrl+Alt+M`** หรือเมนูของไอคอน | เปิด [Mission Control](#mission-control) |
@@ -119,6 +120,7 @@ TabSpace จะสร้าง เปลี่ยนชื่อ หรือส
 | `bar-width` | ความกว้างของแถบด้านซ้ายหรือขวา ตั้งแต่ 120 ถึง 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

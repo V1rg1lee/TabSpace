@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
 # Hướng dẫn sử dụng
 
 Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Để bắt đầu, xem [Hướng dẫn nhanh](QUICKSTART.md). Nếu gặp sự cố, xem [Khôi phục](RECOVERY.md).
@@ -29,6 +29,7 @@ Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Đ�
 | Giữ `Ctrl` hoặc `Shift` rồi bấm chuột | Chọn nhiều thẻ để di chuyển, ghim hoặc đóng cùng lúc |
 | Bấm đúp vào thẻ | Đặt tên thẻ |
 | Bấm chuột phải vào `+` | Mở ứng dụng trong nhóm |
+| Nhấp vào `…` | các thao tác chính của nhóm: tách cửa sổ, đặt tên, sắp xếp, phóng to, giải tán |
 | Dừng con trỏ trên thẻ khi đang kéo tệp | Hiện cửa sổ để bạn thả tệp vào đó |
 | Bấm chuột phải vào thẻ | Xem các tùy chọn khác như ghim, đặt màu, sắp xếp, đóng nhiều thẻ, chọn vị trí và kích thước thanh thẻ, luôn hiện trên cùng, chuyển không gian… |
 | **`Ctrl+Alt+M`** hoặc menu của biểu tượng | Mở [Mission Control](#mission-control) |
@@ -115,6 +116,7 @@ Bấm chuột phải vào biểu tượng hoặc chỉnh sửa tệp `state\sett
 | `bar-width` | Chiều rộng thanh thẻ bên trái hoặc phải, từ 120 đến 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

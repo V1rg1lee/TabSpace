@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
 # دليل المستخدم
 
 تعرّف على كل ما يمكنك فعله بالماوس ولوحة المفاتيح والإعدادات. ابدأ بدليل [البدء السريع](QUICKSTART.md). إذا واجهت مشكلة، فراجع [الاسترداد](RECOVERY.md).
@@ -29,6 +29,7 @@
 | انقر مع الضغط على `Ctrl` أو `Shift` | تحديد عدة علامات لنقلها أو تثبيتها أو إغلاقها معًا |
 | انقر نقرًا مزدوجًا على علامة تبويب | تسميتها |
 | انقر بزر الماوس الأيمن على `+` | فتح تطبيق في المجموعة |
+| انقر على `…` | الإجراءات الرئيسية للمجموعة: فصل نافذة، التسمية، الفرز، التكبير، فك التجميع |
 | توقف فوق علامة تبويب أثناء سحب ملف | تظهر نافذتها لتفلت الملف فيها |
 | انقر بزر الماوس الأيمن على علامة تبويب | سائر الخيارات، ومنها التثبيت والتلوين والفرز والإغلاق المتعدد وموضع الشريط وحجمه وإبقاء المجموعة في المقدمة والمساحات |
 | اضغط على **`Ctrl+Alt+M`** أو استخدم قائمة الأيقونة | فتح [Mission Control](#mission-control) |
@@ -115,6 +116,7 @@
 | `bar-width` | عرض الأشرطة على اليسار أو اليمين، من 120 إلى 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

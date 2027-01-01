@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- A button `…` on the bar opens the main actions of the group: add or detach a window, name, sort, maximize, dissolve.
+- Dissolve all the groups at once, from the menu near the clock, the palette or Settings > Groups. None comes back at
+  the next start, and "Restore the last dissolved group" takes them all back while TabSpace runs.
+- A new group puts the windows of each application side by side. Settings > Groups keeps the order of your choice instead.
+- The first group shows three tips, once. The first time groups come back by themselves, TabSpace says so and offers to
+  dissolve them.
+- Use the icon font of Windows 10 when the one of Windows 11 is missing, and say once that this version of Windows was
+  never tried. **Not verified on Windows 10** (#38).
+- Measured, not corrected: the shadows of the windows of a group [add up](docs/BENCHMARKS.md#shadow-of-a-group) (#38).
+
 ## 0.6.1-alpha.3 (31 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.3))
 
 Some defects remain that do not happen each time: [known issues](docs/KNOWN-ISSUES.md), [what was tested](docs/STATUS.md).

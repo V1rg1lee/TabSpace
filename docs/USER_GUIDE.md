@@ -28,6 +28,7 @@ Everything the mouse, the keyboard and the settings can do. To begin: [Quick sta
 | `Ctrl`+click, `Shift`+click | choose several tabs, to move, pin or close them together |
 | Double-click a tab | give it a name |
 | Right-click `+` | open an application in the group |
+| Click `…` | the main actions of the group: detach a window, name, sort, maximize, dissolve |
 | Rest on a tab with a file in hand | shows its window, to release the file there |
 | Right-click a tab | everything else: pin, color, sort, close several, side and size of the bar, always on top, Spaces… |
 | **`Ctrl+Alt+M`**, or the menu of the icon | [Mission Control](#mission-control) |
@@ -121,6 +122,7 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `bar-width` | width of the bars on the left or right, 120 to 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

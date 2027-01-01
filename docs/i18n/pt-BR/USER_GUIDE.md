@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
 # Manual do usuário
 
 Veja como usar o mouse, o teclado e as configurações. Para começar, consulte [Início rápido](QUICKSTART.md). Se algo der errado, veja [Recuperação](RECOVERY.md).
@@ -29,6 +29,7 @@ Veja como usar o mouse, o teclado e as configurações. Para começar, consulte 
 | `Ctrl`+clique, `Shift`+clique | Selecionar várias guias para mover, fixar ou fechar de uma só vez |
 | Clicar duas vezes em uma guia | Dar um nome à guia |
 | Clicar com o botão direito em `+` | Abrir um aplicativo no grupo |
+| Clique em `…` | as ações principais do grupo: separar uma janela, nomear, ordenar, maximizar, desfazer |
 | Ao arrastar um arquivo, parar sobre uma guia | Mostrar a janela para soltar o arquivo nela |
 | Clicar com o botão direito em uma guia | Fixar, colorir, ordenar, fechar várias guias, mudar a posição e o tamanho da barra, manter o grupo em primeiro plano, gerenciar Espaços e mais |
 | **`Ctrl+Alt+M`** ou menu do ícone | Abrir o [Mission Control](#mission-control) |
@@ -115,6 +116,7 @@ Clique com o botão direito do mouse no ícone ou edite `state\settings.txt`. O 
 | `bar-width` | Largura das barras à esquerda ou à direita, de 120 a 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

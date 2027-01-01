@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
 # Podręcznik użytkownika
 
 Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczytaj [Szybki start](QUICKSTART.md). Jeśli coś pójdzie nie tak, zobacz [Odzyskiwanie](RECOVERY.md).
@@ -29,6 +29,7 @@ Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczy
 | Kliknij z wciśniętym klawiszem `Ctrl` lub `Shift` | Zaznaczenie kilku kart, aby razem je przenieść, przypiąć lub zamknąć |
 | Kliknij dwukrotnie kartę | Nadanie nazwy karcie |
 | Kliknij `+` prawym przyciskiem myszy | Otwarcie aplikacji w grupie |
+| Kliknij `…` | główne działania grupy: odłącz okno, nazwij, sortuj, maksymalizuj, rozwiąż |
 | Podczas przeciągania pliku zatrzymaj wskaźnik na karcie | Pojawi się okno, w którym można upuścić plik |
 | Kliknij kartę prawym przyciskiem myszy | Pozostałe opcje: przypinanie, kolor, sortowanie, zamykanie kilku okien, położenie i rozmiar paska, tryb „Zawsze na wierzchu”, przestrzenie… |
 | **`Ctrl+Alt+M`** lub menu ikony | [Mission Control](#mission-control) |
@@ -115,6 +116,7 @@ Kliknij ikonę prawym przyciskiem myszy lub edytuj plik `state\settings.txt` odc
 | `bar-width` | Szerokość paska po lewej lub prawej, od 120 do 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

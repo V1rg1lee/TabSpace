@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
 # Uživatelská příručka
 
 Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek doporučujeme [Rychlý start](QUICKSTART.md). Při potížích přejděte na stránku [Obnovení](RECOVERY.md).
@@ -29,6 +29,7 @@ Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek do
 | `Ctrl` a kliknutí, `Shift` a kliknutí | Výběr více karet pro společný přesun, připnutí nebo zavření |
 | Dvojité kliknutí na kartu | Pojmenování karty |
 | Kliknutí pravým tlačítkem na `+` | Otevření aplikace ve skupině |
+| Klikněte na `…` | hlavní akce skupiny: odpojit okno, pojmenovat, seřadit, maximalizovat, rozpustit |
 | Podržení přetahovaného souboru nad kartou | Zobrazení okna, do kterého můžete soubor pustit |
 | Kliknutí pravým tlačítkem na kartu | Další možnosti včetně připnutí, barvy, řazení, zavření více oken, umístění a velikosti lišty, režimu vždy navrchu a Prostorů |
 | **`Ctrl+Alt+M`** nebo nabídka ikony | [Mission Control](#mission-control) |
@@ -115,6 +116,7 @@ Klikněte na ikonu pravým tlačítkem nebo upravte soubor `state\settings.txt`,
 | `bar-width` | Šířka lišty vlevo nebo vpravo, 120 až 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

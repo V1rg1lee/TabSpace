@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
 # 使用手冊
 
 這裡介紹滑鼠、鍵盤和各項設定的用法。初次使用，請先看[快速入門](QUICKSTART.md)。遇到問題，請參閱[復原](RECOVERY.md)。
@@ -29,6 +29,7 @@
 | 按住 `Ctrl` 或 `Shift` 再按一下分頁 | 選取多個分頁，一起移動、釘選或關閉 |
 | 按兩下分頁 | 為分頁命名 |
 | 以滑鼠右鍵按一下 `+` | 在群組中開啟應用程式 |
+| 按一下 `…` | 群組的主要動作：分離視窗、命名、排序、最大化、解散 |
 | 拖曳檔案時停在分頁上 | 顯示該分頁的視窗，方便將檔案放入視窗 |
 | 以滑鼠右鍵按一下分頁 | 使用其他功能，例如釘選、設定色彩、排序、關閉多個視窗、變更分頁列位置與大小、置頂及移至其他空間 |
 | 按 **`Ctrl+Alt+M`** 或使用圖示的功能表 | 開啟 [Mission Control](#mission-control) |
@@ -115,6 +116,7 @@ Mission Control 會在指標所在的螢幕上開啟，關閉後就會停止運�
 | `bar-width` | 左側或右側分頁列的寬度，範圍為 120 至 400 | `200` |
 | `close-button` | `active`、`hover`、`never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

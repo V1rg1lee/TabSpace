@@ -57,6 +57,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `platform/alt_tab` | Alt+Tab, only if the user gives it to TabSpace | keyboard hook |
 | `platform/taskbar` | What a window tells the taskbar: read, written, put back | shell32 |
 | `platform/ask` | Question of `tabspace-cli` to the running TabSpace, and its answer | `WM_COPYDATA` |
+| `platform/system` | Version of Windows, and the warning before Windows 11 | registry, user32 |
 | `platform/startup` | Start with Windows, when the user asks for it | registry |
 | `platform/carrier` | Moves several windows of other programs in one step, on its own thread | user32 |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
@@ -90,6 +91,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/manager`, `pages`, `rule_pages` | Window of the workspaces: elements, then its pages | user32 |
 | `app/run` | **The only place that runs a command**: context, refusal, result | |
 | `app/palette`, `app/hint` | Command palette; short words on the screen | user32 |
+| `app/tips` | What TabSpace says once: the first group, the groups that came back | user32 |
 | `app/key_pages`, `app/input_pages` | Pages of the shortcuts, then of the corners, edges and gestures | |
 | `app/pointing` | What the pointer starts | user32 |
 | `app/switcher` | The switcher: tiles, tabs, images, keyboard, mouse | user32, dwmapi |

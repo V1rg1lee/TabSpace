@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
 # Guía del usuario
 
 Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para empezar, consulta [Inicio rápido](QUICKSTART.md). Si algo sale mal, ve a [Recuperación](RECOVERY.md).
@@ -29,6 +29,7 @@ Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para emp
 | `Ctrl`+clic, `Shift`+clic | Seleccionar varias pestañas para moverlas, anclarlas o cerrarlas juntas |
 | Doble clic en una pestaña | Asignarle un nombre |
 | Clic con el botón derecho en `+` | Abrir una aplicación en el grupo |
+| Haz clic en `…` | las acciones principales del grupo: separar una ventana, nombrar, ordenar, maximizar, disolver |
 | Mantener un archivo sobre una pestaña al arrastrarlo | Mostrar la ventana para soltar el archivo en ella |
 | Clic con el botón derecho en una pestaña | Anclar, cambiar de color, ordenar, cerrar varias, ajustar la posición y el tamaño de la barra, mantener en primer plano, gestionar Espacios y más |
 | **`Ctrl+Alt+M`** o menú del icono | Abrir [Mission Control](#mission-control) |
@@ -115,6 +116,7 @@ Haz clic con el botón derecho en el icono o edita `state\settings.txt`. TabSpac
 | `bar-width` | Ancho de las barras a la izquierda o derecha, de 120 a 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |
