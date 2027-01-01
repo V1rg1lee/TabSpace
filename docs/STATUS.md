@@ -6,7 +6,7 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
 [Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
 
-**Not released, 1 January 2027**: menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10. An incompletely validated candidate: 63 targeted scenarios passed on one optimized
+**Not released, 1 January 2027**: menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10. An incompletely validated candidate: 52 targeted scenarios passed on one optimized
 build (tabs, bar, sessions, languages, crashes, and the new `group-menu`, `fresh-start`, `new-order`, `tips`). The rest of the series, endurance and the other benchmarks did not run. **Windows 10 was not tried.** The shadow of a group is
 [measured, not corrected](BENCHMARKS.md#shadow-of-a-group).
 
