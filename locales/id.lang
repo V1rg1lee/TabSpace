@@ -1479,6 +1479,8 @@ spaces.no-answer = Desktop virtual tidak merespons
 spaces.no-answer-nothing-moved = Desktop virtual tidak merespons. Tidak ada yang dipindahkan.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = Desktop virtual tidak merespons. Tab tetap berfungsi.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Windows Explorer tidak menampilkan desktop, sehingga desktop virtual tidak dapat digunakan.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = Nama ruang tidak dapat diubah. Coba lewat Tampilan Tugas (Win+Tab).
 # Windows did not show the desktop.

@@ -1503,6 +1503,8 @@ spaces.no-answer = Sanal masaüstleri yanıt vermiyor
 spaces.no-answer-nothing-moved = Sanal masaüstleri yanıt vermiyor. Hiçbir şey taşınmadı.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = Sanal masaüstleri yanıt vermiyor. Sekmeler çalışmaya devam ediyor.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Windows Gezgini masaüstünü göstermiyor, bu yüzden sanal masaüstleri kullanılamıyor.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = Alanın adı değiştirilemedi. Görev Görünümü'nden (Win+Tab) değiştirmeyi deneyin.
 # Windows did not show the desktop.

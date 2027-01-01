@@ -1503,6 +1503,8 @@ spaces.no-answer = Les bureaux virtuels ne répondent pas
 spaces.no-answer-nothing-moved = Les bureaux virtuels ne répondent pas. Rien n’a été déplacé.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = Les bureaux virtuels ne répondent pas. Les onglets restent utilisables.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = L’Explorateur Windows n’affiche pas le bureau : les bureaux virtuels sont donc inutilisables.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = Impossible de renommer l’Espace. Utilisez la Vue des tâches (Win+Tab).
 # Windows did not show the desktop.

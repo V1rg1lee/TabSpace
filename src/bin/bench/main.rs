@@ -1593,6 +1593,7 @@ fn main() {
         ("mission-choose", mission::choose),
         ("mission-changes", mission::changes),
         ("mission-failures", mission::failures),
+        ("mission-silent", mission::silent),
         ("mission-screens", mission::screens),
         ("mission-real", mission::real),
         ("mission-real-drag", mission::real_drag),

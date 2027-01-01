@@ -850,6 +850,7 @@ spaces.new-not-shown = The new Space is ready. Windows did not go there.
 spaces.no-answer = Virtual desktops do not respond
 spaces.no-answer-nothing-moved = Virtual desktops do not respond. Nothing was moved.
 spaces.no-answer-tabs-work = Virtual desktops do not respond. Tabs keep working.
+spaces.no-explorer = Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
 spaces.not-renamed = The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-shown = Windows did not show the desktop.
 spaces.numbered = Space {number}

@@ -1479,6 +1479,8 @@ spaces.no-answer = 仮想デスクトップが応答しません
 spaces.no-answer-nothing-moved = 仮想デスクトップが応答しません。何も移動していません。
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = 仮想デスクトップが応答しません。タブは引き続き使えます。
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = エクスプローラーがデスクトップを表示していないため、仮想デスクトップを使えません。
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = スペース名を変更できませんでした。タスク ビュー（Win+Tab）を使ってください。
 # Windows did not show the desktop.

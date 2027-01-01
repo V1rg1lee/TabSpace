@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Mission Control says why a group or a window cannot go to another desktop, each time, and tries again at each move. Before,
+  one failure stopped these moves without a word until the next start, and the only message was a notification of Windows.
+- When Windows Explorer does not show the desktop, TabSpace names this cause.
+
 ## 0.6.1-alpha.4 (1 January 2027, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.4))
 
 What was tried, and what was not: [status](docs/STATUS.md), [known issues](docs/KNOWN-ISSUES.md).

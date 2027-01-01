@@ -1527,6 +1527,8 @@ spaces.no-answer = Виртуальные рабочие столы не отв�
 spaces.no-answer-nothing-moved = Виртуальные рабочие столы не отвечают. Всё осталось на месте.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = Виртуальные рабочие столы не отвечают. Вкладки по-прежнему работают.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Проводник Windows не показывает рабочий стол, поэтому виртуальные рабочие столы недоступны.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = Не удалось переименовать пространство. Попробуйте сделать это в представлении задач (Win+Tab).
 # Windows did not show the desktop.

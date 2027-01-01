@@ -5,6 +5,7 @@
 //! Windows refuses, the window comes back.
 
 use super::*;
+use crate::spaces;
 use space::{Destination, Reply, Travel, precise};
 
 /// What to do with the window once it is on the right Space.
@@ -52,7 +53,7 @@ impl App {
             return self.set_down(w, goal);
         }
         if !self.spaces_ok {
-            return self.notify(tr!("spaces.no-answer-nothing-moved"));
+            return self.say_why(tr!("spaces.no-answer-nothing-moved"));
         }
         self.come_out(w);
         let gid = g.map(|g| self.groups[g].id);
@@ -91,7 +92,7 @@ impl App {
             }
             self.forget_errand(&e);
             if known {
-                self.notify(tr!("spaces.window-stays"));
+                self.say_it_stays();
             }
             return self.give_up(&e);
         }
@@ -136,7 +137,11 @@ impl App {
             self.groups[g].travel = None;
         }
         self.watch_spaces();
-        self.notify(tr!("spaces.window-stays"));
+        self.say_it_stays();
+    }
+
+    fn say_it_stays(&mut self) {
+        self.say_why(if spaces::without_explorer() { tr!("spaces.no-explorer") } else { tr!("spaces.window-stays") });
     }
 
     /// The journal has nothing left to undo about this errand, and its group may move again.

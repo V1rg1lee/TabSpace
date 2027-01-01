@@ -1479,6 +1479,8 @@ spaces.no-answer = เดสก์ท็อปเสมือนไม่ตอ�
 spaces.no-answer-nothing-moved = เดสก์ท็อปเสมือนไม่ตอบสนอง ไม่มีการย้ายใด ๆ
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = เดสก์ท็อปเสมือนไม่ตอบสนอง แต่ยังใช้แท็บได้
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Windows Explorer ไม่ได้แสดงเดสก์ท็อป จึงใช้เดสก์ท็อปเสมือนไม่ได้
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = เปลี่ยนชื่อพื้นที่ไม่ได้ ลองใช้มุมมองงาน (Win+Tab)
 # Windows did not show the desktop.
