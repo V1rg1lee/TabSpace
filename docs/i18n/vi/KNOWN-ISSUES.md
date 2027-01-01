@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
-# Các sự cố đã biết của phiên bản 0.6.1-alpha.3
+<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+# Các sự cố đã biết của phiên bản 0.6.1-alpha.4
 
 Bản alpha này có ít người dùng và mới được thử trên **một máy tính** (Windows 11 bản dựng 26300, hai màn hình ở 120 và 96 dpi). Hãy nhớ [cách thoát](RECOVERY.md) và lưu công việc như thường lệ.
 
@@ -15,8 +15,8 @@ Bản alpha này có ít người dùng và mới được thử trên **một m
 | Windows cập nhật | Việc chuyển nhóm sang không gian khác phụ thuộc vào các thành phần Windows chưa có tài liệu công khai. Nếu các thành phần này thay đổi, việc chuyển nhóm sẽ ngừng hoạt động nhưng các thẻ vẫn dùng được |
 | TabSpace và tiến trình giám sát dừng cùng lúc | Cửa sổ có thể nằm ngoài màn hình cho đến khi bạn chạy `restore-windows.cmd` hoặc khởi động lại TabSpace |
 | Ngay sau khi mở menu Start | Nếu bạn bấm vào thẻ trong vòng một phần mười giây, menu có thể nhận cú bấm đó |
-| Nhấn `Win+→` ngay sau `Win+←` với một nhóm | Đôi khi nhóm vẫn ở bên trái. Đã gặp khi kiểm thử, chưa rõ nguyên nhân. Hãy nhấn lại tổ hợp phím |
-| Màn hình thay đổi, hoặc TabSpace gặp sự cố khi đang bật không gian riêng cho từng màn hình | Các bài kiểm thử cho hai trường hợp này chỉ đạt 2 trên 5 lần, chưa rõ nguyên nhân. Nếu một cửa sổ vẫn bị khuất, hãy làm theo [hướng dẫn khôi phục](RECOVERY.md) |
+| Một bóng duy nhất (bật sẵn), thẻ giữ kích thước riêng | Mới thử với cửa sổ kiểm thử, trên một màn hình. Các thẻ không hiện sẽ chờ bên ngoài màn hình: nếu thanh tác vụ hoặc chính ứng dụng đóng thẻ tại đó, lần sau ứng dụng có thể mở ở nơi không nhìn thấy. Hãy đóng thẻ từ thanh thẻ |
+| TabSpace gặp sự cố khi đang bật không gian riêng cho từng màn hình | Bài kiểm thử chỉ đạt 2 trên 5 lần, chưa rõ nguyên nhân, và chưa được chạy lại từ đó: cần có hai màn hình. Nếu một cửa sổ vẫn bị khuất, hãy làm theo [hướng dẫn khôi phục](RECOVERY.md) |
 | Mở ứng dụng trong nhóm bằng `+` | Trong một lần kiểm thử, cửa sổ đã mở bên ngoài nhóm. Chưa rõ nguyên nhân |
 | Thanh thẻ hiện chậm 0,2 giây | Chỉ gặp một lần, chưa rõ nguyên nhân |
 | Đổi nhanh kích thước trong chế độ chia bốn ô | Nền thoáng hiện gần các đường phân cách. Ứng dụng cập nhật hình ảnh chậm có thể hiện vùng trống |

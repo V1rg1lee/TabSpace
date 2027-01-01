@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 1a424a5693a5. The English page prevails. -->
+<!-- Translation of README.md, version 3103ead83965. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo aplikace TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -6,7 +6,7 @@
 <p align="center"><b>Udělejte si pořádek na ploše Windows.</b><br>
 Karty z různých aplikací, rozdělené zobrazení, Mission Control a vlastní Prostory pro každou obrazovku v jednom malém nativním programu.</p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.3"><img alt="Stáhnout TabSpace 0.6.1-alpha.3" src="https://img.shields.io/badge/Download-v0.6.1--alpha.3-brightgreen?style=for-the-badge"></a>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.4"><img alt="Stáhnout TabSpace 0.6.1-alpha.4" src="https://img.shields.io/badge/Download-v0.6.1--alpha.4-brightgreen?style=for-the-badge"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img alt="Dát aplikaci TabSpace hvězdičku na GitHubu" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
 
 <p align="center">

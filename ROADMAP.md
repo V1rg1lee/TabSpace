@@ -88,7 +88,8 @@ No large function is added. The steps come one after the other, and 0.6.1 itself
 3. **0.6.1-alpha.1, first public alpha** ([published](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.1) on 28 December 2026): an installer and a portable archive, a quick start, a recovery guide, known issues, notices of licenses. In English and nine other languages.
 4. **0.6.1-alpha.2, more languages** (30 December 2026): eleven more languages, Arabic with an interface mirrored from right to left, and names edited in their place.
 5. **0.6.1-alpha.3, appearance and windows** (31 December 2026): settings in a window, themes, snap layouts and zones, grids in the split view, maximized groups.
-6. **0.6.1**: after what the alphas teach.
+6. **0.6.1-alpha.4, first steps** (1 January 2027): welcome and guided tour, menu of the group, a single shadow around a group, tabs of their own size.
+7. **0.6.1**: after what the alphas teach.
 
 Left for later: names of keys in the language of the user, translations read by native speakers, more languages.
 

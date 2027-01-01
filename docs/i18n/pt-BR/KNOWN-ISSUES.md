@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
-# Problemas conhecidos da versão 0.6.1-alpha.3
+<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+# Problemas conhecidos da versão 0.6.1-alpha.4
 
 Esta versão alfa é usada por poucas pessoas e foi testada em **um único computador** (Windows 11, compilação 26300, dois monitores com 120 e 96 dpi). Lembre-se de [como recuperar as janelas](RECOVERY.md) e salve seu trabalho como de costume.
 
@@ -15,8 +15,8 @@ Esta versão alfa é usada por poucas pessoas e foi testada em **um único compu
 | Atualização do Windows | Mover um grupo para outro Espaço depende de funções não documentadas do Windows. Se elas mudarem, o recurso poderá parar de funcionar. As guias continuarão funcionando. |
 | TabSpace e processo de proteção encerrados ao mesmo tempo | As janelas podem ficar fora da tela até você executar `restore-windows.cmd` ou iniciar o TabSpace novamente. |
 | Logo após abrir o menu Iniciar | Se você clicar em uma guia em menos de um décimo de segundo, o clique poderá ir para o menu. |
-| `Win+→` logo após `Win+←` em um grupo | Às vezes, o grupo fica à esquerda. Isso ocorreu em testes e a causa é desconhecida. Pressione o atalho de novo. |
-| Mudança de monitores, ou falha do TabSpace com os Espaços por monitor ativados | Os testes desses dois casos só passaram 2 de 5 vezes, causa desconhecida. Se uma janela continuar fora de vista, siga o [guia de recuperação](RECOVERY.md) |
+| Uma única sombra (ativada no início), guias com tamanho próprio | Testado com janelas de teste, em um só monitor. As guias que não são mostradas esperam fora dos monitores: se a barra de tarefas ou o próprio aplicativo fechar uma delas ali, o aplicativo poderá abrir fora de vista na próxima vez. Feche-a pela barra de guias |
+| Falha do TabSpace com os Espaços por monitor ativados | O teste só passou 2 de 5 vezes, causa desconhecida, e não foi repetido desde então: ele precisa de dois monitores. Se uma janela continuar fora de vista, siga o [guia de recuperação](RECOVERY.md) |
 | Abrir um aplicativo em um grupo pelo `+` | Em um teste, a janela abriu fora do grupo. A causa é desconhecida. |
 | Barra de guias com atraso de 0,2 s | Ocorreu uma única vez e não se repetiu. A causa é desconhecida. |
 | Redimensionamento rápido da exibição dividida com quatro painéis | O fundo aparece por um instante perto dos divisores e aplicativos que demoram a redesenhar o conteúdo exibem áreas em branco. |

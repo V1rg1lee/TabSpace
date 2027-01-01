@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 1a424a5693a5. The English page prevails. -->
+<!-- Translation of README.md, version 3103ead83965. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace का लोगो" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -6,7 +6,7 @@
 <p align="center"><b>अपने Windows डेस्कटॉप को व्यवस्थित रखें।</b><br>
 अलग-अलग ऐप के टैब, विभाजित दृश्य, Mission Control और हर स्क्रीन के अलग स्पेस, सब एक छोटे नेटिव प्रोग्राम में।</p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.3"><img alt="TabSpace 0.6.1-alpha.3 डाउनलोड करें" src="https://img.shields.io/badge/Download-v0.6.1--alpha.3-brightgreen?style=for-the-badge"></a>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.4"><img alt="TabSpace 0.6.1-alpha.4 डाउनलोड करें" src="https://img.shields.io/badge/Download-v0.6.1--alpha.4-brightgreen?style=for-the-badge"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img alt="GitHub पर TabSpace को स्टार दें" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
 
 <p align="center">

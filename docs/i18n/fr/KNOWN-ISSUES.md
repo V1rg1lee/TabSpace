@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
-# Problèmes connus de la version 0.6.1-alpha.3
+<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+# Problèmes connus de la version 0.6.1-alpha.4
 
 Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build 26300, deux écrans à 120 et 96 ppp) et compte peu d’utilisateurs. Gardez à l’esprit la [procédure de récupération](RECOVERY.md) et enregistrez votre travail comme d’habitude.
 
@@ -15,8 +15,8 @@ Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build
 | Mise à jour de Windows | Le déplacement d’un groupe vers un autre Espace dépend d’interfaces non documentées de Windows. Si elles changent, cette fonction peut cesser de fonctionner. Les onglets restent utilisables. |
 | Arrêt simultané de TabSpace et de son gardien | Des fenêtres peuvent rester hors écran jusqu’à l’exécution de `restore-windows.cmd` ou au prochain démarrage. |
 | Juste après l’ouverture du menu Démarrer | Dans le dixième de seconde qui suit, le menu peut intercepter un clic sur un onglet. |
-| `Win+→` juste après `Win+←` sur un groupe | Il arrive que le groupe reste à gauche. Ce problème a été observé en test et sa cause reste inconnue. Répétez le raccourci. |
-| Changement d’écrans, ou plantage de TabSpace avec les Espaces par écran activés | Les tests de ces deux cas n’ont réussi que 2 fois sur 5, cause inconnue. Si une fenêtre reste hors de vue, suivez le [guide de récupération](RECOVERY.md) |
+| Ombre unique (activée par défaut), onglets gardant leur propre taille | Testé avec des fenêtres de test, sur un seul écran. Les onglets non affichés attendent hors des écrans : si la barre des tâches ou l’application elle-même en ferme un à cet endroit, l’application peut s’ouvrir hors de vue la fois suivante. Fermez-le plutôt depuis la barre |
+| Plantage de TabSpace avec les Espaces par écran activés | Le test n’a réussi que 2 fois sur 5, cause inconnue, et n’a pas été refait depuis : il demande deux écrans. Si une fenêtre reste hors de vue, suivez le [guide de récupération](RECOVERY.md) |
 | Ouverture d’une application dans un groupe avec `+` | Un échec de cause inconnue a été observé en test. La fenêtre s’ouvre en dehors du groupe. |
 | Retard de 0,2 s de la barre | Observé une seule fois et jamais reproduit. Cause inconnue. |
 | Redimensionnement rapide d’une vue fractionnée à quatre volets | L’arrière-plan apparaît brièvement près des séparateurs. Les applications dont l’affichage est lent présentent des zones vides. |

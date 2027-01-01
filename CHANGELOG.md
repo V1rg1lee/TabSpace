@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.6.1-alpha.4 (1 January 2027, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.4))
+
+What was tried, and what was not: [status](docs/STATUS.md), [known issues](docs/KNOWN-ISSUES.md).
 
 - A button `…` on the bar opens the main actions of the group: add or detach a window, name, sort, maximize, dissolve.
 - Dissolve all the groups at once, from the menu near the clock, the palette or Settings > Groups. None comes back at

@@ -1,4 +1,4 @@
-# Status on 1 January 2027, after version 0.6.1-alpha.3
+# Status on 1 January 2027, version 0.6.1-alpha.4
 
 ## In short
 
@@ -6,9 +6,10 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
 [Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
 
-**Not released, 1 January 2027**: welcome and guided tour, each tab at its own size (off by default), menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10, and a [single shadow around a group](BENCHMARKS.md#shadow-of-a-group), **on by default**.
-An incompletely validated candidate. The whole series of 207 scenarios ran once, without a failure, on one optimized build (`tabspace.exe`, SHA-256 `9b026786b698dbe301b515bc32f926686b5841cee823a9ec7ebaa87f683c4b41`) and one computer with one screen:
+**0.6.1-alpha.4, 1 January 2027**: welcome and guided tour, each tab at its own size (off by default), menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10, and a [single shadow around a group](BENCHMARKS.md#shadow-of-a-group), **on by default**.
+The whole series of 207 scenarios ran once, without a failure, on the optimized build of `17d6463` (`tabspace.exe`, SHA-256 `9b026786b698dbe301b515bc32f926686b5841cee823a9ec7ebaa87f683c4b41`) and one computer with one screen:
 190 passed, `upgrade` included, and 17 were skipped for want of a second screen. The 363 unit tests passed. `tour` also passed in German, Russian, Arabic and Japanese, on the build before.
+The executables of the release come from the same source with the new version number (`tabspace.exe`, SHA-256 `e5cb6db715f7698265da8203621cccd54c18da032d0827b9de4afbcaea86bb80`): **the whole series did not run again on them**, a sample did. 31 of 31 scenarios passed, in two runs: the bench had stopped the first one, because a window of Windows was in front of its own. `upgrade`, `keyboard` and `shortcut-manager` were not in the sample: the TabSpace of the owner was running.
 
 - **Windows 10, several screens and real applications were not tried** with the single shadow, nor with tabs of their own size. Endurance and the other benchmarks did not run.
 - Defects found by the series before, and what became of them:
@@ -334,7 +335,7 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 30 | If Windows drops the keyboard hook without a word, Alt+Tab is its own again until the option is turned off and on | never seen here; Windows gives no way to know it |
 | 31 | "Close all windows" in the menu of the taskbar asks pinned tabs to close too | Windows does not ask TabSpace |
 | 32 | A click on a tab without effect just after an application was started from `+` | seen once, not explained |
-| 33 | `Win+←` then `Win+→`: the group sometimes stays on the left | corrected after 0.6.1-alpha.3 (`snap-between`) |
+| 33 | `Win+←` then `Win+→`: the group sometimes stays on the left | corrected in 0.6.1-alpha.4 (`snap-between`) |
 | 36 | The taskbar, Alt+Tab and the Task View of Windows list the windows of every Space of the screens | by design: these Spaces are not known to Windows. Choosing one goes there |
 | 37 | A machine or an application in full screen over several screens: only the window in use gets a Space | not handled |
 | 34 | A pane dragged by its title bar: the others follow one frame late, more often than in WindowTabs | drag the bar instead, everything moves in the same frame |

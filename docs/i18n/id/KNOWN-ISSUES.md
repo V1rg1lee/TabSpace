@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
-# Masalah yang diketahui di 0.6.1-alpha.3
+<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+# Masalah yang diketahui di 0.6.1-alpha.4
 
 Versi alfa ini baru diuji di **satu komputer** (Windows 11 build 26300, dua layar dengan 120 dan 96 dpi) dan baru digunakan oleh beberapa orang. Ingat [cara keluar](RECOVERY.md) dan simpan pekerjaan Anda seperti biasa.
 
@@ -15,8 +15,8 @@ Versi alfa ini baru diuji di **satu komputer** (Windows 11 build 26300, dua laya
 | Pembaruan Windows | Pemindahan grup ke ruang lain bergantung pada komponen Windows yang tidak didokumentasikan. Jika komponen itu berubah, pemindahan berhenti berfungsi. Tab tetap berfungsi |
 | TabSpace dan proses pengawas berhenti pada saat yang sama | Jendela bisa tetap berada di luar layar sampai Anda menjalankan `restore-windows.cmd` atau membuka kembali TabSpace |
 | Tepat setelah menu Mulai terbuka | Klik pada tab dalam waktu kurang dari sepersepuluh detik mungkin diterima oleh menu |
-| Menekan `Win+→` tepat setelah `Win+←` pada grup | Grup terkadang tetap di kiri. Terjadi saat pengujian, penyebab belum diketahui. Tekan lagi |
-| Perubahan layar, atau TabSpace mogok saat ruang per layar aktif | Pengujian kedua kasus ini hanya berhasil 2 dari 5 kali, penyebabnya belum diketahui. Jika sebuah jendela tetap tidak terlihat, ikuti [panduan pemulihan](RECOVERY.md) |
+| Satu bayangan (aktif sejak awal), tab dengan ukurannya sendiri | Diuji dengan jendela uji, hanya pada satu layar. Tab yang tidak ditampilkan menunggu di luar layar: jika bilah tugas atau aplikasinya sendiri menutup tab di sana, aplikasi mungkin terbuka di luar pandangan pada kali berikutnya. Sebaiknya tutup dari bilah tab |
+| TabSpace mogok saat ruang per layar aktif | Pengujian hanya berhasil 2 dari 5 kali, penyebabnya belum diketahui, dan belum diulang sejak itu: perlu dua layar. Jika sebuah jendela tetap tidak terlihat, ikuti [panduan pemulihan](RECOVERY.md) |
 | Membuka aplikasi dalam grup lewat `+` | Pernah gagal sekali saat pengujian. Jendela terbuka di luar grup. Penyebab belum diketahui |
 | Bilah terlambat muncul 0,2 detik | Terjadi sekali dan belum terulang. Penyebab belum diketahui |
 | Mengubah ukuran tampilan terbagi empat panel dengan cepat | Latar belakang terlihat sesaat di dekat garis pemisah. Aplikasi yang lambat memperbarui tampilan memperlihatkan area kosong |

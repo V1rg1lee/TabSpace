@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
-# Problemi noti della versione 0.6.1-alpha.3
+<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+# Problemi noti della versione 0.6.1-alpha.4
 
 Questa versione alfa è usata da poche persone ed è stata provata su **un solo computer** (Windows 11 build 26300, due schermi a 120 e 96 dpi). Ricorda [come uscire](RECOVERY.md) e salva il lavoro come di consueto.
 
@@ -15,8 +15,8 @@ Questa versione alfa è usata da poche persone ed è stata provata su **un solo 
 | Aggiornamento di Windows | Lo spostamento dei gruppi tra spazi dipende da componenti non documentati di Windows. Se cambiano, lo spostamento smette di funzionare. Le schede continuano a funzionare |
 | Arresto simultaneo di TabSpace e del processo di sorveglianza | Le finestre possono restare fuori dallo schermo finché non esegui `restore-windows.cmd` o riavvii il programma |
 | Subito dopo l'apertura del menu Start | Se fai clic su una scheda entro un decimo di secondo, il clic può arrivare al menu |
-| `Win+→` subito dopo `Win+←` su un gruppo | A volte il gruppo resta a sinistra. È successo durante i test, per motivi sconosciuti. Ripeti la combinazione |
-| Cambio degli schermi, o arresto anomalo di TabSpace con gli spazi per schermo attivi | I test di questi due casi sono riusciti solo 2 volte su 5, causa sconosciuta. Se una finestra resta fuori vista, segui la [guida al ripristino](RECOVERY.md) |
+| Una sola ombra (attiva all’inizio), schede con la propria dimensione | Provato con finestre di test, su un solo schermo. Le schede non mostrate attendono fuori dagli schermi: se la barra delle applicazioni o l’applicazione stessa ne chiude una lì, la volta successiva l’applicazione può aprirsi fuori vista. Chiudila invece dalla barra delle schede |
+| Arresto anomalo di TabSpace con gli spazi per schermo attivi | Il test è riuscito solo 2 volte su 5, causa sconosciuta, e da allora non è stato ripetuto: richiede due schermi. Se una finestra resta fuori vista, segui la [guida al ripristino](RECOVERY.md) |
 | Apertura di un'app nel gruppo tramite `+` | Una volta durante i test la finestra si è aperta fuori dal gruppo. Causa sconosciuta |
 | Barra in ritardo di 0,2 s | È successo una sola volta. Causa sconosciuta |
 | Ridimensionamento rapido della vista divisa con quattro riquadri | Vicino ai separatori si intravede lo sfondo per un istante. Nelle app più lente ad aggiornarsi compaiono zone vuote |
