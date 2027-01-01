@@ -1503,6 +1503,8 @@ spaces.no-answer = वर्चुअल डेस्कटॉप जवाब �
 spaces.no-answer-nothing-moved = वर्चुअल डेस्कटॉप जवाब नहीं दे रहे हैं। कुछ भी नहीं खिसकाया गया।
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = वर्चुअल डेस्कटॉप जवाब नहीं दे रहे हैं। टैब अभी भी काम कर रहे हैं।
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Windows Explorer डेस्कटॉप नहीं दिखा रहा है, इसलिए वर्चुअल डेस्कटॉप इस्तेमाल नहीं किए जा सकते।
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = स्पेस का नाम नहीं बदला जा सका। टास्क व्यू (Win+Tab) से बदलें।
 # Windows did not show the desktop.

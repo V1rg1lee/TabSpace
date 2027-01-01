@@ -202,6 +202,9 @@ Off by default, in Settings > Groups. The group takes the size of the tab that i
 - **RustyFiles dock**: it owns a `Shell_TrayWnd` window, the one that tells Windows a desktop is already present. An
   Explorer that restarts sees it and stops at once. This conflict exists without TabSpace and was established by
   reading only. It is not fixed here: the fix belongs to RustyFiles.
+  Seen on 1 January 2027 after signing in: no Explorer, hence no virtual desktops, and a group that could not go to one.
+  TabSpace says so since then: verified by `mission-silent`, with a simulated absence. To get the desktop back: close the
+  dock, end `explorer.exe` in the Task Manager, start it again from there, then start the dock.
 - **WindowTabs and similar tools**: do not group the same window in two programs.
 
 ## The 36 pixels of the bar

@@ -13,7 +13,7 @@ mod layout;
 
 pub use layout::{Desktop, Layout, watch};
 
-use crate::platform::window::Win;
+use crate::platform::window::{self, Win};
 use crate::recovery::isolation;
 use crate::recovery::journal::state_dir;
 use std::os::windows::io::AsRawHandle;
@@ -37,6 +37,12 @@ type Raw = *mut c_void;
 /// True if this "desktop" means all of them: the user pinned the window, or its whole application, in the Task View.
 pub const fn everywhere(desktop: u128) -> bool {
     matches!(desktop, 0xc2ddea68_66f2_4cf9_8264_1bfd00fbbbac | 0xbb64d5b7_4de3_4ab2_a87c_db7601aea7dc)
+}
+
+/// True if Explorer does not show the desktop: nobody answers about the virtual desktops then, and Windows shows no
+/// notification. Seen with a dock that had taken the place of the taskbar before Explorer started.
+pub fn without_explorer() -> bool {
+    window::shell().0 == 0 || env::var("TABSPACE_FAULT").as_deref() == Ok("no-explorer")
 }
 
 // Documented, but absent from `windows-sys`.
@@ -397,7 +403,7 @@ pub fn serve(args: &[String]) -> bool {
     // SAFETY: changes only how this process ends if it fails.
     unsafe { SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX) };
     match env::var("TABSPACE_FAULT").as_deref() {
-        Ok("crash") => std::process::abort(),
+        Ok("crash" | "no-explorer") => std::process::abort(),
         Ok("hang") => thread::sleep(Duration::from_secs(20)),
         _ => {}
     }
@@ -410,6 +416,9 @@ pub fn serve(args: &[String]) -> bool {
     };
     match verb.as_str() {
         "locate" => {
+            if fault("silent") {
+                std::process::abort();
+            }
             let at = |s: &String| s.parse().map_or(0, |w| sp.desktop_of(Win(w)));
             let all: Vec<String> = rest.iter().map(|s| format!("{:x}", at(s))).collect();
             println!("{}", all.join(" "));

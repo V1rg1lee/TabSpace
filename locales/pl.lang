@@ -1527,6 +1527,8 @@ spaces.no-answer = Pulpity wirtualne nie odpowiadają
 spaces.no-answer-nothing-moved = Pulpity wirtualne nie odpowiadają. Niczego nie przeniesiono.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = Pulpity wirtualne nie odpowiadają. Karty nadal działają.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Eksplorator Windows nie wyświetla pulpitu, dlatego nie można używać pulpitów wirtualnych.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = Nie udało się zmienić nazwy przestrzeni. Spróbuj w widoku zadań (Win+Tab).
 # Windows did not show the desktop.

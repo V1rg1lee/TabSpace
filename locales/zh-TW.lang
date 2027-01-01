@@ -1479,6 +1479,8 @@ spaces.no-answer = 虛擬桌面沒有回應
 spaces.no-answer-nothing-moved = 虛擬桌面沒有回應。未移動任何項目。
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = 虛擬桌面沒有回應。您仍可使用分頁。
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Windows 檔案總管沒有顯示桌面，因此無法使用虛擬桌面。
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = 無法重新命名空間。請在「工作檢視」中重新命名 (Win+Tab)。
 # Windows did not show the desktop.

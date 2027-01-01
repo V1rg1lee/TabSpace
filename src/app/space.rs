@@ -274,7 +274,7 @@ impl App {
         };
         let Some(g) = g else { return give_up() };
         if !from.iter().any(|x| precise(x.1)) {
-            return self.notify(tr!("spaces.group-on-all"));
+            return self.say_why(tr!("spaces.group-on-all"));
         }
         for &(w, d) in from.iter().filter(|x| precise(x.1)) {
             if let Some(e) = self.journal.entries.iter_mut().find(|e| e.win == w && e.desktop == 0) {
@@ -294,7 +294,7 @@ impl App {
             // Without the journal, nothing would guarantee the return of the windows.
             self.forget_travel(&travel);
             give_up();
-            return self.notify(tr!("recovery.journal-refused-group-stays"));
+            return self.say_why(tr!("recovery.journal-refused-group-stays"));
         }
         // Leaving, the visible window goes last: those behind it never show. Coming, it goes first, for the same reason.
         let shown = self.groups[g].shown();
@@ -389,7 +389,7 @@ impl App {
             Reply::Switched(id, ok) if self.arrive(id, ok) => {}
             Reply::Switched(id, _) if self.bound(id) => {}
             Reply::Desktop(true) => {}
-            Reply::Desktop(false) => self.say(tr!("spaces.not-shown")),
+            Reply::Desktop(false) => self.say_why(tr!("spaces.not-shown")),
             Reply::Added(id) => self.space_added(id),
             Reply::Surveyed(need, at) => self.surveyed(need, at),
             Reply::Picked(Some(stem), Some(path)) => self.export(&stem, &path),
@@ -428,7 +428,7 @@ impl App {
                     self.save_journal();
                 }
                 self.watch_spaces();
-                self.notify(tr!("spaces.group-not-moved"));
+                self.say_why(tr!("spaces.group-not-moved"));
             }
         }
     }
@@ -436,6 +436,22 @@ impl App {
     pub(super) fn spaces_failed(&mut self, step: &str) {
         self.spaces_ok = false;
         self.diary.note(&format!("virtual desktops: failure or timeout ({step}); feature disabled"));
-        self.notify(tr!("spaces.no-answer-tabs-work"));
+        self.say_why(if spaces::without_explorer() {
+            tr!("spaces.no-explorer")
+        } else {
+            tr!("spaces.no-answer-tabs-work")
+        });
+    }
+
+    /// Says why nothing moved, where the user looks: Mission Control covers the screen, and Windows may show no
+    /// notification at all.
+    pub(super) fn say_why(&mut self, text: &str) {
+        if self.overview.is_some() {
+            self.overview_says(text.to_owned());
+        } else if spaces::without_explorer() {
+            self.say(text);
+        } else {
+            self.notify(text);
+        }
     }
 }

@@ -1503,6 +1503,8 @@ spaces.no-answer = Virtuele bureaubladen reageren niet
 spaces.no-answer-nothing-moved = Virtuele bureaubladen reageren niet. Er is niets verplaatst.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = Virtuele bureaubladen reageren niet. Tabbladen blijven werken.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Windows Verkenner toont het bureaublad niet. Daarom zijn de virtuele bureaubladen niet beschikbaar.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = Kan de naam van de Ruimte niet wijzigen. Probeer het in Taakweergave (Win+Tab).
 # Windows did not show the desktop.

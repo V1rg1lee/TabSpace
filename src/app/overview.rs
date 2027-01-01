@@ -15,6 +15,7 @@ use crate::model::settings::Screen;
 use crate::model::split::Split;
 use crate::model::text;
 use crate::platform::icon::Icon;
+use crate::spaces;
 use errand::Goal;
 use overview_view::{self as view, Shot, View};
 use pages::Page;
@@ -574,6 +575,9 @@ impl Overview {
             let _ = writeln!(s, "ov-space {:x} {} cards={}", o.id, r.map_or("-".into(), at), o.cards.len());
         }
         let _ = writeln!(s, "ov-new {}", at(v.new));
+        if let Some(note) = &self.note {
+            let _ = writeln!(s, "ov-note {note}");
+        }
         if !self.searching() {
             let _ = writeln!(s, "ov-save {}\nov-workspaces {}", at(v.save), at(v.workspaces));
         }
@@ -1083,19 +1087,35 @@ impl App {
         }
     }
 
+    /// The user moves something: the desktops are asked again even if they did not answer before, and what was said about
+    /// the last move is over.
+    fn ask_desktops_again(&mut self) {
+        self.spaces_ok = true;
+        if let Some(o) = self.overview.as_mut()
+            && o.heading.is_none()
+            && o.note.take().is_some()
+        {
+            self.redraw_overview();
+        }
+    }
+
     /// Makes a Space without going there.
     fn add_space(&mut self) {
         if let Some(id) = self.overview.as_ref().and_then(|o| local::screen_space(o.space().id)) {
             return self.add_local(id);
         }
-        if !self.spaces_ok {
-            return self.notify(tr!("mission-control.cannot-create"));
-        }
+        self.ask_desktops_again();
         self.ask(|| Reply::Added(Helper::create("")));
     }
 
     pub(super) fn space_added(&mut self, id: Option<u128>) {
-        let Some(id) = id else { return self.spaces_failed("creating a desktop") };
+        let Some(id) = id else {
+            self.spaces_failed("creating a desktop");
+            if !spaces::without_explorer() {
+                self.say_why(tr!("mission-control.cannot-create"));
+            }
+            return;
+        };
         self.layout = Layout::read();
         self.refresh_overview();
         if let Some(o) = self.overview.as_mut()
@@ -1433,6 +1453,7 @@ impl App {
     }
 
     fn overview_drop_many(&mut self, w: Win, d: Onto) {
+        self.ask_desktops_again();
         let held = self.chosen(w);
         self.selected.clear();
         if self.drop_on_screen(&held, d) {
@@ -1538,6 +1559,7 @@ impl App {
     }
 
     fn overview_drop(&mut self, p: Press, d: Onto) {
+        self.ask_desktops_again();
         if let Load::Window(w) = p.load
             && self.chosen(w).len() > 1
         {

@@ -1479,6 +1479,8 @@ spaces.no-answer = Màn hình nền ảo không phản hồi
 spaces.no-answer-nothing-moved = Màn hình nền ảo không phản hồi. Không có gì được di chuyển.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = Màn hình nền ảo không phản hồi. Các thẻ vẫn hoạt động.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = Windows Explorer không hiển thị màn hình nền, nên không thể dùng các màn hình nền ảo.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = Không thể đổi tên không gian. Hãy thử trong Chế độ xem tác vụ (Win+Tab).
 # Windows did not show the desktop.

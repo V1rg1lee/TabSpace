@@ -1503,6 +1503,8 @@ spaces.no-answer = As áreas de trabalho virtuais não respondem
 spaces.no-answer-nothing-moved = As áreas de trabalho virtuais não respondem. Nada foi movido.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = As áreas de trabalho virtuais não respondem. As guias continuam funcionando.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = O Windows Explorer não está mostrando a área de trabalho, por isso as áreas de trabalho virtuais não podem ser usadas.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = Não foi possível renomear o Espaço. Tente na Visão de Tarefas (Win+Tab).
 # Windows did not show the desktop.

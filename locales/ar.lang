@@ -1599,6 +1599,8 @@ spaces.no-answer = أسطح المكتب الافتراضية لا تستجيب
 spaces.no-answer-nothing-moved = أسطح المكتب الافتراضية لا تستجيب. لم يُنقل أي عنصر.
 # Virtual desktops do not respond. Tabs keep working.
 spaces.no-answer-tabs-work = أسطح المكتب الافتراضية لا تستجيب. ما زالت علامات التبويب تعمل.
+# Windows Explorer does not show the desktop, so its virtual desktops cannot be used.
+spaces.no-explorer = لا يعرض مستكشف Windows سطح المكتب، لذا لا يمكن استخدام أسطح المكتب الافتراضية.
 # The Space could not be renamed. The Task View (Win+Tab) can do it.
 spaces.not-renamed = تعذرت إعادة تسمية المساحة. يمكنك تغيير اسمها من «طريقة عرض المهام» (Win+Tab).
 # Windows did not show the desktop.

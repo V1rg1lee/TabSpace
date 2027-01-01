@@ -36,6 +36,8 @@ pub struct Seen {
     pub cards: Vec<(u32, Rect)>,
     pub tabs: Vec<(isize, Rect)>,
     pub found: Vec<(isize, Rect)>,
+    /// What it says at the bottom.
+    pub note: String,
 }
 
 pub fn middle(r: Rect) -> (i32, i32) {
@@ -70,6 +72,7 @@ pub fn seen() -> Option<Seen> {
                 s.spaces.push((u128::from_str_radix(id, 16).ok()?, rect(r), n));
             }
             ["ov-new", r] => s.new = rect(r),
+            ["ov-note", ..] => s.note = words[1..].join(" "),
             ["ov-save", r] => s.save = rect(r),
             ["ov-workspaces", r] => s.workspaces = rect(r),
             ["ov-card", g, r] => s.cards.push((g.parse().ok()?, rect(r))),
@@ -818,6 +821,42 @@ pub fn failures() -> Check {
         desks.restore()?;
     }
     Ok(())
+}
+
+/// Nobody answers about the desktops: Mission Control says so at each move, and takes the group as soon as they answer.
+pub fn silent() -> Check {
+    let desks = Desktops::enter()?;
+    let there = desks.add("29")?;
+    for (fault, says) in
+        [("no-explorer", "Windows Explorer"), ("crash", "do not respond"), ("silent:1", "do not respond")]
+    {
+        let s = with_fault(fault, three)?;
+        let gid = steady_group(s.a.win)?.id;
+        opened()?;
+        let drop_there = || -> Check {
+            let o = now()?;
+            carry(o.card(gid).map(|r| (r.l + 60, r.t + 20))?, middle(o.space(there)?), 60);
+            drop_here();
+            Ok(())
+        };
+        drop_there()?;
+        shows(&format!("{fault}: nothing said"), |o| o.note.contains(says))?;
+        ensure!(group_with(s.a.win).is_some_and(|g| g.space == desks.home() && !g.moving), "{fault}: {:?}", groups());
+        // A key wipes it. The next move is refused aloud too, or done.
+        keys(&[VK_RIGHT]);
+        shows(&format!("{fault}: still said"), |o| o.note.is_empty())?;
+        drop_there()?;
+        if fault == "silent:1" {
+            ensure!(until(|| group_with(s.a.win).is_some_and(|g| !g.moving && g.space == there)), "{:?}", groups());
+            ensure!(now()?.note.is_empty(), "said though the group moved: {}", now()?.note);
+        } else {
+            shows(&format!("{fault}: the second move says nothing"), |o| o.note.contains(says))?;
+        }
+        keys(&[VK_ESCAPE]);
+        ensure!(until(|| seen().is_none()), "still open");
+        drop(s);
+    }
+    desks.restore()
 }
 
 /// Handles of drawing and windows held by a process.
