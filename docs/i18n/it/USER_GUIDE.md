@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Manuale utente
 
 Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi la [Guida introduttiva](QUICKSTART.md). Se qualcosa va storto vedi [Recupero](RECOVERY.md).
@@ -32,7 +32,8 @@ Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi l
 | Fai doppio clic su una scheda | Puoi darle un nome |
 | Fai clic con il pulsante destro su `+` | Apri un'app nel gruppo |
 | Fai clic su `…` | Le azioni principali del gruppo: stacca una finestra, assegna un nome, ordina, ingrandisci, sciogli |
-| Fermati su una scheda mentre trascini un file | Compare la finestra in cui puoi rilasciare il file |
+| Clic destro sulle schede selezionate > *Pila di schede* | Le riunisce sotto un solo nome: una [pila](../../TABS.md#stacks-tabs-folded-into-one). Fai clic sul nome per comprimerla o espanderla |
+| Fermati su una scheda mentre trascini un file | Compare la finestra in cui puoi rilasciare il file. Sulla scheda di una finestra di Esplora file, il file può essere [rilasciato subito](../../TABS.md#carry-a-file-to-a-tab) |
 | Fai clic con il pulsante destro su una scheda | Accedi alle altre opzioni per fissare, colorare, ordinare o chiudere più schede, scegliere lato e dimensioni della barra, mantenere il gruppo in primo piano, cambiare spazio… |
 | **`Ctrl+Alt+M`** o menu dell'icona | [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | [Selettore](../../INTEGRATION.md). Gruppi e finestre a partire dagli ultimi usati |
@@ -56,6 +57,7 @@ Quando sposti o ridimensioni un gruppo vedi solo la finestra attiva. Le altre as
 |---|---|
 | **Scheda** | Una finestra rappresentata nella barra delle schede |
 | **Gruppo** | Finestre che condividono una barra e si spostano insieme |
+| **Pila** | Alcune schede di un gruppo riunite sotto un solo nome |
 | **Spazio** | Il luogo in cui si trovano gruppi e finestre. Può essere un desktop virtuale di Windows o, se attivi [l'apposita opzione](../../SCREEN-SPACES.md), uno degli spazi che TabSpace crea per ogni schermo |
 | **Area di lavoro** | Un file che contiene la disposizione salvata con un nome per [ripristinarla in seguito](../../WORKSPACES.md). Le finestre restano nei rispettivi spazi |
 

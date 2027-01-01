@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Panduan pengguna
 
 Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memulai, lihat [Panduan cepat](QUICKSTART.md). Jika terjadi masalah, lihat [Pemulihan](RECOVERY.md).
@@ -32,7 +32,8 @@ Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memu
 | Klik dua kali tab | Beri nama tab |
 | Klik kanan `+` | Buka aplikasi di grup |
 | Klik `…` | tindakan utama grup: lepaskan jendela, beri nama, urutkan, maksimalkan, bubarkan |
-| Berhenti sejenak di atas tab saat menyeret berkas | Tampilkan jendelanya agar berkas dapat dilepaskan di sana |
+| Klik kanan tab yang dipilih > *Tumpukan tab* | Kumpulkan tab di bawah satu nama: sebuah [tumpukan](../../TABS.md#stacks-tabs-folded-into-one). Klik namanya untuk menciutkan atau membentangkannya |
+| Berhenti sejenak di atas tab saat menyeret berkas | Tampilkan jendelanya agar berkas dapat dilepaskan di sana. Pada tab jendela File Explorer, berkas dapat [langsung dilepaskan](../../TABS.md#carry-a-file-to-a-tab) |
 | Klik kanan tab | Akses opsi lain untuk menyematkan, mewarnai, mengurutkan, menutup beberapa tab, mengatur posisi dan ukuran bilah, selalu menampilkan grup di atas, beralih ruang… |
 | **`Ctrl+Alt+M`** atau menu ikon | Buka [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | Buka [pengalih](../../INTEGRATION.md) untuk melihat grup dan jendela, mulai dari yang terakhir digunakan |
@@ -56,6 +57,7 @@ Saat grup dipindahkan atau diubah ukurannya, hanya jendela aktif yang terlihat. 
 |---|---|
 | **Tab** | Representasi satu jendela pada bilah tab |
 | **Grup** | Sekumpulan jendela yang berbagi satu bilah dan berpindah bersama |
+| **Tumpukan** | Beberapa tab dalam grup yang dikumpulkan di bawah satu nama |
 | **Ruang** | Tempat grup dan jendela berada, yaitu desktop virtual Windows atau, jika [opsi ini](../../SCREEN-SPACES.md) aktif, salah satu ruang yang dibuat TabSpace untuk tiap layar |
 | **Ruang kerja** | Berkas berisi susunan yang Anda simpan dengan nama tertentu untuk [dipulihkan nanti](../../WORKSPACES.md). Jendela tetap berada di ruang masing-masing |
 

@@ -41,6 +41,29 @@ may cover several groups and Spaces, and the `Space` key adds what the keyboard 
 
 If one application closes or does not respond meanwhile, the others arrive, and none is lost.
 
+## Stacks: tabs folded into one
+
+A stack keeps several tabs of a group together, under one head that folds and unfolds. It is one more level inside a group, never a group of its own, and
+a stack never holds another stack.
+
+| How | What happens |
+|---|---|
+| Choose tabs (`Ctrl`+click), right-click one > **Stack of tabs** > **New stack with these tabs** | they come together under a head. `Enter` keeps the name that you type |
+| Click the head | folds or unfolds. Folded, only the tab in use stays in sight, and the head says how many there are |
+| Right-click the head | name, color, move to another group, a group of its own, undo the stack, close its windows |
+| Drag the head | moves the whole stack, in the bar or to the bar of another group |
+| Drag a tab onto the head, or between two tabs of the stack | it joins the stack. Drag it out to take it out |
+
+- Folding hides tabs, never windows that you use: the tab in use always shows, and a tab chosen by a shortcut, the switcher or a search unfolds or shows itself.
+- A pinned tab is not in a stack: pinning takes it out. A stack whose last tab leaves is gone. Undoing a stack closes nothing.
+- A split view takes any tab, stacked or not.
+- The name, the color and the folding are remembered with the group and in the [workspaces](WORKSPACES.md). Mission Control shows the tabs of a stack on
+  a common ground, and its search and the palette find them by the name of the stack.
+- A [rule](WORKSPACES.md#automatic-rules) can put new windows in a stack.
+- Limit: several tabs sent together to a group **of another Space** from Mission Control arrive as ordinary tabs. A whole stack moved on the bars keeps itself.
+
+All of it has commands, without a shortcut at first: [Commands](COMMANDS.md), category Groups.
+
 ## A name for one tab
 
 Double-click a tab, type, `Enter`. **Show the title of the window** in its menu goes back to the real title. The application
@@ -112,7 +135,18 @@ changes order by itself. Pinned tabs are sorted apart.
 ## Carry a file to a tab
 
 Drag a file from the Explorer, rest on a tab: its window comes up under the pointer, and you go on to release the file
-there. On the bar itself nothing can be released. TabSpace does not know what you carry, and never touches it.
+there. TabSpace does not know what you carry, and never touches it.
+
+**On the tab of a File Explorer window**, you can let go at once: the files go into the folder that this window shows. The screen says what will happen first,
+*Copy to…* or *Move to…*, with the name of the folder.
+
+- Windows does it, as if you had released them in the window: moved on the same disk and copied from another one, `Ctrl` to copy, `Shift` to move, `Alt` for a
+  shortcut, its own menu with the right button. It asks its usual questions when a name is taken or a right is missing. TabSpace never replaces a file.
+- If the folder cannot be known for certain, or does not answer, the tab takes nothing, as before: rest on it and go on to the window.
+- The work is done by a second `tabspace.exe`, which starts with the drag and stops when the files are in place. A long copy goes on if you quit TabSpace.
+- **Settings > Groups > Release files on the tab of a folder** turns it off.
+- Tried between two windows of the File Explorer, on one computer: one file, several, `Ctrl`, a window with two tabs. What was not: see [Compatibility](COMPATIBILITY.md).
+
 A program started as administrator does not hear a drag from an ordinary one: that is a rule of Windows.
 
 ## Start with Windows

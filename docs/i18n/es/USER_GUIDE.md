@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Guía del usuario
 
 Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para empezar, consulta [Inicio rápido](QUICKSTART.md). Si algo sale mal, ve a [Recuperación](RECOVERY.md).
@@ -32,7 +32,8 @@ Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para emp
 | Doble clic en una pestaña | Asignarle un nombre |
 | Clic con el botón derecho en `+` | Abrir una aplicación en el grupo |
 | Haz clic en `…` | las acciones principales del grupo: separar una ventana, nombrar, ordenar, maximizar, disolver |
-| Mantener un archivo sobre una pestaña al arrastrarlo | Mostrar la ventana para soltar el archivo en ella |
+| Clic derecho en las pestañas seleccionadas > *Pila de pestañas* | Reunirlas bajo un solo nombre: una [pila](../../TABS.md#stacks-tabs-folded-into-one). Haz clic en el nombre para contraerla o expandirla |
+| Mantener un archivo sobre una pestaña al arrastrarlo | Mostrar la ventana para soltar el archivo en ella. En la pestaña de una ventana del Explorador, el archivo se puede [soltar enseguida](../../TABS.md#carry-a-file-to-a-tab) |
 | Clic con el botón derecho en una pestaña | Anclar, cambiar de color, ordenar, cerrar varias, ajustar la posición y el tamaño de la barra, mantener en primer plano, gestionar Espacios y más |
 | **`Ctrl+Alt+M`** o menú del icono | Abrir [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | Abrir el [selector de ventanas](../../INTEGRATION.md) con los grupos y ventanas más recientes al principio |
@@ -56,6 +57,7 @@ Al mover un grupo o cambiar su tamaño, solo se ve la ventana activa. Las demás
 |---|---|
 | **Pestaña** | Una ventana representada en la barra de pestañas |
 | **Grupo** | Ventanas que comparten una barra de pestañas y se mueven juntas |
+| **Pila** | Algunas pestañas de un grupo reunidas bajo un solo nombre |
 | **Espacio** | Lugar donde están los grupos y las ventanas. Puede ser un escritorio virtual de Windows o, con [esta opción](../../SCREEN-SPACES.md), uno de los Espacios que TabSpace crea para cada pantalla. |
 | **Perfil de trabajo** | Archivo en el que guardas una distribución con un nombre para [restaurarla más adelante](../../WORKSPACES.md). |
 

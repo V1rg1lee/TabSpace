@@ -161,10 +161,14 @@ menu.split.across = Cạnh nhau
 menu.split.across-with = Đặt cạnh
 # Show one tab at a time
 menu.split.close = Chỉ hiện một thẻ mỗi lần
+# Divide the pane in use
+menu.split.divide = Chia ô đang dùng
 # One above the other
 menu.split.down = Trên dưới
 # Same size for all
 menu.split.equal = Chia đều các ô
+# Move the pane in use
+menu.split.move = Di chuyển ô đang dùng
 # Expand the pane in use
 menu.split.expand = Phóng to ô đang dùng
 # Hide this pane
@@ -183,6 +187,32 @@ menu.split.these-across[other] = Xếp {n} thẻ này cạnh nhau
 menu.split.these-down[other] = Xếp {n} thẻ này từ trên xuống
 # With {tab}:
 menu.split.with = Với thẻ {tab}:
+# Stack of tabs
+menu.stack = Chồng thẻ
+# New stack with these {n} tabs
+menu.stack.new[other] = Tạo chồng mới với {n} thẻ này
+# Put into “{stack}”
+menu.stack.into = Đưa vào “{stack}”
+# Take out of their stack
+menu.stack.leave[other] = Lấy ra khỏi chồng
+# The whole stack “{stack}”
+menu.stack.this = Toàn bộ chồng “{stack}”
+# Fold this stack
+menu.stack.fold = Thu gọn chồng này
+# Unfold this stack
+menu.stack.unfold = Mở rộng chồng này
+# Name this stack…
+menu.stack.name = Đặt tên cho chồng này…
+# Rename this stack…
+menu.stack.rename = Đổi tên chồng này…
+# Select its tabs
+menu.stack.select = Chọn các thẻ trong chồng
+# Move this stack to
+menu.stack.move = Chuyển chồng này đến
+# Undo this stack, keep its tabs
+menu.stack.undo = Bỏ chồng này, giữ lại các thẻ
+# Close its {n} windows
+menu.stack.close[other] = Đóng {n} cửa sổ trong chồng
 # Start with Windows
 menu.startup = Khởi động cùng Windows
 # Start with Windows: turned off in the settings of Windows
@@ -416,6 +446,90 @@ command.tabs.close-others.title = Đóng các thẻ khác
 command.tabs.close-others.about = Yêu cầu đóng các cửa sổ khác trong nhóm, trừ các thẻ đã ghim.
 # exit only
 command.tabs.close-others.words = thoát giữ lại
+# Make a stack of tabs
+command.stacks.create.title = Tạo chồng thẻ
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Đặt các thẻ đã chọn, hoặc thẻ đang dùng, dưới một tên trên thanh thẻ.
+# stack bundle collect collapse
+command.stacks.create.words = chồng gom tập hợp thu gọn
+# Select the tabs of the stack
+command.stacks.select.title = Chọn các thẻ trong chồng
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Chọn mọi thẻ của chồng này cho những lệnh dùng với nhiều thẻ.
+# stack choose all
+command.stacks.select.words = chồng chọn tất cả
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Thu gọn hoặc mở rộng chồng
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Chồng thu gọn chỉ hiện tên và những thẻ đang có trên màn hình.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = chồng thu gọn mở rộng ẩn
+# Fold every stack
+command.stacks.fold-all.title = Thu gọn mọi chồng
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Thu gọn tất cả các chồng trong nhóm này.
+# stacks collapse
+command.stacks.fold-all.words = chồng thu gọn
+# Unfold every stack
+command.stacks.unfold-all.title = Mở rộng mọi chồng
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Hiện tất cả các thẻ của nhóm này.
+# stacks expand
+command.stacks.unfold-all.words = chồng mở rộng
+# Rename the stack
+command.stacks.rename.title = Đổi tên chồng
+# Types its name in the tab bar.
+command.stacks.rename.about = Nhập tên ngay trên thanh thẻ.
+# stack name title
+command.stacks.rename.words = chồng tên tiêu đề
+# Color the stack
+command.stacks.color.title = Tô màu chồng
+# Gives a color to this stack.
+command.stacks.color.about = Đặt màu cho chồng này.
+# stack tint
+command.stacks.color.words = chồng màu
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Lấy thẻ ra khỏi chồng
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Thẻ vẫn ở trong nhóm, bên cạnh chồng.
+# stack leave remove
+command.stacks.remove-tab.words = chồng rời bỏ
+# Move the stack right
+command.stacks.move-right.title = Chuyển chồng sang phải
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Đưa cả chồng qua phía bên kia của mục kế bên.
+# stack order down
+command.stacks.move-right.words = chồng thứ tự xuống
+# Move the stack left
+command.stacks.move-left.title = Chuyển chồng sang trái
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Đưa cả chồng qua phía bên kia của mục kế bên.
+# stack order up
+command.stacks.move-left.words = chồng thứ tự lên
+# Move the stack to another group
+command.stacks.move-to-group.title = Chuyển chồng sang nhóm khác
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = Chồng giữ nguyên tên, màu và thứ tự các thẻ.
+# stack send
+command.stacks.move-to-group.words = chồng gửi
+# New group with the stack
+command.stacks.new-group.title = Tạo nhóm mới từ chồng
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Đưa chồng cùng mọi thẻ của nó ra khỏi nhóm này.
+# stack split extract
+command.stacks.new-group.words = chồng tách lấy ra
+# Undo the stack
+command.stacks.dissolve.title = Bỏ chồng
+# Its tabs stay in the group.
+command.stacks.dissolve.about = Các thẻ vẫn ở trong nhóm.
+# stack ungroup remove
+command.stacks.dissolve.words = chồng bỏ nhóm xóa
+# Close the windows of the stack
+command.stacks.close.title = Đóng các cửa sổ trong chồng
+# Each application is asked as by its own close button.
+command.stacks.close.about = Mỗi ứng dụng được yêu cầu đóng như khi bấm nút đóng của chính nó.
+# stack quit
+command.stacks.close.words = chồng thoát
 # New group
 command.groups.new.title = Nhóm mới
 # Opens the list of the windows that can be put together.
@@ -554,6 +668,24 @@ command.layout.close-split.title = Chỉ hiện một thẻ mỗi lần
 command.layout.close-split.about = Thoát chế độ chia ô. Mọi thẻ vẫn ở trong nhóm.
 # split view pane end single unsplit
 command.layout.close-split.words = chia ô kết thúc đơn bỏ chia
+# Divide the pane in use
+command.layout.split-pane.title = Chia ô đang dùng
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = Thẻ ẩn dùng gần nhất chiếm nửa ô ở phía này.
+# split view nested inside half tile
+command.layout.split-pane.words = chế độ chia ô lồng bên trong nửa xếp
+# Go to the pane on a side
+command.layout.focus-pane.title = Đến ô ở một phía
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Chuyển bàn phím sang thẻ đang hiện gần nhất theo hướng này.
+# split view direction switch
+command.layout.focus-pane.words = chế độ chia ô hướng chuyển
+# Move the pane in use
+command.layout.move-pane.title = Di chuyển ô đang dùng
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Ô đổi chỗ với ô kế bên ở phía này, hoặc nằm dọc theo phía đó của nhóm.
+# split view swap direction arrange
+command.layout.move-pane.words = chế độ chia ô hoán đổi hướng sắp xếp
 # Swap the panes
 command.layout.swap-panes.title = Đổi chỗ các ô
 # The pane in use changes places with the next one.
@@ -1287,6 +1419,22 @@ tabs.spoken = TabSpace, {group}: thẻ {place} trên {count}
 tabs.spoken.chosen[other] = Đã chọn {n}
 # pinned
 tabs.spoken.pinned = đã ghim
+# in the stack {stack}
+stacks.spoken = trong chồng {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = trong chồng thu gọn {stack}
+# Stack of {n} tabs
+stacks.of[other] = Chồng có {n} thẻ
+# This group has no stack.
+stacks.none = Nhóm này không có chồng nào.
+# This tab is in no stack.
+stacks.not-in-one = Thẻ này không nằm trong chồng nào.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Thẻ đã ghim không thể nằm trong chồng.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Nhóm mới cần ít nhất hai thẻ, và ở đây cũng phải còn lại thẻ.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Hãy đóng Mission Control trước: tên chồng được nhập trên thanh thẻ.
 
 # Groups of tabs.
 # The group is already there.
@@ -1295,6 +1443,10 @@ groups.already-there = Nhóm đã ở đó.
 groups.applications-and-more = {applications} và {count} ứng dụng khác
 # The tabs of this group do not hide.
 groups.bar-not-hidden = Các thẻ của nhóm này không tự ẩn.
+# Release files on the tab of a folder
+groups.folder-drops = Thả tệp lên thẻ của một thư mục
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows sao chép hoặc di chuyển tệp vào thư mục mà cửa sổ File Explorer này đang hiện, và hỏi những câu hỏi thường lệ. Điều sẽ xảy ra được ghi trên màn hình trước khi bạn thả.
 # This group is gone.
 groups.gone = Nhóm này không còn nữa.
 # This group is still moving.
@@ -1361,14 +1513,22 @@ panes.at-most = Mỗi nhóm hiển thị tối đa {most} thẻ.
 panes.between = Một nhóm có thể hiển thị cùng lúc từ 2 đến {most} thẻ.
 # The group is busy: try again in a moment.
 panes.busy = Nhóm đang bận. Hãy thử lại sau giây lát.
-# Show at the bottom
-panes.drop.bottom = Hiện ở dưới
-# Show on the left
-panes.drop.left = Hiện bên trái
-# Show on the right
-panes.drop.right = Hiện bên phải
-# Show on top
-panes.drop.top = Hiện ở trên
+# Show above this pane
+panes.drop.above-pane = Hiện phía trên ô này
+# Show below this pane
+panes.drop.below-pane = Hiện phía dưới ô này
+# Show at the bottom of the group
+panes.drop.bottom = Hiện ở phần dưới của nhóm
+# Show on the left of the group
+panes.drop.left = Hiện ở bên trái của nhóm
+# Show on the left of this pane
+panes.drop.left-of-pane = Hiện bên trái ô này
+# Show on the right of the group
+panes.drop.right = Hiện ở bên phải của nhóm
+# Show on the right of this pane
+panes.drop.right-of-pane = Hiện bên phải ô này
+# Show at the top of the group
+panes.drop.top = Hiện ở phần trên của nhóm
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = {name} có kích thước cố định nên không thể đặt cạnh thẻ khác.
 # {name} does not respond.
@@ -1379,6 +1539,8 @@ panes.no-other = Không thể hiện thêm thẻ nào cạnh thẻ này.
 panes.no-room = Không đủ chỗ cho {applications}. Cần tổng cộng {width} x {height} điểm ảnh nhưng màn hình chỉ có {screen_width} x {screen_height} điểm ảnh.
 # This tab is not visible.
 panes.not-visible = Thẻ này không hiển thị.
+# There is no pane on that side.
+panes.none-there = Không có ô nào ở phía đó.
 # This group shows one tab at a time.
 panes.one-tab = Nhóm này chỉ hiện một thẻ mỗi lần.
 # This group has only one tab.
@@ -1387,6 +1549,8 @@ panes.only-one-tab = Nhóm này chỉ có một thẻ.
 panes.spoken.column = {count} thẻ xếp từ trên xuống, ô {place}
 # split view expanded
 panes.spoken.expanded = đã phóng to ô trong chế độ chia ô
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = {count} thẻ cùng hiện, ô {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = {count} thẻ xếp cạnh nhau, ô {place}
 # This tab is visible already.
@@ -1397,6 +1561,8 @@ panes.visible-already = Thẻ này đang hiển thị.
 drag.after = sau {tab}
 # Into {group}, {place}
 drag.into = Vào {group}, {place}
+# Into the stack {stack}
+drag.into-stack = Vào chồng {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[other] = Chuyển {n} thẻ đến {space}
@@ -1411,6 +1577,12 @@ drag.new-group-with = Tạo nhóm mới với {window}
 drag.separate-window = Cửa sổ riêng
 # The whole group
 drag.whole-group = Cả nhóm
+# Copy to {folder}
+drop.copy = Sao chép vào {folder}
+# Move to {folder}
+drop.move = Di chuyển vào {folder}
+# Put in {folder}
+drop.other = Đặt vào {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1841,6 +2013,10 @@ workspaces.space.unnamed = Không gian chưa đặt tên
 workspaces.split.column = Chế độ chia ô: {count} thẻ xếp từ trên xuống.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Chế độ chia ô: {count} trong số {all} thẻ xếp từ trên xuống. Thiếu các thẻ còn lại.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Chế độ chia ô: {count} thẻ cùng hiện.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Chế độ chia ô: {count} thẻ cùng hiện, thay vì {all}. Các thẻ khác bị thiếu.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Chế độ chia ô: {count} thẻ xếp cạnh nhau.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1940,12 +2116,62 @@ rules.action.group = Đưa vào nhóm
 rules.action.ignore = Luôn bỏ qua ứng dụng này
 # Wins over the other rules.
 rules.action.ignore.detail = Ưu tiên hơn các quy tắc khác.
+# matching
+rules.all-applications = mọi ứng dụng
+# {one} and {next}
+rules.and = {one} và {next}
+# Any application
+rules.any-application = Mọi ứng dụng
+# The conditions alone choose the windows.
+rules.any-application.detail = Chỉ các điều kiện quyết định cửa sổ nào.
+# Apply to these windows
+rules.apply-now = Áp dụng cho các cửa sổ này
 # Apply before the previous one
 rules.before = Áp dụng trước quy tắc phía trên
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace không thể nhóm cửa sổ này: bị loại trừ hoặc chạy với quyền quản trị viên.
 # Enter or click to choose another application
 rules.choose-application = Nhấn Enter hoặc bấm để chọn ứng dụng khác
 # Class {name}
 rules.class = Lớp {name}
+# Look at
+rules.condition.about = Xét
+# Add a condition…
+rules.condition.add = Thêm điều kiện…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = Về tiêu đề, chương trình, lớp hoặc loại cửa sổ
+# Edit a condition
+rules.condition.edit = Sửa điều kiện
+# It is
+rules.condition.kind = Đó là
+# New condition
+rules.condition.new = Điều kiện mới
+# When this is not so
+rules.condition.not = Khi không phải như vậy
+# Remove this condition
+rules.condition.remove = Xóa điều kiện này
+# Keep this condition
+rules.condition.save = Giữ điều kiện này
+# Say which windows.
+rules.condition.say = Hãy cho biết những cửa sổ nào.
+# It
+rules.condition.test = Điều kiện
+# Contains this text
+rules.condition.test.contains = Chứa văn bản này
+# Ends with this text
+rules.condition.test.ends = Kết thúc bằng văn bản này
+# Is exactly this text
+rules.condition.test.is = Đúng hệt văn bản này
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Giống văn bản này, với * là bất kỳ nội dung nào và ? là một ký tự
+# Starts with this text
+rules.condition.test.starts = Bắt đầu bằng văn bản này
+# No text yet
+rules.condition.text = Chưa có văn bản
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Nhấn Enter hoặc bấm để nhập. Không phân biệt chữ hoa, chữ thường.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Tiêu đề được so sánh rồi quên ngay. Chỉ văn bản ở trên được lưu, trong tệp quy tắc.
 # Create this Space if it is missing
 rules.create-space = Tạo không gian này nếu chưa có
 # Delete
@@ -1956,20 +2182,56 @@ rules.detail = Chỉ áp dụng một lần khi cửa sổ vừa mở.
 rules.edit = Sửa quy tắc
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = Ưu tiên quy tắc phù hợp đầu tiên. Quy tắc bỏ qua ứng dụng luôn có ưu tiên cao nhất.
+# And {n} more windows
+rules.fits-more[other] = Và {n} cửa sổ nữa
+# None. Open one to try.
+rules.fits-none = Không có. Hãy mở một cửa sổ để thử.
+# Open windows it is about
+rules.fits-now = Các cửa sổ đang mở phù hợp
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = Không thể đổi kích thước cửa sổ này: chỉ quy tắc về loại cửa sổ đó mới áp dụng.
 # Name of the group
 rules.group-name = Tên nhóm
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Nhấn Enter hoặc bấm để thay đổi. Nhóm được tạo khi có cửa sổ thứ hai.
+# In a stack of this group
+rules.in-stack = Trong một chồng của nhóm này
+# The stack is made when it is missing.
+rules.in-stack.detail = Chồng được tạo nếu chưa có.
+# A rule says to never touch it.
+rules.is-ignored = Một quy tắc yêu cầu không bao giờ động đến cửa sổ này.
+# Window that cannot be resized
+rules.kind.fixed = Cửa sổ không thể đổi kích thước
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Nếu không có điều kiện này, các quy tắc bỏ qua những cửa sổ như vậy.
+# Folder in Explorer
+rules.kind.folder = Thư mục trong Explorer
+# Application installed as a package, as from the Store
+rules.kind.package = Ứng dụng cài dưới dạng gói, chẳng hạn từ Store
+# Terminal
+rules.kind.terminal = Terminal
+# Site opened as an application
+rules.kind.web = Trang web mở như ứng dụng
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = Các quy tắc được tạo bằng phiên bản TabSpace mới hơn nên được giữ nguyên.
 # The rule above wins for the same windows.
 rules.loses-above = Quy tắc phía trên được ưu tiên nếu cùng áp dụng cho một cửa sổ.
 # The rule below wins for the same windows.
 rules.loses-below = Quy tắc phía dưới được ưu tiên nếu cùng áp dụng cho một cửa sổ.
+# All these conditions must hold
+rules.match.all = Phải thỏa mãn tất cả các điều kiện này
+# One of these conditions is enough
+rules.match.any = Chỉ cần một trong các điều kiện này
+# Without an application, a rule needs a condition.
+rules.needs-condition = Nếu không có ứng dụng, quy tắc cần một điều kiện.
 # New rule
 rules.new = Quy tắc mới
 # New rule…
 rules.new-dots = Quy tắc mới…
+# My group
+rules.new-group = Nhóm của tôi
+# No rule is about it.
+rules.no-rule = Không có quy tắc nào cho cửa sổ này.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = Hiện không có không gian “{space}” nên các cửa sổ vẫn ở nơi chúng mở.
 # There is no rule: TabSpace never groups a window by itself.
@@ -1980,6 +2242,8 @@ rules.none-active = Không có quy tắc nào đang hoạt động.
 rules.none.note = Quy tắc có thể đưa cửa sổ mới của ứng dụng vào một nhóm có tên, mở trên một không gian hoặc loại trừ ứng dụng khỏi mọi quy tắc khác. TabSpace luôn bỏ qua cửa sổ toàn màn hình và hộp thoại.
 # The rules could not be saved.
 rules.not-saved = Không thể lưu quy tắc.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Không có cửa sổ đang mở nào chờ quy tắc.
 # On
 rules.on = Bật
 # On the Space
@@ -1988,6 +2252,8 @@ rules.on-space = Trên không gian
 rules.only-class = Chỉ với loại cửa sổ này
 # Open it first if it is not in the list.
 rules.open-first = Nếu chưa có trong danh sách, hãy mở trước.
+# {one} or {next}
+rules.or = {one} hoặc {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = Tạm dừng mọi quy tắc đến khi TabSpace khởi động lại
 # Placed by the rule “{name}”
@@ -2004,12 +2270,60 @@ rules.sentence.alone-on = Cửa sổ mới của {application} mở trên không
 rules.sentence.group = Cửa sổ mới của {application} vào nhóm “{group}”
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Cửa sổ mới của {application} vào nhóm “{group}” trên không gian “{space}”
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, nếu {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = Bỏ qua các cửa sổ của {application}
+# Matching windows are left alone
+rules.sentence.ignore-all = Bỏ qua các cửa sổ phù hợp
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, trong chồng “{stack}”
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Nhấn Enter hoặc bấm để đổi tên chồng.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Bạn đã lấy cửa sổ này ra khỏi một nhóm: các quy tắc bỏ qua nó.
+# It stays in “{group}”.
+rules.stays-in = Cửa sổ vẫn ở trong “{group}”.
+# the identifier of the application
+rules.subject.application = mã định danh của ứng dụng
+# the class of the window
+rules.subject.class = lớp của cửa sổ
+# the kind of window
+rules.subject.kind = loại cửa sổ
+# the program
+rules.subject.program = chương trình
+# the title
+rules.subject.title = tiêu đề
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} không chứa “{text}”
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} không kết thúc bằng “{text}”
+# {subject} is not “{text}”
+rules.test-not.is = {subject} không phải là “{text}”
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} không giống “{text}”
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} không bắt đầu bằng “{text}”
+# {subject} contains “{text}”
+rules.test.contains = {subject} chứa “{text}”
+# {subject} ends with “{text}”
+rules.test.ends = {subject} kết thúc bằng “{text}”
+# {subject} is “{text}”
+rules.test.is = {subject} là “{text}”
+# {subject} looks like “{text}”
+rules.test.like = {subject} giống “{text}”
+# {subject} starts with “{text}”
+rules.test.starts = {subject} bắt đầu bằng “{text}”
 # Then
 rules.then = Thực hiện
 # Automatic rules
 rules.title = Quy tắc tự động
+# Try on the open windows…
+rules.try = Thử với các cửa sổ đang mở…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Không có gì di chuyển cho đến khi bạn yêu cầu. Cửa sổ đang ở trong nhóm vẫn ở đó.
+# What the rules say
+rules.try.title = Các quy tắc cho biết
 # When a window opens in
 rules.when = Khi mở cửa sổ trong
 # Where it opens
@@ -2056,12 +2370,28 @@ inputs.distance.long = Dài
 inputs.distance.normal = Bình thường
 # Short
 inputs.distance.short = Ngắn
+# New gesture of several movements…
+inputs.draw = Cử chỉ mới gồm nhiều chuyển động…
+# Choose what it starts…
+inputs.draw.choose = Chọn lệnh mà cử chỉ khởi chạy…
+# Such as down then right, four movements at most
+inputs.draw.detail = Chẳng hạn xuống rồi sang phải, tối đa bốn chuyển động
+# Add the movements one after the other.
+inputs.draw.empty = Thêm lần lượt từng chuyển động.
+# A gesture has four movements at most.
+inputs.draw.full = Một cử chỉ có tối đa bốn chuyển động.
+# New gesture
+inputs.draw.title = Cử chỉ mới
+# Remove the last movement
+inputs.draw.undo = Xóa chuyển động cuối
 # The window under the pointer does not scroll then.
 inputs.edges.detail = Khi đó cửa sổ dưới con trỏ sẽ không cuộn.
 # Edges of the screen
 inputs.edges.head = Cạnh màn hình
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = Cuộn chuột khi con trỏ nằm sát cạnh
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Không nhận ra chuyển động: sẽ không có gì khởi chạy.
 # Move down
 inputs.gesture.down = Di chuyển xuống
 # Move left
@@ -2074,12 +2404,22 @@ inputs.gesture.up = Di chuyển lên
 inputs.gestures.choose-keys = Chọn phím cần giữ…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Giữ phím, di chuyển chuột rồi thả phím. Nhấn Esc để hủy.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = Tên lệnh hiện ra trước khi bạn thả phím. Chuyển động không rõ ràng sẽ không khởi chạy gì.
 # Gestures
 inputs.gestures.head = Cử chỉ
 # Keys to hold
 inputs.gestures.keys = Phím cần giữ
 # Length of the movement:
 inputs.gestures.length = Khoảng cách di chuyển:
+# How straight each movement must be:
+inputs.gestures.straight = Mỗi chuyển động phải thẳng đến mức nào:
+# Time left to finish it:
+inputs.gestures.time = Thời gian để hoàn thành:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = Chuột vẽ một cử chỉ trong khi giữ phím
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = Trái, phải, lên, xuống hoặc nhiều hướng liên tiếp: mỗi cử chỉ khởi chạy lệnh bạn chọn.
 # Nothing
 inputs.hold.nothing = Không làm gì
 # Keys to hold:
@@ -2114,6 +2454,18 @@ inputs.screens.note = Con trỏ đi qua nơi hai màn hình tiếp giáp. Vị t
 inputs.starts-nothing = Không làm gì
 # Starts nothing.
 inputs.starts-nothing-detail = Không thực hiện lệnh nào.
+# Roughly
+inputs.straight.loose = Tương đối
+# Normal
+inputs.straight.normal = Bình thường
+# Very straight
+inputs.straight.strict = Rất thẳng
+# Long
+inputs.time.long = Lâu
+# Normal
+inputs.time.normal = Bình thường
+# Short
+inputs.time.short = Ngắn
 # Corners, edges and gestures
 inputs.title = Góc, cạnh và cử chỉ
 # Bottom edge, wheel down

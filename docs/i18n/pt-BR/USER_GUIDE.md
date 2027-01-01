@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Manual do usuário
 
 Veja como usar o mouse, o teclado e as configurações. Para começar, consulte [Início rápido](QUICKSTART.md). Se algo der errado, veja [Recuperação](RECOVERY.md).
@@ -32,7 +32,8 @@ Veja como usar o mouse, o teclado e as configurações. Para começar, consulte 
 | Clicar duas vezes em uma guia | Dar um nome à guia |
 | Clicar com o botão direito em `+` | Abrir um aplicativo no grupo |
 | Clique em `…` | as ações principais do grupo: separar uma janela, nomear, ordenar, maximizar, desfazer |
-| Ao arrastar um arquivo, parar sobre uma guia | Mostrar a janela para soltar o arquivo nela |
+| Clicar com o botão direito nas guias selecionadas > *Pilha de guias* | Reuni-las sob um só nome: uma [pilha](../../TABS.md#stacks-tabs-folded-into-one). Clique no nome para recolhê-la ou expandi-la |
+| Ao arrastar um arquivo, parar sobre uma guia | Mostrar a janela para soltar o arquivo nela. Na guia de uma janela do Explorador de Arquivos, o arquivo pode ser [solto na hora](../../TABS.md#carry-a-file-to-a-tab) |
 | Clicar com o botão direito em uma guia | Fixar, colorir, ordenar, fechar várias guias, mudar a posição e o tamanho da barra, manter o grupo em primeiro plano, gerenciar Espaços e mais |
 | **`Ctrl+Alt+M`** ou menu do ícone | Abrir o [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | Abrir o [alternador de janelas](../../INTEGRATION.md) com grupos e janelas em ordem de uso, do mais recente ao mais antigo |
@@ -56,6 +57,7 @@ Ao mover ou redimensionar um grupo, só a janela ativa fica na tela. As outras a
 |---|---|
 | **Guia** | Uma janela representada na barra de guias |
 | **Grupo** | Janelas que compartilham uma barra de guias e se movem juntas |
+| **Pilha** | Algumas guias de um grupo reunidas sob um só nome |
 | **Espaço** | Onde ficam os grupos e as janelas. Pode ser uma área de trabalho virtual do Windows ou, com [esta opção](../../SCREEN-SPACES.md), um dos Espaços que o TabSpace cria para cada monitor. |
 | **Perfil de trabalho** | Arquivo em que você salva um layout com um nome para [restaurá-lo mais tarde](../../WORKSPACES.md). |
 

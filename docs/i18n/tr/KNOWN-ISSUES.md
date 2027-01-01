@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
 # 0.6.1-alpha.4 sürümündeki bilinen sorunlar
 
 Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** denendi (Windows 11 derleme 26300, 120 ve 96 dpi değerlerine ayarlanmış iki ekran). [Nasıl çıkacağınızı](RECOVERY.md) unutmayın ve çalışmanızı her zamanki gibi kaydedin.
@@ -19,7 +19,10 @@ Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** dene
 | Ekranlara özel alanlar açıkken TabSpace'in çökmesi | Test 5 denemenin yalnızca 2'sinde başarılı oldu, nedeni bilinmiyor ve o zamandan beri yinelenmedi: iki ekran gerektirir. Bir pencere görünmez kalırsa [kurtarma kılavuzunu](RECOVERY.md) izleyin |
 | `+` ile grupta uygulama açma | Testlerde bir kez pencere grubun dışında açıldı. Nedeni bilinmiyor |
 | Sekme çubuğunun 0,2 sn gecikmesi | Bir kez görüldü, tekrarlanmadı. Nedeni bilinmiyor |
-| Dört bölmeli görünümü hızla yeniden boyutlandırma | Ayırıcıların yanında kısa süreliğine arka plan, yavaş yenilenen uygulamalarda boş alanlar görünür |
+| Dört veya daha çok bölmeli görünümü hızla yeniden boyutlandırma | Ayırıcıların yanında kısa süreliğine arka plan (dört bölmeyle karelerin %13’ünde, sekiz bölmeyle %32’sinde), yavaş yenilenen uygulamalarda boş alanlar görünür |
+| Bir klasörün sekmesine bırakılan dosyalar (henüz yayımlanmadı) | Yalnızca tek bir bilgisayarın Dosya Gezgini ile denendi. Klasör bulunamazsa hiçbir şey olmaz ve dosyalar yerinde kalır |
+| İç içe bölmeler, yığınlar, kural koşulları, birden çok hareketten oluşan el hareketleri (henüz yayımlanmadı) | Yalnızca test pencereleriyle, tek bir ekranda denendi |
+| Sekmesine tıklandıktan yaklaşık onda bir saniye sonra simge durumuna küçültülen meşgul uygulama | TabSpace bazen onu bir kez geri getirir. Yeniden küçültün. Kaynak kodda düzeltildi, henüz yayımlanmadı: o zamandan beri 15 denemenin 15’i başarılı (`minimize-unannounced`) |
 | Tam ekran oyun | TabSpace oyuna dokunmaz. Hile koruması olan oyunlar denenmedi |
 | Kendi alanında tam ekran tarayıcı | Chrome, Edge veya Firefox ile denenmedi. VS Code içinde bir video denendi |
 | Ekran Okuyucusu ve diğer ekran okuyucular | Çubuk tek bir metin olarak okunur. Mission Control görünümünde yalnızca seçili öğe okunur |

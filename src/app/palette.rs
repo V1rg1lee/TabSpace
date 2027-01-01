@@ -506,10 +506,23 @@ impl App {
         for (g, w) in (0..self.groups.len()).flat_map(|g| self.groups[g].tabs.items().iter().map(move |w| (g, *w))) {
             let (Some(m), Some(id)) = (self.reg.get(w), win::Identity::of(w)) else { continue };
             let (app, name) = (shown_name(stem(&m.exe)), if m.name.is_empty() { &m.title } else { &m.name });
-            let detail = ui_tr!("palette.tab", application = app, group = self.label(g));
+            let stack = self.groups[g].tabs.stack_of(w).map(|s| self.stack_label(g, s));
+            let mut detail = ui_tr!("palette.tab", application = app, group = self.label(g));
+            if let Some(stack) = &stack {
+                detail = text::list(&[detail, tr!("stacks.spoken", stack = stack)]);
+            }
             let mut l = simple(Kind::Window, symbol(Category::Tabs), name.clone(), detail, Goal::Window(id));
             l.win = Some(w);
-            out.push((l, format!("tab {} {app} {} {}", tr!("palette.words.tab"), m.title, self.label(g))));
+            out.push((
+                l,
+                format!(
+                    "tab {} {app} {} {} {}",
+                    tr!("palette.words.tab"),
+                    m.title,
+                    self.label(g),
+                    stack.unwrap_or_default()
+                ),
+            ));
         }
         for w in win::applications() {
             if self.reg.get(w).is_some() || !isolation::may_touch(w) {

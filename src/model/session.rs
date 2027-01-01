@@ -6,6 +6,7 @@ use crate::model::geom::Rect;
 use crate::model::look::{Look, Marks};
 use crate::model::settings::Regroup;
 use crate::model::split::Split;
+use crate::model::stack::{self, Stack};
 
 /// Remembered window.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -64,6 +65,8 @@ pub struct SavedGroup {
     pub maximized: bool,
     /// Tabs shown at once, by their place in `slots`. `None`: only the active one, as in the versions before 0.5.4.
     pub split: Option<Split<usize>>,
+    /// Which tabs they hold is in the marks of each. None in the files of the versions before 0.6.2.
+    pub stacks: Vec<Stack>,
     pub slots: Vec<Slot>,
 }
 
@@ -89,6 +92,9 @@ pub fn to_text(groups: &[SavedGroup]) -> String {
         }
         if let Some(v) = &g.split {
             s += &format!("v\t{}\n", v.to_text());
+        }
+        for t in &g.stacks {
+            s += &format!("t\t{t}\n");
         }
         // The same goes for these: `l` about the group, `m` about the window written just before.
         for (key, value) in g.look.lines() {
@@ -136,6 +142,7 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
                     frame,
                     maximized: false,
                     split: None,
+                    stacks: Vec::new(),
                     slots: Vec::new(),
                 });
             }
@@ -162,6 +169,14 @@ pub fn parse(text: &str) -> Vec<SavedGroup> {
             ["v", layout] => {
                 if let Some(g) = out.last_mut() {
                     g.split = Split::read(layout);
+                }
+            }
+            ["t", stack] => {
+                if let (Some(g), Some(s)) = (out.last_mut(), Stack::read(stack))
+                    && g.stacks.len() < stack::MOST
+                    && g.stacks.iter().all(|o| o.id != s.id)
+                {
+                    g.stacks.push(s);
                 }
             }
             ["l", key, value] => {
@@ -312,6 +327,7 @@ mod tests {
             frame: Rect::new(-10, 20, 300, 400),
             maximized: false,
             split: None,
+            stacks: Vec::new(),
             slots,
         }
     }
@@ -394,7 +410,8 @@ mod tests {
         let old = to_text(std::slice::from_ref(&g));
         assert!(!old.contains("\nl\t") && !old.contains("\nm\t"), "written as 0.5.0 did");
         assert_eq!(parse(&old), [g.clone()]);
-        g.slots[1].marks = Marks { name: "Budget".into(), pinned: true, tint: Some(Tint::Green), size: None };
+        g.slots[1].marks =
+            Marks { name: "Budget".into(), pinned: true, tint: Some(Tint::Green), size: None, stack: None };
         g.look = Look { side: Some(Side::Left), on_top: true, ..Look::default() };
         let text = to_text(std::slice::from_ref(&g));
         assert_eq!(parse(&text), [g.clone()]);
@@ -403,6 +420,25 @@ mod tests {
         let odd = text.replace("side\tleft", "side\tmiddle").replace("green", "octarine") + "m\tlater\tx\n";
         let back = &parse(&odd)[0];
         assert_eq!((back.look.side, back.slots[1].marks.tint, back.slots.len()), (None, None, 2));
+    }
+
+    #[test]
+    fn stacks_are_kept_and_an_older_file_has_none() {
+        let mut g = group(vec![slot(1, "a.exe"), slot(2, "b.exe"), slot(3, "c.exe")]);
+        let old = to_text(std::slice::from_ref(&g));
+        assert!(!old.contains("\nt\t"), "written as before without them");
+        assert_eq!(parse(&old)[0].stacks, []);
+        g.stacks = vec![
+            Stack { id: 4, name: "Budget".into(), tint: Some(Tint::Green), folded: true },
+            Stack { id: 2, ..Stack::default() },
+        ];
+        g.slots[1].marks.stack = Some(4);
+        g.slots[2].marks.stack = Some(2);
+        let text = to_text(std::slice::from_ref(&g));
+        assert_eq!(parse(&text), [g]);
+        assert_eq!(parse(&text.replace("t\t2 open", "t\t4 open"))[0].stacks.len(), 1, "two with one number");
+        // Older versions know a line by its letter: `t` and the mark `stack` mean nothing to them.
+        assert!(text.lines().filter(|l| l.starts_with("t\t")).all(|l| l.split('\t').count() == 2));
     }
 
     #[test]

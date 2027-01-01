@@ -715,6 +715,11 @@ impl App {
             self.fit_active(g);
         }
         self.reshape(g);
+        // Looked at again: what comes before may take as long as the user needs to put a window down, and what follows
+        // would call it back.
+        if self.groups[g].tries < 4 && self.groups[g].tabs.items().iter().any(|&w| self.reg.put_down(w)) {
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        }
         let gr = &self.groups[g];
         let frame = gr.frame;
         // Window, where it is, and where it should be.
@@ -861,7 +866,8 @@ impl App {
     pub(super) fn shift(&mut self, g: usize, w: Win, s: Step) {
         let tabs = &mut self.groups[g].tabs;
         let to = tabs.position(tabs.neighbour(s, self.settings.ends)).unwrap_or(0);
-        if tabs.reorder(w, to) {
+        // From one end to the other, if the tabs go round.
+        if tabs.nudge(w, s) || tabs.reorder(w, to) {
             self.render(g);
             self.save_session();
         }

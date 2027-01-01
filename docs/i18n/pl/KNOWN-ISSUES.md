@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
 # Znane problemy w wersji 0.6.1-alpha.4
 
 To wersja alfa, z której korzysta niewiele osób. Sprawdzono ją na **jednym komputerze** (Windows 11, kompilacja 26300, dwa ekrany z ustawieniami 120 i 96 dpi). Zapamiętaj, [jak zakończyć program](RECOVERY.md), i jak zwykle zapisuj swoją pracę.
@@ -19,7 +19,10 @@ To wersja alfa, z której korzysta niewiele osób. Sprawdzono ją na **jednym ko
 | Awaria TabSpace przy włączonych osobnych przestrzeniach ekranów | Test powiódł się tylko 2 razy na 5, przyczyna nieznana, i od tego czasu nie był powtarzany: wymaga dwóch ekranów. Jeśli okno pozostaje niewidoczne, skorzystaj z [instrukcji odzyskiwania](RECOVERY.md) |
 | Otwieranie aplikacji w grupie za pomocą `+` | Raz podczas testów okno otworzyło się poza grupą. Przyczyna nieznana |
 | Opóźnienie paska kart o 0,2 s | Zdarzyło się raz i nie powtórzyło. Przyczyna nieznana |
-| Szybka zmiana rozmiaru widoku podzielonego z czterema okienkami | Przy separatorach na chwilę widać tło, a w aplikacjach wolniej odświeżających obraz pojawiają się puste obszary |
+| Szybka zmiana rozmiaru widoku podzielonego z czterema lub większą liczbą okienek | Przy separatorach na chwilę widać tło (w 13% klatek przy czterech okienkach, w 32% przy ośmiu), a w aplikacjach wolniej odświeżających obraz pojawiają się puste obszary |
+| Pliki upuszczone na kartę folderu (jeszcze niewydane) | Wypróbowano tylko z Eksploratorem plików na jednym komputerze. Jeśli nie uda się znaleźć folderu, nic się nie dzieje, a pliki zostają na miejscu |
+| Okienka w okienkach, stosy, warunki reguł, gesty z kilku ruchów (jeszcze niewydane) | Wypróbowano tylko z oknami testowymi, na jednym ekranie |
+| Zajęta aplikacja zminimalizowana około jednej dziesiątej sekundy po kliknięciu jej karty | Czasem TabSpace raz ją przywraca. Zminimalizuj ją ponownie. Poprawione w kodzie źródłowym, jeszcze niewydane: od tego czasu 15 udanych prób na 15 (`minimize-unannounced`) |
 | Gra na pełnym ekranie | TabSpace ją pomija. Nie testowano gier z zabezpieczeniami przed oszukiwaniem |
 | Przeglądarka na pełnym ekranie z własną przestrzenią | Nie sprawdzono w przeglądarkach Chrome, Edge ani Firefox. Sprawdzono film w VS Code |
 | Narrator i inne czytniki ekranu | Pasek kart jest odczytywany jako jeden tekst. W Mission Control odczytywany jest tylko zaznaczony element |

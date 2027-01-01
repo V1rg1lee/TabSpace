@@ -30,6 +30,7 @@ calls `spaces` to bring a window back to its original desktop.
 |---|---|---|
 | `model/geom` | Rectangles, place of the bar, parking place, density | none |
 | `model/tabs` | Order of the tabs, how many are pinned, order of use, active tab, heir | none |
+| `model/stack` | Stack of tabs: number, name, color, folded; its text form. `model/tabs` keeps the tabs of a stack side by side | none |
 | `model/bar` | Side, size and thickness of the bar, places of its tabs, room left to the windows | none |
 | `model/look` | Colors, icon and bar of a group; name, pin and color of a tab; as words of the files | none |
 | `model/selection` | Tabs chosen together: the only selection of the program | none |
@@ -39,19 +40,23 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/settings`, `model/shortcut` | Settings, exclusions, keyboard shortcuts as text | none |
 | `model/app_id` | What an application is, whatever its window, version or folder | none |
 | `model/profile`, `model/rules` | Workspaces and rules as text, screens, limits | none |
+| `model/condition` | One condition of a rule: what is looked at, how, and its text | none |
 | `model/board` | **Spaces of the screens**: which screen has which Space, which one it shows, who belongs where. The only authority on it | none |
 | `model/vm` | Programs that show another computer, and the keys that give the keyboard back | none |
 | `model/restore` | Plan of a restoration: which window takes which place, what is missing | none |
 | `model/command` | **The registry**: every command, its name, what it needs and is given | none |
 | `model/search`, `model/recent` | Search shared by the palette and the pages; pinned and last commands | none |
 | `model/input` | Corners, edges, gestures: where, how long, which way; applications left alone | none |
+| `model/gesture` | Gesture of one to four movements: read point after point, and when it means nothing | none |
 | `model/history` | Groups and windows, last used first. In memory only, 64 at most | none |
 | `model/switcher`, `model/alt_tab` | Tiles and moves of the switcher; which keys Alt+Tab keeps | none |
 | `model/ico` | Icon files: checked, or built | none |
 | `model/line` | Words of `tabspace-cli`, its answers and results | none |
 | `platform/identity` | Identifier of an application, place of its program, start of a missing one | shell32, packages |
 | `platform/screens`, `platform/files` | Description of the screens; dialogs to choose a file | user32, comdlg32 |
-| `platform/dropping` | Hears what another program carries over the bars. Reads nothing, accepts nothing | ole32 |
+| `platform/dropping` | Hears what another program carries over the bars. Answers "refused", except on the tab of a folder | ole32 |
+| `platform/filing` | Folder of a File Explorer window, and the release of files there, in a process of its own | ole32, shell32 |
+| `platform/com` | A COM object, released when it is dropped | ole32 |
 | `platform/keyboard` | Keys held now, characters of `AltGr` | user32 |
 | `platform/edge` | The wheel, only while the pointer is on an edge that does something | mouse hook |
 | `platform/alt_tab` | Alt+Tab, only if the user gives it to TabSpace | keyboard hook |
@@ -78,6 +83,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/hovering` | Something carried rests on a tab: its window comes up, without the keyboard | |
 | `app/launching` | Applications started from "+", and which window is theirs | |
 | `app/panes` | Split view: layouts, separators, panes, drop of a tab inside its group | user32, GDI |
+| `app/stacks` | What the user does with a stack: make, fold, name, color, move, undo | user32 |
 | `app/watch` | Reads the position of the dragged window, only during a drag | user32 |
 | `app/space` | Which group is where, move of a group to another Space | |
 | `app/local` | Spaces of the screens: sends windows out of the screens and brings them back, screens that come and go, their file | |
@@ -121,6 +127,8 @@ calls `spaces` to bring a window back to its original desktop.
 - **Helper** (`--desktops …`): makes one call on virtual desktops, then ends. Timeout of 2.5 s. These interfaces
   have already brought down the program that called them. It belongs to a job of the main process, so it ends with it:
   otherwise it could go on moving windows that the guardian is bringing back.
+- **Courier** (`--file-away`): one for each thing carried over the tab of a folder, see [Files released on a tab](#files-released-on-a-tab). It belongs to no job: a copy goes on
+  if TabSpace stops. Killed with the drag as long as nothing was released.
 
 ## Events
 
@@ -191,6 +199,9 @@ single tab is the case where the slot is the frame.
 - Hidden tabs wait outside the screens during the movement, as in an ordinary group.
 - **Places are asked, then checked.** `verify` compares each window with its slot and asks again, a limited number of times.
 - The recovery is the one of every group: same journal, same guardian. A layout adds nothing to undo.
+- **Panes inside panes**: `Split` is a tree, whose parts go side by side and one above the other in turn. Everything above asks it for slots and dividers only, so a row of two and a tree
+  of eight run the same code. A tree is always kept in its simplest form: a part with one pane is this pane, and a part along the same axis as the part around it is merged with it.
+  The flat forms are written as before; only a real tree has a new word (`tree`), which an older version ignores.
 
 The research, the prototypes and their measures: [docs/research/split-view.md](docs/research/split-view.md). Behaviour in each case:
 [docs/LAYOUTS.md](docs/LAYOUTS.md).
@@ -379,7 +390,11 @@ step brings everything back, as for any group.
 found. A process is not a success: the window that opens must be of this application, otherwise the place is lost after 30 s.
 
 **Rules** (`app/automatic`) hang on an event that already existed: a window outside any group comes to the front. A one-shot timer lets it settle. Nothing runs without an active
-rule. A loop is impossible, because a window is looked at once in its life, by its number and its thread.
+rule. A loop is impossible, because a window is looked at once in its life, by its number and its thread. One exception, which ends by itself: if a rule reads titles and none took the window, it
+is looked at again after 0.8, 2.5 and 6 seconds, then never more.
+
+A condition (`model/condition`) is a subject, a test and a text. What is not understood makes the rule unusable, never wider. Regular expressions were left out: they take a library, or an engine of our
+own that a pattern could keep busy for ever. `*` and `?` are matched in a time proportional to the lengths.
 
 **The window of the workspaces** draws with the canvas of the bars and exists only while it is open. A page is a list of elements; it is made again when something changes, and drawn only
 if the list is different. The keyboard, the mouse, the screen reader and the tests all read this same list.
@@ -481,14 +496,14 @@ place; `tests/i18n.rs` checks that both refuse the same lines. SHA-256 is writte
 A file that already exists under its new name is never replaced. Both versions use the same mutex, so they cannot
 run together, and the new program can give orders to a running 0.1.0. The format of the files did not change.
 19. **A profile describes, it does not order.** It never holds the number of a window, a title, an argument or a document. What it asks for is shown before it is done.
-20. **What the user does wins over a rule.** A window is looked at once; moved, taken out or dissolved by the user, it is never taken again.
+20. **What the user does wins over a rule.** A window is looked at once, or for six seconds when a rule waits for its title; moved, taken out or dissolved by the user, it is never taken again.
 
 21. **One selection, one way to move several tabs.** Bars and Mission Control share `App.selected` and `transfer_all`. A group that gives all its
     tabs is merged whole: taken one by one, its last tab would be let go.
 22. **A bar that comes out never changes the room of the windows.** Hidden, it keeps the room of its line; out, it passes over them.
 23. **A name follows a window, not an application.** After a restart it is given back only beyond doubt.
 24. **What was not done by the user is not done.** The state "on top" of a window is in the journal before it changes, and comes back.
-25. **Nothing is dropped on a bar.** It answers "refused" to everything, and brings a window up without taking the keyboard from the program that
+25. **TabSpace never copies, moves or deletes a file.** On the tab of a folder known for certain, Windows does, after the screen said what and where. Everywhere else the bar answers "refused", and brings a window up without taking the keyboard from the program that
     carries.
 26. **A program that starts is not a window that opens.** Only a window that was not there before, of the same application, joins a group. One that
     was already open belongs to the user.
@@ -506,6 +521,7 @@ run together, and the new program can give orders to a running 0.1.0. The format
 37. **What is emulated has another name than what Windows does**, in the interface as in the documents.
 38. **A text of the interface is a whole sentence under a key of `en.lang`**, never pieces put together, and never read again by the program: no decision depends on what is shown.
 39. **No language file can prevent the start**, start something or name a path.
+40. **A stack is not a group.** It has no window, no bar and no place of its own; the order of the tabs says where it is, so undoing it moves nothing.
 
 ## Dependencies
 
@@ -518,8 +534,8 @@ One: `windows-sys`, declarations without code. Parts of it added since 0.5.0, ea
 | `Win32_UI_Controls_Dialogs` | the dialogs of Windows to open and save a file |
 | `Win32_System_SystemServices` | keys held during a mouse message: Ctrl+click and Shift+click |
 | `Win32_System_Memory`, `Win32_System_Diagnostics_ToolHelp` | what the memory of TabSpace is made of, and its number of threads, for the page *Resources* |
-| `Win32_System_Ole` | hears a file carried over the bars (`RegisterDragDrop`) |
-| `Win32_UI_Shell_Common` | lets the test window carry a file as the Explorer does. Not used by `tabspace.exe` |
+| `Win32_System_Ole`, `Win32_System_Com_Marshal` | hears a file carried over the bars (`RegisterDragDrop`), and gives it to the courier process |
+| `Win32_UI_Shell_Common` | place of a folder, for the files released on its tab |
 
 ## Undocumented interfaces
 
@@ -542,6 +558,24 @@ nothing to install. The drawing touches the edges: a margin makes it look small 
 At 100 %, the icons near the clock of Windows 11 have 20 pixels. One of 32 is reduced to 20, but 16 and 24 stay as
 they are: too small, or too large.
 `platform/icon` therefore asks for 1.25 times the usual "small icon". Measured at 100 % only.
+
+## Files released on a tab
+
+The bar is an `IDropTarget`. On the tab of a File Explorer window, and nowhere else, its answer is the one of the folder:
+
+1. The bar starts a courier process and gives it the `IDataObject` of the drag (`CoMarshalInterface`), then the window, the keys and the point each time they change. It never waits: until the answer
+   comes, it says "refused".
+2. The courier looks for the folder: `IShellWindows`, then for each view `IShellBrowser`, `IFolderView`, `IPersistFolder2`. Of several tabs of the same window, the one on top, if the title agrees.
+   Any doubt, and there is no folder.
+3. It asks this folder for its own `IDropTarget` (`IShellFolder::CreateViewObject`) and passes everything on. Copy or move, questions, rights, progress: all of it is Windows.
+4. The Explorer, as a source, lets folders copy in the background (`IDataObjectAsyncCapability`). The folder then works in a thread of the courier, and nothing says when it is done: the courier used
+   to stop before, and nothing was copied. It now turns this off, tells the source that the operation has started, which sets it free, files everything itself, and says when it has ended. Of a move,
+   the source is told "nothing": Windows takes the originals away, and a source told "moved" would delete them before they are copied.
+5. At the release, the courier looks for the folder again. If it is another one, nothing is done. Meanwhile the bar waits as any target does, but its messages go on: a question about a file left open
+   does not stop the tabs.
+
+Why another process: the extensions of the Explorer are loaded by the folder, a dead network drive can take a minute to answer, and a copy must not end with TabSpace. Rejected: `IFileOperation`
+called by TabSpace, which would have to guess what each combination of keys, disks and formats means.
 
 ## Tabs in 0.5.1
 

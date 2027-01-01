@@ -310,7 +310,8 @@ fn gesture(to: (i32, i32), steps: i32, end: impl FnOnce() -> Check) -> Check {
 /// A movement with a shortcut held starts its command when the keys are released, or nothing.
 pub fn gestures() -> Check {
     let text = "gesture-keys = Ctrl+Alt+F9\ngesture-distance = 80\nbind = gesture-right tabs.next\n\
-                bind = gesture-left tabs.previous\nbind = gesture-down mission-control.open\n";
+                bind = gesture-left tabs.previous\nbind = gesture-down mission-control.open\n\
+                bind = gesture-down-right tabs.next\nbind = gesture-up-left-up tabs.previous\n";
     let (p, a, b, app) = covered(text)?;
     ensure!(state("on") == "false", "a gesture needs no look at the pointer before its keys");
     let centre = (p.s.r - 320, 420);
@@ -345,6 +346,38 @@ pub fn gestures() -> Check {
     start()?;
     gesture((0, -160), 8, says_hint("does nothing"))?;
     ensure!(at_rest(a.win, 300), "a direction without a command did something");
+
+    // Several movements: what they start shows before the end, and each one counts.
+    let path = |points: &'static [(i32, i32)], want: &'static str| {
+        move || {
+            for (to, steps) in points.iter().map(|p| ((centre.0 + p.0, centre.1 + p.1), 10)) {
+                let from = win::cursor();
+                for i in 1..=steps {
+                    move_to(from.0 + (to.0 - from.0) * i / steps, from.1 + (to.1 - from.1) * i / steps);
+                    pause(10);
+                }
+            }
+            pause(40);
+            ensure!(until(|| hint().contains(want)), "{:?} instead of {want:?}", hint());
+            Ok(())
+        }
+    };
+    start()?;
+    gesture((0, 140), 10, path(&[(140, 146)], "Next tab"))?;
+    ensure!(until(|| win::foreground() == b.win), "down then right: {}", front());
+    start()?;
+    gesture((0, -130), 10, path(&[(-130, -130), (-130, -260)], "Previous tab"))?;
+    ensure!(until(|| win::foreground() == a.win), "up, left, up: {}", front());
+    // The start of a gesture is not the gesture, and one movement too many is another one.
+    for (points, want) in [
+        (&[(-130, -130)][..], "does nothing"),
+        (&[(-130, -130), (-130, -260), (10, -260)], "does nothing"),
+        (&[(-130, -130), (-130, -260), (10, -260), (10, -120)], "not recognized"),
+    ] {
+        start()?;
+        gesture((0, -130), 10, path(points, want))?;
+        ensure!(at_rest(a.win, 300), "{points:?} did something");
+    }
 
     // Cancelled by Escape, or by a button of the mouse, which is not lost.
     start()?;
@@ -399,6 +432,18 @@ pub fn inputs_managed() -> Check {
     ensure!(until(|| titled("Corners, edges and gestures") && manager().is_some_and(Win::visible)), "no page");
     let first = items();
     ensure!(!first.iter().any(|i| i.kind == "on"), "something is on from the start: {first:?}");
+    let kept = |line: &str| {
+        let text = || fs::read_to_string(state_dir().join("settings.txt")).unwrap_or_default();
+        ensure!(until(|| text().lines().any(|l| l == line)), "not written: {line}");
+        Ok::<(), String>(())
+    };
+    // The gestures come with keys of their own, and everything that they can do shows at once.
+    press_on("The mouse draws a gesture while keys are held")?;
+    kept("gesture-keys = Ctrl+Alt+F9")?;
+    says("New gesture of several movements")?;
+    picture("inputs-gestures")?;
+    press_on("The mouse draws a gesture while keys are held")?;
+    kept("gesture-keys = none")?;
     press_on("The pointer rests in a corner")?;
     says("Top right corner")?;
     press_on("Top right corner")?;
@@ -407,11 +452,6 @@ pub fn inputs_managed() -> Check {
     ensure!(!items().iter().any(|i| i.text.starts_with("Close ")), "a corner could close something");
     press_on("Next tab")?;
     ensure!(until(|| titled("Corners, edges and gestures")), "not back");
-    let kept = |line: &str| {
-        let text = || fs::read_to_string(state_dir().join("settings.txt")).unwrap_or_default();
-        ensure!(until(|| text().lines().any(|l| l == line)), "not written: {line}");
-        Ok::<(), String>(())
-    };
     kept("corners = yes")?;
     kept("bind = corner-top-right tabs.next")?;
     ensure!(items().iter().any(|i| i.text == "Top right corner" && i.detail.starts_with("Next tab")), "not shown");

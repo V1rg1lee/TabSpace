@@ -89,6 +89,8 @@ fn typing_reflows_tabs_from_the_reading_edge_and_caps_long_names() {
                     name: Some(w),
                     vertical: false,
                     size: BarSize::Normal,
+                    pieces: &[],
+                    heads: &[],
                 }
                 .layout_for(strip, dpi, dir);
                 let name = bar::group_label(parts.name.unwrap(), true, dpi, dir);
@@ -150,6 +152,8 @@ thread_local! {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Named {
     Group(u32),
+    /// Stack of a group, by their numbers.
+    Stack(u32, u32),
     Tab(Win),
     Space(u128),
     /// Space of a screen.
@@ -295,7 +299,8 @@ impl App {
         let gr = &mut self.groups[g];
         let Some(index) = gr.tabs.position(w) else { return };
         let layout = gr.layout();
-        if layout.tab(index).is_none() && index >= layout.fixed && layout.scrolled() > 0 {
+        if layout.tab(index).is_none() && index >= layout.fixed && layout.scrolled() > 0 && gr.tabs.stacks().is_empty()
+        {
             gr.first = crate::model::bar::reveal(gr.first, layout.scrolled(), index - layout.fixed);
         }
         gr.hover = None;
@@ -413,6 +418,17 @@ impl App {
                 } else if editing {
                     self.render(g);
                 }
+                if had_keyboard && self.overview.is_none() {
+                    self.groups[g].tabs.active().activate();
+                }
+            }
+            Named::Stack(gid, id) => {
+                let Some(g) = self.index(gid) else { return };
+                self.groups[g].editing_stack = None;
+                if keep {
+                    self.name_stack(g, id, &name);
+                }
+                self.render(g);
                 if had_keyboard && self.overview.is_none() {
                     self.groups[g].tabs.active().activate();
                 }

@@ -18,7 +18,10 @@ An alpha: tried on **one computer** (Windows 11 build 26300, two screens at 120 
 | TabSpace crashes while the Spaces of the screens are on | the test passed only 2 times of 5, cause not known, and was not tried again since: it needs two screens. If a window stays out of sight, follow [Recovery](RECOVERY.md) |
 | Opening an application in a group from `+` | seen to fail once in tests, cause not known. The window opens, outside the group |
 | Bar late by 0.2 s | seen once, not since, cause not known |
-| Split view with four panes, resized fast | the background shows for a moment near the separators, and applications slow to draw show empty areas |
+| Split view with four panes or more, resized fast | the background shows for a moment near the separators (13 % of the frames with four panes, 32 % with eight), and applications slow to draw show empty areas |
+| Files released on the tab of a folder (not released yet) | tried with the File Explorer of one computer only. If it finds no folder, nothing happens and the files stay where they are |
+| Panes inside panes, stacks, conditions of the rules, gestures of several movements (not released yet) | tried with test windows, on one screen only |
+| A busy application minimized about a tenth of a second after its tab was clicked | now and then, TabSpace brings it back once. Minimize it again. Corrected in the sources, not released yet: 15 passes of 15 since (`minimize-unannounced`) |
 | A game in full screen | left alone. Games with protection against cheating: not tried |
 | A browser in full screen, with a Space of its own | not tried with Chrome, Edge or Firefox. A video in VS Code was |
 | Narrator and other screen readers | the bar is read as one text; Mission Control reads the selected element only |

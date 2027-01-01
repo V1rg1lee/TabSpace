@@ -68,6 +68,20 @@ This part is written from the program itself, and a test fails when it is out of
 | `tabs.close` | Close the window. Asks the application to close this window. It may offer to save. Asks for `--yes` |  | a group in front |  |
 | `tabs.close-selected` | Close the chosen tabs. Asks each chosen window to close. Asks for `--yes` |  | chosen tabs |  |
 | `tabs.close-others` | Close the other tabs. Asks every other window of this group to close, except the pinned ones. Asks for `--yes` |  | a group in front |  |
+| `stacks.create` | Make a stack of tabs. Puts the chosen tabs, or the one in use, under one name in the tab bar |  | a group in front |  |
+| `stacks.select` | Select the tabs of the stack. Chooses every tab of this stack, for the commands that work on several |  | a group in front |  |
+| `stacks.toggle-folded` | Fold or unfold the stack. A folded stack shows only its name, and its tabs that are on the screen |  | a group in front |  |
+| `stacks.fold-all` | Fold every stack. Folds all the stacks of this group |  | a group in front |  |
+| `stacks.unfold-all` | Unfold every stack. Shows all the tabs of this group |  | a group in front |  |
+| `stacks.rename` | Rename the stack. Types its name in the tab bar |  | a group in front |  |
+| `stacks.color` | Color the stack. Gives a color to this stack | `none`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `purple`, `pink` | a group in front |  |
+| `stacks.remove-tab` | Take the tab out of its stack. It stays in the group, beside the stack |  | a group in front |  |
+| `stacks.move-right` | Move the stack right. Takes the whole stack past what is beside it |  | a group in front |  |
+| `stacks.move-left` | Move the stack left. Takes the whole stack past what is beside it |  | a group in front |  |
+| `stacks.move-to-group` | Move the stack to another group. It keeps its name, its color and the order of its tabs | group | a group in front |  |
+| `stacks.new-group` | New group with the stack. Takes the stack out of this group, with all its tabs |  | a group in front |  |
+| `stacks.dissolve` | Undo the stack. Its tabs stay in the group |  | a group in front |  |
+| `stacks.close` | Close the windows of the stack. Each application is asked as by its own close button. Asks for `--yes` |  | a group in front |  |
 
 ### Groups
 
@@ -97,6 +111,7 @@ This part is written from the program itself, and a test fails when it is out of
 | `layout.split-left-right` | Show two tabs side by side. The tab in use on the left, the last used one on the right, or the chosen tabs |  | a group in front |  |
 | `layout.split-top-bottom` | Show two tabs one above the other. The tab in use on top, the last used one below, or the chosen tabs |  | a group in front |  |
 | `layout.add-pane` | Show another tab beside. Chooses the tab to show beside the visible ones | tab number | a group in front |  |
+| `layout.split-pane` | Divide the pane in use. The last tab used that is hidden takes the half of it on this side | `left`, `right`, `top`, `bottom` | a group in front |  |
 | `layout.remove-pane` | Hide this pane. The tab stays in the group, and the others take its room |  | a group in front |  |
 | `layout.close-split` | Show one tab at a time. Closes the split view. Every tab stays in the group |  | a group in front |  |
 | `layout.swap-panes` | Swap the panes. The pane in use changes places with the next one |  | a group in front |  |
@@ -104,6 +119,8 @@ This part is written from the program itself, and a test fails when it is out of
 | `layout.rotate` | Turn the split view. From side by side to one above the other, and back |  | a group in front |  |
 | `layout.focus-next` | Next pane. Gives the keyboard to the next visible tab |  | a group in front |  |
 | `layout.focus-previous` | Previous pane. Gives the keyboard to the previous visible tab |  | a group in front |  |
+| `layout.focus-pane` | Go to the pane on a side. Gives the keyboard to the nearest visible tab in this direction | `left`, `right`, `top`, `bottom` | a group in front |  |
+| `layout.move-pane` | Move the pane in use. It changes places with its neighbour on this side, or goes along that side of the group | `left`, `right`, `top`, `bottom` | a group in front |  |
 | `layout.toggle-expanded` | Expand the pane, or restore the split view. The pane in use takes the whole group for a while |  | a group in front |  |
 
 ### Spaces

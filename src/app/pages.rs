@@ -1,10 +1,12 @@
 //! Workspace manager: what its pages say, and what their buttons do.
 
 use super::*;
+use crate::model::condition::Condition;
+use crate::model::gesture::Shape;
 use crate::model::input::Trigger;
 use crate::model::profile::{ICONS, Profile, Set};
 use crate::model::restore::{Lack, Options, Seat, Where};
-use crate::model::rules::Action as Wish;
+use crate::model::rules::{Action as Wish, Rule};
 use crate::model::split::Axis;
 use crate::model::text;
 use crate::platform::{files, identity};
@@ -43,6 +45,10 @@ pub(super) enum Page {
     Rule(Box<Written>),
     /// Application it is about.
     Apps(Box<Written>),
+    /// One of its conditions.
+    When(Box<Written>),
+    /// What the rules say of the windows that are open.
+    Tried,
     /// Every command and its shortcut.
     Keys,
     /// One of them, being changed.
@@ -65,6 +71,8 @@ pub(super) enum Page {
     FullScreens,
     /// What one of them starts.
     Start(Trigger),
+    /// A gesture being made.
+    Draw(Option<Shape>),
     /// Applications, and what they are left alone by.
     Alone,
     /// One of them.
@@ -83,6 +91,10 @@ pub(super) enum Field {
     Profile(String),
     /// Group of the rule being written.
     Group,
+    /// Stack of that group.
+    Stack,
+    /// Text of its condition.
+    Condition,
 }
 
 /// Effect of an element.
@@ -103,6 +115,8 @@ pub(super) enum Act {
     Name,
     /// Types the name of the group of a rule.
     GroupName,
+    StackName,
+    ConditionText,
     Rule(Change),
     Key(key_pages::Change),
     Input(input_pages::Change),
@@ -149,6 +163,8 @@ fn layout_sentence(s: &Split<usize>, there: &dyn Fn(usize) -> bool) -> String {
     let (all, left) = (s.len(), s.panes().filter(|&i| there(i)).count());
     match left {
         4 if s.is_grid() => tr!("menu.split.grid").into(),
+        _ if !s.is_flat() && left == all => ui_tr!("workspaces.split.mixed", count = all),
+        2.. if !s.is_flat() => ui_tr!("workspaces.split.mixed-fewer", count = left, all = all),
         _ if left == all && row => ui_tr!("workspaces.split.row", count = all),
         _ if left == all => ui_tr!("workspaces.split.column", count = all),
         0 | 1 => tr!("workspaces.split.too-few").into(),
@@ -222,6 +238,8 @@ impl App {
             Page::Rules => self.rules_page(s),
             Page::Rule(d) => self.rule_page(d, s),
             Page::Apps(d) => self.apps_page(d, s),
+            Page::When(d) => Self::when_page(d, s),
+            Page::Tried => self.tried_page(s),
             Page::Keys => self.keys_page(&m.sought, m.only, s),
             Page::Key(d) => self.key_page(d, s),
             Page::KeysReset => self.keys_reset_page(s),
@@ -234,6 +252,7 @@ impl App {
             Page::Staying => self.staying_page(s),
             Page::FullScreens => self.full_page(s),
             Page::Start(t) => self.start_page(*t, s),
+            Page::Draw(shape) => self.draw_page(*shape, s),
             Page::Alone => self.alone_page(s),
             Page::Quiet(app) => self.quiet_page(app, s),
         }
@@ -558,12 +577,12 @@ impl App {
                     Page::ThemeEditor(_) | Page::RemoveTheme(_) => Page::Preferences(preferences::Section::Themes),
                     Page::ConfirmExclusion(_) => Page::Preferences(preferences::Section::Exclusions),
                     Page::Delete(stem) => Page::Detail(stem),
-                    Page::Rule(_) => Page::Rules,
-                    Page::Apps(d) if d.rule.id.program.is_empty() => Page::Rules,
-                    Page::Apps(d) => Page::Rule(d),
+                    Page::Rule(_) | Page::Tried => Page::Rules,
+                    Page::Apps(d) if d.rule == Rule::default() => Page::Rules,
+                    Page::Apps(d) | Page::When(d) => Page::Rule(d),
                     Page::Key(d) if d.what == Use::Gestures => Page::Inputs,
                     Page::Key(_) | Page::KeysReset => Page::Keys,
-                    Page::Start(_) | Page::Alone => Page::Inputs,
+                    Page::Start(_) | Page::Draw(_) | Page::Alone => Page::Inputs,
                     Page::Quiet(_) => Page::Alone,
                     Page::Staying | Page::FullScreens => Page::Screens,
                     Page::Targets(_, Some(t)) => Page::Start(t),
@@ -584,6 +603,8 @@ impl App {
             }
             Act::Name => self.type_name(Field::New),
             Act::GroupName => self.type_name(Field::Group),
+            Act::StackName => self.type_name(Field::Stack),
+            Act::ConditionText => self.type_name(Field::Condition),
             Act::RenameProfile(stem) => self.type_name(Field::Profile(stem)),
             Act::Rule(change) => self.change_rule(change),
             Act::Key(change) => self.change_keys(change),
@@ -685,6 +706,8 @@ impl App {
                 Wish::Group(name) => Some(name.clone()),
                 _ => None,
             },
+            (Field::Stack, Some(Page::Rule(d))) => Some(d.rule.stack.clone()),
+            (Field::Condition, Some(Page::When(d))) => d.condition.as_ref().map(|c| c.1.text.clone()),
             _ => None,
         };
         let (Some(text), Some((at, dpi))) = (text, self.manager_field()) else { return };
@@ -694,6 +717,9 @@ impl App {
 
     /// A name was typed over the manager.
     pub(super) fn workspace_named(&mut self, name: &str, keep: bool) {
+        if self.naming == Some(Field::Condition) && keep {
+            self.change_rule(Change::Text(Condition::clean(name)));
+        }
         let name = session::clean_name(name);
         let field = self.naming.take().filter(|_| keep && !name.is_empty());
         match (field, self.manager.as_mut().map(|m| &mut m.page)) {
@@ -701,6 +727,7 @@ impl App {
             (Some(Field::New), Some(Page::ThemeEditor(t))) => t.name = name,
             (Some(Field::New), Some(Page::Save { name: old, .. })) => *old = name,
             (Some(Field::Group), _) => self.change_rule(Change::Wish(Wish::Group(name))),
+            (Some(Field::Stack), _) => self.change_rule(Change::Stack(name)),
             _ => {}
         }
         self.refresh_manager();

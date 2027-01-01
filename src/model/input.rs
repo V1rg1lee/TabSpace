@@ -4,6 +4,7 @@
 use crate::model::bar::Side;
 use crate::model::command::{Call, Care, find};
 use crate::model::geom::Rect;
+use crate::model::gesture::Shape;
 use crate::model::look::{SIDES, name_of, named};
 use crate::model::shortcut::Shortcut;
 use std::fmt;
@@ -25,20 +26,6 @@ impl Corner {
     ];
 }
 
-/// Direction of a gesture.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Way {
-    Left,
-    Right,
-    Up,
-    Down,
-}
-
-impl Way {
-    pub const ALL: [(&str, Self); 4] =
-        [("left", Self::Left), ("right", Self::Right), ("up", Self::Up), ("down", Self::Down)];
-}
-
 /// Direction of the wheel.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Roll {
@@ -57,7 +44,7 @@ pub enum Trigger {
     Corner(Corner),
     /// The wheel, with the pointer on this edge of a screen.
     Wheel(Side, Roll),
-    Gesture(Way),
+    Gesture(Shape),
 }
 
 impl Trigger {
@@ -67,7 +54,7 @@ impl Trigger {
             return named(&Corner::ALL, c).map(Self::Corner);
         }
         if let Some(w) = word.strip_prefix("gesture-") {
-            return named(&Way::ALL, w).map(Self::Gesture);
+            return Shape::parse(w).map(Self::Gesture);
         }
         if let Some((side, roll)) = word.strip_prefix("wheel-").and_then(|w| w.split_once('-')) {
             return Some(Self::Wheel(named(&SIDES, side)?, named(&Roll::ALL, roll)?));
@@ -85,7 +72,7 @@ impl fmt::Display for Trigger {
             Self::Keys(s) => write!(f, "{s}"),
             Self::Corner(c) => write!(f, "corner-{}", name_of(&Corner::ALL, c)),
             Self::Wheel(side, roll) => write!(f, "wheel-{}-{}", name_of(&SIDES, side), name_of(&Roll::ALL, roll)),
-            Self::Gesture(w) => write!(f, "gesture-{}", name_of(&Way::ALL, w)),
+            Self::Gesture(w) => write!(f, "gesture-{w}"),
         }
     }
 }
@@ -339,20 +326,6 @@ impl Notches {
     }
 }
 
-/// Direction of a movement of at least `least` pixels. A slanted one says nothing.
-pub fn way((dx, dy): (i32, i32), least: i32) -> Option<Way> {
-    let (x, y) = (dx.abs(), dy.abs());
-    if x.max(y) < least.max(1) || x.min(y) * 2 > x.max(y) {
-        return None;
-    }
-    Some(match (x > y, dx > 0, dy > 0) {
-        (true, true, _) => Way::Right,
-        (true, false, _) => Way::Left,
-        (false, _, true) => Way::Down,
-        (false, _, false) => Way::Up,
-    })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -489,12 +462,5 @@ mod tests {
         assert_eq!((n.add(50), n.add(50), n.add(50), n.add(50)), (None, None, Some(Roll::Up), None));
         assert_eq!((n.add(-60), n.add(-60)), (None, Some(Roll::Down)), "the other way starts again from nothing");
         assert_eq!((n.add(600), n.add(60)), (Some(Roll::Up), None), "a strong movement is still one step");
-    }
-
-    #[test]
-    fn a_gesture_is_long_and_straight() {
-        assert_eq!((way((100, 10), 60), way((-100, 40), 60)), (Some(Way::Right), Some(Way::Left)));
-        assert_eq!((way((5, -80), 60), way((-30, 80), 60)), (Some(Way::Up), Some(Way::Down)));
-        assert_eq!((way((40, 0), 60), way((80, 70), 60), way((0, 0), 0)), (None, None, None));
     }
 }

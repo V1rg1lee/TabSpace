@@ -10,6 +10,7 @@ use super::*;
 use crate::model::app_id::{App as Program, Fit};
 use crate::model::profile::{OnScreen, Screen, Set, fit_frame, matching_screen};
 use crate::model::restore::{Candidate, Lack, Seat, Where};
+use crate::model::stack::{self, Stack};
 use crate::platform::identity::{self, Failure};
 use crate::platform::screens;
 use crate::platform::window::Identity;
@@ -80,6 +81,7 @@ struct Job {
     look: Look,
     /// What to give to each window.
     marks: Vec<Marks>,
+    stacks: Vec<Stack>,
     gid: Option<u32>,
     step: Step,
     /// Times a window alone was put in place again.
@@ -216,7 +218,8 @@ impl App {
         let twins = |app: &Program| d.profile.sets().flat_map(|s| &s.apps).filter(|a| a.id == app.id).count() > 1;
         // A name says something about one document: not to be given to its neighbour.
         let marks = |app: &Program| {
-            let bare = Marks { pinned: app.marks.pinned, size: app.marks.size, ..Marks::default() };
+            let Marks { pinned, size, stack, .. } = app.marks;
+            let bare = Marks { pinned, size, stack, ..Marks::default() };
             if twins(app) { bare } else { app.marks.clone() }
         };
         let jobs: Vec<Job> = d
@@ -252,6 +255,7 @@ impl App {
                     exact: None,
                     look: set.look.clone(),
                     marks: set.apps.iter().map(marks).collect(),
+                    stacks: set.stacks.clone(),
                     gid: None,
                     step: Step::Gather,
                     tries: 0,
@@ -307,6 +311,7 @@ impl App {
             exact: None,
             look: g.look.clone(),
             marks: self.saved(g).slots.into_iter().map(|s| s.marks).collect(),
+            stacks: g.tabs.stacks().to_vec(),
         });
         let alone = wins.iter().filter(|w| self.group_of(**w).is_none()).filter_map(|&w| {
             Some(Before {
@@ -321,6 +326,7 @@ impl App {
                 exact: Some(self.entry_of(w)?),
                 look: Look::default(),
                 marks: Vec::new(),
+                stacks: Vec::new(),
             })
         });
         groups.chain(alone).collect()
@@ -352,6 +358,7 @@ impl App {
             exact: b.exact,
             look: b.look,
             marks: b.marks,
+            stacks: b.stacks,
             gid: None,
             step: Step::Gather,
             tries: 0,
@@ -645,6 +652,16 @@ impl App {
         let gr = &mut self.groups[g];
         // Tabs added by the user since the profile was saved stay, after the others.
         gr.tabs.set_order(wins);
+        if j.undoing {
+            gr.tabs.stacks().to_vec().iter().for_each(|s| gr.tabs.unstack(s.id));
+        }
+        // A stack that the user made since with some of these tabs stays as it is.
+        let places = j.places.iter().zip(&j.marks);
+        let members: Vec<(Win, Option<u32>)> = places
+            .filter_map(|((_, p), m)| if let Place::Ready(id) = p { Some((id.win, m.stack)) } else { None })
+            .filter(|m| gr.tabs.stack_of(m.0).is_none())
+            .collect();
+        gr.tabs.repack(&stack::packs(&j.stacks, &members));
         gr.tabs.activate(active);
         self.change_look(g, |l| *l = j.look.clone());
         self.set_name(g, &j.name);
@@ -741,6 +758,8 @@ impl App {
         let bad = r.lines.iter().filter(|l| !l.ok).count();
         let goals: Vec<(Win, u128)> = r.jobs.iter().filter_map(Job::front).collect();
         self.diary.note(&format!("workspace in place, {bad} problem(s)"));
+        // At once, layouts and active tabs included: a crash now must not bring back what was there before.
+        self.written.clear();
         self.save_session();
         self.watch_spaces();
         self.known_to_rules();
@@ -794,4 +813,5 @@ pub(super) struct Before {
     exact: Option<Entry>,
     look: Look,
     marks: Vec<Marks>,
+    stacks: Vec<Stack>,
 }

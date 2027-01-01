@@ -161,10 +161,14 @@ menu.split.across = 좌우로 나란히
 menu.split.across-with = 다음 탭과 나란히 표시
 # Show one tab at a time
 menu.split.close = 한 번에 탭 하나만 표시
+# Divide the pane in use
+menu.split.divide = 사용 중인 창 영역 나누기
 # One above the other
 menu.split.down = 위아래로 나란히
 # Same size for all
 menu.split.equal = 크기 모두 같게
+# Move the pane in use
+menu.split.move = 사용 중인 창 영역 옮기기
 # Expand the pane in use
 menu.split.expand = 활성 창 영역 확대
 # Hide this pane
@@ -183,6 +187,32 @@ menu.split.these-across[other] = 탭 {n}개 좌우로 나란히 표시
 menu.split.these-down[other] = 탭 {n}개 위아래로 나란히 표시
 # With {tab}:
 menu.split.with = 함께 표시할 탭: {tab}
+# Stack of tabs
+menu.stack = 탭 스택
+# New stack with these {n} tabs
+menu.stack.new[other] = 이 탭 {n}개로 새 스택 만들기
+# Put into “{stack}”
+menu.stack.into = ‘{stack}’에 넣기
+# Take out of their stack
+menu.stack.leave[other] = 스택에서 꺼내기
+# The whole stack “{stack}”
+menu.stack.this = ‘{stack}’ 스택 전체
+# Fold this stack
+menu.stack.fold = 이 스택 접기
+# Unfold this stack
+menu.stack.unfold = 이 스택 펼치기
+# Name this stack…
+menu.stack.name = 이 스택에 이름 지정…
+# Rename this stack…
+menu.stack.rename = 이 스택 이름 바꾸기…
+# Select its tabs
+menu.stack.select = 스택의 탭 선택
+# Move this stack to
+menu.stack.move = 이 스택을 다음으로 옮기기
+# Undo this stack, keep its tabs
+menu.stack.undo = 스택을 해제하고 탭 유지
+# Close its {n} windows
+menu.stack.close[other] = 스택의 창 {n}개 닫기
 # Start with Windows
 menu.startup = Windows 시작 시 실행
 # Start with Windows: turned off in the settings of Windows
@@ -416,6 +446,90 @@ command.tabs.close-others.title = 다른 탭 닫기
 command.tabs.close-others.about = 이 그룹에서 현재 탭과 고정한 탭을 제외한 나머지 창에 닫기 요청을 보냅니다.
 # exit only
 command.tabs.close-others.words = 종료 현재만
+# Make a stack of tabs
+command.stacks.create.title = 탭 스택 만들기
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = 선택한 탭이나 활성 탭을 탭 표시줄에서 하나의 이름으로 묶습니다.
+# stack bundle collect collapse
+command.stacks.create.words = 스택 묶기 모으기 접기
+# Select the tabs of the stack
+command.stacks.select.title = 스택의 탭 선택
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = 여러 탭에 적용되는 명령을 위해 이 스택의 탭을 모두 선택합니다.
+# stack choose all
+command.stacks.select.words = 스택 선택 모두
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = 스택 접기 또는 펼치기
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = 접힌 스택에는 이름과 화면에 보이는 탭만 표시됩니다.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = 스택 접기 펼치기 숨기기
+# Fold every stack
+command.stacks.fold-all.title = 모든 스택 접기
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = 이 그룹의 스택을 모두 접습니다.
+# stacks collapse
+command.stacks.fold-all.words = 스택 접기
+# Unfold every stack
+command.stacks.unfold-all.title = 모든 스택 펼치기
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = 이 그룹의 탭을 모두 표시합니다.
+# stacks expand
+command.stacks.unfold-all.words = 스택 펼치기
+# Rename the stack
+command.stacks.rename.title = 스택 이름 바꾸기
+# Types its name in the tab bar.
+command.stacks.rename.about = 이름은 탭 표시줄에서 입력합니다.
+# stack name title
+command.stacks.rename.words = 스택 이름 제목
+# Color the stack
+command.stacks.color.title = 스택 색 지정
+# Gives a color to this stack.
+command.stacks.color.about = 이 스택에 색을 지정합니다.
+# stack tint
+command.stacks.color.words = 스택 색
+# Take the tab out of its stack
+command.stacks.remove-tab.title = 탭을 스택에서 꺼내기
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = 탭은 그룹 안에서 스택 옆에 남습니다.
+# stack leave remove
+command.stacks.remove-tab.words = 스택 나가기 제거
+# Move the stack right
+command.stacks.move-right.title = 스택을 오른쪽으로 옮기기
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = 스택 전체를 옆에 있는 항목 너머로 옮깁니다.
+# stack order down
+command.stacks.move-right.words = 스택 순서 아래
+# Move the stack left
+command.stacks.move-left.title = 스택을 왼쪽으로 옮기기
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = 스택 전체를 옆에 있는 항목 너머로 옮깁니다.
+# stack order up
+command.stacks.move-left.words = 스택 순서 위
+# Move the stack to another group
+command.stacks.move-to-group.title = 스택을 다른 그룹으로 옮기기
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = 이름, 색, 탭 순서가 그대로 유지됩니다.
+# stack send
+command.stacks.move-to-group.words = 스택 보내기
+# New group with the stack
+command.stacks.new-group.title = 스택으로 새 그룹 만들기
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = 스택을 모든 탭과 함께 이 그룹에서 꺼냅니다.
+# stack split extract
+command.stacks.new-group.words = 스택 나누기 꺼내기
+# Undo the stack
+command.stacks.dissolve.title = 스택 해제
+# Its tabs stay in the group.
+command.stacks.dissolve.about = 탭은 그룹에 그대로 남습니다.
+# stack ungroup remove
+command.stacks.dissolve.words = 스택 그룹 해제 제거
+# Close the windows of the stack
+command.stacks.close.title = 스택의 창 닫기
+# Each application is asked as by its own close button.
+command.stacks.close.about = 각 앱에 해당 앱의 닫기 단추와 같은 방식으로 닫기를 요청합니다.
+# stack quit
+command.stacks.close.words = 스택 종료
 # New group
 command.groups.new.title = 새 그룹
 # Opens the list of the windows that can be put together.
@@ -554,6 +668,24 @@ command.layout.close-split.title = 한 번에 탭 하나만 표시
 command.layout.close-split.about = 분할 보기를 종료합니다. 모든 탭은 그룹에 남습니다.
 # split view pane end single unsplit
 command.layout.close-split.words = 분할 보기 창 영역 종료 단일 해제
+# Divide the pane in use
+command.layout.split-pane.title = 사용 중인 창 영역 나누기
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = 마지막으로 사용한 숨겨진 탭이 이쪽 절반을 차지합니다.
+# split view nested inside half tile
+command.layout.split-pane.words = 분할 보기 중첩 안쪽 절반 타일
+# Go to the pane on a side
+command.layout.focus-pane.title = 한쪽의 창 영역으로 이동
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = 이 방향에서 가장 가까운 표시된 탭으로 키보드를 옮깁니다.
+# split view direction switch
+command.layout.focus-pane.words = 분할 보기 방향 전환
+# Move the pane in use
+command.layout.move-pane.title = 사용 중인 창 영역 옮기기
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = 이쪽 옆 영역과 자리를 바꾸거나 그룹의 해당 쪽을 따라 배치됩니다.
+# split view swap direction arrange
+command.layout.move-pane.words = 분할 보기 바꾸기 방향 정렬
 # Swap the panes
 command.layout.swap-panes.title = 창 영역 위치 바꾸기
 # The pane in use changes places with the next one.
@@ -1287,6 +1419,22 @@ tabs.spoken = TabSpace, {group}: 탭 {count}개 중 {place}번째
 tabs.spoken.chosen[other] = {n}개 선택됨
 # pinned
 tabs.spoken.pinned = 고정됨
+# in the stack {stack}
+stacks.spoken = {stack} 스택 안
+# in the folded stack {stack}
+stacks.spoken.folded = 접힌 {stack} 스택 안
+# Stack of {n} tabs
+stacks.of[other] = 탭 {n}개 스택
+# This group has no stack.
+stacks.none = 이 그룹에는 스택이 없습니다.
+# This tab is in no stack.
+stacks.not-in-one = 이 탭은 어떤 스택에도 없습니다.
+# A pinned tab cannot be in a stack.
+stacks.pinned = 고정된 탭은 스택에 넣을 수 없습니다.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = 새 그룹에는 탭이 두 개 이상 필요하며, 여기에도 탭이 남아야 합니다.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = 먼저 Mission Control을 닫으세요. 스택 이름은 탭 표시줄에서 지정합니다.
 
 # Groups of tabs.
 # The group is already there.
@@ -1295,6 +1443,10 @@ groups.already-there = 그룹이 이미 그곳에 있습니다.
 groups.applications-and-more = {applications} 외 {count}개
 # The tabs of this group do not hide.
 groups.bar-not-hidden = 이 그룹의 탭은 자동으로 숨겨지지 않습니다.
+# Release files on the tab of a folder
+groups.folder-drops = 폴더의 탭에 파일 놓기
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows가 이 파일 탐색기 창에 표시된 폴더로 파일을 복사하거나 옮기고 평소처럼 질문합니다. 놓기 전에 어떤 작업이 실행되는지 화면에 표시됩니다.
 # This group is gone.
 groups.gone = 이 그룹은 더 이상 없습니다.
 # This group is still moving.
@@ -1361,14 +1513,22 @@ panes.at-most = 그룹당 탭을 최대 {most}개까지 표시할 수 있습니�
 panes.between = 한 그룹에서 탭을 한 번에 2~{most}개 표시할 수 있습니다.
 # The group is busy: try again in a moment.
 panes.busy = 그룹에서 다른 작업을 처리 중입니다. 잠시 후 다시 시도하세요.
-# Show at the bottom
-panes.drop.bottom = 아래쪽에 표시
-# Show on the left
-panes.drop.left = 왼쪽에 표시
-# Show on the right
-panes.drop.right = 오른쪽에 표시
-# Show on top
-panes.drop.top = 위쪽에 표시
+# Show above this pane
+panes.drop.above-pane = 이 창 영역 위에 표시
+# Show below this pane
+panes.drop.below-pane = 이 창 영역 아래에 표시
+# Show at the bottom of the group
+panes.drop.bottom = 그룹 아래쪽에 표시
+# Show on the left of the group
+panes.drop.left = 그룹 왼쪽에 표시
+# Show on the left of this pane
+panes.drop.left-of-pane = 이 창 영역 왼쪽에 표시
+# Show on the right of the group
+panes.drop.right = 그룹 오른쪽에 표시
+# Show on the right of this pane
+panes.drop.right-of-pane = 이 창 영역 오른쪽에 표시
+# Show at the top of the group
+panes.drop.top = 그룹 위쪽에 표시
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = ‘{name}’ 창은 크기가 고정되어 있어 다른 탭과 나란히 표시할 수 없습니다.
 # {name} does not respond.
@@ -1379,6 +1539,8 @@ panes.no-other = 이 탭과 나란히 표시할 수 있는 다른 탭이 없습�
 panes.no-room = {applications} 표시 공간이 부족합니다. 필요한 크기는 총 {width} × {height}픽셀이고 화면 크기는 {screen_width} × {screen_height}픽셀입니다.
 # This tab is not visible.
 panes.not-visible = 이 탭은 보이지 않습니다.
+# There is no pane on that side.
+panes.none-there = 그쪽에는 창 영역이 없습니다.
 # This group shows one tab at a time.
 panes.one-tab = 이 그룹은 한 번에 탭 하나만 표시합니다.
 # This group has only one tab.
@@ -1387,6 +1549,8 @@ panes.only-one-tab = 이 그룹에는 탭이 하나뿐입니다.
 panes.spoken.column = 탭 {count}개 위아래로 배치, {place}번째 창 영역
 # split view expanded
 panes.spoken.expanded = 분할 보기 확대됨
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = 함께 표시된 탭 {count}개, 창 영역 {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = 탭 {count}개 좌우로 배치, {place}번째 창 영역
 # This tab is visible already.
@@ -1397,6 +1561,8 @@ panes.visible-already = 이미 표시된 탭입니다.
 drag.after = ‘{tab}’ 탭 다음
 # Into {group}, {place}
 drag.into = ‘{group}’ 그룹에 추가, {place}
+# Into the stack {stack}
+drag.into-stack = {stack} 스택으로
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[other] = 탭 {n}개를 ‘{space}’ 공간으로 이동
@@ -1411,6 +1577,12 @@ drag.new-group-with = ‘{window}’ 창과 새 그룹 만들기
 drag.separate-window = 독립된 창
 # The whole group
 drag.whole-group = 그룹 전체
+# Copy to {folder}
+drop.copy = {folder}(으)로 복사
+# Move to {folder}
+drop.move = {folder}(으)로 옮기기
+# Put in {folder}
+drop.other = {folder}에 넣기
 
 # Closing several windows.
 # Close {n} window
@@ -1841,6 +2013,10 @@ workspaces.space.unnamed = 이름 없는 공간
 workspaces.split.column = 분할 보기: 탭 {count}개를 위아래로 배치합니다.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = 분할 보기: 탭 {all}개 중 {count}개만 위아래로 배치합니다. 나머지 탭이 없습니다.
+# Split view: {count} tabs together.
+workspaces.split.mixed = 분할 보기: 탭 {count}개를 함께 표시.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = 분할 보기: 탭 {all}개 대신 {count}개를 함께 표시. 나머지는 없습니다.
 # Split view: {count} tabs side by side.
 workspaces.split.row = 분할 보기: 탭 {count}개를 좌우로 배치합니다.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1940,12 +2116,62 @@ rules.action.group = 그룹에 추가
 rules.action.ignore = 이 앱은 항상 제외
 # Wins over the other rules.
 rules.action.ignore.detail = 다른 규칙보다 우선합니다.
+# matching
+rules.all-applications = 모든
+# {one} and {next}
+rules.and = {one} 그리고 {next}
+# Any application
+rules.any-application = 모든 앱
+# The conditions alone choose the windows.
+rules.any-application.detail = 조건만으로 창을 선택합니다.
+# Apply to these windows
+rules.apply-now = 이 창에 적용
 # Apply before the previous one
 rules.before = 이전 규칙보다 먼저 적용
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace에서 그룹에 넣을 수 없습니다. 제외되었거나 관리자 권한으로 실행 중입니다.
 # Enter or click to choose another application
 rules.choose-application = 다른 앱을 선택하려면 Enter 키를 누르거나 클릭하세요
 # Class {name}
 rules.class = 클래스 {name}
+# Look at
+rules.condition.about = 확인할 항목
+# Add a condition…
+rules.condition.add = 조건 추가…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = 제목, 프로그램, 클래스 또는 창 종류
+# Edit a condition
+rules.condition.edit = 조건 편집
+# It is
+rules.condition.kind = 종류
+# New condition
+rules.condition.new = 새 조건
+# When this is not so
+rules.condition.not = 이에 해당하지 않을 때
+# Remove this condition
+rules.condition.remove = 이 조건 제거
+# Keep this condition
+rules.condition.save = 이 조건 유지
+# Say which windows.
+rules.condition.say = 어떤 창인지 지정하세요.
+# It
+rules.condition.test = 조건
+# Contains this text
+rules.condition.test.contains = 이 텍스트를 포함
+# Ends with this text
+rules.condition.test.ends = 이 텍스트로 끝남
+# Is exactly this text
+rules.condition.test.is = 이 텍스트와 정확히 일치
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = 이 텍스트와 비슷함(*는 모든 내용, ?는 한 글자)
+# Starts with this text
+rules.condition.test.starts = 이 텍스트로 시작
+# No text yet
+rules.condition.text = 아직 텍스트 없음
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = 입력하려면 Enter 키를 누르거나 클릭하세요. 대/소문자는 구분하지 않습니다.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = 제목은 비교한 뒤 바로 잊습니다. 위의 텍스트만 규칙 파일에 저장됩니다.
 # Create this Space if it is missing
 rules.create-space = 이 공간이 없으면 만들기
 # Delete
@@ -1956,20 +2182,56 @@ rules.detail = 창이 열릴 때 한 번만 적용됩니다.
 rules.edit = 규칙 편집
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = 처음으로 일치하는 규칙을 적용합니다. 앱을 제외하는 규칙은 항상 우선합니다.
+# And {n} more windows
+rules.fits-more[other] = 외 창 {n}개
+# None. Open one to try.
+rules.fits-none = 없음. 시험해 보려면 창을 여세요.
+# Open windows it is about
+rules.fits-now = 해당하는 열린 창
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = 크기를 조정할 수 없으므로 이런 창에 대한 규칙만 적용됩니다.
 # Name of the group
 rules.group-name = 그룹 이름
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = 변경하려면 Enter 키를 누르거나 클릭하세요. 두 번째 창이 열리면 그룹이 만들어집니다.
+# In a stack of this group
+rules.in-stack = 이 그룹의 스택 안
+# The stack is made when it is missing.
+rules.in-stack.detail = 스택이 없으면 새로 만듭니다.
+# A rule says to never touch it.
+rules.is-ignored = 규칙에 따라 이 창은 절대 건드리지 않습니다.
+# Window that cannot be resized
+rules.kind.fixed = 크기를 조정할 수 없는 창
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = 이 조건이 없으면 규칙은 이런 창을 그대로 둡니다.
+# Folder in Explorer
+rules.kind.folder = 탐색기의 폴더
+# Application installed as a package, as from the Store
+rules.kind.package = Store 등에서 패키지로 설치된 앱
+# Terminal
+rules.kind.terminal = 터미널
+# Site opened as an application
+rules.kind.web = 앱으로 연 사이트
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = 더 최신 버전의 TabSpace에서 작성한 규칙이므로 그대로 두었습니다.
 # The rule above wins for the same windows.
 rules.loses-above = 같은 창에 대해서는 위쪽 규칙이 우선합니다.
 # The rule below wins for the same windows.
 rules.loses-below = 같은 창에 대해서는 아래쪽 규칙이 우선합니다.
+# All these conditions must hold
+rules.match.all = 모든 조건을 충족해야 함
+# One of these conditions is enough
+rules.match.any = 조건 중 하나만 충족하면 됨
+# Without an application, a rule needs a condition.
+rules.needs-condition = 앱을 지정하지 않은 규칙에는 조건이 필요합니다.
 # New rule
 rules.new = 새 규칙
 # New rule…
 rules.new-dots = 새 규칙…
+# My group
+rules.new-group = 내 그룹
+# No rule is about it.
+rules.no-rule = 이 창에 대한 규칙이 없습니다.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = 현재 ‘{space}’ 공간이 없어 창은 열린 위치에 그대로 남습니다.
 # There is no rule: TabSpace never groups a window by itself.
@@ -1980,6 +2242,8 @@ rules.none-active = 활성화된 규칙이 없습니다.
 rules.none.note = 규칙을 사용하면 앱의 새 창을 지정한 이름의 그룹에 추가하거나 특정 공간에서 열 수 있습니다. 다른 모든 규칙에서 앱을 제외할 수도 있습니다. 전체 화면 창과 대화 상자에는 규칙이 적용되지 않습니다.
 # The rules could not be saved.
 rules.not-saved = 규칙을 저장하지 못했습니다.
+# No open window is waiting for a rule.
+rules.nothing-to-do = 규칙을 기다리는 열린 창이 없습니다.
 # On
 rules.on = 켬
 # On the Space
@@ -1988,6 +2252,8 @@ rules.on-space = 배치할 공간
 rules.only-class = 이 유형의 창에만 적용
 # Open it first if it is not in the list.
 rules.open-first = 목록에 없는 앱은 먼저 여세요.
+# {one} or {next}
+rules.or = {one} 또는 {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = TabSpace를 다시 시작할 때까지 모든 규칙 일시 중지
 # Placed by the rule “{name}”
@@ -2004,12 +2270,60 @@ rules.sentence.alone-on = {application} 앱의 새 창을 ‘{space}’ 공간�
 rules.sentence.group = {application} 앱의 새 창을 ‘{group}’ 그룹에 추가
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = {application} 앱의 새 창을 ‘{space}’ 공간의 ‘{group}’ 그룹에 추가
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, 조건: {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = {application} 앱의 창은 제외
+# Matching windows are left alone
+rules.sentence.ignore-all = 조건에 맞는 창은 제외
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, ‘{stack}’ 스택 안
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = 스택 이름을 바꾸려면 Enter 키를 누르거나 클릭하세요.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = 그룹에서 꺼낸 창이므로 규칙이 그대로 둡니다.
+# It stays in “{group}”.
+rules.stays-in = ‘{group}’에 그대로 있습니다.
+# the identifier of the application
+rules.subject.application = 앱 식별자
+# the class of the window
+rules.subject.class = 창 클래스
+# the kind of window
+rules.subject.kind = 창 종류
+# the program
+rules.subject.program = 프로그램
+# the title
+rules.subject.title = 제목
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject}: ‘{text}’ 포함 안 함
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject}: ‘{text}’(으)로 끝나지 않음
+# {subject} is not “{text}”
+rules.test-not.is = {subject}: ‘{text}’ 아님
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject}: ‘{text}’와 비슷하지 않음
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject}: ‘{text}’(으)로 시작하지 않음
+# {subject} contains “{text}”
+rules.test.contains = {subject}: ‘{text}’ 포함
+# {subject} ends with “{text}”
+rules.test.ends = {subject}: ‘{text}’(으)로 끝남
+# {subject} is “{text}”
+rules.test.is = {subject}: ‘{text}’
+# {subject} looks like “{text}”
+rules.test.like = {subject}: ‘{text}’와 비슷함
+# {subject} starts with “{text}”
+rules.test.starts = {subject}: ‘{text}’(으)로 시작
 # Then
 rules.then = 수행할 작업
 # Automatic rules
 rules.title = 자동 규칙
+# Try on the open windows…
+rules.try = 열린 창에서 시험…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = 요청하기 전에는 아무것도 옮기지 않습니다. 그룹에 있는 창은 그대로 남습니다.
+# What the rules say
+rules.try.title = 규칙 적용 결과
 # When a window opens in
 rules.when = 새 창을 여는 앱
 # Where it opens
@@ -2056,12 +2370,28 @@ inputs.distance.long = 길게
 inputs.distance.normal = 보통
 # Short
 inputs.distance.short = 짧게
+# New gesture of several movements…
+inputs.draw = 여러 동작으로 된 새 제스처…
+# Choose what it starts…
+inputs.draw.choose = 실행할 명령 선택…
+# Such as down then right, four movements at most
+inputs.draw.detail = 예: 아래로, 그다음 오른쪽으로. 동작은 최대 4개
+# Add the movements one after the other.
+inputs.draw.empty = 동작을 하나씩 차례로 추가하세요.
+# A gesture has four movements at most.
+inputs.draw.full = 제스처의 동작은 최대 4개입니다.
+# New gesture
+inputs.draw.title = 새 제스처
+# Remove the last movement
+inputs.draw.undo = 마지막 동작 제거
 # The window under the pointer does not scroll then.
 inputs.edges.detail = 이때 포인터 아래의 창은 스크롤되지 않습니다.
 # Edges of the screen
 inputs.edges.head = 화면 가장자리
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = 화면 가장자리에 포인터를 놓고 휠을 돌리면 실행
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = 동작을 인식하지 못해 아무것도 실행되지 않습니다.
 # Move down
 inputs.gesture.down = 아래로 이동
 # Move left
@@ -2074,12 +2404,22 @@ inputs.gesture.up = 위로 이동
 inputs.gestures.choose-keys = 누르고 있을 키 선택…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = 키를 누른 채 마우스를 움직인 다음 키에서 손을 떼세요. Esc 키로 취소합니다.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = 키를 놓기 전에 명령 이름이 표시됩니다. 모호한 동작은 아무것도 실행하지 않습니다.
 # Gestures
 inputs.gestures.head = 제스처
 # Keys to hold
 inputs.gestures.keys = 누르고 있을 키
 # Length of the movement:
 inputs.gestures.length = 이동 거리:
+# How straight each movement must be:
+inputs.gestures.straight = 각 동작이 얼마나 곧아야 하는지:
+# Time left to finish it:
+inputs.gestures.time = 완료할 시간:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = 키를 누르고 있는 동안 마우스로 제스처 그리기
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = 왼쪽, 오른쪽, 위, 아래 또는 여러 방향을 이어서 그리면 각각 선택한 명령을 실행합니다.
 # Nothing
 inputs.hold.nothing = 없음
 # Keys to hold:
@@ -2114,6 +2454,18 @@ inputs.screens.note = 두 화면이 맞닿아 포인터가 통과하는 곳은 �
 inputs.starts-nothing = 없음
 # Starts nothing.
 inputs.starts-nothing-detail = 아무 작업도 실행하지 않습니다.
+# Roughly
+inputs.straight.loose = 대략
+# Normal
+inputs.straight.normal = 보통
+# Very straight
+inputs.straight.strict = 매우 곧게
+# Long
+inputs.time.long = 길게
+# Normal
+inputs.time.normal = 보통
+# Short
+inputs.time.short = 짧게
 # Corners, edges and gestures
 inputs.title = 핫 코너, 가장자리 및 제스처
 # Bottom edge, wheel down

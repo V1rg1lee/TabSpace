@@ -675,7 +675,7 @@ fn once(name: &str, way: Way) -> Check {
 /// The real thing: a group of TabSpace held by its bar, or by a separator, and swept from left to right for four seconds.
 /// `BENCH_COUNT`, `BENCH_SLOW` and `BENCH_WINDOWS` as above.
 pub fn split_cost() -> Check {
-    let most = env::var("BENCH_COUNT").ok().and_then(|v| v.parse::<usize>().ok()).unwrap_or(2).clamp(2, 4);
+    let most = env::var("BENCH_COUNT").ok().and_then(|v| v.parse::<usize>().ok()).unwrap_or(2).clamp(2, 8);
     let slow = env::var("BENCH_SLOW").unwrap_or_default();
     let given = env::var("BENCH_WINDOWS").unwrap_or_default();
     let given: Vec<Win> = given.split_whitespace().filter_map(|h| h.parse().ok().map(Win)).collect();
@@ -707,8 +707,15 @@ pub fn split_cost() -> Check {
     rest("one visible tab");
     swept("one visible tab, by the bar", &wins[..1], false, pid)?;
     // All of them: a group made by command does not always get the foreground, so the tab in use may not be the first.
-    for w in &wins {
+    for w in wins.iter().take(4) {
         order(&format!("pane add {}", w.0));
+        pause(400);
+    }
+    // Beyond four, panes inside panes: each of the first ones is cut in two.
+    for (i, w) in wins.iter().enumerate().skip(4) {
+        order(&format!("select {}", wins[i - 4].0));
+        pause(400);
+        order(&format!("pane split {} bottom", w.0));
         pause(400);
     }
     let split = one()?.split.ok_or("no split view")?;

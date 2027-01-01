@@ -3,6 +3,7 @@
 use crate::model::bar::{BarSize, Hiding, Side, Stance};
 use crate::model::bar_theme::{BarTheme, PRESETS, SavedTheme};
 use crate::model::command::{ALL, Arg, Call, Command, Id};
+use crate::model::gesture::Care as Straight;
 use crate::model::input::{Binding, Held, Kind, Quiet, Trigger};
 use crate::model::look::{HIDINGS, Look, SIDES, SIZES, Tint, name_of as name, named};
 use crate::model::shortcut::Shortcut;
@@ -66,6 +67,7 @@ pub enum Screens {
 const DELAY: std::ops::RangeInclusive<u32> = 150..=3000;
 /// Length of a gesture, in logical pixels.
 const DISTANCE: std::ops::RangeInclusive<i32> = 30..=600;
+const GESTURE_TIME: std::ops::RangeInclusive<u32> = 1000..=10_000;
 
 /// Screen that a command about the Spaces of a screen is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -136,6 +138,10 @@ pub struct Inputs {
     /// Shortcut held during a gesture. Without one, there is no gesture.
     pub gesture_keys: Option<Shortcut>,
     pub gesture_distance: i32,
+    /// How straight each movement must be.
+    pub gesture_care: Straight,
+    /// Time after which a gesture is given up, in milliseconds.
+    pub gesture_time: u32,
 }
 
 impl Default for Inputs {
@@ -149,6 +155,8 @@ impl Default for Inputs {
             screens: Screens::default(),
             gesture_keys: None,
             gesture_distance: 80,
+            gesture_care: Straight::default(),
+            gesture_time: 4000,
         }
     }
 }
@@ -188,6 +196,8 @@ pub struct Settings {
     pub sort_new: bool,
     /// The tabs that are not shown wait outside the screens: Windows draws one shadow per window, and they add up.
     pub one_shadow: bool,
+    /// Things released on the tab of a folder go into it.
+    pub file_drops: bool,
     /// Each tab keeps its own size: the group takes the size of the one that is shown.
     pub own_sizes: bool,
     tips: Vec<Tip>,
@@ -258,6 +268,7 @@ impl Default for Settings {
             maximize_new: false,
             sort_new: true,
             one_shadow: true,
+            file_drops: true,
             own_sizes: false,
             tips: Vec::new(),
             layouts: Vec::new(),
@@ -416,6 +427,7 @@ impl Settings {
                 "new-group-size" => read(&GROUP_SIZES, word, &mut s.maximize_new),
                 "new-group-order" => read(&GROUP_ORDERS, word, &mut s.sort_new),
                 "one-shadow" => read(&SWITCH, word, &mut s.one_shadow),
+                "folder-drops" => read(&SWITCH, word, &mut s.file_drops),
                 "own-sizes" => read(&SWITCH, word, &mut s.own_sizes),
                 "tips-seen" => word.split_whitespace().filter(|w| *w != "none").fold(true, |ok, w| {
                     let tip = named(&TIPS, w);
@@ -463,6 +475,10 @@ impl Settings {
                 }
                 "gesture-distance" => {
                     take(word.parse().ok().filter(|d| DISTANCE.contains(d)), &mut s.inputs.gesture_distance)
+                }
+                "gesture-straightness" => read(&Straight::ALL, word, &mut s.inputs.gesture_care),
+                "gesture-time" => {
+                    take(word.parse().ok().filter(|t| GESTURE_TIME.contains(t)), &mut s.inputs.gesture_time)
                 }
                 "screen-spaces" => read(&SWITCH, word, &mut s.screens.on),
                 "screen-spaces-windows" => read(&TAKEN, word, &mut s.screens.every_window),
@@ -515,6 +531,7 @@ impl Settings {
              # new-group-size: original, maximized\nnew-group-size = {}\n\
              # new-group-order: application (its windows side by side), chosen (as they were picked)\nnew-group-order = {}\n\
              # one-shadow: the tabs that are not shown wait outside the screens\none-shadow = {}\n\
+             # folder-drops: what is released on the tab of a folder goes into it\nfolder-drops = {}\n\
              # own-sizes: each tab keeps its own size, and the group takes the one of the tab shown\nown-sizes = {}\n\
              # tips-seen, not to be said again: welcome windows group restored, or none\ntips-seen = {}\n\
              # snap-picker on maximize hover: windows, tabspace\nsnap-picker = {}\n\
@@ -531,7 +548,8 @@ impl Settings {
              {}\
              # tab-keys, such as Ctrl+Win: held with a digit from 1 to 9, they go to that tab. Or none\ntab-keys = {}\n\
              # One line `bind = Ctrl+Alt+F5 workspaces.restore coding-1` per other shortcut: `tabspace-cli command list` gives\n\
-             # the commands. Instead of keys: corner-top-left, wheel-left-up (wheel on the left edge), gesture-right\n\
+             # the commands. Instead of keys: corner-top-left, wheel-left-up (wheel on the left edge), gesture-right,\n\
+             # gesture-down-right (several movements, four at most)\n\
              # corners of the screen: yes, no\ncorners = {}\n\
              # corner-delay, in milliseconds, from 150 to 3000\ncorner-delay = {}\n\
              # corner-keys to hold, such as Ctrl, or none\ncorner-keys = {}\n\
@@ -540,6 +558,8 @@ impl Settings {
              # corner-screens, for the corners and the edges: all, main\ncorner-screens = {}\n\
              # gesture-keys: shortcut to hold while the mouse moves, or none\ngesture-keys = {}\n\
              # gesture-distance, from 30 to 600\ngesture-distance = {}\n\
+             # gesture-straightness: loose, normal or strict\ngesture-straightness = {}\n\
+             # gesture-time: milliseconds after which a gesture is given up, from 1000 to 10000\ngesture-time = {}\n\
              # recent-commands: the palette shows the last ones first. Only their names are kept\nrecent-commands = {}\n\
              # switcher-spaces: current, all\nswitcher-spaces = {}\n\
              # switcher-previews: the switcher shows the windows as they are now\nswitcher-previews = {}\n\
@@ -564,6 +584,7 @@ impl Settings {
             name(&GROUP_SIZES, &self.maximize_new),
             name(&GROUP_ORDERS, &self.sort_new),
             name(&SWITCH, &self.one_shadow),
+            name(&SWITCH, &self.file_drops),
             name(&SWITCH, &self.own_sizes),
             self.tips_seen(),
             name(&SNAP_PICKERS, &self.native_snap),
@@ -585,6 +606,8 @@ impl Settings {
             name(&SCREENS_USED, &i.screens),
             i.gesture_keys.map_or_else(|| "none".to_owned(), |k| k.to_string()),
             i.gesture_distance,
+            name(&Straight::ALL, &i.gesture_care),
+            i.gesture_time,
             name(&SWITCH, &self.recent),
             name(&REACH, &self.switch_all),
             name(&SWITCH, &self.switch_images),
@@ -676,6 +699,14 @@ impl Settings {
             Use::TabNumber(_) => self.tab_keys = keys,
             Use::Gestures => self.inputs.gesture_keys = keys,
         }
+    }
+    /// Turns the gestures on, with keys that nothing else has, or off. They can be changed afterwards.
+    pub fn switch_gestures(&mut self, on: bool) {
+        let free = || {
+            let all = (9..=12).filter_map(|n| Shortcut::parse(&format!("Ctrl+Alt+F{n}")));
+            all.into_iter().find(|k| self.used_by(*k).is_empty())
+        };
+        self.inputs.gesture_keys = if on { self.inputs.gesture_keys.or_else(free) } else { None };
     }
     /// Every command gets the shortcut of a new installation, unless something with a target has it. What leads to one
     /// target stays.
@@ -831,7 +862,8 @@ mod tests {
         assert!(old.sort_new, "side by side unless the user says otherwise");
         assert!(![Tip::Windows, Tip::Group, Tip::Restored].iter().any(|&t| old.has_seen(t)));
         assert!(old.one_shadow && !old.own_sizes, "settings written before the keys get the default");
-        let mut s = Settings { sort_new: false, one_shadow: false, own_sizes: true, ..Settings::default() };
+        let mut s =
+            Settings { sort_new: false, one_shadow: false, file_drops: false, own_sizes: true, ..Settings::default() };
         s.see(Tip::Restored);
         s.see(Tip::Restored);
         s.see(Tip::Group);
@@ -1086,12 +1118,13 @@ mod tests {
     #[test]
     fn the_inputs_are_read_back_and_kept_within_reason() {
         let text = "corners = yes\ncorner-delay = 700\ncorner-keys = ctrl\nedges = yes\nedge-keys = ctrl+shift\n\
-                    corner-screens = main\ngesture-keys = ctrl+alt+z\ngesture-distance = 120\nrecent-commands = no\n\
+                    corner-screens = main\ngesture-keys = ctrl+alt+z\ngesture-distance = 120\ngesture-straightness = strict\ngesture-time = 2500\nrecent-commands = no\n\
                     quiet = my game.exe corners shortcuts\n";
         let s = Settings::parse(text);
         let i = &s.inputs;
         assert!(i.corners && i.edges && !s.recent && i.corner_keys.ctrl && i.edge_keys.shift);
         assert_eq!((i.corner_delay, i.gesture_distance, i.screens), (700, 120, Screens::Main));
+        assert_eq!((i.gesture_care, i.gesture_time), (Straight::Strict, 2500));
         assert!(s.is_quiet("my game.exe", Kind::Corners) && !s.is_quiet("my game.exe", Kind::Edges));
         assert_eq!(Settings::parse(&s.to_text()), s);
         let bad = Settings::parse("corner-delay = 0\ngesture-distance = 9999\ncorner-keys = maybe\ngesture-keys = z\n");
@@ -1134,5 +1167,19 @@ mod tests {
             s.give(&what, None);
         }
         assert_eq!(s, Settings::default());
+    }
+
+    #[test]
+    fn gestures_are_turned_on_with_keys_that_nothing_else_has() {
+        let keys = |k: &str| Shortcut::parse(k).expect("a shortcut");
+        let mut s = Settings::default();
+        s.give(&Use::Command(Id::PinTab.into()), Some(keys("Ctrl+Alt+F9")));
+        s.switch_gestures(true);
+        assert_eq!(s.inputs.gesture_keys, Some(keys("Ctrl+Alt+F10")));
+        s.give(&Use::Gestures, Some(keys("Ctrl+Alt+Shift+F2")));
+        s.switch_gestures(true);
+        assert_eq!(s.inputs.gesture_keys, Some(keys("Ctrl+Alt+Shift+F2")), "chosen keys stay");
+        s.switch_gestures(false);
+        assert_eq!(s.inputs.gesture_keys, None);
     }
 }

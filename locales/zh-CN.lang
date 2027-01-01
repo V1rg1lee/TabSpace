@@ -161,10 +161,14 @@ menu.split.across = 左右并排
 menu.split.across-with = 与以下标签页并排显示
 # Show one tab at a time
 menu.split.close = 一次只显示一个标签页
+# Divide the pane in use
+menu.split.divide = 拆分当前窗格
 # One above the other
 menu.split.down = 上下排列
 # Same size for all
 menu.split.equal = 等分窗格
+# Move the pane in use
+menu.split.move = 移动当前窗格
 # Expand the pane in use
 menu.split.expand = 展开当前窗格
 # Hide this pane
@@ -183,6 +187,32 @@ menu.split.these-across[other] = 左右并排显示所选标签页（{n} 个）
 menu.split.these-down[other] = 上下排列所选标签页（{n} 个）
 # With {tab}:
 menu.split.with = 与“{tab}”一起显示：
+# Stack of tabs
+menu.stack = 标签页堆叠
+# New stack with these {n} tabs
+menu.stack.new[other] = 用这 {n} 个标签页新建堆叠
+# Put into “{stack}”
+menu.stack.into = 放入“{stack}”
+# Take out of their stack
+menu.stack.leave[other] = 从堆叠中取出
+# The whole stack “{stack}”
+menu.stack.this = 整个堆叠“{stack}”
+# Fold this stack
+menu.stack.fold = 折叠此堆叠
+# Unfold this stack
+menu.stack.unfold = 展开此堆叠
+# Name this stack…
+menu.stack.name = 为此堆叠命名…
+# Rename this stack…
+menu.stack.rename = 重命名此堆叠…
+# Select its tabs
+menu.stack.select = 选中其中的标签页
+# Move this stack to
+menu.stack.move = 将此堆叠移动到
+# Undo this stack, keep its tabs
+menu.stack.undo = 解散此堆叠，保留标签页
+# Close its {n} windows
+menu.stack.close[other] = 关闭其中的 {n} 个窗口
 # Start with Windows
 menu.startup = 随 Windows 启动
 # Start with Windows: turned off in the settings of Windows
@@ -416,6 +446,90 @@ command.tabs.close-others.title = 关闭其他标签页
 command.tabs.close-others.about = 请求关闭组内的其他窗口，已固定的标签页除外。
 # exit only
 command.tabs.close-others.words = 退出 仅保留
+# Make a stack of tabs
+command.stacks.create.title = 创建标签页堆叠
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = 将选中的标签页或当前标签页归到标签栏中的同一个名称下。
+# stack bundle collect collapse
+command.stacks.create.words = 堆叠 归拢 收集 折叠
+# Select the tabs of the stack
+command.stacks.select.title = 选中堆叠中的标签页
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = 选中此堆叠的所有标签页，供可处理多个标签页的命令使用。
+# stack choose all
+command.stacks.select.words = 堆叠 选择 全部
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = 折叠或展开堆叠
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = 折叠的堆叠只显示名称，以及正显示在屏幕上的标签页。
+# stack collapse expand hide
+command.stacks.toggle-folded.words = 堆叠 折叠 展开 隐藏
+# Fold every stack
+command.stacks.fold-all.title = 折叠所有堆叠
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = 折叠此窗口组的所有堆叠。
+# stacks collapse
+command.stacks.fold-all.words = 堆叠 折叠
+# Unfold every stack
+command.stacks.unfold-all.title = 展开所有堆叠
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = 显示此窗口组的所有标签页。
+# stacks expand
+command.stacks.unfold-all.words = 堆叠 展开
+# Rename the stack
+command.stacks.rename.title = 重命名堆叠
+# Types its name in the tab bar.
+command.stacks.rename.about = 直接在标签栏中输入名称。
+# stack name title
+command.stacks.rename.words = 堆叠 名称 标题
+# Color the stack
+command.stacks.color.title = 为堆叠着色
+# Gives a color to this stack.
+command.stacks.color.about = 为此堆叠设置颜色。
+# stack tint
+command.stacks.color.words = 堆叠 颜色
+# Take the tab out of its stack
+command.stacks.remove-tab.title = 将标签页移出堆叠
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = 标签页仍留在窗口组中，位于堆叠旁边。
+# stack leave remove
+command.stacks.remove-tab.words = 堆叠 离开 移除
+# Move the stack right
+command.stacks.move-right.title = 右移堆叠
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = 将整个堆叠移到相邻项的另一侧。
+# stack order down
+command.stacks.move-right.words = 堆叠 顺序 向下
+# Move the stack left
+command.stacks.move-left.title = 左移堆叠
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = 将整个堆叠移到相邻项的另一侧。
+# stack order up
+command.stacks.move-left.words = 堆叠 顺序 向上
+# Move the stack to another group
+command.stacks.move-to-group.title = 将堆叠移到其他窗口组
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = 名称、颜色和标签页顺序保持不变。
+# stack send
+command.stacks.move-to-group.words = 堆叠 发送
+# New group with the stack
+command.stacks.new-group.title = 用堆叠新建窗口组
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = 将堆叠及其所有标签页移出此窗口组。
+# stack split extract
+command.stacks.new-group.words = 堆叠 拆分 取出
+# Undo the stack
+command.stacks.dissolve.title = 解散堆叠
+# Its tabs stay in the group.
+command.stacks.dissolve.about = 其中的标签页仍留在窗口组中。
+# stack ungroup remove
+command.stacks.dissolve.words = 堆叠 取消分组 移除
+# Close the windows of the stack
+command.stacks.close.title = 关闭堆叠的窗口
+# Each application is asked as by its own close button.
+command.stacks.close.about = 向每个应用发出关闭请求，与使用其自身的关闭按钮相同。
+# stack quit
+command.stacks.close.words = 堆叠 退出
 # New group
 command.groups.new.title = 新建窗口组
 # Opens the list of the windows that can be put together.
@@ -554,6 +668,24 @@ command.layout.close-split.title = 一次只显示一个标签页
 command.layout.close-split.about = 关闭拆分视图，所有标签页仍保留在组内。
 # split view pane end single unsplit
 command.layout.close-split.words = 拆分 视图 窗格 结束 单个 取消拆分
+# Divide the pane in use
+command.layout.split-pane.title = 拆分当前窗格
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = 最近使用过的隐藏标签页占据此侧的一半。
+# split view nested inside half tile
+command.layout.split-pane.words = 拆分视图 嵌套 内部 一半 平铺
+# Go to the pane on a side
+command.layout.focus-pane.title = 转到某一侧的窗格
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = 将键盘焦点交给此方向上最近的可见标签页。
+# split view direction switch
+command.layout.focus-pane.words = 拆分视图 方向 切换
+# Move the pane in use
+command.layout.move-pane.title = 移动当前窗格
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = 与此侧的相邻窗格互换位置，或沿窗口组的该侧排列。
+# split view swap direction arrange
+command.layout.move-pane.words = 拆分视图 互换 方向 排列
 # Swap the panes
 command.layout.swap-panes.title = 交换窗格位置
 # The pane in use changes places with the next one.
@@ -1287,6 +1419,22 @@ tabs.spoken = TabSpace，{group}：第 {place} 个标签页，共 {count} 个
 tabs.spoken.chosen[other] = 已选中 {n} 个
 # pinned
 tabs.spoken.pinned = 已固定
+# in the stack {stack}
+stacks.spoken = 在堆叠 {stack} 中
+# in the folded stack {stack}
+stacks.spoken.folded = 在折叠的堆叠 {stack} 中
+# Stack of {n} tabs
+stacks.of[other] = {n} 个标签页的堆叠
+# This group has no stack.
+stacks.none = 此窗口组没有堆叠。
+# This tab is in no stack.
+stacks.not-in-one = 此标签页不在任何堆叠中。
+# A pinned tab cannot be in a stack.
+stacks.pinned = 固定的标签页不能放入堆叠。
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = 新窗口组至少需要两个标签页，并且这里也必须留下标签页。
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = 请先关闭 Mission Control：堆叠在标签栏中命名。
 
 # Groups of tabs.
 # The group is already there.
@@ -1295,6 +1443,10 @@ groups.already-there = 窗口组已在该位置。
 groups.applications-and-more = {applications}，另有 {count} 个
 # The tabs of this group do not hide.
 groups.bar-not-hidden = 此窗口组的标签页不会自动隐藏。
+# Release files on the tab of a folder
+groups.folder-drops = 将文件放到文件夹的标签页上
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows 会将文件复制或移动到此文件资源管理器窗口显示的文件夹，并照常询问。松开之前，屏幕上会写明将要执行的操作。
 # This group is gone.
 groups.gone = 此窗口组已不存在。
 # This group is still moving.
@@ -1361,14 +1513,22 @@ panes.at-most = 每个窗口组最多显示 {most} 个标签页。
 panes.between = 窗口组可同时显示 2 至 {most} 个标签页。
 # The group is busy: try again in a moment.
 panes.busy = 窗口组正忙，请稍后重试。
-# Show at the bottom
-panes.drop.bottom = 在下方显示
-# Show on the left
-panes.drop.left = 在左侧显示
-# Show on the right
-panes.drop.right = 在右侧显示
-# Show on top
-panes.drop.top = 在上方显示
+# Show above this pane
+panes.drop.above-pane = 显示在此窗格上方
+# Show below this pane
+panes.drop.below-pane = 显示在此窗格下方
+# Show at the bottom of the group
+panes.drop.bottom = 显示在窗口组底部
+# Show on the left of the group
+panes.drop.left = 显示在窗口组左侧
+# Show on the left of this pane
+panes.drop.left-of-pane = 显示在此窗格左侧
+# Show on the right of the group
+panes.drop.right = 显示在窗口组右侧
+# Show on the right of this pane
+panes.drop.right-of-pane = 显示在此窗格右侧
+# Show at the top of the group
+panes.drop.top = 显示在窗口组顶部
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = “{name}”的大小固定，无法与其他标签页并排显示。
 # {name} does not respond.
@@ -1379,6 +1539,8 @@ panes.no-other = 没有其他标签页可以与此标签页并排显示。
 panes.no-room = 屏幕空间不足，无法同时显示 {applications}。需要 {width} × {height} 像素，当前屏幕为 {screen_width} × {screen_height} 像素。
 # This tab is not visible.
 panes.not-visible = 此标签页不可见。
+# There is no pane on that side.
+panes.none-there = 那一侧没有窗格。
 # This group shows one tab at a time.
 panes.one-tab = 此窗口组一次只显示一个标签页。
 # This group has only one tab.
@@ -1387,6 +1549,8 @@ panes.only-one-tab = 此窗口组只有一个标签页。
 panes.spoken.column = {count} 个标签页上下排列，第 {place} 个窗格
 # split view expanded
 panes.spoken.expanded = 拆分视图已展开
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = {count} 个标签页同时可见，窗格 {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = {count} 个标签页左右并排，第 {place} 个窗格
 # This tab is visible already.
@@ -1397,6 +1561,8 @@ panes.visible-already = 此标签页已显示。
 drag.after = 在“{tab}”之后
 # Into {group}, {place}
 drag.into = 加入“{group}”，{place}
+# Into the stack {stack}
+drag.into-stack = 放入堆叠 {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[other] = 将 {n} 个标签页移至“{space}”
@@ -1411,6 +1577,12 @@ drag.new-group-with = 与“{window}”组成新组
 drag.separate-window = 独立窗口
 # The whole group
 drag.whole-group = 整个窗口组
+# Copy to {folder}
+drop.copy = 复制到 {folder}
+# Move to {folder}
+drop.move = 移动到 {folder}
+# Put in {folder}
+drop.other = 放入 {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1841,6 +2013,10 @@ workspaces.space.unnamed = 未命名空间
 workspaces.split.column = 拆分视图：{count} 个标签页上下排列。
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = 拆分视图：{all} 个标签页中有 {count} 个上下排列，其余标签页缺失。
+# Split view: {count} tabs together.
+workspaces.split.mixed = 拆分视图：同时显示 {count} 个标签页。
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = 拆分视图：同时显示 {count} 个标签页，而不是 {all} 个。其余的缺失。
 # Split view: {count} tabs side by side.
 workspaces.split.row = 拆分视图：{count} 个标签页左右并排。
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1940,12 +2116,62 @@ rules.action.group = 加入窗口组
 rules.action.ignore = 始终忽略此应用
 # Wins over the other rules.
 rules.action.ignore.detail = 优先于其他规则。
+# matching
+rules.all-applications = 任意应用
+# {one} and {next}
+rules.and = {one}且{next}
+# Any application
+rules.any-application = 任意应用
+# The conditions alone choose the windows.
+rules.any-application.detail = 仅由条件决定包含哪些窗口。
+# Apply to these windows
+rules.apply-now = 应用到这些窗口
 # Apply before the previous one
 rules.before = 在上一条规则之前应用
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace 无法将其分组：已被排除，或以管理员身份运行。
 # Enter or click to choose another application
 rules.choose-application = 按 Enter 或单击以选择其他应用
 # Class {name}
 rules.class = 窗口类 {name}
+# Look at
+rules.condition.about = 检查
+# Add a condition…
+rules.condition.add = 添加条件…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = 针对标题、程序、类或窗口类型
+# Edit a condition
+rules.condition.edit = 编辑条件
+# It is
+rules.condition.kind = 类型为
+# New condition
+rules.condition.new = 新建条件
+# When this is not so
+rules.condition.not = 当不满足此项时
+# Remove this condition
+rules.condition.remove = 移除此条件
+# Keep this condition
+rules.condition.save = 保留此条件
+# Say which windows.
+rules.condition.say = 请指定哪些窗口。
+# It
+rules.condition.test = 条件
+# Contains this text
+rules.condition.test.contains = 包含此文本
+# Ends with this text
+rules.condition.test.ends = 以此文本结尾
+# Is exactly this text
+rules.condition.test.is = 与此文本完全相同
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = 与此文本相似，* 代表任意内容，? 代表一个字符
+# Starts with this text
+rules.condition.test.starts = 以此文本开头
+# No text yet
+rules.condition.text = 尚无文本
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = 按 Enter 或单击以输入。不区分大小写。
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = 标题仅用于比较，随后即被丢弃。只有上面的文本会保存在规则文件中。
 # Create this Space if it is missing
 rules.create-space = 如果该空间不存在则创建
 # Delete
@@ -1956,20 +2182,56 @@ rules.detail = 规则仅在窗口刚打开时应用一次。
 rules.edit = 编辑规则
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = 以第一条匹配的规则为准。忽略应用的规则始终优先。
+# And {n} more windows
+rules.fits-more[other] = 另有 {n} 个窗口
+# None. Open one to try.
+rules.fits-none = 无。打开一个窗口即可试用。
+# Open windows it is about
+rules.fits-now = 符合条件的已打开窗口
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = 无法调整其大小：只有针对此类窗口的规则才会包含它。
 # Name of the group
 rules.group-name = 窗口组名称
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = 按 Enter 或单击以更改。第二个窗口打开时才会创建窗口组。
+# In a stack of this group
+rules.in-stack = 放入此窗口组的堆叠
+# The stack is made when it is missing.
+rules.in-stack.detail = 如果堆叠不存在，则会创建。
+# A rule says to never touch it.
+rules.is-ignored = 有规则规定永不处理此窗口。
+# Window that cannot be resized
+rules.kind.fixed = 无法调整大小的窗口
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = 没有此条件时，规则不会处理此类窗口。
+# Folder in Explorer
+rules.kind.folder = 资源管理器中的文件夹
+# Application installed as a package, as from the Store
+rules.kind.package = 以程序包形式安装的应用，例如来自 Store
+# Terminal
+rules.kind.terminal = 终端
+# Site opened as an application
+rules.kind.web = 作为应用打开的网站
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = 规则由更高版本的 TabSpace 写入，已保留原样。
 # The rule above wins for the same windows.
 rules.loses-above = 对于相同的窗口，上一条规则优先。
 # The rule below wins for the same windows.
 rules.loses-below = 对于相同的窗口，下一条规则优先。
+# All these conditions must hold
+rules.match.all = 必须满足以下所有条件
+# One of these conditions is enough
+rules.match.any = 满足以下任一条件即可
+# Without an application, a rule needs a condition.
+rules.needs-condition = 未指定应用时，规则需要一个条件。
 # New rule
 rules.new = 新建规则
 # New rule…
 rules.new-dots = 新建规则…
+# My group
+rules.new-group = 我的窗口组
+# No rule is about it.
+rules.no-rule = 没有针对它的规则。
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = 空间“{space}”当前不存在。窗口将留在打开时的位置。
 # There is no rule: TabSpace never groups a window by itself.
@@ -1980,6 +2242,8 @@ rules.none-active = 没有启用的规则。
 rules.none.note = 规则可以让应用的新窗口加入指定名称的窗口组，在某个空间中打开，或让其他规则忽略该应用。规则始终跳过全屏窗口和对话框。
 # The rules could not be saved.
 rules.not-saved = 无法保存规则。
+# No open window is waiting for a rule.
+rules.nothing-to-do = 没有已打开的窗口在等待规则。
 # On
 rules.on = 启用
 # On the Space
@@ -1988,6 +2252,8 @@ rules.on-space = 所在空间
 rules.only-class = 仅限此类窗口
 # Open it first if it is not in the list.
 rules.open-first = 如果列表中没有所需的应用，请先打开该应用。
+# {one} or {next}
+rules.or = {one}或{next}
 # Pause all the rules until TabSpace restarts
 rules.pause = 暂停所有规则，直到 TabSpace 重启
 # Placed by the rule “{name}”
@@ -2004,12 +2270,60 @@ rules.sentence.alone-on = {application} 的新窗口在空间“{space}”中打
 rules.sentence.group = {application} 的新窗口加入窗口组“{group}”
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = {application} 的新窗口加入空间“{space}”中的窗口组“{group}”
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}，条件：{conditions}
 # {application} windows are left alone
 rules.sentence.ignore = 忽略 {application} 的窗口
+# Matching windows are left alone
+rules.sentence.ignore-all = 忽略符合条件的窗口
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}，放入堆叠“{stack}”
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = 按 Enter 或单击以更改堆叠名称。
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = 您已将它移出窗口组：规则不会处理它。
+# It stays in “{group}”.
+rules.stays-in = 它仍留在“{group}”中。
+# the identifier of the application
+rules.subject.application = 应用标识符
+# the class of the window
+rules.subject.class = 窗口类
+# the kind of window
+rules.subject.kind = 窗口类型
+# the program
+rules.subject.program = 程序
+# the title
+rules.subject.title = 标题
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject}不包含“{text}”
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject}不以“{text}”结尾
+# {subject} is not “{text}”
+rules.test-not.is = {subject}不是“{text}”
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject}与“{text}”不相似
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject}不以“{text}”开头
+# {subject} contains “{text}”
+rules.test.contains = {subject}包含“{text}”
+# {subject} ends with “{text}”
+rules.test.ends = {subject}以“{text}”结尾
+# {subject} is “{text}”
+rules.test.is = {subject}是“{text}”
+# {subject} looks like “{text}”
+rules.test.like = {subject}与“{text}”相似
+# {subject} starts with “{text}”
+rules.test.starts = {subject}以“{text}”开头
 # Then
 rules.then = 执行操作
 # Automatic rules
 rules.title = 自动规则
+# Try on the open windows…
+rules.try = 在已打开的窗口上试用…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = 在您要求之前不会移动任何窗口。已在窗口组中的窗口会留在原处。
+# What the rules say
+rules.try.title = 规则的判断结果
 # When a window opens in
 rules.when = 当以下应用打开窗口时
 # Where it opens
@@ -2056,12 +2370,28 @@ inputs.distance.long = 长
 inputs.distance.normal = 标准
 # Short
 inputs.distance.short = 短
+# New gesture of several movements…
+inputs.draw = 由多个动作组成的新手势…
+# Choose what it starts…
+inputs.draw.choose = 选择要启动的命令…
+# Such as down then right, four movements at most
+inputs.draw.detail = 例如先向下再向右，最多四个动作
+# Add the movements one after the other.
+inputs.draw.empty = 依次添加各个动作。
+# A gesture has four movements at most.
+inputs.draw.full = 一个手势最多包含四个动作。
+# New gesture
+inputs.draw.title = 新手势
+# Remove the last movement
+inputs.draw.undo = 移除最后一个动作
 # The window under the pointer does not scroll then.
 inputs.edges.detail = 此时指针下方的窗口不会滚动。
 # Edges of the screen
 inputs.edges.head = 屏幕边缘
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = 指针紧靠屏幕边缘时转动滚轮
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = 无法识别动作：不会启动任何命令。
 # Move down
 inputs.gesture.down = 向下移动
 # Move left
@@ -2074,12 +2404,22 @@ inputs.gesture.up = 向上移动
 inputs.gestures.choose-keys = 选择要按住的键…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = 按住这些键，移动鼠标后松开。按 Esc 取消。
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = 松开按键之前会显示命令名称。含糊的动作不会启动任何命令。
 # Gestures
 inputs.gestures.head = 手势
 # Keys to hold
 inputs.gestures.keys = 要按住的键
 # Length of the movement:
 inputs.gestures.length = 移动距离：
+# How straight each movement must be:
+inputs.gestures.straight = 每个动作需要多直：
+# Time left to finish it:
+inputs.gestures.time = 完成手势的时间：
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = 按住按键时用鼠标绘制手势
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = 向左、向右、向上、向下，或几个方向相连：每种都会启动您选择的命令。
 # Nothing
 inputs.hold.nothing = 无
 # Keys to hold:
@@ -2114,6 +2454,18 @@ inputs.screens.note = 指针可直接穿过两个屏幕的交界处。交界处�
 inputs.starts-nothing = 无
 # Starts nothing.
 inputs.starts-nothing-detail = 不执行任何命令。
+# Roughly
+inputs.straight.loose = 大致
+# Normal
+inputs.straight.normal = 标准
+# Very straight
+inputs.straight.strict = 非常直
+# Long
+inputs.time.long = 长
+# Normal
+inputs.time.normal = 标准
+# Short
+inputs.time.short = 短
 # Corners, edges and gestures
 inputs.title = 触发角、屏幕边缘和手势
 # Bottom edge, wheel down

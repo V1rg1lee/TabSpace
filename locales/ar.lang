@@ -161,10 +161,14 @@ menu.split.across = جنبًا إلى جنب
 menu.split.across-with = جنبًا إلى جنب مع
 # Show one tab at a time
 menu.split.close = إظهار علامة تبويب واحدة في كل مرة
+# Divide the pane in use
+menu.split.divide = تقسيم الجزء المستخدم
 # One above the other
 menu.split.down = بعضها فوق بعض
 # Same size for all
 menu.split.equal = توحيد أحجام الأجزاء
+# Move the pane in use
+menu.split.move = نقل الجزء المستخدم
 # Expand the pane in use
 menu.split.expand = توسيع الجزء النشط
 # Hide this pane
@@ -193,6 +197,47 @@ menu.split.these-down[many] = عرض {n} علامة تبويب بعضها فوق
 menu.split.these-down[other] = عرض {n} علامة تبويب بعضها فوق بعض
 # With {tab}:
 menu.split.with = مع {tab}:
+# Stack of tabs
+menu.stack = رزمة علامات تبويب
+# New stack with these {n} tabs
+menu.stack.new[zero] = لا توجد علامات تبويب لرزمة جديدة
+menu.stack.new[one] = رزمة جديدة بعلامة التبويب هذه
+menu.stack.new[two] = رزمة جديدة بعلامتي التبويب هاتين
+menu.stack.new[few] = رزمة جديدة بعلامات التبويب هذه وعددها {n}
+menu.stack.new[many] = رزمة جديدة بعلامات التبويب هذه وعددها {n}
+menu.stack.new[other] = رزمة جديدة بعلامات التبويب هذه وعددها {n}
+# Put into “{stack}”
+menu.stack.into = وضع في «{stack}»
+# Take out of their stack
+menu.stack.leave[zero] = إخراج من الرزمة
+menu.stack.leave[one] = إخراج من رزمتها
+menu.stack.leave[two] = إخراج من رزمتهما
+menu.stack.leave[few] = إخراج من رزمتها
+menu.stack.leave[many] = إخراج من رزمتها
+menu.stack.leave[other] = إخراج من رزمتها
+# The whole stack “{stack}”
+menu.stack.this = الرزمة «{stack}» كلها
+# Fold this stack
+menu.stack.fold = طي هذه الرزمة
+# Unfold this stack
+menu.stack.unfold = توسيع هذه الرزمة
+# Name this stack…
+menu.stack.name = تسمية هذه الرزمة…
+# Rename this stack…
+menu.stack.rename = إعادة تسمية هذه الرزمة…
+# Select its tabs
+menu.stack.select = تحديد علامات تبويبها
+# Move this stack to
+menu.stack.move = نقل هذه الرزمة إلى
+# Undo this stack, keep its tabs
+menu.stack.undo = فك هذه الرزمة مع إبقاء علامات تبويبها
+# Close its {n} windows
+menu.stack.close[zero] = لا توجد نوافذ لإغلاقها
+menu.stack.close[one] = إغلاق نافذتها
+menu.stack.close[two] = إغلاق نافذتيها
+menu.stack.close[few] = إغلاق نوافذها وعددها {n}
+menu.stack.close[many] = إغلاق نوافذها وعددها {n}
+menu.stack.close[other] = إغلاق نوافذها وعددها {n}
 # Start with Windows
 menu.startup = بدء التشغيل مع Windows
 # Start with Windows: turned off in the settings of Windows
@@ -451,6 +496,90 @@ command.tabs.close-others.title = إغلاق علامات التبويب الأ�
 command.tabs.close-others.about = يطلب إغلاق النوافذ الأخرى في المجموعة باستثناء النوافذ المثبتة.
 # exit only
 command.tabs.close-others.words = خروج إبقاء الحالية فقط
+# Make a stack of tabs
+command.stacks.create.title = إنشاء رزمة علامات تبويب
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = يجمع العلامات المحددة، أو العلامة الحالية، تحت اسم واحد في شريط علامات التبويب.
+# stack bundle collect collapse
+command.stacks.create.words = رزمة جمع ضم طي
+# Select the tabs of the stack
+command.stacks.select.title = تحديد علامات تبويب الرزمة
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = يحدد كل علامات تبويب هذه الرزمة للأوامر التي تعمل على عدة علامات.
+# stack choose all
+command.stacks.select.words = رزمة تحديد الكل
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = طي الرزمة أو توسيعها
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = لا تُظهر الرزمة المطوية إلا اسمها وعلامات التبويب الظاهرة على الشاشة.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = رزمة طي توسيع إخفاء
+# Fold every stack
+command.stacks.fold-all.title = طي كل الرزم
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = يطوي كل الرزم في هذه المجموعة.
+# stacks collapse
+command.stacks.fold-all.words = رزم طي
+# Unfold every stack
+command.stacks.unfold-all.title = توسيع كل الرزم
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = يُظهر كل علامات تبويب هذه المجموعة.
+# stacks expand
+command.stacks.unfold-all.words = رزم توسيع
+# Rename the stack
+command.stacks.rename.title = إعادة تسمية الرزمة
+# Types its name in the tab bar.
+command.stacks.rename.about = يُكتب اسمها في شريط علامات التبويب.
+# stack name title
+command.stacks.rename.words = رزمة اسم عنوان
+# Color the stack
+command.stacks.color.title = تلوين الرزمة
+# Gives a color to this stack.
+command.stacks.color.about = يعطي هذه الرزمة لونًا.
+# stack tint
+command.stacks.color.words = رزمة لون
+# Take the tab out of its stack
+command.stacks.remove-tab.title = إخراج علامة التبويب من رزمتها
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = تبقى في المجموعة بجانب الرزمة.
+# stack leave remove
+command.stacks.remove-tab.words = رزمة مغادرة إزالة
+# Move the stack right
+command.stacks.move-right.title = نقل الرزمة إلى اليمين
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = ينقل الرزمة كلها إلى ما بعد العنصر المجاور لها.
+# stack order down
+command.stacks.move-right.words = رزمة ترتيب أسفل
+# Move the stack left
+command.stacks.move-left.title = نقل الرزمة إلى اليسار
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = ينقل الرزمة كلها إلى ما بعد العنصر المجاور لها.
+# stack order up
+command.stacks.move-left.words = رزمة ترتيب أعلى
+# Move the stack to another group
+command.stacks.move-to-group.title = نقل الرزمة إلى مجموعة أخرى
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = تحتفظ باسمها ولونها وترتيب علامات تبويبها.
+# stack send
+command.stacks.move-to-group.words = رزمة إرسال
+# New group with the stack
+command.stacks.new-group.title = مجموعة جديدة من الرزمة
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = يُخرج الرزمة من هذه المجموعة مع كل علامات تبويبها.
+# stack split extract
+command.stacks.new-group.words = رزمة فصل استخراج
+# Undo the stack
+command.stacks.dissolve.title = فك الرزمة
+# Its tabs stay in the group.
+command.stacks.dissolve.about = تبقى علامات تبويبها في المجموعة.
+# stack ungroup remove
+command.stacks.dissolve.words = رزمة إلغاء التجميع إزالة
+# Close the windows of the stack
+command.stacks.close.title = إغلاق نوافذ الرزمة
+# Each application is asked as by its own close button.
+command.stacks.close.about = يُطلب من كل تطبيق الإغلاق كما لو استخدمت زر الإغلاق الخاص به.
+# stack quit
+command.stacks.close.words = رزمة إنهاء
 # New group
 command.groups.new.title = مجموعة جديدة
 # Opens the list of the windows that can be put together.
@@ -589,6 +718,24 @@ command.layout.close-split.title = إظهار علامة تبويب واحدة �
 command.layout.close-split.about = ينهي العرض المقسم مع إبقاء كل العلامات في المجموعة.
 # split view pane end single unsplit
 command.layout.close-split.words = عرض مقسم جزء إنهاء مفرد إلغاء
+# Divide the pane in use
+command.layout.split-pane.title = تقسيم الجزء المستخدم
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = تأخذ آخر علامة تبويب مخفية استُخدمت نصفه في هذه الجهة.
+# split view nested inside half tile
+command.layout.split-pane.words = العرض المقسم متداخل داخل نصف تجانب
+# Go to the pane on a side
+command.layout.focus-pane.title = الانتقال إلى الجزء في جهة ما
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = ينقل لوحة المفاتيح إلى أقرب علامة تبويب ظاهرة في هذا الاتجاه.
+# split view direction switch
+command.layout.focus-pane.words = العرض المقسم اتجاه تبديل
+# Move the pane in use
+command.layout.move-pane.title = نقل الجزء المستخدم
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = يتبادل المكان مع جاره في هذه الجهة، أو يمتد على تلك الجهة من المجموعة.
+# split view swap direction arrange
+command.layout.move-pane.words = العرض المقسم تبديل اتجاه ترتيب
 # Swap the panes
 command.layout.swap-panes.title = تبديل مواضع الأجزاء
 # The pane in use changes places with the next one.
@@ -1387,6 +1534,27 @@ tabs.spoken.chosen[many] = حُدّدت {n} علامة
 tabs.spoken.chosen[other] = حُدّدت {n} علامة
 # pinned
 tabs.spoken.pinned = مثبّتة
+# in the stack {stack}
+stacks.spoken = في الرزمة {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = في الرزمة المطوية {stack}
+# Stack of {n} tabs
+stacks.of[zero] = رزمة بلا علامات تبويب
+stacks.of[one] = رزمة من علامة تبويب واحدة
+stacks.of[two] = رزمة من علامتي تبويب
+stacks.of[few] = رزمة من {n} علامات تبويب
+stacks.of[many] = رزمة من {n} علامة تبويب
+stacks.of[other] = رزمة من {n} علامة تبويب
+# This group has no stack.
+stacks.none = لا توجد رزمة في هذه المجموعة.
+# This tab is in no stack.
+stacks.not-in-one = علامة التبويب هذه ليست في أي رزمة.
+# A pinned tab cannot be in a stack.
+stacks.pinned = لا يمكن أن تكون علامة تبويب مثبتة في رزمة.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = تحتاج المجموعة الجديدة إلى علامتي تبويب على الأقل، ويجب أن تبقى علامات هنا أيضًا.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = أغلق Mission Control أولًا: تُسمى الرزمة في شريط علامات التبويب.
 
 # Groups of tabs.
 # The group is already there.
@@ -1395,6 +1563,10 @@ groups.already-there = المجموعة موجودة هناك بالفعل.
 groups.applications-and-more = {applications} وغيرها ({count})
 # The tabs of this group do not hide.
 groups.bar-not-hidden = لا تختفي علامات تبويب هذه المجموعة.
+# Release files on the tab of a folder
+groups.folder-drops = إفلات الملفات على علامة تبويب مجلد
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = ينسخها Windows أو ينقلها إلى المجلد الذي تعرضه نافذة مستكشف الملفات هذه، ويطرح أسئلته المعتادة. يظهر ما سيحدث على الشاشة قبل أن تفلت.
 # This group is gone.
 groups.gone = لم تعد هذه المجموعة موجودة.
 # This group is still moving.
@@ -1461,14 +1633,22 @@ panes.at-most = الحد الأقصى لعدد علامات التبويب ال�
 panes.between = يمكن للمجموعة عرض ما بين علامتي تبويب و{most} في آن واحد.
 # The group is busy: try again in a moment.
 panes.busy = المجموعة مشغولة. أعد المحاولة بعد قليل.
-# Show at the bottom
-panes.drop.bottom = إظهار في الأسفل
-# Show on the left
-panes.drop.left = إظهار على اليسار
-# Show on the right
-panes.drop.right = إظهار على اليمين
-# Show on top
-panes.drop.top = إظهار في الأعلى
+# Show above this pane
+panes.drop.above-pane = إظهار فوق هذا الجزء
+# Show below this pane
+panes.drop.below-pane = إظهار تحت هذا الجزء
+# Show at the bottom of the group
+panes.drop.bottom = إظهار في أسفل المجموعة
+# Show on the left of the group
+panes.drop.left = إظهار في يسار المجموعة
+# Show on the left of this pane
+panes.drop.left-of-pane = إظهار على يسار هذا الجزء
+# Show on the right of the group
+panes.drop.right = إظهار في يمين المجموعة
+# Show on the right of this pane
+panes.drop.right-of-pane = إظهار على يمين هذا الجزء
+# Show at the top of the group
+panes.drop.top = إظهار في أعلى المجموعة
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = حجم {name} ثابت، لذا يتعذر عرضه بجانب علامة تبويب أخرى.
 # {name} does not respond.
@@ -1479,6 +1659,8 @@ panes.no-other = يتعذر عرض أي علامة تبويب أخرى بجان�
 panes.no-room = لا تتسع الشاشة لعرض {applications} معًا. المساحة المطلوبة {width} × {height} بكسل، وأبعاد الشاشة {screen_width} × {screen_height} بكسل.
 # This tab is not visible.
 panes.not-visible = علامة التبويب هذه غير ظاهرة.
+# There is no pane on that side.
+panes.none-there = لا يوجد جزء في تلك الجهة.
 # This group shows one tab at a time.
 panes.one-tab = تعرض هذه المجموعة علامة تبويب واحدة في كل مرة.
 # This group has only one tab.
@@ -1487,6 +1669,8 @@ panes.only-one-tab = تحتوي هذه المجموعة على علامة تبو
 panes.spoken.column = علامات التبويب مرتبة رأسيًا وعددها {count}، الجزء {place}
 # split view expanded
 panes.spoken.expanded = العرض المقسم موسّع
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = علامات التبويب الظاهرة معًا: {count}، الجزء {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = علامات التبويب متجاورة وعددها {count}، الجزء {place}
 # This tab is visible already.
@@ -1497,6 +1681,8 @@ panes.visible-already = علامة التبويب هذه ظاهرة بالفعل
 drag.after = بعد {tab}
 # Into {group}, {place}
 drag.into = إلى {group}، {place}
+# Into the stack {stack}
+drag.into-stack = إلى الرزمة {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[zero] = لا علامات لنقلها إلى {space}
@@ -1521,6 +1707,12 @@ drag.new-group-with = مجموعة جديدة مع {window}
 drag.separate-window = نافذة منفصلة
 # The whole group
 drag.whole-group = المجموعة بأكملها
+# Copy to {folder}
+drop.copy = نسخ إلى {folder}
+# Move to {folder}
+drop.move = نقل إلى {folder}
+# Put in {folder}
+drop.other = وضع في {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1991,6 +2183,10 @@ workspaces.space.unnamed = مساحة بلا اسم
 workspaces.split.column = العرض المقسم: علامات التبويب مرتبة رأسيًا وعددها {count}.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = العرض المقسم: علامات التبويب مرتبة رأسيًا وعددها {count} من أصل {all}. البقية غير متاحة.
+# Split view: {count} tabs together.
+workspaces.split.mixed = العرض المقسم، علامات التبويب معًا: {count}.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = العرض المقسم، علامات التبويب معًا: {count} بدلًا من {all}. العلامات الأخرى مفقودة.
 # Split view: {count} tabs side by side.
 workspaces.split.row = العرض المقسم: علامات التبويب متجاورة وعددها {count}.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -2095,12 +2291,62 @@ rules.action.group = وضع النافذة في مجموعة
 rules.action.ignore = استبعاد هذا التطبيق دائمًا
 # Wins over the other rules.
 rules.action.ignore.detail = لهذا الخيار الأولوية على القواعد الأخرى.
+# matching
+rules.all-applications = (أي تطبيق)
+# {one} and {next}
+rules.and = {one} و{next}
+# Any application
+rules.any-application = أي تطبيق
+# The conditions alone choose the windows.
+rules.any-application.detail = الشروط وحدها تختار النوافذ.
+# Apply to these windows
+rules.apply-now = تطبيق على هذه النوافذ
 # Apply before the previous one
 rules.before = تطبيق قبل القاعدة السابقة
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = لا يمكن لـ TabSpace تجميعها: مستبعدة أو تعمل بصفة مسؤول.
 # Enter or click to choose another application
 rules.choose-application = انقر أو اضغط على Enter لاختيار تطبيق آخر
 # Class {name}
 rules.class = الفئة {name}
+# Look at
+rules.condition.about = ما يُفحص
+# Add a condition…
+rules.condition.add = إضافة شرط…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = عن العنوان أو البرنامج أو الفئة أو نوع النافذة
+# Edit a condition
+rules.condition.edit = تعديل شرط
+# It is
+rules.condition.kind = النوع
+# New condition
+rules.condition.new = شرط جديد
+# When this is not so
+rules.condition.not = عندما لا يكون الأمر كذلك
+# Remove this condition
+rules.condition.remove = إزالة هذا الشرط
+# Keep this condition
+rules.condition.save = الاحتفاظ بهذا الشرط
+# Say which windows.
+rules.condition.say = حدد أي النوافذ.
+# It
+rules.condition.test = الشرط
+# Contains this text
+rules.condition.test.contains = يحتوي على هذا النص
+# Ends with this text
+rules.condition.test.ends = ينتهي بهذا النص
+# Is exactly this text
+rules.condition.test.is = يطابق هذا النص تمامًا
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = يشبه هذا النص، حيث * لأي شيء و? لحرف واحد
+# Starts with this text
+rules.condition.test.starts = يبدأ بهذا النص
+# No text yet
+rules.condition.text = لا يوجد نص بعد
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = اضغط على Enter أو انقر لكتابته. لا فرق بين الأحرف الكبيرة والصغيرة.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = تُقارن العناوين ثم تُنسى. يُحفظ النص أعلاه فقط، في ملف القواعد.
 # Create this Space if it is missing
 rules.create-space = إنشاء هذه المساحة إن لم تكن موجودة
 # Delete
@@ -2111,20 +2357,61 @@ rules.detail = تُطبّق مرة واحدة على النوافذ المفتو
 rules.edit = تحرير قاعدة
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = تُطبّق أول قاعدة مطابقة، وللقاعدة التي تستبعد تطبيقًا الأولوية دائمًا.
+# And {n} more windows
+rules.fits-more[zero] = ولا نوافذ أخرى
+rules.fits-more[one] = ونافذة أخرى
+rules.fits-more[two] = ونافذتان أخريان
+rules.fits-more[few] = و{n} نوافذ أخرى
+rules.fits-more[many] = و{n} نافذة أخرى
+rules.fits-more[other] = و{n} نافذة أخرى
+# None. Open one to try.
+rules.fits-none = لا شيء. افتح نافذة للتجربة.
+# Open windows it is about
+rules.fits-now = النوافذ المفتوحة المعنية
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = لا يمكن تغيير حجمها: لا تأخذها إلا قاعدة عن هذا النوع من النوافذ.
 # Name of the group
 rules.group-name = اسم المجموعة
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = انقر أو اضغط على Enter لتغييره. تُنشأ المجموعة عند فتح النافذة الثانية.
+# In a stack of this group
+rules.in-stack = في رزمة من هذه المجموعة
+# The stack is made when it is missing.
+rules.in-stack.detail = تُنشأ الرزمة إذا لم تكن موجودة.
+# A rule says to never touch it.
+rules.is-ignored = تنص قاعدة على عدم لمسها أبدًا.
+# Window that cannot be resized
+rules.kind.fixed = نافذة لا يمكن تغيير حجمها
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = بدون هذا الشرط، تترك القواعد هذه النوافذ وشأنها.
+# Folder in Explorer
+rules.kind.folder = مجلد في المستكشف
+# Application installed as a package, as from the Store
+rules.kind.package = تطبيق مثبت كحزمة، من Store مثلًا
+# Terminal
+rules.kind.terminal = محطة طرفية
+# Site opened as an application
+rules.kind.web = موقع مفتوح كتطبيق
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = أُنشئت القواعد بإصدار أحدث من TabSpace. تُركت كما هي.
 # The rule above wins for the same windows.
 rules.loses-above = للقاعدة أعلاه الأولوية عند تطابق النوافذ.
 # The rule below wins for the same windows.
 rules.loses-below = للقاعدة أدناه الأولوية عند تطابق النوافذ.
+# All these conditions must hold
+rules.match.all = يجب أن تتحقق كل هذه الشروط
+# One of these conditions is enough
+rules.match.any = يكفي شرط واحد من هذه الشروط
+# Without an application, a rule needs a condition.
+rules.needs-condition = بدون تطبيق، تحتاج القاعدة إلى شرط.
 # New rule
 rules.new = قاعدة جديدة
 # New rule…
 rules.new-dots = قاعدة جديدة…
+# My group
+rules.new-group = مجموعتي
+# No rule is about it.
+rules.no-rule = لا توجد قاعدة عنها.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = المساحة «{space}» غير موجودة حاليًا، لذا تبقى النوافذ حيث تُفتح.
 # There is no rule: TabSpace never groups a window by itself.
@@ -2135,6 +2422,8 @@ rules.none-active = لا توجد قاعدة نشطة.
 rules.none.note = يمكن للقاعدة ضم النوافذ الجديدة لتطبيق إلى مجموعة باسم محدد، أو فتحها في مساحة، أو استبعاد التطبيق من سائر القواعد. تُستثنى دائمًا نوافذ ملء الشاشة ومربعات الحوار.
 # The rules could not be saved.
 rules.not-saved = تعذر حفظ القواعد.
+# No open window is waiting for a rule.
+rules.nothing-to-do = لا توجد نافذة مفتوحة تنتظر قاعدة.
 # On
 rules.on = مفعّلة
 # On the Space
@@ -2143,6 +2432,8 @@ rules.on-space = في المساحة
 rules.only-class = لهذا النوع من النوافذ فقط
 # Open it first if it is not in the list.
 rules.open-first = افتح التطبيق أولًا إن لم تجده في القائمة.
+# {one} or {next}
+rules.or = {one} أو {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = إيقاف كل القواعد مؤقتًا حتى إعادة تشغيل TabSpace
 # Placed by the rule “{name}”
@@ -2159,12 +2450,60 @@ rules.sentence.alone-on = تُفتح النوافذ الجديدة للتطبي�
 rules.sentence.group = تنضم النوافذ الجديدة للتطبيق {application} إلى المجموعة «{group}»
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = تنضم النوافذ الجديدة للتطبيق {application} إلى المجموعة «{group}» في المساحة «{space}»
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}، إذا كان: {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = تُستثنى نوافذ التطبيق {application}
+# Matching windows are left alone
+rules.sentence.ignore-all = تُستثنى النوافذ المطابقة
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}، في الرزمة «{stack}»
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = اضغط على Enter أو انقر لتغيير اسم الرزمة.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = أخرجتها من مجموعة: القواعد تتركها وشأنها.
+# It stays in “{group}”.
+rules.stays-in = تبقى في «{group}».
+# the identifier of the application
+rules.subject.application = معرّف التطبيق
+# the class of the window
+rules.subject.class = اسم فئة النافذة
+# the kind of window
+rules.subject.kind = نوع النافذة
+# the program
+rules.subject.program = البرنامج
+# the title
+rules.subject.title = العنوان
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} لا يحتوي على «{text}»
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} لا ينتهي بـ «{text}»
+# {subject} is not “{text}”
+rules.test-not.is = {subject} ليس «{text}»
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} لا يشبه «{text}»
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} لا يبدأ بـ «{text}»
+# {subject} contains “{text}”
+rules.test.contains = {subject} يحتوي على «{text}»
+# {subject} ends with “{text}”
+rules.test.ends = {subject} ينتهي بـ «{text}»
+# {subject} is “{text}”
+rules.test.is = {subject} هو «{text}»
+# {subject} looks like “{text}”
+rules.test.like = {subject} يشبه «{text}»
+# {subject} starts with “{text}”
+rules.test.starts = {subject} يبدأ بـ «{text}»
 # Then
 rules.then = ثم
 # Automatic rules
 rules.title = القواعد التلقائية
+# Try on the open windows…
+rules.try = التجربة على النوافذ المفتوحة…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = لا يتحرك شيء حتى تطلب ذلك. تبقى النوافذ الموجودة في مجموعة في مكانها.
+# What the rules say
+rules.try.title = ما تقوله القواعد
 # When a window opens in
 rules.when = عند فتح نافذة في
 # Where it opens
@@ -2211,12 +2550,28 @@ inputs.distance.long = طويلة
 inputs.distance.normal = عادية
 # Short
 inputs.distance.short = قصيرة
+# New gesture of several movements…
+inputs.draw = إيماءة جديدة من عدة حركات…
+# Choose what it starts…
+inputs.draw.choose = اختر ما تبدؤه…
+# Such as down then right, four movements at most
+inputs.draw.detail = مثل الأسفل ثم اليمين، أربع حركات على الأكثر
+# Add the movements one after the other.
+inputs.draw.empty = أضف الحركات واحدة بعد الأخرى.
+# A gesture has four movements at most.
+inputs.draw.full = تتكون الإيماءة من أربع حركات على الأكثر.
+# New gesture
+inputs.draw.title = إيماءة جديدة
+# Remove the last movement
+inputs.draw.undo = إزالة الحركة الأخيرة
 # The window under the pointer does not scroll then.
 inputs.edges.detail = لن يؤدي ذلك إلى التمرير في النافذة تحت المؤشر.
 # Edges of the screen
 inputs.edges.head = حواف الشاشة
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = عند تدوير العجلة والمؤشر ملاصق للحافة
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = لم يتم التعرف على الحركة: لن يبدأ شيء.
 # Move down
 inputs.gesture.down = تحريك لأسفل
 # Move left
@@ -2229,12 +2584,22 @@ inputs.gesture.up = تحريك لأعلى
 inputs.gestures.choose-keys = اختيار مفاتيح الضغط المطوّل…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = اضغط مطولًا على المفاتيح وحرّك الماوس ثم حرّرها. اضغط على Esc للإلغاء.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = يظهر اسم الأمر قبل أن ترفع يدك عن المفاتيح. الحركة غير الواضحة لا تبدأ شيئًا.
 # Gestures
 inputs.gestures.head = الإيماءات
 # Keys to hold
 inputs.gestures.keys = مفاتيح الضغط المطوّل
 # Length of the movement:
 inputs.gestures.length = مسافة الحركة:
+# How straight each movement must be:
+inputs.gestures.straight = مدى استقامة كل حركة:
+# Time left to finish it:
+inputs.gestures.time = الوقت المتاح لإنهائها:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = يرسم الماوس إيماءة أثناء الضغط على المفاتيح
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = يسار أو يمين أو أعلى أو أسفل أو عدة منها: كل إيماءة تبدأ الأمر الذي تختاره.
 # Nothing
 inputs.hold.nothing = لا شيء
 # Keys to hold:
@@ -2269,6 +2634,18 @@ inputs.screens.note = يمر المؤشر عبر نقطة التقاء شاشت�
 inputs.starts-nothing = لا شيء
 # Starts nothing.
 inputs.starts-nothing-detail = لا يشغّل شيئًا.
+# Roughly
+inputs.straight.loose = تقريبي
+# Normal
+inputs.straight.normal = عادي
+# Very straight
+inputs.straight.strict = مستقيم جدًا
+# Long
+inputs.time.long = طويل
+# Normal
+inputs.time.normal = عادي
+# Short
+inputs.time.short = قصير
 # Corners, edges and gestures
 inputs.title = الزوايا والحواف والإيماءات
 # Bottom edge, wheel down

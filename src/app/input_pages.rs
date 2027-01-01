@@ -2,7 +2,8 @@
 
 use super::*;
 use crate::model::command::{ALL, Takes};
-use crate::model::input::{Binding, Corner, Held, Kind, Quiet, Roll, Trigger, Way};
+use crate::model::gesture::{self, Care as Straight, Shape, Way};
+use crate::model::input::{Binding, Corner, Held, Kind, Quiet, Roll, Trigger};
 use crate::model::settings::Screens;
 use crate::model::text;
 use crate::platform::identity;
@@ -22,8 +23,12 @@ pub(super) enum Change {
     CornerKeys(Held),
     Edges(bool),
     EdgeKeys(Held),
+    Gestures(bool),
     Screens(Screens),
     Distance(i32),
+    Straight(Straight),
+    /// Time left to a gesture, in milliseconds.
+    Time(u32),
     /// What starts from there, or nothing.
     Bind(Trigger, Option<Call>),
     /// This application is left alone by this kind of input, or not any more.
@@ -39,6 +44,12 @@ const DELAYS: [(&str, u32); 4] = [
 ];
 const DISTANCES: [(&str, i32); 3] =
     [("inputs.distance.short", 50), ("inputs.distance.normal", 80), ("inputs.distance.long", 160)];
+const STRAIGHT: [(&str, Straight); 3] = [
+    ("inputs.straight.loose", Straight::Loose),
+    ("inputs.straight.normal", Straight::Normal),
+    ("inputs.straight.strict", Straight::Strict),
+];
+const TIMES: [(&str, u32); 3] = [("inputs.time.short", 2000), ("inputs.time.normal", 4000), ("inputs.time.long", 8000)];
 /// Keys to hold that a hand does without looking.
 const KEYS: [(&str, Held); 5] = [
     ("inputs.hold.nothing", Held { ctrl: false, alt: false, shift: false, win: false }),
@@ -77,14 +88,25 @@ fn trigger_title(t: Trigger) -> String {
             }
             .into()
         }
-        Trigger::Gesture(w) => match w {
+        Trigger::Gesture(shape) => gesture_title(shape),
+    }
+}
+
+/// The arrows, and the same in words for those who do not see them.
+fn gesture_title(shape: Shape) -> String {
+    let words: Vec<&str> = shape
+        .ways()
+        .map(|w| match w {
             Way::Left => tr!("inputs.gesture.left"),
             Way::Right => tr!("inputs.gesture.right"),
             Way::Up => tr!("inputs.gesture.up"),
             Way::Down => tr!("inputs.gesture.down"),
-        }
-        .into(),
+        })
+        .collect();
+    if let [one] = words[..] {
+        return one.into();
     }
+    format!("{}  {}", bidi::technical(&shape.arrows()), text::list(&words))
 }
 
 /// Buttons of which one is chosen. A value written by hand is shown too.
@@ -150,21 +172,61 @@ impl App {
             s.note(tr!("inputs.screens.note"));
         }
         s.head(tr!("inputs.gestures.head"));
+        let on = i.gesture_keys.is_some();
+        let text = tr!("inputs.gestures.toggle");
+        s.toggle(on, text, tr!("inputs.gestures.what"), Act::Input(Change::Gestures(!on)));
         let keys = self.keys_text(&Use::Gestures);
         let detail = tr!("inputs.gestures.detail");
         let text = if keys.is_empty() { tr!("inputs.gestures.choose-keys") } else { tr!("inputs.gestures.keys") };
         s.row("\u{e765}", text, detail, Some(key_pages::edit(Use::Gestures)), Vec::new()).keys = keys;
-        if i.gesture_keys.is_some() {
-            Way::ALL.iter().for_each(|w| self.trigger_row(Trigger::Gesture(w.1), s));
+        if on {
+            Way::ALL.iter().for_each(|w| self.trigger_row(Trigger::Gesture(w.1.into()), s));
+            let several = |t: &Trigger| matches!(t, Trigger::Gesture(shape) if shape.len() > 1);
+            let drawn = self.settings.bindings().iter().map(|b| b.trigger).filter(several);
+            drawn.for_each(|t| self.trigger_row(t, s));
+            let draw = Act::Show(Page::Draw(None));
+            s.row("\u{e710}", tr!("inputs.draw"), tr!("inputs.draw.detail"), Some(draw), Vec::new());
             s.note(tr!("inputs.gestures.length"));
             let own = ui_tr!("inputs.pixels", count = i.gesture_distance);
             s.buttons(choices(&DISTANCES, i.gesture_distance, own, Change::Distance));
+            s.note(tr!("inputs.gestures.straight"));
+            s.buttons(choices(&STRAIGHT, i.gesture_care, String::new(), Change::Straight));
+            s.note(tr!("inputs.gestures.time"));
+            let own = ui_tr!("inputs.milliseconds", count = i.gesture_time);
+            s.buttons(choices(&TIMES, i.gesture_time, own, Change::Time));
+            s.note(tr!("inputs.gestures.doubt"));
         }
         s.head(tr!("quiet.head"));
         let n = self.settings.quiet().len();
         let detail = if n == 0 { tr!("quiet.none").into() } else { ui_trn!("quiet.count", n) };
         s.row("\u{e737}", tr!("quiet.open"), &detail, Some(Act::Show(Page::Alone)), Vec::new());
         s.foot(Look::Button, tr!("inputs.open-shortcuts"), Act::Show(Page::Keys));
+    }
+
+    /// A gesture of several movements, made by adding one after the other.
+    pub(super) fn draw_page(&self, shape: Option<Shape>, s: &mut Sheet<'_>) {
+        s.title = tr!("inputs.draw.title").into();
+        s.detail = shape.map_or_else(|| tr!("inputs.draw.empty").into(), gesture_title);
+        s.gap(6);
+        let add = |w: Way| match shape {
+            None => Some(w.into()),
+            Some(shape) => shape.then(w),
+        };
+        for (_, w) in Way::ALL {
+            if let Some(next) = add(w) {
+                let one = Shape::from(w);
+                let text = format!("{}  {}", bidi::technical(&one.arrows()), gesture_title(one));
+                s.row("\u{e710}", &text, "", Some(Act::Show(Page::Draw(Some(next)))), Vec::new());
+            }
+        }
+        if let Some(shape) = shape {
+            s.row("\u{e7a7}", tr!("inputs.draw.undo"), "", Some(Act::Show(Page::Draw(shape.shorter()))), Vec::new());
+            if shape.len() == gesture::MOST {
+                s.note(tr!("inputs.draw.full"));
+            }
+            s.foot(Look::Main, tr!("inputs.draw.choose"), Act::Show(Page::Start(Trigger::Gesture(shape))));
+        }
+        s.foot(Look::Button, tr!("common.back"), Act::Back);
     }
 
     /// Those that have a window, and those already chosen.
@@ -242,8 +304,11 @@ impl App {
             Change::CornerKeys(k) => self.set(|s| s.inputs.corner_keys = k),
             Change::Edges(on) => self.set(|s| s.inputs.edges = on),
             Change::EdgeKeys(k) => self.set(|s| s.inputs.edge_keys = k),
+            Change::Gestures(on) => self.set(|s| s.switch_gestures(on)),
             Change::Screens(x) => self.set(|s| s.inputs.screens = x),
             Change::Distance(d) => self.set(|s| s.inputs.gesture_distance = d),
+            Change::Straight(c) => self.set(|s| s.inputs.gesture_care = c),
+            Change::Time(ms) => self.set(|s| s.inputs.gesture_time = ms),
             Change::Bind(t, call) => {
                 self.set(|s| match call.and_then(|c| Binding::new(t, c)) {
                     Some(b) => s.bind(b),

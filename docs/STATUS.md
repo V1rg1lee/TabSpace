@@ -84,6 +84,41 @@ The executables of the release come from the same source with the new version nu
 0.6.0 is merged into `main` and tagged `v0.6.0` ([its results](results/0.6.0)): 186 scenarios out of 187 the first time, on the delivered executables. 0.6.0 has no release. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
 delivered one, which passed 13 scenarios chosen for the last correction.
 
+## Advanced features (not released)
+
+Built on 1 January 2027, in no published version. Everything below was tried with test windows on **one computer with one screen**. The owner used stacks, panes inside panes and rules by hand, without a remark on how they work.
+
+| Part | State |
+|---|---|
+| Stacks: made, folded, named, colored, moved, pinned tabs, dissolved; next start, crash, workspace | verified (`stacks`, `stacks-back`) |
+| Panes inside panes: made by a drop or a command, separators, smallest sizes; next start, crash | verified (`split-nested`, `split-nested-back`) |
+| Conditions of the rules: late title, all or any, exception, stack, preview, applied on request, what the user moved stays | verified (`rules-conditions`) |
+| Gestures of several movements; slanted, one too many, the beginning of another | verified with an injected mouse (`gestures`) |
+| Files released on the tab of a folder: moved, copied, several, refused question, no folder, switched off | verified with real files, for test windows that stand for a folder (`folder-tabs`) |
+| 1,500 files from a program that lets Windows copy in the background, as the Explorer does | verified: all arrive, and that program is free at once (`folder-many`). Before the correction, none arrived |
+| The same between two windows of the **File Explorer** | tried with a temporary scenario, on a quick build: moved, copied, 39 files at once, two tabs in a window. Not in the series: a test may not open the Explorer, see [CLAUDE.md](../CLAUDE.md) |
+| All together: a stack in a nested split view, to another Space and back, found by its name, from a workspace, and TabSpace killed with the stack in hand | verified (`stacks-split`, `together`) |
+| Several screens of different densities, Narrator | **not verified** |
+| Translations of the new texts | French done. Not done in the 19 other languages: they show in English there |
+
+**Tests of this work**, optimized build `tabspace.exe`, SHA-256 `8de3555781d02416425d8e161c189d01e73059656635f4bbc41559ecbdfb0055`:
+
+- The whole series of 217 scenarios ran once: 197 passed, 17 skipped for want of a second screen, **3 failed**.
+- `switcher-groups`: a defect of the scenario, which clicked while a merged group was coming to the front. It now waits for it: 6 passes of 6 on the same executable. It failed with the version before too.
+- `minimize-unannounced`: a defect of TabSpace, which was there before: 2 failures of 8 with this build, 1 of 14 with the version before. Corrected since, see below.
+- `shortcut-manager`: failed once in the series, then passed 7 times of 7. **Cause not established.**
+- `together` found a defect of the workspaces, corrected before this build: a crash within five seconds of a restoration brought back the split view from before.
+- VS Code twice and the terminal of Git, with storage of their own: `endurance` passed twice (205 actions, 6 forced stops, no window lost), `space-apps` once. They do not use stacks, nested panes, conditions or
+  files released on a tab: **these were not tried with real applications.**
+- The 406 unit and documentation tests passed. Measures: [benchmarks](BENCHMARKS.md#up-to-eight-panes-not-released).
+
+**After the first trial by the owner**, optimized build `tabspace.exe`, SHA-256 `6e252e3aa8047d204bb1d6c6d66601b55d16bd73579ccc300369f382fd2fe177`. Corrected: files released from the Explorer that
+never arrived, the field for the name of a stack, a minimized application that came back, the gestures that were hard to find.
+
+- **The whole series did not run again on this build.** A sample of 22 scenarios chosen for these changes: 22 passed. The 407 unit and documentation tests passed.
+- `minimize-unannounced` passed 15 times of 15 on this build, `folder-many` 15 of 15. The first failed in 2 runs of 8 before: this makes the correction likely, not certain.
+- Real applications and measures: not run again.
+
 ## Spaces of the screens (0.6.0)
 
 [Guide](SCREEN-SPACES.md), [compatibility](COMPATIBILITY.md#spaces-of-the-screens-060), [study and decision](research/independent-spaces.md).
@@ -113,7 +148,8 @@ delivered one, which passed 13 scenarios chosen for the last correction.
 | Next start, workspaces, Spaces | done, verified (`split-remembered`, `split-workspace`, `split-spaces`) |
 | Mission Control, switcher, commands, `tabspace-cli` | done, verified (`split-seen`) |
 | TabSpace killed in eight situations, and during a change of Space | verified (`split-crash`, `split-space-crash`) |
-| Panes inside panes, layouts saved by name, a size for each tab | not done, [why](LAYOUTS.md#not-done) |
+| Panes inside panes | done on a branch, verified, see [Advanced features](#advanced-features-not-released) |
+| Layouts saved by name | not done, [why](LAYOUTS.md#not-done) |
 
 ## Integration with Windows (0.5.3)
 
@@ -138,6 +174,7 @@ Not possible with this grouping, and said in the [guide](INTEGRATION.md): a clic
 | Page of the shortcuts; shortcuts of a workspace, a Space, a group | done, verified (`shortcut-manager`, `shortcut-targets`, `shortcut-workspace`) |
 | Corners, wheel on an edge, gestures | done, off by default, verified with an injected mouse (`corners`, `edges`, `gestures`, `inputs-manager`). By hand, a real game, a locked computer: **not verified** |
 | Applications left alone | done, verified (`left-alone`) |
+| Gestures of several movements | done on a branch, see [Advanced features](#advanced-features-not-released) |
 | Drawn gestures, gestures with the right button | put off, see the [roadmap](../ROADMAP.md) |
 
 ## Tabs (0.5.1)
@@ -152,7 +189,7 @@ Not possible with this grouping, and said in the [guide](INTEGRATION.md): a clic
 | File carried over a tab | done, verified with a test program (`file-drag`). The Explorer: **not verified** |
 | Same things in Mission Control | done, verified (`mission-choose`) |
 | Start with Windows, off until asked for | registry verified (`startup`); a real start of Windows: **not verified** |
-| Stacks of tabs | put off, see the [roadmap](../ROADMAP.md) |
+| Stacks of tabs | done on a branch, see [Advanced features](#advanced-features-not-released) |
 
 ## Workspaces and rules (0.5.0)
 
@@ -217,7 +254,7 @@ bench now reads the field before typing, and gives every desktop its name back a
 | Same with real applications | verified by command and a few drags (`shuffle` on Firefox and VS Code), 6 forced stops; long daily use: **not verified** |
 | Application closed, or TabSpace killed, while a tab is carried or just after | verified: no window lost, all come back |
 | Split view | since 0.5.4, see [above](#split-view-054) |
-| Grouping by rules | not started; an application that comes back still finds its remembered group |
+| Grouping by rules | since 0.5.0, see [above](#workspaces-and-rules-050) |
 | Alt+Tab, taskbar | since 0.5.3, know the groups if you ask for it. The Task View shows every window |
 
 ## Movement of a group

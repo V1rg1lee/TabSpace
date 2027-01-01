@@ -73,14 +73,24 @@ Without a rule, TabSpace never groups a window by itself. There is none at first
 | Never touch this application | wins over every other rule |
 
 - A rule may name a **Space**. If it does not exist, the window stays where it is, unless **Create this Space if it is missing** is ticked. You are never taken there.
+- **Add a condition…** looks at the title, the program, the identifier of the application, the class or the kind of window. The text can be contained, exact, at the start, at the
+  end, or have `*` and `?` in it. All the conditions must be true, or any of them. With *Any application*, conditions alone decide.
+- A rule can put the window in a **stack** of its group, made if it is not there.
 - **Only for this kind of window** limits the rule to one class of window, for the applications that have several kinds.
 - The first rule that fits wins; the arrow moves a rule up. The list says when two rules are about the same windows.
 - To know why a window is in a group, right-click its tab: *Placed by the rule "…"*.
+- **Try on the open windows…** says, for each open window, what the rules would do with it and why, and moves nothing. **Apply to these windows** then does it, once. This is
+  the only way a rule acts on a window that was there before it.
+- Many applications open first and take their title afterwards. A window that no rule wants yet is looked at three more times, until 6 seconds after it opened, if a rule is about
+  titles. Not if you moved it meanwhile, and never again later: a page that changes its title does not move.
+- A rule without conditions is not wider than before, and the rules already written are read as they are. Regular expressions do not exist: `*` and `?` are enough for a
+  title, and a library for the rest would be a dependency.
+- Titles are compared and forgotten. They are never written in the logs or the files: only the text that you typed is.
 
 What a rule never does:
 
-- touch the windows that were already open when it was made or switched on, except to welcome a new one beside them;
-- look at a window twice. Once you have moved it, taken it out of a group or to another Space, it stays there;
+- touch the windows that were already open when it was made or switched on, except to welcome a new one beside them, or when you ask for it;
+- take back a window. Once you have moved it, taken it out of a group or to another Space, it stays there;
 - act while a button of the mouse is down, during a drag, in Mission Control or during a restoration: it waits;
 - touch a full screen window, a dialog box, a window that cannot be resized, or an excluded application.
 

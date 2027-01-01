@@ -117,14 +117,16 @@ already recognise a window by its number, its process and the birth of this proc
 
 - **WindowTabs**: stable. `OleDropTarget.fs`: the strip is an OLE drop target, waits 300 ms, then shows the tab. It refuses the
   file, except over a tab of Explorer, where it moves or copies it itself.
-- **TabSpace**: the same way of showing the tab, and always a refusal. Explorer drops are left out: a mistake there would
-  move files of the user.
+- **TabSpace**: the same way of showing the tab. Until 0.6.1-alpha.4 the answer was always a refusal. Since then, on a branch,
+  the tab of an Explorer window accepts files, and the folder itself files them through its own `IDropTarget`, in a separate
+  process: see `ARCHITECTURE.md`. WindowTabs decides between a copy and a move; here Windows does.
 
 ### Stacks of tabs
 
 - **WindowTabs**: beta only (`TabStacks.fs`, first commits on 22 December 2026). The order of the tabs is kept whole and a
   stack is only a way to show it, so that no window is lost.
-- **TabSpace**: not in 0.5.1. See the decision in `ROADMAP.md`.
+- **TabSpace**: not in 0.5.1. Built since, on a branch, on the same principle: one order, and the tabs of a stack side by
+  side in it. The stacks are also in the remembered groups, the workspaces, Mission Control, the palette and the rules.
 
 ### Start with Windows
 
@@ -209,7 +211,8 @@ their own thread, because a busy window delayed every key). TabSpace has no keyb
 - **TabSpace**: no button is taken. The user holds a shortcut of their choice and moves the mouse; Windows gives this
   shortcut to nobody else. No click can be lost, and no context menu can open. Gestures with the right button are not made.
 - **Drawn gestures** (beta there): samples drawn by the user, compared as shapes, with a minimum likeness of 70 %. Left out:
-  see `ROADMAP.md`.
+  see `ROADMAP.md`. Gestures of several straight movements were added later, on a branch: a path is read as directions, so there is
+  no likeness to guess, and a doubt starts nothing.
 
 ### Left for later
 

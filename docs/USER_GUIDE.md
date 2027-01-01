@@ -31,7 +31,8 @@ Everything the mouse, the keyboard and the settings can do. To begin: [Quick sta
 | Double-click a tab | give it a name |
 | Right-click `+` | open an application in the group |
 | Click `…` | the main actions of the group: detach a window, name, sort, maximize, dissolve |
-| Rest on a tab with a file in hand | shows its window, to release the file there |
+| Right-click chosen tabs > *Stack of tabs* | folds them under one name: a [stack](TABS.md#stacks-tabs-folded-into-one). Click the name to fold or unfold it |
+| Rest on a tab with a file in hand | shows its window, to release the file there. On the tab of a File Explorer window, the file can be [released at once](TABS.md#carry-a-file-to-a-tab) |
 | Right-click a tab | everything else: pin, color, sort, close several, side and size of the bar, always on top, Spaces… |
 | **`Ctrl+Alt+M`**, or the menu of the icon | [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | [switcher](INTEGRATION.md): groups and windows, the last used first |
@@ -56,6 +57,7 @@ come back under it when the mouse is released.
 |---|---|
 | **Tab** | one window, seen in a bar |
 | **Group** | windows under one bar, which move together |
+| **Stack** | some tabs of a group, folded under one name |
 | **Space** | where groups and windows are: a virtual desktop of Windows or, with [an option](SCREEN-SPACES.md), a set of Spaces that TabSpace makes for each screen |
 | **Workspace** | what you saved under a name, to [put it back later](WORKSPACES.md): a file, not a place |
 

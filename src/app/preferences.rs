@@ -37,6 +37,7 @@ pub(super) enum Change {
     NewSize(bool),
     NewOrder(bool),
     OneShadow(bool),
+    FolderDrops(bool),
     OwnSizes(bool),
     DissolveAll,
     Tour,
@@ -128,7 +129,7 @@ fn destinations() -> Vec<Destination> {
         link(Page::Screens, "\u{e7f4}", tr!("category.spaces"), vec![tr!("screen-spaces.title")]),
         link(Page::List, "\u{e8b7}", tr!("workspaces.title"), vec![tr!("workspaces.save-dots")]),
         link(Page::Keys, "\u{e765}", tr!("shortcuts.title"), vec![]),
-        link(Page::Inputs, "\u{e962}", tr!("inputs.title"), vec![tr!("quiet.title")]),
+        link(Page::Inputs, "\u{e962}", tr!("inputs.title"), vec![tr!("inputs.gestures.toggle"), tr!("quiet.title")]),
         link(
             Page::Integration,
             "\u{e7c4}",
@@ -166,9 +167,9 @@ impl Section {
             Page::Layouts | Page::EditLayout(_) | Page::DeleteLayout(_) => Page::Preferences(Self::Appearance),
             Page::ThemeEditor(_) | Page::RemoveTheme(_) => Page::Preferences(Self::Themes),
             Page::ConfirmExclusion(_) => Page::Preferences(Self::Exclusions),
-            Page::Rule(_) | Page::Apps(_) => Page::Rules,
+            Page::Rule(_) | Page::Apps(_) | Page::When(_) | Page::Tried => Page::Rules,
             Page::Staying | Page::FullScreens => Page::Screens,
-            Page::Start(_) | Page::Alone | Page::Quiet(_) | Page::Targets(_, Some(_)) => Page::Inputs,
+            Page::Start(_) | Page::Draw(_) | Page::Alone | Page::Quiet(_) | Page::Targets(_, Some(_)) => Page::Inputs,
             Page::Key(_) | Page::KeysReset | Page::Targets(_, None) => Page::Keys,
             p if Self::is_root(p) => p.clone(),
             _ => Page::List,
@@ -300,6 +301,9 @@ impl App {
                 let one = Act::Preference(Change::OneShadow(!set.one_shadow));
                 s.switch(tr!("groups.one-shadow"), set.one_shadow, one);
                 s.note(tr!("groups.one-shadow.about"));
+                let drops = Act::Preference(Change::FolderDrops(!set.file_drops));
+                s.switch(tr!("groups.folder-drops"), set.file_drops, drops);
+                s.note(tr!("groups.folder-drops.about"));
                 s.head(tr!("menu.regroup"));
                 let regroup = |r, label| (label, Sample::Plain, set.regroup == r, option(Choice::Regroup(r)));
                 s.cards(vec![
@@ -438,6 +442,7 @@ impl App {
             Change::NewSize(on) => self.set(|s| s.maximize_new = on),
             Change::NewOrder(on) => self.set(|s| s.sort_new = on),
             Change::OneShadow(on) => self.set(|s| s.one_shadow = on),
+            Change::FolderDrops(on) => self.set(|s| s.file_drops = on),
             Change::OwnSizes(on) => self.set(|s| s.own_sizes = on),
             Change::DissolveAll => self.dissolve_all(),
             // The tour closes this window: nothing of it is used afterwards.
@@ -606,6 +611,7 @@ mod tests {
             (tr!("menu.rules"), Page::Rules),
             (tr!("menu.screen-spaces"), Page::Screens),
             (tr!("menu.inputs"), Page::Inputs),
+            (tr!("inputs.gestures.toggle"), Page::Inputs),
             (tr!("menu.shortcuts"), Page::Keys),
             (tr!("menu.integration"), Page::Integration),
         ] {

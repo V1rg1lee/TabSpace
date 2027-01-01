@@ -161,10 +161,14 @@ menu.split.across = Vedle sebe
 menu.split.across-with = Vedle karty
 # Show one tab at a time
 menu.split.close = Zobrazovat vždy jen jednu kartu
+# Divide the pane in use
+menu.split.divide = Rozdělit aktivní podokno
 # One above the other
 menu.split.down = Pod sebou
 # Same size for all
 menu.split.equal = Sjednotit velikost podoken
+# Move the pane in use
+menu.split.move = Přesunout aktivní podokno
 # Expand the pane in use
 menu.split.expand = Zvětšit aktivní podokno
 # Hide this pane
@@ -187,6 +191,38 @@ menu.split.these-down[few] = Zobrazit tyto {n} karty pod sebou
 menu.split.these-down[other] = Zobrazit těchto {n} karet pod sebou
 # With {tab}:
 menu.split.with = S kartou {tab}:
+# Stack of tabs
+menu.stack = Stoh karet
+# New stack with these {n} tabs
+menu.stack.new[one] = Nový stoh s touto kartou
+menu.stack.new[few] = Nový stoh s těmito {n} kartami
+menu.stack.new[other] = Nový stoh s těmito {n} kartami
+# Put into “{stack}”
+menu.stack.into = Vložit do „{stack}“
+# Take out of their stack
+menu.stack.leave[one] = Vyjmout ze stohu
+menu.stack.leave[few] = Vyjmout ze stohu
+menu.stack.leave[other] = Vyjmout ze stohu
+# The whole stack “{stack}”
+menu.stack.this = Celý stoh „{stack}“
+# Fold this stack
+menu.stack.fold = Sbalit tento stoh
+# Unfold this stack
+menu.stack.unfold = Rozbalit tento stoh
+# Name this stack…
+menu.stack.name = Pojmenovat tento stoh…
+# Rename this stack…
+menu.stack.rename = Přejmenovat tento stoh…
+# Select its tabs
+menu.stack.select = Vybrat jeho karty
+# Move this stack to
+menu.stack.move = Přesunout tento stoh do
+# Undo this stack, keep its tabs
+menu.stack.undo = Zrušit tento stoh, karty ponechat
+# Close its {n} windows
+menu.stack.close[one] = Zavřít jeho okno
+menu.stack.close[few] = Zavřít jeho {n} okna
+menu.stack.close[other] = Zavřít jeho {n} oken
 # Start with Windows
 menu.startup = Spouštět s Windows
 # Start with Windows: turned off in the settings of Windows
@@ -430,6 +466,90 @@ command.tabs.close-others.title = Zavřít ostatní karty
 command.tabs.close-others.about = Požádá o zavření ostatních oken skupiny kromě připnutých.
 # exit only
 command.tabs.close-others.words = ukončit pouze
+# Make a stack of tabs
+command.stacks.create.title = Vytvořit stoh karet
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Umístí vybrané karty nebo aktuální kartu na liště karet pod jeden název.
+# stack bundle collect collapse
+command.stacks.create.words = stoh sloučit shromáždit sbalit
+# Select the tabs of the stack
+command.stacks.select.title = Vybrat karty stohu
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Vybere všechny karty tohoto stohu pro příkazy, které pracují s více kartami.
+# stack choose all
+command.stacks.select.words = stoh vybrat vše
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Sbalit nebo rozbalit stoh
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Sbalený stoh ukazuje jen svůj název a karty, které jsou vidět na obrazovce.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = stoh sbalit rozbalit skrýt
+# Fold every stack
+command.stacks.fold-all.title = Sbalit všechny stohy
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Sbalí všechny stohy této skupiny.
+# stacks collapse
+command.stacks.fold-all.words = stohy sbalit
+# Unfold every stack
+command.stacks.unfold-all.title = Rozbalit všechny stohy
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Ukáže všechny karty této skupiny.
+# stacks expand
+command.stacks.unfold-all.words = stohy rozbalit
+# Rename the stack
+command.stacks.rename.title = Přejmenovat stoh
+# Types its name in the tab bar.
+command.stacks.rename.about = Název se píše přímo na liště karet.
+# stack name title
+command.stacks.rename.words = stoh název titulek
+# Color the stack
+command.stacks.color.title = Obarvit stoh
+# Gives a color to this stack.
+command.stacks.color.about = Dá tomuto stohu barvu.
+# stack tint
+command.stacks.color.words = stoh barva
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Vyjmout kartu ze stohu
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Zůstane ve skupině vedle stohu.
+# stack leave remove
+command.stacks.remove-tab.words = stoh opustit odebrat
+# Move the stack right
+command.stacks.move-right.title = Posunout stoh doprava
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Přesune celý stoh za to, co je vedle něj.
+# stack order down
+command.stacks.move-right.words = stoh pořadí dolů
+# Move the stack left
+command.stacks.move-left.title = Posunout stoh doleva
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Přesune celý stoh za to, co je vedle něj.
+# stack order up
+command.stacks.move-left.words = stoh pořadí nahoru
+# Move the stack to another group
+command.stacks.move-to-group.title = Přesunout stoh do jiné skupiny
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = Zachová si název, barvu i pořadí karet.
+# stack send
+command.stacks.move-to-group.words = stoh odeslat
+# New group with the stack
+command.stacks.new-group.title = Nová skupina ze stohu
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Vyjme stoh z této skupiny i se všemi kartami.
+# stack split extract
+command.stacks.new-group.words = stoh oddělit vyjmout
+# Undo the stack
+command.stacks.dissolve.title = Zrušit stoh
+# Its tabs stay in the group.
+command.stacks.dissolve.about = Jeho karty zůstanou ve skupině.
+# stack ungroup remove
+command.stacks.dissolve.words = stoh zrušit seskupení odebrat
+# Close the windows of the stack
+command.stacks.close.title = Zavřít okna stohu
+# Each application is asked as by its own close button.
+command.stacks.close.about = Každá aplikace dostane žádost o zavření jako od svého vlastního tlačítka.
+# stack quit
+command.stacks.close.words = stoh ukončit
 # New group
 command.groups.new.title = Nová skupina
 # Opens the list of the windows that can be put together.
@@ -568,6 +688,24 @@ command.layout.close-split.title = Zobrazovat vždy jen jednu kartu
 command.layout.close-split.about = Ukončí rozdělené zobrazení. Všechny karty zůstanou ve skupině.
 # split view pane end single unsplit
 command.layout.close-split.words = rozdělené zobrazení podokno ukončit zrušit
+# Divide the pane in use
+command.layout.split-pane.title = Rozdělit aktivní podokno
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = Naposledy použitá skrytá karta obsadí jeho polovinu na této straně.
+# split view nested inside half tile
+command.layout.split-pane.words = rozdělené zobrazení vnořené uvnitř polovina dlaždice
+# Go to the pane on a side
+command.layout.focus-pane.title = Přejít do podokna na některé straně
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Předá klávesnici nejbližší viditelné kartě v tomto směru.
+# split view direction switch
+command.layout.focus-pane.words = rozdělené zobrazení směr přepnout
+# Move the pane in use
+command.layout.move-pane.title = Přesunout aktivní podokno
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Vymění si místo se sousedem na této straně, nebo obsadí tuto stranu skupiny.
+# split view swap direction arrange
+command.layout.move-pane.words = rozdělené zobrazení vyměnit směr uspořádat
 # Swap the panes
 command.layout.swap-panes.title = Prohodit podokna
 # The pane in use changes places with the next one.
@@ -1327,6 +1465,24 @@ tabs.spoken.chosen[few] = Vybráno: {n}
 tabs.spoken.chosen[other] = Vybráno: {n}
 # pinned
 tabs.spoken.pinned = připnuto
+# in the stack {stack}
+stacks.spoken = ve stohu {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = ve sbaleném stohu {stack}
+# Stack of {n} tabs
+stacks.of[one] = Stoh s {n} kartou
+stacks.of[few] = Stoh se {n} kartami
+stacks.of[other] = Stoh s {n} kartami
+# This group has no stack.
+stacks.none = Tato skupina nemá žádný stoh.
+# This tab is in no stack.
+stacks.not-in-one = Tato karta není v žádném stohu.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Připnutá karta nemůže být ve stohu.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Nová skupina potřebuje alespoň dvě karty a některé musí zůstat i tady.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Nejdřív zavřete Mission Control: stoh se pojmenovává na liště karet.
 
 # Groups of tabs.
 # The group is already there.
@@ -1335,6 +1491,10 @@ groups.already-there = Skupina už tam je.
 groups.applications-and-more = {applications} a další ({count})
 # The tabs of this group do not hide.
 groups.bar-not-hidden = Karty této skupiny se neskrývají.
+# Release files on the tab of a folder
+groups.folder-drops = Pouštět soubory na kartu složky
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows je zkopíruje nebo přesune do složky, kterou toto okno Průzkumníka souborů ukazuje, a položí své obvyklé otázky. Co se stane, je vidět na obrazovce ještě před puštěním.
 # This group is gone.
 groups.gone = Tato skupina už neexistuje.
 # This group is still moving.
@@ -1401,14 +1561,22 @@ panes.at-most = Nejvyšší počet viditelných karet ve skupině: {most}.
 panes.between = Počet současně zobrazených karet ve skupině: 2 až {most}.
 # The group is busy: try again in a moment.
 panes.busy = Skupina je zaneprázdněná. Zkuste to za chvíli.
-# Show at the bottom
-panes.drop.bottom = Zobrazit dole
-# Show on the left
-panes.drop.left = Zobrazit vlevo
-# Show on the right
-panes.drop.right = Zobrazit vpravo
-# Show on top
-panes.drop.top = Zobrazit nahoře
+# Show above this pane
+panes.drop.above-pane = Zobrazit nad tímto podoknem
+# Show below this pane
+panes.drop.below-pane = Zobrazit pod tímto podoknem
+# Show at the bottom of the group
+panes.drop.bottom = Zobrazit ve skupině dole
+# Show on the left of the group
+panes.drop.left = Zobrazit ve skupině vlevo
+# Show on the left of this pane
+panes.drop.left-of-pane = Zobrazit vlevo od tohoto podokna
+# Show on the right of the group
+panes.drop.right = Zobrazit ve skupině vpravo
+# Show on the right of this pane
+panes.drop.right-of-pane = Zobrazit vpravo od tohoto podokna
+# Show at the top of the group
+panes.drop.top = Zobrazit ve skupině nahoře
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = Okno {name} má pevnou velikost. Nelze ho zobrazit vedle jiné karty.
 # {name} does not respond.
@@ -1419,6 +1587,8 @@ panes.no-other = Vedle této karty nelze zobrazit žádnou další.
 panes.no-room = Pro aplikace {applications} není dost místa. Dohromady potřebují {width} × {height} pixelů, obrazovka má {screen_width} × {screen_height} pixelů.
 # This tab is not visible.
 panes.not-visible = Tato karta není vidět.
+# There is no pane on that side.
+panes.none-there = Na této straně žádné podokno není.
 # This group shows one tab at a time.
 panes.one-tab = Tato skupina zobrazuje vždy jen jednu kartu.
 # This group has only one tab.
@@ -1427,6 +1597,8 @@ panes.only-one-tab = Tato skupina má jen jednu kartu.
 panes.spoken.column = Karty pod sebou: {count}, podokno {place}
 # split view expanded
 panes.spoken.expanded = zvětšené podokno v rozděleném zobrazení
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = Karty viditelné společně: {count}, podokno {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = Karty vedle sebe: {count}, podokno {place}
 # This tab is visible already.
@@ -1437,6 +1609,8 @@ panes.visible-already = Tato karta už je vidět.
 drag.after = za kartu {tab}
 # Into {group}, {place}
 drag.into = Do skupiny {group}, {place}
+# Into the stack {stack}
+drag.into-stack = Do stohu {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[one] = Přesunout {n} kartu do Prostoru {space}
@@ -1455,6 +1629,12 @@ drag.new-group-with = Nová skupina s oknem {window}
 drag.separate-window = Samostatné okno
 # The whole group
 drag.whole-group = Celá skupina
+# Copy to {folder}
+drop.copy = Kopírovat do {folder}
+# Move to {folder}
+drop.move = Přesunout do {folder}
+# Put in {folder}
+drop.other = Vložit do {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1901,6 +2081,10 @@ workspaces.space.unnamed = Prostor bez názvu
 workspaces.split.column = Rozdělené zobrazení pod sebou. Počet karet: {count}.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Rozdělené zobrazení pod sebou. Počet karet: {count} z {all}. Ostatní chybí.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Rozdělené zobrazení, karty společně: {count}.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Rozdělené zobrazení, karty společně: {count} místo {all}. Ostatní chybějí.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Rozdělené zobrazení vedle sebe. Počet karet: {count}.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -2002,12 +2186,62 @@ rules.action.group = Zařadit do skupiny
 rules.action.ignore = Vynechat všechna okna této aplikace
 # Wins over the other rules.
 rules.action.ignore.detail = Má přednost před ostatními pravidly.
+# matching
+rules.all-applications = (libovolné)
+# {one} and {next}
+rules.and = {one} a {next}
+# Any application
+rules.any-application = Libovolná aplikace
+# The conditions alone choose the windows.
+rules.any-application.detail = Okna vybírají jen podmínky.
+# Apply to these windows
+rules.apply-now = Použít na tato okna
 # Apply before the previous one
 rules.before = Posunout pravidlo o místo výš
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace ho nemůže seskupit: je vyloučené, nebo běží jako správce.
 # Enter or click to choose another application
 rules.choose-application = Jinou aplikaci vyberete stisknutím Enter nebo kliknutím.
 # Class {name}
 rules.class = Třída {name}
+# Look at
+rules.condition.about = Ověřit
+# Add a condition…
+rules.condition.add = Přidat podmínku…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = Pro titulek, program, třídu nebo druh okna
+# Edit a condition
+rules.condition.edit = Upravit podmínku
+# It is
+rules.condition.kind = Je to
+# New condition
+rules.condition.new = Nová podmínka
+# When this is not so
+rules.condition.not = Když to neplatí
+# Remove this condition
+rules.condition.remove = Odebrat tuto podmínku
+# Keep this condition
+rules.condition.save = Ponechat tuto podmínku
+# Say which windows.
+rules.condition.say = Určete, která okna.
+# It
+rules.condition.test = Podmínka
+# Contains this text
+rules.condition.test.contains = Obsahuje tento text
+# Ends with this text
+rules.condition.test.ends = Končí tímto textem
+# Is exactly this text
+rules.condition.test.is = Je přesně tento text
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Odpovídá tomuto textu, kde * zastupuje cokoli a ? jeden znak
+# Starts with this text
+rules.condition.test.starts = Začíná tímto textem
+# No text yet
+rules.condition.text = Zatím žádný text
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Pro zadání stiskněte Enter nebo klikněte. Na velikosti písmen nezáleží.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Titulky se porovnají a zapomenou. Uloží se jen text nahoře, v souboru pravidel.
 # Create this Space if it is missing
 rules.create-space = Vytvořit tento Prostor, pokud chybí
 # Delete
@@ -2018,20 +2252,58 @@ rules.detail = Použijí se jednou, při otevření nového okna.
 rules.edit = Upravit pravidlo
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = Platí první odpovídající pravidlo. Výjimka pro celou aplikaci má vždy přednost.
+# And {n} more windows
+rules.fits-more[one] = A ještě {n} okno
+rules.fits-more[few] = A ještě {n} okna
+rules.fits-more[other] = A ještě {n} oken
+# None. Open one to try.
+rules.fits-none = Žádná. Otevřete nějaké a vyzkoušejte to.
+# Open windows it is about
+rules.fits-now = Otevřená okna, kterých se týká
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = Nelze změnit jeho velikost: zahrne ho jen pravidlo pro taková okna.
 # Name of the group
 rules.group-name = Název skupiny
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Název změníte stisknutím Enter nebo kliknutím. Skupina vznikne s druhým oknem.
+# In a stack of this group
+rules.in-stack = Ve stohu této skupiny
+# The stack is made when it is missing.
+rules.in-stack.detail = Pokud stoh chybí, vytvoří se.
+# A rule says to never touch it.
+rules.is-ignored = Jedno pravidlo říká, že se ho nemá nikdy dotýkat.
+# Window that cannot be resized
+rules.kind.fixed = Okno s pevnou velikostí
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Bez této podmínky nechávají pravidla taková okna být.
+# Folder in Explorer
+rules.kind.folder = Složka v Průzkumníku
+# Application installed as a package, as from the Store
+rules.kind.package = Aplikace nainstalovaná jako balíček, například ze Storu
+# Terminal
+rules.kind.terminal = Terminál
+# Site opened as an application
+rules.kind.web = Web otevřený jako aplikace
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = Pravidla pocházejí z novější verze aplikace TabSpace. Zůstala beze změny.
 # The rule above wins for the same windows.
 rules.loses-above = Pro stejná okna má přednost pravidlo výše.
 # The rule below wins for the same windows.
 rules.loses-below = Pro stejná okna má přednost pravidlo níže.
+# All these conditions must hold
+rules.match.all = Musí platit všechny tyto podmínky
+# One of these conditions is enough
+rules.match.any = Stačí jedna z těchto podmínek
+# Without an application, a rule needs a condition.
+rules.needs-condition = Bez aplikace potřebuje pravidlo podmínku.
 # New rule
 rules.new = Nové pravidlo
 # New rule…
 rules.new-dots = Nové pravidlo…
+# My group
+rules.new-group = Moje skupina
+# No rule is about it.
+rules.no-rule = Netýká se ho žádné pravidlo.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = Prostor „{space}“ teď neexistuje. Okna zůstanou tam, kde se otevřou.
 # There is no rule: TabSpace never groups a window by itself.
@@ -2042,6 +2314,8 @@ rules.none-active = Žádné pravidlo není aktivní.
 rules.none.note = Pravidlo může nová okna aplikace zařadit do pojmenované skupiny, otevřít je v určitém Prostoru nebo aplikaci vyjmout ze všech ostatních pravidel. Na okna v režimu celé obrazovky a dialogová okna se pravidla nikdy nevztahují.
 # The rules could not be saved.
 rules.not-saved = Pravidla se nepodařilo uložit.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Žádné otevřené okno nečeká na pravidlo.
 # On
 rules.on = Zapnuto
 # On the Space
@@ -2050,6 +2324,8 @@ rules.on-space = V Prostoru
 rules.only-class = Jen pro tento typ okna
 # Open it first if it is not in the list.
 rules.open-first = Pokud aplikace v seznamu není, nejdřív ji otevřete.
+# {one} or {next}
+rules.or = {one} nebo {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = Pozastavit všechna pravidla do restartování aplikace TabSpace
 # Placed by the rule “{name}”
@@ -2066,12 +2342,60 @@ rules.sentence.alone-on = Nová okna aplikace {application} se otevřou v Prosto
 rules.sentence.group = Nová okna aplikace {application} se přidají do skupiny „{group}“
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Nová okna aplikace {application} se přidají do skupiny „{group}“ v Prostoru „{space}“
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, pokud {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = Okna aplikace {application} zůstanou beze změny
+# Matching windows are left alone
+rules.sentence.ignore-all = Odpovídající okna zůstanou beze změny
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, ve stohu „{stack}“
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Pro změnu názvu stohu stiskněte Enter nebo klikněte.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Vyjmuli jste ho ze skupiny: pravidla ho nechávají být.
+# It stays in “{group}”.
+rules.stays-in = Zůstává v „{group}“.
+# the identifier of the application
+rules.subject.application = identifikátor aplikace
+# the class of the window
+rules.subject.class = třída okna
+# the kind of window
+rules.subject.kind = druh okna
+# the program
+rules.subject.program = program
+# the title
+rules.subject.title = titulek
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} neobsahuje „{text}“
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} nekončí na „{text}“
+# {subject} is not “{text}”
+rules.test-not.is = {subject} není „{text}“
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} neodpovídá „{text}“
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} nezačíná na „{text}“
+# {subject} contains “{text}”
+rules.test.contains = {subject} obsahuje „{text}“
+# {subject} ends with “{text}”
+rules.test.ends = {subject} končí na „{text}“
+# {subject} is “{text}”
+rules.test.is = {subject} je „{text}“
+# {subject} looks like “{text}”
+rules.test.like = {subject} odpovídá „{text}“
+# {subject} starts with “{text}”
+rules.test.starts = {subject} začíná na „{text}“
 # Then
 rules.then = Potom
 # Automatic rules
 rules.title = Automatická pravidla
+# Try on the open windows…
+rules.try = Vyzkoušet na otevřených oknech…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Nic se nepohne, dokud o to nepožádáte. Okna, která jsou ve skupině, v ní zůstanou.
+# What the rules say
+rules.try.title = Co říkají pravidla
 # When a window opens in
 rules.when = Když se otevře okno aplikace
 # Where it opens
@@ -2118,12 +2442,28 @@ inputs.distance.long = Dlouhá
 inputs.distance.normal = Normální
 # Short
 inputs.distance.short = Krátká
+# New gesture of several movements…
+inputs.draw = Nové gesto z více pohybů…
+# Choose what it starts…
+inputs.draw.choose = Vybrat, co spustí…
+# Such as down then right, four movements at most
+inputs.draw.detail = Například dolů a potom doprava, nejvýše čtyři pohyby
+# Add the movements one after the other.
+inputs.draw.empty = Přidávejte pohyby jeden po druhém.
+# A gesture has four movements at most.
+inputs.draw.full = Gesto má nejvýše čtyři pohyby.
+# New gesture
+inputs.draw.title = Nové gesto
+# Remove the last movement
+inputs.draw.undo = Odebrat poslední pohyb
 # The window under the pointer does not scroll then.
 inputs.edges.detail = Okno pod ukazatelem se pak neposouvá.
 # Edges of the screen
 inputs.edges.head = Okraje obrazovky
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = Otočíte kolečkem s ukazatelem u okraje
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Pohyb nebyl rozpoznán: nic se nespustí.
 # Move down
 inputs.gesture.down = Pohyb dolů
 # Move left
@@ -2136,12 +2476,22 @@ inputs.gesture.up = Pohyb nahoru
 inputs.gestures.choose-keys = Vybrat klávesy k podržení…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Podržte klávesy, pohněte myší a uvolněte je. Klávesou Esc akci zrušíte.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = Název příkazu se ukáže dřív, než klávesy pustíte. Nejasný pohyb nic nespustí.
 # Gestures
 inputs.gestures.head = Gesta
 # Keys to hold
 inputs.gestures.keys = Klávesy k podržení
 # Length of the movement:
 inputs.gestures.length = Délka pohybu:
+# How straight each movement must be:
+inputs.gestures.straight = Jak rovný musí být každý pohyb:
+# Time left to finish it:
+inputs.gestures.time = Čas na dokončení:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = Myš kreslí gesto, když držíte klávesy
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = Doleva, doprava, nahoru, dolů nebo několik za sebou: každé spustí příkaz, který vyberete.
 # Nothing
 inputs.hold.nothing = Nic
 # Keys to hold:
@@ -2176,6 +2526,18 @@ inputs.screens.note = V místě, kde se obrazovky dotýkají, ukazatel projde na
 inputs.starts-nothing = Nic
 # Starts nothing.
 inputs.starts-nothing-detail = Nic nespustí.
+# Roughly
+inputs.straight.loose = Přibližně
+# Normal
+inputs.straight.normal = Normálně
+# Very straight
+inputs.straight.strict = Velmi rovně
+# Long
+inputs.time.long = Dlouhý
+# Normal
+inputs.time.normal = Normální
+# Short
+inputs.time.short = Krátký
 # Corners, edges and gestures
 inputs.title = Rohy, okraje a gesta
 # Bottom edge, wheel down

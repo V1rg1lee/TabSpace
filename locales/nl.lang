@@ -161,10 +161,14 @@ menu.split.across = Naast elkaar
 menu.split.across-with = Naast elkaar tonen met
 # Show one tab at a time
 menu.split.close = Eén tabblad tegelijk tonen
+# Divide the pane in use
+menu.split.divide = Actief deelvenster splitsen
 # One above the other
 menu.split.down = Onder elkaar
 # Same size for all
 menu.split.equal = Allemaal even groot
+# Move the pane in use
+menu.split.move = Actief deelvenster verplaatsen
 # Expand the pane in use
 menu.split.expand = Actief deelvenster vergroten
 # Hide this pane
@@ -185,6 +189,35 @@ menu.split.these-down[one] = {n} tabblad boven de andere tonen
 menu.split.these-down[other] = {n} tabbladen onder elkaar tonen
 # With {tab}:
 menu.split.with = Met {tab}:
+# Stack of tabs
+menu.stack = Stapel tabbladen
+# New stack with these {n} tabs
+menu.stack.new[one] = Nieuwe stapel met dit tabblad
+menu.stack.new[other] = Nieuwe stapel met deze {n} tabbladen
+# Put into “{stack}”
+menu.stack.into = In ‘{stack}’ plaatsen
+# Take out of their stack
+menu.stack.leave[one] = Uit de stapel halen
+menu.stack.leave[other] = Uit de stapel halen
+# The whole stack “{stack}”
+menu.stack.this = De hele stapel ‘{stack}’
+# Fold this stack
+menu.stack.fold = Deze stapel inklappen
+# Unfold this stack
+menu.stack.unfold = Deze stapel uitklappen
+# Name this stack…
+menu.stack.name = Deze stapel een naam geven…
+# Rename this stack…
+menu.stack.rename = Naam van deze stapel wijzigen…
+# Select its tabs
+menu.stack.select = Tabbladen van de stapel selecteren
+# Move this stack to
+menu.stack.move = Deze stapel verplaatsen naar
+# Undo this stack, keep its tabs
+menu.stack.undo = Deze stapel opheffen, tabbladen behouden
+# Close its {n} windows
+menu.stack.close[one] = Het venster sluiten
+menu.stack.close[other] = De {n} vensters sluiten
 # Start with Windows
 menu.startup = Starten met Windows
 # Start with Windows: turned off in the settings of Windows
@@ -423,6 +456,90 @@ command.tabs.close-others.title = Andere tabbladen sluiten
 command.tabs.close-others.about = Vraag de andere vensters van deze groep te sluiten. Vastgemaakte tabbladen blijven open.
 # exit only
 command.tabs.close-others.words = afsluiten alleen
+# Make a stack of tabs
+command.stacks.create.title = Stapel tabbladen maken
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Zet de geselecteerde tabbladen of het actieve tabblad onder één naam in de tabbladbalk.
+# stack bundle collect collapse
+command.stacks.create.words = stapel bundelen verzamelen inklappen
+# Select the tabs of the stack
+command.stacks.select.title = Tabbladen van de stapel selecteren
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Selecteert elk tabblad van deze stapel, voor opdrachten die met meerdere tabbladen werken.
+# stack choose all
+command.stacks.select.words = stapel selecteren alles
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Stapel in- of uitklappen
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Een ingeklapte stapel toont alleen zijn naam en de tabbladen die op het scherm te zien zijn.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = stapel inklappen uitklappen verbergen
+# Fold every stack
+command.stacks.fold-all.title = Alle stapels inklappen
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Klapt alle stapels van deze groep in.
+# stacks collapse
+command.stacks.fold-all.words = stapels inklappen
+# Unfold every stack
+command.stacks.unfold-all.title = Alle stapels uitklappen
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Toont alle tabbladen van deze groep.
+# stacks expand
+command.stacks.unfold-all.words = stapels uitklappen
+# Rename the stack
+command.stacks.rename.title = Naam van de stapel wijzigen
+# Types its name in the tab bar.
+command.stacks.rename.about = De naam wordt in de tabbladbalk getypt.
+# stack name title
+command.stacks.rename.words = stapel naam titel
+# Color the stack
+command.stacks.color.title = Stapel een kleur geven
+# Gives a color to this stack.
+command.stacks.color.about = Geeft deze stapel een kleur.
+# stack tint
+command.stacks.color.words = stapel kleur
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Tabblad uit zijn stapel halen
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Het blijft in de groep, naast de stapel.
+# stack leave remove
+command.stacks.remove-tab.words = stapel verlaten verwijderen
+# Move the stack right
+command.stacks.move-right.title = Stapel naar rechts verplaatsen
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Verplaatst de hele stapel voorbij wat ernaast staat.
+# stack order down
+command.stacks.move-right.words = stapel volgorde omlaag
+# Move the stack left
+command.stacks.move-left.title = Stapel naar links verplaatsen
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Verplaatst de hele stapel voorbij wat ernaast staat.
+# stack order up
+command.stacks.move-left.words = stapel volgorde omhoog
+# Move the stack to another group
+command.stacks.move-to-group.title = Stapel naar een andere groep verplaatsen
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = De naam, de kleur en de volgorde van de tabbladen blijven behouden.
+# stack send
+command.stacks.move-to-group.words = stapel verzenden
+# New group with the stack
+command.stacks.new-group.title = Nieuwe groep met de stapel
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Haalt de stapel met alle tabbladen uit deze groep.
+# stack split extract
+command.stacks.new-group.words = stapel splitsen uithalen
+# Undo the stack
+command.stacks.dissolve.title = Stapel opheffen
+# Its tabs stay in the group.
+command.stacks.dissolve.about = De tabbladen blijven in de groep.
+# stack ungroup remove
+command.stacks.dissolve.words = stapel groep opheffen verwijderen
+# Close the windows of the stack
+command.stacks.close.title = Vensters van de stapel sluiten
+# Each application is asked as by its own close button.
+command.stacks.close.about = Elke toepassing krijgt de vraag, net als met haar eigen sluitknop.
+# stack quit
+command.stacks.close.words = stapel afsluiten
 # New group
 command.groups.new.title = Nieuwe groep
 # Opens the list of the windows that can be put together.
@@ -561,6 +678,24 @@ command.layout.close-split.title = Eén tabblad tegelijk tonen
 command.layout.close-split.about = Sluit de gesplitste weergave. Alle tabbladen blijven in de groep.
 # split view pane end single unsplit
 command.layout.close-split.words = gesplitste weergave deelvenster einde enkel opheffen
+# Divide the pane in use
+command.layout.split-pane.title = Actief deelvenster splitsen
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = Het laatst gebruikte verborgen tabblad krijgt de helft aan deze kant.
+# split view nested inside half tile
+command.layout.split-pane.words = gesplitste weergave genest binnen helft tegel
+# Go to the pane on a side
+command.layout.focus-pane.title = Naar het deelvenster aan een kant gaan
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Geeft het toetsenbord aan het dichtstbijzijnde zichtbare tabblad in deze richting.
+# split view direction switch
+command.layout.focus-pane.words = gesplitste weergave richting wisselen
+# Move the pane in use
+command.layout.move-pane.title = Actief deelvenster verplaatsen
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Het wisselt van plaats met zijn buur aan deze kant of gaat langs die kant van de groep staan.
+# split view swap direction arrange
+command.layout.move-pane.words = gesplitste weergave omwisselen richting schikken
 # Swap the panes
 command.layout.swap-panes.title = Deelvensters verwisselen
 # The pane in use changes places with the next one.
@@ -1307,6 +1442,23 @@ tabs.spoken.chosen[one] = {n} geselecteerd
 tabs.spoken.chosen[other] = {n} geselecteerd
 # pinned
 tabs.spoken.pinned = vastgemaakt
+# in the stack {stack}
+stacks.spoken = in de stapel {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = in de ingeklapte stapel {stack}
+# Stack of {n} tabs
+stacks.of[one] = Stapel van {n} tabblad
+stacks.of[other] = Stapel van {n} tabbladen
+# This group has no stack.
+stacks.none = Deze groep heeft geen stapel.
+# This tab is in no stack.
+stacks.not-in-one = Dit tabblad zit niet in een stapel.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Een vastgemaakt tabblad kan niet in een stapel zitten.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Een nieuwe groep heeft minstens twee tabbladen nodig en hier moeten er enkele overblijven.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Sluit eerst Mission Control: een stapel krijgt zijn naam in de tabbladbalk.
 
 # Groups of tabs.
 # The group is already there.
@@ -1315,6 +1467,10 @@ groups.already-there = De groep staat daar al.
 groups.applications-and-more = {applications} en nog {count}
 # The tabs of this group do not hide.
 groups.bar-not-hidden = De tabbladen van deze groep worden niet automatisch verborgen.
+# Release files on the tab of a folder
+groups.folder-drops = Bestanden loslaten op het tabblad van een map
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows kopieert of verplaatst ze naar de map die dit venster van Verkenner toont en stelt zijn gebruikelijke vragen. Wat er gaat gebeuren, staat op het scherm voordat je loslaat.
 # This group is gone.
 groups.gone = Deze groep bestaat niet meer.
 # This group is still moving.
@@ -1381,14 +1537,22 @@ panes.at-most = Een groep kan maximaal {most} tabbladen tonen.
 panes.between = Een groep kan 2 tot {most} tabbladen tegelijk tonen.
 # The group is busy: try again in a moment.
 panes.busy = De groep is bezig. Probeer het zo opnieuw.
-# Show at the bottom
-panes.drop.bottom = Onderaan tonen
-# Show on the left
-panes.drop.left = Links tonen
-# Show on the right
-panes.drop.right = Rechts tonen
-# Show on top
-panes.drop.top = Bovenaan tonen
+# Show above this pane
+panes.drop.above-pane = Boven dit deelvenster tonen
+# Show below this pane
+panes.drop.below-pane = Onder dit deelvenster tonen
+# Show at the bottom of the group
+panes.drop.bottom = Onder in de groep tonen
+# Show on the left of the group
+panes.drop.left = Links in de groep tonen
+# Show on the left of this pane
+panes.drop.left-of-pane = Links van dit deelvenster tonen
+# Show on the right of the group
+panes.drop.right = Rechts in de groep tonen
+# Show on the right of this pane
+panes.drop.right-of-pane = Rechts van dit deelvenster tonen
+# Show at the top of the group
+panes.drop.top = Boven in de groep tonen
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = ‘{name}’ heeft een vaste grootte en kan niet naast een ander tabblad staan.
 # {name} does not respond.
@@ -1399,6 +1563,8 @@ panes.no-other = Er kan geen ander tabblad naast dit tabblad staan.
 panes.no-room = Onvoldoende plaats voor {applications}. Samen hebben ze {width} × {height} pixels nodig. Het scherm heeft {screen_width} × {screen_height} pixels.
 # This tab is not visible.
 panes.not-visible = Dit tabblad is niet zichtbaar.
+# There is no pane on that side.
+panes.none-there = Er is geen deelvenster aan die kant.
 # This group shows one tab at a time.
 panes.one-tab = Deze groep toont één tabblad tegelijk.
 # This group has only one tab.
@@ -1407,6 +1573,8 @@ panes.only-one-tab = Deze groep heeft maar één tabblad.
 panes.spoken.column = {count} tabbladen onder elkaar, deelvenster {place}
 # split view expanded
 panes.spoken.expanded = deelvenster vergroot in gesplitste weergave
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = {count} tabbladen samen zichtbaar, deelvenster {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = {count} tabbladen naast elkaar, deelvenster {place}
 # This tab is visible already.
@@ -1417,6 +1585,8 @@ panes.visible-already = Dit tabblad is al zichtbaar.
 drag.after = na ‘{tab}’
 # Into {group}, {place}
 drag.into = In ‘{group}’, {place}
+# Into the stack {stack}
+drag.into-stack = In de stapel {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[one] = {n} tabblad naar ‘{space}’ verplaatsen
@@ -1433,6 +1603,12 @@ drag.new-group-with = Nieuwe groep met ‘{window}’
 drag.separate-window = Zelfstandig venster
 # The whole group
 drag.whole-group = De hele groep
+# Copy to {folder}
+drop.copy = Kopiëren naar {folder}
+# Move to {folder}
+drop.move = Verplaatsen naar {folder}
+# Put in {folder}
+drop.other = In {folder} plaatsen
 
 # Closing several windows.
 # Close {n} window
@@ -1871,6 +2047,10 @@ workspaces.space.unnamed = Ruimte zonder naam
 workspaces.split.column = Gesplitste weergave: {count} tabbladen onder elkaar.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Gesplitste weergave: {count} van {all} tabbladen onder elkaar. De rest ontbreekt.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Gesplitste weergave: {count} tabbladen samen.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Gesplitste weergave: {count} tabbladen samen, in plaats van {all}. De andere ontbreken.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Gesplitste weergave: {count} tabbladen naast elkaar.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1971,12 +2151,62 @@ rules.action.group = Aan een groep toevoegen
 rules.action.ignore = Deze app altijd uitsluiten
 # Wins over the other rules.
 rules.action.ignore.detail = Heeft voorrang op de andere regels.
+# matching
+rules.all-applications = elke toepassing
+# {one} and {next}
+rules.and = {one} en {next}
+# Any application
+rules.any-application = Elke toepassing
+# The conditions alone choose the windows.
+rules.any-application.detail = Alleen de voorwaarden bepalen welke vensters.
+# Apply to these windows
+rules.apply-now = Op deze vensters toepassen
 # Apply before the previous one
 rules.before = Vóór de vorige regel toepassen
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace kan het niet groeperen: uitgesloten of als administrator gestart.
 # Enter or click to choose another application
 rules.choose-application = Druk op Enter of klik om een andere app te kiezen
 # Class {name}
 rules.class = Klasse {name}
+# Look at
+rules.condition.about = Controleer
+# Add a condition…
+rules.condition.add = Voorwaarde toevoegen…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = Over de titel, het programma, de klasse of het soort venster
+# Edit a condition
+rules.condition.edit = Voorwaarde bewerken
+# It is
+rules.condition.kind = Het is
+# New condition
+rules.condition.new = Nieuwe voorwaarde
+# When this is not so
+rules.condition.not = Als dit niet zo is
+# Remove this condition
+rules.condition.remove = Deze voorwaarde verwijderen
+# Keep this condition
+rules.condition.save = Deze voorwaarde bewaren
+# Say which windows.
+rules.condition.say = Geef aan welke vensters.
+# It
+rules.condition.test = Voorwaarde
+# Contains this text
+rules.condition.test.contains = Bevat deze tekst
+# Ends with this text
+rules.condition.test.ends = Eindigt op deze tekst
+# Is exactly this text
+rules.condition.test.is = Is precies deze tekst
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Lijkt op deze tekst, met * voor alles en ? voor één teken
+# Starts with this text
+rules.condition.test.starts = Begint met deze tekst
+# No text yet
+rules.condition.text = Nog geen tekst
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Druk op Enter of klik om de tekst te typen. Hoofdletters maken niet uit.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Titels worden vergeleken en vergeten. Alleen de tekst hierboven wordt bewaard, in het bestand met de regels.
 # Create this Space if it is missing
 rules.create-space = Deze Ruimte maken als die ontbreekt
 # Delete
@@ -1987,20 +2217,57 @@ rules.detail = De regels gelden eenmalig voor pas geopende vensters.
 rules.edit = Regel bewerken
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = De eerste passende regel geldt. Een regel die een app uitsluit, heeft altijd voorrang.
+# And {n} more windows
+rules.fits-more[one] = En nog {n} venster
+rules.fits-more[other] = En nog {n} vensters
+# None. Open one to try.
+rules.fits-none = Geen. Open er een om te proberen.
+# Open windows it is about
+rules.fits-now = Open vensters waarover het gaat
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = De grootte kan niet worden gewijzigd: alleen een regel over zulke vensters neemt het mee.
 # Name of the group
 rules.group-name = Groepsnaam
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Druk op Enter of klik om de naam te wijzigen. De groep ontstaat bij het tweede venster.
+# In a stack of this group
+rules.in-stack = In een stapel van deze groep
+# The stack is made when it is missing.
+rules.in-stack.detail = Als de stapel ontbreekt, wordt hij gemaakt.
+# A rule says to never touch it.
+rules.is-ignored = Een regel zegt dat het nooit aangeraakt mag worden.
+# Window that cannot be resized
+rules.kind.fixed = Venster met vaste grootte
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Zonder deze voorwaarde laten regels zulke vensters met rust.
+# Folder in Explorer
+rules.kind.folder = Map in Verkenner
+# Application installed as a package, as from the Store
+rules.kind.package = Toepassing die als pakket is geïnstalleerd, zoals uit de Store
+# Terminal
+rules.kind.terminal = Terminal
+# Site opened as an application
+rules.kind.web = Site die als toepassing is geopend
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = De regels zijn gemaakt met een nieuwere versie van TabSpace en zijn ongewijzigd gebleven.
 # The rule above wins for the same windows.
 rules.loses-above = De regel hierboven heeft voorrang voor dezelfde vensters.
 # The rule below wins for the same windows.
 rules.loses-below = De regel hieronder heeft voorrang voor dezelfde vensters.
+# All these conditions must hold
+rules.match.all = Aan al deze voorwaarden moet zijn voldaan
+# One of these conditions is enough
+rules.match.any = Een van deze voorwaarden is genoeg
+# Without an application, a rule needs a condition.
+rules.needs-condition = Zonder toepassing heeft een regel een voorwaarde nodig.
 # New rule
 rules.new = Nieuwe regel
 # New rule…
 rules.new-dots = Nieuwe regel…
+# My group
+rules.new-group = Mijn groep
+# No rule is about it.
+rules.no-rule = Er is geen regel over dit venster.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = Er is nu geen Ruimte ‘{space}’. De vensters blijven waar ze opengaan.
 # There is no rule: TabSpace never groups a window by itself.
@@ -2011,6 +2278,8 @@ rules.none-active = Er zijn geen actieve regels.
 rules.none.note = Met een regel kun je nieuwe vensters van een app aan een groep met een bepaalde naam toevoegen of in een Ruimte openen. Ook kun je een app uitsluiten van alle andere regels. Schermvullende vensters en dialoogvensters worden altijd overgeslagen.
 # The rules could not be saved.
 rules.not-saved = Kan de regels niet opslaan.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Geen enkel open venster wacht op een regel.
 # On
 rules.on = Aan
 # On the Space
@@ -2019,6 +2288,8 @@ rules.on-space = In Ruimte
 rules.only-class = Alleen voor dit type venster
 # Open it first if it is not in the list.
 rules.open-first = Open de app eerst als deze niet in de lijst staat.
+# {one} or {next}
+rules.or = {one} of {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = Alle regels onderbreken tot TabSpace opnieuw start
 # Placed by the rule “{name}”
@@ -2035,12 +2306,60 @@ rules.sentence.alone-on = Nieuwe vensters van {application} gaan open in de Ruim
 rules.sentence.group = Nieuwe vensters van {application} komen in de groep ‘{group}’
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Nieuwe vensters van {application} komen in de groep ‘{group}’ in de Ruimte ‘{space}’
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, als {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = Vensters van {application} worden overgeslagen
+# Matching windows are left alone
+rules.sentence.ignore-all = Overeenkomende vensters worden overgeslagen
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, in de stapel ‘{stack}’
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Druk op Enter of klik om de naam van de stapel te wijzigen.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Je hebt het uit een groep gehaald: regels laten het met rust.
+# It stays in “{group}”.
+rules.stays-in = Het blijft in ‘{group}’.
+# the identifier of the application
+rules.subject.application = de id van de toepassing
+# the class of the window
+rules.subject.class = de klasse van het venster
+# the kind of window
+rules.subject.kind = het soort venster
+# the program
+rules.subject.program = het programma
+# the title
+rules.subject.title = de titel
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} bevat niet ‘{text}’
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} eindigt niet op ‘{text}’
+# {subject} is not “{text}”
+rules.test-not.is = {subject} is niet ‘{text}’
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} lijkt niet op ‘{text}’
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} begint niet met ‘{text}’
+# {subject} contains “{text}”
+rules.test.contains = {subject} bevat ‘{text}’
+# {subject} ends with “{text}”
+rules.test.ends = {subject} eindigt op ‘{text}’
+# {subject} is “{text}”
+rules.test.is = {subject} is ‘{text}’
+# {subject} looks like “{text}”
+rules.test.like = {subject} lijkt op ‘{text}’
+# {subject} starts with “{text}”
+rules.test.starts = {subject} begint met ‘{text}’
 # Then
 rules.then = Dan
 # Automatic rules
 rules.title = Automatische regels
+# Try on the open windows…
+rules.try = Uitproberen op de open vensters…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Er verplaatst niets totdat je erom vraagt. Vensters in een groep blijven daar.
+# What the rules say
+rules.try.title = Wat de regels zeggen
 # When a window opens in
 rules.when = Als een venster opengaat in
 # Where it opens
@@ -2087,12 +2406,28 @@ inputs.distance.long = Lang
 inputs.distance.normal = Normaal
 # Short
 inputs.distance.short = Kort
+# New gesture of several movements…
+inputs.draw = Nieuw gebaar van meerdere bewegingen…
+# Choose what it starts…
+inputs.draw.choose = Kiezen wat het start…
+# Such as down then right, four movements at most
+inputs.draw.detail = Bijvoorbeeld omlaag en dan naar rechts, hoogstens vier bewegingen
+# Add the movements one after the other.
+inputs.draw.empty = Voeg de bewegingen een voor een toe.
+# A gesture has four movements at most.
+inputs.draw.full = Een gebaar heeft hoogstens vier bewegingen.
+# New gesture
+inputs.draw.title = Nieuw gebaar
+# Remove the last movement
+inputs.draw.undo = Laatste beweging verwijderen
 # The window under the pointer does not scroll then.
 inputs.edges.detail = Het venster onder de aanwijzer scrolt dan niet.
 # Edges of the screen
 inputs.edges.head = Schermranden
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = Je draait aan het muiswiel met de aanwijzer tegen een rand
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Beweging niet herkend: er wordt niets gestart.
 # Move down
 inputs.gesture.down = Omlaag bewegen
 # Move left
@@ -2105,12 +2440,22 @@ inputs.gesture.up = Omhoog bewegen
 inputs.gestures.choose-keys = Toetsen voor gebaar kiezen…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Houd de toetsen ingedrukt, beweeg de muis en laat de toetsen los. Annuleer met Esc.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = De naam van de opdracht verschijnt voordat je de toetsen loslaat. Een twijfelachtige beweging start niets.
 # Gestures
 inputs.gestures.head = Gebaren
 # Keys to hold
 inputs.gestures.keys = Toetsen voor gebaren
 # Length of the movement:
 inputs.gestures.length = Lengte van de beweging:
+# How straight each movement must be:
+inputs.gestures.straight = Hoe recht elke beweging moet zijn:
+# Time left to finish it:
+inputs.gestures.time = Tijd om het af te maken:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = De muis tekent een gebaar terwijl toetsen worden ingedrukt
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = Links, rechts, omhoog, omlaag of meerdere achter elkaar: elk gebaar start de opdracht die je kiest.
 # Nothing
 inputs.hold.nothing = Niets
 # Keys to hold:
@@ -2145,6 +2490,18 @@ inputs.screens.note = Waar twee schermen elkaar raken, gaat de aanwijzer gewoon 
 inputs.starts-nothing = Niets
 # Starts nothing.
 inputs.starts-nothing-detail = Start niets.
+# Roughly
+inputs.straight.loose = Ongeveer
+# Normal
+inputs.straight.normal = Normaal
+# Very straight
+inputs.straight.strict = Heel recht
+# Long
+inputs.time.long = Lang
+# Normal
+inputs.time.normal = Normaal
+# Short
+inputs.time.short = Kort
 # Corners, edges and gestures
 inputs.title = Hoeken, randen en gebaren
 # Bottom edge, wheel down

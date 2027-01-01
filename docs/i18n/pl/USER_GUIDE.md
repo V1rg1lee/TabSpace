@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Podręcznik użytkownika
 
 Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczytaj [Szybki start](QUICKSTART.md). Jeśli coś pójdzie nie tak, zobacz [Odzyskiwanie](RECOVERY.md).
@@ -32,7 +32,8 @@ Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczy
 | Kliknij dwukrotnie kartę | Nadanie nazwy karcie |
 | Kliknij `+` prawym przyciskiem myszy | Otwarcie aplikacji w grupie |
 | Kliknij `…` | główne działania grupy: odłącz okno, nazwij, sortuj, maksymalizuj, rozwiąż |
-| Podczas przeciągania pliku zatrzymaj wskaźnik na karcie | Pojawi się okno, w którym można upuścić plik |
+| Kliknij zaznaczone karty prawym przyciskiem > *Stos kart* | Zbiera je pod jedną nazwą: powstaje [stos](../../TABS.md#stacks-tabs-folded-into-one). Kliknij nazwę, aby go zwinąć lub rozwinąć |
+| Podczas przeciągania pliku zatrzymaj wskaźnik na karcie | Pojawi się okno, w którym można upuścić plik. Na karcie okna Eksploratora plik można [upuścić od razu](../../TABS.md#carry-a-file-to-a-tab) |
 | Kliknij kartę prawym przyciskiem myszy | Pozostałe opcje: przypinanie, kolor, sortowanie, zamykanie kilku okien, położenie i rozmiar paska, tryb „Zawsze na wierzchu”, przestrzenie… |
 | **`Ctrl+Alt+M`** lub menu ikony | [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | [Przełącznik](../../INTEGRATION.md). Grupy i okna, począwszy od ostatnio używanych |
@@ -56,6 +57,7 @@ Przy przesuwaniu grupy lub zmianie jej rozmiaru na ekranie widać tylko aktywne 
 |---|---|
 | **Karta** | Jedno okno na pasku kart |
 | **Grupa** | Okna ze wspólnym paskiem kart, które można przesuwać razem |
+| **Stos** | Kilka kart grupy zebranych pod jedną nazwą |
 | **Przestrzeń** | Miejsce, w którym znajdują się grupy i okna. Może to być pulpit wirtualny systemu Windows lub jedna z przestrzeni tworzonych przez TabSpace dla każdego ekranu po włączeniu [tej opcji](../../SCREEN-SPACES.md) |
 | **Profil pracy** | Plik z konfiguracją zapisaną pod wybraną nazwą do [późniejszego przywrócenia](../../WORKSPACES.md). Nie zawiera samych okien |
 

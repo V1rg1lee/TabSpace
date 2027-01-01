@@ -1,7 +1,7 @@
 # Split view: several tabs visible at once
 
-A group shows one tab at a time. In split view it shows two, three or four, side by side, one above the other or in a 2 × 2 grid. The other
-tabs stay in the group, behind. It is still one group: one bar, one name, one entry in Mission Control and in the switcher.
+A group shows one tab at a time. In split view it shows two to eight, side by side, one above the other, in a 2 × 2 grid, or with panes
+inside panes. The other tabs stay in the group, behind. It is still one group: one bar, one name, one entry in Mission Control and in the switcher.
 
 ![Two tabs side by side, the separator, three tabs, one above the other](images/split.gif)
 
@@ -17,6 +17,9 @@ Nothing is reparented or injected: each window stays an ordinary window of its a
 | `Ctrl+Alt+P`, then "side by side" or "above" | the tab in use, and the last used one beside it |
 | `tabspace-cli.exe layout split-left-right` | the same |
 
+Over **a visible pane**, the same gesture looks at this pane only: near a side, the tab takes half of it; near the outer border of the group, it takes
+that whole side, and the present layout keeps the rest.
+
 Released before that time, or in the middle of the window, a tab leaves its group as it always did. `Escape` gives up.
 
 ![Where the tab would go](images/split-drop-light.png)
@@ -27,6 +30,21 @@ Layout. The list: [Commands](COMMANDS.md).
 For four tabs, choose **2 × 2 grid** from **Split view**. Drag either horizontal handle to change the height of both rows.
 The vertical handle changes both columns. When a pane leaves the grid, the three others form a row.
 For two tabs, **Pane proportions** offers 30/70, 50/50 and 70/30. The first number is the left or upper pane.
+
+### Panes inside panes
+
+A pane can be divided the other way: one application on the left, two others one above the other on the right, and so on, up to eight panes. Drop a
+tab near a side of a pane, or use these commands, which work on the pane in use:
+
+| Command | What it does |
+|---|---|
+| *Divide the pane in use* | the last used hidden tab takes half of it, on the side that you choose |
+| *Go to the pane on a side* | the keyboard goes to the nearest one in this direction |
+| *Move the pane in use* | it changes places with its neighbour, or goes along that side of the whole group |
+
+Each separator changes only the two parts it stands between. A pane that closes gives its room to its neighbours, and a part with one pane left
+becomes this pane. The ready-made arrangements and the 2 × 2 grid are as before.
+
 The group remembers the proportions when you close and reopen a split. Swapping panes uses live previews
 when animation is enabled and all applications allow previews.
 
@@ -101,26 +119,27 @@ a pane, during a move to another Space, and with the guardian killed too (`split
 
 ## For contributors
 
-- `model/split.rs`: `Split<T>`, an axis and a list of (tab, share of 10,000). It knows nothing of windows: places, separators, minimum
+- `model/split.rs`: `Split<T>`, a tree. Each part is an axis and a list of (tab or part, share of 10,000). It knows nothing of windows: places, separators, minimum
   sizes, text form. `Group::split` is `None` for an ordinary group, which runs the same code as before.
 - `app/panes.rs`: what the user does with it. `platform/carrier.rs`: moves several windows in one step, on a thread of its own, so that a
   slow application never holds the bar. Why this way and not another: [research](research/split-view.md).
-- Written as a line `v` in `groups.txt`, and as `layout = row 0:5000 1:5000` (tab, share) in a [workspace](PROFILES.md#sections).
+- Written as a line `v` in `groups.txt`, and as `layout = row 0:5000 1:5000` (tab, share) in a [workspace](PROFILES.md#sections). Panes inside panes are written
+  `tree row 0:5000 column:5000( 1:5000 2:5000 )`. A version before them ignores this line: the group comes back with one visible tab, and no window is lost.
 
 ## Limits
 
 - **Dragged by the title bar of a pane**, the application moves its own window and the others can only follow: up to
   a frame late, about 20 px at a fast pace. Dragged by the bar, everything moves in the same frame.
   [Measures](BENCHMARKS.md#split-view-054), also against WindowTabs, which does better here.
-- With four panes, a fast separator can show the background for a frame.
+- Eight panes at most, and as many as the smallest sizes of the applications allow on the screen.
+- With four panes or more, a fast separator can show the background for a frame.
 - Two screens of different densities: verified at 120 and 96 dpi with test windows. Other densities: not verified.
 - Real applications tried: Firefox with a video, Visual Studio Code, Calculator. Others: not verified.
 - Narrator: the elements have names, but it was not listened to.
 
 ## Not done
 
-- Nested layouts beyond a 2 × 2 grid.
 - **Layouts saved by name**, to apply to any group. A workspace already keeps the layout of its groups.
 - **A size for each tab** without split view. Everything that hides an inactive window relies on the active one covering it; a
   smaller active window would show the others behind. It needs its own design.
-- **Dragging a pane to another place**: *Swap the panes* does it, and so does dropping its tab at an end.
+- **Dragging a pane by its own title bar to another place**: drag its tab instead, or use *Swap the panes*.

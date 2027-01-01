@@ -5,7 +5,7 @@ use crate::model::app_id::App as Known;
 use crate::model::command::{GroupRef, Takes};
 use crate::model::look::{Emblem, Picture, SIDES, SIZES, name_of};
 use crate::model::settings::{CloseButton, Screen};
-use crate::model::split::Axis;
+use crate::model::split::{Axis, Edge};
 use crate::model::tabs::Ends;
 use crate::model::text;
 use crate::platform::startup;
@@ -26,6 +26,8 @@ pub(super) enum Menu {
     TabKeys(u32, Win),
     /// The same, in Mission Control.
     Mission(u32, Win),
+    /// Stack of a group, by their numbers.
+    Stack(u32, u32),
     /// The "+" button.
     Plus(u32),
     /// Asks before closing many windows.
@@ -39,6 +41,7 @@ pub(super) enum Menu {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum TintTarget {
     Tabs,
+    Stack,
     Group,
     Application,
 }
@@ -67,6 +70,8 @@ pub(super) enum Choice {
     Tint(TintTarget, Option<Tint>),
     PickTint(TintTarget, Option<Tint>),
     CloseTabs(Which),
+    /// Puts the tabs into this stack of their group.
+    ToStack(u32),
     CloseThem,
     Picture(Option<Picture>, Option<Win>),
     /// Asks for an icon file.
@@ -166,6 +171,10 @@ pub(super) fn glyph(item: &Item) -> Option<&'static str> {
             Id::SplitAcross | Id::SplitDown | Id::RotatePanes => "\u{e89f}",
             Id::SwapPanes => "\u{e8ab}",
             Id::DetachTab => "\u{e8a7}",
+            Id::StackTabs => "\u{e8f4}",
+            Id::RenameStack => "\u{e70f}",
+            Id::CloseStack => "\u{e8bb}",
+            Id::Unstack => "\u{e711}",
             Id::PinTab => "\u{e718}",
             Id::NewGroup | Id::AddWindows => "\u{e710}",
             Id::CloseTab | Id::CloseChosen => "\u{e8bb}",
@@ -340,6 +349,7 @@ impl App {
             Menu::Tab(gid, w) | Menu::TabKeys(gid, w) | Menu::Mission(gid, w) => {
                 self.index(gid).map_or_else(Vec::new, |g| self.tab_items(g, w))
             }
+            Menu::Stack(gid, id) => self.index(gid).map_or_else(Vec::new, |g| self.stack_items(g, id)),
             Menu::Plus(gid) => self.index(gid).map_or_else(Vec::new, |g| self.plus_items(g)),
             Menu::Confirm => self.confirm_items(),
             Menu::Group(gid) => self.index(gid).map_or_else(Vec::new, |g| self.group_items(g)),
@@ -526,15 +536,7 @@ impl App {
         let app = m.map_or(tr!("menu.this-application"), |m| stem(&m.exe));
         let wins = self.chosen(w);
         let n = wins.len();
-        // Windows of two desktops cannot share a frame: only the groups shown here are on offer.
-        let others = |id: Id| -> Vec<Item> {
-            let to = |o: usize| {
-                let gr = &self.groups[o];
-                let to = GroupRef { key: gr.key, name: gr.name.clone() };
-                Item::Do(Choice::Run(Call::with(id, Arg::Group(to))), escaped(&self.label(o)))
-            };
-            (0..self.groups.len()).filter(|&o| o != g && self.same_space(o, g)).map(to).collect()
-        };
+        let others = |id: Id| self.other_groups(g, id);
         let mut moves = others(Id::TabsToGroup);
         if !moves.is_empty() {
             moves.push(Item::Line);
@@ -565,6 +567,9 @@ impl App {
         let panes = self.pane_items(g, w, n);
         if !panes.is_empty() {
             items.push(sub(tr!("menu.split"), panes));
+        }
+        if !pinned {
+            items.push(sub(tr!("menu.stack"), self.stacking_items(g, w, &wins)));
         }
         items.extend([
             sub(tr!("look.color"), colors),
@@ -626,6 +631,82 @@ impl App {
         items
     }
 
+    /// A command for each group where tabs of this one can go. Windows of two desktops cannot share a frame: only the groups
+    /// shown here are on offer.
+    fn other_groups(&self, g: usize, id: Id) -> Vec<Item> {
+        let to = |o: usize| {
+            let gr = &self.groups[o];
+            let to = GroupRef { key: gr.key, name: gr.name.clone() };
+            Item::Do(Choice::Run(Call::with(id, Arg::Group(to))), escaped(&self.label(o)))
+        };
+        (0..self.groups.len()).filter(|&o| o != g && self.same_space(o, g)).map(to).collect()
+    }
+
+    /// The stacks where these tabs can go, from the menu of one of them.
+    fn stacking_items(&self, g: usize, w: Win, wins: &[Win]) -> Vec<Item> {
+        let run = |id: Id, text: &str| Item::Do(Choice::Run(id.into()), text.to_owned());
+        let tabs = &self.groups[g].tabs;
+        let mut items = vec![run(Id::StackTabs, &ui_trn!("menu.stack.new", wins.len()))];
+        let all_in = |id: u32| wins.iter().all(|w| tabs.stack_of(*w).is_some_and(|s| s.id == id));
+        let mut to: Vec<Item> = tabs
+            .stacks()
+            .iter()
+            .filter(|s| !all_in(s.id))
+            .map(|s| {
+                Item::Do(Choice::ToStack(s.id), ui_tr!("menu.stack.into", stack = escaped(&self.stack_label(g, s))))
+            })
+            .collect();
+        if wins.iter().any(|w| tabs.stack_of(*w).is_some()) {
+            to.push(run(Id::LeaveStack, &ui_trn!("menu.stack.leave", wins.len())));
+        }
+        if !to.is_empty() {
+            items.push(Item::Line);
+            items.append(&mut to);
+        }
+        if !tabs.stacks().is_empty() {
+            items.extend([
+                Item::Line,
+                run(Id::FoldStacks, Id::FoldStacks.get().title()),
+                run(Id::UnfoldStacks, Id::UnfoldStacks.get().title()),
+            ]);
+        }
+        if let Some(s) = tabs.stack_of(w) {
+            let name = escaped(&self.stack_label(g, s));
+            items.extend([Item::Line, sub(&ui_tr!("menu.stack.this", stack = name), self.stack_items(g, s.id))]);
+        }
+        items
+    }
+
+    /// What can be done to a whole stack.
+    fn stack_items(&self, g: usize, id: u32) -> Vec<Item> {
+        let run = |id: Id, text: &str| Item::Do(Choice::Run(id.into()), text.to_owned());
+        let tabs = &self.groups[g].tabs;
+        let Some(s) = tabs.stack(id) else { return Vec::new() };
+        let members = tabs.members(id);
+        let mut moves = self.other_groups(g, Id::StackToGroup);
+        if self.can_split_stack(g, members[0]) {
+            if !moves.is_empty() {
+                moves.push(Item::Line);
+            }
+            moves.push(run(Id::StackToNewGroup, tr!("menu.move.new-group")));
+        }
+        let mut items = vec![
+            run(Id::FoldStack, if s.folded { tr!("menu.stack.unfold") } else { tr!("menu.stack.fold") }),
+            run(Id::RenameStack, if s.name.is_empty() { tr!("menu.stack.name") } else { tr!("menu.stack.rename") }),
+            sub(tr!("look.color"), tints(s.tint, TintTarget::Stack)),
+            run(Id::SelectStack, tr!("menu.stack.select")),
+        ];
+        if !moves.is_empty() {
+            items.push(sub(tr!("menu.stack.move"), moves));
+        }
+        items.extend([
+            Item::Line,
+            run(Id::Unstack, tr!("menu.stack.undo")),
+            run(Id::CloseStack, &ui_trn!("menu.stack.close", members.len())),
+        ]);
+        items
+    }
+
     /// Tabs shown together: this one with others, the chosen ones, or changes of the present layout.
     fn pane_items(&self, g: usize, w: Win, n: usize) -> Vec<Item> {
         let run = |id: Id, text: &str| Item::Do(Choice::Run(id.into()), text.to_owned());
@@ -654,6 +735,11 @@ impl App {
                 Item::Do(Choice::Run(Call::with(Id::AddPane, Arg::Place(i as u8 + 1))), escaped(&called(o)))
             })
             .collect::<Vec<Item>>()
+        };
+        let sides = |id: Id| {
+            let one =
+                |e: Edge| Item::Do(with_word(id, e.word()), text::text(&format!("choice.side.{}", e.word())).into());
+            Edge::ALL.map(one).to_vec()
         };
         let Some(s) = &gr.split else {
             let mut items =
@@ -696,9 +782,13 @@ impl App {
         if !more.is_empty() && gr.shows(w) {
             items.push(sub(tr!("menu.split.show-beside"), more));
         }
+        if self.candidate(g).is_some() {
+            items.push(sub(tr!("menu.split.divide"), sides(Id::SplitPane)));
+        }
         items.extend([
             Item::Line,
             run(Id::SwapPanes, tr!("menu.split.swap")),
+            sub(tr!("menu.split.move"), sides(Id::MovePane)),
             run(Id::EqualPanes, tr!("menu.split.equal")),
             run(Id::RotatePanes, if s.axis() == Axis::Row { tr!("menu.split.down") } else { tr!("menu.split.across") }),
             Item::Option(Choice::Run(Id::ExpandPane.into()), tr!("menu.split.expand").into(), s.is_expanded()),
@@ -729,10 +819,19 @@ impl App {
     fn list_items(&self, g: usize) -> Vec<Item> {
         let gr = &self.groups[g];
         let title = |w: Win| self.reg.get(w).map_or_else(String::new, |m| escaped(&shortened(m.called())));
-        let item = |&w: &Win| Item::Option(Choice::Select(w), title(w), w == gr.tabs.active());
-        let mut items: Vec<Item> = gr.tabs.items().iter().map(item).collect();
-        if (1..items.len()).contains(&gr.tabs.pinned()) {
-            items.insert(gr.tabs.pinned(), Item::Line);
+        let mut items: Vec<Item> = Vec::new();
+        let mut last = None;
+        for (i, &w) in gr.tabs.items().iter().enumerate() {
+            let stack = gr.tabs.stack_of(w);
+            let id = stack.map(|s| s.id);
+            if i > 0 && (i == gr.tabs.pinned() || id != last) {
+                items.push(Item::Line);
+            }
+            if id != last {
+                items.extend(stack.map(|s| Item::Say(escaped(&self.stack_label(g, s)))));
+            }
+            items.push(Item::Option(Choice::Select(w), title(w), w == gr.tabs.active()));
+            last = id;
         }
         items
     }
@@ -775,6 +874,10 @@ impl App {
     fn chosen_in_menu(&mut self, menu: Menu, choice: Option<Choice>) -> Option<Menu> {
         let tab = match menu {
             Menu::Tab(gid, w) | Menu::TabKeys(gid, w) | Menu::Mission(gid, w) => self.index(gid).map(|g| (g, gid, w)),
+            Menu::Stack(gid, id) => self.index(gid).and_then(|g| {
+                let w = self.groups[g].tabs.members(id).first();
+                w.map(|&w| (g, gid, w))
+            }),
             Menu::Tabs(gid) | Menu::Plus(gid) | Menu::Group(gid) => {
                 self.index(gid).map(|g| (g, gid, self.groups[g].tabs.active()))
             }
@@ -795,6 +898,7 @@ impl App {
                 // What the notification area offers is about the group in front, as with the keyboard.
                 let ctx = if tab.is_some() { ctx } else { self.context() };
                 let ran = self.run(&call, &ctx, Source::Menu);
+                self.name_new_stack(call.id, &ctx, &ran);
                 return self.after(ran);
             }
             (Some(Choice::GridPanes), Some((g, ..))) => {
@@ -819,6 +923,12 @@ impl App {
             }
             (Some(Choice::OwnTitle), Some((_, _, w))) => self.name_tab(w, ""),
             (Some(Choice::Tint(TintTarget::Tabs, t)), Some(_)) => self.tint_tabs(&chosen, t),
+            (Some(Choice::Tint(TintTarget::Stack, t)), Some((g, _, w))) => {
+                if let Some(id) = self.groups[g].tabs.stack_of(w).map(|s| s.id) {
+                    self.tint_stack(g, id, t);
+                }
+            }
+            (Some(Choice::ToStack(id)), Some((g, ..))) => self.change_stacks(g, |tabs| _ = tabs.put_in(&chosen, id)),
             (Some(Choice::Tint(TintTarget::Group, t)), Some((g, ..))) => self.change_look(g, |l| l.tint = t),
             (Some(Choice::Tint(TintTarget::Application, t)), Some((_, _, w))) => {
                 if let Some(exe) = self.reg.get(w).map(|m| m.exe.clone()) {

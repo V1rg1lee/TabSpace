@@ -161,10 +161,14 @@ menu.split.across = साथ-साथ
 menu.split.across-with = इसके साथ दिखाएँ
 # Show one tab at a time
 menu.split.close = एक बार में एक टैब दिखाएँ
+# Divide the pane in use
+menu.split.divide = इस्तेमाल हो रहे फलक को बाँटें
 # One above the other
 menu.split.down = ऊपर-नीचे
 # Same size for all
 menu.split.equal = सभी का आकार बराबर करें
+# Move the pane in use
+menu.split.move = इस्तेमाल हो रहे फलक को खिसकाएँ
 # Expand the pane in use
 menu.split.expand = सक्रिय फलक बड़ा करें
 # Hide this pane
@@ -185,6 +189,35 @@ menu.split.these-down[one] = {n} टैब ऊपर-नीचे दिखा�
 menu.split.these-down[other] = {n} टैब ऊपर-नीचे दिखाएँ
 # With {tab}:
 menu.split.with = {tab} के साथ:
+# Stack of tabs
+menu.stack = टैब का स्टैक
+# New stack with these {n} tabs
+menu.stack.new[one] = इस {n} टैब से नया स्टैक
+menu.stack.new[other] = इन {n} टैब से नया स्टैक
+# Put into “{stack}”
+menu.stack.into = “{stack}” में डालें
+# Take out of their stack
+menu.stack.leave[one] = स्टैक से निकालें
+menu.stack.leave[other] = स्टैक से निकालें
+# The whole stack “{stack}”
+menu.stack.this = पूरा स्टैक “{stack}”
+# Fold this stack
+menu.stack.fold = यह स्टैक समेटें
+# Unfold this stack
+menu.stack.unfold = यह स्टैक फैलाएँ
+# Name this stack…
+menu.stack.name = इस स्टैक को नाम दें…
+# Rename this stack…
+menu.stack.rename = इस स्टैक का नाम बदलें…
+# Select its tabs
+menu.stack.select = इसके टैब चुनें
+# Move this stack to
+menu.stack.move = इस स्टैक को यहाँ ले जाएँ
+# Undo this stack, keep its tabs
+menu.stack.undo = स्टैक हटाएँ, उसके टैब रखें
+# Close its {n} windows
+menu.stack.close[one] = इसकी {n} विंडो बंद करें
+menu.stack.close[other] = इसकी {n} विंडो बंद करें
 # Start with Windows
 menu.startup = Windows के साथ शुरू करें
 # Start with Windows: turned off in the settings of Windows
@@ -423,6 +456,90 @@ command.tabs.close-others.title = बाकी टैब बंद करें
 command.tabs.close-others.about = पिन किए गए टैब छोड़कर समूह की बाकी सभी विंडो को बंद करने का अनुरोध भेजें।
 # exit only
 command.tabs.close-others.words = बाहर निकलें सिर्फ़
+# Make a stack of tabs
+command.stacks.create.title = टैब का स्टैक बनाएँ
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = चुने गए टैब, या मौजूदा टैब, को टैब बार में एक नाम के नीचे रखता है।
+# stack bundle collect collapse
+command.stacks.create.words = स्टैक इकट्ठा जोड़ें समेटें
+# Select the tabs of the stack
+command.stacks.select.title = स्टैक के टैब चुनें
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = कई टैब पर काम करने वाले कमांड के लिए इस स्टैक के सभी टैब चुनता है।
+# stack choose all
+command.stacks.select.words = स्टैक चुनें सभी
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = स्टैक समेटें या फैलाएँ
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = समेटा हुआ स्टैक केवल अपना नाम और स्क्रीन पर दिख रहे टैब दिखाता है।
+# stack collapse expand hide
+command.stacks.toggle-folded.words = स्टैक समेटें फैलाएँ छिपाएँ
+# Fold every stack
+command.stacks.fold-all.title = सभी स्टैक समेटें
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = इस समूह के सभी स्टैक समेटता है।
+# stacks collapse
+command.stacks.fold-all.words = स्टैक समेटें
+# Unfold every stack
+command.stacks.unfold-all.title = सभी स्टैक फैलाएँ
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = इस समूह के सभी टैब दिखाता है।
+# stacks expand
+command.stacks.unfold-all.words = स्टैक फैलाएँ
+# Rename the stack
+command.stacks.rename.title = स्टैक का नाम बदलें
+# Types its name in the tab bar.
+command.stacks.rename.about = नाम सीधे टैब बार में लिखा जाता है।
+# stack name title
+command.stacks.rename.words = स्टैक नाम शीर्षक
+# Color the stack
+command.stacks.color.title = स्टैक को रंग दें
+# Gives a color to this stack.
+command.stacks.color.about = इस स्टैक को एक रंग देता है।
+# stack tint
+command.stacks.color.words = स्टैक रंग
+# Take the tab out of its stack
+command.stacks.remove-tab.title = टैब को उसके स्टैक से निकालें
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = टैब समूह में ही, स्टैक के बगल में रहता है।
+# stack leave remove
+command.stacks.remove-tab.words = स्टैक छोड़ें हटाएँ
+# Move the stack right
+command.stacks.move-right.title = स्टैक को दाईं ओर ले जाएँ
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = पूरे स्टैक को उसके बगल वाले के पार ले जाता है।
+# stack order down
+command.stacks.move-right.words = स्टैक क्रम नीचे
+# Move the stack left
+command.stacks.move-left.title = स्टैक को बाईं ओर ले जाएँ
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = पूरे स्टैक को उसके बगल वाले के पार ले जाता है।
+# stack order up
+command.stacks.move-left.words = स्टैक क्रम ऊपर
+# Move the stack to another group
+command.stacks.move-to-group.title = स्टैक को दूसरे समूह में ले जाएँ
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = उसका नाम, रंग और टैब का क्रम बना रहता है।
+# stack send
+command.stacks.move-to-group.words = स्टैक भेजें
+# New group with the stack
+command.stacks.new-group.title = स्टैक से नया समूह
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = स्टैक को उसके सभी टैब के साथ इस समूह से बाहर निकालता है।
+# stack split extract
+command.stacks.new-group.words = स्टैक अलग निकालें
+# Undo the stack
+command.stacks.dissolve.title = स्टैक हटाएँ
+# Its tabs stay in the group.
+command.stacks.dissolve.about = उसके टैब समूह में ही रहते हैं।
+# stack ungroup remove
+command.stacks.dissolve.words = स्टैक समूह हटाएँ
+# Close the windows of the stack
+command.stacks.close.title = स्टैक की विंडो बंद करें
+# Each application is asked as by its own close button.
+command.stacks.close.about = हर ऐप से बंद होने को कहा जाता है, जैसे उसके अपने बंद करने वाले बटन से।
+# stack quit
+command.stacks.close.words = स्टैक बाहर निकलें
 # New group
 command.groups.new.title = नया समूह
 # Opens the list of the windows that can be put together.
@@ -561,6 +678,24 @@ command.layout.close-split.title = एक बार में एक टैब �
 command.layout.close-split.about = विभाजित दृश्य बंद करें। सभी टैब समूह में रहेंगे।
 # split view pane end single unsplit
 command.layout.close-split.words = विभाजित दृश्य फलक समाप्त एकल जोड़ें
+# Divide the pane in use
+command.layout.split-pane.title = इस्तेमाल हो रहे फलक को बाँटें
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = सबसे हाल में इस्तेमाल हुआ छिपा टैब इस ओर का आधा हिस्सा लेता है।
+# split view nested inside half tile
+command.layout.split-pane.words = विभाजित दृश्य भीतर अंदर आधा टाइल
+# Go to the pane on a side
+command.layout.focus-pane.title = किसी ओर के फलक पर जाएँ
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = कीबोर्ड इस दिशा में सबसे पास के दिख रहे टैब को देता है।
+# split view direction switch
+command.layout.focus-pane.words = विभाजित दृश्य दिशा बदलें
+# Move the pane in use
+command.layout.move-pane.title = इस्तेमाल हो रहे फलक को खिसकाएँ
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = यह इस ओर के पड़ोसी से जगह बदलता है, या समूह के उस किनारे पर चला जाता है।
+# split view swap direction arrange
+command.layout.move-pane.words = विभाजित दृश्य अदला-बदली दिशा जमाएँ
 # Swap the panes
 command.layout.swap-panes.title = फलकों की जगह आपस में बदलें
 # The pane in use changes places with the next one.
@@ -1307,6 +1442,23 @@ tabs.spoken.chosen[one] = {n} टैब चुना गया
 tabs.spoken.chosen[other] = {n} टैब चुने गए
 # pinned
 tabs.spoken.pinned = पिन किया गया
+# in the stack {stack}
+stacks.spoken = {stack} स्टैक में
+# in the folded stack {stack}
+stacks.spoken.folded = समेटे हुए {stack} स्टैक में
+# Stack of {n} tabs
+stacks.of[one] = {n} टैब का स्टैक
+stacks.of[other] = {n} टैब का स्टैक
+# This group has no stack.
+stacks.none = इस समूह में कोई स्टैक नहीं है।
+# This tab is in no stack.
+stacks.not-in-one = यह टैब किसी स्टैक में नहीं है।
+# A pinned tab cannot be in a stack.
+stacks.pinned = पिन किया हुआ टैब स्टैक में नहीं हो सकता।
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = नए समूह के लिए कम से कम दो टैब चाहिए, और यहाँ भी कुछ टैब रहने चाहिए।
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = पहले Mission Control बंद करें: स्टैक का नाम टैब बार में लिखा जाता है।
 
 # Groups of tabs.
 # The group is already there.
@@ -1315,6 +1467,10 @@ groups.already-there = समूह पहले से वहाँ है।
 groups.applications-and-more = {applications} और {count} अन्य
 # The tabs of this group do not hide.
 groups.bar-not-hidden = इस समूह के टैब अपने आप नहीं छिपते।
+# Release files on the tab of a folder
+groups.folder-drops = फ़ाइलें फ़ोल्डर के टैब पर छोड़ें
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows उन्हें उस फ़ोल्डर में कॉपी करता या ले जाता है जो यह File Explorer विंडो दिखा रही है, और अपने सामान्य सवाल पूछता है। क्या होगा, यह छोड़ने से पहले स्क्रीन पर लिखा रहता है।
 # This group is gone.
 groups.gone = यह समूह अब नहीं है।
 # This group is still moving.
@@ -1381,14 +1537,22 @@ panes.at-most = एक समूह में एक साथ अधिकत�
 panes.between = एक समूह में एक साथ 2 से {most} टैब दिख सकते हैं।
 # The group is busy: try again in a moment.
 panes.busy = समूह व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।
-# Show at the bottom
-panes.drop.bottom = नीचे दिखाएँ
-# Show on the left
-panes.drop.left = बाईं ओर दिखाएँ
-# Show on the right
-panes.drop.right = दाईं ओर दिखाएँ
-# Show on top
-panes.drop.top = ऊपर दिखाएँ
+# Show above this pane
+panes.drop.above-pane = इस फलक के ऊपर दिखाएँ
+# Show below this pane
+panes.drop.below-pane = इस फलक के नीचे दिखाएँ
+# Show at the bottom of the group
+panes.drop.bottom = समूह के निचले हिस्से में दिखाएँ
+# Show on the left of the group
+panes.drop.left = समूह के बाएँ हिस्से में दिखाएँ
+# Show on the left of this pane
+panes.drop.left-of-pane = इस फलक के बाईं ओर दिखाएँ
+# Show on the right of the group
+panes.drop.right = समूह के दाएँ हिस्से में दिखाएँ
+# Show on the right of this pane
+panes.drop.right-of-pane = इस फलक के दाईं ओर दिखाएँ
+# Show at the top of the group
+panes.drop.top = समूह के ऊपरी हिस्से में दिखाएँ
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = {name} का आकार तय है, इसलिए इसे दूसरे टैब के साथ नहीं दिखा सकते।
 # {name} does not respond.
@@ -1399,6 +1563,8 @@ panes.no-other = इसके साथ कोई और टैब नहीं 
 panes.no-room = {applications} के लिए पर्याप्त जगह नहीं है। कुल {width} × {height} पिक्सेल चाहिए, लेकिन स्क्रीन का आकार {screen_width} × {screen_height} है।
 # This tab is not visible.
 panes.not-visible = यह टैब दिख नहीं रहा है।
+# There is no pane on that side.
+panes.none-there = उस ओर कोई फलक नहीं है।
 # This group shows one tab at a time.
 panes.one-tab = इस समूह में एक बार में एक टैब दिखता है।
 # This group has only one tab.
@@ -1407,6 +1573,8 @@ panes.only-one-tab = इस समूह में सिर्फ़ एक ट
 panes.spoken.column = {count} टैब ऊपर-नीचे, फलक {place}
 # split view expanded
 panes.spoken.expanded = विभाजित दृश्य में फलक बड़ा किया गया
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = {count} टैब एक साथ दिख रहे हैं, फलक {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = {count} टैब साथ-साथ, फलक {place}
 # This tab is visible already.
@@ -1417,6 +1585,8 @@ panes.visible-already = यह टैब पहले से दिख रहा
 drag.after = {tab} के बाद
 # Into {group}, {place}
 drag.into = {group} समूह में, {place}
+# Into the stack {stack}
+drag.into-stack = {stack} स्टैक में
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[one] = {n} टैब {space} में ले जाएँ
@@ -1433,6 +1603,12 @@ drag.new-group-with = {window} के साथ नया समूह बना
 drag.separate-window = अलग विंडो
 # The whole group
 drag.whole-group = पूरा समूह
+# Copy to {folder}
+drop.copy = {folder} में कॉपी करें
+# Move to {folder}
+drop.move = {folder} में ले जाएँ
+# Put in {folder}
+drop.other = {folder} में डालें
 
 # Closing several windows.
 # Close {n} window
@@ -1871,6 +2047,10 @@ workspaces.space.unnamed = बिना नाम का स्पेस
 workspaces.split.column = विभाजित दृश्य: {count} टैब ऊपर-नीचे।
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = विभाजित दृश्य: {all} में से {count} टैब ऊपर-नीचे। बाकी नहीं मिले।
+# Split view: {count} tabs together.
+workspaces.split.mixed = विभाजित दृश्य: {count} टैब एक साथ।
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = विभाजित दृश्य: {all} के बजाय {count} टैब एक साथ। बाकी मौजूद नहीं हैं।
 # Split view: {count} tabs side by side.
 workspaces.split.row = विभाजित दृश्य: {count} टैब साथ-साथ।
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1971,12 +2151,62 @@ rules.action.group = समूह में जोड़ें
 rules.action.ignore = इस ऐप पर कभी कोई नियम लागू न करें
 # Wins over the other rules.
 rules.action.ignore.detail = बाकी नियमों से पहले लागू होता है।
+# matching
+rules.all-applications = किसी भी ऐप
+# {one} and {next}
+rules.and = {one} और {next}
+# Any application
+rules.any-application = कोई भी ऐप
+# The conditions alone choose the windows.
+rules.any-application.detail = विंडो केवल शर्तों से चुनी जाती हैं।
+# Apply to these windows
+rules.apply-now = इन विंडो पर लागू करें
 # Apply before the previous one
 rules.before = पिछले नियम से पहले लागू करें
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace इसे समूह में नहीं रख सकता: इसे बाहर रखा गया है या यह व्यवस्थापक के रूप में चल रही है।
 # Enter or click to choose another application
 rules.choose-application = दूसरा ऐप चुनने के लिए Enter दबाएँ या क्लिक करें
 # Class {name}
 rules.class = क्लास {name}
+# Look at
+rules.condition.about = क्या जाँचें
+# Add a condition…
+rules.condition.add = शर्त जोड़ें…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = शीर्षक, प्रोग्राम, क्लास या विंडो के प्रकार के बारे में
+# Edit a condition
+rules.condition.edit = शर्त बदलें
+# It is
+rules.condition.kind = यह है
+# New condition
+rules.condition.new = नई शर्त
+# When this is not so
+rules.condition.not = जब ऐसा न हो
+# Remove this condition
+rules.condition.remove = यह शर्त हटाएँ
+# Keep this condition
+rules.condition.save = यह शर्त रखें
+# Say which windows.
+rules.condition.say = बताएँ कि कौन-सी विंडो।
+# It
+rules.condition.test = शर्त
+# Contains this text
+rules.condition.test.contains = इसमें यह टेक्स्ट है
+# Ends with this text
+rules.condition.test.ends = इस टेक्स्ट पर खत्म होता है
+# Is exactly this text
+rules.condition.test.is = ठीक यही टेक्स्ट है
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = इस टेक्स्ट जैसा है, जहाँ * का मतलब कुछ भी और ? का मतलब एक वर्ण है
+# Starts with this text
+rules.condition.test.starts = इस टेक्स्ट से शुरू होता है
+# No text yet
+rules.condition.text = अभी कोई टेक्स्ट नहीं
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = लिखने के लिए Enter दबाएँ या क्लिक करें। बड़े-छोटे अक्षरों से फ़र्क नहीं पड़ता।
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = शीर्षकों की तुलना की जाती है और उन्हें भुला दिया जाता है। केवल ऊपर का टेक्स्ट नियमों की फ़ाइल में रखा जाता है।
 # Create this Space if it is missing
 rules.create-space = यह स्पेस न हो तो बनाएँ
 # Delete
@@ -1987,20 +2217,57 @@ rules.detail = अभी खुली विंडो पर नियम सि
 rules.edit = नियम बदलें
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = पहला मेल खाने वाला नियम लागू होता है। ऐप को बाहर रखने वाले नियम को हमेशा प्राथमिकता मिलती है।
+# And {n} more windows
+rules.fits-more[one] = और {n} विंडो
+rules.fits-more[other] = और {n} विंडो
+# None. Open one to try.
+rules.fits-none = कोई नहीं। आज़माने के लिए एक विंडो खोलें।
+# Open windows it is about
+rules.fits-now = इससे जुड़ी खुली विंडो
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = इसका आकार नहीं बदला जा सकता: केवल ऐसी विंडो के लिए बना नियम इसे लेता है।
 # Name of the group
 rules.group-name = समूह का नाम
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = बदलने के लिए Enter दबाएँ या क्लिक करें। दूसरी विंडो खुलते ही समूह बनेगा।
+# In a stack of this group
+rules.in-stack = इस समूह के किसी स्टैक में
+# The stack is made when it is missing.
+rules.in-stack.detail = स्टैक न होने पर बना दिया जाता है।
+# A rule says to never touch it.
+rules.is-ignored = एक नियम कहता है कि इसे कभी न छुआ जाए।
+# Window that cannot be resized
+rules.kind.fixed = ऐसी विंडो जिसका आकार नहीं बदला जा सकता
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = इस शर्त के बिना नियम ऐसी विंडो को नहीं छूते।
+# Folder in Explorer
+rules.kind.folder = Explorer में फ़ोल्डर
+# Application installed as a package, as from the Store
+rules.kind.package = पैकेज के रूप में इंस्टॉल किया गया ऐप, जैसे Store से
+# Terminal
+rules.kind.terminal = टर्मिनल
+# Site opened as an application
+rules.kind.web = ऐप के रूप में खोली गई साइट
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = ये नियम TabSpace के नए संस्करण में सहेजे गए हैं। इन्हें वैसे ही रखा गया है।
 # The rule above wins for the same windows.
 rules.loses-above = इन्हीं विंडो पर ऊपर वाले नियम को प्राथमिकता मिलती है।
 # The rule below wins for the same windows.
 rules.loses-below = इन्हीं विंडो पर नीचे वाले नियम को प्राथमिकता मिलती है।
+# All these conditions must hold
+rules.match.all = ये सभी शर्तें पूरी होनी चाहिए
+# One of these conditions is enough
+rules.match.any = इनमें से एक शर्त काफ़ी है
+# Without an application, a rule needs a condition.
+rules.needs-condition = ऐप न चुना हो तो नियम को एक शर्त चाहिए।
 # New rule
 rules.new = नया नियम
 # New rule…
 rules.new-dots = नया नियम…
+# My group
+rules.new-group = मेरा समूह
+# No rule is about it.
+rules.no-rule = इसके बारे में कोई नियम नहीं है।
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = अभी “{space}” स्पेस नहीं है। विंडो जहाँ खुलेंगी वहीं रहेंगी।
 # There is no rule: TabSpace never groups a window by itself.
@@ -2011,6 +2278,8 @@ rules.none-active = कोई नियम सक्रिय नहीं ह�
 rules.none.note = नियम से किसी ऐप की नई विंडो को तय नाम वाले समूह में जोड़ सकते हैं, किसी स्पेस में खोल सकते हैं या उस ऐप को बाकी सभी नियमों से बाहर रख सकते हैं। फ़ुल स्क्रीन विंडो और डायलॉग बॉक्स पर नियम लागू नहीं होते।
 # The rules could not be saved.
 rules.not-saved = नियम सहेजे नहीं जा सके।
+# No open window is waiting for a rule.
+rules.nothing-to-do = कोई खुली विंडो नियम का इंतज़ार नहीं कर रही है।
 # On
 rules.on = चालू
 # On the Space
@@ -2019,6 +2288,8 @@ rules.on-space = इस स्पेस में
 rules.only-class = सिर्फ़ इस तरह की विंडो के लिए
 # Open it first if it is not in the list.
 rules.open-first = अगर ऐप सूची में नहीं है, तो पहले उसे खोलें।
+# {one} or {next}
+rules.or = {one} या {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = TabSpace फिर शुरू होने तक सभी नियम रोकें
 # Placed by the rule “{name}”
@@ -2035,12 +2306,60 @@ rules.sentence.alone-on = {application} की नई विंडो “{space}
 rules.sentence.group = {application} की नई विंडो “{group}” समूह में जुड़ती हैं
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = {application} की नई विंडो “{space}” स्पेस के “{group}” समूह में जुड़ती हैं
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, यदि {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = {application} की विंडो पर नियम लागू नहीं होते
+# Matching windows are left alone
+rules.sentence.ignore-all = मेल खाने वाली विंडो पर नियम लागू नहीं होते
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, “{stack}” स्टैक में
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = स्टैक का नाम बदलने के लिए Enter दबाएँ या क्लिक करें।
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = आपने इसे समूह से निकाला था: नियम इसे नहीं छूते।
+# It stays in “{group}”.
+rules.stays-in = यह “{group}” में रहती है।
+# the identifier of the application
+rules.subject.application = ऐप का पहचानकर्ता
+# the class of the window
+rules.subject.class = विंडो का क्लास
+# the kind of window
+rules.subject.kind = विंडो का प्रकार
+# the program
+rules.subject.program = प्रोग्राम
+# the title
+rules.subject.title = शीर्षक
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} में “{text}” नहीं है
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} “{text}” पर खत्म नहीं होता
+# {subject} is not “{text}”
+rules.test-not.is = {subject} “{text}” नहीं है
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} “{text}” जैसा नहीं है
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} “{text}” से शुरू नहीं होता
+# {subject} contains “{text}”
+rules.test.contains = {subject} में “{text}” है
+# {subject} ends with “{text}”
+rules.test.ends = {subject} “{text}” पर खत्म होता है
+# {subject} is “{text}”
+rules.test.is = {subject} “{text}” है
+# {subject} looks like “{text}”
+rules.test.like = {subject} “{text}” जैसा है
+# {subject} starts with “{text}”
+rules.test.starts = {subject} “{text}” से शुरू होता है
 # Then
 rules.then = तो यह करें
 # Automatic rules
 rules.title = अपने आप लागू होने वाले नियम
+# Try on the open windows…
+rules.try = खुली विंडो पर आज़माएँ…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = जब तक आप न कहें, कुछ नहीं खिसकता। समूह में मौजूद विंडो वहीं रहती हैं।
+# What the rules say
+rules.try.title = नियम क्या कहते हैं
 # When a window opens in
 rules.when = इस ऐप की विंडो खुलने पर
 # Where it opens
@@ -2087,12 +2406,28 @@ inputs.distance.long = ज़्यादा
 inputs.distance.normal = सामान्य
 # Short
 inputs.distance.short = कम
+# New gesture of several movements…
+inputs.draw = कई गतियों वाला नया जेस्चर…
+# Choose what it starts…
+inputs.draw.choose = चुनें कि यह क्या शुरू करे…
+# Such as down then right, four movements at most
+inputs.draw.detail = जैसे नीचे, फिर दाईं ओर; ज़्यादा से ज़्यादा चार गतियाँ
+# Add the movements one after the other.
+inputs.draw.empty = गतियाँ एक के बाद एक जोड़ें।
+# A gesture has four movements at most.
+inputs.draw.full = एक जेस्चर में ज़्यादा से ज़्यादा चार गतियाँ होती हैं।
+# New gesture
+inputs.draw.title = नया जेस्चर
+# Remove the last movement
+inputs.draw.undo = आखिरी गति हटाएँ
 # The window under the pointer does not scroll then.
 inputs.edges.detail = तब पॉइंटर के नीचे की विंडो स्क्रॉल नहीं होगी।
 # Edges of the screen
 inputs.edges.head = स्क्रीन के किनारे
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = पॉइंटर किनारे पर रखकर माउस का पहिया घुमाएँ
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = गति पहचानी नहीं गई: कुछ शुरू नहीं होगा।
 # Move down
 inputs.gesture.down = नीचे ले जाएँ
 # Move left
@@ -2105,12 +2440,22 @@ inputs.gesture.up = ऊपर ले जाएँ
 inputs.gestures.choose-keys = दबाए रखने वाली कुंजियाँ चुनें…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = कुंजियाँ दबाए रखें, माउस हिलाएँ और कुंजियाँ छोड़ें। रद्द करने के लिए Esc दबाएँ।
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = कुंजियाँ छोड़ने से पहले कमांड का नाम दिखता है। अस्पष्ट गति से कुछ शुरू नहीं होता।
 # Gestures
 inputs.gestures.head = जेस्चर
 # Keys to hold
 inputs.gestures.keys = दबाए रखने वाली कुंजियाँ
 # Length of the movement:
 inputs.gestures.length = माउस कितनी दूर ले जाएँ:
+# How straight each movement must be:
+inputs.gestures.straight = हर गति कितनी सीधी होनी चाहिए:
+# Time left to finish it:
+inputs.gestures.time = पूरा करने का समय:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = कुंजियाँ दबाए रखने पर माउस से जेस्चर बनता है
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = बाएँ, दाएँ, ऊपर, नीचे या एक के बाद एक कई: हर एक आपका चुना हुआ कमांड शुरू करता है।
 # Nothing
 inputs.hold.nothing = कुछ नहीं
 # Keys to hold:
@@ -2145,6 +2490,18 @@ inputs.screens.note = जहाँ दो स्क्रीन मिलती 
 inputs.starts-nothing = कुछ नहीं
 # Starts nothing.
 inputs.starts-nothing-detail = कोई कमांड नहीं चलती।
+# Roughly
+inputs.straight.loose = लगभग
+# Normal
+inputs.straight.normal = सामान्य
+# Very straight
+inputs.straight.strict = बहुत सीधी
+# Long
+inputs.time.long = लंबा
+# Normal
+inputs.time.normal = सामान्य
+# Short
+inputs.time.short = छोटा
 # Corners, edges and gestures
 inputs.title = कोने, किनारे और जेस्चर
 # Bottom edge, wheel down

@@ -142,6 +142,8 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | Bar on the side of a full-screen application or a game | **not verified** |
 | Always on top, given back at the end, after a crash too | verified with test windows |
 | Application opened from `+` | verified with test programs, one that shows its only window again included. A real application, or one of the Store: **not verified** |
+| Files released on the tab of a folder | moved, copied with `Ctrl`, several at once, refused question, missing folder: verified with real files and the folders of Windows, for test windows that stand for a folder (`folder-tabs`, and `folder-many` for 1,500 files copied in the background). Between two windows of the **File Explorer** of Windows 11, by a temporary scenario that is not in the series: one file moved, one copied with `Ctrl`, 39 at once, and two tabs in the same window, of which only the one on top gets the files. **A network drive, a protected folder, the right button, files that come from a browser, an archive or a mail program: not verified** |
+| Stacks of tabs | made, folded, named, moved, remembered, after a crash: verified with test windows (`stacks`, `stacks-back`, `stacks-split`, `together`). Real applications in daily use: **not verified** |
 | File carried over a tab | verified with a test program that carries a file as the Explorer does. The Explorer itself, a browser, a mail program: **not verified** |
 | File carried from or to a program started as administrator | does not work, by a rule of Windows |
 | Start with Windows | the value in the registry is verified, in a place of its own for tests. A real start of Windows: **not verified** |
