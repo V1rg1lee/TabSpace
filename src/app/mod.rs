@@ -407,6 +407,8 @@ struct Group {
     unzooming: Option<Win>,
     /// Realignment in progress: the frame is the authority and the positions read are temporary.
     settling: bool,
+    /// The screens changed, and Windows is still moving windows: the group waits, then goes where its active window is.
+    adapting: bool,
     activation: Option<placement::Activation>,
     zoom_focus: Option<placement::ZoomFocus>,
     minimized: bool,

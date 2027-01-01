@@ -306,6 +306,7 @@ impl App {
             maximized,
             unzooming: None,
             settling: false,
+            adapting: false,
             activation: None,
             zoom_focus: None,
             minimized: false,

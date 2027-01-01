@@ -125,7 +125,7 @@ impl App {
     /// custom snap may have been applied since the tab was selected.
     fn activation_owns_frame(&mut self, g: usize, v: Rect) -> bool {
         let gr = &self.groups[g];
-        let Some(a) = gr.activation else { return false };
+        let Some(a) = gr.activation.filter(|_| !gr.adapting) else { return false };
         let active = gr.tabs.active();
         if a.since.elapsed() >= STALE * 2
             || active != a.win
@@ -540,7 +540,7 @@ impl App {
 
     /// End of a movement: maximizing, room for the bar, alignment.
     pub(super) fn settle(&mut self, g: usize) {
-        if self.groups[g].away {
+        if self.groups[g].away || self.groups[g].adapting {
             return;
         }
         if self.groups[g].landing.is_some() {
@@ -569,8 +569,9 @@ impl App {
             return self.arm(g, Timer::Verify, SETTLE_MS);
         }
         let snapped = active.arranged();
-        if snapped && win::windows_key_down() {
-            // Win+← then ↑: moving the window between two keys would make Windows lose track.
+        if !active.zoomed() && win::windows_key_down() {
+            // Win+← then ↑: moving the window between two keys would make Windows lose track. Not only once snapped: for
+            // Win+← then →, Windows frees the window first, and moves it a few milliseconds later.
             return self.arm(g, Timer::Settle, SETTLE_MS);
         }
         let Some(v) = active.visible_rect() else { return };
@@ -645,6 +646,10 @@ impl App {
         gr.settling = false;
         if gr.minimized {
             return self.finish_minimizing(g);
+        }
+        // Checked now, the windows would be sent back to where they were before the screens changed.
+        if gr.adapting {
+            return;
         }
         if gr.away {
             return;
@@ -794,15 +799,19 @@ impl App {
             // Windows is repositioning the windows independently. A recent tab
             // activation must not put the active window back on the old screen.
             self.groups[g].activation = None;
+            self.groups[g].adapting = true;
             self.arm(g, Timer::Display, DISPLAY_MS);
         }
     }
 
     /// Windows is done moving windows: the group settles on its active window.
     fn adapt_to_display(&mut self, g: usize) {
+        self.groups[g].adapting = false;
         let gr = &self.groups[g];
         let active = gr.tabs.active();
-        let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen && !gr.away) else { return };
+        let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen && !gr.away) else {
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        };
         // Windows moved each visible tab by itself: the group goes where the active one is.
         let slot = gr.slot(active);
         let v = if gr.split.is_some() { gr.frame.offset(v.l - slot.l, v.t - slot.t) } else { v };
@@ -877,7 +886,7 @@ impl App {
             x if x == Timer::Settle as usize => {
                 self.settle(g);
                 // `settle` may have nothing to decide (minimized, full screen): the others come back all the same.
-                if self.groups.get(g).is_some_and(|gr| gr.parked.is_some() && !gr.interactive) {
+                if self.groups.get(g).is_some_and(|gr| gr.parked.is_some() && !gr.interactive && !gr.adapting) {
                     self.align(g);
                 }
             }
