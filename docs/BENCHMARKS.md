@@ -703,10 +703,10 @@ the bottom edge of the active window in front, 70 lines added together, and 24 c
 | In front | Shade | Click to window in place, median | Slowest |
 |---|---|---|---|
 | one window alone | 867 | | |
-| a group of 10 windows, as usual | 3073 | 15.1 ms | 22.7 ms |
-| the same, with a single shadow | 867 | 23.1 ms | 33.4 ms |
+| a group of 10 windows, option off | 3073 | 15.1 ms | 22.7 ms |
+| the same, with a single shadow (default) | 867 | 23.1 ms | 33.4 ms |
 
-Windows draws a shadow for each window, and the inactive ones stay right behind the active one. With `one-shadow = yes`,
+Windows draws a shadow for each window, and the inactive ones stay right behind the active one. With `one-shadow = yes`, the default,
 they wait outside the screens, as they already do during a drag. The price is the time the application takes to come back.
 
 The other ways change the windows of other programs more, and were left out:

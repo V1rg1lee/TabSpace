@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
 # 用户指南
 
 本指南介绍鼠标、键盘操作和各项设置。初次使用请参阅[快速入门](QUICKSTART.md)。遇到问题时请参阅[恢复窗口](RECOVERY.md)。
@@ -117,7 +117,7 @@ TabSpace 仅在你要求时才创建、重命名或切换桌面，并且只允�
 | `close-button` | `active`、`hover`、`never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
-| `one-shadow` | `yes`, `no` | `no` |
+| `one-shadow` | `yes`, `no` | `yes` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

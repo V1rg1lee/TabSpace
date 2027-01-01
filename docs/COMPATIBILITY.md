@@ -160,9 +160,9 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | `tabspace-cli` from another session or another user | refused by the code, **not verified** |
 | Other tools that use corners or mouse gestures | **not verified** together |
 
-## A single shadow (option, off by default)
+## A single shadow
 
-The tabs that are not shown wait outside the screens all the time, not only during a drag.
+Unless it is turned off in Settings > Groups, the tabs that are not shown wait outside the screens all the time, not only during a drag.
 
 | Point | State |
 |---|---|

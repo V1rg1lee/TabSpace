@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
 # Panduan pengguna
 
 Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memulai, lihat [Panduan cepat](QUICKSTART.md). Jika terjadi masalah, lihat [Pemulihan](RECOVERY.md).
@@ -117,7 +117,7 @@ Klik kanan ikon atau edit `state\settings.txt`. TabSpace membaca berkas ini saat
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
-| `one-shadow` | `yes`, `no` | `no` |
+| `one-shadow` | `yes`, `no` | `yes` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

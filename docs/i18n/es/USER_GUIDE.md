@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
 # Guía del usuario
 
 Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para empezar, consulta [Inicio rápido](QUICKSTART.md). Si algo sale mal, ve a [Recuperación](RECOVERY.md).
@@ -117,7 +117,7 @@ Haz clic con el botón derecho en el icono o edita `state\settings.txt`. TabSpac
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
-| `one-shadow` | `yes`, `no` | `no` |
+| `one-shadow` | `yes`, `no` | `yes` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

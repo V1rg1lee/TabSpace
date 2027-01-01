@@ -252,7 +252,7 @@ impl Default for Settings {
             native_snap: true,
             maximize_new: false,
             sort_new: true,
-            one_shadow: false,
+            one_shadow: true,
             tips: Vec::new(),
             layouts: Vec::new(),
             regroup: Regroup::default(),
@@ -821,8 +821,8 @@ mod tests {
         let old = Settings::parse("theme = dark\n");
         assert!(old.sort_new, "side by side unless the user says otherwise");
         assert!(![Tip::Windows, Tip::Group, Tip::Restored].iter().any(|&t| old.has_seen(t)));
-        assert!(!old.one_shadow, "asked for, never chosen for the user");
-        let mut s = Settings { sort_new: false, one_shadow: true, ..Settings::default() };
+        assert!(old.one_shadow, "settings written before the key get the default");
+        let mut s = Settings { sort_new: false, one_shadow: false, ..Settings::default() };
         s.see(Tip::Restored);
         s.see(Tip::Restored);
         s.see(Tip::Group);
