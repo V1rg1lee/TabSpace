@@ -6,13 +6,12 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
 [Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
 
-**Not released, 1 January 2027**: menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10, and a [single shadow around a group](BENCHMARKS.md#shadow-of-a-group), **on by default**.
-An incompletely validated candidate. Of the 204 scenarios of the series, with the single shadow, on one computer with one screen: 186 passed, 17 were skipped for want of a second screen, and `upgrade` was not run. Those that failed at first were corrected and passed afterwards. 114 passed on
-the last optimized build (`tabspace.exe`, SHA-256 `fd1e466c9302e3882b20a042e1184fd3cf1b73fe1f511d8670a78a86db49b3f9`), and 72 only on the one before it, `f5d79578…`, which lacks the correction of `snap`. The 360 unit tests passed.
+**Not released, 1 January 2027**: welcome and guided tour, each tab at its own size (off by default), menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10, and a [single shadow around a group](BENCHMARKS.md#shadow-of-a-group), **on by default**.
+An incompletely validated candidate. The whole series of 207 scenarios ran once, without a failure, on one optimized build (`tabspace.exe`, SHA-256 `9b026786b698dbe301b515bc32f926686b5841cee823a9ec7ebaa87f683c4b41`) and one computer with one screen:
+190 passed, `upgrade` included, and 17 were skipped for want of a second screen. The 363 unit tests passed. `tour` also passed in German, Russian, Arabic and Japanese, on the build before.
 
-- Added after that series: the welcome of the first start and the tour. On their own optimized build (`577cbed3…`), `tour` passed in English, German, Russian, Arabic and Japanese, with `tips` and 17 other
-  scenarios. The rest of the series did not run on this build.
-- **Windows 10, several screens and real applications were not tried** with the single shadow. Endurance and the other benchmarks did not run.
+- **Windows 10, several screens and real applications were not tried** with the single shadow, nor with tabs of their own size. Endurance and the other benchmarks did not run.
+- Defects found by the series before, and what became of them:
 - `display-change`: a defect of TabSpace, corrected. After a change of the screens, it placed a group while Windows was still moving its windows. The scenario now changes the screens at seven moments; it
   failed 3 times of 3 before the correction.
 - `snap`, "left right": a defect of TabSpace, corrected. For `Win+←` then `Win+→`, Windows frees the window, then moves it. TabSpace could put the group back on the left between the two. The new
