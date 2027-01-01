@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Guide d’utilisation
 
 Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. Pour commencer, consultez le [guide de démarrage](QUICKSTART.md). En cas de problème, consultez le [guide de récupération](RECOVERY.md).
+
+**Vous débutez ?** TabSpace propose une visite à son premier démarrage. Pour la refaire : icône près de l’horloge > **Paramètres** > **Général** > **Suivre la visite**.
 
 ## Onglets et groupes
 

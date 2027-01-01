@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Podręcznik użytkownika
 
 Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczytaj [Szybki start](QUICKSTART.md). Jeśli coś pójdzie nie tak, zobacz [Odzyskiwanie](RECOVERY.md).
+
+**Zaczynasz?** TabSpace proponuje przewodnik przy pierwszym uruchomieniu. Aby go powtórzyć: ikona obok zegara > **Ustawienia** > **Ogólne** > **Rozpocznij przewodnik**.
 
 ## Karty i grupy
 

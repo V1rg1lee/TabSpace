@@ -58,6 +58,7 @@ mod steer;
 mod switcher;
 mod themes;
 mod tips;
+mod tour;
 mod watch;
 mod widgets;
 mod zones;
@@ -565,6 +566,7 @@ struct App {
     bound_for: Option<(u128, win::Identity)>,
     hint: Option<hint::Hint>,
     tip: Option<tips::Bubble>,
+    tour: Option<tour::Tour>,
     /// Corners, edges and gestures.
     pointing: pointing::Pointing,
     /// Workspace manager, while it is open.
@@ -615,6 +617,7 @@ fn dispatch(ev: Event) {
                 let menu = app.handle(ev).filter(|_| !app.menu_open);
                 app.menu_open |= menu.is_some();
                 app.borrow_escape();
+                app.mind_tour();
                 if let Some(menu) = menu {
                     return Some((
                         menu,
@@ -1409,6 +1412,7 @@ pub fn run() {
     }
     let control = create_window(&control_class, WS_EX_TOOLWINDOW);
     let diary = Diary::new(state_dir());
+    let first = diary.is_new();
     diary.note(&format!("TabSpace {} starting", env!("CARGO_PKG_VERSION")));
     hovering::prepare(&diary);
     let mut settings = persist::load_settings(&diary);
@@ -1476,6 +1480,7 @@ pub fn run() {
         rename: None,
         dissolved: Vec::new(),
         tip: None,
+        tour: None,
         bound: Vec::new(),
         told: Vec::new(),
         bound_for: None,
@@ -1516,6 +1521,9 @@ pub fn run() {
     app.recall();
     app.mind_screens();
     app.known_to_rules();
+    if first {
+        app.greet();
+    }
     APP.with(|a| *a.borrow_mut() = Some(app));
     // Handles the orders received while the groups were being restored.
     dispatch(Event::Nothing);

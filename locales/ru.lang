@@ -910,6 +910,12 @@ command.application.forget-recent.title = Очистить список неда
 command.application.forget-recent.about = Очищает список последних команд в палитре команд.
 # clear history privacy
 command.application.forget-recent.words = стереть история конфиденциальность
+# Take the tour
+command.application.tour.title = Начать знакомство
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = Показывает, что умеет TabSpace, подсказка за подсказкой.
+# tutorial help learn guide welcome discover
+command.application.tour.words = обучение помощь учиться руководство приветствие возможности
 # Restore everything and quit
 command.application.quit.title = Восстановить всё и выйти
 # Every window goes back to its own place. Nothing is closed.
@@ -2850,3 +2856,75 @@ tips.restored.why = Это происходит при каждом запуск
 tips.restored.settings = Изменить это можно в параметрах, в разделе «Группы».
 # Dissolve all
 tips.restored.undo = Распустить все
+# Finish
+tour.finish = Готово
+# Make a group
+tour.group.title = Создать группу
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = Откройте хотя бы два окна и выберите их в списке. У них будет общая панель с вкладкой для каждого окна.
+# Keys: {keys}
+tour.keys = Клавиши: {keys}
+# Not now
+tour.later = Не сейчас
+# Make a group
+tour.make-group = Создать группу
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = Нажмите на три точки на панели, чтобы увидеть основные действия: назвать, упорядочить, развернуть, распустить.
+# A right-click on a tab shows all of them.
+tour.menu.tab = Щелчок правой кнопкой по вкладке показывает все действия.
+# What a group can do
+tour.menu.title = Что умеет группа
+# See everything at once
+tour.mission-control.title = Увидеть всё сразу
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control показывает пространства вверху, а их группы и окна — ниже. Щёлкните нужное, чтобы перейти к нему. Esc закрывает этот экран.
+# Move the group
+tour.move.title = Переместить группу
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = Перетащите панель за пустое место: все окна переместятся вместе с ней.
+# Next
+tour.next = Далее
+# Ask for anything
+tour.palette.title = Спросить о чём угодно
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = Введите, что вы хотите сделать: палитра найдёт команду. Esc закрывает её.
+# Show me
+tour.show = Показать
+# To go back to one window, right-click a tab.
+tour.split.back = Чтобы вернуться к одному окну, щёлкните вкладку правой кнопкой.
+# See two windows side by side
+tour.split.title = Увидеть два окна рядом
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = Перетащите вкладку на её окно, ближе к краю. Отпустите, когда место станет синим.
+# Step {n} of {total}
+tour.step = Шаг {n} из {total}
+# Stop
+tour.stop = Прервать
+# Change tab
+tour.switch.title = Сменить вкладку
+# Click another tab: its window appears in the same place.
+tour.switch.what = Щёлкните другую вкладку: её окно появится на том же месте.
+# Find a window
+tour.switcher.title = Найти окно
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = Переключатель показывает группы и окна, начиная с последних использованных. Esc закрывает его.
+# This tour starts again from the settings, in General.
+tour.way-out.again = Это знакомство можно начать снова в параметрах, в разделе «Общие».
+# The way out
+tour.way-out.title = Как выйти
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = При выходе из TabSpace каждое окно возвращается на своё место, а приложения остаются открытыми.
+# Welcome to TabSpace
+tour.welcome.title = Добро пожаловать в TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace собирает несколько окон под одной панелью вкладок. Приложения работают как обычно.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = Чтобы добавить окно, перетащите его за заголовок на панель.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = Чтобы убрать окно, перетащите его вкладку за пределы панели.
+# Add a window, or take one out
+tour.windows.title = Добавить или убрать окно
+# Keep your groups for later
+tour.workspaces.title = Сохранить группы на потом
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = Рабочий профиль сохраняет группы и приложения под именем и снова открывает их, когда они нужны.

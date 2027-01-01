@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Manual do usuário
 
 Veja como usar o mouse, o teclado e as configurações. Para começar, consulte [Início rápido](QUICKSTART.md). Se algo der errado, veja [Recuperação](RECOVERY.md).
+
+**É sua primeira vez?** O TabSpace oferece um tour na primeira inicialização. Para fazê-lo de novo: ícone perto do relógio > **Configurações** > **Geral** > **Fazer o tour**.
 
 ## Guias e grupos
 

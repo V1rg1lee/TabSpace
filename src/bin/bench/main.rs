@@ -1658,6 +1658,7 @@ fn main() {
         ("fresh-start", additions::fresh_start),
         ("new-order", additions::new_order),
         ("tips", additions::tips),
+        ("tour", additions::tour),
         ("palette", commanding::palette_keys),
         ("palette-spaces", commanding::palette_spaces),
         ("palette-lasting", commanding::palette_lasting),

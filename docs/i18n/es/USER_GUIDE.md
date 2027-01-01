@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Guía del usuario
 
 Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para empezar, consulta [Inicio rápido](QUICKSTART.md). Si algo sale mal, ve a [Recuperación](RECOVERY.md).
+
+**¿Es tu primera vez?** TabSpace ofrece un recorrido en su primer inicio. Para repetirlo: icono junto al reloj > **Configuración** > **General** > **Hacer el recorrido**.
 
 ## Pestañas y grupos
 

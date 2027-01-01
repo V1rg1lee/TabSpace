@@ -896,6 +896,12 @@ command.application.forget-recent.title = 清除最近使用的命令
 command.application.forget-recent.about = 清空命令選擇區中最近使用的命令清單。
 # clear history privacy
 command.application.forget-recent.words = 清除 歷程記錄 隱私權
+# Take the tour
+command.application.tour.title = 開始導覽
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = 逐則提示，介紹 TabSpace 的功能。
+# tutorial help learn guide welcome discover
+command.application.tour.words = 教學 說明 學習 指南 歡迎 探索
 # Restore everything and quit
 command.application.quit.title = 全部還原並結束
 # Every window goes back to its own place. Nothing is closed.
@@ -2774,3 +2780,75 @@ tips.restored.why = 每次啟動時，它都會用已開啟的視窗恢復群組
 tips.restored.settings = 如要變更，請開啟設定，然後選擇「群組」。
 # Dissolve all
 tips.restored.undo = 全部解散
+# Finish
+tour.finish = 完成
+# Make a group
+tour.group.title = 建立群組
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = 請至少開啟兩個視窗，然後在清單中選取。它們共用一個分頁列，每個視窗一個分頁。
+# Keys: {keys}
+tour.keys = 按鍵：{keys}
+# Not now
+tour.later = 以後再說
+# Make a group
+tour.make-group = 建立群組
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = 按一下分頁列上的三個點可查看主要動作：命名、排序、最大化、解散。
+# A right-click on a tab shows all of them.
+tour.menu.tab = 在分頁上按一下滑鼠右鍵可查看全部動作。
+# What a group can do
+tour.menu.title = 群組能做什麼
+# See everything at once
+tour.mission-control.title = 一覽全部
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control 在上方顯示您的空間，在下方顯示其中的群組和視窗。按一下其中一項即可前往。按 Esc 關閉。
+# Move the group
+tour.move.title = 移動群組
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = 拖曳分頁列的空白處：所有視窗會一起移動。
+# Next
+tour.next = 下一步
+# Ask for anything
+tour.palette.title = 想做什麼就說什麼
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = 輸入您想做的事，命令選擇區會找到對應的命令。按 Esc 關閉。
+# Show me
+tour.show = 示範
+# To go back to one window, right-click a tab.
+tour.split.back = 若要回到單一視窗，請在分頁上按一下滑鼠右鍵。
+# See two windows side by side
+tour.split.title = 並排查看兩個視窗
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = 將分頁拖曳到其視窗上靠近一側的位置，該位置變藍時放開。
+# Step {n} of {total}
+tour.step = 第 {n} 步，共 {total} 步
+# Stop
+tour.stop = 停止
+# Change tab
+tour.switch.title = 切換分頁
+# Click another tab: its window appears in the same place.
+tour.switch.what = 按一下另一個分頁：其視窗會出現在同一位置。
+# Find a window
+tour.switcher.title = 尋找視窗
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = 切換器顯示您的群組和視窗，最近使用的排在最前。按 Esc 關閉。
+# This tour starts again from the settings, in General.
+tour.way-out.again = 您可以在設定的「一般」中重新開始此導覽。
+# The way out
+tour.way-out.title = 如何離開
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = TabSpace 結束時，每個視窗都會回到原位，您的應用程式仍保持開啟。
+# Welcome to TabSpace
+tour.welcome.title = 歡迎使用 TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace 將多個視窗集中在一個分頁列下。您的應用程式照常運作。
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = 若要加入視窗，請按住其標題拖曳到分頁列上。
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = 若要移出視窗，請將其分頁拖曳到分頁列外。
+# Add a window, or take one out
+tour.windows.title = 加入或移出視窗
+# Keep your groups for later
+tour.workspaces.title = 保留群組供日後使用
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = 工作設定檔會以一個名稱儲存您的群組和應用程式，並在需要時重新開啟。

@@ -1,9 +1,11 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # คู่มือผู้ใช้
 
 รวมวิธีใช้เมาส์ แป้นพิมพ์ และการตั้งค่า หากเพิ่งเริ่มใช้ ให้อ่าน [เริ่มใช้งานอย่างรวดเร็ว](QUICKSTART.md) หากมีปัญหา ดู [การกู้คืน](RECOVERY.md)
 
 <a name="แทบและกลุม"></a>
+
+**เพิ่งเริ่มใช้ใช่ไหม** TabSpace จะเสนอการแนะนำเมื่อเปิดครั้งแรก หากต้องการชมอีกครั้ง: ไอคอนใกล้นาฬิกา > **การตั้งค่า** > **ทั่วไป** > **เริ่มชมการแนะนำ**
 
 ## แท็บและกลุ่ม
 

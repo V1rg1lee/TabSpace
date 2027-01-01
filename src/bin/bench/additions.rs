@@ -1,8 +1,9 @@
 //! Graphical checks of settings and the actions reached from the sidebar.
 use super::commanding::{asks, write};
+use super::dragging::Hold;
 use super::movement::camera::Camera;
 use super::splitting::hover_menu;
-use super::workspaces::{find, items, manager, titled};
+use super::workspaces::{find, items, manager, press_on, step_aside, titled};
 use super::*;
 use tabspace::model::{
     bar::{BarSize, Caption},
@@ -441,6 +442,127 @@ pub fn tips() -> Check {
     ensure!(until(|| groups().is_empty()), "the group is still there");
     ensure!(a.win.visible() && b.win.visible(), "a window was lost");
     Ok(())
+}
+
+/// Presses a button of a tip that may open something.
+fn push(name: &str, answer: &str) -> Check {
+    ensure!(until(|| tip(name, answer).is_some()), "{name}: no button {answer}: {:?}", said());
+    let w = tip(name, answer).ok_or("tip lost")?.0;
+    let r = w.rect().ok_or("tip lost")?;
+    let work = Monitor::at_rect(r).work;
+    ensure!(work.contains(r.l, r.t) && work.contains(r.r - 1, r.b - 1), "{name}: out of the screen: {r:?}");
+    if env::var_os("BENCH_SHOTS").is_some() {
+        demo::shot(name, w.rect().ok_or("tip lost")?)?;
+    }
+    // Drawn again since, it may be elsewhere.
+    step_aside(w);
+    let (w, r) = tip(name, answer).ok_or("tip lost")?;
+    hit(w, r.l + r.w() / 2, r.t + r.h() / 2)
+}
+
+fn said() -> Vec<String> {
+    dump().lines().filter(|l| l.starts_with("tip ")).map(str::to_owned).collect()
+}
+
+/// The tour came to this step. What changes right after a tip appears is not taken for an answer: a user reads first.
+fn at_step(name: &str) -> Check {
+    ensure!(until(|| said().iter().any(|l| l.contains(&format!(" Tour-{name} ")))), "not at {name}: {:?}", said());
+    pause(900);
+    Ok(())
+}
+
+/// The very first start says how to begin, once. The tour goes through each feature with the gestures of a user, or with its
+/// own buttons, and can be stopped and asked for again.
+pub fn tour() -> Check {
+    drop(Instance::start());
+    for f in ["diagnostic.log", "diagnostic.1.log", "groups.txt"] {
+        let _ = fs::remove_file(state_dir().join(f));
+    }
+    // To look at the tips in another language: BENCH_TOUR=de.
+    let language = env::var("BENCH_TOUR").unwrap_or_default();
+    if !language.is_empty() {
+        reliability::write_settings(|s| s.language = language.clone());
+    }
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let c = TestWindow::new("Gamma", (900, 330, 560, 380), &[]);
+    let app = talkative();
+    push("Welcome", "MakeGroup")?;
+    ensure!(until(|| win::foreground().class() == "TabSpacePicker"), "no list of windows: {}", front());
+    keys(&[VK_ESCAPE]);
+    drop(app);
+    let app = talkative();
+    pause(500);
+    ensure!(said().is_empty(), "welcomed twice: {:?}", said());
+
+    asks(&["application", "tour"])?;
+    at_step("Group")?;
+    photo_of("Tour-Group")?;
+    order(&format!("group {} {}", a.win.0, b.win.0));
+    at_step("Switch")?;
+    photo_of("Tour-Switch")?;
+    let g = steady()?;
+    let other = g.tabs.iter().position(|t| Some(t.0) != g.active).ok_or("no other tab")?;
+    let (x, y) = g.tab_point(other)?;
+    click(x, y);
+    at_step("Move")?;
+    photo_of("Tour-Move")?;
+    let mut h = Hold::on(steady()?.empty_point()?);
+    h.by(40, 30, 8);
+    h.rest();
+    at_step("Windows")?;
+    photo_of("Tour-Windows")?;
+    order(&format!("add {} {}", a.win.0, c.win.0));
+    at_step("Menu")?;
+    photo_of("Tour-Menu")?;
+    open_group_menu()?;
+    pause(300);
+    keys(&[VK_ESCAPE]);
+    at_step("Split")?;
+    push("Tour-Split", "Show")?;
+    ensure!(until(|| one().is_ok_and(|g| g.split.is_some())), "not split");
+    let listed = |what: &str| dump().lines().any(|l| l.starts_with(what));
+    for (step, opens) in [("Switcher", "switcher "), ("MissionControl", "overview "), ("Palette", "palette ")] {
+        at_step(step)?;
+        push(&format!("Tour-{step}"), "Show")?;
+        ensure!(until(|| listed(opens)), "{step}: nothing opened");
+        pause(300);
+        ensure!(said().is_empty(), "{step}: the tip covers what it shows: {:?}", said());
+        keys(&[VK_ESCAPE]);
+        ensure!(until(|| !listed(opens)), "{step}: still open");
+    }
+    at_step("Workspaces")?;
+    push("Tour-Workspaces", "Show")?;
+    ensure!(until(|| manager().is_some_and(Win::visible)), "no list of workspaces");
+    keys(&[VK_ESCAPE]);
+    at_step("WayOut")?;
+    push("Tour-WayOut", "Next")?;
+    ensure!(until(|| said().is_empty()), "the tour does not end: {:?}", said());
+
+    // Asked for again from the settings, with a group already there, then stopped.
+    asks(&["settings", "open"])?;
+    ensure!(until(|| manager().is_some_and(Win::visible)), "no settings");
+    if language.is_empty() {
+        press_on("Take the tour")?;
+        ensure!(until(|| manager().is_none_or(|m| !m.visible())), "the settings stay open");
+    } else {
+        asks(&["application", "tour"])?;
+    }
+    at_step("Switch")?;
+    push("Tour-Switch", "Next")?;
+    at_step("Move")?;
+    push("Tour-Move", "Stop")?;
+    ensure!(until(|| said().is_empty()), "the tour does not stop: {:?}", said());
+    ensure!([&a, &b, &c].iter().all(|w| w.win.exists() && w.win.visible()), "a window was lost");
+    drop(app);
+    Ok(())
+}
+
+fn photo_of(name: &str) -> Check {
+    match tip(name, "Next").and_then(|t| t.0.rect()).filter(|_| env::var_os("BENCH_SHOTS").is_some()) {
+        Some(r) => demo::shot(name, r),
+        None => Ok(()),
+    }
 }
 
 /// Runs `check` with a single shadow around groups, or without.

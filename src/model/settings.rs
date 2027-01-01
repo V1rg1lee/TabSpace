@@ -156,6 +156,8 @@ impl Default for Inputs {
 /// Something said only once.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Tip {
+    /// What TabSpace is for: said at the very first start.
+    Welcome,
     /// TabSpace was never tried on this Windows.
     Windows,
     /// What to do with a group: said beside the first one.
@@ -163,7 +165,8 @@ pub enum Tip {
     /// Groups came back by themselves at startup.
     Restored,
 }
-const TIPS: [(&str, Tip); 3] = [("windows", Tip::Windows), ("group", Tip::Group), ("restored", Tip::Restored)];
+const TIPS: [(&str, Tip); 4] =
+    [("welcome", Tip::Welcome), ("windows", Tip::Windows), ("group", Tip::Group), ("restored", Tip::Restored)];
 
 /// Complete settings. Unknown lines are kept as they are.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -508,7 +511,7 @@ impl Settings {
              # new-group-size: original, maximized\nnew-group-size = {}\n\
              # new-group-order: application (its windows side by side), chosen (as they were picked)\nnew-group-order = {}\n\
              # one-shadow: the tabs that are not shown wait outside the screens\none-shadow = {}\n\
-             # tips-seen, not to be said again: windows group restored, or none\ntips-seen = {}\n\
+             # tips-seen, not to be said again: welcome windows group restored, or none\ntips-seen = {}\n\
              # snap-picker on maximize hover: windows, tabspace\nsnap-picker = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\

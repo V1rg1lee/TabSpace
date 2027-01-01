@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # ユーザーガイド
 
 マウスやキーボードでできる操作と各種設定を紹介します。初めての方は[クイックスタート](QUICKSTART.md)、困ったときは[復旧手順](RECOVERY.md)をご覧ください。
+
+**初めてですか？** TabSpace は最初の起動時にツアーを案内します。もう一度見るには: 時計の近くのアイコン > **設定** > **全般** > **ツアーを始める**。
 
 ## タブとグループ
 

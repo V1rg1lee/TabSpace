@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # 用户指南
 
 本指南介绍鼠标、键盘操作和各项设置。初次使用请参阅[快速入门](QUICKSTART.md)。遇到问题时请参阅[恢复窗口](RECOVERY.md)。
+
+**第一次使用？** TabSpace 会在首次启动时提供导览。要重新查看：时钟旁的图标 > **设置** > **常规** > **开始导览**。
 
 ## 标签页和窗口组
 

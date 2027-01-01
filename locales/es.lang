@@ -903,6 +903,12 @@ command.application.forget-recent.title = Borrar historial de comandos
 command.application.forget-recent.about = Vacía la lista de comandos recientes de la paleta.
 # clear history privacy
 command.application.forget-recent.words = limpiar historial privacidad
+# Take the tour
+command.application.tour.title = Hacer el recorrido
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = Muestra lo que hace TabSpace, consejo a consejo.
+# tutorial help learn guide welcome discover
+command.application.tour.words = tutorial ayuda aprender guía bienvenida descubrir
 # Restore everything and quit
 command.application.quit.title = Restaurar todo y salir
 # Every window goes back to its own place. Nothing is closed.
@@ -2812,3 +2818,75 @@ tips.restored.why = Lo hace en cada inicio, con las ventanas que están abiertas
 tips.restored.settings = Para cambiarlo, abre la configuración y luego Grupos.
 # Dissolve all
 tips.restored.undo = Disolver todo
+# Finish
+tour.finish = Terminar
+# Make a group
+tour.group.title = Crear un grupo
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = Abre al menos dos ventanas y elígelas en la lista. Comparten una barra, con una pestaña para cada una.
+# Keys: {keys}
+tour.keys = Teclas: {keys}
+# Not now
+tour.later = Ahora no
+# Make a group
+tour.make-group = Crear un grupo
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = Haz clic en los tres puntos de la barra para las acciones principales: nombrar, ordenar, maximizar, disolver.
+# A right-click on a tab shows all of them.
+tour.menu.tab = Un clic derecho en una pestaña las muestra todas.
+# What a group can do
+tour.menu.title = Lo que puede hacer un grupo
+# See everything at once
+tour.mission-control.title = Verlo todo de una vez
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control muestra tus espacios arriba, y sus grupos y ventanas debajo. Haz clic en uno para ir allí. Esc lo cierra.
+# Move the group
+tour.move.title = Mover el grupo
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = Arrastra la barra por una parte vacía: todas las ventanas la siguen.
+# Next
+tour.next = Siguiente
+# Ask for anything
+tour.palette.title = Pedir cualquier cosa
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = Escribe lo que quieres hacer: la paleta encuentra el comando. Esc la cierra.
+# Show me
+tour.show = Mostrar
+# To go back to one window, right-click a tab.
+tour.split.back = Para volver a una sola ventana, haz clic derecho en una pestaña.
+# See two windows side by side
+tour.split.title = Ver dos ventanas lado a lado
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = Arrastra una pestaña sobre su ventana, cerca de un lado. Suéltala cuando el lugar se ponga azul.
+# Step {n} of {total}
+tour.step = Paso {n} de {total}
+# Stop
+tour.stop = Detener
+# Change tab
+tour.switch.title = Cambiar de pestaña
+# Click another tab: its window appears in the same place.
+tour.switch.what = Haz clic en otra pestaña: su ventana aparece en el mismo lugar.
+# Find a window
+tour.switcher.title = Encontrar una ventana
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = El selector muestra tus grupos y ventanas, los últimos usados primero. Esc lo cierra.
+# This tour starts again from the settings, in General.
+tour.way-out.again = Este recorrido se inicia de nuevo desde la configuración, en General.
+# The way out
+tour.way-out.title = La salida
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = Cuando TabSpace se cierra, cada ventana vuelve a su lugar y tus aplicaciones siguen abiertas.
+# Welcome to TabSpace
+tour.welcome.title = Te damos la bienvenida a TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace reúne varias ventanas bajo una sola barra de pestañas. Tus aplicaciones funcionan como siempre.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = Para añadir una ventana, arrástrala por su título hasta la barra.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = Para sacar una, arrastra su pestaña fuera de la barra.
+# Add a window, or take one out
+tour.windows.title = Añadir o sacar una ventana
+# Keep your groups for later
+tour.workspaces.title = Guardar tus grupos para más tarde
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = Un perfil de trabajo guarda tus grupos y aplicaciones con un nombre y los vuelve a abrir cuando los necesitas.

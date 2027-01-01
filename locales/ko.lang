@@ -896,6 +896,12 @@ command.application.forget-recent.title = 최근 명령 지우기
 command.application.forget-recent.about = 명령 팔레트에서 최근에 사용한 명령 목록을 비웁니다.
 # clear history privacy
 command.application.forget-recent.words = 삭제 기록 개인 정보
+# Take the tour
+command.application.tour.title = 둘러보기 시작
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = TabSpace로 할 수 있는 일을 도움말로 하나씩 보여 줍니다.
+# tutorial help learn guide welcome discover
+command.application.tour.words = 튜토리얼 도움말 배우기 안내 환영 둘러보기
 # Restore everything and quit
 command.application.quit.title = 모두 복원하고 종료
 # Every window goes back to its own place. Nothing is closed.
@@ -2774,3 +2780,75 @@ tips.restored.why = 시작할 때마다 열려 있는 창으로 그룹을 다시
 tips.restored.settings = 바꾸려면 설정을 열고 그룹을 선택하세요.
 # Dissolve all
 tips.restored.undo = 모두 해제
+# Finish
+tour.finish = 마침
+# Make a group
+tour.group.title = 그룹 만들기
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = 창을 두 개 이상 연 다음 목록에서 선택하세요. 하나의 막대를 함께 쓰며, 창마다 탭이 하나씩 있습니다.
+# Keys: {keys}
+tour.keys = 키: {keys}
+# Not now
+tour.later = 나중에
+# Make a group
+tour.make-group = 그룹 만들기
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = 주요 작업은 막대의 점 세 개를 클릭하세요: 이름, 정렬, 최대화, 해제.
+# A right-click on a tab shows all of them.
+tour.menu.tab = 탭을 마우스 오른쪽 단추로 클릭하면 모든 작업이 나타납니다.
+# What a group can do
+tour.menu.title = 그룹으로 할 수 있는 일
+# See everything at once
+tour.mission-control.title = 모든 것을 한눈에 보기
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control은 위에 공간을, 아래에 그 그룹과 창을 보여 줍니다. 클릭하면 그곳으로 이동합니다. Esc를 누르면 닫힙니다.
+# Move the group
+tour.move.title = 그룹 옮기기
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = 막대의 빈 부분을 끌면 모든 창이 함께 움직입니다.
+# Next
+tour.next = 다음
+# Ask for anything
+tour.palette.title = 무엇이든 요청하기
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = 하려는 일을 입력하면 팔레트가 명령을 찾습니다. Esc를 누르면 닫힙니다.
+# Show me
+tour.show = 보여 주기
+# To go back to one window, right-click a tab.
+tour.split.back = 창 하나로 돌아가려면 탭을 마우스 오른쪽 단추로 클릭하세요.
+# See two windows side by side
+tour.split.title = 두 창을 나란히 보기
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = 탭을 해당 창 위의 한쪽 가장자리 가까이로 끌고, 자리가 파란색으로 바뀌면 놓으세요.
+# Step {n} of {total}
+tour.step = {total}단계 중 {n}단계
+# Stop
+tour.stop = 중지
+# Change tab
+tour.switch.title = 탭 바꾸기
+# Click another tab: its window appears in the same place.
+tour.switch.what = 다른 탭을 클릭하면 그 창이 같은 자리에 나타납니다.
+# Find a window
+tour.switcher.title = 창 찾기
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = 창 전환기는 그룹과 창을 최근에 사용한 순서로 보여 줍니다. Esc를 누르면 닫힙니다.
+# This tour starts again from the settings, in General.
+tour.way-out.again = 이 둘러보기는 설정의 일반에서 다시 시작할 수 있습니다.
+# The way out
+tour.way-out.title = 나가는 방법
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = TabSpace를 종료하면 모든 창이 제자리로 돌아가고 앱은 열린 채로 남습니다.
+# Welcome to TabSpace
+tour.welcome.title = TabSpace에 오신 것을 환영합니다
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace는 여러 창을 하나의 탭 막대 아래로 모읍니다. 앱은 평소처럼 작동합니다.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = 창을 추가하려면 제목 부분을 막대 위로 끄세요.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = 창을 빼려면 해당 탭을 막대 밖으로 끄세요.
+# Add a window, or take one out
+tour.windows.title = 창 추가하거나 빼기
+# Keep your groups for later
+tour.workspaces.title = 나중을 위해 그룹 보관하기
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = 작업 프로필은 그룹과 앱을 이름을 붙여 저장하고, 필요할 때 다시 엽니다.

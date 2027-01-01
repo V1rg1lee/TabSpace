@@ -896,6 +896,12 @@ command.application.forget-recent.title = 清除最近使用的命令
 command.application.forget-recent.about = 清空命令面板中最近使用的命令列表。
 # clear history privacy
 command.application.forget-recent.words = 清除 历史 隐私
+# Take the tour
+command.application.tour.title = 开始导览
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = 逐条提示，介绍 TabSpace 的功能。
+# tutorial help learn guide welcome discover
+command.application.tour.words = 教程 帮助 学习 指南 欢迎 探索
 # Restore everything and quit
 command.application.quit.title = 全部还原并退出
 # Every window goes back to its own place. Nothing is closed.
@@ -2774,3 +2780,75 @@ tips.restored.why = 每次启动时，它都会用已打开的窗口恢复窗口
 tips.restored.settings = 如需更改，请打开设置，然后选择“窗口组”。
 # Dissolve all
 tips.restored.undo = 全部解散
+# Finish
+tour.finish = 完成
+# Make a group
+tour.group.title = 创建窗口组
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = 请至少打开两个窗口，然后在列表中选择它们。它们共用一个标签栏，每个窗口一个标签页。
+# Keys: {keys}
+tour.keys = 按键：{keys}
+# Not now
+tour.later = 以后再说
+# Make a group
+tour.make-group = 创建窗口组
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = 单击标签栏上的三个点可查看主要操作：命名、排序、最大化、解散。
+# A right-click on a tab shows all of them.
+tour.menu.tab = 右键单击标签页可查看全部操作。
+# What a group can do
+tour.menu.title = 窗口组能做什么
+# See everything at once
+tour.mission-control.title = 一览全部
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control 在上方显示您的空间，在下方显示其中的窗口组和窗口。单击其中一项即可前往。按 Esc 关闭。
+# Move the group
+tour.move.title = 移动窗口组
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = 拖动标签栏的空白处：所有窗口会一起移动。
+# Next
+tour.next = 下一步
+# Ask for anything
+tour.palette.title = 想做什么就说什么
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = 输入您想做的事，命令面板会找到相应的命令。按 Esc 关闭。
+# Show me
+tour.show = 演示
+# To go back to one window, right-click a tab.
+tour.split.back = 要恢复为单个窗口，请右键单击标签页。
+# See two windows side by side
+tour.split.title = 并排查看两个窗口
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = 将标签页拖到其窗口上靠近一侧的位置，该位置变蓝时松开。
+# Step {n} of {total}
+tour.step = 第 {n} 步，共 {total} 步
+# Stop
+tour.stop = 停止
+# Change tab
+tour.switch.title = 切换标签页
+# Click another tab: its window appears in the same place.
+tour.switch.what = 单击另一个标签页：其窗口会出现在同一位置。
+# Find a window
+tour.switcher.title = 查找窗口
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = 切换器显示您的窗口组和窗口，最近使用的排在最前。按 Esc 关闭。
+# This tour starts again from the settings, in General.
+tour.way-out.again = 您可以在设置的“常规”中重新开始此导览。
+# The way out
+tour.way-out.title = 如何退出
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = TabSpace 退出时，每个窗口都会回到原位，您的应用程序保持打开。
+# Welcome to TabSpace
+tour.welcome.title = 欢迎使用 TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace 将多个窗口集中在一个标签栏下。您的应用程序照常工作。
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = 要添加窗口，请按住其标题拖到标签栏上。
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = 要移出窗口，请将其标签页拖出标签栏。
+# Add a window, or take one out
+tour.windows.title = 添加或移出窗口
+# Keep your groups for later
+tour.workspaces.title = 保存窗口组供以后使用
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = 工作方案会以一个名称保存您的窗口组和应用程序，并在需要时重新打开。

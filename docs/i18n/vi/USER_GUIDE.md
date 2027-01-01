@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Hướng dẫn sử dụng
 
 Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Để bắt đầu, xem [Hướng dẫn nhanh](QUICKSTART.md). Nếu gặp sự cố, xem [Khôi phục](RECOVERY.md).
+
+**Bạn mới dùng?** TabSpace đề nghị phần giới thiệu ở lần khởi động đầu tiên. Để xem lại: biểu tượng gần đồng hồ > **Cài đặt** > **Chung** > **Xem phần giới thiệu**.
 
 ## Thẻ và nhóm
 

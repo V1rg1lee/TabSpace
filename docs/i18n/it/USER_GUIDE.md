@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Manuale utente
 
 Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi la [Guida introduttiva](QUICKSTART.md). Se qualcosa va storto vedi [Recupero](RECOVERY.md).
+
+**È la prima volta?** TabSpace propone un tour al primo avvio. Per rifarlo: icona vicino all’orologio > **Impostazioni** > **Generale** > **Fai il tour**.
 
 ## Schede e gruppi
 

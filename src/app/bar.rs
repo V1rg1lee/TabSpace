@@ -408,8 +408,7 @@ impl App {
             return None;
         }
         if self.tip.as_ref().is_some_and(|t| t.win == bar) {
-            self.on_tip(m, x, y);
-            return None;
+            return self.on_tip(m, x, y);
         }
         if matches!(m, WM_LBUTTONDOWN | WM_RBUTTONUP | WM_MBUTTONDOWN | WM_MOUSELEAVE) {
             self.caption_press = None;
@@ -427,7 +426,9 @@ impl App {
         if matches!(m, WM_LBUTTONDOWN | WM_MBUTTONDOWN | WM_RBUTTONUP) {
             self.pressed = None;
             self.card = None;
-            self.tip = None;
+            if self.tour.is_none() {
+                self.tip = None;
+            }
             // Otherwise a preview still expected would cover the menu that opens.
             // SAFETY: timer of our control window; without effect if it is not running.
             unsafe { KillTimer(self.control.hwnd(), Shared::Preview as usize) };

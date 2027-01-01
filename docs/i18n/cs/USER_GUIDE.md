@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Uživatelská příručka
 
 Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek doporučujeme [Rychlý start](QUICKSTART.md). Při potížích přejděte na stránku [Obnovení](RECOVERY.md).
+
+**Začínáte?** TabSpace při prvním spuštění nabídne prohlídku. Chcete-li ji zopakovat: ikona u hodin > **Nastavení** > **Obecné** > **Spustit prohlídku**.
 
 ## Karty a skupiny
 

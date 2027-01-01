@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # उपयोगकर्ता गाइड
 
 माउस, कीबोर्ड और सेटिंग्स से जो कुछ किया जा सकता है, सब यहाँ है। शुरुआत के लिए: [झटपट शुरुआत](QUICKSTART.md)। कुछ गड़बड़ हो तो: [रिकवरी](RECOVERY.md)।
+
+**यहाँ नए हैं?** TabSpace पहली बार शुरू होने पर परिचय दिखाने की पेशकश करता है। इसे फिर देखने के लिए: घड़ी के पास का आइकन > **सेटिंग्स** > **सामान्य** > **परिचय शुरू करें**।
 
 ## टैब और समूह
 

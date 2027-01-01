@@ -577,6 +577,7 @@ impl App {
                 self.open_switcher(keys.map_or(Hold::No, Hold::Keys), false);
             }
             Id::ForgetRecent => self.forget_recent(),
+            Id::Tour => self.start_tour(),
             Id::ScreenSpaces => self.open_manager(Page::Screens),
             Id::Integration => self.open_manager(Page::Integration),
             Id::Preferences => self.open_manager(Page::GENERAL),

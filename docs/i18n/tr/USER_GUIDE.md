@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Kullanım kılavuzu
 
 Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başlangıç](QUICKSTART.md), sorun yaşarsanız [Kurtarma](RECOVERY.md) bölümüne bakın.
+
+**Yeni misiniz?** TabSpace ilk açılışta bir tur önerir. Yeniden başlatmak için: saatin yanındaki simge > **Ayarlar** > **Genel** > **Tura katıl**.
 
 ## Sekmeler ve gruplar
 

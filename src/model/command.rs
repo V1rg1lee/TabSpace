@@ -250,6 +250,7 @@ ids!(
     NoIntegration,
     Language,
     ForgetRecent,
+    Tour,
     Quit,
 );
 
@@ -508,6 +509,7 @@ pub const ALL: &[Command] = &{
     new(Id::Language, "settings.language", Settings),
 
     new(Id::ForgetRecent, "application.forget-recent", Application),
+    new(Id::Tour, "application.tour", Application),
     new(Id::Quit, "application.quit", Application).deliberate().key("quit", "Ctrl+Alt+Shift+Q"),
     ]
 };

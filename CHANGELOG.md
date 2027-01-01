@@ -6,6 +6,8 @@
 - Dissolve all the groups at once, from the menu near the clock, the palette or Settings > Groups. None comes back at
   the next start, and "Restore the last dissolved group" takes them all back while TabSpace runs.
 - A new group puts the windows of each application side by side. Settings > Groups keeps the order of your choice instead.
+- At its first start, TabSpace says what it is for and how to leave it, and offers a tour: eleven tips, one for each
+  main feature. Each goes on when you make the gesture, or with "Next". Settings > General starts it again.
 - The first group shows three tips, once. The first time groups come back by themselves, TabSpace says so and offers to
   dissolve them.
 - Use the icon font of Windows 10 when the one of Windows 11 is missing, and say once that this version of Windows was

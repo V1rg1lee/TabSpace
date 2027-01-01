@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Gebruikershandleiding
 
 Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin met de [snelstartgids](QUICKSTART.md). Gaat er iets mis, lees dan [Herstel](RECOVERY.md).
+
+**Nieuw hier?** TabSpace biedt bij de eerste start een rondleiding aan. Opnieuw volgen: pictogram bij de klok > **Instellingen** > **Algemeen** > **Rondleiding volgen**.
 
 ## Tabbladen en groepen
 

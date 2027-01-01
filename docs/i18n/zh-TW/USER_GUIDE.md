@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # 使用手冊
 
 這裡介紹滑鼠、鍵盤和各項設定的用法。初次使用，請先看[快速入門](QUICKSTART.md)。遇到問題，請參閱[復原](RECOVERY.md)。
+
+**第一次使用？** TabSpace 會在首次啟動時提供導覽。若要重新查看：時鐘旁的圖示 > **設定** > **一般** > **開始導覽**。
 
 ## 分頁與群組
 

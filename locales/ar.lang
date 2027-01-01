@@ -931,6 +931,12 @@ command.application.forget-recent.title = مسح الأوامر الأخيرة
 command.application.forget-recent.about = يفرغ قائمة الأوامر المستخدمة مؤخرًا في لوحة الأوامر.
 # clear history privacy
 command.application.forget-recent.words = مسح محفوظات خصوصية
+# Take the tour
+command.application.tour.title = ابدأ الجولة
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = تعرض ما يفعله TabSpace، نصيحة تلو الأخرى.
+# tutorial help learn guide welcome discover
+command.application.tour.words = شرح مساعدة تعلم دليل ترحيب اكتشاف
 # Restore everything and quit
 command.application.quit.title = استعادة الكل والخروج
 # Every window goes back to its own place. Nothing is closed.
@@ -2964,3 +2970,75 @@ tips.restored.why = يفعل ذلك عند كل تشغيل، بالنوافذ ا
 tips.restored.settings = لتغيير ذلك، افتح الإعدادات ثم «المجموعات».
 # Dissolve all
 tips.restored.undo = فك الكل
+# Finish
+tour.finish = إنهاء
+# Make a group
+tour.group.title = إنشاء مجموعة
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = افتح نافذتين على الأقل، ثم اخترهما من القائمة. تتشارك النوافذ شريطًا واحدًا، ولكل منها علامة تبويب.
+# Keys: {keys}
+tour.keys = المفاتيح: {keys}
+# Not now
+tour.later = ليس الآن
+# Make a group
+tour.make-group = إنشاء مجموعة
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = انقر على النقاط الثلاث في الشريط للإجراءات الرئيسية: التسمية والترتيب والتكبير وفك التجميع.
+# A right-click on a tab shows all of them.
+tour.menu.tab = النقر بزر الماوس الأيمن على علامة تبويب يعرضها كلها.
+# What a group can do
+tour.menu.title = ما يمكن للمجموعة فعله
+# See everything at once
+tour.mission-control.title = رؤية كل شيء دفعة واحدة
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = يعرض Mission Control مساحاتك في الأعلى، ومجموعاتها ونوافذها في الأسفل. انقر على إحداها للانتقال إليها. يغلقه المفتاح Esc.
+# Move the group
+tour.move.title = نقل المجموعة
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = اسحب الشريط من جزء فارغ: تتحرك كل النوافذ معه.
+# Next
+tour.next = التالي
+# Ask for anything
+tour.palette.title = اطلب أي شيء
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = اكتب ما تريد فعله: تجد اللوحة الأمر. يغلقها المفتاح Esc.
+# Show me
+tour.show = أرني
+# To go back to one window, right-click a tab.
+tour.split.back = للعودة إلى نافذة واحدة، انقر بزر الماوس الأيمن على علامة تبويب.
+# See two windows side by side
+tour.split.title = رؤية نافذتين جنبًا إلى جنب
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = اسحب علامة تبويب فوق نافذتها، قرب أحد الجانبين. أفلتها عندما يصبح المكان أزرق.
+# Step {n} of {total}
+tour.step = الخطوة {n} من {total}
+# Stop
+tour.stop = إيقاف
+# Change tab
+tour.switch.title = تغيير علامة التبويب
+# Click another tab: its window appears in the same place.
+tour.switch.what = انقر على علامة تبويب أخرى: تظهر نافذتها في المكان نفسه.
+# Find a window
+tour.switcher.title = العثور على نافذة
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = يعرض مبدّل النوافذ مجموعاتك ونوافذك، الأحدث استخدامًا أولًا. يغلقه المفتاح Esc.
+# This tour starts again from the settings, in General.
+tour.way-out.again = يمكن بدء هذه الجولة مجددًا من الإعدادات، في قسم «عام».
+# The way out
+tour.way-out.title = طريق الخروج
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = عند إغلاق TabSpace، تعود كل نافذة إلى مكانها وتبقى تطبيقاتك مفتوحة.
+# Welcome to TabSpace
+tour.welcome.title = مرحبًا بك في TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = يجمع TabSpace عدة نوافذ تحت شريط علامات تبويب واحد. تعمل تطبيقاتك كالمعتاد.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = لإضافة نافذة، اسحبها من عنوانها إلى الشريط.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = لإخراج نافذة، اسحب علامة تبويبها خارج الشريط.
+# Add a window, or take one out
+tour.windows.title = إضافة نافذة أو إخراجها
+# Keep your groups for later
+tour.workspaces.title = الاحتفاظ بمجموعاتك لوقت لاحق
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = تحفظ بيئة العمل مجموعاتك وتطبيقاتك باسم، وتفتحها مجددًا عند الحاجة.

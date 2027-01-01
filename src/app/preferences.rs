@@ -38,6 +38,7 @@ pub(super) enum Change {
     NewOrder(bool),
     OneShadow(bool),
     DissolveAll,
+    Tour,
     NativeSnap(bool),
     DemoColor,
     ResetDemo,
@@ -74,6 +75,7 @@ fn destinations() -> Vec<Destination> {
                 tr!("menu.animations"),
                 tr!("language.title"),
                 tr!("menu.use-shortcuts"),
+                Id::Tour.get().title(),
             ],
         ),
         link(
@@ -243,6 +245,8 @@ impl App {
                     theme(ThemeChoice::Dark, tr!("menu.theme.dark")),
                 ]);
                 s.gap(8);
+                let tour = Id::Tour.get();
+                s.row("\u{e7be}", tour.title(), tour.about(), Some(Act::Preference(Change::Tour)), vec![]);
                 let language = self
                     .languages
                     .iter()
@@ -416,6 +420,8 @@ impl App {
             Change::NewOrder(on) => self.set(|s| s.sort_new = on),
             Change::OneShadow(on) => self.set(|s| s.one_shadow = on),
             Change::DissolveAll => self.dissolve_all(),
+            // The tour closes this window: nothing of it is used afterwards.
+            Change::Tour => return self.start_tour(),
             Change::GroupClose(on) => self.set(|s| s.group_close = on),
             Change::Palette(p) => self.set(|s| s.palette = p),
             Change::DemoColor => {

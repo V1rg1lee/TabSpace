@@ -2,6 +2,8 @@
 
 Everything the mouse, the keyboard and the settings can do. To begin: [Quick start](QUICKSTART.md). If something goes wrong: [Recovery](RECOVERY.md).
 
+**New here?** TabSpace offers a tour at its first start. To take it again: icon near the clock > **Settings** > **General** > **Take the tour**.
+
 ## Tabs and groups
 
 | Action | Effect |

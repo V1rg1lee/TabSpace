@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Руководство пользователя
 
 Возможности мыши, клавиатуры и настроек. Начните с раздела [«Быстрый старт»](QUICKSTART.md). Если что-то пошло не так, см. [«Восстановление»](RECOVERY.md).
+
+**Вы здесь впервые?** При первом запуске TabSpace предлагает знакомство. Чтобы пройти его снова: значок возле часов > **Параметры** > **Общие** > **Начать знакомство**.
 
 ## Вкладки и группы
 

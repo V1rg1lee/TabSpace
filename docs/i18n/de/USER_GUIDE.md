@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Benutzerhandbuch
 
 Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen. Für den Einstieg gibt es den [Schnellstart](QUICKSTART.md), bei Problemen die [Anleitung zur Wiederherstellung](RECOVERY.md).
+
+**Neu hier?** TabSpace bietet beim ersten Start eine Tour an. Um sie erneut zu starten: Symbol neben der Uhr > **Einstellungen** > **Allgemein** > **Tour starten**.
 
 ## Tabs und Gruppen
 

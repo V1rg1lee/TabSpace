@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # دليل المستخدم
 
 تعرّف على كل ما يمكنك فعله بالماوس ولوحة المفاتيح والإعدادات. ابدأ بدليل [البدء السريع](QUICKSTART.md). إذا واجهت مشكلة، فراجع [الاسترداد](RECOVERY.md).
+
+**هل أنت جديد هنا؟** يعرض TabSpace جولة عند أول تشغيل. لإعادتها: الأيقونة قرب الساعة > **الإعدادات** > **عام** > **ابدأ الجولة**.
 
 ## علامات التبويب والمجموعات
 

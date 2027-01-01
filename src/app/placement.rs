@@ -795,6 +795,7 @@ impl App {
     /// The screens changed (connection, sleep, resolution, density).
     pub(super) fn on_display(&mut self) {
         self.diary.note("screens changed");
+        self.mind_clock_tip();
         for g in 0..self.groups.len() {
             // Windows is repositioning the windows independently. A recent tab
             // activation must not put the active window back on the old screen.

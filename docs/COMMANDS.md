@@ -195,6 +195,7 @@ This part is written from the program itself, and a test fails when it is out of
 | Command | What it does | Given | Needs | Keys |
 |---|---|---|---|---|
 | `application.forget-recent` | Forget the recent commands. Empties the list of the commands last used in the palette |  |  |  |
+| `application.tour` | Take the tour. Shows what TabSpace does, one tip at a time |  |  |  |
 | `application.quit` | Restore everything and quit. Every window goes back to its own place. Nothing is closed. Asks for `--yes` |  |  | `Ctrl+Alt+Shift+Q` |
 
 <!-- end of the commands -->

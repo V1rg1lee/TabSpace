@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # Panduan pengguna
 
 Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memulai, lihat [Panduan cepat](QUICKSTART.md). Jika terjadi masalah, lihat [Pemulihan](RECOVERY.md).
+
+**Baru di sini?** TabSpace menawarkan tur saat pertama kali dijalankan. Untuk mengulanginya: ikon di dekat jam > **Pengaturan** > **Umum** > **Ikuti tur**.
 
 ## Tab dan grup
 

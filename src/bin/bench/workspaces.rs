@@ -499,8 +499,8 @@ pub fn manager() -> Option<Win> {
 }
 
 /// A notification of Windows stays in the corner of the screen, above everything, and takes the clicks meant for the
-/// manager: it goes to the other corner, as a user would move it. True if it moved.
-fn step_aside(w: Win) -> bool {
+/// manager, or for a tip near the clock: it goes to the other corner, as a user would move it. True if it moved.
+pub fn step_aside(w: Win) -> bool {
     let Some(r) = w.visible_rect().filter(|_| w.visible()) else { return false };
     let Monitor { work, dpi, .. } = Monitor::at_rect(r);
     let corner = POINT { x: r.r - scale(40, dpi), y: r.b - scale(40, dpi) };

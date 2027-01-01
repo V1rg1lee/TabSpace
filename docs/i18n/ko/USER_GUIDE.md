@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 3f6dc78978fd. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
 # 사용자 가이드
 
 마우스와 키보드로 할 수 있는 작업과 각종 설정을 설명합니다. 처음이라면 [빠른 시작](QUICKSTART.md)을, 문제가 생겼다면 [복구](RECOVERY.md)를 읽어 보세요.
+
+**처음이신가요?** TabSpace는 처음 시작할 때 둘러보기를 제안합니다. 다시 보려면: 시계 옆 아이콘 > **설정** > **일반** > **둘러보기 시작**.
 
 ## 탭 및 그룹
 

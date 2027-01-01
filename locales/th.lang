@@ -896,6 +896,12 @@ command.application.forget-recent.title = ล้างประวัติค�
 command.application.forget-recent.about = ล้างรายการคำสั่งที่ใช้ล่าสุดในชุดคำสั่ง
 # clear history privacy
 command.application.forget-recent.words = ล้าง ประวัติ ความเป็นส่วนตัว
+# Take the tour
+command.application.tour.title = เริ่มชมการแนะนำ
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = แสดงสิ่งที่ TabSpace ทำได้ ทีละคำแนะนำ
+# tutorial help learn guide welcome discover
+command.application.tour.words = บทแนะนำ ช่วยเหลือ เรียนรู้ คู่มือ ยินดีต้อนรับ สำรวจ
 # Restore everything and quit
 command.application.quit.title = คืนค่าทั้งหมดแล้วออก
 # Every window goes back to its own place. Nothing is closed.
@@ -2774,3 +2780,75 @@ tips.restored.why = TabSpace ทำเช่นนี้ทุกครั้ง
 tips.restored.settings = หากต้องการเปลี่ยน ให้เปิดการตั้งค่า แล้วเลือกกลุ่ม
 # Dissolve all
 tips.restored.undo = ยกเลิกทั้งหมด
+# Finish
+tour.finish = เสร็จสิ้น
+# Make a group
+tour.group.title = สร้างกลุ่ม
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = เปิดหน้าต่างอย่างน้อยสองบาน แล้วเลือกในรายการ หน้าต่างจะใช้แถบเดียวกัน โดยมีแท็บสำหรับแต่ละบาน
+# Keys: {keys}
+tour.keys = ปุ่ม: {keys}
+# Not now
+tour.later = ไว้ทีหลัง
+# Make a group
+tour.make-group = สร้างกลุ่ม
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = คลิกจุดสามจุดบนแถบเพื่อดูคำสั่งหลัก: ตั้งชื่อ เรียงลำดับ ขยายใหญ่สุด ยกเลิกการจัดกลุ่ม
+# A right-click on a tab shows all of them.
+tour.menu.tab = คลิกขวาที่แท็บเพื่อดูทั้งหมด
+# What a group can do
+tour.menu.title = สิ่งที่กลุ่มทำได้
+# See everything at once
+tour.mission-control.title = ดูทุกอย่างพร้อมกัน
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control แสดงพื้นที่ของคุณด้านบน และกลุ่มกับหน้าต่างด้านล่าง คลิกรายการใดก็ได้เพื่อไปที่นั่น กด Esc เพื่อปิด
+# Move the group
+tour.move.title = ย้ายกลุ่ม
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = ลากแถบตรงส่วนที่ว่าง หน้าต่างทั้งหมดจะเคลื่อนตามไปด้วย
+# Next
+tour.next = ถัดไป
+# Ask for anything
+tour.palette.title = ขออะไรก็ได้
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = พิมพ์สิ่งที่คุณต้องการทำ แล้วชุดคำสั่งจะหาคำสั่งให้ กด Esc เพื่อปิด
+# Show me
+tour.show = แสดงให้ดู
+# To go back to one window, right-click a tab.
+tour.split.back = หากต้องการกลับไปที่หน้าต่างเดียว ให้คลิกขวาที่แท็บ
+# See two windows side by side
+tour.split.title = ดูสองหน้าต่างเคียงข้างกัน
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = ลากแท็บไปบนหน้าต่างของแท็บนั้น ใกล้ด้านใดด้านหนึ่ง ปล่อยเมื่อตำแหน่งนั้นเปลี่ยนเป็นสีน้ำเงิน
+# Step {n} of {total}
+tour.step = ขั้นตอนที่ {n} จาก {total}
+# Stop
+tour.stop = หยุด
+# Change tab
+tour.switch.title = เปลี่ยนแท็บ
+# Click another tab: its window appears in the same place.
+tour.switch.what = คลิกแท็บอื่น หน้าต่างของแท็บนั้นจะปรากฏที่ตำแหน่งเดิม
+# Find a window
+tour.switcher.title = ค้นหาหน้าต่าง
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = ตัวสลับแสดงกลุ่มและหน้าต่างของคุณ โดยเรียงจากที่ใช้ล่าสุด กด Esc เพื่อปิด
+# This tour starts again from the settings, in General.
+tour.way-out.again = เริ่มการแนะนำนี้ใหม่ได้จากการตั้งค่า ในหัวข้อทั่วไป
+# The way out
+tour.way-out.title = ทางออก
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = เมื่อปิด TabSpace ทุกหน้าต่างจะกลับไปที่เดิม และแอปของคุณจะยังเปิดอยู่
+# Welcome to TabSpace
+tour.welcome.title = ยินดีต้อนรับสู่ TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace รวมหลายหน้าต่างไว้ใต้แถบแท็บเดียว แอปของคุณทำงานตามปกติ
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = หากต้องการเพิ่มหน้าต่าง ให้ลากที่ชื่อหน้าต่างมาที่แถบ
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = หากต้องการนำหน้าต่างออก ให้ลากแท็บออกนอกแถบ
+# Add a window, or take one out
+tour.windows.title = เพิ่มหรือนำหน้าต่างออก
+# Keep your groups for later
+tour.workspaces.title = เก็บกลุ่มไว้ใช้ภายหลัง
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = ชุดงานจะบันทึกกลุ่มและแอปของคุณไว้ภายใต้ชื่อ แล้วเปิดขึ้นมาอีกครั้งเมื่อคุณต้องการ
