@@ -120,6 +120,21 @@ Middle / 95 % / worst. The pointer is synthetic, and the figures include the tim
 
 A slow application slows the whole group down. That is the price of the same frame.
 
+### Up to eight panes (not released)
+
+1 January 2027, optimized build `8de35557`, same screen, same command, one run for each count. Eight panes are four columns, each cut in two.
+
+| | 1 visible tab | 2 | 4 | 8 |
+|---|---|---|---|---|
+| By the bar: width wrong | 0 px | 0 px | 0 px | 0 px |
+| By the bar: behind the pointer | 17 / 21 / 23 ms | 18 / 21 / 22 | 18 / 20 / 24 | 18 / 29 / 36 |
+| By a separator: frames where the background shows | | 0 of 234 | 30 of 230 | **76 of 240** |
+| Processor while moving, in 4 s | 469 to 688 ms | 531 ms | 484 ms | 609 ms |
+| Processor at rest, in 4 s | 0 ms | 0 ms | 0 ms | 0 ms |
+| Private memory | 5.6 to 5.7 MB | 5.6 MB | 5.7 MB | 5.9 MB |
+
+Moving the group stays exact with eight windows. Dragging a separator does not: each application draws its new size when it can, and the more there are, the more often one is late.
+
 ### Against WindowTabs
 
 `bench compare-split`: stable version 2026.11.20, same two test windows, same gesture to make the split view (a tab held on the right), one

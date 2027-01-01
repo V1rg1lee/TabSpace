@@ -70,7 +70,7 @@ A `[group]` belongs to the `[space]` above it, an `[app]` to the `[group]` above
 | | `frame` | left, top, right, bottom of the windows, in pixels |
 | | `screen`, `work`, `dpi`, `primary`, `model` | the screen it was on |
 | | `color`, `icon`, `side`, `bar`, `hide`, `on-top` | 0.5.1. Look of the group; absent, the general settings apply |
-| | `layout` | 0.5.4. Tabs visible together: `row` (side by side) or `column`, then `tab:share` for each pane, counted from 0, shares of 10,000, then `expanded` if one pane takes the whole group. Example: `row 0:5000 1:5000`. Absent, one tab is visible. A damaged pane loses only itself; older versions ignore the line |
+| | `layout` | 0.5.4. Tabs visible together: `row` (side by side) or `column`, then `tab:share` for each pane, counted from 0, shares of 10,000, then `expanded` if one pane takes the whole group. Example: `row 0:5000 1:5000`. Absent, one tab is visible. Panes inside panes: `tree row 0:5000 column:5000( 1:5000 2:5000 )`. A damaged pane loses only itself; older versions ignore the line |
 | | `screen-space` | 0.6.0. [Space of its screen](SCREEN-SPACES.md): its place from 1, `shown` or `hidden`, then its name if it has one. Example: `2 hidden Mail`. Written only while these Spaces are on. Without it, or with these Spaces off, the group stays on screen; older versions ignore the line |
 | `[app]` | `program` | file name, never a folder |
 | | `id` | AppUserModelID, if the application has a stable one |
@@ -78,11 +78,41 @@ A `[group]` belongs to the `[space]` above it, an `[app]` to the `[group]` above
 | | `place` | where the program was; absent for an application of the Store |
 | | `launch` | the user agrees to start it |
 | | `pinned`, `color`, `name` | 0.5.1. What the user gave to the tab |
+| | `stack` | Unreleased. One line for each [stack](TABS.md#stacks-tabs-folded-into-one): see below. Older versions ignore it |
 | `[rule]` | `name`, `on`, `program`, `id`, `class` | an empty `id` or `class` accepts any |
+| | `when`, `match`, `stack` | Unreleased, see [Conditions](#conditions-of-a-rule) |
 | | `action` | `group`, `alone`, `ignore` |
 | | `group`, `space`, `create-space` | |
 
-`rules.txt` starts with `tabspace-rules 1` and holds only `[rule]` sections, in order of priority.
+`rules.txt` starts with `tabspace-rules 1`, or 2 when a rule has conditions or a stack, and holds only `[rule]` sections, in order of priority.
+
+## Conditions of a rule
+
+```
+[rule]
+name = Invoices
+on = yes
+match = all
+when = title like invoice *
+when = not program is notes.exe
+action = group
+group = Money
+stack = Invoices
+```
+
+| Part | Values |
+|---|---|
+| `when` | `not` if it must be false, then what is looked at, how, and the text |
+| looked at | `title`, `program`, `application` (its identifier), `class`, `kind` |
+| how | `contains`, `is`, `starts`, `ends`, `like` (`*` for anything, `?` for one character) |
+| `kind is` | `package` (from the Store), `web` (installed from a browser), `terminal`, `folder` (File Explorer), `fixed` (a window whose size cannot change) |
+| `match` | `all` (without the line), or `any` |
+| `stack` | name of the stack in the group, made if it is not there |
+
+Capitals do not matter. Eight conditions at most. With conditions, `program` may be absent: the rule is then about any application. A rule with neither is refused.
+
+**A condition that is not understood makes its rule unusable, never wider.** For the same reason a file with conditions is version 2: a version of TabSpace that does not know
+them leaves the file alone, instead of applying the rule to every window of the program. Without conditions nor stacks, the file stays version 1, as before.
 
 ## How it is read
 

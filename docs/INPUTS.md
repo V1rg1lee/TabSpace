@@ -47,11 +47,26 @@ The window under the pointer does not scroll during that time. Away from the edg
 
 ## Gestures
 
-Choose keys to hold, such as `Ctrl+Alt+F9`, then hold them and move the mouse left, right, up or down. A text says what the release will do. `Escape`, a
-movement that comes back, or 4 seconds give up.
+In the same window, turn on **The mouse draws a gesture while keys are held**. The keys are `Ctrl+Alt+F9` at first, and *Keys to hold* changes them. Then give a
+command to each direction you want: nothing is chosen for you.
+
+Hold the keys and move the mouse left, right, up or down. The screen shows the arrows of what was understood and the command that the release will
+start. `Escape`, a button of the mouse, or the time below give up.
+
+**Several movements** make one gesture, four at most: down then right, up then left then up… *New gesture of several movements…* makes it step by step, then asks
+which command it starts. Any command can be chosen, except those that close windows or quit.
+
+A doubt starts nothing. A slanted movement, a fifth one, or a direction without a command is said on the screen, and releasing the keys does nothing. The beginning
+of a gesture is not the gesture: with *down then right* chosen, *down* alone starts only what you gave to *down*.
+
+| Setting | What it changes |
+|---|---|
+| Length of the movement | how far each movement must go. Shorter ones are ignored |
+| How straight each movement must be | *Roughly*, *Normal*, *Very straight*: how much it may go aside before it is refused |
+| Time left to finish it | the gesture is given up after it |
 
 The mouse buttons are not used, so a click, a drag or a context menu is never taken from an application. Gestures drawn as letters, or with the right
-button, do not exist: see the [roadmap](../ROADMAP.md).
+button, do not exist: see the [roadmap](../ROADMAP.md#052-command-system-done).
 
 This is about the **mouse**. For the fingers on a touchpad: [Gestures of the touchpad](GESTURES.md).
 
@@ -87,6 +102,8 @@ to Windows; so does a crash, because Windows forgets the shortcuts and the liste
 | `corner-screens` | `all`, `main`: for the corners and the edges | `all` |
 | `gesture-keys` | a shortcut, or `none` | `none` |
 | `gesture-distance` | pixels, 30 to 600 | `80` |
+| `gesture-straightness` | `loose`, `normal`, `strict` | `normal` |
+| `gesture-time` | milliseconds, 1000 to 10000 | `4000` |
 | `quiet` | `program.exe shortcuts corners edges gestures`, one line per application | none |
 | `recent-commands` | `yes`, `no` | `yes` |
 
@@ -95,10 +112,11 @@ bind = Ctrl+Alt+F5 workspaces.restore coding-1
 bind = corner-top-left mission-control.open
 bind = wheel-right-down tabs.next
 bind = gesture-up spaces.navigator
+bind = gesture-down-right tabs.next
 ```
 
 Corners: `corner-top-left`, `corner-top-right`, `corner-bottom-left`, `corner-bottom-right`. Edges: `wheel-` then `left`, `right`, `top` or `bottom`, then
-`-up` or `-down`. Gestures: `gesture-` then `left`, `right`, `up` or `down`. A command that closes windows or quits is refused there.
+`-up` or `-down`. Gestures: `gesture-` then `left`, `right`, `up` or `down`, one to four of them. A command that closes windows or quits is refused there.
 
 ## What was tested
 
@@ -107,6 +125,7 @@ Corners: `corner-top-left`, `corner-top-right`, `corner-bottom-left`, `corner-bo
 | Finding, changing, removing, conflicts, defaults, mouse and keyboard | verified (`shortcut-manager`) |
 | Shortcuts of a Space, a group, a workspace; target gone | verified (`shortcut-targets`, `shortcut-workspace`) |
 | Corners, edges, gestures: started once, never by a drag, a full screen or the wrong keys; wheel given back | verified with test windows and an injected mouse (`corners`, `edges`, `gestures`) |
+| Gestures of several movements, slanted ones, one too many, the beginning of another | verified with an injected mouse, and by calculated paths (`gestures`). A real hand: **not verified** |
 | Applications left alone, and the keys that they receive again | verified with a test program (`left-alone`) |
 | Computer locked, screen unplugged, session of another user during a gesture | programmed, **not verified** |
 | Real games, films, remote desktops, virtual machines | **not verified** |

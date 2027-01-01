@@ -26,12 +26,8 @@ colors, groups that stay on top, applications opened from "+", sorting, files ca
 
 Deferred, with the reason:
 
-- **Stacks of tabs** (several tabs folded into one). A stack is a group inside a group: every rule about order, pins,
-  selection, saving, recovery and Mission Control would need a second level, and the same need is already served by
-  naming, coloring, pinning, sorting, and by a second group merged back when needed. To be looked at again if groups of
-  more than twenty tabs become common.
-- **Explorer folders as targets of a file released on a tab.** The bar refuses every drop on purpose: only the
-  application knows what a drop means.
+- **Stacks of tabs** (several tabs folded into one). Done since, see [Advanced features](#advanced-features-built-not-released).
+- **Explorer folders as targets of a file released on a tab.** Done since: Windows decides what the drop means, not the bar.
 
 ## 0.5.2: Command System (done)
 
@@ -92,6 +88,23 @@ No large function is added. The steps come one after the other, and 0.6.1 itself
 7. **0.6.1**: after what the alphas teach.
 
 Left for later: names of keys in the language of the user, translations read by native speakers, more languages.
+
+## Advanced features (built, not released)
+
+On a branch, waiting for the owner. [What was tested](docs/STATUS.md).
+
+- **Stacks**: tabs of a group folded under one head. [Guide](docs/TABS.md#stacks-tabs-folded-into-one).
+- **Panes inside panes**, up to eight. [Guide](docs/LAYOUTS.md#panes-inside-panes).
+- **Conditions in the rules**: title, program, class, kind; all or any; a stack as target; a preview. [Guide](docs/WORKSPACES.md#automatic-rules).
+- **Gestures of several movements** with keys held. [Guide](docs/INPUTS.md).
+- **Files released on the tab of a folder.** [Guide](docs/TABS.md#carry-a-file-to-a-tab).
+
+Not done, with the reason:
+
+- **Regular expressions** in the rules: a library, or an engine that a pattern could keep busy for ever. `*` and `?` do what titles need.
+- **Gestures with the fingers.** The documented `TouchpadGesturesController` works only for the window in front, and raw input wakes TabSpace hundreds of times per second without being able to keep the
+  gesture from Windows. Three and four finger swipes set in Windows still start any command, see [Gestures of the touchpad](docs/GESTURES.md).
+- **A stack inside a stack**, and **layouts saved by name**.
 
 ## 0.7.0: Advanced Gestures, and the rest of Advanced Spaces
 

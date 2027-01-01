@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Stacks of tabs**: tabs of a group folded under one head, with a name and a color. Made from chosen tabs, moved as a whole,
+  remembered, found by Mission Control and the palette. Fourteen commands.
+- **Panes inside panes**: a split view holds up to eight tabs, in rows and columns inside each other. A tab dropped near a
+  side of a pane takes half of this pane. Dropped on a side of the whole group across the present layout, it now takes that whole
+  side, where it used to turn the layout.
+- **Rules with conditions**: the title, the program, the class or the kind of window, all of them or any. Wildcards `*` and `?`.
+  A rule can put a window in a stack. A page says what the rules would do with the open windows, and applies them if asked.
+- **Gestures of several movements**, such as down then right, with their own commands. The screen shows the arrows that were
+  understood. How straight and how long are settings. One box turns the gestures on, with keys to hold already chosen.
+- **Files released on the tab of a File Explorer window** go into its folder. Windows copies or moves them, and asks its usual
+  questions. Tried with the File Explorer of one computer. Settings > Groups can turn it off.
+- **Fixed**: a busy application minimized right after its tab was clicked could come back once.
+- **Fixed**: a crash in the seconds after a workspace was restored could bring back the split view that was there before.
+
 - **Settings > About > Resources** shows what TabSpace costs: its private memory and what it is made of, its processor time
   now and since the start, its threads and the objects of Windows it holds. Its second process is counted too. The figures
   are read every second, only while the page is shown.
