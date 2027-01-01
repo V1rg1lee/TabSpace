@@ -161,10 +161,14 @@ menu.split.across = Рядом по горизонтали
 menu.split.across-with = Рядом со вкладкой
 # Show one tab at a time
 menu.split.close = Показывать по одной вкладке
+# Divide the pane in use
+menu.split.divide = Разделить активную область
 # One above the other
 menu.split.down = Друг под другом
 # Same size for all
 menu.split.equal = Выровнять размеры
+# Move the pane in use
+menu.split.move = Переместить активную область
 # Expand the pane in use
 menu.split.expand = Развернуть активную область
 # Hide this pane
@@ -187,6 +191,38 @@ menu.split.these-down[few] = Расположить по вертикали {n} 
 menu.split.these-down[many] = Расположить по вертикали {n} вкладок
 # With {tab}:
 menu.split.with = Со вкладкой «{tab}»:
+# Stack of tabs
+menu.stack = Стопка вкладок
+# New stack with these {n} tabs
+menu.stack.new[one] = Новая стопка с этой вкладкой ({n})
+menu.stack.new[few] = Новая стопка с этими {n} вкладками
+menu.stack.new[many] = Новая стопка с этими {n} вкладками
+# Put into “{stack}”
+menu.stack.into = Поместить в «{stack}»
+# Take out of their stack
+menu.stack.leave[one] = Вынуть из стопки
+menu.stack.leave[few] = Вынуть из стопки
+menu.stack.leave[many] = Вынуть из стопки
+# The whole stack “{stack}”
+menu.stack.this = Вся стопка «{stack}»
+# Fold this stack
+menu.stack.fold = Свернуть эту стопку
+# Unfold this stack
+menu.stack.unfold = Развернуть эту стопку
+# Name this stack…
+menu.stack.name = Назвать эту стопку…
+# Rename this stack…
+menu.stack.rename = Переименовать эту стопку…
+# Select its tabs
+menu.stack.select = Выбрать её вкладки
+# Move this stack to
+menu.stack.move = Переместить эту стопку в
+# Undo this stack, keep its tabs
+menu.stack.undo = Расформировать стопку, оставить вкладки
+# Close its {n} windows
+menu.stack.close[one] = Закрыть {n} её окно
+menu.stack.close[few] = Закрыть {n} её окна
+menu.stack.close[many] = Закрыть {n} её окон
 # Start with Windows
 menu.startup = Запускать вместе с Windows
 # Start with Windows: turned off in the settings of Windows
@@ -430,6 +466,90 @@ command.tabs.close-others.title = Закрыть остальные вкладк
 command.tabs.close-others.about = Запрашивает закрытие остальных окон группы, кроме закреплённых.
 # exit only
 command.tabs.close-others.words = выйти оставить одну
+# Make a stack of tabs
+command.stacks.create.title = Создать стопку вкладок
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Собирает выбранные вкладки или текущую вкладку под одним названием на панели вкладок.
+# stack bundle collect collapse
+command.stacks.create.words = стопка собрать объединить свернуть
+# Select the tabs of the stack
+command.stacks.select.title = Выбрать вкладки стопки
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Выбирает все вкладки этой стопки для команд, которые работают с несколькими вкладками.
+# stack choose all
+command.stacks.select.words = стопка выбрать все
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Свернуть или развернуть стопку
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Свёрнутая стопка показывает только своё название и вкладки, которые видны на экране.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = стопка свернуть развернуть скрыть
+# Fold every stack
+command.stacks.fold-all.title = Свернуть все стопки
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Сворачивает все стопки этой группы.
+# stacks collapse
+command.stacks.fold-all.words = стопки свернуть
+# Unfold every stack
+command.stacks.unfold-all.title = Развернуть все стопки
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Показывает все вкладки этой группы.
+# stacks expand
+command.stacks.unfold-all.words = стопки развернуть
+# Rename the stack
+command.stacks.rename.title = Переименовать стопку
+# Types its name in the tab bar.
+command.stacks.rename.about = Название вводится прямо на панели вкладок.
+# stack name title
+command.stacks.rename.words = стопка название имя
+# Color the stack
+command.stacks.color.title = Раскрасить стопку
+# Gives a color to this stack.
+command.stacks.color.about = Задаёт цвет этой стопки.
+# stack tint
+command.stacks.color.words = стопка цвет
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Вынуть вкладку из стопки
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Она остаётся в группе, рядом со стопкой.
+# stack leave remove
+command.stacks.remove-tab.words = стопка покинуть убрать
+# Move the stack right
+command.stacks.move-right.title = Передвинуть стопку вправо
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Переносит всю стопку за то, что стоит рядом.
+# stack order down
+command.stacks.move-right.words = стопка порядок вниз
+# Move the stack left
+command.stacks.move-left.title = Передвинуть стопку влево
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Переносит всю стопку за то, что стоит рядом.
+# stack order up
+command.stacks.move-left.words = стопка порядок вверх
+# Move the stack to another group
+command.stacks.move-to-group.title = Переместить стопку в другую группу
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = Название, цвет и порядок вкладок сохраняются.
+# stack send
+command.stacks.move-to-group.words = стопка отправить
+# New group with the stack
+command.stacks.new-group.title = Новая группа из стопки
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Выносит стопку из этой группы вместе со всеми вкладками.
+# stack split extract
+command.stacks.new-group.words = стопка отделить извлечь
+# Undo the stack
+command.stacks.dissolve.title = Расформировать стопку
+# Its tabs stay in the group.
+command.stacks.dissolve.about = Её вкладки остаются в группе.
+# stack ungroup remove
+command.stacks.dissolve.words = стопка разгруппировать убрать
+# Close the windows of the stack
+command.stacks.close.title = Закрыть окна стопки
+# Each application is asked as by its own close button.
+command.stacks.close.about = Каждое приложение получает запрос, как от его собственной кнопки закрытия.
+# stack quit
+command.stacks.close.words = стопка завершить
 # New group
 command.groups.new.title = Новая группа
 # Opens the list of the windows that can be put together.
@@ -568,6 +688,24 @@ command.layout.close-split.title = Показывать по одной вкла
 command.layout.close-split.about = Закрывает разделённый вид. Все вкладки остаются в группе.
 # split view pane end single unsplit
 command.layout.close-split.words = разделённый вид область одна отменить разделение
+# Divide the pane in use
+command.layout.split-pane.title = Разделить активную область
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = Последняя использованная скрытая вкладка занимает половину с этой стороны.
+# split view nested inside half tile
+command.layout.split-pane.words = разделённый вид вложенный внутри половина плитка
+# Go to the pane on a side
+command.layout.focus-pane.title = Перейти в область с нужной стороны
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Передаёт клавиатуру ближайшей видимой вкладке в этом направлении.
+# split view direction switch
+command.layout.focus-pane.words = разделённый вид направление переключить
+# Move the pane in use
+command.layout.move-pane.title = Переместить активную область
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Она меняется местами с соседом с этой стороны или занимает эту сторону группы.
+# split view swap direction arrange
+command.layout.move-pane.words = разделённый вид поменять направление расположить
 # Swap the panes
 command.layout.swap-panes.title = Поменять области местами
 # The pane in use changes places with the next one.
@@ -1327,6 +1465,24 @@ tabs.spoken.chosen[few] = Выбрано: {n}
 tabs.spoken.chosen[many] = Выбрано: {n}
 # pinned
 tabs.spoken.pinned = закреплена
+# in the stack {stack}
+stacks.spoken = в стопке {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = в свёрнутой стопке {stack}
+# Stack of {n} tabs
+stacks.of[one] = Стопка из {n} вкладки
+stacks.of[few] = Стопка из {n} вкладок
+stacks.of[many] = Стопка из {n} вкладок
+# This group has no stack.
+stacks.none = В этой группе нет стопок.
+# This tab is in no stack.
+stacks.not-in-one = Эта вкладка не входит в стопку.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Закреплённая вкладка не может быть в стопке.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Новой группе нужны хотя бы две вкладки, и здесь тоже что-то должно остаться.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Сначала закройте Mission Control: стопку называют на панели вкладок.
 
 # Groups of tabs.
 # The group is already there.
@@ -1335,6 +1491,10 @@ groups.already-there = Группа уже там.
 groups.applications-and-more = {applications} и ещё {count}
 # The tabs of this group do not hide.
 groups.bar-not-hidden = Вкладки этой группы не скрываются.
+# Release files on the tab of a folder
+groups.folder-drops = Отпускать файлы на вкладке папки
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows копирует или перемещает их в папку, которую показывает это окно Проводника, и задаёт свои обычные вопросы. Что произойдёт, видно на экране ещё до отпускания.
 # This group is gone.
 groups.gone = Этой группы больше нет.
 # This group is still moving.
@@ -1401,14 +1561,22 @@ panes.at-most = Максимум видимых вкладок в группе: 
 panes.between = Одновременно в группе можно показать от 2 до {most} вкладок.
 # The group is busy: try again in a moment.
 panes.busy = Группа занята. Повторите попытку чуть позже.
-# Show at the bottom
-panes.drop.bottom = Показать снизу
-# Show on the left
-panes.drop.left = Показать слева
-# Show on the right
-panes.drop.right = Показать справа
-# Show on top
-panes.drop.top = Показать сверху
+# Show above this pane
+panes.drop.above-pane = Показать над этой областью
+# Show below this pane
+panes.drop.below-pane = Показать под этой областью
+# Show at the bottom of the group
+panes.drop.bottom = Показать внизу группы
+# Show on the left of the group
+panes.drop.left = Показать в группе слева
+# Show on the left of this pane
+panes.drop.left-of-pane = Показать слева от этой области
+# Show on the right of the group
+panes.drop.right = Показать в группе справа
+# Show on the right of this pane
+panes.drop.right-of-pane = Показать справа от этой области
+# Show at the top of the group
+panes.drop.top = Показать вверху группы
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = У окна «{name}» фиксированный размер. Его нельзя показать рядом с другой вкладкой.
 # {name} does not respond.
@@ -1419,6 +1587,8 @@ panes.no-other = Нет других вкладок, которые можно �
 panes.no-room = Недостаточно места для {applications}. Требуется {width} × {height} пикс., на экране — {screen_width} × {screen_height}.
 # This tab is not visible.
 panes.not-visible = Эта вкладка сейчас не видна.
+# There is no pane on that side.
+panes.none-there = С этой стороны нет области.
 # This group shows one tab at a time.
 panes.one-tab = В этой группе вкладки показаны по одной.
 # This group has only one tab.
@@ -1427,6 +1597,8 @@ panes.only-one-tab = В группе всего одна вкладка.
 panes.spoken.column = Вкладок по вертикали: {count}, область {place}
 # split view expanded
 panes.spoken.expanded = область разделённого вида развёрнута
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = Вкладок видно вместе: {count}, область {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = Вкладок по горизонтали: {count}, область {place}
 # This tab is visible already.
@@ -1437,6 +1609,8 @@ panes.visible-already = Эта вкладка уже видна.
 drag.after = после «{tab}»
 # Into {group}, {place}
 drag.into = В группу «{group}», {place}
+# Into the stack {stack}
+drag.into-stack = В стопку {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[one] = Переместить {n} вкладку в «{space}»
@@ -1455,6 +1629,12 @@ drag.new-group-with = Создать группу с окном «{window}»
 drag.separate-window = Отдельное окно
 # The whole group
 drag.whole-group = Вся группа
+# Copy to {folder}
+drop.copy = Копировать в {folder}
+# Move to {folder}
+drop.move = Переместить в {folder}
+# Put in {folder}
+drop.other = Поместить в {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1901,6 +2081,10 @@ workspaces.space.unnamed = Пространство без имени
 workspaces.split.column = Разделённый вид. Вкладок по вертикали: {count}.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Разделённый вид. Вкладок по вертикали: {count} из {all}. Остальные отсутствуют.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Разделённый вид, вкладок вместе: {count}.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Разделённый вид, вкладок вместе: {count} вместо {all}. Остальных нет.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Разделённый вид. Вкладок по горизонтали: {count}.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -2002,12 +2186,62 @@ rules.action.group = Добавить в группу
 rules.action.ignore = Всегда пропускать это приложение
 # Wins over the other rules.
 rules.action.ignore.detail = Имеет приоритет перед другими правилами.
+# matching
+rules.all-applications = (любого)
+# {one} and {next}
+rules.and = {one} и {next}
+# Any application
+rules.any-application = Любое приложение
+# The conditions alone choose the windows.
+rules.any-application.detail = Окна выбирают только условия.
+# Apply to these windows
+rules.apply-now = Применить к этим окнам
 # Apply before the previous one
 rules.before = Применять раньше предыдущего правила
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace не может его сгруппировать: оно исключено или запущено от имени администратора.
 # Enter or click to choose another application
 rules.choose-application = Нажмите Enter или щёлкните, чтобы выбрать другое приложение
 # Class {name}
 rules.class = Класс {name}
+# Look at
+rules.condition.about = Проверять
+# Add a condition…
+rules.condition.add = Добавить условие…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = На заголовок, программу, класс или вид окна
+# Edit a condition
+rules.condition.edit = Изменить условие
+# It is
+rules.condition.kind = Это
+# New condition
+rules.condition.new = Новое условие
+# When this is not so
+rules.condition.not = Когда это не так
+# Remove this condition
+rules.condition.remove = Удалить это условие
+# Keep this condition
+rules.condition.save = Сохранить это условие
+# Say which windows.
+rules.condition.say = Укажите, какие окна.
+# It
+rules.condition.test = Условие
+# Contains this text
+rules.condition.test.contains = Содержит этот текст
+# Ends with this text
+rules.condition.test.ends = Заканчивается этим текстом
+# Is exactly this text
+rules.condition.test.is = Точно совпадает с этим текстом
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Похоже на этот текст, где * — что угодно, а ? — один знак
+# Starts with this text
+rules.condition.test.starts = Начинается с этого текста
+# No text yet
+rules.condition.text = Текста пока нет
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Нажмите Enter или щёлкните, чтобы ввести его. Регистр букв не важен.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Заголовки сравниваются и забываются. Сохраняется только текст выше, в файле правил.
 # Create this Space if it is missing
 rules.create-space = Создать пространство, если его нет
 # Delete
@@ -2018,20 +2252,58 @@ rules.detail = Применяются один раз, сразу после о�
 rules.edit = Изменить правило
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = Действует первое подходящее правило. Исключение приложения всегда имеет приоритет.
+# And {n} more windows
+rules.fits-more[one] = И ещё {n} окно
+rules.fits-more[few] = И ещё {n} окна
+rules.fits-more[many] = И ещё {n} окон
+# None. Open one to try.
+rules.fits-none = Нет. Откройте окно, чтобы попробовать.
+# Open windows it is about
+rules.fits-now = Открытые окна, которых это касается
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = Его размер нельзя изменить: его берёт только правило о таких окнах.
 # Name of the group
 rules.group-name = Имя группы
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Нажмите Enter или щёлкните, чтобы изменить. Группа появится при открытии второго окна.
+# In a stack of this group
+rules.in-stack = В стопке этой группы
+# The stack is made when it is missing.
+rules.in-stack.detail = Если стопки нет, она создаётся.
+# A rule says to never touch it.
+rules.is-ignored = Одно из правил велит никогда его не трогать.
+# Window that cannot be resized
+rules.kind.fixed = Окно с постоянным размером
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Без этого условия правила не трогают такие окна.
+# Folder in Explorer
+rules.kind.folder = Папка в Проводнике
+# Application installed as a package, as from the Store
+rules.kind.package = Приложение, установленное как пакет, например из Store
+# Terminal
+rules.kind.terminal = Терминал
+# Site opened as an application
+rules.kind.web = Сайт, открытый как приложение
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = Правила сохранены более новой версией TabSpace и оставлены без изменений.
 # The rule above wins for the same windows.
 rules.loses-above = Для этих окон приоритет у правила выше.
 # The rule below wins for the same windows.
 rules.loses-below = Для этих окон приоритет у правила ниже.
+# All these conditions must hold
+rules.match.all = Должны выполняться все эти условия
+# One of these conditions is enough
+rules.match.any = Достаточно одного из этих условий
+# Without an application, a rule needs a condition.
+rules.needs-condition = Без приложения правилу нужно условие.
 # New rule
 rules.new = Новое правило
 # New rule…
 rules.new-dots = Новое правило…
+# My group
+rules.new-group = Моя группа
+# No rule is about it.
+rules.no-rule = О нём нет правила.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = Пространства «{space}» сейчас нет. Окна останутся там, где откроются.
 # There is no rule: TabSpace never groups a window by itself.
@@ -2042,6 +2314,8 @@ rules.none-active = Нет активных правил.
 rules.none.note = Правило может добавлять новые окна приложения в группу с заданным именем, открывать их в определённом пространстве или исключать приложение из других правил. Полноэкранные и диалоговые окна всегда пропускаются.
 # The rules could not be saved.
 rules.not-saved = Не удалось сохранить правила.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Ни одно открытое окно не ждёт правила.
 # On
 rules.on = Включено
 # On the Space
@@ -2050,6 +2324,8 @@ rules.on-space = В пространстве
 rules.only-class = Только для окон этого типа
 # Open it first if it is not in the list.
 rules.open-first = Если приложения нет в списке, сначала откройте его.
+# {one} or {next}
+rules.or = {one} или {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = Приостановить все правила до перезапуска TabSpace
 # Placed by the rule “{name}”
@@ -2066,12 +2342,60 @@ rules.sentence.alone-on = Новые окна приложения {application}
 rules.sentence.group = Новые окна приложения {application} попадают в группу «{group}»
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Новые окна приложения {application} попадают в группу «{group}» в пространстве «{space}»
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, если {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = Пропускать окна приложения {application}
+# Matching windows are left alone
+rules.sentence.ignore-all = Пропускать подходящие окна
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, в стопку «{stack}»
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Нажмите Enter или щёлкните, чтобы изменить название стопки.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Вы вынули его из группы: правила его не трогают.
+# It stays in “{group}”.
+rules.stays-in = Остаётся в «{group}».
+# the identifier of the application
+rules.subject.application = идентификатор приложения
+# the class of the window
+rules.subject.class = класс окна
+# the kind of window
+rules.subject.kind = вид окна
+# the program
+rules.subject.program = программа
+# the title
+rules.subject.title = заголовок
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} не содержит «{text}»
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} не заканчивается на «{text}»
+# {subject} is not “{text}”
+rules.test-not.is = {subject} не совпадает с «{text}»
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} не напоминает «{text}»
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} не начинается с «{text}»
+# {subject} contains “{text}”
+rules.test.contains = {subject} содержит «{text}»
+# {subject} ends with “{text}”
+rules.test.ends = {subject} заканчивается на «{text}»
+# {subject} is “{text}”
+rules.test.is = {subject} совпадает с «{text}»
+# {subject} looks like “{text}”
+rules.test.like = {subject} напоминает «{text}»
+# {subject} starts with “{text}”
+rules.test.starts = {subject} начинается с «{text}»
 # Then
 rules.then = Действие
 # Automatic rules
 rules.title = Автоматические правила
+# Try on the open windows…
+rules.try = Попробовать на открытых окнах…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Ничего не переместится, пока вы не попросите. Окна, которые уже в группе, остаются в ней.
+# What the rules say
+rules.try.title = Что говорят правила
 # When a window opens in
 rules.when = При открытии окна в приложении
 # Where it opens
@@ -2118,12 +2442,28 @@ inputs.distance.long = Большая
 inputs.distance.normal = Обычная
 # Short
 inputs.distance.short = Малая
+# New gesture of several movements…
+inputs.draw = Новый жест из нескольких движений…
+# Choose what it starts…
+inputs.draw.choose = Выбрать, что он запускает…
+# Such as down then right, four movements at most
+inputs.draw.detail = Например, вниз, затем вправо; не больше четырёх движений
+# Add the movements one after the other.
+inputs.draw.empty = Добавляйте движения одно за другим.
+# A gesture has four movements at most.
+inputs.draw.full = В жесте не больше четырёх движений.
+# New gesture
+inputs.draw.title = Новый жест
+# Remove the last movement
+inputs.draw.undo = Удалить последнее движение
 # The window under the pointer does not scroll then.
 inputs.edges.detail = При этом содержимое окна под указателем не прокручивается.
 # Edges of the screen
 inputs.edges.head = Края экрана
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = При прокрутке колеса у края экрана
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Движение не распознано: ничего не запустится.
 # Move down
 inputs.gesture.down = Движение вниз
 # Move left
@@ -2136,12 +2476,22 @@ inputs.gesture.up = Движение вверх
 inputs.gestures.choose-keys = Выбрать клавиши для жеста…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Удерживая клавиши, переместите мышь и отпустите клавиши. Esc — отмена.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = Название команды появляется до того, как вы отпустите клавиши. Сомнительное движение ничего не запускает.
 # Gestures
 inputs.gestures.head = Жесты
 # Keys to hold
 inputs.gestures.keys = Клавиши для жеста
 # Length of the movement:
 inputs.gestures.length = Длина движения:
+# How straight each movement must be:
+inputs.gestures.straight = Насколько прямым должно быть каждое движение:
+# Time left to finish it:
+inputs.gestures.time = Время, чтобы закончить:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = Мышь рисует жест, пока удерживаются клавиши
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = Влево, вправо, вверх, вниз или несколько подряд: каждый запускает выбранную вами команду.
 # Nothing
 inputs.hold.nothing = Нет
 # Keys to hold:
@@ -2176,6 +2526,18 @@ inputs.screens.note = На стыке экранов указатель своб
 inputs.starts-nothing = Нет
 # Starts nothing.
 inputs.starts-nothing-detail = Ничего не запускает.
+# Roughly
+inputs.straight.loose = Примерно
+# Normal
+inputs.straight.normal = Обычно
+# Very straight
+inputs.straight.strict = Очень прямо
+# Long
+inputs.time.long = Долгое
+# Normal
+inputs.time.normal = Обычное
+# Short
+inputs.time.short = Короткое
 # Corners, edges and gestures
 inputs.title = Углы, края и жесты
 # Bottom edge, wheel down

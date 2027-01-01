@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Kullanım kılavuzu
 
 Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başlangıç](QUICKSTART.md), sorun yaşarsanız [Kurtarma](RECOVERY.md) bölümüne bakın.
@@ -32,7 +32,8 @@ Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başl
 | Sekmeye çift tıklayın | Sekmeye ad verebilirsiniz |
 | `+` düğmesine sağ tıklayın | Grupta uygulama açabilirsiniz |
 | `…` öğesine tıklayın | grubun başlıca işlemleri: pencere ayır, adlandır, sırala, büyüt, dağıt |
-| Dosya sürüklerken bir sekmenin üzerinde bekleyin | Dosyayı bırakabileceğiniz pencere görünür |
+| Seçili sekmelere sağ tıklayın > *Sekme yığını* | Sekmeler tek bir ad altında toplanır: bir [yığın](../../TABS.md#stacks-tabs-folded-into-one). Daraltmak veya genişletmek için ada tıklayın |
+| Dosya sürüklerken bir sekmenin üzerinde bekleyin | Dosyayı bırakabileceğiniz pencere görünür. Dosya, bir Gezgin penceresinin sekmesine [hemen bırakılabilir](../../TABS.md#carry-a-file-to-a-tab) |
 | Sekmeye sağ tıklayın | Diğer seçenekler açılır: sabitleme, renk, sıralama, birden çok pencereyi kapatma, çubuğun konumu ve boyutu, her zaman üstte tutma, alanlar… |
 | **`Ctrl+Alt+M`** veya simgenin menüsü | [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | [Geçiş menüsü](../../INTEGRATION.md). Gruplar ve pencereler son kullanılandan başlayarak listelenir |
@@ -56,6 +57,7 @@ Bir grubu taşırken veya boyutunu değiştirirken yalnızca etkin pencere gör�
 |---|---|
 | **Sekme** | Sekme çubuğunda gösterilen tek bir pencere |
 | **Grup** | Aynı sekme çubuğunu paylaşan ve birlikte taşınan pencereler |
+| **Yığın** | Bir grubun tek bir ad altında toplanmış birkaç sekmesi |
 | **Alan** | Grupların ve pencerelerin bulunduğu yer. Bir Windows sanal masaüstü veya [ilgili seçeneği](../../SCREEN-SPACES.md) açtığınızda TabSpace'in her ekran için oluşturduğu alanlardan biri olabilir |
 | **Çalışma profili** | [Daha sonra geri yüklemek](../../WORKSPACES.md) için ad vererek kaydettiğiniz düzeni içeren dosya. Pencerelerin bulunduğu bir yer değildir |
 

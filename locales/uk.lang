@@ -161,10 +161,14 @@ menu.split.across = Поруч
 menu.split.across-with = Поруч із
 # Show one tab at a time
 menu.split.close = Показувати по одній вкладці
+# Divide the pane in use
+menu.split.divide = Розділити активну область
 # One above the other
 menu.split.down = Одна над одною
 # Same size for all
 menu.split.equal = Зрівняти розміри областей
+# Move the pane in use
+menu.split.move = Перемістити активну область
 # Expand the pane in use
 menu.split.expand = Розгорнути активну область
 # Hide this pane
@@ -187,6 +191,38 @@ menu.split.these-down[few] = Показати {n} вкладки одну над
 menu.split.these-down[many] = Показати {n} вкладок одну над одною
 # With {tab}:
 menu.split.with = Із вкладкою «{tab}»:
+# Stack of tabs
+menu.stack = Стос вкладок
+# New stack with these {n} tabs
+menu.stack.new[one] = Новий стос із цією вкладкою ({n})
+menu.stack.new[few] = Новий стос із цими {n} вкладками
+menu.stack.new[many] = Новий стос із цими {n} вкладками
+# Put into “{stack}”
+menu.stack.into = Покласти в «{stack}»
+# Take out of their stack
+menu.stack.leave[one] = Вийняти зі стосу
+menu.stack.leave[few] = Вийняти зі стосу
+menu.stack.leave[many] = Вийняти зі стосу
+# The whole stack “{stack}”
+menu.stack.this = Увесь стос «{stack}»
+# Fold this stack
+menu.stack.fold = Згорнути цей стос
+# Unfold this stack
+menu.stack.unfold = Розгорнути цей стос
+# Name this stack…
+menu.stack.name = Назвати цей стос…
+# Rename this stack…
+menu.stack.rename = Перейменувати цей стос…
+# Select its tabs
+menu.stack.select = Вибрати його вкладки
+# Move this stack to
+menu.stack.move = Перемістити цей стос до
+# Undo this stack, keep its tabs
+menu.stack.undo = Розформувати стос, залишити вкладки
+# Close its {n} windows
+menu.stack.close[one] = Закрити {n} його вікно
+menu.stack.close[few] = Закрити {n} його вікна
+menu.stack.close[many] = Закрити {n} його вікон
 # Start with Windows
 menu.startup = Запускати разом із Windows
 # Start with Windows: turned off in the settings of Windows
@@ -430,6 +466,90 @@ command.tabs.close-others.title = Закрити інші вкладки
 command.tabs.close-others.about = Надіслати запит на закриття всім іншим вікнам групи, крім закріплених.
 # exit only
 command.tabs.close-others.words = вийти залишити лише
+# Make a stack of tabs
+command.stacks.create.title = Створити стос вкладок
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Зібрати вибрані вкладки або поточну вкладку під однією назвою на панелі вкладок.
+# stack bundle collect collapse
+command.stacks.create.words = стос зібрати об’єднати згорнути
+# Select the tabs of the stack
+command.stacks.select.title = Вибрати вкладки стосу
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Вибрати всі вкладки цього стосу для команд, які працюють із кількома вкладками.
+# stack choose all
+command.stacks.select.words = стос вибрати всі
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Згорнути або розгорнути стос
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Згорнутий стос показує лише свою назву та вкладки, які видно на екрані.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = стос згорнути розгорнути сховати
+# Fold every stack
+command.stacks.fold-all.title = Згорнути всі стоси
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Згорнути всі стоси цієї групи.
+# stacks collapse
+command.stacks.fold-all.words = стоси згорнути
+# Unfold every stack
+command.stacks.unfold-all.title = Розгорнути всі стоси
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Показати всі вкладки цієї групи.
+# stacks expand
+command.stacks.unfold-all.words = стоси розгорнути
+# Rename the stack
+command.stacks.rename.title = Перейменувати стос
+# Types its name in the tab bar.
+command.stacks.rename.about = Назву вводять просто на панелі вкладок.
+# stack name title
+command.stacks.rename.words = стос назва заголовок
+# Color the stack
+command.stacks.color.title = Надати стосу колір
+# Gives a color to this stack.
+command.stacks.color.about = Вибрати колір для цього стосу.
+# stack tint
+command.stacks.color.words = стос колір
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Вийняти вкладку зі стосу
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Вона залишиться в групі, поруч зі стосом.
+# stack leave remove
+command.stacks.remove-tab.words = стос залишити прибрати
+# Move the stack right
+command.stacks.move-right.title = Пересунути стос праворуч
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Перенести весь стос за те, що стоїть поруч.
+# stack order down
+command.stacks.move-right.words = стос порядок униз
+# Move the stack left
+command.stacks.move-left.title = Пересунути стос ліворуч
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Перенести весь стос за те, що стоїть поруч.
+# stack order up
+command.stacks.move-left.words = стос порядок угору
+# Move the stack to another group
+command.stacks.move-to-group.title = Перемістити стос до іншої групи
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = Назва, колір і порядок вкладок зберігаються.
+# stack send
+command.stacks.move-to-group.words = стос надіслати
+# New group with the stack
+command.stacks.new-group.title = Нова група зі стосу
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Вийняти стос із цієї групи разом з усіма вкладками.
+# stack split extract
+command.stacks.new-group.words = стос відокремити вилучити
+# Undo the stack
+command.stacks.dissolve.title = Розформувати стос
+# Its tabs stay in the group.
+command.stacks.dissolve.about = Його вкладки залишаються в групі.
+# stack ungroup remove
+command.stacks.dissolve.words = стос розгрупувати прибрати
+# Close the windows of the stack
+command.stacks.close.title = Закрити вікна стосу
+# Each application is asked as by its own close button.
+command.stacks.close.about = Кожна програма отримує запит, як від її власної кнопки закриття.
+# stack quit
+command.stacks.close.words = стос завершити
 # New group
 command.groups.new.title = Нова група
 # Opens the list of the windows that can be put together.
@@ -568,6 +688,24 @@ command.layout.close-split.title = Показувати по одній вкла
 command.layout.close-split.about = Завершити розділений перегляд. Усі вкладки залишаться в групі.
 # split view pane end single unsplit
 command.layout.close-split.words = розділений перегляд область завершити одна об’єднати
+# Divide the pane in use
+command.layout.split-pane.title = Розділити активну область
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = Остання використана прихована вкладка займає половину з цього боку.
+# split view nested inside half tile
+command.layout.split-pane.words = розділений перегляд вкладений усередині половина плитка
+# Go to the pane on a side
+command.layout.focus-pane.title = Перейти до області з потрібного боку
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Передати клавіатуру найближчій видимій вкладці в цьому напрямку.
+# split view direction switch
+command.layout.focus-pane.words = розділений перегляд напрямок перемкнути
+# Move the pane in use
+command.layout.move-pane.title = Перемістити активну область
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Вона міняється місцями із сусідом із цього боку або займає цей бік групи.
+# split view swap direction arrange
+command.layout.move-pane.words = розділений перегляд поміняти напрямок розташувати
 # Swap the panes
 command.layout.swap-panes.title = Поміняти області місцями
 # The pane in use changes places with the next one.
@@ -1327,6 +1465,24 @@ tabs.spoken.chosen[few] = Вибрано {n} вкладки
 tabs.spoken.chosen[many] = Вибрано {n} вкладок
 # pinned
 tabs.spoken.pinned = закріплено
+# in the stack {stack}
+stacks.spoken = у стосі {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = у згорнутому стосі {stack}
+# Stack of {n} tabs
+stacks.of[one] = Стос із {n} вкладки
+stacks.of[few] = Стос із {n} вкладок
+stacks.of[many] = Стос із {n} вкладок
+# This group has no stack.
+stacks.none = У цій групі немає стосів.
+# This tab is in no stack.
+stacks.not-in-one = Ця вкладка не входить до жодного стосу.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Закріплена вкладка не може бути в стосі.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Новій групі потрібні щонайменше дві вкладки, і тут теж мають залишитися вкладки.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Спочатку закрийте Mission Control: стос називають на панелі вкладок.
 
 # Groups of tabs.
 # The group is already there.
@@ -1335,6 +1491,10 @@ groups.already-there = Група вже там.
 groups.applications-and-more = {applications} і ще {count}
 # The tabs of this group do not hide.
 groups.bar-not-hidden = Вкладки цієї групи не приховуються.
+# Release files on the tab of a folder
+groups.folder-drops = Відпускати файли на вкладці папки
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows копіює або переміщує їх у папку, яку показує це вікно Файлового провідника, і ставить свої звичайні запитання. Що станеться, видно на екрані ще до відпускання.
 # This group is gone.
 groups.gone = Цієї групи вже немає.
 # This group is still moving.
@@ -1401,14 +1561,22 @@ panes.at-most = Одночасно видимих вкладок у групі �
 panes.between = Кількість одночасно видимих вкладок у групі — від 2 до {most}.
 # The group is busy: try again in a moment.
 panes.busy = Група зайнята. Спробуйте ще раз за мить.
-# Show at the bottom
-panes.drop.bottom = Показати внизу
-# Show on the left
-panes.drop.left = Показати ліворуч
-# Show on the right
-panes.drop.right = Показати праворуч
-# Show on top
-panes.drop.top = Показати вгорі
+# Show above this pane
+panes.drop.above-pane = Показати над цією областю
+# Show below this pane
+panes.drop.below-pane = Показати під цією областю
+# Show at the bottom of the group
+panes.drop.bottom = Показати внизу групи
+# Show on the left of the group
+panes.drop.left = Показати в групі ліворуч
+# Show on the left of this pane
+panes.drop.left-of-pane = Показати ліворуч від цієї області
+# Show on the right of the group
+panes.drop.right = Показати в групі праворуч
+# Show on the right of this pane
+panes.drop.right-of-pane = Показати праворуч від цієї області
+# Show at the top of the group
+panes.drop.top = Показати вгорі групи
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = Вікно «{name}» має фіксований розмір. Його не можна показати поруч з іншою вкладкою.
 # {name} does not respond.
@@ -1419,6 +1587,8 @@ panes.no-other = Поруч із цією вкладкою не можна по�
 panes.no-room = Бракує місця для {applications}. Потрібно {width} × {height} пкс, а розмір екрана — {screen_width} × {screen_height}.
 # This tab is not visible.
 panes.not-visible = Цієї вкладки не видно.
+# There is no pane on that side.
+panes.none-there = Із цього боку немає області.
 # This group shows one tab at a time.
 panes.one-tab = У цій групі вкладки показано по одній.
 # This group has only one tab.
@@ -1427,6 +1597,8 @@ panes.only-one-tab = У цій групі лише одна вкладка.
 panes.spoken.column = Вкладок одна над одною: {count}, область {place}
 # split view expanded
 panes.spoken.expanded = область розділеного перегляду розгорнуто
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = Вкладок видно разом: {count}, область {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = Вкладок поруч: {count}, область {place}
 # This tab is visible already.
@@ -1437,6 +1609,8 @@ panes.visible-already = Цю вкладку вже видно.
 drag.after = після «{tab}»
 # Into {group}, {place}
 drag.into = До групи «{group}», {place}
+# Into the stack {stack}
+drag.into-stack = До стосу {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[one] = Перемістити {n} вкладку до простору «{space}»
@@ -1455,6 +1629,12 @@ drag.new-group-with = Створити групу з вікном «{window}»
 drag.separate-window = Окреме вікно
 # The whole group
 drag.whole-group = Уся група
+# Copy to {folder}
+drop.copy = Копіювати до {folder}
+# Move to {folder}
+drop.move = Перемістити до {folder}
+# Put in {folder}
+drop.other = Покласти в {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1901,6 +2081,10 @@ workspaces.space.unnamed = Простір без назви
 workspaces.split.column = Розділений перегляд, вкладок одна над одною: {count}.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Розділений перегляд, вкладок одна над одною: {count} з {all}. Решти немає.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Розділений перегляд, вкладок разом: {count}.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Розділений перегляд, вкладок разом: {count} замість {all}. Решти немає.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Розділений перегляд, вкладок поруч: {count}.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -2002,12 +2186,62 @@ rules.action.group = Додати до групи
 rules.action.ignore = Ніколи не керувати цією програмою
 # Wins over the other rules.
 rules.action.ignore.detail = Має перевагу над іншими правилами.
+# matching
+rules.all-applications = (будь-якої)
+# {one} and {next}
+rules.and = {one} і {next}
+# Any application
+rules.any-application = Будь-яка програма
+# The conditions alone choose the windows.
+rules.any-application.detail = Вікна вибирають лише умови.
+# Apply to these windows
+rules.apply-now = Застосувати до цих вікон
 # Apply before the previous one
 rules.before = Застосовувати перед попереднім правилом
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace не може його згрупувати: його виключено або запущено від імені адміністратора.
 # Enter or click to choose another application
 rules.choose-application = Натисніть Enter або клацніть, щоб вибрати іншу програму
 # Class {name}
 rules.class = Клас {name}
+# Look at
+rules.condition.about = Перевіряти
+# Add a condition…
+rules.condition.add = Додати умову…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = Щодо заголовка, файлу програми, класу або типу вікна
+# Edit a condition
+rules.condition.edit = Змінити умову
+# It is
+rules.condition.kind = Це
+# New condition
+rules.condition.new = Нова умова
+# When this is not so
+rules.condition.not = Коли це не так
+# Remove this condition
+rules.condition.remove = Видалити цю умову
+# Keep this condition
+rules.condition.save = Зберегти цю умову
+# Say which windows.
+rules.condition.say = Укажіть, які вікна.
+# It
+rules.condition.test = Умова
+# Contains this text
+rules.condition.test.contains = Містить цей текст
+# Ends with this text
+rules.condition.test.ends = Закінчується цим текстом
+# Is exactly this text
+rules.condition.test.is = Точно збігається з цим текстом
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Схоже на цей текст, де * — будь-що, а ? — один знак
+# Starts with this text
+rules.condition.test.starts = Починається з цього тексту
+# No text yet
+rules.condition.text = Тексту ще немає
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Щоб ввести його, натисніть Enter або клацніть. Регістр літер не важливий.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Заголовки порівнюються й забуваються. Зберігається лише текст вище, у файлі правил.
 # Create this Space if it is missing
 rules.create-space = Створити цей простір, якщо його немає
 # Delete
@@ -2018,20 +2252,58 @@ rules.detail = Правила застосовуються один раз до 
 rules.edit = Редагування правила
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = Діє перше відповідне правило. Правило, що виключає програму з керування, завжди має перевагу.
+# And {n} more windows
+rules.fits-more[one] = І ще {n} вікно
+rules.fits-more[few] = І ще {n} вікна
+rules.fits-more[many] = І ще {n} вікон
+# None. Open one to try.
+rules.fits-none = Немає. Відкрийте вікно, щоб спробувати.
+# Open windows it is about
+rules.fits-now = Відкриті вікна, яких це стосується
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = Його розмір не можна змінити: його бере лише правило про такі вікна.
 # Name of the group
 rules.group-name = Назва групи
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Натисніть Enter або клацніть, щоб змінити назву. Групу буде створено, коли відкриється друге вікно.
+# In a stack of this group
+rules.in-stack = У стосі цієї групи
+# The stack is made when it is missing.
+rules.in-stack.detail = Якщо стосу немає, його буде створено.
+# A rule says to never touch it.
+rules.is-ignored = Одне з правил каже ніколи його не чіпати.
+# Window that cannot be resized
+rules.kind.fixed = Вікно зі сталим розміром
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Без цієї умови правила не чіпають таких вікон.
+# Folder in Explorer
+rules.kind.folder = Папка у Провіднику
+# Application installed as a package, as from the Store
+rules.kind.package = Програма, установлена як пакет, наприклад зі Store
+# Terminal
+rules.kind.terminal = Термінал
+# Site opened as an application
+rules.kind.web = Сайт, відкритий як програма
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = Правила збережено в новішій версії TabSpace. Їх залишено без змін.
 # The rule above wins for the same windows.
 rules.loses-above = Для тих самих вікон перевагу має правило вище.
 # The rule below wins for the same windows.
 rules.loses-below = Для тих самих вікон перевагу має правило нижче.
+# All these conditions must hold
+rules.match.all = Мають виконуватися всі ці умови
+# One of these conditions is enough
+rules.match.any = Досить однієї з цих умов
+# Without an application, a rule needs a condition.
+rules.needs-condition = Без програми правилу потрібна умова.
 # New rule
 rules.new = Нове правило
 # New rule…
 rules.new-dots = Нове правило…
+# My group
+rules.new-group = Моя група
+# No rule is about it.
+rules.no-rule = Його не стосується жодне правило.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = Простору «{space}» зараз немає. Вікна залишаться там, де відкриються.
 # There is no rule: TabSpace never groups a window by itself.
@@ -2042,6 +2314,8 @@ rules.none-active = Немає активних правил.
 rules.none.note = За правилом нові вікна програми можна додавати до групи з певною назвою чи відкривати в певному просторі. Програму також можна виключити з усіх інших правил. Повноекранні й діалогові вікна завжди залишаються без змін.
 # The rules could not be saved.
 rules.not-saved = Не вдалося зберегти правила.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Жодне відкрите вікно не чекає на правило.
 # On
 rules.on = Увімкнено
 # On the Space
@@ -2050,6 +2324,8 @@ rules.on-space = У просторі
 rules.only-class = Лише для вікон цього типу
 # Open it first if it is not in the list.
 rules.open-first = Якщо програми немає в списку, спочатку відкрийте її.
+# {one} or {next}
+rules.or = {one} або {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = Призупинити всі правила до перезапуску TabSpace
 # Placed by the rule “{name}”
@@ -2066,12 +2342,60 @@ rules.sentence.alone-on = Нові вікна програми {application} в�
 rules.sentence.group = Нові вікна програми {application} додаються до групи «{group}»
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Нові вікна програми {application} додаються до групи «{group}» у просторі «{space}»
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, якщо {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = TabSpace не керує вікнами програми {application}
+# Matching windows are left alone
+rules.sentence.ignore-all = TabSpace не керує відповідними вікнами
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, у стос «{stack}»
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Щоб змінити назву стосу, натисніть Enter або клацніть.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Ви вийняли його з групи: правила його не чіпають.
+# It stays in “{group}”.
+rules.stays-in = Залишається в «{group}».
+# the identifier of the application
+rules.subject.application = ідентифікатор програми
+# the class of the window
+rules.subject.class = клас вікна
+# the kind of window
+rules.subject.kind = тип вікна
+# the program
+rules.subject.program = файл програми
+# the title
+rules.subject.title = заголовок
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} не містить «{text}»
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} не закінчується на «{text}»
+# {subject} is not “{text}”
+rules.test-not.is = {subject} не збігається з «{text}»
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} не нагадує «{text}»
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} не починається з «{text}»
+# {subject} contains “{text}”
+rules.test.contains = {subject} містить «{text}»
+# {subject} ends with “{text}”
+rules.test.ends = {subject} закінчується на «{text}»
+# {subject} is “{text}”
+rules.test.is = {subject} збігається з «{text}»
+# {subject} looks like “{text}”
+rules.test.like = {subject} нагадує «{text}»
+# {subject} starts with “{text}”
+rules.test.starts = {subject} починається з «{text}»
 # Then
 rules.then = Дія
 # Automatic rules
 rules.title = Автоматичні правила
+# Try on the open windows…
+rules.try = Спробувати на відкритих вікнах…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Ніщо не переміститься, доки ви не попросите. Вікна, які вже в групі, залишаються в ній.
+# What the rules say
+rules.try.title = Що кажуть правила
 # When a window opens in
 rules.when = Коли відкривається вікно програми
 # Where it opens
@@ -2118,12 +2442,28 @@ inputs.distance.long = Довга
 inputs.distance.normal = Звичайна
 # Short
 inputs.distance.short = Коротка
+# New gesture of several movements…
+inputs.draw = Новий жест із кількох рухів…
+# Choose what it starts…
+inputs.draw.choose = Вибрати, що він запускає…
+# Such as down then right, four movements at most
+inputs.draw.detail = Наприклад, униз, потім праворуч; щонайбільше чотири рухи
+# Add the movements one after the other.
+inputs.draw.empty = Додавайте рухи один за одним.
+# A gesture has four movements at most.
+inputs.draw.full = У жесті щонайбільше чотири рухи.
+# New gesture
+inputs.draw.title = Новий жест
+# Remove the last movement
+inputs.draw.undo = Видалити останній рух
 # The window under the pointer does not scroll then.
 inputs.edges.detail = Тоді вміст вікна під вказівником не прокручується.
 # Edges of the screen
 inputs.edges.head = Краї екрана
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = Прокручування коліщатка біля краю екрана
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Рух не розпізнано: нічого не запуститься.
 # Move down
 inputs.gesture.down = Рух униз
 # Move left
@@ -2136,12 +2476,22 @@ inputs.gesture.up = Рух угору
 inputs.gestures.choose-keys = Вибрати клавіші для утримання…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Утримуйте клавіші, перемістіть мишу й відпустіть клавіші. Esc скасовує дію.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = Назва команди з’являється до того, як ви відпустите клавіші. Сумнівний рух нічого не запускає.
 # Gestures
 inputs.gestures.head = Жести
 # Keys to hold
 inputs.gestures.keys = Утримувані клавіші
 # Length of the movement:
 inputs.gestures.length = Довжина руху:
+# How straight each movement must be:
+inputs.gestures.straight = Наскільки прямим має бути кожен рух:
+# Time left to finish it:
+inputs.gestures.time = Час, щоб завершити:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = Миша малює жест, поки утримуються клавіші
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = Ліворуч, праворуч, угору, униз або кілька поспіль: кожен запускає вибрану вами команду.
 # Nothing
 inputs.hold.nothing = Нічого
 # Keys to hold:
@@ -2176,6 +2526,18 @@ inputs.screens.note = На межі двох екранів вказівник �
 inputs.starts-nothing = Нічого
 # Starts nothing.
 inputs.starts-nothing-detail = Не виконує жодної дії.
+# Roughly
+inputs.straight.loose = Приблизно
+# Normal
+inputs.straight.normal = Звичайно
+# Very straight
+inputs.straight.strict = Дуже прямо
+# Long
+inputs.time.long = Довгий
+# Normal
+inputs.time.normal = Звичайний
+# Short
+inputs.time.short = Короткий
 # Corners, edges and gestures
 inputs.title = Кути, краї та жести
 # Bottom edge, wheel down

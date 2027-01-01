@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Hướng dẫn sử dụng
 
 Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Để bắt đầu, xem [Hướng dẫn nhanh](QUICKSTART.md). Nếu gặp sự cố, xem [Khôi phục](RECOVERY.md).
@@ -32,7 +32,8 @@ Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Đ�
 | Bấm đúp vào thẻ | Đặt tên thẻ |
 | Bấm chuột phải vào `+` | Mở ứng dụng trong nhóm |
 | Nhấp vào `…` | các thao tác chính của nhóm: tách cửa sổ, đặt tên, sắp xếp, phóng to, giải tán |
-| Dừng con trỏ trên thẻ khi đang kéo tệp | Hiện cửa sổ để bạn thả tệp vào đó |
+| Bấm chuột phải vào các thẻ đã chọn > *Chồng thẻ* | Gom các thẻ dưới một tên: một [chồng](../../TABS.md#stacks-tabs-folded-into-one). Bấm vào tên để thu gọn hoặc mở rộng |
+| Dừng con trỏ trên thẻ khi đang kéo tệp | Hiện cửa sổ để bạn thả tệp vào đó. Với thẻ của một cửa sổ File Explorer, bạn có thể [thả tệp ngay](../../TABS.md#carry-a-file-to-a-tab) |
 | Bấm chuột phải vào thẻ | Xem các tùy chọn khác như ghim, đặt màu, sắp xếp, đóng nhiều thẻ, chọn vị trí và kích thước thanh thẻ, luôn hiện trên cùng, chuyển không gian… |
 | **`Ctrl+Alt+M`** hoặc menu của biểu tượng | Mở [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | Mở [bộ chuyển đổi](../../INTEGRATION.md) để xem nhóm và cửa sổ, bắt đầu từ mục vừa dùng |
@@ -56,6 +57,7 @@ Khi di chuyển hoặc đổi kích thước nhóm, bạn chỉ thấy cửa s�
 |---|---|
 | **Thẻ** | Một cửa sổ được biểu diễn trên thanh thẻ |
 | **Nhóm** | Các cửa sổ dùng chung một thanh thẻ và di chuyển cùng nhau |
+| **Chồng** | Một số thẻ của nhóm được gom dưới một tên |
 | **Không gian** | Nơi chứa các nhóm và cửa sổ, có thể là màn hình nền ảo của Windows hoặc một trong các không gian TabSpace tạo cho từng màn hình khi bạn bật [tùy chọn này](../../SCREEN-SPACES.md) |
 | **Vùng làm việc** | Tệp lưu cách sắp xếp dưới một tên để [khôi phục sau này](../../WORKSPACES.md). Các cửa sổ vẫn nằm trong không gian tương ứng |
 

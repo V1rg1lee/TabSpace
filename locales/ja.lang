@@ -161,10 +161,14 @@ menu.split.across = 左右に並べる
 menu.split.across-with = 左右に並べる相手を選択
 # Show one tab at a time
 menu.split.close = タブを 1 つずつ表示
+# Divide the pane in use
+menu.split.divide = 使用中のペインを分割
 # One above the other
 menu.split.down = 上下に並べる
 # Same size for all
 menu.split.equal = ペインを同じサイズにする
+# Move the pane in use
+menu.split.move = 使用中のペインを移動
 # Expand the pane in use
 menu.split.expand = 現在のペインを広げる
 # Hide this pane
@@ -183,6 +187,32 @@ menu.split.these-across[other] = 選択したタブ（{n} 個）を横に並べ�
 menu.split.these-down[other] = 選択したタブ（{n} 個）を縦に並べて表示
 # With {tab}:
 menu.split.with = 「{tab}」と一緒に表示：
+# Stack of tabs
+menu.stack = タブスタック
+# New stack with these {n} tabs
+menu.stack.new[other] = これらの {n} 個のタブで新しいスタックを作成
+# Put into “{stack}”
+menu.stack.into = 「{stack}」に入れる
+# Take out of their stack
+menu.stack.leave[other] = スタックから出す
+# The whole stack “{stack}”
+menu.stack.this = スタック「{stack}」全体
+# Fold this stack
+menu.stack.fold = このスタックを折りたたむ
+# Unfold this stack
+menu.stack.unfold = このスタックを展開
+# Name this stack…
+menu.stack.name = このスタックに名前を付ける…
+# Rename this stack…
+menu.stack.rename = このスタックの名前を変更…
+# Select its tabs
+menu.stack.select = スタックのタブを選択
+# Move this stack to
+menu.stack.move = このスタックの移動先
+# Undo this stack, keep its tabs
+menu.stack.undo = スタックを解除してタブを残す
+# Close its {n} windows
+menu.stack.close[other] = スタックの {n} 個のウィンドウを閉じる
 # Start with Windows
 menu.startup = Windows と同時に起動
 # Start with Windows: turned off in the settings of Windows
@@ -416,6 +446,90 @@ command.tabs.close-others.title = 他のタブを閉じる
 command.tabs.close-others.about = ピン留めしたタブを除き、このグループの他のウィンドウを閉じるよう各アプリに要求します。
 # exit only
 command.tabs.close-others.words = 終了 残す
+# Make a stack of tabs
+command.stacks.create.title = タブスタックを作成
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = 選択したタブ、または現在のタブを、タブバーで 1 つの名前の下にまとめます。
+# stack bundle collect collapse
+command.stacks.create.words = スタック まとめる 集める 折りたたむ
+# Select the tabs of the stack
+command.stacks.select.title = スタックのタブを選択
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = 複数のタブを対象とするコマンドのために、このスタックのタブをすべて選択します。
+# stack choose all
+command.stacks.select.words = スタック 選択 すべて
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = スタックを折りたたむ/展開
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = 折りたたんだスタックには、名前と画面に表示中のタブだけが表示されます。
+# stack collapse expand hide
+command.stacks.toggle-folded.words = スタック 折りたたむ 展開 隠す
+# Fold every stack
+command.stacks.fold-all.title = すべてのスタックを折りたたむ
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = このグループのスタックをすべて折りたたみます。
+# stacks collapse
+command.stacks.fold-all.words = スタック 折りたたむ
+# Unfold every stack
+command.stacks.unfold-all.title = すべてのスタックを展開
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = このグループのタブをすべて表示します。
+# stacks expand
+command.stacks.unfold-all.words = スタック 展開
+# Rename the stack
+command.stacks.rename.title = スタックの名前を変更
+# Types its name in the tab bar.
+command.stacks.rename.about = 名前はタブバーで入力します。
+# stack name title
+command.stacks.rename.words = スタック 名前 タイトル
+# Color the stack
+command.stacks.color.title = スタックに色を付ける
+# Gives a color to this stack.
+command.stacks.color.about = このスタックに色を設定します。
+# stack tint
+command.stacks.color.words = スタック 色
+# Take the tab out of its stack
+command.stacks.remove-tab.title = タブをスタックから出す
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = タブはグループ内に残り、スタックの隣に並びます。
+# stack leave remove
+command.stacks.remove-tab.words = スタック 出す 外す
+# Move the stack right
+command.stacks.move-right.title = スタックを右へ移動
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = 隣の項目を越えて、スタック全体を移動します。
+# stack order down
+command.stacks.move-right.words = スタック 順序 下
+# Move the stack left
+command.stacks.move-left.title = スタックを左へ移動
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = 隣の項目を越えて、スタック全体を移動します。
+# stack order up
+command.stacks.move-left.words = スタック 順序 上
+# Move the stack to another group
+command.stacks.move-to-group.title = スタックを別のグループへ移動
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = 名前、色、タブの順序はそのまま保たれます。
+# stack send
+command.stacks.move-to-group.words = スタック 送る
+# New group with the stack
+command.stacks.new-group.title = スタックから新しいグループを作成
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = スタックをすべてのタブごとこのグループから取り出します。
+# stack split extract
+command.stacks.new-group.words = スタック 分割 取り出す
+# Undo the stack
+command.stacks.dissolve.title = スタックを解除
+# Its tabs stay in the group.
+command.stacks.dissolve.about = タブはグループに残ります。
+# stack ungroup remove
+command.stacks.dissolve.words = スタック グループ解除 削除
+# Close the windows of the stack
+command.stacks.close.title = スタックのウィンドウを閉じる
+# Each application is asked as by its own close button.
+command.stacks.close.about = 各アプリに、そのアプリの閉じるボタンと同じ方法で終了を求めます。
+# stack quit
+command.stacks.close.words = スタック 終了
 # New group
 command.groups.new.title = 新しいグループ
 # Opens the list of the windows that can be put together.
@@ -554,6 +668,24 @@ command.layout.close-split.title = タブを 1 つずつ表示
 command.layout.close-split.about = 分割表示を終了します。タブはすべてグループに残ります。
 # split view pane end single unsplit
 command.layout.close-split.words = 分割 表示 ペイン 終了 単一 解除
+# Divide the pane in use
+command.layout.split-pane.title = 使用中のペインを分割
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = 最後に使った非表示のタブが、こちら側の半分に入ります。
+# split view nested inside half tile
+command.layout.split-pane.words = 分割表示 入れ子 内側 半分 タイル
+# Go to the pane on a side
+command.layout.focus-pane.title = 指定した側のペインへ移動
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = この方向で最も近い表示中のタブにキーボード操作を移します。
+# split view direction switch
+command.layout.focus-pane.words = 分割表示 方向 切り替え
+# Move the pane in use
+command.layout.move-pane.title = 使用中のペインを移動
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = こちら側の隣のペインと入れ替わるか、グループのその側に沿って配置されます。
+# split view swap direction arrange
+command.layout.move-pane.words = 分割表示 入れ替え 方向 配置
 # Swap the panes
 command.layout.swap-panes.title = ペインを入れ替える
 # The pane in use changes places with the next one.
@@ -1287,6 +1419,22 @@ tabs.spoken = TabSpace、{group}：全 {count} タブ中 {place} 番目
 tabs.spoken.chosen[other] = {n} 個選択中
 # pinned
 tabs.spoken.pinned = ピン留め済み
+# in the stack {stack}
+stacks.spoken = スタック {stack} 内
+# in the folded stack {stack}
+stacks.spoken.folded = 折りたたんだスタック {stack} 内
+# Stack of {n} tabs
+stacks.of[other] = {n} 個のタブのスタック
+# This group has no stack.
+stacks.none = このグループにスタックはありません。
+# This tab is in no stack.
+stacks.not-in-one = このタブはスタックに入っていません。
+# A pinned tab cannot be in a stack.
+stacks.pinned = ピン留めしたタブはスタックに入れられません。
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = 新しいグループには 2 つ以上のタブが必要で、ここにもタブを残す必要があります。
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = 先に Mission Control を閉じてください。スタックの名前はタブバーで入力します。
 
 # Groups of tabs.
 # The group is already there.
@@ -1295,6 +1443,10 @@ groups.already-there = グループはすでにそこにあります。
 groups.applications-and-more = {applications}、他 {count} 個
 # The tabs of this group do not hide.
 groups.bar-not-hidden = このグループのタブは自動的に隠れません。
+# Release files on the tab of a folder
+groups.folder-drops = フォルダーのタブにファイルをドロップ
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows が、このエクスプローラーのウィンドウに表示中のフォルダーへコピーまたは移動し、通常の確認を行います。何が起きるかは、ボタンを離す前に画面に表示されます。
 # This group is gone.
 groups.gone = このグループはもうありません。
 # This group is still moving.
@@ -1361,14 +1513,22 @@ panes.at-most = グループに表示できるタブは最大 {most} 個です�
 panes.between = グループには一度に 2～{most} 個のタブを表示できます。
 # The group is busy: try again in a moment.
 panes.busy = グループが処理中です。少し待ってからもう一度お試しください。
-# Show at the bottom
-panes.drop.bottom = 下に表示
-# Show on the left
-panes.drop.left = 左に表示
-# Show on the right
-panes.drop.right = 右に表示
-# Show on top
-panes.drop.top = 上に表示
+# Show above this pane
+panes.drop.above-pane = このペインの上に表示
+# Show below this pane
+panes.drop.below-pane = このペインの下に表示
+# Show at the bottom of the group
+panes.drop.bottom = グループの下側に表示
+# Show on the left of the group
+panes.drop.left = グループの左側に表示
+# Show on the left of this pane
+panes.drop.left-of-pane = このペインの左に表示
+# Show on the right of the group
+panes.drop.right = グループの右側に表示
+# Show on the right of this pane
+panes.drop.right-of-pane = このペインの右に表示
+# Show at the top of the group
+panes.drop.top = グループの上側に表示
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = 「{name}」はサイズが固定されているため、他のタブと並べて表示できません。
 # {name} does not respond.
@@ -1379,6 +1539,8 @@ panes.no-other = このタブと並べて表示できるタブがありません
 panes.no-room = {applications} を並べるには {width} × {height} ピクセル必要ですが、画面は {screen_width} × {screen_height} ピクセルです。
 # This tab is not visible.
 panes.not-visible = このタブは表示されていません。
+# There is no pane on that side.
+panes.none-there = その側にペインはありません。
 # This group shows one tab at a time.
 panes.one-tab = このグループではタブを 1 つずつ表示します。
 # This group has only one tab.
@@ -1387,6 +1549,8 @@ panes.only-one-tab = このグループにはタブが 1 つしかありませ�
 panes.spoken.column = タブ {count} 個を上下に表示、ペイン {place}
 # split view expanded
 panes.spoken.expanded = 分割表示のペインを拡大中
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = {count} 個のタブを同時に表示中、ペイン {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = タブ {count} 個を左右に表示、ペイン {place}
 # This tab is visible already.
@@ -1397,6 +1561,8 @@ panes.visible-already = このタブはすでに表示されています。
 drag.after = 「{tab}」の後
 # Into {group}, {place}
 drag.into = 「{group}」に追加、{place}
+# Into the stack {stack}
+drag.into-stack = スタック {stack} へ
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[other] = タブ {n} 個を「{space}」に移動
@@ -1411,6 +1577,12 @@ drag.new-group-with = 「{window}」とグループを作成
 drag.separate-window = 独立したウィンドウ
 # The whole group
 drag.whole-group = グループ全体
+# Copy to {folder}
+drop.copy = {folder} へコピー
+# Move to {folder}
+drop.move = {folder} へ移動
+# Put in {folder}
+drop.other = {folder} に入れる
 
 # Closing several windows.
 # Close {n} window
@@ -1841,6 +2013,10 @@ workspaces.space.unnamed = 名前のないスペース
 workspaces.split.column = 分割表示：タブ {count} 個を上下に表示します。
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = 分割表示：全 {all} 個のうち {count} 個のタブを上下に表示します。残りは見つかりません。
+# Split view: {count} tabs together.
+workspaces.split.mixed = 分割表示: {count} 個のタブを同時に表示。
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = 分割表示: {all} 個ではなく {count} 個のタブを同時に表示。残りは見つかりません。
 # Split view: {count} tabs side by side.
 workspaces.split.row = 分割表示：タブ {count} 個を左右に表示します。
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1940,12 +2116,62 @@ rules.action.group = グループに追加
 rules.action.ignore = このアプリを常に対象外にする
 # Wins over the other rules.
 rules.action.ignore.detail = 他のルールより優先されます。
+# matching
+rules.all-applications = 任意のアプリ
+# {one} and {next}
+rules.and = {one}、かつ {next}
+# Any application
+rules.any-application = 任意のアプリ
+# The conditions alone choose the windows.
+rules.any-application.detail = 条件だけでウィンドウを選びます。
+# Apply to these windows
+rules.apply-now = これらのウィンドウに適用
 # Apply before the previous one
 rules.before = 前のルールより先に適用
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = 除外されているか、管理者として実行されているため、TabSpace ではグループにできません。
 # Enter or click to choose another application
 rules.choose-application = Enter キーまたはクリックで別のアプリを選択
 # Class {name}
 rules.class = クラス {name}
+# Look at
+rules.condition.about = 調べる項目
+# Add a condition…
+rules.condition.add = 条件を追加…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = タイトル、プログラム、クラス、ウィンドウの種類について
+# Edit a condition
+rules.condition.edit = 条件を編集
+# It is
+rules.condition.kind = 種類
+# New condition
+rules.condition.new = 新しい条件
+# When this is not so
+rules.condition.not = これに当てはまらないとき
+# Remove this condition
+rules.condition.remove = この条件を削除
+# Keep this condition
+rules.condition.save = この条件を保存
+# Say which windows.
+rules.condition.say = 対象のウィンドウを指定してください。
+# It
+rules.condition.test = 条件
+# Contains this text
+rules.condition.test.contains = このテキストを含む
+# Ends with this text
+rules.condition.test.ends = このテキストで終わる
+# Is exactly this text
+rules.condition.test.is = このテキストと完全に一致する
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = このテキストに似ている (* は任意の文字列、? は 1 文字)
+# Starts with this text
+rules.condition.test.starts = このテキストで始まる
+# No text yet
+rules.condition.text = テキスト未入力
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Enter キーまたはクリックで入力。大文字と小文字は区別しません。
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = タイトルは照合後に破棄されます。上のテキストだけがルールのファイルに保存されます。
 # Create this Space if it is missing
 rules.create-space = このスペースがなければ作成
 # Delete
@@ -1956,20 +2182,56 @@ rules.detail = ルールはウィンドウが開いた直後に一度だけ適�
 rules.edit = ルールを編集
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = 最初に一致したルールが適用されます。アプリを対象外にするルールが最優先です。
+# And {n} more windows
+rules.fits-more[other] = ほか {n} 個のウィンドウ
+# None. Open one to try.
+rules.fits-none = ありません。試すにはウィンドウを開いてください。
+# Open windows it is about
+rules.fits-now = 対象となる開いているウィンドウ
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = サイズを変更できないため、そのようなウィンドウに関するルールだけが対象にします。
 # Name of the group
 rules.group-name = グループ名
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Enter キーまたはクリックで変更します。2 つ目のウィンドウが開くとグループができます。
+# In a stack of this group
+rules.in-stack = このグループのスタックに入れる
+# The stack is made when it is missing.
+rules.in-stack.detail = スタックがない場合は作成されます。
+# A rule says to never touch it.
+rules.is-ignored = 決して操作しないというルールがあります。
+# Window that cannot be resized
+rules.kind.fixed = サイズを変更できないウィンドウ
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = この条件がない場合、ルールはこのようなウィンドウを対象にしません。
+# Folder in Explorer
+rules.kind.folder = エクスプローラーのフォルダー
+# Application installed as a package, as from the Store
+rules.kind.package = Store などからパッケージとしてインストールされたアプリ
+# Terminal
+rules.kind.terminal = ターミナル
+# Site opened as an application
+rules.kind.web = アプリとして開いたサイト
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = ルールは新しいバージョンの TabSpace で作成されているため、変更していません。
 # The rule above wins for the same windows.
 rules.loses-above = 同じウィンドウには上のルールが優先されます。
 # The rule below wins for the same windows.
 rules.loses-below = 同じウィンドウには下のルールが優先されます。
+# All these conditions must hold
+rules.match.all = これらの条件をすべて満たす必要がある
+# One of these conditions is enough
+rules.match.any = これらの条件のいずれか 1 つを満たせばよい
+# Without an application, a rule needs a condition.
+rules.needs-condition = アプリを指定しないルールには条件が必要です。
 # New rule
 rules.new = 新しいルール
 # New rule…
 rules.new-dots = 新しいルール…
+# My group
+rules.new-group = マイ グループ
+# No rule is about it.
+rules.no-rule = 対象とするルールはありません。
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = 現在、スペース「{space}」はありません。ウィンドウは開いた位置に残ります。
 # There is no rule: TabSpace never groups a window by itself.
@@ -1980,6 +2242,8 @@ rules.none-active = 有効なルールはありません。
 rules.none.note = アプリの新しいウィンドウを指定した名前のグループに追加したり、特定のスペースで開いたりできます。アプリを他のルールの対象外にすることもできます。全画面表示のウィンドウとダイアログは常に対象外です。
 # The rules could not be saved.
 rules.not-saved = ルールを保存できませんでした。
+# No open window is waiting for a rule.
+rules.nothing-to-do = ルールを待っている開いたウィンドウはありません。
 # On
 rules.on = オン
 # On the Space
@@ -1988,6 +2252,8 @@ rules.on-space = スペースを指定
 rules.only-class = この種類のウィンドウのみ
 # Open it first if it is not in the list.
 rules.open-first = 一覧にないアプリは先に開いてください。
+# {one} or {next}
+rules.or = {one}、または {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = TabSpace の再起動まで全ルールを一時停止
 # Placed by the rule “{name}”
@@ -2004,12 +2270,60 @@ rules.sentence.alone-on = {application} の新しいウィンドウをスペー�
 rules.sentence.group = {application} の新しいウィンドウをグループ「{group}」に追加
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = {application} の新しいウィンドウをスペース「{space}」のグループ「{group}」に追加
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence} (条件: {conditions})
 # {application} windows are left alone
 rules.sentence.ignore = {application} のウィンドウは対象外
+# Matching windows are left alone
+rules.sentence.ignore-all = 条件に合うウィンドウは対象外
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}、スタック「{stack}」に入れる
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Enter キーまたはクリックでスタックの名前を変更。
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = グループから外されたため、ルールは対象にしません。
+# It stays in “{group}”.
+rules.stays-in = 「{group}」に残ります。
+# the identifier of the application
+rules.subject.application = アプリの識別子
+# the class of the window
+rules.subject.class = ウィンドウのクラス
+# the kind of window
+rules.subject.kind = ウィンドウの種類
+# the program
+rules.subject.program = プログラム
+# the title
+rules.subject.title = タイトル
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject}に「{text}」が含まれない
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject}が「{text}」で終わらない
+# {subject} is not “{text}”
+rules.test-not.is = {subject}が「{text}」ではない
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject}が「{text}」に似ていない
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject}が「{text}」で始まらない
+# {subject} contains “{text}”
+rules.test.contains = {subject}に「{text}」が含まれる
+# {subject} ends with “{text}”
+rules.test.ends = {subject}が「{text}」で終わる
+# {subject} is “{text}”
+rules.test.is = {subject}が「{text}」である
+# {subject} looks like “{text}”
+rules.test.like = {subject}が「{text}」に似ている
+# {subject} starts with “{text}”
+rules.test.starts = {subject}が「{text}」で始まる
 # Then
 rules.then = 実行する操作
 # Automatic rules
 rules.title = 自動ルール
+# Try on the open windows…
+rules.try = 開いているウィンドウで試す…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = 指示するまで何も移動しません。グループ内のウィンドウはそのまま残ります。
+# What the rules say
+rules.try.title = ルールの判定結果
 # When a window opens in
 rules.when = ウィンドウを開くアプリ
 # Where it opens
@@ -2056,12 +2370,28 @@ inputs.distance.long = 長い
 inputs.distance.normal = 標準
 # Short
 inputs.distance.short = 短い
+# New gesture of several movements…
+inputs.draw = 複数の動きの新しいジェスチャ…
+# Choose what it starts…
+inputs.draw.choose = 実行するコマンドを選択…
+# Such as down then right, four movements at most
+inputs.draw.detail = 例: 下、次に右。動きは最大 4 つ
+# Add the movements one after the other.
+inputs.draw.empty = 動きを 1 つずつ順に追加してください。
+# A gesture has four movements at most.
+inputs.draw.full = ジェスチャの動きは最大 4 つです。
+# New gesture
+inputs.draw.title = 新しいジェスチャ
+# Remove the last movement
+inputs.draw.undo = 最後の動きを削除
 # The window under the pointer does not scroll then.
 inputs.edges.detail = このときポインターの下のウィンドウはスクロールしません。
 # Edges of the screen
 inputs.edges.head = 画面の端
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = 画面の端にポインターを合わせてホイールを回す
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = 動きを認識できないため、何も実行されません。
 # Move down
 inputs.gesture.down = 下に移動
 # Move left
@@ -2074,12 +2404,22 @@ inputs.gesture.up = 上に移動
 inputs.gestures.choose-keys = 押し続けるキーを選択…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = キーを押しながらマウスを動かし、キーを離します。Esc でキャンセルします。
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = キーを離す前にコマンド名が表示されます。あいまいな動きでは何も実行されません。
 # Gestures
 inputs.gestures.head = ジェスチャ
 # Keys to hold
 inputs.gestures.keys = 押し続けるキー
 # Length of the movement:
 inputs.gestures.length = 移動距離：
+# How straight each movement must be:
+inputs.gestures.straight = それぞれの動きに必要なまっすぐさ:
+# Time left to finish it:
+inputs.gestures.time = 描き終えるまでの時間:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = キーを押している間、マウスでジェスチャを描く
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = 左、右、上、下、またはその組み合わせ。それぞれが選択したコマンドを実行します。
 # Nothing
 inputs.hold.nothing = なし
 # Keys to hold:
@@ -2114,6 +2454,18 @@ inputs.screens.note = 画面の境目はポインターが通り抜けるため�
 inputs.starts-nothing = なし
 # Starts nothing.
 inputs.starts-nothing-detail = 何も実行しません。
+# Roughly
+inputs.straight.loose = おおまか
+# Normal
+inputs.straight.normal = 標準
+# Very straight
+inputs.straight.strict = とてもまっすぐ
+# Long
+inputs.time.long = 長い
+# Normal
+inputs.time.normal = 標準
+# Short
+inputs.time.short = 短い
 # Corners, edges and gestures
 inputs.title = ホットコーナー、画面の端、ジェスチャ
 # Bottom edge, wheel down

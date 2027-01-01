@@ -161,10 +161,14 @@ menu.split.across = วางเคียงกัน
 menu.split.across-with = วางเคียงกับ
 # Show one tab at a time
 menu.split.close = แสดงทีละแท็บ
+# Divide the pane in use
+menu.split.divide = แบ่งบานหน้าต่างที่ใช้งานอยู่
 # One above the other
 menu.split.down = เรียงบนล่าง
 # Same size for all
 menu.split.equal = ปรับขนาดให้เท่ากัน
+# Move the pane in use
+menu.split.move = ย้ายบานหน้าต่างที่ใช้งานอยู่
 # Expand the pane in use
 menu.split.expand = ขยายบานหน้าต่างที่ใช้งานอยู่
 # Hide this pane
@@ -183,6 +187,32 @@ menu.split.these-across[other] = แสดง {n} แท็บเคียงก
 menu.split.these-down[other] = แสดง {n} แท็บเรียงบนล่าง
 # With {tab}:
 menu.split.with = คู่กับ {tab}:
+# Stack of tabs
+menu.stack = กองแท็บ
+# New stack with these {n} tabs
+menu.stack.new[other] = สร้างกองใหม่ด้วยแท็บเหล่านี้ {n} แท็บ
+# Put into “{stack}”
+menu.stack.into = ใส่ใน “{stack}”
+# Take out of their stack
+menu.stack.leave[other] = นำออกจากกอง
+# The whole stack “{stack}”
+menu.stack.this = ทั้งกอง “{stack}”
+# Fold this stack
+menu.stack.fold = ยุบกองนี้
+# Unfold this stack
+menu.stack.unfold = ขยายกองนี้
+# Name this stack…
+menu.stack.name = ตั้งชื่อกองนี้…
+# Rename this stack…
+menu.stack.rename = เปลี่ยนชื่อกองนี้…
+# Select its tabs
+menu.stack.select = เลือกแท็บในกอง
+# Move this stack to
+menu.stack.move = ย้ายกองนี้ไปที่
+# Undo this stack, keep its tabs
+menu.stack.undo = ยกเลิกกองนี้ แต่เก็บแท็บไว้
+# Close its {n} windows
+menu.stack.close[other] = ปิดหน้าต่างในกอง {n} หน้าต่าง
 # Start with Windows
 menu.startup = เริ่มพร้อม Windows
 # Start with Windows: turned off in the settings of Windows
@@ -416,6 +446,90 @@ command.tabs.close-others.title = ปิดแท็บอื่น
 command.tabs.close-others.about = ขอปิดหน้าต่างอื่นทั้งหมดในกลุ่มนี้ ยกเว้นแท็บที่ปักหมุด
 # exit only
 command.tabs.close-others.words = ออก เท่านั้น
+# Make a stack of tabs
+command.stacks.create.title = สร้างกองแท็บ
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = รวมแท็บที่เลือก หรือแท็บที่ใช้อยู่ ไว้ใต้ชื่อเดียวบนแถบแท็บ
+# stack bundle collect collapse
+command.stacks.create.words = กอง รวม เก็บ ยุบ
+# Select the tabs of the stack
+command.stacks.select.title = เลือกแท็บของกอง
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = เลือกทุกแท็บในกองนี้ สำหรับคำสั่งที่ใช้กับหลายแท็บ
+# stack choose all
+command.stacks.select.words = กอง เลือก ทั้งหมด
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = ยุบหรือขยายกอง
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = กองที่ยุบอยู่จะแสดงเพียงชื่อและแท็บที่เห็นอยู่บนหน้าจอ
+# stack collapse expand hide
+command.stacks.toggle-folded.words = กอง ยุบ ขยาย ซ่อน
+# Fold every stack
+command.stacks.fold-all.title = ยุบทุกกอง
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = ยุบทุกกองในกลุ่มนี้
+# stacks collapse
+command.stacks.fold-all.words = กอง ยุบ
+# Unfold every stack
+command.stacks.unfold-all.title = ขยายทุกกอง
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = แสดงแท็บทั้งหมดของกลุ่มนี้
+# stacks expand
+command.stacks.unfold-all.words = กอง ขยาย
+# Rename the stack
+command.stacks.rename.title = เปลี่ยนชื่อกอง
+# Types its name in the tab bar.
+command.stacks.rename.about = พิมพ์ชื่อบนแถบแท็บได้เลย
+# stack name title
+command.stacks.rename.words = กอง ชื่อ
+# Color the stack
+command.stacks.color.title = ใส่สีให้กอง
+# Gives a color to this stack.
+command.stacks.color.about = กำหนดสีให้กองนี้
+# stack tint
+command.stacks.color.words = กอง สี
+# Take the tab out of its stack
+command.stacks.remove-tab.title = นำแท็บออกจากกอง
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = แท็บยังอยู่ในกลุ่ม ข้างกอง
+# stack leave remove
+command.stacks.remove-tab.words = กอง ออก เอาออก
+# Move the stack right
+command.stacks.move-right.title = ย้ายกองไปทางขวา
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = ย้ายทั้งกองข้ามสิ่งที่อยู่ข้าง ๆ
+# stack order down
+command.stacks.move-right.words = กอง ลำดับ ลง
+# Move the stack left
+command.stacks.move-left.title = ย้ายกองไปทางซ้าย
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = ย้ายทั้งกองข้ามสิ่งที่อยู่ข้าง ๆ
+# stack order up
+command.stacks.move-left.words = กอง ลำดับ ขึ้น
+# Move the stack to another group
+command.stacks.move-to-group.title = ย้ายกองไปยังกลุ่มอื่น
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = ชื่อ สี และลำดับแท็บยังคงเดิม
+# stack send
+command.stacks.move-to-group.words = กอง ส่ง
+# New group with the stack
+command.stacks.new-group.title = สร้างกลุ่มใหม่จากกอง
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = นำกองออกจากกลุ่มนี้พร้อมแท็บทั้งหมด
+# stack split extract
+command.stacks.new-group.words = กอง แยก ดึงออก
+# Undo the stack
+command.stacks.dissolve.title = ยกเลิกกอง
+# Its tabs stay in the group.
+command.stacks.dissolve.about = แท็บในกองยังอยู่ในกลุ่ม
+# stack ungroup remove
+command.stacks.dissolve.words = กอง เลิกรวม เอาออก
+# Close the windows of the stack
+command.stacks.close.title = ปิดหน้าต่างของกอง
+# Each application is asked as by its own close button.
+command.stacks.close.about = แต่ละแอปจะได้รับคำขอให้ปิด เหมือนกดปุ่มปิดของแอปเอง
+# stack quit
+command.stacks.close.words = กอง ออก
 # New group
 command.groups.new.title = กลุ่มใหม่
 # Opens the list of the windows that can be put together.
@@ -554,6 +668,24 @@ command.layout.close-split.title = แสดงทีละแท็บ
 command.layout.close-split.about = ปิดมุมมองแบบแบ่งโดยเก็บทุกแท็บไว้ในกลุ่ม
 # split view pane end single unsplit
 command.layout.close-split.words = มุมมองแบบแบ่ง บานหน้าต่าง จบ เดี่ยว ยกเลิกแบ่ง
+# Divide the pane in use
+command.layout.split-pane.title = แบ่งบานหน้าต่างที่ใช้งานอยู่
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = แท็บที่ซ่อนอยู่ซึ่งใช้ล่าสุดจะใช้พื้นที่ครึ่งหนึ่งทางด้านนี้
+# split view nested inside half tile
+command.layout.split-pane.words = มุมมองแบบแบ่ง ซ้อน ข้างใน ครึ่ง เรียง
+# Go to the pane on a side
+command.layout.focus-pane.title = ไปยังบานหน้าต่างด้านที่เลือก
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = ให้แป้นพิมพ์ทำงานกับแท็บที่มองเห็นซึ่งใกล้ที่สุดในทิศทางนี้
+# split view direction switch
+command.layout.focus-pane.words = มุมมองแบบแบ่ง ทิศทาง สลับ
+# Move the pane in use
+command.layout.move-pane.title = ย้ายบานหน้าต่างที่ใช้งานอยู่
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = สลับที่กับบานข้างเคียงด้านนี้ หรือไปอยู่ตามแนวด้านนั้นของกลุ่ม
+# split view swap direction arrange
+command.layout.move-pane.words = มุมมองแบบแบ่ง สลับที่ ทิศทาง จัดเรียง
 # Swap the panes
 command.layout.swap-panes.title = สลับตำแหน่งบานหน้าต่าง
 # The pane in use changes places with the next one.
@@ -1287,6 +1419,22 @@ tabs.spoken = TabSpace, {group}: แท็บที่ {place} จาก {count}
 tabs.spoken.chosen[other] = เลือกแล้ว {n} แท็บ
 # pinned
 tabs.spoken.pinned = ปักหมุดแล้ว
+# in the stack {stack}
+stacks.spoken = ในกอง {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = ในกอง {stack} ที่ยุบอยู่
+# Stack of {n} tabs
+stacks.of[other] = กองที่มี {n} แท็บ
+# This group has no stack.
+stacks.none = กลุ่มนี้ไม่มีกอง
+# This tab is in no stack.
+stacks.not-in-one = แท็บนี้ไม่ได้อยู่ในกองใด
+# A pinned tab cannot be in a stack.
+stacks.pinned = แท็บที่ปักหมุดไว้อยู่ในกองไม่ได้
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = กลุ่มใหม่ต้องมีอย่างน้อยสองแท็บ และต้องเหลือแท็บไว้ที่นี่ด้วย
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = ปิด Mission Control ก่อน เพราะการตั้งชื่อกองทำบนแถบแท็บ
 
 # Groups of tabs.
 # The group is already there.
@@ -1295,6 +1443,10 @@ groups.already-there = กลุ่มอยู่ที่นั่นแล้
 groups.applications-and-more = {applications} และอีก {count} แอป
 # The tabs of this group do not hide.
 groups.bar-not-hidden = แท็บในกลุ่มนี้ไม่ได้ตั้งให้ซ่อน
+# Release files on the tab of a folder
+groups.folder-drops = ปล่อยไฟล์บนแท็บของโฟลเดอร์
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows จะคัดลอกหรือย้ายไฟล์ไปยังโฟลเดอร์ที่หน้าต่าง File Explorer นี้แสดงอยู่ และถามคำถามตามปกติ สิ่งที่จะเกิดขึ้นจะแสดงบนหน้าจอก่อนที่คุณจะปล่อย
 # This group is gone.
 groups.gone = ไม่มีกลุ่มนี้แล้ว
 # This group is still moving.
@@ -1361,14 +1513,22 @@ panes.at-most = แต่ละกลุ่มแสดงได้สูงส�
 panes.between = แต่ละกลุ่มแสดงพร้อมกันได้ 2 ถึง {most} แท็บ
 # The group is busy: try again in a moment.
 panes.busy = กลุ่มยังไม่พร้อม โปรดรอสักครู่แล้วลองอีกครั้ง
-# Show at the bottom
-panes.drop.bottom = แสดงด้านล่าง
-# Show on the left
-panes.drop.left = แสดงด้านซ้าย
-# Show on the right
-panes.drop.right = แสดงด้านขวา
-# Show on top
-panes.drop.top = แสดงด้านบน
+# Show above this pane
+panes.drop.above-pane = แสดงเหนือบานหน้าต่างนี้
+# Show below this pane
+panes.drop.below-pane = แสดงใต้บานหน้าต่างนี้
+# Show at the bottom of the group
+panes.drop.bottom = แสดงที่ด้านล่างของกลุ่ม
+# Show on the left of the group
+panes.drop.left = แสดงที่ด้านซ้ายของกลุ่ม
+# Show on the left of this pane
+panes.drop.left-of-pane = แสดงทางซ้ายของบานหน้าต่างนี้
+# Show on the right of the group
+panes.drop.right = แสดงที่ด้านขวาของกลุ่ม
+# Show on the right of this pane
+panes.drop.right-of-pane = แสดงทางขวาของบานหน้าต่างนี้
+# Show at the top of the group
+panes.drop.top = แสดงที่ด้านบนของกลุ่ม
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = {name} มีขนาดตายตัว จึงแสดงข้างแท็บอื่นไม่ได้
 # {name} does not respond.
@@ -1379,6 +1539,8 @@ panes.no-other = ไม่มีแท็บอื่นที่แสดงข
 panes.no-room = มีที่ว่างไม่พอสำหรับ {applications} ต้องใช้ทั้งหมด {width} × {height} พิกเซล แต่จอมีขนาด {screen_width} × {screen_height} พิกเซล
 # This tab is not visible.
 panes.not-visible = แท็บนี้ไม่ได้แสดงอยู่
+# There is no pane on that side.
+panes.none-there = ไม่มีบานหน้าต่างทางด้านนั้น
 # This group shows one tab at a time.
 panes.one-tab = กลุ่มนี้แสดงทีละแท็บ
 # This group has only one tab.
@@ -1387,6 +1549,8 @@ panes.only-one-tab = กลุ่มนี้มีเพียงแท็บ�
 panes.spoken.column = {count} แท็บเรียงบนล่าง บานหน้าต่างที่ {place}
 # split view expanded
 panes.spoken.expanded = ขยายบานหน้าต่างในมุมมองแบบแบ่งแล้ว
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = แสดง {count} แท็บพร้อมกัน บานหน้าต่าง {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = {count} แท็บวางเคียงกัน บานหน้าต่างที่ {place}
 # This tab is visible already.
@@ -1397,6 +1561,8 @@ panes.visible-already = แท็บนี้แสดงอยู่แล้�
 drag.after = หลัง {tab}
 # Into {group}, {place}
 drag.into = เข้ากลุ่ม {group} {place}
+# Into the stack {stack}
+drag.into-stack = ใส่ในกอง {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[other] = ย้าย {n} แท็บไปยัง {space}
@@ -1411,6 +1577,12 @@ drag.new-group-with = สร้างกลุ่มใหม่กับ {windo
 drag.separate-window = หน้าต่างแยก
 # The whole group
 drag.whole-group = ทั้งกลุ่ม
+# Copy to {folder}
+drop.copy = คัดลอกไปที่ {folder}
+# Move to {folder}
+drop.move = ย้ายไปที่ {folder}
+# Put in {folder}
+drop.other = ใส่ใน {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1841,6 +2013,10 @@ workspaces.space.unnamed = พื้นที่ที่ไม่มีชื�
 workspaces.split.column = มุมมองแบบแบ่ง: {count} แท็บเรียงบนล่าง
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = มุมมองแบบแบ่ง: แสดง {count} จาก {all} แท็บเรียงบนล่าง ไม่พบแท็บที่เหลือ
+# Split view: {count} tabs together.
+workspaces.split.mixed = มุมมองแบบแบ่ง: {count} แท็บพร้อมกัน
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = มุมมองแบบแบ่ง: {count} แท็บพร้อมกัน แทนที่จะเป็น {all} แท็บอื่นขาดหายไป
 # Split view: {count} tabs side by side.
 workspaces.split.row = มุมมองแบบแบ่ง: {count} แท็บวางเคียงกัน
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1940,12 +2116,62 @@ rules.action.group = เพิ่มเข้ากลุ่ม
 rules.action.ignore = ยกเว้นแอปนี้จากทุกกฎ
 # Wins over the other rules.
 rules.action.ignore.detail = มีผลเหนือกฎอื่น
+# matching
+rules.all-applications = แอปใดก็ได้
+# {one} and {next}
+rules.and = {one} และ {next}
+# Any application
+rules.any-application = แอปใดก็ได้
+# The conditions alone choose the windows.
+rules.any-application.detail = ใช้เงื่อนไขเพียงอย่างเดียวในการเลือกหน้าต่าง
+# Apply to these windows
+rules.apply-now = ใช้กับหน้าต่างเหล่านี้
 # Apply before the previous one
 rules.before = เลื่อนขึ้นก่อนกฎด้านบน
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace จัดกลุ่มหน้าต่างนี้ไม่ได้ เพราะถูกยกเว้นหรือทำงานในฐานะผู้ดูแลระบบ
 # Enter or click to choose another application
 rules.choose-application = กด Enter หรือคลิกเพื่อเลือกแอปอื่น
 # Class {name}
 rules.class = คลาส {name}
+# Look at
+rules.condition.about = ตรวจสอบ
+# Add a condition…
+rules.condition.add = เพิ่มเงื่อนไข…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = เกี่ยวกับชื่อหน้าต่าง โปรแกรม คลาส หรือชนิดของหน้าต่าง
+# Edit a condition
+rules.condition.edit = แก้ไขเงื่อนไข
+# It is
+rules.condition.kind = เป็น
+# New condition
+rules.condition.new = เงื่อนไขใหม่
+# When this is not so
+rules.condition.not = เมื่อไม่เป็นเช่นนี้
+# Remove this condition
+rules.condition.remove = ลบเงื่อนไขนี้
+# Keep this condition
+rules.condition.save = เก็บเงื่อนไขนี้
+# Say which windows.
+rules.condition.say = ระบุว่าหน้าต่างใด
+# It
+rules.condition.test = เงื่อนไข
+# Contains this text
+rules.condition.test.contains = มีข้อความนี้
+# Ends with this text
+rules.condition.test.ends = ลงท้ายด้วยข้อความนี้
+# Is exactly this text
+rules.condition.test.is = ตรงกับข้อความนี้ทุกประการ
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = คล้ายข้อความนี้ โดย * แทนอะไรก็ได้ และ ? แทนหนึ่งอักขระ
+# Starts with this text
+rules.condition.test.starts = ขึ้นต้นด้วยข้อความนี้
+# No text yet
+rules.condition.text = ยังไม่มีข้อความ
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = กด Enter หรือคลิกเพื่อพิมพ์ ตัวพิมพ์ใหญ่หรือเล็กไม่มีผล
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = ชื่อหน้าต่างจะถูกเปรียบเทียบแล้วลืมไป เก็บเฉพาะข้อความด้านบนไว้ในไฟล์กฎ
 # Create this Space if it is missing
 rules.create-space = สร้างพื้นที่นี้หากยังไม่มี
 # Delete
@@ -1956,20 +2182,56 @@ rules.detail = ใช้กฎเพียงครั้งเดียวก�
 rules.edit = แก้ไขกฎ
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = ใช้กฎแรกที่ตรงเงื่อนไข แต่กฎที่ยกเว้นแอปจะมีผลเหนือกฎอื่นเสมอ
+# And {n} more windows
+rules.fits-more[other] = และอีก {n} หน้าต่าง
+# None. Open one to try.
+rules.fits-none = ไม่มี เปิดหน้าต่างหนึ่งเพื่อทดลอง
+# Open windows it is about
+rules.fits-now = หน้าต่างที่เปิดอยู่ซึ่งตรงกับกฎ
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = ปรับขนาดไม่ได้ จึงใช้ได้เฉพาะกฎที่เกี่ยวกับหน้าต่างแบบนี้
 # Name of the group
 rules.group-name = ชื่อกลุ่ม
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = กด Enter หรือคลิกเพื่อเปลี่ยนชื่อ TabSpace จะสร้างกลุ่มเมื่อเปิดหน้าต่างที่สอง
+# In a stack of this group
+rules.in-stack = ในกองของกลุ่มนี้
+# The stack is made when it is missing.
+rules.in-stack.detail = ถ้ายังไม่มีกอง ระบบจะสร้างให้
+# A rule says to never touch it.
+rules.is-ignored = มีกฎระบุว่าห้ามยุ่งกับหน้าต่างนี้
+# Window that cannot be resized
+rules.kind.fixed = หน้าต่างที่ปรับขนาดไม่ได้
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = ถ้าไม่มีเงื่อนไขนี้ กฎจะไม่ยุ่งกับหน้าต่างแบบนี้
+# Folder in Explorer
+rules.kind.folder = โฟลเดอร์ใน Explorer
+# Application installed as a package, as from the Store
+rules.kind.package = แอปที่ติดตั้งเป็นแพ็กเกจ เช่น จาก Store
+# Terminal
+rules.kind.terminal = เทอร์มินัล
+# Site opened as an application
+rules.kind.web = เว็บไซต์ที่เปิดเป็นแอป
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = กฎเหล่านี้บันทึกด้วย TabSpace รุ่นใหม่กว่า จึงเก็บไว้ตามเดิม
 # The rule above wins for the same windows.
 rules.loses-above = กฎด้านบนมีผลก่อนสำหรับหน้าต่างเดียวกัน
 # The rule below wins for the same windows.
 rules.loses-below = กฎด้านล่างมีผลก่อนสำหรับหน้าต่างเดียวกัน
+# All these conditions must hold
+rules.match.all = ต้องตรงทุกเงื่อนไขเหล่านี้
+# One of these conditions is enough
+rules.match.any = ตรงเพียงเงื่อนไขเดียวก็พอ
+# Without an application, a rule needs a condition.
+rules.needs-condition = ถ้าไม่ระบุแอป กฎต้องมีเงื่อนไข
 # New rule
 rules.new = กฎใหม่
 # New rule…
 rules.new-dots = กฎใหม่…
+# My group
+rules.new-group = กลุ่มของฉัน
+# No rule is about it.
+rules.no-rule = ไม่มีกฎเกี่ยวกับหน้าต่างนี้
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = ตอนนี้ไม่มีพื้นที่ “{space}” หน้าต่างจึงอยู่ในตำแหน่งที่เปิดขึ้นมา
 # There is no rule: TabSpace never groups a window by itself.
@@ -1980,6 +2242,8 @@ rules.none-active = ไม่มีกฎที่ใช้งานอยู่
 rules.none.note = ใช้กฎเพื่อเพิ่มหน้าต่างใหม่ของแอปเข้ากลุ่มที่ระบุชื่อ เปิดในพื้นที่ที่กำหนด หรือยกเว้นแอปจากกฎอื่นทั้งหมด กฎจะไม่มีผลกับหน้าต่างเต็มจอและกล่องโต้ตอบ
 # The rules could not be saved.
 rules.not-saved = บันทึกกฎไม่ได้
+# No open window is waiting for a rule.
+rules.nothing-to-do = ไม่มีหน้าต่างที่เปิดอยู่รอใช้กฎ
 # On
 rules.on = เปิด
 # On the Space
@@ -1988,6 +2252,8 @@ rules.on-space = ในพื้นที่
 rules.only-class = เฉพาะหน้าต่างประเภทนี้
 # Open it first if it is not in the list.
 rules.open-first = หากไม่พบในรายการ ให้เปิดแอปก่อน
+# {one} or {next}
+rules.or = {one} หรือ {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = พักกฎทั้งหมดจนกว่าจะเริ่ม TabSpace ใหม่
 # Placed by the rule “{name}”
@@ -2004,12 +2270,60 @@ rules.sentence.alone-on = เปิดหน้าต่างใหม่ขอ
 rules.sentence.group = เพิ่มหน้าต่างใหม่ของ {application} เข้ากลุ่ม “{group}”
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = เพิ่มหน้าต่างใหม่ของ {application} เข้ากลุ่ม “{group}” ในพื้นที่ “{space}”
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence} ถ้า {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = ไม่ใช้กฎกับหน้าต่างของ {application}
+# Matching windows are left alone
+rules.sentence.ignore-all = ไม่ใช้กฎกับหน้าต่างที่ตรงเงื่อนไข
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence} ในกอง “{stack}”
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = กด Enter หรือคลิกเพื่อเปลี่ยนชื่อกอง
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = คุณนำหน้าต่างนี้ออกจากกลุ่มแล้ว กฎจึงไม่ยุ่งกับมัน
+# It stays in “{group}”.
+rules.stays-in = ยังคงอยู่ใน “{group}”
+# the identifier of the application
+rules.subject.application = ตัวระบุของแอป
+# the class of the window
+rules.subject.class = คลาสของหน้าต่าง
+# the kind of window
+rules.subject.kind = ชนิดของหน้าต่าง
+# the program
+rules.subject.program = โปรแกรม
+# the title
+rules.subject.title = ชื่อหน้าต่าง
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} ไม่มี “{text}”
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} ไม่ลงท้ายด้วย “{text}”
+# {subject} is not “{text}”
+rules.test-not.is = {subject} ไม่ใช่ “{text}”
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} ไม่คล้าย “{text}”
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} ไม่ขึ้นต้นด้วย “{text}”
+# {subject} contains “{text}”
+rules.test.contains = {subject} มี “{text}”
+# {subject} ends with “{text}”
+rules.test.ends = {subject} ลงท้ายด้วย “{text}”
+# {subject} is “{text}”
+rules.test.is = {subject} คือ “{text}”
+# {subject} looks like “{text}”
+rules.test.like = {subject} คล้าย “{text}”
+# {subject} starts with “{text}”
+rules.test.starts = {subject} ขึ้นต้นด้วย “{text}”
 # Then
 rules.then = ให้ทำดังนี้
 # Automatic rules
 rules.title = กฎอัตโนมัติ
+# Try on the open windows…
+rules.try = ทดลองกับหน้าต่างที่เปิดอยู่…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = จะไม่มีอะไรย้ายจนกว่าคุณจะสั่ง หน้าต่างที่อยู่ในกลุ่มจะยังอยู่ที่เดิม
+# What the rules say
+rules.try.title = ผลตามกฎ
 # When a window opens in
 rules.when = เมื่อเปิดหน้าต่างในแอป
 # Where it opens
@@ -2056,12 +2370,28 @@ inputs.distance.long = ไกล
 inputs.distance.normal = ปกติ
 # Short
 inputs.distance.short = ใกล้
+# New gesture of several movements…
+inputs.draw = ท่าทางใหม่จากหลายการเคลื่อนไหว…
+# Choose what it starts…
+inputs.draw.choose = เลือกคำสั่งที่จะเริ่ม…
+# Such as down then right, four movements at most
+inputs.draw.detail = เช่น ลงแล้วไปทางขวา ไม่เกินสี่การเคลื่อนไหว
+# Add the movements one after the other.
+inputs.draw.empty = เพิ่มการเคลื่อนไหวทีละรายการ
+# A gesture has four movements at most.
+inputs.draw.full = ท่าทางหนึ่งมีได้ไม่เกินสี่การเคลื่อนไหว
+# New gesture
+inputs.draw.title = ท่าทางใหม่
+# Remove the last movement
+inputs.draw.undo = ลบการเคลื่อนไหวสุดท้าย
 # The window under the pointer does not scroll then.
 inputs.edges.detail = ขณะนั้นหน้าต่างใต้ตัวชี้จะไม่เลื่อน
 # Edges of the screen
 inputs.edges.head = ขอบจอ
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = หมุนล้อเมาส์เมื่อตัวชี้อยู่ชิดขอบจอ
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = ไม่รู้จักการเคลื่อนไหวนี้ จะไม่มีอะไรเริ่มทำงาน
 # Move down
 inputs.gesture.down = เลื่อนลง
 # Move left
@@ -2074,12 +2404,22 @@ inputs.gesture.up = เลื่อนขึ้น
 inputs.gestures.choose-keys = เลือกแป้นที่ต้องกดค้าง…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = กดแป้นค้างไว้ เลื่อนเมาส์ แล้วปล่อยแป้น กด Esc เพื่อยกเลิก
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = ชื่อคำสั่งจะแสดงก่อนที่คุณจะปล่อยปุ่ม การเคลื่อนไหวที่ไม่ชัดเจนจะไม่เริ่มคำสั่งใด
 # Gestures
 inputs.gestures.head = ท่าทาง
 # Keys to hold
 inputs.gestures.keys = แป้นที่กดค้าง
 # Length of the movement:
 inputs.gestures.length = ระยะที่ต้องเลื่อน:
+# How straight each movement must be:
+inputs.gestures.straight = แต่ละการเคลื่อนไหวต้องตรงเพียงใด:
+# Time left to finish it:
+inputs.gestures.time = เวลาสำหรับทำให้เสร็จ:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = เมาส์วาดท่าทางขณะกดปุ่มบนแป้นพิมพ์ค้างไว้
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = ซ้าย ขวา ขึ้น ลง หรือหลายทิศทางต่อกัน แต่ละแบบเริ่มคำสั่งที่คุณเลือก
 # Nothing
 inputs.hold.nothing = ไม่ทำอะไร
 # Keys to hold:
@@ -2114,6 +2454,18 @@ inputs.screens.note = ตัวชี้เลื่อนผ่านรอย�
 inputs.starts-nothing = ไม่ทำอะไร
 # Starts nothing.
 inputs.starts-nothing-detail = ไม่เรียกใช้คำสั่งใด
+# Roughly
+inputs.straight.loose = โดยประมาณ
+# Normal
+inputs.straight.normal = ปกติ
+# Very straight
+inputs.straight.strict = ตรงมาก
+# Long
+inputs.time.long = นาน
+# Normal
+inputs.time.normal = ปกติ
+# Short
+inputs.time.short = สั้น
 # Corners, edges and gestures
 inputs.title = มุม ขอบ และท่าทาง
 # Bottom edge, wheel down

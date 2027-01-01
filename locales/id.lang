@@ -161,10 +161,14 @@ menu.split.across = Berdampingan
 menu.split.across-with = Berdampingan dengan
 # Show one tab at a time
 menu.split.close = Tampilkan satu tab saja
+# Divide the pane in use
+menu.split.divide = Bagi panel aktif
 # One above the other
 menu.split.down = Atas dan bawah
 # Same size for all
 menu.split.equal = Samakan ukuran panel
+# Move the pane in use
+menu.split.move = Pindahkan panel aktif
 # Expand the pane in use
 menu.split.expand = Perbesar panel aktif
 # Hide this pane
@@ -183,6 +187,32 @@ menu.split.these-across[other] = Tampilkan {n} tab ini berdampingan
 menu.split.these-down[other] = Susun {n} tab ini dari atas ke bawah
 # With {tab}:
 menu.split.with = Dengan {tab}:
+# Stack of tabs
+menu.stack = Tumpukan tab
+# New stack with these {n} tabs
+menu.stack.new[other] = Tumpukan baru dengan {n} tab ini
+# Put into “{stack}”
+menu.stack.into = Masukkan ke “{stack}”
+# Take out of their stack
+menu.stack.leave[other] = Keluarkan dari tumpukannya
+# The whole stack “{stack}”
+menu.stack.this = Seluruh tumpukan “{stack}”
+# Fold this stack
+menu.stack.fold = Ciutkan tumpukan ini
+# Unfold this stack
+menu.stack.unfold = Bentangkan tumpukan ini
+# Name this stack…
+menu.stack.name = Beri nama tumpukan ini…
+# Rename this stack…
+menu.stack.rename = Ganti nama tumpukan ini…
+# Select its tabs
+menu.stack.select = Pilih tab-tabnya
+# Move this stack to
+menu.stack.move = Pindahkan tumpukan ini ke
+# Undo this stack, keep its tabs
+menu.stack.undo = Bubarkan tumpukan ini, pertahankan tabnya
+# Close its {n} windows
+menu.stack.close[other] = Tutup {n} jendelanya
 # Start with Windows
 menu.startup = Mulai bersama Windows
 # Start with Windows: turned off in the settings of Windows
@@ -416,6 +446,90 @@ command.tabs.close-others.title = Tutup tab lain
 command.tabs.close-others.about = Minta semua jendela lain di grup ini ditutup, kecuali tab yang disematkan.
 # exit only
 command.tabs.close-others.words = keluar hanya
+# Make a stack of tabs
+command.stacks.create.title = Buat tumpukan tab
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Menaruh tab yang dipilih, atau tab aktif, di bawah satu nama pada bilah tab.
+# stack bundle collect collapse
+command.stacks.create.words = tumpukan kumpulkan gabungkan ciutkan
+# Select the tabs of the stack
+command.stacks.select.title = Pilih tab dalam tumpukan
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Memilih semua tab tumpukan ini untuk perintah yang bekerja pada beberapa tab.
+# stack choose all
+command.stacks.select.words = tumpukan pilih semua
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Ciutkan atau bentangkan tumpukan
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Tumpukan yang diciutkan hanya menampilkan namanya dan tab yang terlihat di layar.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = tumpukan ciutkan bentangkan sembunyikan
+# Fold every stack
+command.stacks.fold-all.title = Ciutkan semua tumpukan
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Menciutkan semua tumpukan dalam grup ini.
+# stacks collapse
+command.stacks.fold-all.words = tumpukan ciutkan
+# Unfold every stack
+command.stacks.unfold-all.title = Bentangkan semua tumpukan
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Menampilkan semua tab dalam grup ini.
+# stacks expand
+command.stacks.unfold-all.words = tumpukan bentangkan
+# Rename the stack
+command.stacks.rename.title = Ganti nama tumpukan
+# Types its name in the tab bar.
+command.stacks.rename.about = Namanya diketik langsung di bilah tab.
+# stack name title
+command.stacks.rename.words = tumpukan nama judul
+# Color the stack
+command.stacks.color.title = Warnai tumpukan
+# Gives a color to this stack.
+command.stacks.color.about = Memberi warna pada tumpukan ini.
+# stack tint
+command.stacks.color.words = tumpukan warna
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Keluarkan tab dari tumpukannya
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Tab tetap berada dalam grup, di samping tumpukan.
+# stack leave remove
+command.stacks.remove-tab.words = tumpukan keluar hapus
+# Move the stack right
+command.stacks.move-right.title = Pindahkan tumpukan ke kanan
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Memindahkan seluruh tumpukan melewati yang ada di sampingnya.
+# stack order down
+command.stacks.move-right.words = tumpukan urutan bawah
+# Move the stack left
+command.stacks.move-left.title = Pindahkan tumpukan ke kiri
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Memindahkan seluruh tumpukan melewati yang ada di sampingnya.
+# stack order up
+command.stacks.move-left.words = tumpukan urutan atas
+# Move the stack to another group
+command.stacks.move-to-group.title = Pindahkan tumpukan ke grup lain
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = Nama, warna, dan urutan tabnya tetap sama.
+# stack send
+command.stacks.move-to-group.words = tumpukan kirim
+# New group with the stack
+command.stacks.new-group.title = Grup baru dari tumpukan
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Mengeluarkan tumpukan dari grup ini beserta semua tabnya.
+# stack split extract
+command.stacks.new-group.words = tumpukan pisahkan keluarkan
+# Undo the stack
+command.stacks.dissolve.title = Bubarkan tumpukan
+# Its tabs stay in the group.
+command.stacks.dissolve.about = Tab-tabnya tetap berada dalam grup.
+# stack ungroup remove
+command.stacks.dissolve.words = tumpukan pisahkan hapus
+# Close the windows of the stack
+command.stacks.close.title = Tutup jendela dalam tumpukan
+# Each application is asked as by its own close button.
+command.stacks.close.about = Setiap aplikasi diminta menutup, seperti lewat tombol tutupnya sendiri.
+# stack quit
+command.stacks.close.words = tumpukan keluar
 # New group
 command.groups.new.title = Grup baru
 # Opens the list of the windows that can be put together.
@@ -554,6 +668,24 @@ command.layout.close-split.title = Tampilkan satu tab saja
 command.layout.close-split.about = Tutup tampilan terbagi. Semua tab tetap dalam grup.
 # split view pane end single unsplit
 command.layout.close-split.words = tampilan terbagi panel akhiri tunggal satukan
+# Divide the pane in use
+command.layout.split-pane.title = Bagi panel aktif
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = Tab tersembunyi yang terakhir digunakan mengambil separuh panel di sisi ini.
+# split view nested inside half tile
+command.layout.split-pane.words = tampilan terbagi bersarang di dalam separuh ubin
+# Go to the pane on a side
+command.layout.focus-pane.title = Buka panel di satu sisi
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Mengarahkan keyboard ke tab terlihat yang terdekat di arah ini.
+# split view direction switch
+command.layout.focus-pane.words = tampilan terbagi arah beralih
+# Move the pane in use
+command.layout.move-pane.title = Pindahkan panel aktif
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Panel bertukar tempat dengan tetangganya di sisi ini, atau menempati sisi grup itu.
+# split view swap direction arrange
+command.layout.move-pane.words = tampilan terbagi tukar arah atur
 # Swap the panes
 command.layout.swap-panes.title = Tukar posisi panel
 # The pane in use changes places with the next one.
@@ -1287,6 +1419,22 @@ tabs.spoken = TabSpace, {group}: tab {place} dari {count}
 tabs.spoken.chosen[other] = {n} dipilih
 # pinned
 tabs.spoken.pinned = disematkan
+# in the stack {stack}
+stacks.spoken = dalam tumpukan {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = dalam tumpukan {stack} yang diciutkan
+# Stack of {n} tabs
+stacks.of[other] = Tumpukan berisi {n} tab
+# This group has no stack.
+stacks.none = Grup ini tidak memiliki tumpukan.
+# This tab is in no stack.
+stacks.not-in-one = Tab ini tidak ada dalam tumpukan mana pun.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Tab yang disematkan tidak dapat berada dalam tumpukan.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Grup baru memerlukan sedikitnya dua tab, dan di sini harus ada tab yang tersisa.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Tutup Mission Control terlebih dahulu: tumpukan diberi nama di bilah tab.
 
 # Groups of tabs.
 # The group is already there.
@@ -1295,6 +1443,10 @@ groups.already-there = Grup sudah ada di sana.
 groups.applications-and-more = {applications} dan {count} lainnya
 # The tabs of this group do not hide.
 groups.bar-not-hidden = Tab grup ini tidak disembunyikan secara otomatis.
+# Release files on the tab of a folder
+groups.folder-drops = Lepaskan berkas pada tab sebuah folder
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows menyalin atau memindahkannya ke folder yang ditampilkan jendela File Explorer ini, dan mengajukan pertanyaan seperti biasa. Yang akan terjadi tertulis di layar sebelum Anda melepaskannya.
 # This group is gone.
 groups.gone = Grup ini sudah tidak ada.
 # This group is still moving.
@@ -1361,14 +1513,22 @@ panes.at-most = Satu grup dapat menampilkan hingga {most} tab.
 panes.between = Satu grup dapat menampilkan 2 hingga {most} tab sekaligus.
 # The group is busy: try again in a moment.
 panes.busy = Grup sedang sibuk. Coba beberapa saat lagi.
-# Show at the bottom
-panes.drop.bottom = Tampilkan di bawah
-# Show on the left
-panes.drop.left = Tampilkan di kiri
-# Show on the right
-panes.drop.right = Tampilkan di kanan
-# Show on top
-panes.drop.top = Tampilkan di atas
+# Show above this pane
+panes.drop.above-pane = Tampilkan di atas panel ini
+# Show below this pane
+panes.drop.below-pane = Tampilkan di bawah panel ini
+# Show at the bottom of the group
+panes.drop.bottom = Tampilkan di bagian bawah grup
+# Show on the left of the group
+panes.drop.left = Tampilkan di sisi kiri grup
+# Show on the left of this pane
+panes.drop.left-of-pane = Tampilkan di kiri panel ini
+# Show on the right of the group
+panes.drop.right = Tampilkan di sisi kanan grup
+# Show on the right of this pane
+panes.drop.right-of-pane = Tampilkan di kanan panel ini
+# Show at the top of the group
+panes.drop.top = Tampilkan di bagian atas grup
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = Ukuran {name} tetap sehingga tidak dapat ditampilkan berdampingan dengan tab lain.
 # {name} does not respond.
@@ -1379,6 +1539,8 @@ panes.no-other = Tidak ada tab lain yang dapat ditampilkan di samping tab ini.
 panes.no-room = Layar tidak cukup luas untuk {applications}. Diperlukan {width} x {height} piksel, sedangkan ukuran layar {screen_width} x {screen_height} piksel.
 # This tab is not visible.
 panes.not-visible = Tab ini tidak terlihat.
+# There is no pane on that side.
+panes.none-there = Tidak ada panel di sisi itu.
 # This group shows one tab at a time.
 panes.one-tab = Grup ini hanya menampilkan satu tab setiap kali.
 # This group has only one tab.
@@ -1387,6 +1549,8 @@ panes.only-one-tab = Grup ini hanya memiliki satu tab.
 panes.spoken.column = {count} tab tersusun dari atas ke bawah, panel {place}
 # split view expanded
 panes.spoken.expanded = panel tampilan terbagi diperbesar
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = {count} tab terlihat bersama, panel {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = {count} tab berdampingan, panel {place}
 # This tab is visible already.
@@ -1397,6 +1561,8 @@ panes.visible-already = Tab ini sudah terlihat.
 drag.after = setelah {tab}
 # Into {group}, {place}
 drag.into = Ke {group}, {place}
+# Into the stack {stack}
+drag.into-stack = Ke tumpukan {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[other] = Pindahkan {n} tab ke {space}
@@ -1411,6 +1577,12 @@ drag.new-group-with = Buat grup baru dengan {window}
 drag.separate-window = Jendela terpisah
 # The whole group
 drag.whole-group = Seluruh grup
+# Copy to {folder}
+drop.copy = Salin ke {folder}
+# Move to {folder}
+drop.move = Pindahkan ke {folder}
+# Put in {folder}
+drop.other = Taruh di {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1841,6 +2013,10 @@ workspaces.space.unnamed = Ruang tanpa nama
 workspaces.split.column = Tampilan terbagi: {count} tab tersusun dari atas ke bawah.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Tampilan terbagi: {count} dari {all} tab tersusun dari atas ke bawah. Tab lainnya tidak ditemukan.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Tampilan terbagi: {count} tab bersama.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Tampilan terbagi: {count} tab bersama, bukan {all}. Yang lain tidak ada.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Tampilan terbagi: {count} tab berdampingan.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1940,12 +2116,62 @@ rules.action.group = Masukkan ke grup
 rules.action.ignore = Selalu abaikan aplikasi ini
 # Wins over the other rules.
 rules.action.ignore.detail = Lebih diutamakan daripada aturan lain.
+# matching
+rules.all-applications = aplikasi apa pun
+# {one} and {next}
+rules.and = {one} dan {next}
+# Any application
+rules.any-application = Aplikasi apa pun
+# The conditions alone choose the windows.
+rules.any-application.detail = Jendela dipilih oleh syarat saja.
+# Apply to these windows
+rules.apply-now = Terapkan ke jendela ini
 # Apply before the previous one
 rules.before = Terapkan sebelum aturan di atas
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace tidak dapat mengelompokkannya: dikecualikan atau berjalan dengan hak administrator.
 # Enter or click to choose another application
 rules.choose-application = Tekan Enter atau klik untuk memilih aplikasi lain
 # Class {name}
 rules.class = Kelas {name}
+# Look at
+rules.condition.about = Periksa
+# Add a condition…
+rules.condition.add = Tambahkan syarat…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = Tentang judul, program, kelas, atau jenis jendela
+# Edit a condition
+rules.condition.edit = Edit syarat
+# It is
+rules.condition.kind = Jenisnya
+# New condition
+rules.condition.new = Syarat baru
+# When this is not so
+rules.condition.not = Bila tidak demikian
+# Remove this condition
+rules.condition.remove = Hapus syarat ini
+# Keep this condition
+rules.condition.save = Simpan syarat ini
+# Say which windows.
+rules.condition.say = Tentukan jendela yang mana.
+# It
+rules.condition.test = Syarat
+# Contains this text
+rules.condition.test.contains = Berisi teks ini
+# Ends with this text
+rules.condition.test.ends = Diakhiri dengan teks ini
+# Is exactly this text
+rules.condition.test.is = Sama persis dengan teks ini
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Mirip dengan teks ini, dengan * untuk apa saja dan ? untuk satu karakter
+# Starts with this text
+rules.condition.test.starts = Diawali dengan teks ini
+# No text yet
+rules.condition.text = Belum ada teks
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Tekan Enter atau klik untuk mengetiknya. Huruf besar dan kecil tidak dibedakan.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Judul dibandingkan lalu dilupakan. Hanya teks di atas yang disimpan, dalam berkas aturan.
 # Create this Space if it is missing
 rules.create-space = Buat ruang ini jika belum ada
 # Delete
@@ -1956,20 +2182,56 @@ rules.detail = Aturan diterapkan satu kali saat jendela baru terbuka.
 rules.edit = Edit aturan
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = Aturan pertama yang cocok akan digunakan. Aturan untuk mengabaikan aplikasi selalu diutamakan.
+# And {n} more windows
+rules.fits-more[other] = Dan {n} jendela lagi
+# None. Open one to try.
+rules.fits-none = Tidak ada. Buka satu jendela untuk mencoba.
+# Open windows it is about
+rules.fits-now = Jendela terbuka yang dimaksud
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = Ukurannya tidak dapat diubah: hanya aturan tentang jendela seperti itu yang mencakupnya.
 # Name of the group
 rules.group-name = Nama grup
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Tekan Enter atau klik untuk mengubah. Grup dibuat saat jendela kedua terbuka.
+# In a stack of this group
+rules.in-stack = Dalam tumpukan di grup ini
+# The stack is made when it is missing.
+rules.in-stack.detail = Tumpukan dibuat bila belum ada.
+# A rule says to never touch it.
+rules.is-ignored = Sebuah aturan menyatakan agar jendela ini tidak pernah disentuh.
+# Window that cannot be resized
+rules.kind.fixed = Jendela yang ukurannya tidak dapat diubah
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Tanpa syarat ini, aturan membiarkan jendela seperti itu.
+# Folder in Explorer
+rules.kind.folder = Folder di Explorer
+# Application installed as a package, as from the Store
+rules.kind.package = Aplikasi yang dipasang sebagai paket, misalnya dari Store
+# Terminal
+rules.kind.terminal = Terminal
+# Site opened as an application
+rules.kind.web = Situs yang dibuka sebagai aplikasi
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = Aturan dibuat dengan versi TabSpace yang lebih baru dan dibiarkan apa adanya.
 # The rule above wins for the same windows.
 rules.loses-above = Aturan di atas diutamakan untuk jendela yang sama.
 # The rule below wins for the same windows.
 rules.loses-below = Aturan di bawah diutamakan untuk jendela yang sama.
+# All these conditions must hold
+rules.match.all = Semua syarat ini harus terpenuhi
+# One of these conditions is enough
+rules.match.any = Satu dari syarat ini sudah cukup
+# Without an application, a rule needs a condition.
+rules.needs-condition = Tanpa aplikasi, aturan memerlukan sebuah syarat.
 # New rule
 rules.new = Aturan baru
 # New rule…
 rules.new-dots = Aturan baru…
+# My group
+rules.new-group = Grup saya
+# No rule is about it.
+rules.no-rule = Tidak ada aturan tentangnya.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = Ruang “{space}” tidak tersedia. Jendela tetap di lokasi awal.
 # There is no rule: TabSpace never groups a window by itself.
@@ -1980,6 +2242,8 @@ rules.none-active = Tidak ada aturan aktif.
 rules.none.note = Aturan dapat memasukkan jendela baru suatu aplikasi ke grup bernama, membukanya di ruang tertentu, atau mengecualikan aplikasi dari semua aturan lain. Jendela layar penuh dan kotak dialog selalu diabaikan.
 # The rules could not be saved.
 rules.not-saved = Aturan tidak dapat disimpan.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Tidak ada jendela terbuka yang menunggu aturan.
 # On
 rules.on = Aktif
 # On the Space
@@ -1988,6 +2252,8 @@ rules.on-space = Di ruang
 rules.only-class = Hanya untuk jenis jendela ini
 # Open it first if it is not in the list.
 rules.open-first = Jika belum ada di daftar, buka terlebih dahulu.
+# {one} or {next}
+rules.or = {one} atau {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = Jeda semua aturan hingga TabSpace dimulai ulang
 # Placed by the rule “{name}”
@@ -2004,12 +2270,60 @@ rules.sentence.alone-on = Jendela baru {application} terbuka di ruang “{space}
 rules.sentence.group = Jendela baru {application} masuk ke grup “{group}”
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Jendela baru {application} masuk ke grup “{group}” di ruang “{space}”
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, jika {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = Jendela {application} diabaikan
+# Matching windows are left alone
+rules.sentence.ignore-all = Jendela yang cocok diabaikan
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, dalam tumpukan “{stack}”
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Tekan Enter atau klik untuk mengganti nama tumpukan.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Anda mengeluarkannya dari sebuah grup: aturan membiarkannya.
+# It stays in “{group}”.
+rules.stays-in = Tetap di “{group}”.
+# the identifier of the application
+rules.subject.application = pengenal aplikasi
+# the class of the window
+rules.subject.class = kelas jendela
+# the kind of window
+rules.subject.kind = jenis jendela
+# the program
+rules.subject.program = program
+# the title
+rules.subject.title = judul
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} tidak berisi “{text}”
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} tidak diakhiri dengan “{text}”
+# {subject} is not “{text}”
+rules.test-not.is = {subject} bukan “{text}”
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} tidak mirip dengan “{text}”
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} tidak diawali dengan “{text}”
+# {subject} contains “{text}”
+rules.test.contains = {subject} berisi “{text}”
+# {subject} ends with “{text}”
+rules.test.ends = {subject} diakhiri dengan “{text}”
+# {subject} is “{text}”
+rules.test.is = {subject} adalah “{text}”
+# {subject} looks like “{text}”
+rules.test.like = {subject} mirip dengan “{text}”
+# {subject} starts with “{text}”
+rules.test.starts = {subject} diawali dengan “{text}”
 # Then
 rules.then = Lalu
 # Automatic rules
 rules.title = Aturan otomatis
+# Try on the open windows…
+rules.try = Coba pada jendela yang terbuka…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Tidak ada yang berpindah sebelum Anda memintanya. Jendela yang ada dalam grup tetap di sana.
+# What the rules say
+rules.try.title = Hasil pemeriksaan aturan
 # When a window opens in
 rules.when = Saat jendela baru dibuka di
 # Where it opens
@@ -2056,12 +2370,28 @@ inputs.distance.long = Panjang
 inputs.distance.normal = Normal
 # Short
 inputs.distance.short = Pendek
+# New gesture of several movements…
+inputs.draw = Gestur baru dari beberapa gerakan…
+# Choose what it starts…
+inputs.draw.choose = Pilih perintah yang dijalankannya…
+# Such as down then right, four movements at most
+inputs.draw.detail = Misalnya ke bawah lalu ke kanan, paling banyak empat gerakan
+# Add the movements one after the other.
+inputs.draw.empty = Tambahkan gerakan satu per satu.
+# A gesture has four movements at most.
+inputs.draw.full = Sebuah gestur paling banyak terdiri dari empat gerakan.
+# New gesture
+inputs.draw.title = Gestur baru
+# Remove the last movement
+inputs.draw.undo = Hapus gerakan terakhir
 # The window under the pointer does not scroll then.
 inputs.edges.detail = Jendela di bawah penunjuk tidak akan bergulir.
 # Edges of the screen
 inputs.edges.head = Tepi layar
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = Putar roda mouse saat penunjuk menyentuh tepi
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Gerakan tidak dikenali: tidak ada yang akan dijalankan.
 # Move down
 inputs.gesture.down = Gerakkan ke bawah
 # Move left
@@ -2074,12 +2404,22 @@ inputs.gesture.up = Gerakkan ke atas
 inputs.gestures.choose-keys = Pilih tombol yang ditahan…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Tahan tombol, gerakkan mouse, lalu lepaskan tombol. Tekan Esc untuk membatalkan.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = Nama perintah muncul sebelum Anda melepaskan tombol. Gerakan yang meragukan tidak menjalankan apa pun.
 # Gestures
 inputs.gestures.head = Gestur
 # Keys to hold
 inputs.gestures.keys = Tombol yang ditahan
 # Length of the movement:
 inputs.gestures.length = Jarak gerakan:
+# How straight each movement must be:
+inputs.gestures.straight = Seberapa lurus setiap gerakan harus dibuat:
+# Time left to finish it:
+inputs.gestures.time = Waktu untuk menyelesaikannya:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = Mouse menggambar gestur saat tombol ditahan
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = Kiri, kanan, atas, bawah, atau beberapa berurutan: masing-masing menjalankan perintah pilihan Anda.
 # Nothing
 inputs.hold.nothing = Tidak ada
 # Keys to hold:
@@ -2114,6 +2454,18 @@ inputs.screens.note = Penunjuk dapat melewati batas antara dua layar. Batas ini 
 inputs.starts-nothing = Tidak ada
 # Starts nothing.
 inputs.starts-nothing-detail = Tidak menjalankan apa pun.
+# Roughly
+inputs.straight.loose = Kurang lebih
+# Normal
+inputs.straight.normal = Normal
+# Very straight
+inputs.straight.strict = Sangat lurus
+# Long
+inputs.time.long = Lama
+# Normal
+inputs.time.normal = Normal
+# Short
+inputs.time.short = Singkat
 # Corners, edges and gestures
 inputs.title = Sudut, tepi, dan gestur
 # Bottom edge, wheel down

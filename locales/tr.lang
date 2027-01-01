@@ -161,10 +161,14 @@ menu.split.across = Yan yana
 menu.split.across-with = Yan yana gösterilecek sekme
 # Show one tab at a time
 menu.split.close = Tek seferde bir sekme göster
+# Divide the pane in use
+menu.split.divide = Etkin bölmeyi böl
 # One above the other
 menu.split.down = Alt alta
 # Same size for all
 menu.split.equal = Bölme boyutlarını eşitle
+# Move the pane in use
+menu.split.move = Etkin bölmeyi taşı
 # Expand the pane in use
 menu.split.expand = Etkin bölmeyi genişlet
 # Hide this pane
@@ -185,6 +189,35 @@ menu.split.these-down[one] = Bu sekmeyi diğerlerinin üstünde göster
 menu.split.these-down[other] = Bu {n} sekmeyi alt alta göster
 # With {tab}:
 menu.split.with = “{tab}” sekmesiyle birlikte:
+# Stack of tabs
+menu.stack = Sekme yığını
+# New stack with these {n} tabs
+menu.stack.new[one] = Bu sekmeyle yeni yığın
+menu.stack.new[other] = Bu {n} sekmeyle yeni yığın
+# Put into “{stack}”
+menu.stack.into = “{stack}” yığınına koy
+# Take out of their stack
+menu.stack.leave[one] = Yığınından çıkar
+menu.stack.leave[other] = Yığınlarından çıkar
+# The whole stack “{stack}”
+menu.stack.this = Tüm “{stack}” yığını
+# Fold this stack
+menu.stack.fold = Bu yığını daralt
+# Unfold this stack
+menu.stack.unfold = Bu yığını genişlet
+# Name this stack…
+menu.stack.name = Bu yığını adlandır…
+# Rename this stack…
+menu.stack.rename = Bu yığını yeniden adlandır…
+# Select its tabs
+menu.stack.select = Sekmelerini seç
+# Move this stack to
+menu.stack.move = Bu yığını şuraya taşı
+# Undo this stack, keep its tabs
+menu.stack.undo = Yığını dağıt, sekmeleri koru
+# Close its {n} windows
+menu.stack.close[one] = Penceresini kapat
+menu.stack.close[other] = {n} penceresini kapat
 # Start with Windows
 menu.startup = Windows ile başlat
 # Start with Windows: turned off in the settings of Windows
@@ -423,6 +456,90 @@ command.tabs.close-others.title = Diğer sekmeleri kapat
 command.tabs.close-others.about = Bu gruptaki diğer pencerelere kapatma isteği gönderir. Sabitlenmiş sekmeleri atlar.
 # exit only
 command.tabs.close-others.words = çık yalnızca
+# Make a stack of tabs
+command.stacks.create.title = Sekme yığını oluştur
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Seçili sekmeleri veya etkin sekmeyi sekme çubuğunda tek bir ad altında toplar.
+# stack bundle collect collapse
+command.stacks.create.words = yığın topla birleştir daralt
+# Select the tabs of the stack
+command.stacks.select.title = Yığının sekmelerini seç
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Birden çok sekmeyle çalışan komutlar için bu yığının bütün sekmelerini seçer.
+# stack choose all
+command.stacks.select.words = yığın seç tümü
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Yığını daralt veya genişlet
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Daraltılmış yığın yalnızca adını ve ekranda görünen sekmelerini gösterir.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = yığın daralt genişlet gizle
+# Fold every stack
+command.stacks.fold-all.title = Tüm yığınları daralt
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Bu gruptaki tüm yığınları daraltır.
+# stacks collapse
+command.stacks.fold-all.words = yığınlar daralt
+# Unfold every stack
+command.stacks.unfold-all.title = Tüm yığınları genişlet
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Bu grubun tüm sekmelerini gösterir.
+# stacks expand
+command.stacks.unfold-all.words = yığınlar genişlet
+# Rename the stack
+command.stacks.rename.title = Yığını yeniden adlandır
+# Types its name in the tab bar.
+command.stacks.rename.about = Adı sekme çubuğunda yazılır.
+# stack name title
+command.stacks.rename.words = yığın ad başlık
+# Color the stack
+command.stacks.color.title = Yığını renklendir
+# Gives a color to this stack.
+command.stacks.color.about = Bu yığına bir renk verir.
+# stack tint
+command.stacks.color.words = yığın renk
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Sekmeyi yığınından çıkar
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Sekme grupta, yığının yanında kalır.
+# stack leave remove
+command.stacks.remove-tab.words = yığın ayrıl çıkar
+# Move the stack right
+command.stacks.move-right.title = Yığını sağa taşı
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Tüm yığını yanındakinin öbür tarafına geçirir.
+# stack order down
+command.stacks.move-right.words = yığın sıra aşağı
+# Move the stack left
+command.stacks.move-left.title = Yığını sola taşı
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Tüm yığını yanındakinin öbür tarafına geçirir.
+# stack order up
+command.stacks.move-left.words = yığın sıra yukarı
+# Move the stack to another group
+command.stacks.move-to-group.title = Yığını başka bir gruba taşı
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = Adı, rengi ve sekmelerinin sırası korunur.
+# stack send
+command.stacks.move-to-group.words = yığın gönder
+# New group with the stack
+command.stacks.new-group.title = Yığınla yeni grup
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Yığını tüm sekmeleriyle bu gruptan çıkarır.
+# stack split extract
+command.stacks.new-group.words = yığın ayır çıkar
+# Undo the stack
+command.stacks.dissolve.title = Yığını dağıt
+# Its tabs stay in the group.
+command.stacks.dissolve.about = Sekmeleri grupta kalır.
+# stack ungroup remove
+command.stacks.dissolve.words = yığın grubu çöz kaldır
+# Close the windows of the stack
+command.stacks.close.title = Yığının pencerelerini kapat
+# Each application is asked as by its own close button.
+command.stacks.close.about = Her uygulamaya, kendi kapatma düğmesindeki gibi sorulur.
+# stack quit
+command.stacks.close.words = yığın çık
 # New group
 command.groups.new.title = Yeni grup
 # Opens the list of the windows that can be put together.
@@ -561,6 +678,24 @@ command.layout.close-split.title = Tek seferde bir sekme göster
 command.layout.close-split.about = Bölünmüş görünümü kapatır. Tüm sekmeler grupta kalır.
 # split view pane end single unsplit
 command.layout.close-split.words = bölünmüş görünüm bölme sonlandır tek birleştir
+# Divide the pane in use
+command.layout.split-pane.title = Etkin bölmeyi böl
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = En son kullanılan gizli sekme, bölmenin bu taraftaki yarısını alır.
+# split view nested inside half tile
+command.layout.split-pane.words = bölünmüş görünüm iç içe içinde yarım döşeme
+# Go to the pane on a side
+command.layout.focus-pane.title = Bir taraftaki bölmeye git
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Klavyeyi bu yöndeki en yakın görünür sekmeye verir.
+# split view direction switch
+command.layout.focus-pane.words = bölünmüş görünüm yön geçiş
+# Move the pane in use
+command.layout.move-pane.title = Etkin bölmeyi taşı
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Bu taraftaki komşusuyla yer değiştirir veya grubun o tarafına yerleşir.
+# split view swap direction arrange
+command.layout.move-pane.words = bölünmüş görünüm değiştir yön düzenle
 # Swap the panes
 command.layout.swap-panes.title = Bölmelerin yerini değiştir
 # The pane in use changes places with the next one.
@@ -1307,6 +1442,23 @@ tabs.spoken.chosen[one] = {n} öğe seçildi
 tabs.spoken.chosen[other] = {n} öğe seçildi
 # pinned
 tabs.spoken.pinned = sabitlenmiş
+# in the stack {stack}
+stacks.spoken = {stack} yığınında
+# in the folded stack {stack}
+stacks.spoken.folded = daraltılmış {stack} yığınında
+# Stack of {n} tabs
+stacks.of[one] = {n} sekmelik yığın
+stacks.of[other] = {n} sekmelik yığın
+# This group has no stack.
+stacks.none = Bu grupta yığın yok.
+# This tab is in no stack.
+stacks.not-in-one = Bu sekme hiçbir yığında değil.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Sabitlenmiş bir sekme yığında olamaz.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Yeni bir grup için en az iki sekme gerekir ve burada da sekme kalmalıdır.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Önce Mission Control’ü kapatın: yığın sekme çubuğunda adlandırılır.
 
 # Groups of tabs.
 # The group is already there.
@@ -1315,6 +1467,10 @@ groups.already-there = Grup zaten orada.
 groups.applications-and-more = {applications} ve {count} uygulama daha
 # The tabs of this group do not hide.
 groups.bar-not-hidden = Bu grubun sekmeleri gizlenmiyor.
+# Release files on the tab of a folder
+groups.folder-drops = Dosyaları bir klasörün sekmesine bırak
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows bunları, bu Dosya Gezgini penceresinin gösterdiği klasöre kopyalar veya taşır ve her zamanki sorularını sorar. Ne olacağı, siz bırakmadan önce ekranda yazar.
 # This group is gone.
 groups.gone = Bu grup artık yok.
 # This group is still moving.
@@ -1381,14 +1537,22 @@ panes.at-most = Bir grupta en fazla {most} sekme gösterilebilir.
 panes.between = Bir grupta aynı anda en az 2, en fazla {most} sekme gösterilebilir.
 # The group is busy: try again in a moment.
 panes.busy = Grup meşgul. Biraz sonra yeniden deneyin.
-# Show at the bottom
-panes.drop.bottom = Altta göster
-# Show on the left
-panes.drop.left = Solda göster
-# Show on the right
-panes.drop.right = Sağda göster
-# Show on top
-panes.drop.top = Üstte göster
+# Show above this pane
+panes.drop.above-pane = Bu bölmenin üstünde göster
+# Show below this pane
+panes.drop.below-pane = Bu bölmenin altında göster
+# Show at the bottom of the group
+panes.drop.bottom = Grubun altında göster
+# Show on the left of the group
+panes.drop.left = Grubun solunda göster
+# Show on the left of this pane
+panes.drop.left-of-pane = Bu bölmenin solunda göster
+# Show on the right of the group
+panes.drop.right = Grubun sağında göster
+# Show on the right of this pane
+panes.drop.right-of-pane = Bu bölmenin sağında göster
+# Show at the top of the group
+panes.drop.top = Grubun üstünde göster
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = “{name}” penceresinin boyutu sabit olduğundan başka bir sekmenin yanında gösterilemez.
 # {name} does not respond.
@@ -1399,6 +1563,8 @@ panes.no-other = Bu sekmenin yanında gösterilebilecek başka sekme yok.
 panes.no-room = {applications} için yeterli yer yok. Gereken alan: {width} × {height} piksel. Ekran: {screen_width} × {screen_height} piksel.
 # This tab is not visible.
 panes.not-visible = Bu sekme görünmüyor.
+# There is no pane on that side.
+panes.none-there = O tarafta bölme yok.
 # This group shows one tab at a time.
 panes.one-tab = Bu grupta aynı anda yalnızca bir sekme gösteriliyor.
 # This group has only one tab.
@@ -1407,6 +1573,8 @@ panes.only-one-tab = Bu grupta yalnızca bir sekme var.
 panes.spoken.column = Alt alta {count} sekme, bölme {place}
 # split view expanded
 panes.spoken.expanded = bölünmüş görünümde bölme genişletildi
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = {count} sekme birlikte görünüyor, {place} bölmesi
 # {count} tabs side by side, pane {place}
 panes.spoken.row = Yan yana {count} sekme, bölme {place}
 # This tab is visible already.
@@ -1417,6 +1585,8 @@ panes.visible-already = Bu sekme zaten görünüyor.
 drag.after = “{tab}” sekmesinden sonra
 # Into {group}, {place}
 drag.into = “{group}” grubuna, {place}
+# Into the stack {stack}
+drag.into-stack = {stack} yığınına
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[one] = {n} sekmeyi “{space}” alanına taşı
@@ -1433,6 +1603,12 @@ drag.new-group-with = “{window}” penceresiyle yeni grup oluştur
 drag.separate-window = Ayrı pencere
 # The whole group
 drag.whole-group = Grubun tamamı
+# Copy to {folder}
+drop.copy = {folder} klasörüne kopyala
+# Move to {folder}
+drop.move = {folder} klasörüne taşı
+# Put in {folder}
+drop.other = {folder} klasörüne koy
 
 # Closing several windows.
 # Close {n} window
@@ -1871,6 +2047,10 @@ workspaces.space.unnamed = Adsız alan
 workspaces.split.column = Bölünmüş görünüm: {count} sekme alt alta.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Bölünmüş görünüm: {all} sekmeden {count} tanesi alt alta. Diğerleri eksik.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Bölünmüş görünüm: {count} sekme birlikte.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Bölünmüş görünüm: {all} yerine {count} sekme birlikte. Diğerleri eksik.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Bölünmüş görünüm: {count} sekme yan yana.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1971,12 +2151,62 @@ rules.action.group = Gruba ekle
 rules.action.ignore = Bu uygulamayı her zaman atla
 # Wins over the other rules.
 rules.action.ignore.detail = Diğer kurallara göre önceliklidir.
+# matching
+rules.all-applications = eşleşen uygulama
+# {one} and {next}
+rules.and = {one} ve {next}
+# Any application
+rules.any-application = Herhangi bir uygulama
+# The conditions alone choose the windows.
+rules.any-application.detail = Pencereleri yalnızca koşullar seçer.
+# Apply to these windows
+rules.apply-now = Bu pencerelere uygula
 # Apply before the previous one
 rules.before = Önceki kuraldan önce uygula
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace bunu gruplayamaz: dışlanmış veya yönetici olarak çalışıyor.
 # Enter or click to choose another application
 rules.choose-application = Başka bir uygulama seçmek için Enter tuşuna basın veya tıklayın
 # Class {name}
 rules.class = Sınıf: {name}
+# Look at
+rules.condition.about = Bakılacak özellik
+# Add a condition…
+rules.condition.add = Koşul ekle…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = Başlık, program, sınıf veya pencere türü hakkında
+# Edit a condition
+rules.condition.edit = Koşulu düzenle
+# It is
+rules.condition.kind = Tür
+# New condition
+rules.condition.new = Yeni koşul
+# When this is not so
+rules.condition.not = Böyle olmadığında
+# Remove this condition
+rules.condition.remove = Bu koşulu kaldır
+# Keep this condition
+rules.condition.save = Bu koşulu koru
+# Say which windows.
+rules.condition.say = Hangi pencereler olduğunu belirtin.
+# It
+rules.condition.test = Koşul
+# Contains this text
+rules.condition.test.contains = Bu metni içerir
+# Ends with this text
+rules.condition.test.ends = Bu metinle biter
+# Is exactly this text
+rules.condition.test.is = Tam olarak bu metindir
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Bu metne benzer; * her şeyin, ? tek bir karakterin yerini tutar
+# Starts with this text
+rules.condition.test.starts = Bu metinle başlar
+# No text yet
+rules.condition.text = Henüz metin yok
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Yazmak için Enter tuşuna basın veya tıklayın. Büyük küçük harf fark etmez.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Başlıklar karşılaştırılır ve unutulur. Yalnızca yukarıdaki metin, kurallar dosyasında saklanır.
 # Create this Space if it is missing
 rules.create-space = Bu alan yoksa oluştur
 # Delete
@@ -1987,20 +2217,57 @@ rules.detail = Yalnızca yeni açılan pencerelere bir kez uygulanır.
 rules.edit = Kuralı düzenle
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = İlk eşleşen kural uygulanır. Uygulamayı atlayan kural her zaman önceliklidir.
+# And {n} more windows
+rules.fits-more[one] = Ve {n} pencere daha
+rules.fits-more[other] = Ve {n} pencere daha
+# None. Open one to try.
+rules.fits-none = Yok. Denemek için bir pencere açın.
+# Open windows it is about
+rules.fits-now = İlgili açık pencereler
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = Yeniden boyutlandırılamaz: onu yalnızca bu tür pencerelerle ilgili bir kural alır.
 # Name of the group
 rules.group-name = Grup adı
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Değiştirmek için Enter tuşuna basın veya tıklayın. Grup ikinci pencere açıldığında oluşturulur.
+# In a stack of this group
+rules.in-stack = Bu grubun bir yığınında
+# The stack is made when it is missing.
+rules.in-stack.detail = Yığın yoksa oluşturulur.
+# A rule says to never touch it.
+rules.is-ignored = Bir kural ona hiç dokunulmamasını söylüyor.
+# Window that cannot be resized
+rules.kind.fixed = Yeniden boyutlandırılamayan pencere
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Bu koşul olmadan kurallar böyle pencerelere dokunmaz.
+# Folder in Explorer
+rules.kind.folder = Gezgin’de klasör
+# Application installed as a package, as from the Store
+rules.kind.package = Paket olarak yüklenmiş uygulama, örneğin Store’dan
+# Terminal
+rules.kind.terminal = Terminal
+# Site opened as an application
+rules.kind.web = Uygulama olarak açılmış site
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = Kurallar TabSpace'in daha yeni bir sürümüyle yazılmış. Olduğu gibi bırakıldı.
 # The rule above wins for the same windows.
 rules.loses-above = Aynı pencereler için yukarıdaki kural önceliklidir.
 # The rule below wins for the same windows.
 rules.loses-below = Aynı pencereler için aşağıdaki kural önceliklidir.
+# All these conditions must hold
+rules.match.all = Bu koşulların hepsi sağlanmalı
+# One of these conditions is enough
+rules.match.any = Bu koşullardan biri yeterli
+# Without an application, a rule needs a condition.
+rules.needs-condition = Uygulama seçilmemişse kurala bir koşul gerekir.
 # New rule
 rules.new = Yeni kural
 # New rule…
 rules.new-dots = Yeni kural…
+# My group
+rules.new-group = Grubum
+# No rule is about it.
+rules.no-rule = Onunla ilgili bir kural yok.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = Şu anda “{space}” alanı yok. Pencereler açıldıkları yerde kalır.
 # There is no rule: TabSpace never groups a window by itself.
@@ -2011,6 +2278,8 @@ rules.none-active = Etkin kural yok.
 rules.none.note = Bir kuralla uygulamanın yeni pencerelerini belirli bir gruba ekleyebilir, seçtiğiniz alanda açabilir veya uygulamayı diğer tüm kuralların dışında tutabilirsiniz. Tam ekran pencerelere ve iletişim kutularına hiçbir zaman dokunulmaz.
 # The rules could not be saved.
 rules.not-saved = Kurallar kaydedilemedi.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Kural bekleyen açık pencere yok.
 # On
 rules.on = Açık
 # On the Space
@@ -2019,6 +2288,8 @@ rules.on-space = Alan
 rules.only-class = Yalnızca bu tür pencereler için
 # Open it first if it is not in the list.
 rules.open-first = Listede yoksa önce uygulamayı açın.
+# {one} or {next}
+rules.or = {one} veya {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = TabSpace yeniden başlayana kadar tüm kuralları duraklat
 # Placed by the rule “{name}”
@@ -2035,12 +2306,60 @@ rules.sentence.alone-on = Yeni {application} pencereleri “{space}” alanında
 rules.sentence.group = Yeni {application} pencereleri “{group}” grubuna katılır
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Yeni {application} pencereleri “{space}” alanındaki “{group}” grubuna katılır
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}; koşul: {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = {application} pencereleri atlanır
+# Matching windows are left alone
+rules.sentence.ignore-all = Eşleşen pencereler atlanır
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, “{stack}” yığınında
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Yığının adını değiştirmek için Enter tuşuna basın veya tıklayın.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Onu bir gruptan çıkardınız: kurallar ona dokunmaz.
+# It stays in “{group}”.
+rules.stays-in = “{group}” grubunda kalır.
+# the identifier of the application
+rules.subject.application = uygulamanın kimliği
+# the class of the window
+rules.subject.class = pencerenin sınıfı
+# the kind of window
+rules.subject.kind = pencerenin türü
+# the program
+rules.subject.program = program
+# the title
+rules.subject.title = başlık
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} “{text}” içermez
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} “{text}” ile bitmez
+# {subject} is not “{text}”
+rules.test-not.is = {subject} “{text}” değildir
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} “{text}” metnine benzemez
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} “{text}” ile başlamaz
+# {subject} contains “{text}”
+rules.test.contains = {subject} “{text}” içerir
+# {subject} ends with “{text}”
+rules.test.ends = {subject} “{text}” ile biter
+# {subject} is “{text}”
+rules.test.is = {subject} “{text}” olur
+# {subject} looks like “{text}”
+rules.test.like = {subject} “{text}” metnine benzer
+# {subject} starts with “{text}”
+rules.test.starts = {subject} “{text}” ile başlar
 # Then
 rules.then = Ardından
 # Automatic rules
 rules.title = Otomatik kurallar
+# Try on the open windows…
+rules.try = Açık pencerelerde dene…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Siz isteyene kadar hiçbir şey taşınmaz. Gruptaki pencereler orada kalır.
+# What the rules say
+rules.try.title = Kurallar ne diyor
 # When a window opens in
 rules.when = Şu uygulamada bir pencere açıldığında
 # Where it opens
@@ -2087,12 +2406,28 @@ inputs.distance.long = Uzun
 inputs.distance.normal = Normal
 # Short
 inputs.distance.short = Kısa
+# New gesture of several movements…
+inputs.draw = Birden çok hareketten oluşan yeni el hareketi…
+# Choose what it starts…
+inputs.draw.choose = Neyi başlatacağını seç…
+# Such as down then right, four movements at most
+inputs.draw.detail = Örneğin aşağı, sonra sağa; en fazla dört hareket
+# Add the movements one after the other.
+inputs.draw.empty = Hareketleri art arda ekleyin.
+# A gesture has four movements at most.
+inputs.draw.full = Bir el hareketi en fazla dört hareketten oluşur.
+# New gesture
+inputs.draw.title = Yeni el hareketi
+# Remove the last movement
+inputs.draw.undo = Son hareketi kaldır
 # The window under the pointer does not scroll then.
 inputs.edges.detail = Bu durumda işaretçinin altındaki pencere kaydırılmaz.
 # Edges of the screen
 inputs.edges.head = Ekran kenarları
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = İşaretçi kenardayken tekerlek döndürüldüğünde
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Hareket tanınmadı: hiçbir şey başlamayacak.
 # Move down
 inputs.gesture.down = Aşağı hareket
 # Move left
@@ -2105,12 +2440,22 @@ inputs.gesture.up = Yukarı hareket
 inputs.gestures.choose-keys = Basılı tutulacak tuşları seçin…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Tuşları basılı tutun, fareyi hareket ettirin ve tuşları bırakın. Esc ile iptal edin.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = Komutun adı siz tuşları bırakmadan görünür. Belirsiz bir hareket hiçbir şey başlatmaz.
 # Gestures
 inputs.gestures.head = Hareketler
 # Keys to hold
 inputs.gestures.keys = Basılı tutulacak tuşlar
 # Length of the movement:
 inputs.gestures.length = Hareket uzunluğu:
+# How straight each movement must be:
+inputs.gestures.straight = Her hareketin ne kadar düz olması gerektiği:
+# Time left to finish it:
+inputs.gestures.time = Bitirmek için süre:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = Tuşlar basılıyken fare bir el hareketi çizer
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = Sola, sağa, yukarı, aşağı veya birkaçı art arda: her biri seçtiğiniz komutu başlatır.
 # Nothing
 inputs.hold.nothing = Yok
 # Keys to hold:
@@ -2145,6 +2490,18 @@ inputs.screens.note = İşaretçi iki ekranın birleştiği yerden geçer. Bu b�
 inputs.starts-nothing = Yok
 # Starts nothing.
 inputs.starts-nothing-detail = Hiçbir şey başlatmaz.
+# Roughly
+inputs.straight.loose = Yaklaşık
+# Normal
+inputs.straight.normal = Normal
+# Very straight
+inputs.straight.strict = Çok düz
+# Long
+inputs.time.long = Uzun
+# Normal
+inputs.time.normal = Normal
+# Short
+inputs.time.short = Kısa
 # Corners, edges and gestures
 inputs.title = Köşeler, kenarlar ve hareketler
 # Bottom edge, wheel down

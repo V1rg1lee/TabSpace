@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Guide d’utilisation
 
 Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. Pour commencer, consultez le [guide de démarrage](QUICKSTART.md). En cas de problème, consultez le [guide de récupération](RECOVERY.md).
@@ -32,7 +32,8 @@ Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. 
 | Double-clic sur un onglet | Le nommer |
 | Clic droit sur `+` | Ouvrir une application dans le groupe |
 | Cliquer sur `…` | les actions principales du groupe : détacher une fenêtre, nommer, trier, agrandir, dissoudre |
-| Survol d’un onglet en faisant glisser un fichier | Afficher la fenêtre pour y déposer le fichier |
+| Clic droit sur des onglets sélectionnés > *Pile d’onglets* | Les réunir sous un seul nom : une [pile](../../TABS.md#stacks-tabs-folded-into-one). Cliquez sur le nom pour la replier ou la déplier |
+| Survol d’un onglet en faisant glisser un fichier | Afficher la fenêtre pour y déposer le fichier. Sur l’onglet d’une fenêtre de l’Explorateur, le fichier peut être [lâché aussitôt](../../TABS.md#carry-a-file-to-a-tab) |
 | Clic droit sur un onglet | Accéder aux autres options (épinglage, couleur, tri, fermeture multiple, position et taille de la barre, maintien au premier plan, Espaces…) |
 | **`Ctrl+Alt+M`** ou menu de l’icône | Ouvrir [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | Ouvrir le [sélecteur](../../INTEGRATION.md) avec les groupes et fenêtres les plus récents en premier |
@@ -56,6 +57,7 @@ Quand vous déplacez ou redimensionnez un groupe, seule la fenêtre active reste
 |---|---|
 | **Onglet** | Une fenêtre représentée dans une barre |
 | **Groupe** | Des fenêtres réunies sous une même barre et qui se déplacent ensemble |
+| **Pile** | Des onglets d’un groupe réunis sous un même nom |
 | **Espace** | Le lieu où se trouvent les groupes et les fenêtres. Il peut s’agir d’un bureau virtuel Windows ou, si vous activez [cette option](../../SCREEN-SPACES.md), d’un des Espaces créés par TabSpace pour chaque écran. |
 | **Profil de travail** | Un fichier qui décrit une configuration enregistrée sous un nom pour la [restaurer plus tard](../../WORKSPACES.md). Il ne contient aucune fenêtre. |
 

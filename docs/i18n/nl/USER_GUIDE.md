@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Gebruikershandleiding
 
 Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin met de [snelstartgids](QUICKSTART.md). Gaat er iets mis, lees dan [Herstel](RECOVERY.md).
@@ -32,7 +32,8 @@ Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin me
 | Dubbelklik op een tabblad | Geef het een naam. |
 | Klik met de rechtermuisknop op `+` | Open een app in de groep. |
 | Klik op `…` | de belangrijkste acties van de groep: venster losmaken, naam geven, sorteren, maximaliseren, opheffen |
-| Houd een bestand tijdens het slepen boven een tabblad | Toon het venster zodat je het bestand daar kunt neerzetten. |
+| Klik met de rechtermuisknop op geselecteerde tabbladen > *Stapel tabbladen* | Zet ze onder één naam: een [stapel](../../TABS.md#stacks-tabs-folded-into-one). Klik op de naam om de stapel in of uit te klappen. |
+| Houd een bestand tijdens het slepen boven een tabblad | Toon het venster zodat je het bestand daar kunt neerzetten. Op het tabblad van een Verkenner-venster kun je het bestand [meteen loslaten](../../TABS.md#carry-a-file-to-a-tab). |
 | Klik met de rechtermuisknop op een tabblad | Maak tabbladen vast, geef ze een kleur, sorteer ze, sluit er meerdere, wijzig de plaats of grootte van de balk, houd de groep op de voorgrond, beheer Ruimten en meer. |
 | **`Ctrl+Alt+M`** of het menu van het pictogram | Open [Mission Control](#mission-control). |
 | **`Ctrl+Alt+S`** | Open de [vensterwisselaar](../../INTEGRATION.md) met de laatst gebruikte groepen en vensters vooraan. |
@@ -56,6 +57,7 @@ Als je een groep verplaatst of de grootte ervan verandert, zie je alleen het act
 |---|---|
 | **Tabblad** | Eén venster op een tabbladbalk |
 | **Groep** | Vensters onder één balk die samen bewegen |
+| **Stapel** | Enkele tabbladen van een groep onder één naam |
 | **Ruimte** | De plek waar groepen en vensters staan. Dit kan een virtueel bureaublad van Windows zijn of, met [deze optie](../../SCREEN-SPACES.md), een van de Ruimten die TabSpace per scherm maakt. |
 | **Werkprofiel** | Een bestand waarin je een indeling onder een naam opslaat om die [later te herstellen](../../WORKSPACES.md). |
 

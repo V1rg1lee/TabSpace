@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Benutzerhandbuch
 
 Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen. Für den Einstieg gibt es den [Schnellstart](QUICKSTART.md), bei Problemen die [Anleitung zur Wiederherstellung](RECOVERY.md).
@@ -32,7 +32,8 @@ Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen.
 | Auf einen Tab doppelklicken | Tab benennen |
 | Mit der rechten Maustaste auf `+` klicken | App in der Gruppe öffnen |
 | Auf `…` klicken | die wichtigsten Aktionen der Gruppe: Fenster lösen, benennen, sortieren, maximieren, auflösen |
-| Beim Ziehen einer Datei über einem Tab verweilen | Fenster anzeigen, um die Datei dort abzulegen |
+| Rechtsklick auf ausgewählte Tabs > *Tabstapel* | Tabs unter einem Namen zusammenfassen: ein [Stapel](../../TABS.md#stacks-tabs-folded-into-one). Klicken Sie auf den Namen, um ihn ein- oder auszuklappen |
+| Beim Ziehen einer Datei über einem Tab verweilen | Fenster anzeigen, um die Datei dort abzulegen. Auf dem Tab eines Explorer-Fensters kann die Datei [sofort abgelegt](../../TABS.md#carry-a-file-to-a-tab) werden |
 | Mit der rechten Maustaste auf einen Tab klicken | Anheften, einfärben, sortieren, mehrere Fenster schließen, Position und Größe der Tableiste ändern, Gruppe im Vordergrund halten, Räume und weitere Optionen |
 | **`Ctrl+Alt+M`** oder Menü des Symbols | [Mission Control](#mission-control) öffnen |
 | **`Ctrl+Alt+S`** | [Fensterwechsler](../../INTEGRATION.md) öffnen. Die zuletzt verwendeten Gruppen und Fenster stehen oben. |
@@ -56,6 +57,7 @@ Während Sie eine Gruppe verschieben oder ihre Größe ändern, ist nur das akti
 |---|---|
 | **Tab** | Ein Fenster in einer Tableiste |
 | **Gruppe** | Fenster unter einer Tableiste, die sich gemeinsam verschieben lassen |
+| **Stapel** | Einige Tabs einer Gruppe, unter einem Namen zusammengefasst |
 | **Raum** | Der Ort, an dem sich Gruppen und Fenster befinden. Das ist ein virtueller Windows-Desktop oder, mit [dieser Option](../../SCREEN-SPACES.md), einer der Räume, die TabSpace für jeden Bildschirm erstellt. |
 | **Arbeitsprofil** | Eine Datei, in der Sie Ihre Anordnung unter einem Namen speichern, um sie [später wiederherzustellen](../../WORKSPACES.md). |
 

@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
 # Uživatelská příručka
 
 Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek doporučujeme [Rychlý start](QUICKSTART.md). Při potížích přejděte na stránku [Obnovení](RECOVERY.md).
@@ -32,7 +32,8 @@ Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek do
 | Dvojité kliknutí na kartu | Pojmenování karty |
 | Kliknutí pravým tlačítkem na `+` | Otevření aplikace ve skupině |
 | Klikněte na `…` | hlavní akce skupiny: odpojit okno, pojmenovat, seřadit, maximalizovat, rozpustit |
-| Podržení přetahovaného souboru nad kartou | Zobrazení okna, do kterého můžete soubor pustit |
+| Kliknutí pravým tlačítkem na vybrané karty > *Stoh karet* | Spojení karet pod jeden název: [stoh](../../TABS.md#stacks-tabs-folded-into-one). Kliknutím na název ho sbalíte nebo rozbalíte |
+| Podržení přetahovaného souboru nad kartou | Zobrazení okna, do kterého můžete soubor pustit. Na kartu okna Průzkumníka lze soubor [pustit hned](../../TABS.md#carry-a-file-to-a-tab) |
 | Kliknutí pravým tlačítkem na kartu | Další možnosti včetně připnutí, barvy, řazení, zavření více oken, umístění a velikosti lišty, režimu vždy navrchu a Prostorů |
 | **`Ctrl+Alt+M`** nebo nabídka ikony | [Mission Control](#mission-control) |
 | **`Ctrl+Alt+S`** | [Přepínač](../../INTEGRATION.md) skupin a oken od naposledy použitých |
@@ -56,6 +57,7 @@ Během přesouvání skupiny nebo změny její velikosti je na obrazovce jen akt
 |---|---|
 | **Karta** | Jedno okno na liště |
 | **Skupina** | Okna pod jednou lištou, která se přesouvají společně |
+| **Stoh** | Několik karet skupiny spojených pod jedním názvem |
 | **Prostor** | Místo, kde jsou skupiny a okna. Virtuální plocha Windows nebo po zapnutí [příslušné volby](../../SCREEN-SPACES.md) jeden z Prostorů, které TabSpace vytváří pro každou obrazovku zvlášť. |
 | **Pracovní sada** | Pojmenovaný soubor s uloženým uspořádáním pro [pozdější obnovení](../../WORKSPACES.md). Není to místo pro okna. |
 

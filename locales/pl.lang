@@ -161,10 +161,14 @@ menu.split.across = Obok siebie
 menu.split.across-with = Obok karty
 # Show one tab at a time
 menu.split.close = Pokazuj po jednej karcie
+# Divide the pane in use
+menu.split.divide = Podziel aktywne okienko
 # One above the other
 menu.split.down = Jedna nad drugą
 # Same size for all
 menu.split.equal = Wyrównaj rozmiary
+# Move the pane in use
+menu.split.move = Przenieś aktywne okienko
 # Expand the pane in use
 menu.split.expand = Rozwiń aktywne okienko
 # Hide this pane
@@ -187,6 +191,38 @@ menu.split.these-down[few] = Ułóż {n} karty w pionie
 menu.split.these-down[many] = Ułóż {n} kart w pionie
 # With {tab}:
 menu.split.with = Z kartą „{tab}”:
+# Stack of tabs
+menu.stack = Stos kart
+# New stack with these {n} tabs
+menu.stack.new[one] = Nowy stos z tą kartą
+menu.stack.new[few] = Nowy stos z tymi {n} kartami
+menu.stack.new[many] = Nowy stos z tymi {n} kartami
+# Put into “{stack}”
+menu.stack.into = Umieść w „{stack}”
+# Take out of their stack
+menu.stack.leave[one] = Wyjmij ze stosu
+menu.stack.leave[few] = Wyjmij ze stosu
+menu.stack.leave[many] = Wyjmij ze stosu
+# The whole stack “{stack}”
+menu.stack.this = Cały stos „{stack}”
+# Fold this stack
+menu.stack.fold = Zwiń ten stos
+# Unfold this stack
+menu.stack.unfold = Rozwiń ten stos
+# Name this stack…
+menu.stack.name = Nazwij ten stos…
+# Rename this stack…
+menu.stack.rename = Zmień nazwę tego stosu…
+# Select its tabs
+menu.stack.select = Zaznacz jego karty
+# Move this stack to
+menu.stack.move = Przenieś ten stos do
+# Undo this stack, keep its tabs
+menu.stack.undo = Rozwiąż ten stos, zachowaj karty
+# Close its {n} windows
+menu.stack.close[one] = Zamknij jego okno
+menu.stack.close[few] = Zamknij jego {n} okna
+menu.stack.close[many] = Zamknij jego {n} okien
 # Start with Windows
 menu.startup = Uruchamiaj wraz z systemem Windows
 # Start with Windows: turned off in the settings of Windows
@@ -430,6 +466,90 @@ command.tabs.close-others.title = Zamknij pozostałe karty
 command.tabs.close-others.about = Prosi o zamknięcie pozostałych okien grupy z wyjątkiem przypiętych.
 # exit only
 command.tabs.close-others.words = zakończ zostaw jedną
+# Make a stack of tabs
+command.stacks.create.title = Utwórz stos kart
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Umieszcza zaznaczone karty lub bieżącą kartę pod jedną nazwą na pasku kart.
+# stack bundle collect collapse
+command.stacks.create.words = stos zbierz połącz zwiń
+# Select the tabs of the stack
+command.stacks.select.title = Zaznacz karty stosu
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Zaznacza wszystkie karty tego stosu dla poleceń, które działają na wielu kartach.
+# stack choose all
+command.stacks.select.words = stos zaznacz wszystkie
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Zwiń lub rozwiń stos
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Zwinięty stos pokazuje tylko nazwę i karty widoczne na ekranie.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = stos zwiń rozwiń ukryj
+# Fold every stack
+command.stacks.fold-all.title = Zwiń wszystkie stosy
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Zwija wszystkie stosy tej grupy.
+# stacks collapse
+command.stacks.fold-all.words = stosy zwiń
+# Unfold every stack
+command.stacks.unfold-all.title = Rozwiń wszystkie stosy
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Pokazuje wszystkie karty tej grupy.
+# stacks expand
+command.stacks.unfold-all.words = stosy rozwiń
+# Rename the stack
+command.stacks.rename.title = Zmień nazwę stosu
+# Types its name in the tab bar.
+command.stacks.rename.about = Nazwę wpisuje się na pasku kart.
+# stack name title
+command.stacks.rename.words = stos nazwa tytuł
+# Color the stack
+command.stacks.color.title = Nadaj stosowi kolor
+# Gives a color to this stack.
+command.stacks.color.about = Nadaje kolor temu stosowi.
+# stack tint
+command.stacks.color.words = stos kolor barwa
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Wyjmij kartę ze stosu
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Karta zostaje w grupie, obok stosu.
+# stack leave remove
+command.stacks.remove-tab.words = stos opuść usuń
+# Move the stack right
+command.stacks.move-right.title = Przesuń stos w prawo
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Przesuwa cały stos za to, co jest obok niego.
+# stack order down
+command.stacks.move-right.words = stos kolejność w dół
+# Move the stack left
+command.stacks.move-left.title = Przesuń stos w lewo
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Przesuwa cały stos za to, co jest obok niego.
+# stack order up
+command.stacks.move-left.words = stos kolejność w górę
+# Move the stack to another group
+command.stacks.move-to-group.title = Przenieś stos do innej grupy
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = Zachowuje nazwę, kolor i kolejność kart.
+# stack send
+command.stacks.move-to-group.words = stos wyślij
+# New group with the stack
+command.stacks.new-group.title = Nowa grupa ze stosem
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Wyjmuje stos z tej grupy razem ze wszystkimi kartami.
+# stack split extract
+command.stacks.new-group.words = stos oddziel wydziel
+# Undo the stack
+command.stacks.dissolve.title = Rozwiąż stos
+# Its tabs stay in the group.
+command.stacks.dissolve.about = Jego karty zostają w grupie.
+# stack ungroup remove
+command.stacks.dissolve.words = stos rozgrupuj usuń
+# Close the windows of the stack
+command.stacks.close.title = Zamknij okna stosu
+# Each application is asked as by its own close button.
+command.stacks.close.about = Każda aplikacja otrzymuje prośbę o zamknięcie, tak jak po użyciu jej własnego przycisku.
+# stack quit
+command.stacks.close.words = stos zakończ
 # New group
 command.groups.new.title = Nowa grupa
 # Opens the list of the windows that can be put together.
@@ -568,6 +688,24 @@ command.layout.close-split.title = Pokazuj po jednej karcie
 command.layout.close-split.about = Zamyka widok podzielony. Wszystkie karty pozostają w grupie.
 # split view pane end single unsplit
 command.layout.close-split.words = widok podzielony okienko zakończ pojedyncza usuń podział
+# Divide the pane in use
+command.layout.split-pane.title = Podziel aktywne okienko
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = Ostatnio używana ukryta karta zajmuje jego połowę po tej stronie.
+# split view nested inside half tile
+command.layout.split-pane.words = widok podzielony zagnieżdżony wewnątrz połowa kafelek
+# Go to the pane on a side
+command.layout.focus-pane.title = Przejdź do okienka po wybranej stronie
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Przekazuje klawiaturę najbliższej widocznej karcie w tym kierunku.
+# split view direction switch
+command.layout.focus-pane.words = widok podzielony kierunek przełącz
+# Move the pane in use
+command.layout.move-pane.title = Przenieś aktywne okienko
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Zamienia się miejscem z sąsiadem po tej stronie albo zajmuje tę stronę grupy.
+# split view swap direction arrange
+command.layout.move-pane.words = widok podzielony zamień kierunek rozmieść
 # Swap the panes
 command.layout.swap-panes.title = Zamień okienka miejscami
 # The pane in use changes places with the next one.
@@ -1327,6 +1465,24 @@ tabs.spoken.chosen[few] = Zaznaczono: {n}
 tabs.spoken.chosen[many] = Zaznaczono: {n}
 # pinned
 tabs.spoken.pinned = przypięta
+# in the stack {stack}
+stacks.spoken = w stosie {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = w zwiniętym stosie {stack}
+# Stack of {n} tabs
+stacks.of[one] = Stos z {n} kartą
+stacks.of[few] = Stos z {n} kartami
+stacks.of[many] = Stos z {n} kartami
+# This group has no stack.
+stacks.none = Ta grupa nie ma żadnego stosu.
+# This tab is in no stack.
+stacks.not-in-one = Ta karta nie jest w żadnym stosie.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Przypięta karta nie może być w stosie.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Nowa grupa potrzebuje co najmniej dwóch kart, a tutaj też muszą jakieś zostać.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Najpierw zamknij Mission Control: nazwę stosu wpisuje się na pasku kart.
 
 # Groups of tabs.
 # The group is already there.
@@ -1335,6 +1491,10 @@ groups.already-there = Grupa już tam jest.
 groups.applications-and-more = {applications} i jeszcze {count}
 # The tabs of this group do not hide.
 groups.bar-not-hidden = Karty tej grupy nie ukrywają się.
+# Release files on the tab of a folder
+groups.folder-drops = Upuszczanie plików na karcie folderu
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows kopiuje je lub przenosi do folderu pokazanego w tym oknie Eksploratora plików i zadaje swoje zwykłe pytania. To, co się stanie, widać na ekranie przed upuszczeniem.
 # This group is gone.
 groups.gone = Tej grupy już nie ma.
 # This group is still moving.
@@ -1401,14 +1561,22 @@ panes.at-most = Maksymalna liczba widocznych kart w grupie: {most}.
 panes.between = W grupie można jednocześnie pokazać od 2 do {most} kart.
 # The group is busy: try again in a moment.
 panes.busy = Grupa jest zajęta. Spróbuj ponownie za chwilę.
-# Show at the bottom
-panes.drop.bottom = Pokaż na dole
-# Show on the left
-panes.drop.left = Pokaż po lewej
-# Show on the right
-panes.drop.right = Pokaż po prawej
-# Show on top
-panes.drop.top = Pokaż na górze
+# Show above this pane
+panes.drop.above-pane = Pokaż nad tym okienkiem
+# Show below this pane
+panes.drop.below-pane = Pokaż pod tym okienkiem
+# Show at the bottom of the group
+panes.drop.bottom = Pokaż na dole grupy
+# Show on the left of the group
+panes.drop.left = Pokaż po lewej stronie grupy
+# Show on the left of this pane
+panes.drop.left-of-pane = Pokaż po lewej stronie tego okienka
+# Show on the right of the group
+panes.drop.right = Pokaż po prawej stronie grupy
+# Show on the right of this pane
+panes.drop.right-of-pane = Pokaż po prawej stronie tego okienka
+# Show at the top of the group
+panes.drop.top = Pokaż na górze grupy
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = Okno „{name}” ma stały rozmiar. Nie można go wyświetlić obok innej karty.
 # {name} does not respond.
@@ -1419,6 +1587,8 @@ panes.no-other = Nie ma innej karty, którą można pokazać obok tej karty.
 panes.no-room = Za mało miejsca dla aplikacji: {applications}. Łącznie wymagają {width} × {height} px, a ekran ma {screen_width} × {screen_height} px.
 # This tab is not visible.
 panes.not-visible = Ta karta jest niewidoczna.
+# There is no pane on that side.
+panes.none-there = Po tej stronie nie ma okienka.
 # This group shows one tab at a time.
 panes.one-tab = Ta grupa pokazuje po jednej karcie.
 # This group has only one tab.
@@ -1427,6 +1597,8 @@ panes.only-one-tab = Ta grupa ma tylko jedną kartę.
 panes.spoken.column = Kart w pionie: {count}, okienko {place}
 # split view expanded
 panes.spoken.expanded = rozwinięte okienko widoku podzielonego
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = Karty widoczne razem: {count}, okienko {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = Kart obok siebie: {count}, okienko {place}
 # This tab is visible already.
@@ -1437,6 +1609,8 @@ panes.visible-already = Ta karta jest już widoczna.
 drag.after = za kartą „{tab}”
 # Into {group}, {place}
 drag.into = Do grupy „{group}”, {place}
+# Into the stack {stack}
+drag.into-stack = Do stosu {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[one] = Przenieś {n} kartę do „{space}”
@@ -1455,6 +1629,12 @@ drag.new-group-with = Utwórz grupę z oknem „{window}”
 drag.separate-window = Osobne okno
 # The whole group
 drag.whole-group = Cała grupa
+# Copy to {folder}
+drop.copy = Kopiuj do {folder}
+# Move to {folder}
+drop.move = Przenieś do {folder}
+# Put in {folder}
+drop.other = Umieść w {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1901,6 +2081,10 @@ workspaces.space.unnamed = Przestrzeń bez nazwy
 workspaces.split.column = Widok podzielony. Kart w pionie: {count}.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Widok podzielony. Kart w pionie: {count} z {all}. Pozostałych brakuje.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Widok podzielony, karty razem: {count}.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Widok podzielony, karty razem: {count} zamiast {all}. Pozostałych brakuje.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Widok podzielony. Kart obok siebie: {count}.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -2002,12 +2186,62 @@ rules.action.group = Dodaj do grupy
 rules.action.ignore = Zawsze pomijaj tę aplikację
 # Wins over the other rules.
 rules.action.ignore.detail = Ma pierwszeństwo przed pozostałymi regułami.
+# matching
+rules.all-applications = (dowolnej)
+# {one} and {next}
+rules.and = {one} i {next}
+# Any application
+rules.any-application = Dowolna aplikacja
+# The conditions alone choose the windows.
+rules.any-application.detail = Okna wybierają tylko warunki.
+# Apply to these windows
+rules.apply-now = Zastosuj do tych okien
 # Apply before the previous one
 rules.before = Zastosuj przed poprzednią regułą
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace nie może go zgrupować: jest wykluczone lub działa jako administrator.
 # Enter or click to choose another application
 rules.choose-application = Naciśnij Enter lub kliknij, aby wybrać inną aplikację
 # Class {name}
 rules.class = Klasa {name}
+# Look at
+rules.condition.about = Sprawdź
+# Add a condition…
+rules.condition.add = Dodaj warunek…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = Dotyczący tytułu, programu, klasy lub rodzaju okna
+# Edit a condition
+rules.condition.edit = Edytuj warunek
+# It is
+rules.condition.kind = To
+# New condition
+rules.condition.new = Nowy warunek
+# When this is not so
+rules.condition.not = Gdy tak nie jest
+# Remove this condition
+rules.condition.remove = Usuń ten warunek
+# Keep this condition
+rules.condition.save = Zachowaj ten warunek
+# Say which windows.
+rules.condition.say = Określ, które okna.
+# It
+rules.condition.test = Warunek
+# Contains this text
+rules.condition.test.contains = Zawiera ten tekst
+# Ends with this text
+rules.condition.test.ends = Kończy się tym tekstem
+# Is exactly this text
+rules.condition.test.is = Jest dokładnie tym tekstem
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Pasuje do tego tekstu, gdzie * oznacza cokolwiek, a ? jeden znak
+# Starts with this text
+rules.condition.test.starts = Zaczyna się tym tekstem
+# No text yet
+rules.condition.text = Nie ma jeszcze tekstu
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Naciśnij Enter lub kliknij, aby go wpisać. Wielkość liter nie ma znaczenia.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Tytuły są porównywane i zapominane. Zapisywany jest tylko powyższy tekst, w pliku reguł.
 # Create this Space if it is missing
 rules.create-space = Utwórz tę przestrzeń, jeśli jej brakuje
 # Delete
@@ -2018,20 +2252,58 @@ rules.detail = Działają tylko raz, tuż po otwarciu okna.
 rules.edit = Edytuj regułę
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = Działa pierwsza pasująca reguła. Reguła pomijająca aplikację ma zawsze pierwszeństwo.
+# And {n} more windows
+rules.fits-more[one] = I jeszcze {n} okno
+rules.fits-more[few] = I jeszcze {n} okna
+rules.fits-more[many] = I jeszcze {n} okien
+# None. Open one to try.
+rules.fits-none = Brak. Otwórz jakieś okno, aby wypróbować.
+# Open windows it is about
+rules.fits-now = Otwarte okna, których dotyczy
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = Nie można zmienić jego rozmiaru: obejmuje je tylko reguła o takich oknach.
 # Name of the group
 rules.group-name = Nazwa grupy
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Naciśnij Enter lub kliknij, aby zmienić. Grupa powstanie po otwarciu drugiego okna.
+# In a stack of this group
+rules.in-stack = W stosie tej grupy
+# The stack is made when it is missing.
+rules.in-stack.detail = Jeśli stosu nie ma, zostanie utworzony.
+# A rule says to never touch it.
+rules.is-ignored = Reguła mówi, aby nigdy go nie ruszać.
+# Window that cannot be resized
+rules.kind.fixed = Okno o stałym rozmiarze
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Bez tego warunku reguły nie ruszają takich okien.
+# Folder in Explorer
+rules.kind.folder = Folder w Eksploratorze
+# Application installed as a package, as from the Store
+rules.kind.package = Aplikacja zainstalowana jako pakiet, na przykład ze Sklepu
+# Terminal
+rules.kind.terminal = Terminal
+# Site opened as an application
+rules.kind.web = Witryna otwarta jako aplikacja
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = Reguły zapisano w nowszej wersji TabSpace. Pozostawiono je bez zmian.
 # The rule above wins for the same windows.
 rules.loses-above = Dla tych samych okien pierwszeństwo ma reguła powyżej.
 # The rule below wins for the same windows.
 rules.loses-below = Dla tych samych okien pierwszeństwo ma reguła poniżej.
+# All these conditions must hold
+rules.match.all = Wszystkie te warunki muszą być spełnione
+# One of these conditions is enough
+rules.match.any = Wystarczy jeden z tych warunków
+# Without an application, a rule needs a condition.
+rules.needs-condition = Bez aplikacji reguła potrzebuje warunku.
 # New rule
 rules.new = Nowa reguła
 # New rule…
 rules.new-dots = Nowa reguła…
+# My group
+rules.new-group = Moja grupa
+# No rule is about it.
+rules.no-rule = Nie dotyczy go żadna reguła.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = Nie ma teraz przestrzeni „{space}”. Okna pozostaną tam, gdzie się otworzą.
 # There is no rule: TabSpace never groups a window by itself.
@@ -2042,6 +2314,8 @@ rules.none-active = Brak aktywnych reguł.
 rules.none.note = Reguła może dodawać nowe okna aplikacji do grupy o określonej nazwie, otwierać je we wskazanej przestrzeni lub wykluczać aplikację z pozostałych reguł. TabSpace zawsze pomija okna pełnoekranowe i dialogowe.
 # The rules could not be saved.
 rules.not-saved = Nie udało się zapisać reguł.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Żadne otwarte okno nie czeka na regułę.
 # On
 rules.on = Włączona
 # On the Space
@@ -2050,6 +2324,8 @@ rules.on-space = W przestrzeni
 rules.only-class = Tylko dla tego typu okien
 # Open it first if it is not in the list.
 rules.open-first = Jeśli aplikacji nie ma na liście, najpierw ją otwórz.
+# {one} or {next}
+rules.or = {one} lub {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = Wstrzymaj wszystkie reguły do ponownego uruchomienia TabSpace
 # Placed by the rule “{name}”
@@ -2066,12 +2342,60 @@ rules.sentence.alone-on = Nowe okna aplikacji {application} otwierają się w pr
 rules.sentence.group = Nowe okna aplikacji {application} trafiają do grupy „{group}”
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Nowe okna aplikacji {application} trafiają do grupy „{group}” w przestrzeni „{space}”
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, jeśli {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = Okna aplikacji {application} są pomijane
+# Matching windows are left alone
+rules.sentence.ignore-all = Pasujące okna są pomijane
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, w stosie „{stack}”
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Naciśnij Enter lub kliknij, aby zmienić nazwę stosu.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Wyjęto je z grupy, więc reguły go nie ruszają.
+# It stays in “{group}”.
+rules.stays-in = Zostaje w „{group}”.
+# the identifier of the application
+rules.subject.application = identyfikator aplikacji
+# the class of the window
+rules.subject.class = klasa okna
+# the kind of window
+rules.subject.kind = rodzaj okna
+# the program
+rules.subject.program = program
+# the title
+rules.subject.title = tytuł
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} nie zawiera „{text}”
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} nie kończy się na „{text}”
+# {subject} is not “{text}”
+rules.test-not.is = {subject} to nie „{text}”
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} nie pasuje do „{text}”
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} nie zaczyna się od „{text}”
+# {subject} contains “{text}”
+rules.test.contains = {subject} zawiera „{text}”
+# {subject} ends with “{text}”
+rules.test.ends = {subject} kończy się na „{text}”
+# {subject} is “{text}”
+rules.test.is = {subject} to „{text}”
+# {subject} looks like “{text}”
+rules.test.like = {subject} pasuje do „{text}”
+# {subject} starts with “{text}”
+rules.test.starts = {subject} zaczyna się od „{text}”
 # Then
 rules.then = Następnie
 # Automatic rules
 rules.title = Reguły automatyczne
+# Try on the open windows…
+rules.try = Wypróbuj na otwartych oknach…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Nic się nie przeniesie, dopóki o to nie poprosisz. Okna, które są w grupie, w niej zostają.
+# What the rules say
+rules.try.title = Co mówią reguły
 # When a window opens in
 rules.when = Po otwarciu okna w aplikacji
 # Where it opens
@@ -2118,12 +2442,28 @@ inputs.distance.long = Długa
 inputs.distance.normal = Normalna
 # Short
 inputs.distance.short = Krótka
+# New gesture of several movements…
+inputs.draw = Nowy gest z kilku ruchów…
+# Choose what it starts…
+inputs.draw.choose = Wybierz, co uruchamia…
+# Such as down then right, four movements at most
+inputs.draw.detail = Na przykład w dół, a potem w prawo, najwyżej cztery ruchy
+# Add the movements one after the other.
+inputs.draw.empty = Dodawaj ruchy jeden po drugim.
+# A gesture has four movements at most.
+inputs.draw.full = Gest ma najwyżej cztery ruchy.
+# New gesture
+inputs.draw.title = Nowy gest
+# Remove the last movement
+inputs.draw.undo = Usuń ostatni ruch
 # The window under the pointer does not scroll then.
 inputs.edges.detail = Zawartość okna pod wskaźnikiem nie będzie wtedy przewijana.
 # Edges of the screen
 inputs.edges.head = Krawędzie ekranu
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = Przy obracaniu kółka myszy na krawędzi ekranu
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Nie rozpoznano ruchu: nic się nie uruchomi.
 # Move down
 inputs.gesture.down = Ruch w dół
 # Move left
@@ -2136,12 +2476,22 @@ inputs.gesture.up = Ruch w górę
 inputs.gestures.choose-keys = Wybierz klawisze do przytrzymania…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Przytrzymaj klawisze, przesuń mysz i zwolnij klawisze. Esc anuluje gest.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = Nazwa polecenia pojawia się, zanim zwolnisz klawisze. Niepewny ruch niczego nie uruchamia.
 # Gestures
 inputs.gestures.head = Gesty
 # Keys to hold
 inputs.gestures.keys = Klawisze do przytrzymania
 # Length of the movement:
 inputs.gestures.length = Długość ruchu:
+# How straight each movement must be:
+inputs.gestures.straight = Jak prosty musi być każdy ruch:
+# Time left to finish it:
+inputs.gestures.time = Czas na dokończenie:
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = Mysz rysuje gest, gdy przytrzymujesz klawisze
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = W lewo, w prawo, w górę, w dół lub kilka po kolei: każdy uruchamia wybrane polecenie.
 # Nothing
 inputs.hold.nothing = Brak
 # Keys to hold:
@@ -2176,6 +2526,18 @@ inputs.screens.note = Na styku ekranów wskaźnik przechodzi swobodnie. Nie ma t
 inputs.starts-nothing = Brak
 # Starts nothing.
 inputs.starts-nothing-detail = Niczego nie uruchamia.
+# Roughly
+inputs.straight.loose = W przybliżeniu
+# Normal
+inputs.straight.normal = Normalnie
+# Very straight
+inputs.straight.strict = Bardzo prosto
+# Long
+inputs.time.long = Długi
+# Normal
+inputs.time.normal = Normalny
+# Short
+inputs.time.short = Krótki
 # Corners, edges and gestures
 inputs.title = Narożniki, krawędzie i gesty
 # Bottom edge, wheel down

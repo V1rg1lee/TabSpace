@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
 # Problemas conhecidos da versão 0.6.1-alpha.4
 
 Esta versão alfa é usada por poucas pessoas e foi testada em **um único computador** (Windows 11, compilação 26300, dois monitores com 120 e 96 dpi). Lembre-se de [como recuperar as janelas](RECOVERY.md) e salve seu trabalho como de costume.
@@ -19,7 +19,10 @@ Esta versão alfa é usada por poucas pessoas e foi testada em **um único compu
 | Falha do TabSpace com os Espaços por monitor ativados | O teste só passou 2 de 5 vezes, causa desconhecida, e não foi repetido desde então: ele precisa de dois monitores. Se uma janela continuar fora de vista, siga o [guia de recuperação](RECOVERY.md) |
 | Abrir um aplicativo em um grupo pelo `+` | Em um teste, a janela abriu fora do grupo. A causa é desconhecida. |
 | Barra de guias com atraso de 0,2 s | Ocorreu uma única vez e não se repetiu. A causa é desconhecida. |
-| Redimensionamento rápido da exibição dividida com quatro painéis | O fundo aparece por um instante perto dos divisores e aplicativos que demoram a redesenhar o conteúdo exibem áreas em branco. |
+| Redimensionamento rápido da exibição dividida com quatro painéis ou mais | O fundo aparece por um instante perto dos divisores (em 13% dos quadros com quatro painéis, em 32% com oito) e aplicativos que demoram a redesenhar o conteúdo exibem áreas em branco. |
+| Arquivos soltos na guia de uma pasta (ainda não lançado) | Testado apenas com o Explorador de Arquivos de um computador. Se nenhuma pasta for encontrada, nada acontece e os arquivos ficam onde estão. |
+| Painéis dentro de painéis, pilhas, condições das regras, gestos de vários movimentos (ainda não lançado) | Testado apenas com janelas de teste, em um único monitor. |
+| Aplicativo ocupado minimizado cerca de um décimo de segundo depois de um clique na guia dele | De vez em quando, o TabSpace o traz de volta uma vez. Minimize-o de novo. Corrigido no código-fonte, ainda não lançado: desde então, 15 de 15 testes aprovados (`minimize-unannounced`). |
 | Jogos em tela cheia | Ficam de fora. Jogos com proteção contra trapaças não foram testados. |
 | Navegador em tela cheia com Espaço próprio | Não testado com Chrome, Edge ou Firefox. Testado com um vídeo no VS Code. |
 | Narrador e outros leitores de tela | A barra de guias é lida como um único texto. No Mission Control, só o item selecionado é lido. |

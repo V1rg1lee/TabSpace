@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
 # Známé problémy verze 0.6.1-alpha.4
 
 Alfa verze vyzkoušená na **jednom počítači** (Windows 11, sestavení 26300, dvě obrazovky se 120 a 96 dpi). Používá ji zatím málo lidí. Pamatujte si, [jak bezpečně skončit](RECOVERY.md), a ukládejte si práci jako obvykle.
@@ -19,7 +19,10 @@ Alfa verze vyzkoušená na **jednom počítači** (Windows 11, sestavení 26300,
 | Pád TabSpace se zapnutými plochami jednotlivých obrazovek | Test prošel jen 2krát z 5, příčina není známa, a od té doby se neopakoval: potřebuje dvě obrazovky. Pokud okno zůstane mimo dohled, postupujte podle [návodu k obnovení](RECOVERY.md) |
 | Otevření aplikace ve skupině přes `+` | Při testech se jednou okno otevřelo mimo skupinu. Příčina není známá. |
 | Zpoždění lišty o 0,2 s | Vyskytlo se jednou, od té doby už ne. Příčina není známá. |
-| Rychlá změna velikosti v rozděleném zobrazení se čtyřmi podokny | U oddělovačů na chvíli prosvítá pozadí. U aplikací s pomalým vykreslováním se objevují prázdná místa. |
+| Rychlá změna velikosti v rozděleném zobrazení se čtyřmi a více podokny | U oddělovačů na chvíli prosvítá pozadí (ve 13 % snímků se čtyřmi podokny, ve 32 % s osmi). U aplikací s pomalým vykreslováním se objevují prázdná místa. |
+| Soubory puštěné na kartu složky (zatím nevydáno) | Vyzkoušeno jen s Průzkumníkem souborů na jednom počítači. Pokud se žádná složka nenajde, nic se nestane a soubory zůstanou, kde jsou. |
+| Podokna v podoknech, stohy, podmínky pravidel, gesta z více pohybů (zatím nevydáno) | Vyzkoušeno jen s testovacími okny na jedné obrazovce. |
+| Zaneprázdněná aplikace minimalizovaná asi desetinu sekundy po kliknutí na její kartu | TabSpace ji občas jednou vrátí zpět. Minimalizujte ji znovu. Opraveno ve zdrojovém kódu, zatím nevydáno: od té doby 15 úspěšných pokusů z 15 (`minimize-unannounced`). |
 | Hra v režimu celé obrazovky | TabSpace do ní nezasahuje. Hry s ochranou proti podvádění jsme nezkoušeli. |
 | Prohlížeč v režimu celé obrazovky ve vlastním Prostoru | Nevyzkoušeno v prohlížečích Chrome, Edge ani Firefox. Vyzkoušeno s videem ve VS Code. |
 | Předčítání a další čtečky obrazovky | Lišta se čte jako jeden text. V Mission Control se čte jen vybraný prvek. |
