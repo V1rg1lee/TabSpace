@@ -480,11 +480,38 @@ pub fn items() -> Vec<Item> {
         let bare = |t: &str| t.replace(['\u{200f}', '\u{202a}', '\u{202b}', '\u{202c}'], "");
         Some(Item { focus, kind, r, text: bare(text), detail: bare(detail) })
     };
-    dump().lines().filter_map(one).collect()
+    let text = dump();
+    match shown_in(&text) {
+        // Moved just now: its elements are elsewhere.
+        Some(w) if step_aside(w) => dump().lines().filter_map(one).collect(),
+        _ => text.lines().filter_map(one).collect(),
+    }
+}
+
+fn shown_in(text: &str) -> Option<Win> {
+    text.lines().find_map(|l| l.strip_prefix("manager ")?.split(' ').next()?.parse().ok()).map(Win)
 }
 
 pub fn manager() -> Option<Win> {
-    dump().lines().find_map(|l| l.strip_prefix("manager ")?.split(' ').next()?.parse().ok()).map(Win)
+    let w = shown_in(&dump())?;
+    step_aside(w);
+    Some(w)
+}
+
+/// A notification of Windows stays in the corner of the screen, above everything, and takes the clicks meant for the
+/// manager: it goes to the other corner, as a user would move it. True if it moved.
+fn step_aside(w: Win) -> bool {
+    let Some(r) = w.visible_rect().filter(|_| w.visible()) else { return false };
+    let Monitor { work, dpi, .. } = Monitor::at_rect(r);
+    let corner = POINT { x: r.r - scale(40, dpi), y: r.b - scale(40, dpi) };
+    // SAFETY: the screen point is passed by value; the window found is only looked at.
+    let over = Win::from_hwnd(unsafe { GetAncestor(WindowFromPoint(corner), GA_ROOT) });
+    let to = Rect::new(work.l + 8, work.t + 8, work.l + 8 + r.w(), work.t + 8 + r.h());
+    if over == w || over.class() != "Windows.UI.Core.CoreWindow" || r.close_to(to, 2) {
+        return false;
+    }
+    w.place(to, ZOrder::Keep);
+    until(|| w.visible_rect().is_some_and(|r| r.close_to(to, 2)))
 }
 
 pub fn titled(text: &str) -> bool {
@@ -726,7 +753,9 @@ pub fn rules() -> Check {
     println!("    grouped {} ms after it opened", began.elapsed().as_millis());
     let g = aligned(a.win)?;
     ensure!(g.name == "Development" && tabs(&g) == [old.win, a.win], "{g:?}");
-    ensure!(was.zip(old.win.rect()).is_some_and(|(x, y)| (x.l - y.l).abs() <= 1 && x.b == y.b), "the group moved");
+    // The tab in front: the others may wait outside the screens.
+    ensure!(g.active == Some(a.win), "the new window is not in front: {g:?}");
+    ensure!(was.zip(a.win.rect()).is_some_and(|(x, y)| (x.l - y.l).abs() <= 1 && x.b == y.b), "the group moved");
     ensure!(
         dump().contains(&format!("why {} Placed by the rule \u{201c}Shells\u{201d}", a.win.0)),
         "no reason: {}",

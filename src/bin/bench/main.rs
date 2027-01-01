@@ -42,6 +42,20 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 type Check = Result<(), String>;
+
+/// Starts the answer of a scenario that this computer cannot run: counted apart, neither passed nor failed.
+const SKIPPED: &str = "skipped: ";
+
+/// For what the computer lacks, and nothing else: asked first, before anything is checked.
+fn skipped<T>(why: &str) -> Result<T, String> {
+    Err(format!("{SKIPPED}{why}"))
+}
+
+/// A screen that is not `first`. The scenario is skipped if there is none.
+fn another_screen(first: &Monitor) -> Result<Monitor, String> {
+    let all = Monitor::all().into_iter().map(Monitor::at_rect);
+    all.into_iter().find(|m| m.full != first.full).map_or_else(|| skipped("a second screen is needed"), Ok)
+}
 type Scenario = (&'static str, fn() -> Check);
 
 macro_rules! ensure {
@@ -390,8 +404,8 @@ impl Instance {
     /// Starts again with the state left by the current test.
     fn again() -> Self {
         let settings = state_dir().join("settings.txt");
-        if single_shadow() && !settings.exists() {
-            fs::write(&settings, "one-shadow = yes\n").expect("settings of the test instance");
+        if !single_shadow() && !settings.exists() {
+            fs::write(&settings, "one-shadow = no\n").expect("settings of the test instance");
         }
         let p = Self(Command::new(exe("tabspace.exe")).spawn().expect("tabspace.exe next to bench.exe"));
         until(|| order("dump nul"));
@@ -635,9 +649,9 @@ impl GroupView {
     }
 }
 
-/// True if the scenarios run with the option of a single shadow: `BENCH_ONE_SHADOW=1`, or one that is about it.
+/// True if a group has a single shadow, as it has unless asked otherwise: `BENCH_ONE_SHADOW=0` runs the scenarios without.
 fn single_shadow() -> bool {
-    env::var_os("BENCH_ONE_SHADOW").is_some()
+    env::var_os("BENCH_ONE_SHADOW").is_none_or(|v| v != "0")
 }
 
 /// The bar touches its side of the frame, over its whole length, and does not leave the screen on that side.
@@ -1560,6 +1574,7 @@ fn main() {
         ("keyboard", reliability::keyboard),
         ("display-change", reliability::display_change),
         ("snap", reliability::snap),
+        ("snap-between", reliability::snap_between),
         ("snap-mouse", reliability::snap_by_mouse),
         ("snap-bar", reliability::snap_by_bar),
         ("win-d", reliability::show_desktop),
@@ -1771,7 +1786,7 @@ fn main() {
         println!("NOT STARTED: the Start menu does not close");
         std::process::exit(3);
     }
-    let mut failed = 0;
+    let (mut passed, mut failed, mut lacking) = (0, 0, 0);
     for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "all")) {
         for attempt in 1..=3 {
             let (t, human) = (Instant::now(), HUMAN.load(Ordering::Relaxed));
@@ -1779,7 +1794,14 @@ fn main() {
             let took = t.elapsed().as_secs_f32();
             let disturbed = HUMAN.load(Ordering::Relaxed) != human;
             match r {
-                Ok(()) => println!("OK    {name} ({took:.1} s)"),
+                Ok(()) => {
+                    passed += 1;
+                    println!("OK    {name} ({took:.1} s)");
+                }
+                Err(e) if e.starts_with(SKIPPED) => {
+                    lacking += 1;
+                    println!("SKIP  {name}: {}", &e[SKIPPED.len()..]);
+                }
                 Err(e) if disturbed && attempt < 3 => {
                     println!(
                         "DISTURBED {name} ({took:.1} s) mouse or keyboard used during the test, trying again: {e}"
@@ -1795,6 +1817,9 @@ fn main() {
             break;
         }
         pause(300);
+    }
+    if passed + failed + lacking > 1 {
+        println!("{passed} passed, {failed} failed, {lacking} skipped");
     }
     if failed == 0 {
         // Created empty by `isolate` for this run alone.

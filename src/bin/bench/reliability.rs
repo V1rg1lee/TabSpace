@@ -472,6 +472,35 @@ pub fn display_change() -> Check {
     pause(1100);
     let g2 = steady()?;
     ensure!(g2.frame == g.frame.offset(-60, 90), "frame {:?} instead of {:?}", g2.frame, g.frame.offset(-60, 90));
+    // Just after a click on a tab, when TabSpace still holds the window in its place, and at any moment around the
+    // announcement: Windows moves the windows a little before it, or a little after.
+    for (i, (rest, before, after)) in
+        [(0, 0, 0), (0, 30, 0), (0, 60, 0), (250, 30, 0), (0, 0, 60), (0, 0, 250), (250, 0, 400)]
+            .into_iter()
+            .enumerate()
+    {
+        let from = steady()?;
+        for (i, w) in [(2, s.c.win), (0, s.a.win)] {
+            let (x, y) = from.tab_point(i)?;
+            click(x, y);
+            ensure!(until(|| win::foreground() == w), "tab {i} not active ({})", front());
+        }
+        pause(rest);
+        let to = from.frame.offset(if i % 2 == 0 { 70 } else { -70 }, if i % 2 == 0 { 50 } else { -50 });
+        if after > 0 {
+            tell(WM_DISPLAYCHANGE, 32);
+            pause(after);
+        }
+        s.a.win.place(to, ZOrder::Keep);
+        s.b.win.place(to.offset(40, 20), ZOrder::Keep);
+        pause(before);
+        if after == 0 {
+            tell(WM_DISPLAYCHANGE, 32);
+        }
+        pause(1100);
+        let now = steady()?.frame;
+        ensure!(now == to, "{rest} ms after a click, {before} ms before, {after} ms after: {now:?} instead of {to:?}");
+    }
     // Maximized: the group keeps filling the work area.
     s.a.win.show_async(SW_MAXIMIZE);
     pause(500);
@@ -598,6 +627,42 @@ pub fn snap() -> Check {
         drop(s);
     }
     ensure!(wrong.is_empty(), "cell different from that of a single window: {wrong:?}");
+    iso.untouched()
+}
+
+/// Win+← then Win+→: Windows frees the window, then moves it. Here it takes longer than the time after which TabSpace looks
+/// at a group, which must not be put back on the left between the two.
+pub fn snap_between() -> Check {
+    let iso = Isolated::enter()?;
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &["wavers=200"]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let app = spaces::started_with("", &[&a, &b])?;
+    let (x, y) = one()?.tab_point(0)?;
+    click(x, y);
+    ensure!(until(|| win::foreground() == a.win), "Alpha not active");
+    let home = steady()?.frame;
+    for turn in 1..=3 {
+        only_ours(win::foreground(), "a shortcut");
+        key_part(VK_LWIN, true);
+        let mut between = false;
+        for k in [VK_LEFT, VK_RIGHT] {
+            key_part(k, true);
+            key_part(k, false);
+            let end = Instant::now() + Duration::from_millis(900);
+            while Instant::now() < end {
+                let moved = a.win.visible_rect().is_none_or(|r| r.l > 20);
+                between |= k == VK_RIGHT && !a.win.arranged() && !moved;
+                pause(5);
+            }
+        }
+        key_part(VK_LWIN, false);
+        pause(300);
+        ensure!(between, "turn {turn}: the moment between the two steps was not seen");
+        let now = steady()?.frame;
+        ensure!(now.close_to(home, 2), "turn {turn}: {now:?} instead of {home:?}");
+        ensure!(win::foreground() == a.win, "turn {turn}: {}", front());
+    }
+    drop((app, a, b));
     iso.untouched()
 }
 

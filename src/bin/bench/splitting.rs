@@ -703,6 +703,8 @@ pub fn seen_elsewhere() -> Check {
 /// TabSpace, and neither the bar nor a separator stays.
 pub fn space_crash() -> Check {
     let desks = Desktops::enter()?;
+    // Left by a scenario before this one, it would mean that the move was already slowed down.
+    let _ = fs::remove_file(state_dir().join("fault-1"));
     // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
     unsafe { env::set_var("TABSPACE_FAULT", "slow-move:1") };
     let s = halves("row");
@@ -731,10 +733,7 @@ pub fn space_crash() -> Check {
 /// up with Escape, maximized there, then TabSpace is killed.
 pub fn across_screens() -> Check {
     let first = Monitor::at_rect(Rect::new(200, 200, 300, 300));
-    let Some(other) = Monitor::all().into_iter().map(Monitor::at_rect).find(|m| m.full != first.full) else {
-        println!("    skipped: a single screen");
-        return Ok(());
-    };
+    let other = another_screen(&first)?;
     println!("    from {} dpi to {} dpi", first.dpi, other.dpi);
     let mut s = halves("row")?;
     let mut h = Hold::on(on_separator(&one()?, 0)?);

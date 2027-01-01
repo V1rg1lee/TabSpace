@@ -443,19 +443,25 @@ pub fn tips() -> Check {
     Ok(())
 }
 
-/// Runs `check` with the option of a single shadow.
-fn with_one_shadow(check: fn() -> Check) -> Check {
-    // SAFETY: only one thread of the bench reads the environment; read by this bench and the next TabSpace.
-    unsafe { env::set_var("BENCH_ONE_SHADOW", "1") };
+/// Runs `check` with a single shadow around groups, or without.
+fn with_one_shadow<T>(on: bool, check: impl FnOnce() -> T) -> T {
+    let before = env::var_os("BENCH_ONE_SHADOW");
+    // SAFETY: only one thread of the bench reads the environment; read by this bench only.
+    unsafe { env::set_var("BENCH_ONE_SHADOW", if on { "1" } else { "0" }) };
     let r = check();
     // SAFETY: idem.
-    unsafe { env::remove_var("BENCH_ONE_SHADOW") };
+    unsafe {
+        match before {
+            Some(v) => env::set_var("BENCH_ONE_SHADOW", v),
+            None => env::remove_var("BENCH_ONE_SHADOW"),
+        }
+    }
     r
 }
 
 /// The shown tab is the only one on the screens, whichever way it was chosen, and each window comes back.
 pub fn one_shadow() -> Check {
-    with_one_shadow(|| {
+    with_one_shadow(true, || {
         let s = trio()?;
         let all = [s.a.win, s.b.win, s.c.win];
         for i in [1, 2, 0, 2, 1, 0] {
@@ -513,7 +519,7 @@ pub fn one_shadow() -> Check {
 
 /// A tab closed by TabSpace, and the end of the session: the applications find their windows on the screen.
 pub fn one_shadow_ends() -> Check {
-    with_one_shadow(|| {
+    with_one_shadow(true, || {
         let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
         let b = TestWindow::new("Beta", (420, 300, 620, 420), &["says-where"]);
         let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
@@ -559,7 +565,7 @@ pub fn one_shadow_ends() -> Check {
 
 /// Killed at rest, with windows outside the screens: the guardian brings them back, or the next start does.
 pub fn one_shadow_crash() -> Check {
-    with_one_shadow(|| {
+    with_one_shadow(true, || {
         for guardian in [true, false] {
             if !guardian {
                 // SAFETY: as in `double_crash_recovers`.
@@ -638,8 +644,8 @@ pub fn one_shadow_measure() -> Check {
         );
         Ok((sum, alone))
     }
-    run()?;
-    with_one_shadow(|| {
+    with_one_shadow(false, run)?;
+    with_one_shadow(true, || {
         let (sum, alone) = run()?;
         ensure!(sum * 10 <= alone * 11, "the shadows still add up: {sum} against {alone}");
         Ok(())

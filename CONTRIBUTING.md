@@ -34,7 +34,8 @@ The scenarios move real test windows, so they cannot run on GitHub. They use the
 ```
 
 Other series: `integration`, `commands`, `tabs`, `drag`, `crashes`, `groups`, `desktops`, `mission`, `workspaces`, `split`, `screens`, `languages`, `all`. The bench really clicks: it
-waits until the computer is unused, and refuses to click outside its own windows.
+waits until the computer is unused, and refuses to click outside its own windows. `SKIP` marks a scenario that needs a
+second screen, on a computer that has only one: it is counted apart, neither passed nor failed. Say so in the pull request.
 
 You do not have to run everything: run what your change can break, one series at a time, and say in the pull request what you ran and what you did not. If you cannot run the scenarios, say so.
 The tests only touch windows that they opened themselves. Never weaken this protection, and never remove or relax a test to make it pass.

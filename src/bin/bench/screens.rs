@@ -78,7 +78,7 @@ fn two_screens() -> Result<[Monitor; 2], String> {
     let all: Vec<Monitor> = tabspace::platform::screens::known().iter().map(|k| k.monitor).collect();
     match all[..] {
         [a, b, ..] => Ok([a, b]),
-        _ => Err("two screens are needed".into()),
+        _ => skipped("a second screen is needed"),
     }
 }
 

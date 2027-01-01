@@ -54,8 +54,7 @@ pub fn density() -> Check {
     let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
     let here = Monitor::at_rect(a.start);
     let Some(there) = Monitor::all().into_iter().map(Monitor::at_rect).find(|m| m.dpi != here.dpi) else {
-        println!("    skipped: screens of the same density");
-        return Ok(());
+        return skipped("a second screen of another density is needed");
     };
     let _p = Instance::start();
     order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));

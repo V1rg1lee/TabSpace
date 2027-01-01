@@ -335,8 +335,7 @@ pub fn over_spaces() -> Check {
 pub fn over_screens() -> Check {
     let all: Vec<Monitor> = Monitor::all().into_iter().map(Monitor::at_rect).collect();
     if all.len() < 2 {
-        println!("    skipped: a single screen");
-        return Ok(());
+        return skipped("a second screen is needed");
     }
     let on = |m: &Monitor, name: &str, x: i32| TestWindow::new(name, (m.work.l + x, m.work.t + 160, 560, 380), &[]);
     let [a, b] = [("Alpha", 100), ("Beta", 200)].map(|(n, x)| on(&all[0], n, x));

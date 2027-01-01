@@ -542,10 +542,7 @@ pub fn successor() -> Check {
 /// A tab goes to a group on another screen, whatever its density, and comes back.
 pub fn move_across_screens() -> Check {
     let first = Monitor::at_rect(Rect::new(200, 200, 300, 300));
-    let Some(other) = Monitor::all().into_iter().map(Monitor::at_rect).find(|m| m.full != first.full) else {
-        println!("    skipped: a single screen");
-        return Ok(());
-    };
+    let other = another_screen(&first)?;
     let s = trio()?;
     let (l, t) = (other.work.l + 200, other.work.t + 200);
     let d = TestWindow::new("Delta", (l, t, 620, 420), &[]);
@@ -667,7 +664,9 @@ pub fn shuffle() -> Check {
         ensure!(until(whole), "turn {turns}, action {what}: {:?}", groups());
         for w in &wins {
             let r = w.visible_rect().unwrap_or_default();
-            ensure!(w.visible() && Monitor::shows(r), "turn {turns}, action {what}: window {} lost at {r:?}", w.0);
+            let held = groups().into_iter().find(|g| order_of(g).contains(w));
+            let well = held.map_or_else(|| w.visible() && Monitor::shows(r), |g| g.rests(*w));
+            ensure!(well, "turn {turns}, action {what}: window {} lost at {r:?}", w.0);
         }
     }
     println!(
