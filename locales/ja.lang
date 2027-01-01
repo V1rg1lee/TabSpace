@@ -2715,6 +2715,74 @@ menu.split.ratios = ペインの比率
 panes.grid-needs-four = 2 × 2 のグリッドにはタブが 4 つ必要です。
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = 2 × 2 のグリッド、ペイン {place}
+# Also in use
+resources.also = そのほかの使用量
+# Working data
+resources.data = 作業データ
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = TabSpace と、TabSpace が呼び出す Windows の機能が使用中の分です。
+# What TabSpace costs your computer
+resources.detail = TabSpace がこの PC で使っている量
+# Drawing objects
+resources.gdi = 描画オブジェクト
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = フォント、画像、ブラシなど。GDI オブジェクトと呼ばれます。
+# Crash protection
+resources.guardian = クラッシュ時の保護
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = TabSpace が突然終了したときにウィンドウを元に戻す、別のプロセスです。
+# Handles
+resources.handles = ハンドル
+# Files, processes and other things of Windows kept open.
+resources.handles.about = 開いたままのファイル、プロセスなど Windows のオブジェクトです。
+# Images
+resources.images = 画像
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = タブ バー、このウィンドウなど、TabSpace が描画するものすべてです。
+# Programs and libraries
+resources.libraries = プログラムとライブラリ
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = TabSpace と、読み込んだ Windows のファイルがメモリ上で変更できる部分です。
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = プライベート メモリ
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = このウィンドウの分も含まれ、数値は 1 秒ごとに読み取られます。閉じると TabSpace の使用量は減ります。
+# Processor now
+resources.now = 現在のプロセッサ
+# Other
+resources.other = その他
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Windows が数えた分で、TabSpace では内訳を示せません。
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = 物理メモリ
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = 現在 PC のメモリ上にある分です。一部はほかのプログラムと共有されています。
+# Processor since the start
+resources.since-start = 起動後のプロセッサ
+# Room kept ready
+resources.spare = 準備済みの領域
+# Already reserved for the next data.
+resources.spare.about = 次のデータのために確保済みです。
+# Thread stacks
+resources.stacks = スレッドのスタック
+# What each thread needs to run.
+resources.stacks.about = 各スレッドの実行に必要な分です。
+# Tabs
+resources.tabs = タブ
+# Threads
+resources.threads = スレッド
+# Tasks that can run at the same time.
+resources.threads.about = 同時に実行できる処理です。
+# Resources
+resources.title = リソース
+# Window objects
+resources.user = ウィンドウ オブジェクト
+# Windows, menus and cursors, called USER objects.
+resources.user.about = ウィンドウ、メニュー、カーソルなど。USER オブジェクトと呼ばれます。
 # Custom layouts
 zones.title = カスタム レイアウト
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

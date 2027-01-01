@@ -7,6 +7,7 @@ mod bidi;
 use crate::model::geom::{Rect, scale};
 use crate::model::text;
 use crate::platform::icon::Icon;
+use crate::platform::usage;
 use crate::platform::window::{Win, wide};
 use std::cell::Cell;
 use std::sync::OnceLock;
@@ -146,12 +147,18 @@ const fn roomy(w: i32) -> i32 {
     (w + STEP - 1) / STEP * STEP
 }
 
+/// Memory taken by an image of this size.
+const fn bytes(room: (i32, i32)) -> usize {
+    room.0 as usize * room.1 as usize * 4
+}
+
 impl Drop for Canvas {
     fn drop(&mut self) {
         // SAFETY: objects created by `Canvas::new` and freed only once.
         unsafe {
             SelectObject(self.dc, self.old);
             DeleteObject(self.bitmap);
+            usage::image_freed(bytes(self.room));
             DeleteDC(self.dc);
             for f in self.fonts.as_flattened() {
                 DeleteObject(f.get());
@@ -180,6 +187,7 @@ impl Canvas {
             SetBkMode(dc, TRANSPARENT as i32);
             (dc, image, old)
         };
+        usage::image_made(bytes(room));
         let fonts = [const { [const { Cell::new(ptr::null_mut()) }; 4] }; 3];
         Some(Self { dc, bitmap, old, bits, room, w, h, dpi, fonts })
     }
@@ -210,7 +218,7 @@ impl Canvas {
         if self.w <= self.room.0 && self.h <= self.room.1 {
             return;
         }
-        self.room = (roomy(self.w), self.h);
+        let before = mem::replace(&mut self.room, (roomy(self.w), self.h));
         let (w, h) = self.room;
         let image = Self::bitmap(self.dc, self.room);
         let (bitmap, bits) = image.unwrap_or_else(|| panic!("image of {w} x {h} pixels refused by Windows"));
@@ -219,6 +227,8 @@ impl Canvas {
             SelectObject(self.dc, bitmap);
             DeleteObject(self.bitmap);
         }
+        usage::image_freed(bytes(before));
+        usage::image_made(bytes(self.room));
         (self.bitmap, self.bits) = (bitmap, bits);
     }
 

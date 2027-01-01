@@ -15,4 +15,5 @@ pub mod startup;
 pub mod system;
 pub mod taskbar;
 pub mod theme;
+pub mod usage;
 pub mod window;

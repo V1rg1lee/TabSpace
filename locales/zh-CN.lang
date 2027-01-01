@@ -2715,6 +2715,74 @@ menu.split.ratios = 窗格比例
 panes.grid-needs-four = 2 × 2 网格需要四个标签页。
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = 2 × 2 网格，第 {place} 个窗格
+# Also in use
+resources.also = 其他占用
+# Working data
+resources.data = 工作数据
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = TabSpace 及其调用的 Windows 组件正在使用的数据。
+# What TabSpace costs your computer
+resources.detail = TabSpace 占用的电脑资源
+# Drawing objects
+resources.gdi = 绘图对象
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = 字体、图像和画笔，称为 GDI 对象。
+# Crash protection
+resources.guardian = 崩溃保护
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = 第二个进程，在 TabSpace 突然停止时归还您的窗口。
+# Handles
+resources.handles = 句柄
+# Files, processes and other things of Windows kept open.
+resources.handles.about = 保持打开的文件、进程和其他 Windows 对象。
+# Images
+resources.images = 图像
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = 标签栏、此窗口以及 TabSpace 绘制的所有内容。
+# Programs and libraries
+resources.libraries = 程序和库
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = TabSpace 及其加载的 Windows 文件可在内存中更改的部分。
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = 专用内存
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = 此窗口也计算在内，数据每秒读取一次。关闭后，TabSpace 的占用会减少。
+# Processor now
+resources.now = 当前处理器
+# Other
+resources.other = 其他
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = 由 Windows 计入，TabSpace 无法给出明细。
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = 物理内存
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = 当前位于电脑内存中，其中一部分与其他程序共享。
+# Processor since the start
+resources.since-start = 启动以来的处理器
+# Room kept ready
+resources.spare = 预留空间
+# Already reserved for the next data.
+resources.spare.about = 已为后续数据预留。
+# Thread stacks
+resources.stacks = 线程堆栈
+# What each thread needs to run.
+resources.stacks.about = 每个线程运行所需的空间。
+# Tabs
+resources.tabs = 标签页
+# Threads
+resources.threads = 线程
+# Tasks that can run at the same time.
+resources.threads.about = 可以同时运行的任务。
+# Resources
+resources.title = 资源
+# Window objects
+resources.user = 窗口对象
+# Windows, menus and cursors, called USER objects.
+resources.user.about = 窗口、菜单和光标，称为 USER 对象。
 # Custom layouts
 zones.title = 自定义布局
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

@@ -2715,6 +2715,74 @@ menu.split.ratios = 窗格比例
 panes.grid-needs-four = 2 × 2 格線需要四個分頁。
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = 2 × 2 格線，第 {place} 個窗格
+# Also in use
+resources.also = 其他使用量
+# Working data
+resources.data = 工作資料
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = TabSpace 及其呼叫的 Windows 元件正在使用的資料。
+# What TabSpace costs your computer
+resources.detail = TabSpace 占用的電腦資源
+# Drawing objects
+resources.gdi = 繪圖物件
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = 字型、影像和筆刷，稱為 GDI 物件。
+# Crash protection
+resources.guardian = 當機防護
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = 第二個處理程序，在 TabSpace 突然停止時歸還您的視窗。
+# Handles
+resources.handles = 控制代碼
+# Files, processes and other things of Windows kept open.
+resources.handles.about = 保持開啟的檔案、處理程序和其他 Windows 物件。
+# Images
+resources.images = 影像
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = 分頁列、此視窗以及 TabSpace 繪製的所有內容。
+# Programs and libraries
+resources.libraries = 程式和程式庫
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = TabSpace 及其載入的 Windows 檔案可在記憶體中變更的部分。
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = 私人記憶體
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = 此視窗也計算在內，數據每秒讀取一次。關閉後，TabSpace 的使用量會減少。
+# Processor now
+resources.now = 目前處理器
+# Other
+resources.other = 其他
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = 由 Windows 計入，TabSpace 無法提供明細。
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = 實體記憶體
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = 目前位於電腦記憶體中，其中一部分與其他程式共用。
+# Processor since the start
+resources.since-start = 啟動以來的處理器
+# Room kept ready
+resources.spare = 預留空間
+# Already reserved for the next data.
+resources.spare.about = 已為後續資料預留。
+# Thread stacks
+resources.stacks = 執行緒堆疊
+# What each thread needs to run.
+resources.stacks.about = 每個執行緒執行所需的空間。
+# Tabs
+resources.tabs = 分頁
+# Threads
+resources.threads = 執行緒
+# Tasks that can run at the same time.
+resources.threads.about = 可以同時執行的工作。
+# Resources
+resources.title = 資源
+# Window objects
+resources.user = 視窗物件
+# Windows, menus and cursors, called USER objects.
+resources.user.about = 視窗、功能表和游標，稱為 USER 物件。
 # Custom layouts
 zones.title = 自訂版面配置
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

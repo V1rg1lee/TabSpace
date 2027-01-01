@@ -2715,6 +2715,74 @@ menu.split.ratios = Proporsi panel
 panes.grid-needs-four = Kisi 2 × 2 memerlukan empat tab.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = Kisi 2 × 2, panel {place}
+# Also in use
+resources.also = Juga digunakan
+# Working data
+resources.data = Data kerja
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = Yang digunakan TabSpace dan bagian Windows yang dipanggilnya.
+# What TabSpace costs your computer
+resources.detail = Beban TabSpace pada komputer Anda
+# Drawing objects
+resources.gdi = Objek gambar
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = Font, gambar, dan kuas, yang disebut objek GDI.
+# Crash protection
+resources.guardian = Perlindungan saat program berhenti tiba-tiba
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = Proses kedua yang mengembalikan jendela Anda jika TabSpace tiba-tiba berhenti.
+# Handles
+resources.handles = Handle
+# Files, processes and other things of Windows kept open.
+resources.handles.about = Berkas, proses, dan objek Windows lain yang tetap terbuka.
+# Images
+resources.images = Gambar
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = Bilah tab, jendela ini, dan semua yang digambar TabSpace.
+# Programs and libraries
+resources.libraries = Program dan pustaka
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = Yang dapat diubah di memori oleh TabSpace dan berkas Windows yang dimuatnya.
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = Memori privat
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = Jendela ini juga dihitung, dan angkanya dibaca setiap detik. TabSpace memakai lebih sedikit setelah jendela ini ditutup.
+# Processor now
+resources.now = Prosesor sekarang
+# Other
+resources.other = Lainnya
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Dihitung oleh Windows, tanpa rincian yang dapat diberikan TabSpace.
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = Memori fisik
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = Di memori komputer saat ini. Sebagian dipakai bersama program lain.
+# Processor since the start
+resources.since-start = Prosesor sejak dimulai
+# Room kept ready
+resources.spare = Ruang yang disiapkan
+# Already reserved for the next data.
+resources.spare.about = Sudah dicadangkan untuk data berikutnya.
+# Thread stacks
+resources.stacks = Tumpukan thread
+# What each thread needs to run.
+resources.stacks.about = Yang dibutuhkan setiap thread untuk berjalan.
+# Tabs
+resources.tabs = Tab
+# Threads
+resources.threads = Thread
+# Tasks that can run at the same time.
+resources.threads.about = Tugas yang dapat berjalan bersamaan.
+# Resources
+resources.title = Sumber daya
+# Window objects
+resources.user = Objek jendela
+# Windows, menus and cursors, called USER objects.
+resources.user.about = Jendela, menu, dan kursor, yang disebut objek USER.
 # Custom layouts
 zones.title = Tata letak kustom
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

@@ -2789,6 +2789,74 @@ menu.split.ratios = Poměr velikostí podoken
 panes.grid-needs-four = Pro mřížku 2 × 2 potřebujete čtyři karty.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = Mřížka 2 × 2, podokno {place}
+# Also in use
+resources.also = Dále se používá
+# Working data
+resources.data = Pracovní data
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = Co používá TabSpace a části Windows, které volá.
+# What TabSpace costs your computer
+resources.detail = Kolik TabSpace stojí váš počítač
+# Drawing objects
+resources.gdi = Objekty kreslení
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = Písma, obrázky a štětce, takzvané objekty GDI.
+# Crash protection
+resources.guardian = Ochrana při pádu
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = Druhý proces, který vám vrátí okna, když se TabSpace náhle ukončí.
+# Handles
+resources.handles = Popisovače
+# Files, processes and other things of Windows kept open.
+resources.handles.about = Soubory, procesy a další objekty Windows, které zůstávají otevřené.
+# Images
+resources.images = Obrázky
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = Panely karet, toto okno a vše, co TabSpace kreslí.
+# Programs and libraries
+resources.libraries = Programy a knihovny
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = Co mohou v paměti měnit TabSpace a soubory Windows, které načítá.
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = Soukromá paměť
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = Počítá se i toto okno a jeho údaje se čtou každou sekundu. Po jeho zavření TabSpace spotřebuje méně.
+# Processor now
+resources.now = Procesor nyní
+# Other
+resources.other = Ostatní
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Započítává Windows, podrobnosti TabSpace nezná.
+# {n}%
+resources.percent = {n} %
+# Physical memory
+resources.physical = Fyzická paměť
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = Nyní v paměti počítače. Část je sdílena s jinými programy.
+# Processor since the start
+resources.since-start = Procesor od spuštění
+# Room kept ready
+resources.spare = Připravené místo
+# Already reserved for the next data.
+resources.spare.about = Už vyhrazeno pro další data.
+# Thread stacks
+resources.stacks = Zásobníky vláken
+# What each thread needs to run.
+resources.stacks.about = Co každé vlákno potřebuje ke svému běhu.
+# Tabs
+resources.tabs = Karty
+# Threads
+resources.threads = Vlákna
+# Tasks that can run at the same time.
+resources.threads.about = Úlohy, které mohou běžet současně.
+# Resources
+resources.title = Prostředky
+# Window objects
+resources.user = Objekty oken
+# Windows, menus and cursors, called USER objects.
+resources.user.about = Okna, nabídky a kurzory, takzvané objekty USER.
 # Custom layouts
 zones.title = Vlastní rozložení
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

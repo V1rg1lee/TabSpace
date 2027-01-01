@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Settings > About > Resources** shows what TabSpace costs: its private memory and what it is made of, its processor time
+  now and since the start, its threads and the objects of Windows it holds. Its second process is counted too. The figures
+  are read every second, only while the page is shown.
 - Mission Control says why a group or a window cannot go to another desktop, each time, and tries again at each move. Before,
   one failure stopped these moves without a word until the next start, and the only message was a notification of Windows.
 - When Windows Explorer does not show the desktop, TabSpace names this cause.

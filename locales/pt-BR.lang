@@ -2752,6 +2752,74 @@ menu.split.ratios = Proporções dos painéis
 panes.grid-needs-four = São necessárias quatro guias para uma grade 2 × 2.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = Grade 2 × 2, painel {place}
+# Also in use
+resources.also = Também em uso
+# Working data
+resources.data = Dados de trabalho
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = O que o TabSpace e as partes do Windows que ele chama estão usando.
+# What TabSpace costs your computer
+resources.detail = Quanto o TabSpace consome do seu computador
+# Drawing objects
+resources.gdi = Objetos de desenho
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = Fontes, imagens e pincéis, chamados de objetos GDI.
+# Crash protection
+resources.guardian = Proteção contra falhas
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = Um segundo processo, que devolve suas janelas se o TabSpace parar de repente.
+# Handles
+resources.handles = Identificadores
+# Files, processes and other things of Windows kept open.
+resources.handles.about = Arquivos, processos e outros objetos do Windows mantidos abertos.
+# Images
+resources.images = Imagens
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = As barras de guias, esta janela e tudo o que o TabSpace desenha.
+# Programs and libraries
+resources.libraries = Programas e bibliotecas
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = O que o TabSpace e os arquivos do Windows que ele carrega podem alterar na memória.
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = Memória privada
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = Esta janela também conta, e seus números são lidos a cada segundo. O TabSpace usa menos depois que ela é fechada.
+# Processor now
+resources.now = Processador agora
+# Other
+resources.other = Outros
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Contado pelo Windows, sem detalhes que o TabSpace possa informar.
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = Memória física
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = Na memória do computador agora. Uma parte é compartilhada com outros programas.
+# Processor since the start
+resources.since-start = Processador desde o início
+# Room kept ready
+resources.spare = Espaço mantido pronto
+# Already reserved for the next data.
+resources.spare.about = Já reservado para os próximos dados.
+# Thread stacks
+resources.stacks = Pilhas das threads
+# What each thread needs to run.
+resources.stacks.about = O que cada thread precisa para funcionar.
+# Tabs
+resources.tabs = Guias
+# Threads
+resources.threads = Threads
+# Tasks that can run at the same time.
+resources.threads.about = Tarefas que podem ser executadas ao mesmo tempo.
+# Resources
+resources.title = Recursos
+# Window objects
+resources.user = Objetos de janela
+# Windows, menus and cursors, called USER objects.
+resources.user.about = Janelas, menus e cursores, chamados de objetos USER.
 # Custom layouts
 zones.title = Layouts personalizados
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

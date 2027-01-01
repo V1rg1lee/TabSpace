@@ -2715,6 +2715,74 @@ menu.split.ratios = Tỷ lệ các ô
 panes.grid-needs-four = Cần bốn thẻ để tạo lưới 2 × 2.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = Lưới 2 × 2, ô {place}
+# Also in use
+resources.also = Cũng đang dùng
+# Working data
+resources.data = Dữ liệu làm việc
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = Phần mà TabSpace và các thành phần Windows được gọi đang dùng.
+# What TabSpace costs your computer
+resources.detail = TabSpace tốn bao nhiêu tài nguyên của máy tính
+# Drawing objects
+resources.gdi = Đối tượng vẽ
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = Phông chữ, hình ảnh và cọ vẽ, gọi là đối tượng GDI.
+# Crash protection
+resources.guardian = Bảo vệ khi gặp sự cố
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = Một tiến trình thứ hai, trả lại các cửa sổ nếu TabSpace dừng đột ngột.
+# Handles
+resources.handles = Handle
+# Files, processes and other things of Windows kept open.
+resources.handles.about = Tệp, tiến trình và các đối tượng khác của Windows đang được giữ mở.
+# Images
+resources.images = Hình ảnh
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = Các thanh thẻ, cửa sổ này và mọi thứ TabSpace vẽ.
+# Programs and libraries
+resources.libraries = Chương trình và thư viện
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = Phần trong bộ nhớ mà TabSpace và các tệp Windows được tải có thể thay đổi.
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = Bộ nhớ riêng
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = Cửa sổ này cũng được tính và số liệu được đọc mỗi giây. TabSpace dùng ít hơn khi cửa sổ đóng lại.
+# Processor now
+resources.now = Bộ xử lý lúc này
+# Other
+resources.other = Khác
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Windows có tính, nhưng TabSpace không thể cho biết chi tiết.
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = Bộ nhớ vật lý
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = Đang nằm trong bộ nhớ của máy tính. Một phần dùng chung với chương trình khác.
+# Processor since the start
+resources.since-start = Bộ xử lý từ khi khởi động
+# Room kept ready
+resources.spare = Chỗ để sẵn
+# Already reserved for the next data.
+resources.spare.about = Đã dành trước cho dữ liệu tiếp theo.
+# Thread stacks
+resources.stacks = Ngăn xếp của luồng
+# What each thread needs to run.
+resources.stacks.about = Phần mỗi luồng cần để chạy.
+# Tabs
+resources.tabs = Thẻ
+# Threads
+resources.threads = Luồng
+# Tasks that can run at the same time.
+resources.threads.about = Các tác vụ có thể chạy cùng lúc.
+# Resources
+resources.title = Tài nguyên
+# Window objects
+resources.user = Đối tượng cửa sổ
+# Windows, menus and cursors, called USER objects.
+resources.user.about = Cửa sổ, menu và con trỏ, gọi là đối tượng USER.
 # Custom layouts
 zones.title = Bố cục tùy chỉnh
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

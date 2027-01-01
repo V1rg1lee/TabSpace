@@ -56,6 +56,8 @@ pub(super) enum Page {
     /// The switcher, and what TabSpace takes over from Windows.
     Integration,
     Language,
+    /// What TabSpace costs the computer.
+    Resources,
     /// Spaces of each screen.
     Screens,
     /// Applications whose windows stay whatever the Space.
@@ -227,6 +229,7 @@ impl App {
             Page::Inputs => self.inputs_page(s),
             Page::Integration => self.integration_page(s),
             Page::Language => self.language_page(s),
+            Page::Resources => self.resources_page(s),
             Page::Screens => self.screens_page(s),
             Page::Staying => self.staying_page(s),
             Page::FullScreens => self.full_page(s),
@@ -548,6 +551,7 @@ impl App {
                 self.draft = None;
                 self.turn_to(match page {
                     Page::Language => Page::GENERAL,
+                    Page::Resources => Page::Preferences(preferences::Section::About),
                     Page::Layouts => Page::Preferences(preferences::Section::Appearance),
                     Page::EditLayout(_) => Page::Layouts,
                     Page::DeleteLayout(d) => Page::EditLayout(d),

@@ -2900,6 +2900,74 @@ menu.split.ratios = نسب أحجام الأجزاء
 panes.grid-needs-four = تتطلب شبكة 2 × 2 أربع علامات تبويب.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = شبكة 2 × 2، الجزء {place}
+# Also in use
+resources.also = مستخدم أيضًا
+# Working data
+resources.data = بيانات العمل
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = ما يستخدمه TabSpace وأجزاء Windows التي يستدعيها.
+# What TabSpace costs your computer
+resources.detail = ما يستهلكه TabSpace من موارد جهازك
+# Drawing objects
+resources.gdi = كائنات الرسم
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = الخطوط والصور والفُرش، وتُسمّى كائنات GDI.
+# Crash protection
+resources.guardian = الحماية من التعطّل
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = عملية ثانية تعيد إليك نوافذك إذا توقّف TabSpace فجأة.
+# Handles
+resources.handles = المقابض
+# Files, processes and other things of Windows kept open.
+resources.handles.about = ملفات وعمليات وعناصر أخرى في Windows تبقى مفتوحة.
+# Images
+resources.images = الصور
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = أشرطة علامات التبويب وهذه النافذة وكل ما يرسمه TabSpace.
+# Programs and libraries
+resources.libraries = البرامج والمكتبات
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = ما يمكن أن يغيّره في الذاكرة TabSpace وملفات Windows التي يحمّلها.
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = الذاكرة الخاصة
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = هذه النافذة محسوبة أيضًا، وتُقرأ أرقامها كل ثانية. يستهلك TabSpace أقل بعد إغلاقها.
+# Processor now
+resources.now = المعالج الآن
+# Other
+resources.other = غير ذلك
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = يحسبه Windows دون تفصيل يمكن أن يقدّمه TabSpace.
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = الذاكرة الفعلية
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = في ذاكرة الجهاز الآن. جزء منها مشترك مع برامج أخرى.
+# Processor since the start
+resources.since-start = المعالج منذ البدء
+# Room kept ready
+resources.spare = مساحة جاهزة
+# Already reserved for the next data.
+resources.spare.about = محجوزة مسبقًا للبيانات القادمة.
+# Thread stacks
+resources.stacks = مكدّسات الخيوط
+# What each thread needs to run.
+resources.stacks.about = ما يحتاج إليه كل خيط ليعمل.
+# Tabs
+resources.tabs = علامات التبويب
+# Threads
+resources.threads = الخيوط
+# Tasks that can run at the same time.
+resources.threads.about = مهام يمكن أن تعمل في الوقت نفسه.
+# Resources
+resources.title = الموارد
+# Window objects
+resources.user = كائنات النوافذ
+# Windows, menus and cursors, called USER objects.
+resources.user.about = النوافذ والقوائم والمؤشرات، وتُسمّى كائنات USER.
 # Custom layouts
 zones.title = تخطيطات مخصصة
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

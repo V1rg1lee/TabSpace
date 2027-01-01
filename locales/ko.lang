@@ -2715,6 +2715,74 @@ menu.split.ratios = 창 영역 비율
 panes.grid-needs-four = 2 × 2 격자에는 탭 4개가 필요합니다.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = 2 × 2 격자, {place}번째 창 영역
+# Also in use
+resources.also = 그 밖의 사용량
+# Working data
+resources.data = 작업 데이터
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = TabSpace와 TabSpace가 호출하는 Windows 구성 요소가 사용 중인 데이터입니다.
+# What TabSpace costs your computer
+resources.detail = TabSpace가 이 컴퓨터에서 사용하는 양
+# Drawing objects
+resources.gdi = 그리기 개체
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = 글꼴, 이미지, 브러시이며 GDI 개체라고 합니다.
+# Crash protection
+resources.guardian = 비정상 종료 보호
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = TabSpace가 갑자기 중지되면 창을 되돌려 주는 두 번째 프로세스입니다.
+# Handles
+resources.handles = 핸들
+# Files, processes and other things of Windows kept open.
+resources.handles.about = 열어 둔 파일, 프로세스 및 기타 Windows 개체입니다.
+# Images
+resources.images = 이미지
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = 탭 모음, 이 창 등 TabSpace가 그리는 모든 것입니다.
+# Programs and libraries
+resources.libraries = 프로그램 및 라이브러리
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = TabSpace와 불러온 Windows 파일이 메모리에서 바꿀 수 있는 부분입니다.
+# {n} MB
+resources.megabytes = {n}MB
+# Private memory
+resources.memory = 전용 메모리
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = 이 창도 포함되며 수치는 매초 읽습니다. 창을 닫으면 TabSpace의 사용량이 줄어듭니다.
+# Processor now
+resources.now = 현재 프로세서
+# Other
+resources.other = 기타
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Windows가 집계하지만 TabSpace가 세부 내용을 알려 줄 수 없는 부분입니다.
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = 실제 메모리
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = 현재 컴퓨터 메모리에 있는 양입니다. 일부는 다른 프로그램과 공유합니다.
+# Processor since the start
+resources.since-start = 시작 이후 프로세서
+# Room kept ready
+resources.spare = 준비된 공간
+# Already reserved for the next data.
+resources.spare.about = 다음 데이터를 위해 미리 확보해 둔 공간입니다.
+# Thread stacks
+resources.stacks = 스레드 스택
+# What each thread needs to run.
+resources.stacks.about = 각 스레드가 실행되는 데 필요한 공간입니다.
+# Tabs
+resources.tabs = 탭
+# Threads
+resources.threads = 스레드
+# Tasks that can run at the same time.
+resources.threads.about = 동시에 실행할 수 있는 작업입니다.
+# Resources
+resources.title = 리소스
+# Window objects
+resources.user = 창 개체
+# Windows, menus and cursors, called USER objects.
+resources.user.about = 창, 메뉴, 커서이며 USER 개체라고 합니다.
 # Custom layouts
 zones.title = 사용자 지정 레이아웃
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

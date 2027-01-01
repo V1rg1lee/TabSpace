@@ -2752,6 +2752,74 @@ menu.split.ratios = Verhouding tussen deelvensters
 panes.grid-needs-four = Voor een raster van 2 × 2 heb je vier tabbladen nodig.
 # 2 × 2 grid, pane {place}
 panes.spoken.grid = Raster van 2 × 2, deelvenster {place}
+# Also in use
+resources.also = Ook in gebruik
+# Working data
+resources.data = Werkgegevens
+# What TabSpace, and the parts of Windows it calls, have in use.
+resources.data.about = Wat TabSpace en de onderdelen van Windows die het aanroept in gebruik hebben.
+# What TabSpace costs your computer
+resources.detail = Wat TabSpace van uw computer vraagt
+# Drawing objects
+resources.gdi = Tekenobjecten
+# Fonts, images and brushes, called GDI objects.
+resources.gdi.about = Lettertypen, afbeeldingen en penselen, GDI-objecten genoemd.
+# Crash protection
+resources.guardian = Bescherming bij een crash
+# A second process, which gives your windows back if TabSpace stops suddenly.
+resources.guardian.about = Een tweede proces dat uw vensters teruggeeft als TabSpace plotseling stopt.
+# Handles
+resources.handles = Handles
+# Files, processes and other things of Windows kept open.
+resources.handles.about = Bestanden, processen en andere objecten van Windows die open blijven.
+# Images
+resources.images = Afbeeldingen
+# Tab bars, this window, and all that TabSpace draws.
+resources.images.about = Tabbalken, dit venster en alles wat TabSpace tekent.
+# Programs and libraries
+resources.libraries = Programma’s en bibliotheken
+# What TabSpace and the files of Windows it loads may change in memory.
+resources.libraries.about = Wat TabSpace en de geladen bestanden van Windows in het geheugen mogen wijzigen.
+# {n} MB
+resources.megabytes = {n} MB
+# Private memory
+resources.memory = Privégeheugen
+# This window counts too, and its figures are read every second. TabSpace uses less once it is closed.
+resources.note = Dit venster telt ook mee, en de cijfers worden elke seconde gelezen. Als het dicht is, gebruikt TabSpace minder.
+# Processor now
+resources.now = Processor nu
+# Other
+resources.other = Overig
+# Counted by Windows, without a detail that TabSpace can give.
+resources.other.about = Door Windows geteld, zonder details die TabSpace kan geven.
+# {n}%
+resources.percent = {n}%
+# Physical memory
+resources.physical = Fysiek geheugen
+# In the memory of the computer now. Part of it is shared with other programs.
+resources.physical.about = Nu in het geheugen van de computer. Een deel wordt gedeeld met andere programma’s.
+# Processor since the start
+resources.since-start = Processor sinds de start
+# Room kept ready
+resources.spare = Ruimte die klaarstaat
+# Already reserved for the next data.
+resources.spare.about = Al gereserveerd voor de volgende gegevens.
+# Thread stacks
+resources.stacks = Threadstacks
+# What each thread needs to run.
+resources.stacks.about = Wat elke thread nodig heeft om te werken.
+# Tabs
+resources.tabs = Tabbladen
+# Threads
+resources.threads = Threads
+# Tasks that can run at the same time.
+resources.threads.about = Taken die tegelijk kunnen lopen.
+# Resources
+resources.title = Bronnen
+# Window objects
+resources.user = Vensterobjecten
+# Windows, menus and cursors, called USER objects.
+resources.user.about = Vensters, menu’s en cursors, USER-objecten genoemd.
 # Custom layouts
 zones.title = Aangepaste indelingen
 # Hold Shift before hovering over Maximize to see your layouts in the TabSpace picker.

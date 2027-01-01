@@ -1648,6 +1648,7 @@ fn main() {
         ("recent", experience::recent),
         ("refusals", commanding::refusals),
         ("settings-window", additions::settings),
+        ("resources", additions::resources),
         ("custom-layout", additions::layouts),
         ("theme-import", additions::themes),
         ("shadow", additions::shadow),
