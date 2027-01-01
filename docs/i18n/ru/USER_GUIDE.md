@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Руководство пользователя
 
 Возможности мыши, клавиатуры и настроек. Начните с раздела [«Быстрый старт»](QUICKSTART.md). Если что-то пошло не так, см. [«Восстановление»](RECOVERY.md).
@@ -120,6 +120,7 @@ TabSpace создаёт и переименовывает рабочие сто�
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: у каждой вкладки свой размер, и группа принимает размер показанной; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

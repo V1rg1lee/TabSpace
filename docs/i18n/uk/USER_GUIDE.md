@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Посібник користувача
 
 Можливості миші, клавіатури й настройок. Для початку прочитайте [Швидкий початок](QUICKSTART.md). Якщо щось пішло не так, див. [Відновлення](RECOVERY.md).
@@ -120,6 +120,7 @@ TabSpace створює й перейменовує робочі столи та
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: кожна вкладка зберігає власний розмір, а група набуває розміру показаної; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

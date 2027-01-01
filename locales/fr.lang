@@ -1335,6 +1335,10 @@ groups.side-by-side = Dans un nouveau groupe, placer côte à côte les fenêtre
 groups.one-shadow = Garder une seule ombre autour d’un groupe
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = Les onglets non affichés attendent hors des écrans. Une application fermée depuis la barre des tâches pendant ce temps peut s’y rouvrir la fois suivante.
+# Each tab keeps its own size
+groups.own-sizes = Chaque onglet garde sa propre taille
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Le groupe prend la taille de l’onglet affiché. Agrandis, sur une moitié de l’écran ou côte à côte, les onglets partagent une seule taille.
 # The window in front is not in a group.
 groups.not-in-one = La fenêtre au premier plan ne fait partie d’aucun groupe.
 # This group is not open any more.

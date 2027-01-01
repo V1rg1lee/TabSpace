@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Hướng dẫn sử dụng
 
 Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Để bắt đầu, xem [Hướng dẫn nhanh](QUICKSTART.md). Nếu gặp sự cố, xem [Khôi phục](RECOVERY.md).
@@ -120,6 +120,7 @@ Bấm chuột phải vào biểu tượng hoặc chỉnh sửa tệp `state\sett
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: mỗi thẻ giữ kích thước riêng, và nhóm lấy kích thước của thẻ đang hiện; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

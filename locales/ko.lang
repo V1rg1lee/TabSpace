@@ -1315,6 +1315,10 @@ groups.side-by-side = 새 그룹에서 같은 앱의 창을 나란히 놓기
 groups.one-shadow = 그룹 주위에 그림자를 하나만 유지
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = 표시되지 않은 탭은 화면 밖에서 기다립니다. 기다리는 동안 작업 표시줄에서 닫은 앱은 다음에 그곳에서 열릴 수 있습니다.
+# Each tab keeps its own size
+groups.own-sizes = 탭마다 고유한 크기 유지
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = 그룹은 표시된 탭의 크기를 따릅니다. 최대화하거나 화면 절반에 놓거나 나란히 표시하면 탭들이 하나의 크기를 함께 씁니다.
 # The window in front is not in a group.
 groups.not-in-one = 맨 앞에 있는 창은 그룹에 속하지 않습니다.
 # This group is not open any more.

@@ -1315,6 +1315,10 @@ groups.side-by-side = Trong nhóm mới, đặt các cửa sổ của cùng mộ
 groups.one-shadow = Chỉ giữ một bóng quanh nhóm
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = Các thẻ không hiển thị chờ bên ngoài màn hình. Ứng dụng bị đóng từ thanh tác vụ trong lúc chờ có thể mở ở đó vào lần sau.
+# Each tab keeps its own size
+groups.own-sizes = Mỗi thẻ giữ kích thước riêng
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Nhóm lấy kích thước của thẻ đang hiện. Khi phóng to, ở nửa màn hình hoặc cạnh nhau, các thẻ dùng chung một kích thước.
 # The window in front is not in a group.
 groups.not-in-one = Cửa sổ ở trước không thuộc nhóm nào.
 # This group is not open any more.

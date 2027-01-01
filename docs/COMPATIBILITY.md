@@ -174,6 +174,19 @@ Unless it is turned off in Settings > Groups, the tabs that are not shown wait o
 | Window of fixed size | verified: it keeps its size |
 | Real applications, several screens | **not verified** |
 
+## Each tab at its own size
+
+Off by default, in Settings > Groups. The group takes the size of the tab that is shown, and keeps the corner where its tabs begin. The others wait outside the screens, with the limits above.
+
+| Point | State |
+|---|---|
+| Tabs of three sizes, chosen with the bar or from outside TabSpace; one of them resized; group moved | verified with test windows |
+| Maximized with a tab and given back with another; half of the screen; side by side; option turned on and off | verified with test windows: one size for all meanwhile, then each its own |
+| Window of fixed size, group near a corner of the screen, bar below | verified with test windows |
+| TabSpace closed and started again | verified with test windows: each tab finds its size again |
+| Saved in a workspace | the size is written and read back; **not verified** with windows |
+| Real applications, several screens | **not verified** |
+
 ## During a drag
 
 | Point | State |

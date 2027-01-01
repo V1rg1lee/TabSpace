@@ -1651,6 +1651,8 @@ fn main() {
         ("theme-import", additions::themes),
         ("shadow", additions::shadow),
         ("one-shadow", additions::one_shadow),
+        ("own-sizes", additions::own_sizes),
+        ("own-sizes-ends", additions::own_sizes_ends),
         ("one-shadow-ends", additions::one_shadow_ends),
         ("one-shadow-crash", additions::one_shadow_crash),
         ("one-shadow-measure", additions::one_shadow_measure),

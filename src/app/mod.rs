@@ -35,6 +35,7 @@ mod menu_surface;
 mod navigator;
 mod overview;
 mod overview_view;
+mod own_size;
 mod pages;
 mod palette;
 mod panes;
@@ -400,6 +401,10 @@ struct Group {
     editing_width: Option<i32>,
     /// Visible part shared by the windows of the group.
     frame: Rect,
+    /// Tab whose size the group has, if each one keeps its own.
+    fitted: Option<own_size::Fitted>,
+    /// Frame it took when Windows snapped it.
+    snapped: Option<Rect>,
     /// Last frame decided at the end of a movement.
     settled: Rect,
     maximized: Option<Maximized>,

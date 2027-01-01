@@ -1,7 +1,7 @@
 //! Registry of the grouped windows: identity, event hooks, look, peculiarities.
 
 use super::*;
-use crate::model::look::Tint;
+use crate::model::look::{Extent, Tint};
 use crate::platform::icon::Icon;
 use crate::platform::window::Identity;
 
@@ -56,6 +56,8 @@ pub(super) struct Member {
     /// Given by the user to its tab, empty if none. Never told to the application, nor written in the diagnostic log.
     pub name: String,
     pub tint: Option<Tint>,
+    /// The one it has in its group, if each tab keeps its own.
+    pub size: Option<Extent>,
     pub icon: Option<Icon>,
     icon_read: Instant,
     /// Fixed size: only its position is followed.
@@ -101,6 +103,7 @@ impl Member {
             title: w.title(),
             name: String::new(),
             tint: None,
+            size: None,
             icon: Icon::of(w),
             icon_read: Instant::now(),
             rigid: !w.resizable(),
@@ -136,7 +139,7 @@ impl Member {
     }
     /// What the user gave to it. Its group knows whether it is pinned.
     pub fn marks(&self) -> Marks {
-        Marks { name: self.name.clone(), pinned: false, tint: self.tint }
+        Marks { name: self.name.clone(), pinned: false, tint: self.tint, size: self.size }
     }
     pub fn slot(&self) -> Slot {
         let Identity { win, pid, born, .. } = self.id;
@@ -208,9 +211,16 @@ impl Registry {
     }
     /// Gives a window the name and the color of `m`. True if they were others.
     pub fn mark(&mut self, w: Win, m: &Marks) -> bool {
-        let Some(o) = self.members.get_mut(&w).filter(|o| (&o.name, o.tint) != (&m.name, m.tint)) else { return false };
+        let Some(o) = self.members.get_mut(&w) else { return false };
+        o.size = m.size.or(o.size);
+        let changed = (&o.name, o.tint) != (&m.name, m.tint);
         (o.name, o.tint) = (m.name.clone(), m.tint);
-        true
+        changed
+    }
+    pub fn set_size(&mut self, w: Win, size: Extent) {
+        if let Some(m) = self.members.get_mut(&w) {
+            m.size = Some(size);
+        }
     }
     pub fn hook_sets(&self) -> usize {
         self.hooks.len()

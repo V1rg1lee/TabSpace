@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Manuale utente
 
 Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi la [Guida introduttiva](QUICKSTART.md). Se qualcosa va storto vedi [Recupero](RECOVERY.md).
@@ -120,6 +120,7 @@ Fai clic con il pulsante destro sull'icona o modifica il file `state\settings.tx
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: ogni scheda mantiene la propria dimensione e il gruppo prende quella della scheda mostrata; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Uživatelská příručka
 
 Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek doporučujeme [Rychlý start](QUICKSTART.md). Při potížích přejděte na stránku [Obnovení](RECOVERY.md).
@@ -120,6 +120,7 @@ Klikněte na ikonu pravým tlačítkem nebo upravte soubor `state\settings.txt`,
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: každá karta si zachová vlastní velikost a skupina převezme velikost zobrazené karty; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

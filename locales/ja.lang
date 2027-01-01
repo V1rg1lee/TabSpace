@@ -1315,6 +1315,10 @@ groups.side-by-side = 新しいグループでは、同じアプリのウィン�
 groups.one-shadow = グループの影を 1 つだけにする
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = 表示していないタブは画面の外で待機します。待機中にタスク バーから閉じたアプリは、次回そこに開くことがあります。
+# Each tab keeps its own size
+groups.own-sizes = タブごとに元のサイズを保つ
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = グループは、表示中のタブのサイズになります。最大化したとき、画面の半分に置いたとき、並べて表示したときは、すべてのタブが同じサイズになります。
 # The window in front is not in a group.
 groups.not-in-one = 最前面のウィンドウはグループに属していません。
 # This group is not open any more.

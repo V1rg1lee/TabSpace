@@ -1355,6 +1355,10 @@ groups.side-by-side = В новой группе размещать окна к�
 groups.one-shadow = Оставлять одну тень вокруг группы
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = Вкладки, которые не показаны, ждут за пределами экранов. Приложение, закрытое в это время с панели задач, в следующий раз может открыться там.
+# Each tab keeps its own size
+groups.own-sizes = У каждой вкладки свой размер
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Группа принимает размер показанной вкладки. Развёрнутые, на половине экрана или рядом друг с другом вкладки имеют один общий размер.
 # The window in front is not in a group.
 groups.not-in-one = Активное окно не входит в группу.
 # This group is not open any more.

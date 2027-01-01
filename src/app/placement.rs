@@ -344,7 +344,7 @@ impl App {
 
     /// The option of a single shadow was changed, or Windows is about to stop: the tabs leave the screens or come back.
     pub(super) fn shadows_changed(&mut self) {
-        if self.ending || !self.settings.one_shadow {
+        if self.ending || !self.waits_outside() {
             self.reg.bring_all_home();
         }
         if !self.ending {
@@ -364,6 +364,7 @@ impl App {
             self.arm(g, Timer::Settle, FROZEN_MS);
             return self.refresh(g);
         }
+        self.reshape(g);
         let gr = &mut self.groups[g];
         let (active, max) = (gr.tabs.active(), gr.maximized);
         if gr.minimized {
@@ -440,6 +441,11 @@ impl App {
         if self.still_unzooming(g, active) {
             return;
         }
+        if self.reshape(g) {
+            self.align(g);
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        }
+        self.clear_behind(g, v);
         if self.activation_owns_frame(g, v) {
             return;
         }
@@ -507,6 +513,18 @@ impl App {
         }
     }
 
+    /// The tab shown has just taken its place: a larger one, shown until now, must not be seen around it any longer.
+    fn clear_behind(&mut self, g: usize, v: Rect) {
+        let gr = &self.groups[g];
+        let still =
+            !gr.interactive && gr.landing.is_none() && gr.parked.is_none() && v.close_to(gr.slot(gr.tabs.active()), 1);
+        let late =
+            |w: &&Win| self.rests_out(g, **w) && !self.reg.waits_out(**w) && !w.hung() && !self.reg.going_down(**w);
+        if still && self.keeps_sizes(g) && gr.tabs.items().iter().any(|w| late(&w)) {
+            self.align(g);
+        }
+    }
+
     /// Asks a window to close, once it is back if it waits outside the screens. True if it is asked, or will be.
     pub(super) fn close_window(&mut self, w: Win, who: Asked) -> bool {
         let asked = self.reg.close(w, who);
@@ -523,7 +541,7 @@ impl App {
 
     /// True if the active window, at `v`, is still outside the screens where it waited: the group does not go there.
     fn comes_back(&mut self, g: usize, v: Rect) -> bool {
-        let out = self.settings.one_shadow && self.drag.is_none() && !self.groups[g].interactive && !Monitor::shows(v);
+        let out = self.waits_outside() && self.drag.is_none() && !self.groups[g].interactive && !Monitor::shows(v);
         if out {
             self.arm(g, Timer::Verify, SETTLE_MS);
         }
@@ -574,6 +592,10 @@ impl App {
             // Win+← then →, Windows frees the window first, and moves it a few milliseconds later.
             return self.arm(g, Timer::Settle, SETTLE_MS);
         }
+        if self.reshape(g) {
+            self.align(g);
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        }
         let Some(v) = active.visible_rect() else { return };
         if self.comes_back(g, v) || self.activation_owns_frame(g, v) {
             return;
@@ -623,6 +645,10 @@ impl App {
         if mem::replace(&mut gr.frame, frame) != frame {
             gr.tries = 0;
         }
+        if snapped {
+            gr.snapped = Some(frame);
+        }
+        self.note_size(g);
         self.align(g);
         self.arm(g, Timer::Verify, SETTLE_MS);
     }
@@ -688,6 +714,7 @@ impl App {
             self.pending = None;
             self.fit_active(g);
         }
+        self.reshape(g);
         let gr = &self.groups[g];
         let frame = gr.frame;
         // Window, where it is, and where it should be.
@@ -717,6 +744,7 @@ impl App {
             self.raise_panes(g);
             self.refresh(g);
             self.uncover(g);
+            self.note_size(g);
             self.save_session();
             return self.stack_heir(g);
         }
@@ -729,6 +757,8 @@ impl App {
             gr.tries = 4;
         }
         let tries = gr.tries;
+        let refused = if tries == 4 && self.keeps_sizes(g) { self.yield_sizes(g, refused) } else { refused };
+        let gr = &mut self.groups[g];
         // It will be given up too, but much later.
         let insist = refused.len() < off.len() && tries <= MOST_TRIES;
         match tries {

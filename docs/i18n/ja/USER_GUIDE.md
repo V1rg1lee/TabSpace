@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # ユーザーガイド
 
 マウスやキーボードでできる操作と各種設定を紹介します。初めての方は[クイックスタート](QUICKSTART.md)、困ったときは[復旧手順](RECOVERY.md)をご覧ください。
@@ -120,6 +120,7 @@ TabSpace がデスクトップを作成、改名、切り替えるのはユー�
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: タブごとにサイズを保ち、グループは表示中のタブのサイズになる、`no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

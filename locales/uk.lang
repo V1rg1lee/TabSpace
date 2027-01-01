@@ -1355,6 +1355,10 @@ groups.side-by-side = У новій групі розміщувати вікна
 groups.one-shadow = Залишати одну тінь навколо групи
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = Вкладки, які не показано, чекають за межами екранів. Програма, закрита тим часом із панелі завдань, наступного разу може відкритися там.
+# Each tab keeps its own size
+groups.own-sizes = Кожна вкладка зберігає власний розмір
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Група набуває розміру показаної вкладки. Розгорнуті, на половині екрана або поруч вкладки мають один спільний розмір.
 # The window in front is not in a group.
 groups.not-in-one = Вікно на передньому плані не належить до групи.
 # This group is not open any more.

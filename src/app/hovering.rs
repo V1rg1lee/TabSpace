@@ -101,6 +101,8 @@ impl App {
             // Among windows of the same kind: beside one that stays on top, it would stay on top too.
             let next = win::above(before).find(|a| a.visible() && a.topmost() == w.topmost() && *a != gr.bar);
             gr.activate(w);
+            self.reshape(g);
+            let gr = &self.groups[g];
             let frame = gr.slot(w);
             let out = gr.parked.is_some_and(|lead| lead != w) || self.reg.waits_out(w);
             self.reg.set_home(w, None);

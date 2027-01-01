@@ -219,12 +219,13 @@ impl App {
         self.selected.retain(|o| o != w);
         // Taken into another group, it finds its name again.
         if let Some(m) = self.reg.remove(w)
-            && m.marks() != Marks::default()
+            && !m.marks().is_plain()
         {
             if self.kept.len() == KEPT {
                 self.kept.pop_front();
             }
-            self.kept.push_back((m.id, m.marks()));
+            // It is back at the size it has by then.
+            self.kept.push_back((m.id, Marks { size: None, ..m.marks() }));
         }
         self.journal.entries.retain(|e| e.win != w);
         self.save_journal();
@@ -262,6 +263,7 @@ impl App {
             tabs.activate(a);
         }
         let maximize = frame.maximized(self.settings.maximize_new);
+        let placed = matches!(frame, InitialFrame::Placed(..));
         let frame = frame.rect().unwrap_or_else(|| {
             taken
                 .iter()
@@ -302,6 +304,8 @@ impl App {
             drawn: None,
             editing_width: None,
             frame,
+            fitted: None,
+            snapped: None,
             settled: frame,
             maximized,
             unzooming: None,
@@ -327,6 +331,10 @@ impl App {
             mark: None,
         });
         let g = self.groups.len() - 1;
+        if placed && self.settings.own_sizes {
+            // Remembered with the tab that was shown in it.
+            self.take_size(g, maximized.map_or(frame, |m| m.before));
+        }
         self.diary.note(&format!("group {id} created with {} windows", self.groups[g].tabs.len()));
         let lead = self.groups[g].tabs.active();
         if !lead.cloaked() && self.overview.is_none() && !self.is_restoring() {

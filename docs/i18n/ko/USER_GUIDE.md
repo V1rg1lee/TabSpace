@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # 사용자 가이드
 
 마우스와 키보드로 할 수 있는 작업과 각종 설정을 설명합니다. 처음이라면 [빠른 시작](QUICKSTART.md)을, 문제가 생겼다면 [복구](RECOVERY.md)를 읽어 보세요.
@@ -120,6 +120,7 @@ TabSpace는 요청할 때만 데스크톱을 만들거나 이름을 바꾸거나
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: 탭마다 고유한 크기를 유지하고 그룹은 표시된 탭의 크기를 따름, `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

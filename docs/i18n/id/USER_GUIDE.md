@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Panduan pengguna
 
 Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memulai, lihat [Panduan cepat](QUICKSTART.md). Jika terjadi masalah, lihat [Pemulihan](RECOVERY.md).
@@ -120,6 +120,7 @@ Klik kanan ikon atau edit `state\settings.txt`. TabSpace membaca berkas ini saat
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: setiap tab mempertahankan ukurannya sendiri, dan grup mengikuti ukuran tab yang ditampilkan; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

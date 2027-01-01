@@ -14,6 +14,8 @@
   never tried. **Not verified on Windows 10** (#38).
 - The shadows of the windows of a group [add up](docs/BENCHMARKS.md#shadow-of-a-group). A group now has the
   shadow of a single window: the tabs that are not shown wait outside the screens. Settings > Groups can turn it off (#38).
+- Each tab can keep its own size: the group takes the size of the tab that is shown, and its tabs stay where they are.
+  Settings > Groups turns it on.
 - `Win+←` then `Win+→` no longer leaves a group on the left from time to time.
 - A group is no longer placed while Windows still moves its windows after a change of the screens.
 

@@ -577,7 +577,7 @@ const SNAPS: [(&str, &[u16]); 5] = [
 ];
 
 /// Keeps Win pressed during the whole sequence, as by hand: Snap Assist shows up only afterwards.
-fn snap_with(keys_of: &[u16]) {
+pub fn snap_with(keys_of: &[u16]) {
     only_ours(win::foreground(), "a shortcut");
     key_part(VK_LWIN, true);
     for &k in keys_of {

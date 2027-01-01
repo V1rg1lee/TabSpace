@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # 使用手冊
 
 這裡介紹滑鼠、鍵盤和各項設定的用法。初次使用，請先看[快速入門](QUICKSTART.md)。遇到問題，請參閱[復原](RECOVERY.md)。
@@ -120,6 +120,7 @@ Mission Control 會在指標所在的螢幕上開啟，關閉後就會停止運�
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`：每個分頁保留自己的大小，群組採用所顯示分頁的大小；`no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

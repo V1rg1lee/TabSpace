@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Podręcznik użytkownika
 
 Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczytaj [Szybki start](QUICKSTART.md). Jeśli coś pójdzie nie tak, zobacz [Odzyskiwanie](RECOVERY.md).
@@ -120,6 +120,7 @@ Kliknij ikonę prawym przyciskiem myszy lub edytuj plik `state\settings.txt` odc
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: każda karta zachowuje własny rozmiar, a grupa przyjmuje rozmiar pokazanej karty; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

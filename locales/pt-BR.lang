@@ -1335,6 +1335,10 @@ groups.side-by-side = Em um novo grupo, colocar lado a lado as janelas de cada a
 groups.one-shadow = Manter uma única sombra ao redor do grupo
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = As guias que não são exibidas aguardam fora das telas. Um aplicativo fechado pela barra de tarefas enquanto aguarda pode abrir ali na próxima vez.
+# Each tab keeps its own size
+groups.own-sizes = Cada guia mantém seu próprio tamanho
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = O grupo assume o tamanho da guia mostrada. Maximizadas, em uma metade da tela ou lado a lado, as guias compartilham um só tamanho.
 # The window in front is not in a group.
 groups.not-in-one = A janela em primeiro plano não faz parte de um grupo.
 # This group is not open any more.

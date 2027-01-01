@@ -1315,6 +1315,10 @@ groups.side-by-side = ในกลุ่มใหม่ วางหน้าต
 groups.one-shadow = ให้มีเงาเดียวรอบกลุ่ม
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = แท็บที่ไม่ได้แสดงจะรออยู่นอกหน้าจอ แอปที่ถูกปิดจากแถบงานระหว่างรออาจเปิดที่นั่นในครั้งถัดไป
+# Each tab keeps its own size
+groups.own-sizes = แต่ละแท็บคงขนาดของตัวเอง
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = กลุ่มจะใช้ขนาดของแท็บที่แสดงอยู่ เมื่อขยายใหญ่สุด อยู่ครึ่งหน้าจอ หรือแสดงเคียงข้างกัน ทุกแท็บจะใช้ขนาดเดียวกัน
 # The window in front is not in a group.
 groups.not-in-one = หน้าต่างด้านหน้าไม่ได้อยู่ในกลุ่ม
 # This group is not open any more.

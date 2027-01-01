@@ -259,6 +259,9 @@ impl App {
     /// whole group, where nothing of it shows either.
     pub(super) fn place_for(&self, g: usize, w: Win) -> Rect {
         let gr = &self.groups[g];
+        if !gr.shows(w) && self.keeps_sizes(g) {
+            return self.own_place(g, w);
+        }
         let slot = gr.slot(w);
         if gr.split.is_none() || gr.shows(w) {
             return slot;
@@ -272,7 +275,7 @@ impl App {
         let gr = &self.groups[g];
         // Maximized windows cast no shadow on their screen.
         let plain = gr.maximized.is_none() && !gr.fullscreen && !gr.minimized && !gr.away && !self.ending;
-        self.settings.one_shadow && plain && !gr.shows(w) && !self.reg.is_closing(w)
+        self.waits_outside() && plain && !gr.shows(w) && !self.reg.is_closing(w)
     }
 
     /// Where a window of the group must be now: its place, or outside the screens.
@@ -318,6 +321,7 @@ impl App {
     /// The tab that has just become active may need more room than its pane has. The others give it some, or it takes the
     /// whole group for a while.
     pub(super) fn fit_active(&mut self, g: usize) {
+        self.reshape(g);
         let gr = &self.groups[g];
         let Some(s) = gr.split.as_ref().filter(|s| !s.is_expanded()) else { return };
         let (slot, (x, y)) = (gr.slot(gr.tabs.active()), self.least_of(gr.tabs.active()));

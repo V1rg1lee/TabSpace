@@ -37,6 +37,7 @@ pub(super) enum Change {
     NewSize(bool),
     NewOrder(bool),
     OneShadow(bool),
+    OwnSizes(bool),
     DissolveAll,
     Tour,
     NativeSnap(bool),
@@ -114,6 +115,7 @@ fn destinations() -> Vec<Destination> {
                 tr!("groups.maximized"),
                 tr!("groups.side-by-side"),
                 tr!("groups.one-shadow"),
+                tr!("groups.own-sizes"),
                 Id::DissolveAll.get().title(),
                 tr!("menu.regroup"),
                 tr!("menu.wrap"),
@@ -285,6 +287,9 @@ impl App {
                     |on, label| (label, Sample::Plain, set.maximize_new == on, Act::Preference(Change::NewSize(on)));
                 s.cards(vec![size(false, tr!("groups.original")), size(true, tr!("groups.maximized"))]);
                 s.switch(tr!("groups.side-by-side"), set.sort_new, Act::Preference(Change::NewOrder(!set.sort_new)));
+                let own = Act::Preference(Change::OwnSizes(!set.own_sizes));
+                s.switch(tr!("groups.own-sizes"), set.own_sizes, own);
+                s.note(tr!("groups.own-sizes.about"));
                 let one = Act::Preference(Change::OneShadow(!set.one_shadow));
                 s.switch(tr!("groups.one-shadow"), set.one_shadow, one);
                 s.note(tr!("groups.one-shadow.about"));
@@ -419,6 +424,7 @@ impl App {
             Change::NewSize(on) => self.set(|s| s.maximize_new = on),
             Change::NewOrder(on) => self.set(|s| s.sort_new = on),
             Change::OneShadow(on) => self.set(|s| s.one_shadow = on),
+            Change::OwnSizes(on) => self.set(|s| s.own_sizes = on),
             Change::DissolveAll => self.dissolve_all(),
             // The tour closes this window: nothing of it is used afterwards.
             Change::Tour => return self.start_tour(),

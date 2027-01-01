@@ -1335,6 +1335,10 @@ groups.side-by-side = In een nieuwe groep de vensters van elke app naast elkaar 
 groups.one-shadow = Eén schaduw rond een groep houden
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = Tabbladen die niet worden getoond, wachten buiten de schermen. Een app die intussen via de taakbalk wordt gesloten, kan de volgende keer daar openen.
+# Each tab keeps its own size
+groups.own-sizes = Elk tabblad behoudt zijn eigen grootte
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = De groep neemt de grootte aan van het tabblad dat wordt getoond. Gemaximaliseerd, op een helft van het scherm of naast elkaar delen de tabbladen één grootte.
 # The window in front is not in a group.
 groups.not-in-one = Het venster op de voorgrond hoort niet bij een groep.
 # This group is not open any more.

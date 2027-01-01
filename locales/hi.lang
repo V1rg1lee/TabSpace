@@ -1335,6 +1335,10 @@ groups.side-by-side = नए समूह में हर ऐप की वि�
 groups.one-shadow = समूह के चारों ओर केवल एक छाया रखें
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = जो टैब दिख नहीं रहे, वे स्क्रीन के बाहर रहते हैं। उस दौरान टास्कबार से बंद किया गया ऐप अगली बार वहीं खुल सकता है।
+# Each tab keeps its own size
+groups.own-sizes = हर टैब अपना आकार बनाए रखता है
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = समूह दिखाए गए टैब का आकार ले लेता है। बड़ा करने पर, आधी स्क्रीन पर या साथ-साथ दिखाने पर सभी टैब एक ही आकार साझा करते हैं।
 # The window in front is not in a group.
 groups.not-in-one = सबसे आगे वाली विंडो किसी समूह में नहीं है।
 # This group is not open any more.

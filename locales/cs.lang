@@ -1355,6 +1355,10 @@ groups.side-by-side = V nové skupině dát okna každé aplikace vedle sebe
 groups.one-shadow = Ponechat kolem skupiny jediný stín
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = Karty, které nejsou zobrazené, čekají mimo obrazovky. Aplikace zavřená z hlavního panelu během čekání se tam příště může otevřít.
+# Each tab keeps its own size
+groups.own-sizes = Každá karta si zachová vlastní velikost
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Skupina převezme velikost zobrazené karty. Maximalizované, na polovině obrazovky nebo vedle sebe mají karty jednu společnou velikost.
 # The window in front is not in a group.
 groups.not-in-one = Okno v popředí nepatří do žádné skupiny.
 # This group is not open any more.

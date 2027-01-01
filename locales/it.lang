@@ -1335,6 +1335,10 @@ groups.side-by-side = In un nuovo gruppo, mettere vicine le finestre di ogni app
 groups.one-shadow = Mantieni una sola ombra intorno al gruppo
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = Le schede non visibili attendono fuori dagli schermi. Un’app chiusa dalla barra delle applicazioni mentre attende potrebbe riaprirsi lì la volta successiva.
+# Each tab keeps its own size
+groups.own-sizes = Ogni scheda mantiene la propria dimensione
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Il gruppo prende la dimensione della scheda mostrata. Ingrandite, su metà dello schermo o affiancate, le schede condividono una sola dimensione.
 # The window in front is not in a group.
 groups.not-in-one = La finestra in primo piano non fa parte di un gruppo.
 # This group is not open any more.

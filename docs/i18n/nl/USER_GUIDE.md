@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Gebruikershandleiding
 
 Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin met de [snelstartgids](QUICKSTART.md). Gaat er iets mis, lees dan [Herstel](RECOVERY.md).
@@ -120,6 +120,7 @@ Klik met de rechtermuisknop op het pictogram of bewerk `state\settings.txt`. Dit
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: elk tabblad behoudt zijn eigen grootte en de groep neemt die van het getoonde tabblad aan; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

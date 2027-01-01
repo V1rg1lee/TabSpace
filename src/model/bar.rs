@@ -200,6 +200,17 @@ impl Edge {
         let (l, t) = (at.0 - grip.0, at.1 - grip.1);
         bring_into(Rect::new(l, t, l + own.0, t + own.1), self.inner(work))
     }
+    /// Corner of `frame` where the tabs of its bar begin.
+    pub const fn corner(self, frame: Rect, rtl: bool) -> (i32, i32) {
+        let right = matches!(self.side, Side::Right) || rtl && !matches!(self.side, Side::Left);
+        let x = if right { frame.r } else { frame.l };
+        (x, if matches!(self.side, Side::Bottom) { frame.b } else { frame.t })
+    }
+    /// Frame of this size that has this corner there.
+    pub const fn from_corner(self, (x, y): (i32, i32), (w, h): (i32, i32), rtl: bool) -> Rect {
+        let (dx, dy) = self.corner(Rect { l: 0, t: 0, r: w, b: h }, rtl);
+        Rect { l: x - dx, t: y - dy, r: x - dx + w, b: y - dy + h }
+    }
     /// Place of this side of `r`.
     pub const fn of(self, r: Rect) -> i32 {
         match self.side {
@@ -771,6 +782,22 @@ mod tests {
         }
     }
 
+    #[test]
+    fn a_frame_of_another_size_keeps_the_corner_where_the_tabs_begin() {
+        let r = Rect::new(100, 200, 900, 700);
+        for (side, rtl, want) in [
+            (Side::Top, false, Rect::new(100, 200, 400, 300)),
+            (Side::Top, true, Rect::new(600, 200, 900, 300)),
+            (Side::Bottom, false, Rect::new(100, 600, 400, 700)),
+            (Side::Bottom, true, Rect::new(600, 600, 900, 700)),
+            (Side::Left, true, Rect::new(100, 200, 400, 300)),
+            (Side::Right, false, Rect::new(600, 200, 900, 300)),
+        ] {
+            let edge = Edge { side, thick: 36 };
+            assert_eq!(edge.from_corner(edge.corner(r, rtl), (300, 100), rtl), want, "{side:?} {rtl}");
+            assert_eq!(edge.from_corner(edge.corner(r, rtl), (r.w(), r.h()), rtl), r, "{side:?} {rtl}");
+        }
+    }
     #[test]
     fn a_bar_that_comes_out_never_changes_the_room_of_the_windows() {
         for side in SIDES {

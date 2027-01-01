@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # دليل المستخدم
 
 تعرّف على كل ما يمكنك فعله بالماوس ولوحة المفاتيح والإعدادات. ابدأ بدليل [البدء السريع](QUICKSTART.md). إذا واجهت مشكلة، فراجع [الاسترداد](RECOVERY.md).
@@ -120,6 +120,7 @@
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: تحتفظ كل علامة تبويب بحجمها، وتأخذ المجموعة حجم العلامة المعروضة؛ `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

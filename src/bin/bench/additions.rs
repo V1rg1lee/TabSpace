@@ -2,6 +2,7 @@
 use super::commanding::{asks, write};
 use super::dragging::Hold;
 use super::movement::camera::Camera;
+use super::reliability::snap_with;
 use super::splitting::hover_menu;
 use super::workspaces::{find, items, manager, press_on, step_aside, titled};
 use super::*;
@@ -637,6 +638,207 @@ pub fn one_shadow() -> Check {
         ensure!(until(|| all.iter().all(|w| w.visible_rect().is_some_and(Monitor::shows))), "a window stayed outside");
         Ok(())
     })
+}
+
+type Size = (i32, i32);
+
+fn size(r: Rect) -> Size {
+    (r.w(), r.h())
+}
+
+/// The group has the size of tab `w`, `want`, with its corner at `corner`, and no other tab is on a screen.
+fn shaped(w: Win, want: Size, corner: (i32, i32)) -> Result<GroupView, String> {
+    let fits = |g: &GroupView| {
+        let f = g.frame;
+        g.active == Some(w)
+            && ((f.w() - want.0).abs() <= 1 && (f.h() - want.1).abs() <= 1)
+            && ((f.l - corner.0).abs() <= 1 && (f.t - corner.1).abs() <= 1)
+            && g.tabs.iter().all(|t| if t.0 == w { t.1.close_to(f, 1) } else { !Monitor::shows(t.1) })
+    };
+    ensure!(until(|| one().is_ok_and(|g| fits(&g))), "wanted {want:?} at {corner:?} for {w:?}: {:?}", one()?);
+    pause(400);
+    let g = one()?;
+    ensure!(fits(&g), "it does not stay so, wanted {want:?} at {corner:?} for {w:?}: {g:?}");
+    bar_ok(&g)?;
+    Ok(g)
+}
+
+fn pick_tab(i: usize, w: Win) -> Check {
+    let (x, y) = one()?.tab_point(i)?;
+    click(x, y);
+    ensure!(until(|| win::foreground() == w), "tab {i} not activated ({})", front());
+    Ok(())
+}
+
+/// Option: each tab keeps its own size, whatever happens to the others. The group keeps its corner.
+pub fn own_sizes() -> Check {
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let c = TestWindow::new("Gamma", (90, 330, 700, 300), &[]);
+    let all = [a.win, b.win, c.win];
+    let mut sizes: Vec<Size> = all.iter().filter_map(|w| w.visible_rect()).map(size).collect();
+    let _app = Instance::start();
+    order("set own-sizes yes");
+    order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
+    let home = |g: &GroupView| (g.frame.l, g.frame.t);
+    ensure!(until(|| one().is_ok()), "no group");
+    let corner = home(&one()?);
+    for i in [2, 1, 0, 1, 2, 0] {
+        pick_tab(i, all[i])?;
+        shaped(all[i], sizes[i], corner)?;
+    }
+    // As the taskbar or Alt+Tab do: TabSpace learns it afterwards.
+    for i in [1, 2, 0] {
+        keys(&[VK_MENU]);
+        keys(&[VK_MENU]);
+        all[i].activate();
+        shaped(all[i], sizes[i], corner)?;
+    }
+    // From a large tab to a small one: how long the large one is still seen around it.
+    let around = |w: Win| w.visible_rect().is_some_and(Monitor::shows);
+    let (x, y) = one()?.tab_point(1)?;
+    click(x, y);
+    ensure!(until(|| b.win.visible_rect().is_some_and(|r| (r.l - corner.0).abs() <= 1)), "Beta does not come");
+    let since = Instant::now();
+    ensure!(until(|| !around(a.win)), "the large tab stays behind the small one");
+    let late = since.elapsed().as_millis();
+    println!("    the larger tab leaves {late} ms after the smaller one came");
+    ensure!(late < 150, "the larger tab is seen around the smaller one for {late} ms");
+
+    // Resized, a tab changes no other.
+    let f = shaped(b.win, sizes[1], corner)?.frame;
+    drag((f.r - 1, (f.t + f.b) / 2), (f.r + 99, (f.t + f.b) / 2), 16);
+    ensure!(until(|| one().is_ok_and(|g| g.frame.w() > f.w() + 50)), "not resized: {:?}", one()?.frame);
+    pause(400);
+    sizes[1] = size(one()?.frame);
+    ensure!(sizes[1].1 == f.h(), "another height: {:?}", sizes[1]);
+    for i in [0, 2, 1] {
+        pick_tab(i, all[i])?;
+        shaped(all[i], sizes[i], corner)?;
+    }
+
+    // Moved by its bar, the group takes its corner elsewhere, and every tab with it.
+    let from = one()?.empty_point()?;
+    drag(from, (from.0 - 60, from.1 + 40), 16);
+    let corner = (corner.0 - 60, corner.1 + 40);
+    for i in [1, 0, 2, 1] {
+        pick_tab(i, all[i])?;
+        shaped(all[i], sizes[i], corner)?;
+    }
+
+    // Maximized with a tab, and given back with another one.
+    asks(&["command", "run", "windows.toggle-maximized"])?;
+    ensure!(until(|| one().is_ok_and(|g| g.max)), "not maximized");
+    pause(400);
+    pick_tab(2, c.win)?;
+    pause(400);
+    ensure!(one()?.max, "no longer maximized with another tab");
+    asks(&["command", "run", "windows.toggle-maximized"])?;
+    ensure!(until(|| one().is_ok_and(|g| !g.max)), "still maximized");
+    shaped(c.win, sizes[2], corner)?;
+    pick_tab(1, b.win)?;
+    shaped(b.win, sizes[1], corner)?;
+
+    // On a half of the screen, all share it. Pulled away, each has its own size again.
+    snap_with(&[VK_LEFT]);
+    let half = one()?.frame;
+    ensure!(half.h() > sizes[1].1 + 50, "not snapped: {half:?}");
+    pick_tab(0, a.win)?;
+    shaped(a.win, size(half), (half.l, half.t))?;
+    let from = one()?.empty_point()?;
+    drag(from, (from.0 + 150, from.1 + 120), 16);
+    ensure!(until(|| one().is_ok_and(|g| size(g.frame) != size(half))), "it keeps the half: {:?}", one()?);
+    pause(400);
+    let corner = home(&one()?);
+    for i in [0, 1, 2, 0] {
+        pick_tab(i, all[i])?;
+        shaped(all[i], sizes[i], corner)?;
+    }
+
+    // Side by side, they share the group. Alone again, each has its own size.
+    asks(&["command", "run", "layout.split-left-right"])?;
+    ensure!(until(|| all.iter().filter(|w| around(**w)).count() == 2), "no two tabs side by side");
+    pause(400);
+    asks(&["command", "run", "layout.close-split"])?;
+    shaped(a.win, sizes[0], corner)?;
+
+    // The option is turned off: one frame for all. Turned on again, the tab in use keeps what it has.
+    order("set own-sizes no");
+    steady()?;
+    pick_tab(1, b.win)?;
+    ensure!(size(steady()?.frame) == sizes[0], "the frame changed with the tab: {:?}", one()?);
+    order("set own-sizes yes");
+    shaped(b.win, sizes[0], corner)?;
+    order(&format!("dissolve {}", a.win.0));
+    ensure!(until(|| all.iter().all(|w| around(*w))), "a window stayed outside");
+    Ok(())
+}
+
+/// Each tab at its own size: a window of fixed size, an edge of the screen, and the next start of TabSpace.
+pub fn own_sizes_ends() -> Check {
+    let a = TestWindow::new("Alpha", (150, 220, 900, 560), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 500, 300), &["fixed"]);
+    let c = TestWindow::new("Gamma", (90, 330, 640, 400), &[]);
+    let all = [a.win, b.win, c.win];
+    let mut sizes: Vec<Size> = all.iter().filter_map(|w| w.visible_rect()).map(size).collect();
+    let app = Instance::start();
+    order("set own-sizes yes");
+    order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
+    ensure!(until(|| one().is_ok()), "no group");
+    let corner = (one()?.frame.l, one()?.frame.t);
+    for i in [1, 2, 0, 1] {
+        pick_tab(i, all[i])?;
+        shaped(all[i], sizes[i], corner)?;
+    }
+    // Near the corner of the screen, a small tab has room, and a large one has not: it comes in, and the small one goes
+    // back to its place.
+    let work = Monitor::at_rect(one()?.frame).work;
+    let (from, f) = (one()?.empty_point()?, one()?.frame);
+    drag(from, (from.0 + work.r - 20 - f.r, from.1 + work.b - 20 - f.b), 24);
+    pause(400);
+    let f = one()?.frame;
+    let low = (f.l, f.t);
+    ensure!(low.0 > corner.0 + 100, "not moved: {f:?}");
+    shaped(b.win, sizes[1], low)?;
+    for _ in 0..2 {
+        pick_tab(0, a.win)?;
+        shaped(a.win, sizes[0], (work.r - sizes[0].0, low.1.min(work.b - sizes[0].1)))?;
+        pick_tab(1, b.win)?;
+        shaped(b.win, sizes[1], low)?;
+    }
+    pick_tab(2, c.win)?;
+    let f = one()?.frame;
+    let from = one()?.empty_point()?;
+    drag(from, (from.0 - f.l + corner.0, from.1 - f.t + corner.1), 24);
+    pause(400);
+    // Closed and started again: every tab finds its size in the group, not the one it has alone.
+    let f = shaped(c.win, sizes[2], corner)?.frame;
+    drag((f.r - 1, (f.t + f.b) / 2), (f.r + 79, (f.t + f.b) / 2), 16);
+    pause(600);
+    sizes[2] = size(one()?.frame);
+    ensure!(sizes[2].0 > f.w() + 40, "not resized: {:?}", sizes[2]);
+    pick_tab(0, a.win)?;
+    shaped(a.win, sizes[0], corner)?;
+    pause(300);
+    drop(app);
+    ensure!(until(|| c.win.rect() == Some(c.start)), "Gamma not returned at exit: {:?}", c.win.rect());
+    let app = Instance::again();
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "the group does not come back");
+    for i in [2, 1, 0] {
+        pick_tab(i, all[i])?;
+        shaped(all[i], sizes[i], corner)?;
+    }
+    // With its bar below, the group keeps its lower corner.
+    order("set bar-side bottom");
+    pause(600);
+    let low = one()?.frame;
+    for i in [2, 1, 2] {
+        pick_tab(i, all[i])?;
+        shaped(all[i], sizes[i], (low.l, low.b - sizes[i].1))?;
+    }
+    drop(app);
+    ensure!(until(|| a.win.rect() == Some(a.start)), "Alpha not returned at exit: {:?}", a.win.rect());
+    Ok(())
 }
 
 /// A tab closed by TabSpace, and the end of the session: the applications find their windows on the screen.

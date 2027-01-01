@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version b43a8f116141. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # คู่มือผู้ใช้
 
 รวมวิธีใช้เมาส์ แป้นพิมพ์ และการตั้งค่า หากเพิ่งเริ่มใช้ ให้อ่าน [เริ่มใช้งานอย่างรวดเร็ว](QUICKSTART.md) หากมีปัญหา ดู [การกู้คืน](RECOVERY.md)
@@ -124,6 +124,7 @@ TabSpace จะสร้าง เปลี่ยนชื่อ หรือส
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: แต่ละแท็บคงขนาดของตัวเอง และกลุ่มจะใช้ขนาดของแท็บที่แสดงอยู่; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

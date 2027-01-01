@@ -190,9 +190,15 @@ impl App {
             let open: Vec<Slot> = all.filter_map(slot).collect();
             for (w, s) in &marked {
                 let sure = slot(*w).is_some_and(|now| session::beyond_doubt(s, &now, &remembered, &open));
-                if sure && self.reg.get(*w).is_some_and(|m| m.marks() == Marks::default()) {
+                if sure && self.reg.get(*w).is_some_and(|m| m.marks().is_plain()) {
                     self.reg.mark(*w, &s.marks);
                 }
+            }
+        }
+        // A window that is not the same one, but of the same application, is as good for a size.
+        for (w, s) in &marked {
+            if let Some(size) = s.marks.size {
+                self.reg.set_size(*w, size);
             }
         }
         for (w, _) in marked.iter().filter(|m| m.1.marks.pinned) {

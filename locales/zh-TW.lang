@@ -1315,6 +1315,10 @@ groups.side-by-side = 在新群組中，將同一應用程式的視窗排在一�
 groups.one-shadow = 群組周圍只保留一個陰影
 # The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
 groups.one-shadow.about = 未顯示的分頁會在螢幕外等待。此時從工作列關閉的應用程式，下次可能會在螢幕外開啟。
+# Each tab keeps its own size
+groups.own-sizes = 每個分頁保留自己的大小
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = 群組採用所顯示分頁的大小。最大化、占半個螢幕或並排顯示時，所有分頁共用一個大小。
 # The window in front is not in a group.
 groups.not-in-one = 最前方的視窗不屬於任何群組。
 # This group is not open any more.
