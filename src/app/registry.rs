@@ -139,7 +139,7 @@ impl Member {
     }
     /// What the user gave to it. Its group knows whether it is pinned.
     pub fn marks(&self) -> Marks {
-        Marks { name: self.name.clone(), pinned: false, tint: self.tint, size: self.size }
+        Marks { name: self.name.clone(), pinned: false, tint: self.tint, stack: None, size: self.size }
     }
     pub fn slot(&self) -> Slot {
         let Identity { win, pid, born, .. } = self.id;

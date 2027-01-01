@@ -13,6 +13,7 @@ mod layout;
 
 pub use layout::{Desktop, Layout, watch};
 
+use crate::platform::com::{Com, Raw};
 use crate::platform::window::{self, Win};
 use crate::recovery::isolation;
 use crate::recovery::journal::state_dir;
@@ -21,9 +22,9 @@ use std::os::windows::process::CommandExt;
 use std::process::{Child, Command, Stdio};
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
-use std::{env, ffi::c_void, fs::File, mem, ptr, thread};
+use std::{env, fs::File, mem, ptr, thread};
 use windows_sys::Win32::System::Com::{
-    CLSCTX_INPROC_SERVER, CLSCTX_LOCAL_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx,
+    CLSCTX_INPROC_SERVER, CLSCTX_LOCAL_SERVER, COINIT_APARTMENTTHREADED, CoInitializeEx,
 };
 use windows_sys::Win32::System::Diagnostics::Debug::{SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode};
 use windows_sys::Win32::System::JobObjects::{
@@ -31,8 +32,6 @@ use windows_sys::Win32::System::JobObjects::{
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject,
 };
 use windows_sys::core::GUID;
-
-type Raw = *mut c_void;
 
 /// True if this "desktop" means all of them: the user pinned the window, or its whole application, in the Task View.
 pub const fn everywhere(desktop: u128) -> bool {
@@ -65,48 +64,6 @@ const VIEWS_IID: GUID = GUID::from_u128(0x1841c6d7_4f9d_42c0_af41_8747538f10e5);
 
 const fn to_u128(g: &GUID) -> u128 {
     (g.data1 as u128) << 96 | (g.data2 as u128) << 80 | (g.data3 as u128) << 64 | u64::from_be_bytes(g.data4) as u128
-}
-
-/// Owned COM pointer, released on destruction.
-#[derive(Debug)]
-struct Com(Raw);
-
-impl Drop for Com {
-    fn drop(&mut self) {
-        // SAFETY: `Release` is at index 2 of every COM interface; the reference belongs to us.
-        unsafe { self.slot::<unsafe extern "system" fn(Raw) -> u32>(2)(self.0) };
-    }
-}
-
-impl Com {
-    /// # Safety `F` must be the exact signature of the method at index `i`.
-    unsafe fn slot<F: Copy>(&self, i: usize) -> F {
-        // SAFETY: a COM object starts with a pointer to its method table; the caller guarantees the
-        // index and the signature.
-        unsafe { (*self.0.cast::<*const *const c_void>()).add(i).cast::<F>().read() }
-    }
-    fn create(clsid: &GUID, ctx: u32, iid: &GUID) -> Option<Self> {
-        let mut p = ptr::null_mut();
-        // SAFETY: valid pointers; `p` is used only on success.
-        let hr = unsafe { CoCreateInstance(clsid, ptr::null_mut(), ctx, iid, &mut p) };
-        (hr >= 0 && !p.is_null()).then_some(Self(p))
-    }
-    fn service(&self, service: &GUID, iid: &GUID) -> Option<Self> {
-        type Query = unsafe extern "system" fn(Raw, *const GUID, *const GUID, *mut Raw) -> i32;
-        let mut p = ptr::null_mut();
-        // SAFETY: `self` is an IServiceProvider, whose QueryService is at index 3.
-        let hr = unsafe { self.slot::<Query>(3)(self.0, service, iid, &mut p) };
-        (hr >= 0 && !p.is_null()).then_some(Self(p))
-    }
-    /// Calls a method `(this, out object)`.
-    ///
-    /// # Safety Method `i` must have this signature.
-    unsafe fn object(&self, i: usize) -> Option<Self> {
-        let mut p = ptr::null_mut();
-        // SAFETY: guaranteed by the caller.
-        let hr = unsafe { self.slot::<unsafe extern "system" fn(Raw, *mut Raw) -> i32>(i)(self.0, &mut p) };
-        (hr >= 0 && !p.is_null()).then_some(Self(p))
-    }
 }
 
 /// Internal interfaces of Explorer, version 24H2+.

@@ -16,7 +16,7 @@ pub fn click_with(held: &[u16], at: (i32, i32)) {
     pause(60);
 }
 
-fn ids(wins: &[Win]) -> String {
+pub fn ids(wins: &[Win]) -> String {
     wins.iter().map(|w| w.0.to_string()).collect::<Vec<_>>().join(" ")
 }
 

@@ -200,6 +200,8 @@ fn tab_at(p: &Product, bar: Rect, n: usize, i: usize, dpi: u32) -> (i32, i32) {
             name: None,
             vertical: false,
             size: Default::default(),
+            pieces: &[],
+            heads: &[],
         };
         let r = contents
             .group_layout(Rect { b: bar.t + scale(36, dpi), ..bar }, dpi, true)

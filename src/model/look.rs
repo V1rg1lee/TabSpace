@@ -199,10 +199,13 @@ pub struct Marks {
     pub tint: Option<Tint>,
     /// Kept only if each tab has its own size.
     pub size: Option<Extent>,
+    /// Number of its stack in the group.
+    pub stack: Option<u32>,
 }
 
 impl Marks {
-    /// True if the user set nothing by hand. A size says nothing of the window it belongs to.
+    /// True if the user set nothing by hand. A size says nothing of the window it belongs to, and a stack is a place in the
+    /// group.
     pub fn is_plain(&self) -> bool {
         self.name.is_empty() && !self.pinned && self.tint.is_none()
     }
@@ -221,6 +224,9 @@ impl Marks {
         if let Some(s) = self.size {
             out.push(("size", s.word()));
         }
+        if let Some(id) = self.stack {
+            out.push(("stack", id.to_string()));
+        }
         out
     }
     /// Takes one of these lines. False if it says nothing here; a bad value is as good as none.
@@ -230,6 +236,7 @@ impl Marks {
             "color" => self.tint = Tint::parse(value),
             "name" => self.name = clean_name(value),
             "size" => self.size = Extent::parse(value),
+            "stack" => self.stack = value.parse().ok().filter(|n| *n != 0),
             _ => return false,
         }
         true
@@ -254,8 +261,13 @@ pub struct Look {
 
 impl Look {
     pub fn remember<T: Copy + PartialEq>(&mut self, s: &crate::model::split::Split<T>) {
-        self.proportions.retain(|p| p.len() != s.len() || p.is_grid() != s.is_grid());
+        /// More ways to divide a group than anyone goes back to. The oldest are forgotten.
+        const KEPT: usize = 8;
+        self.proportions.retain(|p| !p.is_like(s));
         self.proportions.push(s.proportions());
+        if self.proportions.len() > KEPT {
+            self.proportions.remove(0);
+        }
     }
     pub fn recall<T: Copy + PartialEq>(&self, mut s: crate::model::split::Split<T>) -> crate::model::split::Split<T> {
         for p in &self.proportions {
@@ -337,7 +349,7 @@ mod tests {
     #[test]
     fn everything_given_by_the_user_is_read_back() {
         let size = Some(Extent { w: 800, h: 600, dpi: 120 });
-        let marks = Marks { name: "Budget 2027".into(), pinned: true, tint: Some(Tint::Teal), size };
+        let marks = Marks { name: "Budget 2027".into(), pinned: true, tint: Some(Tint::Teal), size, stack: Some(3) };
         let mut back = Marks::default();
         assert!(marks.lines().iter().all(|(k, v)| back.read(k, v)));
         assert_eq!(back, marks);

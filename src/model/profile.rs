@@ -13,6 +13,7 @@ use crate::model::look::Look;
 use crate::model::rules::{self, Rule};
 use crate::model::session::{Space, clean_name};
 use crate::model::split::Split;
+use crate::model::stack::{self, Stack};
 use std::fmt::{self, Write as _};
 
 const HEADER: &str = "tabspace-profile";
@@ -103,6 +104,8 @@ pub struct Set {
     pub active: usize,
     /// Tabs shown at once, by their place in `apps`. `None`: only the active one.
     pub split: Option<Split<usize>>,
+    /// Which tabs they hold is in the marks of each.
+    pub stacks: Vec<Stack>,
     /// In the order of the tabs.
     pub apps: Vec<App>,
 }
@@ -229,6 +232,9 @@ impl Profile {
                 if let Some(v) = &set.split {
                     let _ = writeln!(s, "layout = {}", v.to_text());
                 }
+                for t in &set.stacks {
+                    let _ = writeln!(s, "stack = {t}");
+                }
                 let _ = writeln!(s, "maximized = {}", yes(set.maximized));
                 let _ = writeln!(s, "frame = {}", show(set.frame));
                 let _ = writeln!(s, "screen = {}", show(sc.full));
@@ -353,6 +359,10 @@ impl Profile {
                     "name" => set.name = clean_name(value),
                     "active" => set.active = value.parse().unwrap_or(0),
                     "layout" => set.split = Split::read(value),
+                    "stack" => {
+                        let new = |s: &Stack| set.stacks.len() < stack::MOST && set.stacks.iter().all(|o| o.id != s.id);
+                        set.stacks.extend(Stack::read(value).filter(new));
+                    }
                     "maximized" => set.maximized = on,
                     "frame" => set.frame = rect(value).unwrap_or_default(),
                     "screen" => set.screen.full = rect(value).unwrap_or_default(),
@@ -529,6 +539,7 @@ mod tests {
             maximized: name == "Web",
             active: 1,
             split: (name == "Editor").then(|| Split::read("column 1:6000 0:4000")).flatten(),
+            stacks: Stack::read("2 folded red Mail").filter(|_| name == "Web").into_iter().collect(),
             apps,
         };
         Profile {
@@ -644,10 +655,11 @@ mod tests {
     fn what_the_user_gave_to_a_tab_is_kept_but_its_name_does_not_leave() {
         let mut p = sample();
         let size = Some(crate::model::look::Extent { w: 800, h: 600, dpi: 120 });
-        p.rooms[0].sets[0].apps[1].marks = Marks { name: "Client X".into(), pinned: true, tint: Some(Tint::Red), size };
+        p.rooms[0].sets[0].apps[1].marks =
+            Marks { name: "Client X".into(), pinned: true, tint: Some(Tint::Red), size, stack: Some(2) };
         assert_eq!(Profile::parse(&p.to_text(), Origin::Local), Ok(p.clone()));
         let out = Profile::parse(&p.for_export().to_text(), Origin::Imported).expect("valid");
-        let want = Marks { name: String::new(), pinned: true, tint: Some(Tint::Red), size };
+        let want = Marks { name: String::new(), pinned: true, tint: Some(Tint::Red), size, stack: Some(2) };
         assert_eq!(out.rooms[0].sets[0].apps[1].marks, want);
     }
 

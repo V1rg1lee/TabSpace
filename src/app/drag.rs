@@ -18,10 +18,11 @@ pub(super) const ESCAPE: usize = 7;
 /// What a release would do.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Target {
-    /// Bar of group `g`, at gap `at`.
+    /// Bar of group `g`, at gap `at`, in the stack that has the place `into` among those of the group.
     Bar {
         g: usize,
         at: usize,
+        into: Option<usize>,
     },
     /// Title bar of a window outside any group.
     Title(Win),
@@ -54,7 +55,9 @@ impl App {
         let Some(top) = win::top_at(x, y, skip) else { return Target::Nowhere };
         if let Some(g) = self.groups.iter().position(|g| g.bar == top && g.bar_shown) {
             let bar = top.rect().unwrap_or_default();
-            return Target::Bar { g, at: self.groups[g].layout().gap_at((x - bar.l, y - bar.t)) };
+            let gr = &self.groups[g];
+            let (at, into) = gr.layout().spot_at((x - bar.l, y - bar.t), &gr.folds(), &[]);
+            return Target::Bar { g, at, into };
         }
         let title = top.visible_rect().is_some_and(|v| y < v.t + scale(TITLE, Monitor::at_rect(v).dpi));
         if title && self.group_of(top).is_none() && top.is_application() && !top.hung() && self.welcomes(top) {
@@ -67,10 +70,13 @@ impl App {
     /// bar: a small card says the same thing beside the pointer.
     fn announce(&mut self, w: Win, target: Target) {
         self.hint(target);
-        let Target::Bar { g, at } = target else {
+        let Target::Bar { g, at, into } = target else {
             self.card = None;
             return;
         };
+        if let Some(name) = self.stack_at(g, into) {
+            return self.carry(w, tr!("drag.into-stack", stack = name), win::cursor(), Picture::None);
+        }
         let before = at.checked_sub(1).and_then(|i| self.groups[g].tabs.items().get(i)).and_then(|&w| self.reg.get(w));
         let place = before.map_or_else(|| "first".into(), |m| ui_tr!("drag.after", tab = m.called()));
         self.carry(
@@ -81,11 +87,16 @@ impl App {
         );
     }
 
+    /// Name of the stack that a drop aims at.
+    fn stack_at(&self, g: usize, into: Option<usize>) -> Option<String> {
+        self.groups[g].tabs.stacks().get(into?).map(|s| self.stack_label(g, s))
+    }
+
     /// Shows where a drop would insert something, in the bar of one group at most.
     pub(super) fn hint(&mut self, target: Target) {
         for g in 0..self.groups.len() {
             let mark = match target {
-                Target::Bar { g: t, at } if t == g => Some(at),
+                Target::Bar { g: t, at, into } if t == g => Some((at, into)),
                 _ => None,
             };
             if self.groups[g].mark != mark {
@@ -158,9 +169,11 @@ impl App {
         }
     }
 
-    /// The tabs take back the order they had when the button was pressed.
+    /// The tabs take back the order and the stacks they had when the button was pressed.
     fn order_as_before(&mut self, g: usize) {
-        if self.groups[g].tabs.set_order(&self.order) {
+        if let Some(was) = &self.order
+            && self.groups[g].tabs.arrange_as(was)
+        {
             self.render(g);
         }
     }
@@ -195,7 +208,7 @@ impl App {
                 let edge = self.index(gid).and_then(|g| self.dock_at(g, at));
                 self.stop_drag();
                 match (target, edge) {
-                    (Target::Bar { g, at }, _) => self.merge(gid, self.groups[g].id, at),
+                    (Target::Bar { g, at, .. }, _) => self.merge(gid, self.groups[g].id, at),
                     (_, Some(edge)) => self.dock(gid, edge, &home),
                     _ => self.let_go(gid, (from.l + at.0 - x, from.t + at.1 - y)),
                 }
@@ -212,7 +225,7 @@ impl App {
     // --- Tab ----------------------------------------------------------------------------------
 
     fn drag_tab(&mut self, at: (i32, i32)) {
-        let Some(Drag::Tab { gid, win, x, y, moving, again, .. }) = self.drag else { return };
+        let Some(Drag::Tab { gid, win, stack, x, y, moving, again, .. }) = self.drag else { return };
         let Some(g) = self.index(gid).filter(|&g| self.groups[g].tabs.position(win).is_some()) else {
             self.stop_drag();
             return;
@@ -229,8 +242,8 @@ impl App {
         let near = Rect::new(strip.l - dx, strip.t - dy, strip.r + dx, strip.b + dy);
         let target = self.target_at(at, &[]);
         let out = !near.contains(at.0, at.1) || matches!(target, Target::Bar { g: t, .. } if t != g);
-        self.drag = Some(Drag::Tab { gid, win, x, y, moving: true, out, again });
-        let held = self.chosen(win);
+        self.drag = Some(Drag::Tab { gid, win, stack, x, y, moving: true, out, again });
+        let held = self.in_hand(g, win, stack);
         if !out {
             self.card = None;
             self.leave_zone(g);
@@ -238,7 +251,14 @@ impl App {
             self.reorder_drag(g, win, &held, (x - bar.l, y - bar.t), (at.0 - bar.l, at.1 - bar.t));
             return;
         }
-        let target = if matches!(target, Target::Bar { g: t, .. } if t == g) { Target::Nowhere } else { target };
+        let target = match target {
+            Target::Bar { g: t, .. } if t == g => Target::Nowhere,
+            // A stack never goes inside another one.
+            Target::Bar { g, at, .. } if stack.is_some() => {
+                Target::Bar { g, at: self.groups[g].tabs.outside(at), into: None }
+            }
+            t => t,
+        };
         if let Target::Bar { g: t, .. } = target {
             // Nothing can be aimed at in a hidden bar.
             self.unfold(t);
@@ -256,6 +276,9 @@ impl App {
         }
         let note = match (target, held.len()) {
             _ if beside.is_some() => beside.unwrap_or_default().into(),
+            (Target::Bar { g, into: into @ Some(_), .. }, _) => {
+                tr!("drag.into-stack", stack = self.stack_at(g, into).unwrap_or_default())
+            }
             (Target::Bar { g, .. }, 1) => ui_tr!("drag.move-to", space = self.label(g)),
             (Target::Bar { g, .. }, n) => ui_trn!("drag.move-many-to", n, space = self.label(g)),
             (Target::Title(w), _) => ui_tr!("drag.new-group-with", window = app_name(w)),
@@ -287,7 +310,13 @@ impl App {
         self.drag_tab(at);
         self.release_slide();
         let zone = self.zone.take();
-        let Some(Drag::Tab { gid, win, x, moving, out, again, .. }) = self.stop_drag() else { return };
+        let Some(Drag::Tab { gid, win, stack, x, moving, out, again, .. }) = self.stop_drag() else { return };
+        if let Some(id) = stack.filter(|_| !moving) {
+            if let Some(g) = self.index(gid) {
+                self.fold_stack(g, id);
+            }
+            return;
+        }
         if !moving {
             // A click after all, not the start of a drag of all the chosen tabs.
             self.unselect();
@@ -299,10 +328,15 @@ impl App {
         if !out {
             return self.save_session();
         }
-        let held = self.chosen(win);
+        let Some(from) = self.index(gid) else { return };
+        let held = self.in_hand(from, win, stack);
         self.unselect();
         match self.target_at(at, &[]) {
-            Target::Bar { g, at } => self.transfer_all(&held, self.groups[g].id, at),
+            Target::Bar { g, at, into } => {
+                let tabs = &self.groups[g].tabs;
+                let into = into.filter(|_| stack.is_none()).and_then(|k| tabs.stacks().get(k)).map(|s| s.id);
+                self.transfer_into(&held, self.groups[g].id, at, into);
+            }
             Target::Title(w) => self.pair(w, &held, win),
             Target::Nowhere if zone.as_ref().is_some_and(Zone::is_offered) => self.drop_in_zone(gid, win, zone),
             Target::Nowhere if held.len() > 1 => self.pull_away(gid, &held, win, at),
@@ -333,7 +367,8 @@ impl App {
         own.push(self.groups[g].bar);
         own.extend(self.groups[g].dividers.iter().map(|d| d.win));
         match self.target_at(at, &own) {
-            t @ Target::Bar { .. } => t,
+            // A group goes between two stacks, never into one.
+            Target::Bar { g, at, .. } => Target::Bar { g, at: self.groups[g].tabs.outside(at), into: None },
             _ => Target::Nowhere,
         }
     }
@@ -416,7 +451,7 @@ impl App {
         // Escape brings the window back to where it was; at the edge of the screen, Windows snaps it.
         let kept = w.zoomed() || w.arranged() || w.visible_rect().is_none_or(|v| !moved(from, v));
         match target {
-            Target::Bar { g, at } if !kept => {
+            Target::Bar { g, at, .. } if !kept => {
                 self.merge(gid, self.groups[g].id, at);
                 true
             }
@@ -449,10 +484,15 @@ impl App {
         self.announce(w, Target::Nowhere);
         // Resized, snapped, maximized or brought back by Escape: the user did not drop it here.
         let kept = w.zoomed() || w.arranged() || w.visible_rect().is_none_or(|v| !moved(guest.from, v));
-        if let Target::Bar { g, at } = self.target_at(win::cursor(), &[w])
+        if let Target::Bar { g, at, into } = self.target_at(win::cursor(), &[w])
             && !kept
         {
+            let (gid, stack) =
+                (self.groups[g].id, into.and_then(|k| self.groups[g].tabs.stacks().get(k)).map(|s| s.id));
             self.join_at(g, w, at);
+            if let Some((g, id)) = self.index(gid).zip(stack) {
+                self.change_stacks(g, |tabs| tabs.enlist(&[w], id));
+            }
         }
     }
 }

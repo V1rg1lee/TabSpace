@@ -70,6 +70,11 @@ impl<T: Copy + PartialEq> Selection<T> {
         }
     }
     /// Adds `item`, or takes it out.
+    /// Chooses these, and nothing else.
+    pub fn set(&mut self, items: &[T]) {
+        self.clear();
+        items.iter().for_each(|&i| self.toggle(i));
+    }
     pub fn toggle(&mut self, item: T) {
         let n = self.items.len();
         self.items.retain(|&i| i != item);

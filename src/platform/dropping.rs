@@ -1,9 +1,13 @@
 //! What another program carries over our windows: files, a text, an image.
 //!
 //! Windows asks the window under the pointer, through an `IDropTarget`, what would happen if the thing were released
-//! there. This one only listens. It never reads what is carried, and the answer is chosen by the caller.
+//! there. This one never reads what is carried. The answer is chosen by the caller, unless the pointer is on the tab of a
+//! folder: it is then the one of this folder, see [`crate::platform::filing`].
 
+use crate::platform::com::Com;
+use crate::platform::filing::{Courier, Offer};
 use crate::platform::window::Win;
+use std::cell::{Cell, RefCell};
 use std::ffi::c_void;
 use std::sync::OnceLock;
 use windows_sys::Win32::Foundation::POINTL;
@@ -20,6 +24,8 @@ const E_NOINTERFACE: i32 = 0x8000_4002_u32 as i32;
 pub const REFUSED: u32 = 0;
 /// DROPEFFECT_COPY.
 pub const COPIED: u32 = 1;
+/// DROPEFFECT_MOVE.
+pub const MOVED: u32 = 2;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Carried {
@@ -29,12 +35,60 @@ pub enum Carried {
     Left,
     /// It was released on a window that accepts it.
     Dropped(i32, i32),
+    /// What a release would do here has changed: see [`offer`].
+    Offered,
 }
 
 /// Told what happens, and answers what a release would do: [`REFUSED`] or [`COPIED`].
 type Listener = fn(Carried) -> u32;
 
 static LISTENER: OnceLock<Listener> = OnceLock::new();
+
+thread_local! {
+    /// The thing carried over our windows, and the program that looks after it once it has been over a folder.
+    static HELD: RefCell<Option<(Com, Option<Courier>)>> = const { RefCell::new(None) };
+    /// The folder whose tab is under the pointer.
+    static FOLDER: Cell<Option<Win>> = const { Cell::new(None) };
+    static OFFER: RefCell<Option<Offer>> = const { RefCell::new(None) };
+    /// Something released is being filed: one at a time.
+    static FILING: Cell<bool> = const { Cell::new(false) };
+}
+
+/// The listener says that the pointer is on the tab of this window, which shows a folder.
+pub fn on_folder(w: Win) {
+    FOLDER.set(Some(w));
+}
+
+/// What a release would do here, for the words on the screen.
+pub fn offer() -> Option<Offer> {
+    OFFER.with_borrow(Clone::clone)
+}
+
+fn set_offer(new: Option<Offer>) {
+    if OFFER.replace(new.clone()) != new {
+        tell(Carried::Offered);
+    }
+}
+
+/// The answer for this point: the one of the folder, or the one of the listener.
+fn consult(keys: u32, at: POINTL, allowed: u32) -> u32 {
+    // An answer that could not be given at once must not count for another place.
+    FOLDER.set(None);
+    let own = tell(Carried::Over(at.x, at.y));
+    let offer = FOLDER.get().filter(|_| !FILING.get()).and_then(|w| {
+        HELD.with_borrow_mut(|held| {
+            let (data, courier) = held.as_mut()?;
+            if courier.is_none() {
+                // SAFETY: the object is held, and belongs to this thread.
+                *courier = unsafe { Courier::start(data.0) };
+            }
+            courier.as_mut()?.consult(w, keys, at, allowed)
+        })
+    });
+    let effect = offer.as_ref().map_or(own, |o| o.effect);
+    set_offer(offer);
+    effect
+}
 
 fn tell(c: Carried) -> u32 {
     LISTENER.get().map_or(REFUSED, |f| f(c))
@@ -76,26 +130,51 @@ unsafe extern "system" fn one(_: Raw) -> u32 {
     1
 }
 
-unsafe extern "system" fn enter(_: Raw, _data: Raw, _keys: u32, at: POINTL, effect: *mut u32) -> i32 {
-    // SAFETY: Windows gives a valid place for the answer.
-    unsafe { *effect &= tell(Carried::Over(at.x, at.y)) };
+unsafe extern "system" fn enter(_: Raw, data: Raw, keys: u32, at: POINTL, effect: *mut u32) -> i32 {
+    // SAFETY: Windows gives a valid object, and a valid place for the answer.
+    unsafe {
+        let held = Com::share(data).map(|d| (d, None));
+        HELD.replace(held);
+        *effect &= consult(keys, at, *effect);
+    }
     0
 }
 
-unsafe extern "system" fn over(_: Raw, _keys: u32, at: POINTL, effect: *mut u32) -> i32 {
+unsafe extern "system" fn over(_: Raw, keys: u32, at: POINTL, effect: *mut u32) -> i32 {
     // SAFETY: Windows gives a valid place for the answer.
-    unsafe { *effect &= tell(Carried::Over(at.x, at.y)) };
+    unsafe { *effect &= consult(keys, at, *effect) };
     0
 }
 
 unsafe extern "system" fn leave(_: Raw) -> i32 {
+    HELD.take();
+    set_offer(None);
     tell(Carried::Left);
     0
 }
 
-unsafe extern "system" fn dropped(_: Raw, _data: Raw, _keys: u32, at: POINTL, effect: *mut u32) -> i32 {
+unsafe extern "system" fn dropped(_: Raw, _data: Raw, keys: u32, at: POINTL, effect: *mut u32) -> i32 {
+    // Looked at again: the thing may have moved since the last word.
+    FOLDER.set(None);
+    tell(Carried::Over(at.x, at.y));
+    let folder = FOLDER.get().filter(|_| !FILING.get());
+    let held = HELD.take();
+    let offered = offer().is_some();
+    set_offer(None);
+    let own = tell(Carried::Dropped(at.x, at.y));
     // SAFETY: Windows gives a valid place for the answer.
-    unsafe { *effect &= tell(Carried::Dropped(at.x, at.y)) };
+    let allowed = unsafe { *effect };
+    let done = match (folder, held) {
+        (Some(w), Some((_data, Some(mut courier)))) if offered => {
+            FILING.set(true);
+            let done = courier.deliver(w, keys, at, allowed);
+            FILING.set(false);
+            done
+        }
+        _ => own,
+    };
+    // SAFETY: as above.
+    unsafe { *effect = done & allowed };
     0
 }
 

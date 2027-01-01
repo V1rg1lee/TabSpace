@@ -3,7 +3,9 @@
 //! Pure computations, without any call to Windows.
 
 use crate::model::geom::{Rect, bring_into, scale};
+use crate::model::tabs::{Goes, Piece};
 use crate::model::text::Direction;
+use std::ops::Range;
 
 /// Side of the windows where the bar of a group stands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -233,6 +235,8 @@ const TAB_MIN: i32 = 44;
 const TAB_ACTIVE: i32 = 120;
 /// Pinned tab in a row.
 const TAB_PINNED: i32 = 40;
+/// Head of a stack in a row, in a bar that has room and in one that has not.
+const HEAD: (i32, i32) = (160, 84);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Caption {
@@ -249,10 +253,15 @@ pub struct BarLayout {
     pub vertical: bool,
     /// Name of the group.
     pub name: Option<Rect>,
-    /// Number of tabs scrolled away before the first ordinary one shown. The pinned ones stay, if there is room.
+    /// Number of tabs, or heads of stacks, scrolled away before the first ordinary one shown. The pinned ones stay, if there
+    /// is room.
     pub first: usize,
     /// Tabs shown, with their index.
     pub tabs: Vec<(usize, Rect)>,
+    /// Heads of the stacks shown, with their place among the stacks.
+    pub heads: Vec<(usize, Rect)>,
+    /// Number of tabs and heads that have no room, on either side.
+    pub rest: usize,
     /// Number of tabs that do not scroll.
     pub fixed: usize,
     /// Button that lists all the tabs, if some are not shown.
@@ -271,7 +280,7 @@ impl BarLayout {
         self.more = self.more.map(place);
         self.plus = place(self.plus);
         self.menu = self.menu.map(place);
-        for (_, r) in &mut self.tabs {
+        for (_, r) in self.tabs.iter_mut().chain(&mut self.heads) {
             *r = place(*r);
         }
     }
@@ -283,9 +292,18 @@ impl BarLayout {
     pub fn tab_at(&self, x: i32, y: i32) -> Option<usize> {
         self.tabs.iter().find(|t| t.1.contains(x, y)).map(|t| t.0)
     }
-    /// Number of tabs on screen among those that scroll.
+    pub fn head_at(&self, x: i32, y: i32) -> Option<usize> {
+        self.heads.iter().find(|t| t.1.contains(x, y)).map(|t| t.0)
+    }
+    /// Number of tabs and heads on screen among those that scroll.
     pub fn scrolled(&self) -> usize {
-        self.tabs.len() - self.fixed
+        self.tabs.len() + self.heads.len() - self.fixed
+    }
+    /// From the head of a stack to the last of its tabs shown. `range`: its tabs.
+    pub fn span(&self, k: usize, range: &Range<usize>) -> Option<Rect> {
+        let head = self.heads.iter().filter(|h| h.0 == k).map(|h| h.1);
+        let all = head.chain(self.tabs.iter().filter(|t| range.contains(&t.0)).map(|t| t.1));
+        all.reduce(|a, b| Rect::new(a.l.min(b.l), a.t.min(b.t), a.r.max(b.r), a.b.max(b.b)))
     }
     fn before(&self, r: Rect, (x, y): (i32, i32)) -> bool {
         if self.vertical {
@@ -298,17 +316,69 @@ impl BarLayout {
         };
         (r.l + r.r) / 2 < x
     }
-    /// Index where a tab dropped at a point would go, from 0 to the number of tabs.
-    pub fn gap_at(&self, at: (i32, i32)) -> usize {
-        let after = self.tabs.iter().find(|t| !self.before(t.1, at));
-        after.map(|t| t.0).or_else(|| self.tabs.last().map(|t| t.0 + 1)).unwrap_or(0)
+    /// How far a point is in `r` along the bar, in the direction of reading, in hundredths.
+    fn part(&self, r: Rect, (x, y): (i32, i32)) -> i32 {
+        let (done, all) = if self.vertical {
+            (y - r.t, r.h())
+        } else if self.reflected.is_some() {
+            (r.r - 1 - x, r.w())
+        } else {
+            (x - r.l, r.w())
+        };
+        done * 100 / all.max(1)
     }
-    /// Number of tabs, apart from those of `held`, that stay before a pointer dragging `held`.
-    pub fn slot_for(&self, at: (i32, i32), held: &[usize]) -> usize {
-        let others = || self.tabs.iter().filter(|t| !held.contains(&t.0));
-        let gap = others().find(|t| !self.before(t.1, at)).map(|t| t.0);
-        let gap = gap.or_else(|| others().next_back().map(|t| t.0 + 1)).unwrap_or(0);
-        (0..gap).filter(|i| !held.contains(i)).count()
+    /// Index where a tab dropped at a point would go, from 0 to the number of tabs, and the stack it would join. `stacks`:
+    /// the tabs of each, and whether it is folded. `held`: tabs being dragged, which count for nothing.
+    pub fn spot_at(&self, at: (i32, i32), stacks: &[(Range<usize>, bool)], held: &[usize]) -> (usize, Option<usize>) {
+        let free = |r: &Range<usize>| r.clone().filter(|i| !held.contains(i));
+        // Tabs and heads in the order of the bar: where a drop before it goes, its stack, whether it is a head, its place.
+        let stack_of = |i: usize| stacks.iter().position(|s| s.0.contains(&i));
+        let tabs = self.tabs.iter().filter(|t| !held.contains(&t.0)).map(|&(i, r)| (i, stack_of(i), false, r));
+        let heads = self.heads.iter().filter_map(|&(k, r)| Some((stacks.get(k)?.0.start, Some(k), true, r)));
+        // A head whose tabs are all being dragged goes with them.
+        let mut all: Vec<_> =
+            tabs.chain(heads.filter(|h| free(&stacks[h.1.unwrap_or(0)].0).next().is_some())).collect();
+        all.sort_by_key(|o| (o.0, !o.2));
+        if let Some(&(start, Some(k), _, r)) = all.iter().find(|o| o.2 && o.3.contains(at.0, at.1)) {
+            let (range, folded) = &stacks[k];
+            return match self.part(r, at) {
+                0..=24 => (start, None),
+                _ if *folded => (range.end, Some(k)),
+                _ => (free(range).next().unwrap_or(start), Some(k)),
+            };
+        }
+        let next = all.iter().position(|o| !self.before(o.3, at));
+        let previous = all[..next.unwrap_or(all.len())].last();
+        let gap = match (next, previous) {
+            (Some(n), _) => all[n].0,
+            (None, Some((_, Some(k), true, _))) => stacks[*k].0.end,
+            (None, p) => p.map_or(0, |p| p.0 + 1),
+        };
+        let into = match (next.map(|n| all[n]), previous) {
+            // Before a tab of a stack, whose head is thus behind.
+            (Some((_, k @ Some(_), false, _)), _) => k,
+            // At the end of a stack, its last tab is still aimed at.
+            (_, Some(&(_, k @ Some(_), false, r))) if r.contains(at.0, at.1) && self.part(r, at) <= 75 => k,
+            _ => None,
+        };
+        // After the last tab shown of a folded stack come those it hides.
+        let gap = into.filter(|&k| stacks[k].1).map_or(gap, |k| stacks[k].0.end);
+        (gap, into)
+    }
+    /// Number of tabs, apart from those of `held`, that stay before a pointer dragging `held`, and where they go. Over
+    /// themselves, they stay in the stack they are in.
+    pub fn slot_for(
+        &self,
+        at: (i32, i32),
+        stacks: &[(Range<usize>, bool)],
+        held: &[usize],
+    ) -> (usize, Goes, Option<usize>) {
+        let (gap, into) = self.spot_at(at, stacks, held);
+        let before = (0..gap).filter(|i| !held.contains(i)).count();
+        let head = self.head_at(at.0, at.1).and_then(|k| stacks.get(k));
+        let own = self.tab_at(at.0, at.1).is_some_and(|i| held.contains(&i))
+            || head.is_some_and(|s| s.0.clone().all(|i| held.contains(&i)));
+        (before, if own { Goes::Same } else { Goes::Out }, into.filter(|_| !own))
     }
     /// Place of the mark of gap `i`, along the bar.
     pub fn gap(&self, i: usize) -> i32 {
@@ -322,13 +392,15 @@ impl BarLayout {
             }
         };
         let start = self.tab(i).map(|r| ends(r).0);
-        start.or_else(|| self.tabs.last().map(|t| ends(t.1).1)).unwrap_or_default()
+        // After the last one shown: a stack may hide those that follow.
+        let before = self.tabs.iter().rfind(|t| t.0 < i).map(|t| ends(t.1).1);
+        start.or(before).or_else(|| self.tabs.last().map(|t| ends(t.1).1)).unwrap_or_default()
     }
 }
 
 /// What a bar has to show.
 #[derive(Debug, Clone, Copy)]
-pub struct Contents {
+pub struct Contents<'a> {
     pub count: usize,
     /// Number of pinned tabs, which are the first ones.
     pub pinned: usize,
@@ -339,9 +411,13 @@ pub struct Contents {
     pub name: Option<i32>,
     pub vertical: bool,
     pub size: BarSize,
+    /// What follows the pinned tabs, if there are stacks. Empty: every tab.
+    pub pieces: &'a [Piece],
+    /// Width that the head of each stack asks for.
+    pub heads: &'a [i32],
 }
 
-impl Contents {
+impl Contents<'_> {
     /// Lays a bar out in `bar`.
     pub fn layout(self, bar: Rect, dpi: u32) -> BarLayout {
         self.layout_for(bar, dpi, Direction::Ltr)
@@ -426,6 +502,34 @@ impl Contents {
         let (count, active) = (self.count - fixed, self.active.checked_sub(fixed));
         let from = left + s(6);
         let free = (end - from).max(s(TAB_MIN));
+        if !self.pieces.is_empty() {
+            let mut pieces: Vec<Piece> = (fixed..self.pinned).map(Piece::Tab).collect();
+            pieces.extend(self.pieces);
+            let (first, widths, more) = self.stacked(&pieces, free, dpi);
+            let (mut x, mut heads) = (from, Vec::new());
+            for (piece, w) in pieces[first..].iter().zip(&widths) {
+                let r = Rect::new(x, bar.t, x + w, bar.b);
+                match *piece {
+                    Piece::Tab(i) => tabs.push((i, r)),
+                    Piece::Head(k) => heads.push((k, r)),
+                }
+                x += w;
+            }
+            let more = more.then(|| Rect::new(x, bar.t, x + s(36), bar.b));
+            let after = more.map_or(x, |m| m.r);
+            return BarLayout {
+                name,
+                first,
+                tabs,
+                heads,
+                rest: pieces.len() - widths.len(),
+                fixed,
+                more,
+                plus: Rect::new(after, bar.t, after + s(40), bar.b),
+                menu: (menu > 0).then(|| Rect::new(after + s(40), bar.t, after + s(40) + menu, bar.b)),
+                ..BarLayout::default()
+            };
+        }
         let n = count.max(1) as i32;
         let place = |widths: &[i32]| -> Vec<Rect> {
             let mut x = from;
@@ -474,12 +578,70 @@ impl Contents {
             vertical: false,
             name,
             first,
+            rest: self.count - tabs.len(),
             tabs,
+            heads: Vec::new(),
             fixed,
             more,
             plus: Rect::new(after, bar.t, after + s(40), bar.b),
             menu: (menu > 0).then(|| Rect::new(after + s(40), bar.t, after + s(40) + menu, bar.b)),
         }
+    }
+
+    /// Widths of the tabs and of the heads shown in `free` pixels: how many are scrolled away, those that follow, and whether
+    /// some have no room. Same rules as without any stack: even tabs, then the active one wider, then as many as fit.
+    fn stacked(self, pieces: &[Piece], free: i32, dpi: u32) -> (usize, Vec<i32>, bool) {
+        let s = |v| scale(v, dpi);
+        let icons = self.size == BarSize::Icons;
+        let head = |k: usize, most: i32| self.heads.get(k).map_or(s(TAB_MIN), |w| (*w).clamp(s(TAB_MIN), s(most)));
+        let n = pieces.iter().filter(|p| matches!(p, Piece::Tab(_))).count() as i32;
+        let heads = |most| pieces.iter().map(|p| if let Piece::Head(k) = p { head(*k, most) } else { 0 }).sum::<i32>();
+        let sized = |most: i32, active: i32, other: i32| -> Vec<i32> {
+            let width = |p: &Piece| match *p {
+                Piece::Head(k) => head(k, most),
+                Piece::Tab(i) => {
+                    if i == self.active {
+                        active
+                    } else {
+                        other
+                    }
+                }
+            };
+            pieces.iter().map(width).collect()
+        };
+        for most in [HEAD.0, HEAD.1] {
+            let left = free - heads(most);
+            if icons && n * s(TAB_MIN) <= left {
+                return (0, sized(most, s(TAB_MIN), s(TAB_MIN)), false);
+            }
+            if !icons && left >= n * s(TAB_ACTIVE) {
+                let even = (left / n.max(1)).min(s(240));
+                return (0, sized(most, even, even), false);
+            }
+            if !icons && most == HEAD.1 && (n - 1) * s(TAB_MIN) + s(TAB_ACTIVE) <= left {
+                let other = if n > 1 { ((left - s(TAB_ACTIVE)) / (n - 1)).min(s(TAB_ACTIVE)) } else { 0 };
+                return (0, sized(most, s(TAB_ACTIVE), other), false);
+            }
+        }
+        let room = (free - s(36)).max(1);
+        let active = if icons { s(TAB_MIN) } else { s(TAB_ACTIVE) };
+        let all = sized(HEAD.1, active, s(TAB_MIN));
+        let fit = |from: usize| {
+            let mut used = 0;
+            let fits = |w: &&i32| {
+                used += **w;
+                used <= room
+            };
+            all[from..].iter().take_while(fits).count().max(1)
+        };
+        // As far as it scrolls: the last one is shown, and nothing empty after it.
+        let last = (0..all.len()).find(|&f| f + fit(f) >= all.len()).unwrap_or(0);
+        let first = self.first.min(last);
+        let mut widths = all[first..first + fit(first)].to_vec();
+        if let [one] = &mut widths[..] {
+            *one = (*one).min(room);
+        }
+        (first, widths, true)
     }
 
     fn column(self, bar: Rect, dpi: u32) -> BarLayout {
@@ -491,20 +653,29 @@ impl Contents {
         // The "+" button, then a handle always free to move the group.
         let free = bar.b - s(6) - s(36) - s(36) - from;
         let room = (free / row).max(1) as usize;
-        let (first, fixed, shown) = if self.count <= room {
-            (0, self.pinned, self.count)
+        let count = if self.pieces.is_empty() { self.count } else { self.pinned + self.pieces.len() };
+        let (first, fixed, shown) = if count <= room {
+            (0, self.pinned, count)
         } else {
             // One line for the button that lists them all.
             let room = ((free - s(28)) / row).max(1) as usize;
             // At least two lines scroll.
             let fixed = if self.pinned + 2 <= room { self.pinned } else { 0 };
-            let shown = room.min(self.count);
-            (self.first.min(self.count - shown), fixed, shown)
+            let shown = room.min(count);
+            (self.first.min(count - shown), fixed, shown)
         };
         let index = |k: usize| if k < fixed { k } else { k + first };
-        let tabs: Vec<(usize, Rect)> = (0..shown).map(|k| (index(k), line(from + k as i32 * row, row))).collect();
+        let (mut tabs, mut heads) = (Vec::new(), Vec::new());
+        for k in 0..shown {
+            let (i, r) = (index(k), line(from + k as i32 * row, row));
+            match i.checked_sub(self.pinned).and_then(|p| self.pieces.get(p)) {
+                Some(Piece::Head(k)) => heads.push((*k, r)),
+                Some(Piece::Tab(i)) => tabs.push((*i, r)),
+                None => tabs.push((i, r)),
+            }
+        }
         let after = from + shown as i32 * row;
-        let more = (shown < self.count).then(|| line(after, s(28)));
+        let more = (shown < count).then(|| line(after, s(28)));
         let after = more.map_or(after, |m| m.b);
         // Two buttons on one line, except in a column of icons.
         let (last, middle, split) = (line(after, s(36)), (bar.l + bar.r) / 2, bar.w() >= s(88));
@@ -515,6 +686,8 @@ impl Contents {
             name,
             first,
             tabs,
+            heads,
+            rest: count - shown,
             fixed,
             more,
             plus: if split { Rect { r: middle, ..last } } else { last },
@@ -534,8 +707,18 @@ mod tests {
 
     const SIDES: [Side; 4] = [Side::Top, Side::Bottom, Side::Left, Side::Right];
 
-    fn plain(count: usize, active: usize, first: usize, name: Option<i32>) -> Contents {
-        Contents { count, pinned: 0, active, first, name, vertical: false, size: BarSize::Normal }
+    fn plain(count: usize, active: usize, first: usize, name: Option<i32>) -> Contents<'static> {
+        Contents {
+            count,
+            pinned: 0,
+            active,
+            first,
+            name,
+            vertical: false,
+            size: BarSize::Normal,
+            pieces: &[],
+            heads: &[],
+        }
     }
     #[test]
     fn caption_keeps_tabs_and_buttons_separate() {
@@ -602,8 +785,8 @@ mod tests {
                 for x in bar.l..bar.r {
                     let y = bar.l + bar.r - 1 - x;
                     assert_eq!(a.tab_at(x, 12), b.tab_at(y, 12));
-                    assert_eq!(a.gap_at((x, 12)), b.gap_at((y, 12)));
-                    assert_eq!(a.slot_for((x, 12), &[1, 6]), b.slot_for((y, 12), &[1, 6]));
+                    assert_eq!(a.spot_at((x, 12), &[], &[]).0, b.spot_at((y, 12), &[], &[]).0);
+                    assert_eq!(a.slot_for((x, 12), &[], &[1, 6]).0, b.slot_for((y, 12), &[], &[1, 6]).0);
                 }
                 let column = Contents { vertical: true, ..content };
                 assert_eq!(column.layout(bar, dpi), column.layout_for(bar, dpi, Direction::Rtl));
@@ -727,11 +910,14 @@ mod tests {
     fn a_dropped_tab_goes_to_the_nearest_gap() {
         let l = plain(3, 0, 0, None).layout(Rect::new(0, 0, 1000, 36), 96);
         let r = rects(&l);
-        let gap = |x| l.gap_at((x, 5));
+        let gap = |x| l.spot_at((x, 5), &[], &[]).0;
         assert_eq!([gap(r[0].l), gap(r[0].r - 1), gap(r[1].l + 1), gap(999)], [0, 1, 1, 3]);
         assert_eq!((l.gap(0), l.gap(1), l.gap(3)), (r[0].l, r[1].l, r[2].r));
         let l = Contents { vertical: true, ..plain(3, 0, 0, None) }.layout(Rect::new(0, 0, 200, 600), 96);
-        assert_eq!([l.gap_at((5, 0)), l.gap_at((5, 41)), l.gap_at((5, 599))], [0, 1, 3]);
+        assert_eq!(
+            [l.spot_at((5, 0), &[], &[]).0, l.spot_at((5, 41), &[], &[]).0, l.spot_at((5, 599), &[], &[]).0],
+            [0, 1, 3]
+        );
         assert_eq!((l.gap(1), l.gap(3)), (42, 114));
     }
 
@@ -743,7 +929,7 @@ mod tests {
             let bar = Rect::new(0, 0, width, 36);
             for from in 0..count {
                 for x in (0..width).step_by(7) {
-                    let slot = |i: usize| plain(count, i, 0, None).layout(bar, 96).slot_for((x, 5), &[i]);
+                    let slot = |i: usize| plain(count, i, 0, None).layout(bar, 96).slot_for((x, 5), &[], &[i]).0;
                     let to = slot(from);
                     assert!(to < count, "{to} of {count}");
                     assert_eq!(slot(to), to, "{count} {from} {x}");
@@ -811,6 +997,82 @@ mod tests {
                 let grows = side.vertical() && size == BarSize::Icons;
                 assert_eq!(shown.out(96).thick > shown.edge(96).thick, grows, "{side:?} {size:?}");
             }
+        }
+    }
+
+    /// 1 pinned tab, a stack of 3 (1 to 3), a tab, a folded stack of 2 (5 and 6) and a tab.
+    fn two_stacks() -> Vec<Piece> {
+        use Piece::{Head, Tab};
+        vec![Head(0), Tab(1), Tab(2), Tab(3), Tab(4), Head(1), Tab(7)]
+    }
+    const RANGES: [(Range<usize>, bool); 2] = [(1..4, false), (5..7, true)];
+
+    #[test]
+    fn tabs_and_heads_never_overlap_and_all_of_them_can_be_reached() {
+        let pieces = two_stacks();
+        for (vertical, size) in
+            [(false, BarSize::Normal), (false, BarSize::Icons), (true, BarSize::Normal), (true, BarSize::Icons)]
+        {
+            for room in (180..1500).step_by(70) {
+                let bar = if vertical { Rect::new(0, 0, 200, room) } else { Rect::new(0, 0, room, 36) };
+                let c =
+                    Contents { pinned: 1, vertical, size, pieces: &pieces, heads: &[90, 300], ..plain(8, 4, 0, None) };
+                let mut seen = Vec::new();
+                for first in 0..8 {
+                    let l = Contents { first, ..c }.layout(bar, 96);
+                    let mut all: Vec<Rect> =
+                        l.tabs.iter().chain(&l.heads).map(|t| t.1).chain(l.more).chain([l.plus]).collect();
+                    all.sort_by_key(|r| (r.t, r.l));
+                    assert!(all.windows(2).all(|w| w[0].r <= w[1].l || w[0].b <= w[1].t), "{room} {first} {l:?}");
+                    assert!(all.iter().all(|r| r.w() > 0 && r.h() > 0));
+                    assert_eq!(l.tabs.len() + l.heads.len() + l.rest, 8, "{room} {first}");
+                    assert_eq!(l.rest > 0, l.more.is_some());
+                    seen.extend(l.tabs.iter().map(|t| t.0).chain(l.heads.iter().map(|h| h.0 + 100)));
+                }
+                seen.sort_unstable();
+                seen.dedup();
+                assert_eq!(seen, [0, 1, 2, 3, 4, 7, 100, 101], "{room} {vertical} {size:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_drop_goes_in_a_stack_over_it_and_out_of_it_beside() {
+        let pieces = two_stacks();
+        for dir in [Direction::Ltr, Direction::Rtl] {
+            let c = Contents { pinned: 1, pieces: &pieces, heads: &[90, 90], ..plain(8, 4, 0, None) };
+            let l = c.layout_for(Rect::new(0, 0, 1600, 36), 96, dir);
+            // A point of a place, in hundredths of it in the direction of reading.
+            let at = |r: Rect, part: i32| {
+                let x = r.w() * part / 100;
+                (if dir == Direction::Rtl { r.r - 1 - x } else { r.l + x }, 10)
+            };
+            let tab = |i: usize, part: i32| at(l.tab(i).expect("shown"), part);
+            let head = |k: usize, part: i32| at(l.heads[k].1, part);
+            let spot = |p| l.spot_at(p, &RANGES, &[]);
+            assert_eq!(spot(head(0, 10)), (1, None), "before the stack");
+            assert_eq!(spot(head(0, 60)), (1, Some(0)));
+            assert_eq!(spot(tab(1, 20)), (1, Some(0)));
+            assert_eq!(spot(tab(2, 80)), (3, Some(0)));
+            assert_eq!(spot(tab(3, 60)), (4, Some(0)), "its end");
+            assert_eq!(spot(tab(3, 90)), (4, None), "just after it");
+            assert_eq!(spot(tab(4, 20)), (4, None));
+            assert_eq!(spot(tab(4, 80)), (5, None));
+            assert_eq!(spot(head(1, 60)), (7, Some(1)), "behind those it hides");
+            assert_eq!(spot(tab(7, 20)), (7, None));
+            assert_eq!(spot(tab(7, 90)), (8, None));
+            // Dragging the tab 4, which has its own place until then.
+            let slot = |p| l.slot_for(p, &RANGES, &[4]);
+            assert_eq!(slot(tab(4, 30)), (4, Goes::Same, None));
+            assert_eq!(slot(tab(3, 60)), (4, Goes::Out, Some(0)));
+            assert_eq!(slot(tab(3, 20)), (3, Goes::Out, Some(0)));
+            assert_eq!(slot(head(1, 10)), (4, Goes::Out, None));
+            // The whole stack: over its own head, it stays where it is.
+            assert_eq!(l.slot_for(head(0, 60), &RANGES, &[1, 2, 3]), (1, Goes::Same, None));
+            assert_eq!(
+                l.gap(7),
+                if dir == Direction::Rtl { l.tab(7).expect("shown").r } else { l.tab(7).expect("shown").l }
+            );
         }
     }
 }

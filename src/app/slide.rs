@@ -134,7 +134,8 @@ impl App {
         let gr = &mut self.groups[g];
         let layout = gr.layout();
         let places: Vec<_> = held.iter().filter_map(|&w| gr.tabs.position(w)).collect();
-        let before = layout.slot_for(at, &places);
+        let (before, goes, into) = layout.slot_for(at, &gr.folds(), &places);
+        let goes = into.and_then(|k| gr.tabs.stacks().get(k)).map_or(goes, |s| Goes::In(s.id));
         let now = Instant::now();
         let axis = |(x, y)| if layout.vertical { y } else { x };
         if self.slide.is_none() && self.settings.animations && overview::windows_animates() {
@@ -155,7 +156,15 @@ impl App {
             }
             self.slide = Some(slide);
         }
-        let changed = gr.tabs.gather(held, before);
+        let was = gr.tabs.clone();
+        // From where they were at first: a stack that the tabs only pass over keeps nothing of them, and theirs is not lost.
+        if goes != Goes::Same
+            && let Some(first) = &self.order
+        {
+            gr.tabs.arrange_as(first);
+        }
+        gr.tabs.gather(held, before, goes);
+        let changed = gr.tabs != was;
         if let Some(slide) = &mut self.slide {
             if changed {
                 slide.retarget(&gr.layout(), gr.tabs.items(), now);

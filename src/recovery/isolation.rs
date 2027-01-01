@@ -23,6 +23,9 @@ pub const TEST_CLASS: &str = "TabSpaceTest";
 /// Numbers of real windows opened on purpose for a test, separated by spaces.
 pub const GUESTS: &str = "TABSPACE_TEST_WINDOWS";
 
+/// File of the folders that test windows stand for.
+pub const FOLDERS: &str = "test-folders.txt";
+
 pub fn is_test() -> bool {
     env::var_os("TABSPACE_INSTANCE").is_some()
 }
@@ -102,6 +105,15 @@ fn accepts(test: bool, class: &str, number: isize, guests: &str) -> bool {
 /// True if this instance may touch the window: always in daily use, only test windows in a test.
 pub fn may_touch(w: Win) -> bool {
     accepts(is_test(), &w.class(), w.0, &env::var(GUESTS).unwrap_or_default())
+}
+
+/// Folder that a test window stands for, written by the bench as `number path`. Only inside the state folder of the test:
+/// files are released there.
+pub fn folder_of(w: Win) -> Option<String> {
+    let dir = state_dir();
+    let text = fs::read_to_string(dir.join(FOLDERS)).ok().filter(|_| is_test() && may_touch(w))?;
+    let own = |l: &str| l.split_once(' ').filter(|l| l.0.parse() == Ok(w.0)).map(|l| l.1.to_owned());
+    text.lines().find_map(own).filter(|p| Path::new(p).starts_with(&dir) && !p.contains(".."))
 }
 
 /// True if this instance may start a program: always in daily use, only those standing next to it in a test.

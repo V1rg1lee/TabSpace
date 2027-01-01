@@ -286,12 +286,13 @@ impl App {
                 g.name
             );
             self.dump_split(i, &mut s);
+            self.dump_stacks(i, &mut s);
             for w in g.tabs.items() {
                 let v = w.visible_rect().unwrap_or_default();
                 let m = self.reg.get(*w);
                 let _ = writeln!(
                     s,
-                    "tab {} {},{},{},{} rigid={} chosen={} color={} name={}",
+                    "tab {} {},{},{},{} rigid={} chosen={} color={} stack={} name={}",
                     w.0,
                     v.l,
                     v.t,
@@ -300,6 +301,7 @@ impl App {
                     self.reg.rigid(*w),
                     self.selected.contains(*w),
                     self.tint_of(*w).map_or_else(|| "none".to_owned(), Tint::word),
+                    g.tabs.stack_of(*w).map_or(0, |s| s.id),
                     m.map_or("", |m| m.name.as_str())
                 );
             }

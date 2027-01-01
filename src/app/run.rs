@@ -8,7 +8,7 @@
 use super::*;
 use crate::model::command::{Arg, Call, GroupRef, Id, Needs, Takes};
 use crate::model::restore::Options;
-use crate::model::split::Axis;
+use crate::model::split::{Axis, Edge};
 use crate::model::switcher::Go;
 use crate::model::text;
 use crate::platform::identity;
@@ -80,6 +80,11 @@ fn word(arg: Option<&Arg>) -> Result<&str, String> {
     }
 }
 
+/// Side that the user chose.
+fn edge(arg: Option<&Arg>) -> Result<Edge, String> {
+    Edge::parse(word(arg)?).ok_or_else(|| tr!("choose.something-first").into())
+}
+
 impl Context {
     pub(super) const fn group(&self) -> Option<u32> {
         self.gid
@@ -98,6 +103,18 @@ impl App {
             gid: self.group_of(w).map(|g| self.groups[g].id),
             tab: Identity::of(w),
             chosen: self.chosen(w).into_iter().filter_map(Identity::of).collect(),
+        }
+    }
+
+    /// A stack just made by hand asks for its name.
+    pub(super) fn name_new_stack(&mut self, id: Id, ctx: &Context, ran: &Ran) {
+        if id == Id::StackTabs
+            && ran.is_ok()
+            && self.overview.is_none()
+            && let Ok(t) = self.target(ctx)
+            && let Some(id) = self.groups[t.g].tabs.stack_of(t.w).map(|s| s.id)
+        {
+            self.rename_stack(t.g, id);
         }
     }
 
@@ -147,6 +164,32 @@ impl App {
             {
                 tr!("groups.moving")
             }
+            Id::StackTabs if t.as_ref().is_some_and(|t| t.wins.iter().all(|&w| self.groups[t.g].tabs.is_pinned(w))) => {
+                tr!("stacks.pinned")
+            }
+            Id::SelectStack
+            | Id::FoldStack
+            | Id::RenameStack
+            | Id::ColorStack
+            | Id::LeaveStack
+            | Id::StackRight
+            | Id::StackLeft
+            | Id::StackToGroup
+            | Id::StackToNewGroup
+            | Id::Unstack
+            | Id::CloseStack
+                if t.as_ref().is_some_and(|t| self.groups[t.g].tabs.stack_of(t.w).is_none()) =>
+            {
+                tr!("stacks.not-in-one")
+            }
+            Id::FoldStacks | Id::UnfoldStacks if g.is_some_and(|g| self.groups[g].tabs.stacks().is_empty()) => {
+                tr!("stacks.none")
+            }
+            Id::RenameStack if self.overview.is_some() => tr!("stacks.rename-in-bar"),
+            Id::StackToGroup if g.is_some_and(alone) => tr!("groups.no-other-in-space"),
+            Id::StackToNewGroup if t.as_ref().is_some_and(|t| !self.can_split_stack(t.g, t.w)) => {
+                tr!("stacks.cannot-split")
+            }
             Id::ShowBar if g.is_some_and(|g| !self.groups[g].unfolds()) => tr!("groups.bar-not-hidden"),
             Id::Reform if self.dissolved.is_empty() => tr!("groups.none-dissolved"),
             Id::DissolveAll if self.groups.is_empty() && self.waiting.is_empty() => tr!("groups.none"),
@@ -172,15 +215,19 @@ impl App {
             | Id::RotatePanes
             | Id::NextPane
             | Id::PreviousPane
+            | Id::FocusPane
+            | Id::MovePane
             | Id::ExpandPane
                 if g.is_some_and(|g| self.groups[g].split.is_none()) =>
             {
                 panes::one()
             }
-            Id::SplitAcross | Id::SplitDown | Id::AddPane if g.is_some_and(|g| self.groups[g].tabs.len() < 2) => {
+            Id::SplitAcross | Id::SplitDown | Id::SplitPane | Id::AddPane
+                if g.is_some_and(|g| self.groups[g].tabs.len() < 2) =>
+            {
                 tr!("panes.only-one-tab")
             }
-            Id::AddPane if g.is_some_and(|g| self.candidate(g).is_none()) => tr!("panes.all-visible"),
+            Id::AddPane | Id::SplitPane if g.is_some_and(|g| self.candidate(g).is_none()) => tr!("panes.all-visible"),
             Id::HoldInputs if !self.has_inputs() => tr!("inputs.none-in-use"),
             _ => return Ok(()),
         };
@@ -280,7 +327,9 @@ impl App {
                 return None;
             }
         }
-        let ran = self.run(call, &self.context(), Source::Keys);
+        let ctx = self.context();
+        let ran = self.run(call, &ctx, Source::Keys);
+        self.name_new_stack(call.id, &ctx, &ran);
         self.after(ran)
     }
 
@@ -384,6 +433,54 @@ impl App {
                 return Ok(self.close_all(others).map_or(Outcome::Started, Outcome::Ask));
             }
 
+            // --- Stacks
+            Id::StackTabs => {
+                let t = target?;
+                self.stack_up(t.g, &t.wins);
+            }
+            Id::FoldStacks | Id::UnfoldStacks => self.fold_stacks(target?.g, call.id == Id::FoldStacks),
+            Id::LeaveStack => {
+                let t = target?;
+                self.change_stacks(t.g, |tabs| _ = tabs.take_out(&t.wins));
+            }
+            Id::SelectStack
+            | Id::FoldStack
+            | Id::RenameStack
+            | Id::ColorStack
+            | Id::StackRight
+            | Id::StackLeft
+            | Id::StackToGroup
+            | Id::StackToNewGroup
+            | Id::Unstack
+            | Id::CloseStack => {
+                let t = target?;
+                let tabs = &self.groups[t.g].tabs;
+                let Some(id) = tabs.stack_of(t.w).map(|s| s.id) else { return no(tr!("stacks.not-in-one")) };
+                let wins = tabs.members(id).to_vec();
+                match call.id {
+                    Id::SelectStack => self.select_stack(t.g, id),
+                    Id::FoldStack => self.fold_stack(t.g, id),
+                    Id::RenameStack => self.rename_stack(t.g, id),
+                    Id::ColorStack => {
+                        let tint = named(&Tint::ALL, word(arg)?);
+                        self.tint_stack(t.g, id, tint);
+                    }
+                    Id::StackRight | Id::StackLeft => {
+                        let side = self.groups[t.g].stance.side;
+                        let (left, right) = side.visual_pair(text::Direction::current(), Step::Previous, Step::Next);
+                        let step = if call.id == Id::StackRight { right } else { left };
+                        self.change_stacks(t.g, |tabs| _ = tabs.nudge_stack(id, step));
+                    }
+                    Id::StackToGroup => {
+                        let to = self.other_group(arg, t.g)?;
+                        self.transfer_all(&wins, to, usize::MAX);
+                    }
+                    Id::StackToNewGroup => self.split(&wins),
+                    Id::Unstack => self.change_stacks(t.g, |tabs| tabs.unstack(id)),
+                    _ => return Ok(self.close_all(wins).map_or(Outcome::Started, Outcome::Ask)),
+                }
+            }
+
             // --- Groups
             Id::NewGroup => self.open_picker(None, &[]),
             Id::ActivateGroup => {
@@ -457,6 +554,12 @@ impl App {
                 }
                 self.add_pane(g, Some(w))?;
             }
+            Id::SplitPane => {
+                let (t, edge) = (target?, edge(arg)?);
+                self.split_pane(t.g, edge, Some(t.w))?;
+            }
+            Id::MovePane => self.move_pane(target?.g, edge(arg)?)?,
+            Id::FocusPane => self.focus_side(target?.g, edge(arg)?)?,
             Id::RemovePane => {
                 let t = target?;
                 self.remove_pane(t.g, t.w)?;

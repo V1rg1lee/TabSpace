@@ -822,6 +822,103 @@ pub fn rules() -> Check {
     Ok(())
 }
 
+/// Conditions: a title that comes after its window, one of two programs, a stack, what the user asks for the windows that
+/// are open, and the user who always has the last word.
+pub fn rules_with_conditions() -> Check {
+    use windows_sys::Win32::UI::WindowsAndMessaging::SetWindowTextW;
+    let rename = |w: Win, title: &str| {
+        // SAFETY: a window of our own test programs, and a text that lives during the call.
+        unsafe { SetWindowTextW(w.hwnd(), win::wide(title).as_ptr()) };
+    };
+    let old = open("mail", "Invoice 1", (60, 640, 420, 300));
+    drop(Instance::start());
+    let text = "tabspace-rules 2\n\
+        [rule]\non = yes\nwhen = title like invoice *\nwhen = not program is test-notes.exe\n\
+        action = group\ngroup = Money\nstack = Invoices\n\
+        [rule]\nname = Tools\non = yes\nmatch = any\nwhen = program is test-terminal.exe\nwhen = program is test-editor.exe\n\
+        action = group\ngroup = Money\n";
+    fs::write(state_dir().join("rules.txt"), text).map_err(|e| e.to_string())?;
+    let app = Instance::again();
+    let stack = |g: &GroupView| g.stacks.iter().map(|s| (s.name.clone(), s.tabs.clone())).collect::<Vec<_>>();
+
+    // A window without its title yet is left where it is; with it, it joins the one that was there.
+    let a = arrive("mail", "Loading", (420, 200, 620, 420));
+    pause(RULED_MS);
+    ensure!(groups().is_empty(), "grouped before its title");
+    rename(a.win, "Invoice 2");
+    ensure!(until(|| group_with(a.win).is_some_and(|g| g.aligned())), "its title came, and nothing: {}", dump());
+    let g = aligned(a.win)?;
+    ensure!(g.name == "Money" && tabs(&g) == [old.win, a.win], "{g:?}");
+    ensure!(stack(&g) == [("Invoices".to_owned(), vec![old.win, a.win])], "not in the stack: {g:?}");
+    // The other rule, for two programs. Its windows go in no stack.
+    let t = arrive("terminal", "T", (700, 200, 620, 420));
+    ensure!(until(|| group_with(t.win).is_some_and(|g| g.tabs.len() == 3 && g.aligned())), "terminal: {:?}", groups());
+    let g = aligned(a.win)?;
+    ensure!(stack(&g) == [("Invoices".to_owned(), vec![old.win, a.win])], "the stack changed: {g:?}");
+    // An exception written in the condition.
+    let n = arrive("notes", "Invoice 3", (900, 420, 420, 300));
+    pause(RULED_MS);
+    ensure!(group_with(n.win).is_none(), "taken in spite of its condition");
+
+    // Out of the stack by hand, out of the group by hand: a new title changes nothing.
+    order(&format!("detach {}", a.win.0));
+    ensure!(until(|| group_with(a.win).is_none()), "not detached");
+    rename(a.win, "Invoice 4");
+    pause(3200);
+    ensure!(group_with(a.win).is_none(), "taken back against the user");
+    // A window moved by the user while its title was awaited is the business of the user.
+    let m = arrive("mail", "Loading", (1000, 120, 420, 300));
+    pause(RULED_MS);
+    drag((1200, 134), (1180, 174), 8);
+    rename(m.win, "Invoice 5");
+    pause(3200);
+    ensure!(group_with(m.win).is_none(), "taken after the user moved it");
+
+    // Asked for: what it would do is shown first, without any title in the log.
+    order("workspace rules");
+    ensure!(until(|| titled("Automatic rules")), "no page of rules");
+    press_on("Try on the open windows\u{2026}")?;
+    ensure!(until(|| titled("What the rules say")), "no preview");
+    let of = |title: &str| items().into_iter().find(|i| i.text == title).map(|i| i.detail).unwrap_or_default();
+    ensure!(of("Invoice 4").contains("You took it out"), "the one taken out: {:?}", items());
+    ensure!(of("Invoice 3").contains("No rule"), "the exception: {:?}", items());
+    ensure!(of("Invoice 5").contains("join the group") && of("T").contains("Placed by"), "{:?}", items());
+    picture("rules-try")?;
+    ensure!(group_with(m.win).is_none(), "moved by looking");
+    press_on("Apply to these windows")?;
+    ensure!(
+        until(|| group_with(m.win).is_some_and(|g| g.tabs.len() == 3 && g.aligned())),
+        "not applied: {:?}",
+        groups()
+    );
+    pause(RULED_MS);
+    ensure!(group_with(a.win).is_none() && group_with(n.win).is_none(), "too many windows were taken");
+    let kept = fs::read_to_string(state_dir().join("rules.txt")).map_err(|e| e.to_string())?;
+    let log = fs::read_to_string(state_dir().join("log.txt")).unwrap_or_default();
+    ensure!(!log.contains("Invoice") && !kept.contains("Invoice 2"), "a title was written down");
+
+    // A condition written in the manager.
+    order("workspace rules");
+    ensure!(until(|| titled("Automatic rules")), "no page of rules");
+    press_on("New rule\u{2026}")?;
+    press_on("Any application")?;
+    ensure!(items().iter().all(|i| i.text != "Save the rule"), "a rule about everything");
+    press_on("Add a condition\u{2026}")?;
+    press_on("Starts with this text")?;
+    press_on("No text yet")?;
+    write(b"INV")?;
+    picture("rules-condition")?;
+    press_on("Keep this condition")?;
+    ensure!(until(|| items().iter().any(|i| i.text.contains("starts with \u{201c}inv\u{201d}"))), "{:?}", items());
+    press_on("Never touch this application")?;
+    picture("rules-conditions")?;
+    press_on("Save the rule")?;
+    let file = || fs::read_to_string(state_dir().join("rules.txt")).unwrap_or_default();
+    ensure!(until(|| file().contains("when = title starts inv")), "not kept: {}", file());
+    drop((app, t, n, m, a));
+    Ok(())
+}
+
 /// Rules that name a Space: missing, left alone; found, used; and never against the user.
 pub fn rules_over_spaces() -> Check {
     let desks = Desktops::enter()?;

@@ -1,6 +1,7 @@
 //! Life of the groups: joining, leaving, dissolution, end of the program.
 
 use super::*;
+use crate::model::stack::Stack;
 use crate::platform::window::Identity;
 use crate::recovery::journal::Show;
 use registry::Presence;
@@ -303,6 +304,7 @@ impl App {
             canvas: None,
             drawn: None,
             editing_width: None,
+            editing_stack: None,
             frame,
             fitted: None,
             snapped: None,
@@ -393,7 +395,20 @@ impl App {
 
     /// Moves these tabs to another group, together and in order. They stay pinned if they were. One that disappears on the
     /// way changes nothing for the others.
-    pub(super) fn transfer_all(&mut self, wins: &[Win], to: u32, mut at: usize) {
+    /// A stack that comes as a whole stays one.
+    pub(super) fn transfer_all(&mut self, wins: &[Win], to: u32, at: usize) {
+        self.transfer_into(wins, to, at, None);
+    }
+
+    /// The same, into a stack of that group.
+    pub(super) fn transfer_into(&mut self, wins: &[Win], to: u32, mut at: usize, stack: Option<u32>) {
+        let packs = self.packs_of(wins, Some(to));
+        if stack.is_none()
+            && !packs.is_empty()
+            && let Some(d) = self.index(to)
+        {
+            at = self.groups[d].tabs.outside(at);
+        }
         let mut lead = None;
         for &w in wins {
             let Some(g) = self.group_of(w).filter(|&g| self.groups[g].id != to && self.index(to).is_some()) else {
@@ -424,11 +439,29 @@ impl App {
             }
             at = at.saturating_add(1);
         }
+        if let Some(d) = self.index(to) {
+            let tabs = &mut self.groups[d].tabs;
+            match stack {
+                Some(id) => tabs.enlist(wins, id),
+                // Those of a group that came as a whole are there already.
+                None => {
+                    let new = |p: &&(Stack, Vec<Win>)| p.1.iter().all(|w| tabs.stack_of(*w).is_none());
+                    let new: Vec<_> = packs.iter().filter(new).cloned().collect();
+                    tabs.repack(&new);
+                }
+            }
+            self.render(d);
+        }
         if let Some((d, lead)) = self.index(to).zip(lead) {
             self.level(d);
             self.settle_in(d, lead);
         }
         self.save_session();
+    }
+
+    /// Stacks whose tabs are all among these windows, in any group but `to`.
+    fn packs_of(&self, wins: &[Win], to: Option<u32>) -> Vec<(Stack, Vec<Win>)> {
+        self.groups.iter().filter(|g| Some(g.id) != to).flat_map(|g| g.tabs.packs(wins)).collect()
     }
 
     /// Puts these windows, tabs of other groups or not, at the end of group `to`.
@@ -488,7 +521,7 @@ impl App {
             self.save_session();
             return Some(gid);
         }
-        let mut pinned = Vec::new();
+        let (mut pinned, packs) = (Vec::new(), self.packs_of(&fit, None));
         for &w in &fit {
             if let Some(g) = self.group_of(w) {
                 pinned.extend(Some(w).filter(|&w| self.groups[g].tabs.is_pinned(w)));
@@ -502,6 +535,7 @@ impl App {
             for w in pinned {
                 self.groups[g].tabs.pin(w, true);
             }
+            self.groups[g].tabs.repack(&packs);
             self.render(g);
         }
         self.save_session();
@@ -526,12 +560,14 @@ impl App {
         let quiet = self.overview.is_some();
         let (frame, floor) = (gr.frame, gr.floor());
         let active = if quiet { gr.tabs.active() } else { old.tabs.active() };
+        let at = gr.tabs.outside(at);
         for (i, &w) in old.tabs.items().iter().enumerate() {
             gr.tabs.insert(w, at.saturating_add(i));
             if old.tabs.is_pinned(w) {
                 gr.tabs.pin(w, true);
             }
         }
+        gr.tabs.repack(&old.tabs.packs(old.tabs.items()));
         for &w in old.tabs.items() {
             if w.zoomed() {
                 self.reg.unzoom(w);

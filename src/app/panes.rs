@@ -8,7 +8,7 @@
 
 use super::*;
 use crate::model::geom::Margins;
-use crate::model::split::{Axis, MOST, Split};
+use crate::model::split::{Axis, Edge, MOST, Split, Spot};
 use crate::model::text;
 use crate::platform::carrier::{Carrier, Told};
 use crate::platform::gfx::mix;
@@ -20,8 +20,10 @@ const GAP: i32 = 8;
 const SMALLEST: i32 = 160;
 /// Movement below which a press on a separator is a click, in pixels.
 const SLACK: i32 = 2;
-/// A tab in hand is offered a pane near a side of its group: at most this part of it, and at least so many logical pixels.
+/// A tab in hand is offered a place near a side of a pane: at most this part of it, and at least so many logical pixels.
 const NEAR: (i32, i32) = (5, 36);
+/// This close to a side of the group, in logical pixels, the place offered is along the whole side and not in one pane.
+const ALONG: i32 = 40;
 /// It must stay there this long: a tab that only goes through is on its way out of the group.
 const REST_MS: u32 = 300;
 /// The windows carried together reached their last places.
@@ -62,12 +64,10 @@ pub(super) struct Grip {
     split: Split<Win>,
 }
 
-/// Side of a group where a tab of this group is held, to be shown beside the others.
+/// Place in a group where a tab of this group is held, to be shown with the others.
 #[derive(Debug)]
 pub(super) struct Zone {
-    axis: Axis,
-    /// On the left or on top, and not at the other end.
-    first: bool,
+    spot: Spot<Win>,
     since: Instant,
 }
 
@@ -76,11 +76,15 @@ impl Zone {
         self.since.elapsed() >= Duration::from_millis(REST_MS.into())
     }
     fn note(&self) -> &'static str {
-        match (self.axis, self.first) {
-            (Axis::Row, true) => tr!("panes.drop.left"),
-            (Axis::Row, false) => tr!("panes.drop.right"),
-            (Axis::Column, true) => tr!("panes.drop.top"),
-            (Axis::Column, false) => tr!("panes.drop.bottom"),
+        match self.spot {
+            Spot::Side(Edge::Left) => tr!("panes.drop.left"),
+            Spot::Side(Edge::Right) => tr!("panes.drop.right"),
+            Spot::Side(Edge::Top) => tr!("panes.drop.top"),
+            Spot::Side(Edge::Bottom) => tr!("panes.drop.bottom"),
+            Spot::Beside(_, Edge::Left) => tr!("panes.drop.left-of-pane"),
+            Spot::Beside(_, Edge::Right) => tr!("panes.drop.right-of-pane"),
+            Spot::Beside(_, Edge::Top) => tr!("panes.drop.above-pane"),
+            Spot::Beside(_, Edge::Bottom) => tr!("panes.drop.below-pane"),
         }
     }
 }
@@ -369,7 +373,7 @@ impl App {
         let frame = self.make_room(g, &mut s)?;
         let gr = &mut self.groups[g];
         if let Some(old) = &gr.split
-            && (old.len() != s.len() || old.is_grid() != s.is_grid())
+            && !old.is_like(&s)
         {
             gr.look.remember(old);
         }
@@ -450,6 +454,11 @@ impl App {
                 s.turn(axis);
                 Ok(s)
             }
+            // Lines inside lines, or a grid, stay as they are: the tab takes a part of the pane in use.
+            (Some(s), Some(w)) if !s.is_flat() => {
+                let edge = if axis == Axis::Row { Edge::Right } else { Edge::Bottom };
+                s.placed(w, Spot::Beside(active, edge)).ok_or_else(|| tr!("panes.at-most", most = MOST))
+            }
             (Some(mut s), Some(w)) => {
                 s.turn(axis);
                 let at = s.position(active).map_or(s.len(), |i| i + 1);
@@ -485,7 +494,15 @@ impl App {
 
     /// One more pane, in the direction of the others.
     pub(super) fn add_pane(&mut self, g: usize, w: Option<Win>) -> Result<(), Refused> {
-        let axis = self.groups[g].split.as_ref().map_or_else(Axis::default, Split::axis);
+        let gr = &self.groups[g];
+        let axis = match &gr.split {
+            // The longest side of the pane in use is the one to divide.
+            Some(s) if !s.is_flat() => {
+                let r = gr.slot(gr.tabs.active());
+                if r.w() >= r.h() { Axis::Row } else { Axis::Column }
+            }
+            s => s.as_ref().map_or_else(Axis::default, Split::axis),
+        };
         let Some(w) = w.or_else(|| self.candidate(g)) else {
             return Err(tr!("panes.all-visible").into());
         };
@@ -501,6 +518,54 @@ impl App {
         }
         let done = self.compose(g, s);
         self.arranged(g, done)
+    }
+
+    /// Divides the pane in use: a tab takes the half of it on this side. `w` if it is hidden, else the last tab used that
+    /// is.
+    pub(super) fn split_pane(&mut self, g: usize, edge: Edge, w: Option<Win>) -> Result<(), Refused> {
+        let gr = &self.groups[g];
+        let active = gr.tabs.active();
+        let Some(w) = w.filter(|&w| !gr.shows(w)).or_else(|| self.candidate(g)) else {
+            return Err(tr!("panes.all-visible").into());
+        };
+        let made = match &gr.split {
+            None => Split::new(edge.axis(), &if edge.is_first() { [w, active] } else { [active, w] }),
+            // Behind an expanded pane, a tab has its place already.
+            Some(s) if s.holds(w) => s.clone().placed(w, Spot::Beside(active, edge)),
+            Some(s) => s.placed(w, Spot::Beside(active, edge)),
+        };
+        let done = made.ok_or_else(|| tr!("panes.at-most", most = MOST)).and_then(|s| self.compose(g, s));
+        self.arranged(g, done)
+    }
+
+    /// The pane in use changes places with the one on this side of it. Without one, it goes along that side of the group.
+    pub(super) fn move_pane(&mut self, g: usize, edge: Edge) -> Result<(), Refused> {
+        let gr = &self.groups[g];
+        let old = gr.shown().into_iter().map(|w| (w, gr.slot(w))).collect();
+        self.alter(g, |s, active| {
+            if s.is_expanded() {
+                return false;
+            }
+            if let Some(o) = s.towards(active, edge) {
+                return s.swap(active, o);
+            }
+            let Some(moved) = s.placed(active, Spot::Side(edge)).filter(|moved| moved != s) else { return false };
+            *s = moved;
+            true
+        })?;
+        self.animate_swap(g, old);
+        Ok(())
+    }
+
+    /// Gives the keyboard to the pane on this side of the one in use.
+    pub(super) fn focus_side(&mut self, g: usize, edge: Edge) -> Result<(), Refused> {
+        let gr = &self.groups[g];
+        let Some(s) = &gr.split else { return Err(one().into()) };
+        let Some(next) = s.towards(gr.tabs.active(), edge).filter(|_| !s.is_expanded()) else {
+            return Err(tr!("panes.none-there").into());
+        };
+        self.select(g, next);
+        Ok(())
     }
 
     /// The tab of a pane goes back among the hidden ones. With two panes, the other one takes the whole group.
@@ -626,8 +691,8 @@ impl App {
 
     // --- A tab dropped inside its group -----------------------------------------------------------
 
-    /// Side of group `g` near the pointer, if nothing else covers it there.
-    fn side_at(&self, g: usize, at: (i32, i32)) -> Option<(Axis, bool)> {
+    /// Place near the pointer for tab `w` of group `g`, if nothing else covers the group there.
+    fn spot_at(&self, g: usize, w: Win, at: (i32, i32)) -> Option<Spot<Win>> {
         let (gr, (x, y)) = (&self.groups[g], at);
         if gr.tabs.len() < 2 || !gr.frame.contains(x, y) {
             return None;
@@ -635,51 +700,49 @@ impl App {
         let shown = self.dock.as_ref().map(dock::Preview::win);
         let own = |&w: &Win| self.group_of(w) == Some(g) || gr.dividers.iter().any(|d| d.win == w);
         win::top_at(x, y, shown.as_slice()).filter(own)?;
-        let (f, least) = (gr.frame, scale(NEAR.1, gr.monitor().dpi));
-        let near = |d: i32, size: i32| Some(d).filter(|&d| d < (size / NEAR.0).max(least));
-        [
-            (near(x - f.l, f.w()), (Axis::Row, true)),
-            (near(f.r - x, f.w()), (Axis::Row, false)),
-            (near(y - f.t, f.h()), (Axis::Column, true)),
-            (near(f.b - y, f.h()), (Axis::Column, false)),
-        ]
-        .into_iter()
-        .filter_map(|(d, side)| Some((d?, side)))
-        .min_by_key(|s| s.0)
-        .map(|s| s.1)
+        let dpi = gr.monitor().dpi;
+        // Nearest side, if it is near enough: a part of the length across it, or a distance.
+        let near = |r: Rect, most: &dyn Fn(i32) -> i32| {
+            let one = |e: Edge| {
+                let d = e.distance(r, at);
+                (d < most(e.axis().along((r.w(), r.h())))).then_some((d, e))
+            };
+            Edge::ALL.into_iter().filter_map(one).min_by_key(|s| s.0).map(|s| s.1)
+        };
+        let part = |size: i32| (size / NEAR.0).max(scale(NEAR.1, dpi));
+        let Some(s) = self.parted.as_ref().filter(|s| !s.is_expanded()) else {
+            return near(gr.frame, &part).map(Spot::Side);
+        };
+        if let Some(e) = near(gr.frame, &|_| scale(ALONG, dpi)) {
+            return Some(Spot::Side(e));
+        }
+        let (of, r) = s.places(gr.frame, gr.gap()).into_iter().find(|p| p.1.contains(x, y))?;
+        near(r, &part).filter(|_| of != w).map(|e| Spot::Beside(of, e))
     }
 
-    /// Layout with `w` at this end. It starts from the one of the moment when the button was pressed: the press alone may
+    /// Layout with `w` at this place. It starts from the one of the moment when the button was pressed: the press alone may
     /// have given a pane to `w`, in the place of another tab.
-    fn layout_with(&self, g: usize, w: Win, axis: Axis, first: bool) -> Option<Split<Win>> {
+    fn layout_with(&self, g: usize, w: Win, spot: Spot<Win>) -> Option<Split<Win>> {
         let gr = &self.groups[g];
         let there = |w: Win| gr.tabs.position(w).is_some().then_some(w);
-        let Some(mut s) = self.parted.as_ref().and_then(|s| s.map(there)) else {
-            let active = gr.tabs.active();
-            let other = if active == w { self.candidate(g)? } else { active };
-            return Split::new(axis, &if first { [w, other] } else { [other, w] }).map(|s| gr.look.recall(s));
-        };
-        s.expand(false);
-        s.turn(axis);
-        if s.holds(w) {
-            let others = s.panes().filter(|&p| p != w);
-            let all: Vec<Win> =
-                if first { std::iter::once(w).chain(others).collect() } else { others.chain([w]).collect() };
-            return if s.panes().eq(all.iter().copied()) { Some(s) } else { Split::new(axis, &all) };
+        if let Some(s) = self.parted.as_ref().and_then(|s| s.map(there)) {
+            return s.placed(w, spot);
         }
-        s.add(w, if first { 0 } else { s.len() }).then_some(s)
+        let active = gr.tabs.active();
+        let other = if active == w { self.candidate(g)? } else { active };
+        let (Spot::Side(e) | Spot::Beside(_, e)) = spot;
+        Split::new(e.axis(), &if e.is_first() { [w, other] } else { [other, w] }).map(|s| gr.look.recall(s))
     }
 
     /// Follows the tab in hand over its own group. Gives what a release would do, once it is offered.
     pub(super) fn aim_zone(&mut self, g: usize, w: Win, at: (i32, i32)) -> Option<&'static str> {
-        let found =
-            self.side_at(g, at).and_then(|(axis, first)| Some((axis, first, self.layout_with(g, w, axis, first)?)));
-        let Some((axis, first, s)) = found else {
-            self.zone = None;
+        let found = self.spot_at(g, w, at).and_then(|spot| Some((spot, self.layout_with(g, w, spot)?)));
+        let Some((spot, s)) = found else {
+            self.leave_zone(g);
             return None;
         };
-        if self.zone.as_ref().is_none_or(|z| (z.axis, z.first) != (axis, first)) {
-            self.zone = Some(Zone { axis, first, since: Instant::now() });
+        if self.zone.as_ref().is_none_or(|z| z.spot != spot) {
+            self.zone = Some(Zone { spot, since: Instant::now() });
             // A little more than the time asked for: a timer may come early.
             self.arm_shared(Shared::Zone, REST_MS + 20);
         }
@@ -704,7 +767,7 @@ impl App {
 
     pub(super) fn drop_in_zone(&mut self, gid: u32, w: Win, zone: Option<Zone>) {
         let Some((g, z)) = self.index(gid).zip(zone) else { return };
-        let Some(s) = self.layout_with(g, w, z.axis, z.first) else { return };
+        let Some(s) = self.layout_with(g, w, z.spot) else { return };
         let done = self.compose(g, s);
         if let Err(why) = self.arranged(g, done) {
             self.say(&why);
@@ -867,12 +930,16 @@ impl App {
     pub(super) fn pane_command(&mut self, verb: &str, w: Win, words: &[&str]) {
         let Some(g) = self.group_of(w) else { return };
         let axis = words.first().and_then(|a| Axis::parse(a));
+        let edge = words.first().and_then(|a| Edge::parse(a)).unwrap_or(Edge::Right);
         let done = match verb {
             "show" => self.show_beside(g, axis.unwrap_or_default(), Some(w)),
             "add" => self.add_pane(g, Some(w)),
             "remove" => self.remove_pane(g, w),
             "close" => self.close_split(g),
             "swap" => self.swap_panes(g),
+            "split" => self.split_pane(g, edge, Some(w)),
+            "move" => self.move_pane(g, edge),
+            "focus" => self.focus_side(g, edge),
             "equalize" => self.equalize(g),
             "rotate" => self.rotate(g),
             "expand" => self.expand_pane(g, true),
@@ -912,6 +979,9 @@ impl App {
         let at = s.position(self.groups[g].tabs.active()).map_or(0, |i| i + 1);
         if s.is_grid() {
             return Some(ui_tr!("panes.spoken.grid", place = at));
+        }
+        if !s.is_flat() {
+            return Some(ui_tr!("panes.spoken.mixed", count = s.len(), place = at));
         }
         Some(match s.axis() {
             Axis::Row => ui_tr!("panes.spoken.row", count = s.len(), place = at),

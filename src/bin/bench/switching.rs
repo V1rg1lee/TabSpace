@@ -275,7 +275,9 @@ pub fn groups_in_order() -> Check {
     if !until(|| groups().len() == 2) {
         return Err(format!("not merged: {:?}", groups().len()));
     }
-    // The merged group may have come to the front.
+    // The merged group comes to the front. Its bar would otherwise slip under the pointer between the aim and the click.
+    ensure!(until(|| all[..4].iter().any(|w| w.win == win::foreground())), "merged, but behind: {}", front());
+    pause(150);
     go(4)?;
     commanding::asks(&["groups", "last-used"])?;
     ensure!(until(|| all[..4].iter().any(|w| w.win == win::foreground())), "after a merge: {}", front());

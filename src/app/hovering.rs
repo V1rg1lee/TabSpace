@@ -1,12 +1,14 @@
 //! Something carried by another program, such as a file, rests on a tab: its window comes up, so that the user can go
-//! on and release it there.
+//! on and release it there. On the tab of a folder it can be released at once, and Windows files it: see
+//! [`crate::platform::filing`].
 //!
-//! The bar never accepts anything, and never knows what is carried. The keyboard stays with the program in use, which
-//! is in the middle of its own gesture.
+//! The bar accepts nothing else, and never knows what is carried. The keyboard stays with the program in use, which is in
+//! the middle of its own gesture.
 
 use super::*;
 use crate::model::settings::CloseButton;
-use crate::platform::dropping::{self, Carried};
+use crate::platform::dropping::{self, COPIED, Carried, MOVED};
+use crate::platform::filing;
 
 /// Time spent on a tab before it opens. Longer than for the pointer alone: the way to another place may cross a bar.
 const REST_MS: u32 = 400;
@@ -38,9 +40,10 @@ pub(super) fn end_bar(bar: Win) {
 
 impl App {
     pub(super) fn on_carried(&mut self, c: Carried) {
-        let Carried::Over(x, y) = c else {
-            self.aim_at(None);
-            return;
+        let (x, y) = match c {
+            Carried::Over(x, y) => (x, y),
+            Carried::Offered => return self.say_offer(),
+            Carried::Left | Carried::Dropped(..) => return self.aim_at(None),
         };
         // Windows only speaks for our bars. Of several there, the one that the others do not cover.
         let on = |gr: &&Group| gr.bar_shown && gr.bar.rect().is_some_and(|r| r.contains(x, y));
@@ -58,6 +61,25 @@ impl App {
             _ => None,
         };
         self.aim_at(aim);
+        // A window that does not answer may still be dropped on later, in its own way.
+        if let Some(w) = aim.and_then(|a| a.1).filter(|w| self.settings.file_drops && filing::shows_folder(*w)) {
+            dropping::on_folder(w);
+        }
+    }
+
+    /// What a release on this tab would do, and where: nothing is copied or moved without having been said.
+    fn say_offer(&mut self) {
+        let Some(offer) = dropping::offer() else {
+            self.hint = None;
+            return;
+        };
+        let folder = bidi::name(&offer.folder);
+        let text = match offer.effect {
+            MOVED => tr!("drop.move", folder = folder),
+            COPIED => tr!("drop.copy", folder = folder),
+            _ => tr!("drop.other", folder = folder),
+        };
+        self.say(&text);
     }
 
     fn aim_at(&mut self, aim: Option<Aim>) {

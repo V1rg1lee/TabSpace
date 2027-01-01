@@ -5,6 +5,7 @@
 //! running instance (`group`, `select`, `detach`, `space`, `next`, `prev`, `dump`, `quit`).
 
 use std::{env, ptr};
+use tabspace::platform::filing;
 use tabspace::platform::window::{self as win, Handle, wide};
 use tabspace::recovery::isolation;
 use tabspace::recovery::journal::instance_name;
@@ -65,6 +66,7 @@ fn main() {
     match args.iter().map(String::as_str).collect::<Vec<_>>().as_slice() {
         [app::guard::START, pid] => std::process::exit(app::guard::start(pid) as i32),
         [app::guard::ARG, pid] => watch(pid.parse().unwrap_or(0)),
+        [filing::ARG] => std::process::exit(i32::from(!filing::serve())),
         [Helper::ARG, ..] => std::process::exit(i32::from(!spaces::serve(&args[1..]))),
         // While running, TabSpace returns the windows itself when it stops.
         ["restore"] if send("quit") => {}

@@ -253,7 +253,10 @@ impl App {
     fn described(&self, w: Win) -> Option<Program> {
         let mut app = identity::describe(w)?;
         app.marks = self.reg.get(w)?.marks();
-        app.marks.pinned = self.group_of(w).is_some_and(|g| self.groups[g].tabs.is_pinned(w));
+        if let Some(g) = self.group_of(w) {
+            app.marks.pinned = self.groups[g].tabs.is_pinned(w);
+            app.marks.stack = self.groups[g].tabs.stack_of(w).map(|s| s.id);
+        }
         Some(app)
     }
 
@@ -272,6 +275,7 @@ impl App {
             maximized: g.maximized.is_some(),
             active,
             split,
+            stacks: g.tabs.stacks().to_vec(),
             apps,
         })
     }
@@ -302,6 +306,7 @@ impl App {
             maximized: w.zoomed(),
             active: 0,
             split: None,
+            stacks: Vec::new(),
             apps: vec![identity::describe(w)?],
         })
     }

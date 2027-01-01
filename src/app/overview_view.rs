@@ -524,7 +524,20 @@ impl Overview {
                 self.draw_stand_in(c, v, th, reg, &card.tabs[t], stage);
                 wanted.push((card.tabs[t].win, stage));
             }
-            for (t, chip) in v.chips(self, i, r) {
+            let chips = v.chips(self, i, r);
+            // The tabs of a stack share a ground of its color.
+            for run in chips.chunk_by(|a, b| {
+                let of = |t: usize| card.tabs[t].stack.as_ref().map(|s| s.id);
+                of(a.0).is_some() && of(a.0) == of(b.0)
+            }) {
+                let Some(stack) = &card.tabs[run[0].0].stack else { continue };
+                let ground = run.iter().fold(run[0].1, |a, b| a.with(b.1));
+                let n = s(3);
+                let ground = Rect::new(ground.l - n, ground.t - n, ground.r + n, ground.b + n);
+                let ink = stack.tint.map_or(th.dim, |t| t.rgb(th.is_dark()));
+                c.fill(ground, s(6), s(6), mix(th.hover, ink, 45));
+            }
+            for (t, chip) in chips {
                 let tab = &card.tabs[t];
                 if self.chosen.contains(&tab.win) {
                     let n = s(2);
@@ -662,8 +675,11 @@ impl Overview {
                         s(24),
                     );
                     let card = &self.spaces[k].cards[card];
-                    let group =
+                    let mut group =
                         if card.gid.is_some() { format!("{} \u{b7} ", bidi::name(&card.name)) } else { String::new() };
+                    if let Some(s) = &t.stack {
+                        group = format!("{group}{} \u{b7} ", s.name);
+                    }
                     (
                         format!("{} \u{2014} {}", bidi::name(&t.app), bidi::name(t.called())),
                         format!("{group}{}", bidi::name(&self.spaces[k].name)),

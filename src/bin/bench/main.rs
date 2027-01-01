@@ -16,6 +16,7 @@ use std::{env, fs, mem};
 use tabspace::model::bar::{BarLayout, Contents, Side, Stance};
 use tabspace::model::geom::{Rect, scale};
 use tabspace::model::look::{HIDINGS, SIDES, SIZES, named};
+use tabspace::model::tabs::Piece;
 use tabspace::platform::window::{self as win, Monitor, Win, ZOrder};
 use tabspace::recovery::isolation;
 use tabspace::recovery::journal::{Entry, Journal, Show, journal_path, state_dir};
@@ -68,6 +69,7 @@ mod compare;
 mod demo;
 mod dragging;
 mod experience;
+mod filing;
 mod film;
 mod hiding;
 mod language;
@@ -79,6 +81,7 @@ mod screens;
 mod shortcuts;
 mod spaces;
 mod splitting;
+mod stacking;
 mod switching;
 mod tabs;
 mod taskbars;
@@ -446,6 +449,9 @@ struct GroupView {
     chosen: Vec<Win>,
     /// Names given to the tabs, and their colors.
     marks: Vec<(String, String)>,
+    stacks: Vec<stacking::StackView>,
+    /// What the bar shows, if it has stacks.
+    pieces: Vec<Piece>,
     split: Option<splitting::SplitView>,
 }
 
@@ -496,7 +502,20 @@ fn groups() -> Vec<GroupView> {
                 top: get("top=") == "true",
                 chosen: Vec::new(),
                 marks: Vec::new(),
+                stacks: Vec::new(),
+                pieces: Vec::new(),
                 split: None,
+            });
+        } else if let (Some(rest), Some(g)) = (l.strip_prefix("pieces "), out.last_mut()) {
+            g.pieces = rest.split(',').filter_map(stacking::piece).collect();
+        } else if let (Some(rest), Some(g)) = (l.strip_prefix("stack "), out.last_mut()) {
+            g.stacks.push(stacking::StackView {
+                id: rest.split(' ').next().and_then(|n| n.parse().ok()).unwrap_or(0),
+                folded: get("folded=") == "true",
+                color: get("color="),
+                width: get("width=").parse().unwrap_or(0),
+                name: l.split_once(" name=").map_or("", |(_, n)| n).to_owned(),
+                tabs: Vec::new(),
             });
         } else if let (true, Some(g)) = (l.starts_with("split "), out.last_mut()) {
             g.split = splitting::SplitView::read(l);
@@ -509,6 +528,10 @@ fn groups() -> Vec<GroupView> {
                 }
                 let name = l.split_once(" name=").map_or("", |(_, n)| n).to_owned();
                 g.marks.push((name, get("color=")));
+                let id = get("stack=").parse().unwrap_or(0);
+                if let Some(s) = g.stacks.iter_mut().find(|s| s.id == id) {
+                    s.tabs.push(Win(h));
+                }
             }
         }
     }
@@ -523,6 +546,7 @@ fn grip_point(strip: Rect, layout: &BarLayout) -> Option<(i32, i32)> {
     let mut occupied: Vec<_> = layout
         .tabs
         .iter()
+        .chain(&layout.heads)
         .map(|t| t.1)
         .chain(layout.caption.iter().map(|c| c.1))
         .chain(layout.name)
@@ -558,6 +582,7 @@ impl GroupView {
     }
     /// Places in the bar, on screen.
     fn layout(&self) -> BarLayout {
+        let heads: Vec<i32> = self.stacks.iter().map(|s| s.width).collect();
         let contents = Contents {
             count: self.tabs.len(),
             pinned: self.pinned,
@@ -566,6 +591,8 @@ impl GroupView {
             name: (self.name_width > 0).then_some(self.name_width),
             vertical: self.stance.side.vertical(),
             size: self.stance.shown(self.out),
+            pieces: &self.pieces,
+            heads: &heads,
         };
         use tabspace::model::text::Direction;
         let dir = if self.rtl { Direction::Rtl } else { Direction::Ltr };
@@ -705,7 +732,12 @@ struct Set {
 }
 
 fn trio() -> Result<Set, String> {
-    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    trio_in((150, 220, 800, 520))
+}
+
+/// The same with this frame.
+fn trio_in(frame: (i32, i32, i32, i32)) -> Result<Set, String> {
+    let a = TestWindow::new("Alpha", frame, &[]);
     let b = TestWindow::new("Beta", (420, 300, 620, 420), &["own-title"]);
     let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
     let app = Instance::start();
@@ -1699,6 +1731,8 @@ fn main() {
         ("hide", experience::hiding),
         ("on-top", experience::on_top),
         ("file-drag", experience::file_drag),
+        ("folder-tabs", filing::folder_tabs),
+        ("folder-many", filing::folder_many),
         ("startup", experience::startup),
         ("tabs-measure", experience::measured),
         ("workspace-save", workspaces::save),
@@ -1716,6 +1750,7 @@ fn main() {
         ("rules", workspaces::rules),
         ("rules-spaces", workspaces::rules_over_spaces),
         ("rules-manager", workspaces::rules_managed),
+        ("rules-conditions", workspaces::rules_with_conditions),
         ("split-grid", splitting::grid),
         ("split", splitting::two_panes),
         ("split-separator", splitting::separator),
@@ -1730,6 +1765,12 @@ fn main() {
         ("split-merge", splitting::merged),
         ("split-dialog", splitting::dialog),
         ("split-drop", splitting::dropped),
+        ("split-nested", splitting::nested),
+        ("split-nested-back", splitting::nested_back),
+        ("stacks", stacking::stacks),
+        ("stacks-back", stacking::back),
+        ("stacks-split", stacking::with_panes),
+        ("together", stacking::together),
         ("split-screens", splitting::across_screens),
         ("split-crash", splitting::crash),
         ("split-space-crash", splitting::space_crash),
@@ -1854,8 +1895,18 @@ mod bar_targets {
                                     (520, 36)
                                 };
                                 let strip = Rect::new(-1520, -340, -1520 + scale(w, dpi), -340 + scale(h, dpi));
-                                let layout = Contents { count, name, vertical, size, pinned: 1, active: 1, first: 0 }
-                                    .group_layout_for(strip, dpi, close, dir);
+                                let layout = Contents {
+                                    count,
+                                    name,
+                                    vertical,
+                                    size,
+                                    pinned: 1,
+                                    active: 1,
+                                    first: 0,
+                                    pieces: &[],
+                                    heads: &[],
+                                }
+                                .group_layout_for(strip, dpi, close, dir);
                                 let (x, y) = grip_point(strip, &layout).expect("reserved handle");
                                 assert!(strip.contains(x, y));
                                 assert!(layout.tab_at(x, y).is_none());
@@ -1883,6 +1934,8 @@ mod bar_targets {
                     pinned: 0,
                     active: 2,
                     first: 0,
+                    pieces: &[],
+                    heads: &[],
                 };
                 let strip = Rect::new(0, 0, 520, scale(36, dpi));
                 for i in [1, 2, 1] {

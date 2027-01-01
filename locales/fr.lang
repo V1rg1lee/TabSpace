@@ -161,6 +161,8 @@ menu.split.across = Côte à côte
 menu.split.across-with = Côte à côte avec
 # Show one tab at a time
 menu.split.close = Afficher un seul onglet à la fois
+# Divide the pane in use
+menu.split.divide = Diviser le volet actif
 # One above the other
 menu.split.down = L’un au-dessus de l’autre
 # Same size for all
@@ -185,6 +187,38 @@ menu.split.these-down[one] = Afficher {n} onglet au-dessus des autres
 menu.split.these-down[other] = Afficher ces {n} onglets les uns au-dessus des autres
 # With {tab}:
 menu.split.with = Avec {tab} :
+# Stack of tabs
+menu.stack = Pile d’onglets
+# New stack with this tab
+menu.stack.new[one] = Nouvelle pile avec {n} onglet
+# New stack with these {n} tabs
+menu.stack.new[other] = Nouvelle pile avec ces {n} onglets
+# Put into “{stack}”
+menu.stack.into = Mettre dans « {stack} »
+# Take out of its stack
+menu.stack.leave[one] = Sortir de sa pile
+# Take out of their stack
+menu.stack.leave[other] = Sortir de leur pile
+# The whole stack “{stack}”
+menu.stack.this = Toute la pile « {stack} »
+# Fold this stack
+menu.stack.fold = Replier cette pile
+# Unfold this stack
+menu.stack.unfold = Déplier cette pile
+# Name this stack…
+menu.stack.name = Nommer cette pile…
+# Rename this stack…
+menu.stack.rename = Renommer cette pile…
+# Select its tabs
+menu.stack.select = Sélectionner ses onglets
+# Move this stack to
+menu.stack.move = Déplacer cette pile vers
+# Undo this stack, keep its tabs
+menu.stack.undo = Défaire cette pile, garder ses onglets
+# Close its window
+menu.stack.close[one] = Fermer {n} fenêtre
+# Close its {n} windows
+menu.stack.close[other] = Fermer ses {n} fenêtres
 # Start with Windows
 menu.startup = Démarrer avec Windows
 # Start with Windows: turned off in the settings of Windows
@@ -423,6 +457,90 @@ command.tabs.close-others.title = Fermer les autres onglets
 command.tabs.close-others.about = Demande la fermeture des autres fenêtres du groupe, sauf celles des onglets épinglés.
 # exit only
 command.tabs.close-others.words = quitter seul
+# Make a stack of tabs
+command.stacks.create.title = Faire une pile d’onglets
+# Puts the chosen tabs, or the one in use, under one name in the tab bar.
+command.stacks.create.about = Réunit les onglets sélectionnés, ou l’onglet actif, sous un seul nom dans la barre d’onglets.
+# stack bundle collect collapse
+command.stacks.create.words = pile empiler réunir regrouper replier
+# Select the tabs of the stack
+command.stacks.select.title = Sélectionner les onglets de la pile
+# Chooses every tab of this stack, for the commands that work on several.
+command.stacks.select.about = Sélectionne tous les onglets de cette pile, pour les commandes qui agissent sur plusieurs.
+# stack choose all
+command.stacks.select.words = pile choisir tout
+# Fold or unfold the stack
+command.stacks.toggle-folded.title = Replier ou déplier la pile
+# A folded stack shows only its name, and its tabs that are on the screen.
+command.stacks.toggle-folded.about = Une pile repliée ne montre que son nom, et ses onglets visibles à l’écran.
+# stack collapse expand hide
+command.stacks.toggle-folded.words = pile réduire développer masquer
+# Fold every stack
+command.stacks.fold-all.title = Replier toutes les piles
+# Folds all the stacks of this group.
+command.stacks.fold-all.about = Replie toutes les piles de ce groupe.
+# stacks collapse
+command.stacks.fold-all.words = piles réduire
+# Unfold every stack
+command.stacks.unfold-all.title = Déplier toutes les piles
+# Shows all the tabs of this group.
+command.stacks.unfold-all.about = Montre tous les onglets de ce groupe.
+# stacks expand
+command.stacks.unfold-all.words = piles développer
+# Rename the stack
+command.stacks.rename.title = Renommer la pile
+# Types its name in the tab bar.
+command.stacks.rename.about = Son nom se tape dans la barre d’onglets.
+# stack name title
+command.stacks.rename.words = pile nom titre
+# Color the stack
+command.stacks.color.title = Colorer la pile
+# Gives a color to this stack.
+command.stacks.color.about = Donne une couleur à cette pile.
+# stack tint
+command.stacks.color.words = pile teinte couleur
+# Take the tab out of its stack
+command.stacks.remove-tab.title = Sortir l’onglet de sa pile
+# It stays in the group, beside the stack.
+command.stacks.remove-tab.about = Il reste dans le groupe, à côté de la pile.
+# stack leave remove
+command.stacks.remove-tab.words = pile quitter retirer
+# Move the stack right
+command.stacks.move-right.title = Déplacer la pile vers la droite
+# Takes the whole stack past what is beside it.
+command.stacks.move-right.about = Fait passer toute la pile de l’autre côté de sa voisine.
+# stack order down
+command.stacks.move-right.words = pile ordre bas
+# Move the stack left
+command.stacks.move-left.title = Déplacer la pile vers la gauche
+# Takes the whole stack past what is beside it.
+command.stacks.move-left.about = Fait passer toute la pile de l’autre côté de sa voisine.
+# stack order up
+command.stacks.move-left.words = pile ordre haut
+# Move the stack to another group
+command.stacks.move-to-group.title = Déplacer la pile vers un autre groupe
+# It keeps its name, its color and the order of its tabs.
+command.stacks.move-to-group.about = Elle garde son nom, sa couleur et l’ordre de ses onglets.
+# stack send
+command.stacks.move-to-group.words = pile envoyer
+# New group with the stack
+command.stacks.new-group.title = Nouveau groupe avec la pile
+# Takes the stack out of this group, with all its tabs.
+command.stacks.new-group.about = Sort la pile de ce groupe, avec tous ses onglets.
+# stack split extract
+command.stacks.new-group.words = pile séparer extraire
+# Undo the stack
+command.stacks.dissolve.title = Défaire la pile
+# Its tabs stay in the group.
+command.stacks.dissolve.about = Ses onglets restent dans le groupe.
+# stack ungroup remove
+command.stacks.dissolve.words = pile dégrouper retirer
+# Close the windows of the stack
+command.stacks.close.title = Fermer les fenêtres de la pile
+# Each application is asked as by its own close button.
+command.stacks.close.about = Chaque application reçoit la même demande que par son bouton de fermeture.
+# stack quit
+command.stacks.close.words = pile quitter
 # New group
 command.groups.new.title = Nouveau groupe
 # Opens the list of the windows that can be put together.
@@ -561,6 +679,24 @@ command.layout.close-split.title = Afficher un seul onglet à la fois
 command.layout.close-split.about = Ferme la vue fractionnée. Tous les onglets restent dans le groupe.
 # split view pane end single unsplit
 command.layout.close-split.words = vue fractionnée volet quitter unique
+# Divide the pane in use
+command.layout.split-pane.title = Diviser le volet actif
+# The last tab used that is hidden takes the half of it on this side.
+command.layout.split-pane.about = Le dernier onglet utilisé parmi ceux qui sont masqués en prend la moitié, de ce côté.
+# split view nested inside half tile
+command.layout.split-pane.words = vue fractionnée imbriquée dans moitié mosaïque
+# Go to the pane on a side
+command.layout.focus-pane.title = Aller au volet d’un côté
+# Gives the keyboard to the nearest visible tab in this direction.
+command.layout.focus-pane.about = Donne le clavier à l’onglet visible le plus proche dans cette direction.
+# split view direction switch
+command.layout.focus-pane.words = vue fractionnée direction changer
+# Move the pane in use
+command.layout.move-pane.title = Déplacer le volet actif
+# It changes places with its neighbour on this side, or goes along that side of the group.
+command.layout.move-pane.about = Il échange sa place avec son voisin de ce côté, ou se met le long de ce côté du groupe.
+# split view swap direction arrange
+command.layout.move-pane.words = vue fractionnée échanger direction disposer
 # Swap the panes
 command.layout.swap-panes.title = Permuter les volets
 # The pane in use changes places with the next one.
@@ -1307,6 +1443,24 @@ tabs.spoken.chosen[one] = {n} sélectionné
 tabs.spoken.chosen[other] = {n} sélectionnés
 # pinned
 tabs.spoken.pinned = épinglé
+# in the stack {stack}
+stacks.spoken = dans la pile {stack}
+# in the folded stack {stack}
+stacks.spoken.folded = dans la pile repliée {stack}
+# Stack of {n} tab
+stacks.of[one] = Pile de {n} onglet
+# Stack of {n} tabs
+stacks.of[other] = Pile de {n} onglets
+# This group has no stack.
+stacks.none = Ce groupe n’a pas de pile.
+# This tab is in no stack.
+stacks.not-in-one = Cet onglet n’est dans aucune pile.
+# A pinned tab cannot be in a stack.
+stacks.pinned = Un onglet épinglé ne peut pas être dans une pile.
+# A new group needs at least two tabs, and must leave some here.
+stacks.cannot-split = Un nouveau groupe demande au moins deux onglets, et doit en laisser ici.
+# Close Mission Control first: a stack is named in the tab bar.
+stacks.rename-in-bar = Fermez d’abord Mission Control : une pile se nomme dans la barre d’onglets.
 
 # Groups of tabs.
 # The group is already there.
@@ -1315,6 +1469,10 @@ groups.already-there = Le groupe s’y trouve déjà.
 groups.applications-and-more = {applications} et {count} de plus
 # The tabs of this group do not hide.
 groups.bar-not-hidden = Les onglets de ce groupe ne se masquent pas.
+# Release files on the tab of a folder
+groups.folder-drops = Déposer des fichiers sur l’onglet d’un dossier
+# Windows copies or moves them into the folder that this File Explorer window shows, and asks its usual questions. What will happen is written on the screen before you let go.
+groups.folder-drops.about = Windows les copie ou les déplace dans le dossier que montre cette fenêtre de l’Explorateur de fichiers, et pose ses questions habituelles. Ce qui va se passer s’affiche à l’écran avant que vous relâchiez.
 # This group is gone.
 groups.gone = Ce groupe n’existe plus.
 # This group is still moving.
@@ -1381,14 +1539,22 @@ panes.at-most = Un groupe affiche au maximum {most} onglets.
 panes.between = Un groupe affiche de 2 à {most} onglets à la fois.
 # The group is busy: try again in a moment.
 panes.busy = Le groupe est occupé. Réessayez dans un instant.
-# Show at the bottom
-panes.drop.bottom = Afficher en bas
-# Show on the left
-panes.drop.left = Afficher à gauche
-# Show on the right
-panes.drop.right = Afficher à droite
-# Show on top
-panes.drop.top = Afficher en haut
+# Show above this pane
+panes.drop.above-pane = Afficher au-dessus de ce volet
+# Show below this pane
+panes.drop.below-pane = Afficher sous ce volet
+# Show at the bottom of the group
+panes.drop.bottom = Afficher en bas du groupe
+# Show on the left of the group
+panes.drop.left = Afficher à gauche du groupe
+# Show on the left of this pane
+panes.drop.left-of-pane = Afficher à gauche de ce volet
+# Show on the right of the group
+panes.drop.right = Afficher à droite du groupe
+# Show on the right of this pane
+panes.drop.right-of-pane = Afficher à droite de ce volet
+# Show at the top of the group
+panes.drop.top = Afficher en haut du groupe
 # {name} has a fixed size: it cannot be shown beside another tab.
 panes.fixed-size = La taille de {name} est fixe. Impossible d’afficher cet onglet à côté d’un autre.
 # {name} does not respond.
@@ -1399,6 +1565,8 @@ panes.no-other = Aucun autre onglet ne peut s’afficher à côté de celui-ci.
 panes.no-room = Espace insuffisant pour {applications}. Il faut {width} × {height} pixels au total, mais l’écran en offre {screen_width} × {screen_height}.
 # This tab is not visible.
 panes.not-visible = Cet onglet n’est pas visible.
+# There is no pane on that side.
+panes.none-there = Il n’y a pas de volet de ce côté.
 # This group shows one tab at a time.
 panes.one-tab = Ce groupe affiche un seul onglet à la fois.
 # This group has only one tab.
@@ -1407,6 +1575,8 @@ panes.only-one-tab = Ce groupe n’a qu’un onglet.
 panes.spoken.column = {count} onglets les uns au-dessus des autres, volet {place}
 # split view expanded
 panes.spoken.expanded = vue fractionnée agrandie
+# {count} tabs visible together, pane {place}
+panes.spoken.mixed = {count} onglets visibles ensemble, volet {place}
 # {count} tabs side by side, pane {place}
 panes.spoken.row = {count} onglets côte à côte, volet {place}
 # This tab is visible already.
@@ -1417,6 +1587,8 @@ panes.visible-already = Cet onglet est déjà visible.
 drag.after = après {tab}
 # Into {group}, {place}
 drag.into = Dans {group}, {place}
+# Into the stack {stack}
+drag.into-stack = Dans la pile {stack}
 # Move {n} tab to {space}
 # Move {n} tabs to {space}
 drag.move-many-to[one] = Déplacer {n} onglet vers {space}
@@ -1433,6 +1605,12 @@ drag.new-group-with = Nouveau groupe avec {window}
 drag.separate-window = Fenêtre indépendante
 # The whole group
 drag.whole-group = Tout le groupe
+# Copy to {folder}
+drop.copy = Copier vers {folder}
+# Move to {folder}
+drop.move = Déplacer vers {folder}
+# Put in {folder}
+drop.other = Mettre dans {folder}
 
 # Closing several windows.
 # Close {n} window
@@ -1871,6 +2049,10 @@ workspaces.space.unnamed = Espace sans nom
 workspaces.split.column = Vue fractionnée : {count} onglets les uns au-dessus des autres.
 # Split view: {count} tabs one above the other, instead of {all}. The others are missing.
 workspaces.split.column-fewer = Vue fractionnée : {count} onglets sur {all}, les uns au-dessus des autres. Les autres sont introuvables.
+# Split view: {count} tabs together.
+workspaces.split.mixed = Vue fractionnée : {count} onglets ensemble.
+# Split view: {count} tabs together, instead of {all}. The others are missing.
+workspaces.split.mixed-fewer = Vue fractionnée : {count} onglets ensemble, au lieu de {all}. Les autres manquent.
 # Split view: {count} tabs side by side.
 workspaces.split.row = Vue fractionnée : {count} onglets côte à côte.
 # Split view: {count} tabs side by side, instead of {all}. The others are missing.
@@ -1971,12 +2153,62 @@ rules.action.group = Placer la fenêtre dans un groupe
 rules.action.ignore = Ne jamais intervenir sur cette application
 # Wins over the other rules.
 rules.action.ignore.detail = Prioritaire sur les autres règles.
+# matching
+rules.all-applications = toute application
+# {one} and {next}
+rules.and = {one} et {next}
+# Any application
+rules.any-application = N’importe quelle application
+# The conditions alone choose the windows.
+rules.any-application.detail = Seules les conditions choisissent les fenêtres.
+# Apply to these windows
+rules.apply-now = Appliquer à ces fenêtres
 # Apply before the previous one
 rules.before = Appliquer avant la règle précédente
+# TabSpace cannot group it: excluded, or run as administrator.
+rules.cannot = TabSpace ne peut pas la grouper : exclue, ou lancée en administrateur.
 # Enter or click to choose another application
 rules.choose-application = Appuyez sur Enter ou cliquez pour choisir une autre application
 # Class {name}
 rules.class = Classe {name}
+# Look at
+rules.condition.about = Regarder
+# Add a condition…
+rules.condition.add = Ajouter une condition…
+# About the title, the program, the class or the kind of window
+rules.condition.add.detail = Sur le titre, le programme, la classe ou le type de fenêtre
+# Edit a condition
+rules.condition.edit = Modifier une condition
+# It is
+rules.condition.kind = C’est
+# New condition
+rules.condition.new = Nouvelle condition
+# When this is not so
+rules.condition.not = Quand ce n’est pas le cas
+# Remove this condition
+rules.condition.remove = Retirer cette condition
+# Keep this condition
+rules.condition.save = Garder cette condition
+# Say which windows.
+rules.condition.say = Dites quelles fenêtres.
+# It
+rules.condition.test = Il ou elle
+# Contains this text
+rules.condition.test.contains = Contient ce texte
+# Ends with this text
+rules.condition.test.ends = Finit par ce texte
+# Is exactly this text
+rules.condition.test.is = Est exactement ce texte
+# Looks like this text, with * for anything and ? for one character
+rules.condition.test.like = Ressemble à ce texte, avec * pour n’importe quoi et ? pour un caractère
+# Starts with this text
+rules.condition.test.starts = Commence par ce texte
+# No text yet
+rules.condition.text = Pas encore de texte
+# Enter or click to type it. Capitals do not matter.
+rules.condition.text.detail = Entrée ou un clic pour le taper. Les majuscules ne comptent pas.
+# Titles are compared and forgotten. Only the text above is kept, in the file of the rules.
+rules.condition.titles = Les titres sont comparés puis oubliés. Seul le texte ci-dessus est gardé, dans le fichier des règles.
 # Create this Space if it is missing
 rules.create-space = Créer cet Espace s’il manque
 # Delete
@@ -1987,20 +2219,58 @@ rules.detail = Les règles s’appliquent une seule fois, à l’ouverture des f
 rules.edit = Modifier une règle
 # The first rule that fits wins. A rule that leaves an application alone always wins.
 rules.first-wins = La première règle applicable l’emporte. Une règle qui exclut une application est toujours prioritaire.
+# And {n} more window
+rules.fits-more[one] = Et {n} autre fenêtre
+# And {n} more windows
+rules.fits-more[other] = Et {n} autres fenêtres
+# None. Open one to try.
+rules.fits-none = Aucune. Ouvrez-en une pour essayer.
+# Open windows it is about
+rules.fits-now = Fenêtres ouvertes concernées
+# It cannot be resized: only a rule about such windows takes it.
+rules.fixed = Sa taille est fixe : seule une règle sur ces fenêtres la prend.
 # Name of the group
 rules.group-name = Nom du groupe
 # Enter or click to change it. The group is made with the second window.
 rules.group-name.detail = Appuyez sur Enter ou cliquez pour le modifier. Le groupe se crée à la deuxième fenêtre.
+# In a stack of this group
+rules.in-stack = Dans une pile de ce groupe
+# The stack is made when it is missing.
+rules.in-stack.detail = La pile est créée si elle manque.
+# A rule says to never touch it.
+rules.is-ignored = Une règle dit de ne jamais y toucher.
+# Window that cannot be resized
+rules.kind.fixed = Fenêtre de taille fixe
+# Without this condition, rules leave such windows alone.
+rules.kind.fixed.detail = Sans cette condition, les règles laissent ces fenêtres tranquilles.
+# Folder in Explorer
+rules.kind.folder = Dossier dans l’Explorateur
+# Application installed as a package, as from the Store
+rules.kind.package = Application installée sous forme de paquet, comme celles du Store
+# Terminal
+rules.kind.terminal = Terminal
+# Site opened as an application
+rules.kind.web = Site ouvert comme une application
 # The rules were written by a later version of TabSpace. They were left as they are.
 rules.later-version = Les règles proviennent d’une version plus récente de TabSpace. Elles restent inchangées.
 # The rule above wins for the same windows.
 rules.loses-above = La règle du dessus est prioritaire pour les mêmes fenêtres.
 # The rule below wins for the same windows.
 rules.loses-below = La règle du dessous est prioritaire pour les mêmes fenêtres.
+# All these conditions must hold
+rules.match.all = Toutes ces conditions doivent être remplies
+# One of these conditions is enough
+rules.match.any = Une seule de ces conditions suffit
+# Without an application, a rule needs a condition.
+rules.needs-condition = Sans application, une règle demande une condition.
 # New rule
 rules.new = Nouvelle règle
 # New rule…
 rules.new-dots = Nouvelle règle…
+# My group
+rules.new-group = Mon groupe
+# No rule is about it.
+rules.no-rule = Aucune règle ne la concerne.
 # There is no Space “{space}” now: the windows stay where they open.
 rules.no-space = L’Espace « {space} » n’existe pas actuellement. Les fenêtres restent là où elles s’ouvrent.
 # There is no rule: TabSpace never groups a window by itself.
@@ -2011,6 +2281,8 @@ rules.none-active = Aucune règle active.
 rules.none.note = Une règle peut regrouper les nouvelles fenêtres d’une application sous un même nom, les ouvrir sur un Espace ou exclure l’application des autres règles. Les fenêtres en plein écran et les boîtes de dialogue sont toujours ignorées.
 # The rules could not be saved.
 rules.not-saved = Impossible d’enregistrer les règles.
+# No open window is waiting for a rule.
+rules.nothing-to-do = Aucune fenêtre ouverte n’attend une règle.
 # On
 rules.on = Activée
 # On the Space
@@ -2019,6 +2291,8 @@ rules.on-space = Sur l’Espace
 rules.only-class = Uniquement pour ce type de fenêtre
 # Open it first if it is not in the list.
 rules.open-first = Si l’application ne figure pas dans la liste, ouvrez-la d’abord.
+# {one} or {next}
+rules.or = {one} ou {next}
 # Pause all the rules until TabSpace restarts
 rules.pause = Suspendre toutes les règles jusqu’au redémarrage de TabSpace
 # Placed by the rule “{name}”
@@ -2035,12 +2309,60 @@ rules.sentence.alone-on = Les nouvelles fenêtres de {application} s’ouvrent s
 rules.sentence.group = Les nouvelles fenêtres de {application} rejoignent le groupe « {group} »
 # New {application} windows join the group “{group}” on the Space “{space}”
 rules.sentence.group-on = Les nouvelles fenêtres de {application} rejoignent le groupe « {group} » sur l’Espace « {space} »
+# {sentence}, if {conditions}
+rules.sentence.if = {sentence}, si {conditions}
 # {application} windows are left alone
 rules.sentence.ignore = Les fenêtres de {application} sont ignorées
+# Matching windows are left alone
+rules.sentence.ignore-all = Les fenêtres concernées sont laissées tranquilles
+# {sentence}, in the stack “{stack}”
+rules.sentence.stack = {sentence}, dans la pile « {stack} »
+# Enter or click to change the name of the stack.
+rules.stack-name.detail = Entrée ou un clic pour changer le nom de la pile.
+# You took it out of a group: rules leave it alone.
+rules.stays-apart = Vous l’avez sortie d’un groupe : les règles la laissent tranquille.
+# It stays in “{group}”.
+rules.stays-in = Elle reste dans « {group} ».
+# the identifier of the application
+rules.subject.application = l’identifiant de l’application
+# the class of the window
+rules.subject.class = la classe de la fenêtre
+# the kind of window
+rules.subject.kind = le type de fenêtre
+# the program
+rules.subject.program = le programme
+# the title
+rules.subject.title = le titre
+# {subject} does not contain “{text}”
+rules.test-not.contains = {subject} ne contient pas « {text} »
+# {subject} does not end with “{text}”
+rules.test-not.ends = {subject} ne finit pas par « {text} »
+# {subject} is not “{text}”
+rules.test-not.is = {subject} n’est pas « {text} »
+# {subject} does not look like “{text}”
+rules.test-not.like = {subject} ne ressemble pas à « {text} »
+# {subject} does not start with “{text}”
+rules.test-not.starts = {subject} ne commence pas par « {text} »
+# {subject} contains “{text}”
+rules.test.contains = {subject} contient « {text} »
+# {subject} ends with “{text}”
+rules.test.ends = {subject} finit par « {text} »
+# {subject} is “{text}”
+rules.test.is = {subject} est « {text} »
+# {subject} looks like “{text}”
+rules.test.like = {subject} ressemble à « {text} »
+# {subject} starts with “{text}”
+rules.test.starts = {subject} commence par « {text} »
 # Then
 rules.then = Alors
 # Automatic rules
 rules.title = Règles automatiques
+# Try on the open windows…
+rules.try = Essayer sur les fenêtres ouvertes…
+# Nothing moves until you ask for it. Windows that are in a group stay there.
+rules.try.detail = Rien ne bouge tant que vous ne le demandez pas. Les fenêtres déjà dans un groupe y restent.
+# What the rules say
+rules.try.title = Ce que disent les règles
 # When a window opens in
 rules.when = À l’ouverture d’une fenêtre dans
 # Where it opens
@@ -2087,12 +2409,28 @@ inputs.distance.long = Longue
 inputs.distance.normal = Normale
 # Short
 inputs.distance.short = Courte
+# New gesture of several movements…
+inputs.draw = Nouveau geste de plusieurs mouvements…
+# Choose what it starts…
+inputs.draw.choose = Choisir ce qu’il lance…
+# Such as down then right, four movements at most
+inputs.draw.detail = Par exemple vers le bas puis vers la droite, quatre mouvements au plus
+# Add the movements one after the other.
+inputs.draw.empty = Ajoutez les mouvements l’un après l’autre.
+# A gesture has four movements at most.
+inputs.draw.full = Un geste a quatre mouvements au plus.
+# New gesture
+inputs.draw.title = Nouveau geste
+# Remove the last movement
+inputs.draw.undo = Retirer le dernier mouvement
 # The window under the pointer does not scroll then.
 inputs.edges.detail = La fenêtre sous le pointeur ne défile pas dans ce cas.
 # Edges of the screen
 inputs.edges.head = Bords de l’écran
 # The wheel turns with the pointer against an edge
 inputs.edges.toggle = Tournez la molette quand le pointeur touche un bord
+# Movement not recognized: nothing will start.
+inputs.gesture-unclear = Mouvement non reconnu : rien ne sera lancé.
 # Move down
 inputs.gesture.down = Vers le bas
 # Move left
@@ -2105,12 +2443,22 @@ inputs.gesture.up = Vers le haut
 inputs.gestures.choose-keys = Choisir les touches à maintenir…
 # Hold them, move the mouse, release them. Esc cancels.
 inputs.gestures.detail = Maintenez les touches, déplacez la souris, puis relâchez les touches. Esc pour annuler.
+# The name of the command shows before you release the keys. A doubtful movement starts nothing.
+inputs.gestures.doubt = Le nom de la commande s’affiche avant que vous relâchiez les touches. Un mouvement douteux ne lance rien.
 # Gestures
 inputs.gestures.head = Gestes
 # Keys to hold
 inputs.gestures.keys = Touches à maintenir
 # Length of the movement:
 inputs.gestures.length = Longueur du mouvement :
+# How straight each movement must be:
+inputs.gestures.straight = Rectitude de chaque mouvement :
+# Time left to finish it:
+inputs.gestures.time = Temps pour le terminer :
+# The mouse draws a gesture while keys are held
+inputs.gestures.toggle = La souris trace un geste pendant que des touches sont maintenues
+# Left, right, up, down, or several of them: each starts the command you choose.
+inputs.gestures.what = Gauche, droite, haut, bas, ou plusieurs à la suite : chacun lance la commande que vous choisissez.
 # Nothing
 inputs.hold.nothing = Aucune action
 # Keys to hold:
@@ -2145,6 +2493,18 @@ inputs.screens.note = Le pointeur passe librement entre deux écrans. Leur jonct
 inputs.starts-nothing = Aucune action
 # Starts nothing.
 inputs.starts-nothing-detail = Ne lance rien.
+# Roughly
+inputs.straight.loose = Approximative
+# Normal
+inputs.straight.normal = Normale
+# Very straight
+inputs.straight.strict = Très droite
+# Long
+inputs.time.long = Long
+# Normal
+inputs.time.normal = Normal
+# Short
+inputs.time.short = Court
 # Corners, edges and gestures
 inputs.title = Coins, bords et gestes
 # Bottom edge, wheel down
@@ -2746,6 +3106,8 @@ preferences.reset = Réinitialiser l’apparence des onglets
 
 # 2 × 2 grid
 menu.split.grid = Grille 2 × 2
+# Move the pane in use
+menu.split.move = Déplacer le volet actif
 # Pane proportions
 menu.split.ratios = Proportions des volets
 # A 2 × 2 grid needs four tabs.

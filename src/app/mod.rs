@@ -56,6 +56,7 @@ mod screen_pages;
 mod slide;
 mod snap;
 mod space;
+mod stacks;
 mod steer;
 mod switcher;
 mod themes;
@@ -78,7 +79,7 @@ use crate::model::session::{self, Awaited, SavedGroup, Slot};
 use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Tip, Use};
 use crate::model::shortcut::Shortcut;
 use crate::model::split::Split;
-use crate::model::tabs::{Step, Tabs};
+use crate::model::tabs::{Goes, Step, Tabs};
 use crate::platform::alt_tab::{self, AltTab};
 use crate::platform::ask;
 use crate::platform::dropping;
@@ -323,6 +324,8 @@ enum Hit {
     Caption(Caption),
     Tab(usize),
     Close(usize),
+    /// Head of a stack, by its place among the stacks.
+    Stack(usize),
     /// Name of the group.
     Name,
     /// List of all the tabs.
@@ -336,8 +339,9 @@ enum Hit {
 #[derive(Debug, Clone, Copy)]
 enum Drag {
     /// Button pressed on a tab, which takes along the ones chosen with it. `moving` once the pointer really moved, `out`
-    /// once it is away from the bar. `again`: second press in a row, released without moving to name the tab.
-    Tab { gid: u32, win: Win, x: i32, y: i32, moving: bool, out: bool, again: bool },
+    /// once it is away from the bar. `again`: second press in a row, released without moving to name the tab. `stack`: pressed
+    /// on the head of this one, which comes with all its tabs, `win` being one of them.
+    Tab { gid: u32, win: Win, stack: Option<u32>, x: i32, y: i32, moving: bool, out: bool, again: bool },
     /// Empty part of the bar: the whole group follows the pointer.
     /// It was at `from` when the pointer was at (x, y).
     Group { gid: u32, x: i32, y: i32, from: Rect, home: Home },
@@ -402,6 +406,8 @@ struct Group {
     drawn: Option<bar::Drawn>,
     /// Temporary space for the group editor, never persisted.
     editing_width: Option<i32>,
+    /// Same for the editor of the name of a stack: its number, and the width of its head.
+    editing_stack: Option<(u32, i32)>,
     /// Visible part shared by the windows of the group.
     frame: Rect,
     /// Tab whose size the group has, if each one keeps its own.
@@ -441,8 +447,8 @@ struct Group {
     hover: Option<Hit>,
     /// Text given to screen readers.
     spoken: String,
-    /// Where something would be inserted if it were dropped now.
-    mark: Option<usize>,
+    /// Where something would be inserted if it were dropped now, and the stack it would join, by its place.
+    mark: Option<(usize, Option<usize>)>,
 }
 
 /// Counters shown to the bench.
@@ -513,8 +519,8 @@ struct App {
     /// Spaces of each screen, if the user wants them.
     local: Option<local::Local>,
     drag: Option<Drag>,
-    /// Order of the tabs when the button was pressed on one of them.
-    order: Vec<Win>,
+    /// Tabs and stacks of the group when the button was pressed on one of them.
+    order: Option<Tabs<Win>>,
     slide: Option<slide::Slide>,
     exchange: Option<exchange::Exchange>,
     /// Tabs chosen together: in one group at most, or anywhere in Mission Control.
@@ -1458,7 +1464,7 @@ pub fn run() {
         spaces_ok: true,
         local: None,
         drag: None,
-        order: Vec::new(),
+        order: None,
         slide: None,
         exchange: None,
         selected: Selection::default(),

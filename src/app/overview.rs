@@ -63,6 +63,15 @@ pub(super) struct Tile {
     pub tint: Option<Tint>,
     /// Where it is on the desktop, `None` if minimized.
     pub at: Option<Rect>,
+    pub stack: Option<InStack>,
+}
+
+/// Stack of a tab, as Mission Control shows it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct InStack {
+    pub id: u32,
+    pub name: String,
+    pub tint: Option<Tint>,
 }
 
 impl Tile {
@@ -405,7 +414,10 @@ impl Overview {
             for (c, card) in sp.cards.iter().enumerate() {
                 for (t, tab) in card.tabs.iter().enumerate() {
                     all.push(Hit::Tab(s, c, t));
-                    let group = if card.gid.is_some() { card.name.clone() } else { String::new() };
+                    let mut group = if card.gid.is_some() { card.name.clone() } else { String::new() };
+                    if let Some(s) = &tab.stack {
+                        group = format!("{group} {}", s.name);
+                    }
                     let title =
                         if tab.name.is_empty() { tab.title.clone() } else { format!("{} {}", tab.name, tab.title) };
                     let (app, space) = (tab.app.clone(), sp.name.clone());
@@ -522,6 +534,7 @@ impl Overview {
                 self.focused().map_or_else(String::new, |t| {
                     let mut parts = vec![bidi::name(t.called()).into_owned()];
                     parts.extend(t.pinned.then(|| tr!("tabs.spoken.pinned").to_owned()));
+                    parts.extend(t.stack.as_ref().map(|s| tr!("stacks.spoken", stack = s.name)));
                     parts.extend(
                         self.chosen.contains(&t.win).then(|| tr!("mission-control.spoken.selected").to_owned()),
                     );
@@ -740,6 +753,11 @@ impl App {
                     pinned: gr.tabs.is_pinned(w),
                     tint: self.tint_of(w),
                     at: (!gr.minimized).then(|| gr.slot(w)),
+                    stack: gr.tabs.stack_of(w).map(|s| InStack {
+                        id: s.id,
+                        name: self.stack_label(g, s),
+                        tint: s.tint,
+                    }),
                 }
             };
             let tabs = gr.tabs.items().iter().map(tile).collect();
@@ -771,7 +789,7 @@ impl App {
             let app = if host { title.clone() } else { shown_name(stem(&exe)) };
             let name = app.clone();
             let tint = self.settings.app_tint(&exe);
-            let tile = Tile { win: w, app, title, name: String::new(), pinned: false, tint, at };
+            let tile = Tile { win: w, app, title, name: String::new(), pinned: false, tint, at, stack: None };
             cards.push((
                 s,
                 CardOf { gid: None, name, tabs: vec![tile], active: 0, tint: None, sign: None, layout: None },

@@ -408,13 +408,14 @@ pub fn shadow() -> Check {
 }
 
 /// Picture of the only group, if pictures are asked for.
-fn photo(name: &str) -> Check {
+pub fn photo(name: &str) -> Check {
     if env::var_os("BENCH_SHOTS").is_none() {
         return Ok(());
     }
     pause(400);
     // The group only: what is around it belongs to the user.
-    demo::shot(name, one()?.frame)
+    let g = one()?;
+    demo::shot(name, g.bar.and_then(|b| b.rect()).map_or(g.frame, |bar| g.frame.with(bar)))
 }
 
 /// Opens the menu of the only group with its button on the bar.

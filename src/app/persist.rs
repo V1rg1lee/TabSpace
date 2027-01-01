@@ -1,6 +1,7 @@
 //! Remembered groups and settings: reading, writing, return of awaited windows.
 
 use super::*;
+use crate::model::stack::{self, Stack};
 use crate::platform::window::Identity;
 use std::io::{self, ErrorKind};
 
@@ -51,11 +52,17 @@ impl App {
         let slot = |&w: &Win| {
             let mut s = self.reg.get(w)?.slot();
             s.marks.pinned = g.tabs.is_pinned(w);
+            s.marks.stack = g.tabs.stack_of(w).map(|s| s.id);
             Some(s)
         };
         let mut slots: Vec<Slot> = g.tabs.items().iter().filter_map(slot).collect();
+        let mut stacks = g.tabs.stacks().to_vec();
         if let Some(a) = self.waiting.iter().find(|a| a.gid == Some(g.id)) {
-            slots.extend(a.missing());
+            let missing = a.missing();
+            // A stack whose tabs are all awaited is no longer in the group.
+            let gone = |s: &&Stack| g.tabs.stack(s.id).is_none() && missing.iter().any(|m| m.marks.stack == Some(s.id));
+            stacks.extend(a.saved().stacks.iter().filter(gone).cloned());
+            slots.extend(missing);
         }
         // Store the normal rectangle even while the work area is filled.
         SavedGroup {
@@ -68,6 +75,7 @@ impl App {
                 .flat_map(Layout::desktops)
                 .find(|d| d.id == g.space)
                 .map(|d| session::Space { id: d.id, name: d.name.clone() }),
+            stacks,
             active: g.tabs.active_index(),
             frame: g.maximized.map_or(g.frame, |m| m.before),
             maximized: g.maximized.is_some(),
@@ -204,6 +212,18 @@ impl App {
         for (w, _) in marked.iter().filter(|m| m.1.marks.pinned) {
             self.groups[g].tabs.pin(*w, true);
         }
+        let last = self.waiting[i].saved().stacks.iter().map(|s| s.id).max();
+        self.groups[g].tabs.reserve(last.unwrap_or(0));
+        // Like a pin. Back alone, a window finds its stack where it is now.
+        let members: Vec<(Win, Option<u32>)> = marked.iter().map(|(w, s)| (*w, s.marks.stack)).collect();
+        for pack in stack::packs(&self.waiting[i].saved().stacks, &members) {
+            let tabs = &mut self.groups[g].tabs;
+            if tabs.stack(pack.0.id).is_some() {
+                tabs.enlist(&pack.1, pack.0.id);
+            } else {
+                tabs.repack(&[pack]);
+            }
+        }
         self.render(g);
     }
 
@@ -223,7 +243,9 @@ impl App {
     /// Group `from` is now part of group `to`: windows awaited by either are awaited there.
     pub(super) fn await_together(&mut self, from: u32, to: u32) {
         let concerned = |a: &Awaited| a.gid == Some(from) || a.gid == Some(to);
-        let missing: Vec<Slot> = self.waiting.iter().filter(|a| concerned(a)).flat_map(Awaited::missing).collect();
+        let mut missing: Vec<Slot> = self.waiting.iter().filter(|a| concerned(a)).flat_map(Awaited::missing).collect();
+        // The stacks of the two groups may have had the same numbers.
+        missing.iter_mut().for_each(|s| s.marks.stack = None);
         self.waiting.retain(|a| !concerned(a));
         let Some(gr) = self.index(to).map(|g| &self.groups[g]) else { return };
         if !missing.is_empty() {

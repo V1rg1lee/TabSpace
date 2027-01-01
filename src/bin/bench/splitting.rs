@@ -25,7 +25,7 @@ impl SplitView {
         let mut split = Split::with_parts(Axis::parse(get("axis="))?, &panes)?;
         if let Some(shape) = line.split_whitespace().find_map(|s| s.strip_prefix("shape=")) {
             let saved = Split::<usize>::read(&shape.replace(',', " "))?;
-            if saved.is_grid() {
+            if !saved.is_flat() {
                 split = saved.map(|i| Some(panes.get(i)?.0))?;
             }
         }
@@ -35,7 +35,7 @@ impl SplitView {
     }
 }
 
-fn view(g: &GroupView) -> Result<&SplitView, String> {
+pub fn view(g: &GroupView) -> Result<&SplitView, String> {
     g.split.as_ref().ok_or_else(|| format!("the group has no split view: {g:?}"))
 }
 
@@ -81,7 +81,7 @@ fn well_laid(g: &GroupView) -> Check {
 }
 
 /// Waits for the layout to be right.
-fn laid() -> Result<GroupView, String> {
+pub fn laid() -> Result<GroupView, String> {
     pause(200);
     until(|| one().is_ok_and(|g| well_laid(&g).is_ok()));
     let g = one()?;
@@ -1202,6 +1202,156 @@ pub fn in_workspace() -> Check {
     ensure!(lines.iter().any(|l| l.starts_with("problem") && l.contains("not open")), "nothing said: {lines:?}");
     let g = laid()?;
     ensure!(view(&g)?.split.panes().all(|w| [e.win, b.win].contains(&w)), "without the terminal: {g:?}");
+    drop(app);
+    Ok(())
+}
+
+/// Panes inside panes: made by commands and with a tab in hand, resized by an inner separator and by the border of a
+/// window, walked through in the four directions, turned, and given back pane by pane.
+pub fn nested() -> Check {
+    // Wide enough for two panes side by side in a half, each at the smallest size of its window.
+    let s = trio_in((150, 220, 1100, 520))?;
+    let d = TestWindow::new("Delta", (250, 250, 600, 400), &[]);
+    let e = TestWindow::new("Epsilon", (270, 270, 600, 400), &[]);
+    order(&format!("add {} {} {}", s.a.win.0, d.win.0, e.win.0));
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 5)), "five tabs expected: {:?}", one());
+    let (a, b, c, d, e) = (s.a.win, s.b.win, s.c.win, d.win, e.win);
+    order(&format!("select {}", a.0));
+    steady()?;
+    let act = |text: &str| {
+        order(text);
+        laid()
+    };
+    let all = |g: &GroupView| g.split.as_ref().map(|v| v.split.panes().collect::<Vec<Win>>()).unwrap_or_default();
+    let of = |g: &GroupView, w: Win| view(g).map(|v| v.split.place_of(w, g.frame, v.gap).unwrap_or_default());
+    // Alpha | (Beta / Gamma), by commands.
+    act(&format!("pane split {} right", b.0))?;
+    order(&format!("select {}", b.0));
+    laid()?;
+    let g = act(&format!("pane split {} bottom", c.0))?;
+    ensure!(all(&g) == [a, b, c] && !view(&g)?.split.is_flat(), "not nested: {g:?}");
+    ensure!(of(&g, a)?.h() == g.frame.h() && of(&g, b)?.w() == of(&g, c)?.w(), "wrong division: {g:?}");
+    // Delta, hidden, dropped near the left side of the pane of Gamma: it takes half of that pane only.
+    let (left, top) = (of(&g, a)?, of(&g, b)?);
+    let r = of(&g, c)?;
+    let mut h = Hold::on(g.tab_point(3)?);
+    h.to((r.l + 24, (r.t + r.b) / 2), 18);
+    // SAFETY: search without side effect, name alive during the call.
+    let preview = || unsafe { !FindWindowW(win::wide("TabSpaceDock").as_ptr(), std::ptr::null()).is_null() };
+    ensure!(until(preview), "nothing announced beside the pane");
+    h.rest();
+    let g = laid()?;
+    ensure!(all(&g) == [a, b, d, c], "dropped beside Gamma: {g:?}");
+    ensure!(of(&g, a)? == left && of(&g, b)? == top, "the other panes moved: {g:?}");
+    // The inner separator, between Beta and the two others: Alpha does not move.
+    let v = view(&g)?.clone();
+    let i = (0..v.dividers.len()).find(|&i| v.split.separator_axis(i) == Axis::Column).ok_or("no inner separator")?;
+    let p = on_separator(&g, i)?;
+    drag(p, (p.0, p.1 + 40), 14);
+    let g = laid()?;
+    ensure!(of(&g, a)? == left && of(&g, b)?.h() == top.h() + 40, "inner separator: {g:?}");
+    ensure!(of(&g, c)?.h() == of(&g, d)?.h(), "one line, two heights: {g:?}");
+    // The keyboard, in the four directions.
+    order(&format!("select {}", a.0));
+    laid()?;
+    for (side, to) in [("right", b), ("bottom", d), ("right", c), ("top", b), ("left", a)] {
+        order(&format!("pane focus {} {side}", a.0));
+        ensure!(until(|| win::foreground() == to), "{side}: {} instead of {}", front(), to.0);
+    }
+    laid()?;
+    // The pane in use changes places with the one on its right, then goes along the bottom of the group.
+    let g = act(&format!("pane move {} right", a.0))?;
+    ensure!(all(&g) == [b, a, d, c], "moved to the right: {g:?}");
+    order(&format!("select {}", c.0));
+    laid()?;
+    let g = act(&format!("pane move {} bottom", c.0))?;
+    ensure!(of(&g, c)?.w() == g.frame.w() && of(&g, c)?.b == g.frame.b, "along the bottom: {g:?}");
+    // The whole group by its bar: every pane follows, in the same proportions.
+    let before = view(&g)?.split.clone();
+    let mut h = Hold::on(g.empty_point()?);
+    h.by(60, 40, 14);
+    h.rest();
+    let g = laid()?;
+    ensure!(view(&g)?.split == before, "moving changed the layout: {g:?}");
+    // By the outer border of a pane inside: what shares that side follows, the pane on the left does not. Between two panes,
+    // the separator has the whole gap: no border can be reached there.
+    let (frame, r, left) = (g.frame, of(&g, a)?, of(&g, b)?);
+    click((r.l + r.r) / 2, (r.t + r.b) / 2);
+    ensure!(until(|| win::foreground() == a), "Alpha not in use: {}", front());
+    let mut h = Hold::on((r.r + 3, (r.t + r.b) / 2));
+    h.by(-60, 0, 12);
+    h.rest();
+    let g = laid()?;
+    let right = [a, c, d].iter().all(|&w| of(&g, w).is_ok_and(|n| n.r == r.r - 60));
+    ensure!(g.frame == Rect { r: frame.r - 60, ..frame }, "border of a pane: {:?} from {frame:?}", g.frame);
+    ensure!(of(&g, b)? == left && right, "the other panes: {g:?} from {left:?}");
+    additions::photo("split-nested")?;
+    // A fifth pane, turned twice, then one pane after the other goes.
+    act(&format!("pane split {} top", e.0))?;
+    let g = laid()?;
+    ensure!(all(&g).len() == 5, "five panes: {g:?}");
+    let before = view(&g)?.split.clone();
+    act(&format!("pane rotate {}", a.0))?;
+    let g = act(&format!("pane rotate {}", a.0))?;
+    ensure!(view(&g)?.split == before, "turned twice: {g:?}");
+    for (w, left) in [(d, 4), (c, 3), (e, 2)] {
+        let g = act(&format!("pane remove {}", w.0))?;
+        ensure!(all(&g).len() == left && !all(&g).contains(&w), "{left} panes: {g:?}");
+    }
+    // An application that closes by itself leaves its room too.
+    act(&format!("pane split {} bottom", c.0))?;
+    drop(s.b);
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 4)), "Beta closed: {:?}", one());
+    let g = laid()?;
+    ensure!(all(&g).len() == 2, "after an application closed: {g:?}");
+    order(&format!("dissolve {}", a.0));
+    ensure!(until(|| groups().is_empty()), "the group should disappear");
+    Ok(())
+}
+
+/// Panes inside panes, after an exit, after a crash at rest and with the group in hand, and for a version that does not
+/// know them.
+pub fn nested_back() -> Check {
+    let Set { a, b, c, mut app } = halves("row")?;
+    order(&format!("select {}", b.win.0));
+    laid()?;
+    order(&format!("pane split {} bottom", c.win.0));
+    let want = laid()?;
+    let split = view(&want)?.split.clone();
+    ensure!(!split.is_flat() && split.len() == 3, "not nested: {want:?}");
+    let same = |g: &GroupView, what: &str| {
+        ensure!(view(g)?.split == split && g.frame == want.frame, "{what}: {g:?} instead of {want:?}");
+        Ok(())
+    };
+    let home = |what: &str| {
+        let there = || [&a, &b, &c].iter().all(|w| w.win.rect() == Some(w.start) && w.win.visible());
+        ensure!(until(there), "{what}: {:?}", [&a, &b, &c].map(|w| (w.win.rect(), w.start)));
+        Ok(())
+    };
+    drop(app);
+    home("not returned at exit")?;
+    let path = state_dir().join("groups.txt");
+    let text = fs::read_to_string(&path).map_err(|e| e.to_string())?;
+    ensure!(text.lines().any(|l| l.starts_with("v\ttree ")), "the tree is not in the file: {text}");
+    app = Instance::again();
+    same(&laid()?, "after an exit")?;
+    for held in [false, true] {
+        let g = one()?;
+        let hold = held.then(|| g.empty_point()).transpose()?.map(|at| {
+            let mut h = Hold::on(at);
+            h.by(70, 50, 10);
+            h
+        });
+        app.0.kill().map_err(|e| e.to_string())?;
+        let _ = app.0.wait();
+        drop(hold);
+        home(if held { "after a crash, in hand" } else { "after a crash" })?;
+        ensure!(until(|| !journal_path().exists()), "the journal stayed");
+        app = Instance::again();
+        let g = laid()?;
+        // In hand, the group may have been written where it was going.
+        ensure!(view(&g)?.split == split, "after a crash (in hand: {held}): {g:?}");
+    }
     drop(app);
     Ok(())
 }

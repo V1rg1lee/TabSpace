@@ -1,7 +1,7 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [late=MS] [dpi-late=MS] [wavers=MS] [asks] [says-where] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]`
+//! [heavy=MS] [late=MS] [dpi-late=MS] [wavers=MS] [asks] [says-where] [takes] [captures] [refits] [returns] [drags=FILE] [background] [class=NAME]`
 //!
 //! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
 //! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
@@ -27,7 +27,9 @@ use windows_sys::Win32::System::Ole::OleInitialize;
 use windows_sys::Win32::System::Threading::GetCurrentThreadId;
 use windows_sys::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::VK_RCONTROL;
-use windows_sys::Win32::UI::Shell::{ExtractIconW, ILCreateFromPathW, ILFree, SHCreateDataObject, SHDoDragDrop};
+use windows_sys::Win32::UI::Shell::{
+    ExtractIconW, ILCreateFromPathW, ILFindLastID, ILFree, SHCreateDataObject, SHDoDragDrop,
+};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CallNextHookEx, ClipCursor, CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, FindWindowW,
     GWL_STYLE, GetClientRect, GetMessageW, GetWindowLongPtrW, GetWindowRect, HTCAPTION, HTCLIENT, IDC_ARROW, IDOK,
@@ -69,6 +71,8 @@ struct Options {
     returns: bool,
     /// File that a press on the window carries away, as the Explorer does.
     drags: Option<String>,
+    /// Lets the folder copy in the background, as the Explorer does.
+    background: bool,
 }
 
 const HANG: u32 = WM_APP + 7;
@@ -127,7 +131,7 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
             WM_LBUTTONDOWN if o.drags.is_some() => {
                 println!("carrying");
                 // Windows runs the whole gesture here, until the release.
-                println!("released effect={}", carry(h, o.drags.as_deref().unwrap_or("")));
+                println!("released effect={}", carry(h, o.drags.as_deref().unwrap_or(""), o.background));
                 return 0;
             }
             WM_MOUSEWHEEL => println!("wheel {}", (w >> 16) as i16),
@@ -351,28 +355,183 @@ unsafe fn full_screen(h: HWND, on: bool) {
     }
 }
 
-/// Carries a file as the Explorer does, and gives what was done with it: 0 for nothing, 1 for a copy.
+/// Carries files, separated by `|`, as the Explorer does, and gives what was done with it: 0 for nothing, 1 for a copy.
 ///
 /// # Safety
 /// `h` is a window of this thread, on which OLE is ready.
-unsafe fn carry(h: HWND, file: &str) -> u32 {
+unsafe fn carry(h: HWND, file: &str, background: bool) -> u32 {
     /// IDataObject.
     const DATA: GUID = GUID::from_u128(0x0000010e_0000_0000_c000_000000000046);
     type Release = unsafe extern "system" fn(*mut c_void) -> u32;
     let (mut data, mut done) = (ptr::null_mut::<c_void>(), 0);
     // SAFETY: the list and the object are freed once, after use. Release is at index 2 of any COM object.
     unsafe {
-        let item = ILCreateFromPathW(wide(file).as_ptr());
-        let items = [item.cast_const()];
-        if item.is_null() || SHCreateDataObject(ptr::null(), 1, items.as_ptr(), ptr::null_mut(), &DATA, &mut data) < 0 {
+        // Given by their folder and their place in it: folders refuse what comes without.
+        let folder = ILCreateFromPathW(
+            wide(file.split('|').next().and_then(|f| f.rsplit_once('\\')).map_or("", |f| f.0)).as_ptr(),
+        );
+        let items: Vec<_> = file.split('|').map(|f| ILCreateFromPathW(wide(f).as_ptr()).cast_const()).collect();
+        if folder.is_null() || items.iter().any(|i| i.is_null()) {
             return u32::MAX;
         }
+        let names: Vec<_> = items.iter().map(|i| ILFindLastID(*i).cast_const()).collect();
+        if SHCreateDataObject(folder, names.len() as u32, names.as_ptr(), ptr::null_mut(), &DATA, &mut data) < 0 {
+            return u32::MAX;
+        }
+        let given = if background { lent::lend(data) } else { data };
         // Everything is offered, moving included: only the target decides.
-        SHDoDragDrop(h, data, ptr::null_mut(), 1 | 2 | 4, &mut done);
+        SHDoDragDrop(h, given, ptr::null_mut(), 1 | 2 | 4, &mut done);
         (*data.cast::<*const Release>()).add(2).read()(data);
-        ILFree(item);
+        items.iter().for_each(|i| ILFree(*i));
+        ILFree(folder);
     }
     done
+}
+
+/// An object that lets the folder file in the background, as the one of the Explorer does. Those that Windows gives to a
+/// program never do. It passes everything else on to one of them.
+mod lent {
+    use super::{GUID, c_void, ptr};
+    use std::cell::Cell;
+
+    type Raw = *mut c_void;
+    const UNKNOWN: u128 = 0x00000000_0000_0000_c000_000000000046;
+    const DATA: u128 = 0x0000010e_0000_0000_c000_000000000046;
+    /// IDataObjectAsyncCapability.
+    const ASYNC: u128 = 0x3d8b0590_f691_11d2_8ea9_006097df5bd4;
+    const NO_INTERFACE: i32 = 0x8000_4002_u32.cast_signed();
+    const NO_ADVICE: i32 = 0x8004_0003_u32.cast_signed();
+
+    /// Seen as one interface or the other, by the address of its table. Used by the thread of the window only: Windows
+    /// brings the calls of other programs there.
+    #[repr(C)]
+    struct Lent {
+        data: *const [usize; 12],
+        background: *const [usize; 8],
+        inner: Raw,
+        on: Cell<i32>,
+        busy: Cell<i32>,
+    }
+
+    /// Never freed: a test window carries a few times at most.
+    ///
+    /// # Safety
+    /// `inner` is a valid IDataObject of this thread.
+    pub unsafe fn lend(inner: Raw) -> Raw {
+        let data = [
+            query as *const () as usize,
+            count as *const () as usize,
+            count as *const () as usize,
+            pass::<3> as *const () as usize,
+            pass::<4> as *const () as usize,
+            pass::<5> as *const () as usize,
+            pass::<6> as *const () as usize,
+            pass::<7> as *const () as usize,
+            pass::<8> as *const () as usize,
+            refuse as *const () as usize,
+            refuse as *const () as usize,
+            refuse as *const () as usize,
+        ];
+        let background = [
+            query_background as *const () as usize,
+            count as *const () as usize,
+            count as *const () as usize,
+            set_mode as *const () as usize,
+            mode as *const () as usize,
+            start as *const () as usize,
+            in_operation as *const () as usize,
+            end as *const () as usize,
+        ];
+        // SAFETY: AddRef, at index 1 of any COM object: the inner one lives as long as this one.
+        unsafe { (*inner.cast::<*const unsafe extern "system" fn(Raw) -> u32>()).add(1).read()(inner) };
+        let it = Lent {
+            data: Box::leak(Box::new(data)),
+            background: Box::leak(Box::new(background)),
+            inner,
+            on: Cell::new(1),
+            busy: Cell::new(0),
+        };
+        ptr::from_mut(Box::leak(Box::new(it))).cast()
+    }
+
+    // SAFETY, for all that follows: Windows calls these with the address that it was given, and valid places for answers.
+
+    unsafe extern "system" fn query(this: Raw, iid: *const GUID, out: *mut Raw) -> i32 {
+        // SAFETY: see above.
+        unsafe {
+            let i = &*iid;
+            let asked = u128::from(i.data1) << 96
+                | u128::from(i.data2) << 80
+                | u128::from(i.data3) << 64
+                | u128::from(u64::from_be_bytes(i.data4));
+            *out = match asked {
+                UNKNOWN | DATA => this,
+                ASYNC => (&raw mut (*this.cast::<Lent>()).background).cast(),
+                _ => ptr::null_mut(),
+            };
+            if (*out).is_null() { NO_INTERFACE } else { 0 }
+        }
+    }
+
+    unsafe fn whole<'a>(this: Raw) -> &'a Lent {
+        // SAFETY: see above.
+        unsafe { &*this.byte_sub(std::mem::offset_of!(Lent, background)).cast::<Lent>() }
+    }
+
+    unsafe extern "system" fn query_background(this: Raw, iid: *const GUID, out: *mut Raw) -> i32 {
+        // SAFETY: see above.
+        unsafe { query(ptr::from_ref(whole(this)).cast_mut().cast(), iid, out) }
+    }
+
+    unsafe extern "system" fn count(_: Raw) -> u32 {
+        1
+    }
+
+    /// GetData, GetDataHere, QueryGetData, GetCanonicalFormatEtc, SetData, EnumFormatEtc: three arguments at most, each of
+    /// them in a register.
+    unsafe extern "system" fn pass<const I: usize>(this: Raw, a: usize, b: usize, c: usize) -> i32 {
+        type Call = unsafe extern "system" fn(Raw, usize, usize, usize) -> i32;
+        // SAFETY: see above.
+        unsafe {
+            let inner = (*this.cast::<Lent>()).inner;
+            (*inner.cast::<*const Call>()).add(I).read()(inner, a, b, c)
+        }
+    }
+
+    unsafe extern "system" fn refuse(_: Raw) -> i32 {
+        NO_ADVICE
+    }
+
+    unsafe extern "system" fn set_mode(this: Raw, on: i32) -> i32 {
+        // SAFETY: see above.
+        unsafe { whole(this) }.on.set(on);
+        0
+    }
+
+    unsafe extern "system" fn mode(this: Raw, on: *mut i32) -> i32 {
+        // SAFETY: see above.
+        unsafe { *on = whole(this).on.get() };
+        0
+    }
+
+    unsafe extern "system" fn start(this: Raw, _: Raw) -> i32 {
+        // SAFETY: see above.
+        unsafe { whole(this) }.busy.set(1);
+        0
+    }
+
+    unsafe extern "system" fn in_operation(this: Raw, busy: *mut i32) -> i32 {
+        // SAFETY: see above.
+        unsafe { *busy = whole(this).busy.get() };
+        0
+    }
+
+    unsafe extern "system" fn end(this: Raw, _: i32, _: Raw, effect: u32) -> i32 {
+        // SAFETY: see above.
+        unsafe { whole(this) }.busy.set(0);
+        println!("filed effect={effect}");
+        0
+    }
 }
 
 fn hear(c: Carried) -> u32 {
@@ -421,7 +580,7 @@ fn main() {
     }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [wavers=MS] [asks] [says-where] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [wavers=MS] [asks] [says-where] [takes] [captures] [refits] [returns] [drags=FILE] [background] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -438,6 +597,7 @@ fn main() {
         refits: has("refits"),
         returns: has("returns"),
         drags: flags.iter().find_map(|x| x.strip_prefix("drags=")).map(str::to_owned),
+        background: has("background"),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
         wavers: flags.iter().find_map(|x| x.strip_prefix("wavers=")?.parse().ok()).unwrap_or(0),
         dpi_late: flags.iter().find_map(|x| x.strip_prefix("dpi-late=")?.parse().ok()).unwrap_or(0),

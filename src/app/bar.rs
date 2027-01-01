@@ -6,12 +6,17 @@ use crate::model::bar::{Contents, LINE, reveal};
 use crate::model::look::Tint;
 use crate::model::selection::Pick;
 use crate::model::settings::CloseButton;
+use crate::model::stack::Stack;
+use crate::model::tabs::Piece;
 use crate::model::text;
 use crate::platform::gfx::mix;
+use std::ops::Range;
 use windows_sys::Win32::System::SystemServices::{MK_CONTROL, MK_SHIFT};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetDoubleClickTime;
 use windows_sys::Win32::UI::WindowsAndMessaging::SetWindowTextW;
 
+/// Around the text of the head of a stack: its arrow, and some air.
+const HEAD_AROUND: i32 = 36;
 /// Time the pointer rests on a tab before its preview appears.
 const PREVIEW_MS: u32 = 450;
 
@@ -39,11 +44,12 @@ pub(super) struct Drawn {
     square: bool,
     name: String,
     editing_width: Option<i32>,
+    editing_stack: Option<u32>,
     look: Look,
     /// Its picture, as it can be shown now.
     sign: Option<Sign>,
     first: usize,
-    mark: Option<usize>,
+    mark: Option<(usize, Option<usize>)>,
     /// Tabs being carried away.
     lifted: bool,
     motion: Option<Vec<(usize, Rect)>>,
@@ -51,6 +57,32 @@ pub(super) struct Drawn {
     active: usize,
     pinned: usize,
     tabs: Vec<TabFace>,
+    /// The stacks, and the places of their tabs.
+    stacks: Vec<(Stack, Range<usize>)>,
+}
+
+/// Text of the head of a stack: its name, and how many tabs it has if they are not all shown, or if it has no name.
+fn head_text(s: &Stack, count: usize) -> String {
+    let name = bidi::name(&s.name);
+    match (s.name.is_empty(), s.folded) {
+        (true, _) => count.to_string(),
+        (_, true) => format!("{name} ({})", count),
+        _ => name.into_owned(),
+    }
+}
+
+/// Shape of the head of a stack, and the part of it that shows its name.
+pub(super) fn head_shape(r: Rect, cell: Rect, dpi: u32) -> (Rect, Rect) {
+    let s = |x| scale(x, dpi);
+    let (mid, half) = ((cell.t + cell.b) / 2, s(11).min(cell.h() / 2));
+    let pill = Rect::new(r.l + s(4), mid - half, r.r - s(4), mid + half);
+    let name = Rect { l: pill.l + s(20), r: pill.r - s(6), ..pill };
+    (pill, text::Direction::current().place(pill, name))
+}
+
+/// Its color at rest, from the one of the stack.
+pub(super) fn head_back(th: Theme, ink: u32, hover: bool) -> u32 {
+    mix(th.bar, ink, if hover { 110 } else { 60 })
 }
 
 pub(super) fn bar_cell(r: Rect, stance: Stance, dpi: u32) -> Rect {
@@ -156,8 +188,33 @@ impl Group {
             name: self.name_width(),
             vertical: self.stance.side.vertical(),
             size: self.stance.shown(self.out),
+            pieces: &self.pieces(),
+            heads: &self.head_widths(dpi),
         }
         .group_layout_for(strip, dpi, self.group_close, text::Direction::current())
+    }
+    /// What the bar shows after the pinned tabs, if there are stacks.
+    pub(super) fn pieces(&self) -> Vec<Piece> {
+        self.tabs.pieces(|w| self.split.is_some() && self.shows(w))
+    }
+    /// Width that the head of each stack asks for.
+    pub(super) fn head_widths(&self, dpi: u32) -> Vec<i32> {
+        let Some(c) = self.canvas.as_ref() else { return Vec::new() };
+        let text = |s: &Stack| match &self.editing_stack {
+            Some((id, width)) if *id == s.id => *width,
+            _ => c.measure(&head_text(s, self.tabs.members(s.id).len()), Face::Strong) + scale(HEAD_AROUND, dpi),
+        };
+        self.tabs.stacks().iter().map(text).collect()
+    }
+    /// The tabs of each stack, and whether it is folded.
+    pub(super) fn folds(&self) -> Vec<(Range<usize>, bool)> {
+        self.tabs.stacks().iter().map(|s| (self.tabs.range(s.id), s.folded)).collect()
+    }
+    /// Number of tabs and heads before tab `i`, among those that scroll.
+    fn rank(&self, i: usize, fixed: usize) -> usize {
+        let pinned = self.tabs.pinned();
+        let at = self.pieces().iter().position(|p| *p == Piece::Tab(i)).map_or(i, |p| p + pinned);
+        at.saturating_sub(fixed)
     }
     /// True if tab `i`, shown at `r`, has room for a close button beside its icon and a part of its title.
     fn closable(&self, i: usize, r: Rect, dpi: u32) -> bool {
@@ -178,6 +235,8 @@ impl Group {
                 && self.closable(i, r, dpi)
                 && close_area(r, dpi, text::Direction::current()).contains(x, y);
             if cross { Hit::Close(i) } else { Hit::Tab(i) }
+        } else if let Some(k) = l.head_at(x, y) {
+            Hit::Stack(k)
         } else if inside(l.name) {
             Hit::Name
         } else if inside(l.more) {
@@ -326,8 +385,13 @@ impl App {
             && active >= layout.fixed
             && gr.drawn.as_ref().is_none_or(|d| (d.active, d.tabs.len(), d.size) != (active, tabs.len(), size))
         {
-            gr.first = reveal(gr.first, layout.scrolled(), active - layout.fixed);
+            gr.first = reveal(gr.first, layout.scrolled(), gr.rank(active, layout.fixed));
             layout = gr.layout();
+            // The heads are not as wide as the tabs: a little further may be needed.
+            while layout.tab(active).is_none() && layout.first == gr.first && gr.first < gr.rank(active, layout.fixed) {
+                gr.first += 1;
+                layout = gr.layout();
+            }
         }
         if !gr.folded() {
             gr.first = layout.first;
@@ -343,6 +407,7 @@ impl App {
             square: gr.maximized.is_some(),
             name: gr.name.clone(),
             editing_width: gr.editing_width,
+            editing_stack: gr.editing_stack.map(|s| s.0),
             look: gr.look.clone(),
             sign,
             first: gr.first,
@@ -353,6 +418,7 @@ impl App {
             active,
             pinned: gr.tabs.pinned(),
             tabs,
+            stacks: gr.tabs.stacks().iter().map(|s| (s.clone(), gr.tabs.range(s.id))).collect(),
         };
         if at.is_none() && gr.drawn.as_ref() == Some(&face) {
             return;
@@ -381,6 +447,14 @@ impl App {
         let chosen = gr.tabs.items().iter().filter(|w| self.selected.contains(**w)).count();
         let mut parts = vec![ui_tr!("tabs.spoken", group = self.label(g), place = i, count = n)];
         parts.extend(gr.tabs.is_pinned(active).then(|| tr!("tabs.spoken.pinned").to_owned()));
+        if let Some(s) = gr.tabs.stack_of(active) {
+            let name = self.stack_label(g, s);
+            parts.push(if s.folded {
+                ui_tr!("stacks.spoken.folded", stack = name)
+            } else {
+                ui_tr!("stacks.spoken", stack = name)
+            });
+        }
         parts.extend((chosen > 0).then(|| ui_trn!("tabs.spoken.chosen", chosen)));
         parts.extend(self.spoken_split(g));
         parts.push(bidi::name(title).into_owned());
@@ -516,8 +590,27 @@ impl App {
                 }
                 self.parted = self.groups[g].split.clone();
                 self.select(g, win);
-                self.order = self.groups[g].tabs.items().to_vec();
-                self.start_drag(Drag::Tab { gid, win, x: cx, y: cy, moving: false, out: false, again });
+                self.order = Some(self.groups[g].tabs.clone());
+                self.start_drag(Drag::Tab { gid, win, stack: None, x: cx, y: cy, moving: false, out: false, again });
+            }
+            // Folded or unfolded on release, if it was not dragged.
+            (WM_LBUTTONDOWN, Some(Hit::Stack(k))) => {
+                let tabs = &self.groups[g].tabs;
+                let (active, Some(id)) = (tabs.active(), tabs.stacks().get(k).map(|s| s.id)) else { return None };
+                let win = tabs.members(id).iter().copied().find(|w| *w == active).unwrap_or(tabs.members(id)[0]);
+                self.unselect();
+                self.parted = self.groups[g].split.clone();
+                if self.front_group() != Some(g) {
+                    self.select(g, active);
+                }
+                self.order = Some(self.groups[g].tabs.clone());
+                let stack = Some(id);
+                self.start_drag(Drag::Tab { gid, win, stack, x: cx, y: cy, moving: false, out: false, again: false });
+            }
+            (WM_RBUTTONUP, Some(Hit::Stack(k))) => {
+                self.unselect();
+                let id = self.groups[g].tabs.stacks().get(k)?.id;
+                return Some(Menu::Stack(gid, id));
             }
             (WM_LBUTTONDOWN, Some(h)) => {
                 self.unselect();
@@ -631,7 +724,7 @@ impl App {
         if gr.folded() {
             return;
         }
-        let last = gr.tabs.len() - gr.layout().tabs.len();
+        let last = gr.layout().rest;
         gr.first = if up > 0 { gr.first.saturating_sub(1) } else { (gr.first + 1).min(last) };
         self.card = None;
         self.render(g);
@@ -706,8 +799,22 @@ impl Pen<'_> {
         if let Some(r) = layout.name {
             self.name(r);
         }
+        let spans =
+            || face.stacks.iter().enumerate().filter_map(|(k, (s, range))| Some((k, s, layout.span(k, range)?)));
+        // The stack where a drop would put something lights up, under its tabs.
+        for (_, s, r) in spans().filter(|x| face.mark.is_some_and(|m| m.1 == Some(x.0))) {
+            let (two, six) = (self.s(2), self.s(6));
+            let back = mix(self.th.bar, self.stack_ink(s), 70);
+            self.c.fill(Rect { l: r.l + two, r: r.r - two, ..self.cell(r) }, six, six, back);
+        }
+        for &(k, r) in &layout.heads {
+            self.head(k, r);
+        }
         for &(i, r) in face.motion.as_deref().unwrap_or(&layout.tabs) {
             self.tab(i, r, icons.get(i).copied().flatten());
+        }
+        for (_, s, r) in spans() {
+            self.ribbon(s, r);
         }
         if layout.fixed > 0 && layout.fixed < face.tabs.len() {
             // End of the pinned tabs.
@@ -757,7 +864,7 @@ impl Pen<'_> {
             let r = self.button(r);
             self.c.text("\u{e74a}", r, Face::Symbol, Align::Center, th.dim);
         }
-        if let Some(i) = face.mark {
+        if let Some((i, _)) = face.mark {
             let (at, two, strip) = (layout.gap(i), self.s(2), self.strip);
             let r = if layout.vertical {
                 let y = at.clamp(strip.t + two, strip.b - two);
@@ -809,6 +916,61 @@ impl Pen<'_> {
         if face.editing_width.is_none() {
             let label = group_label(cell, face.look.picture.is_some(), self.dpi, face.direction);
             self.c.text(&bidi::name(&face.name), label, Face::Strong, Align::Start, ink);
+        }
+    }
+
+    /// Color of a stack: its own, or that of its group.
+    fn stack_ink(&self, s: &Stack) -> u32 {
+        s.tint.or(self.face.look.tint).map_or(self.th.dim, |t| self.ink(t))
+    }
+
+    /// Line along a stack, from its head to its last tab, on the side of the windows: the outer one is for the colors of
+    /// the tabs.
+    fn ribbon(&mut self, s: &Stack, r: Rect) {
+        let (cell, ink, n) = (self.cell(r), self.stack_ink(s), self.s(2));
+        let two = self.s(2);
+        let line = match self.face.stance.side {
+            Side::Top => Rect::new(r.l + two, cell.b - n, r.r - two, cell.b),
+            Side::Bottom => Rect::new(r.l + two, cell.t, r.r - two, cell.t + n),
+            Side::Left => Rect::new(cell.r - n, r.t + two, cell.r, r.b - two),
+            Side::Right => Rect::new(cell.l, r.t + two, cell.l + n, r.b - two),
+        };
+        self.c.fill(line, 1, 1, ink);
+    }
+
+    /// Head of a stack: its arrow and its name, on its own color.
+    fn head(&mut self, k: usize, r: Rect) {
+        let (th, face, dpi) = (self.th, self.face, self.dpi);
+        let s = |v| scale(v, dpi);
+        let Some((stack, range)) = face.stacks.get(k) else { return };
+        let cell = self.cell(r);
+        let (pill, name) = head_shape(r, cell, dpi);
+        self.c.fill(pill, s(6), s(6), head_back(th, self.stack_ink(stack), face.hover == Some(Hit::Stack(k))));
+        let place = |part| face.direction.place(pill, part);
+        let narrow = r.w() < s(52);
+        if !narrow || stack.name.is_empty() {
+            // Towards what comes next, or down: the same arrows as in the trees of Windows.
+            let arrow = match (stack.folded, face.direction) {
+                (false, _) => "\u{e70d}",
+                (true, text::Direction::Ltr) => "\u{e76c}",
+                (true, text::Direction::Rtl) => "\u{e76b}",
+            };
+            let at =
+                if narrow { Rect { r: pill.l + pill.w() / 2, ..pill } } else { Rect { r: pill.l + s(20), ..pill } };
+            self.c.text(arrow, place(at), Face::Symbol, Align::Center, th.text);
+        }
+        let label = if narrow && !stack.name.is_empty() {
+            stack.name.chars().next().map_or_else(String::new, |c| c.to_uppercase().collect())
+        } else {
+            head_text(stack, range.len())
+        };
+        let (at, align) = match narrow {
+            true if stack.name.is_empty() => (place(Rect { l: pill.l + pill.w() / 2, ..pill }), Align::Center),
+            true => (pill, Align::Center),
+            false => (name, Align::Start),
+        };
+        if face.editing_stack != Some(stack.id) {
+            self.c.text(&label, at, Face::Strong, align, th.text);
         }
     }
 

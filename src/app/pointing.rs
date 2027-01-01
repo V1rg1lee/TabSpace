@@ -4,7 +4,8 @@
 //! stays on the mouse: see [`crate::platform::edge`]. The rules are in [`crate::model::input`].
 
 use super::*;
-use crate::model::input::{Corner, Dwell, Kind, Notches, Quiet, Roll, Trigger, Way, corner_at, edge_at, way};
+use crate::model::gesture::{Reader, Reading};
+use crate::model::input::{Corner, Dwell, Kind, Notches, Quiet, Roll, Trigger, corner_at, edge_at};
 use crate::model::settings::Screens;
 use crate::platform::edge::{EdgeWheel, Wanted};
 use crate::platform::{identity, keyboard};
@@ -32,18 +33,18 @@ const ROLL_PAUSE: Duration = Duration::from_millis(160);
 /// Parts of a notch older than this are forgotten.
 const ROLL_MEMORY: Duration = Duration::from_millis(600);
 const GESTURE_LOOK_MS: u32 = 15;
-/// Held longer, the keys are held for something else.
-const GESTURE_MOST: Duration = Duration::from_secs(4);
 
 /// Movement in progress, with the shortcut held.
 #[derive(Debug)]
 struct Gesture {
     keys: Shortcut,
-    from: (i32, i32),
-    least: i32,
+    reader: Reader,
     since: Instant,
+    /// Held longer, the keys are held for something else.
+    most: Duration,
     ctx: Context,
-    way: Option<Way>,
+    /// What was last said on the screen.
+    now: Reading,
 }
 
 #[derive(Debug, Default)]
@@ -292,8 +293,10 @@ impl App {
         let dpi = Monitor::at_point(from.0, from.1).dpi;
         let least = scale(self.settings.inputs.gesture_distance, dpi);
         self.take_keys(ESCAPE as i32, Shortcut { key: VK_ESCAPE, ..keys }, false);
-        self.pointing.gesture =
-            Some(Gesture { keys, from, least, since: Instant::now(), ctx: self.context(), way: None });
+        let i = &self.settings.inputs;
+        let (reader, most) = (Reader::new(from, least, i.gesture_care), Duration::from_millis(i.gesture_time.into()));
+        let (since, ctx) = (Instant::now(), self.context());
+        self.pointing.gesture = Some(Gesture { keys, reader, since, most, ctx, now: Reading::Nothing });
         self.arm_shared(Shared::Gesture, GESTURE_LOOK_MS);
     }
 
@@ -302,21 +305,28 @@ impl App {
         // SAFETY: timer set by `arm_shared` on this window.
         unsafe { KillTimer(self.control.hwnd(), Shared::Gesture as usize) };
         let g = self.pointing.gesture.as_mut()?;
-        let at = win::pointer().filter(|_| !win::mouse_held() && g.since.elapsed() < GESTURE_MOST);
-        let Some((x, y)) = at else {
+        let at = win::pointer().filter(|_| !win::mouse_held() && g.since.elapsed() < g.most);
+        let Some(at) = at else {
             self.end_gesture(false);
             return None;
         };
-        let now = way((x - g.from.0, y - g.from.1), g.least);
-        let changed = mem::replace(&mut g.way, now) != now;
+        let now = g.reader.at(at);
+        let changed = mem::replace(&mut g.now, now) != now;
         if !keyboard::is_held(g.keys) {
             return self.end_gesture(true);
         }
         if changed {
-            match now.map(|w| self.settings.started_by(Trigger::Gesture(w)).cloned()) {
-                Some(Some(call)) => self.say(&self.use_title(&Use::Command(call))),
-                Some(None) => self.say(tr!("inputs.direction-free")),
-                None => self.hint = None,
+            match now {
+                Reading::Nothing => self.hint = None,
+                Reading::Unclear => self.say(tr!("inputs.gesture-unclear")),
+                Reading::Shape(shape) => {
+                    let call = self.settings.started_by(Trigger::Gesture(shape)).cloned();
+                    let does = call.map_or_else(
+                        || tr!("inputs.direction-free").to_owned(),
+                        |call| self.use_title(&Use::Command(call)),
+                    );
+                    self.say(&format!("{}  {does}", bidi::technical(&shape.arrows())));
+                }
             }
         }
         self.arm_shared(Shared::Gesture, GESTURE_LOOK_MS);
@@ -329,7 +339,8 @@ impl App {
         // SAFETY: call without pointer on our window.
         unsafe { UnregisterHotKey(self.control.hwnd(), ESCAPE as i32) };
         self.hint = None;
-        let call = g.way.filter(|_| keep).and_then(|w| self.settings.started_by(Trigger::Gesture(w)).cloned())?;
+        let Reading::Shape(shape) = g.now else { return None };
+        let call = self.settings.started_by(Trigger::Gesture(shape)).filter(|_| keep).cloned()?;
         self.run_by_pointer(&call, &g.ctx, Source::Gesture)
     }
 
