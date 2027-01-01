@@ -11,7 +11,7 @@ build (tabs, bar, sessions, languages, crashes, and the new `group-menu`, `fresh
 around a group is an [option, off by default](BENCHMARKS.md#shadow-of-a-group). Its tests: 65 existing
 scenarios with and without it, and 4 new ones (`one-shadow…`), on one optimized build. Two failed with the option: a tab could close outside the screens, and a window of
 fixed size was resized. Both were corrected, then checked on a second build with the scenarios that failed and a sample: 23 with the option, 25 without, all passed.
-`keyboard` fails on the computer used, with or without the option: another TabSpace holds its shortcut.
+`keyboard` fails on the computer used, with or without the option: another program, most likely the TabSpace in daily use, already holds its shortcut.
 
 **0.6.1-alpha.3, 31 December 2026**. The source of `9ca21b3` was compiled and tried by hand by the owner, on one computer, and went through the complete graphical series: `tabspace.exe`, SHA-256
 `a100505cef66a2556fd729bedbc6a380ffac351720d355162d18440f09a8d647`. The published executables come from the same source with the new version number: **the graphical series did not run again on them**. Their SHA-256 are in `SHA256SUMS.txt` of the release.
