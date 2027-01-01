@@ -88,6 +88,7 @@ This part is written from the program itself, and a test fails when it is out of
 | `groups.set-icon` | Icon of the group. Shown in the bar, the switcher, Mission Control, the palette and the taskbar | `none`, `active`, `application`, `tabspace`, `work`, `code`, `web`, `mail`, `files`, `music`, `game`, `study`, `star`, `home`, `file` | a group in front |  |
 | `groups.dissolve` | Dissolve the group. Every tab becomes an independent window again. Nothing is closed |  | a group in front |  |
 | `groups.restore-dissolved` | Restore the last dissolved group. Puts together again the windows that are still open |  |  |  |
+| `groups.dissolve-all` | Dissolve all the groups. A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed |  |  |  |
 
 ### Layout
 
