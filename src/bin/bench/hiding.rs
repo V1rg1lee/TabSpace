@@ -186,7 +186,9 @@ fn hiding(how: How) -> Check {
     let other = desks.add("parting")?;
     let away = Away { how, views: Views::open().ok_or("no view of the windows")?, desks, other };
     let screens = Monitor::all();
-    ensure!(screens.len() > 1, "two screens are needed");
+    if screens.len() < 2 {
+        return skipped("a second screen is needed");
+    }
     let (one, two) = (screens[0], screens[1]);
     let put = |s: Rect, i: i32| (s.l + 40 + (i % 4) * 230, s.t + 60 + (i / 4) * 330, 220, 300);
     let mine: Vec<TestWindow> = (0..8).map(|i| TestWindow::new(&format!("Parting {i}"), put(two, i), &[])).collect();
@@ -383,7 +385,9 @@ impl Rooms {
 /// Two screens change their Spaces apart from each other.
 pub fn rooms() -> Check {
     let screens = Monitor::all();
-    ensure!(screens.len() > 1, "two screens are needed");
+    if screens.len() < 2 {
+        return skipped("a second screen is needed");
+    }
     let mut r = Rooms::new(&screens);
     let mut wins: Vec<TestWindow> = Vec::new();
     // Two windows for each Space of each screen, one behind the other from one Space to the next.

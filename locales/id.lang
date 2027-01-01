@@ -87,6 +87,10 @@ menu.group.open-in = Buka di grup
 menu.group.rename = Ganti nama grup…
 # Sort the tabs
 menu.group.sort = Urutkan tab
+# Sort the tabs by application
+menu.group.sort-application = Urutkan tab menurut aplikasi
+# Right-click a tab for everything else
+menu.group.more = Klik kanan tab untuk tindakan lainnya
 # Move the group to Space
 menu.group.to-space = Pindahkan grup ke ruang
 # Corners, edges and gestures…
@@ -508,6 +512,12 @@ command.groups.dissolve.title = Bubarkan grup
 command.groups.dissolve.about = Setiap tab kembali menjadi jendela terpisah. Tidak ada yang ditutup.
 # ungroup separate
 command.groups.dissolve.words = pisahkan keluarkan
+# Dissolve all the groups
+command.groups.dissolve-all.title = Bubarkan semua grup
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Mulai dari awal: setiap jendela kembali terpisah, dan tidak ada grup yang muncul lagi saat TabSpace dimulai berikutnya. Tidak ada yang ditutup.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = mulai baru atur ulang bersihkan pisahkan semua
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Pulihkan grup yang terakhir dibubarkan
 # Puts together again the windows that are still open.
@@ -886,6 +896,12 @@ command.application.forget-recent.title = Hapus riwayat perintah
 command.application.forget-recent.about = Kosongkan daftar perintah yang terakhir digunakan di palet perintah.
 # clear history privacy
 command.application.forget-recent.words = bersihkan riwayat privasi
+# Take the tour
+command.application.tour.title = Ikuti tur
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = Menunjukkan apa yang dilakukan TabSpace, satu tips setiap kali.
+# tutorial help learn guide welcome discover
+command.application.tour.words = tutorial bantuan belajar panduan selamat datang jelajahi
 # Restore everything and quit
 command.application.quit.title = Pulihkan semua dan keluar
 # Every window goes back to its own place. Nothing is closed.
@@ -1293,6 +1309,16 @@ groups.no-other-in-space = Tidak ada grup lain di ruang ini.
 groups.none = Tidak ada grup.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Belum ada grup yang dibubarkan sejak TabSpace dijalankan.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = Di grup baru, letakkan jendela tiap aplikasi berdampingan
+# Keep a single shadow around a group
+groups.one-shadow = Pertahankan satu bayangan di sekitar grup
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = Tab yang tidak ditampilkan menunggu di luar layar. Aplikasi yang ditutup dari bilah tugas saat menunggu mungkin terbuka di sana lain kali.
+# Each tab keeps its own size
+groups.own-sizes = Setiap tab mempertahankan ukurannya sendiri
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Grup mengikuti ukuran tab yang ditampilkan. Saat dimaksimalkan, pada separuh layar, atau berdampingan, semua tab berbagi satu ukuran.
 # The window in front is not in a group.
 groups.not-in-one = Jendela di depan tidak termasuk dalam grup mana pun.
 # This group is not open any more.
@@ -2737,3 +2763,96 @@ picker.all = Pilih semua (Ctrl+A)
 picker.none = Batalkan semua pilihan
 # Selected: {count}
 picker.selected = Dipilih: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace dibuat untuk Windows 11 dan belum pernah dicoba di versi Windows ini. Beberapa bagian mungkin tampil salah atau tidak berfungsi.
+# Got it
+tips.understood = Mengerti
+# Your first group
+tips.group.title = Grup pertama Anda
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Seret tab keluar dari bilah untuk mengeluarkan jendelanya dari grup.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Klik tiga titik untuk tindakan utama, atau klik kanan tab untuk semuanya.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Klik dua kali bagian kosong bilah untuk memenuhi layar.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[other] = TabSpace membentuk kembali {n} grup
+# It does so at each start, with the windows that are open.
+tips.restored.why = Ini dilakukan setiap kali dimulai, dengan jendela yang terbuka.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Untuk mengubahnya, buka pengaturan, lalu Grup.
+# Dissolve all
+tips.restored.undo = Bubarkan semua
+# Finish
+tour.finish = Selesai
+# Make a group
+tour.group.title = Buat grup
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = Buka setidaknya dua jendela, lalu pilih dalam daftar. Semuanya berbagi satu bilah, dengan satu tab untuk setiap jendela.
+# Keys: {keys}
+tour.keys = Tombol: {keys}
+# Not now
+tour.later = Jangan sekarang
+# Make a group
+tour.make-group = Buat grup
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = Klik tiga titik pada bilah untuk tindakan utama: memberi nama, mengurutkan, memaksimalkan, membubarkan.
+# A right-click on a tab shows all of them.
+tour.menu.tab = Klik kanan pada tab menampilkan semuanya.
+# What a group can do
+tour.menu.title = Yang dapat dilakukan grup
+# See everything at once
+tour.mission-control.title = Lihat semuanya sekaligus
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control menampilkan ruang Anda di atas, serta grup dan jendelanya di bawah. Klik salah satu untuk membukanya. Esc menutupnya.
+# Move the group
+tour.move.title = Pindahkan grup
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = Seret bilah pada bagian yang kosong: semua jendela ikut bergerak.
+# Next
+tour.next = Berikutnya
+# Ask for anything
+tour.palette.title = Minta apa saja
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = Ketik apa yang ingin Anda lakukan: palet menemukan perintahnya. Esc menutupnya.
+# Show me
+tour.show = Tunjukkan
+# To go back to one window, right-click a tab.
+tour.split.back = Untuk kembali ke satu jendela, klik kanan pada tab.
+# See two windows side by side
+tour.split.title = Lihat dua jendela berdampingan
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = Seret tab ke atas jendelanya, dekat salah satu sisi. Lepaskan saat tempatnya berubah biru.
+# Step {n} of {total}
+tour.step = Langkah {n} dari {total}
+# Stop
+tour.stop = Hentikan
+# Change tab
+tour.switch.title = Ganti tab
+# Click another tab: its window appears in the same place.
+tour.switch.what = Klik tab lain: jendelanya muncul di tempat yang sama.
+# Find a window
+tour.switcher.title = Temukan jendela
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = Pengalih menampilkan grup dan jendela Anda, yang terakhir digunakan lebih dulu. Esc menutupnya.
+# This tour starts again from the settings, in General.
+tour.way-out.again = Tur ini dapat dimulai lagi dari pengaturan, di Umum.
+# The way out
+tour.way-out.title = Jalan keluar
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = Saat TabSpace ditutup, setiap jendela kembali ke tempatnya dan aplikasi Anda tetap terbuka.
+# Welcome to TabSpace
+tour.welcome.title = Selamat datang di TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace menyatukan beberapa jendela di bawah satu bilah tab. Aplikasi Anda tetap bekerja seperti biasa.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = Untuk menambahkan jendela, seret judulnya ke bilah.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = Untuk mengeluarkan jendela, seret tabnya ke luar bilah.
+# Add a window, or take one out
+tour.windows.title = Tambahkan atau keluarkan jendela
+# Keep your groups for later
+tour.workspaces.title = Simpan grup untuk nanti
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = Ruang kerja menyimpan grup dan aplikasi Anda dengan sebuah nama, lalu membukanya lagi saat diperlukan.

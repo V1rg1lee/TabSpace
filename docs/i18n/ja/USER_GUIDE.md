@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # ユーザーガイド
 
 マウスやキーボードでできる操作と各種設定を紹介します。初めての方は[クイックスタート](QUICKSTART.md)、困ったときは[復旧手順](RECOVERY.md)をご覧ください。
+
+**初めてですか？** TabSpace は最初の起動時にツアーを案内します。もう一度見るには: 時計の近くのアイコン > **設定** > **全般** > **ツアーを始める**。
 
 ## タブとグループ
 
@@ -29,6 +31,7 @@
 | `Ctrl`+クリック、`Shift`+クリック | 複数のタブを選び、まとめて移動、ピン留め、または閉じる |
 | タブをダブルクリック | 名前を付ける |
 | `+` を右クリック | グループ内でアプリを開く |
+| `…` をクリック | グループの主な操作: ウィンドウの切り離し、名前付け、並べ替え、最大化、解除 |
 | ファイルをドラッグしたままタブにポインターを合わせる | ウィンドウが表示され、ファイルをドロップできます |
 | タブを右クリック | ピン留め、色、並べ替え、複数のウィンドウを閉じる、タブバーの位置とサイズ、最前面表示、スペースなどの操作 |
 | **`Ctrl+Alt+M`** またはアイコンのメニュー | [Mission Control](#mission-control) を開く |
@@ -115,6 +118,9 @@ TabSpace がデスクトップを作成、改名、切り替えるのはユー�
 | `bar-width` | 左または右に置くタブバーの幅。120～400 | `200` |
 | `close-button` | `active`、`hover`、`never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: タブごとにサイズを保ち、グループは表示中のタブのサイズになる、`no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

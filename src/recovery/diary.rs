@@ -18,6 +18,10 @@ impl Diary {
     pub fn new(dir: PathBuf) -> Self {
         Self(dir.join("diagnostic.log"))
     }
+    /// Nothing was ever written: TabSpace starts in this folder for the first time.
+    pub fn is_new(&self) -> bool {
+        !self.0.exists() && !self.0.with_extension("1.log").exists()
+    }
     /// Adds a line. A failure is ignored: diagnostics must never get in the way of the windows.
     pub fn note(&self, text: &str) {
         if fs::metadata(&self.0).is_ok_and(|m| m.len() > LIMIT) {

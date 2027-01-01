@@ -87,6 +87,10 @@ menu.group.open-in = समूह में खोलें
 menu.group.rename = समूह का नाम बदलें…
 # Sort the tabs
 menu.group.sort = टैब क्रम से लगाएँ
+# Sort the tabs by application
+menu.group.sort-application = टैब को ऐप के अनुसार क्रम से लगाएँ
+# Right-click a tab for everything else
+menu.group.more = बाकी सब के लिए टैब पर राइट-क्लिक करें
 # Move the group to Space
 menu.group.to-space = समूह को इस स्पेस में ले जाएँ
 # Corners, edges and gestures…
@@ -515,6 +519,12 @@ command.groups.dissolve.title = समूह भंग करें
 command.groups.dissolve.about = हर टैब फिर से अलग विंडो बन जाएगा। कोई विंडो बंद नहीं होगी।
 # ungroup separate
 command.groups.dissolve.words = समूह तोड़ें अलग
+# Dissolve all the groups
+command.groups.dissolve-all.title = सभी समूह भंग करें
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = नई शुरुआत: हर विंडो फिर से अलग हो जाएगी और अगली बार शुरू होने पर कोई समूह वापस नहीं आएगा। कोई विंडो बंद नहीं होगी।
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = नई शुरुआत रीसेट साफ़ सब अलग करें
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = पिछला भंग किया गया समूह बहाल करें
 # Puts together again the windows that are still open.
@@ -893,6 +903,12 @@ command.application.forget-recent.title = हाल की कमांड क�
 command.application.forget-recent.about = कमांड पैलेट में हाल में इस्तेमाल की गई कमांड की सूची खाली करें।
 # clear history privacy
 command.application.forget-recent.words = साफ़ इतिहास गोपनीयता
+# Take the tour
+command.application.tour.title = परिचय शुरू करें
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = TabSpace क्या करता है, यह एक-एक सुझाव से दिखाता है।
+# tutorial help learn guide welcome discover
+command.application.tour.words = ट्यूटोरियल मदद सीखें गाइड स्वागत खोजें
 # Restore everything and quit
 command.application.quit.title = सब कुछ बहाल करके बाहर निकलें
 # Every window goes back to its own place. Nothing is closed.
@@ -1313,6 +1329,16 @@ groups.no-other-in-space = इस स्पेस में कोई दूस�
 groups.none = कोई समूह नहीं है।
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = TabSpace शुरू होने के बाद से कोई समूह भंग नहीं हुआ है।
+# In a new group, put the windows of each application side by side
+groups.side-by-side = नए समूह में हर ऐप की विंडो साथ-साथ रखें
+# Keep a single shadow around a group
+groups.one-shadow = समूह के चारों ओर केवल एक छाया रखें
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = जो टैब दिख नहीं रहे, वे स्क्रीन के बाहर रहते हैं। उस दौरान टास्कबार से बंद किया गया ऐप अगली बार वहीं खुल सकता है।
+# Each tab keeps its own size
+groups.own-sizes = हर टैब अपना आकार बनाए रखता है
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = समूह दिखाए गए टैब का आकार ले लेता है। बड़ा करने पर, आधी स्क्रीन पर या साथ-साथ दिखाने पर सभी टैब एक ही आकार साझा करते हैं।
 # The window in front is not in a group.
 groups.not-in-one = सबसे आगे वाली विंडो किसी समूह में नहीं है।
 # This group is not open any more.
@@ -2774,3 +2800,97 @@ picker.all = सभी चुनें (Ctrl+A)
 picker.none = सभी का चयन हटाएँ
 # Selected: {count}
 picker.selected = चुनी गई विंडो: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace Windows 11 के लिए बना है और Windows के इस संस्करण पर कभी आज़माया नहीं गया। कुछ हिस्से गलत दिख सकते हैं या काम नहीं कर सकते।
+# Got it
+tips.understood = समझ गया
+# Your first group
+tips.group.title = आपका पहला समूह
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = किसी विंडो को समूह से निकालने के लिए उसके टैब को बार से बाहर खींचें।
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = मुख्य कार्यों के लिए तीन बिंदुओं पर क्लिक करें, या सभी कार्यों के लिए टैब पर राइट-क्लिक करें।
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = पूरी स्क्रीन भरने के लिए बार के खाली हिस्से पर डबल-क्लिक करें।
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace ने {n} समूह फिर से बनाया
+tips.restored.title[other] = TabSpace ने {n} समूह फिर से बनाए
+# It does so at each start, with the windows that are open.
+tips.restored.why = यह हर बार शुरू होने पर खुली विंडो के साथ ऐसा करता है।
+# To change this, open the settings, then Groups.
+tips.restored.settings = इसे बदलने के लिए सेटिंग्स खोलें, फिर समूह।
+# Dissolve all
+tips.restored.undo = सभी भंग करें
+# Finish
+tour.finish = समाप्त करें
+# Make a group
+tour.group.title = समूह बनाएँ
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = कम से कम दो विंडो खोलें, फिर उन्हें सूची में चुनें। वे एक ही बार साझा करती हैं, जिसमें हर विंडो का एक टैब होता है।
+# Keys: {keys}
+tour.keys = कुंजियाँ: {keys}
+# Not now
+tour.later = अभी नहीं
+# Make a group
+tour.make-group = समूह बनाएँ
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = मुख्य कार्यों के लिए बार के तीन बिंदुओं पर क्लिक करें: नाम देना, क्रम से लगाना, बड़ा करना, भंग करना।
+# A right-click on a tab shows all of them.
+tour.menu.tab = टैब पर राइट-क्लिक करने से सभी कार्य दिखते हैं।
+# What a group can do
+tour.menu.title = समूह क्या कर सकता है
+# See everything at once
+tour.mission-control.title = सब कुछ एक साथ देखें
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control ऊपर आपके स्पेस और नीचे उनके समूह और विंडो दिखाता है। वहाँ जाने के लिए किसी एक पर क्लिक करें। Esc इसे बंद करता है।
+# Move the group
+tour.move.title = समूह को खिसकाएँ
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = बार को खाली हिस्से से खींचें: सभी विंडो साथ चलती हैं।
+# Next
+tour.next = आगे
+# Ask for anything
+tour.palette.title = कुछ भी माँगें
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = आप जो करना चाहते हैं, उसे लिखें: पैलेट कमांड ढूँढ लेता है। Esc इसे बंद करता है।
+# Show me
+tour.show = दिखाएँ
+# To go back to one window, right-click a tab.
+tour.split.back = एक ही विंडो पर लौटने के लिए किसी टैब पर राइट-क्लिक करें।
+# See two windows side by side
+tour.split.title = दो विंडो साथ-साथ देखें
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = किसी टैब को उसकी विंडो पर, किनारे के पास खींचें। जगह नीली होने पर छोड़ दें।
+# Step {n} of {total}
+tour.step = {total} में से चरण {n}
+# Stop
+tour.stop = रोकें
+# Change tab
+tour.switch.title = टैब बदलें
+# Click another tab: its window appears in the same place.
+tour.switch.what = किसी दूसरे टैब पर क्लिक करें: उसकी विंडो उसी जगह दिखती है।
+# Find a window
+tour.switcher.title = विंडो ढूँढें
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = स्विचर आपके समूह और विंडो दिखाता है, हाल में इस्तेमाल किए गए पहले। Esc इसे बंद करता है।
+# This tour starts again from the settings, in General.
+tour.way-out.again = यह परिचय सेटिंग्स के “सामान्य” भाग से फिर शुरू किया जा सकता है।
+# The way out
+tour.way-out.title = बाहर निकलने का रास्ता
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = TabSpace बंद होने पर हर विंडो अपनी जगह लौट जाती है और आपके ऐप्लिकेशन खुले रहते हैं।
+# Welcome to TabSpace
+tour.welcome.title = TabSpace में आपका स्वागत है
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace कई विंडो को टैब के एक ही बार में जोड़ता है। आपके ऐप्लिकेशन पहले की तरह काम करते हैं।
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = विंडो जोड़ने के लिए उसे शीर्षक से पकड़कर बार पर खींचें।
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = विंडो निकालने के लिए उसके टैब को बार से बाहर खींचें।
+# Add a window, or take one out
+tour.windows.title = विंडो जोड़ें या निकालें
+# Keep your groups for later
+tour.workspaces.title = समूहों को बाद के लिए रखें
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = वर्कस्पेस आपके समूहों और ऐप्लिकेशन को एक नाम से सहेजता है और ज़रूरत पड़ने पर फिर खोलता है।

@@ -125,7 +125,7 @@ impl App {
     /// custom snap may have been applied since the tab was selected.
     fn activation_owns_frame(&mut self, g: usize, v: Rect) -> bool {
         let gr = &self.groups[g];
-        let Some(a) = gr.activation else { return false };
+        let Some(a) = gr.activation.filter(|_| !gr.adapting) else { return false };
         let active = gr.tabs.active();
         if a.since.elapsed() >= STALE * 2
             || active != a.win
@@ -169,10 +169,13 @@ impl App {
         }
         self.fit_active(g);
         let (gr, slot) = (&self.groups[g], self.groups[g].slot(w));
+        let out = gr.parked.is_some_and(|lead| lead != w) || self.reg.waits_out(w);
         if gr.minimized || w.minimized() {
+            self.reg.bring_home(w);
             w.unminimize();
-        } else if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(slot) {
-            w.place(slot, ZOrder::Keep);
+        } else if out || !self.reg.rigid(w) && w.visible_rect() != Some(slot) {
+            w.place(self.reg.sized(w, slot), ZOrder::Keep);
+            self.reg.set_home(w, None);
         }
         // Another tab than the chosen ones: they were chosen for nothing.
         if !self.selected.contains(w) {
@@ -339,6 +342,18 @@ impl App {
         gr.parked == Some(lead) && (gr.interactive || gr.landing.is_some() || lead.hung())
     }
 
+    /// The option of a single shadow was changed, or Windows is about to stop: the tabs leave the screens or come back.
+    pub(super) fn shadows_changed(&mut self) {
+        if self.ending || !self.waits_outside() {
+            self.reg.bring_all_home();
+        }
+        if !self.ending {
+            for g in 0..self.groups.len() {
+                self.arm(g, Timer::Verify, SETTLE_MS);
+            }
+        }
+    }
+
     /// Puts all the windows of the group on its frame, under the bar.
     pub(super) fn align(&mut self, g: usize) {
         if self.groups[g].away {
@@ -349,6 +364,7 @@ impl App {
             self.arm(g, Timer::Settle, FROZEN_MS);
             return self.refresh(g);
         }
+        self.reshape(g);
         let gr = &mut self.groups[g];
         let (active, max) = (gr.tabs.active(), gr.maximized);
         if gr.minimized {
@@ -359,11 +375,14 @@ impl App {
         }
         let lead = gr.parked.take();
         gr.watch = None;
+        // Those that wait outside the screens leave only behind an active tab already in its place: nobody sees a hole.
+        let covered = active.visible_rect().is_some_and(|v| v.close_to(gr.slot(active), 1)) && !active.minimized();
         let (gr, returning) = (&self.groups[g], self.groups[g].returning);
         for &w in gr.tabs.items() {
             // The request to leave may still be waiting in the application's queue: its present position
             // proves nothing. The request to come back is queued behind it, even if it does not respond.
-            let away = returning || lead.is_some_and(|lead| lead != w);
+            let (rests, waits) = (self.rests_out(g, w), self.reg.waits_out(w));
+            let away = returning || lead.is_some_and(|lead| lead != w) || waits && !rests;
             if w.hung() && !away {
                 continue;
             }
@@ -378,13 +397,15 @@ impl App {
                 self.reg.unzoom(w);
                 continue;
             }
-            let slot = self.place_for(g, w);
-            let target = if self.reg.rigid(w) {
-                let Some(v) = w.visible_rect() else { continue };
-                Rect::new(slot.l, slot.t, slot.l + v.w(), slot.t + v.h())
-            } else {
-                slot
-            };
+            if rests && !waits && !covered && !away {
+                continue;
+            }
+            let slot = self.resting_place(g, w);
+            self.reg.set_home(w, rests.then(|| self.reg.sized(w, self.place_for(g, w))));
+            if self.reg.rigid(w) && w.visible_rect().is_none() {
+                continue;
+            }
+            let target = self.reg.sized(w, slot);
             if away || w.visible_rect() != Some(target) {
                 w.place(target, if gr.shows(w) { ZOrder::Keep } else { ZOrder::Below(gr.floor()) });
             }
@@ -399,6 +420,9 @@ impl App {
             return;
         }
         let Some(v) = active.visible_rect() else { return };
+        if self.comes_back(g, v) {
+            return;
+        }
         let full = active.fullscreen();
         if full != self.groups[g].fullscreen {
             self.groups[g].fullscreen = full;
@@ -417,6 +441,11 @@ impl App {
         if self.still_unzooming(g, active) {
             return;
         }
+        if self.reshape(g) {
+            self.align(g);
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        }
+        self.clear_behind(g, v);
         if self.activation_owns_frame(g, v) {
             return;
         }
@@ -463,10 +492,13 @@ impl App {
                     self.arm(g, Timer::Follow, FOLLOW_MS);
                 }
             } else {
-                let gr = &self.groups[g];
-                for &w in gr.tabs.items() {
+                for w in self.groups[g].tabs.items().to_vec() {
                     if w != active && !w.hung() && !self.reg.rigid(w) {
-                        w.place(self.place_for(g, w), if gr.shows(w) { ZOrder::Keep } else { ZOrder::Below(floor) });
+                        let z = if self.groups[g].shows(w) { ZOrder::Keep } else { ZOrder::Below(floor) };
+                        w.place(self.resting_place(g, w), z);
+                        if self.reg.waits_out(w) {
+                            self.reg.set_home(w, Some(self.place_for(g, w)));
+                        }
                         self.stats.moves.requests += 1;
                     }
                 }
@@ -481,6 +513,41 @@ impl App {
         }
     }
 
+    /// The tab shown has just taken its place: a larger one, shown until now, must not be seen around it any longer.
+    fn clear_behind(&mut self, g: usize, v: Rect) {
+        let gr = &self.groups[g];
+        let still =
+            !gr.interactive && gr.landing.is_none() && gr.parked.is_none() && v.close_to(gr.slot(gr.tabs.active()), 1);
+        let late =
+            |w: &&Win| self.rests_out(g, **w) && !self.reg.waits_out(**w) && !w.hung() && !self.reg.going_down(**w);
+        if still && self.keeps_sizes(g) && gr.tabs.items().iter().any(|w| late(&w)) {
+            self.align(g);
+        }
+    }
+
+    /// Asks a window to close, once it is back if it waits outside the screens. True if it is asked, or will be.
+    pub(super) fn close_window(&mut self, w: Win, who: Asked) -> bool {
+        let asked = self.reg.close(w, who);
+        self.close_returned();
+        asked
+    }
+
+    /// Asks those that are back on a screen to close, and looks again soon if others are on their way.
+    fn close_returned(&mut self) {
+        if self.reg.close_returned() {
+            self.arm_shared(Shared::Closing, RETURN_MS);
+        }
+    }
+
+    /// True if the active window, at `v`, is still outside the screens where it waited: the group does not go there.
+    fn comes_back(&mut self, g: usize, v: Rect) -> bool {
+        let out = self.waits_outside() && self.drag.is_none() && !self.groups[g].interactive && !Monitor::shows(v);
+        if out {
+            self.arm(g, Timer::Verify, SETTLE_MS);
+        }
+        out
+    }
+
     pub(super) fn still_unzooming(&mut self, g: usize, w: Win) -> bool {
         let waiting = self.groups[g].unzooming == Some(w);
         if waiting && !w.zoomed() {
@@ -491,7 +558,7 @@ impl App {
 
     /// End of a movement: maximizing, room for the bar, alignment.
     pub(super) fn settle(&mut self, g: usize) {
-        if self.groups[g].away {
+        if self.groups[g].away || self.groups[g].adapting {
             return;
         }
         if self.groups[g].landing.is_some() {
@@ -520,12 +587,17 @@ impl App {
             return self.arm(g, Timer::Verify, SETTLE_MS);
         }
         let snapped = active.arranged();
-        if snapped && win::windows_key_down() {
-            // Win+← then ↑: moving the window between two keys would make Windows lose track.
+        if !active.zoomed() && win::windows_key_down() {
+            // Win+← then ↑: moving the window between two keys would make Windows lose track. Not only once snapped: for
+            // Win+← then →, Windows frees the window first, and moves it a few milliseconds later.
             return self.arm(g, Timer::Settle, SETTLE_MS);
         }
+        if self.reshape(g) {
+            self.align(g);
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        }
         let Some(v) = active.visible_rect() else { return };
-        if self.activation_owns_frame(g, v) {
+        if self.comes_back(g, v) || self.activation_owns_frame(g, v) {
             return;
         }
         if self.outgrew(g, v) {
@@ -573,6 +645,10 @@ impl App {
         if mem::replace(&mut gr.frame, frame) != frame {
             gr.tries = 0;
         }
+        if snapped {
+            gr.snapped = Some(frame);
+        }
+        self.note_size(g);
         self.align(g);
         self.arm(g, Timer::Verify, SETTLE_MS);
     }
@@ -596,6 +672,10 @@ impl App {
         gr.settling = false;
         if gr.minimized {
             return self.finish_minimizing(g);
+        }
+        // Checked now, the windows would be sent back to where they were before the screens changed.
+        if gr.adapting {
+            return;
         }
         if gr.away {
             return;
@@ -634,6 +714,7 @@ impl App {
             self.pending = None;
             self.fit_active(g);
         }
+        self.reshape(g);
         let gr = &self.groups[g];
         let frame = gr.frame;
         // Window, where it is, and where it should be.
@@ -642,9 +723,13 @@ impl App {
             .items()
             .iter()
             .filter(|w| !self.reg.rigid(**w) && !w.hung())
-            .filter_map(|&w| Some((w, w.visible_rect()?, self.place_for(g, w))))
+            .filter_map(|&w| Some((w, w.visible_rect()?, self.resting_place(g, w))))
             .filter(|(_, v, to)| !v.close_to(*to, 1))
             .collect();
+        // A window that someone keeps maximized says nothing of the sizes it accepts.
+        // Nor one that only stays on screen instead of waiting outside: its size is right.
+        let sized = |o: &(Win, Rect, Rect)| !self.rests_out(g, o.0) || (o.1.w(), o.1.h()) != (o.2.w(), o.2.h());
+        let refused: Vec<(Win, Rect, Rect)> = off.iter().copied().filter(|o| !o.0.zoomed() && sized(o)).collect();
         let gr = &mut self.groups[g];
         if let Some(m) = gr.maximized.as_mut()
             && let Some(w) = m.owner.take_if(|o| off.iter().any(|x| x.0 == *o))
@@ -659,6 +744,7 @@ impl App {
             self.raise_panes(g);
             self.refresh(g);
             self.uncover(g);
+            self.note_size(g);
             self.save_session();
             return self.stack_heir(g);
         }
@@ -671,8 +757,8 @@ impl App {
             gr.tries = 4;
         }
         let tries = gr.tries;
-        // A window that someone keeps maximized says nothing of the sizes it accepts.
-        let refused: Vec<(Win, Rect, Rect)> = off.iter().copied().filter(|o| !o.0.zoomed()).collect();
+        let refused = if tries == 4 && self.keeps_sizes(g) { self.yield_sizes(g, refused) } else { refused };
+        let gr = &mut self.groups[g];
         // It will be given up too, but much later.
         let insist = refused.len() < off.len() && tries <= MOST_TRIES;
         match tries {
@@ -739,19 +825,24 @@ impl App {
     /// The screens changed (connection, sleep, resolution, density).
     pub(super) fn on_display(&mut self) {
         self.diary.note("screens changed");
+        self.mind_clock_tip();
         for g in 0..self.groups.len() {
             // Windows is repositioning the windows independently. A recent tab
             // activation must not put the active window back on the old screen.
             self.groups[g].activation = None;
+            self.groups[g].adapting = true;
             self.arm(g, Timer::Display, DISPLAY_MS);
         }
     }
 
     /// Windows is done moving windows: the group settles on its active window.
     fn adapt_to_display(&mut self, g: usize) {
+        self.groups[g].adapting = false;
         let gr = &self.groups[g];
         let active = gr.tabs.active();
-        let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen && !gr.away) else { return };
+        let Some(v) = active.visible_rect().filter(|_| !gr.minimized && !gr.fullscreen && !gr.away) else {
+            return self.arm(g, Timer::Verify, SETTLE_MS);
+        };
         // Windows moved each visible tab by itself: the group goes where the active one is.
         let slot = gr.slot(active);
         let v = if gr.split.is_some() { gr.frame.offset(v.l - slot.l, v.t - slot.t) } else { v };
@@ -781,7 +872,8 @@ impl App {
         let gr = &self.groups[g];
         // A minimized window has not moved: the user has just put it away.
         let away = gr.tabs.items().iter().any(|&w| self.reg.put_down(w));
-        if !away && !gr.away && !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.slot(w)) {
+        let displaced = self.reg.waits_out(w) || !self.reg.rigid(w) && w.visible_rect() != Some(gr.slot(w));
+        if !away && !gr.away && !gr.fullscreen && displaced {
             self.align(g);
             self.arm(g, Timer::Verify, SETTLE_MS);
         }
@@ -797,6 +889,7 @@ impl App {
             x if x == Shared::Space as usize => return self.check_spaces(),
             x if x == Shared::Front as usize => return self.check_front(),
             x if x == Shared::Overview as usize => return self.refresh_overview(),
+            x if x == Shared::Tip as usize => return self.tip = None,
             x if x == Shared::Snap as usize => return self.snap_timer(),
             x if x == Shared::Exchange as usize => return self.advance_exchange(),
             x if x == Shared::Slide as usize => return self.advance_slide(),
@@ -815,6 +908,7 @@ impl App {
             x if x == Shared::Local as usize => return self.check_local(),
             x if x == Shared::Screens as usize => return self.screens_changed(),
             x if x == Shared::Full as usize => return self.check_full(),
+            x if x == Shared::Closing as usize => return self.close_returned(),
             x if x == Shared::Hint as usize => return self.hint = None,
             _ => {}
         }
@@ -823,7 +917,7 @@ impl App {
             x if x == Timer::Settle as usize => {
                 self.settle(g);
                 // `settle` may have nothing to decide (minimized, full screen): the others come back all the same.
-                if self.groups.get(g).is_some_and(|gr| gr.parked.is_some() && !gr.interactive) {
+                if self.groups.get(g).is_some_and(|gr| gr.parked.is_some() && !gr.interactive && !gr.adapting) {
                     self.align(g);
                 }
             }

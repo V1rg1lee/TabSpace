@@ -35,6 +35,11 @@ pub(super) enum Change {
     Forget,
     GroupClose(bool),
     NewSize(bool),
+    NewOrder(bool),
+    OneShadow(bool),
+    OwnSizes(bool),
+    DissolveAll,
+    Tour,
     NativeSnap(bool),
     DemoColor,
     ResetDemo,
@@ -71,6 +76,7 @@ fn destinations() -> Vec<Destination> {
                 tr!("menu.animations"),
                 tr!("language.title"),
                 tr!("menu.use-shortcuts"),
+                Id::Tour.get().title(),
             ],
         ),
         link(
@@ -107,6 +113,10 @@ fn destinations() -> Vec<Destination> {
                 tr!("groups.initial-size"),
                 tr!("groups.original"),
                 tr!("groups.maximized"),
+                tr!("groups.side-by-side"),
+                tr!("groups.one-shadow"),
+                tr!("groups.own-sizes"),
+                Id::DissolveAll.get().title(),
                 tr!("menu.regroup"),
                 tr!("menu.wrap"),
                 tr!("menu.follow-group"),
@@ -237,6 +247,8 @@ impl App {
                     theme(ThemeChoice::Dark, tr!("menu.theme.dark")),
                 ]);
                 s.gap(8);
+                let tour = Id::Tour.get();
+                s.row("\u{e7be}", tour.title(), tour.about(), Some(Act::Preference(Change::Tour)), vec![]);
                 let language = self
                     .languages
                     .iter()
@@ -274,6 +286,13 @@ impl App {
                 let size =
                     |on, label| (label, Sample::Plain, set.maximize_new == on, Act::Preference(Change::NewSize(on)));
                 s.cards(vec![size(false, tr!("groups.original")), size(true, tr!("groups.maximized"))]);
+                s.switch(tr!("groups.side-by-side"), set.sort_new, Act::Preference(Change::NewOrder(!set.sort_new)));
+                let own = Act::Preference(Change::OwnSizes(!set.own_sizes));
+                s.switch(tr!("groups.own-sizes"), set.own_sizes, own);
+                s.note(tr!("groups.own-sizes.about"));
+                let one = Act::Preference(Change::OneShadow(!set.one_shadow));
+                s.switch(tr!("groups.one-shadow"), set.one_shadow, one);
+                s.note(tr!("groups.one-shadow.about"));
                 s.head(tr!("menu.regroup"));
                 let regroup = |r, label| (label, Sample::Plain, set.regroup == r, option(Choice::Regroup(r)));
                 s.cards(vec![
@@ -281,6 +300,10 @@ impl App {
                     regroup(Regroup::SameWindows, tr!("menu.regroup.same-windows")),
                     regroup(Regroup::Never, tr!("menu.regroup.never")),
                 ]);
+                if !self.groups.is_empty() || !self.waiting.is_empty() {
+                    let c = Id::DissolveAll.get();
+                    s.row("\u{e711}", c.title(), c.about(), Some(Act::Preference(Change::DissolveAll)), vec![]);
+                }
                 s.switch(
                     tr!("menu.wrap"),
                     set.ends == Ends::Wrap,
@@ -399,6 +422,12 @@ impl App {
             Change::Recent(on) => self.set(|s| s.recent = on),
             Change::Forget => self.forget_recent(),
             Change::NewSize(on) => self.set(|s| s.maximize_new = on),
+            Change::NewOrder(on) => self.set(|s| s.sort_new = on),
+            Change::OneShadow(on) => self.set(|s| s.one_shadow = on),
+            Change::OwnSizes(on) => self.set(|s| s.own_sizes = on),
+            Change::DissolveAll => self.dissolve_all(),
+            // The tour closes this window: nothing of it is used afterwards.
+            Change::Tour => return self.start_tour(),
             Change::GroupClose(on) => self.set(|s| s.group_close = on),
             Change::Palette(p) => self.set(|s| s.palette = p),
             Change::DemoColor => {

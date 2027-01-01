@@ -160,6 +160,33 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | `tabspace-cli` from another session or another user | refused by the code, **not verified** |
 | Other tools that use corners or mouse gestures | **not verified** together |
 
+## A single shadow
+
+Unless it is turned off in Settings > Groups, the tabs that are not shown wait outside the screens all the time, not only during a drag.
+
+| Point | State |
+|---|---|
+| Tab chosen with the bar, or window chosen from outside TabSpace; resize, maximize, minimize, detach, dissolve | verified with test windows |
+| Tab closed by TabSpace, end of the Windows session | verified with test windows: back on the screen before |
+| TabSpace killed; killed with its guardian | verified: the guardian brings the windows back; without it, the next start of TabSpace, or `tabspace.exe restore` |
+| Waiting tab closed from the taskbar, or by its own program | **not handled**: an application that remembers its place may open outside the screens the next time |
+| Tab closed by TabSpace while its application does not respond for more than a second | **not handled**: it may close outside the screens |
+| Window of fixed size | verified: it keeps its size |
+| Real applications, several screens | **not verified** |
+
+## Each tab at its own size
+
+Off by default, in Settings > Groups. The group takes the size of the tab that is shown, and keeps the corner where its tabs begin. The others wait outside the screens, with the limits above.
+
+| Point | State |
+|---|---|
+| Tabs of three sizes, chosen with the bar or from outside TabSpace; one of them resized; group moved | verified with test windows |
+| Maximized with a tab and given back with another; half of the screen; side by side; option turned on and off | verified with test windows: one size for all meanwhile, then each its own |
+| Window of fixed size, group near a corner of the screen, bar below | verified with test windows |
+| TabSpace closed and started again | verified with test windows: each tab finds its size again |
+| Saved in a workspace | the size is written and read back; **not verified** with windows |
+| Real applications, several screens | **not verified** |
+
 ## During a drag
 
 | Point | State |

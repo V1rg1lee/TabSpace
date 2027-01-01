@@ -148,7 +148,8 @@ impl App {
                 tr!("groups.moving")
             }
             Id::ShowBar if g.is_some_and(|g| !self.groups[g].unfolds()) => tr!("groups.bar-not-hidden"),
-            Id::Reform if self.dissolved.is_none() => tr!("groups.none-dissolved"),
+            Id::Reform if self.dissolved.is_empty() => tr!("groups.none-dissolved"),
+            Id::DissolveAll if self.groups.is_empty() && self.waiting.is_empty() => tr!("groups.none"),
             Id::ActivateGroup if self.groups.is_empty() => tr!("groups.none"),
             Id::NextSpace if step(1) => tr!("spaces.last"),
             Id::PreviousSpace if step(-1) => tr!("spaces.first"),
@@ -376,7 +377,7 @@ impl App {
             }
             Id::TabsToNewSpace => self.send_tabs(&target?.wins, Destination::New(String::new())),
             Id::DetachTab => self.detach_all(&target?.wins),
-            Id::CloseTab => _ = self.reg.close(target?.w, Asked::Menu),
+            Id::CloseTab => _ = self.close_window(target?.w, Asked::Menu),
             Id::CloseChosen => return Ok(self.close_all(target?.wins).map_or(Outcome::Started, Outcome::Ask)),
             Id::CloseOthers => {
                 let others = self.meant(Which::Others, target?.w);
@@ -433,6 +434,7 @@ impl App {
             }
             Id::Dissolve => self.dissolve(target?.g, Why::Dissolved),
             Id::Reform => self.reform(),
+            Id::DissolveAll => self.dissolve_all(),
 
             // --- Layout
             Id::SplitAcross | Id::SplitDown => {
@@ -575,6 +577,7 @@ impl App {
                 self.open_switcher(keys.map_or(Hold::No, Hold::Keys), false);
             }
             Id::ForgetRecent => self.forget_recent(),
+            Id::Tour => self.start_tour(),
             Id::ScreenSpaces => self.open_manager(Page::Screens),
             Id::Integration => self.open_manager(Page::Integration),
             Id::Preferences => self.open_manager(Page::GENERAL),

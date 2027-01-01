@@ -87,6 +87,10 @@ menu.group.open-in = Otevřít ve skupině
 menu.group.rename = Přejmenovat skupinu…
 # Sort the tabs
 menu.group.sort = Seřadit karty
+# Sort the tabs by application
+menu.group.sort-application = Seřadit karty podle aplikace
+# Right-click a tab for everything else
+menu.group.more = Vše ostatní najdete po kliknutí pravým tlačítkem na kartu
 # Move the group to Space
 menu.group.to-space = Přesunout skupinu do Prostoru
 # Corners, edges and gestures…
@@ -522,6 +526,12 @@ command.groups.dissolve.title = Rozpustit skupinu
 command.groups.dissolve.about = Z každé karty se opět stane samostatné okno. Nic se nezavře.
 # ungroup separate
 command.groups.dissolve.words = oddělit zrušit seskupení
+# Dissolve all the groups
+command.groups.dissolve-all.title = Rozpustit všechny skupiny
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Nový začátek: každé okno je opět samostatné a při příštím spuštění se žádná skupina nevrátí. Nic se nezavře.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = nový začátek obnovit vymazat zrušit vše
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Obnovit poslední rozpuštěnou skupinu
 # Puts together again the windows that are still open.
@@ -900,6 +910,12 @@ command.application.forget-recent.title = Vymazat nedávné příkazy
 command.application.forget-recent.about = Vymaže seznam naposledy použitých příkazů v paletě.
 # clear history privacy
 command.application.forget-recent.words = vymazat historie soukromí
+# Take the tour
+command.application.tour.title = Spustit prohlídku
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = Ukáže tip po tipu, co TabSpace umí.
+# tutorial help learn guide welcome discover
+command.application.tour.words = návod nápověda učení průvodce vítejte objevit
 # Restore everything and quit
 command.application.quit.title = Vše obnovit a ukončit
 # Every window goes back to its own place. Nothing is closed.
@@ -1333,6 +1349,16 @@ groups.no-other-in-space = V tomto Prostoru není žádná další skupina.
 groups.none = Žádná skupina není k dispozici.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Od spuštění aplikace TabSpace jste nerozpustili žádnou skupinu.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = V nové skupině dát okna každé aplikace vedle sebe
+# Keep a single shadow around a group
+groups.one-shadow = Ponechat kolem skupiny jediný stín
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = Karty, které nejsou zobrazené, čekají mimo obrazovky. Aplikace zavřená z hlavního panelu během čekání se tam příště může otevřít.
+# Each tab keeps its own size
+groups.own-sizes = Každá karta si zachová vlastní velikost
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Skupina převezme velikost zobrazené karty. Maximalizované, na polovině obrazovky nebo vedle sebe mají karty jednu společnou velikost.
 # The window in front is not in a group.
 groups.not-in-one = Okno v popředí nepatří do žádné skupiny.
 # This group is not open any more.
@@ -2811,3 +2837,98 @@ picker.all = Vybrat vše (Ctrl+A)
 picker.none = Zrušit výběr
 # Selected: {count}
 picker.selected = Vybráno: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace je určen pro Windows 11 a na této verzi Windows nebyl nikdy vyzkoušen. Některé části mohou vypadat špatně nebo nefungovat.
+# Got it
+tips.understood = Rozumím
+# Your first group
+tips.group.title = Vaše první skupina
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Přetažením karty mimo lištu vyjmete její okno ze skupiny.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Hlavní akce najdete pod třemi tečkami, všechny po kliknutí pravým tlačítkem na kartu.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Dvojitým kliknutím na prázdné místo lišty vyplníte obrazovku.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace obnovil {n} skupinu
+tips.restored.title[few] = TabSpace obnovil {n} skupiny
+tips.restored.title[other] = TabSpace obnovil {n} skupin
+# It does so at each start, with the windows that are open.
+tips.restored.why = Dělá to při každém spuštění s okny, která jsou otevřená.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Změníte to v nastavení v části Skupiny.
+# Dissolve all
+tips.restored.undo = Rozpustit vše
+# Finish
+tour.finish = Dokončit
+# Make a group
+tour.group.title = Vytvořit skupinu
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = Otevřete alespoň dvě okna a vyberte je v seznamu. Budou mít společnou lištu s kartou pro každé okno.
+# Keys: {keys}
+tour.keys = Klávesy: {keys}
+# Not now
+tour.later = Teď ne
+# Make a group
+tour.make-group = Vytvořit skupinu
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = Kliknutím na tři tečky na liště zobrazíte hlavní akce: pojmenování, řazení, maximalizaci, zrušení.
+# A right-click on a tab shows all of them.
+tour.menu.tab = Kliknutí pravým tlačítkem na kartu zobrazí všechny.
+# What a group can do
+tour.menu.title = Co skupina umí
+# See everything at once
+tour.mission-control.title = Vidět vše najednou
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control zobrazuje nahoře vaše prostory a pod nimi jejich skupiny a okna. Kliknutím na položku na ni přejdete. Esc zobrazení zavře.
+# Move the group
+tour.move.title = Přesunout skupinu
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = Přetáhněte lištu za prázdné místo: všechna okna se přesunou s ní.
+# Next
+tour.next = Další
+# Ask for anything
+tour.palette.title = Požádat o cokoli
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = Napište, co chcete udělat: paleta najde příkaz. Esc ji zavře.
+# Show me
+tour.show = Ukázat
+# To go back to one window, right-click a tab.
+tour.split.back = K jednomu oknu se vrátíte kliknutím pravým tlačítkem na kartu.
+# See two windows side by side
+tour.split.title = Vidět dvě okna vedle sebe
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = Přetáhněte kartu nad její okno, k některé straně. Pusťte ji, až místo zmodrá.
+# Step {n} of {total}
+tour.step = Krok {n} z {total}
+# Stop
+tour.stop = Ukončit
+# Change tab
+tour.switch.title = Přepnout kartu
+# Click another tab: its window appears in the same place.
+tour.switch.what = Klikněte na jinou kartu: její okno se objeví na stejném místě.
+# Find a window
+tour.switcher.title = Najít okno
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = Přepínač zobrazuje vaše skupiny a okna, naposledy použité jako první. Esc ho zavře.
+# This tour starts again from the settings, in General.
+tour.way-out.again = Tuto prohlídku lze znovu spustit v nastavení, v části Obecné.
+# The way out
+tour.way-out.title = Cesta zpět
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = Když se TabSpace ukončí, každé okno se vrátí na své místo a aplikace zůstanou otevřené.
+# Welcome to TabSpace
+tour.welcome.title = Vítejte v TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace spojuje několik oken pod jednu lištu s kartami. Vaše aplikace fungují jako obvykle.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = Okno přidáte tak, že ho za titulek přetáhnete na lištu.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = Okno vyjmete tak, že jeho kartu přetáhnete mimo lištu.
+# Add a window, or take one out
+tour.windows.title = Přidat nebo vyjmout okno
+# Keep your groups for later
+tour.workspaces.title = Uchovat skupiny na později
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = Pracovní sada uloží vaše skupiny a aplikace pod názvem a znovu je otevře, až je budete potřebovat.

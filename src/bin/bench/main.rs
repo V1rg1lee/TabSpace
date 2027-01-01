@@ -42,6 +42,20 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 type Check = Result<(), String>;
+
+/// Starts the answer of a scenario that this computer cannot run: counted apart, neither passed nor failed.
+const SKIPPED: &str = "skipped: ";
+
+/// For what the computer lacks, and nothing else: asked first, before anything is checked.
+fn skipped<T>(why: &str) -> Result<T, String> {
+    Err(format!("{SKIPPED}{why}"))
+}
+
+/// A screen that is not `first`. The scenario is skipped if there is none.
+fn another_screen(first: &Monitor) -> Result<Monitor, String> {
+    let all = Monitor::all().into_iter().map(Monitor::at_rect);
+    all.into_iter().find(|m| m.full != first.full).map_or_else(|| skipped("a second screen is needed"), Ok)
+}
 type Scenario = (&'static str, fn() -> Check);
 
 macro_rules! ensure {
@@ -389,6 +403,10 @@ impl Instance {
     }
     /// Starts again with the state left by the current test.
     fn again() -> Self {
+        let settings = state_dir().join("settings.txt");
+        if !single_shadow() && !settings.exists() {
+            fs::write(&settings, "one-shadow = no\n").expect("settings of the test instance");
+        }
         let p = Self(Command::new(exe("tabspace.exe")).spawn().expect("tabspace.exe next to bench.exe"));
         until(|| order("dump nul"));
         p
@@ -614,8 +632,26 @@ impl GroupView {
         grip_point(self.strip(), &layout).ok_or_else(|| format!("no draggable space on group {}: {layout:?}", self.id))
     }
     fn aligned(&self) -> bool {
-        self.tabs.iter().all(|t| t.1.close_to(self.frame, 1))
+        let out = single_shadow() && !self.max;
+        self.tabs
+            .iter()
+            .all(|t| if out && Some(t.0) != self.active { self.waits(t.1) } else { t.1.close_to(self.frame, 1) })
     }
+    /// True if `w` is where a tab belongs: on a screen, or outside them if it is not shown and only one shadow is wanted.
+    fn rests(&self, w: Win) -> bool {
+        let out = single_shadow() && !self.max && self.active != Some(w);
+        w.visible() && w.visible_rect().is_some_and(|r| if out { self.waits(r) } else { Monitor::shows(r) })
+    }
+    /// True for a tab that waits outside the screens, at the size of the group.
+    fn waits(&self, r: Rect) -> bool {
+        let same = (r.w() - self.frame.w()).abs() <= 1 && (r.h() - self.frame.h()).abs() <= 1;
+        same && !Monitor::shows(r)
+    }
+}
+
+/// True if a group has a single shadow, as it has unless asked otherwise: `BENCH_ONE_SHADOW=0` runs the scenarios without.
+fn single_shadow() -> bool {
+    env::var_os("BENCH_ONE_SHADOW").is_none_or(|v| v != "0")
 }
 
 /// The bar touches its side of the frame, over its whole length, and does not leave the screen on that side.
@@ -1081,9 +1117,16 @@ fn awkward_windows() -> Check {
     pause(1100);
     let g = one()?;
     let get = |w: Win| g.tabs.iter().find(|t| t.0 == w).map(|t| t.1).unwrap_or_default();
-    ensure!(get(big.win).close_to(g.frame, 1) && get(small.win).close_to(g.frame, 1), "minimum size: {g:?}");
-    ensure!(get(old.win).close_to(g.frame, 2), "old application (DPI): {g:?}");
-    let f = get(fixed.win);
+    let well = |r: Rect| if single_shadow() { g.waits(r) } else { r.close_to(g.frame, 1) };
+    ensure!(well(get(big.win)) && get(small.win).close_to(g.frame, 1), "minimum size: {g:?}");
+    // Those that are not shown wait outside with the option: same size, elsewhere.
+    let here = |r: Rect| match single_shadow() && !Monitor::shows(r) {
+        true => r.offset(g.frame.l - r.l, g.frame.t - r.t),
+        false => r,
+    };
+    ensure!(!single_shadow() || !Monitor::shows(get(old.win)) && !Monitor::shows(get(fixed.win)), "on screen: {g:?}");
+    ensure!(here(get(old.win)).close_to(g.frame, 2), "old application (DPI): {g:?}");
+    let f = here(get(fixed.win));
     ensure!((f.l, f.t) == (g.frame.l, g.frame.t) && f.w() < g.frame.w(), "fixed window: {f:?}");
     let i = g.tabs.iter().position(|t| t.0 == fixed.win).ok_or("no fixed tab")?;
     let (x, y) = g.tab_point(i)?;
@@ -1091,6 +1134,8 @@ fn awkward_windows() -> Check {
     ensure!(until(|| win::foreground() == fixed.win), "click without effect on the fixed window");
     pause(400);
     let bar = one()?.bar.and_then(|b| b.rect()).unwrap_or_default();
+    let own = fixed.win.visible_rect().unwrap_or_default();
+    ensure!((own.w(), own.h()) == (f.w(), f.h()), "a window of fixed size was resized: {own:?} {f:?}");
     ensure!(bar.w() == f.w(), "the bar should follow the fixed window: {bar:?} {f:?}");
     order(&format!("select {}", small.win.0));
     pause(400);
@@ -1529,6 +1574,7 @@ fn main() {
         ("keyboard", reliability::keyboard),
         ("display-change", reliability::display_change),
         ("snap", reliability::snap),
+        ("snap-between", reliability::snap_between),
         ("snap-mouse", reliability::snap_by_mouse),
         ("snap-bar", reliability::snap_by_bar),
         ("win-d", reliability::show_desktop),
@@ -1603,6 +1649,18 @@ fn main() {
         ("settings-window", additions::settings),
         ("custom-layout", additions::layouts),
         ("theme-import", additions::themes),
+        ("shadow", additions::shadow),
+        ("one-shadow", additions::one_shadow),
+        ("own-sizes", additions::own_sizes),
+        ("own-sizes-ends", additions::own_sizes_ends),
+        ("one-shadow-ends", additions::one_shadow_ends),
+        ("one-shadow-crash", additions::one_shadow_crash),
+        ("one-shadow-measure", additions::one_shadow_measure),
+        ("group-menu", additions::group_menu),
+        ("fresh-start", additions::fresh_start),
+        ("new-order", additions::new_order),
+        ("tips", additions::tips),
+        ("tour", additions::tour),
         ("palette", commanding::palette_keys),
         ("palette-spaces", commanding::palette_spaces),
         ("palette-lasting", commanding::palette_lasting),
@@ -1731,7 +1789,7 @@ fn main() {
         println!("NOT STARTED: the Start menu does not close");
         std::process::exit(3);
     }
-    let mut failed = 0;
+    let (mut passed, mut failed, mut lacking) = (0, 0, 0);
     for (name, f) in all.iter().filter(|(n, _)| want.iter().any(|w| w == n || w == "all")) {
         for attempt in 1..=3 {
             let (t, human) = (Instant::now(), HUMAN.load(Ordering::Relaxed));
@@ -1739,7 +1797,14 @@ fn main() {
             let took = t.elapsed().as_secs_f32();
             let disturbed = HUMAN.load(Ordering::Relaxed) != human;
             match r {
-                Ok(()) => println!("OK    {name} ({took:.1} s)"),
+                Ok(()) => {
+                    passed += 1;
+                    println!("OK    {name} ({took:.1} s)");
+                }
+                Err(e) if e.starts_with(SKIPPED) => {
+                    lacking += 1;
+                    println!("SKIP  {name}: {}", &e[SKIPPED.len()..]);
+                }
                 Err(e) if disturbed && attempt < 3 => {
                     println!(
                         "DISTURBED {name} ({took:.1} s) mouse or keyboard used during the test, trying again: {e}"
@@ -1755,6 +1820,9 @@ fn main() {
             break;
         }
         pause(300);
+    }
+    if passed + failed + lacking > 1 {
+        println!("{passed} passed, {failed} failed, {lacking} skipped");
     }
     if failed == 0 {
         // Created empty by `isolate` for this run alone.

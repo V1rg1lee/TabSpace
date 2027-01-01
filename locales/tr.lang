@@ -87,6 +87,10 @@ menu.group.open-in = Grupta aç
 menu.group.rename = Grubu yeniden adlandır…
 # Sort the tabs
 menu.group.sort = Sekmeleri sırala
+# Sort the tabs by application
+menu.group.sort-application = Sekmeleri uygulamaya göre sırala
+# Right-click a tab for everything else
+menu.group.more = Diğer her şey için bir sekmeye sağ tıklayın
 # Move the group to Space
 menu.group.to-space = Grubu alana taşı
 # Corners, edges and gestures…
@@ -515,6 +519,12 @@ command.groups.dissolve.title = Grubu dağıt
 command.groups.dissolve.about = Her sekme yeniden bağımsız bir pencereye dönüşür. Hiçbir pencere kapanmaz.
 # ungroup separate
 command.groups.dissolve.words = grubu çöz ayır
+# Dissolve all the groups
+command.groups.dissolve-all.title = Tüm grupları dağıt
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Yeni bir başlangıç: her pencere yeniden bağımsız olur ve sonraki başlatmada hiçbir grup geri gelmez. Hiçbir pencere kapanmaz.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = baştan başla sıfırla temizle tümünü ayır
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Son dağıtılan grubu geri yükle
 # Puts together again the windows that are still open.
@@ -893,6 +903,12 @@ command.application.forget-recent.title = Son komutları temizle
 command.application.forget-recent.about = Komut paletinde son kullanılan komutların listesini temizler.
 # clear history privacy
 command.application.forget-recent.words = sil geçmiş gizlilik
+# Take the tour
+command.application.tour.title = Tura katıl
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = TabSpace'in neler yaptığını ipucu ipucu gösterir.
+# tutorial help learn guide welcome discover
+command.application.tour.words = eğitim yardım öğren rehber hoş geldiniz keşfet
 # Restore everything and quit
 command.application.quit.title = Tümünü geri yükle ve çık
 # Every window goes back to its own place. Nothing is closed.
@@ -1313,6 +1329,16 @@ groups.no-other-in-space = Bu alanda başka grup yok.
 groups.none = Grup yok.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = TabSpace başlatıldığından beri hiçbir grup dağıtılmadı.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = Yeni bir grupta her uygulamanın pencerelerini yan yana koy
+# Keep a single shadow around a group
+groups.one-shadow = Grubun çevresinde tek gölge tut
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = Gösterilmeyen sekmeler ekranların dışında bekler. Beklerken görev çubuğundan kapatılan bir uygulama bir dahaki sefere orada açılabilir.
+# Each tab keeps its own size
+groups.own-sizes = Her sekme kendi boyutunu korur
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Grup, gösterilen sekmenin boyutunu alır. Ekranı kapladığında, ekranın yarısında veya yan yanayken sekmeler tek bir boyutu paylaşır.
 # The window in front is not in a group.
 groups.not-in-one = Ön plandaki pencere bir gruba ait değil.
 # This group is not open any more.
@@ -2774,3 +2800,97 @@ picker.all = Tümünü seç (Ctrl+A)
 picker.none = Tüm seçimleri kaldır
 # Selected: {count}
 picker.selected = Seçilen: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace, Windows 11 için yapıldı ve bu Windows sürümünde hiç denenmedi. Bazı bölümler yanlış görünebilir veya çalışmayabilir.
+# Got it
+tips.understood = Anladım
+# Your first group
+tips.group.title = İlk grubunuz
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Penceresini gruptan çıkarmak için bir sekmeyi çubuğun dışına sürükleyin.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Başlıca işlemler için üç noktaya tıklayın veya tümü için bir sekmeye sağ tıklayın.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Ekranı doldurmak için çubuğun boş bir yerine çift tıklayın.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace {n} grubu yeniden oluşturdu
+tips.restored.title[other] = TabSpace {n} grubu yeniden oluşturdu
+# It does so at each start, with the windows that are open.
+tips.restored.why = Bunu her başlatmada, açık olan pencerelerle yapar.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Değiştirmek için ayarları, ardından Gruplar bölümünü açın.
+# Dissolve all
+tips.restored.undo = Tümünü dağıt
+# Finish
+tour.finish = Bitir
+# Make a group
+tour.group.title = Grup oluştur
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = En az iki pencere açın, sonra listeden seçin. Her biri için bir sekme bulunan tek bir çubuğu paylaşırlar.
+# Keys: {keys}
+tour.keys = Tuşlar: {keys}
+# Not now
+tour.later = Şimdi değil
+# Make a group
+tour.make-group = Grup oluştur
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = Başlıca işlemler için çubuktaki üç noktaya tıklayın: adlandırma, sıralama, ekranı kaplama, dağıtma.
+# A right-click on a tab shows all of them.
+tour.menu.tab = Bir sekmeye sağ tıklamak tümünü gösterir.
+# What a group can do
+tour.menu.title = Bir grup neler yapabilir
+# See everything at once
+tour.mission-control.title = Her şeyi bir arada görün
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control üstte alanlarınızı, altta gruplarını ve pencerelerini gösterir. Gitmek için birine tıklayın. Esc kapatır.
+# Move the group
+tour.move.title = Grubu taşıyın
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = Çubuğu boş bir yerinden sürükleyin: tüm pencereler birlikte gelir.
+# Next
+tour.next = İleri
+# Ask for anything
+tour.palette.title = İstediğinizi sorun
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = Ne yapmak istediğinizi yazın: palet komutu bulur. Esc kapatır.
+# Show me
+tour.show = Göster
+# To go back to one window, right-click a tab.
+tour.split.back = Tek pencereye dönmek için bir sekmeye sağ tıklayın.
+# See two windows side by side
+tour.split.title = İki pencereyi yan yana görün
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = Bir sekmeyi penceresinin üzerine, bir kenarın yakınına sürükleyin. Yer maviye dönünce bırakın.
+# Step {n} of {total}
+tour.step = Adım {n} / {total}
+# Stop
+tour.stop = Durdur
+# Change tab
+tour.switch.title = Sekme değiştirin
+# Click another tab: its window appears in the same place.
+tour.switch.what = Başka bir sekmeye tıklayın: penceresi aynı yerde görünür.
+# Find a window
+tour.switcher.title = Bir pencere bulun
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = Geçiş menüsü gruplarınızı ve pencerelerinizi, son kullanılanlar önce olacak şekilde gösterir. Esc kapatır.
+# This tour starts again from the settings, in General.
+tour.way-out.again = Bu tur, ayarlardaki Genel bölümünden yeniden başlatılabilir.
+# The way out
+tour.way-out.title = Çıkış yolu
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = TabSpace kapandığında her pencere yerine döner ve uygulamalarınız açık kalır.
+# Welcome to TabSpace
+tour.welcome.title = TabSpace'e hoş geldiniz
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace birkaç pencereyi tek bir sekme çubuğu altında toplar. Uygulamalarınız her zamanki gibi çalışır.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = Bir pencere eklemek için onu başlığından çubuğun üzerine sürükleyin.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = Bir pencereyi çıkarmak için sekmesini çubuğun dışına sürükleyin.
+# Add a window, or take one out
+tour.windows.title = Pencere ekleyin veya çıkarın
+# Keep your groups for later
+tour.workspaces.title = Gruplarınızı sonrası için saklayın
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = Çalışma profili, gruplarınızı ve uygulamalarınızı bir adla kaydeder ve gerektiğinde yeniden açar.

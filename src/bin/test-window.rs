@@ -1,10 +1,13 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]`
+//! [heavy=MS] [late=MS] [dpi-late=MS] [wavers=MS] [asks] [says-where] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]`
 //!
 //! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
 //! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
+
+// As the applications it stands for. With a console, Windows would open a terminal beside each one that TabSpace starts.
+#![windows_subsystem = "windows"]
 
 use std::ffi::c_void;
 use std::path::Path;
@@ -51,10 +54,13 @@ struct Options {
     /// Step, in milliseconds, of the time it takes to follow a new density: until then it is where it was asked to be,
     /// with the old size.
     dpi_late: u64,
+    wavers: u64,
     /// Work done once minimized, before Windows can announce it.
     late: u64,
     /// Asks a question before closing, as with an unsaved document.
     asks: bool,
+    /// Says where it is when it closes, as an application that will open there again.
+    says_where: bool,
     /// In full screen, keeps the keyboard and the pointer for itself, as the window of a virtual machine does.
     captures: bool,
     /// In full screen, decides of its own place, as the windows of Chromium do: see [`refit`].
@@ -102,6 +108,13 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
         match m {
             WM_CHAR if w == usize::from(b'!') => {
                 MessageBoxW(h, wide("Dialog box of the test window").as_ptr(), wide("Dialog").as_ptr(), MB_OK);
+            }
+            WM_CLOSE if o.says_where => {
+                let mut r = RECT::default();
+                GetWindowRect(h, &mut r);
+                println!("closed at {} {} {} {}", r.left, r.top, r.right, r.bottom);
+                DestroyWindow(h);
+                return 0;
             }
             WM_CLOSE if o.asks => {
                 println!("asked to close");
@@ -197,6 +210,10 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
                 return 1;
             }
             WM_WINDOWPOSCHANGING if FITS.load(Ordering::Relaxed) == WHOLE => refit(h, &mut *(l as *mut WINDOWPOS)),
+            // Slow to let itself be moved: what Windows does in two steps lasts.
+            WM_WINDOWPOSCHANGING if o.wavers > 0 && (*(l as *const WINDOWPOS)).flags & SWP_NOMOVE == 0 => {
+                std::thread::sleep(std::time::Duration::from_millis(o.wavers));
+            }
             WM_ACTIVATE if o.returns && FITS.load(Ordering::Relaxed) != NOT_FULL => {
                 step_back(h, w & 0xffff != 0, l as HWND)
             }
@@ -404,7 +421,7 @@ fn main() {
     }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [wavers=MS] [asks] [says-where] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -416,11 +433,13 @@ fn main() {
         max: value("max="),
         own_title_bar: has("own-title"),
         asks: has("asks"),
+        says_where: has("says-where"),
         captures: has("captures"),
         refits: has("refits"),
         returns: has("returns"),
         drags: flags.iter().find_map(|x| x.strip_prefix("drags=")).map(str::to_owned),
         slow: flags.iter().find_map(|x| x.strip_prefix("slow=")?.parse().ok()).unwrap_or(0),
+        wavers: flags.iter().find_map(|x| x.strip_prefix("wavers=")?.parse().ok()).unwrap_or(0),
         dpi_late: flags.iter().find_map(|x| x.strip_prefix("dpi-late=")?.parse().ok()).unwrap_or(0),
         late: flags.iter().find_map(|x| x.strip_prefix("late=")?.parse().ok()).unwrap_or(0),
         heavy: flags.iter().find_map(|x| x.strip_prefix("heavy=")?.parse().ok()).unwrap_or(0),

@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
-# Znane problemy w wersji 0.6.1-alpha.3
+<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+# Znane problemy w wersji 0.6.1-alpha.4
 
 To wersja alfa, z której korzysta niewiele osób. Sprawdzono ją na **jednym komputerze** (Windows 11, kompilacja 26300, dwa ekrany z ustawieniami 120 i 96 dpi). Zapamiętaj, [jak zakończyć program](RECOVERY.md), i jak zwykle zapisuj swoją pracę.
 
@@ -15,8 +15,8 @@ To wersja alfa, z której korzysta niewiele osób. Sprawdzono ją na **jednym ko
 | Aktualizacja systemu Windows | Przenoszenie grup do innych przestrzeni korzysta z nieudokumentowanych interfejsów systemu Windows. Jeśli się zmienią, przenoszenie przestanie działać. Karty będą nadal działać |
 | Jednoczesne zatrzymanie TabSpace i procesu nadzorującego | Okna mogą pozostać poza ekranem do czasu uruchomienia `restore-windows.cmd` lub ponownego uruchomienia programu |
 | Tuż po otwarciu menu Start | Jeśli klikniesz kartę przed upływem jednej dziesiątej sekundy, kliknięcie może trafić do menu |
-| Naciśnięcie `Win+→` zaraz po `Win+←` dla grupy | Grupa czasem zostaje po lewej. Zauważono to podczas testów. Przyczyna nieznana. Naciśnij skrót ponownie |
-| Zmiana ekranów lub awaria TabSpace przy włączonych osobnych przestrzeniach ekranów | Testy tych dwóch przypadków powiodły się tylko 2 razy na 5, przyczyna nieznana. Jeśli okno pozostaje niewidoczne, skorzystaj z [instrukcji odzyskiwania](RECOVERY.md) |
+| Jeden cień (na początku włączony), karty z własnym rozmiarem | Sprawdzono z oknami testowymi, tylko na jednym ekranie. Karty, które nie są pokazane, czekają poza ekranami: jeśli pasek zadań lub sama aplikacja zamknie tam kartę, aplikacja może następnym razem otworzyć się poza widokiem. Zamknij ją raczej z paska kart |
+| Awaria TabSpace przy włączonych osobnych przestrzeniach ekranów | Test powiódł się tylko 2 razy na 5, przyczyna nieznana, i od tego czasu nie był powtarzany: wymaga dwóch ekranów. Jeśli okno pozostaje niewidoczne, skorzystaj z [instrukcji odzyskiwania](RECOVERY.md) |
 | Otwieranie aplikacji w grupie za pomocą `+` | Raz podczas testów okno otworzyło się poza grupą. Przyczyna nieznana |
 | Opóźnienie paska kart o 0,2 s | Zdarzyło się raz i nie powtórzyło. Przyczyna nieznana |
 | Szybka zmiana rozmiaru widoku podzielonego z czterema okienkami | Przy separatorach na chwilę widać tło, a w aplikacjach wolniej odświeżających obraz pojawiają się puste obszary |

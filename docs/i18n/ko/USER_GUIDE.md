@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # 사용자 가이드
 
 마우스와 키보드로 할 수 있는 작업과 각종 설정을 설명합니다. 처음이라면 [빠른 시작](QUICKSTART.md)을, 문제가 생겼다면 [복구](RECOVERY.md)를 읽어 보세요.
+
+**처음이신가요?** TabSpace는 처음 시작할 때 둘러보기를 제안합니다. 다시 보려면: 시계 옆 아이콘 > **설정** > **일반** > **둘러보기 시작**.
 
 ## 탭 및 그룹
 
@@ -29,6 +31,7 @@
 | `Ctrl`+클릭, `Shift`+클릭 | 여러 탭을 선택해 함께 이동, 고정 또는 닫기 |
 | 탭 두 번 클릭 | 탭 이름 지정 |
 | `+`를 마우스 오른쪽 단추로 클릭 | 그룹에서 앱 열기 |
+| `…` 클릭 | 그룹의 주요 작업: 창 분리, 이름 지정, 정렬, 최대화, 해제 |
 | 파일을 끌다가 탭 위에서 잠시 멈추기 | 파일을 놓을 수 있도록 해당 창 표시 |
 | 탭을 마우스 오른쪽 단추로 클릭 | 고정, 색 지정, 정렬, 여러 탭 닫기, 표시줄 위치 및 크기 조절, 항상 위에 표시, 공간 관리 등 |
 | **`Ctrl+Alt+M`** 또는 아이콘 메뉴 | [Mission Control](#mission-control) 열기 |
@@ -115,6 +118,9 @@ TabSpace는 요청할 때만 데스크톱을 만들거나 이름을 바꾸거나
 | `bar-width` | 왼쪽 또는 오른쪽 표시줄 너비, 120에서 400 사이 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: 탭마다 고유한 크기를 유지하고 그룹은 표시된 탭의 크기를 따름, `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

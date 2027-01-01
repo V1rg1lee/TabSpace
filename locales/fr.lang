@@ -87,6 +87,10 @@ menu.group.open-in = Ouvrir dans le groupe
 menu.group.rename = Renommer le groupe…
 # Sort the tabs
 menu.group.sort = Trier les onglets
+# Sort the tabs by application
+menu.group.sort-application = Trier les onglets par application
+# Right-click a tab for everything else
+menu.group.more = Clic droit sur un onglet pour tout le reste
 # Move the group to Space
 menu.group.to-space = Déplacer le groupe vers l’Espace
 # Corners, edges and gestures…
@@ -515,6 +519,12 @@ command.groups.dissolve.title = Dissoudre le groupe
 command.groups.dissolve.about = Chaque onglet redevient une fenêtre indépendante. Aucune fenêtre ne se ferme.
 # ungroup separate
 command.groups.dissolve.words = dissocier séparer
+# Dissolve all the groups
+command.groups.dissolve-all.title = Dissoudre tous les groupes
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Un nouveau départ : chaque fenêtre redevient indépendante, et aucun groupe ne revient au prochain démarrage. Aucune fenêtre ne se ferme.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = nouveau départ zéro réinitialiser vider dégrouper tout
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Restaurer le dernier groupe dissous
 # Puts together again the windows that are still open.
@@ -893,6 +903,12 @@ command.application.forget-recent.title = Effacer les commandes récentes
 command.application.forget-recent.about = Vide la liste des dernières commandes utilisées dans la palette.
 # clear history privacy
 command.application.forget-recent.words = supprimer historique confidentialité
+# Take the tour
+command.application.tour.title = Suivre la visite
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = Montre ce que fait TabSpace, un conseil à la fois.
+# tutorial help learn guide welcome discover
+command.application.tour.words = tutoriel aide apprendre guide bienvenue découvrir
 # Restore everything and quit
 command.application.quit.title = Tout restaurer et quitter
 # Every window goes back to its own place. Nothing is closed.
@@ -1313,6 +1329,16 @@ groups.no-other-in-space = Il n’y a pas d’autre groupe dans cet Espace.
 groups.none = Aucun groupe.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Aucun groupe n’a été dissous depuis le démarrage de TabSpace.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = Dans un nouveau groupe, placer côte à côte les fenêtres de chaque application
+# Keep a single shadow around a group
+groups.one-shadow = Garder une seule ombre autour d’un groupe
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = Les onglets non affichés attendent hors des écrans. Une application fermée depuis la barre des tâches pendant ce temps peut s’y rouvrir la fois suivante.
+# Each tab keeps its own size
+groups.own-sizes = Chaque onglet garde sa propre taille
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Le groupe prend la taille de l’onglet affiché. Agrandis, sur une moitié de l’écran ou côte à côte, les onglets partagent une seule taille.
 # The window in front is not in a group.
 groups.not-in-one = La fenêtre au premier plan ne fait partie d’aucun groupe.
 # This group is not open any more.
@@ -2774,3 +2800,97 @@ picker.all = Tout sélectionner (Ctrl+A)
 picker.none = Tout désélectionner
 # Selected: {count}
 picker.selected = Sélection : {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace est conçu pour Windows 11 et n’a jamais été essayé sur cette version de Windows. Certaines parties peuvent mal s’afficher ou ne pas fonctionner.
+# Got it
+tips.understood = Compris
+# Your first group
+tips.group.title = Votre premier groupe
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Faites glisser un onglet hors de la barre pour sortir sa fenêtre du groupe.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Cliquez sur les trois points pour les actions principales, ou faites un clic droit sur un onglet pour les voir toutes.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Double-cliquez sur une partie vide de la barre pour remplir l’écran.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace a reformé {n} groupe
+tips.restored.title[other] = TabSpace a reformé {n} groupes
+# It does so at each start, with the windows that are open.
+tips.restored.why = Il le fait à chaque démarrage, avec les fenêtres ouvertes.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Pour changer cela, ouvrez les paramètres, puis Groupes.
+# Dissolve all
+tips.restored.undo = Tout dissoudre
+# Finish
+tour.finish = Terminer
+# Make a group
+tour.group.title = Créer un groupe
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = Ouvrez au moins deux fenêtres, puis choisissez-les dans la liste. Elles partagent une barre, avec un onglet pour chacune.
+# Keys: {keys}
+tour.keys = Touches : {keys}
+# Not now
+tour.later = Plus tard
+# Make a group
+tour.make-group = Créer un groupe
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = Cliquez sur les trois points de la barre pour les actions principales : nommer, trier, agrandir, dissoudre.
+# A right-click on a tab shows all of them.
+tour.menu.tab = Un clic droit sur un onglet les montre toutes.
+# What a group can do
+tour.menu.title = Ce qu’un groupe sait faire
+# See everything at once
+tour.mission-control.title = Tout voir d’un coup
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control montre vos espaces en haut, leurs groupes et leurs fenêtres en dessous. Cliquez sur l’un d’eux pour y aller. Échap le ferme.
+# Move the group
+tour.move.title = Déplacer le groupe
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = Faites glisser la barre par une partie vide : toutes les fenêtres suivent.
+# Next
+tour.next = Suivant
+# Ask for anything
+tour.palette.title = Demander n’importe quoi
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = Tapez ce que vous voulez faire : la palette trouve la commande. Échap la ferme.
+# Show me
+tour.show = Montrer
+# To go back to one window, right-click a tab.
+tour.split.back = Pour revenir à une seule fenêtre, faites un clic droit sur un onglet.
+# See two windows side by side
+tour.split.title = Voir deux fenêtres côte à côte
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = Faites glisser un onglet sur sa fenêtre, près d’un côté. Relâchez-le quand l’endroit devient bleu.
+# Step {n} of {total}
+tour.step = Étape {n} sur {total}
+# Stop
+tour.stop = Arrêter
+# Change tab
+tour.switch.title = Changer d’onglet
+# Click another tab: its window appears in the same place.
+tour.switch.what = Cliquez sur un autre onglet : sa fenêtre apparaît à la même place.
+# Find a window
+tour.switcher.title = Trouver une fenêtre
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = Le sélecteur montre vos groupes et vos fenêtres, les derniers utilisés d’abord. Échap le ferme.
+# This tour starts again from the settings, in General.
+tour.way-out.again = Cette visite se relance depuis les paramètres, dans Général.
+# The way out
+tour.way-out.title = La sortie
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = Quand TabSpace se ferme, chaque fenêtre retrouve sa place et vos applications restent ouvertes.
+# Welcome to TabSpace
+tour.welcome.title = Bienvenue dans TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace réunit plusieurs fenêtres sous une seule barre d’onglets. Vos applications fonctionnent comme d’habitude.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = Pour ajouter une fenêtre, faites-la glisser par son titre sur la barre.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = Pour en sortir une, faites glisser son onglet hors de la barre.
+# Add a window, or take one out
+tour.windows.title = Ajouter ou sortir une fenêtre
+# Keep your groups for later
+tour.workspaces.title = Garder vos groupes pour plus tard
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = Un profil de travail enregistre vos groupes et vos applications sous un nom, et les rouvre quand vous en avez besoin.

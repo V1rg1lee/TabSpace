@@ -63,6 +63,27 @@ fn saved_placement_overrides_defaults_and_round_trips_on_both_monitors() {
     }
 }
 
+/// Brings together what has the same key, in the order of the first of each: nothing else moves.
+fn side_by_side<T: Copy, K: PartialEq>(all: &[T], key: impl Fn(T) -> K) -> Vec<T> {
+    let mut kinds: Vec<(K, Vec<T>)> = Vec::new();
+    for &one in all {
+        let k = key(one);
+        match kinds.iter_mut().find(|o| o.0 == k) {
+            Some(same) => same.1.push(one),
+            None => kinds.push((k, vec![one])),
+        }
+    }
+    kinds.into_iter().flat_map(|k| k.1).collect()
+}
+
+#[test]
+fn the_windows_of_an_application_stand_side_by_side_without_any_other_change() {
+    let by_letter = |all: &[&'static str]| side_by_side(all, |w| w.as_bytes()[0]);
+    assert_eq!(by_letter(&["w1", "e1", "w2", "n1", "e2"]), ["w1", "w2", "e1", "e2", "n1"]);
+    assert_eq!(by_letter(&["w2", "w1"]), ["w2", "w1"], "the choice of the user is kept inside an application");
+    assert!(by_letter(&[]).is_empty());
+}
+
 /// Number of windows outside any group whose name is remembered.
 const KEPT: usize = 64;
 
@@ -198,12 +219,13 @@ impl App {
         self.selected.retain(|o| o != w);
         // Taken into another group, it finds its name again.
         if let Some(m) = self.reg.remove(w)
-            && m.marks() != Marks::default()
+            && !m.marks().is_plain()
         {
             if self.kept.len() == KEPT {
                 self.kept.pop_front();
             }
-            self.kept.push_back((m.id, m.marks()));
+            // It is back at the size it has by then.
+            self.kept.push_back((m.id, Marks { size: None, ..m.marks() }));
         }
         self.journal.entries.retain(|e| e.win != w);
         self.save_journal();
@@ -217,7 +239,14 @@ impl App {
     }
 
     pub(super) fn create(&mut self, wins: &[Win]) {
-        self.regroup(wins, None, InitialFrame::New(None), Look::default());
+        let wins = if self.settings.sort_new {
+            side_by_side(wins, |w| win::process_path(w.owner_ids().0).map(|p| p.to_lowercase()))
+        } else {
+            wins.to_vec()
+        };
+        if self.regroup(&wins, None, InitialFrame::New(None), Look::default()).is_some() {
+            self.tell(Tip::Group);
+        }
     }
 
     /// Creates a group of at least two windows. `frame`, `active` and `look` may come from a remembered group.
@@ -234,6 +263,7 @@ impl App {
             tabs.activate(a);
         }
         let maximize = frame.maximized(self.settings.maximize_new);
+        let placed = matches!(frame, InitialFrame::Placed(..));
         let frame = frame.rect().unwrap_or_else(|| {
             taken
                 .iter()
@@ -274,10 +304,13 @@ impl App {
             drawn: None,
             editing_width: None,
             frame,
+            fitted: None,
+            snapped: None,
             settled: frame,
             maximized,
             unzooming: None,
             settling: false,
+            adapting: false,
             activation: None,
             zoom_focus: None,
             minimized: false,
@@ -298,6 +331,10 @@ impl App {
             mark: None,
         });
         let g = self.groups.len() - 1;
+        if placed && self.settings.own_sizes {
+            // Remembered with the tab that was shown in it.
+            self.take_size(g, maximized.map_or(frame, |m| m.before));
+        }
         self.diary.note(&format!("group {id} created with {} windows", self.groups[g].tabs.len()));
         let lead = self.groups[g].tabs.active();
         if !lead.cloaked() && self.overview.is_none() && !self.is_restoring() {
@@ -504,6 +541,7 @@ impl App {
             // Those that waited off-screen must come back, even if their move away is still in their queue.
             // The active one stays on top: it has the keyboard already, so nothing would raise it again.
             w.place(frame, if w == active { ZOrder::Keep } else { ZOrder::Below(floor) });
+            self.reg.set_home(w, None);
         }
         self.level(d);
         if active.zoomed() && !quiet {
@@ -566,12 +604,17 @@ impl App {
         let away = |o: Win| lead.is_some_and(|lead| lead != o);
         if away(w) && alive {
             w.place(frame, ZOrder::Keep);
+            self.reg.set_home(w, None);
+        } else if alive {
+            self.reg.bring_home(w);
         }
         let others: Vec<Win> = self.groups[g].tabs.items().iter().copied().filter(|&o| o != w).collect();
         if let [] | [_] = others.as_slice() {
             for &o in &others {
                 if away(o) {
                     o.place(frame, ZOrder::Keep);
+                } else {
+                    self.reg.bring_home(o);
                 }
                 self.release(o);
             }
@@ -660,12 +703,31 @@ impl App {
         }
         let gid = self.groups[g].id;
         if why == Why::Dissolved {
-            self.dissolved = Some(self.saved(&self.groups[g]));
+            self.dissolved = vec![self.saved(&self.groups[g])];
         }
         self.waiting.retain(|a| a.gid != Some(gid));
         for w in self.groups[g].tabs.items().to_vec() {
             self.leave(w, why);
         }
+    }
+
+    /// A fresh start: no group is left, and none comes back at the next start. [`reform`](App::reform) takes all of it back.
+    pub(super) fn dissolve_all(&mut self) {
+        let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
+        // Those still waiting for their windows are forgotten too: otherwise they would come back later.
+        let alone = self.waiting.iter().filter(|a| a.gid.is_none());
+        all.extend(alone.map(|a| a.saved().clone()));
+        while !self.groups.is_empty() {
+            let before = self.groups.len();
+            self.dissolve(before - 1, Why::Dissolved);
+            if self.groups.len() >= before {
+                self.diary.note("a group could not be dissolved");
+                break;
+            }
+        }
+        self.waiting.clear();
+        self.dissolved = all;
+        self.save_session();
     }
 
     /// Drops the windows that are dead, hidden by their application, or whose number changed hands.

@@ -643,10 +643,11 @@ mod tests {
     #[test]
     fn what_the_user_gave_to_a_tab_is_kept_but_its_name_does_not_leave() {
         let mut p = sample();
-        p.rooms[0].sets[0].apps[1].marks = Marks { name: "Client X".into(), pinned: true, tint: Some(Tint::Red) };
+        let size = Some(crate::model::look::Extent { w: 800, h: 600, dpi: 120 });
+        p.rooms[0].sets[0].apps[1].marks = Marks { name: "Client X".into(), pinned: true, tint: Some(Tint::Red), size };
         assert_eq!(Profile::parse(&p.to_text(), Origin::Local), Ok(p.clone()));
         let out = Profile::parse(&p.for_export().to_text(), Origin::Imported).expect("valid");
-        let want = Marks { name: String::new(), pinned: true, tint: Some(Tint::Red) };
+        let want = Marks { name: String::new(), pinned: true, tint: Some(Tint::Red), size };
         assert_eq!(out.rooms[0].sets[0].apps[1].marks, want);
     }
 

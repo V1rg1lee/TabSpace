@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Guide d’utilisation
 
 Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. Pour commencer, consultez le [guide de démarrage](QUICKSTART.md). En cas de problème, consultez le [guide de récupération](RECOVERY.md).
+
+**Vous débutez ?** TabSpace propose une visite à son premier démarrage. Pour la refaire : icône près de l’horloge > **Paramètres** > **Général** > **Suivre la visite**.
 
 ## Onglets et groupes
 
@@ -29,6 +31,7 @@ Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. 
 | `Ctrl`+clic, `Shift`+clic | Sélectionner plusieurs onglets à déplacer, épingler ou fermer ensemble |
 | Double-clic sur un onglet | Le nommer |
 | Clic droit sur `+` | Ouvrir une application dans le groupe |
+| Cliquer sur `…` | les actions principales du groupe : détacher une fenêtre, nommer, trier, agrandir, dissoudre |
 | Survol d’un onglet en faisant glisser un fichier | Afficher la fenêtre pour y déposer le fichier |
 | Clic droit sur un onglet | Accéder aux autres options (épinglage, couleur, tri, fermeture multiple, position et taille de la barre, maintien au premier plan, Espaces…) |
 | **`Ctrl+Alt+M`** ou menu de l’icône | Ouvrir [Mission Control](#mission-control) |
@@ -115,6 +118,9 @@ Faites un clic droit sur l’icône ou modifiez le fichier `state\settings.txt`,
 | `bar-width` | Largeur des barres latérales, de 120 à 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes` : chaque onglet garde sa propre taille, et le groupe prend celle de l’onglet affiché ; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

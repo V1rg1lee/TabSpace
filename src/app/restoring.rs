@@ -216,7 +216,7 @@ impl App {
         let twins = |app: &Program| d.profile.sets().flat_map(|s| &s.apps).filter(|a| a.id == app.id).count() > 1;
         // A name says something about one document: not to be given to its neighbour.
         let marks = |app: &Program| {
-            let bare = Marks { pinned: app.marks.pinned, ..Marks::default() };
+            let bare = Marks { pinned: app.marks.pinned, size: app.marks.size, ..Marks::default() };
             if twins(app) { bare } else { app.marks.clone() }
         };
         let jobs: Vec<Job> = d
@@ -637,7 +637,7 @@ impl App {
                 self.groups[g].tabs.pin(id.win, m.pinned);
                 // Undoing gives everything back. A profile adds, and takes nothing away.
                 let had = self.reg.get(id.win).map(Member::marks).unwrap_or_default();
-                if j.undoing || had == Marks::default() {
+                if j.undoing || had.is_plain() {
                     self.reg.mark(id.win, m);
                 }
             }

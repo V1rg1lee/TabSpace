@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Manuale utente
 
 Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi la [Guida introduttiva](QUICKSTART.md). Se qualcosa va storto vedi [Recupero](RECOVERY.md).
+
+**È la prima volta?** TabSpace propone un tour al primo avvio. Per rifarlo: icona vicino all’orologio > **Impostazioni** > **Generale** > **Fai il tour**.
 
 ## Schede e gruppi
 
@@ -29,6 +31,7 @@ Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi l
 | Fai clic tenendo premuto `Ctrl` o `Shift` | Selezioni più schede per spostarle, fissarle o chiuderle insieme |
 | Fai doppio clic su una scheda | Puoi darle un nome |
 | Fai clic con il pulsante destro su `+` | Apri un'app nel gruppo |
+| Fai clic su `…` | Le azioni principali del gruppo: stacca una finestra, assegna un nome, ordina, ingrandisci, sciogli |
 | Fermati su una scheda mentre trascini un file | Compare la finestra in cui puoi rilasciare il file |
 | Fai clic con il pulsante destro su una scheda | Accedi alle altre opzioni per fissare, colorare, ordinare o chiudere più schede, scegliere lato e dimensioni della barra, mantenere il gruppo in primo piano, cambiare spazio… |
 | **`Ctrl+Alt+M`** o menu dell'icona | [Mission Control](#mission-control) |
@@ -115,6 +118,9 @@ Fai clic con il pulsante destro sull'icona o modifica il file `state\settings.tx
 | `bar-width` | Larghezza delle barre a sinistra o a destra, da 120 a 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: ogni scheda mantiene la propria dimensione e il gruppo prende quella della scheda mostrata; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

@@ -165,6 +165,31 @@ pub fn name_of<T: PartialEq>(table: &[(&'static str, T)], value: &T) -> &'static
     table.iter().find(|(_, v)| v == value).map_or("", |(n, _)| n)
 }
 
+/// Size of the visible part of a window, on a screen of density `dpi`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Extent {
+    pub w: i32,
+    pub h: i32,
+    pub dpi: u32,
+}
+
+impl Extent {
+    /// The same size for the eye, in pixels of a screen of density `dpi`.
+    pub fn at(self, dpi: u32) -> (i32, i32) {
+        let to = |v: i32| (i64::from(v) * i64::from(dpi) / i64::from(self.dpi.max(1))) as i32;
+        (to(self.w), to(self.h))
+    }
+    fn word(self) -> String {
+        format!("{} {} {}", self.w, self.h, self.dpi)
+    }
+    fn parse(s: &str) -> Option<Self> {
+        let n: Vec<u32> = s.split(' ').map(|n| n.parse().ok()).collect::<Option<_>>()?;
+        let &[w, h, dpi] = n.as_slice() else { return None };
+        let sane = [w, h].iter().all(|v| (16..=32_000).contains(v)) && (48..=960).contains(&dpi);
+        sane.then_some(Self { w: w as i32, h: h as i32, dpi })
+    }
+}
+
 /// What the user gave to a tab.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Marks {
@@ -172,9 +197,15 @@ pub struct Marks {
     pub name: String,
     pub pinned: bool,
     pub tint: Option<Tint>,
+    /// Kept only if each tab has its own size.
+    pub size: Option<Extent>,
 }
 
 impl Marks {
+    /// True if the user set nothing by hand. A size says nothing of the window it belongs to.
+    pub fn is_plain(&self) -> bool {
+        self.name.is_empty() && !self.pinned && self.tint.is_none()
+    }
     /// Lines `key`, tab, `value`: nothing for a tab like any other.
     pub fn lines(&self) -> Vec<(&'static str, String)> {
         let mut out = Vec::new();
@@ -187,6 +218,9 @@ impl Marks {
         if !self.name.is_empty() {
             out.push(("name", clean_name(&self.name)));
         }
+        if let Some(s) = self.size {
+            out.push(("size", s.word()));
+        }
         out
     }
     /// Takes one of these lines. False if it says nothing here; a bad value is as good as none.
@@ -195,6 +229,7 @@ impl Marks {
             "pinned" => self.pinned = value == "yes",
             "color" => self.tint = Tint::parse(value),
             "name" => self.name = clean_name(value),
+            "size" => self.size = Extent::parse(value),
             _ => return false,
         }
         true
@@ -290,8 +325,19 @@ mod tests {
         assert_eq!(s.axis(), Axis::Column);
     }
     #[test]
+    fn a_size_is_the_same_for_the_eye_on_another_screen_and_a_bad_one_is_none() {
+        let s = Extent { w: 800, h: 600, dpi: 96 };
+        assert_eq!((s.at(96), s.at(144)), ((800, 600), (1200, 900)));
+        assert_eq!(Extent::parse(&s.word()), Some(s));
+        for bad in ["", "800", "800 600", "800 600 0", "-5 600 96", "800 600 96 1", "9000000000 600 96", "1 1 96"] {
+            assert_eq!(Extent::parse(bad), None, "{bad}");
+        }
+        assert!(Marks { size: Some(s), ..Marks::default() }.is_plain());
+    }
+    #[test]
     fn everything_given_by_the_user_is_read_back() {
-        let marks = Marks { name: "Budget 2027".into(), pinned: true, tint: Some(Tint::Teal) };
+        let size = Some(Extent { w: 800, h: 600, dpi: 120 });
+        let marks = Marks { name: "Budget 2027".into(), pinned: true, tint: Some(Tint::Teal), size };
         let mut back = Marks::default();
         assert!(marks.lines().iter().all(|(k, v)| back.read(k, v)));
         assert_eq!(back, marks);

@@ -47,6 +47,10 @@ impl Rect {
     pub fn close_to(self, o: Self, tol: i32) -> bool {
         [self.l - o.l, self.t - o.t, self.r - o.r, self.b - o.b].iter().all(|d| d.abs() <= tol)
     }
+    /// Smallest rectangle that holds both.
+    pub fn with(self, o: Self) -> Self {
+        Self { l: self.l.min(o.l), t: self.t.min(o.t), r: self.r.max(o.r), b: self.b.max(o.b) }
+    }
     pub const fn covers(self, o: Self) -> bool {
         self.l <= o.l && self.t <= o.t && self.r >= o.r && self.b >= o.b
     }

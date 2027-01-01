@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # 用户指南
 
 本指南介绍鼠标、键盘操作和各项设置。初次使用请参阅[快速入门](QUICKSTART.md)。遇到问题时请参阅[恢复窗口](RECOVERY.md)。
+
+**第一次使用？** TabSpace 会在首次启动时提供导览。要重新查看：时钟旁的图标 > **设置** > **常规** > **开始导览**。
 
 ## 标签页和窗口组
 
@@ -29,6 +31,7 @@
 | `Ctrl`+单击、`Shift`+单击 | 选择多个标签页，一起移动、固定或关闭 |
 | 双击标签页 | 为其命名 |
 | 右键单击 `+` | 在窗口组中打开应用 |
+| 单击 `…` | 窗口组的主要操作：分离窗口、命名、排序、最大化、解散 |
 | 拖动文件时在标签页上悬停 | 显示对应窗口，方便将文件放入其中 |
 | 右键单击标签页 | 使用其他功能，包括固定、设置颜色、排序、批量关闭、调整标签栏位置和大小、置顶、管理空间等 |
 | **`Ctrl+Alt+M`** 或图标菜单 | 打开 [Mission Control](#mission-control) |
@@ -115,6 +118,9 @@ TabSpace 仅在你要求时才创建、重命名或切换桌面，并且只允�
 | `bar-width` | 左侧或右侧标签栏的宽度，范围为 120 到 400 | `200` |
 | `close-button` | `active`、`hover`、`never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`：每个标签页保留自己的大小，窗口组采用所显示标签页的大小；`no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

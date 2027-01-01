@@ -185,6 +185,7 @@ ids!(
     GroupIcon,
     Dissolve,
     Reform,
+    DissolveAll,
     SplitAcross,
     SplitDown,
     AddPane,
@@ -249,6 +250,7 @@ ids!(
     NoIntegration,
     Language,
     ForgetRecent,
+    Tour,
     Quit,
 );
 
@@ -433,6 +435,7 @@ pub const ALL: &[Command] = &{
     new(Id::GroupIcon, "groups.set-icon", Groups).takes(PICTURES).needs(Needs::Group),
     new(Id::Dissolve, "groups.dissolve", Groups).needs(Needs::Group).undone_by(Id::Reform),
     new(Id::Reform, "groups.restore-dissolved", Groups),
+    new(Id::DissolveAll, "groups.dissolve-all", Groups).undone_by(Id::Reform),
 
     new(Id::SplitAcross, "layout.split-left-right", Layout).needs(Needs::Group),
     new(Id::SplitDown, "layout.split-top-bottom", Layout).needs(Needs::Group),
@@ -506,6 +509,7 @@ pub const ALL: &[Command] = &{
     new(Id::Language, "settings.language", Settings),
 
     new(Id::ForgetRecent, "application.forget-recent", Application),
+    new(Id::Tour, "application.tour", Application),
     new(Id::Quit, "application.quit", Application).deliberate().key("quit", "Ctrl+Alt+Shift+Q"),
     ]
 };

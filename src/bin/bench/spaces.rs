@@ -605,7 +605,9 @@ pub fn navigator() -> Check {
     let fresh = || Layout::read()?.desktops().iter().find(|d| !known.contains(&d.id)).map(|d| d.id);
     ensure!(until(|| fresh().is_some()), "no new Space");
     let new = fresh().ok_or("new Space lost")?;
-    ensure!(desks.sp.rename(new, &format!("{PREFIX} 12")), "new Space not named, or not made by this test");
+    // Windows shows it in the registry before TabSpace has written down that it made it, which the bench requires.
+    ensure!(until(|| isolation::test_desktops().contains(&new)), "a new Space that this test did not make");
+    ensure!(desks.sp.rename(new, &format!("{PREFIX} 12")), "new Space not named");
     ensure!(until(|| Layout::read().is_some_and(|l| l.current() == new)), "the new Space is not on screen");
     // The registry changes before the application receives the desktop event.
     ensure!(
@@ -704,7 +706,7 @@ pub fn saved() -> Check {
     for (text, space) in [("", desks.home()), ("restore-spaces = yes\n", there)] {
         let kept = fs::read_to_string(state_dir().join("groups.txt")).map_err(|e| e.to_string())?;
         for w in [&a, &b, &c] {
-            desks.sp.move_window(w.win, desks.home());
+            ensure!(until(|| desks.sp.move_window(w.win, desks.home())), "Windows refuses to move a window");
         }
         ensure!(until(|| [&a, &b, &c].iter().all(|w| !w.win.cloaked())), "windows not brought back");
         write_settings(|s| *s = Settings::parse(text));

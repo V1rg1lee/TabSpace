@@ -87,6 +87,10 @@ menu.group.open-in = Відкрити в групі
 menu.group.rename = Перейменувати групу…
 # Sort the tabs
 menu.group.sort = Упорядкувати вкладки
+# Sort the tabs by application
+menu.group.sort-application = Упорядкувати вкладки за програмою
+# Right-click a tab for everything else
+menu.group.more = Усе інше — клацніть вкладку правою кнопкою
 # Move the group to Space
 menu.group.to-space = Перемістити групу до простору
 # Corners, edges and gestures…
@@ -522,6 +526,12 @@ command.groups.dissolve.title = Розгрупувати вікна
 command.groups.dissolve.about = Кожна вкладка знову стане окремим вікном. Жодне вікно не закриється.
 # ungroup separate
 command.groups.dissolve.words = розформувати розділити
+# Dissolve all the groups
+command.groups.dissolve-all.title = Розгрупувати всі групи
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Почати заново: кожне вікно знову стане окремим, і під час наступного запуску жодна група не повернеться. Жодне вікно не закриється.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = почати заново скинути очистити розгрупувати все
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Відновити останню розформовану групу
 # Puts together again the windows that are still open.
@@ -900,6 +910,12 @@ command.application.forget-recent.title = Очистити історію ком
 command.application.forget-recent.about = Очистити список останніх використаних команд у палітрі.
 # clear history privacy
 command.application.forget-recent.words = видалити історія конфіденційність
+# Take the tour
+command.application.tour.title = Почати ознайомлення
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = Показує, що вміє TabSpace, підказка за підказкою.
+# tutorial help learn guide welcome discover
+command.application.tour.words = навчання допомога вчитися посібник вітання можливості
 # Restore everything and quit
 command.application.quit.title = Відновити все й вийти
 # Every window goes back to its own place. Nothing is closed.
@@ -1333,6 +1349,16 @@ groups.no-other-in-space = У цьому просторі немає іншої 
 groups.none = Немає жодної групи.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Від запуску TabSpace ще не розформовано жодної групи.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = У новій групі розміщувати вікна кожної програми поруч
+# Keep a single shadow around a group
+groups.one-shadow = Залишати одну тінь навколо групи
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = Вкладки, які не показано, чекають за межами екранів. Програма, закрита тим часом із панелі завдань, наступного разу може відкритися там.
+# Each tab keeps its own size
+groups.own-sizes = Кожна вкладка зберігає власний розмір
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = Група набуває розміру показаної вкладки. Розгорнуті, на половині екрана або поруч вкладки мають один спільний розмір.
 # The window in front is not in a group.
 groups.not-in-one = Вікно на передньому плані не належить до групи.
 # This group is not open any more.
@@ -2811,3 +2837,98 @@ picker.all = Вибрати все (Ctrl+A)
 picker.none = Зняти виділення
 # Selected: {count}
 picker.selected = Вибрано: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace створено для Windows 11 і ніколи не перевіряли в цій версії Windows. Щось може виглядати неправильно або не працювати.
+# Got it
+tips.understood = Зрозуміло
+# Your first group
+tips.group.title = Ваша перша група
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Перетягніть вкладку за межі панелі, щоб прибрати її вікно з групи.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Натисніть три крапки, щоб побачити основні дії, або клацніть вкладку правою кнопкою, щоб побачити всі.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Двічі клацніть порожнє місце панелі, щоб заповнити екран.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace відновив {n} групу
+tips.restored.title[few] = TabSpace відновив {n} групи
+tips.restored.title[many] = TabSpace відновив {n} груп
+# It does so at each start, with the windows that are open.
+tips.restored.why = Це відбувається під час кожного запуску з відкритими вікнами.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Змінити це можна в настройках, у розділі «Групи».
+# Dissolve all
+tips.restored.undo = Розгрупувати всі
+# Finish
+tour.finish = Готово
+# Make a group
+tour.group.title = Створити групу
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = Відкрийте щонайменше два вікна й виберіть їх у списку. Вони матимуть спільну панель із вкладкою для кожного вікна.
+# Keys: {keys}
+tour.keys = Клавіші: {keys}
+# Not now
+tour.later = Не зараз
+# Make a group
+tour.make-group = Створити групу
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = Натисніть три крапки на панелі, щоб побачити основні дії: назвати, впорядкувати, розгорнути, розгрупувати.
+# A right-click on a tab shows all of them.
+tour.menu.tab = Клацання вкладки правою кнопкою показує всі дії.
+# What a group can do
+tour.menu.title = Що вміє група
+# See everything at once
+tour.mission-control.title = Побачити все відразу
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control показує простори вгорі, а їхні групи й вікна — нижче. Клацніть потрібне, щоб перейти до нього. Esc закриває цей екран.
+# Move the group
+tour.move.title = Перемістити групу
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = Перетягніть панель за порожнє місце: усі вікна перемістяться разом із нею.
+# Next
+tour.next = Далі
+# Ask for anything
+tour.palette.title = Запитати про будь-що
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = Введіть, що ви хочете зробити: палітра знайде команду. Esc закриває її.
+# Show me
+tour.show = Показати
+# To go back to one window, right-click a tab.
+tour.split.back = Щоб повернутися до одного вікна, клацніть вкладку правою кнопкою.
+# See two windows side by side
+tour.split.title = Побачити два вікна поруч
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = Перетягніть вкладку на її вікно, ближче до краю. Відпустіть, коли місце стане синім.
+# Step {n} of {total}
+tour.step = Крок {n} із {total}
+# Stop
+tour.stop = Припинити
+# Change tab
+tour.switch.title = Змінити вкладку
+# Click another tab: its window appears in the same place.
+tour.switch.what = Клацніть іншу вкладку: її вікно з’явиться на тому самому місці.
+# Find a window
+tour.switcher.title = Знайти вікно
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = Перемикач показує групи й вікна, починаючи з останніх використаних. Esc закриває його.
+# This tour starts again from the settings, in General.
+tour.way-out.again = Це ознайомлення можна почати знову в настройках, у розділі «Загальні».
+# The way out
+tour.way-out.title = Як вийти
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = Коли TabSpace завершує роботу, кожне вікно повертається на своє місце, а програми залишаються відкритими.
+# Welcome to TabSpace
+tour.welcome.title = Ласкаво просимо до TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace збирає кілька вікон під однією панеллю вкладок. Програми працюють як зазвичай.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = Щоб додати вікно, перетягніть його за заголовок на панель.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = Щоб прибрати вікно, перетягніть його вкладку за межі панелі.
+# Add a window, or take one out
+tour.windows.title = Додати або прибрати вікно
+# Keep your groups for later
+tour.workspaces.title = Зберегти групи на потім
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = Робоче середовище зберігає групи й програми під назвою та знову відкриває їх, коли вони потрібні.

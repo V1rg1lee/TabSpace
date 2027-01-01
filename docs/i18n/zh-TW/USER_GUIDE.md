@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # 使用手冊
 
 這裡介紹滑鼠、鍵盤和各項設定的用法。初次使用，請先看[快速入門](QUICKSTART.md)。遇到問題，請參閱[復原](RECOVERY.md)。
+
+**第一次使用？** TabSpace 會在首次啟動時提供導覽。若要重新查看：時鐘旁的圖示 > **設定** > **一般** > **開始導覽**。
 
 ## 分頁與群組
 
@@ -29,6 +31,7 @@
 | 按住 `Ctrl` 或 `Shift` 再按一下分頁 | 選取多個分頁，一起移動、釘選或關閉 |
 | 按兩下分頁 | 為分頁命名 |
 | 以滑鼠右鍵按一下 `+` | 在群組中開啟應用程式 |
+| 按一下 `…` | 群組的主要動作：分離視窗、命名、排序、最大化、解散 |
 | 拖曳檔案時停在分頁上 | 顯示該分頁的視窗，方便將檔案放入視窗 |
 | 以滑鼠右鍵按一下分頁 | 使用其他功能，例如釘選、設定色彩、排序、關閉多個視窗、變更分頁列位置與大小、置頂及移至其他空間 |
 | 按 **`Ctrl+Alt+M`** 或使用圖示的功能表 | 開啟 [Mission Control](#mission-control) |
@@ -115,6 +118,9 @@ Mission Control 會在指標所在的螢幕上開啟，關閉後就會停止運�
 | `bar-width` | 左側或右側分頁列的寬度，範圍為 120 至 400 | `200` |
 | `close-button` | `active`、`hover`、`never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`：每個分頁保留自己的大小，群組採用所顯示分頁的大小；`no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

@@ -320,6 +320,22 @@ impl Win {
         // SAFETY: call without pointer; a failure (window gone) has no effect.
         unsafe { SetWindowPos(self.hwnd(), after, r.l, r.t, r.w(), r.h(), flags) };
     }
+    /// Same as [`Self::place`] for a minimized window: it stays so, and opens there when it is restored.
+    pub fn place_once_restored(self, visible: Rect) {
+        let mut p = WINDOWPLACEMENT { length: mem::size_of::<WINDOWPLACEMENT>() as u32, ..Default::default() };
+        // SAFETY: `p.length` is set as the API requires.
+        if unsafe { GetWindowPlacement(self.hwnd(), &mut p) } == 0 {
+            return;
+        }
+        // Counted from the working area of the screen, and without the margins of a window on screen.
+        let m = Monitor::at_rect(visible);
+        let r = visible.offset(m.full.l - m.work.l, m.full.t - m.work.t);
+        p.flags |= WPF_ASYNCWINDOWPLACEMENT;
+        p.showCmd = SW_SHOWMINNOACTIVE as u32;
+        p.rcNormalPosition = RECT { left: r.l, top: r.t, right: r.r, bottom: r.b };
+        // SAFETY: `p` is complete.
+        unsafe { SetWindowPlacement(self.hwnd(), &p) };
+    }
     /// Moves the window without resizing, restacking, activating or waiting.
     pub fn move_to(self, (x, y): (i32, i32)) {
         let flags = SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS | SWP_NOOWNERZORDER | SWP_NOZORDER | SWP_NOSIZE;

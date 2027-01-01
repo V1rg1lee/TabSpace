@@ -394,7 +394,7 @@ mod tests {
         let old = to_text(std::slice::from_ref(&g));
         assert!(!old.contains("\nl\t") && !old.contains("\nm\t"), "written as 0.5.0 did");
         assert_eq!(parse(&old), [g.clone()]);
-        g.slots[1].marks = Marks { name: "Budget".into(), pinned: true, tint: Some(Tint::Green) };
+        g.slots[1].marks = Marks { name: "Budget".into(), pinned: true, tint: Some(Tint::Green), size: None };
         g.look = Look { side: Some(Side::Left), on_top: true, ..Look::default() };
         let text = to_text(std::slice::from_ref(&g));
         assert_eq!(parse(&text), [g.clone()]);

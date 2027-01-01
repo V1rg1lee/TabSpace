@@ -91,6 +91,7 @@ impl App {
             return;
         }
         self.mind_taskbar();
+        self.mind_tip();
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
         all.extend(self.waiting.iter().filter(|a| a.gid.is_none()).map(|a| a.saved().clone()));
         let same = all.len() == self.written.len()
@@ -137,6 +138,9 @@ impl App {
         self.waiting.retain(|a| !a.missing().is_empty() || a.gid.is_none());
         self.diary.note(&format!("{} group(s) restored, {} waiting", self.groups.len(), self.waiting.len()));
         self.save_session();
+        if !self.groups.is_empty() {
+            self.tell(Tip::Restored);
+        }
     }
 
     /// Restores an awaited group if two of its windows are there.
@@ -186,9 +190,15 @@ impl App {
             let open: Vec<Slot> = all.filter_map(slot).collect();
             for (w, s) in &marked {
                 let sure = slot(*w).is_some_and(|now| session::beyond_doubt(s, &now, &remembered, &open));
-                if sure && self.reg.get(*w).is_some_and(|m| m.marks() == Marks::default()) {
+                if sure && self.reg.get(*w).is_some_and(|m| m.marks().is_plain()) {
                     self.reg.mark(*w, &s.marks);
                 }
+            }
+        }
+        // A window that is not the same one, but of the same application, is as good for a size.
+        for (w, s) in &marked {
+            if let Some(size) = s.marks.size {
+                self.reg.set_size(*w, size);
             }
         }
         for (w, _) in marked.iter().filter(|m| m.1.marks.pinned) {
@@ -224,11 +234,11 @@ impl App {
         }
     }
 
-    /// Forms again the last group dissolved, with those of its windows that are still open.
+    /// Forms again the last group dissolved, or all those dissolved together, with those of its windows that are still open.
     pub(super) fn reform(&mut self) {
-        let Some(saved) = self.dissolved.take() else { return };
+        let saved = mem::take(&mut self.dissolved);
         let open: Vec<Slot> = win::applications().into_iter().filter_map(slot).collect();
-        for a in session::plan(vec![saved], &open, &[], Regroup::SameWindows) {
+        for a in session::plan(saved, &open, &[], Regroup::SameWindows) {
             self.waiting.push(a);
             let i = self.waiting.len() - 1;
             self.gather(i);

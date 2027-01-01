@@ -1,10 +1,30 @@
-# Status on 31 December 2026, version 0.6.1-alpha.3
+# Status on 1 January 2027, version 0.6.1-alpha.4
 
 ## In short
 
 TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Spaces of the screens](SCREEN-SPACES.md), off by default. Guides: [Virtual machines](VIRTUAL-MACHINES.md),
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
 [Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
+
+**0.6.1-alpha.4, 1 January 2027**: welcome and guided tour, each tab at its own size (off by default), menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10, and a [single shadow around a group](BENCHMARKS.md#shadow-of-a-group), **on by default**.
+The whole series of 207 scenarios ran once, without a failure, on the optimized build of `17d6463` (`tabspace.exe`, SHA-256 `9b026786b698dbe301b515bc32f926686b5841cee823a9ec7ebaa87f683c4b41`) and one computer with one screen:
+190 passed, `upgrade` included, and 17 were skipped for want of a second screen. The 363 unit tests passed. `tour` also passed in German, Russian, Arabic and Japanese, on the build before.
+The executables of the release come from the same source with the new version number (`tabspace.exe`, SHA-256 `e5cb6db715f7698265da8203621cccd54c18da032d0827b9de4afbcaea86bb80`): **the whole series did not run again on them**, a sample did. 31 of 31 scenarios passed, in two runs: the bench had stopped the first one, because a window of Windows was in front of its own. `upgrade`, `keyboard` and `shortcut-manager` were not in the sample: the TabSpace of the owner was running.
+
+- **Windows 10, several screens and real applications were not tried** with the single shadow, nor with tabs of their own size. Endurance and the other benchmarks did not run.
+- Defects found by the series before, and what became of them:
+- `display-change`: a defect of TabSpace, corrected. After a change of the screens, it placed a group while Windows was still moving its windows. The scenario now changes the screens at seven moments; it
+  failed 3 times of 3 before the correction.
+- `snap`, "left right": a defect of TabSpace, corrected. For `Win+←` then `Win+→`, Windows frees the window, then moves it. TabSpace could put the group back on the left between the two. The new
+  `snap-between` makes this moment last; it failed before the correction.
+- `workspace-manager`: the test windows started by TabSpace opened a terminal, which hid the manager. Corrected in the tests.
+- `space-navigator`: the scenario named the new Space before TabSpace had written it down. Corrected in the tests.
+- `space-saved`: **cause not established**. Its move of a window is now checked and tried again. It has not failed since.
+- `local-crash`: **not solved**. It needs two screens, and the computer used has one.
+- Others, in the tests only: a notification of Windows over the manager (`settings-window`, `custom-layout`, `theme-import`, `shortcut-workspace`), a trace left by another scenario (`split-space-crash`), the
+  place of a tab that now waits outside the screens (`shuffle`, `rules`).
+- `keyboard` and `shortcut-manager` fail while another TabSpace runs: it holds their keys. Both pass without it.
+- A scenario that needs a second screen is now `SKIP` on a computer that has one, neither passed nor failed.
 
 **0.6.1-alpha.3, 31 December 2026**. The source of `9ca21b3` was compiled and tried by hand by the owner, on one computer, and went through the complete graphical series: `tabspace.exe`, SHA-256
 `a100505cef66a2556fd729bedbc6a380ffac351720d355162d18440f09a8d647`. The published executables come from the same source with the new version number: **the graphical series did not run again on them**. Their SHA-256 are in `SHA256SUMS.txt` of the release.
@@ -59,8 +79,7 @@ TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Space
   clicks, as a user does.
 - `space-navigator`: at its end, the scenario could not name the Space just made. Twice right again on the same executable, and on the two others since. Cause not established.
 
-**Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3) and `snap`, "left right" (`Win+←` then `Win+→`: the group stays on the left, about one
-time in three on quick builds, with the engine of 0.5.3 too). Both passed here. Their causes are not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.
+**Known intermittent failures, not declared solved**: `open-in` (seen once in 0.5.3). It passed here. Its cause is not established. The bar 199 ms late, seen once in 0.5.1, was not seen again.
 
 0.6.0 is merged into `main` and tagged `v0.6.0` ([its results](results/0.6.0)): 186 scenarios out of 187 the first time, on the delivered executables. 0.6.0 has no release. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
 delivered one, which passed 13 scenarios chosen for the last correction.
@@ -316,7 +335,7 @@ the group and called the window back. The defect was in 0.3.0 too; the new hook 
 | 30 | If Windows drops the keyboard hook without a word, Alt+Tab is its own again until the option is turned off and on | never seen here; Windows gives no way to know it |
 | 31 | "Close all windows" in the menu of the taskbar asks pinned tabs to close too | Windows does not ask TabSpace |
 | 32 | A click on a tab without effect just after an application was started from `+` | seen once, not explained |
-| 33 | `Win+←` then `Win+→`: the group sometimes stays on the left | about one time in three on quick builds, 0.5.3 included; not explained |
+| 33 | `Win+←` then `Win+→`: the group sometimes stays on the left | corrected in 0.6.1-alpha.4 (`snap-between`) |
 | 36 | The taskbar, Alt+Tab and the Task View of Windows list the windows of every Space of the screens | by design: these Spaces are not known to Windows. Choosing one goes there |
 | 37 | A machine or an application in full screen over several screens: only the window in use gets a Space | not handled |
 | 34 | A pane dragged by its title bar: the others follow one frame late, more often than in WindowTabs | drag the bar instead, everything moves in the same frame |

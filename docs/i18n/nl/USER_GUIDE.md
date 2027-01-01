@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Gebruikershandleiding
 
 Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin met de [snelstartgids](QUICKSTART.md). Gaat er iets mis, lees dan [Herstel](RECOVERY.md).
+
+**Nieuw hier?** TabSpace biedt bij de eerste start een rondleiding aan. Opnieuw volgen: pictogram bij de klok > **Instellingen** > **Algemeen** > **Rondleiding volgen**.
 
 ## Tabbladen en groepen
 
@@ -29,6 +31,7 @@ Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin me
 | `Ctrl`+klik, `Shift`+klik | Selecteer meerdere tabbladen om ze samen te verplaatsen, vast te maken of te sluiten. |
 | Dubbelklik op een tabblad | Geef het een naam. |
 | Klik met de rechtermuisknop op `+` | Open een app in de groep. |
+| Klik op `…` | de belangrijkste acties van de groep: venster losmaken, naam geven, sorteren, maximaliseren, opheffen |
 | Houd een bestand tijdens het slepen boven een tabblad | Toon het venster zodat je het bestand daar kunt neerzetten. |
 | Klik met de rechtermuisknop op een tabblad | Maak tabbladen vast, geef ze een kleur, sorteer ze, sluit er meerdere, wijzig de plaats of grootte van de balk, houd de groep op de voorgrond, beheer Ruimten en meer. |
 | **`Ctrl+Alt+M`** of het menu van het pictogram | Open [Mission Control](#mission-control). |
@@ -115,6 +118,9 @@ Klik met de rechtermuisknop op het pictogram of bewerk `state\settings.txt`. Dit
 | `bar-width` | Breedte van de balk links of rechts, van 120 tot 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: elk tabblad behoudt zijn eigen grootte en de groep neemt die van het getoonde tabblad aan; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

@@ -87,6 +87,10 @@ menu.group.open-in = 그룹에서 열기
 menu.group.rename = 그룹 이름 바꾸기…
 # Sort the tabs
 menu.group.sort = 탭 정렬
+# Sort the tabs by application
+menu.group.sort-application = 탭을 앱 이름순으로 정렬
+# Right-click a tab for everything else
+menu.group.more = 나머지 작업은 탭을 마우스 오른쪽 단추로 클릭
 # Move the group to Space
 menu.group.to-space = 다른 공간으로 그룹 이동
 # Corners, edges and gestures…
@@ -508,6 +512,12 @@ command.groups.dissolve.title = 그룹 해제
 command.groups.dissolve.about = 모든 탭을 다시 독립된 창으로 만듭니다. 닫히는 창은 없습니다.
 # ungroup separate
 command.groups.dissolve.words = 그룹 해제 분리
+# Dissolve all the groups
+command.groups.dissolve-all.title = 모든 그룹 해제
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = 새로 시작합니다. 모든 창이 다시 독립되고 다음에 시작할 때 어떤 그룹도 돌아오지 않습니다. 닫히는 창은 없습니다.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = 새로 시작 초기화 지우기 모두 해제
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = 마지막으로 해제한 그룹 복원
 # Puts together again the windows that are still open.
@@ -886,6 +896,12 @@ command.application.forget-recent.title = 최근 명령 지우기
 command.application.forget-recent.about = 명령 팔레트에서 최근에 사용한 명령 목록을 비웁니다.
 # clear history privacy
 command.application.forget-recent.words = 삭제 기록 개인 정보
+# Take the tour
+command.application.tour.title = 둘러보기 시작
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = TabSpace로 할 수 있는 일을 도움말로 하나씩 보여 줍니다.
+# tutorial help learn guide welcome discover
+command.application.tour.words = 튜토리얼 도움말 배우기 안내 환영 둘러보기
 # Restore everything and quit
 command.application.quit.title = 모두 복원하고 종료
 # Every window goes back to its own place. Nothing is closed.
@@ -1293,6 +1309,16 @@ groups.no-other-in-space = 이 공간에는 다른 그룹이 없습니다.
 groups.none = 그룹이 없습니다.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = TabSpace를 시작한 후 해제한 그룹이 없습니다.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = 새 그룹에서 같은 앱의 창을 나란히 놓기
+# Keep a single shadow around a group
+groups.one-shadow = 그룹 주위에 그림자를 하나만 유지
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = 표시되지 않은 탭은 화면 밖에서 기다립니다. 기다리는 동안 작업 표시줄에서 닫은 앱은 다음에 그곳에서 열릴 수 있습니다.
+# Each tab keeps its own size
+groups.own-sizes = 탭마다 고유한 크기 유지
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = 그룹은 표시된 탭의 크기를 따릅니다. 최대화하거나 화면 절반에 놓거나 나란히 표시하면 탭들이 하나의 크기를 함께 씁니다.
 # The window in front is not in a group.
 groups.not-in-one = 맨 앞에 있는 창은 그룹에 속하지 않습니다.
 # This group is not open any more.
@@ -2737,3 +2763,96 @@ picker.all = 모두 선택(Ctrl+A)
 picker.none = 모두 선택 취소
 # Selected: {count}
 picker.selected = 선택한 창: {count}개
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace는 Windows 11용으로 만들어졌으며 이 버전의 Windows에서는 시험한 적이 없습니다. 일부가 잘못 보이거나 작동하지 않을 수 있습니다.
+# Got it
+tips.understood = 확인
+# Your first group
+tips.group.title = 첫 번째 그룹
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = 탭을 막대 밖으로 끌면 해당 창이 그룹에서 빠집니다.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = 주요 작업은 점 세 개를 클릭하고, 모든 작업은 탭을 마우스 오른쪽 단추로 클릭하세요.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = 막대의 빈 곳을 두 번 클릭하면 화면을 가득 채웁니다.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[other] = TabSpace가 그룹 {n}개를 다시 만들었습니다
+# It does so at each start, with the windows that are open.
+tips.restored.why = 시작할 때마다 열려 있는 창으로 그룹을 다시 만듭니다.
+# To change this, open the settings, then Groups.
+tips.restored.settings = 바꾸려면 설정을 열고 그룹을 선택하세요.
+# Dissolve all
+tips.restored.undo = 모두 해제
+# Finish
+tour.finish = 마침
+# Make a group
+tour.group.title = 그룹 만들기
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = 창을 두 개 이상 연 다음 목록에서 선택하세요. 하나의 막대를 함께 쓰며, 창마다 탭이 하나씩 있습니다.
+# Keys: {keys}
+tour.keys = 키: {keys}
+# Not now
+tour.later = 나중에
+# Make a group
+tour.make-group = 그룹 만들기
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = 주요 작업은 막대의 점 세 개를 클릭하세요: 이름, 정렬, 최대화, 해제.
+# A right-click on a tab shows all of them.
+tour.menu.tab = 탭을 마우스 오른쪽 단추로 클릭하면 모든 작업이 나타납니다.
+# What a group can do
+tour.menu.title = 그룹으로 할 수 있는 일
+# See everything at once
+tour.mission-control.title = 모든 것을 한눈에 보기
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control은 위에 공간을, 아래에 그 그룹과 창을 보여 줍니다. 클릭하면 그곳으로 이동합니다. Esc를 누르면 닫힙니다.
+# Move the group
+tour.move.title = 그룹 옮기기
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = 막대의 빈 부분을 끌면 모든 창이 함께 움직입니다.
+# Next
+tour.next = 다음
+# Ask for anything
+tour.palette.title = 무엇이든 요청하기
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = 하려는 일을 입력하면 팔레트가 명령을 찾습니다. Esc를 누르면 닫힙니다.
+# Show me
+tour.show = 보여 주기
+# To go back to one window, right-click a tab.
+tour.split.back = 창 하나로 돌아가려면 탭을 마우스 오른쪽 단추로 클릭하세요.
+# See two windows side by side
+tour.split.title = 두 창을 나란히 보기
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = 탭을 해당 창 위의 한쪽 가장자리 가까이로 끌고, 자리가 파란색으로 바뀌면 놓으세요.
+# Step {n} of {total}
+tour.step = {total}단계 중 {n}단계
+# Stop
+tour.stop = 중지
+# Change tab
+tour.switch.title = 탭 바꾸기
+# Click another tab: its window appears in the same place.
+tour.switch.what = 다른 탭을 클릭하면 그 창이 같은 자리에 나타납니다.
+# Find a window
+tour.switcher.title = 창 찾기
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = 창 전환기는 그룹과 창을 최근에 사용한 순서로 보여 줍니다. Esc를 누르면 닫힙니다.
+# This tour starts again from the settings, in General.
+tour.way-out.again = 이 둘러보기는 설정의 일반에서 다시 시작할 수 있습니다.
+# The way out
+tour.way-out.title = 나가는 방법
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = TabSpace를 종료하면 모든 창이 제자리로 돌아가고 앱은 열린 채로 남습니다.
+# Welcome to TabSpace
+tour.welcome.title = TabSpace에 오신 것을 환영합니다
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace는 여러 창을 하나의 탭 막대 아래로 모읍니다. 앱은 평소처럼 작동합니다.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = 창을 추가하려면 제목 부분을 막대 위로 끄세요.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = 창을 빼려면 해당 탭을 막대 밖으로 끄세요.
+# Add a window, or take one out
+tour.windows.title = 창 추가하거나 빼기
+# Keep your groups for later
+tour.workspaces.title = 나중을 위해 그룹 보관하기
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = 작업 프로필은 그룹과 앱을 이름을 붙여 저장하고, 필요할 때 다시 엽니다.

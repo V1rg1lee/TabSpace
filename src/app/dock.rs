@@ -149,7 +149,7 @@ impl App {
         if !home.stretched() {
             return frame;
         }
-        let (own, m) = (home.own(), Monitor::at_point(at.0, at.1));
+        let (own, m) = (self.freed(g, home.own()), Monitor::at_point(at.0, at.1));
         let gr = &mut self.groups[g];
         let to = gr.stance.edge(m.dpi).hang(frame, pressed, (own.w(), own.h()), at, m.work);
         let active = gr.tabs.active();
@@ -247,6 +247,7 @@ impl App {
         if gr.split.is_some() {
             (gr.maximized, gr.grip) = (None, None);
         }
+        let d = Docked { before: self.freed(g, d.before), ..d };
         let at = win::cursor();
         let grip = i64::from(at.0 - v.l) * i64::from(d.before.w()) / i64::from(v.w().max(1));
         let m = Monitor::at_point(at.0, at.1);

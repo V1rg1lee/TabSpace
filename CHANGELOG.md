@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.1-alpha.4 (1 January 2027, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.4))
+
+What was tried, and what was not: [status](docs/STATUS.md), [known issues](docs/KNOWN-ISSUES.md).
+
+- A button `…` on the bar opens the main actions of the group: add or detach a window, name, sort, maximize, dissolve.
+- Dissolve all the groups at once, from the menu near the clock, the palette or Settings > Groups. None comes back at
+  the next start, and "Restore the last dissolved group" takes them all back while TabSpace runs.
+- A new group puts the windows of each application side by side. Settings > Groups keeps the order of your choice instead.
+- At its first start, TabSpace says what it is for and how to leave it, and offers a tour: eleven tips, one for each
+  main feature. Each goes on when you make the gesture, or with "Next". Settings > General starts it again.
+- The first group shows three tips, once. The first time groups come back by themselves, TabSpace says so and offers to
+  dissolve them.
+- Use the icon font of Windows 10 when the one of Windows 11 is missing, and say once that this version of Windows was
+  never tried. **Not verified on Windows 10** (#38).
+- The shadows of the windows of a group [add up](docs/BENCHMARKS.md#shadow-of-a-group). A group now has the
+  shadow of a single window: the tabs that are not shown wait outside the screens. Settings > Groups can turn it off (#38).
+- Each tab can keep its own size: the group takes the size of the tab that is shown, and its tabs stay where they are.
+  Settings > Groups turns it on.
+- `Win+←` then `Win+→` no longer leaves a group on the left from time to time.
+- A group is no longer placed while Windows still moves its windows after a change of the screens.
+
 ## 0.6.1-alpha.3 (31 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.3))
 
 Some defects remain that do not happen each time: [known issues](docs/KNOWN-ISSUES.md), [what was tested](docs/STATUS.md).

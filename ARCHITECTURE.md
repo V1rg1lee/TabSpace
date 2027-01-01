@@ -57,6 +57,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `platform/alt_tab` | Alt+Tab, only if the user gives it to TabSpace | keyboard hook |
 | `platform/taskbar` | What a window tells the taskbar: read, written, put back | shell32 |
 | `platform/ask` | Question of `tabspace-cli` to the running TabSpace, and its answer | `WM_COPYDATA` |
+| `platform/system` | Version of Windows, and the warning before Windows 11 | registry, user32 |
 | `platform/startup` | Start with Windows, when the user asks for it | registry |
 | `platform/carrier` | Moves several windows of other programs in one step, on its own thread | user32 |
 | `platform/window` | Safe access to the windows of other programs, `Identity`, screens | user32, dwmapi |
@@ -90,6 +91,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/manager`, `pages`, `rule_pages` | Window of the workspaces: elements, then its pages | user32 |
 | `app/run` | **The only place that runs a command**: context, refusal, result | |
 | `app/palette`, `app/hint` | Command palette; short words on the screen | user32 |
+| `app/tips` | What TabSpace says once: the first group, the groups that came back | user32 |
 | `app/key_pages`, `app/input_pages` | Pages of the shortcuts, then of the corners, edges and gestures | |
 | `app/pointing` | What the pointer starts | user32 |
 | `app/switcher` | The switcher: tiles, tabs, images, keyboard, mouse | user32, dwmapi |
@@ -449,7 +451,8 @@ place; `tests/i18n.rs` checks that both refuse the same lines. SHA-256 is writte
     it on hover, before the click.
 11. **Whoever parks must bring back.** Every way out of a drag goes through `drop_group` or `leave`, and the request to
     come back is sent without checking the current position: an earlier request may still be waiting in a hung
-    application.
+    application. With a single shadow, or if each tab keeps its own size, windows also wait there at rest: `Registry` notes where each belongs, and brings it back
+    before it closes, is minimized, leaves its group, or the session ends.
 12. **Never more than one move request waiting in an application.** The pointer moves faster than a busy application can
     follow. Requests that pile up make it late, then deaf, then frozen.
 13. **Show the bar before stacking anything under it.** Still hidden, it may be behind every other application, and the

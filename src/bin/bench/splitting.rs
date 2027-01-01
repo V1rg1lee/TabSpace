@@ -61,7 +61,11 @@ fn well_laid(g: &GroupView) -> Check {
     }
     for &(w, r) in g.tabs.iter().filter(|t| !shown.contains(&t.0)) {
         ensure!(shown.iter().all(|&s| in_front(s, w)), "a hidden tab covers a visible one: {g:?}");
-        ensure!(g.frame.covers(r) || r.close_to(g.frame, 1), "a hidden tab shows around the group: {r:?} {g:?}");
+        let out = single_shadow() && !g.max && !Monitor::shows(r);
+        ensure!(
+            if single_shadow() && !g.max { out } else { g.frame.covers(r) || r.close_to(g.frame, 1) },
+            "a hidden tab shows around the group: {r:?} {g:?}"
+        );
     }
     let r = bar.rect().unwrap_or_default();
     ensure!(g.shown && bar.visible() && r.covers(g.strip()), "bar {r:?} for a frame {:?}", g.frame);
@@ -100,6 +104,61 @@ fn halves(axis: &str) -> Result<Set, String> {
     Ok(s)
 }
 
+/// Moves the pointer to an entry of an open menu of `app`, until Windows highlights it.
+pub fn hover_menu(app: &Instance, label: &str) -> Check {
+    use windows_sys::Win32::Foundation::RECT;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        FindWindowExW, GetMenuItemCount, GetMenuItemRect, GetMenuState, GetMenuStringW, HMENU, MF_BYPOSITION,
+        MF_HILITE, MN_GETHMENU, SMTO_ABORTIFHUNG, SendMessageTimeoutW,
+    };
+    let mut found = None;
+    let mut labels = Vec::new();
+    let ready = until(|| {
+        let mut after = std::ptr::null_mut();
+        labels.clear();
+        loop {
+            // SAFETY: class name lives for this call. Ignore all other processes.
+            after =
+                unsafe { FindWindowExW(std::ptr::null_mut(), after, win::wide("#32768").as_ptr(), std::ptr::null()) };
+            if after.is_null() {
+                return false;
+            }
+            let w = Win::from_hwnd(after);
+            if !w.visible() || w.owner_ids().0 != app.0.id() {
+                continue;
+            }
+            let mut handle = 0;
+            // SAFETY: bounded read of the popup handle. Both buffers are local to the calls.
+            unsafe {
+                if SendMessageTimeoutW(after, MN_GETHMENU, 0, 0, SMTO_ABORTIFHUNG, 100, &mut handle) == 0 {
+                    continue;
+                }
+                let menu = handle as HMENU;
+                for i in 0..GetMenuItemCount(menu) {
+                    let mut buf = [0u16; 128];
+                    let n = GetMenuStringW(menu, i as u32, buf.as_mut_ptr(), 128, MF_BYPOSITION);
+                    let name = String::from_utf16_lossy(&buf[..n as usize]);
+                    let mut r = RECT::default();
+                    if name == label && GetMenuItemRect(std::ptr::null_mut(), menu, i as u32, &mut r) != 0 {
+                        let (x, y) = ((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+                        if WindowFromPoint(POINT { x, y }) == after {
+                            if found != Some((x, y)) {
+                                move_to(x, y);
+                                found = Some((x, y));
+                            }
+                            let state = GetMenuState(menu, i as u32, MF_BYPOSITION);
+                            return state != u32::MAX && state & MF_HILITE != 0;
+                        }
+                    }
+                    labels.push(name);
+                }
+            }
+        }
+    });
+    ensure!(ready, "menu entry {label} missing: {labels:?}");
+    Ok(())
+}
+
 /// Use the actual tab menu, then move both tracks of a four-pane grid.
 pub fn grid() -> Check {
     use windows_sys::Win32::UI::Input::KeyboardAndMouse::{MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP};
@@ -120,62 +179,8 @@ pub fn grid() -> Check {
     only_ours(at, "a tab menu");
     button(MOUSEEVENTF_RIGHTDOWN);
     button(MOUSEEVENTF_RIGHTUP);
-    let hover_menu = |label: &str| -> Check {
-        use windows_sys::Win32::Foundation::RECT;
-        use windows_sys::Win32::UI::WindowsAndMessaging::{
-            FindWindowExW, GetMenuItemCount, GetMenuItemRect, GetMenuState, GetMenuStringW, HMENU, MF_BYPOSITION,
-            MF_HILITE, MN_GETHMENU, SMTO_ABORTIFHUNG, SendMessageTimeoutW,
-        };
-        let mut found = None;
-        let mut labels = Vec::new();
-        let ready = until(|| {
-            let mut after = std::ptr::null_mut();
-            labels.clear();
-            loop {
-                // SAFETY: class name lives for this call. Ignore all other processes.
-                after = unsafe {
-                    FindWindowExW(std::ptr::null_mut(), after, win::wide("#32768").as_ptr(), std::ptr::null())
-                };
-                if after.is_null() {
-                    return false;
-                }
-                let w = Win::from_hwnd(after);
-                if !w.visible() || w.owner_ids().0 != s.app.0.id() {
-                    continue;
-                }
-                let mut handle = 0;
-                // SAFETY: bounded read of the popup handle. Both buffers are local to the calls.
-                unsafe {
-                    if SendMessageTimeoutW(after, MN_GETHMENU, 0, 0, SMTO_ABORTIFHUNG, 100, &mut handle) == 0 {
-                        continue;
-                    }
-                    let menu = handle as HMENU;
-                    for i in 0..GetMenuItemCount(menu) {
-                        let mut buf = [0u16; 128];
-                        let n = GetMenuStringW(menu, i as u32, buf.as_mut_ptr(), 128, MF_BYPOSITION);
-                        let name = String::from_utf16_lossy(&buf[..n as usize]);
-                        let mut r = RECT::default();
-                        if name == label && GetMenuItemRect(std::ptr::null_mut(), menu, i as u32, &mut r) != 0 {
-                            let (x, y) = ((r.left + r.right) / 2, (r.top + r.bottom) / 2);
-                            if WindowFromPoint(POINT { x, y }) == after {
-                                if found != Some((x, y)) {
-                                    move_to(x, y);
-                                    found = Some((x, y));
-                                }
-                                let state = GetMenuState(menu, i as u32, MF_BYPOSITION);
-                                return state != u32::MAX && state & MF_HILITE != 0;
-                            }
-                        }
-                        labels.push(name);
-                    }
-                }
-            }
-        });
-        ensure!(ready, "menu entry {label} missing: {labels:?}");
-        Ok(())
-    };
-    hover_menu("Split view")?;
-    hover_menu("2 × 2 grid")?;
+    hover_menu(&s.app, "Split view")?;
+    hover_menu(&s.app, "2 × 2 grid")?;
     ensure!(win::foreground() == reliability::control(), "menu no longer has the keyboard");
     keys(&[VK_RETURN]);
     ensure!(until(|| one().is_ok_and(|g| g.split.is_some_and(|s| s.split.is_grid()))), "grid not selected");
@@ -698,6 +703,8 @@ pub fn seen_elsewhere() -> Check {
 /// TabSpace, and neither the bar nor a separator stays.
 pub fn space_crash() -> Check {
     let desks = Desktops::enter()?;
+    // Left by a scenario before this one, it would mean that the move was already slowed down.
+    let _ = fs::remove_file(state_dir().join("fault-1"));
     // SAFETY: only one thread of the bench is active at this moment; read by the next TabSpace.
     unsafe { env::set_var("TABSPACE_FAULT", "slow-move:1") };
     let s = halves("row");
@@ -726,10 +733,7 @@ pub fn space_crash() -> Check {
 /// up with Escape, maximized there, then TabSpace is killed.
 pub fn across_screens() -> Check {
     let first = Monitor::at_rect(Rect::new(200, 200, 300, 300));
-    let Some(other) = Monitor::all().into_iter().map(Monitor::at_rect).find(|m| m.full != first.full) else {
-        println!("    skipped: a single screen");
-        return Ok(());
-    };
+    let other = another_screen(&first)?;
     println!("    from {} dpi to {} dpi", first.dpi, other.dpi);
     let mut s = halves("row")?;
     let mut h = Hold::on(on_separator(&one()?, 0)?);

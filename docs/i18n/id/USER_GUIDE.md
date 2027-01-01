@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Panduan pengguna
 
 Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memulai, lihat [Panduan cepat](QUICKSTART.md). Jika terjadi masalah, lihat [Pemulihan](RECOVERY.md).
+
+**Baru di sini?** TabSpace menawarkan tur saat pertama kali dijalankan. Untuk mengulanginya: ikon di dekat jam > **Pengaturan** > **Umum** > **Ikuti tur**.
 
 ## Tab dan grup
 
@@ -29,6 +31,7 @@ Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memu
 | Tahan `Ctrl` atau `Shift` sambil mengeklik | Pilih beberapa tab untuk dipindahkan, disematkan, atau ditutup sekaligus |
 | Klik dua kali tab | Beri nama tab |
 | Klik kanan `+` | Buka aplikasi di grup |
+| Klik `…` | tindakan utama grup: lepaskan jendela, beri nama, urutkan, maksimalkan, bubarkan |
 | Berhenti sejenak di atas tab saat menyeret berkas | Tampilkan jendelanya agar berkas dapat dilepaskan di sana |
 | Klik kanan tab | Akses opsi lain untuk menyematkan, mewarnai, mengurutkan, menutup beberapa tab, mengatur posisi dan ukuran bilah, selalu menampilkan grup di atas, beralih ruang… |
 | **`Ctrl+Alt+M`** atau menu ikon | Buka [Mission Control](#mission-control) |
@@ -115,6 +118,9 @@ Klik kanan ikon atau edit `state\settings.txt`. TabSpace membaca berkas ini saat
 | `bar-width` | Lebar bilah di kiri atau kanan, 120 hingga 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: setiap tab mempertahankan ukurannya sendiri, dan grup mengikuti ukuran tab yang ditampilkan; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

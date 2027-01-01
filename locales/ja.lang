@@ -87,6 +87,10 @@ menu.group.open-in = グループ内で開く
 menu.group.rename = グループ名を変更…
 # Sort the tabs
 menu.group.sort = タブを並べ替え
+# Sort the tabs by application
+menu.group.sort-application = タブをアプリ順に並べ替え
+# Right-click a tab for everything else
+menu.group.more = その他の操作はタブを右クリック
 # Move the group to Space
 menu.group.to-space = グループの移動先スペース
 # Corners, edges and gestures…
@@ -508,6 +512,12 @@ command.groups.dissolve.title = グループを解除
 command.groups.dissolve.about = すべてのタブを独立したウィンドウに戻します。ウィンドウは閉じません。
 # ungroup separate
 command.groups.dissolve.words = 分離 分ける
+# Dissolve all the groups
+command.groups.dissolve-all.title = すべてのグループを解除
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = 最初からやり直します。すべてのウィンドウが独立し、次回の起動時にもグループは復元されません。ウィンドウは閉じません。
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = 最初から リセット 消去 すべて解除
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = 最後に解除したグループを復元
 # Puts together again the windows that are still open.
@@ -886,6 +896,12 @@ command.application.forget-recent.title = 最近使ったコマンドを消去
 command.application.forget-recent.about = コマンドパレットで最近使ったコマンドの一覧を空にします。
 # clear history privacy
 command.application.forget-recent.words = クリア 履歴 プライバシー
+# Take the tour
+command.application.tour.title = ツアーを始める
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = TabSpace でできることを、ヒントで 1 つずつ紹介します。
+# tutorial help learn guide welcome discover
+command.application.tour.words = チュートリアル ヘルプ 学ぶ ガイド ようこそ 発見
 # Restore everything and quit
 command.application.quit.title = すべて復元して終了
 # Every window goes back to its own place. Nothing is closed.
@@ -1293,6 +1309,16 @@ groups.no-other-in-space = このスペースには他のグループがあり�
 groups.none = グループがありません。
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = TabSpace の起動後に解除したグループはありません。
+# In a new group, put the windows of each application side by side
+groups.side-by-side = 新しいグループでは、同じアプリのウィンドウを隣り合わせに並べる
+# Keep a single shadow around a group
+groups.one-shadow = グループの影を 1 つだけにする
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = 表示していないタブは画面の外で待機します。待機中にタスク バーから閉じたアプリは、次回そこに開くことがあります。
+# Each tab keeps its own size
+groups.own-sizes = タブごとに元のサイズを保つ
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = グループは、表示中のタブのサイズになります。最大化したとき、画面の半分に置いたとき、並べて表示したときは、すべてのタブが同じサイズになります。
 # The window in front is not in a group.
 groups.not-in-one = 最前面のウィンドウはグループに属していません。
 # This group is not open any more.
@@ -2737,3 +2763,96 @@ picker.all = すべて選択 (Ctrl+A)
 picker.none = すべて選択解除
 # Selected: {count}
 picker.selected = 選択中：{count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace は Windows 11 向けで、このバージョンの Windows では一度も試されていません。表示が崩れたり、動作しない部分があるかもしれません。
+# Got it
+tips.understood = OK
+# Your first group
+tips.group.title = はじめてのグループ
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = タブをバーの外へドラッグすると、そのウィンドウをグループから外せます。
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = 主な操作は 3 つの点をクリック、すべての操作はタブを右クリックしてください。
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = バーの空いている部分をダブルクリックすると、画面いっぱいに広がります。
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[other] = TabSpace が {n} 個のグループを復元しました
+# It does so at each start, with the windows that are open.
+tips.restored.why = 起動するたびに、開いているウィンドウで復元します。
+# To change this, open the settings, then Groups.
+tips.restored.settings = 変更するには、設定を開いて「グループ」を選びます。
+# Dissolve all
+tips.restored.undo = すべて解除
+# Finish
+tour.finish = 完了
+# Make a group
+tour.group.title = グループを作る
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = ウィンドウを 2 つ以上開き、一覧から選んでください。1 本のバーを共有し、ウィンドウごとにタブが付きます。
+# Keys: {keys}
+tour.keys = キー: {keys}
+# Not now
+tour.later = 後で
+# Make a group
+tour.make-group = グループを作る
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = 主な操作はバーの 3 つの点をクリック: 名前、並べ替え、最大化、解除。
+# A right-click on a tab shows all of them.
+tour.menu.tab = タブを右クリックすると、すべての操作が表示されます。
+# What a group can do
+tour.menu.title = グループでできること
+# See everything at once
+tour.mission-control.title = すべてを一度に見る
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control では、上にスペース、下にそのグループとウィンドウが表示されます。クリックするとそこへ移動します。Esc で閉じます。
+# Move the group
+tour.move.title = グループを移動する
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = バーの何もない部分をドラッグすると、すべてのウィンドウが一緒に動きます。
+# Next
+tour.next = 次へ
+# Ask for anything
+tour.palette.title = 何でも頼む
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = したいことを入力すると、パレットがコマンドを見つけます。Esc で閉じます。
+# Show me
+tour.show = 見てみる
+# To go back to one window, right-click a tab.
+tour.split.back = 1 つのウィンドウに戻すには、タブを右クリックしてください。
+# See two windows side by side
+tour.split.title = 2 つのウィンドウを並べて見る
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = タブをそのウィンドウの端の近くまでドラッグし、場所が青くなったら放してください。
+# Step {n} of {total}
+tour.step = ステップ {n} / {total}
+# Stop
+tour.stop = やめる
+# Change tab
+tour.switch.title = タブを切り替える
+# Click another tab: its window appears in the same place.
+tour.switch.what = 別のタブをクリックすると、そのウィンドウが同じ場所に表示されます。
+# Find a window
+tour.switcher.title = ウィンドウを探す
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = 切り替えパネルには、グループとウィンドウが最近使った順に表示されます。Esc で閉じます。
+# This tour starts again from the settings, in General.
+tour.way-out.again = このツアーは、設定の「全般」からもう一度始められます。
+# The way out
+tour.way-out.title = 元に戻すには
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = TabSpace を終了すると、どのウィンドウも元の場所に戻り、アプリは開いたままです。
+# Welcome to TabSpace
+tour.welcome.title = TabSpace へようこそ
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace は、複数のウィンドウを 1 本のタブバーにまとめます。アプリはいつもどおりに動きます。
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = ウィンドウを追加するには、タイトル部分をバーの上へドラッグしてください。
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = 外すには、タブをバーの外へドラッグしてください。
+# Add a window, or take one out
+tour.windows.title = ウィンドウを追加する、外す
+# Keep your groups for later
+tour.workspaces.title = グループを後のために残す
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = 作業プロファイルは、グループとアプリに名前を付けて保存し、必要なときにもう一度開きます。

@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # उपयोगकर्ता गाइड
 
 माउस, कीबोर्ड और सेटिंग्स से जो कुछ किया जा सकता है, सब यहाँ है। शुरुआत के लिए: [झटपट शुरुआत](QUICKSTART.md)। कुछ गड़बड़ हो तो: [रिकवरी](RECOVERY.md)।
+
+**यहाँ नए हैं?** TabSpace पहली बार शुरू होने पर परिचय दिखाने की पेशकश करता है। इसे फिर देखने के लिए: घड़ी के पास का आइकन > **सेटिंग्स** > **सामान्य** > **परिचय शुरू करें**।
 
 ## टैब और समूह
 
@@ -29,6 +31,7 @@
 | `Ctrl`+क्लिक, `Shift`+क्लिक | कई टैब चुनें ताकि उन्हें एक साथ ले जा सकें, पिन या बंद कर सकें |
 | टैब पर डबल-क्लिक | उसे नाम दें |
 | `+` पर राइट-क्लिक | समूह में ऐप खोलें |
+| `…` पर क्लिक करें | समूह के मुख्य कार्य: विंडो अलग करना, नाम देना, क्रम से लगाना, बड़ा करना, भंग करना |
 | फ़ाइल खींचते हुए टैब पर रुकें | उसकी विंडो दिखती है ताकि फ़ाइल वहाँ छोड़ सकें |
 | टैब पर राइट-क्लिक | बाकी सब कुछ: पिन, रंग, क्रम, कई विंडो बंद करना, टैब बार की जगह और आकार, हमेशा ऊपर रखना, स्पेस… |
 | **`Ctrl+Alt+M`**, या आइकन का मेनू | [Mission Control](#mission-control) |
@@ -122,6 +125,9 @@ TabSpace आपके कहने पर ही डेस्कटॉप बन
 | `bar-width` | बाईं या दाईं ओर के टैब बार की चौड़ाई, 120 से 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: हर टैब अपना आकार बनाए रखता है और समूह दिखाए गए टैब का आकार ले लेता है; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

@@ -239,7 +239,7 @@ fn pieces(text: &str) -> Vec<(bool, String)> {
 }
 
 /// Cuts a text in lines that fit: between two pieces, or inside a piece that is too long by itself.
-fn lines_of(text: &str, fits: impl Fn(&str) -> bool) -> Vec<String> {
+pub(super) fn lines_of(text: &str, fits: impl Fn(&str) -> bool) -> Vec<String> {
     let mut lines = Vec::new();
     let mut line = String::new();
     for (space, word) in pieces(text) {

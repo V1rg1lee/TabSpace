@@ -101,14 +101,20 @@ impl App {
             // Among windows of the same kind: beside one that stays on top, it would stay on top too.
             let next = win::above(before).find(|a| a.visible() && a.topmost() == w.topmost() && *a != gr.bar);
             gr.activate(w);
+            self.reshape(g);
+            let gr = &self.groups[g];
             let frame = gr.slot(w);
-            if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
-                w.place(frame, ZOrder::Keep);
+            let out = gr.parked.is_some_and(|lead| lead != w) || self.reg.waits_out(w);
+            self.reg.set_home(w, None);
+            if out || !self.reg.rigid(w) && w.visible_rect() != Some(frame) {
+                w.place(self.reg.sized(w, frame), ZOrder::Keep);
             }
             match next {
                 Some(a) => w.stack_below(a),
                 None => w.raise(),
             }
+            // With a single shadow, the tab shown until now leaves once this one is in its place.
+            self.arm(g, Timer::Verify, SETTLE_MS);
         } else if win::above(w)
             .any(|a| a.is_application() && !gr.shows(a) && a.visible_rect().is_some_and(|r| meets(r, gr.slot(w))))
         {

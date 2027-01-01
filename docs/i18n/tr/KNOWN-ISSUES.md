@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version e73fec5b9e30. The English page prevails. -->
-# 0.6.1-alpha.3 sürümündeki bilinen sorunlar
+<!-- Translation of docs/KNOWN-ISSUES.md, version 9f78c2bcf1a0. The English page prevails. -->
+# 0.6.1-alpha.4 sürümündeki bilinen sorunlar
 
 Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** denendi (Windows 11 derleme 26300, 120 ve 96 dpi değerlerine ayarlanmış iki ekran). [Nasıl çıkacağınızı](RECOVERY.md) unutmayın ve çalışmanızı her zamanki gibi kaydedin.
 
@@ -15,8 +15,8 @@ Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** dene
 | Windows güncellemesi | Grupları başka alana taşıma işlemi Windows'un belgelenmemiş bileşenlerine bağlıdır. Bunlar değişirse taşıma durur ancak sekmeler çalışmaya devam eder |
 | TabSpace ve gözcü işlemin aynı anda sonlandırılması | `restore-windows.cmd` dosyasını çalıştırana veya programı yeniden başlatana kadar pencereler ekran dışında kalabilir |
 | Başlat menüsü açılır açılmaz | Saniyenin onda biri geçmeden bir sekmeye tıklarsanız tıklamayı menü alabilir |
-| Bir grupta `Win+→` kısayolunu `Win+←` kısayolunun hemen ardından kullanma | Grup bazen solda kalıyor. Testlerde gözlendi, nedeni bilinmiyor. Kısayola yeniden basın |
-| Ekranların değişmesi veya ekranlara özel alanlar açıkken TabSpace'in çökmesi | Bu iki durumun testleri 5 denemenin yalnızca 2'sinde başarılı oldu, nedeni bilinmiyor. Bir pencere görünmez kalırsa [kurtarma kılavuzunu](RECOVERY.md) izleyin |
+| Tek gölge (başlangıçta açık), kendi boyutunu koruyan sekmeler | Yalnızca tek ekranda, test pencereleriyle denendi. Gösterilmeyen sekmeler ekranların dışında bekler: görev çubuğu veya uygulamanın kendisi sekmeyi orada kapatırsa uygulama bir sonraki sefer görünmeyen bir yerde açılabilir. Bunun yerine sekme çubuğundan kapatın |
+| Ekranlara özel alanlar açıkken TabSpace'in çökmesi | Test 5 denemenin yalnızca 2'sinde başarılı oldu, nedeni bilinmiyor ve o zamandan beri yinelenmedi: iki ekran gerektirir. Bir pencere görünmez kalırsa [kurtarma kılavuzunu](RECOVERY.md) izleyin |
 | `+` ile grupta uygulama açma | Testlerde bir kez pencere grubun dışında açıldı. Nedeni bilinmiyor |
 | Sekme çubuğunun 0,2 sn gecikmesi | Bir kez görüldü, tekrarlanmadı. Nedeni bilinmiyor |
 | Dört bölmeli görünümü hızla yeniden boyutlandırma | Ayırıcıların yanında kısa süreliğine arka plan, yavaş yenilenen uygulamalarda boş alanlar görünür |

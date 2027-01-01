@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Benutzerhandbuch
 
 Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen. Für den Einstieg gibt es den [Schnellstart](QUICKSTART.md), bei Problemen die [Anleitung zur Wiederherstellung](RECOVERY.md).
+
+**Neu hier?** TabSpace bietet beim ersten Start eine Tour an. Um sie erneut zu starten: Symbol neben der Uhr > **Einstellungen** > **Allgemein** > **Tour starten**.
 
 ## Tabs und Gruppen
 
@@ -29,6 +31,7 @@ Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen.
 | `Ctrl`+Klick, `Shift`+Klick | Mehrere Tabs zum gemeinsamen Verschieben, Anheften oder Schließen auswählen |
 | Auf einen Tab doppelklicken | Tab benennen |
 | Mit der rechten Maustaste auf `+` klicken | App in der Gruppe öffnen |
+| Auf `…` klicken | die wichtigsten Aktionen der Gruppe: Fenster lösen, benennen, sortieren, maximieren, auflösen |
 | Beim Ziehen einer Datei über einem Tab verweilen | Fenster anzeigen, um die Datei dort abzulegen |
 | Mit der rechten Maustaste auf einen Tab klicken | Anheften, einfärben, sortieren, mehrere Fenster schließen, Position und Größe der Tableiste ändern, Gruppe im Vordergrund halten, Räume und weitere Optionen |
 | **`Ctrl+Alt+M`** oder Menü des Symbols | [Mission Control](#mission-control) öffnen |
@@ -115,6 +118,9 @@ Klicken Sie mit der rechten Maustaste auf das Symbol oder bearbeiten Sie `state\
 | `bar-width` | Breite der Tableiste links oder rechts, 120 bis 400 | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: Jeder Tab behält seine eigene Größe, und die Gruppe nimmt die des angezeigten Tabs an; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

@@ -35,6 +35,7 @@ mod menu_surface;
 mod navigator;
 mod overview;
 mod overview_view;
+mod own_size;
 mod pages;
 mod palette;
 mod panes;
@@ -57,6 +58,8 @@ mod space;
 mod steer;
 mod switcher;
 mod themes;
+mod tips;
+mod tour;
 mod watch;
 mod widgets;
 mod zones;
@@ -71,7 +74,7 @@ use crate::model::input::Kind;
 use crate::model::look::{self, Look, Marks, Tint, named};
 use crate::model::selection::Selection;
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
-use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Use};
+use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Tip, Use};
 use crate::model::shortcut::Shortcut;
 use crate::model::split::Split;
 use crate::model::tabs::{Step, Tabs};
@@ -149,6 +152,8 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 const TUCK: i32 = 10;
 /// Wait after the last movement before realigning, in milliseconds.
 const SETTLE_MS: u32 = 120;
+/// Between two looks at a window that comes back from outside the screens, in milliseconds.
+const RETURN_MS: u32 = 15;
 /// Minimum interval between two resizes of the windows underneath.
 const FOLLOW_MS: u32 = 40;
 /// Time during which a foreground event may still be about the previous tab.
@@ -239,6 +244,10 @@ enum Shared {
     Slide = 24,
     Snap = 25,
     Exchange = 26,
+    /// A tip was on screen long enough.
+    Tip = 27,
+    /// A window comes back from outside the screens before it is asked to close.
+    Closing = 28,
 }
 
 #[derive(Debug)]
@@ -316,6 +325,8 @@ enum Hit {
     /// List of all the tabs.
     More,
     Plus,
+    /// Main actions of the group.
+    Menu,
     Empty,
 }
 
@@ -390,6 +401,10 @@ struct Group {
     editing_width: Option<i32>,
     /// Visible part shared by the windows of the group.
     frame: Rect,
+    /// Tab whose size the group has, if each one keeps its own.
+    fitted: Option<own_size::Fitted>,
+    /// Frame it took when Windows snapped it.
+    snapped: Option<Rect>,
     /// Last frame decided at the end of a movement.
     settled: Rect,
     maximized: Option<Maximized>,
@@ -398,6 +413,8 @@ struct Group {
     unzooming: Option<Win>,
     /// Realignment in progress: the frame is the authority and the positions read are temporary.
     settling: bool,
+    /// The screens changed, and Windows is still moving windows: the group waits, then goes where its active window is.
+    adapting: bool,
     activation: Option<placement::Activation>,
     zoom_focus: Option<placement::ZoomFocus>,
     minimized: bool,
@@ -544,8 +561,8 @@ struct App {
     dock: Option<dock::Preview>,
     loose: Option<Loose>,
     rename: Option<Rename>,
-    /// Last group dissolved, in case it was a mistake.
-    dissolved: Option<SavedGroup>,
+    /// Last group dissolved, or all those dissolved together, in case it was a mistake.
+    dissolved: Vec<SavedGroup>,
     /// Shortcuts as they are now, from [`FIRST_KEY`].
     bound: Vec<Bound>,
     /// What the user was last told about them.
@@ -553,6 +570,8 @@ struct App {
     /// Window to show once Windows is on its desktop.
     bound_for: Option<(u128, win::Identity)>,
     hint: Option<hint::Hint>,
+    tip: Option<tips::Bubble>,
+    tour: Option<tour::Tour>,
     /// Corners, edges and gestures.
     pointing: pointing::Pointing,
     /// Workspace manager, while it is open.
@@ -603,6 +622,7 @@ fn dispatch(ev: Event) {
                 let menu = app.handle(ev).filter(|_| !app.menu_open);
                 app.menu_open |= menu.is_some();
                 app.borrow_escape();
+                app.mind_tour();
                 if let Some(menu) = menu {
                     return Some((
                         menu,
@@ -1022,6 +1042,7 @@ impl App {
                 }
                 self.ending = on;
                 self.local_ends(on);
+                self.shadows_changed();
                 self.diary.note(if on { "Windows session ending" } else { "end of session cancelled" });
             }
             Event::Theme => {
@@ -1361,7 +1382,7 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 14] = [
+    let classes: [(&str, Proc); 15] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
@@ -1370,6 +1391,7 @@ pub fn run() {
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
         ("TabSpaceSnap", bar_proc),
+        ("TabSpaceTip", bar_proc),
         ("TabSpaceNativeSnap", snap::native_proc),
         ("TabSpaceSplit", panes::divider_proc),
         ("TabSpaceCard", card_proc),
@@ -1395,11 +1417,17 @@ pub fn run() {
     }
     let control = create_window(&control_class, WS_EX_TOOLWINDOW);
     let diary = Diary::new(state_dir());
+    let first = diary.is_new();
     diary.note(&format!("TabSpace {} starting", env!("CARGO_PKG_VERSION")));
     hovering::prepare(&diary);
-    let settings = persist::load_settings(&diary);
+    let mut settings = persist::load_settings(&diary);
     if let Err(why) = locales::apply(&settings.language) {
         diary.note(&format!("the interface stays in English: {why}"));
+    }
+    let unknown = !crate::platform::system::is_supported() && !settings.has_seen(Tip::Windows);
+    if unknown {
+        crate::platform::system::warn(tr!("tips.windows"));
+        settings.see(Tip::Windows);
     }
     let me = std::process::id();
     let mut app = App {
@@ -1455,7 +1483,9 @@ pub fn run() {
         dock: None,
         loose: None,
         rename: None,
-        dissolved: None,
+        dissolved: Vec::new(),
+        tip: None,
+        tour: None,
         bound: Vec::new(),
         told: Vec::new(),
         bound_for: None,
@@ -1481,6 +1511,9 @@ pub fn run() {
         stats: Stats::default(),
     };
     guard::keep(control);
+    if unknown {
+        app.save_settings();
+    }
     crate::spaces::watch(control, space::CHANGED);
     app.tray(NIM_ADD);
     app.bind_keys();
@@ -1493,6 +1526,9 @@ pub fn run() {
     app.recall();
     app.mind_screens();
     app.known_to_rules();
+    if first {
+        app.greet();
+    }
     APP.with(|a| *a.borrow_mut() = Some(app));
     // Handles the orders received while the groups were being restored.
     dispatch(Event::Nothing);

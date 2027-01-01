@@ -87,6 +87,10 @@ menu.group.open-in = Openen in groep
 menu.group.rename = Groepsnaam wijzigen…
 # Sort the tabs
 menu.group.sort = Tabbladen sorteren
+# Sort the tabs by application
+menu.group.sort-application = Tabbladen sorteren op app
+# Right-click a tab for everything else
+menu.group.more = Klik met de rechtermuisknop op een tabblad voor al het andere
 # Move the group to Space
 menu.group.to-space = Groep verplaatsen naar Ruimte
 # Corners, edges and gestures…
@@ -515,6 +519,12 @@ command.groups.dissolve.title = Groep opheffen
 command.groups.dissolve.about = Elk tabblad wordt weer een zelfstandig venster. Alle vensters blijven open.
 # ungroup separate
 command.groups.dissolve.words = groepering opheffen scheiden
+# Dissolve all the groups
+command.groups.dissolve-all.title = Alle groepen opheffen
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Een nieuwe start: elk venster wordt weer zelfstandig en er komt geen groep terug bij de volgende start. Alle vensters blijven open.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = opnieuw beginnen herstellen wissen alles losmaken
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Laatst opgeheven groep herstellen
 # Puts together again the windows that are still open.
@@ -893,6 +903,12 @@ command.application.forget-recent.title = Recente opdrachten wissen
 command.application.forget-recent.about = Maak de lijst met laatst gebruikte opdrachten in het opdrachtpalet leeg.
 # clear history privacy
 command.application.forget-recent.words = wissen geschiedenis privacy
+# Take the tour
+command.application.tour.title = Rondleiding volgen
+# Shows what TabSpace does, one tip at a time.
+command.application.tour.about = Laat tip voor tip zien wat TabSpace doet.
+# tutorial help learn guide welcome discover
+command.application.tour.words = handleiding hulp leren gids welkom ontdekken
 # Restore everything and quit
 command.application.quit.title = Alles herstellen en afsluiten
 # Every window goes back to its own place. Nothing is closed.
@@ -1313,6 +1329,16 @@ groups.no-other-in-space = Er is geen andere groep in deze Ruimte.
 groups.none = Er zijn geen groepen.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Sinds TabSpace is gestart, zijn er geen groepen opgeheven.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = In een nieuwe groep de vensters van elke app naast elkaar zetten
+# Keep a single shadow around a group
+groups.one-shadow = Eén schaduw rond een groep houden
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = Tabbladen die niet worden getoond, wachten buiten de schermen. Een app die intussen via de taakbalk wordt gesloten, kan de volgende keer daar openen.
+# Each tab keeps its own size
+groups.own-sizes = Elk tabblad behoudt zijn eigen grootte
+# The group takes the size of the tab that is shown. Maximized, on a half of the screen or side by side, the tabs share one size.
+groups.own-sizes.about = De groep neemt de grootte aan van het tabblad dat wordt getoond. Gemaximaliseerd, op een helft van het scherm of naast elkaar delen de tabbladen één grootte.
 # The window in front is not in a group.
 groups.not-in-one = Het venster op de voorgrond hoort niet bij een groep.
 # This group is not open any more.
@@ -2774,3 +2800,97 @@ picker.all = Alles selecteren (Ctrl+A)
 picker.none = Selectie opheffen
 # Selected: {count}
 picker.selected = Geselecteerd: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace is gemaakt voor Windows 11 en is nooit geprobeerd op deze versie van Windows. Sommige delen kunnen er verkeerd uitzien of niet werken.
+# Got it
+tips.understood = Begrepen
+# Your first group
+tips.group.title = Uw eerste groep
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Sleep een tabblad uit de balk om het venster uit de groep te halen.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Klik op de drie puntjes voor de belangrijkste acties, of klik met de rechtermuisknop op een tabblad voor alle acties.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Dubbelklik op een leeg deel van de balk om het scherm te vullen.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace heeft {n} groep hersteld
+tips.restored.title[other] = TabSpace heeft {n} groepen hersteld
+# It does so at each start, with the windows that are open.
+tips.restored.why = Dat gebeurt bij elke start, met de vensters die open zijn.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Wijzig dit in de instellingen, onder Groepen.
+# Dissolve all
+tips.restored.undo = Alles opheffen
+# Finish
+tour.finish = Klaar
+# Make a group
+tour.group.title = Een groep maken
+# Open at least two windows, then choose them in the list. They share one bar, with a tab for each.
+tour.group.what = Open minstens twee vensters en kies ze in de lijst. Ze delen één balk, met een tabblad voor elk venster.
+# Keys: {keys}
+tour.keys = Toetsen: {keys}
+# Not now
+tour.later = Niet nu
+# Make a group
+tour.make-group = Een groep maken
+# Click the three dots of the bar for the main actions: name, sort, maximize, dissolve.
+tour.menu.dots = Klik op de drie puntjes van de balk voor de belangrijkste acties: naam geven, sorteren, maximaliseren, opheffen.
+# A right-click on a tab shows all of them.
+tour.menu.tab = Klik met de rechtermuisknop op een tabblad om ze allemaal te zien.
+# What a group can do
+tour.menu.title = Wat een groep kan
+# See everything at once
+tour.mission-control.title = Alles in één keer zien
+# Mission Control shows your Spaces at the top, and their groups and windows below. Click one to go there. Escape closes it.
+tour.mission-control.what = Mission Control toont bovenaan je ruimten en daaronder hun groepen en vensters. Klik erop om ernaartoe te gaan. Esc sluit het.
+# Move the group
+tour.move.title = De groep verplaatsen
+# Drag the bar by an empty part: all the windows go along.
+tour.move.what = Sleep de balk aan een leeg deel: alle vensters gaan mee.
+# Next
+tour.next = Volgende
+# Ask for anything
+tour.palette.title = Vraag wat je wilt
+# Type what you want to do: the palette finds the command. Escape closes it.
+tour.palette.what = Typ wat je wilt doen: het palet vindt de opdracht. Esc sluit het.
+# Show me
+tour.show = Laat zien
+# To go back to one window, right-click a tab.
+tour.split.back = Klik met de rechtermuisknop op een tabblad om terug te gaan naar één venster.
+# See two windows side by side
+tour.split.title = Twee vensters naast elkaar zien
+# Drag a tab over its window, near a side. Release it when the place turns blue.
+tour.split.what = Sleep een tabblad over zijn venster, dicht bij een zijkant. Laat los wanneer de plek blauw wordt.
+# Step {n} of {total}
+tour.step = Stap {n} van {total}
+# Stop
+tour.stop = Stoppen
+# Change tab
+tour.switch.title = Van tabblad wisselen
+# Click another tab: its window appears in the same place.
+tour.switch.what = Klik op een ander tabblad: het venster verschijnt op dezelfde plaats.
+# Find a window
+tour.switcher.title = Een venster vinden
+# The switcher lists your groups and windows, the last used first. Escape closes it.
+tour.switcher.what = De vensterwisselaar toont je groepen en vensters, de laatst gebruikte eerst. Esc sluit hem.
+# This tour starts again from the settings, in General.
+tour.way-out.again = Je kunt deze rondleiding opnieuw starten via de instellingen, onder Algemeen.
+# The way out
+tour.way-out.title = De weg terug
+# When TabSpace quits, every window goes back to its place, and your applications stay open.
+tour.way-out.what = Als TabSpace wordt afgesloten, gaat elk venster terug naar zijn plaats en blijven je toepassingen open.
+# Welcome to TabSpace
+tour.welcome.title = Welkom bij TabSpace
+# TabSpace puts several windows together under one bar of tabs. Your applications keep working as usual.
+tour.welcome.what = TabSpace brengt meerdere vensters samen onder één tabbladbalk. Je toepassingen werken zoals altijd.
+# To add a window, drag it by its title onto the bar.
+tour.windows.add = Sleep een venster aan zijn titel naar de balk om het toe te voegen.
+# To take one out, drag its tab away from the bar.
+tour.windows.take-out = Sleep een tabblad uit de balk om het venster eruit te halen.
+# Add a window, or take one out
+tour.windows.title = Een venster toevoegen of eruit halen
+# Keep your groups for later
+tour.workspaces.title = Je groepen bewaren voor later
+# A workspace saves your groups and applications under a name, and opens them again when you need them.
+tour.workspaces.what = Een werkprofiel bewaart je groepen en toepassingen onder een naam en opent ze weer wanneer je ze nodig hebt.

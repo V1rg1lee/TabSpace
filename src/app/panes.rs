@@ -259,12 +259,36 @@ impl App {
     /// whole group, where nothing of it shows either.
     pub(super) fn place_for(&self, g: usize, w: Win) -> Rect {
         let gr = &self.groups[g];
+        if !gr.shows(w) && self.keeps_sizes(g) {
+            return self.own_place(g, w);
+        }
         let slot = gr.slot(w);
         if gr.split.is_none() || gr.shows(w) {
             return slot;
         }
         let (x, y) = self.least_of(w);
         if x > slot.w() || y > slot.h() { gr.frame } else { slot }
+    }
+
+    /// True if `w` waits outside the screens while another tab is shown, as the user asked.
+    pub(super) fn rests_out(&self, g: usize, w: Win) -> bool {
+        let gr = &self.groups[g];
+        // Maximized windows cast no shadow on their screen.
+        let plain = gr.maximized.is_none() && !gr.fullscreen && !gr.minimized && !gr.away && !self.ending;
+        self.waits_outside() && plain && !gr.shows(w) && !self.reg.is_closing(w)
+    }
+
+    /// Where a window of the group must be now: its place, or outside the screens.
+    pub(super) fn resting_place(&self, g: usize, w: Win) -> Rect {
+        let slot = self.place_for(g, w);
+        if !self.rests_out(g, w) {
+            return slot;
+        }
+        // One of fixed size may be larger than the group.
+        let (x, y) = self.least_of(w);
+        let whole = Rect::new(slot.l, slot.t, slot.l + x.max(slot.w()), slot.t + y.max(slot.h()));
+        let (l, t) = parking_spot(whole, self.groups[g].monitor().full, &Monitor::all());
+        Rect::new(l, t, l + slot.w(), t + slot.h())
     }
 
     /// Recheck a displaced pane or a background tab that has become visible outside the group.
@@ -281,6 +305,9 @@ impl App {
         if gr.parked.is_some() || self.reg.rigid(w) || w.minimized() || w.hung() {
             return false;
         }
+        if self.rests_out(g, w) {
+            return self.reg.waits_out(w) && w.visible_rect().is_some_and(|v| !v.close_to(self.resting_place(g, w), 1));
+        }
         w.visible_rect().is_some_and(|v| if gr.shows(w) { !v.close_to(gr.slot(w), 1) } else { protrudes(gr.frame, v) })
     }
 
@@ -294,6 +321,7 @@ impl App {
     /// The tab that has just become active may need more room than its pane has. The others give it some, or it takes the
     /// whole group for a while.
     pub(super) fn fit_active(&mut self, g: usize) {
+        self.reshape(g);
         let gr = &self.groups[g];
         let Some(s) = gr.split.as_ref().filter(|s| !s.is_expanded()) else { return };
         let (slot, (x, y)) = (gr.slot(gr.tabs.active()), self.least_of(gr.tabs.active()));

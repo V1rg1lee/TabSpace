@@ -695,6 +695,28 @@ Automatic update, Alt+Tab replacement, taskbar grouping and activation on hover 
 - Start: TabSpace reads its groups again, WindowTabs forms them from its rules. A delay on purpose is not excluded.
 - "Displayed pixels" ends when the color read on screen changes. Reading adds up to one frame.
 
+## Shadow of a group
+
+`bench.exe one-shadow-measure`, 1 January 2027, optimized build, one screen: how much darker a plain window gets under
+the bottom edge of the active window in front, 70 lines added together, and 24 changes of tab.
+
+| In front | Shade | Click to window in place, median | Slowest |
+|---|---|---|---|
+| one window alone | 867 | | |
+| a group of 10 windows, option off | 3073 | 15.1 ms | 22.7 ms |
+| the same, with a single shadow (default) | 867 | 23.1 ms | 33.4 ms |
+
+Windows draws a shadow for each window, and the inactive ones stay right behind the active one. With `one-shadow = yes`, the default,
+they wait outside the screens, as they already do during a drag. The price is the time the application takes to come back.
+
+The other ways change the windows of other programs more, and were left out:
+
+| Way | Result |
+|---|---|
+| frame drawn by Windows turned off (`DWMWA_NCRENDERING_POLICY`) | the shadow goes, but an old frame, 8 pixels wide, shows around the group |
+| the same, and the window cut by a region | same picture as one window, but the call waits for the application: still blocked after 3 s in front of a frozen one |
+| transparent window (`WS_EX_LAYERED`) | same picture as one window, but it would stay invisible after a crash |
+
 ## Run the benchmarks again
 
 Leave the mouse alone. The bench starts its own TabSpace; the one in daily use can keep running, but costs a little.

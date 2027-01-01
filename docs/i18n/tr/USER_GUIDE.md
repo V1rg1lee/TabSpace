@@ -1,7 +1,9 @@
-<!-- Translation of docs/USER_GUIDE.md, version 156e4fb5b63b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 67dba9ca7e0d. The English page prevails. -->
 # Kullanım kılavuzu
 
 Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başlangıç](QUICKSTART.md), sorun yaşarsanız [Kurtarma](RECOVERY.md) bölümüne bakın.
+
+**Yeni misiniz?** TabSpace ilk açılışta bir tur önerir. Yeniden başlatmak için: saatin yanındaki simge > **Ayarlar** > **Genel** > **Tura katıl**.
 
 ## Sekmeler ve gruplar
 
@@ -29,6 +31,7 @@ Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başl
 | `Ctrl` veya `Shift` tuşunu basılı tutarak tıklayın | Birden çok sekmeyi birlikte taşımak, sabitlemek veya kapatmak için seçebilirsiniz |
 | Sekmeye çift tıklayın | Sekmeye ad verebilirsiniz |
 | `+` düğmesine sağ tıklayın | Grupta uygulama açabilirsiniz |
+| `…` öğesine tıklayın | grubun başlıca işlemleri: pencere ayır, adlandır, sırala, büyüt, dağıt |
 | Dosya sürüklerken bir sekmenin üzerinde bekleyin | Dosyayı bırakabileceğiniz pencere görünür |
 | Sekmeye sağ tıklayın | Diğer seçenekler açılır: sabitleme, renk, sıralama, birden çok pencereyi kapatma, çubuğun konumu ve boyutu, her zaman üstte tutma, alanlar… |
 | **`Ctrl+Alt+M`** veya simgenin menüsü | [Mission Control](#mission-control) |
@@ -115,6 +118,9 @@ Simgeye sağ tıklayın veya başlangıçta okunan `state\settings.txt` dosyası
 | `bar-width` | Sol veya sağ çubuğun genişliği, 120 ile 400 arası | `200` |
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
+| `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `yes` |
+| `own-sizes` | `yes`: her sekme kendi boyutunu korur ve grup, gösterilen sekmenin boyutunu alır; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |
