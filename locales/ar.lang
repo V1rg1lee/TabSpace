@@ -87,6 +87,10 @@ menu.group.open-in = فتح في المجموعة
 menu.group.rename = إعادة تسمية المجموعة…
 # Sort the tabs
 menu.group.sort = فرز علامات التبويب
+# Sort the tabs by application
+menu.group.sort-application = فرز علامات التبويب حسب التطبيق
+# Right-click a tab for everything else
+menu.group.more = انقر بزر الماوس الأيمن على علامة تبويب لبقية الإجراءات
 # Move the group to Space
 menu.group.to-space = نقل المجموعة إلى مساحة
 # Corners, edges and gestures…
@@ -543,6 +547,12 @@ command.groups.dissolve.title = فك تجميع النوافذ
 command.groups.dissolve.about = يعيد كل علامة تبويب إلى نافذة مستقلة دون إغلاق أي نافذة.
 # ungroup separate
 command.groups.dissolve.words = فصل تفكيك
+# Dissolve all the groups
+command.groups.dissolve-all.title = فك تجميع كل المجموعات
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = بداية جديدة: تعود كل نافذة مستقلة، ولا ترجع أي مجموعة عند التشغيل التالي. لا تُغلق أي نافذة.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = بداية جديدة إعادة ضبط مسح فك الكل
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = استعادة آخر مجموعة فُك تجميعها
 # Puts together again the windows that are still open.
@@ -1393,6 +1403,8 @@ groups.no-other-in-space = لا توجد مجموعة أخرى في هذه ال�
 groups.none = لا توجد أي مجموعة.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = لم تُفكّ أي مجموعة منذ بدء تشغيل TabSpace.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = في المجموعة الجديدة، وضع نوافذ كل تطبيق جنبًا إلى جنب
 # The window in front is not in a group.
 groups.not-in-one = النافذة في المقدمة ليست ضمن مجموعة.
 # This group is not open any more.
@@ -2922,3 +2934,29 @@ picker.all = تحديد الكل (Ctrl+A)
 picker.none = إلغاء تحديد الكل
 # Selected: {count}
 picker.selected = عدد النوافذ المحددة: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = صُمم TabSpace لنظام Windows 11 ولم يُجرَّب قط على هذا الإصدار من Windows. قد تظهر بعض الأجزاء بشكل خاطئ أو لا تعمل.
+# Got it
+tips.understood = فهمت
+# Your first group
+tips.group.title = مجموعتك الأولى
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = اسحب علامة تبويب خارج الشريط لإخراج نافذتها من المجموعة.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = انقر على النقاط الثلاث للإجراءات الرئيسية، أو انقر بزر الماوس الأيمن على علامة تبويب لعرضها كلها.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = انقر نقرًا مزدوجًا على جزء فارغ من الشريط لملء الشاشة.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[zero] = لم يُعِد TabSpace أي مجموعة
+tips.restored.title[one] = أعاد TabSpace مجموعة واحدة
+tips.restored.title[two] = أعاد TabSpace مجموعتين
+tips.restored.title[few] = أعاد TabSpace {n} مجموعات
+tips.restored.title[many] = أعاد TabSpace {n} مجموعة
+tips.restored.title[other] = أعاد TabSpace {n} مجموعة
+# It does so at each start, with the windows that are open.
+tips.restored.why = يفعل ذلك عند كل تشغيل، بالنوافذ المفتوحة.
+# To change this, open the settings, then Groups.
+tips.restored.settings = لتغيير ذلك، افتح الإعدادات ثم «المجموعات».
+# Dissolve all
+tips.restored.undo = فك الكل

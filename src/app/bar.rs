@@ -184,6 +184,8 @@ impl Group {
             Hit::More
         } else if inside(Some(l.plus)) {
             Hit::Plus
+        } else if inside(l.menu) {
+            Hit::Menu
         } else {
             Hit::Empty
         })
@@ -232,6 +234,7 @@ impl App {
             self.refresh(g);
         } else {
             self.sync_dividers(g);
+            self.mind_tip();
         }
     }
 
@@ -265,6 +268,7 @@ impl App {
             bar.place_own(r, if out { ZOrder::Front } else { ZOrder::Below(floor) });
         }
         self.sync_dividers(g);
+        self.follow_tip(g);
     }
 
     /// Keeps the neighbouring tab just under the active one: if the active application goes away, Windows
@@ -403,6 +407,10 @@ impl App {
             self.on_snap(m, x, y);
             return None;
         }
+        if self.tip.as_ref().is_some_and(|t| t.win == bar) {
+            self.on_tip(m, x, y);
+            return None;
+        }
         if matches!(m, WM_LBUTTONDOWN | WM_RBUTTONUP | WM_MBUTTONDOWN | WM_MOUSELEAVE) {
             self.caption_press = None;
             if m != WM_MOUSELEAVE {
@@ -419,6 +427,7 @@ impl App {
         if matches!(m, WM_LBUTTONDOWN | WM_MBUTTONDOWN | WM_RBUTTONUP) {
             self.pressed = None;
             self.card = None;
+            self.tip = None;
             // Otherwise a preview still expected would cover the menu that opens.
             // SAFETY: timer of our control window; without effect if it is not running.
             unsafe { KillTimer(self.control.hwnd(), Shared::Preview as usize) };
@@ -494,6 +503,7 @@ impl App {
             }
             (WM_LBUTTONDOWN, Some(Hit::Plus)) => self.open_picker(Some(gid), &[]),
             (WM_RBUTTONUP, Some(Hit::Plus)) => return Some(Menu::Plus(gid)),
+            (WM_LBUTTONDOWN | WM_RBUTTONUP, Some(Hit::Menu)) => return Some(Menu::Group(gid)),
             (WM_LBUTTONDOWN, Some(Hit::More)) => return Some(Menu::Tabs(gid)),
             (WM_LBUTTONDOWN, Some(Hit::Tab(i))) => {
                 let win = tab(i);
@@ -709,7 +719,12 @@ impl Pen<'_> {
             };
             self.c.fill(r, 0, 0, th.dim);
         }
-        for (r, hit, glyph) in [(layout.more, Hit::More, "\u{e70d}"), (Some(layout.plus), Hit::Plus, "\u{e710}")] {
+        let buttons = [
+            (layout.more, Hit::More, "\u{e70d}"),
+            (Some(layout.plus), Hit::Plus, "\u{e710}"),
+            (layout.menu, Hit::Menu, "\u{e712}"),
+        ];
+        for (r, hit, glyph) in buttons {
             let Some(r) = r.map(|r| self.button(r)) else { continue };
             if face.hover == Some(hit) {
                 let five = self.s(5);
@@ -732,9 +747,9 @@ impl Pen<'_> {
             self.c.text(glyph, r, Face::Symbol, Align::Center, if close { 0xffffff } else { th.text });
         }
         if face.look.on_top {
-            let (p, n) = (layout.plus, self.s(24));
+            let (p, n) = (layout.menu.unwrap_or(layout.plus), self.s(24));
             let r = if layout.vertical {
-                Rect { t: p.b, b: p.b + n, ..p }
+                Rect { l: self.strip.l, r: self.strip.r, t: p.b, b: p.b + n }
             } else {
                 face.direction.place(p, Rect { l: p.r, r: p.r + n, ..p })
             };

@@ -87,6 +87,10 @@ menu.group.open-in = Otevřít ve skupině
 menu.group.rename = Přejmenovat skupinu…
 # Sort the tabs
 menu.group.sort = Seřadit karty
+# Sort the tabs by application
+menu.group.sort-application = Seřadit karty podle aplikace
+# Right-click a tab for everything else
+menu.group.more = Vše ostatní najdete po kliknutí pravým tlačítkem na kartu
 # Move the group to Space
 menu.group.to-space = Přesunout skupinu do Prostoru
 # Corners, edges and gestures…
@@ -522,6 +526,12 @@ command.groups.dissolve.title = Rozpustit skupinu
 command.groups.dissolve.about = Z každé karty se opět stane samostatné okno. Nic se nezavře.
 # ungroup separate
 command.groups.dissolve.words = oddělit zrušit seskupení
+# Dissolve all the groups
+command.groups.dissolve-all.title = Rozpustit všechny skupiny
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Nový začátek: každé okno je opět samostatné a při příštím spuštění se žádná skupina nevrátí. Nic se nezavře.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = nový začátek obnovit vymazat zrušit vše
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Obnovit poslední rozpuštěnou skupinu
 # Puts together again the windows that are still open.
@@ -1333,6 +1343,8 @@ groups.no-other-in-space = V tomto Prostoru není žádná další skupina.
 groups.none = Žádná skupina není k dispozici.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Od spuštění aplikace TabSpace jste nerozpustili žádnou skupinu.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = V nové skupině dát okna každé aplikace vedle sebe
 # The window in front is not in a group.
 groups.not-in-one = Okno v popředí nepatří do žádné skupiny.
 # This group is not open any more.
@@ -2811,3 +2823,26 @@ picker.all = Vybrat vše (Ctrl+A)
 picker.none = Zrušit výběr
 # Selected: {count}
 picker.selected = Vybráno: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace je určen pro Windows 11 a na této verzi Windows nebyl nikdy vyzkoušen. Některé části mohou vypadat špatně nebo nefungovat.
+# Got it
+tips.understood = Rozumím
+# Your first group
+tips.group.title = Vaše první skupina
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Přetažením karty mimo lištu vyjmete její okno ze skupiny.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Hlavní akce najdete pod třemi tečkami, všechny po kliknutí pravým tlačítkem na kartu.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Dvojitým kliknutím na prázdné místo lišty vyplníte obrazovku.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace obnovil {n} skupinu
+tips.restored.title[few] = TabSpace obnovil {n} skupiny
+tips.restored.title[other] = TabSpace obnovil {n} skupin
+# It does so at each start, with the windows that are open.
+tips.restored.why = Dělá to při každém spuštění s okny, která jsou otevřená.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Změníte to v nastavení v části Skupiny.
+# Dissolve all
+tips.restored.undo = Rozpustit vše

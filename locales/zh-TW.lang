@@ -87,6 +87,10 @@ menu.group.open-in = 在群組中開啟
 menu.group.rename = 重新命名群組…
 # Sort the tabs
 menu.group.sort = 排序分頁
+# Sort the tabs by application
+menu.group.sort-application = 依應用程式排序分頁
+# Right-click a tab for everything else
+menu.group.more = 在分頁上按一下滑鼠右鍵可查看其他所有動作
 # Move the group to Space
 menu.group.to-space = 將群組移至空間
 # Corners, edges and gestures…
@@ -508,6 +512,12 @@ command.groups.dissolve.title = 解散群組
 command.groups.dissolve.about = 所有分頁都會恢復為獨立視窗，視窗會保持開啟。
 # ungroup separate
 command.groups.dissolve.words = 取消群組 分開
+# Dissolve all the groups
+command.groups.dissolve-all.title = 解散所有群組
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = 重新開始：所有視窗恢復獨立，下次啟動時也不會恢復任何群組。視窗會保持開啟。
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = 重新開始 重設 清除 全部解散
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = 還原上次解散的群組
 # Puts together again the windows that are still open.
@@ -1293,6 +1303,8 @@ groups.no-other-in-space = 此空間沒有其他群組。
 groups.none = 目前沒有群組。
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = 自 TabSpace 啟動以來，尚未解散任何群組。
+# In a new group, put the windows of each application side by side
+groups.side-by-side = 在新群組中，將同一應用程式的視窗排在一起
 # The window in front is not in a group.
 groups.not-in-one = 最前方的視窗不屬於任何群組。
 # This group is not open any more.
@@ -2737,3 +2749,24 @@ picker.all = 全選 (Ctrl+A)
 picker.none = 取消全選
 # Selected: {count}
 picker.selected = 已選取：{count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace 專為 Windows 11 打造，從未在此版本的 Windows 上試用過。部分內容可能顯示異常或無法使用。
+# Got it
+tips.understood = 知道了
+# Your first group
+tips.group.title = 您的第一個群組
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = 將分頁拖曳到分頁列外，即可將其視窗移出群組。
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = 按一下三個點可查看主要動作，在分頁上按一下滑鼠右鍵可查看全部動作。
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = 按兩下分頁列的空白處即可填滿螢幕。
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[other] = TabSpace 已恢復 {n} 個群組
+# It does so at each start, with the windows that are open.
+tips.restored.why = 每次啟動時，它都會用已開啟的視窗恢復群組。
+# To change this, open the settings, then Groups.
+tips.restored.settings = 如要變更，請開啟設定，然後選擇「群組」。
+# Dissolve all
+tips.restored.undo = 全部解散

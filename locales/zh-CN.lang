@@ -87,6 +87,10 @@ menu.group.open-in = 在窗口组中打开
 menu.group.rename = 重命名窗口组…
 # Sort the tabs
 menu.group.sort = 标签页排序
+# Sort the tabs by application
+menu.group.sort-application = 按应用排序标签页
+# Right-click a tab for everything else
+menu.group.more = 右键单击标签页可查看其他所有操作
 # Move the group to Space
 menu.group.to-space = 将窗口组移至空间
 # Corners, edges and gestures…
@@ -508,6 +512,12 @@ command.groups.dissolve.title = 解散窗口组
 command.groups.dissolve.about = 所有标签页都恢复为独立窗口，不会关闭任何窗口。
 # ungroup separate
 command.groups.dissolve.words = 取消分组 分离
+# Dissolve all the groups
+command.groups.dissolve-all.title = 解散所有窗口组
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = 重新开始：所有窗口恢复独立，下次启动时也不会恢复任何窗口组。不会关闭任何窗口。
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = 重新开始 重置 清除 全部解散
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = 还原上次解散的窗口组
 # Puts together again the windows that are still open.
@@ -1293,6 +1303,8 @@ groups.no-other-in-space = 此空间中没有其他窗口组。
 groups.none = 没有窗口组。
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = 自 TabSpace 启动以来，尚未解散过窗口组。
+# In a new group, put the windows of each application side by side
+groups.side-by-side = 在新窗口组中，将同一应用的窗口排在一起
 # The window in front is not in a group.
 groups.not-in-one = 前台窗口不属于任何窗口组。
 # This group is not open any more.
@@ -2737,3 +2749,24 @@ picker.all = 全选 (Ctrl+A)
 picker.none = 取消全选
 # Selected: {count}
 picker.selected = 已选择：{count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace 专为 Windows 11 打造，从未在此版本的 Windows 上试用过。部分内容可能显示异常或无法使用。
+# Got it
+tips.understood = 知道了
+# Your first group
+tips.group.title = 您的第一个窗口组
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = 将标签页拖出标签栏，即可将其窗口移出窗口组。
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = 单击三个点可查看主要操作，右键单击标签页可查看全部操作。
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = 双击标签栏的空白处即可铺满屏幕。
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[other] = TabSpace 已恢复 {n} 个窗口组
+# It does so at each start, with the windows that are open.
+tips.restored.why = 每次启动时，它都会用已打开的窗口恢复窗口组。
+# To change this, open the settings, then Groups.
+tips.restored.settings = 如需更改，请打开设置，然后选择“窗口组”。
+# Dissolve all
+tips.restored.undo = 全部解散

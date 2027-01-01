@@ -87,6 +87,10 @@ menu.group.open-in = समूह में खोलें
 menu.group.rename = समूह का नाम बदलें…
 # Sort the tabs
 menu.group.sort = टैब क्रम से लगाएँ
+# Sort the tabs by application
+menu.group.sort-application = टैब को ऐप के अनुसार क्रम से लगाएँ
+# Right-click a tab for everything else
+menu.group.more = बाकी सब के लिए टैब पर राइट-क्लिक करें
 # Move the group to Space
 menu.group.to-space = समूह को इस स्पेस में ले जाएँ
 # Corners, edges and gestures…
@@ -515,6 +519,12 @@ command.groups.dissolve.title = समूह भंग करें
 command.groups.dissolve.about = हर टैब फिर से अलग विंडो बन जाएगा। कोई विंडो बंद नहीं होगी।
 # ungroup separate
 command.groups.dissolve.words = समूह तोड़ें अलग
+# Dissolve all the groups
+command.groups.dissolve-all.title = सभी समूह भंग करें
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = नई शुरुआत: हर विंडो फिर से अलग हो जाएगी और अगली बार शुरू होने पर कोई समूह वापस नहीं आएगा। कोई विंडो बंद नहीं होगी।
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = नई शुरुआत रीसेट साफ़ सब अलग करें
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = पिछला भंग किया गया समूह बहाल करें
 # Puts together again the windows that are still open.
@@ -1313,6 +1323,8 @@ groups.no-other-in-space = इस स्पेस में कोई दूस�
 groups.none = कोई समूह नहीं है।
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = TabSpace शुरू होने के बाद से कोई समूह भंग नहीं हुआ है।
+# In a new group, put the windows of each application side by side
+groups.side-by-side = नए समूह में हर ऐप की विंडो साथ-साथ रखें
 # The window in front is not in a group.
 groups.not-in-one = सबसे आगे वाली विंडो किसी समूह में नहीं है।
 # This group is not open any more.
@@ -2774,3 +2786,25 @@ picker.all = सभी चुनें (Ctrl+A)
 picker.none = सभी का चयन हटाएँ
 # Selected: {count}
 picker.selected = चुनी गई विंडो: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace Windows 11 के लिए बना है और Windows के इस संस्करण पर कभी आज़माया नहीं गया। कुछ हिस्से गलत दिख सकते हैं या काम नहीं कर सकते।
+# Got it
+tips.understood = समझ गया
+# Your first group
+tips.group.title = आपका पहला समूह
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = किसी विंडो को समूह से निकालने के लिए उसके टैब को बार से बाहर खींचें।
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = मुख्य कार्यों के लिए तीन बिंदुओं पर क्लिक करें, या सभी कार्यों के लिए टैब पर राइट-क्लिक करें।
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = पूरी स्क्रीन भरने के लिए बार के खाली हिस्से पर डबल-क्लिक करें।
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace ने {n} समूह फिर से बनाया
+tips.restored.title[other] = TabSpace ने {n} समूह फिर से बनाए
+# It does so at each start, with the windows that are open.
+tips.restored.why = यह हर बार शुरू होने पर खुली विंडो के साथ ऐसा करता है।
+# To change this, open the settings, then Groups.
+tips.restored.settings = इसे बदलने के लिए सेटिंग्स खोलें, फिर समूह।
+# Dissolve all
+tips.restored.undo = सभी भंग करें

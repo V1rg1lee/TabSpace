@@ -1,5 +1,7 @@
 //! Graphical checks of settings and the actions reached from the sidebar.
 use super::commanding::{asks, write};
+use super::movement::camera::Camera;
+use super::splitting::hover_menu;
 use super::workspaces::{find, items, manager, titled};
 use super::*;
 use tabspace::model::{
@@ -8,7 +10,7 @@ use tabspace::model::{
     settings::Settings,
     zones::Layout,
 };
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F};
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F, VK_RETURN};
 
 fn saved() -> Option<Settings> {
     Some(Settings::parse(&fs::read_to_string(state_dir().join("settings.txt")).ok()?))
@@ -253,5 +255,189 @@ pub fn themes() -> Check {
     );
     close()?;
     ensure!(until(|| pixel() == Ok(before)), "default appearance was not restored");
+    Ok(())
+}
+
+/// Shade below a window in front of `back`: how much darker each line gets, from the edge outwards.
+fn shade(under: Rect, back: Win) -> Result<Vec<i32>, String> {
+    const DEPTH: i32 = 70;
+    let x = (under.l + under.r) / 2;
+    let area = Rect::new(x, under.b + 1, x + 8, under.b + 1 + DEPTH);
+    let all = back.visible_rect().ok_or("no backdrop")?;
+    ensure!(all.covers(area), "the backdrop {all:?} is too small for {area:?}");
+    let shot = Camera::still(under, area)?;
+    let light = |p: u32| ((p >> 16 & 0xff) + (p >> 8 & 0xff) + (p & 0xff)) as i32 / 3;
+    let lines: Vec<i32> = shot.pixels.chunks(8).map(|l| l.iter().map(|&p| light(p)).sum::<i32>() / 8).collect();
+    let plain = *lines.last().ok_or("empty picture")?;
+    Ok(lines.iter().map(|l| (plain - l).max(0)).collect())
+}
+
+/// Measures the shade of a group against the one of a single window: those behind add theirs (docs/BENCHMARKS.md).
+///
+/// It only says what is seen, no limit is asserted: every known way to remove it changes windows of other programs.
+pub fn shadow() -> Check {
+    const TABS: usize = 10;
+    let back = TestWindow::new("Backdrop", (60, 60, 1100, 800), &[]);
+    let all: Vec<TestWindow> =
+        (0..TABS).map(|i| TestWindow::new(&format!("Sheet {i}"), (260, 240, 640, 360), &[])).collect();
+    // One window alone first: the others wait elsewhere, on the same screen.
+    for w in &all[1..] {
+        w.win.minimize();
+    }
+    ensure!(until(|| all[1..].iter().all(|w| w.win.minimized())), "windows not minimized");
+    pause(500);
+    let alone = shade(all[0].win.visible_rect().ok_or("no window")?, back.win)?;
+    let _app = Instance::start();
+    let list: Vec<String> = all.iter().map(|w| w.win.0.to_string()).collect();
+    order(&format!("group {}", list.join(" ")));
+    let g = steady()?;
+    ensure!(g.tabs.len() == TABS, "{} tabs", g.tabs.len());
+    pause(800);
+    let group = shade(steady()?.frame, back.win)?;
+    let sum = |l: &[i32]| l.iter().sum::<i32>();
+    println!("  shade of one window {} {alone:?}", sum(&alone));
+    println!("  shade of {TABS} tabs {} {group:?}", sum(&group));
+    ensure!(sum(&alone) > 0, "one window has no shade: nothing to compare");
+    Ok(())
+}
+
+/// Picture of the only group, if pictures are asked for.
+fn photo(name: &str) -> Check {
+    if env::var_os("BENCH_SHOTS").is_none() {
+        return Ok(());
+    }
+    pause(400);
+    // The group only: what is around it belongs to the user.
+    demo::shot(name, one()?.frame)
+}
+
+/// Opens the menu of the only group with its button on the bar.
+fn open_group_menu() -> Check {
+    let g = one()?;
+    let (bar, r) = (g.bar.ok_or("no bar")?, g.layout().menu.ok_or("no menu button")?);
+    hit(bar, r.l + r.w() / 2, r.t + r.h() / 2)
+}
+
+/// The visible button of a group: its windows leave it, and stay open.
+pub fn group_menu() -> Check {
+    let s = trio()?;
+    let all = [s.a.win, s.b.win, s.c.win];
+    open_group_menu()?;
+    hover_menu(&s.app, "Detach this window")?;
+    photo("group-menu")?;
+    keys(&[VK_RETURN]);
+    ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 2)), "the active window did not leave");
+    steady()?;
+    open_group_menu()?;
+    hover_menu(&s.app, "Dissolve the group")?;
+    keys(&[VK_RETURN]);
+    ensure!(until(|| groups().is_empty()), "the group is still there");
+    ensure!(all.iter().all(|w| w.exists() && w.visible()), "a window was lost");
+    Ok(())
+}
+
+/// Everything dissolved at once: nothing comes back at the next start, unless it is asked for before.
+pub fn fresh_start() -> Check {
+    let all: Vec<TestWindow> =
+        (0..4).map(|i| TestWindow::new(&format!("Sheet {i}"), (120 + 60 * i, 200 + 30 * i, 640, 400), &[])).collect();
+    let app = Instance::start();
+    for pair in all.chunks(2) {
+        order(&format!("group {} {}", pair[0].win.0, pair[1].win.0));
+    }
+    let count = |n: usize| until(|| groups().len() == n);
+    ensure!(count(2), "two groups expected, got {}", groups().len());
+    asks(&["command", "run", "groups.dissolve-all"])?;
+    ensure!(count(0), "{} groups left", groups().len());
+    asks(&["command", "run", "groups.restore-dissolved"])?;
+    ensure!(count(2), "only {} groups came back", groups().len());
+    asks(&["command", "run", "groups.dissolve-all"])?;
+    ensure!(count(0), "{} groups left", groups().len());
+    drop(app);
+    let _app = Instance::again();
+    pause(1500);
+    ensure!(groups().is_empty(), "a dissolved group came back: {}", groups().len());
+    ensure!(all.iter().all(|w| w.win.exists() && w.win.visible()), "a window was lost");
+    Ok(())
+}
+
+/// New groups put the windows of an application side by side, unless the user wants the order of the choice.
+pub fn new_order() -> Check {
+    let other = workspaces::program("sheets");
+    let at = |i: i32| (120 + 60 * i, 200 + 30 * i, 640, 400);
+    let a = TestWindow::new("Alpha", at(0), &[]);
+    let b = TestWindow::with(&other, "Sheet", at(1), &[]);
+    let c = TestWindow::new("Gamma", at(2), &[]);
+    let _app = Instance::start();
+    let chosen = format!("group {} {} {}", a.win.0, b.win.0, c.win.0);
+    let tabs = || Ok::<_, String>(steady()?.tabs.iter().map(|t| t.0).collect::<Vec<Win>>());
+    order(&chosen);
+    ensure!(tabs()? == [a.win, c.win, b.win], "not side by side: {:?}", tabs()?);
+    asks(&["command", "run", "groups.dissolve-all"])?;
+    ensure!(until(|| groups().is_empty()), "the group is still there");
+    open()?;
+    visit("Groups")?;
+    press_item("In a new group, put the windows of each application side by side")?;
+    ensure!(until(|| saved().is_some_and(|s| !s.sort_new)), "the choice was not saved");
+    close()?;
+    order(&chosen);
+    ensure!(tabs()? == [a.win, b.win, c.win], "the order of the choice was lost: {:?}", tabs()?);
+    Ok(())
+}
+
+/// An instance that shows its tips: the others keep quiet, for the scenarios that click.
+fn talkative() -> Instance {
+    let p = Instance(
+        Command::new(exe("tabspace.exe")).env("TABSPACE_TIPS", "1").spawn().expect("tabspace.exe next to bench.exe"),
+    );
+    until(|| order("dump nul"));
+    p
+}
+
+/// Button of the tip on screen: its window, and where it is.
+fn tip(name: &str, answer: &str) -> Option<(Win, Rect)> {
+    dump().lines().find_map(|l| {
+        let w: Vec<&str> = l.strip_prefix("tip ")?.split(' ').collect();
+        let [win, n, a, r] = w.as_slice() else { return None };
+        let v: Vec<i32> = r.split(',').filter_map(|v| v.parse().ok()).collect();
+        (*n == name && *a == answer).then_some((Win(win.parse().ok()?), Rect::new(v[0], v[1], v[2], v[3])))
+    })
+}
+
+fn answer(name: &str, answer: &str) -> Check {
+    ensure!(until(|| tip(name, answer).is_some()), "tip {name} missing");
+    let front = win::foreground();
+    let (w, r) = tip(name, answer).ok_or("tip lost")?;
+    hit(w, r.l + r.w() / 2, r.t + r.h() / 2)?;
+    ensure!(until(|| !w.exists()), "tip {name} stayed");
+    ensure!(win::foreground() == front, "the tip took the keyboard");
+    Ok(())
+}
+
+/// The first group explains itself once, and groups that come back by themselves can be undone.
+pub fn tips() -> Check {
+    drop(Instance::start());
+    let app = talkative();
+    let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+    let b = TestWindow::new("Beta", (420, 300, 620, 420), &[]);
+    let chosen = format!("group {} {}", a.win.0, b.win.0);
+    order(&chosen);
+    steady()?;
+    ensure!(until(|| tip("Group", "Understood").is_some()), "no tip for the first group");
+    photo("tip-group")?;
+    answer("Group", "Understood")?;
+    order(&format!("dissolve {}", a.win.0));
+    ensure!(until(|| groups().is_empty()), "the group is still there");
+    order(&chosen);
+    steady()?;
+    pause(600);
+    ensure!(!dump().lines().any(|l| l.starts_with("tip ")), "the same tip twice");
+    drop(app);
+    let _app = talkative();
+    ensure!(until(|| groups().len() == 1), "the group did not come back");
+    steady()?;
+    photo("tip-restored")?;
+    answer("Restored", "DissolveAll")?;
+    ensure!(until(|| groups().is_empty()), "the group is still there");
+    ensure!(a.win.visible() && b.win.visible(), "a window was lost");
     Ok(())
 }

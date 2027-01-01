@@ -153,6 +153,18 @@ impl Default for Inputs {
     }
 }
 
+/// Something said only once.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Tip {
+    /// TabSpace was never tried on this Windows.
+    Windows,
+    /// What to do with a group: said beside the first one.
+    Group,
+    /// Groups came back by themselves at startup.
+    Restored,
+}
+const TIPS: [(&str, Tip); 3] = [("windows", Tip::Windows), ("group", Tip::Group), ("restored", Tip::Restored)];
+
 /// Complete settings. Unknown lines are kept as they are.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Settings {
@@ -169,6 +181,9 @@ pub struct Settings {
     pub group_close: bool,
     pub native_snap: bool,
     pub maximize_new: bool,
+    /// In a new group, the windows of an application stand side by side.
+    pub sort_new: bool,
+    tips: Vec<Tip>,
     pub layouts: Vec<super::zones::Layout>,
     pub regroup: Regroup,
     pub hotkeys: bool,
@@ -234,6 +249,8 @@ impl Default for Settings {
             group_close: true,
             native_snap: true,
             maximize_new: false,
+            sort_new: true,
+            tips: Vec::new(),
             layouts: Vec::new(),
             regroup: Regroup::default(),
             hotkeys: true,
@@ -285,6 +302,7 @@ const AIMED: [(&str, Aimed); 3] =
 const TAKEN: [(&str, bool); 2] = [("all", true), ("chosen", false)];
 const SCREENS_USED: [(&str, Screens); 2] = [("all", Screens::All), ("main", Screens::Main)];
 const GROUP_SIZES: [(&str, bool); 2] = [("original", false), ("maximized", true)];
+const GROUP_ORDERS: [(&str, bool); 2] = [("application", true), ("chosen", false)];
 const SNAP_PICKERS: [(&str, bool); 2] = [("windows", true), ("tabspace", false)];
 const SWITCH: [(&str, bool); 2] = [("yes", true), ("no", false)];
 const REACH: [(&str, bool); 2] = [("all", true), ("current", false)];
@@ -333,6 +351,21 @@ impl Settings {
         self.native_snap != shift
     }
 
+    pub fn has_seen(&self, tip: Tip) -> bool {
+        self.tips.contains(&tip)
+    }
+    pub fn see(&mut self, tip: Tip) {
+        if !self.has_seen(tip) {
+            self.tips.push(tip);
+            // One order, so that equal settings stay equal once saved and read back.
+            self.tips.sort_by_key(|&t| TIPS.iter().position(|x| x.1 == t));
+        }
+    }
+    fn tips_seen(&self) -> String {
+        let seen: Vec<&str> = TIPS.iter().filter(|t| self.has_seen(t.1)).map(|t| t.0).collect();
+        if seen.is_empty() { "none".into() } else { seen.join(" ") }
+    }
+
     pub fn parse(text: &str) -> Self {
         let mut s = Self::default();
         let mut said: Vec<Id> = Vec::new();
@@ -372,6 +405,12 @@ impl Settings {
                     super::zones::Layout::parse(word).map(|layout| s.layouts.push(layout)).is_some()
                 }
                 "new-group-size" => read(&GROUP_SIZES, word, &mut s.maximize_new),
+                "new-group-order" => read(&GROUP_ORDERS, word, &mut s.sort_new),
+                "tips-seen" => word.split_whitespace().filter(|w| *w != "none").fold(true, |ok, w| {
+                    let tip = named(&TIPS, w);
+                    tip.into_iter().for_each(|t| s.see(t));
+                    ok && tip.is_some()
+                }),
                 "snap-picker" => read(&SNAP_PICKERS, word, &mut s.native_snap),
                 "close-button" => read(&CLOSE_BUTTONS, word, &mut s.close_button),
                 "tab-keys" => {
@@ -463,6 +502,8 @@ impl Settings {
              # close-button on the tabs: active (and under the pointer), hover, never\nclose-button = {}\n\
              group-close-button = {}\n\
              # new-group-size: original, maximized\nnew-group-size = {}\n\
+             # new-group-order: application (its windows side by side), chosen (as they were picked)\nnew-group-order = {}\n\
+             # tips-seen, not to be said again: windows group restored, or none\ntips-seen = {}\n\
              # snap-picker on maximize hover: windows, tabspace\nsnap-picker = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
              hotkeys = {}\n\
@@ -508,6 +549,8 @@ impl Settings {
             name(&CLOSE_BUTTONS, &self.close_button),
             name(&SWITCH, &self.group_close),
             name(&GROUP_SIZES, &self.maximize_new),
+            name(&GROUP_ORDERS, &self.sort_new),
+            self.tips_seen(),
             name(&SNAP_PICKERS, &self.native_snap),
             name(&REGROUPS, &self.regroup),
             name(&SWITCH, &self.hotkeys),
@@ -765,6 +808,24 @@ mod tests {
         s.exclude(r"C:\Games\Game.EXE");
         s.unknown.push("future = 3".into());
         assert_eq!(Settings::parse(&s.to_text()), s);
+    }
+
+    #[test]
+    fn the_order_of_new_groups_and_the_tips_are_read_back() {
+        let old = Settings::parse("theme = dark\n");
+        assert!(old.sort_new, "side by side unless the user says otherwise");
+        assert!(![Tip::Windows, Tip::Group, Tip::Restored].iter().any(|&t| old.has_seen(t)));
+        let mut s = Settings { sort_new: false, ..Settings::default() };
+        s.see(Tip::Restored);
+        s.see(Tip::Restored);
+        s.see(Tip::Group);
+        let text = s.to_text();
+        assert!(text.contains("new-group-order = chosen"), "{text}");
+        let back = Settings::parse(&text);
+        assert_eq!(back, s);
+        assert!(back.has_seen(Tip::Group) && back.has_seen(Tip::Restored) && !back.has_seen(Tip::Windows));
+        // A word of a later version is not a reason to forget the others.
+        assert!(Settings::parse("tips-seen = group something-new\n").has_seen(Tip::Group));
     }
 
     #[test]

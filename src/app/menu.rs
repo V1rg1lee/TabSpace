@@ -32,6 +32,8 @@ pub(super) enum Menu {
     Confirm,
     /// List of the tabs of a group.
     Tabs(u32),
+    /// Main actions of a group, from its button.
+    Group(u32),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -167,6 +169,8 @@ pub(super) fn glyph(item: &Item) -> Option<&'static str> {
             Id::PinTab => "\u{e718}",
             Id::NewGroup | Id::AddWindows => "\u{e710}",
             Id::CloseTab | Id::CloseChosen => "\u{e8bb}",
+            Id::Dissolve | Id::DissolveAll => "\u{e711}",
+            Id::SortTabs => "\u{e8fd}",
             _ => return None,
         },
         Item::Sub(_, items) if matches!(items.first(), Some(Item::Option(Choice::Tint(..), ..))) => "\u{e790}",
@@ -327,7 +331,8 @@ impl App {
                 TrayContext {
                     rules_paused: self.auto.rules.iter().any(|r| r.on).then_some(self.auto.paused),
                     waiting: self.waiting.iter().any(|a| !a.missing().is_empty()),
-                    dissolved: self.dissolved.is_some(),
+                    dissolved: !self.dissolved.is_empty(),
+                    groups: !self.groups.is_empty(),
                     local_spaces: self.local.is_some(),
                 },
             ),
@@ -337,6 +342,7 @@ impl App {
             }
             Menu::Plus(gid) => self.index(gid).map_or_else(Vec::new, |g| self.plus_items(g)),
             Menu::Confirm => self.confirm_items(),
+            Menu::Group(gid) => self.index(gid).map_or_else(Vec::new, |g| self.group_items(g)),
             Menu::Tabs(gid) => self.index(gid).map_or_else(Vec::new, |g| self.list_items(g)),
         }
     }
@@ -346,14 +352,15 @@ impl App {
         let direction = text::Direction::current();
         let beside_bar = || {
             let (gid, w) = match menu {
-                Menu::Tabs(gid) => (gid, None),
+                Menu::Tabs(gid) | Menu::Group(gid) => (gid, None),
                 Menu::TabKeys(gid, w) => (gid, Some(w)),
                 _ => return None,
             };
             let gr = &self.groups[self.index(gid)?];
             let (bar, (strip, _), l) = (gr.bar.rect()?, gr.strip(), gr.layout());
             let tab = w.and_then(|w| gr.tabs.position(w)).and_then(|i| l.tab(i));
-            let r = tab.or(l.more).or(l.tabs.first().map(|t| t.1)).unwrap_or(strip);
+            let button = l.menu.filter(|_| matches!(menu, Menu::Group(_)));
+            let r = tab.or(button).or(l.more).or(l.tabs.first().map(|t| t.1)).unwrap_or(strip);
             let at = match gr.stance.side {
                 Side::Top => (bar.l + direction.start(r), bar.t + strip.b),
                 Side::Bottom => (bar.l + direction.start(r), bar.t + strip.t),
@@ -453,6 +460,28 @@ impl App {
                 self.has_one_button(g),
             ),
         ]
+    }
+
+    /// Short on purpose: what a newcomer looks for first. The menu of a tab has everything.
+    fn group_items(&self, g: usize) -> Vec<Item> {
+        let run = |id: Id, text: &str| Item::Do(Choice::Run(id.into()), text.to_owned());
+        let gr = &self.groups[g];
+        let n = self.chosen(gr.tabs.active()).len();
+        let mut items = vec![
+            run(Id::AddWindows, tr!("menu.group.add-windows")),
+            run(Id::DetachTab, &ui_trn!("menu.tab.detach", n)),
+            Item::Line,
+            run(Id::RenameGroup, if gr.name.is_empty() { tr!("menu.group.name") } else { tr!("menu.group.rename") }),
+            Item::Do(with_word(Id::SortTabs, "application"), tr!("menu.group.sort-application").into()),
+            run(Id::MaximizeGroup, Id::MaximizeGroup.get().title()),
+            Item::Line,
+            run(Id::Dissolve, tr!("menu.group.dissolve")),
+        ];
+        if self.groups.len() > 1 {
+            items.push(run(Id::DissolveAll, Id::DissolveAll.get().title()));
+        }
+        items.extend([Item::Line, Item::Say(tr!("menu.group.more").into())]);
+        items
     }
 
     fn plus_items(&self, g: usize) -> Vec<Item> {
@@ -746,7 +775,9 @@ impl App {
     fn chosen_in_menu(&mut self, menu: Menu, choice: Option<Choice>) -> Option<Menu> {
         let tab = match menu {
             Menu::Tab(gid, w) | Menu::TabKeys(gid, w) | Menu::Mission(gid, w) => self.index(gid).map(|g| (g, gid, w)),
-            Menu::Tabs(gid) | Menu::Plus(gid) => self.index(gid).map(|g| (g, gid, self.groups[g].tabs.active())),
+            Menu::Tabs(gid) | Menu::Plus(gid) | Menu::Group(gid) => {
+                self.index(gid).map(|g| (g, gid, self.groups[g].tabs.active()))
+            }
             Menu::Tray | Menu::Confirm | Menu::Swatch(..) => None,
         };
         let ctx = tab.map(|(_, _, w)| self.context_of(w)).unwrap_or_default();
@@ -936,6 +967,7 @@ struct TrayContext {
     rules_paused: Option<bool>,
     waiting: bool,
     dissolved: bool,
+    groups: bool,
     local_spaces: bool,
 }
 
@@ -957,6 +989,9 @@ fn tray_items(s: &Settings, context: TrayContext) -> Vec<Item> {
         Item::Line,
     ];
     let before = items.len();
+    if context.groups {
+        items.push(with_keys(Id::DissolveAll, Id::DissolveAll.get().title()));
+    }
     if context.dissolved {
         items.push(with_keys(Id::Reform, tr!("menu.restore-dissolved")));
     }
@@ -979,9 +1014,10 @@ fn tray_items(s: &Settings, context: TrayContext) -> Vec<Item> {
 #[test]
 fn tray_keeps_eight_commands_and_only_relevant_actions() {
     let settings = Settings::default();
-    for mask in 0u8..32 {
+    for mask in 0u8..64 {
         let context = TrayContext {
             dissolved: mask & 1 != 0,
+            groups: mask & 32 != 0,
             rules_paused: (mask & 2 != 0).then_some(mask & 16 != 0),
             local_spaces: mask & 4 != 0,
             waiting: mask & 8 != 0,
@@ -999,6 +1035,7 @@ fn tray_keeps_eight_commands_and_only_relevant_actions() {
         .map(|id| Choice::Run(id.into()))
         .to_vec();
         for (bit, choice) in [
+            (32, Choice::Run(Id::DissolveAll.into())),
             (1, Choice::Run(Id::Reform.into())),
             (2, Choice::Run(Id::PauseRules.into())),
             (4, Choice::Run(Id::ShowAllWindows.into())),

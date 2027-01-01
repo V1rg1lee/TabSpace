@@ -148,7 +148,8 @@ impl App {
                 tr!("groups.moving")
             }
             Id::ShowBar if g.is_some_and(|g| !self.groups[g].unfolds()) => tr!("groups.bar-not-hidden"),
-            Id::Reform if self.dissolved.is_none() => tr!("groups.none-dissolved"),
+            Id::Reform if self.dissolved.is_empty() => tr!("groups.none-dissolved"),
+            Id::DissolveAll if self.groups.is_empty() && self.waiting.is_empty() => tr!("groups.none"),
             Id::ActivateGroup if self.groups.is_empty() => tr!("groups.none"),
             Id::NextSpace if step(1) => tr!("spaces.last"),
             Id::PreviousSpace if step(-1) => tr!("spaces.first"),
@@ -433,6 +434,7 @@ impl App {
             }
             Id::Dissolve => self.dissolve(target?.g, Why::Dissolved),
             Id::Reform => self.reform(),
+            Id::DissolveAll => self.dissolve_all(),
 
             // --- Layout
             Id::SplitAcross | Id::SplitDown => {

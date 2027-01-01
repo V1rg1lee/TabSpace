@@ -35,6 +35,8 @@ pub(super) enum Change {
     Forget,
     GroupClose(bool),
     NewSize(bool),
+    NewOrder(bool),
+    DissolveAll,
     NativeSnap(bool),
     DemoColor,
     ResetDemo,
@@ -107,6 +109,8 @@ fn destinations() -> Vec<Destination> {
                 tr!("groups.initial-size"),
                 tr!("groups.original"),
                 tr!("groups.maximized"),
+                tr!("groups.side-by-side"),
+                Id::DissolveAll.get().title(),
                 tr!("menu.regroup"),
                 tr!("menu.wrap"),
                 tr!("menu.follow-group"),
@@ -274,6 +278,7 @@ impl App {
                 let size =
                     |on, label| (label, Sample::Plain, set.maximize_new == on, Act::Preference(Change::NewSize(on)));
                 s.cards(vec![size(false, tr!("groups.original")), size(true, tr!("groups.maximized"))]);
+                s.switch(tr!("groups.side-by-side"), set.sort_new, Act::Preference(Change::NewOrder(!set.sort_new)));
                 s.head(tr!("menu.regroup"));
                 let regroup = |r, label| (label, Sample::Plain, set.regroup == r, option(Choice::Regroup(r)));
                 s.cards(vec![
@@ -281,6 +286,10 @@ impl App {
                     regroup(Regroup::SameWindows, tr!("menu.regroup.same-windows")),
                     regroup(Regroup::Never, tr!("menu.regroup.never")),
                 ]);
+                if !self.groups.is_empty() || !self.waiting.is_empty() {
+                    let c = Id::DissolveAll.get();
+                    s.row("\u{e711}", c.title(), c.about(), Some(Act::Preference(Change::DissolveAll)), vec![]);
+                }
                 s.switch(
                     tr!("menu.wrap"),
                     set.ends == Ends::Wrap,
@@ -399,6 +408,8 @@ impl App {
             Change::Recent(on) => self.set(|s| s.recent = on),
             Change::Forget => self.forget_recent(),
             Change::NewSize(on) => self.set(|s| s.maximize_new = on),
+            Change::NewOrder(on) => self.set(|s| s.sort_new = on),
+            Change::DissolveAll => self.dissolve_all(),
             Change::GroupClose(on) => self.set(|s| s.group_close = on),
             Change::Palette(p) => self.set(|s| s.palette = p),
             Change::DemoColor => {

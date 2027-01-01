@@ -185,6 +185,7 @@ ids!(
     GroupIcon,
     Dissolve,
     Reform,
+    DissolveAll,
     SplitAcross,
     SplitDown,
     AddPane,
@@ -433,6 +434,7 @@ pub const ALL: &[Command] = &{
     new(Id::GroupIcon, "groups.set-icon", Groups).takes(PICTURES).needs(Needs::Group),
     new(Id::Dissolve, "groups.dissolve", Groups).needs(Needs::Group).undone_by(Id::Reform),
     new(Id::Reform, "groups.restore-dissolved", Groups),
+    new(Id::DissolveAll, "groups.dissolve-all", Groups).undone_by(Id::Reform),
 
     new(Id::SplitAcross, "layout.split-left-right", Layout).needs(Needs::Group),
     new(Id::SplitDown, "layout.split-top-bottom", Layout).needs(Needs::Group),

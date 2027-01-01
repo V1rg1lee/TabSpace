@@ -87,6 +87,10 @@ menu.group.open-in = Ouvrir dans le groupe
 menu.group.rename = Renommer le groupe…
 # Sort the tabs
 menu.group.sort = Trier les onglets
+# Sort the tabs by application
+menu.group.sort-application = Trier les onglets par application
+# Right-click a tab for everything else
+menu.group.more = Clic droit sur un onglet pour tout le reste
 # Move the group to Space
 menu.group.to-space = Déplacer le groupe vers l’Espace
 # Corners, edges and gestures…
@@ -515,6 +519,12 @@ command.groups.dissolve.title = Dissoudre le groupe
 command.groups.dissolve.about = Chaque onglet redevient une fenêtre indépendante. Aucune fenêtre ne se ferme.
 # ungroup separate
 command.groups.dissolve.words = dissocier séparer
+# Dissolve all the groups
+command.groups.dissolve-all.title = Dissoudre tous les groupes
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Un nouveau départ : chaque fenêtre redevient indépendante, et aucun groupe ne revient au prochain démarrage. Aucune fenêtre ne se ferme.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = nouveau départ zéro réinitialiser vider dégrouper tout
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Restaurer le dernier groupe dissous
 # Puts together again the windows that are still open.
@@ -1313,6 +1323,8 @@ groups.no-other-in-space = Il n’y a pas d’autre groupe dans cet Espace.
 groups.none = Aucun groupe.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Aucun groupe n’a été dissous depuis le démarrage de TabSpace.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = Dans un nouveau groupe, placer côte à côte les fenêtres de chaque application
 # The window in front is not in a group.
 groups.not-in-one = La fenêtre au premier plan ne fait partie d’aucun groupe.
 # This group is not open any more.
@@ -2774,3 +2786,25 @@ picker.all = Tout sélectionner (Ctrl+A)
 picker.none = Tout désélectionner
 # Selected: {count}
 picker.selected = Sélection : {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace est conçu pour Windows 11 et n’a jamais été essayé sur cette version de Windows. Certaines parties peuvent mal s’afficher ou ne pas fonctionner.
+# Got it
+tips.understood = Compris
+# Your first group
+tips.group.title = Votre premier groupe
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Faites glisser un onglet hors de la barre pour sortir sa fenêtre du groupe.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Cliquez sur les trois points pour les actions principales, ou faites un clic droit sur un onglet pour les voir toutes.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Double-cliquez sur une partie vide de la barre pour remplir l’écran.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace a reformé {n} groupe
+tips.restored.title[other] = TabSpace a reformé {n} groupes
+# It does so at each start, with the windows that are open.
+tips.restored.why = Il le fait à chaque démarrage, avec les fenêtres ouvertes.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Pour changer cela, ouvrez les paramètres, puis Groupes.
+# Dissolve all
+tips.restored.undo = Tout dissoudre

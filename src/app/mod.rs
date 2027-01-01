@@ -57,6 +57,7 @@ mod space;
 mod steer;
 mod switcher;
 mod themes;
+mod tips;
 mod watch;
 mod widgets;
 mod zones;
@@ -71,7 +72,7 @@ use crate::model::input::Kind;
 use crate::model::look::{self, Look, Marks, Tint, named};
 use crate::model::selection::Selection;
 use crate::model::session::{self, Awaited, SavedGroup, Slot};
-use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Use};
+use crate::model::settings::{Regroup, Settings, THEMES, ThemeChoice, Tip, Use};
 use crate::model::shortcut::Shortcut;
 use crate::model::split::Split;
 use crate::model::tabs::{Step, Tabs};
@@ -239,6 +240,8 @@ enum Shared {
     Slide = 24,
     Snap = 25,
     Exchange = 26,
+    /// A tip was on screen long enough.
+    Tip = 27,
 }
 
 #[derive(Debug)]
@@ -316,6 +319,8 @@ enum Hit {
     /// List of all the tabs.
     More,
     Plus,
+    /// Main actions of the group.
+    Menu,
     Empty,
 }
 
@@ -544,8 +549,8 @@ struct App {
     dock: Option<dock::Preview>,
     loose: Option<Loose>,
     rename: Option<Rename>,
-    /// Last group dissolved, in case it was a mistake.
-    dissolved: Option<SavedGroup>,
+    /// Last group dissolved, or all those dissolved together, in case it was a mistake.
+    dissolved: Vec<SavedGroup>,
     /// Shortcuts as they are now, from [`FIRST_KEY`].
     bound: Vec<Bound>,
     /// What the user was last told about them.
@@ -553,6 +558,7 @@ struct App {
     /// Window to show once Windows is on its desktop.
     bound_for: Option<(u128, win::Identity)>,
     hint: Option<hint::Hint>,
+    tip: Option<tips::Bubble>,
     /// Corners, edges and gestures.
     pointing: pointing::Pointing,
     /// Workspace manager, while it is open.
@@ -1361,7 +1367,7 @@ fn hook(first: u32, last: u32, pid: u32, tid: u32) -> HWINEVENTHOOK {
 pub fn run() {
     type Proc = unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT;
     let control_class = control_class();
-    let classes: [(&str, Proc); 14] = [
+    let classes: [(&str, Proc); 15] = [
         ("TabSpaceManager", manager_proc),
         ("TabSpaceOverview", overview_proc),
         ("TabSpaceNavigator", navigator_proc),
@@ -1370,6 +1376,7 @@ pub fn run() {
         ("TabSpaceDock", dock_proc),
         ("TabSpaceBar", bar_proc),
         ("TabSpaceSnap", bar_proc),
+        ("TabSpaceTip", bar_proc),
         ("TabSpaceNativeSnap", snap::native_proc),
         ("TabSpaceSplit", panes::divider_proc),
         ("TabSpaceCard", card_proc),
@@ -1397,9 +1404,14 @@ pub fn run() {
     let diary = Diary::new(state_dir());
     diary.note(&format!("TabSpace {} starting", env!("CARGO_PKG_VERSION")));
     hovering::prepare(&diary);
-    let settings = persist::load_settings(&diary);
+    let mut settings = persist::load_settings(&diary);
     if let Err(why) = locales::apply(&settings.language) {
         diary.note(&format!("the interface stays in English: {why}"));
+    }
+    let unknown = !crate::platform::system::is_supported() && !settings.has_seen(Tip::Windows);
+    if unknown {
+        crate::platform::system::warn(tr!("tips.windows"));
+        settings.see(Tip::Windows);
     }
     let me = std::process::id();
     let mut app = App {
@@ -1455,7 +1467,8 @@ pub fn run() {
         dock: None,
         loose: None,
         rename: None,
-        dissolved: None,
+        dissolved: Vec::new(),
+        tip: None,
         bound: Vec::new(),
         told: Vec::new(),
         bound_for: None,
@@ -1481,6 +1494,9 @@ pub fn run() {
         stats: Stats::default(),
     };
     guard::keep(control);
+    if unknown {
+        app.save_settings();
+    }
     crate::spaces::watch(control, space::CHANGED);
     app.tray(NIM_ADD);
     app.bind_keys();

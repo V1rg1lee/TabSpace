@@ -87,6 +87,10 @@ menu.group.open-in = เปิดในกลุ่ม
 menu.group.rename = เปลี่ยนชื่อกลุ่ม…
 # Sort the tabs
 menu.group.sort = เรียงแท็บ
+# Sort the tabs by application
+menu.group.sort-application = เรียงแท็บตามแอป
+# Right-click a tab for everything else
+menu.group.more = คลิกขวาที่แท็บเพื่อดูคำสั่งอื่นทั้งหมด
 # Move the group to Space
 menu.group.to-space = ย้ายกลุ่มไปยังพื้นที่
 # Corners, edges and gestures…
@@ -508,6 +512,12 @@ command.groups.dissolve.title = ยกเลิกการจัดกลุ่
 command.groups.dissolve.about = ทุกแท็บจะกลับไปเป็นหน้าต่างแยกกันโดยไม่ปิดหน้าต่างใด
 # ungroup separate
 command.groups.dissolve.words = เลิกกลุ่ม แยก
+# Dissolve all the groups
+command.groups.dissolve-all.title = ยกเลิกการจัดกลุ่มทั้งหมด
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = เริ่มต้นใหม่: ทุกหน้าต่างจะแยกกันอีกครั้ง และจะไม่มีกลุ่มใดกลับมาเมื่อเริ่มครั้งถัดไป โดยไม่ปิดหน้าต่างใด
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = เริ่มใหม่ รีเซ็ต ล้าง แยกทั้งหมด
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = คืนค่ากลุ่มล่าสุดที่ยกเลิกไป
 # Puts together again the windows that are still open.
@@ -1293,6 +1303,8 @@ groups.no-other-in-space = ไม่มีกลุ่มอื่นในพ�
 groups.none = ไม่มีกลุ่ม
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = ยังไม่ได้ยกเลิกการจัดกลุ่มใดเลยตั้งแต่เริ่ม TabSpace
+# In a new group, put the windows of each application side by side
+groups.side-by-side = ในกลุ่มใหม่ วางหน้าต่างของแอปเดียวกันไว้ติดกัน
 # The window in front is not in a group.
 groups.not-in-one = หน้าต่างด้านหน้าไม่ได้อยู่ในกลุ่ม
 # This group is not open any more.
@@ -2737,3 +2749,24 @@ picker.all = เลือกทั้งหมด (Ctrl+A)
 picker.none = ยกเลิกการเลือกทั้งหมด
 # Selected: {count}
 picker.selected = เลือกแล้ว: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace สร้างมาสำหรับ Windows 11 และไม่เคยทดลองบน Windows รุ่นนี้ บางส่วนอาจแสดงผิดหรือใช้งานไม่ได้
+# Got it
+tips.understood = เข้าใจแล้ว
+# Your first group
+tips.group.title = กลุ่มแรกของคุณ
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = ลากแท็บออกนอกแถบเพื่อนำหน้าต่างออกจากกลุ่ม
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = คลิกจุดสามจุดเพื่อดูคำสั่งหลัก หรือคลิกขวาที่แท็บเพื่อดูทั้งหมด
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = ดับเบิลคลิกพื้นที่ว่างของแถบเพื่อขยายเต็มหน้าจอ
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[other] = TabSpace จัดกลุ่มกลับคืน {n} กลุ่ม
+# It does so at each start, with the windows that are open.
+tips.restored.why = TabSpace ทำเช่นนี้ทุกครั้งที่เริ่ม โดยใช้หน้าต่างที่เปิดอยู่
+# To change this, open the settings, then Groups.
+tips.restored.settings = หากต้องการเปลี่ยน ให้เปิดการตั้งค่า แล้วเลือกกลุ่ม
+# Dissolve all
+tips.restored.undo = ยกเลิกทั้งหมด

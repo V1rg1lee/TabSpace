@@ -87,6 +87,10 @@ menu.group.open-in = Grupta aç
 menu.group.rename = Grubu yeniden adlandır…
 # Sort the tabs
 menu.group.sort = Sekmeleri sırala
+# Sort the tabs by application
+menu.group.sort-application = Sekmeleri uygulamaya göre sırala
+# Right-click a tab for everything else
+menu.group.more = Diğer her şey için bir sekmeye sağ tıklayın
 # Move the group to Space
 menu.group.to-space = Grubu alana taşı
 # Corners, edges and gestures…
@@ -515,6 +519,12 @@ command.groups.dissolve.title = Grubu dağıt
 command.groups.dissolve.about = Her sekme yeniden bağımsız bir pencereye dönüşür. Hiçbir pencere kapanmaz.
 # ungroup separate
 command.groups.dissolve.words = grubu çöz ayır
+# Dissolve all the groups
+command.groups.dissolve-all.title = Tüm grupları dağıt
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Yeni bir başlangıç: her pencere yeniden bağımsız olur ve sonraki başlatmada hiçbir grup geri gelmez. Hiçbir pencere kapanmaz.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = baştan başla sıfırla temizle tümünü ayır
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Son dağıtılan grubu geri yükle
 # Puts together again the windows that are still open.
@@ -1313,6 +1323,8 @@ groups.no-other-in-space = Bu alanda başka grup yok.
 groups.none = Grup yok.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = TabSpace başlatıldığından beri hiçbir grup dağıtılmadı.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = Yeni bir grupta her uygulamanın pencerelerini yan yana koy
 # The window in front is not in a group.
 groups.not-in-one = Ön plandaki pencere bir gruba ait değil.
 # This group is not open any more.
@@ -2774,3 +2786,25 @@ picker.all = Tümünü seç (Ctrl+A)
 picker.none = Tüm seçimleri kaldır
 # Selected: {count}
 picker.selected = Seçilen: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace, Windows 11 için yapıldı ve bu Windows sürümünde hiç denenmedi. Bazı bölümler yanlış görünebilir veya çalışmayabilir.
+# Got it
+tips.understood = Anladım
+# Your first group
+tips.group.title = İlk grubunuz
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Penceresini gruptan çıkarmak için bir sekmeyi çubuğun dışına sürükleyin.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Başlıca işlemler için üç noktaya tıklayın veya tümü için bir sekmeye sağ tıklayın.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Ekranı doldurmak için çubuğun boş bir yerine çift tıklayın.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace {n} grubu yeniden oluşturdu
+tips.restored.title[other] = TabSpace {n} grubu yeniden oluşturdu
+# It does so at each start, with the windows that are open.
+tips.restored.why = Bunu her başlatmada, açık olan pencerelerle yapar.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Değiştirmek için ayarları, ardından Gruplar bölümünü açın.
+# Dissolve all
+tips.restored.undo = Tümünü dağıt

@@ -12,6 +12,7 @@ pub mod identity;
 pub mod keyboard;
 pub mod screens;
 pub mod startup;
+pub mod system;
 pub mod taskbar;
 pub mod theme;
 pub mod window;

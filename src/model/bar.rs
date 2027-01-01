@@ -211,13 +211,9 @@ impl Edge {
     }
 }
 
-/// Places of the tabs in a bar: `count` tabs of equal, bounded width.
-pub fn tab_rects(count: usize, bar: Rect, dpi: u32) -> Vec<Rect> {
-    // The "+" button, then a handle always free to move the group.
-    let (pad, plus, grip) = (scale(6, dpi), scale(40, dpi), scale(48, dpi));
-    let free = bar.w() - 2 * pad - plus - grip;
-    let width = (free / count.max(1) as i32).clamp(scale(44, dpi), scale(240, dpi));
-    (0..count as i32).map(|i| Rect::new(bar.l + pad + i * width, bar.t, bar.l + pad + (i + 1) * width, bar.b)).collect()
+/// Width left to the button of the group. A short bar has none: a right click does the same.
+fn menu_room(bar: Rect, dpi: u32) -> i32 {
+    if bar.w() >= scale(360, dpi) { scale(36, dpi) } else { 0 }
 }
 
 /// Narrowest tab: its icon and some air.
@@ -251,6 +247,8 @@ pub struct BarLayout {
     /// Button that lists all the tabs, if some are not shown.
     pub more: Option<Rect>,
     pub plus: Rect,
+    /// Button of the main actions of the group, if there is room.
+    pub menu: Option<Rect>,
     pub caption: Vec<(Caption, Rect)>,
 }
 
@@ -261,6 +259,7 @@ impl BarLayout {
         self.name = self.name.map(place);
         self.more = self.more.map(place);
         self.plus = place(self.plus);
+        self.menu = self.menu.map(place);
         for (_, r) in &mut self.tabs {
             *r = place(*r);
         }
@@ -403,8 +402,9 @@ impl Contents {
         let start = bar.l + s(6);
         let name = self.name.map(|w| Rect::new(start, bar.t, start + w, bar.b));
         let left = name.map_or(bar.l, |n| n.r);
-        // The "+" button, then a handle always free to move the group: as in `tab_rects`.
-        let end = bar.r - s(6) - s(40) - s(48);
+        // The "+" button, then a handle always free to move the group.
+        let menu = menu_room(bar, dpi);
+        let end = bar.r - s(6) - s(40) - menu - s(48);
         // The pinned tabs stay in place while the others scroll, unless they would leave them no room.
         let taken = self.pinned as i32 * s(TAB_PINNED);
         let least = if self.count > self.pinned { s(TAB_ACTIVE) + s(36) } else { 0 };
@@ -424,7 +424,11 @@ impl Contents {
             };
             widths.iter().map(next).collect()
         };
-        let even = || tab_rects(count, Rect { l: left, ..bar }, dpi);
+        let even = || {
+            let free = end - left - s(6);
+            let width = (free / n).clamp(s(TAB_MIN), s(240));
+            place(&vec![width; count])
+        };
         let icons = self.size == BarSize::Icons;
         let (first, rest, more) = if icons && n * s(TAB_MIN) <= free {
             (0, place(&vec![s(TAB_MIN); count]), false)
@@ -463,6 +467,7 @@ impl Contents {
             fixed,
             more,
             plus: Rect::new(after, bar.t, after + s(40), bar.b),
+            menu: (menu > 0).then(|| Rect::new(after + s(40), bar.t, after + s(40) + menu, bar.b)),
         }
     }
 
@@ -490,6 +495,8 @@ impl Contents {
         let after = from + shown as i32 * row;
         let more = (shown < self.count).then(|| line(after, s(28)));
         let after = more.map_or(after, |m| m.b);
+        // Two buttons on one line, except in a column of icons.
+        let (last, middle, split) = (line(after, s(36)), (bar.l + bar.r) / 2, bar.w() >= s(88));
         BarLayout {
             caption: Vec::new(),
             reflected: None,
@@ -499,7 +506,8 @@ impl Contents {
             tabs,
             fixed,
             more,
-            plus: line(after, s(36)),
+            plus: if split { Rect { r: middle, ..last } } else { last },
+            menu: split.then_some(Rect { l: middle, ..last }),
         }
     }
 }
@@ -540,6 +548,7 @@ mod tests {
                                 .chain(l.name)
                                 .chain(l.more)
                                 .chain([l.plus])
+                                .chain(l.menu)
                                 .chain(l.caption[..i].iter().map(|a| a.1))
                             {
                                 assert!(p.r <= r.l || p.l >= r.r || p.b <= r.t || p.t >= r.b);
@@ -570,6 +579,7 @@ mod tests {
                 let b = content.layout_for(bar, dpi, Direction::Rtl);
                 let flip = |r| Direction::Rtl.place(bar, r);
                 assert_eq!((b.name, b.more, b.plus), (a.name.map(flip), a.more.map(flip), flip(a.plus)));
+                assert_eq!((b.menu, b.menu.is_some()), (a.menu.map(flip), width >= scale(360, dpi)));
                 assert_eq!((a.first, a.fixed), (b.first, b.fixed));
                 for &(i, r) in &a.tabs {
                     assert_eq!(b.tab(i), Some(flip(r)));
@@ -677,9 +687,14 @@ mod tests {
     }
 
     #[test]
-    fn few_tabs_keep_the_same_place_as_before() {
-        let bar = Rect::new(0, 0, 800, 36);
-        assert_eq!(rects(&plain(3, 0, 0, None).layout(bar, 96)), tab_rects(3, bar, 96));
+    fn few_tabs_share_the_room_left_by_the_buttons_and_the_handle() {
+        let l = plain(3, 0, 0, None).layout(Rect::new(0, 0, 800, 36), 96);
+        assert_eq!(rects(&l), [6, 227, 448].map(|x| Rect::new(x, 0, x + 221, 36)));
+        assert_eq!((l.plus, l.menu), (Rect::new(669, 0, 709, 36), Some(Rect::new(709, 0, 745, 36))));
+        // A short bar keeps its room for the tabs. A right click opens the same menu.
+        assert_eq!(plain(3, 0, 0, None).layout(Rect::new(0, 0, 340, 36), 96).menu, None);
+        let column = |w| Contents { vertical: true, ..plain(3, 0, 0, None) }.layout(Rect::new(0, 0, w, 600), 96);
+        assert_eq!((column(44).menu, column(200).menu), (None, Some(Rect::new(100, 114, 200, 150))));
     }
 
     #[test]

@@ -323,6 +323,9 @@ impl App {
         if let Some(h) = &self.hint {
             let _ = writeln!(s, "hint {}", h.text);
         }
+        if let Some(t) = &self.tip {
+            t.dump(&mut s);
+        }
         self.pointing.dump(&mut s);
         self.dump_rules(&mut s);
         self.launches.dump(&mut s);

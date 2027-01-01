@@ -87,6 +87,10 @@ menu.group.open-in = Открыть в группе
 menu.group.rename = Переименовать группу…
 # Sort the tabs
 menu.group.sort = Упорядочить вкладки
+# Sort the tabs by application
+menu.group.sort-application = Упорядочить вкладки по приложению
+# Right-click a tab for everything else
+menu.group.more = Всё остальное — по щелчку правой кнопкой на вкладке
 # Move the group to Space
 menu.group.to-space = Переместить группу в пространство
 # Corners, edges and gestures…
@@ -522,6 +526,12 @@ command.groups.dissolve.title = Распустить группу
 command.groups.dissolve.about = Каждая вкладка снова становится отдельным окном. Все окна остаются открытыми.
 # ungroup separate
 command.groups.dissolve.words = разгруппировать разделить
+# Dissolve all the groups
+command.groups.dissolve-all.title = Распустить все группы
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Начать заново: каждое окно снова станет отдельным, и при следующем запуске ни одна группа не вернётся. Все окна остаются открытыми.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = начать заново сброс очистить разгруппировать всё
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Восстановить последнюю распущенную группу
 # Puts together again the windows that are still open.
@@ -1333,6 +1343,8 @@ groups.no-other-in-space = В этом пространстве нет друг�
 groups.none = Нет групп.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = После запуска TabSpace ни одну группу ещё не распускали.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = В новой группе размещать окна каждого приложения рядом
 # The window in front is not in a group.
 groups.not-in-one = Активное окно не входит в группу.
 # This group is not open any more.
@@ -2811,3 +2823,26 @@ picker.all = Выбрать все (Ctrl+A)
 picker.none = Снять выделение
 # Selected: {count}
 picker.selected = Выбрано: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace создан для Windows 11 и никогда не проверялся в этой версии Windows. Что-то может выглядеть неправильно или не работать.
+# Got it
+tips.understood = Понятно
+# Your first group
+tips.group.title = Ваша первая группа
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Перетащите вкладку за пределы панели, чтобы убрать её окно из группы.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Нажмите на три точки для основных действий или щёлкните вкладку правой кнопкой, чтобы увидеть все.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Дважды щёлкните пустое место панели, чтобы заполнить экран.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace восстановил {n} группу
+tips.restored.title[few] = TabSpace восстановил {n} группы
+tips.restored.title[many] = TabSpace восстановил {n} групп
+# It does so at each start, with the windows that are open.
+tips.restored.why = Это происходит при каждом запуске с открытыми окнами.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Изменить это можно в параметрах, в разделе «Группы».
+# Dissolve all
+tips.restored.undo = Распустить все

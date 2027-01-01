@@ -87,6 +87,10 @@ menu.group.open-in = Openen in groep
 menu.group.rename = Groepsnaam wijzigen…
 # Sort the tabs
 menu.group.sort = Tabbladen sorteren
+# Sort the tabs by application
+menu.group.sort-application = Tabbladen sorteren op app
+# Right-click a tab for everything else
+menu.group.more = Klik met de rechtermuisknop op een tabblad voor al het andere
 # Move the group to Space
 menu.group.to-space = Groep verplaatsen naar Ruimte
 # Corners, edges and gestures…
@@ -515,6 +519,12 @@ command.groups.dissolve.title = Groep opheffen
 command.groups.dissolve.about = Elk tabblad wordt weer een zelfstandig venster. Alle vensters blijven open.
 # ungroup separate
 command.groups.dissolve.words = groepering opheffen scheiden
+# Dissolve all the groups
+command.groups.dissolve-all.title = Alle groepen opheffen
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Een nieuwe start: elk venster wordt weer zelfstandig en er komt geen groep terug bij de volgende start. Alle vensters blijven open.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = opnieuw beginnen herstellen wissen alles losmaken
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Laatst opgeheven groep herstellen
 # Puts together again the windows that are still open.
@@ -1313,6 +1323,8 @@ groups.no-other-in-space = Er is geen andere groep in deze Ruimte.
 groups.none = Er zijn geen groepen.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Sinds TabSpace is gestart, zijn er geen groepen opgeheven.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = In een nieuwe groep de vensters van elke app naast elkaar zetten
 # The window in front is not in a group.
 groups.not-in-one = Het venster op de voorgrond hoort niet bij een groep.
 # This group is not open any more.
@@ -2774,3 +2786,25 @@ picker.all = Alles selecteren (Ctrl+A)
 picker.none = Selectie opheffen
 # Selected: {count}
 picker.selected = Geselecteerd: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace is gemaakt voor Windows 11 en is nooit geprobeerd op deze versie van Windows. Sommige delen kunnen er verkeerd uitzien of niet werken.
+# Got it
+tips.understood = Begrepen
+# Your first group
+tips.group.title = Uw eerste groep
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Sleep een tabblad uit de balk om het venster uit de groep te halen.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Klik op de drie puntjes voor de belangrijkste acties, of klik met de rechtermuisknop op een tabblad voor alle acties.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Dubbelklik op een leeg deel van de balk om het scherm te vullen.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace heeft {n} groep hersteld
+tips.restored.title[other] = TabSpace heeft {n} groepen hersteld
+# It does so at each start, with the windows that are open.
+tips.restored.why = Dat gebeurt bij elke start, met de vensters die open zijn.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Wijzig dit in de instellingen, onder Groepen.
+# Dissolve all
+tips.restored.undo = Alles opheffen

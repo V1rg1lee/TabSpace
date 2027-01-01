@@ -87,6 +87,10 @@ menu.group.open-in = Otwórz w grupie
 menu.group.rename = Zmień nazwę grupy…
 # Sort the tabs
 menu.group.sort = Sortuj karty
+# Sort the tabs by application
+menu.group.sort-application = Sortuj karty według aplikacji
+# Right-click a tab for everything else
+menu.group.more = Kliknij kartę prawym przyciskiem, aby zobaczyć resztę
 # Move the group to Space
 menu.group.to-space = Przenieś grupę do przestrzeni
 # Corners, edges and gestures…
@@ -522,6 +526,12 @@ command.groups.dissolve.title = Rozwiąż grupę
 command.groups.dissolve.about = Każda karta znów staje się osobnym oknem. Żadne okno nie zostanie zamknięte.
 # ungroup separate
 command.groups.dissolve.words = rozgrupuj oddziel
+# Dissolve all the groups
+command.groups.dissolve-all.title = Rozwiąż wszystkie grupy
+# A fresh start: every window becomes independent again, and no group comes back at the next start. Nothing is closed.
+command.groups.dissolve-all.about = Nowy początek: każde okno znów jest osobne, a przy następnym uruchomieniu nie wróci żadna grupa. Żadne okno nie zostanie zamknięte.
+# start fresh reset clear ungroup everything
+command.groups.dissolve-all.words = nowy początek resetuj wyczyść rozdziel wszystko
 # Restore the last dissolved group
 command.groups.restore-dissolved.title = Przywróć ostatnio rozwiązaną grupę
 # Puts together again the windows that are still open.
@@ -1333,6 +1343,8 @@ groups.no-other-in-space = W tej przestrzeni nie ma innej grupy.
 groups.none = Brak grup.
 # No group was dissolved since TabSpace started.
 groups.none-dissolved = Od uruchomienia TabSpace nie rozwiązano żadnej grupy.
+# In a new group, put the windows of each application side by side
+groups.side-by-side = W nowej grupie umieszczaj okna każdej aplikacji obok siebie
 # The window in front is not in a group.
 groups.not-in-one = Aktywne okno nie należy do grupy.
 # This group is not open any more.
@@ -2811,3 +2823,26 @@ picker.all = Zaznacz wszystko (Ctrl+A)
 picker.none = Odznacz wszystko
 # Selected: {count}
 picker.selected = Zaznaczono: {count}
+# TabSpace is made for Windows 11 and was never tried on this version of Windows. Some parts may look wrong or not work.
+tips.windows = TabSpace powstał dla systemu Windows 11 i nigdy nie był wypróbowany w tej wersji Windows. Niektóre elementy mogą źle wyglądać lub nie działać.
+# Got it
+tips.understood = Rozumiem
+# Your first group
+tips.group.title = Twoja pierwsza grupa
+# Drag a tab out of the bar to take its window out of the group.
+tips.group.detach = Przeciągnij kartę poza pasek, aby wyjąć jej okno z grupy.
+# Click the three dots for the main actions, or right-click a tab for all of them.
+tips.group.menu = Kliknij trzy kropki, aby zobaczyć główne działania, albo kartę prawym przyciskiem, aby zobaczyć wszystkie.
+# Double-click an empty part of the bar to fill the screen.
+tips.group.maximize = Kliknij dwukrotnie puste miejsce na pasku, aby wypełnić ekran.
+# TabSpace put {n} group back together
+# TabSpace put {n} groups back together
+tips.restored.title[one] = TabSpace odtworzył {n} grupę
+tips.restored.title[few] = TabSpace odtworzył {n} grupy
+tips.restored.title[many] = TabSpace odtworzył {n} grup
+# It does so at each start, with the windows that are open.
+tips.restored.why = Robi to przy każdym uruchomieniu z otwartymi oknami.
+# To change this, open the settings, then Groups.
+tips.restored.settings = Aby to zmienić, otwórz ustawienia, a potem Grupy.
+# Dissolve all
+tips.restored.undo = Rozwiąż wszystkie
