@@ -9,14 +9,15 @@ use crate::model::text;
 use crate::platform::icon::Icon;
 use crate::platform::window::{Win, wide};
 use std::cell::Cell;
+use std::sync::OnceLock;
 use std::{mem, ptr, slice};
 use windows_sys::Win32::Foundation::{POINT, RECT, SIZE};
 use windows_sys::Win32::Graphics::Gdi::{
     AC_SRC_ALPHA, AC_SRC_OVER, ANTIALIASED_QUALITY, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION, BitBlt,
     CreateCompatibleDC, CreateDIBSection, CreateFontW, DIB_RGB_COLORS, DT_CALCRECT, DT_CENTER, DT_END_ELLIPSIS,
     DT_LEFT, DT_NOPREFIX, DT_RIGHT, DT_RTLREADING, DT_SINGLELINE, DT_VCENTER, DeleteDC, DeleteObject, DrawTextW,
-    FW_BOLD, FW_NORMAL, FW_SEMIBOLD, GdiFlush, GetDC, HBITMAP, HDC, HFONT, HGDIOBJ, ReleaseDC, SRCCOPY, SelectObject,
-    SetBkMode, SetTextColor, TRANSPARENT,
+    FW_BOLD, FW_NORMAL, FW_SEMIBOLD, GdiFlush, GetDC, GetTextFaceW, HBITMAP, HDC, HFONT, HGDIOBJ, ReleaseDC, SRCCOPY,
+    SelectObject, SetBkMode, SetTextColor, TRANSPARENT,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{DI_NORMAL, DrawIconEx, ULW_ALPHA, UpdateLayeredWindow};
 
@@ -31,6 +32,51 @@ pub enum Face {
     Symbol,
     /// Titles of Mission Control.
     Title,
+}
+
+impl Face {
+    /// The font of Windows 11, and its ancestor: on Windows 10, signs would otherwise be empty boxes.
+    const fn families(self) -> (&'static str, &'static str) {
+        match self {
+            Self::Text | Self::Strong => ("Segoe UI Variable Text", "Segoe UI"),
+            Self::Symbol => ("Segoe Fluent Icons", "Segoe MDL2 Assets"),
+            Self::Title => ("Segoe UI Variable Display", "Segoe UI"),
+        }
+    }
+    fn family(self) -> &'static str {
+        static FOUND: [OnceLock<&str>; 4] = [const { OnceLock::new() }; 4];
+        FOUND[self as usize].get_or_init(|| {
+            let (name, ancestor) = self.families();
+            if installed(name) { name } else { ancestor }
+        })
+    }
+}
+
+/// True if Windows has this font, instead of giving another one in its place.
+fn installed(name: &str) -> bool {
+    with_font(name, |dc| {
+        let mut got = [0u16; 64];
+        // SAFETY: the length is that of the buffer.
+        let n = unsafe { GetTextFaceW(dc, got.len() as i32, got.as_mut_ptr()) };
+        let got = String::from_utf16_lossy(&got[..n.max(0) as usize]);
+        got.trim_end_matches('\0').eq_ignore_ascii_case(name)
+    })
+}
+
+/// Lends a context where this font is selected.
+fn with_font<T>(name: &str, work: impl FnOnce(HDC) -> T) -> T {
+    let name = wide(name);
+    // SAFETY: the name is zero-terminated and alive during the call; the font and the context are freed once, here.
+    unsafe {
+        let dc = CreateCompatibleDC(ptr::null_mut());
+        let font = CreateFontW(-16, 0, 0, 0, FW_NORMAL as i32, 0, 0, 0, 1, 0, 0, 0, 0, name.as_ptr());
+        let old = SelectObject(dc, font);
+        let result = work(dc);
+        SelectObject(dc, old);
+        DeleteObject(font);
+        DeleteDC(dc);
+        result
+    }
 }
 
 /// Exact-sized premultiplied DIB borrowed by a native menu until it closes.
@@ -306,12 +352,13 @@ impl Canvas {
         let script = Script::of(text::code());
         let kept = &self.fonts[script as usize][face as usize];
         if kept.get().is_null() {
-            let (name, px, weight) = match face {
-                Face::Text => ("Segoe UI Variable Text", 12, FW_NORMAL),
-                Face::Strong => ("Segoe UI Variable Text", 12, FW_SEMIBOLD),
-                Face::Symbol => ("Segoe Fluent Icons", 10, FW_NORMAL),
-                Face::Title => ("Segoe UI Variable Display", 18, FW_SEMIBOLD),
+            let (px, weight) = match face {
+                Face::Text => (12, FW_NORMAL),
+                Face::Strong => (12, FW_SEMIBOLD),
+                Face::Symbol => (10, FW_NORMAL),
+                Face::Title => (18, FW_SEMIBOLD),
             };
+            let name = face.family();
             let name = match script {
                 Script::Simplified if face != Face::Symbol => "Microsoft YaHei UI",
                 Script::Traditional if face != Face::Symbol => "Microsoft JhengHei UI",
@@ -448,6 +495,56 @@ pub fn mix(under: u32, over: u32, a: u32) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Every sign that the program draws, read in its source.
+    fn signs() -> Vec<u16> {
+        fn read(folder: &std::path::Path, out: &mut Vec<u16>) {
+            for e in std::fs::read_dir(folder).unwrap().flatten() {
+                let path = e.path();
+                if path.is_dir() {
+                    read(&path, out);
+                } else if path.extension().is_some_and(|x| x == "rs") {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    let codes = text.split("\\u{").skip(1).filter_map(|t| t.split_once('}'));
+                    out.extend(
+                        codes
+                            .filter_map(|c| u16::from_str_radix(c.0, 16).ok())
+                            .filter(|c| (0xe000..0xf900).contains(c)),
+                    );
+                }
+            }
+        }
+        let mut all = Vec::new();
+        read(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut all);
+        all.sort_unstable();
+        all.dedup();
+        all
+    }
+
+    #[test]
+    fn no_sign_is_an_empty_box_on_windows_10() {
+        use windows_sys::Win32::Graphics::Gdi::{GGI_MARK_NONEXISTING_GLYPHS, GetGlyphIndicesW};
+        let signs = signs();
+        assert!(signs.len() > 40, "{}", signs.len());
+        let (new, old) = Face::Symbol.families();
+        for name in [new, old].into_iter().filter(|n| installed(n)) {
+            let mut found = vec![0u16; signs.len()];
+            // SAFETY: both buffers have the length that is given.
+            with_font(name, |dc| unsafe {
+                GetGlyphIndicesW(
+                    dc,
+                    signs.as_ptr(),
+                    signs.len() as i32,
+                    found.as_mut_ptr(),
+                    GGI_MARK_NONEXISTING_GLYPHS,
+                )
+            });
+            let missing: Vec<String> =
+                signs.iter().zip(&found).filter(|f| *f.1 == 0xffff).map(|f| format!("{:x}", f.0)).collect();
+            assert!(missing.is_empty(), "not in {name}: {missing:?}");
+        }
+        assert!(!installed("No font has this name"));
+    }
 
     #[test]
     fn a_resized_image_is_drawn_like_a_new_one() {
