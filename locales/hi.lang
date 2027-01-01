@@ -1325,6 +1325,10 @@ groups.none = कोई समूह नहीं है।
 groups.none-dissolved = TabSpace शुरू होने के बाद से कोई समूह भंग नहीं हुआ है।
 # In a new group, put the windows of each application side by side
 groups.side-by-side = नए समूह में हर ऐप की विंडो साथ-साथ रखें
+# Keep a single shadow around a group
+groups.one-shadow = समूह के चारों ओर केवल एक छाया रखें
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = जो टैब दिख नहीं रहे, वे स्क्रीन के बाहर रहते हैं। उस दौरान टास्कबार से बंद किया गया ऐप अगली बार वहीं खुल सकता है।
 # The window in front is not in a group.
 groups.not-in-one = सबसे आगे वाली विंडो किसी समूह में नहीं है।
 # This group is not open any more.

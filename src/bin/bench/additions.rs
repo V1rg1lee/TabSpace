@@ -11,6 +11,7 @@ use tabspace::model::{
     zones::Layout,
 };
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{VK_ESCAPE, VK_F, VK_RETURN};
+use windows_sys::Win32::UI::WindowsAndMessaging::{PostMessageW, WM_APP, WM_ENDSESSION, WM_QUERYENDSESSION};
 
 fn saved() -> Option<Settings> {
     Some(Settings::parse(&fs::read_to_string(state_dir().join("settings.txt")).ok()?))
@@ -440,4 +441,207 @@ pub fn tips() -> Check {
     ensure!(until(|| groups().is_empty()), "the group is still there");
     ensure!(a.win.visible() && b.win.visible(), "a window was lost");
     Ok(())
+}
+
+/// Runs `check` with the option of a single shadow.
+fn with_one_shadow(check: fn() -> Check) -> Check {
+    // SAFETY: only one thread of the bench reads the environment; read by this bench and the next TabSpace.
+    unsafe { env::set_var("BENCH_ONE_SHADOW", "1") };
+    let r = check();
+    // SAFETY: idem.
+    unsafe { env::remove_var("BENCH_ONE_SHADOW") };
+    r
+}
+
+/// The shown tab is the only one on the screens, whichever way it was chosen, and each window comes back.
+pub fn one_shadow() -> Check {
+    with_one_shadow(|| {
+        let s = trio()?;
+        let all = [s.a.win, s.b.win, s.c.win];
+        for i in [1, 2, 0, 2, 1, 0] {
+            let (x, y) = one()?.tab_point(i)?;
+            click(x, y);
+            ensure!(until(|| win::foreground() == all[i]), "tab {i} not activated ({})", front());
+            let g = steady()?;
+            ensure!(g.active == Some(all[i]), "tab {i} is not the active one: {g:?}");
+        }
+        // As the taskbar or Alt+Tab do: TabSpace learns it afterwards.
+        for w in [s.b.win, s.c.win, s.a.win] {
+            keys(&[VK_MENU]);
+            keys(&[VK_MENU]);
+            w.activate();
+            ensure!(until(|| win::foreground() == w), "window not activated ({})", front());
+            let g = steady()?;
+            ensure!(g.active == Some(w), "the group did not follow: {g:?}");
+        }
+        // Moved and resized by its border, the group takes those that wait with it.
+        let before = one()?.frame;
+        let side = (before.r - 1, (before.t + before.b) / 2);
+        drag(side, (side.0 + 80, side.1), 16);
+        let after = steady()?.frame;
+        ensure!(after.w() > before.w() && after.h() == before.h(), "not resized: {before:?} {after:?}");
+        // Maximized, no shadow shows: all are behind the active one.
+        asks(&["command", "run", "windows.toggle-maximized"])?;
+        ensure!(until(|| one().is_ok_and(|g| g.max)), "not maximized");
+        steady()?;
+        asks(&["command", "run", "windows.toggle-maximized"])?;
+        ensure!(until(|| one().is_ok_and(|g| !g.max)), "still maximized");
+        ensure!(steady()?.frame.close_to(after, 1), "another frame: {:?}", one()?.frame);
+        // Minimized and restored: nobody is left outside.
+        asks(&["command", "run", "windows.minimize-group"])?;
+        ensure!(until(|| all.iter().all(|w| w.minimized())), "not minimized");
+        pause(500);
+        let places: Vec<Rect> = all.iter().filter_map(|w| w.snapshot()).map(|e| e.normal).collect();
+        ensure!(places.len() == 3 && places.iter().all(|&r| Monitor::shows(r)), "minimized outside: {places:?}");
+        s.a.win.show_async(SW_RESTORE);
+        ensure!(until(|| one().is_ok_and(|g| !g.min)), "not restored");
+        steady()?;
+        // Taken out while it waits, and the option turned off.
+        order(&format!("detach {}", s.c.win.0));
+        ensure!(until(|| s.c.win.visible_rect().is_some_and(Monitor::shows)), "the detached window stayed outside");
+        let back = || s.b.win.visible_rect() == s.a.win.visible_rect();
+        ensure!(!back(), "two windows on screen before the change");
+        order("set one-shadow no");
+        ensure!(until(back), "the option is off, and the tab is still outside: {:?}", s.b.win.visible_rect());
+        order("set one-shadow yes");
+        ensure!(until(|| !s.b.win.visible_rect().is_some_and(Monitor::shows)), "the option does nothing");
+        order(&format!("dissolve {}", s.a.win.0));
+        ensure!(until(|| all.iter().all(|w| w.visible_rect().is_some_and(Monitor::shows))), "a window stayed outside");
+        Ok(())
+    })
+}
+
+/// A tab closed by TabSpace, and the end of the session: the applications find their windows on the screen.
+pub fn one_shadow_ends() -> Check {
+    with_one_shadow(|| {
+        let a = TestWindow::new("Alpha", (150, 220, 800, 520), &[]);
+        let b = TestWindow::new("Beta", (420, 300, 620, 420), &["says-where"]);
+        let c = TestWindow::new("Gamma", (90, 330, 700, 460), &[]);
+        let _app = Instance::start();
+        order(&format!("group {} {} {}", a.win.0, b.win.0, c.win.0));
+        let (x, y) = steady()?.tab_point(0)?;
+        click(x, y);
+        ensure!(until(|| win::foreground() == a.win), "Alpha not activated ({})", front());
+        let g = steady()?;
+        ensure!(!b.win.visible_rect().is_some_and(Monitor::shows), "Beta does not wait outside");
+        let (x, y) = g.tab_point(1)?;
+        move_to(x, y);
+        only_ours(g.bar.ok_or("no bar")?, "a click of the wheel");
+        button(MOUSEEVENTF_MIDDLEDOWN);
+        button(MOUSEEVENTF_MIDDLEUP);
+        ensure!(until(|| !b.win.exists()), "Beta did not close");
+        let said = b.heard();
+        let place =
+            said.iter().find_map(|l| l.strip_prefix("closed at ")).ok_or_else(|| format!("nothing: {said:?}"))?;
+        let v: Vec<i32> = place.split(' ').filter_map(|v| v.parse().ok()).collect();
+        ensure!(Monitor::shows(Rect::new(v[0], v[1], v[2], v[3])), "closed outside the screens, at {place}");
+        steady()?;
+        reliability::tell(WM_QUERYENDSESSION, 0);
+        ensure!(
+            until(|| c.win.visible_rect() == a.win.visible_rect()),
+            "Gamma waits outside: {:?}",
+            c.win.visible_rect()
+        );
+        reliability::tell(WM_ENDSESSION, 0);
+        ensure!(until(|| !c.win.visible_rect().is_some_and(Monitor::shows)), "the end was cancelled, nothing changed");
+        steady()?;
+        // Frozen while it waits: its group goes on, and it comes back once it answers.
+        // SAFETY: message without pointer to one of our test windows.
+        unsafe { PostMessageW(c.win.hwnd(), WM_APP + 7, 2500, 0) };
+        pause(200);
+        order(&format!("dissolve {}", a.win.0));
+        ensure!(until(|| groups().is_empty()), "the group is still there");
+        pause(2600);
+        ensure!(until(|| c.win.visible_rect().is_some_and(Monitor::shows)), "the frozen window stayed outside");
+        Ok(())
+    })
+}
+
+/// Killed at rest, with windows outside the screens: the guardian brings them back, or the next start does.
+pub fn one_shadow_crash() -> Check {
+    with_one_shadow(|| {
+        for guardian in [true, false] {
+            if !guardian {
+                // SAFETY: as in `double_crash_recovers`.
+                unsafe { env::set_var("TABSPACE_FAULT", "no-guardian") };
+            }
+            let s = trio();
+            // SAFETY: idem.
+            unsafe { env::remove_var("TABSPACE_FAULT") };
+            let mut s = s?;
+            let out = [&s.b, &s.c].iter().filter(|w| !w.win.visible_rect().is_some_and(Monitor::shows)).count();
+            ensure!(out == 2, "{out} windows outside instead of 2");
+            s.app.0.kill().map_err(|e| e.to_string())?;
+            let t = Instant::now();
+            if !guardian {
+                pause(500);
+                s.app = Instance::start();
+            }
+            let back = || [&s.a, &s.b, &s.c].iter().all(|g| g.win.rect() == Some(g.start));
+            ensure!(until(back), "guardian {guardian}: Beta at {:?} instead of {:?}", s.b.win.rect(), s.b.start);
+            if guardian {
+                println!("    guardian: windows returned in {} ms", t.elapsed().as_millis());
+                ensure!(until(|| !journal_path().exists()), "journal not removed");
+            }
+        }
+        Ok(())
+    })
+}
+
+/// Shadow and time to show a tab, without the option then with it.
+pub fn one_shadow_measure() -> Check {
+    /// Shade of the group, and of its active window before the others were open.
+    fn run() -> Result<(i32, i32), String> {
+        let back = TestWindow::new("Backdrop", (60, 60, 1100, 800), &[]);
+        let sheet = |i: i32| TestWindow::new(&format!("Sheet {i}"), (260, 240, 640, 360), &[]);
+        let first = sheet(0);
+        let front = || until(|| win::foreground() == first.win);
+        let inside = first.win.visible_rect().ok_or("no window")?;
+        only_ours(first.win, "a click");
+        click((inside.l + inside.r) / 2, (inside.t + inside.b) / 2);
+        ensure!(front(), "the lone window is not active");
+        pause(500);
+        let alone: i32 = shade(inside, back.win)?.iter().sum();
+        let others: Vec<TestWindow> = (1..10).map(sheet).collect();
+        let _app = Instance::start();
+        let list: Vec<String> = [&first].into_iter().chain(&others).map(|w| w.win.0.to_string()).collect();
+        order(&format!("group {}", list.join(" ")));
+        let (x, y) = steady()?.tab_point(0)?;
+        click(x, y);
+        ensure!(front(), "the first tab is not active");
+        steady()?;
+        pause(500);
+        let sum: i32 = shade(steady()?.frame, back.win)?.iter().sum();
+        let mut ms = Vec::new();
+        for i in 0..24 {
+            let g = steady()?;
+            let at = [1, 2, 0][i % 3];
+            let want = g.tabs[at].0;
+            let (x, y) = g.tab_point(at)?;
+            move_to(x, y);
+            pause(60);
+            only_ours(g.bar.ok_or("no bar")?, "a click");
+            let t = Instant::now();
+            press(x, y);
+            let there = || win::foreground() == want && want.visible_rect().is_some_and(|r| r.close_to(g.frame, 1));
+            while !there() && t.elapsed().as_millis() < 1000 {
+                std::hint::spin_loop();
+            }
+            ms.push(t.elapsed().as_secs_f64() * 1000.0);
+            button(MOUSEEVENTF_LEFTUP);
+        }
+        ms.sort_by(f64::total_cmp);
+        let how = if single_shadow() { "one shadow" } else { "usual" };
+        println!(
+            "    {how}: shade {sum}, {alone} for one window; click to window in place: median {:.1} ms, max {:.1} ms",
+            ms[12], ms[23]
+        );
+        Ok((sum, alone))
+    }
+    run()?;
+    with_one_shadow(|| {
+        let (sum, alone) = run()?;
+        ensure!(sum * 10 <= alone * 11, "the shadows still add up: {sum} against {alone}");
+        Ok(())
+    })
 }

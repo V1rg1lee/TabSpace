@@ -890,6 +890,9 @@ impl App {
         if keys(&self.settings) != keys(&before) {
             self.bind_keys();
         }
+        if self.settings.one_shadow != before.one_shadow {
+            self.shadows_changed();
+        }
         if self.settings.alt_tab != before.alt_tab {
             self.mind_alt_tab();
         }

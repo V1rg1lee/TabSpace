@@ -1305,6 +1305,10 @@ groups.none = グループがありません。
 groups.none-dissolved = TabSpace の起動後に解除したグループはありません。
 # In a new group, put the windows of each application side by side
 groups.side-by-side = 新しいグループでは、同じアプリのウィンドウを隣り合わせに並べる
+# Keep a single shadow around a group
+groups.one-shadow = グループの影を 1 つだけにする
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = 表示していないタブは画面の外で待機します。待機中にタスク バーから閉じたアプリは、次回そこに開くことがあります。
 # The window in front is not in a group.
 groups.not-in-one = 最前面のウィンドウはグループに属していません。
 # This group is not open any more.

@@ -10,7 +10,8 @@
   dissolve them.
 - Use the icon font of Windows 10 when the one of Windows 11 is missing, and say once that this version of Windows was
   never tried. **Not verified on Windows 10** (#38).
-- Measured, not corrected: the shadows of the windows of a group [add up](docs/BENCHMARKS.md#shadow-of-a-group) (#38).
+- The shadows of the windows of a group [add up](docs/BENCHMARKS.md#shadow-of-a-group). Settings > Groups can keep a
+  single one (off by default): the tabs that are not shown then wait outside the screens (#38).
 
 ## 0.6.1-alpha.3 (31 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.3))
 

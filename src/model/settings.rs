@@ -183,6 +183,8 @@ pub struct Settings {
     pub maximize_new: bool,
     /// In a new group, the windows of an application stand side by side.
     pub sort_new: bool,
+    /// The tabs that are not shown wait outside the screens: Windows draws one shadow per window, and they add up.
+    pub one_shadow: bool,
     tips: Vec<Tip>,
     pub layouts: Vec<super::zones::Layout>,
     pub regroup: Regroup,
@@ -250,6 +252,7 @@ impl Default for Settings {
             native_snap: true,
             maximize_new: false,
             sort_new: true,
+            one_shadow: false,
             tips: Vec::new(),
             layouts: Vec::new(),
             regroup: Regroup::default(),
@@ -406,6 +409,7 @@ impl Settings {
                 }
                 "new-group-size" => read(&GROUP_SIZES, word, &mut s.maximize_new),
                 "new-group-order" => read(&GROUP_ORDERS, word, &mut s.sort_new),
+                "one-shadow" => read(&SWITCH, word, &mut s.one_shadow),
                 "tips-seen" => word.split_whitespace().filter(|w| *w != "none").fold(true, |ok, w| {
                     let tip = named(&TIPS, w);
                     tip.into_iter().for_each(|t| s.see(t));
@@ -503,6 +507,7 @@ impl Settings {
              group-close-button = {}\n\
              # new-group-size: original, maximized\nnew-group-size = {}\n\
              # new-group-order: application (its windows side by side), chosen (as they were picked)\nnew-group-order = {}\n\
+             # one-shadow: the tabs that are not shown wait outside the screens\none-shadow = {}\n\
              # tips-seen, not to be said again: windows group restored, or none\ntips-seen = {}\n\
              # snap-picker on maximize hover: windows, tabspace\nsnap-picker = {}\n\
              # regroup at startup: applications, same-windows, no\nregroup = {}\n\
@@ -550,6 +555,7 @@ impl Settings {
             name(&SWITCH, &self.group_close),
             name(&GROUP_SIZES, &self.maximize_new),
             name(&GROUP_ORDERS, &self.sort_new),
+            name(&SWITCH, &self.one_shadow),
             self.tips_seen(),
             name(&SNAP_PICKERS, &self.native_snap),
             name(&REGROUPS, &self.regroup),
@@ -815,7 +821,8 @@ mod tests {
         let old = Settings::parse("theme = dark\n");
         assert!(old.sort_new, "side by side unless the user says otherwise");
         assert!(![Tip::Windows, Tip::Group, Tip::Restored].iter().any(|&t| old.has_seen(t)));
-        let mut s = Settings { sort_new: false, ..Settings::default() };
+        assert!(!old.one_shadow, "asked for, never chosen for the user");
+        let mut s = Settings { sort_new: false, one_shadow: true, ..Settings::default() };
         s.see(Tip::Restored);
         s.see(Tip::Restored);
         s.see(Tip::Group);

@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
 # Uživatelská příručka
 
 Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek doporučujeme [Rychlý start](QUICKSTART.md). Při potížích přejděte na stránku [Obnovení](RECOVERY.md).
@@ -117,6 +117,7 @@ Klikněte na ikonu pravým tlačítkem nebo upravte soubor `state\settings.txt`,
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

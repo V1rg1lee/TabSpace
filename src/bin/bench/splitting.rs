@@ -61,7 +61,11 @@ fn well_laid(g: &GroupView) -> Check {
     }
     for &(w, r) in g.tabs.iter().filter(|t| !shown.contains(&t.0)) {
         ensure!(shown.iter().all(|&s| in_front(s, w)), "a hidden tab covers a visible one: {g:?}");
-        ensure!(g.frame.covers(r) || r.close_to(g.frame, 1), "a hidden tab shows around the group: {r:?} {g:?}");
+        let out = single_shadow() && !g.max && !Monitor::shows(r);
+        ensure!(
+            if single_shadow() && !g.max { out } else { g.frame.covers(r) || r.close_to(g.frame, 1) },
+            "a hidden tab shows around the group: {r:?} {g:?}"
+        );
     }
     let r = bar.rect().unwrap_or_default();
     ensure!(g.shown && bar.visible() && r.covers(g.strip()), "bar {r:?} for a frame {:?}", g.frame);

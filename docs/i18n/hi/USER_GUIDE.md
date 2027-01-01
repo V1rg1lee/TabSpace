@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
 # उपयोगकर्ता गाइड
 
 माउस, कीबोर्ड और सेटिंग्स से जो कुछ किया जा सकता है, सब यहाँ है। शुरुआत के लिए: [झटपट शुरुआत](QUICKSTART.md)। कुछ गड़बड़ हो तो: [रिकवरी](RECOVERY.md)।
@@ -124,6 +124,7 @@ TabSpace आपके कहने पर ही डेस्कटॉप बन
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

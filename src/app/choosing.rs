@@ -267,7 +267,7 @@ impl App {
     pub(super) fn close_now(&mut self) {
         let mut asked = mem::take(&mut self.to_close);
         // One that already waits for an answer would only be asked twice.
-        asked.retain(|&w| w.enabled() && self.reg.close(w, Asked::Together));
+        asked.retain(|&w| w.enabled() && self.close_window(w, Asked::Together));
         self.unselect();
         if !asked.is_empty() {
             self.to_close = asked;

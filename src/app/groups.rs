@@ -532,6 +532,7 @@ impl App {
             // Those that waited off-screen must come back, even if their move away is still in their queue.
             // The active one stays on top: it has the keyboard already, so nothing would raise it again.
             w.place(frame, if w == active { ZOrder::Keep } else { ZOrder::Below(floor) });
+            self.reg.set_home(w, None);
         }
         self.level(d);
         if active.zoomed() && !quiet {
@@ -594,12 +595,17 @@ impl App {
         let away = |o: Win| lead.is_some_and(|lead| lead != o);
         if away(w) && alive {
             w.place(frame, ZOrder::Keep);
+            self.reg.set_home(w, None);
+        } else if alive {
+            self.reg.bring_home(w);
         }
         let others: Vec<Win> = self.groups[g].tabs.items().iter().copied().filter(|&o| o != w).collect();
         if let [] | [_] = others.as_slice() {
             for &o in &others {
                 if away(o) {
                     o.place(frame, ZOrder::Keep);
+                } else {
+                    self.reg.bring_home(o);
                 }
                 self.release(o);
             }

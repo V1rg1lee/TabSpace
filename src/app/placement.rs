@@ -169,10 +169,13 @@ impl App {
         }
         self.fit_active(g);
         let (gr, slot) = (&self.groups[g], self.groups[g].slot(w));
+        let out = gr.parked.is_some_and(|lead| lead != w) || self.reg.waits_out(w);
         if gr.minimized || w.minimized() {
+            self.reg.bring_home(w);
             w.unminimize();
-        } else if gr.parked.is_some_and(|lead| lead != w) || !self.reg.rigid(w) && w.visible_rect() != Some(slot) {
-            w.place(slot, ZOrder::Keep);
+        } else if out || !self.reg.rigid(w) && w.visible_rect() != Some(slot) {
+            w.place(self.reg.sized(w, slot), ZOrder::Keep);
+            self.reg.set_home(w, None);
         }
         // Another tab than the chosen ones: they were chosen for nothing.
         if !self.selected.contains(w) {
@@ -339,6 +342,18 @@ impl App {
         gr.parked == Some(lead) && (gr.interactive || gr.landing.is_some() || lead.hung())
     }
 
+    /// The option of a single shadow was changed, or Windows is about to stop: the tabs leave the screens or come back.
+    pub(super) fn shadows_changed(&mut self) {
+        if self.ending || !self.settings.one_shadow {
+            self.reg.bring_all_home();
+        }
+        if !self.ending {
+            for g in 0..self.groups.len() {
+                self.arm(g, Timer::Verify, SETTLE_MS);
+            }
+        }
+    }
+
     /// Puts all the windows of the group on its frame, under the bar.
     pub(super) fn align(&mut self, g: usize) {
         if self.groups[g].away {
@@ -359,11 +374,14 @@ impl App {
         }
         let lead = gr.parked.take();
         gr.watch = None;
+        // Those that wait outside the screens leave only behind an active tab already in its place: nobody sees a hole.
+        let covered = active.visible_rect().is_some_and(|v| v.close_to(gr.slot(active), 1)) && !active.minimized();
         let (gr, returning) = (&self.groups[g], self.groups[g].returning);
         for &w in gr.tabs.items() {
             // The request to leave may still be waiting in the application's queue: its present position
             // proves nothing. The request to come back is queued behind it, even if it does not respond.
-            let away = returning || lead.is_some_and(|lead| lead != w);
+            let (rests, waits) = (self.rests_out(g, w), self.reg.waits_out(w));
+            let away = returning || lead.is_some_and(|lead| lead != w) || waits && !rests;
             if w.hung() && !away {
                 continue;
             }
@@ -378,13 +396,15 @@ impl App {
                 self.reg.unzoom(w);
                 continue;
             }
-            let slot = self.place_for(g, w);
-            let target = if self.reg.rigid(w) {
-                let Some(v) = w.visible_rect() else { continue };
-                Rect::new(slot.l, slot.t, slot.l + v.w(), slot.t + v.h())
-            } else {
-                slot
-            };
+            if rests && !waits && !covered && !away {
+                continue;
+            }
+            let slot = self.resting_place(g, w);
+            self.reg.set_home(w, rests.then(|| self.reg.sized(w, self.place_for(g, w))));
+            if self.reg.rigid(w) && w.visible_rect().is_none() {
+                continue;
+            }
+            let target = self.reg.sized(w, slot);
             if away || w.visible_rect() != Some(target) {
                 w.place(target, if gr.shows(w) { ZOrder::Keep } else { ZOrder::Below(gr.floor()) });
             }
@@ -399,6 +419,9 @@ impl App {
             return;
         }
         let Some(v) = active.visible_rect() else { return };
+        if self.comes_back(g, v) {
+            return;
+        }
         let full = active.fullscreen();
         if full != self.groups[g].fullscreen {
             self.groups[g].fullscreen = full;
@@ -463,10 +486,13 @@ impl App {
                     self.arm(g, Timer::Follow, FOLLOW_MS);
                 }
             } else {
-                let gr = &self.groups[g];
-                for &w in gr.tabs.items() {
+                for w in self.groups[g].tabs.items().to_vec() {
                     if w != active && !w.hung() && !self.reg.rigid(w) {
-                        w.place(self.place_for(g, w), if gr.shows(w) { ZOrder::Keep } else { ZOrder::Below(floor) });
+                        let z = if self.groups[g].shows(w) { ZOrder::Keep } else { ZOrder::Below(floor) };
+                        w.place(self.resting_place(g, w), z);
+                        if self.reg.waits_out(w) {
+                            self.reg.set_home(w, Some(self.place_for(g, w)));
+                        }
                         self.stats.moves.requests += 1;
                     }
                 }
@@ -479,6 +505,29 @@ impl App {
         if !self.groups[g].interactive && !self.groups[g].settling {
             self.arm(g, Timer::Settle, SETTLE_MS);
         }
+    }
+
+    /// Asks a window to close, once it is back if it waits outside the screens. True if it is asked, or will be.
+    pub(super) fn close_window(&mut self, w: Win, who: Asked) -> bool {
+        let asked = self.reg.close(w, who);
+        self.close_returned();
+        asked
+    }
+
+    /// Asks those that are back on a screen to close, and looks again soon if others are on their way.
+    fn close_returned(&mut self) {
+        if self.reg.close_returned() {
+            self.arm_shared(Shared::Closing, RETURN_MS);
+        }
+    }
+
+    /// True if the active window, at `v`, is still outside the screens where it waited: the group does not go there.
+    fn comes_back(&mut self, g: usize, v: Rect) -> bool {
+        let out = self.settings.one_shadow && self.drag.is_none() && !self.groups[g].interactive && !Monitor::shows(v);
+        if out {
+            self.arm(g, Timer::Verify, SETTLE_MS);
+        }
+        out
     }
 
     pub(super) fn still_unzooming(&mut self, g: usize, w: Win) -> bool {
@@ -525,7 +574,7 @@ impl App {
             return self.arm(g, Timer::Settle, SETTLE_MS);
         }
         let Some(v) = active.visible_rect() else { return };
-        if self.activation_owns_frame(g, v) {
+        if self.comes_back(g, v) || self.activation_owns_frame(g, v) {
             return;
         }
         if self.outgrew(g, v) {
@@ -642,9 +691,13 @@ impl App {
             .items()
             .iter()
             .filter(|w| !self.reg.rigid(**w) && !w.hung())
-            .filter_map(|&w| Some((w, w.visible_rect()?, self.place_for(g, w))))
+            .filter_map(|&w| Some((w, w.visible_rect()?, self.resting_place(g, w))))
             .filter(|(_, v, to)| !v.close_to(*to, 1))
             .collect();
+        // A window that someone keeps maximized says nothing of the sizes it accepts.
+        // Nor one that only stays on screen instead of waiting outside: its size is right.
+        let sized = |o: &(Win, Rect, Rect)| !self.rests_out(g, o.0) || (o.1.w(), o.1.h()) != (o.2.w(), o.2.h());
+        let refused: Vec<(Win, Rect, Rect)> = off.iter().copied().filter(|o| !o.0.zoomed() && sized(o)).collect();
         let gr = &mut self.groups[g];
         if let Some(m) = gr.maximized.as_mut()
             && let Some(w) = m.owner.take_if(|o| off.iter().any(|x| x.0 == *o))
@@ -671,8 +724,6 @@ impl App {
             gr.tries = 4;
         }
         let tries = gr.tries;
-        // A window that someone keeps maximized says nothing of the sizes it accepts.
-        let refused: Vec<(Win, Rect, Rect)> = off.iter().copied().filter(|o| !o.0.zoomed()).collect();
         // It will be given up too, but much later.
         let insist = refused.len() < off.len() && tries <= MOST_TRIES;
         match tries {
@@ -781,7 +832,8 @@ impl App {
         let gr = &self.groups[g];
         // A minimized window has not moved: the user has just put it away.
         let away = gr.tabs.items().iter().any(|&w| self.reg.put_down(w));
-        if !away && !gr.away && !gr.fullscreen && !self.reg.rigid(w) && w.visible_rect() != Some(gr.slot(w)) {
+        let displaced = self.reg.waits_out(w) || !self.reg.rigid(w) && w.visible_rect() != Some(gr.slot(w));
+        if !away && !gr.away && !gr.fullscreen && displaced {
             self.align(g);
             self.arm(g, Timer::Verify, SETTLE_MS);
         }
@@ -816,6 +868,7 @@ impl App {
             x if x == Shared::Local as usize => return self.check_local(),
             x if x == Shared::Screens as usize => return self.screens_changed(),
             x if x == Shared::Full as usize => return self.check_full(),
+            x if x == Shared::Closing as usize => return self.close_returned(),
             x if x == Shared::Hint as usize => return self.hint = None,
             _ => {}
         }

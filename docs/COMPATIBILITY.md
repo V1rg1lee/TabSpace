@@ -160,6 +160,20 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | `tabspace-cli` from another session or another user | refused by the code, **not verified** |
 | Other tools that use corners or mouse gestures | **not verified** together |
 
+## A single shadow (option, off by default)
+
+The tabs that are not shown wait outside the screens all the time, not only during a drag.
+
+| Point | State |
+|---|---|
+| Tab chosen with the bar, or window chosen from outside TabSpace; resize, maximize, minimize, detach, dissolve | verified with test windows |
+| Tab closed by TabSpace, end of the Windows session | verified with test windows: back on the screen before |
+| TabSpace killed; killed with its guardian | verified: the guardian brings the windows back; without it, the next start of TabSpace, or `tabspace.exe restore` |
+| Waiting tab closed from the taskbar, or by its own program | **not handled**: an application that remembers its place may open outside the screens the next time |
+| Tab closed by TabSpace while its application does not respond for more than a second | **not handled**: it may close outside the screens |
+| Window of fixed size | verified: it keeps its size |
+| Real applications, several screens | **not verified** |
+
 ## During a drag
 
 | Point | State |

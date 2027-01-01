@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
 # Manuale utente
 
 Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi la [Guida introduttiva](QUICKSTART.md). Se qualcosa va storto vedi [Recupero](RECOVERY.md).
@@ -117,6 +117,7 @@ Fai clic con il pulsante destro sull'icona o modifica il file `state\settings.tx
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

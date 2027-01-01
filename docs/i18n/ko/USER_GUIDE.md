@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
 # 사용자 가이드
 
 마우스와 키보드로 할 수 있는 작업과 각종 설정을 설명합니다. 처음이라면 [빠른 시작](QUICKSTART.md)을, 문제가 생겼다면 [복구](RECOVERY.md)를 읽어 보세요.
@@ -117,6 +117,7 @@ TabSpace는 요청할 때만 데스크톱을 만들거나 이름을 바꾸거나
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

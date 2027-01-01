@@ -377,7 +377,7 @@ impl App {
             }
             Id::TabsToNewSpace => self.send_tabs(&target?.wins, Destination::New(String::new())),
             Id::DetachTab => self.detach_all(&target?.wins),
-            Id::CloseTab => _ = self.reg.close(target?.w, Asked::Menu),
+            Id::CloseTab => _ = self.close_window(target?.w, Asked::Menu),
             Id::CloseChosen => return Ok(self.close_all(target?.wins).map_or(Outcome::Started, Outcome::Ask)),
             Id::CloseOthers => {
                 let others = self.meant(Which::Others, target?.w);

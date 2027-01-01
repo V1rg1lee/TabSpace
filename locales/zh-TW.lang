@@ -1305,6 +1305,10 @@ groups.none = 目前沒有群組。
 groups.none-dissolved = 自 TabSpace 啟動以來，尚未解散任何群組。
 # In a new group, put the windows of each application side by side
 groups.side-by-side = 在新群組中，將同一應用程式的視窗排在一起
+# Keep a single shadow around a group
+groups.one-shadow = 群組周圍只保留一個陰影
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = 未顯示的分頁會在螢幕外等待。此時從工作列關閉的應用程式，下次可能會在螢幕外開啟。
 # The window in front is not in a group.
 groups.not-in-one = 最前方的視窗不屬於任何群組。
 # This group is not open any more.

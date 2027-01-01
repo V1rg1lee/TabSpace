@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
 # ユーザーガイド
 
 マウスやキーボードでできる操作と各種設定を紹介します。初めての方は[クイックスタート](QUICKSTART.md)、困ったときは[復旧手順](RECOVERY.md)をご覧ください。
@@ -117,6 +117,7 @@ TabSpace がデスクトップを作成、改名、切り替えるのはユー�
 | `close-button` | `active`、`hover`、`never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
 | `previews` | `yes`、`no` | `yes` |

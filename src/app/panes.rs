@@ -267,6 +267,27 @@ impl App {
         if x > slot.w() || y > slot.h() { gr.frame } else { slot }
     }
 
+    /// True if `w` waits outside the screens while another tab is shown, as the user asked.
+    pub(super) fn rests_out(&self, g: usize, w: Win) -> bool {
+        let gr = &self.groups[g];
+        // Maximized windows cast no shadow on their screen.
+        let plain = gr.maximized.is_none() && !gr.fullscreen && !gr.minimized && !gr.away && !self.ending;
+        self.settings.one_shadow && plain && !gr.shows(w) && !self.reg.is_closing(w)
+    }
+
+    /// Where a window of the group must be now: its place, or outside the screens.
+    pub(super) fn resting_place(&self, g: usize, w: Win) -> Rect {
+        let slot = self.place_for(g, w);
+        if !self.rests_out(g, w) {
+            return slot;
+        }
+        // One of fixed size may be larger than the group.
+        let (x, y) = self.least_of(w);
+        let whole = Rect::new(slot.l, slot.t, slot.l + x.max(slot.w()), slot.t + y.max(slot.h()));
+        let (l, t) = parking_spot(whole, self.groups[g].monitor().full, &Monitor::all());
+        Rect::new(l, t, l + slot.w(), t + slot.h())
+    }
+
     /// Recheck a displaced pane or a background tab that has become visible outside the group.
     pub(super) fn strayed(&self, g: usize, w: Win) -> bool {
         let gr = &self.groups[g];
@@ -280,6 +301,9 @@ impl App {
         }
         if gr.parked.is_some() || self.reg.rigid(w) || w.minimized() || w.hung() {
             return false;
+        }
+        if self.rests_out(g, w) {
+            return self.reg.waits_out(w) && w.visible_rect().is_some_and(|v| !v.close_to(self.resting_place(g, w), 1));
         }
         w.visible_rect().is_some_and(|v| if gr.shows(w) { !v.close_to(gr.slot(w), 1) } else { protrudes(gr.frame, v) })
     }

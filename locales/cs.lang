@@ -1345,6 +1345,10 @@ groups.none = Žádná skupina není k dispozici.
 groups.none-dissolved = Od spuštění aplikace TabSpace jste nerozpustili žádnou skupinu.
 # In a new group, put the windows of each application side by side
 groups.side-by-side = V nové skupině dát okna každé aplikace vedle sebe
+# Keep a single shadow around a group
+groups.one-shadow = Ponechat kolem skupiny jediný stín
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = Karty, které nejsou zobrazené, čekají mimo obrazovky. Aplikace zavřená z hlavního panelu během čekání se tam příště může otevřít.
 # The window in front is not in a group.
 groups.not-in-one = Okno v popředí nepatří do žádné skupiny.
 # This group is not open any more.

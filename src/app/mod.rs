@@ -150,6 +150,8 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 const TUCK: i32 = 10;
 /// Wait after the last movement before realigning, in milliseconds.
 const SETTLE_MS: u32 = 120;
+/// Between two looks at a window that comes back from outside the screens, in milliseconds.
+const RETURN_MS: u32 = 15;
 /// Minimum interval between two resizes of the windows underneath.
 const FOLLOW_MS: u32 = 40;
 /// Time during which a foreground event may still be about the previous tab.
@@ -242,6 +244,8 @@ enum Shared {
     Exchange = 26,
     /// A tip was on screen long enough.
     Tip = 27,
+    /// A window comes back from outside the screens before it is asked to close.
+    Closing = 28,
 }
 
 #[derive(Debug)]
@@ -1028,6 +1032,7 @@ impl App {
                 }
                 self.ending = on;
                 self.local_ends(on);
+                self.shadows_changed();
                 self.diary.note(if on { "Windows session ending" } else { "end of session cancelled" });
             }
             Event::Theme => {

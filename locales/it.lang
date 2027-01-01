@@ -1325,6 +1325,10 @@ groups.none = Nessun gruppo.
 groups.none-dissolved = Nessun gruppo è stato sciolto dall'avvio di TabSpace.
 # In a new group, put the windows of each application side by side
 groups.side-by-side = In un nuovo gruppo, mettere vicine le finestre di ogni app
+# Keep a single shadow around a group
+groups.one-shadow = Mantieni una sola ombra intorno al gruppo
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = Le schede non visibili attendono fuori dagli schermi. Un’app chiusa dalla barra delle applicazioni mentre attende potrebbe riaprirsi lì la volta successiva.
 # The window in front is not in a group.
 groups.not-in-one = La finestra in primo piano non fa parte di un gruppo.
 # This group is not open any more.

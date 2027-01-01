@@ -1,7 +1,7 @@
 //! Test window of the bench: reports on its output what it really receives.
 //!
 //! `test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS]
-//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]`
+//! [heavy=MS] [late=MS] [dpi-late=MS] [asks] [says-where] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]`
 //!
 //! Without argument, it opens as an application started by TabSpace does: a window of its own, somewhere, that nobody
 //! else will close. It then ends by itself. The name of the program decides how it behaves: see [`started`].
@@ -55,6 +55,8 @@ struct Options {
     late: u64,
     /// Asks a question before closing, as with an unsaved document.
     asks: bool,
+    /// Says where it is when it closes, as an application that will open there again.
+    says_where: bool,
     /// In full screen, keeps the keyboard and the pointer for itself, as the window of a virtual machine does.
     captures: bool,
     /// In full screen, decides of its own place, as the windows of Chromium do: see [`refit`].
@@ -102,6 +104,13 @@ unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT
         match m {
             WM_CHAR if w == usize::from(b'!') => {
                 MessageBoxW(h, wide("Dialog box of the test window").as_ptr(), wide("Dialog").as_ptr(), MB_OK);
+            }
+            WM_CLOSE if o.says_where => {
+                let mut r = RECT::default();
+                GetWindowRect(h, &mut r);
+                println!("closed at {} {} {} {}", r.left, r.top, r.right, r.bottom);
+                DestroyWindow(h);
+                return 0;
             }
             WM_CLOSE if o.asks => {
                 println!("asked to close");
@@ -404,7 +413,7 @@ fn main() {
     }
     let [_, title, x, y, w, h, flags @ ..] = a.as_slice() else {
         eprintln!(
-            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]"
+            "usage: test-window <title> <x> <y> <w> <h> [min=WxH] [max=WxH] [fixed] [dpi-unaware] [own-title] [slow=MS] [heavy=MS] [late=MS] [dpi-late=MS] [asks] [says-where] [takes] [captures] [refits] [returns] [drags=FILE] [class=NAME]"
         );
         std::process::exit(2);
     };
@@ -416,6 +425,7 @@ fn main() {
         max: value("max="),
         own_title_bar: has("own-title"),
         asks: has("asks"),
+        says_where: has("says-where"),
         captures: has("captures"),
         refits: has("refits"),
         returns: has("returns"),

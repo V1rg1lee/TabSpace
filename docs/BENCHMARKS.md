@@ -697,25 +697,25 @@ Automatic update, Alt+Tab replacement, taskbar grouping and activation on hover 
 
 ## Shadow of a group
 
-`bench.exe shadow`, 1 January 2027, development build, one screen: how much darker a plain window gets under the bottom
-edge of the one in front, 70 lines added together. Levels from 0 to 255.
+`bench.exe one-shadow-measure`, 1 January 2027, optimized build, one screen: how much darker a plain window gets under
+the bottom edge of the active window in front, 70 lines added together, and 24 changes of tab.
 
-| In front | Sum | Darkest line |
-|---|---|---|
-| one window | 544 | 20 |
-| a group of 10 windows | 1296 | 42 |
+| In front | Shade | Click to window in place, median | Slowest |
+|---|---|---|---|
+| one window alone | 867 | | |
+| a group of 10 windows, as usual | 3073 | 15.1 ms | 22.7 ms |
+| the same, with a single shadow | 867 | 23.1 ms | 33.4 ms |
 
-Windows draws a shadow for each window, and the inactive ones stay right behind the active one. A separate test with a
-white window behind, out of TabSpace, gave 2193 for one window, 3352 for two and 9368 for ten.
+Windows draws a shadow for each window, and the inactive ones stay right behind the active one. With `one-shadow = yes`,
+they wait outside the screens, as they already do during a drag. The price is the time the application takes to come back.
 
-**Not corrected.** Each way tried or considered changes windows of other programs while the group is at rest:
+The other ways change the windows of other programs more, and were left out:
 
 | Way | Result |
 |---|---|
 | frame drawn by Windows turned off (`DWMWA_NCRENDERING_POLICY`) | the shadow goes, but an old frame, 8 pixels wide, shows around the group |
 | the same, and the window cut by a region | same picture as one window, but the call waits for the application: still blocked after 3 s in front of a frozen one |
 | transparent window (`WS_EX_LAYERED`) | same picture as one window, but it would stay invisible after a crash |
-| inactive windows kept outside the screens, as during a drag | not tried at rest: an application closed there may open there again, and killing TabSpace with its guardian would leave them out of reach |
 
 ## Run the benchmarks again
 

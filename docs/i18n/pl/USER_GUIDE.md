@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version 03fcefdd7bec. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version c0d9939f2600. The English page prevails. -->
 # Podręcznik użytkownika
 
 Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczytaj [Szybki start](QUICKSTART.md). Jeśli coś pójdzie nie tak, zobacz [Odzyskiwanie](RECOVERY.md).
@@ -117,6 +117,7 @@ Kliknij ikonę prawym przyciskiem myszy lub edytuj plik `state\settings.txt` odc
 | `close-button` | `active`, `hover`, `never` | `active` |
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
+| `one-shadow` | `yes`, `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
 | `previews` | `yes`, `no` | `yes` |

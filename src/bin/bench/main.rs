@@ -389,6 +389,10 @@ impl Instance {
     }
     /// Starts again with the state left by the current test.
     fn again() -> Self {
+        let settings = state_dir().join("settings.txt");
+        if single_shadow() && !settings.exists() {
+            fs::write(&settings, "one-shadow = yes\n").expect("settings of the test instance");
+        }
         let p = Self(Command::new(exe("tabspace.exe")).spawn().expect("tabspace.exe next to bench.exe"));
         until(|| order("dump nul"));
         p
@@ -614,8 +618,26 @@ impl GroupView {
         grip_point(self.strip(), &layout).ok_or_else(|| format!("no draggable space on group {}: {layout:?}", self.id))
     }
     fn aligned(&self) -> bool {
-        self.tabs.iter().all(|t| t.1.close_to(self.frame, 1))
+        let out = single_shadow() && !self.max;
+        self.tabs
+            .iter()
+            .all(|t| if out && Some(t.0) != self.active { self.waits(t.1) } else { t.1.close_to(self.frame, 1) })
     }
+    /// True if `w` is where a tab belongs: on a screen, or outside them if it is not shown and only one shadow is wanted.
+    fn rests(&self, w: Win) -> bool {
+        let out = single_shadow() && !self.max && self.active != Some(w);
+        w.visible() && w.visible_rect().is_some_and(|r| if out { self.waits(r) } else { Monitor::shows(r) })
+    }
+    /// True for a tab that waits outside the screens, at the size of the group.
+    fn waits(&self, r: Rect) -> bool {
+        let same = (r.w() - self.frame.w()).abs() <= 1 && (r.h() - self.frame.h()).abs() <= 1;
+        same && !Monitor::shows(r)
+    }
+}
+
+/// True if the scenarios run with the option of a single shadow: `BENCH_ONE_SHADOW=1`, or one that is about it.
+fn single_shadow() -> bool {
+    env::var_os("BENCH_ONE_SHADOW").is_some()
 }
 
 /// The bar touches its side of the frame, over its whole length, and does not leave the screen on that side.
@@ -1081,9 +1103,16 @@ fn awkward_windows() -> Check {
     pause(1100);
     let g = one()?;
     let get = |w: Win| g.tabs.iter().find(|t| t.0 == w).map(|t| t.1).unwrap_or_default();
-    ensure!(get(big.win).close_to(g.frame, 1) && get(small.win).close_to(g.frame, 1), "minimum size: {g:?}");
-    ensure!(get(old.win).close_to(g.frame, 2), "old application (DPI): {g:?}");
-    let f = get(fixed.win);
+    let well = |r: Rect| if single_shadow() { g.waits(r) } else { r.close_to(g.frame, 1) };
+    ensure!(well(get(big.win)) && get(small.win).close_to(g.frame, 1), "minimum size: {g:?}");
+    // Those that are not shown wait outside with the option: same size, elsewhere.
+    let here = |r: Rect| match single_shadow() && !Monitor::shows(r) {
+        true => r.offset(g.frame.l - r.l, g.frame.t - r.t),
+        false => r,
+    };
+    ensure!(!single_shadow() || !Monitor::shows(get(old.win)) && !Monitor::shows(get(fixed.win)), "on screen: {g:?}");
+    ensure!(here(get(old.win)).close_to(g.frame, 2), "old application (DPI): {g:?}");
+    let f = here(get(fixed.win));
     ensure!((f.l, f.t) == (g.frame.l, g.frame.t) && f.w() < g.frame.w(), "fixed window: {f:?}");
     let i = g.tabs.iter().position(|t| t.0 == fixed.win).ok_or("no fixed tab")?;
     let (x, y) = g.tab_point(i)?;
@@ -1091,6 +1120,8 @@ fn awkward_windows() -> Check {
     ensure!(until(|| win::foreground() == fixed.win), "click without effect on the fixed window");
     pause(400);
     let bar = one()?.bar.and_then(|b| b.rect()).unwrap_or_default();
+    let own = fixed.win.visible_rect().unwrap_or_default();
+    ensure!((own.w(), own.h()) == (f.w(), f.h()), "a window of fixed size was resized: {own:?} {f:?}");
     ensure!(bar.w() == f.w(), "the bar should follow the fixed window: {bar:?} {f:?}");
     order(&format!("select {}", small.win.0));
     pause(400);
@@ -1604,6 +1635,10 @@ fn main() {
         ("custom-layout", additions::layouts),
         ("theme-import", additions::themes),
         ("shadow", additions::shadow),
+        ("one-shadow", additions::one_shadow),
+        ("one-shadow-ends", additions::one_shadow_ends),
+        ("one-shadow-crash", additions::one_shadow_crash),
+        ("one-shadow-measure", additions::one_shadow_measure),
         ("group-menu", additions::group_menu),
         ("fresh-start", additions::fresh_start),
         ("new-order", additions::new_order),

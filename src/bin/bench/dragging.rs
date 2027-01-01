@@ -106,7 +106,7 @@ fn alone(g: &GroupView, lead: Win) -> Check {
 fn together() -> Result<GroupView, String> {
     let g = steady()?;
     for w in g.tabs.iter().map(|t| t.0) {
-        ensure!(on_screen(w), "off-screen after the drag: {:?}", w.rect());
+        ensure!(g.rests(w), "out of its place after the drag: {:?}", w.rect());
     }
     ensure!(g.tabs.len() == 3, "{} tabs left", g.tabs.len());
     Ok(g)
@@ -174,7 +174,7 @@ pub fn drag_and_change() -> Check {
     ensure!(until(|| on_screen(s.c.win)), "detached window left off-screen: {:?}", s.c.win.rect());
     drop(h);
     let g = steady()?;
-    ensure!(g.tabs.len() == 2 && on_screen(s.b.win), "after the detachment: {g:?}");
+    ensure!(g.tabs.len() == 2 && g.rests(s.b.win), "after the detachment: {g:?}");
     order(&format!("add {} {}", s.a.win.0, s.c.win.0));
     ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 3)), "Gamma not back");
     order(&format!("select {}", s.a.win.0));
@@ -216,7 +216,7 @@ pub fn drag_and_die() -> Check {
     h.by(20, 20, 6);
     drop(h);
     let g = steady()?;
-    ensure!(on_screen(s.c.win), "Gamma off-screen: {:?}", s.c.win.rect());
+    ensure!(g.rests(s.c.win), "Gamma out of its place: {:?}", s.c.win.rect());
 
     let extra = TestWindow::new("Delta", (420, 300, 620, 420), &[]);
     order(&format!("add {} {}", s.a.win.0, extra.win.0));
@@ -314,7 +314,7 @@ pub fn drag_while_hung() -> Check {
     let now = g.frame.offset(110, 80);
     ensure!(until(|| s.a.win.visible_rect() == Some(now)), "Alpha at {:?}", s.a.win.visible_rect());
     ensure!(t.elapsed() < Duration::from_millis(500), "the drag waited for a hung application");
-    let back = || [s.b.win, s.c.win].iter().all(|w| w.visible_rect() == Some(now));
+    let back = || one().is_ok_and(|g| g.frame == now && g.aligned());
     ensure!(until(back), "Beta {:?}, Gamma {:?}, expected {now:?}", s.b.win.visible_rect(), s.c.win.visible_rect());
     together()?;
     Ok(())
@@ -471,7 +471,7 @@ pub fn drag_two_groups() -> Check {
     let mut h = Hold::title_bar(g.frame);
     h.by(70, -30, 12);
     alone(&g, s.a.win)?;
-    ensure!(on_screen(d.win) && on_screen(e.win), "the other group left the screen");
+    ensure!(other.rests(d.win) && other.rests(e.win), "the other group moved");
     drop(h);
     s.a.win.show_async(SW_MINIMIZE);
     ensure!(until(|| [&s.a, &s.b, &s.c].iter().all(|g| g.win.minimized())), "group not minimized");

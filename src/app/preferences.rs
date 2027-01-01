@@ -36,6 +36,7 @@ pub(super) enum Change {
     GroupClose(bool),
     NewSize(bool),
     NewOrder(bool),
+    OneShadow(bool),
     DissolveAll,
     NativeSnap(bool),
     DemoColor,
@@ -110,6 +111,7 @@ fn destinations() -> Vec<Destination> {
                 tr!("groups.original"),
                 tr!("groups.maximized"),
                 tr!("groups.side-by-side"),
+                tr!("groups.one-shadow"),
                 Id::DissolveAll.get().title(),
                 tr!("menu.regroup"),
                 tr!("menu.wrap"),
@@ -279,6 +281,9 @@ impl App {
                     |on, label| (label, Sample::Plain, set.maximize_new == on, Act::Preference(Change::NewSize(on)));
                 s.cards(vec![size(false, tr!("groups.original")), size(true, tr!("groups.maximized"))]);
                 s.switch(tr!("groups.side-by-side"), set.sort_new, Act::Preference(Change::NewOrder(!set.sort_new)));
+                let one = Act::Preference(Change::OneShadow(!set.one_shadow));
+                s.switch(tr!("groups.one-shadow"), set.one_shadow, one);
+                s.note(tr!("groups.one-shadow.about"));
                 s.head(tr!("menu.regroup"));
                 let regroup = |r, label| (label, Sample::Plain, set.regroup == r, option(Choice::Regroup(r)));
                 s.cards(vec![
@@ -409,6 +414,7 @@ impl App {
             Change::Forget => self.forget_recent(),
             Change::NewSize(on) => self.set(|s| s.maximize_new = on),
             Change::NewOrder(on) => self.set(|s| s.sort_new = on),
+            Change::OneShadow(on) => self.set(|s| s.one_shadow = on),
             Change::DissolveAll => self.dissolve_all(),
             Change::GroupClose(on) => self.set(|s| s.group_close = on),
             Change::Palette(p) => self.set(|s| s.palette = p),

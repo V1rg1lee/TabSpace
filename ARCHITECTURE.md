@@ -451,7 +451,8 @@ place; `tests/i18n.rs` checks that both refuse the same lines. SHA-256 is writte
     it on hover, before the click.
 11. **Whoever parks must bring back.** Every way out of a drag goes through `drop_group` or `leave`, and the request to
     come back is sent without checking the current position: an earlier request may still be waiting in a hung
-    application.
+    application. With a single shadow, windows also wait there at rest: `Registry` notes where each belongs, and brings it back
+    before it closes, is minimized, leaves its group, or the session ends.
 12. **Never more than one move request waiting in an application.** The pointer moves faster than a busy application can
     follow. Requests that pile up make it late, then deaf, then frozen.
 13. **Show the bar before stacking anything under it.** Still hidden, it may be behind every other application, and the

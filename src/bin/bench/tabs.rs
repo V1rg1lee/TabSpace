@@ -347,7 +347,7 @@ pub fn merge() -> Check {
             front()
         );
         ensure!(g[0].name == "Work", "name lost: {:?}", g[0].name);
-        ensure!(p.all().iter().all(|t| Monitor::shows(t.win.rect().unwrap_or_default())), "a window stayed off-screen");
+        ensure!(p.all().iter().all(|t| g[0].rests(t.win)), "a window is out of its place");
         p.returned()?;
         pause(300);
     }

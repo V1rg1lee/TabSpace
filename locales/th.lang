@@ -1305,6 +1305,10 @@ groups.none = ไม่มีกลุ่ม
 groups.none-dissolved = ยังไม่ได้ยกเลิกการจัดกลุ่มใดเลยตั้งแต่เริ่ม TabSpace
 # In a new group, put the windows of each application side by side
 groups.side-by-side = ในกลุ่มใหม่ วางหน้าต่างของแอปเดียวกันไว้ติดกัน
+# Keep a single shadow around a group
+groups.one-shadow = ให้มีเงาเดียวรอบกลุ่ม
+# The tabs that are not shown wait outside the screens. An application closed from the taskbar while it waits may open there the next time.
+groups.one-shadow.about = แท็บที่ไม่ได้แสดงจะรออยู่นอกหน้าจอ แอปที่ถูกปิดจากแถบงานระหว่างรออาจเปิดที่นั่นในครั้งถัดไป
 # The window in front is not in a group.
 groups.not-in-one = หน้าต่างด้านหน้าไม่ได้อยู่ในกลุ่ม
 # This group is not open any more.

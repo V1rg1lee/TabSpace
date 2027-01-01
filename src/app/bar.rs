@@ -497,7 +497,7 @@ impl App {
             (WM_LBUTTONDOWN, Some(Hit::Close(i))) => self.pressed = Some(tab(i)),
             (WM_LBUTTONUP, Some(Hit::Close(i))) => {
                 let w = tab(i);
-                if self.pressed.take() == Some(w) && self.reg.close(w, Asked::Cross) {
+                if self.pressed.take() == Some(w) && self.close_window(w, Asked::Cross) {
                     self.closing = Some(w);
                 }
             }
@@ -539,7 +539,7 @@ impl App {
                 let w = tab(i);
                 // Too easy to press by mistake for a tab the user wants to keep.
                 if self.pressed.take() == Some(w) && !self.groups[g].tabs.is_pinned(w) {
-                    self.reg.close(w, Asked::MiddleClick);
+                    self.close_window(w, Asked::MiddleClick);
                 }
             }
             (WM_RBUTTONUP, Some(Hit::Tab(i) | Hit::Close(i))) => {

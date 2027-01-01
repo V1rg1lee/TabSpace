@@ -13,6 +13,10 @@ const HIDDEN_FOR_REAL: Duration = Duration::from_millis(100);
 
 /// Beyond this, a request to minimize or restore that had no effect is considered lost.
 const LOST: Duration = Duration::from_secs(1);
+/// Time given to a window to close, or to ask its question, before it may wait outside the screens again.
+const CLOSING: Duration = Duration::from_secs(5);
+/// Longest wait for a window to be back on a screen before it is asked to close all the same.
+const BACK_FIRST: Duration = Duration::from_secs(1);
 
 /// Presence of a grouped window.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -70,6 +74,10 @@ pub(super) struct Member {
     /// Return to normal size requested: carried out after a minimization, it would make the window
     /// reappear.
     unzooming: Option<Instant>,
+    /// Where it belongs, while it waits outside the screens behind the active tab.
+    home: Option<Rect>,
+    /// To be asked to close once it is back on a screen.
+    leaving: Option<Instant>,
 }
 
 fn pending(t: Option<Instant>) -> bool {
@@ -103,7 +111,15 @@ impl Member {
             minimizing: None,
             restoring: None,
             unzooming: None,
+            home: None,
+            leaving: None,
         }
+    }
+    /// Brings back a window that waits outside the screens. The request is queued behind the one to leave.
+    fn come_home(&mut self) {
+        let Some(home) = self.home.take() else { return };
+        let w = self.id.win;
+        if w.minimized() { w.place_once_restored(home) } else { w.place(home, ZOrder::Keep) }
     }
     /// Reads the title again, and the icon if it is old. True if the bar must be redrawn.
     fn reread(&mut self) -> bool {
@@ -247,8 +263,60 @@ impl Registry {
     pub fn close(&mut self, w: Win, who: Asked) -> bool {
         let Some(m) = self.members.get_mut(&w).filter(|m| m.id.holds()) else { return false };
         m.asked = Some((who, Instant::now()));
-        w.request_close();
+        if m.home.is_some() {
+            // Many applications note where their window is when it closes, and open there the next time. Windows may
+            // hand them the request to close before the one to come back: see `close_returned`.
+            m.leaving = Some(Instant::now());
+            m.come_home();
+        } else if m.leaving.is_none() {
+            w.request_close();
+        }
         true
+    }
+    /// Asks the windows that were to close, and are now back on a screen, to do it. True if others are on their way.
+    pub fn close_returned(&mut self) -> bool {
+        for m in self.members.values_mut() {
+            let Some(since) = m.leaving else { continue };
+            let w = m.id.win;
+            if since.elapsed() > BACK_FIRST || w.minimized() || w.visible_rect().is_some_and(Monitor::shows) {
+                m.leaving = None;
+                if m.id.holds() {
+                    w.request_close();
+                }
+            }
+        }
+        self.members.values().any(|m| m.leaving.is_some())
+    }
+    /// `place`, at the size of the window itself if it does not accept another one.
+    pub fn sized(&self, w: Win, place: Rect) -> Rect {
+        match w.visible_rect().filter(|_| self.rigid(w)) {
+            Some(v) => Rect::new(place.l, place.t, place.l + v.w(), place.t + v.h()),
+            None => place,
+        }
+    }
+    /// True if the window was asked to close a moment ago: it stays where it belongs until then.
+    pub fn is_closing(&self, w: Win) -> bool {
+        self.members.get(&w).is_some_and(|m| m.asked.is_some_and(|(_, t)| t.elapsed() < CLOSING))
+    }
+    /// True if the window was sent outside the screens to wait there, whatever its application did with the request.
+    pub fn waits_out(&self, w: Win) -> bool {
+        self.members.get(&w).is_some_and(|m| m.home.is_some())
+    }
+    /// Notes where a window belongs, while it waits outside the screens, or that it is back.
+    pub fn set_home(&mut self, w: Win, home: Option<Rect>) {
+        if let Some(m) = self.members.get_mut(&w) {
+            m.home = home;
+        }
+    }
+    /// Brings back a window that waits outside the screens, if it does.
+    pub fn bring_home(&mut self, w: Win) {
+        if let Some(m) = self.members.get_mut(&w) {
+            m.come_home();
+        }
+    }
+    /// Brings back every window that waits outside the screens.
+    pub fn bring_all_home(&mut self) {
+        self.members.values_mut().for_each(Member::come_home);
     }
     /// Minimizes a window, unless already done or requested. True if a request was sent.
     pub fn minimize(&mut self, w: Win) -> bool {
@@ -257,6 +325,8 @@ impl Registry {
             return false;
         }
         m.minimizing = Some(Instant::now());
+        // Restored by someone else, it must not open outside the screens.
+        m.come_home();
         w.minimize();
         true
     }
