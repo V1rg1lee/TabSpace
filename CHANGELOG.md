@@ -10,8 +10,10 @@
   dissolve them.
 - Use the icon font of Windows 10 when the one of Windows 11 is missing, and say once that this version of Windows was
   never tried. **Not verified on Windows 10** (#38).
-- The shadows of the windows of a group [add up](docs/BENCHMARKS.md#shadow-of-a-group). Settings > Groups can keep a
-  single one (off by default): the tabs that are not shown then wait outside the screens (#38).
+- The shadows of the windows of a group [add up](docs/BENCHMARKS.md#shadow-of-a-group). A group now has the
+  shadow of a single window: the tabs that are not shown wait outside the screens. Settings > Groups can turn it off (#38).
+- `Win+←` then `Win+→` no longer leaves a group on the left from time to time.
+- A group is no longer placed while Windows still moves its windows after a change of the screens.
 
 ## 0.6.1-alpha.3 (31 December 2026, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.3))
 
