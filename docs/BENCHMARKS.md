@@ -3,8 +3,44 @@
 Windows 11 Home build 26300, 26 to 28 December 2026. Raw output in [`results/0.5.4/`](results/0.5.4/), [`results/0.5.3/`](results/0.5.3/), [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
 [`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
-Contents: [appearance and windows, 0.6.1-alpha.3](#appearance-and-windows-061-alpha3), [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
+Contents: [security and performance work](#security-and-performance-work-not-released), [appearance and windows, 0.6.1-alpha.3](#appearance-and-windows-061-alpha3), [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),
 [general comparison](#general-comparison), [run the benchmarks again](#run-the-benchmarks-again).
+
+## Security and performance work (not released)
+
+2 January 2027, one computer, **one screen**. The same bench ran in turn the program before this work (`e058dc5`) and after it, twice each.
+[Raw figures](results/hardening/).
+
+| | Before | After |
+|---|---|---|
+| Drawings of the bar of a minimized group, for 120 titles that change | 120 | **0** |
+| One title that changes, group minimized | 6.6, 6.7 million cycles | **0.7, 0.8 million** |
+| One title that changes, bar on the screen | 6.6, 6.5 million cycles | 6.6, 6.7 million |
+| 50 windows grouped | 295, 281 ms | 232, 231 ms |
+| 25 windows grouped | 161, 173 ms | 137, 147 ms |
+| 3 windows grouped | 94, 95 ms | 82, 84 ms |
+| Processor at rest, 1 or 4 groups | 0 ms in 15 s | 0 ms in 15 s |
+| Private memory, 1 group, 4 groups | 7.0 MB, 7.6 MB | 6.9 MB, 7.6 to 7.7 MB |
+| Working set, 1 group, 4 groups | 31.9 MB, 33.2 MB | 31.9 to 32.0 MB, 33.3 to 33.4 MB |
+| Threads, handles | 11, 296 | 11, 297 |
+| Objects of drawing, of windows | 44, 9 | 44, 9 |
+| Start, 1 group | 120, 94 ms | 105, 113 ms |
+| Start, 4 groups | 166, 183 ms | 176, 165 ms |
+| Click to active window, median | 8.0, 7.9 ms | 8.0, 7.9 ms |
+| Click to displayed pixels, median | 62.3, 62.2 ms | 62.1, 62.1 ms |
+| Resize, pointer to edge, median | 20.6, 20.9, 21.2 ms | 20.7, 20.7, 21.2 ms |
+| Mission Control from the key: 10, 25, 50 windows, median | 37, 49, 52 ms, then 39, 53, 39 ms | 38, 48, 59 ms (one pass) |
+| 20 windows of 5 groups put back | 317 to 354 ms | 313 to 370 ms |
+| 120 groups formed, changed and dissolved: memory | +0.07, +0.09 MB | +0.21, +0.10 MB |
+| The same: handles, objects, threads | +0 to 2, 0, 0 | +0 to 2, 0, 0 |
+
+- **Rest, clicks, start and movement did not change**: differences between two passes are as large as those between the two programs.
+- A change of settings or of groups now waits for the disk before the old file is replaced. Cost measured apart: 1 to 1.5 ms, 12 ms at most.
+  The 140 turns of `groups-lasting` took 32.8 and 33.6 s before, 35.7 and 35.8 s after. This is the price of a file that survives a power cut.
+- Processor times come in steps of 16 ms. The cost of one title is given in cycles for this reason.
+- **Movement of a group on the screen: no measure.** The capture of Windows gave only black frames, before and after. Positions read from
+  Windows gave a bar late by 0.9 and 1.1 ms before, 1.0 and 1.2 ms after.
+- Two measures had been wrong since a single shadow became the default: `resize` always failed, and `mission-measure` clicked a window outside the screen. Both are corrected.
 
 ## Appearance and windows (0.6.1-alpha.3)
 
