@@ -3,6 +3,8 @@
 //! Documented by Windows (`SHGetPropertyStoreForWindow`), and written from outside: nothing enters the application, whose
 //! window neither moves nor changes. Windows keeps them with the window: they go when it closes.
 
+#![forbid(unsafe_code)]
+
 use crate::platform::com::Apartment;
 use crate::platform::property::{Key, Store, Value};
 use crate::platform::window::{Win, process_birth, wide};

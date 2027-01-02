@@ -6,6 +6,7 @@
 
 use std::{env, ptr};
 use tabspace::platform::filing;
+use tabspace::platform::system;
 use tabspace::platform::window::{self as win, Handle, wide};
 use tabspace::recovery::isolation;
 use tabspace::recovery::journal::instance_name;
@@ -56,6 +57,7 @@ fn only_instance() -> Option<Handle> {
 }
 
 fn main() {
+    system::trust_windows_only();
     // SAFETY: called before any window is created.
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
     let args: Vec<String> = env::args().skip(1).collect();
