@@ -53,6 +53,7 @@ mod restoring;
 mod rule_pages;
 mod run;
 mod screen_pages;
+mod scribe;
 mod slide;
 mod snap;
 mod space;
@@ -667,7 +668,7 @@ fn dispatch(ev: Event) {
     }
 }
 
-unsafe extern "system" fn on_win_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, at: u32) {
+extern "system" fn on_win_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, at: u32) {
     if ev == EVENT_OBJECT_REORDER {
         // SAFETY: call without arguments.
         if h == unsafe { GetDesktopWindow() } {
@@ -682,6 +683,8 @@ const fn low(l: LPARAM) -> (i32, i32) {
     ((l & 0xffff) as i16 as i32, (l >> 16 & 0xffff) as i16 as i32)
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_MOUSEACTIVATE => {
@@ -703,6 +706,8 @@ unsafe extern "system" fn bar_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRE
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn card_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_ERASEBKGND => return 1,
@@ -719,11 +724,15 @@ unsafe extern "system" fn card_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LR
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn dock_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     // SAFETY: arguments received as they are from Windows.
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn navigator_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_ACTIVATE => {
@@ -737,6 +746,8 @@ unsafe extern "system" fn navigator_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) 
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn palette_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_CHAR | WM_MOUSEWHEEL | WM_ACTIVATE => {
@@ -750,6 +761,8 @@ unsafe extern "system" fn palette_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn switcher_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_ERASEBKGND => return 1,
@@ -770,6 +783,8 @@ unsafe extern "system" fn switcher_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn manager_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     // While new keys are awaited, those with Alt are for the page, not for the menu of the window.
     let alt = key_pages::listening() && matches!(m, WM_SYSKEYDOWN | WM_SYSKEYUP | WM_SYSCHAR);
@@ -796,6 +811,8 @@ unsafe extern "system" fn manager_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) ->
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn overview_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_ERASEBKGND => return 1,
@@ -817,6 +834,8 @@ unsafe extern "system" fn overview_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn picker_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match m {
         WM_MOUSEMOVE | WM_LBUTTONUP | WM_KEYDOWN | WM_MOUSEWHEEL | WM_ACTIVATE => {
@@ -830,6 +849,8 @@ unsafe extern "system" fn picker_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> 
     unsafe { DefWindowProcW(h, m, w, l) }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn control_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     // SAFETY: forward original menu message parameters synchronously.
     if w == 0 && unsafe { menu_surface::handle(m, l) } {
@@ -1059,7 +1080,7 @@ impl App {
             Event::Space(r) => self.on_reply(r),
             Event::Ending(on) => {
                 if !self.ending {
-                    self.save_session_for_good();
+                    self.save_session_and_wait();
                 }
                 self.ending = on;
                 self.local_ends(on);
@@ -1379,7 +1400,7 @@ impl App {
 }
 
 /// The hooks of the registry only follow the windows of the groups. This one lives as long as Mission Control.
-unsafe extern "system" fn on_other_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, _: u32) {
+extern "system" fn on_other_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, _: u32) {
     if object == 0 && child == 0 && !h.is_null() {
         dispatch(Event::Around(ev, Win::from_hwnd(h)));
     }

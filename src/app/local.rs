@@ -6,6 +6,8 @@
 //! A group keeps its frame while it is away: that is where it comes back. Only what belongs to no group has its place
 //! written down here. A place read outside the screens is never the place of anything.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::board::{Board, Kept, SpaceId};
 use crate::model::geom::carry_over;
@@ -124,6 +126,8 @@ fn member_line((m, space): (Saved, SpaceId)) -> String {
 
 impl Local {
     fn read(diary: &Diary) -> Self {
+        // They may have been switched off just before.
+        scribe::SCRIBE.settle();
         let text = persist::read(&path(), "Spaces of the screens", diary).unwrap_or_default();
         let mut l = Self {
             board: Board::parse(&text),
@@ -938,6 +942,11 @@ impl App {
 
     // --- File ---------------------------------------------------------------------------------
 
+    /// The file could not be written: what it holds is no longer known.
+    pub(super) fn write_local_again(&mut self) {
+        self.local.iter_mut().for_each(|l| l.written.clear());
+    }
+
     /// Writes the Spaces and their members, without any title.
     pub(super) fn keep_local(&mut self) {
         let Some(l) = &self.local else { return };
@@ -958,10 +967,8 @@ impl App {
         if text == l.written {
             return;
         }
-        match persist::replace(&path(), &text) {
-            Ok(()) => self.local.iter_mut().for_each(|l| l.written.clone_from(&text)),
-            Err(e) => self.diary.note(&format!("the Spaces of the screens cannot be remembered: {e}")),
-        }
+        self.local.iter_mut().for_each(|l| l.written.clone_from(&text));
+        scribe::SCRIBE.hand(path(), Some(text), "the Spaces of the screens", &self.diary);
     }
 
     /// Windows is closing the session: the applications remember where their windows are, so all of them come back.

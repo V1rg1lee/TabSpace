@@ -1,5 +1,7 @@
 //! Orders received from another run of the program, and state dump for the tests.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::look::{HIDINGS, SIDES, SIZES, name_of};
 use crate::model::restore::Options;
@@ -169,7 +171,10 @@ impl App {
             ("next", _) => self.obey(Id::NextTab.into()),
             ("prev", _) => self.obey(Id::PreviousTab.into()),
             ("picker", _) => self.obey(Id::NewGroup.into()),
-            ("dump", _) => drop(fs::write(line.trim_start_matches("dump ").trim(), self.dump())),
+            ("dump", _) => {
+                scribe::SCRIBE.settle();
+                drop(fs::write(line.trim_start_matches("dump ").trim(), self.dump()));
+            }
             ("workspace", _) => self.workspace_command(&rest),
             ("quit", _) => self.obey(Id::Quit.into()),
             ("start-with-windows", _) => self.start_with_windows(rest.first() == Some(&"on")),

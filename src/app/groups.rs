@@ -948,7 +948,7 @@ impl App {
     pub(super) fn quit(&mut self) {
         self.close_picker();
         self.overview = None;
-        self.save_session_for_good();
+        self.save_session_and_wait();
         self.ending = true;
         for g in self.groups.drain(..) {
             hovering::end_bar(g.bar);

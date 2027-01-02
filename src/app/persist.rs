@@ -1,8 +1,11 @@
 //! Remembered groups and settings: reading, writing, return of awaited windows.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::stack::{self, Stack};
 use crate::platform::window::Identity;
+use scribe::SCRIBE;
 use std::io::{self, ErrorKind, Write};
 
 pub(super) fn session_path() -> PathBuf {
@@ -100,6 +103,12 @@ impl App {
         self.keep_local();
     }
 
+    /// As above, and comes back once the disk has everything: TabSpace is about to stop.
+    pub(super) fn save_session_and_wait(&mut self) {
+        self.save_session_for_good();
+        SCRIBE.settle();
+    }
+
     /// Remembers the groups if their members or their place changed. A change of active tab, or of visible tabs, is written
     /// a little later: it is too frequent.
     pub(super) fn save_session(&mut self) {
@@ -113,9 +122,15 @@ impl App {
         }
         self.mind_taskbar();
         self.mind_tip();
+        let again = SCRIBE.failed();
+        if again {
+            self.written.clear();
+            self.write_local_again();
+        }
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();
         all.extend(self.waiting.iter().filter(|a| a.gid.is_none()).map(|a| a.saved().clone()));
-        let same = all.len() == self.written.len()
+        let same = !again
+            && all.len() == self.written.len()
             && all
                 .iter()
                 .zip(&self.written)
@@ -127,15 +142,9 @@ impl App {
             }
             return;
         }
-        let done = if all.is_empty() {
-            fs::remove_file(session_path()).or_else(|e| if e.kind() == ErrorKind::NotFound { Ok(()) } else { Err(e) })
-        } else {
-            replace(&session_path(), &session::to_text(&all))
-        };
-        match done {
-            Ok(()) => self.written = all,
-            Err(e) => self.diary.note(&format!("groups cannot be remembered: {e}")),
-        }
+        let text = (!all.is_empty()).then(|| session::to_text(&all));
+        SCRIBE.hand(session_path(), text, "groups", &self.diary);
+        self.written = all;
     }
 
     /// At startup: restores the groups with at least two open windows, waits for the others.
