@@ -86,7 +86,7 @@ impl Internal {
     }
     fn count(&self) -> Option<u32> {
         let mut n = 0u32;
-        // SAFETY: indice 3 = GetCount(this, out).
+        // SAFETY: index 3 = GetCount(this, out).
         let hr =
             unsafe { self.manager.slot::<unsafe extern "system" fn(Raw, *mut u32) -> i32>(3)(self.manager.0, &mut n) };
         (hr >= 0).then_some(n)
@@ -158,7 +158,7 @@ impl Spaces {
         let mut g = GUID::from_u128(0);
         if let Some(m) = &self.documented {
             type GetId = unsafe extern "system" fn(Raw, Raw, *mut GUID) -> i32;
-            // SAFETY: indice 4 = GetWindowDesktopId(this, hwnd, out GUID).
+            // SAFETY: index 4 = GetWindowDesktopId(this, hwnd, out GUID).
             unsafe { m.slot::<GetId>(4)(m.0, w.hwnd(), &mut g) };
         }
         to_u128(&g)

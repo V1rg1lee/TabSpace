@@ -202,7 +202,7 @@ impl Win {
         // SAFETY: an invalid window gives null.
         !self.hwnd().is_null() && unsafe { GetAncestor(self.hwnd(), GA_ROOT) } == self.hwnd()
     }
-    /// Bordure redimensionnable.
+    /// Border with which the window is resized.
     pub fn resizable(self) -> bool {
         self.long(GWL_STYLE) & WS_THICKFRAME != 0
     }
@@ -246,17 +246,21 @@ impl Win {
         self.fullscreen() && self.is_application() && self.owner_ids().0 != std::process::id()
     }
     pub fn class(self) -> String {
-        let mut b = [0u16; 128];
+        String::from_utf16_lossy(self.class_in(&mut [0; 128]))
+    }
+    fn class_in(self, b: &mut [u16; 128]) -> &[u16] {
         // SAFETY: the length given is that of the buffer.
         let n = unsafe { GetClassNameW(self.hwnd(), b.as_mut_ptr(), b.len() as i32) };
-        String::from_utf16_lossy(&b[..n.max(0) as usize])
+        &b[..n.max(0) as usize]
     }
     /// Title read from the cache of Windows: never waits for the application.
     pub fn title(self) -> String {
-        let mut b = [0u16; 256];
+        String::from_utf16_lossy(self.title_in(&mut [0; 256]))
+    }
+    fn title_in(self, b: &mut [u16]) -> &[u16] {
         // SAFETY: the length given is that of the buffer.
         let n = unsafe { GetWindowTextW(self.hwnd(), b.as_mut_ptr(), b.len() as i32) };
-        String::from_utf16_lossy(&b[..n.max(0) as usize])
+        &b[..n.max(0) as usize]
     }
     /// Identifiers of the owning process and thread.
     pub fn owner_ids(self) -> (u32, u32) {
@@ -450,12 +454,18 @@ impl Win {
     /// Same, on any virtual desktop. Windows also hides there windows that nobody ever sees, such as those of suspended
     /// applications: to be used only on windows known otherwise.
     pub fn is_application_somewhere(self) -> bool {
+        // Asked of every window of the computer: nothing is allocated for it.
+        let of_windows = |class: &[u16]| {
+            ["Progman", "WorkerW", "Shell_TrayWnd", "TabSpaceMenu"]
+                .iter()
+                .any(|c| c.encode_utf16().eq(class.iter().copied()))
+        };
         let ex = self.long(GWL_EXSTYLE);
         self.visible()
             && (self.owner().is_none() || ex & WS_EX_APPWINDOW != 0)
             && ex & (WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) == 0
-            && !matches!(self.class().as_str(), "Progman" | "WorkerW" | "Shell_TrayWnd" | "TabSpaceMenu")
-            && !self.title().is_empty()
+            && !of_windows(self.class_in(&mut [0; 128]))
+            && !self.title_in(&mut [0; 2]).is_empty()
     }
 
     /// Reads the original state, to be written in the journal before any change.
@@ -559,14 +569,20 @@ pub(super) fn open_process(pid: u32) -> Option<Handle> {
     (!h.is_null()).then_some(Handle(h))
 }
 
+/// Longest path that Windows knows, in characters of 16 bits.
+const LONGEST_PATH: usize = 32_768;
+
 /// Full path of the executable.
 pub fn process_path(pid: u32) -> Option<String> {
     let h = open_process(pid)?;
-    let mut b = [0u16; 520];
-    let mut n = b.len() as u32;
-    // SAFETY: `n` contains the size of the buffer.
-    let ok = unsafe { QueryFullProcessImageNameW(h.0, PROCESS_NAME_WIN32, b.as_mut_ptr(), &mut n) } != 0;
-    ok.then(|| String::from_utf16_lossy(&b[..n as usize]))
+    let read = |b: &mut [u16]| {
+        let mut n = b.len() as u32;
+        // SAFETY: `n` contains the size of the buffer.
+        let ok = unsafe { QueryFullProcessImageNameW(h.0, PROCESS_NAME_WIN32, b.as_mut_ptr(), &mut n) } != 0;
+        ok.then(|| String::from_utf16_lossy(&b[..n as usize]))
+    };
+    // Windows does not say how long a path is, only that it does not fit.
+    read(&mut [0; 520]).or_else(|| read(&mut vec![0; LONGEST_PATH]))
 }
 
 fn integrity(process: HANDLE) -> Option<u32> {
@@ -612,8 +628,10 @@ pub(crate) fn restricted_in_picker(pid: u32) -> bool {
 
 fn restricted_integrity(pid: u32, deny_high: bool) -> bool {
     const SECURITY_MANDATORY_HIGH_RID: u32 = 0x3000;
+    // Ours never changes while we run.
+    static MINE: OnceLock<Option<u32>> = OnceLock::new();
     // SAFETY: pseudo-handle of the current process, not to be closed.
-    let mine = integrity(unsafe { GetCurrentProcess() });
+    let mine = *MINE.get_or_init(|| integrity(unsafe { GetCurrentProcess() }));
     let theirs = open_process(pid).and_then(|h| integrity(h.0));
     match (mine, theirs) {
         (Some(m), Some(t)) => t > m || (deny_high && t >= SECURITY_MANDATORY_HIGH_RID),
