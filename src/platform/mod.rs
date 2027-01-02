@@ -9,6 +9,7 @@ pub mod edge;
 pub mod files;
 pub mod filing;
 pub mod gfx;
+pub mod hook;
 pub mod icon;
 pub mod identity;
 pub mod keyboard;

@@ -6,18 +6,13 @@
 
 use crate::model::geom::Rect;
 use crate::model::input::Held;
+use crate::platform::hook::Hook;
 use crate::platform::keyboard;
 use crate::platform::window::{Win, mouse_held};
 use std::cell::Cell;
 use std::ptr;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::channel;
-use std::thread;
-use windows_sys::Win32::System::Threading::GetCurrentThreadId;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, GetMessageW, HC_ACTION, MSG, MSLLHOOKSTRUCT, PM_NOREMOVE, PeekMessageW, PostMessageW,
-    PostQuitMessage, PostThreadMessageW, SetWindowsHookExW, UnhookWindowsHookEx, WH_MOUSE_LL, WM_MOUSEWHEEL, WM_QUIT,
+    CallNextHookEx, HC_ACTION, MSLLHOOKSTRUCT, PostMessageW, PostQuitMessage, WH_MOUSE_LL, WM_MOUSEWHEEL,
 };
 
 /// What the wheel is taken for.
@@ -42,17 +37,7 @@ thread_local! {
 
 /// Hook in place, removed with its value.
 #[derive(Debug)]
-pub struct EdgeWheel {
-    thread: u32,
-    ended: Arc<AtomicBool>,
-}
-
-impl Drop for EdgeWheel {
-    fn drop(&mut self) {
-        // SAFETY: message without pointer; refused if the thread is already over.
-        unsafe { PostThreadMessageW(self.thread, WM_QUIT, 0, 0) };
-    }
-}
+pub struct EdgeWheel(Hook);
 
 unsafe extern "system" fn on_mouse(code: i32, m: usize, l: isize) -> isize {
     if code == HC_ACTION as i32
@@ -80,30 +65,11 @@ unsafe extern "system" fn on_mouse(code: i32, m: usize, l: isize) -> isize {
 impl EdgeWheel {
     /// `None` if Windows refuses the hook.
     pub fn watch(wanted: Wanted) -> Option<Self> {
-        let ended = Arc::new(AtomicBool::new(false));
-        let (tell, told) = channel();
-        let over = ended.clone();
-        thread::spawn(move || {
-            WANTED.set(Some(wanted));
-            let mut m = MSG::default();
-            // SAFETY: `m` is valid for writing; the hook belongs to this thread, served by the loop below and removed after it.
-            unsafe {
-                // The queue must exist before another thread writes to it.
-                PeekMessageW(&mut m, ptr::null_mut(), 0, 0, PM_NOREMOVE);
-                let hook = SetWindowsHookExW(WH_MOUSE_LL, Some(on_mouse), ptr::null_mut(), 0);
-                let _ = tell.send((!hook.is_null()).then(|| GetCurrentThreadId()));
-                if !hook.is_null() {
-                    while GetMessageW(&mut m, ptr::null_mut(), 0, 0) > 0 {}
-                    UnhookWindowsHookEx(hook);
-                }
-            }
-            over.store(true, Ordering::Relaxed);
-        });
-        let thread = told.recv().ok()??;
-        Some(Self { thread, ended })
+        // SAFETY: `on_mouse` is a procedure of this kind.
+        unsafe { Hook::set(WH_MOUSE_LL, Some(on_mouse), move || WANTED.set(Some(wanted))) }.map(Self)
     }
     /// False once the pointer has left the edge.
     pub fn is_on(&self) -> bool {
-        !self.ended.load(Ordering::Relaxed)
+        self.0.is_on()
     }
 }
