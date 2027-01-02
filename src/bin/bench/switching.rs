@@ -1,7 +1,7 @@
 //! Scenarios of the switcher: its shortcut, its mouse, Alt+Tab when the user gave it to TabSpace, and what is left of the
 //! keyboard when TabSpace stops in the middle.
 
-use super::compare::usage;
+use super::compare::{cycles, usage};
 use super::spaces::{Desktops, arrived, chord, set_fullscreen, started_with};
 use super::*;
 use tabspace::platform::keyboard;
@@ -617,17 +617,17 @@ pub fn titles_cost() -> Check {
             ensure!(until(|| one().is_ok_and(|g| !g.shown) && s.c.win.minimized()), "not minimized: {:?}", one());
             pause(1500);
         }
-        let (from, began) = (drawn()?, usage(&[pid]).0);
+        let (from, began) = (drawn()?, cycles(pid));
         for i in 0..TURNS {
             rename(&format!("At work {i}"));
             pause(30);
         }
         pause(300);
-        let used = usage(&[pid]).0 - began;
+        let used = (cycles(pid) - began) as f64 / 1e6;
         let times = drawn()? - from;
         let bar = if hidden { "hidden" } else { "shown" };
         println!(
-            "    bar {bar}: {TURNS} titles, {times} drawings, {:.2} ms of processor for each title",
+            "    bar {bar}: {TURNS} titles, {times} drawings, {:.2} million cycles for each title",
             used / f64::from(TURNS)
         );
         seen.push(times);

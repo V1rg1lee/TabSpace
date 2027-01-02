@@ -544,6 +544,7 @@ One: `windows-sys`, declarations without code. Parts of it added since 0.5.0, ea
 | `Win32_System_Ole`, `Win32_System_Com_Marshal` | hears a file carried over the bars (`RegisterDragDrop`), and gives it to the courier process |
 | `Win32_UI_Shell_Common` | place of a folder, for the files released on its tab |
 | `Win32_System_Com_StructuredStorage`, `Win32_System_Variant` | frees a property after reading it (`PropVariantClear`) |
+| `Win32_System_WindowsProgramming` | the bench only: processor cycles of a process, exact where its times come in steps of 16 ms |
 
 ## Undocumented interfaces
 

@@ -14,6 +14,7 @@ use windows_sys::Win32::System::ProcessStatus::{
 use windows_sys::Win32::System::Threading::{
     GetProcessTimes, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_VM_READ,
 };
+use windows_sys::Win32::System::WindowsProgramming::QueryProcessCycleTime;
 use windows_sys::Win32::UI::WindowsAndMessaging::{EnumWindows, GetWindowRect};
 
 /// Measured product: its main process and its helpers.
@@ -85,6 +86,17 @@ pub fn usage(pids: &[u32]) -> (f64, f64, f64) {
         }
     }
     sum
+}
+
+/// Cycles of processor used by a process. Exact, where the times of Windows come in steps of 16 ms.
+pub fn cycles(pid: u32) -> u64 {
+    let mut n = 0;
+    // SAFETY: read rights; handle closed by `Handle`; `n` lives during the call.
+    unsafe {
+        let h = win::Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid));
+        QueryProcessCycleTime(h.0, &mut n);
+    }
+    n
 }
 
 /// Color really shown on screen.
