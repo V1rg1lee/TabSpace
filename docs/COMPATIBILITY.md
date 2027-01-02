@@ -4,9 +4,10 @@
 Test equipment: Windows 11 Home 26300. Up to 0.5.1, screens of 1920×1080 and 3440×1440, both at 96 dpi (the second one through DisplayLink); since 0.5.2, 1920×1080 at 120 dpi
 and 1280×1024 at 96 dpi.
 
-## Issue 38 — manual checks pending
+## Issue 38: manual checks pending
 
-Not verified on a live desktop. In a disposable Windows account or VM, group two fresh File Explorer windows and a test editor.
+A group that shrank when one of its windows was chosen: corrected in 0.6.1-alpha.3, with a scenario that passes (`background-resize`). The person who reported it has not confirmed it, and the
+checks below were not done by hand. In a disposable Windows account or VM, group two fresh File Explorer windows and a test editor.
 Stretch the group to the work area by its borders. Switch tabs rapidly and via Alt+Tab, then wait for late placement events.
 Repeat after native maximize, restore, a custom snap, a split and a move between monitors at different scales.
 Check bar access and restoration with the taskbar visible and with auto-hide. Test each configuration separately.
@@ -38,10 +39,11 @@ Check session recovery separately from the crash guard, which restores individua
 | Win+D, there and back | verified: three round trips, on a separate desktop |
 | Snap with the keyboard (Win+arrows) | verified: left, right, corners and back; the group, bar included, takes the same cell as a single window |
 | Snap with the mouse by the title bar, left, right and top edges | verified: same cell as a single window, and the size comes back afterwards |
-| Bar dragged to the left, right or top edge | verified: same place as a single window snapped there; Escape, another tab in front, size given back by the bar and by the title bar. Not Windows Snap: no corners, no layouts, no assistant |
+| Bar dragged to the left, right or top edge | verified: same place as a single window snapped there; Escape, another tab in front, size given back by the bar and by the title bar. Corners and layouts: not with the bar, but from its maximize button |
+| Snap layouts from the maximize button of the bar, zones of your own | verified with test windows (`custom-layout`, `group-caption`). The picker of Windows 11, on at first: **experimental** |
 | Bar dragged to an edge shared with another screen | not docked, by design: it is a way through. Windows itself docks a window there when the pointer stops on the edge (seen with two screens side by side) |
 | Same, with snapping turned off in Windows, or a taskbar elsewhere than at the bottom | programmed, **not verified** |
-| Snap from the menu of the maximize button | **not verified** |
+| Snap from the maximize button of the application itself | **not verified** |
 | Tabs dragged between groups, detached, merged | verified with test windows, also from one screen to another, and with Firefox and VS Code (mostly by command) |
 | Preview of a tab | verified with test windows; a window that forbids screen capture has none |
 | Live images in Mission Control | verified on screen with test windows: covered, minimized, inactive tab, other desktop, frozen. With VS Code, Firefox (WebGL page), RustyFiles and Calculator: here, on another Space, minimized. A window protected against capture shows its icon. Protected video in a real player: **not verified** |
@@ -69,7 +71,8 @@ Check session recovery separately from the crash guard, which restores individua
 | Other taskbars and docks | RustyFiles gives nothing to read to a test. What it shows for a group: **not verified** |
 | Narrator | the bar has a text (group, tab in use, title); the tabs are not separate elements. Reading aloud: **not verified** |
 | Touch screen, pen | **not verified** |
-| Real restart of Windows | **not verified**; simulated by ending the session and replacing the windows |
+| Real restart of Windows | **seen once**, by the owner: the applications, opened afterwards, were grouped as before. Not repeated, and no test does it: the scenarios simulate it, by ending the session and replacing the windows |
+| Minimizing a group | verified with test windows; in the daily use of the owner, it appears to work correctly |
 | Restart of Explorer | **not verified**, and not to be done on this PC (see below) |
 
 ## Spaces of the screens (0.6.0)
@@ -85,7 +88,7 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | Window sent to the other screen, of another density | verified (`local-screens`) |
 | Screen that goes away and returns | **simulated**: Windows announces a change, TabSpace is told that a screen is missing. Real unplugging: **not verified** |
 | Two identical screens, three screens or more | unit tests only: **not verified** on real ones |
-| TabSpace killed, its guardian too, during a change or a move between screens; journal impossible to write; helper dead | verified (`local-crash`, `local-faults`) |
+| TabSpace killed, its guardian too, during a change or a move between screens; journal impossible to write; helper dead | verified in 0.6.0 (`local-crash`, `local-faults`). In 0.6.1-alpha.3, `local-crash` passed only 2 times of 5: **not solved**, and not run since |
 | Desktops of Windows used at the same time | verified: there and back (`local-faults`) |
 | Mission Control, workspaces, option page | verified (`local-mission`, `local-workspace`, `local-page`) |
 | Taskbar and Alt+Tab of Windows | they list the windows of every Space, by design. Choosing one goes there: verified through the foreground, by hand on the real taskbar **not verified** |
@@ -112,10 +115,13 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | Mixed densities | verified on real screens of 120 and 96 dpi (`workspace-screens`, `drag-density`), also with an application slow to follow, after defects fixed in 0.5.2 and 0.5.3 |
 | DisplayLink, laptop screen alone | **not verified** |
 | Rules: group, Space, new Space, full screen, window held by the mouse, detached, dissolved | verified with test windows |
+| Conditions of the rules: title that comes late, all or any, exception, stack, preview | verified with test windows (`rules-conditions`) |
 | Rules with real applications in daily use | **not verified** |
 | Import of a hostile file | verified: nothing starts, no folder outside the usual ones, no active rule |
 
 ## Split view (0.5.4)
+
+Two to four panes in one row or column, tried for 0.5.4. What was tried with [panes inside panes](#panes-inside-panes-061-alpha5) is less.
 
 | Point | State |
 |---|---|
@@ -131,6 +137,19 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | Games, remote desktops, virtual machines, programs run as administrator in a pane | **not verified** |
 | Screen readers | **not verified** |
 
+### Panes inside panes (0.6.1-alpha.5)
+
+One computer, one screen.
+
+| Point | State |
+|---|---|
+| Made by a drop or by a command, up to eight; separators; smallest sizes | verified with test windows (`split-nested`) |
+| Next start, crash | verified with test windows (`split-nested-back`) |
+| With a stack, to another Space and back, from a workspace, TabSpace killed | verified with test windows (`stacks-split`, `together`) |
+| Background seen near the separators during a fast resize | 13 % of the frames with four panes, 32 % with eight |
+| Real applications | used by hand by the owner, without a remark. By a test: **not verified** |
+| Several screens, other densities, one taskbar button for the group | **not verified** |
+
 ## Tabs (0.5.1)
 
 | Case | State |
@@ -144,9 +163,9 @@ Two real screens, 120 and 96 dpi. Windows of the bench only.
 | Application opened from `+` | verified with test programs, one that shows its only window again included. A real application, or one of the Store: **not verified** |
 | Files released on the tab of a folder | moved, copied with `Ctrl`, several at once, refused question, missing folder: verified with real files and the folders of Windows, for test windows that stand for a folder (`folder-tabs`, and `folder-many` for 1,500 files copied in the background). Between two windows of the **File Explorer** of Windows 11, by a temporary scenario that is not in the series: one file moved, one copied with `Ctrl`, 39 at once, and two tabs in the same window, of which only the one on top gets the files. **A network drive, a protected folder, the right button, files that come from a browser, an archive or a mail program: not verified** |
 | Stacks of tabs | made, folded, named, moved, remembered, after a crash: verified with test windows (`stacks`, `stacks-back`, `stacks-split`, `together`). Real applications in daily use: **not verified** |
-| File carried over a tab | verified with a test program that carries a file as the Explorer does. The Explorer itself, a browser, a mail program: **not verified** |
+| File carried over a tab | verified with a test program that carries a file as the Explorer does. The Explorer itself was tried only for the tab of a folder, above. A browser, a mail program: **not verified** |
 | File carried from or to a program started as administrator | does not work, by a rule of Windows |
-| Start with Windows | the value in the registry is verified, in a place of its own for tests. A real start of Windows: **not verified** |
+| Start with Windows | the value in the registry is verified, in a place of its own for tests. TabSpace really started by Windows: **not verified** |
 | Shortcut `tab-keys` taken by another program | told when TabSpace starts; the other shortcuts keep working |
 
 ## Commands and inputs (0.5.2)
@@ -186,6 +205,7 @@ Off by default, in Settings > Groups. The group takes the size of the tab that i
 | Maximized with a tab and given back with another; half of the screen; side by side; option turned on and off | verified with test windows: one size for all meanwhile, then each its own |
 | Window of fixed size, group near a corner of the screen, bar below | verified with test windows |
 | TabSpace closed and started again | verified with test windows: each tab finds its size again |
+| In split view, maximized, snapped or in full screen | not used, by design: [why](LAYOUTS.md#a-size-for-each-tab) |
 | Saved in a workspace | the size is written and read back; **not verified** with windows |
 | Real applications, several screens | **not verified** |
 
@@ -214,7 +234,6 @@ Off by default, in Settings > Groups. The group takes the size of the tab that i
 | Idea | Verdict |
 |---|---|
 | Compact bar of 28 px | **available** in the settings |
-| Bar on a side, or hidden behind a line of 6 px | **available** since 0.5.1 |
+| Bar on a side, or hidden behind a line of 6 px until the pointer comes | **available** since 0.5.1 |
 | Bar on top of the title bar of the application | rejected by default: it would cover the tabs of Firefox, the menu of VS Code and the window buttons |
-| Bar that only appears on hover | possible, to try after the stabilization step |
 | Removing the title bar of the application | refused: it would mean modifying the window of another program |

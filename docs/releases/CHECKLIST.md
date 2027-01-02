@@ -19,6 +19,7 @@ Each step that others can see needs the explicit approval of the owner: the merg
 10. Download both from GitHub and compare their SHA-256. Open the links of its `README.md`: they lead to the tag.
 11. Remove "candidate, not released" in `CHANGELOG.md`, the word "Draft" in the notes, the blocks `before the release` in every `README.md` and `QUICKSTART.md` (then `acknowledge --document` for each translated one, since its English page changed).
     Point the download button at the top of every `README.md` to the new version: its link, its picture and its `alt`.
-    Bring `ROADMAP.md`, `docs/STATUS.md` and `docs/READINESS.md` up to date.
+    Bring `ROADMAP.md`, `docs/STATUS.md` and `docs/READINESS.md` up to date, then `docs/KNOWN-ISSUES.md`, `docs/COMPATIBILITY.md` and every list of what is "not done", "deferred" or "left for later"
+    (`git grep -in "not done\|deferred\|left for later"`): a function just made must leave them. Check that the paths to the settings are still those of the program.
 
 For 0.6.1-alpha.1, the owner accepted the older commits with a personal address, since only a rewritten history would change them, and a program that is not signed.

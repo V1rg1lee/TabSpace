@@ -13,7 +13,7 @@ Nothing is reparented or injected: each window stays an ordinary window of its a
 |---|---|
 | Drag a tab of the group over its own window, near a side, and **wait a third of a second** | the place it would take shows in blue; release to put it there |
 | Right-click a tab > **Split view** | side by side, one above the other, and what can be done to a pane |
-| Choose two to four tabs (`Ctrl`+click), then a command | exactly these tabs are shown |
+| Choose two to eight tabs (`Ctrl`+click), then a command | exactly these tabs are shown |
 | `Ctrl+Alt+P`, then "side by side" or "above" | the tab in use, and the last used one beside it |
 | `tabspace-cli.exe layout split-left-right` | the same |
 
@@ -101,6 +101,23 @@ Double-click an empty part of the bar to maximize or restore the group. Applicat
 - Some applications only reveal their real minimum once asked. The pane in use is then expanded, and TabSpace says so.
 - A window of a fixed size is refused in a new pane.
 
+### A size for each tab
+
+**Settings > Groups > Each tab keeps its own size**, off at first (`own-sizes = yes`). The group then takes the size of the tab that is shown, and the corner where its
+tabs begin stays in place. Resizing the group changes the size of this tab only. It is for a group shown as **one window**. Where the group has a shape of its own, that shape wins:
+
+| The group is | What the sizes of the tabs do |
+|---|---|
+| ordinary, one tab visible | each tab has its own |
+| in split view, nested or not | not used: each pane has the size that the separators give it |
+| maximized, or in full screen | not used: every tab fills the same place |
+| snapped to half a screen, or placed in a zone of a layout | not used: every tab fills the cell |
+
+The sizes are kept meanwhile: when the group is an ordinary one again, each tab finds its own. They come back at the next start and with a workspace. An application keeps its smallest
+size, a window of a fixed size keeps its size, and nothing gets larger than the work area. Turning the option on changes no size by itself.
+
+Verified with test windows, on one screen (`own-sizes`, `own-sizes-ends`). Several screens, a workspace with real windows and Windows 10: not verified.
+
 ## Remembered
 
 The layout, the proportions, the pane in use and the expansion are written with the group. They come back at the next start, and with a
@@ -114,8 +131,12 @@ start, or `tabspace.exe restore` bring it back from there. Separators are window
 If TabSpace *and* its guardian are both killed, nothing is left to act: windows stay where they are, visible and usable,
 until the next start or `restore`.
 
-Tested by killing TabSpace at rest, with a separator, the bar or a title bar in hand, while a tab replaces another, while a tab is offered
-a pane, during a move to another Space, and with the guardian killed too (`split-crash`, `split-space-crash`).
+Tested with test windows:
+
+- **Two to four panes in one row or column** (since 0.5.4): TabSpace killed at rest, with a separator, the bar or a title bar in hand, while a tab replaces another, while a tab is offered
+  a pane, during a move to another Space, and with the guardian killed too (`split-crash`, `split-space-crash`).
+- **Panes inside panes** (since 0.6.1-alpha.5): the next start and a crash (`split-nested-back`), and a crash with a stack in hand (`together`). The other moments above were not repeated with them;
+  the recovery itself is the same code, and does not look at the layout.
 
 ## For contributors
 
@@ -132,14 +153,18 @@ a pane, during a move to another Space, and with the guardian killed too (`split
   a frame late, about 20 px at a fast pace. Dragged by the bar, everything moves in the same frame.
   [Measures](BENCHMARKS.md#split-view-054), also against WindowTabs, which does better here.
 - Eight panes at most, and as many as the smallest sizes of the applications allow on the screen.
-- With four panes or more, a fast separator can show the background for a frame.
-- Two screens of different densities: verified at 120 and 96 dpi with test windows. Other densities: not verified.
-- Real applications tried: Firefox with a video, Visual Studio Code, Calculator. Others: not verified.
+- With four panes or more, a fast separator can show the background for a frame: 13 % of the frames with four panes, 32 % with eight ([measures](BENCHMARKS.md#up-to-eight-panes-061-alpha5)).
 - Narrator: the elements have names, but it was not listened to.
+
+What was tried is not the same for both kinds of layout:
+
+| | One row or column, two to four panes | Panes inside panes, up to eight |
+|---|---|---|
+| Tried in | 0.5.4, and by the series since | 0.6.1-alpha.5 |
+| Two screens of 120 and 96 dpi | verified with test windows in 0.5.4. Other densities: not verified | **not verified** |
+| Real applications | Firefox with a video, Visual Studio Code, Calculator, in 0.5.4. Others: not verified | **none by a test**. The owner used them by hand, without a remark |
 
 ## Not done
 
 - **Layouts saved by name**, to apply to any group. A workspace already keeps the layout of its groups.
-- **A size for each tab** without split view. Everything that hides an inactive window relies on the active one covering it; a
-  smaller active window would show the others behind. It needs its own design.
 - **Dragging a pane by its own title bar to another place**: drag its tab instead, or use *Swap the panes*.
