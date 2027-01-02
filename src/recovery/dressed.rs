@@ -4,6 +4,8 @@
 //! the identifier that windows of one button share. Only a window whose group has one button in the taskbar has them
 //! changed, and its record is in the journal first.
 
+#![forbid(unsafe_code)]
+
 use crate::platform::window::Win;
 
 /// What the identifiers written by TabSpace start with. No application has such a one.

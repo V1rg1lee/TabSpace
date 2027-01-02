@@ -202,6 +202,8 @@ struct Stand {
 impl Stand {
     /// Must be created, moved and destroyed on one thread.
     fn new(of: &[Pane], over: Rect, inside: &[Rect]) -> Result<Self, String> {
+        /// # Safety
+        /// Called by Windows only, with the parameters of a message for a window of this class.
         unsafe extern "system" fn proc(h: HWND, m: u32, w: usize, l: isize) -> isize {
             // SAFETY: arguments passed through unchanged.
             unsafe { DefWindowProcW(h, m, w, l) }

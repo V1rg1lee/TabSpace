@@ -3,6 +3,8 @@
 //! A program that starts promises nothing. It may announce itself with another window first, show a window that was
 //! already open, or show nothing. Only a window that was not there before, of that very application, is taken.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::app_id::{App as Known, AppId, Fit};
 use crate::platform::identity::{self, Failure};

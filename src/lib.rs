@@ -21,6 +21,7 @@ macro_rules! trn {
 }
 
 pub mod app;
+#[forbid(unsafe_code)]
 pub mod model;
 pub mod platform;
 pub mod recovery;

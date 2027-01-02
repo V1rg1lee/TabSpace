@@ -55,6 +55,8 @@ fn copy(to: HWND, from: HWND, mark: usize, text: &str, ms: u32) -> bool {
     }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn answer_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     if m == WM_COPYDATA {
         // SAFETY: parameter of the message being handled.

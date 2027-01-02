@@ -4,6 +4,8 @@
 //! change only once it is there. Until then it stays in its group and in the journal: wherever TabSpace stops, or if
 //! Windows refuses, the window comes back.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::spaces;
 use space::{Destination, Reply, Travel, precise};

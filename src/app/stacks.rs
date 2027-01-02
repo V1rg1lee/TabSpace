@@ -3,6 +3,8 @@
 //! A stack is only a part of the order of the tabs, kept by [`crate::model::tabs`]. No window moves when one is made, folded
 //! or undone. Moving one to another group is moving its tabs: see `transfer_all`.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::look::Tint;
 use crate::model::stack::Stack;

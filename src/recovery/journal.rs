@@ -2,6 +2,8 @@
 //!
 //! It contains no window title. The file is replaced atomically.
 
+#![forbid(unsafe_code)]
+
 use crate::model::geom::Rect;
 use crate::platform::window::Win;
 use crate::recovery::dressed::Dressed;

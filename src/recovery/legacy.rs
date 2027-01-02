@@ -3,6 +3,8 @@
 //! Settings and groups are copied: the old folder stays usable by the old version. The recovery journal is
 //! moved: it must be replayed only once.
 
+#![forbid(unsafe_code)]
+
 use super::diary::Diary;
 use super::journal::{journal_path, state_dir};
 use crate::model::{session, settings::Settings};

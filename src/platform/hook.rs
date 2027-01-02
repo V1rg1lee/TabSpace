@@ -75,6 +75,8 @@ mod tests {
     use windows_sys::Win32::System::Threading::GetCurrentThreadId;
     use windows_sys::Win32::UI::WindowsAndMessaging::{CallNextHookEx, PostQuitMessage, WH_MOUSE_LL};
 
+    /// # Safety
+    /// Called by Windows only.
     unsafe extern "system" fn nothing(code: i32, w: usize, l: isize) -> isize {
         // SAFETY: arguments received as they are from Windows.
         unsafe { CallNextHookEx(ptr::null_mut(), code, w, l) }

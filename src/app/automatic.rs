@@ -6,6 +6,8 @@
 //! it afterwards is the last word. The windows that were already open when a rule is switched on are not touched, except
 //! to welcome a new one beside them.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::rules::{self, Action as Wish, Facts, Rule};
 use crate::platform::identity;

@@ -5,6 +5,8 @@
 //! which is the same one whatever the way it was asked. What it acts on is written down when the user asks, and checked
 //! again just before anything changes: a window that closed meanwhile never gives its place to another one.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::command::{Arg, Call, GroupRef, Id, Needs, Takes};
 use crate::model::restore::Options;

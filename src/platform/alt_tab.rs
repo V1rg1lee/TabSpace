@@ -108,6 +108,8 @@ fn say(h: &Here, t: Tell) {
     unsafe { PostMessageW(h.to.hwnd(), h.message, 0, 0) };
 }
 
+/// # Safety
+/// Called by Windows only: if `code` is not negative, `l` points to a KBDLLHOOKSTRUCT.
 unsafe extern "system" fn on_key(code: i32, m: usize, l: isize) -> isize {
     if code == HC_ACTION as i32 {
         // SAFETY: for WH_KEYBOARD_LL, `l` points to this structure during the call.

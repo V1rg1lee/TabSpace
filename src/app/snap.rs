@@ -144,6 +144,8 @@ impl Drop for Native {
     }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 pub(super) unsafe extern "system" fn native_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         HTMAXBUTTON, MINMAXINFO, WM_GETMINMAXINFO, WM_NCCALCSIZE, WM_NCHITTEST, WM_NCLBUTTONDOWN,

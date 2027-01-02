@@ -1,5 +1,7 @@
 //! Choice of the language of TabSpace.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::text::{self, Report};
 use locales::{self, ENGLISH, SYSTEM};

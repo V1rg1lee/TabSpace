@@ -193,6 +193,8 @@ impl Drop for Rename {
     }
 }
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 pub(super) unsafe extern "system" fn frame_proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     // SAFETY: contexts and arguments come from Windows; the brushes live as long as the window.
     unsafe {

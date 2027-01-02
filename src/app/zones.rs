@@ -1,4 +1,7 @@
 //! Editing uses the same physical coordinates as the picker, even in RTL.
+
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::zones::{Layout, MAX_LAYOUTS, MAX_ZONES, cut_offset, scale_zone};
 use manager::{Extra, Look, Sheet};

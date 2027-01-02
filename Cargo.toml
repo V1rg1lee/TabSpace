@@ -30,6 +30,13 @@ windows-sys = { version = "0.101", features = [
   "Win32_UI_WindowsAndMessaging",
 ] }
 
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+missing_safety_doc = "deny"
+
 [profile.release]
 opt-level = "s"
 lto = true

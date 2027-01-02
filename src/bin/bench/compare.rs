@@ -38,6 +38,8 @@ impl Drop for Product {
 
 /// Visible windows of a set of processes.
 fn windows_of(pids: &[u32]) -> Vec<(Win, Rect)> {
+    /// # Safety
+    /// `out` is what the caller gave to EnumWindows.
     unsafe extern "system" fn each(h: HWND, out: LPARAM) -> i32 {
         // SAFETY: `out` is the Vec given to EnumWindows, alive during the call.
         unsafe { (*(out as *mut Vec<Win>)).push(Win::from_hwnd(h)) };

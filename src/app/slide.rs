@@ -1,4 +1,7 @@
 //! Paint-only tab motion. Hit testing and insertion always use the real layout.
+
+#![forbid(unsafe_code)]
+
 use super::*;
 
 const DURATION: Duration = Duration::from_millis(145);

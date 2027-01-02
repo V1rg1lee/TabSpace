@@ -39,6 +39,8 @@ thread_local! {
 #[derive(Debug)]
 pub struct EdgeWheel(Hook);
 
+/// # Safety
+/// Called by Windows only: if `code` is not negative, `l` points to an MSLLHOOKSTRUCT.
 unsafe extern "system" fn on_mouse(code: i32, m: usize, l: isize) -> isize {
     if code == HC_ACTION as i32
         && let Some(w) = WANTED.get()

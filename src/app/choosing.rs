@@ -2,6 +2,8 @@
 //!
 //! There is one selection for the whole program. In the bars, it stays in one group.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::look::Tint;
 use crate::model::selection::Pick;

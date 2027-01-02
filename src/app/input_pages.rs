@@ -1,5 +1,7 @@
 //! Manager: the pages about the corners, the edges and the gestures.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::command::{ALL, Takes};
 use crate::model::gesture::{self, Care as Straight, Shape, Way};

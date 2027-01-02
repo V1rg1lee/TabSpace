@@ -3,6 +3,8 @@
 //! The windows never move for that: a hidden bar keeps the room of a thin line, and the whole bar comes over everything
 //! while it is used. It covers the line it came from, so it cannot open and close under a pointer that does not move.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 
 /// Time the pointer rests on the line before the bar comes out: crossing it on the way to a title bar shows nothing.
