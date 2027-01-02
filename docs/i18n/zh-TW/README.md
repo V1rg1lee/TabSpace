@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>讓 Windows 桌面井然有序。</b><br>
-一個輕巧的原生程式，整合跨應用程式分頁、分割檢視、Mission Control 和各螢幕的獨立空間。</p>
+<p align="center"><b>讓 Windows 應用程式共用分頁列</b><br>
+將不同的應用程式整合到同一個分頁列，分割檢視畫面，一次移動整組視窗。<br>
+免費且開放原始碼 · <a href="QUICKSTART.md#系統需求">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">以 Rust 撰寫</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="下載 TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="在 GitHub 上為 TabSpace 加上星號" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="編輯器和終端機在同一個分頁列下左右並排" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#系統需求"><img alt="Windows 11，64 位元" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="以 Rust 撰寫" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="MIT 授權" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="狀態：Alpha 測試版" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>下載安裝程式</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> 下載免安裝版</a><br>
+<strong>狀態：Alpha 測試版 · 檔案未經數位簽署</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">版本資訊 (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> 喜歡 TabSpace 嗎？歡迎在 GitHub 上給專案一顆星，支持後續開發。</p>
 
 <p align="center">
 <a href="#取得-tabspace"><b>取得 TabSpace</b></a> · <a href="QUICKSTART.md"><b>快速入門</b></a> · <a href="USER_GUIDE.md"><b>使用手冊</b></a> · <a href="KNOWN-ISSUES.md">已知問題</a> · <a href="#延伸閱讀">所有指南</a>
@@ -43,8 +43,8 @@ https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
 前往[版本發布頁面](https://github.com/V1rg1lee/TabSpace/releases)，下載下列其中一個檔案。兩者包含相同的程式。
 
-- **安裝版** `TabSpace-<version>-win-x64-setup.exe` 僅為目前的使用者安裝，可建立捷徑、自訂選項、更新時保留設定，也能完整解除安裝。
-- **免安裝版** `TabSpace-<version>-win-x64-portable.zip` 解壓縮到您自己的資料夾後，執行 `tabspace.exe` 即可。
+- **安裝版** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` 僅為目前的使用者安裝，可建立捷徑、自訂選項、更新時保留設定，也能完整解除安裝。
+- **免安裝版** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip` 解壓縮到您自己的資料夾後，執行 `tabspace.exe` 即可。
 
 兩個版本都尚未簽署，Windows 可能會顯示發行者不明的警告。[快速入門](QUICKSTART.md)會逐步說明操作方式，包括如何驗證檔案。[選擇版本、更新與移除](INSTALL.md)
 
@@ -70,8 +70,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### 分割檢視
 
 同時顯示群組中的兩到八個分頁，可左右並排、上下排列，或在窗格中再分窗格，拖曳分隔線即可調整大小。整個群組仍可一起移動。[分割檢視](../../LAYOUTS.md)
-
-![編輯器和終端機在同一個分頁列下左右並排](../../images/real-split.png)
 
 ### Mission Control
 
@@ -166,6 +164,8 @@ Windows 會同時切換所有螢幕的桌面。開啟這個選項後，**可以�
 | 開發歷程 | [開發藍圖](../../../ROADMAP.md) · [變更記錄](../../../CHANGELOG.md) |
 
 ## 參與專案
+
+[在 GitHub 上給星也能讓更多人認識 TabSpace。](https://github.com/V1rg1lee/TabSpace)
 
 [回報問題或提出建議](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [參與開發、建置與測試](../../../CONTRIBUTING.md) · [回報安全性問題](../../../SECURITY.md)
 

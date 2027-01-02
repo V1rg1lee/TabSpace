@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Uporządkuj pulpit systemu Windows.</b><br>
-Karty różnych aplikacji, widok podzielony, Mission Control i osobne przestrzenie dla każdego ekranu w jednym niewielkim programie natywnym.</p>
+<p align="center"><b>Karty dla aplikacji w systemie Windows.</b><br>
+Połącz różne aplikacje na jednym pasku kart, podziel widok i przesuwaj okna razem.<br>
+Bezpłatny program z otwartym kodem źródłowym · <a href="QUICKSTART.md#wymagania">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Napisano w języku Rust</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="Pobierz TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="Dodaj gwiazdkę TabSpace na GitHubie" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="Edytor i terminal obok siebie pod wspólnym paskiem kart" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#wymagania"><img alt="Windows 11, 64-bitowy" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Napisano w języku Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="Licencja MIT" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="Wersja alfa" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Pobierz instalator</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Wersja przenośna</a><br>
+<strong>Wersja alfa · Pliki bez podpisu cyfrowego</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Informacje o wydaniu (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Podoba Ci się TabSpace? Wesprzyj rozwój projektu gwiazdką na GitHubie.</p>
 
 <p align="center">
 <a href="#jak-pobrać-program"><b>Pobierz</b></a> · <a href="QUICKSTART.md"><b>Szybki start</b></a> · <a href="USER_GUIDE.md"><b>Podręcznik użytkownika</b></a> · <a href="KNOWN-ISSUES.md">Znane problemy</a> · <a href="#co-dalej">Wszystkie przewodniki</a>
@@ -43,8 +43,8 @@ Potrzebujesz 64-bitowego systemu Windows 11. Nie są wymagane uprawnienia admini
 
 Ze [strony wydań](https://github.com/V1rg1lee/TabSpace/releases) pobierz jeden z dwóch plików. Oba zawierają te same programy.
 
-- **Instalator** `TabSpace-<version>-win-x64-setup.exe` instaluje program tylko dla Ciebie. Pozwala tworzyć skróty, wybierać opcje, aktualizować program z zachowaniem ustawień i całkowicie go odinstalować.
-- **Wersja przenośna** `TabSpace-<version>-win-x64-portable.zip`. Rozpakuj archiwum do własnego folderu i uruchom `tabspace.exe`.
+- **Instalator** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` instaluje program tylko dla Ciebie. Pozwala tworzyć skróty, wybierać opcje, aktualizować program z zachowaniem ustawień i całkowicie go odinstalować.
+- **Wersja przenośna** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`. Rozpakuj archiwum do własnego folderu i uruchom `tabspace.exe`.
 
 Żaden z plików nie ma jeszcze podpisu cyfrowego, więc system Windows może ostrzec przed nieznanym wydawcą. [Szybki start](QUICKSTART.md) opisuje każdy krok, w tym weryfikację pliku. [Wybór wersji, aktualizacja i usuwanie](INSTALL.md)
 
@@ -70,8 +70,6 @@ Skrót `Ctrl+Alt+G` zbiera okna na jednym pasku kart. Przeciągnij okno na pasek
 ### Widok podzielony
 
 Wyświetl od dwóch do ośmiu kart grupy naraz, obok siebie, jedna nad drugą lub w okienkach wewnątrz okienek. Przeciągaj separatory, aby zmienić rozmiary okienek. Grupę nadal można przesuwać w całości. [Widok podzielony](../../LAYOUTS.md)
-
-![Edytor i terminal obok siebie pod wspólnym paskiem kart](../../images/real-split.png)
 
 ### Mission Control
 
@@ -166,6 +164,8 @@ Zachowaj ostrożność przy porównywaniu wyników. Dotyczą wcześniejszej wers
 | Rozwój | [Plany](../../../ROADMAP.md) · [Historia zmian](../../../CHANGELOG.md) |
 
 ## Dołącz do projektu
+
+[Gwiazdka na GitHubie pomaga też innym odkryć TabSpace.](https://github.com/V1rg1lee/TabSpace)
 
 [Zgłoś problem lub pomysł](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Współpraca, kompilacja i testy](../../../CONTRIBUTING.md) · [Zgłoś problem z zabezpieczeniami](../../../SECURITY.md)
 

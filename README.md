@@ -1,19 +1,19 @@
-<p align="center"><img src="assets/tabspace.svg" alt="TabSpace logo" width="104"></p>
+<p align="center"><img src="assets/tabspace.svg" alt="TabSpace logo" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Bring order to your Windows desktop.</b><br>
-Tabs across applications, split view, Mission Control and Spaces for each screen, in one small native program.</p>
+<p align="center"><b>Tabs for your Windows apps.</b><br>
+Group different apps under one tab bar, split the view and move the windows together.<br>
+Free and open source · <a href="docs/QUICKSTART.md#what-you-need">Windows 11 x64</a> · <a href="LICENSE">MIT</a> · <a href="ARCHITECTURE.md">Written in Rust</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="Download TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="Star TabSpace on GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="docs/images/real-split.png" alt="An editor and a terminal side by side under the same bar" width="520"></p>
 
-<p align="center">
-<a href="docs/QUICKSTART.md#what-you-need"><img alt="Windows 11, 64 bits" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="ARCHITECTURE.md"><img alt="Written in Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="docs/KNOWN-ISSUES.md"><img alt="State: alpha" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Download installer</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Download portable</a><br>
+<strong>State: alpha · Unsigned files</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Release notes (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Like TabSpace? Give it a star on GitHub to support development.</p>
 
 <p align="center">
 <a href="#get-it"><b>Get it</b></a> · <a href="docs/QUICKSTART.md"><b>Quick start</b></a> · <a href="docs/USER_GUIDE.md"><b>User guide</b></a> · <a href="docs/KNOWN-ISSUES.md">Known issues</a> · <a href="#read-next">All the guides</a>
@@ -43,8 +43,8 @@ You need Windows 11, 64 bits. No administrator rights and no other component.
 
 From the [releases](https://github.com/V1rg1lee/TabSpace/releases), one of two files, with the same programs inside:
 
-- **Installer**, `TabSpace-<version>-win-x64-setup.exe`: for you only, with shortcuts, the options you choose, updates that keep your settings, and a clean removal.
-- **Portable**, `TabSpace-<version>-win-x64-portable.zip`: extract it in a folder of your own, and start `tabspace.exe`.
+- **Installer**, `TabSpace-0.6.1-alpha.5-win-x64-setup.exe`: for you only, with shortcuts, the options you choose, updates that keep your settings, and a clean removal.
+- **Portable**, `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`: extract it in a folder of your own, and start `tabspace.exe`.
 
 Neither is signed yet, so Windows may warn about an unknown publisher. The [quick start](docs/QUICKSTART.md) goes through each step, with the check of the file. [Which one, updates, removal](docs/INSTALL.md)
 
@@ -71,8 +71,6 @@ several to move them together. Applications run as administrator are left out. [
 ### Split view
 
 Two to eight tabs of a group visible at once, side by side, one above the other, or panes inside panes, with separators to drag. The group still moves as one. [Split view](docs/LAYOUTS.md)
-
-![An editor and a terminal side by side under the same bar](docs/images/real-split.png)
 
 ### Mission Control
 
@@ -172,6 +170,8 @@ screens (6.9 MB, 62.1 ms to the pixels). [WindowTabs](https://github.com/leafOfT
 | Time | [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) |
 
 ## Take part
+
+[A GitHub star also helps others discover TabSpace.](https://github.com/V1rg1lee/TabSpace)
 
 [Report a problem or an idea](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Contribute, build and test](CONTRIBUTING.md) · [Report a security problem](SECURITY.md)
 

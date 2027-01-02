@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Rapikan desktop Windows Anda.</b><br>
-Tab lintas aplikasi, tampilan terbagi, Mission Control, dan ruang tersendiri untuk tiap layar dalam satu program ringan yang berjalan langsung di Windows.</p>
+<p align="center"><b>Tab untuk aplikasi Windows Anda.</b><br>
+Satukan berbagai aplikasi dalam satu bilah tab, bagi tampilan, dan pindahkan jendela sekaligus.<br>
+Gratis dan sumber terbuka · <a href="QUICKSTART.md#persyaratan">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Ditulis dalam Rust</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="Unduh TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="Beri bintang untuk TabSpace di GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="Editor dan terminal berdampingan di bawah satu bilah tab" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#persyaratan"><img alt="Windows 11 64-bit" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Ditulis dalam Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="Lisensi MIT" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="Versi alfa" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Unduh penginstal</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Unduh versi portabel</a><br>
+<strong>Versi alfa · Berkas tanpa tanda tangan digital</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Catatan rilis (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Suka TabSpace? Dukung pengembangannya dengan memberi bintang di GitHub.</p>
 
 <p align="center">
 <a href="#unduh-tabspace"><b>Unduh</b></a> · <a href="QUICKSTART.md"><b>Panduan cepat</b></a> · <a href="USER_GUIDE.md"><b>Panduan pengguna</b></a> · <a href="KNOWN-ISSUES.md">Masalah yang diketahui</a> · <a href="#bacaan-lanjutan">Semua panduan</a>
@@ -43,8 +43,8 @@ Anda memerlukan Windows 11 64-bit. Tidak perlu hak administrator atau komponen t
 
 Di [halaman rilis](https://github.com/V1rg1lee/TabSpace/releases), unduh salah satu dari dua berkas berikut. Isi programnya sama.
 
-- **Penginstal** `TabSpace-<version>-win-x64-setup.exe` menginstal TabSpace hanya untuk Anda. Anda dapat memilih pintasan dan opsi lain, memperbarui tanpa kehilangan pengaturan, serta menghapus instalasi hingga tuntas.
-- **Versi portabel** `TabSpace-<version>-win-x64-portable.zip`. Ekstrak ke folder milik Anda lalu jalankan `tabspace.exe`.
+- **Penginstal** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` menginstal TabSpace hanya untuk Anda. Anda dapat memilih pintasan dan opsi lain, memperbarui tanpa kehilangan pengaturan, serta menghapus instalasi hingga tuntas.
+- **Versi portabel** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`. Ekstrak ke folder milik Anda lalu jalankan `tabspace.exe`.
 
 Kedua berkas belum ditandatangani secara digital sehingga Windows mungkin memperingatkan bahwa penerbitnya tidak dikenal. [Panduan cepat](QUICKSTART.md) menjelaskan setiap langkah, termasuk cara memeriksa berkas. [Memilih versi, memperbarui, dan menghapus instalasi](INSTALL.md)
 
@@ -70,8 +70,6 @@ Tekan `Ctrl+Alt+G` untuk menyatukan jendela dalam satu bilah. Letakkan jendela d
 ### Tampilan terbagi
 
 Lihat dua hingga delapan tab dari satu grup sekaligus, berdampingan, bertumpuk atas-bawah, atau dalam panel di dalam panel. Seret garis pemisah untuk mengubah ukuran panel. Seluruh grup tetap dapat dipindahkan sekaligus. [Tampilan terbagi](../../LAYOUTS.md)
-
-![Editor dan terminal berdampingan di bawah satu bilah tab](../../images/real-split.png)
 
 ### Mission Control
 
@@ -166,6 +164,8 @@ Baca angka ini dengan hati-hati. Pengukuran dilakukan pada versi lama. Versi 0.6
 | Perkembangan | [Peta jalan](../../../ROADMAP.md) · [Riwayat perubahan](../../../CHANGELOG.md) |
 
 ## Ikut berkontribusi
+
+[Bintang di GitHub juga membantu orang lain menemukan TabSpace.](https://github.com/V1rg1lee/TabSpace)
 
 [Laporkan masalah atau sampaikan ide](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Kontribusi, kompilasi, dan pengujian](../../../CONTRIBUTING.md) · [Laporkan masalah keamanan](../../../SECURITY.md)
 

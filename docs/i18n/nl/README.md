@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-logo" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-logo" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Breng overzicht op je Windows-bureaublad.</b><br>
-Tabbladen voor verschillende apps, gesplitste weergave, Mission Control en Ruimten per scherm in één klein, native Windows-programma.</p>
+<p align="center"><b>Tabbladen voor je Windows-apps.</b><br>
+Groepeer verschillende apps op één tabbladbalk, splits de weergave en verplaats de vensters samen.<br>
+Gratis en open source · <a href="QUICKSTART.md#wat-je-nodig-hebt">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Geschreven in Rust</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="TabSpace 0.6.1-alpha.5 downloaden" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="TabSpace een ster geven op GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="Een editor en een terminal naast elkaar onder dezelfde balk" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#wat-je-nodig-hebt"><img alt="Windows 11, 64-bits" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Geschreven in Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="MIT-licentie" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="Status: alfa" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Installatieprogramma</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Draagbare versie</a><br>
+<strong>Status: alfa · Niet-ondertekende bestanden</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Versie-informatie (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Bevalt TabSpace je? Steun de ontwikkeling met een ster op GitHub.</p>
 
 <p align="center">
 <a href="#downloaden"><b>Downloaden</b></a> · <a href="QUICKSTART.md"><b>Snelstartgids</b></a> · <a href="USER_GUIDE.md"><b>Gebruikershandleiding</b></a> · <a href="KNOWN-ISSUES.md">Bekende problemen</a> · <a href="#verder-lezen">Alle handleidingen</a>
@@ -42,8 +42,8 @@ Je hebt Windows 11 (64-bits) nodig. Administratorrechten en extra onderdelen zij
 
 Kies op de [releasepagina](https://github.com/V1rg1lee/TabSpace/releases) een van deze twee bestanden. Beide bevatten dezelfde programma’s.
 
-- **Installatieprogramma**, `TabSpace-<version>-win-x64-setup.exe`. Alleen voor je eigen account, met snelkoppelingen en opties naar keuze. Je instellingen blijven behouden bij updates en je kunt het programma netjes verwijderen.
-- **Draagbare versie**, `TabSpace-<version>-win-x64-portable.zip`. Pak het bestand uit in een eigen map en start `tabspace.exe`.
+- **Installatieprogramma**, `TabSpace-0.6.1-alpha.5-win-x64-setup.exe`. Alleen voor je eigen account, met snelkoppelingen en opties naar keuze. Je instellingen blijven behouden bij updates en je kunt het programma netjes verwijderen.
+- **Draagbare versie**, `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`. Pak het bestand uit in een eigen map en start `tabspace.exe`.
 
 Beide bestanden zijn nog niet digitaal ondertekend. Windows kan daarom waarschuwen voor een onbekende uitgever. De [snelstartgids](QUICKSTART.md) doorloopt alle stappen, inclusief de bestandscontrole. [Versie kiezen, bijwerken en verwijderen](INSTALL.md)
 
@@ -69,8 +69,6 @@ Met `Ctrl+Alt+G` breng je vensters samen onder één balk. Sleep een venster naa
 ### Gesplitste weergave
 
 Bekijk twee tot acht tabbladen van één groep tegelijk, naast elkaar, onder elkaar of in deelvensters binnen deelvensters. Versleep de scheidingslijnen om de grootte aan te passen. Je kunt de groep nog steeds als geheel verplaatsen. [Gesplitste weergave](../../LAYOUTS.md)
-
-![Een editor en een terminal naast elkaar onder dezelfde balk](../../images/real-split.png)
 
 ### Mission Control
 
@@ -165,6 +163,8 @@ Lees deze cijfers met enige reserve. Ze komen uit een eerdere versie. Versie 0.6
 | Ontwikkeling | [Plannen](../../../ROADMAP.md) · [Wijzigingslogboek](../../../CHANGELOG.md) |
 
 ## Meedoen
+
+[Met een ster op GitHub help je ook anderen om TabSpace te ontdekken.](https://github.com/V1rg1lee/TabSpace)
 
 [Een probleem melden of een idee voorstellen](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Bijdragen, bouwen en testen](../../../CONTRIBUTING.md) · [Een beveiligingsprobleem melden](../../../SECURITY.md)
 

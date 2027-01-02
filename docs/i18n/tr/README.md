@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace logosu" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace logosu" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Windows masaüstünüzü düzenleyin.</b><br>
-Farklı uygulamalardan sekmeler, bölünmüş görünüm, Mission Control ve her ekran için ayrı alanlar. Hepsi Windows için geliştirilmiş küçük bir programda.</p>
+<p align="center"><b>Windows uygulamalarınız için sekmeler.</b><br>
+Farklı uygulamaları tek bir sekme çubuğunda toplayın, görünümü bölün ve pencereleri birlikte taşıyın.<br>
+Ücretsiz ve açık kaynaklı · <a href="QUICKSTART.md#gereksinimler">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Rust ile yazıldı</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="TabSpace 0.6.1-alpha.5 sürümünü indir" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="GitHub’da TabSpace’e yıldız ver" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="Düzenleyici ve terminal aynı sekme çubuğunun altında yan yana" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#gereksinimler"><img alt="64 bit Windows 11" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Rust ile yazıldı" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="Alfa sürümü" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Yükleyiciyi indir</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Taşınabilir sürüm</a><br>
+<strong>Alfa sürümü · Dosyalar imzasızdır</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Sürüm notları (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace’i beğendiniz mi? GitHub’da yıldız vererek geliştirilmesine destek olun.</p>
 
 <p align="center">
 <a href="#programı-indirin"><b>İndir</b></a> · <a href="QUICKSTART.md"><b>Hızlı başlangıç</b></a> · <a href="USER_GUIDE.md"><b>Kullanım kılavuzu</b></a> · <a href="KNOWN-ISSUES.md">Bilinen sorunlar</a> · <a href="#diğer-kaynaklar">Tüm kılavuzlar</a>
@@ -43,8 +43,8 @@ On pencere açık ama aradığınız pencere hep arkada kalıyor. TabSpace, birl
 
 [Sürümler sayfasından](https://github.com/V1rg1lee/TabSpace/releases) aşağıdaki iki dosyadan birini indirin. İkisi de aynı programları içerir.
 
-- **Kurulum dosyası** `TabSpace-<version>-win-x64-setup.exe` yalnızca sizin için kurulum yapar. Kısayolları ve seçenekleri belirleyebilir, ayarlarınızı koruyarak güncelleme yapabilir ve programı tamamen kaldırabilirsiniz.
-- **Taşınabilir sürüm** `TabSpace-<version>-win-x64-portable.zip`. Arşivi kendi klasörlerinizden birine çıkarın ve `tabspace.exe` dosyasını çalıştırın.
+- **Kurulum dosyası** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` yalnızca sizin için kurulum yapar. Kısayolları ve seçenekleri belirleyebilir, ayarlarınızı koruyarak güncelleme yapabilir ve programı tamamen kaldırabilirsiniz.
+- **Taşınabilir sürüm** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`. Arşivi kendi klasörlerinizden birine çıkarın ve `tabspace.exe` dosyasını çalıştırın.
 
 İki dosya da henüz imzalanmadığından Windows bilinmeyen yayımcı uyarısı verebilir. [Hızlı başlangıç](QUICKSTART.md) kılavuzunda dosya doğrulama dahil tüm adımlar açıklanır. [Sürüm seçimi, güncelleme ve kaldırma](INSTALL.md)
 
@@ -70,8 +70,6 @@ Saatin yanında bir simge belirir.
 ### Bölünmüş görünüm
 
 Bir grupta iki ila sekiz sekmeyi aynı anda yan yana, alt alta veya iç içe bölmelerde gösterin. Boyutları ayarlamak için ayırıcıları sürükleyin. Grubu yine bir bütün olarak taşıyabilirsiniz. [Bölünmüş görünüm](../../LAYOUTS.md)
-
-![Düzenleyici ve terminal aynı sekme çubuğunun altında yan yana](../../images/real-split.png)
 
 ### Mission Control
 
@@ -166,6 +164,8 @@ Sonuçları değerlendirirken bunların önceki bir sürüme ait olduğunu unutm
 | Gelişim | [Yol haritası](../../../ROADMAP.md) · [Değişiklik günlüğü](../../../CHANGELOG.md) |
 
 ## Katkıda bulunun
+
+[GitHub’da vereceğiniz bir yıldız, başkalarının da TabSpace’i keşfetmesine yardımcı olur.](https://github.com/V1rg1lee/TabSpace)
 
 [Sorun veya öneri bildirin](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Katkı, derleme ve test](../../../CONTRIBUTING.md) · [Güvenlik sorunu bildirin](../../../SECURITY.md)
 

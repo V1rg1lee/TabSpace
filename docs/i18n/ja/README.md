@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace のロゴ" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace のロゴ" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Windows のデスクトップをすっきり整理。</b><br>
-アプリをまたいで使えるタブ、分割表示、Mission Control、画面ごとのスペースを、小さなネイティブアプリにまとめました。</p>
+<p align="center"><b>Windows アプリをタブでひとまとめに。</b><br>
+異なるアプリを同じタブバーにまとめ、画面を分割したり、複数のウィンドウを一緒に移動したりできます。<br>
+無料・オープンソース · <a href="QUICKSTART.md#必要な環境">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Rust 製</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="TabSpace 0.6.1-alpha.5 をダウンロード" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="GitHub で TabSpace にスターを付ける" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="同じタブバーの下に左右に並ぶエディターとターミナル" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#必要な環境"><img alt="64 ビット版 Windows 11" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Rust 製" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="MIT ライセンス" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="アルファ版" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>インストーラーをダウンロード</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> ポータブル版をダウンロード</a><br>
+<strong>アルファ版 · ファイルは未署名です</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">リリースノート (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace が気に入ったら、GitHub でスターを付けて開発を応援してください。</p>
 
 <p align="center">
 <a href="#入手方法"><b>入手方法</b></a> · <a href="QUICKSTART.md"><b>クイックスタート</b></a> · <a href="USER_GUIDE.md"><b>ユーザーガイド</b></a> · <a href="KNOWN-ISSUES.md">既知の問題</a> · <a href="#ガイド一覧">ガイド一覧</a>
@@ -42,8 +42,8 @@ https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
 [リリースページ](https://github.com/V1rg1lee/TabSpace/releases)で次のいずれかをダウンロードします。どちらにも同じプログラムが入っています。
 
-- **インストーラー** `TabSpace-<version>-win-x64-setup.exe`。現在のユーザー用にインストールします。ショートカットやオプションを選べ、設定を引き継いで更新できます。アンインストールもできます。
-- **ポータブル版** `TabSpace-<version>-win-x64-portable.zip`。自分のフォルダーに展開して `tabspace.exe` を起動します。
+- **インストーラー** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe`。現在のユーザー用にインストールします。ショートカットやオプションを選べ、設定を引き継いで更新できます。アンインストールもできます。
+- **ポータブル版** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`。自分のフォルダーに展開して `tabspace.exe` を起動します。
 
 どちらも未署名のため、発行元が不明という警告が出ることがあります。ファイルの確認を含む手順は[クイックスタート](QUICKSTART.md)をご覧ください。[選び方、更新、アンインストール](INSTALL.md)
 
@@ -69,8 +69,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### 分割表示
 
 同じグループのタブを 2～8 個、左右や上下に並べたり、ペインの中にペインを入れたりして同時に表示できます。仕切りをドラッグしてサイズを調整でき、グループは引き続きまとめて移動できます。[分割表示](../../LAYOUTS.md)
-
-![同じタブバーの下に左右に並ぶエディターとターミナル](../../images/real-split.png)
 
 ### Mission Control
 
@@ -165,6 +163,8 @@ Windows ではすべての画面で同時にデスクトップが切り替わり
 | これまでと今後 | [ロードマップ](../../../ROADMAP.md) · [変更履歴](../../../CHANGELOG.md) |
 
 ## プロジェクトに参加する
+
+[GitHub のスターは、より多くの人に TabSpace を知ってもらうきっかけにもなります。](https://github.com/V1rg1lee/TabSpace)
 
 [問題の報告や提案](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [開発への参加、ビルド、テスト](../../../CONTRIBUTING.md) · [セキュリティ上の問題を報告](../../../SECURITY.md)
 

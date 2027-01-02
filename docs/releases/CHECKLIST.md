@@ -17,8 +17,10 @@ Each step that others can see needs the explicit approval of the owner: the merg
 8. **Approval**, then: tag `v<version>` on this commit. A pushed tag can no longer be moved.
 9. **Approval**, then: release on GitHub from this tag, marked **pre-release** for an alpha, with the notes of this folder, the installer, the portable archive and `SHA256SUMS.txt`.
 10. Download both from GitHub and compare their SHA-256. Open the links of its `README.md`: they lead to the tag.
-11. Remove "candidate, not released" in `CHANGELOG.md`, the word "Draft" in the notes, the blocks `before the release` in every `README.md` and `QUICKSTART.md` (then `acknowledge --document` for each translated one, since its English page changed).
-    Point the download button at the top of every `README.md` to the new version: its link, its picture and its `alt`.
+11. Remove "candidate, not released" in `CHANGELOG.md`, the word "Draft" in the notes, the blocks `before the release` in every `README.md` and `QUICKSTART.md`.
+    Run `scripts\update-readme-downloads.ps1` after publication. It checks the newest public release (including alphas) against `Cargo.toml` and the three uploaded assets,
+    then updates both downloads, filenames, release notes and checksum links across all languages. Run it again with `-Check` to verify without writing.
+    Review the translated pages against the final English pages, run `acknowledge --document` for each one and repeat `cargo run --example i18n -- check --release`.
     Bring `ROADMAP.md`, `docs/STATUS.md` and `docs/READINESS.md` up to date, then `docs/KNOWN-ISSUES.md`, `docs/COMPATIBILITY.md` and every list of what is "not done", "deferred" or "left for later"
     (`git grep -in "not done\|deferred\|left for later"`): a function just made must leave them. Check that the paths to the settings are still those of the program.
 

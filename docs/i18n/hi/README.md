@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace का लोगो" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace का लोगो" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>अपने Windows डेस्कटॉप को व्यवस्थित रखें।</b><br>
-अलग-अलग ऐप के टैब, विभाजित दृश्य, Mission Control और हर स्क्रीन के अलग स्पेस, सब एक छोटे नेटिव प्रोग्राम में।</p>
+<p align="center"><b>आपके Windows ऐप्स के लिए टैब</b><br>
+अलग-अलग ऐप्स को एक टैब बार में रखें, स्क्रीन बाँटें और विंडो एक साथ खिसकाएँ।<br>
+मुफ़्त और ओपन सोर्स · <a href="QUICKSTART.md#आपको-क्या-चाहिए">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Rust में लिखा गया</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="TabSpace 0.6.1-alpha.5 डाउनलोड करें" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="GitHub पर TabSpace को स्टार दें" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="एक ही टैब बार के नीचे साथ-साथ दिखते एडिटर और टर्मिनल" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#आपको-क्या-चाहिए"><img alt="Windows 11, 64 बिट" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Rust में लिखा गया" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="MIT लाइसेंस" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="स्थिति: अल्फ़ा" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>इंस्टॉलर डाउनलोड करें</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> पोर्टेबल संस्करण</a><br>
+<strong>स्थिति: अल्फ़ा · फ़ाइलों पर डिजिटल हस्ताक्षर नहीं हैं</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">रिलीज़ नोट्स (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace पसंद आया? GitHub पर स्टार देकर इसके विकास में मदद करें।</p>
 
 <p align="center">
 <a href="#डाउनलोड-करें"><b>डाउनलोड करें</b></a> · <a href="QUICKSTART.md"><b>झटपट शुरुआत</b></a> · <a href="USER_GUIDE.md"><b>उपयोगकर्ता गाइड</b></a> · <a href="KNOWN-ISSUES.md">ज्ञात समस्याएँ</a> · <a href="#आगे-पढ़ें">सभी गाइड</a>
@@ -44,8 +44,8 @@ https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
 [रिलीज़ पेज](https://github.com/V1rg1lee/TabSpace/releases) से इन दो में से एक फ़ाइल लें। दोनों में एक जैसे प्रोग्राम हैं:
 
-- **इंस्टॉलर**, `TabSpace-<version>-win-x64-setup.exe`: सिर्फ़ आपके लिए इंस्टॉल होता है। इसमें शॉर्टकट, आपके चुने हुए विकल्प, सेटिंग्स बनाए रखने वाले अपडेट और साफ़-सुथरा अनइंस्टॉल मिलता है।
-- **पोर्टेबल**, `TabSpace-<version>-win-x64-portable.zip`: इसे अपने किसी फ़ोल्डर में निकालें और `tabspace.exe` शुरू करें।
+- **इंस्टॉलर**, `TabSpace-0.6.1-alpha.5-win-x64-setup.exe`: सिर्फ़ आपके लिए इंस्टॉल होता है। इसमें शॉर्टकट, आपके चुने हुए विकल्प, सेटिंग्स बनाए रखने वाले अपडेट और साफ़-सुथरा अनइंस्टॉल मिलता है।
+- **पोर्टेबल**, `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`: इसे अपने किसी फ़ोल्डर में निकालें और `tabspace.exe` शुरू करें।
 
 अभी दोनों में से किसी पर डिजिटल हस्ताक्षर नहीं हैं, इसलिए Windows अज्ञात प्रकाशक की चेतावनी दे सकता है। [झटपट शुरुआत](QUICKSTART.md) में हर चरण और फ़ाइल जाँचने का तरीका दिया गया है। [कौन सा चुनें, अपडेट और हटाना](INSTALL.md)
 
@@ -72,8 +72,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### विभाजित दृश्य
 
 समूह के दो से आठ टैब एक साथ देखें: अगल-बगल, ऊपर-नीचे या फलक के भीतर फलक में। उनके बीच के विभाजक खींचे जा सकते हैं। समूह फिर भी एक साथ खिसकता है। [विभाजित दृश्य](../../LAYOUTS.md)
-
-![एक ही टैब बार के नीचे साथ-साथ दिखते एडिटर और टर्मिनल](../../images/real-split.png)
 
 ### Mission Control
 
@@ -172,6 +170,8 @@ Windows सभी स्क्रीन पर डेस्कटॉप एक �
 | समय | [रोडमैप](../../../ROADMAP.md) · [बदलावों की सूची](../../../CHANGELOG.md) |
 
 ## योगदान दें
+
+[GitHub पर स्टार देने से दूसरे लोगों तक भी TabSpace पहुँचता है।](https://github.com/V1rg1lee/TabSpace)
 
 [समस्या या सुझाव भेजें](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [योगदान, बिल्ड और टेस्ट](../../../CONTRIBUTING.md) · [सुरक्षा से जुड़ी समस्या बताएँ](../../../SECURITY.md)
 

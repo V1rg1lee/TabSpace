@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Логотип TabSpace" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="Логотип TabSpace" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Наведите порядок на рабочем столе Windows.</b><br>
-Вкладки разных приложений, разделённый вид, Mission Control и свои пространства для каждого экрана в одной небольшой программе для Windows.</p>
+<p align="center"><b>Вкладки для ваших приложений Windows.</b><br>
+Объединяйте разные приложения на одной панели вкладок, делите экран на области и перемещайте окна вместе.<br>
+Бесплатно, с открытым исходным кодом · <a href="QUICKSTART.md#что-понадобится">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Написано на Rust</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="Скачать TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="Поставить TabSpace звезду на GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="Редактор и терминал рядом под общей панелью вкладок" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#что-понадобится"><img alt="64-разрядная Windows 11" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Написано на Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="Лицензия MIT" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="Альфа-версия" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Скачать установщик</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Портативная версия</a><br>
+<strong>Альфа-версия · Файлы без цифровой подписи</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Что нового (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Нравится TabSpace? Поддержите разработку звёздочкой на GitHub.</p>
 
 <p align="center">
 <a href="#как-получить-tabspace"><b>Как получить TabSpace</b></a> · <a href="QUICKSTART.md"><b>Быстрый старт</b></a> · <a href="USER_GUIDE.md"><b>Руководство пользователя</b></a> · <a href="KNOWN-ISSUES.md">Известные проблемы</a> · <a href="#что-почитать-дальше">Все руководства</a>
@@ -43,8 +43,8 @@ https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
 Со [страницы выпусков](https://github.com/V1rg1lee/TabSpace/releases) скачайте один из двух файлов. Внутри одни и те же программы.
 
-- **Установщик** `TabSpace-<version>-win-x64-setup.exe` устанавливает программу только для вас. Вы можете создать ярлыки, выбрать параметры, обновлять программу с сохранением настроек и полностью удалить её.
-- **Переносная версия** `TabSpace-<version>-win-x64-portable.zip`. Распакуйте архив в свою папку и запустите `tabspace.exe`.
+- **Установщик** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` устанавливает программу только для вас. Вы можете создать ярлыки, выбрать параметры, обновлять программу с сохранением настроек и полностью удалить её.
+- **Переносная версия** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`. Распакуйте архив в свою папку и запустите `tabspace.exe`.
 
 Оба файла пока без цифровой подписи. Windows может предупредить о неизвестном издателе. В разделе [«Быстрый старт»](QUICKSTART.md) приведены все шаги, включая проверку файла. [Выбор версии, обновление и удаление](INSTALL.md)
 
@@ -70,8 +70,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### Разделённый вид
 
 Одновременно видны от двух до восьми вкладок группы: рядом, друг под другом или в областях внутри областей. Перетаскивайте разделители, чтобы менять размеры областей. Группа по-прежнему перемещается целиком. [Разделённый вид](../../LAYOUTS.md)
-
-![Редактор и терминал рядом под общей панелью вкладок](../../images/real-split.png)
 
 ### Mission Control
 
@@ -166,6 +164,8 @@ Windows переключает рабочий стол на всех экран�
 | Развитие | [Планы](../../../ROADMAP.md) · [История изменений](../../../CHANGELOG.md) |
 
 ## Участие в проекте
+
+[Звёздочка на GitHub также поможет другим узнать о TabSpace.](https://github.com/V1rg1lee/TabSpace)
 
 [Сообщить о проблеме или предложить идею](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Участие в разработке, сборка и тестирование](../../../CONTRIBUTING.md) · [Сообщить об уязвимости](../../../SECURITY.md)
 
