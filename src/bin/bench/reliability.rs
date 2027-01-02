@@ -1,5 +1,6 @@
 //! Reliability scenarios: failures, window identity, remembered groups, settings, Snap and Win+D.
 
+use super::compare::usage;
 use super::dragging::Hold;
 use super::*;
 use tabspace::model::settings::Settings;
@@ -1138,4 +1139,82 @@ fn until_aligned(seconds: u64) -> bool {
         pause(50);
     }
     false
+}
+
+/// What a process holds: objects of drawing, of windows, handles, threads.
+fn held(pid: u32) -> [u32; 4] {
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW, TH32CS_SNAPPROCESS,
+    };
+    use windows_sys::Win32::System::Threading::{
+        GetProcessHandleCount, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
+    };
+    let (gdi, user) = mission::handles(pid);
+    let (mut handles, mut threads) = (0, 0);
+    // SAFETY: read rights on a process of the test and a list of processes, both closed by `Handle`; structures of the
+    // announced size.
+    unsafe {
+        let h = win::Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid));
+        GetProcessHandleCount(h.0, &mut handles);
+        let all = win::Handle(CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0));
+        let mut p = PROCESSENTRY32W { dwSize: size_of::<PROCESSENTRY32W>() as u32, ..Default::default() };
+        let mut more = Process32FirstW(all.0, &mut p) != 0;
+        while more {
+            if p.th32ProcessID == pid {
+                threads = p.cntThreads;
+            }
+            more = Process32NextW(all.0, &mut p) != 0;
+        }
+    }
+    [gdi, user, handles, threads]
+}
+
+/// Groups formed, used and dissolved again and again: nothing is left behind, and the last ones cost what the first did.
+pub fn groups_lasting() -> Check {
+    const TURNS: u32 = 120;
+    let _app = Instance::start();
+    let pid = control().owner_ids().0;
+    let wins: Vec<TestWindow> =
+        (0..5).map(|i| TestWindow::new(&format!("Window {i}"), (300 + 20 * i, 260, 800, 500), &[])).collect();
+    let all = wins.iter().map(|w| w.win.0.to_string()).collect::<Vec<_>>().join(" ");
+    let first = wins[0].win;
+    let turn = |i: u32| -> Check {
+        order(&format!("group {all}"));
+        ensure!(until(|| one().is_ok_and(|g| g.tabs.len() == 5 && g.aligned())), "turn {i}: not grouped");
+        order(&format!("pin {}", first.0));
+        order(&format!("look {} side {}", first.0, if i.is_multiple_of(2) { "left" } else { "bottom" }));
+        ensure!(until(|| one().is_ok_and(|g| g.pinned == 1 && g.aligned())), "turn {i}: not changed: {:?}", one());
+        order(&format!("dissolve {}", first.0));
+        ensure!(until(|| groups().is_empty()), "turn {i}: not dissolved");
+        Ok(())
+    };
+    // The caches and the heap reach their usual size.
+    (0..20).try_for_each(turn)?;
+    pause(1500);
+    let (mut half, mut seen) = (Vec::new(), Vec::new());
+    for part in 0..3 {
+        seen.push((held(pid), usage(&[pid])));
+        if part < 2 {
+            let began = usage(&[pid]).0;
+            (0..TURNS / 2).try_for_each(turn)?;
+            half.push((usage(&[pid]).0 - began) / f64::from(TURNS / 2));
+            pause(1500);
+        }
+    }
+    let ([gdi, user, handles, threads], before) = seen[0];
+    let ([gdi2, user2, handles2, threads2], after) = seen[2];
+    println!(
+        "    {TURNS} groups: drawing {gdi} -> {gdi2}, windows {user} -> {user2}, handles {handles} -> {handles2}, threads \
+         {threads} -> {threads2}"
+    );
+    println!(
+        "    private memory {:.2} -> {:.2} -> {:.2} MB, processor {:.1} then {:.1} ms a time",
+        before.1, seen[1].1.1, after.1, half[0], half[1]
+    );
+    // One left at each turn would make 120.
+    ensure!(gdi2 <= gdi + 4 && user2 <= user + 10 && handles2 <= handles + 15, "handles left behind");
+    ensure!(threads2 <= threads + 3, "threads left behind");
+    let more = after.1 - before.1;
+    ensure!(more as i32 <= 1, "{more:.1} MB left behind");
+    Ok(())
 }

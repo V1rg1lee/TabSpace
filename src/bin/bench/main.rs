@@ -1655,6 +1655,7 @@ fn main() {
         ("drag-heavy", dragging::drag_heavy),
         ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", reliability::endurance),
+        ("groups-lasting", reliability::groups_lasting),
         ("stacking", tabs::stacking),
         ("stacking-silent", tabs::stacking_silent),
         ("tab-move", tabs::move_between),
