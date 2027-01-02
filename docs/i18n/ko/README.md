@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/ko-dark.svg">
+  <img src="../../images/readme/ko-light.svg" width="100%" alt="TabSpace — Windows 앱을 탭으로 한곳에">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Windows 앱을 탭으로 한곳에</b><br>
-서로 다른 앱을 하나의 탭 표시줄에 모으고, 화면을 나눠 보거나 창을 한꺼번에 옮기세요.<br>
-무료 오픈 소스 · <a href="QUICKSTART.md#시스템-요구-사항">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Rust로 작성</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="같은 탭 표시줄 아래에 나란히 열린 편집기와 터미널" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>설치 파일 다운로드</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> 포터블 버전 다운로드</a><br>
-<strong>알파 버전 · 디지털 서명이 없는 파일</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">릴리스 노트 (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace가 마음에 드시나요? GitHub에서 별표를 눌러 개발을 응원해 주세요.</p>
+<p align="center"><strong>서로 다른 앱을 하나의 탭 표시줄에 모으고, 화면을 나눠 보거나 창을 한꺼번에 옮기세요.</strong><br>
+무료 오픈 소스 · Windows 11 x64 · 관리자 권한이나 계정이 필요 없으며 원격 분석 데이터를 수집하지 않습니다.</p>
 
 <p align="center">
-<a href="#다운로드"><b>다운로드</b></a> · <a href="QUICKSTART.md"><b>빠른 시작</b></a> · <a href="USER_GUIDE.md"><b>사용자 가이드</b></a> · <a href="KNOWN-ISSUES.md">알려진 문제</a> · <a href="#안내서-모음">안내서 모음</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/ko-exe.svg" alt="설치 파일 다운로드 (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/ko-zip.svg" alt="포터블 버전 다운로드 (.zip)"></a>
 </p>
+
+<p align="center"><strong>알파 버전 · 디지털 서명이 없는 파일</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">릴리스 노트 (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#시스템-요구-사항"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Rust로 작성"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+TabSpace가 마음에 드시나요? GitHub에서 별표를 눌러 개발을 응원해 주세요.</p>
+
+---
+
+<p align="center"><a href="#주요-기능">주요 기능</a> · <a href="#다운로드">다운로드</a> · <a href="QUICKSTART.md">빠른 시작</a> · <a href="USER_GUIDE.md">사용자 가이드</a> · <a href="KNOWN-ISSUES.md">알려진 문제</a> · <a href="#안내서-모음">안내서 모음</a></p>
+
+<details>
+<summary>🌐 21개 언어 중 선택</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · 한국어 · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*소리가 있는 소개 애니메이션입니다.*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="전체 데모 보기 — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>전체 데모 보기</strong></a> · <em>소리가 있는 소개 애니메이션입니다.</em></p>
 
 창은 열 개나 열려 있는데 정작 필요한 창은 늘 뒤에 숨어 있나요? TabSpace로 **서로 다른 앱의 창도** 하나의 탭 표시줄에 모을 수 있습니다. 편집기와 터미널, 참고 문서를 함께 옮기고 크기를 조절하거나 다른 공간으로 보낼 수 있습니다. 창 이름으로 검색하거나 한 화면에서 전체를 둘러보세요.
 
@@ -69,6 +78,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### 분할 보기
 
 한 그룹의 탭 두 개에서 여덟 개를 나란히, 위아래로 또는 창 영역 안의 창 영역으로 동시에 표시합니다. 구분선을 끌어 크기를 조절해도 그룹 전체를 함께 옮길 수 있습니다. [분할 보기](../../LAYOUTS.md)
+
+![같은 탭 표시줄 아래에 나란히 열린 편집기와 터미널](../../images/real-split.png)
 
 ### Mission Control
 

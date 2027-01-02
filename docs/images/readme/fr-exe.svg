@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="301" height="58" viewBox="-4 -4 301 58" lang="fr">
+<title>Télécharger l’installeur (.exe)</title>
+
+<rect x=".5" y=".5" width="292" height="49" rx="10" fill="#4056cd" stroke="#657af0"/>
+<g transform="translate(16 13)" color="#fff"><path fill="currentColor" d="M2 2H11V11H2ZM13 2H22V11H13ZM2 13H11V22H2ZM13 13H22V22H13Z"/></g>
+<g fill="#fff" font-family="'Segoe UI',Arial,sans-serif" font-weight="600" text-anchor="middle">
+<text x="141" y="31"  font-size="16" textLength="167" lengthAdjust="spacingAndGlyphs">Télécharger l’installeur</text>
+<text x="263" y="29" font-size="12">.EXE</text>
+</g>
+<path stroke="#fff" opacity=".36" d="M235 16v18"/>
+</svg>

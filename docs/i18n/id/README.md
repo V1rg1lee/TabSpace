@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/id-dark.svg">
+  <img src="../../images/readme/id-light.svg" width="100%" alt="TabSpace — Tab untuk aplikasi Windows Anda.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Tab untuk aplikasi Windows Anda.</b><br>
-Satukan berbagai aplikasi dalam satu bilah tab, bagi tampilan, dan pindahkan jendela sekaligus.<br>
-Gratis dan sumber terbuka · <a href="QUICKSTART.md#persyaratan">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Ditulis dalam Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Editor dan terminal berdampingan di bawah satu bilah tab" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Unduh penginstal</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Unduh versi portabel</a><br>
-<strong>Versi alfa · Berkas tanpa tanda tangan digital</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Catatan rilis (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Suka TabSpace? Dukung pengembangannya dengan memberi bintang di GitHub.</p>
+<p align="center"><strong>Satukan berbagai aplikasi dalam satu bilah tab, bagi tampilan, dan pindahkan jendela sekaligus.</strong><br>
+Gratis dan sumber terbuka · Windows 11 x64 · Tanpa hak administrator, akun, atau telemetri.</p>
 
 <p align="center">
-<a href="#unduh-tabspace"><b>Unduh</b></a> · <a href="QUICKSTART.md"><b>Panduan cepat</b></a> · <a href="USER_GUIDE.md"><b>Panduan pengguna</b></a> · <a href="KNOWN-ISSUES.md">Masalah yang diketahui</a> · <a href="#bacaan-lanjutan">Semua panduan</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/id-exe.svg" alt="Unduh penginstal (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/id-zip.svg" alt="Unduh versi portabel (.zip)"></a>
 </p>
+
+<p align="center"><strong>Versi alfa · Berkas tanpa tanda tangan digital</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Catatan rilis (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#persyaratan"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Ditulis dalam Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Suka TabSpace? Dukung pengembangannya dengan memberi bintang di GitHub.</p>
+
+---
+
+<p align="center"><a href="#fitur-tabspace">Fitur</a> · <a href="#unduh-tabspace">Unduh</a> · <a href="QUICKSTART.md">Panduan cepat</a> · <a href="USER_GUIDE.md">Panduan pengguna</a> · <a href="KNOWN-ISSUES.md">Masalah yang diketahui</a> · <a href="#bacaan-lanjutan">Semua panduan</a></p>
+
+<details>
+<summary>🌐 Baca dalam 21 bahasa</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · Bahasa Indonesia · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*Presentasi animasi dengan suara.*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Tonton demo lengkap — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Tonton demo lengkap</strong></a> · <em>Presentasi animasi dengan suara.</em></p>
 
 Sepuluh jendela terbuka, tetapi yang di depan selalu saja jendela yang salah. TabSpace menyatukan jendela yang sering Anda gunakan bersama dalam satu bilah tab, **meski berasal dari aplikasi yang berbeda**. Anda bisa memindahkan editor, terminal, dan dokumentasinya sekaligus, mengubah ukurannya bersama-sama, atau membawanya ke ruang lain. Cari jendela berdasarkan nama atau lihat semuanya di satu layar.
 
@@ -70,6 +79,8 @@ Tekan `Ctrl+Alt+G` untuk menyatukan jendela dalam satu bilah. Letakkan jendela d
 ### Tampilan terbagi
 
 Lihat dua hingga delapan tab dari satu grup sekaligus, berdampingan, bertumpuk atas-bawah, atau dalam panel di dalam panel. Seret garis pemisah untuk mengubah ukuran panel. Seluruh grup tetap dapat dipindahkan sekaligus. [Tampilan terbagi](../../LAYOUTS.md)
+
+![Editor dan terminal berdampingan di bawah satu bilah tab](../../images/real-split.png)
 
 ### Mission Control
 

@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace のロゴ" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/ja-dark.svg">
+  <img src="../../images/readme/ja-light.svg" width="100%" alt="TabSpace — Windows アプリをタブでひとまとめに。">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Windows アプリをタブでひとまとめに。</b><br>
-異なるアプリを同じタブバーにまとめ、画面を分割したり、複数のウィンドウを一緒に移動したりできます。<br>
-無料・オープンソース · <a href="QUICKSTART.md#必要な環境">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Rust 製</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="同じタブバーの下に左右に並ぶエディターとターミナル" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>インストーラーをダウンロード</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> ポータブル版をダウンロード</a><br>
-<strong>アルファ版 · ファイルは未署名です</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">リリースノート (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace が気に入ったら、GitHub でスターを付けて開発を応援してください。</p>
+<p align="center"><strong>異なるアプリを同じタブバーにまとめ、画面を分割したり、複数のウィンドウを一緒に移動したりできます。</strong><br>
+無料・オープンソース · Windows 11 x64 · 管理者権限もアカウントも不要。テレメトリは収集しません。</p>
 
 <p align="center">
-<a href="#入手方法"><b>入手方法</b></a> · <a href="QUICKSTART.md"><b>クイックスタート</b></a> · <a href="USER_GUIDE.md"><b>ユーザーガイド</b></a> · <a href="KNOWN-ISSUES.md">既知の問題</a> · <a href="#ガイド一覧">ガイド一覧</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/ja-exe.svg" alt="インストーラーをダウンロード (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/ja-zip.svg" alt="ポータブル版をダウンロード (.zip)"></a>
 </p>
+
+<p align="center"><strong>アルファ版 · ファイルは未署名です</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">リリースノート (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#必要な環境"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Rust 製"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+TabSpace が気に入ったら、GitHub でスターを付けて開発を応援してください。</p>
+
+---
+
+<p align="center"><a href="#主な機能">主な機能</a> · <a href="#入手方法">入手方法</a> · <a href="QUICKSTART.md">クイックスタート</a> · <a href="USER_GUIDE.md">ユーザーガイド</a> · <a href="KNOWN-ISSUES.md">既知の問題</a> · <a href="#ガイド一覧">ガイド一覧</a></p>
+
+<details>
+<summary>🌐 21 言語から選ぶ</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · 日本語 · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*音付きの紹介アニメーションです。*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="デモ動画をすべて見る — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>デモ動画をすべて見る</strong></a> · <em>音付きの紹介アニメーションです。</em></p>
 
 ウィンドウを 10 個も開いていると、使いたいものがなかなか手前に出てきません。TabSpace なら、**別々のアプリでも**関連するウィンドウを 1 本のタブバーにまとめられます。エディター、ターミナル、資料を一緒に移動したり、サイズを変えたり、別のスペースに移したりできます。名前で探すことも、すべてを 1 画面に表示することもできます。
 
@@ -69,6 +78,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### 分割表示
 
 同じグループのタブを 2～8 個、左右や上下に並べたり、ペインの中にペインを入れたりして同時に表示できます。仕切りをドラッグしてサイズを調整でき、グループは引き続きまとめて移動できます。[分割表示](../../LAYOUTS.md)
+
+![同じタブバーの下に左右に並ぶエディターとターミナル](../../images/real-split.png)
 
 ### Mission Control
 

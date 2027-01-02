@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo de TabSpace" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/fr-dark.svg">
+  <img src="../../images/readme/fr-light.svg" width="100%" alt="TabSpace — Des onglets pour vos applications Windows.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Des onglets pour vos applications Windows.</b><br>
-Regroupez plusieurs applications sous une même barre d’onglets, affichez-les côte à côte et déplacez vos fenêtres ensemble.<br>
-Gratuit et open source · <a href="QUICKSTART.md#configuration-requise">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Écrit en Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Un éditeur et un terminal côte à côte sous la même barre" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Télécharger l’installeur</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Version portable</a><br>
-<strong>Version alpha · Fichiers non signés</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Notes de version (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace vous plaît ? Soutenez son développement avec une étoile sur GitHub.</p>
+<p align="center"><strong>Regroupez plusieurs applications sous une même barre d’onglets, affichez-les côte à côte et déplacez vos fenêtres ensemble.</strong><br>
+Gratuit et open source · Windows 11 x64 · Sans droits administrateur, sans compte et sans télémétrie.</p>
 
 <p align="center">
-<a href="#télécharger-tabspace"><b>Télécharger</b></a> · <a href="QUICKSTART.md"><b>Démarrage rapide</b></a> · <a href="USER_GUIDE.md"><b>Guide d’utilisation</b></a> · <a href="KNOWN-ISSUES.md">Problèmes connus</a> · <a href="#tous-les-guides">Tous les guides</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/fr-exe.svg" alt="Télécharger l’installeur (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/fr-zip.svg" alt="Version portable (.zip)"></a>
 </p>
+
+<p align="center"><strong>Version alpha · Fichiers non signés</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Notes de version (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#configuration-requise"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Écrit en Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+TabSpace vous plaît ? Soutenez son développement avec une étoile sur GitHub.</p>
+
+---
+
+<p align="center"><a href="#fonctionnalités">Fonctionnalités</a> · <a href="#télécharger-tabspace">Télécharger</a> · <a href="QUICKSTART.md">Démarrage rapide</a> · <a href="USER_GUIDE.md">Guide d’utilisation</a> · <a href="KNOWN-ISSUES.md">Problèmes connus</a> · <a href="#tous-les-guides">Tous les guides</a></p>
+
+<details>
+<summary>🌐 Lire en 21 langues</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · Français · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*Présentation animée, avec du son.*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Voir la démo complète — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Voir la démo complète</strong></a> · <em>Présentation animée, avec du son.</em></p>
 
 Dix fenêtres ouvertes, et jamais la bonne au premier plan. TabSpace réunit celles qui vont ensemble sous une même barre, **même si elles appartiennent à des applications différentes**. Votre éditeur, son terminal et sa documentation se déplacent, changent de taille et passent d’un Espace à l’autre ensemble. Retrouvez une fenêtre par son nom ou affichez tout sur un seul écran.
 
@@ -69,6 +78,8 @@ Une icône apparaît près de l’horloge.
 ### Vue fractionnée
 
 Affichez deux à huit onglets d’un groupe à la fois, côte à côte, l’un au-dessus de l’autre ou dans des volets imbriqués. Faites glisser les séparateurs pour régler leur taille. Le groupe se déplace toujours d’un seul bloc. [Vue fractionnée](../../LAYOUTS.md)
+
+![Un éditeur et un terminal côte à côte sous la même barre](../../images/real-split.png)
 
 ### Mission Control
 

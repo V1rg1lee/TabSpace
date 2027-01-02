@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="290" viewBox="0 0 860 290" lang="th">
+<title>TabSpace — แท็บสำหรับแอป Windows ของคุณ</title>
+<defs>
+ <linearGradient id="back" x2="1" y2=".48"><stop stop-color="#eff2ff"/><stop offset="1" stop-color="#ddecff"/></linearGradient>
+ <linearGradient id="blue" x1="0" x2=".7" y2="1"><stop stop-color="#98acff"/><stop offset=".25" stop-color="#677dfa"/><stop offset="1" stop-color="#3347c2"/></linearGradient>
+ <linearGradient id="mint" x1="0" x2="1" y2="1"><stop stop-color="#a1ffec"/><stop offset=".5" stop-color="#49d6be"/><stop offset="1" stop-color="#0c938a"/></linearGradient>
+ <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#dae5ff"/></linearGradient>
+ <linearGradient id="face" x1="0" x2="1" y2=".5"><stop stop-color="#88a8ff"/><stop offset=".58" stop-color="#5168f1"/><stop offset="1" stop-color="#4551d9"/></linearGradient>
+ <linearGradient id="wave" x1="0" x2="1" y2=".2"><stop stop-color="#7583ff" stop-opacity="0"/><stop offset=".55" stop-color="#6961ff"/><stop offset="1" stop-color="#4be7cb"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#55e4ca" stop-opacity=".35"/><stop offset="1" stop-color="#50bfef" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-60%" y="-70%" width="220%" height="260%"><feDropShadow dx="0" dy="13" stdDeviation="13" flood-color="#111955" flood-opacity=".28"/></filter>
+ <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#838ec9" opacity=".32"/></pattern>
+ <path id="spark" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12Z"/>
+</defs>
+<clipPath id="frame"><rect width="860" height="290" rx="16"/></clipPath>
+<g clip-path="url(#frame)"><rect width="860" height="290" fill="url(#back)"/>
+<ellipse cx="716" cy="125" rx="300" ry="255" fill="url(#glow)"/>
+<path d="M330 300 Q470 285 604 159 T880 37 L880 325Z" fill="url(#wave)" opacity=".24"/>
+<path d="M325 316 C578 175 672 345 875 54 V350Z" fill="url(#wave)" opacity=".48"/>
+<path d="M380 327 C567 170 787 311 896 92 L900 327Z" fill="url(#wave)" opacity=".53"/>
+<path d="M315 320 C560 158 719 367 904 10 M378 320 C600 174 753 321 914 63" stroke="#fff" opacity=".36" fill="none"/>
+<rect x="418" y="12" width="435" height="250" fill="url(#dots)"/>
+<g transform="translate(46 43) scale(.36) translate(-11 -11)"><path fill="#4FD4B5" d="M43 12h26l10 12h24a13 13 0 0 1 13 13v59a13 13 0 0 1-13 13h-7V58a15 15 0 0 0-15-15H32V25a13 13 0 0 1 11-13Z"/>
+<path fill="#4257C9" d="M24 33h27l10 12h20a13 13 0 0 1 13 13v45a13 13 0 0 1-13 13H24a13 13 0 0 1-13-13V46a13 13 0 0 1 13-13Z"/>
+<rect x="24" y="60" width="57" height="43" rx="6" fill="#F2F5FF"/></g>
+<g fill="#172038" font-family="Segoe UI,Arial,sans-serif" font-weight="700">
+<text x="95" y="73" font-size="31" letter-spacing="-1.3">TabSpace</text>
+<text x="43" y="151"  font-size="49" textLength="322" lengthAdjust="spacingAndGlyphs">แท็บสำหรับแอป</text>
+<text x="43" y="210"  font-size="49" textLength="369" lengthAdjust="spacingAndGlyphs" fill="#4257c9">Windows ของคุณ</text>
+</g>
+<g transform="translate(627 155) rotate(-7)" filter="url(#shadow)">
+<path d="M-112 -34Q-112 -52 -94 -52H-33L-10 -31H104Q118 -31 118 -16V68Q118 83 100 83H-96Q-112 83 -112 66Z" fill="url(#mint)" stroke="#a2ffe7" stroke-width="2" transform="translate(20 -23)"/>
+<g transform="translate(-79 -54) rotate(-16)">
+<rect x="-46" y="-45" width="92" height="112" rx="15" fill="url(#glass)" stroke="white" stroke-width="2"/>
+<rect x="-28" y="-25" width="56" height="42" rx="6" fill="#7092ff"/><circle cx="13" cy="-13" r="6" fill="#fff5bf"/><path d="M-28 9L-11 -7L2 6L11 -1L28 12V17H-28Z" fill="#3657ce"/>
+<path d="M-25 30H17M-25 40H-4" stroke="#99a9d8" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(-4 -79) rotate(4)">
+<rect x="-45" y="-43" width="90" height="113" rx="15" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+<g fill="none" stroke="#0f9f93" stroke-width="3"><circle cy="-4" r="22"/><ellipse cy="-4" rx="10" ry="22"/><path d="M-21 -10H21M-21 2H21"/></g>
+<path d="M-21 32H21" stroke="#a2b8dc" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(82 -46) rotate(18)"><rect x="-49" y="-46" width="98" height="106" rx="16" stroke="#7782b9" stroke-width="2" fill="#202c51"/>
+<circle cx="-34" cy="-32" r="3" fill="#ffb5a1"/><circle cx="-24" cy="-32" r="3" fill="#fadb99"/><circle cx="-14" cy="-32" r="3" fill="#64dbb9"/>
+<path d="M-25 -9L-13 1L-25 11M-3 12H15" stroke="#9bfde2" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M-120 -22Q-120 -40 -101 -40H-43L-21 -19H89Q107 -19 107 -1V68Q107 89 87 89H-103Q-120 89 -120 71Z" fill="url(#blue)" stroke="#a4bdff" stroke-width="2"/>
+<path d="M-120 10Q-120 -1 -107 -1H97Q108 -1 108 11V71Q108 89 89 89H-102Q-120 89 -120 70Z" fill="url(#face)"/>
+<rect x="-99" y="8" width="185" height="62" rx="10" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+<path d="M-97 11H82L-85 67H-97Z" fill="#fff" opacity=".38"/>
+</g>
+<use href="#spark" transform="translate(460 69)" fill="#4257c9"/><use href="#spark" transform="translate(775 53) scale(.77)" fill="#fff"/><use href="#spark" transform="translate(755 228) scale(1.25)" fill="#afffe4"/><circle cx="479" cy="87" r="3" fill="#42c8bb"/>
+</g></svg>

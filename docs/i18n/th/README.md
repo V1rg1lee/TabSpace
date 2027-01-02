@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="โลโก้ TabSpace" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/th-dark.svg">
+  <img src="../../images/readme/th-light.svg" width="100%" alt="TabSpace — แท็บสำหรับแอป Windows ของคุณ">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>แท็บสำหรับแอป Windows ของคุณ</b><br>
-รวมแอปต่าง ๆ ไว้ในแถบแท็บเดียว แบ่งมุมมองและย้ายหน้าต่างไปพร้อมกัน<br>
-ฟรีและเป็นโอเพนซอร์ส · <a href="QUICKSTART.md#สิ่งที่ต้องมี">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">เขียนด้วย Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="โปรแกรมแก้ไขและเทอร์มินัลวางเคียงกันใต้แถบเดียว" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>ดาวน์โหลดตัวติดตั้ง</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> ดาวน์โหลดรุ่นพกพา</a><br>
-<strong>สถานะ: อัลฟา · ไฟล์ไม่มีลายเซ็นดิจิทัล</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">บันทึกประจำรุ่น (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> ชอบ TabSpace ไหม ให้ดาวบน GitHub เพื่อสนับสนุนการพัฒนาได้เลย</p>
+<p align="center"><strong>รวมแอปต่าง ๆ ไว้ในแถบแท็บเดียว แบ่งมุมมองและย้ายหน้าต่างไปพร้อมกัน</strong><br>
+ฟรีและเป็นโอเพนซอร์ส · Windows 11 x64 · ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบหรือบัญชี และไม่มีการเก็บข้อมูลการใช้งาน</p>
 
 <p align="center">
-<a href="#ดาวน์โหลด"><b>ดาวน์โหลด</b></a> · <a href="QUICKSTART.md"><b>เริ่มใช้งานอย่างรวดเร็ว</b></a> · <a href="USER_GUIDE.md"><b>คู่มือผู้ใช้</b></a> · <a href="KNOWN-ISSUES.md">ปัญหาที่ทราบ</a> · <a href="#อ่านต่อ">คู่มือทั้งหมด</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/th-exe.svg" alt="ดาวน์โหลดตัวติดตั้ง (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/th-zip.svg" alt="ดาวน์โหลดรุ่นพกพา (.zip)"></a>
 </p>
+
+<p align="center"><strong>สถานะ: อัลฟา · ไฟล์ไม่มีลายเซ็นดิจิทัล</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">บันทึกประจำรุ่น (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#สิ่งที่ต้องมี"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="เขียนด้วย Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+ชอบ TabSpace ไหม ให้ดาวบน GitHub เพื่อสนับสนุนการพัฒนาได้เลย</p>
+
+---
+
+<p align="center"><a href="#ความสามารถ">ฟีเจอร์</a> · <a href="#ดาวน์โหลด">ดาวน์โหลด</a> · <a href="QUICKSTART.md">เริ่มใช้งานอย่างรวดเร็ว</a> · <a href="USER_GUIDE.md">คู่มือผู้ใช้</a> · <a href="KNOWN-ISSUES.md">ปัญหาที่ทราบ</a> · <a href="#อ่านต่อ">คู่มือทั้งหมด</a></p>
+
+<details>
+<summary>🌐 เลือกอ่านได้ 21 ภาษา</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · ไทย · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*แอนิเมชันแนะนำโปรแกรมพร้อมเสียง*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="ดูวิดีโอสาธิตฉบับเต็ม — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>ดูวิดีโอสาธิตฉบับเต็ม</strong></a> · <em>แอนิเมชันแนะนำโปรแกรมพร้อมเสียง</em></p>
 
 เปิดสิบหน้าต่างทีไร หน้าต่างที่อยู่ข้างหน้ากลับไม่ใช่หน้าต่างที่ต้องการ TabSpace รวมหน้าต่างที่ใช้ด้วยกันไว้ใต้แถบเดียว **แม้จะมาจากคนละแอป** คุณจึงย้าย ปรับขนาด และสลับพื้นที่ให้โปรแกรมแก้ไขโค้ด เทอร์มินัล และเอกสารประกอบไปพร้อมกันได้ จากนั้นจะค้นหาแต่ละหน้าต่างตามชื่อหรือดูทั้งหมดในจอเดียวก็ได้
 
@@ -72,6 +81,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### มุมมองแบบแบ่ง
 
 ดูแท็บในกลุ่มพร้อมกันได้สองถึงแปดแท็บ วางข้างกัน ซ้อนบนล่าง หรือเป็นบานหน้าต่างซ้อนในบานหน้าต่าง ลากเส้นแบ่งเพื่อปรับขนาดได้ และยังย้ายทั้งกลุ่มไปพร้อมกันได้ [มุมมองแบบแบ่ง](../../LAYOUTS.md)
+
+![โปรแกรมแก้ไขและเทอร์มินัลวางเคียงกันใต้แถบเดียว](../../images/real-split.png)
 
 ### Mission Control
 

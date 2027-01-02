@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace logosu" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/tr-dark.svg">
+  <img src="../../images/readme/tr-light.svg" width="100%" alt="TabSpace — Windows uygulamaları için sekmeler.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Windows uygulamalarınız için sekmeler.</b><br>
-Farklı uygulamaları tek bir sekme çubuğunda toplayın, görünümü bölün ve pencereleri birlikte taşıyın.<br>
-Ücretsiz ve açık kaynaklı · <a href="QUICKSTART.md#gereksinimler">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Rust ile yazıldı</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Düzenleyici ve terminal aynı sekme çubuğunun altında yan yana" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Yükleyiciyi indir</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Taşınabilir sürüm</a><br>
-<strong>Alfa sürümü · Dosyalar imzasızdır</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Sürüm notları (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace’i beğendiniz mi? GitHub’da yıldız vererek geliştirilmesine destek olun.</p>
+<p align="center"><strong>Farklı uygulamaları tek bir sekme çubuğunda toplayın, görünümü bölün ve pencereleri birlikte taşıyın.</strong><br>
+Ücretsiz ve açık kaynaklı · Windows 11 x64 · Yönetici izni veya hesap gerekmez. Telemetri yoktur.</p>
 
 <p align="center">
-<a href="#programı-indirin"><b>İndir</b></a> · <a href="QUICKSTART.md"><b>Hızlı başlangıç</b></a> · <a href="USER_GUIDE.md"><b>Kullanım kılavuzu</b></a> · <a href="KNOWN-ISSUES.md">Bilinen sorunlar</a> · <a href="#diğer-kaynaklar">Tüm kılavuzlar</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/tr-exe.svg" alt="Yükleyiciyi indir (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/tr-zip.svg" alt="Taşınabilir sürüm (.zip)"></a>
 </p>
+
+<p align="center"><strong>Alfa sürümü · Dosyalar imzasızdır</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Sürüm notları (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#gereksinimler"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Rust ile yazıldı"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+TabSpace’i beğendiniz mi? GitHub’da yıldız vererek geliştirilmesine destek olun.</p>
+
+---
+
+<p align="center"><a href="#neler-yapabilirsiniz">Özellikler</a> · <a href="#programı-indirin">İndir</a> · <a href="QUICKSTART.md">Hızlı başlangıç</a> · <a href="USER_GUIDE.md">Kullanım kılavuzu</a> · <a href="KNOWN-ISSUES.md">Bilinen sorunlar</a> · <a href="#diğer-kaynaklar">Tüm kılavuzlar</a></p>
+
+<details>
+<summary>🌐 21 dilde okuyun</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · Türkçe · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*Sesli, animasyonlu tanıtım.*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Demonun tamamını izle — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Demonun tamamını izle</strong></a> · <em>Sesli, animasyonlu tanıtım.</em></p>
 
 On pencere açık ama aradığınız pencere hep arkada kalıyor. TabSpace, birlikte kullandığınız pencereleri **farklı uygulamalara ait olsalar bile** tek bir sekme çubuğunda toplar. Düzenleyiciyi, terminali ve belgeleri birlikte taşıyabilir, boyutlarını değiştirebilir veya başka bir alana götürebilirsiniz. İstediğiniz pencereyi adıyla bulabilir ya da tümünü tek ekranda görebilirsiniz.
 
@@ -70,6 +79,8 @@ Saatin yanında bir simge belirir.
 ### Bölünmüş görünüm
 
 Bir grupta iki ila sekiz sekmeyi aynı anda yan yana, alt alta veya iç içe bölmelerde gösterin. Boyutları ayarlamak için ayırıcıları sürükleyin. Grubu yine bir bütün olarak taşıyabilirsiniz. [Bölünmüş görünüm](../../LAYOUTS.md)
+
+![Düzenleyici ve terminal aynı sekme çubuğunun altında yan yana](../../images/real-split.png)
 
 ### Mission Control
 

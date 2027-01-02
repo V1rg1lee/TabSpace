@@ -1,31 +1,40 @@
-<p align="center"><img src="assets/tabspace.svg" alt="TabSpace logo" width="64"></p>
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/en-dark.svg">
+  <img src="docs/images/readme/en-light.svg" width="100%" alt="TabSpace — Tabs for your Windows apps.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Tabs for your Windows apps.</b><br>
-Group different apps under one tab bar, split the view and move the windows together.<br>
-Free and open source · <a href="docs/QUICKSTART.md#what-you-need">Windows 11 x64</a> · <a href="LICENSE">MIT</a> · <a href="ARCHITECTURE.md">Written in Rust</a></p>
-
-<p align="center"><img src="docs/images/real-split.png" alt="An editor and a terminal side by side under the same bar" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Download installer</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Download portable</a><br>
-<strong>State: alpha · Unsigned files</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Release notes (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Like TabSpace? Give it a star on GitHub to support development.</p>
+<p align="center"><strong>Group different apps under one tab bar. Split the view. Move them together.</strong><br>
+Free and open source · Windows 11 x64 · No admin rights, account or telemetry.</p>
 
 <p align="center">
-<a href="#get-it"><b>Get it</b></a> · <a href="docs/QUICKSTART.md"><b>Quick start</b></a> · <a href="docs/USER_GUIDE.md"><b>User guide</b></a> · <a href="docs/KNOWN-ISSUES.md">Known issues</a> · <a href="#read-next">All the guides</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="docs/images/readme/en-exe.svg" alt="Download installer (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="docs/images/readme/en-zip.svg" alt="Download portable (.zip)"></a>
 </p>
+
+<p align="center"><strong>State: alpha · Unsigned files</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Release notes (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="docs/QUICKSTART.md#what-you-need"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Written in Rust"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Like TabSpace? Give it a star on GitHub to support development.</p>
+
+---
+
+<p align="center"><a href="#what-it-does">Features</a> · <a href="#get-it">Get it</a> · <a href="docs/QUICKSTART.md">Quick start</a> · <a href="docs/USER_GUIDE.md">User guide</a> · <a href="docs/KNOWN-ISSUES.md">Known issues</a> · <a href="#read-next">All the guides</a></p>
+
+<details>
+<summary>🌐 Read in 21 languages</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center">English · <a href="docs/i18n/fr/README.md">Français</a> · <a href="docs/i18n/zh-CN/README.md">简体中文</a> · <a href="docs/i18n/ja/README.md">日本語</a> · <a href="docs/i18n/de/README.md">Deutsch</a> · <a href="docs/i18n/es/README.md">Español</a> · <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/i18n/ko/README.md">한국어</a> · <a href="docs/i18n/nl/README.md">Nederlands</a> · <a href="docs/i18n/zh-TW/README.md">繁體中文</a> · <a href="docs/i18n/ru/README.md">Русский</a> · <a href="docs/i18n/pl/README.md">Polski</a> · <a href="docs/i18n/tr/README.md">Türkçe</a> · <a href="docs/i18n/it/README.md">Italiano</a> · <a href="docs/i18n/vi/README.md">Tiếng Việt</a> · <a href="docs/i18n/id/README.md">Bahasa Indonesia</a> · <a href="docs/i18n/uk/README.md">Українська</a> · <a href="docs/i18n/th/README.md">ไทย</a> · <a href="docs/i18n/hi/README.md">हिन्दी</a> · <a href="docs/i18n/cs/README.md">Čeština</a> · <a href="docs/i18n/ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*An animated presentation, with sound.*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="docs/images/readme/demo.svg" width="100%" alt="Watch the full demo — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Watch the full demo</strong></a> · <em>An animated presentation, with sound.</em></p>
 
 Ten windows open, and always the wrong one in front. TabSpace puts the windows that belong together under one bar, **even from different applications**: your editor, its terminal and
 its documentation move, resize and change Space as one. You then find any of them by its name, or see everything on one screen.
@@ -71,6 +80,8 @@ several to move them together. Applications run as administrator are left out. [
 ### Split view
 
 Two to eight tabs of a group visible at once, side by side, one above the other, or panes inside panes, with separators to drag. The group still moves as one. [Split view](docs/LAYOUTS.md)
+
+![An editor and a terminal side by side under the same bar](docs/images/real-split.png)
 
 ### Mission Control
 

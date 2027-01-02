@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo aplikace TabSpace" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/cs-dark.svg">
+  <img src="../../images/readme/cs-light.svg" width="100%" alt="TabSpace — Karty pro aplikace ve Windows.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Karty pro vaše aplikace ve Windows.</b><br>
-Seskupte různé aplikace na jednom panelu karet, rozdělte zobrazení a přesouvejte okna společně.<br>
-Zdarma a s otevřeným zdrojovým kódem · <a href="QUICKSTART.md#co-potřebujete">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Napsáno v Rustu</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Editor a terminál vedle sebe pod společnou lištou" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Stáhnout instalátor</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Přenosná verze</a><br>
-<strong>Stav: alfa · Soubory bez digitálního podpisu</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Poznámky k vydání (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Líbí se vám TabSpace? Podpořte vývoj hvězdičkou na GitHubu.</p>
+<p align="center"><strong>Seskupte různé aplikace na jednom panelu karet, rozdělte zobrazení a přesouvejte okna společně.</strong><br>
+Zdarma a s otevřeným zdrojovým kódem · Windows 11 x64 · Bez oprávnění správce, účtu a telemetrie.</p>
 
 <p align="center">
-<a href="#stažení"><b>Stažení</b></a> · <a href="QUICKSTART.md"><b>Rychlý start</b></a> · <a href="USER_GUIDE.md"><b>Uživatelská příručka</b></a> · <a href="KNOWN-ISSUES.md">Známé problémy</a> · <a href="#další-čtení">Všechny návody</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/cs-exe.svg" alt="Stáhnout instalátor (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/cs-zip.svg" alt="Přenosná verze (.zip)"></a>
 </p>
+
+<p align="center"><strong>Stav: alfa · Soubory bez digitálního podpisu</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Poznámky k vydání (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#co-potřebujete"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Napsáno v Rustu"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Líbí se vám TabSpace? Podpořte vývoj hvězdičkou na GitHubu.</p>
+
+---
+
+<p align="center"><a href="#co-tabspace-umí">Funkce</a> · <a href="#stažení">Stažení</a> · <a href="QUICKSTART.md">Rychlý start</a> · <a href="USER_GUIDE.md">Uživatelská příručka</a> · <a href="KNOWN-ISSUES.md">Známé problémy</a> · <a href="#další-čtení">Všechny návody</a></p>
+
+<details>
+<summary>🌐 Číst ve 21 jazycích</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · Čeština · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*Animovaná ukázka se zvukem.*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Přehrát celou ukázku — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Přehrát celou ukázku</strong></a> · <em>Animovaná ukázka se zvukem.</em></p>
 
 Deset otevřených oken a v popředí vždycky to nesprávné. TabSpace sdruží okna, která k sobě patří, pod jednu lištu, **i když jsou z různých aplikací**. Editor, terminál a dokumentaci pak můžete společně přesouvat, měnit jejich velikost i přepínat mezi Prostory. Každé okno můžete najít podle názvu nebo si vše prohlédnout na jediné obrazovce.
 
@@ -70,6 +79,8 @@ Zkratkou `Ctrl+Alt+G` seskupíte okna pod jednu lištu. Další okno přidáte p
 ### Rozdělené zobrazení
 
 Zobrazte dvě až osm karet skupiny najednou, vedle sebe, nad sebou nebo v podoknech uvnitř podoken. Velikost upravíte přetažením oddělovačů. Skupina se dál přesouvá jako celek. [Rozdělené zobrazení](../../LAYOUTS.md)
+
+![Editor a terminál vedle sebe pod společnou lištou](../../images/real-split.png)
 
 ### Mission Control
 

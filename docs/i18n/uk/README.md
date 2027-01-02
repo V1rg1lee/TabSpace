@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Логотип TabSpace" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/uk-dark.svg">
+  <img src="../../images/readme/uk-light.svg" width="100%" alt="TabSpace — Вкладки для ваших програм у Windows.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Вкладки для ваших програм у Windows.</b><br>
-Об’єднуйте різні програми на одній панелі вкладок, діліть екран на області й переміщуйте вікна разом.<br>
-Безкоштовно, з відкритим кодом · <a href="QUICKSTART.md#що-потрібно">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Написано на Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Редактор і термінал поруч під спільною панеллю" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Завантажити інсталятор</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Портативна версія</a><br>
-<strong>Стан: альфа-версія · Файли без цифрового підпису</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Що нового (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Подобається TabSpace? Підтримайте розробку зірочкою на GitHub.</p>
+<p align="center"><strong>Об’єднуйте різні програми на одній панелі вкладок, діліть екран на області й переміщуйте вікна разом.</strong><br>
+Безкоштовно, з відкритим кодом · Windows 11 x64 · Без прав адміністратора, облікового запису й телеметрії.</p>
 
 <p align="center">
-<a href="#завантаження"><b>Завантаження</b></a> · <a href="QUICKSTART.md"><b>Швидкий початок</b></a> · <a href="USER_GUIDE.md"><b>Посібник користувача</b></a> · <a href="KNOWN-ISSUES.md">Відомі проблеми</a> · <a href="#що-читати-далі">Усі посібники</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/uk-exe.svg" alt="Завантажити інсталятор (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/uk-zip.svg" alt="Портативна версія (.zip)"></a>
 </p>
+
+<p align="center"><strong>Стан: альфа-версія · Файли без цифрового підпису</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Що нового (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#що-потрібно"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Написано на Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Подобається TabSpace? Підтримайте розробку зірочкою на GitHub.</p>
+
+---
+
+<p align="center"><a href="#можливості">Можливості</a> · <a href="#завантаження">Завантаження</a> · <a href="QUICKSTART.md">Швидкий початок</a> · <a href="USER_GUIDE.md">Посібник користувача</a> · <a href="KNOWN-ISSUES.md">Відомі проблеми</a> · <a href="#що-читати-далі">Усі посібники</a></p>
+
+<details>
+<summary>🌐 Читати 21 мовою</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · Українська · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*Анімована презентація зі звуком.*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Переглянути повну демонстрацію — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Переглянути повну демонстрацію</strong></a> · <em>Анімована презентація зі звуком.</em></p>
 
 Відкрито десять вікон, а на передньому плані завжди не те, що треба. TabSpace об’єднує пов’язані вікна під однією панеллю, **навіть якщо це різні програми**. Редактор, термінал і документацію можна разом переміщувати, змінювати їхній розмір і переносити до іншого простору. Кожне вікно легко знайти за назвою або побачити всі на одному екрані.
 
@@ -70,6 +79,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### Розділений перегляд
 
 Одночасно переглядайте від двох до восьми вкладок групи: поруч, одна над одною або в областях усередині областей. Межі між ними можна перетягувати. Уся група й далі переміщується разом. [Розділений перегляд](../../LAYOUTS.md)
+
+![Редактор і термінал поруч під спільною панеллю](../../images/real-split.png)
 
 ### Mission Control
 

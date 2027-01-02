@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace का लोगो" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/hi-dark.svg">
+  <img src="../../images/readme/hi-light.svg" width="100%" alt="TabSpace — आपके Windows ऐप्स के लिए टैब">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>आपके Windows ऐप्स के लिए टैब</b><br>
-अलग-अलग ऐप्स को एक टैब बार में रखें, स्क्रीन बाँटें और विंडो एक साथ खिसकाएँ।<br>
-मुफ़्त और ओपन सोर्स · <a href="QUICKSTART.md#आपको-क्या-चाहिए">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Rust में लिखा गया</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="एक ही टैब बार के नीचे साथ-साथ दिखते एडिटर और टर्मिनल" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>इंस्टॉलर डाउनलोड करें</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> पोर्टेबल संस्करण</a><br>
-<strong>स्थिति: अल्फ़ा · फ़ाइलों पर डिजिटल हस्ताक्षर नहीं हैं</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">रिलीज़ नोट्स (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace पसंद आया? GitHub पर स्टार देकर इसके विकास में मदद करें।</p>
+<p align="center"><strong>अलग-अलग ऐप्स को एक टैब बार में रखें, स्क्रीन बाँटें और विंडो एक साथ खिसकाएँ।</strong><br>
+मुफ़्त और ओपन सोर्स · Windows 11 x64 · न एडमिन अधिकार चाहिए, न खाता। कोई टेलीमेट्री नहीं।</p>
 
 <p align="center">
-<a href="#डाउनलोड-करें"><b>डाउनलोड करें</b></a> · <a href="QUICKSTART.md"><b>झटपट शुरुआत</b></a> · <a href="USER_GUIDE.md"><b>उपयोगकर्ता गाइड</b></a> · <a href="KNOWN-ISSUES.md">ज्ञात समस्याएँ</a> · <a href="#आगे-पढ़ें">सभी गाइड</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/hi-exe.svg" alt="इंस्टॉलर डाउनलोड करें (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/hi-zip.svg" alt="पोर्टेबल संस्करण (.zip)"></a>
 </p>
+
+<p align="center"><strong>स्थिति: अल्फ़ा · फ़ाइलों पर डिजिटल हस्ताक्षर नहीं हैं</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">रिलीज़ नोट्स (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#आपको-क्या-चाहिए"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Rust में लिखा गया"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+TabSpace पसंद आया? GitHub पर स्टार देकर इसके विकास में मदद करें।</p>
+
+---
+
+<p align="center"><a href="#यह-क्या-करता-है">सुविधाएँ</a> · <a href="#डाउनलोड-करें">डाउनलोड करें</a> · <a href="QUICKSTART.md">झटपट शुरुआत</a> · <a href="USER_GUIDE.md">उपयोगकर्ता गाइड</a> · <a href="KNOWN-ISSUES.md">ज्ञात समस्याएँ</a> · <a href="#आगे-पढ़ें">सभी गाइड</a></p>
+
+<details>
+<summary>🌐 21 भाषाओं में पढ़ें</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · हिन्दी · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*ध्वनि के साथ एनिमेटेड परिचय।*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="पूरा डेमो देखें — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>पूरा डेमो देखें</strong></a> · <em>ध्वनि के साथ एनिमेटेड परिचय।</em></p>
 
 दस विंडो खुली हैं और सामने हमेशा गलत वाली आती है। TabSpace एक साथ काम आने वाली विंडो को एक ही टैब बार के नीचे रखता है, **चाहे वे अलग-अलग ऐप की हों**: आपका एडिटर, उसका टर्मिनल और
 उसके दस्तावेज़ एक साथ खिसकते हैं, एक साथ आकार बदलते हैं और एक साथ दूसरे स्पेस में जाते हैं। फिर आप किसी भी विंडो को नाम से खोज सकते हैं या सब कुछ एक ही स्क्रीन पर देख सकते हैं।
@@ -72,6 +81,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### विभाजित दृश्य
 
 समूह के दो से आठ टैब एक साथ देखें: अगल-बगल, ऊपर-नीचे या फलक के भीतर फलक में। उनके बीच के विभाजक खींचे जा सकते हैं। समूह फिर भी एक साथ खिसकता है। [विभाजित दृश्य](../../LAYOUTS.md)
+
+![एक ही टैब बार के नीचे साथ-साथ दिखते एडिटर और टर्मिनल](../../images/real-split.png)
 
 ### Mission Control
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="255" height="58" viewBox="-4 -4 255 58" lang="fr">
+<title>Version portable (.zip)</title>
+<style>@media(prefers-color-scheme:dark){rect{fill:#1c2442;stroke:#506099}g{color:#d3dfff}text{fill:#d3dfff}svg>path{stroke:#d3dfff}}</style>
+<rect x=".5" y=".5" width="246" height="49" rx="10" fill="#e9edff" stroke="#acb9eb"/>
+<g transform="translate(16 13)" color="#253780"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 2H15L20 7V22H5ZM15 2V7H20M11 3H12M9 6H10M11 9H12M9 12H10M10 15H13V18H10Z"/></g>
+<g fill="#253780" font-family="'Segoe UI',Arial,sans-serif" font-weight="600" text-anchor="middle">
+<text x="118" y="31"  font-size="16" textLength="121" lengthAdjust="spacingAndGlyphs">Version portable</text>
+<text x="217" y="29" font-size="12">.ZIP</text>
+</g>
+<path stroke="#253780" opacity=".36" d="M189 16v18"/>
+</svg>

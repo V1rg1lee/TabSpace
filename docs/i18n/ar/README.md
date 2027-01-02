@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="شعار TabSpace" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/ar-dark.svg">
+  <img src="../../images/readme/ar-light.svg" width="100%" alt="TabSpace — علامات تبويب لتطبيقات Windows">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
+<p align="center" dir="rtl"><strong>اجمع تطبيقات مختلفة في شريط علامات تبويب واحد، وقسّم العرض وحرّك النوافذ معًا.</strong><br>
+مجاني ومفتوح المصدر · Windows 11 x64 · لا حاجة إلى صلاحيات المسؤول أو حساب، ولا تُجمع بيانات القياس عن بُعد.</p>
 
-<p align="center" dir="rtl"><b>علامات تبويب لتطبيقات Windows</b><br>
-اجمع تطبيقات مختلفة في شريط علامات تبويب واحد، وقسّم العرض وحرّك النوافذ معًا.<br>
-مجاني ومفتوح المصدر · <a href="QUICKSTART.md#المتطلبات">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">مكتوب بلغة Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="محرر ونافذة طرفية جنبًا إلى جنب تحت شريط واحد" width="520"></p>
-
-<p align="center" dir="rtl"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>تنزيل برنامج التثبيت</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> تنزيل النسخة المحمولة</a><br>
-<strong>المرحلة التجريبية ألفا · الملفات غير موقّعة رقميًا</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">ملاحظات الإصدار (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center" dir="rtl"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> هل أعجبك TabSpace؟ ادعم تطويره بمنحه نجمة على GitHub.</p>
-
-<p align="center">
-<a href="#الحصول-على-البرنامج"><b>الحصول على البرنامج</b></a> · <a href="QUICKSTART.md"><b>البدء السريع</b></a> · <a href="USER_GUIDE.md"><b>دليل المستخدم</b></a> · <a href="KNOWN-ISSUES.md">المشكلات المعروفة</a> · <a href="#أدلة-ومراجع">كل الأدلة</a>
+<p align="center" dir="rtl">
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/ar-exe.svg" alt="تنزيل برنامج التثبيت (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/ar-zip.svg" alt="تنزيل النسخة المحمولة (.zip)"></a>
 </p>
+
+<p align="center" dir="rtl"><strong>المرحلة التجريبية ألفا · الملفات غير موقّعة رقميًا</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">ملاحظات الإصدار (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center" dir="rtl">
+<a href="QUICKSTART.md#المتطلبات"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="مكتوب بلغة Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+هل أعجبك TabSpace؟ ادعم تطويره بمنحه نجمة على GitHub.</p>
+
+---
+
+<p align="center" dir="rtl"><a href="#مزايا-البرنامج">الميزات</a> · <a href="#الحصول-على-البرنامج">الحصول على البرنامج</a> · <a href="QUICKSTART.md">البدء السريع</a> · <a href="USER_GUIDE.md">دليل المستخدم</a> · <a href="KNOWN-ISSUES.md">المشكلات المعروفة</a> · <a href="#أدلة-ومراجع">كل الأدلة</a></p>
+
+<details>
+<summary dir="rtl">🌐 اقرأ بـ 21 لغة</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · العربية</p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*عرض متحرك مصحوب بالصوت.*
+<p align="center" dir="rtl"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="شاهد العرض الكامل — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>شاهد العرض الكامل</strong></a> · <em>عرض متحرك مصحوب بالصوت.</em></p>
 
 أمامك عشر نوافذ مفتوحة، والنافذة التي تحتاج إليها دائمًا في الخلف. يجمع TabSpace النوافذ التي تستخدمها معًا تحت شريط واحد **حتى لو كانت من تطبيقات مختلفة**. يمكنك نقل محرر النصوص والنافذة الطرفية وصفحة التوثيق معًا وتغيير أحجامها ونقلها إلى مساحة أخرى دفعة واحدة. ثم يمكنك العثور على أي منها بالاسم أو عرض كل شيء على شاشة واحدة.
 
@@ -70,6 +79,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### العرض المقسم
 
 اعرض من علامتي تبويب إلى ثماني علامات من المجموعة نفسها معًا، جنبًا إلى جنب أو فوق بعضها أو في أجزاء داخل أجزاء، واسحب الفواصل بينها لضبط أحجامها. تظل المجموعة تتحرك كوحدة واحدة. [العرض المقسم](../../LAYOUTS.md)
+
+![محرر ونافذة طرفية جنبًا إلى جنب تحت شريط واحد](../../images/real-split.png)
 
 ### Mission Control
 

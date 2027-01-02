@@ -1,32 +1,41 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="64"></p>
+<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/pl-dark.svg">
+  <img src="../../images/readme/pl-light.svg" width="100%" alt="TabSpace — Karty dla aplikacji w systemie Windows.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Karty dla aplikacji w systemie Windows.</b><br>
-Połącz różne aplikacje na jednym pasku kart, podziel widok i przesuwaj okna razem.<br>
-Bezpłatny program z otwartym kodem źródłowym · <a href="QUICKSTART.md#wymagania">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Napisano w języku Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Edytor i terminal obok siebie pod wspólnym paskiem kart" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Pobierz instalator</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Wersja przenośna</a><br>
-<strong>Wersja alfa · Pliki bez podpisu cyfrowego</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Informacje o wydaniu (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Podoba Ci się TabSpace? Wesprzyj rozwój projektu gwiazdką na GitHubie.</p>
+<p align="center"><strong>Połącz różne aplikacje na jednym pasku kart, podziel widok i przesuwaj okna razem.</strong><br>
+Bezpłatny program z otwartym kodem źródłowym · Windows 11 x64 · Bez uprawnień administratora, konta i telemetrii.</p>
 
 <p align="center">
-<a href="#jak-pobrać-program"><b>Pobierz</b></a> · <a href="QUICKSTART.md"><b>Szybki start</b></a> · <a href="USER_GUIDE.md"><b>Podręcznik użytkownika</b></a> · <a href="KNOWN-ISSUES.md">Znane problemy</a> · <a href="#co-dalej">Wszystkie przewodniki</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/pl-exe.svg" alt="Pobierz instalator (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/pl-zip.svg" alt="Wersja przenośna (.zip)"></a>
 </p>
+
+<p align="center"><strong>Wersja alfa · Pliki bez podpisu cyfrowego</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Informacje o wydaniu (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#wymagania"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Napisano w języku Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Podoba Ci się TabSpace? Wesprzyj rozwój projektu gwiazdką na GitHubie.</p>
+
+---
+
+<p align="center"><a href="#możliwości-programu">Funkcje</a> · <a href="#jak-pobrać-program">Pobierz</a> · <a href="QUICKSTART.md">Szybki start</a> · <a href="USER_GUIDE.md">Podręcznik użytkownika</a> · <a href="KNOWN-ISSUES.md">Znane problemy</a> · <a href="#co-dalej">Wszystkie przewodniki</a></p>
+
+<details>
+<summary>🌐 Czytaj w 21 językach</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · Polski · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
 
-https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+</details>
 
-*Animowana prezentacja z dźwiękiem.*
+<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Obejrzyj pełną prezentację — Mission Control (2:06)"></a><br>
+<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Obejrzyj pełną prezentację</strong></a> · <em>Animowana prezentacja z dźwiękiem.</em></p>
 
 Masz otwartych dziesięć okien, a na wierzchu ciągle jest nie to, którego szukasz. TabSpace zbiera powiązane okna na jednym pasku kart, **nawet jeśli należą do różnych aplikacji**. Możesz razem przesuwać okna edytora, terminala i dokumentacji, zmieniać ich rozmiar i przenosić je do innej przestrzeni. Każde znajdziesz po nazwie, a wszystkie naraz zobaczysz na jednym ekranie.
 
@@ -70,6 +79,8 @@ Skrót `Ctrl+Alt+G` zbiera okna na jednym pasku kart. Przeciągnij okno na pasek
 ### Widok podzielony
 
 Wyświetl od dwóch do ośmiu kart grupy naraz, obok siebie, jedna nad drugą lub w okienkach wewnątrz okienek. Przeciągaj separatory, aby zmienić rozmiary okienek. Grupę nadal można przesuwać w całości. [Widok podzielony](../../LAYOUTS.md)
+
+![Edytor i terminal obok siebie pod wspólnym paskiem kart](../../images/real-split.png)
 
 ### Mission Control
 
