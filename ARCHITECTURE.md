@@ -56,7 +56,9 @@ calls `spaces` to bring a window back to its original desktop.
 | `platform/screens`, `platform/files` | Description of the screens; dialogs to choose a file | user32, comdlg32 |
 | `platform/dropping` | Hears what another program carries over the bars. Answers "refused", except on the tab of a folder | ole32 |
 | `platform/filing` | Folder of a File Explorer window, and the release of files there, in a process of its own | ole32, shell32 |
-| `platform/com` | A COM object, released when it is dropped | ole32 |
+| `platform/com` | A COM object, released when it is dropped; COM itself, for as long as a thread needs it | ole32 |
+| `platform/property` | One property of a window, of an application or of a shortcut: read, written, always freed | ole32 |
+| `platform/hook` | A hook of the mouse or of the keyboard on a thread of its own, taken off when its value is dropped | user32 |
 | `platform/keyboard` | Keys held now, characters of `AltGr` | user32 |
 | `platform/edge` | The wheel, only while the pointer is on an edge that does something | mouse hook |
 | `platform/alt_tab` | Alt+Tab, only if the user gives it to TabSpace | keyboard hook |
@@ -522,6 +524,11 @@ run together, and the new program can give orders to a running 0.1.0. The format
 38. **A text of the interface is a whole sentence under a key of `en.lang`**, never pieces put together, and never read again by the program: no decision depends on what is shown.
 39. **No language file can prevent the start**, start something or name a path.
 40. **A stack is not a group.** It has no window, no bar and no place of its own; the order of the tabs says where it is, so undoing it moves nothing.
+41. **The number of a thread is used only while its handle is open.** Windows gives the number of a thread that ended to another one, perhaps of another program.
+42. **Nothing stays borrowed during a call that can run messages** (COM, `SendMessage`, a menu): a second borrow ends the program, since a panic may not cross Windows.
+43. **Libraries come from the folder of Windows only** (`/DEPENDENTLOADFLAG:0x800` in `build.rs`). The portable program may stand in a folder of downloads, beside anything. `tests/planted.rs` starts it among false libraries.
+44. **What the user made is never erased because it could not be read.** The file is renamed `.unreadable` first. Settings, rules, groups and Spaces reach the disk before they replace the old file.
+45. **Several windows that leave together are written once** (`App::at_once`). Only for windows that go away: until the end, the journal still has them.
 
 ## Dependencies
 
@@ -536,6 +543,7 @@ One: `windows-sys`, declarations without code. Parts of it added since 0.5.0, ea
 | `Win32_System_Memory`, `Win32_System_Diagnostics_ToolHelp` | what the memory of TabSpace is made of, and its number of threads, for the page *Resources* |
 | `Win32_System_Ole`, `Win32_System_Com_Marshal` | hears a file carried over the bars (`RegisterDragDrop`), and gives it to the courier process |
 | `Win32_UI_Shell_Common` | place of a folder, for the files released on its tab |
+| `Win32_System_Com_StructuredStorage`, `Win32_System_Variant` | frees a property after reading it (`PropVariantClear`) |
 
 ## Undocumented interfaces
 

@@ -15,6 +15,15 @@
   questions. Tried with the File Explorer of one computer. Settings > Groups can turn it off.
 - **Fixed**: a busy application minimized right after its tab was clicked could come back once.
 - **Fixed**: a crash in the seconds after a workspace was restored could bring back the split view that was there before.
+- **Security**: a false library of Windows, such as `dwmapi.dll`, placed beside the portable program was loaded and ran with it.
+  Libraries now come from the folder of Windows only. All published versions are concerned. Until the next one, keep the
+  portable version in a folder of its own, not among downloads.
+- **Fixed**: when it turned off Alt+Tab or the wheel on the edges, TabSpace could in rare cases have asked a thread of another program to end.
+- **Fixed**: TabSpace could end by itself while a file was carried over the tab of a folder.
+- **Fixed**: settings and rules that could not be read were replaced by empty ones at the next change. They are now kept beside, as `.unreadable`.
+- **Fixed**: a power cut just after a change could leave empty settings, and one damaged byte hid the whole recovery journal.
+- **Lighter**: the bar of a minimized or hidden group is no longer drawn at each change of a title, and a group that is formed
+  or dissolved writes its files once instead of once per window.
 
 - **Settings > About > Resources** shows what TabSpace costs: its private memory and what it is made of, its processor time
   now and since the start, its threads and the objects of Windows it holds. Its second process is counted too. The figures

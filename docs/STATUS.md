@@ -99,7 +99,7 @@ Built on 1 January 2027, in no published version. Everything below was tried wit
 | The same between two windows of the **File Explorer** | tried with a temporary scenario, on a quick build: moved, copied, 39 files at once, two tabs in a window. Not in the series: a test may not open the Explorer, see [CLAUDE.md](../CLAUDE.md) |
 | All together: a stack in a nested split view, to another Space and back, found by its name, from a workspace, and TabSpace killed with the stack in hand | verified (`stacks-split`, `together`) |
 | Several screens of different densities, Narrator | **not verified** |
-| Translations of the new texts | French done. Not done in the 19 other languages: they show in English there |
+| Translations of the new texts | done in the 20 other languages. Read again by nobody who speaks them, except French |
 
 **Tests of this work**, optimized build `tabspace.exe`, SHA-256 `8de3555781d02416425d8e161c189d01e73059656635f4bbc41559ecbdfb0055`:
 
