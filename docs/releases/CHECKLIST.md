@@ -17,10 +17,14 @@ Each step that others can see needs the explicit approval of the owner: the merg
 8. **Approval**, then: tag `v<version>` on this commit. A pushed tag can no longer be moved.
 9. **Approval**, then: release on GitHub from this tag, marked **pre-release** for an alpha, with the notes of this folder, the installer, the portable archive and `SHA256SUMS.txt`.
 10. Download both from GitHub and compare their SHA-256. Open the links of its `README.md`: they lead to the tag.
-11. Remove "candidate, not released" in `CHANGELOG.md`, the word "Draft" in the notes, the blocks `before the release` in every `README.md` and `QUICKSTART.md`.
-    Run `scripts\update-readme-downloads.ps1` after publication. It checks the newest public release (including alphas) against `Cargo.toml` and the three uploaded assets,
-    then updates both downloads, filenames, release notes and checksum links across all languages. Run it again with `-Check` to verify without writing.
-    Review the translated pages against the final English pages, run `acknowledge --document` for each one and repeat `cargo run --example i18n -- check --release`.
+11. Review the PR opened by [README downloads](../../.github/workflows/readme-downloads.yml) after publication, including pre-releases.
+    It checks the tag against `main`, the newest public release and all three assets. Only version references and the corresponding README translation headers may change.
+    It stops if a complete translation was already behind. No PR is needed when the links are current.
+    If an upload was incomplete, finish it and re-run the failed job. The repository must allow GitHub Actions to create pull requests.
+    For a manual retry on a clean branch, run `scripts\update-readme-downloads.ps1 -PublishedTag v<version> -RefreshMetadata`,
+    then `scripts\update-readme-downloads.ps1 -Check` and `cargo test --locked --test locales`. Review the diff before merging.
+12. Remove "candidate, not released" in `CHANGELOG.md`, the word "Draft" in the notes, the blocks `before the release` in every `README.md` and `QUICKSTART.md`.
+    Review these content changes in each language, run `acknowledge --document` for each translated page and repeat `cargo run --example i18n -- check --release`.
     Bring `ROADMAP.md`, `docs/STATUS.md` and `docs/READINESS.md` up to date, then `docs/KNOWN-ISSUES.md`, `docs/COMPATIBILITY.md` and every list of what is "not done", "deferred" or "left for later"
     (`git grep -in "not done\|deferred\|left for later"`): a function just made must leave them. Check that the paths to the settings are still those of the program.
 

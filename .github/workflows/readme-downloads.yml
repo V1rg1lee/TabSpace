@@ -1,0 +1,83 @@
+name: README downloads
+
+on:
+  release:
+    types: [published]
+  pull_request:
+    paths:
+      - .github/workflows/readme-downloads.yml
+      - scripts/update-readme-downloads.ps1
+      - tests/readme-downloads.ps1
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Simulate a pre-release without publishing
+        run: ./tests/readme-downloads.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'readme-test')
+
+  update:
+    if: github.event_name == 'release' && github.repository == 'V1rg1lee/TabSpace'
+    concurrency: readme-downloads-main
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify the publication and update only current translations
+        run: ./scripts/update-readme-downloads.ps1 -PublishedTag $env:RELEASE_TAG -RefreshMetadata
+      - name: Check documentation and translations
+        run: |
+          cargo test --locked --test locales
+          if ($LASTEXITCODE) { exit 1 }
+          ./scripts/update-readme-downloads.ps1 -PublishedTag $env:RELEASE_TAG -Check
+      - name: Propose the verified changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $branch = "docs/readme-$env:RELEASE_TAG"
+          $title = "docs(readme): update downloads to $env:RELEASE_TAG"
+          git add -- README.md 'docs/i18n/*/README.md'
+          if ($LASTEXITCODE) { exit 1 }
+          git diff --cached --check
+          if ($LASTEXITCODE) { exit 1 }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Output 'Already current.'; exit 0 }
+          if ($LASTEXITCODE -ne 1) { exit 1 }
+
+          $pr = gh pr list --base main --head $branch --state open --json url --jq '.[0].url'
+          if ($LASTEXITCODE) { exit 1 }
+          if ($pr) { Write-Output $pr; exit 0 }
+
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m $title
+          if ($LASTEXITCODE) { exit 1 }
+          gh auth setup-git
+          if ($LASTEXITCODE) { exit 1 }
+          # A previous attempt may have pushed successfully before PR creation failed.
+          $remote = git ls-remote --heads origin "refs/heads/$branch"
+          if ($LASTEXITCODE) { exit 1 }
+          if ($remote) {
+            git fetch --no-tags origin "refs/heads/$branch"
+            if ($LASTEXITCODE) { exit 1 }
+            git diff --exit-code HEAD FETCH_HEAD
+            if ($LASTEXITCODE) { throw 'Existing branch differs. Review it manually.' }
+          } else {
+            git push origin "HEAD:refs/heads/$branch"
+            if ($LASTEXITCODE) { exit 1 }
+          }
+          gh pr create --base main --head $branch --title $title --body 'Update the published installer, ZIP, checksums and release notes across all README pages. Only version references and their translation metadata changed. Release assets, locale tests and strict translation checks passed.'
