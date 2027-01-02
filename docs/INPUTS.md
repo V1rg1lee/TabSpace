@@ -4,7 +4,7 @@ All of them start the same [commands](COMMANDS.md). Shortcuts are on; **everythi
 
 ## Shortcuts
 
-Click the notification area icon and choose **Keyboard shortcuts**. To bind **Maximize the group, or restore it**, select it in the Windows category and choose an unused shortcut, for example `Ctrl+Alt+F9`.
+Click the notification area icon, then **Keyboard shortcuts** in the settings. To bind **Maximize the group, or restore it**, select it in the Windows category and choose an unused shortcut, for example `Ctrl+Alt+F8`.
 
 | Every command, its keys, and the problems | Keys already used |
 |---|---|
@@ -26,7 +26,7 @@ A workspace restored by a shortcut only puts back the windows that are open. **I
 
 ## Corners of the screen
 
-Right-click the icon > **Corners, edges and gestures…**
+Icon > **Settings > Corners, edges and gestures**
 
 ![What the mouse can start](images/inputs-light.png)
 
@@ -47,7 +47,7 @@ The window under the pointer does not scroll during that time. Away from the edg
 
 ## Gestures
 
-In the same window, turn on **The mouse draws a gesture while keys are held**. The keys are `Ctrl+Alt+F9` at first, and *Keys to hold* changes them. Then give a
+In the same window, turn on **The mouse draws a gesture while keys are held**. The keys are `Ctrl+Alt+F9` at first, or the next free ones up to `F12`, and *Keys to hold* changes them. Then give a
 command to each direction you want: nothing is chosen for you.
 
 Hold the keys and move the mouse left, right, up or down. The screen shows the arrows of what was understood and the command that the release will
@@ -72,7 +72,7 @@ This is about the **mouse**. For the fingers on a touchpad: [Gestures of the tou
 
 ## Applications left alone
 
-*Corners, edges and gestures…* > **Applications left alone**: for each application, choose what must not act on it: shortcuts, corners, edges, gestures.
+**Settings > Advanced > Applications left alone**: for each application, choose what must not act on it: shortcuts, corners, edges, gestures.
 
 While such an application is in front, TabSpace gives the keys back to Windows, so the application receives them. They return with the next application. This
 is not the list of the programs that are never grouped: a window left alone can still be a tab.
@@ -82,7 +82,7 @@ with the same name, are therefore not told apart.
 
 ## Stop everything at once
 
-*Pause or resume corners, edges and gestures*, in the palette or by a shortcut. Or *Shortcuts work*, on the first page. Quitting TabSpace gives everything back
+*Pause or resume corners, edges and gestures*, in the palette or by a shortcut. For the shortcuts: **Settings > General > Use the keyboard shortcuts**. Quitting TabSpace gives everything back
 to Windows; so does a crash, because Windows forgets the shortcuts and the listeners of a program that is gone.
 
 ## In the settings file

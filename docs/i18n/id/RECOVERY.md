@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Pemulihan
 
 Untuk menampilkan satu tab, TabSpace memindahkan jendela lain dalam grup tepat ke luar area layar. Jendela tersebut tetap berfungsi seperti biasa dan aplikasinya tetap berjalan jika TabSpace berhenti. Namun, jendela yang tertinggal di luar layar tidak akan terlihat hingga dikembalikan. TabSpace mengembalikannya saat keluar. Jika TabSpace berhenti tiba-tiba, proses kedua yang disebut proses pengawas akan melakukannya. Ikuti langkah berikut jika jendela belum kembali.
@@ -50,10 +50,10 @@ Baris yang rusak dalam berkas pengaturan atau bahasa diabaikan sehingga TabSpace
 
 | Opsi yang awalnya nonaktif | Cara menonaktifkan |
 |---|---|
-| Alt+Tab membuka pengalih, grup di bilah tugas | Ikon > **Pengalih dan Windows…** > **Kembalikan kendali ke Windows** |
-| Tiap layar memiliki ruang tersendiri | Ikon > **Ruang per layar…** |
-| Sudut, tepi, dan gestur | Ikon > **Sudut, tepi, dan gestur…** |
-| Mulai bersama Windows | Menu ikon |
+| Alt+Tab membuka pengalih, grup di bilah tugas | Ikon > **Pengaturan** > **Pengalih dan Windows** > **Kembalikan kendali ke Windows** |
+| Tiap layar memiliki ruang tersendiri | Ikon > **Pengaturan** > **Ruang** |
+| Sudut, tepi, dan gestur | Ikon > **Pengaturan** > **Sudut, tepi, dan gestur** |
+| Mulai bersama Windows | Ikon > **Pengaturan** > **Umum** > **Mulai bersama Windows** |
 
 ## Laporkan masalah
 

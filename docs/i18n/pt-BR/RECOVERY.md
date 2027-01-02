@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Recuperação
 
 Para mostrar uma guia, o TabSpace move as outras janelas do grupo para logo além dos limites da tela. Elas continuam sendo janelas comuns de seus aplicativos, que seguem funcionando se o TabSpace parar. Uma janela que ficar fora da tela só ficará visível quando voltar ao lugar. O TabSpace faz isso ao sair. Em caso de falha, um processo de proteção separado assume a tarefa. Se isso não bastar, siga as instruções abaixo.
@@ -50,10 +50,10 @@ Linhas danificadas nas configurações ou em um arquivo de idioma são ignoradas
 
 | Opção desativada por padrão | Onde desativar |
 |---|---|
-| Alt+Tab abre o alternador de janelas e a barra de tarefas mostra grupos | Ícone > **Alternador de janelas e Windows…** > **Restaurar o padrão do Windows** |
-| Espaços próprios em cada monitor | Ícone > **Espaços por monitor…** |
-| Cantos, bordas e gestos | Ícone > **Cantos, bordas e gestos…** |
-| Iniciar com o Windows | Menu do ícone |
+| Alt+Tab abre o alternador de janelas e a barra de tarefas mostra grupos | Ícone > **Configurações** > **Alternador de janelas e Windows** > **Restaurar o padrão do Windows** |
+| Espaços próprios em cada monitor | Ícone > **Configurações** > **Espaços** |
+| Cantos, bordas e gestos | Ícone > **Configurações** > **Cantos, bordas e gestos** |
+| Iniciar com o Windows | Ícone > **Configurações** > **Geral** > **Iniciar com o Windows** |
 
 ## Relatar o problema
 

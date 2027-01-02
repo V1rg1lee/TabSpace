@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # Známé problémy verze 0.6.1-alpha.5
 
 Alfa verze vyzkoušená na **jednom počítači** (Windows 11, sestavení 26300, dvě obrazovky se 120 a 96 dpi). Používá ji zatím málo lidí. Pamatujte si, [jak bezpečně skončit](RECOVERY.md), a ukládejte si práci jako obvykle.
@@ -8,10 +8,11 @@ Alfa verze vyzkoušená na **jednom počítači** (Windows 11, sestavení 26300,
 |  |  |
 |---|---|
 | Nepodepsaný program | Instalační program ani TabSpace nemají certifikát. Při prvním spuštění může SmartScreen zobrazit varování a Inteligentní řízení aplikací může spuštění zablokovat. |
-| Aplikace spuštěné jako správce | Windows nedovolí aplikaci TabSpace přesouvat jejich okna, proto je vynechá. |
 | Instalační program | Automatické testy na počítačích GitHubu (Windows Server 2025, jedna obrazovka) a ruční zkouška jedním člověkem na Windows 11. |
 | Windows 10, ARM a další sestavení Windows 11 | Nevyzkoušeno. |
-| Skutečné restartování Windows s opětovným vytvořením skupin | Nevyzkoušeno. |
+| Více obrazovek | Jen 120 a 96 dpi. Novinky z verzí 0.6.1-alpha.4 a alpha.5 byly vyzkoušeny na jedné obrazovce. |
+| Skutečné restartování Windows s opětovným vytvořením skupin | Jednou se to podařilo: aplikace byly po restartu otevřeny a jejich skupina se vrátila. Neopakováno. Spouštění TabSpace s Windows nebylo vyzkoušeno. |
+| Minimalizace skupiny | Při každodenním používání na jednom počítači funguje. Poslední oprava je pravděpodobná, ne jistá. |
 | Aktualizace Windows | Přesun skupiny do jiného Prostoru závisí na nezdokumentovaných částech Windows. Pokud se změní, přesun přestane fungovat. Karty budou fungovat dál. |
 | Současné ukončení aplikace TabSpace a ochranného procesu | Okna mohou zůstat mimo obrazovku až do spuštění `restore-windows.cmd` nebo příštího spuštění aplikace. |
 | Těsně po otevření nabídky Start | Kliknete-li na kartu za méně než desetinu sekundy po otevření nabídky, může kliknutí zachytit nabídka. |
@@ -34,6 +35,18 @@ Tyto funkce mění chování Windows nebo jsou méně vyzkoušené. Začnou fung
 - **Virtuální počítače** se rozpoznávají podle názvu programu. **Skutečné prostředí VirtualBox, VMware, Hyper-V ani vzdálenou relaci jsme nezkoušeli.**
 - **Alt+Tab** ovládané aplikací TabSpace a **jedno tlačítko pro každou skupinu** na hlavním panelu.
 - Rohy, okraje, gesta, automatická pravidla a spouštění s Windows.
+- **Každá karta si zachová vlastní velikost**.
+
+## Ve výchozím nastavení zapnuto, i když málo vyzkoušeno
+
+- **Rozložení po najetí na tlačítko Maximalizovat**: rozložení Windows 11 jsou experimentální. Rozložení TabSpace lze zvolit v části **Nastavení** > **Vzhled**.
+- **Ponechat kolem skupiny jediný stín**, **Pouštět soubory na kartu složky**: **Nastavení** > **Skupiny**.
+
+## Záměrná omezení
+
+- **Aplikace spuštěné jako správce**: Windows nedovolí aplikaci TabSpace přesouvat jejich okna, proto je vynechá.
+- Snap Assist ve Windows nabízí i ostatní karty skupiny.
+- Pracovní sada nerozliší dvě okna téhož prohlížeče. Upozorní na to předem.
 
 ## Jazyky
 

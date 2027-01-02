@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # Problèmes connus de la version 0.6.1-alpha.5
 
 Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build 26300, deux écrans à 120 et 96 ppp) et compte peu d’utilisateurs. Gardez à l’esprit la [procédure de récupération](RECOVERY.md) et enregistrez votre travail comme d’habitude.
@@ -8,10 +8,11 @@ Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build
 |  |  |
 |---|---|
 | Programme non signé | Le programme d’installation et TabSpace n’ont pas de certificat. SmartScreen peut afficher un avertissement au premier lancement et Smart App Control peut bloquer leur exécution. |
-| Applications exécutées en tant qu’administrateur | Windows empêche TabSpace de déplacer leurs fenêtres. Elles sont donc exclues. |
 | Programme d’installation | Testé sur des machines de GitHub (Windows Server 2025, un écran) avec des fenêtres de test, puis à la main sous Windows 11 par une seule personne. |
 | Windows 10, ARM et autres builds de Windows 11 | Aucun essai |
-| Redémarrage réel de Windows avec des groupes à reformer | Aucun essai |
+| Plusieurs écrans | Seulement en 120 et 96 ppp. Les nouveautés de 0.6.1-alpha.4 et alpha.5 ont été essayées sur un seul écran. |
+| Redémarrage réel de Windows avec des groupes à reformer | Vu fonctionner une fois : les applications ont été ouvertes après le redémarrage et leur groupe est revenu. Non répété. Le démarrage de TabSpace avec Windows n’a pas été essayé. |
+| Réduction d’un groupe | Fonctionne au quotidien sur un ordinateur. La dernière correction est probable, pas certaine. |
 | Mise à jour de Windows | Le déplacement d’un groupe vers un autre Espace dépend d’interfaces non documentées de Windows. Si elles changent, cette fonction peut cesser de fonctionner. Les onglets restent utilisables. |
 | Arrêt simultané de TabSpace et de son gardien | Des fenêtres peuvent rester hors écran jusqu’à l’exécution de `restore-windows.cmd` ou au prochain démarrage. |
 | Juste après l’ouverture du menu Démarrer | Dans le dixième de seconde qui suit, le menu peut intercepter un clic sur un onglet. |
@@ -34,6 +35,18 @@ Ces fonctions modifient le comportement de Windows ou ont fait l’objet de moin
 - **Machines virtuelles**. TabSpace les reconnaît au nom du programme. **Aucun essai réel avec VirtualBox, VMware, Hyper-V ou une session à distance n’a été effectué.**
 - **Alt+Tab** géré par TabSpace et **un bouton par groupe** dans la barre des tâches.
 - Coins, bords, gestes, règles automatiques et démarrage avec Windows.
+- **Chaque onglet garde sa propre taille**.
+
+## Activé au départ, mais peu essayé
+
+- **Dispositions au survol du bouton Agrandir** : celles de Windows 11 sont expérimentales. Celles de TabSpace se choisissent dans **Paramètres** > **Apparence**.
+- **Garder une seule ombre autour d’un groupe**, **Déposer des fichiers sur l’onglet d’un dossier** : **Paramètres** > **Groupes**.
+
+## Limites assumées
+
+- **Applications exécutées en tant qu’administrateur** : Windows empêche TabSpace de déplacer leurs fenêtres. Elles sont donc exclues.
+- Snap Assist de Windows propose aussi les autres onglets du groupe.
+- Un profil de travail ne peut pas distinguer deux fenêtres d’un même navigateur. Il le signale avant d’agir.
 
 ## Langues
 

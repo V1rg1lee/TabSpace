@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo de TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -68,7 +68,7 @@ Con `Ctrl+Alt+G` reúnes varias ventanas en una barra de pestañas. Suelta una v
 
 ### Vista dividida
 
-Muestra de dos a cuatro pestañas de un grupo a la vez, en fila o en columna. Arrastra los separadores para ajustar el tamaño. El grupo se sigue moviendo en bloque. [Vista dividida](../../LAYOUTS.md)
+Muestra de dos a ocho pestañas de un grupo a la vez, una al lado de otra, una encima de otra o en paneles dentro de paneles. Arrastra los separadores para ajustar el tamaño. El grupo se sigue moviendo en bloque. [Vista dividida](../../LAYOUTS.md)
 
 ![Un editor y un terminal en paralelo bajo la misma barra de pestañas](../../images/real-split.png)
 
@@ -148,7 +148,7 @@ Un grupo de tres ventanas en un equipo, el 28 de diciembre de 2026. Dos ejecucio
 | Mediana desde el clic hasta que el cambio se ve en pantalla | 45,7 / 45,7 ms | 177 / 175 ms |
 | Distancia entre paneles al mover la vista dividida desde la barra de título de un panel, percentil 95 | 22 / 22 px | **14 / 14 px** |
 
-Interpreta las cifras con cautela. Corresponden a una versión anterior. La 0.6.1-alpha.1 [solo se comparó con la 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB de memoria, con tiempos de 47,5 y 48,3 ms hasta ver el cambio en pantalla). [WindowTabs](https://github.com/leafOfTree/WindowTabs) ofrece funciones adicionales y su consumo de memoria incluye el entorno de ejecución de .NET. Los resultados varían de un equipo a otro. [Método y resultados completos](../../BENCHMARKS.md)
+Interpreta las cifras con cautela. Corresponden a una versión anterior. La 0.6.1-alpha.5 [solo se comparó con la versión anterior](../../BENCHMARKS.md#security-and-performance-work-061-alpha5), con otras pantallas (6,9 MB de memoria y 62,1 ms hasta ver el cambio en pantalla). [WindowTabs](https://github.com/leafOfTree/WindowTabs) ofrece funciones adicionales y su consumo de memoria incluye el entorno de ejecución de .NET. Los resultados varían de un equipo a otro. [Método y resultados completos](../../BENCHMARKS.md)
 
 ## Más información
 

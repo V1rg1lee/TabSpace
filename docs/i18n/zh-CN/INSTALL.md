@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # 安装、更新和卸载
 
 两个版本包含相同的两个程序，均可在 64 位 Windows 11 上运行，无需管理员权限。
@@ -8,7 +8,7 @@
 | 文件 | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | 适用场景 | 大多数用户 | U 盘、临时试用、禁止安装软件的计算机 |
 | 存放位置 | `%LocalAppData%\Programs\TabSpace` 或自选文件夹 | 解压到的文件夹 |
-| 快捷方式和随 Windows 启动 | 安装时选择 | 可在 TabSpace 菜单中设置随 Windows 启动 |
+| 快捷方式和随 Windows 启动 | 安装时选择 | 可在 TabSpace 的 **设置** > **常规** 中设置随 Windows 启动 |
 | 设置 | 程序旁的 `state` 文件夹 | 相同 |
 | 更新 | 运行新版安装程序 | 替换文件，保留 `state` |
 | 卸载 | **设置 > 应用 > 安装的应用** | 删除文件夹 |
@@ -26,7 +26,7 @@
 
 ![安装程序中选择初始配置的页面](../../images/installer.png)
 
-下一页可以逐项设置快捷方式、随 Windows 启动、`Alt+Tab`、任务栏和实验性的[每屏独立空间](../../SCREEN-SPACES.md)。最后一项在两种配置中均默认关闭。所有选项稍后都能在 TabSpace 菜单中更改。[全屏专属空间](../../SCREEN-SPACES.md)需要指定应用列表，因此请在 TabSpace 中设置，安装时不提供此选项。
+下一页可以逐项设置快捷方式、随 Windows 启动、`Alt+Tab`、任务栏和实验性的[每屏独立空间](../../SCREEN-SPACES.md)。最后一项在两种配置中均默认关闭。所有选项稍后都能在 TabSpace 的**设置**中更改。[全屏专属空间](../../SCREEN-SPACES.md)需要指定应用列表，因此请在 TabSpace 中设置，安装时不提供此选项。
 
 安装程序不会添加服务或驱动程序，也不会为计算机上的其他用户安装任何内容。安装后无需重启。
 
@@ -44,7 +44,7 @@
 
 ## 在同一台计算机上使用两个版本
 
-无论使用哪个版本，一次只能运行一个 TabSpace。启动第二个副本时会打开第一个副本的窗口。
+无论使用哪个版本，一次只能运行一个 TabSpace。启动第二个副本时，第一个副本会打开可组合窗口的列表。
 
 安装程序会保留便携版的位置和设置，不允许覆盖安装。如需沿用这些设置，请退出 TabSpace，将便携版的 **`state` 文件夹**复制到安装版所在的文件夹。请在要保留的副本中启用**随 Windows 启动**，因为 Windows 只为两个版本保留一个启动项。
 

@@ -90,13 +90,13 @@ how many.
 | `tab-menu`, `rename-tab`, `pin-tab`, `show-bar` | the same actions as with the mouse |
 
 None of them has a shortcut at first: a shortcut of TabSpace is taken away from all the applications, so you decide.
-Write one in `state\settings.txt`, then start TabSpace again. If another program already has it, TabSpace says so.
+Give one in **Settings > Keyboard shortcuts**, or in `state\settings.txt` before TabSpace starts. If another program already has it, TabSpace says so.
 `Ctrl+Alt` with a digit is a bad choice on French and German keyboards, where it types a character. The shortcuts of the
 [three-finger gestures](GESTURES.md) do not change.
 
 ## Where the bar is, and how much it shows
 
-For every group in **Tab bars** (menu of the icon), or for one group in the menu of its tabs.
+For every group in **Settings > Appearance**, or for one group in the menu of its tabs.
 
 | | |
 |---|---|
@@ -135,7 +135,7 @@ changes order by itself. Pinned tabs are sorted apart.
 ## Carry a file to a tab
 
 Drag a file from the Explorer, rest on a tab: its window comes up under the pointer, and you go on to release the file
-there. TabSpace does not know what you carry, and never touches it.
+there. TabSpace does not know what you carry, and never touches it: Windows does, as below.
 
 **On the tab of a File Explorer window**, you can let go at once: the files go into the folder that this window shows. The screen says what will happen first,
 *Copy to…* or *Move to…*, with the name of the folder.
@@ -151,7 +151,7 @@ A program started as administrator does not hear a drag from an ordinary one: th
 
 ## Start with Windows
 
-Menu of the icon, **Start with Windows**. Off until you ask. It is one value in your part of the registry (`Run`), removed
+**Settings > General > Start with Windows**. Off until you ask. It is one value in your part of the registry (`Run`), removed
 when you turn it off: no service, no scheduled task, no administrator rights. It starts TabSpace only, never a workspace. If it was
 turned off in the settings of Windows, the menu says so and changes nothing.
 

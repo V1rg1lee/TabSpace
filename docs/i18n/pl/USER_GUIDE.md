@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Podręcznik użytkownika
 
 Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczytaj [Szybki start](QUICKSTART.md). Jeśli coś pójdzie nie tak, zobacz [Odzyskiwanie](RECOVERY.md).
@@ -13,6 +13,7 @@ Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczy
 | `Ctrl+Alt+G` | Wybór okien do zgrupowania (strzałki, Space, Enter, Escape)  |
 | `Ctrl+A` | Zaznacz wszystkie okna z listy, które można zgrupować, także te widoczne dopiero po przewinięciu. Kliknij okno lub naciśnij Space, aby je odznaczyć. |
 | Kliknij dwukrotnie puste miejsce na pasku kart | Maksymalizuje grupę lub przywraca jej poprzedni rozmiar |
+| Zatrzymaj wskaźnik na przycisku maksymalizacji na pasku | Wybór miejsca dla całej grupy spośród układów systemu Windows 11 lub TabSpace. Przytrzymany wcześniej `Shift` pokazuje te drugie |
 | Kliknij kartę lub naciśnij `Ctrl+Alt+→` / `Ctrl+Alt+←` | Zmiana karty |
 | Przeciągnij kartę lub naciśnij `Ctrl+Alt+Shift+→` / `←` | Przesunięcie karty na pasku |
 | Upuść kartę na **innym pasku kart** | Przeniesienie do tej grupy |
@@ -49,7 +50,7 @@ Co można zrobić za pomocą myszy, klawiatury i ustawień. Na początek przeczy
 
 Podczas przeciągania obok wskaźnika pojawia się podpowiedź informująca, co się stanie po zwolnieniu przycisku myszy. Do tego czasu nic się nie zmienia.
 
-Przy przesuwaniu grupy lub zmianie jej rozmiaru na ekranie widać tylko aktywne okno. Pozostałe czekają poza ekranami i wracają pod aktywne okno po zwolnieniu przycisku myszy.
+Przy przesuwaniu grupy lub zmianie jej rozmiaru na ekranie widać tylko aktywne okno. Pozostałe czekają poza ekranami. Gdy grupa ma jeden cień, jak na początku, czekają tam przez cały czas.
 
 ## Pojęcia
 
@@ -93,8 +94,8 @@ Mission Control otwiera się na ekranie ze wskaźnikiem myszy. Po zamknięciu ni
 ## Polecenia i skróty
 
 - Paleta poleceń wyszukuje polecenia, otwarte karty, grupy, przestrzenie i zapisane profile pracy. [Wszystkie polecenia](../../COMMANDS.md).
-- **Skróty klawiaturowe…** w menu ikony. Zmień dowolny skrót lub przypisz go do profilu pracy, przestrzeni albo grupy. Przed zapisaniem zobaczysz ostrzeżenia o konfliktach.
-- **Narożniki, krawędzie i gesty…**. Wybierz polecenia wywoływane myszą i aplikacje do pominięcia. Domyślnie wszystkie działania są wyłączone. [Przewodnik](../../INPUTS.md).
+- **Ustawienia** > **Skróty klawiaturowe** w menu ikony. Zmień dowolny skrót lub przypisz go do profilu pracy, przestrzeni albo grupy. Przed zapisaniem zobaczysz ostrzeżenia o konfliktach.
+- **Ustawienia** > **Narożniki, krawędzie i gesty**. Wybierz polecenia wywoływane myszą i aplikacje do pominięcia. Domyślnie wszystkie działania są wyłączone. [Przewodnik](../../INPUTS.md).
 - Gdy TabSpace działa, w terminalu lub skrypcie możesz wykonać `.\tabspace-cli.exe tabs next`. [Wiersz polecenia](../../CLI.md).
 
 ## Przestrzenie
@@ -122,6 +123,9 @@ Kliknij ikonę prawym przyciskiem myszy lub edytuj plik `state\settings.txt` odc
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Przycisk zamykania* (**Ustawienia** > **Grupy**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Układy po wskazaniu przycisku Maksymalizuj* | `windows` |
+| `folder-drops` | `yes`, `no`: [Upuszczanie plików na karcie folderu](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: każda karta zachowuje własny rozmiar, a grupa przyjmuje rozmiar pokazanej karty; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Kliknij ikonę prawym przyciskiem myszy lub edytuj plik `state\settings.txt` odc
 | `tab-keys` | Np. `Ctrl+Win` wraz z cyfrą od 1 do 9 przechodzi do karty o danym numerze. Możesz też wybrać `none` | `none` |
 | `color` | `program.exe blue`, jeden wiersz na program | Brak |
 | `exclude` | Nazwa programu, po jednej w wierszu. Jego okna nigdy nie są grupowane | Brak |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Ustawienia** > **Motywy paska kart**; **Ustawienia** > **Wygląd** > **Własne układy** | Brak |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Zobacz [Integracja](../../INTEGRATION.md#in-the-settings-file) | Tylko przełącznik jest włączony |
 | `screen-spaces`… | Zobacz [Przestrzenie ekranów](../../SCREEN-SPACES.md#in-the-settings-file) | Wył. |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Zobacz [Metody wprowadzania](../../INPUTS.md#in-the-settings-file) | Wył. |

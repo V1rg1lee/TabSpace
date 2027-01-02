@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Herstel
 
 Om één tabblad te tonen verplaatst TabSpace de andere vensters van de groep tot net buiten beeld. Het blijven gewone vensters van hun apps. Die blijven werken als TabSpace stopt. Een venster buiten beeld zie je pas weer als het wordt teruggezet. TabSpace doet dit bij het afsluiten. Bij een crash neemt een tweede proces, het bewakingsproces, die taak over. Hieronder lees je wat je kunt doen als dat niet genoeg is.
@@ -50,10 +50,10 @@ Een beschadigde regel in de instellingen of een taalbestand wordt overgeslagen e
 
 | Optie die standaard uitstaat | Zo schakel je die uit |
 |---|---|
-| Alt+Tab opent de vensterwisselaar, groepen op de taakbalk | Pictogram > **Vensterwisselaar en Windows…** > **Windows weer alles laten regelen** |
-| Elk scherm heeft eigen Ruimten | Pictogram > **Ruimten per scherm…** |
-| Hoeken, randen en gebaren | Pictogram > **Hoeken, randen en gebaren…** |
-| Starten met Windows | Menu van het pictogram |
+| Alt+Tab opent de vensterwisselaar, groepen op de taakbalk | Pictogram > **Instellingen** > **Vensterwisselaar en Windows** > **Windows weer alles laten regelen** |
+| Elk scherm heeft eigen Ruimten | Pictogram > **Instellingen** > **Ruimten** |
+| Hoeken, randen en gebaren | Pictogram > **Instellingen** > **Hoeken, randen en gebaren** |
+| Starten met Windows | Pictogram > **Instellingen** > **Algemeen** > **Starten met Windows** |
 
 ## Een probleem melden
 

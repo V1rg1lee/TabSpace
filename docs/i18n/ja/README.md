@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace のロゴ" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -68,7 +68,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ### 分割表示
 
-同じグループのタブを 2～4 個、左右または上下に並べて表示できます。仕切りをドラッグしてサイズを調整でき、グループは引き続きまとめて移動できます。[分割表示](../../LAYOUTS.md)
+同じグループのタブを 2～8 個、左右や上下に並べたり、ペインの中にペインを入れたりして同時に表示できます。仕切りをドラッグしてサイズを調整でき、グループは引き続きまとめて移動できます。[分割表示](../../LAYOUTS.md)
 
 ![同じタブバーの下に左右に並ぶエディターとターミナル](../../images/real-split.png)
 
@@ -148,7 +148,7 @@ Windows ではすべての画面で同時にデスクトップが切り替わり
 | タブをクリックしてから画面に反映されるまでの中央値 | 45.7 / 45.7 ミリ秒 | 177 / 175 ミリ秒 |
 | 分割表示でペインのタイトルバーをドラッグしたときのペイン間のずれ（95 パーセンタイル） | 22 / 22 px | **14 / 14 px** |
 
-表の数値は旧バージョンのものです。0.6.1-alpha.1 は [0.6.0 との比較のみ](../../BENCHMARKS.md#languages-061-alpha1)で、メモリは 7.0 MB、画面への反映は 47.5 ミリ秒と 48.3 ミリ秒でした。[WindowTabs](https://github.com/leafOfTree/WindowTabs) には TabSpace にない機能があり、メモリ使用量には .NET ランタイムも含まれます。PC によって結果は異なります。[測定方法とすべての結果](../../BENCHMARKS.md)
+表の数値は旧バージョンのものです。0.6.1-alpha.5 は別の画面環境で[直前のバージョンとのみ比較](../../BENCHMARKS.md#security-and-performance-work-061-alpha5)し、メモリは 6.9 MB、画面への反映は 62.1 ミリ秒でした。[WindowTabs](https://github.com/leafOfTree/WindowTabs) には TabSpace にない機能があり、メモリ使用量には .NET ランタイムも含まれます。PC によって結果は異なります。[測定方法とすべての結果](../../BENCHMARKS.md)
 
 ## ガイド一覧
 

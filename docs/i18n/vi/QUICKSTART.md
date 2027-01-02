@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Hướng dẫn nhanh
 
 Từ lúc tải xuống đến khi tạo nhóm đầu tiên chỉ mất mười phút. Bạn không cần biết lập trình.
@@ -68,16 +68,16 @@ Nhấn **`Ctrl+Alt+M`** để mở Mission Control. Các không gian nằm ở t
 | `Ctrl+Alt+P` | Bảng lệnh. Gõ việc bạn muốn làm |
 | `Ctrl+Alt+S` | Bộ chuyển đổi. Liệt kê nhóm và cửa sổ, bắt đầu từ mục vừa dùng |
 
-Trong menu của biểu tượng, chọn **Phím tắt…** để thay đổi tổ hợp phím bất kỳ hoặc **Ngôn ngữ…** để đổi ngôn ngữ.
+Trong menu của biểu tượng, chọn **Cài đặt** > **Phím tắt** để thay đổi tổ hợp phím bất kỳ hoặc **Cài đặt** > **Chung** > **Ngôn ngữ** để đổi ngôn ngữ.
 
 ## Tính năng mặc định tắt
 
-Trong menu của biểu tượng, bạn có thể bật `Alt+Tab` theo nhóm, mỗi nhóm một nút trên thanh tác vụ, góc, cạnh và cử chỉ, quy tắc tự động, không gian riêng cho từng màn hình, không gian cho ứng dụng toàn màn hình và khởi động cùng Windows. [Tác dụng và giới hạn của từng tính năng](KNOWN-ISSUES.md#tính-năng-mặc-định-tắt)
+Trong menu của biểu tượng > **Cài đặt**, bạn có thể bật `Alt+Tab` theo nhóm, mỗi nhóm một nút trên thanh tác vụ, góc, cạnh và cử chỉ, quy tắc tự động, không gian riêng cho từng màn hình, không gian cho ứng dụng toàn màn hình và khởi động cùng Windows. [Tác dụng và giới hạn của từng tính năng](KNOWN-ISSUES.md#tính-năng-mặc-định-tắt)
 
 ## Gỡ cài đặt
 
 - **Bản đã cài đặt**. Trong Windows, vào **Cài đặt > Ứng dụng > Ứng dụng đã cài đặt > TabSpace > Gỡ cài đặt**. Bạn sẽ được hỏi có muốn xóa cả cài đặt không.
-- **Bản di động**. Nếu đã bật **Khởi động cùng Windows**, hãy tắt trong menu, nhấn `Ctrl+Alt+Shift+Q` để thoát rồi xóa thư mục. Cài đặt và vùng làm việc nằm trong thư mục con `state`. Hãy giữ một bản sao nếu bạn có thể dùng lại sau này.
+- **Bản di động**. Nếu đã bật **Cài đặt** > **Chung** > **Khởi động cùng Windows**, hãy tắt, nhấn `Ctrl+Alt+Shift+Q` để thoát rồi xóa thư mục. Cài đặt và vùng làm việc nằm trong thư mục con `state`. Hãy giữ một bản sao nếu bạn có thể dùng lại sau này.
 
 [Xem thêm](INSTALL.md#gỡ-cài-đặt)
 

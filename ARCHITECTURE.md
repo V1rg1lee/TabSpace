@@ -4,7 +4,8 @@
 
 Grouped windows stay **independent**. TabSpace stacks them in the same place and puts a tab bar just behind the
 active window, which covers 10 logical pixels of it. No window is hidden, attached, owned or modified from the
-inside: no injection, no driver, no administrator rights. One option writes something on the windows, four properties that the
+inside: no injection, no driver, no administrator rights. With a single shadow around the group, which is on at first, or if each tab keeps its own size, the
+windows that are not shown wait just outside the screens instead: see [Moving a group](#moving-a-group). One option writes something on the windows, four properties that the
 taskbar reads: see [Taskbar](#taskbar).
 
 Intended consequence: if TabSpace disappears at any time, the applications stay open and usable. All that is left
@@ -32,6 +33,8 @@ calls `spaces` to bring a window back to its original desktop.
 | `model/tabs` | Order of the tabs, how many are pinned, order of use, active tab, heir | none |
 | `model/stack` | Stack of tabs: number, name, color, folded; its text form. `model/tabs` keeps the tabs of a stack side by side | none |
 | `model/bar` | Side, size and thickness of the bar, places of its tabs, room left to the windows | none |
+| `model/bar_theme` | Colors of a theme of the bar, and its text form | none |
+| `model/zones` | Snap layouts of the user: a few cuts of the screen, so its zones always cover it | none |
 | `model/look` | Colors, icon and bar of a group; name, pin and color of a tab; as words of the files | none |
 | `model/selection` | Tabs chosen together: the only selection of the program | none |
 | `model/split` | Layout of a group that shows several tabs: shares, places, minimum sizes, text form | none |
@@ -81,6 +84,8 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/groups` | Create, join, leave, dissolve, exclude | |
 | `app/placement` | Align, park, follow, maximize, minimize, verify, screen change | |
 | `app/choosing` | What is done to one tab or several: move, pin, close, sort, color, go back; look of a group | |
+| `app/own_size` | Option: a size for each tab. Says too which tabs wait outside the screens | |
+| `app/snap`, `zones` | Places the group in a cell, from the maximize button; editor of the layouts of the user | user32 |
 | `app/hiding` | Bars that hide or unfold | |
 | `app/hovering` | Something carried rests on a tab: its window comes up, without the keyboard | |
 | `app/launching` | Applications started from "+", and which window is theirs | |
@@ -97,7 +102,11 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/profiles` | Saved workspaces: files, and what a workspace becomes from what is open | files |
 | `app/restoring` | A restoration, step by step, its cancellation and its undoing | |
 | `app/automatic` | Rules for the windows that have just opened | |
-| `app/manager`, `pages`, `rule_pages` | Window of the workspaces: elements, then its pages | user32 |
+| `app/manager`, `widgets` | The window of the settings, workspaces and rules: elements, focus, screen readers | user32 |
+| `app/preferences`, `pages`, `rule_pages` | Its pages: settings and their search, workspaces, rules | |
+| `app/themes` | Editor of the themes, on a draft until it is saved | files |
+| `app/resources` | Page *Resources*: what TabSpace uses, read each second while it is shown | |
+| `app/tour` | Guided tour, one tip at a time | user32 |
 | `app/run` | **The only place that runs a command**: context, refusal, result | |
 | `app/palette`, `app/hint` | Command palette; short words on the screen | user32 |
 | `app/tips` | What TabSpace says once: the first group, the groups that came back | user32 |
@@ -110,6 +119,9 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/dock` | Edges of the screen, for a group dragged by its bar | user32, DWM |
 | `app/steer` | Moves a window after the pointer, one request at a time | user32 |
 | `app/bar`, `menu`, `picker`, `rename` | Bar, menus, picker, field for the name of a group | |
+| `app/menu_surface` | Draws the rows of the menus. Windows keeps their place, their closing and the keyboard | user32 |
+| `app/slide`, `exchange` | Movements that are only drawn: tabs that slide, pictures of two panes that change places | dwmapi |
+| `app/bidi` | Keeps names and titles in their own direction inside a sentence, for display only | none |
 | `app/drag` | Everything dropped on a bar or away from it: tab, group, lone window | user32 |
 | `app/card` | Card beside the pointer, preview of a tab | dwmapi |
 | `recovery/isolation` | Stops a test that could reach the data of the user | files |
@@ -163,7 +175,7 @@ No API moves several windows of different programs in the same frame (measured i
 1. **Start** (`EVENT_SYSTEM_MOVESIZESTART`, or drag of the empty part of the bar): `park` sends the inactive
    windows, all covered by the active one, just outside the screens. `parking_spot` picks a place whose nearest
    screen stays the same, so neither density nor taskbar button changes. They are neither hidden, minimized nor
-   resized.
+   resized. With a single shadow (on at first) or a size for each tab, they are there already, and stay there at the end.
 2. **During the drag**: only the active window and the bar move. Windows announces a move once the application has
    handled it, but shows it before; `watch` therefore reads the position every 2 ms, and the bar does not wait for a
    busy application.
@@ -174,7 +186,7 @@ No API moves several windows of different programs in the same frame (measured i
      request comes back), then asks for the place of the pointer **at that moment**. So at most one request is waiting,
      whatever the application does. The last place is always asked for at the release.
 3. **End** (`MOVESIZEEND`, capture lost, tab change, detach, death of the window): `drop_group` puts every window at
-   its final place, under the active one, in one request each. `verify` checks.
+   its final place, under the active one or outside the screens, in one request each. `verify` checks.
 
 After a drag by the bar, `land` waits until the active window has reached its last place (1 s at most). Before that, the
 other windows would show beside it.
@@ -484,23 +496,8 @@ place; `tests/i18n.rs` checks that both refuse the same lines. SHA-256 is writte
     compare the positions before changing a selection.
 18. **A window minimized without a request of TabSpace was minimized by the user**, even if nothing was announced yet. Windows
     says so only once the application has handled every message of the change: 40 ms to several hundred. Wait, do not align.
-
-## Data of version 0.1.0
-
-0.1.0 used French names. `recovery/legacy` handles them at startup, once no other TabSpace runs:
-
-| 0.1.0 | Now | What happens |
-|---|---|---|
-| `etat\` | `state\` | the old folder is kept |
-| `reglages.txt` and its keys | `settings.txt` | copied once, translated; unknown lines are kept |
-| `groupes.txt` | `groups.txt` | copied once |
-| `journal.txt` | same name | moved, then replayed: windows left by a crash of 0.1.0 come back |
-
-A file that already exists under its new name is never replaced. Both versions use the same mutex, so they cannot
-run together, and the new program can give orders to a running 0.1.0. The format of the files did not change.
 19. **A profile describes, it does not order.** It never holds the number of a window, a title, an argument or a document. What it asks for is shown before it is done.
 20. **What the user does wins over a rule.** A window is looked at once, or for six seconds when a rule waits for its title; moved, taken out or dissolved by the user, it is never taken again.
-
 21. **One selection, one way to move several tabs.** Bars and Mission Control share `App.selected` and `transfer_all`. A group that gives all its
     tabs is merged whole: taken one by one, its last tab would be let go.
 22. **A bar that comes out never changes the room of the windows.** Hidden, it keeps the room of its line; out, it passes over them.
@@ -534,6 +531,20 @@ run together, and the new program can give orders to a running 0.1.0. The format
 47. **What one process lends to another is given back if nobody takes it** (`filing::Ticket`). In doubt it is kept: given back twice, an object could go while someone uses it.
 48. **A gesture does not wait for the disk** (`app/scribe`): remembered groups and Spaces are written by a thread, in order, last content only. The recovery journal never goes there: no window changes before it is written. An answer to `tabspace-cli`, the exit and the end of the session wait for the disk.
 49. **`unsafe` is explained, or the build of the checks fails** (`[lints]` of `Cargo.toml`, `clippy.toml`): a `SAFETY` comment for each block, a `# Safety` section for each `unsafe fn`. `model` and the modules that need none forbid it (`#![forbid(unsafe_code)]`).
+
+## Data of version 0.1.0
+
+0.1.0 used French names. `recovery/legacy` handles them at startup, once no other TabSpace runs:
+
+| 0.1.0 | Now | What happens |
+|---|---|---|
+| `etat\` | `state\` | the old folder is kept |
+| `reglages.txt` and its keys | `settings.txt` | copied once, translated; unknown lines are kept |
+| `groupes.txt` | `groups.txt` | copied once |
+| `journal.txt` | same name | moved, then replayed: windows left by a crash of 0.1.0 come back |
+
+A file that already exists under its new name is never replaced. Both versions use the same mutex, so they cannot
+run together, and the new program can give orders to a running 0.1.0. The format of the files did not change.
 
 ## Dependencies
 
@@ -605,4 +616,4 @@ called by TabSpace, which would have to guess what each combination of keys, dis
 ## Prepared, not built
 
 - **A change that follows the fingers**: `app/local` changes at once, in one step. See the [roadmap](ROADMAP.md).
-- **Spaces per screen**: Windows changes desktop on every screen at once. No documented solution.
+- **A desktop of Windows for each screen**: Windows changes desktop on every screen at once, without a documented way around it. TabSpace has [Spaces of its own](#spaces-of-the-screens) instead, since 0.6.0.

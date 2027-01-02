@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Biểu trưng TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -69,7 +69,7 @@ Nhấn `Ctrl+Alt+G` để gom các cửa sổ vào một thanh thẻ. Thả cử
 
 ### Chế độ chia ô
 
-Xem cùng lúc từ hai đến bốn thẻ trong một nhóm, xếp theo hàng hoặc cột. Kéo đường phân cách để đổi kích thước các ô. Bạn vẫn có thể di chuyển cả nhóm cùng lúc. [Chế độ chia ô](../../LAYOUTS.md)
+Xem cùng lúc từ hai đến tám thẻ trong một nhóm, đặt cạnh nhau, xếp trên dưới hoặc theo ô bên trong ô. Kéo đường phân cách để đổi kích thước các ô. Bạn vẫn có thể di chuyển cả nhóm cùng lúc. [Chế độ chia ô](../../LAYOUTS.md)
 
 ![Trình soạn thảo và cửa sổ dòng lệnh nằm cạnh nhau dưới cùng một thanh thẻ](../../images/real-split.png)
 
@@ -149,7 +149,7 @@ Một nhóm gồm ba cửa sổ trên một máy tính, ngày 28 tháng 12 năm 
 | Từ lúc bấm thẻ đến khi hình ảnh trên màn hình thay đổi, trung vị | 45,7 / 45,7 ms | 177 / 175 ms |
 | Khoảng cách giữa các ô khi kéo thanh tiêu đề của một ô trong chế độ chia ô, phân vị thứ 95 | 22 / 22 px | **14 / 14 px** |
 
-Hãy thận trọng khi đọc các số liệu này vì chúng được đo trên phiên bản cũ. Bản 0.6.1-alpha.1 [chỉ được so sánh với 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB, thời gian cập nhật hình ảnh là 47,5 và 48,3 ms). [WindowTabs](https://github.com/leafOfTree/WindowTabs) có những tính năng mà TabSpace chưa có và số liệu bộ nhớ bao gồm cả môi trường chạy .NET. Máy tính khác sẽ cho kết quả khác. [Phương pháp và toàn bộ kết quả](../../BENCHMARKS.md)
+Hãy thận trọng khi đọc các số liệu này vì chúng được đo trên phiên bản cũ. Bản 0.6.1-alpha.5 [chỉ được so sánh với phiên bản ngay trước](../../BENCHMARKS.md#security-and-performance-work-061-alpha5), trên các màn hình khác (6,9 MB, thời gian cập nhật hình ảnh là 62,1 ms). [WindowTabs](https://github.com/leafOfTree/WindowTabs) có những tính năng mà TabSpace chưa có và số liệu bộ nhớ bao gồm cả môi trường chạy .NET. Máy tính khác sẽ cho kết quả khác. [Phương pháp và toàn bộ kết quả](../../BENCHMARKS.md)
 
 ## Đọc thêm
 

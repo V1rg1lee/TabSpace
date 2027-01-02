@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 徽标" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -68,7 +68,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ### 拆分视图
 
-同一窗口组可同时显示两至四个标签页，左右并排或上下排列。拖动分隔线可调整大小，整个窗口组仍可一起移动。[拆分视图](../../LAYOUTS.md)
+同一窗口组可同时显示两至八个标签页，左右并排、上下排列，或在窗格中再分窗格。拖动分隔线可调整大小，整个窗口组仍可一起移动。[拆分视图](../../LAYOUTS.md)
 
 ![同一标签栏下左右并排的编辑器和终端](../../images/real-split.png)
 
@@ -148,7 +148,7 @@ Windows 会在所有屏幕上同时切换桌面。启用此选项后，**一个�
 | 从单击标签页到画面显示的时间中位数 | 45.7 / 45.7 毫秒 | 177 / 175 毫秒 |
 | 在拆分视图中拖动一个窗格的标题栏时，窗格间距的第 95 百分位数 | 22 / 22 像素 | **14 / 14 像素** |
 
-请谨慎解读这些数据。表中使用的是较早的版本。0.6.1-alpha.1 [仅与 0.6.0 做过比较](../../BENCHMARKS.md#languages-061-alpha1)（7.0 MB，画面显示耗时分别为 47.5 和 48.3 毫秒）。[WindowTabs](https://github.com/leafOfTree/WindowTabs) 有一些 TabSpace 尚不具备的功能，其内存占用也包括 .NET 运行时。换一台计算机，结果会有所不同。[测试方法和完整结果](../../BENCHMARKS.md)
+请谨慎解读这些数据。表中使用的是较早的版本。0.6.1-alpha.5 [仅与前一版本做过比较](../../BENCHMARKS.md#security-and-performance-work-061-alpha5)，且使用了不同的屏幕（6.9 MB，画面显示耗时 62.1 毫秒）。[WindowTabs](https://github.com/leafOfTree/WindowTabs) 有一些 TabSpace 尚不具备的功能，其内存占用也包括 .NET 运行时。换一台计算机，结果会有所不同。[测试方法和完整结果](../../BENCHMARKS.md)
 
 ## 全部指南
 

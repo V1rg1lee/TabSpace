@@ -15,29 +15,41 @@ on the approval of the owner.
 - **0.5.3**: a switcher of groups, Alt+Tab and taskbar on request, icons of groups, see below.
 - **0.5.4**: several tabs of a group visible at once, see below.
 - **0.6.0**: Spaces of each screen, full screens with their own Space, see below.
-- **0.6.1-alpha.1**: first public alpha, with an installer and ten languages, see below.
+- **0.6.1-alpha.1 to alpha.5**: public alphas, 28 December 2026 to 2 January 2027. An installer, 21 languages, a settings window, themes, snap layouts, a guided tour, stacks, panes inside
+  panes, security work, see below.
 
-Now: what the first public alpha teaches, which leads to **0.6.1**, see below.
+Now: what the alphas teach, which leads to **0.6.1**, see below.
+
+## Where things stand
+
+On 2 January 2027, in 0.6.1-alpha.5. Implemented is not the same as proven: [STATUS](docs/STATUS.md) says what each test covered.
+
+| State | What |
+|---|---|
+| **Done, tested with test windows** | tabs, groups, Spaces, Mission Control, workspaces, commands, split view with panes inside panes, stacks, conditions in the rules, settings window, themes |
+| **Done in part** | Snap: a group goes to half a screen, a zone of a layout or the whole screen, but the assistant of Windows still offers its other tabs. Narrator: one text for the whole bar. Right to left: Arabic only, not read by an Arabic speaker |
+| **Experimental** | Spaces of the screens, Spaces of full screens (off at first); the picker of Windows 11 on the maximize button (on at first) |
+| **Done, waiting for real use** | a real start of Windows with TabSpace, real virtual machines, a screen really unplugged, several screens with the single shadow or with tabs of their own size, stacks, nested panes and conditions with real applications, Windows 10 |
+| **Not done** | in the lists "Deferred", "Left for later" and "Not done" below |
+
+The sections of older versions say what was true then. What changed since is marked **done since**.
 
 ## 0.5.1: Tab Experience Plus (done)
 
 Pinned tabs, several tabs chosen together, names, closing many, order of use, sides and sizes of the bar, bars that hide,
 colors, groups that stay on top, applications opened from "+", sorting, files carried over the tabs, start with Windows.
 
-Deferred, with the reason:
-
-- **Stacks of tabs** (several tabs folded into one). Done since, see [Advanced features](#advanced-features-061-alpha5).
-- **Explorer folders as targets of a file released on a tab.** Done since: Windows decides what the drop means, not the bar.
+Deferred at the time, **done since** in [0.6.1-alpha.5](#advanced-features-061-alpha5): stacks of tabs, and files released on the tab of a folder (Windows decides what the drop means, not the bar).
 
 ## 0.5.2: Command System (done)
 
 A registry of commands, a palette, `tabspace-cli`, a page for the shortcuts, shortcuts for workspaces, Spaces and groups, corners and edges of the screen, gestures of the
 mouse with keys held, applications left alone.
 
-Deferred, with the reason:
+**Done since**: gestures of up to four movements, in [0.6.1-alpha.5](#advanced-features-061-alpha5). Still deferred, with the reason:
 
-- **Gestures drawn with the mouse** (letters, shapes). They need the whole path of the pointer, a recognition that is wrong now and then, and a way to teach them. Four
-  directions with keys held do the same without a doubt. In WindowTabs they exist in the beta version only, looked at on 27 December 2026.
+- **Gestures drawn with the mouse** (letters, shapes). They need the whole path of the pointer, a recognition that is wrong now and then, and a way to teach them.
+  Directions with keys held do the same without a doubt. WindowTabs has them in its beta version, looked at on 2 January 2027.
 - **Gestures with the right button held.** Every right click of every application would wait for TabSpace, then be made again by it. Menus, drags with the right button and games
   could break, against the rule "when in doubt, the input goes to the application".
 - **A command when the pointer merely touches an edge.** It happens all day long. The wheel on the edge is a clear request.
@@ -52,14 +64,16 @@ Deferred, with the reason:
 
 - **A click on the button of a group that minimizes it, pinned tabs left out of "Close all windows".** The button belongs to Windows, which asks nobody. It would take a button of
   our own, whose stand-in windows would survive or disappear in the wrong way after a crash.
-- **A size for each tab.** Every rule of movement relies on inactive windows being covered by the active one. To be looked at with Split View, which needs the same change.
-- **Snap for the whole group.** The active window snaps, the group follows: already so. The assistant that offers the other tabs has no documented switch.
+- **The assistant of Snap, which offers the other tabs of the group.** The active window snaps and the group follows, but this assistant has no documented switch.
+
+**Done since**: a size for each tab, in 0.6.1-alpha.4, as an option that is off at first ([guide](docs/LAYOUTS.md#a-size-for-each-tab)). Snap layouts and zones for the whole group, in 0.6.1-alpha.3.
 
 ## 0.5.4: Advanced Window Composition (done)
 
-Split view with two to four tabs, separators, commands, a tab dropped inside its group, layouts remembered. See
-[the guide](docs/LAYOUTS.md) and `docs/research/split-view.md`. Left for later: panes inside panes, layouts saved by name,
-a size for each tab.
+Split view with two to four tabs in one row or column, separators, commands, a tab dropped inside its group, layouts remembered. See
+[the guide](docs/LAYOUTS.md) and `docs/research/split-view.md`.
+
+**Done since**: a 2 × 2 grid in 0.6.1-alpha.3, a size for each tab in 0.6.1-alpha.4, panes inside panes, up to eight, in 0.6.1-alpha.5. Still left for later: layouts saved by name.
 
 ## 0.6.0: Advanced Spaces (done, real virtual machines aside)
 
@@ -75,7 +89,8 @@ Left for later:
 
 ## 0.6.1: Stabilization, languages, first alpha
 
-No large function is added. The steps come one after the other, and 0.6.1 itself only after its alphas:
+The plan was to add no large function. It held for the first two alphas. The three next ones did add some: appearance and snap layouts, a tour and sizes of tabs, then the
+[advanced features](#advanced-features-061-alpha5). Each step below says what it really brought. 0.6.1 itself comes only after its alphas:
 
 1. **0.6.1, stabilization and preparation of a release**: tests that cannot reach the storage of the user, a visible way back for hidden windows, portable executables without
    anything to install first.
@@ -97,7 +112,7 @@ Left for later: names of keys in the language of the user, translations read by 
 - **Stacks**: tabs of a group folded under one head. [Guide](docs/TABS.md#stacks-tabs-folded-into-one).
 - **Panes inside panes**, up to eight. [Guide](docs/LAYOUTS.md#panes-inside-panes).
 - **Conditions in the rules**: title, program, class, kind; all or any; a stack as target; a preview. [Guide](docs/WORKSPACES.md#automatic-rules).
-- **Gestures of several movements** with keys held. [Guide](docs/INPUTS.md).
+- **Gestures of several movements**, up to four, with keys held. [Guide](docs/INPUTS.md).
 - **Files released on the tab of a folder.** [Guide](docs/TABS.md#carry-a-file-to-a-tab).
 
 Not done, with the reason:

@@ -68,17 +68,17 @@ Press **`Ctrl+Alt+M`** for Mission Control: your Spaces at the top, their groups
 | `Ctrl+Alt+P` | command palette: type what you want to do |
 | `Ctrl+Alt+S` | switcher: groups and windows, the last used first |
 
-Every shortcut can be changed: icon > **Keyboard shortcuts…**. The language: icon > **Language…**.
+Every shortcut can be changed: icon > **Settings** > **Keyboard shortcuts**. The language: icon > **Settings** > **General** > **Language**.
 
 ## Off until you want them
 
 `Alt+Tab` by group, one taskbar button for each group, corners, edges and gestures, automatic rules, a set of Spaces for each screen, a Space for full screens, start with Windows.
-They are in the menu of the icon. [What each one does, and its limits](KNOWN-ISSUES.md#off-at-first)
+They are in icon > **Settings**. [What each one does, and its limits](KNOWN-ISSUES.md#off-at-first)
 
 ## Remove it
 
 - **Installed**: Windows **Settings > Apps > Installed apps > TabSpace > Uninstall**. It asks whether to delete your settings too.
-- **Portable**: turn off **Start with Windows** in the menu if you turned it on, quit with `Ctrl+Alt+Shift+Q`, then delete the folder. Your settings and workspaces are in it, in `state`: keep a copy if
+- **Portable**: turn off **Settings** > **General** > **Start with Windows** if you turned it on, quit with `Ctrl+Alt+Shift+Q`, then delete the folder. Your settings and workspaces are in it, in `state`: keep a copy if
   you may come back.
 
 [More](INSTALL.md#remove)

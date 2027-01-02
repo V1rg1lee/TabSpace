@@ -1,6 +1,6 @@
 # Benchmarks
 
-Windows 11 Home build 26300, 26 to 28 December 2026. Raw output in [`results/0.5.4/`](results/0.5.4/), [`results/0.5.3/`](results/0.5.3/), [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
+Windows 11 Home build 26300, 26 December 2026 to 2 January 2027. Each section is about the version in its title, **and only that one**. Raw output in [`results/0.5.4/`](results/0.5.4/), [`results/0.5.3/`](results/0.5.3/), [`results/0.5.2/`](results/0.5.2/), [`results/0.5.1/`](results/0.5.1/), [`results/0.5.0/`](results/0.5.0/), [`results/0.4.0/`](results/0.4.0/), [`results/0.1.2/`](results/0.1.2/),
 [`results/0.1.1/`](results/0.1.1/) and [`results/0.1.0/`](results/0.1.0/). One computer, one day: a difference of a few milliseconds proves nothing.
 
 Contents: [security and performance work](#security-and-performance-work-061-alpha5), [appearance and windows, 0.6.1-alpha.3](#appearance-and-windows-061-alpha3), [split view, 0.5.4](#split-view-054), [integration, 0.5.3](#integration-with-windows-053), [commands and inputs, 0.5.2](#commands-and-inputs-052), [busy applications, 0.1.2](#busy-applications-012), [movement of a group, 0.1.1](#movement-of-a-group), [method](#method), [solutions compared](#solutions-compared),

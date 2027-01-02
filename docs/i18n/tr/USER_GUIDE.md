@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Kullanım kılavuzu
 
 Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başlangıç](QUICKSTART.md), sorun yaşarsanız [Kurtarma](RECOVERY.md) bölümüne bakın.
@@ -13,6 +13,7 @@ Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başl
 | `Ctrl+Alt+G` | Gruplanacak pencereleri seçebilirsiniz (ok tuşları, Space, Enter, Escape)  |
 | `Ctrl+A` | Listede gruplanabilen tüm pencereleri seçer. Görmek için kaydırmanız gereken pencereler de seçilir. Bir pencerenin seçimini kaldırmak için tıklayın veya Space tuşuna basın. |
 | Sekme çubuğunda boş bir yere çift tıklayın | Grup ekranı kaplar veya önceki boyutuna döner |
+| İşaretçiyi çubuktaki ekranı kaplama düğmesinde bekletin | Tüm grup için Windows 11 veya TabSpace düzenlerinden bir yer seçme. Önceden basılı tutulan `Shift` diğerlerini gösterir |
 | Sekmeye tıklayın veya `Ctrl+Alt+→` / `Ctrl+Alt+←` tuşlarına basın | Sekme değişir |
 | Sekmeyi sürükleyin veya `Ctrl+Alt+Shift+→` / `←` tuşlarına basın | Sekme çubukta yer değiştirir |
 | Sekmeyi **başka bir çubuğa** bırakın | Sekme o gruba taşınır |
@@ -49,7 +50,7 @@ Fare, klavye ve ayarlarla yapabilecekleriniz. İlk adımlar için [Hızlı başl
 
 Sürükleme sırasında işaretçiyi izleyen küçük bir kart, fare düğmesini bıraktığınızda ne olacağını gösterir. O zamana kadar hiçbir şey değişmez.
 
-Bir grubu taşırken veya boyutunu değiştirirken yalnızca etkin pencere görünür. Diğerleri ekranların dışında bekler ve fare düğmesini bıraktığınızda etkin pencerenin altına döner.
+Bir grubu taşırken veya boyutunu değiştirirken yalnızca etkin pencere görünür. Diğerleri ekranların dışında bekler. Başlangıçta olduğu gibi grubun çevresinde tek gölge varsa sürekli orada beklerler.
 
 ## Kavramlar
 
@@ -93,8 +94,8 @@ Mission Control işaretçinin bulunduğu ekranda açılır. Kapatıldığında a
 ## Komutlar ve kısayollar
 
 - Komut paleti komutları, açık sekmeleri, grupları, alanları ve kayıtlı çalışma profillerini bulur. [Tüm komutlar](../../COMMANDS.md).
-- Simgenin menüsünden **Klavye kısayolları…** seçeneğini kullanarak istediğiniz kısayolu değiştirin veya çalışma profiline, alana ya da gruba kısayol atayın. Çakışmalar kaydetmeden önce gösterilir.
-- **Köşeler, kenarlar ve hareketler…** ile fareyle çalıştırılacak komutları ve istisna tanımlanacak uygulamaları seçin. Başlangıçta tüm eylemler kapalıdır. [Kılavuz](../../INPUTS.md).
+- Simgenin menüsünden **Ayarlar** > **Klavye kısayolları** seçeneğini kullanarak istediğiniz kısayolu değiştirin veya çalışma profiline, alana ya da gruba kısayol atayın. Çakışmalar kaydetmeden önce gösterilir.
+- **Ayarlar** > **Köşeler, kenarlar ve hareketler** ile fareyle çalıştırılacak komutları ve istisna tanımlanacak uygulamaları seçin. Başlangıçta tüm eylemler kapalıdır. [Kılavuz](../../INPUTS.md).
 - TabSpace çalışırken bir terminalden veya betikten `.\tabspace-cli.exe tabs next` komutunu çalıştırabilirsiniz. [Komut satırı](../../CLI.md).
 
 ## Alanlar
@@ -122,6 +123,9 @@ Simgeye sağ tıklayın veya başlangıçta okunan `state\settings.txt` dosyası
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Kapat düğmesi* (**Ayarlar** > **Gruplar**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Ekranı Kapla düğmesinin üzerine gelince gösterilen düzenler* | `windows` |
+| `folder-drops` | `yes`, `no`: [Dosyaları bir klasörün sekmesine bırak](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: her sekme kendi boyutunu korur ve grup, gösterilen sekmenin boyutunu alır; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Simgeye sağ tıklayın veya başlangıçta okunan `state\settings.txt` dosyası
 | `tab-keys` | Örneğin `Ctrl+Win` ile 1–9 arasında bir rakama basarak o sekmeye geçin veya `none` seçin | `none` |
 | `color` | `program.exe blue`, her program için bir satır | Yok |
 | `exclude` | Her satırda bir program adı. Bu programların pencereleri hiçbir zaman gruplanmaz | Yok |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Ayarlar** > **Sekme çubuğu temaları**; **Ayarlar** > **Görünüm** > **Özel düzenler** | Yok |
 | `switcher`, `alt-tab`, `taskbar-groups`… | [Tümleştirme](../../INTEGRATION.md#in-the-settings-file) bölümüne bakın | Yalnızca geçiş menüsü açık |
 | `screen-spaces`… | [Ekran alanları](../../SCREEN-SPACES.md#in-the-settings-file) bölümüne bakın | Kapalı |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | [Giriş yöntemleri](../../INPUTS.md#in-the-settings-file) bölümüne bakın | Kapalı |

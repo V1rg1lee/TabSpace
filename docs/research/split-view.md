@@ -95,4 +95,4 @@ densities could not be tested: a single screen was connected.
 
 - Hidden panes or an outline during a drag: not needed any more.
 - `SWP_NOCOPYBITS`, `WM_SETREDRAW` on the windows of others: the second one can leave a window frozen on the screen if TabSpace dies.
-- Panes nested in panes, layouts reused by name: see [the guide](../LAYOUTS.md#not-done).
+- Panes nested in panes: done since, in 0.6.1-alpha.5. Layouts reused by name: see [the guide](../LAYOUTS.md#not-done).

@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Instalacja, aktualizacja i usuwanie
 
 Obie wersje zawierają te same dwa programy i wymagają 64-bitowego systemu Windows 11. Żadna nie wymaga uprawnień administratora.
@@ -8,7 +8,7 @@ Obie wersje zawierają te same dwa programy i wymagają 64-bitowego systemu Wind
 | Plik | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Zastosowanie | Dla większości użytkowników | Na pendrive, na próbę lub na komputer, na którym nie wolno nic instalować |
 | Lokalizacja | `%LocalAppData%\Programs\TabSpace` lub wybrany folder | Folder, do którego rozpakujesz archiwum |
-| Skróty i uruchamianie wraz z systemem Windows | Wybierasz podczas instalacji | Autostart można włączyć w menu TabSpace |
+| Skróty i uruchamianie wraz z systemem Windows | Wybierasz podczas instalacji | Autostart można włączyć w TabSpace: **Ustawienia** > **Ogólne** |
 | Ustawienia | W folderze `state` obok programu | Tak samo |
 | Aktualizacja | Uruchom instalator nowej wersji | Zastąp pliki, zachowując `state` |
 | Usuwanie | **Ustawienia > Aplikacje > Zainstalowane aplikacje** | Usuń folder |
@@ -26,7 +26,7 @@ Wskaż folder, a następnie wybierz ustawienia początkowe.
 
 ![Strona instalatora z wyborem ustawień początkowych](../../images/installer.png)
 
-Na kolejnej stronie możesz osobno ustawić skróty, uruchamianie wraz z systemem Windows, `Alt+Tab`, pasek zadań i eksperymentalną funkcję [Przestrzenie ekranów](../../SCREEN-SPACES.md), domyślnie wyłączoną w obu wariantach. Wszystkie opcje możesz później zmienić w menu TabSpace. Instalator nie pyta o [przestrzeń dla aplikacji pełnoekranowych](../../SCREEN-SPACES.md), ponieważ wymaga ona wybrania aplikacji w TabSpace.
+Na kolejnej stronie możesz osobno ustawić skróty, uruchamianie wraz z systemem Windows, `Alt+Tab`, pasek zadań i eksperymentalną funkcję [Przestrzenie ekranów](../../SCREEN-SPACES.md), domyślnie wyłączoną w obu wariantach. Wszystkie opcje możesz później zmienić w oknie **Ustawienia** programu TabSpace. Instalator nie pyta o [przestrzeń dla aplikacji pełnoekranowych](../../SCREEN-SPACES.md), ponieważ wymaga ona wybrania aplikacji w TabSpace.
 
 Instalator nie dodaje usług ani sterowników, nie instaluje niczego dla innych użytkowników komputera i nie wymaga ponownego uruchomienia systemu.
 
@@ -44,7 +44,7 @@ Ustawienia, grupy i profile pracy pozostaną na dysku, chyba że wybierzesz ich 
 
 ## Obie wersje na jednym komputerze
 
-Niezależnie od wersji w danej chwili może działać tylko jedna kopia TabSpace. Uruchomienie drugiej otworzy okno pierwszej.
+Niezależnie od wersji w danej chwili może działać tylko jedna kopia TabSpace. Uruchomienie drugiej otworzy w pierwszej listę okien, które można zgrupować.
 
 Instalator pozostawia wersję przenośną wraz z ustawieniami na miejscu i nie pozwala jej zastąpić. Aby przenieść ustawienia, zakończ działanie TabSpace i skopiuj **folder `state`** z wersji przenośnej do folderu wersji zainstalowanej. W kopii, której chcesz używać, włącz opcję **Uruchamiaj wraz z systemem Windows**. Obie kopie mają wspólny wpis autostartu w systemie Windows.
 

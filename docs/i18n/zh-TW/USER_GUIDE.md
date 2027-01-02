@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # 使用手冊
 
 這裡介紹滑鼠、鍵盤和各項設定的用法。初次使用，請先看[快速入門](QUICKSTART.md)。遇到問題，請參閱[復原](RECOVERY.md)。
@@ -13,6 +13,7 @@
 | `Ctrl+Alt+G` | 選擇要組成群組的視窗（方向鍵、Space、Enter、Escape）  |
 | `Ctrl+A` | 在選擇器中選取清單內所有可加入群組的視窗，包括必須捲動才能看到的視窗。按一下或按 Space 鍵可取消選取個別視窗。 |
 | 按兩下分頁列的空白處 | 將群組最大化或還原至先前的大小 |
+| 將指標停在分頁列的最大化按鈕上 | 從 Windows 11 或 TabSpace 的版面配置中，為整個群組選擇位置。事先按住 `Shift` 可顯示另一組配置 |
 | 按一下分頁，或按 `Ctrl+Alt+→` / `Ctrl+Alt+←` | 切換分頁 |
 | 拖曳分頁，或按 `Ctrl+Alt+Shift+→` / `←` | 在分頁列中移動分頁 |
 | 將分頁拖放到**另一個分頁列** | 移至該群組 |
@@ -49,7 +50,7 @@
 
 拖曳時，指標旁會有一張提示卡，說明放開滑鼠後的動作。放開前不會變更任何項目。
 
-移動群組或調整群組大小時，畫面上只會顯示作用中視窗。其他視窗會暫時移到螢幕外，等您放開滑鼠後再回到作用中視窗的下方。
+移動群組或調整群組大小時，畫面上只會顯示作用中視窗。其他視窗會在螢幕外等待。群組只保留一個陰影時（初始設定），它們會一直在螢幕外等待。
 
 ## 常用名詞
 
@@ -93,8 +94,8 @@ Mission Control 會在指標所在的螢幕上開啟，關閉後就會停止運�
 ## 命令與快速鍵
 
 - 命令選擇區可尋找命令、已開啟的分頁、群組、空間和已儲存的工作設定檔。[所有命令](../../COMMANDS.md)
-- 從圖示的功能表選擇**鍵盤快速鍵…**，即可變更任何快速鍵，或為工作設定檔、空間或群組指定快速鍵。若有衝突，儲存前會先提示。
-- **角落、邊緣與手勢…**：選擇可用滑鼠執行的命令，以及要略過的應用程式。所有功能預設為關閉。[使用指南](../../INPUTS.md)
+- 從圖示的功能表選擇**設定** > **鍵盤快速鍵**，即可變更任何快速鍵，或為工作設定檔、空間或群組指定快速鍵。若有衝突，儲存前會先提示。
+- **設定** > **角落、邊緣與手勢**：選擇可用滑鼠執行的命令，以及要略過的應用程式。所有功能預設為關閉。[使用指南](../../INPUTS.md)
 - TabSpace 執行期間，您可以在終端機或指令碼中執行 `.\tabspace-cli.exe tabs next`。[命令列](../../CLI.md)
 
 ## 空間
@@ -122,6 +123,9 @@ Mission Control 會在指標所在的螢幕上開啟，關閉後就會停止運�
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *關閉按鈕* (**設定** > **群組**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *指向最大化按鈕時顯示的貼齊配置* | `windows` |
+| `folder-drops` | `yes`, `no`: [將檔案放到資料夾的分頁上](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`：每個分頁保留自己的大小，群組採用所顯示分頁的大小；`no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
@@ -138,6 +142,7 @@ Mission Control 會在指標所在的螢幕上開啟，關閉後就會停止運�
 | `tab-keys` | 例如 `Ctrl+Win`，搭配 1 至 9 的數字鍵可切換至對應的分頁，或設為 `none` | `none` |
 | `color` | `program.exe blue`，每個程式一行 | 無 |
 | `exclude` | 程式名稱，每個程式一行。這些程式永不加入群組 | 無 |
+| `bar-theme`, `saved-theme`, `snap-layout` | **設定** > **分頁列佈景主題**；**設定** > **外觀** > **自訂版面配置** | 無 |
 | `switcher`、`alt-tab`、`taskbar-groups`… | 請參閱[整合設定](../../INTEGRATION.md#in-the-settings-file) | 只有切換器開啟 |
 | `screen-spaces`… | 請參閱[各螢幕的空間](../../SCREEN-SPACES.md#in-the-settings-file) | 關閉 |
 | `bind`、`corners`、`edges`、`gesture-keys`、`quiet`… | 請參閱[輸入方式](../../INPUTS.md#in-the-settings-file) | 關閉 |

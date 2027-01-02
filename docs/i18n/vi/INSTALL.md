@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Cài đặt, cập nhật và gỡ cài đặt
 
 Cả hai phiên bản đều chứa hai chương trình giống nhau và chạy trên Windows 11 64 bit mà không cần quyền quản trị viên.
@@ -8,7 +8,7 @@ Cả hai phiên bản đều chứa hai chương trình giống nhau và chạy 
 | Tệp | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Phù hợp với | Hầu hết mọi người | Dùng trên USB, dùng thử hoặc dùng trên máy tính không cho phép cài đặt |
 | Thư mục | `%LocalAppData%\Programs\TabSpace` hoặc thư mục bạn chọn | Thư mục bạn giải nén vào |
-| Lối tắt và khởi động cùng Windows | Chọn trong khi cài đặt | Bật khởi động cùng Windows trong menu TabSpace |
+| Lối tắt và khởi động cùng Windows | Chọn trong khi cài đặt | Bật khởi động cùng Windows trong **Cài đặt** > **Chung** của TabSpace |
 | Cài đặt | Trong thư mục `state` bên cạnh chương trình | Giống bản đã cài đặt |
 | Cập nhật | Chạy trình cài đặt phiên bản mới | Thay các tệp, giữ lại `state` |
 | Gỡ bỏ | **Cài đặt > Ứng dụng > Ứng dụng đã cài đặt** | Xóa thư mục |
@@ -26,7 +26,7 @@ Chọn thư mục, sau đó chọn cấu hình ban đầu.
 
 ![Trang chọn cấu hình ban đầu trong trình cài đặt](../../images/installer.png)
 
-Ở trang tiếp theo, bạn có thể chọn riêng từng mục gồm lối tắt, khởi động cùng Windows, `Alt+Tab`, thanh tác vụ và tính năng thử nghiệm [Không gian theo màn hình](../../SCREEN-SPACES.md) mặc định tắt ở cả hai cấu hình. Bạn có thể thay đổi tất cả trong menu TabSpace sau này. Tùy chọn [Không gian riêng cho ứng dụng toàn màn hình](../../SCREEN-SPACES.md) không có ở đây vì bạn cần chọn danh sách ứng dụng trong TabSpace.
+Ở trang tiếp theo, bạn có thể chọn riêng từng mục gồm lối tắt, khởi động cùng Windows, `Alt+Tab`, thanh tác vụ và tính năng thử nghiệm [Không gian theo màn hình](../../SCREEN-SPACES.md) mặc định tắt ở cả hai cấu hình. Bạn có thể thay đổi tất cả trong **Cài đặt** của TabSpace sau này. Tùy chọn [Không gian riêng cho ứng dụng toàn màn hình](../../SCREEN-SPACES.md) không có ở đây vì bạn cần chọn danh sách ứng dụng trong TabSpace.
 
 Trình cài đặt không thêm dịch vụ hay trình điều khiển, không cài gì cho người dùng khác trên máy và không yêu cầu khởi động lại.
 
@@ -44,7 +44,7 @@ Cài đặt, nhóm và vùng làm việc vẫn được giữ lại trừ khi b�
 
 ## Dùng cả hai bản trên cùng một máy
 
-Mỗi lần chỉ chạy được một bản TabSpace, bất kể phiên bản nào. Khi bạn khởi động bản thứ hai, cửa sổ của bản thứ nhất sẽ mở ra.
+Mỗi lần chỉ chạy được một bản TabSpace, bất kể phiên bản nào. Khi bạn khởi động bản thứ hai, bản thứ nhất sẽ mở danh sách các cửa sổ có thể gộp nhóm.
 
 Trình cài đặt giữ nguyên vị trí và cài đặt của bản di động, không cho phép cài đè lên bản đó. Để chuyển cài đặt, hãy thoát TabSpace rồi sao chép **thư mục `state`** của bản di động vào thư mục của bản đã cài đặt. Bật **Khởi động cùng Windows** trong bản bạn muốn dùng vì Windows chỉ lưu một mục khởi động chung cho cả hai.
 

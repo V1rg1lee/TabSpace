@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Instalasi, pembaruan, dan penghapusan
 
 Kedua versi berisi dua program yang sama dan berjalan di Windows 11 64-bit tanpa hak administrator.
@@ -8,7 +8,7 @@ Kedua versi berisi dua program yang sama dan berjalan di Windows 11 64-bit tanpa
 | Berkas | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Untuk | Sebagian besar pengguna | Flashdisk USB, uji coba, atau komputer yang tidak mengizinkan instalasi |
 | Lokasi | `%LocalAppData%\Programs\TabSpace` atau folder pilihan Anda | Folder tempat Anda mengekstrak arsip |
-| Pintasan dan mulai bersama Windows | Pilih saat instalasi | Atur mulai bersama Windows di menu TabSpace |
+| Pintasan dan mulai bersama Windows | Pilih saat instalasi | Atur mulai bersama Windows di **Pengaturan** > **Umum** TabSpace |
 | Pengaturan | Di folder `state` di samping program | Sama seperti versi terinstal |
 | Pembaruan | Jalankan penginstal versi baru | Ganti berkas program, pertahankan `state` |
 | Penghapusan | **Pengaturan > Aplikasi > Aplikasi yang diinstal** | Hapus folder |
@@ -26,7 +26,7 @@ Pilih folder lalu tentukan konfigurasi awal.
 
 ![Halaman penginstal untuk memilih konfigurasi awal](../../images/installer.png)
 
-Di halaman berikutnya, Anda dapat memilih tiap opsi secara terpisah, yaitu pintasan, mulai bersama Windows, `Alt+Tab`, bilah tugas, dan fitur eksperimental [Ruang per layar](../../SCREEN-SPACES.md) yang nonaktif dalam kedua konfigurasi. Semua opsi dapat diubah nanti di menu TabSpace. Opsi [Ruang tersendiri untuk aplikasi layar penuh](../../SCREEN-SPACES.md) tidak ditampilkan di sini karena Anda perlu memilih daftar aplikasi di TabSpace.
+Di halaman berikutnya, Anda dapat memilih tiap opsi secara terpisah, yaitu pintasan, mulai bersama Windows, `Alt+Tab`, bilah tugas, dan fitur eksperimental [Ruang per layar](../../SCREEN-SPACES.md) yang nonaktif dalam kedua konfigurasi. Semua opsi dapat diubah nanti di **Pengaturan** TabSpace. Opsi [Ruang tersendiri untuk aplikasi layar penuh](../../SCREEN-SPACES.md) tidak ditampilkan di sini karena Anda perlu memilih daftar aplikasi di TabSpace.
 
 Penginstal tidak menambahkan layanan atau driver, tidak menginstal apa pun untuk pengguna lain di komputer ini, dan tidak mengharuskan Anda memulai ulang komputer.
 
@@ -44,7 +44,7 @@ Pengaturan, grup, dan ruang kerja tetap disimpan kecuali Anda meminta untuk meng
 
 ## Dua versi di satu komputer
 
-Hanya satu salinan TabSpace yang dapat berjalan pada satu waktu, apa pun versinya. Menjalankan salinan kedua akan membuka jendela salinan pertama.
+Hanya satu salinan TabSpace yang dapat berjalan pada satu waktu, apa pun versinya. Menjalankan salinan kedua akan membuka daftar jendela yang dapat dikelompokkan di salinan pertama.
 
 Penginstal membiarkan versi portabel beserta pengaturannya di tempat semula dan tidak akan menimpanya. Untuk memindahkan pengaturan, keluar dari TabSpace lalu salin **folder `state`** dari versi portabel ke folder versi terinstal. Aktifkan **Mulai bersama Windows** di versi yang ingin Anda gunakan. Windows memakai satu entri mulai otomatis untuk kedua versi.
 

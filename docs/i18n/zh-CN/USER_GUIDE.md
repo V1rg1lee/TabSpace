@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # 用户指南
 
 本指南介绍鼠标、键盘操作和各项设置。初次使用请参阅[快速入门](QUICKSTART.md)。遇到问题时请参阅[恢复窗口](RECOVERY.md)。
@@ -13,6 +13,7 @@
 | `Ctrl+Alt+G` | 选择要分组的窗口（方向键、Space、Enter、Escape）  |
 | `Ctrl+A` | 在选择器中选中列表里所有可分组的窗口，包括需要滚动才能看到的窗口。单击或按 Space 可取消选择某个窗口。 |
 | 双击标签栏的空白处 | 最大化窗口组或还原到之前的大小 |
+| 将指针停在标签栏的最大化按钮上 | 从 Windows 11 或 TabSpace 的布局中为整个窗口组选择位置。事先按住 `Shift` 可显示另一组布局 |
 | 单击标签页，`Ctrl+Alt+→` / `Ctrl+Alt+←` | 切换标签页 |
 | 拖动标签页，`Ctrl+Alt+Shift+→` / `←` | 在标签栏中移动标签页 |
 | 将标签页放到**另一条标签栏**上 | 移入对应的窗口组 |
@@ -49,7 +50,7 @@
 
 拖动时，一张小提示卡片会跟随指针，说明松开鼠标后的效果。松开前不会有任何更改。
 
-移动窗口组或调整其大小时，屏幕上只显示活动窗口。其他窗口暂时移到屏幕外，松开鼠标后会回到活动窗口下方。
+移动窗口组或调整其大小时，屏幕上只显示活动窗口。其他窗口在屏幕外等待。窗口组只保留一个阴影时（初始设置），它们会一直在屏幕外等待。
 
 ## 基本概念
 
@@ -93,8 +94,8 @@ Mission Control 在指针所在的屏幕上打开，关闭后即停止运行。�
 ## 命令和快捷键
 
 - 命令面板可查找命令、已打开的标签页、窗口组、空间和已保存的工作方案。[所有命令](../../COMMANDS.md)。
-- 图标菜单 > **键盘快捷方式…**：可修改任意快捷键，或为工作方案、空间和窗口组指定快捷键。保存前会提示冲突。
-- **触发角、屏幕边缘和手势…**：选择鼠标可触发的命令并设置例外应用。默认全部关闭。[指南](../../INPUTS.md)。
+- 图标菜单 > **设置** > **键盘快捷方式**：可修改任意快捷键，或为工作方案、空间和窗口组指定快捷键。保存前会提示冲突。
+- **设置** > **触发角、屏幕边缘和手势**：选择鼠标可触发的命令并设置例外应用。默认全部关闭。[指南](../../INPUTS.md)。
 - 在 TabSpace 运行时，可在终端或脚本中使用 `.\tabspace-cli.exe tabs next`。[命令行](../../CLI.md)。
 
 ## 空间
@@ -122,6 +123,9 @@ TabSpace 仅在你要求时才创建、重命名或切换桌面，并且只允�
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *关闭按钮* (**设置** > **窗口组**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *悬停在最大化按钮上时显示的贴靠布局* | `windows` |
+| `folder-drops` | `yes`, `no`: [将文件放到文件夹的标签页上](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`：每个标签页保留自己的大小，窗口组采用所显示标签页的大小；`no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
@@ -138,6 +142,7 @@ TabSpace 仅在你要求时才创建、重命名或切换桌面，并且只允�
 | `tab-keys` | 例如 `Ctrl+Win`，搭配 1 到 9 的数字键可进入对应的标签页。也可设为 `none` | `none` |
 | `color` | `program.exe blue`，每个程序一行 | 无 |
 | `exclude` | 程序名，每个程序一行，始终排除在分组之外 | 无 |
+| `bar-theme`, `saved-theme`, `snap-layout` | **设置** > **标签栏主题**；**设置** > **外观** > **自定义布局** | 无 |
 | `switcher`、`alt-tab`、`taskbar-groups`… | 见[与 Windows 集成](../../INTEGRATION.md#in-the-settings-file) | 除切换器外均关闭 |
 | `screen-spaces`… | 见[每屏独立空间](../../SCREEN-SPACES.md#in-the-settings-file) | 关闭 |
 | `bind`、`corners`、`edges`、`gesture-keys`、`quiet`… | 见[输入设置](../../INPUTS.md#in-the-settings-file) | 关闭 |

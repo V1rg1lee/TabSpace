@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Início rápido
 
 Do download ao primeiro grupo, você leva cerca de dez minutos. Não precisa saber programar.
@@ -68,16 +68,16 @@ Pressione **`Ctrl+Alt+M`** para abrir o Mission Control. Os Espaços ficam na pa
 | `Ctrl+Alt+P` | Paleta de comandos. Digite o que quer fazer. |
 | `Ctrl+Alt+S` | Alternador de janelas. Os grupos e janelas usados por último aparecem primeiro. |
 
-No menu do ícone, escolha **Atalhos de teclado…** para alterar qualquer atalho ou **Idioma…** para mudar o idioma.
+No menu do ícone, escolha **Configurações** > **Atalhos de teclado** para alterar qualquer atalho ou **Configurações** > **Geral** > **Idioma** para mudar o idioma.
 
 ## Recursos desativados por padrão
 
-No menu do ícone, você pode ativar `Alt+Tab` por grupo, um botão por grupo na barra de tarefas, cantos, bordas, gestos, regras automáticas, Espaços próprios em cada monitor, um Espaço próprio para tela cheia e a inicialização com o Windows. [Recursos e limitações](KNOWN-ISSUES.md#recursos-desativados-por-padrão)
+No menu do ícone > **Configurações**, você pode ativar `Alt+Tab` por grupo, um botão por grupo na barra de tarefas, cantos, bordas, gestos, regras automáticas, Espaços próprios em cada monitor, um Espaço próprio para tela cheia e a inicialização com o Windows. [Recursos e limitações](KNOWN-ISSUES.md#recursos-desativados-por-padrão)
 
 ## Desinstalar
 
 - **Edição instalada.** No Windows, acesse **Configurações > Aplicativos > Aplicativos instalados > TabSpace > Desinstalar**. Você poderá escolher se quer excluir as configurações também.
-- **Edição portátil.** Se ativou **Iniciar com o Windows**, desative a opção no menu. Saia com `Ctrl+Alt+Shift+Q` e exclua a pasta. Suas configurações e perfis de trabalho ficam na subpasta `state`. Guarde uma cópia se pretende voltar a usar o programa.
+- **Edição portátil.** Se ativou **Configurações** > **Geral** > **Iniciar com o Windows**, desative a opção. Saia com `Ctrl+Alt+Shift+Q` e exclua a pasta. Suas configurações e perfis de trabalho ficam na subpasta `state`. Guarde uma cópia se pretende voltar a usar o programa.
 
 [Mais informações](INSTALL.md#desinstalar)
 

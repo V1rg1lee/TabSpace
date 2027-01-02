@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Kurulum, güncelleme ve kaldırma
 
 Her iki sürüm de aynı iki programı içerir ve 64 bit Windows 11 üzerinde yönetici hakları olmadan çalışır.
@@ -8,7 +8,7 @@ Her iki sürüm de aynı iki programı içerir ve 64 bit Windows 11 üzerinde y�
 | Dosya | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Kimler için? | Çoğu kullanıcı için | USB bellekten çalıştırmak, denemek veya kuruluma izin verilmeyen bilgisayarlarda kullanmak isteyenler için |
 | Konum | `%LocalAppData%\Programs\TabSpace` veya seçtiğiniz klasör | Arşivi ayıkladığınız klasör |
-| Kısayollar ve Windows ile başlatma | Kurulum sırasında sorulur | Windows ile başlatma seçeneği TabSpace menüsündedir |
+| Kısayollar ve Windows ile başlatma | Kurulum sırasında sorulur | Windows ile başlatma seçeneği TabSpace içinde **Ayarlar** > **Genel** bölümündedir |
 | Ayarlar | Programın yanındaki `state` klasöründe | Aynı yerde |
 | Güncelleme | Yeni sürümün kurulum dosyasını çalıştırın | Dosyaları değiştirirken `state` klasörünü koruyun |
 | Kaldırma | **Ayarlar > Uygulamalar > Yüklü uygulamalar** | Klasörü silin |
@@ -26,7 +26,7 @@ Klasörü belirledikten sonra başlangıç ayarlarını seçin.
 
 ![Başlangıç ayarlarının seçildiği kurulum sayfası](../../images/installer.png)
 
-Sonraki sayfada kısayolları, Windows ile başlatmayı, `Alt+Tab` işlevini, görev çubuğunu ve deneysel [ekran alanlarını](../../SCREEN-SPACES.md) ayrı ayrı ayarlayabilirsiniz. Ekran alanları her iki seçenekte de başlangıçta kapalıdır. Tüm ayarları daha sonra TabSpace menüsünden değiştirebilirsiniz. [Tam ekran uygulamalar için ayrı alan](../../SCREEN-SPACES.md) burada sorulmaz. Bu özellik için uygulamaları TabSpace içinden seçmeniz gerekir.
+Sonraki sayfada kısayolları, Windows ile başlatmayı, `Alt+Tab` işlevini, görev çubuğunu ve deneysel [ekran alanlarını](../../SCREEN-SPACES.md) ayrı ayrı ayarlayabilirsiniz. Ekran alanları her iki seçenekte de başlangıçta kapalıdır. Tüm ayarları daha sonra TabSpace içindeki **Ayarlar** bölümünden değiştirebilirsiniz. [Tam ekran uygulamalar için ayrı alan](../../SCREEN-SPACES.md) burada sorulmaz. Bu özellik için uygulamaları TabSpace içinden seçmeniz gerekir.
 
 Kurulum hizmet veya sürücü eklemez, bilgisayarın diğer kullanıcıları için hiçbir şey yüklemez ve yeniden başlatma gerektirmez.
 
@@ -44,7 +44,7 @@ Silmeyi seçmezseniz ayarlarınız, gruplarınız ve çalışma profilleriniz ko
 
 ## Aynı bilgisayarda iki sürüm
 
-Hangi sürümü kullanırsanız kullanın aynı anda yalnızca bir TabSpace kopyası çalışır. İkinci kopyayı başlatmak ilkinin penceresini açar.
+Hangi sürümü kullanırsanız kullanın aynı anda yalnızca bir TabSpace kopyası çalışır. İkinci kopyayı başlatmak, ilkinde gruplanabilecek pencerelerin listesini açar.
 
 Kurulum programı taşınabilir kopyayı ayarlarıyla birlikte yerinde bırakır ve üzerine kurulum yapmaz. Ayarları aktarmak için TabSpace'ten çıkın ve taşınabilir kopyanın **`state` klasörünü** yüklü kopyanın klasörüne kopyalayın. Kullanacağınız kopyada **Windows ile başlat** seçeneğini açın. Windows her iki kopya için tek bir başlangıç kaydı tutar.
 

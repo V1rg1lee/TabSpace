@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Instalace, aktualizace a odinstalace
 
 Obě verze obsahují stejné dva programy. Obě vyžadují 64bitový systém Windows 11 a obejdou se bez oprávnění správce.
@@ -8,7 +8,7 @@ Obě verze obsahují stejné dva programy. Obě vyžadují 64bitový systém Win
 | Soubor | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Vhodné pro | Většinu uživatelů | USB disk, vyzkoušení nebo počítač, na kterém nelze nic instalovat |
 | Umístění | `%LocalAppData%\Programs\TabSpace` nebo složka podle vašeho výběru | Složka, do které archiv rozbalíte |
-| Zástupci a spouštění s Windows | Volba při instalaci | Spouštění s Windows najdete v nabídce aplikace TabSpace |
+| Zástupci a spouštění s Windows | Volba při instalaci | Spouštění s Windows najdete v aplikaci TabSpace v části **Nastavení** > **Obecné** |
 | Nastavení | Ve složce `state` vedle programu | Stejné umístění |
 | Aktualizace | Spusťte nový instalační program. | Nahraďte soubory a zachovejte `state`. |
 | Odebrání | **Nastavení > Aplikace > Nainstalované aplikace** | Odstraňte složku. |
@@ -26,7 +26,7 @@ Po výběru složky zvolíte výchozí nastavení.
 
 ![Stránka instalačního programu pro výběr výchozího nastavení](../../images/installer.png)
 
-Na další stránce můžete jednotlivě nastavit zástupce, spouštění s Windows, `Alt+Tab`, hlavní panel a experimentální [Prostory jednotlivých obrazovek](../../SCREEN-SPACES.md), které jsou v obou případech vypnuté. Vše můžete později změnit v nabídce aplikace TabSpace. Volbu [Prostor pro režim celé obrazovky](../../SCREEN-SPACES.md) tu nenajdete. Potřebuje seznam aplikací, které si vyberete v TabSpace.
+Na další stránce můžete jednotlivě nastavit zástupce, spouštění s Windows, `Alt+Tab`, hlavní panel a experimentální [Prostory jednotlivých obrazovek](../../SCREEN-SPACES.md), které jsou v obou případech vypnuté. Vše můžete později změnit v části **Nastavení** aplikace TabSpace. Volbu [Prostor pro režim celé obrazovky](../../SCREEN-SPACES.md) tu nenajdete. Potřebuje seznam aplikací, které si vyberete v TabSpace.
 
 Instalace nepřidává žádnou službu ani ovladač, neovlivní ostatní uživatele počítače a nevyžaduje restartování.
 
@@ -44,7 +44,7 @@ Pokud nepožádáte o odstranění nastavení, skupin a pracovních sad, zůstan
 
 ## Obě verze na jednom počítači
 
-Současně může běžet jen jedna kopie aplikace TabSpace bez ohledu na verzi. Spuštěním druhé se otevře okno první.
+Současně může běžet jen jedna kopie aplikace TabSpace bez ohledu na verzi. Spuštěním druhé se v první otevře seznam oken, která lze seskupit.
 
 Instalační program ponechá přenosnou kopii i s nastavením na místě a odmítne ji přepsat. Pokud chcete nastavení přenést, ukončete TabSpace a zkopírujte **složku `state`** z přenosné kopie do složky nainstalované kopie. Volbu **Spouštět s Windows** zapněte v kopii, kterou si ponecháte. Windows má pro obě jen jednu položku.
 

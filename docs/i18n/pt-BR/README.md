@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo do TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -68,7 +68,7 @@ Use `Ctrl+Alt+G` para reunir janelas em uma barra de guias. Solte uma janela na 
 
 ### Exibição dividida
 
-Veja de duas a quatro guias de um grupo ao mesmo tempo, em linha ou em coluna. Arraste os divisores para ajustar o tamanho. O grupo continua se movendo como um todo. [Exibição dividida](../../LAYOUTS.md)
+Veja de duas a oito guias de um grupo ao mesmo tempo, lado a lado, uma acima da outra ou em painéis dentro de painéis. Arraste os divisores para ajustar o tamanho. O grupo continua se movendo como um todo. [Exibição dividida](../../LAYOUTS.md)
 
 ![Editor e terminal lado a lado sob a mesma barra de guias](../../images/real-split.png)
 
@@ -148,7 +148,7 @@ Um grupo de três janelas em um computador, em 28 de dezembro de 2026. Duas exec
 | Mediana do tempo entre o clique e a mudança na tela | 45,7 / 45,7 ms | 177 / 175 ms |
 | Distância entre os painéis ao arrastar a exibição dividida pela barra de título de um painel, percentil 95 | 22 / 22 px | **14 / 14 px** |
 
-Interprete os números com cuidado. São de uma versão anterior. A 0.6.1-alpha.1 [só foi comparada à 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB de memória, com tempos de 47,5 e 48,3 ms até a mudança na tela). O [WindowTabs](https://github.com/leafOfTree/WindowTabs) tem recursos que o TabSpace não oferece, e seu consumo de memória inclui o ambiente de execução do .NET. Os números variam de um computador para outro. [Método e resultados completos](../../BENCHMARKS.md)
+Interprete os números com cuidado. São de uma versão anterior. A 0.6.1-alpha.5 [só foi comparada à versão anterior](../../BENCHMARKS.md#security-and-performance-work-061-alpha5), com outros monitores (6,9 MB de memória e 62,1 ms até a mudança na tela). O [WindowTabs](https://github.com/leafOfTree/WindowTabs) tem recursos que o TabSpace não oferece, e seu consumo de memória inclui o ambiente de execução do .NET. Os números variam de um computador para outro. [Método e resultados completos](../../BENCHMARKS.md)
 
 ## Saiba mais
 

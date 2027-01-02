@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Installeren, bijwerken en verwijderen
 
 Beide versies bevatten dezelfde twee programma’s. Ze werken op Windows 11 (64-bits) zonder administratorrechten.
@@ -8,7 +8,7 @@ Beide versies bevatten dezelfde twee programma’s. Ze werken op Windows 11 (64-
 | Bestand | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Geschikt voor | De meeste mensen | Een USB-stick, even uitproberen of een computer waarop je niets mag installeren |
 | Locatie | `%LocalAppData%\Programs\TabSpace` of een map naar keuze | De map waarin je het archief uitpakt |
-| Snelkoppelingen en starten met Windows | Keuze tijdens de installatie | Starten met Windows staat in het menu van TabSpace |
+| Snelkoppelingen en starten met Windows | Keuze tijdens de installatie | Starten met Windows staat in TabSpace onder **Instellingen** > **Algemeen** |
 | Instellingen | In de map `state` naast het programma | Hetzelfde |
 | Bijwerken | Voer het nieuwe installatieprogramma uit | Vervang de bestanden en behoud `state` |
 | Verwijderen | **Instellingen > Apps > Geïnstalleerde apps** | Verwijder de map |
@@ -26,7 +26,7 @@ Kies eerst een map en daarna een begininstelling.
 
 ![De pagina van het installatieprogramma waarop je een begininstelling kiest](../../images/installer.png)
 
-Op de volgende pagina kies je elke optie afzonderlijk. Dat geldt voor snelkoppelingen, starten met Windows, `Alt+Tab`, de taakbalk en de experimentele optie [Ruimten per scherm](../../SCREEN-SPACES.md). Die laatste staat bij beide begininstellingen uit. Je kunt later alles wijzigen in het menu van TabSpace. Een [eigen Ruimte op volledig scherm](../../SCREEN-SPACES.md) stel je pas in TabSpace in, omdat je daarvoor eerst apps moet kiezen.
+Op de volgende pagina kies je elke optie afzonderlijk. Dat geldt voor snelkoppelingen, starten met Windows, `Alt+Tab`, de taakbalk en de experimentele optie [Ruimten per scherm](../../SCREEN-SPACES.md). Die laatste staat bij beide begininstellingen uit. Je kunt later alles wijzigen in de **Instellingen** van TabSpace. Een [eigen Ruimte op volledig scherm](../../SCREEN-SPACES.md) stel je pas in TabSpace in, omdat je daarvoor eerst apps moet kiezen.
 
 Het installatieprogramma voegt geen services of stuurprogramma’s toe, installeert niets voor andere gebruikers en vereist geen herstart.
 
@@ -44,7 +44,7 @@ Je instellingen, groepen en werkprofielen blijven bewaard tenzij je ze uitdrukke
 
 ## Beide versies op één computer
 
-Er kan maar één exemplaar van TabSpace tegelijk actief zijn, ongeacht de versie. Start je een tweede exemplaar, dan verschijnt het venster van het eerste.
+Er kan maar één exemplaar van TabSpace tegelijk actief zijn, ongeacht de versie. Start je een tweede exemplaar, dan opent het eerste de lijst met vensters die je kunt groeperen.
 
 Het installatieprogramma laat een draagbare versie met de instellingen staan en weigert die te overschrijven. Wil je de instellingen overnemen, sluit TabSpace dan af en kopieer de **map `state`** van de draagbare versie naar de map van de geïnstalleerde versie. Schakel **Starten met Windows** in bij de versie die je blijft gebruiken. Windows bewaart één opstartvermelding voor beide.
 

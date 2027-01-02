@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-Logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -68,7 +68,7 @@ Mit `Ctrl+Alt+G` fassen Sie Fenster unter einer Tableiste zusammen. Ziehen Sie e
 
 ### Geteilte Ansicht
 
-Zeigen Sie zwei bis vier Tabs einer Gruppe neben- oder übereinander an. Ziehen Sie an den Trennlinien, um die Größe anzupassen. Die Gruppe lässt sich weiterhin als Ganzes verschieben. [Geteilte Ansicht](../../LAYOUTS.md)
+Zeigen Sie zwei bis acht Tabs einer Gruppe gleichzeitig an, neben- oder übereinander oder in verschachtelten Teilfenstern. Ziehen Sie an den Trennlinien, um die Größe anzupassen. Die Gruppe lässt sich weiterhin als Ganzes verschieben. [Geteilte Ansicht](../../LAYOUTS.md)
 
 ![Editor und Terminal nebeneinander unter derselben Tableiste](../../images/real-split.png)
 
@@ -148,7 +148,7 @@ Eine Gruppe mit drei Fenstern auf einem Computer am 28. Dezember 2026. Abwechsel
 | Vom Klick auf den Tab bis zur Anzeige auf dem Bildschirm, Median | 45,7 / 45,7 ms | 177 / 175 ms |
 | Abstand zwischen Teilfenstern beim Ziehen an einer Titelleiste in der geteilten Ansicht, 95. Perzentil | 22 / 22 px | **14 / 14 px** |
 
-Diese Werte stammen aus einer früheren Version. Für 0.6.1-alpha.1 gibt es [nur einen Vergleich mit 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB sowie 47,5 und 48,3 ms bis zur Anzeige). [WindowTabs](https://github.com/leafOfTree/WindowTabs) bietet weitere Funktionen und sein Speicherbedarf schließt die .NET-Laufzeitumgebung ein. Auf anderen Computern können die Ergebnisse abweichen. [Methode und sämtliche Messwerte](../../BENCHMARKS.md)
+Diese Werte stammen aus einer früheren Version. 0.6.1-alpha.5 wurde [nur mit der Version davor](../../BENCHMARKS.md#security-and-performance-work-061-alpha5) und auf anderen Bildschirmen verglichen (6,9 MB, 62,1 ms bis zur Anzeige). [WindowTabs](https://github.com/leafOfTree/WindowTabs) bietet weitere Funktionen und sein Speicherbedarf schließt die .NET-Laufzeitumgebung ein. Auf anderen Computern können die Ergebnisse abweichen. [Methode und sämtliche Messwerte](../../BENCHMARKS.md)
 
 ## Weitere Informationen
 

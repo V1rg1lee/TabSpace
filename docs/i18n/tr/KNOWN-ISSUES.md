@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # 0.6.1-alpha.5 sürümündeki bilinen sorunlar
 
 Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** denendi (Windows 11 derleme 26300, 120 ve 96 dpi değerlerine ayarlanmış iki ekran). [Nasıl çıkacağınızı](RECOVERY.md) unutmayın ve çalışmanızı her zamanki gibi kaydedin.
@@ -8,10 +8,11 @@ Bu alfa sürümünü az sayıda kişi kullanıyor. **Tek bir bilgisayarda** dene
 |  |  |
 |---|---|
 | İmzasız program | Kurulum programının ve TabSpace'in sertifikası yoktur. İlk çalıştırmada SmartScreen uyarı verebilir, Akıllı Uygulama Denetimi çalıştırmayı engelleyebilir |
-| Yönetici olarak çalışan uygulamalar | Windows, TabSpace'in bunların pencerelerini taşımasına izin vermediği için bu uygulamalar atlanır |
 | Kurulum programı | GitHub makinelerinde (Windows Server 2025, tek ekran) otomatik testlerle ve Windows 11 üzerinde bir kişi tarafından elle denendi |
 | Windows 10, ARM ve diğer Windows 11 derlemeleri | Denenmedi |
-| Windows'u gerçekten yeniden başlatıp grupları yeniden oluşturma | Denenmedi |
+| Birden çok ekran | Yalnızca 120 ve 96 dpi. 0.6.1-alpha.4 ve alpha.5 ile gelenler tek ekranda denendi |
+| Windows'u gerçekten yeniden başlatıp grupları yeniden oluşturma | Bir kez çalıştığı görüldü: yeniden başlatmanın ardından uygulamalar açıldı ve grupları geri geldi. Tekrarlanmadı. TabSpace'in Windows ile başlatılması denenmedi |
+| Bir grubu simge durumuna küçültme | Bir bilgisayarda günlük kullanımda çalışıyor. Son düzeltme olası, ancak kesin değil |
 | Windows güncellemesi | Grupları başka alana taşıma işlemi Windows'un belgelenmemiş bileşenlerine bağlıdır. Bunlar değişirse taşıma durur ancak sekmeler çalışmaya devam eder |
 | TabSpace ve gözcü işlemin aynı anda sonlandırılması | `restore-windows.cmd` dosyasını çalıştırana veya programı yeniden başlatana kadar pencereler ekran dışında kalabilir |
 | Başlat menüsü açılır açılmaz | Saniyenin onda biri geçmeden bir sekmeye tıklarsanız tıklamayı menü alabilir |
@@ -34,6 +35,18 @@ Bu özellikler Windows'un çalışma biçimini değiştirir veya daha az denenmi
 - **Sanal makineler** program adına göre tanınır. **Gerçek bir VirtualBox, VMware, Hyper-V makinesi veya uzak oturum denenmedi.**
 - **Alt+Tab** denetiminin TabSpace'e verilmesi ve görev çubuğunda **her grup için bir düğme**.
 - Köşeler, kenarlar, hareketler, otomatik kurallar ve Windows ile başlatma.
+- **Her sekme kendi boyutunu korur**.
+
+## Başlangıçta açık, ancak az denenmiş
+
+- **Ekranı Kapla düğmesinin üzerine gelince gösterilen düzenler**: Windows 11 düzenleri deneyseldir. TabSpace düzenleri şuradan seçilebilir: **Ayarlar** > **Görünüm**.
+- **Grubun çevresinde tek gölge tut**, **Dosyaları bir klasörün sekmesine bırak**: **Ayarlar** > **Gruplar**.
+
+## Bilinçli sınırlar
+
+- **Yönetici olarak çalışan uygulamalar**: Windows, TabSpace'in bunların pencerelerini taşımasına izin vermediği için bu uygulamalar atlanır.
+- Windows'un Snap Assist özelliği gruptaki diğer sekmeleri de önerir.
+- Çalışma profili aynı tarayıcının iki penceresini ayırt edemez. İşlemden önce bunu bildirir.
 
 ## Diller
 

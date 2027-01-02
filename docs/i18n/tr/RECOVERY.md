@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Kurtarma
 
 TabSpace bir sekmeyi göstermek için grubun diğer pencerelerini ekranların hemen dışına taşır. Bunlar uygulamaların normal pencereleridir. TabSpace dursa bile uygulamalar çalışmaya devam eder. Ancak ekran dışında kalan pencere geri getirilene kadar görünmez. TabSpace çıkışta pencereleri geri getirir. Program çökerse bunu gözcü işlem adı verilen ikinci bir işlem yapar. Bu önlemler yeterli olmazsa aşağıdaki adımları izleyin.
@@ -50,10 +50,10 @@ Ayarlardaki veya bir dil dosyasındaki bozuk satır atlanır ve programın başl
 
 | Seçenek (başlangıçta kapalı) | Kapatmak için |
 |---|---|
-| Alt+Tab ile geçiş menüsü, görev çubuğunda gruplar | Simge > **Geçiş menüsü ve Windows…** > **Denetimi Windows'a geri ver** |
-| Her ekranın kendi alanları olsun | Simge > **Ekran alanları…** |
-| Köşeler, kenarlar ve hareketler | Simge > **Köşeler, kenarlar ve hareketler…** |
-| Windows ile başlat | Simgenin menüsü |
+| Alt+Tab ile geçiş menüsü, görev çubuğunda gruplar | Simge > **Ayarlar** > **Geçiş menüsü ve Windows** > **Denetimi Windows'a geri ver** |
+| Her ekranın kendi alanları olsun | Simge > **Ayarlar** > **Alanlar** |
+| Köşeler, kenarlar ve hareketler | Simge > **Ayarlar** > **Köşeler, kenarlar ve hareketler** |
+| Windows ile başlat | Simge > **Ayarlar** > **Genel** > **Windows ile başlat** |
 
 ## Sorunu bildirin
 

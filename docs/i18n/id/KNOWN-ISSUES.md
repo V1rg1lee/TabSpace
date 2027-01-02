@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # Masalah yang diketahui di 0.6.1-alpha.5
 
 Versi alfa ini baru diuji di **satu komputer** (Windows 11 build 26300, dua layar dengan 120 dan 96 dpi) dan baru digunakan oleh beberapa orang. Ingat [cara keluar](RECOVERY.md) dan simpan pekerjaan Anda seperti biasa.
@@ -8,10 +8,11 @@ Versi alfa ini baru diuji di **satu komputer** (Windows 11 build 26300, dua laya
 |  |  |
 |---|---|
 | Program belum ditandatangani secara digital | Penginstal dan TabSpace belum memiliki sertifikat. SmartScreen mungkin menampilkan peringatan saat pertama kali dijalankan dan Kontrol Aplikasi Cerdas dapat memblokir keduanya |
-| Aplikasi yang berjalan dengan hak administrator | Windows tidak mengizinkan TabSpace memindahkan jendelanya sehingga aplikasi ini diabaikan |
 | Penginstal | Diuji secara otomatis di komputer GitHub (Windows Server 2025, satu layar) dan secara manual oleh satu orang di Windows 11 |
 | Windows 10, ARM, dan build Windows 11 lainnya | Belum diuji |
-| Pembentukan ulang grup setelah Windows benar-benar dimulai ulang | Belum diuji |
+| Beberapa layar | Hanya 120 dan 96 dpi. Hal baru di 0.6.1-alpha.4 dan alpha.5 dicoba pada satu layar |
+| Pembentukan ulang grup setelah Windows benar-benar dimulai ulang | Pernah berhasil satu kali: aplikasi dibuka setelah komputer dimulai ulang dan grupnya kembali. Belum diulang. Memulai TabSpace bersama Windows belum dicoba |
+| Meminimalkan grup | Berfungsi dalam pemakaian sehari-hari di satu komputer. Perbaikan terakhir kemungkinan benar, tetapi belum pasti |
 | Pembaruan Windows | Pemindahan grup ke ruang lain bergantung pada komponen Windows yang tidak didokumentasikan. Jika komponen itu berubah, pemindahan berhenti berfungsi. Tab tetap berfungsi |
 | TabSpace dan proses pengawas berhenti pada saat yang sama | Jendela bisa tetap berada di luar layar sampai Anda menjalankan `restore-windows.cmd` atau membuka kembali TabSpace |
 | Tepat setelah menu Mulai terbuka | Klik pada tab dalam waktu kurang dari sepersepuluh detik mungkin diterima oleh menu |
@@ -34,6 +35,18 @@ Fitur ini mengubah cara kerja Windows atau belum banyak diuji. Semuanya nonaktif
 - **Mesin virtual** dikenali dari nama programnya. **Belum ada pengujian dengan mesin virtual sungguhan di VirtualBox, VMware, Hyper-V, atau dengan sesi jarak jauh sungguhan.**
 - **Alt+Tab** yang ditangani TabSpace dan **satu tombol per grup** di bilah tugas.
 - Sudut, tepi, gestur, aturan otomatis, dan mulai bersama Windows.
+- **Setiap tab mempertahankan ukurannya sendiri**.
+
+## Aktif sejak awal, meski belum banyak dicoba
+
+- **Tata letak saat menunjuk tombol Maksimalkan**: tata letak Windows 11 masih eksperimental. Milik TabSpace dapat dipilih di **Pengaturan** > **Tampilan**.
+- **Pertahankan satu bayangan di sekitar grup**, **Lepaskan berkas pada tab sebuah folder**: **Pengaturan** > **Grup**.
+
+## Batasan yang disengaja
+
+- **Aplikasi yang berjalan dengan hak administrator**: Windows tidak mengizinkan TabSpace memindahkan jendelanya sehingga aplikasi ini diabaikan.
+- Snap Assist dari Windows juga menawarkan tab lain dalam grup.
+- Ruang kerja tidak dapat membedakan dua jendela dari browser yang sama. Anda diberi tahu sebelum tindakan dijalankan.
 
 ## Bahasa
 

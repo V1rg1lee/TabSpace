@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo de TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -68,7 +68,7 @@ Une icône apparaît près de l’horloge.
 
 ### Vue fractionnée
 
-Affichez deux à quatre onglets d’un groupe sur une ligne ou dans une colonne. Faites glisser les séparateurs pour régler leur taille. Le groupe se déplace toujours d’un seul bloc. [Vue fractionnée](../../LAYOUTS.md)
+Affichez deux à huit onglets d’un groupe à la fois, côte à côte, l’un au-dessus de l’autre ou dans des volets imbriqués. Faites glisser les séparateurs pour régler leur taille. Le groupe se déplace toujours d’un seul bloc. [Vue fractionnée](../../LAYOUTS.md)
 
 ![Un éditeur et un terminal côte à côte sous la même barre](../../images/real-split.png)
 
@@ -148,7 +148,7 @@ Mesures du 28 décembre 2026 sur un seul ordinateur avec un groupe de trois fen�
 | Du clic sur un onglet à l’affichage à l’écran, médiane | 45,7 / 45,7 ms | 177 / 175 ms |
 | Écart entre les volets lors d’un déplacement par la barre de titre d’un volet en vue fractionnée, 95e centile | 22 / 22 px | **14 / 14 px** |
 
-Ces chiffres demandent quelques précautions. Ils concernent une version antérieure. La version 0.6.1-alpha.1 a été [comparée uniquement à la 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 Mo, 47,5 et 48,3 ms avant affichage). [WindowTabs](https://github.com/leafOfTree/WindowTabs) propose des fonctions absentes de TabSpace et sa consommation mémoire inclut l’environnement d’exécution .NET. Les résultats varient selon l’ordinateur. [Méthode et résultats détaillés](../../BENCHMARKS.md)
+Ces chiffres demandent quelques précautions. Ils concernent une version antérieure. La version 0.6.1-alpha.5 a été [comparée uniquement à la précédente](../../BENCHMARKS.md#security-and-performance-work-061-alpha5), avec d’autres écrans (6,9 Mo, 62,1 ms avant affichage). [WindowTabs](https://github.com/leafOfTree/WindowTabs) propose des fonctions absentes de TabSpace et sa consommation mémoire inclut l’environnement d’exécution .NET. Les résultats varient selon l’ordinateur. [Méthode et résultats détaillés](../../BENCHMARKS.md)
 
 ## Tous les guides
 

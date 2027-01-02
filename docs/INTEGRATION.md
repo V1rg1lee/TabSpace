@@ -1,6 +1,6 @@
 # Switcher, Alt+Tab, taskbar and icons
 
-Everything here is in the menu of the icon, **Switcher and Windows…**. Alt+Tab and the taskbar stay as Windows makes them until you change that. The button
+Everything here is in **Settings > Switcher and Windows**. Alt+Tab and the taskbar stay as Windows makes them until you change that. The button
 **Give everything back to Windows** on this page, or the command `settings.reset-integration`, undoes both at once: groups, workspaces and icons stay.
 
 ## The switcher

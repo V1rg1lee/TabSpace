@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Installation, Update und Deinstallation
 
 Beide Ausgaben enthalten dieselben zwei Programme und laufen auf Windows 11 (64 Bit) ohne Administratorrechte.
@@ -8,7 +8,7 @@ Beide Ausgaben enthalten dieselben zwei Programme und laufen auf Windows 11 (64 
 | Datei | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Einsatz | Für die meisten Fälle | USB-Stick, Ausprobieren oder Computer, auf denen keine Installation erlaubt ist |
 | Speicherort | `%LocalAppData%\Programs\TabSpace` oder ein Ordner Ihrer Wahl | Ordner, in den Sie das Archiv entpacken |
-| Verknüpfungen und Start mit Windows | Auswahl bei der Installation | Start mit Windows über das Menü von TabSpace |
+| Verknüpfungen und Start mit Windows | Auswahl bei der Installation | Start mit Windows in TabSpace unter **Einstellungen** > **Allgemein** |
 | Einstellungen | Im Ordner `state` neben dem Programm | Ebenso |
 | Update | Neues Installationsprogramm ausführen | Dateien ersetzen und `state` behalten |
 | Entfernen | **Einstellungen > Apps > Installierte Apps** | Ordner löschen |
@@ -26,7 +26,7 @@ Wählen Sie zunächst einen Ordner und dann eine Voreinstellung.
 
 ![Auswahl der Voreinstellung im Installationsprogramm](../../images/installer.png)
 
-Auf der nächsten Seite wählen Sie Verknüpfungen, Start mit Windows, `Alt+Tab`, Taskleiste und die experimentelle Funktion [Räume pro Bildschirm](../../SCREEN-SPACES.md) einzeln aus. Letztere ist in beiden Voreinstellungen deaktiviert. Alle Optionen lassen sich später im Menü von TabSpace ändern. Einen [eigenen Raum für Vollbild-Apps](../../SCREEN-SPACES.md) richten Sie direkt in TabSpace ein, da Sie dort die betreffenden Apps auswählen müssen.
+Auf der nächsten Seite wählen Sie Verknüpfungen, Start mit Windows, `Alt+Tab`, Taskleiste und die experimentelle Funktion [Räume pro Bildschirm](../../SCREEN-SPACES.md) einzeln aus. Letztere ist in beiden Voreinstellungen deaktiviert. Alle Optionen lassen sich später in TabSpace unter **Einstellungen** ändern. Einen [eigenen Raum für Vollbild-Apps](../../SCREEN-SPACES.md) richten Sie direkt in TabSpace ein, da Sie dort die betreffenden Apps auswählen müssen.
 
 Das Installationsprogramm richtet weder Dienste noch Treiber ein, ändert für andere Benutzerkonten nichts und erfordert keinen Neustart.
 
@@ -44,7 +44,7 @@ Ihre Einstellungen, Gruppen und Arbeitsprofile bleiben erhalten, sofern Sie der 
 
 ## Beide Ausgaben auf einem Computer
 
-Es kann immer nur eine Ausgabe von TabSpace laufen. Starten Sie die zweite, öffnet sich das Fenster der ersten.
+Es kann immer nur eine Ausgabe von TabSpace laufen. Starten Sie die zweite, öffnet sich in der ersten die Liste der Fenster, die sich gruppieren lassen.
 
 Das Installationsprogramm lässt die portable Kopie samt Einstellungen an ihrem Platz und installiert nichts darüber. Um die Einstellungen zu übernehmen, beenden Sie TabSpace und kopieren den **Ordner `state`** der portablen Ausgabe in den Ordner der installierten Ausgabe. Aktivieren Sie **Mit Windows starten** in der Ausgabe, die Sie behalten. Windows verwendet für beide denselben Autostarteintrag.
 

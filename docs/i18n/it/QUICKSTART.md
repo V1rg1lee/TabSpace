@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Guida introduttiva
 
 Dieci minuti dal download al primo gruppo. Non serve saper programmare.
@@ -68,16 +68,16 @@ Premi **`Ctrl+Alt+M`** per aprire Mission Control. In alto vedi gli spazi e sott
 | `Ctrl+Alt+P` | Tavolozza dei comandi. Digita cosa vuoi fare |
 | `Ctrl+Alt+S` | Selettore. Gruppi e finestre a partire dagli ultimi usati |
 
-Puoi modificare ogni combinazione dal menu dell'icona scegliendo **Scelte rapide da tastiera…**. Per cambiare lingua scegli **Lingua…**.
+Puoi modificare ogni combinazione dal menu dell'icona scegliendo **Impostazioni** > **Scelte rapide da tastiera**. Per cambiare lingua scegli **Impostazioni** > **Generale** > **Lingua**.
 
 ## Funzioni inizialmente disattivate
 
-Nel menu dell'icona puoi attivare il passaggio tra gruppi con `Alt+Tab`, un pulsante per gruppo sulla barra delle applicazioni, angoli, bordi e gesti, regole automatiche, spazi indipendenti per ogni schermo, uno spazio per le app a schermo intero e l'avvio con Windows. [Funzioni e limiti di ogni opzione](KNOWN-ISSUES.md#funzioni-inizialmente-disattivate)
+Nel menu dell'icona > **Impostazioni** puoi attivare il passaggio tra gruppi con `Alt+Tab`, un pulsante per gruppo sulla barra delle applicazioni, angoli, bordi e gesti, regole automatiche, spazi indipendenti per ogni schermo, uno spazio per le app a schermo intero e l'avvio con Windows. [Funzioni e limiti di ogni opzione](KNOWN-ISSUES.md#funzioni-inizialmente-disattivate)
 
 ## Rimozione
 
 - **Versione installata**. In Windows vai in **Impostazioni > App > App installate > TabSpace > Disinstalla**. Ti verrà chiesto se eliminare anche le impostazioni.
-- **Versione portatile**. Se hai attivato **Avvia con Windows**, disattivalo dal menu. Esci con `Ctrl+Alt+Shift+Q` ed elimina la cartella. Le impostazioni e le aree di lavoro si trovano nella sottocartella `state`. Conservane una copia se pensi di riutilizzarle.
+- **Versione portatile**. Se hai attivato **Impostazioni** > **Generale** > **Avvia con Windows**, disattivalo. Esci con `Ctrl+Alt+Shift+Q` ed elimina la cartella. Le impostazioni e le aree di lavoro si trovano nella sottocartella `state`. Conservane una copia se pensi di riutilizzarle.
 
 [Altre informazioni](INSTALL.md#rimozione)
 

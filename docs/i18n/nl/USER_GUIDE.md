@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Gebruikershandleiding
 
 Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin met de [snelstartgids](QUICKSTART.md). Gaat er iets mis, lees dan [Herstel](RECOVERY.md).
@@ -13,6 +13,7 @@ Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin me
 | `Ctrl+Alt+G` | Kies welke vensters je wilt groeperen (pijltoetsen, Space, Enter, Escape).  |
 | `Ctrl+A` | Selecteer in de lijst alle vensters die je kunt groeperen, ook als je moet scrollen om ze te zien. Klik of druk op Space om een venster te deselecteren. |
 | Dubbelklik op een leeg deel van de tabbladbalk | Maximaliseer de groep of herstel de vorige grootte |
+| Laat de aanwijzer op de maximaliseerknop van de balk rusten | Kies een plek voor de hele groep uit de indelingen van Windows 11 of die van TabSpace. Houd vooraf `Shift` ingedrukt voor de andere. |
 | Klik op een tabblad, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Wissel van tabblad. |
 | Versleep een tabblad, `Ctrl+Alt+Shift+→` / `←` | Verplaats het binnen de balk. |
 | Zet een tabblad op **een andere balk** | Verplaats het naar die groep. |
@@ -49,7 +50,7 @@ Alles wat je met de muis, het toetsenbord en de instellingen kunt doen. Begin me
 
 Tijdens het slepen volgt een kaartje de aanwijzer en laat het zien wat er gebeurt als je loslaat. Tot die tijd verandert er niets.
 
-Als je een groep verplaatst of de grootte ervan verandert, zie je alleen het actieve venster. De andere vensters wachten buiten beeld en komen achter het actieve venster terug als je de muisknop loslaat.
+Als je een groep verplaatst of de grootte ervan verandert, zie je alleen het actieve venster. De andere vensters wachten buiten beeld. Met één schaduw rond de groep, zoals in het begin, wachten ze daar de hele tijd.
 
 ## Begrippen
 
@@ -93,8 +94,8 @@ Mission Control opent op het scherm van de aanwijzer. Na het sluiten voert Missi
 ## Opdrachten en sneltoetsen
 
 - Het opdrachtpalet vindt opdrachten, open tabbladen, groepen, Ruimten en opgeslagen werkprofielen. [Alle opdrachten](../../COMMANDS.md).
-- Kies **Sneltoetsen…** in het menu van het pictogram om een sneltoets te wijzigen of er een toe te wijzen aan een werkprofiel, Ruimte of groep. Je ziet eventuele conflicten voordat je opslaat.
-- Kies **Hoeken, randen en gebaren…** voor acties die je met de muis kunt starten en apps die je wilt uitzonderen. Alle acties staan standaard uit. [Handleiding](../../INPUTS.md).
+- Kies **Instellingen** > **Sneltoetsen** in het menu van het pictogram om een sneltoets te wijzigen of er een toe te wijzen aan een werkprofiel, Ruimte of groep. Je ziet eventuele conflicten voordat je opslaat.
+- Kies **Instellingen** > **Hoeken, randen en gebaren** voor acties die je met de muis kunt starten en apps die je wilt uitzonderen. Alle acties staan standaard uit. [Handleiding](../../INPUTS.md).
 - Voer in een terminal of script `.\tabspace-cli.exe tabs next` uit terwijl TabSpace actief is. [Opdrachtregel](../../CLI.md).
 
 ## Ruimten
@@ -122,6 +123,9 @@ Klik met de rechtermuisknop op het pictogram of bewerk `state\settings.txt`. Dit
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Sluitknop* (**Instellingen** > **Groepen**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Indelingen bij aanwijzen van Maximaliseren* | `windows` |
+| `folder-drops` | `yes`, `no`: [Bestanden loslaten op het tabblad van een map](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: elk tabblad behoudt zijn eigen grootte en de groep neemt die van het getoonde tabblad aan; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Klik met de rechtermuisknop op het pictogram of bewerk `state\settings.txt`. Dit
 | `tab-keys` | Bijvoorbeeld `Ctrl+Win` met een cijfer van 1 t/m 9 om naar dat tabblad te gaan, of `none` | `none` |
 | `color` | `program.exe blue`, één regel per programma | Geen |
 | `exclude` | Naam van een programma dat nooit wordt gegroepeerd, één per regel | Geen |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Instellingen** > **Thema’s voor de tabbladbalk**; **Instellingen** > **Uiterlijk** > **Aangepaste indelingen** | Geen |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Zie [Integratie](../../INTEGRATION.md#in-the-settings-file) | Alleen de vensterwisselaar staat aan |
 | `screen-spaces`… | Zie [Ruimten per scherm](../../SCREEN-SPACES.md#in-the-settings-file) | Uit |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Zie [Invoer](../../INPUTS.md#in-the-settings-file) | Uit |

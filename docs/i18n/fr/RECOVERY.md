@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Récupération
 
 Pour afficher un onglet, TabSpace déplace les autres fenêtres du groupe juste en dehors des écrans. Elles restent des fenêtres ordinaires et leurs applications continuent de fonctionner si TabSpace s’arrête. Une fenêtre hors écran reste toutefois invisible tant qu’elle n’a pas été ramenée. TabSpace s’en charge quand vous quittez le programme. En cas de plantage, un second processus, le gardien, prend le relais. Voici comment procéder si cela ne suffit pas.
@@ -50,10 +50,10 @@ TabSpace ignore les lignes endommagées dans les paramètres ou les fichiers de 
 
 | Option désactivée par défaut | Où la désactiver |
 |---|---|
-| Alt+Tab ouvre le sélecteur, groupes dans la barre des tâches | Icône > **Sélecteur et Windows…** > **Rendre la main à Windows** |
-| Chaque écran a ses propres Espaces | Icône > **Espaces par écran…** |
-| Coins, bords et gestes | Icône > **Coins, bords et gestes…** |
-| Démarrer avec Windows | Menu de l’icône |
+| Alt+Tab ouvre le sélecteur, groupes dans la barre des tâches | Icône > **Paramètres** > **Sélecteur et Windows** > **Rendre la main à Windows** |
+| Chaque écran a ses propres Espaces | Icône > **Paramètres** > **Espaces** |
+| Coins, bords et gestes | Icône > **Paramètres** > **Coins, bords et gestes** |
+| Démarrer avec Windows | Icône > **Paramètres** > **Général** > **Démarrer avec Windows** |
 
 ## Signaler un problème
 

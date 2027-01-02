@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo aplikace TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -69,7 +69,7 @@ Zkratkou `Ctrl+Alt+G` seskupíte okna pod jednu lištu. Další okno přidáte p
 
 ### Rozdělené zobrazení
 
-Zobrazte dvě až čtyři karty skupiny najednou v řádku nebo sloupci. Velikost upravíte přetažením oddělovačů. Skupina se dál přesouvá jako celek. [Rozdělené zobrazení](../../LAYOUTS.md)
+Zobrazte dvě až osm karet skupiny najednou, vedle sebe, nad sebou nebo v podoknech uvnitř podoken. Velikost upravíte přetažením oddělovačů. Skupina se dál přesouvá jako celek. [Rozdělené zobrazení](../../LAYOUTS.md)
 
 ![Editor a terminál vedle sebe pod společnou lištou](../../images/real-split.png)
 
@@ -149,7 +149,7 @@ Jedna skupina tří oken na jednom počítači, 28. prosince 2026. Dvě měřen�
 | Od kliknutí na kartu po vykreslení na obrazovce, medián | 45,7 / 45,7 ms | 177 / 175 ms |
 | Rozdělené zobrazení při tažení za záhlaví podokna, vzdálenost mezi podokny, 95 % | 22 / 22 px | **14 / 14 px** |
 
-Čísla berte s rezervou. Pocházejí ze starší verze. Verze 0.6.1-alpha.1 se porovnávala [jen s verzí 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB, do vykreslení 47,5 a 48,3 ms). [WindowTabs](https://github.com/leafOfTree/WindowTabs) má funkce, které TabSpace nemá, a do spotřeby paměti se započítává i prostředí .NET. Na jiném počítači se výsledky budou lišit. [Metodika a úplné výsledky](../../BENCHMARKS.md)
+Čísla berte s rezervou. Pocházejí ze starší verze. Verze 0.6.1-alpha.5 se porovnávala [jen s předchozí verzí](../../BENCHMARKS.md#security-and-performance-work-061-alpha5) a na jiných obrazovkách (6,9 MB, do vykreslení 62,1 ms). [WindowTabs](https://github.com/leafOfTree/WindowTabs) má funkce, které TabSpace nemá, a do spotřeby paměti se započítává i prostředí .NET. Na jiném počítači se výsledky budou lišit. [Metodika a úplné výsledky](../../BENCHMARKS.md)
 
 ## Další čtení
 

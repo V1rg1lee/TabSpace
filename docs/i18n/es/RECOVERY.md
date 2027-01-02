@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Recuperación
 
 Para mostrar una pestaña, TabSpace mueve las demás ventanas del grupo justo fuera del área visible de las pantallas. Siguen siendo ventanas normales de sus aplicaciones, que continúan funcionando si TabSpace se detiene. Una ventana que se quede fuera no se verá hasta que vuelva a su sitio. TabSpace se encarga de ello al salir. Si se cierra de forma inesperada, interviene un segundo proceso, el de protección. Si no basta, sigue estos pasos.
@@ -50,10 +50,10 @@ Las líneas dañadas de la configuración o de un archivo de idioma se ignoran y
 
 | Opción desactivada inicialmente | Dónde desactivarla |
 |---|---|
-| Alt+Tab abre el selector de ventanas y la barra de tareas muestra grupos | Icono > **Selector de ventanas y Windows…** > **Restaurar las funciones de Windows** |
-| Espacios propios en cada pantalla | Icono > **Espacios por pantalla…** |
-| Esquinas, bordes y gestos | Icono > **Esquinas, bordes y gestos…** |
-| Iniciar con Windows | Menú del icono |
+| Alt+Tab abre el selector de ventanas y la barra de tareas muestra grupos | Icono > **Configuración** > **Selector de ventanas y Windows** > **Restaurar las funciones de Windows** |
+| Espacios propios en cada pantalla | Icono > **Configuración** > **Espacios** |
+| Esquinas, bordes y gestos | Icono > **Configuración** > **Esquinas, bordes y gestos** |
+| Iniciar con Windows | Icono > **Configuración** > **General** > **Iniciar con Windows** |
 
 ## Comunicar el problema
 

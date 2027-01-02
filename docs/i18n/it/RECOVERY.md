@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Recupero
 
 Per mostrare una scheda, TabSpace sposta le altre finestre del gruppo appena fuori dagli schermi. Restano normali finestre delle rispettive app, che continuano a funzionare anche se TabSpace si ferma. Una finestra rimasta fuori dallo schermo, però, non si vede finché non viene riportata al suo posto. Quando esci da TabSpace, se ne occupa il programma stesso. In caso di arresto anomalo interviene un secondo processo, il processo di sorveglianza. Ecco cosa fare se non basta.
@@ -50,10 +50,10 @@ Una riga danneggiata nelle impostazioni o in un file di lingua viene ignorata e 
 
 | Opzione inizialmente disattivata | Come disattivarla |
 |---|---|
-| Alt+Tab apre il selettore, gruppi sulla barra delle applicazioni | Icona > **Selettore e Windows…** > **Restituisci il controllo a Windows** |
-| Ogni schermo ha i propri spazi | Icona > **Spazi degli schermi…** |
-| Angoli, bordi e gesti | Icona > **Angoli, bordi e gesti…** |
-| Avvia con Windows | Menu dell'icona |
+| Alt+Tab apre il selettore, gruppi sulla barra delle applicazioni | Icona > **Impostazioni** > **Selettore e Windows** > **Restituisci il controllo a Windows** |
+| Ogni schermo ha i propri spazi | Icona > **Impostazioni** > **Spazi** |
+| Angoli, bordi e gesti | Icona > **Impostazioni** > **Angoli, bordi e gesti** |
+| Avvia con Windows | Icona > **Impostazioni** > **Generale** > **Avvia con Windows** |
 
 ## Segnala il problema
 

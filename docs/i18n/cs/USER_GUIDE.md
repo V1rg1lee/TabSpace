@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Uživatelská příručka
 
 Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek doporučujeme [Rychlý start](QUICKSTART.md). Při potížích přejděte na stránku [Obnovení](RECOVERY.md).
@@ -13,6 +13,7 @@ Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek do
 | `Ctrl+Alt+G` | Výběr oken do skupiny (šipky, Space, Enter, Escape)  |
 | `Ctrl+A` | Vybere všechna okna v seznamu, která lze seskupit, včetně těch, která uvidíte až po posunutí seznamu. Výběr jednotlivých oken zrušíte kliknutím nebo klávesou Space. |
 | Poklepejte na prázdné místo na panelu karet | Maximalizuje skupinu nebo obnoví její předchozí velikost |
+| Podržení ukazatele na tlačítku maximalizace na liště | Výběr místa pro celou skupinu z rozložení Windows 11 nebo TabSpace. Podržíte-li předtím `Shift`, zobrazí se ta druhá |
 | Kliknutí na kartu, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Přepnutí karty |
 | Přetažení karty, `Ctrl+Alt+Shift+→` / `←` | Přesun karty po liště |
 | Přetažení karty na **jinou lištu** | Přesun do dané skupiny |
@@ -49,7 +50,7 @@ Co všechno můžete dělat myší, klávesnicí a v nastavení. Na začátek do
 
 Při přetahování se vedle ukazatele zobrazuje malý popisek. Ukazuje, co se stane po uvolnění tlačítka myši. Do té doby se nic nemění.
 
-Během přesouvání skupiny nebo změny její velikosti je na obrazovce jen aktivní okno. Ostatní čekají mimo obrazovky. Po uvolnění tlačítka myši se vrátí pod aktivní okno.
+Během přesouvání skupiny nebo změny její velikosti je na obrazovce jen aktivní okno. Ostatní čekají mimo obrazovky. Má-li skupina jediný stín, což je výchozí stav, čekají tam stále.
 
 ## Pojmy
 
@@ -93,8 +94,8 @@ Mission Control se otevře na obrazovce s ukazatelem. Po zavření už Mission C
 ## Příkazy a zkratky
 
 - Paleta najde příkazy, otevřené karty, skupiny, Prostory a uložené pracovní sady. [Všechny příkazy](../../COMMANDS.md).
-- V nabídce ikony vyberte **Klávesové zkratky…**. Můžete změnit libovolnou zkratku nebo ji přiřadit pracovní sadě, Prostoru či skupině. Na konflikty vás TabSpace upozorní před uložením.
-- V části **Rohy, okraje a gesta…** vyberete, co lze spustit myší a u kterých aplikací se funkce nepoužijí. Zpočátku je vše vypnuté. [Průvodce](../../INPUTS.md).
+- V nabídce ikony vyberte **Nastavení** > **Klávesové zkratky**. Můžete změnit libovolnou zkratku nebo ji přiřadit pracovní sadě, Prostoru či skupině. Na konflikty vás TabSpace upozorní před uložením.
+- V části **Nastavení** > **Rohy, okraje a gesta** vyberete, co lze spustit myší a u kterých aplikací se funkce nepoužijí. Zpočátku je vše vypnuté. [Průvodce](../../INPUTS.md).
 - Když TabSpace běží, můžete z terminálu nebo skriptu použít `.\tabspace-cli.exe tabs next`. [Příkazový řádek](../../CLI.md).
 
 ## Prostory
@@ -122,6 +123,9 @@ Klikněte na ikonu pravým tlačítkem nebo upravte soubor `state\settings.txt`,
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Tlačítko Zavřít* (**Nastavení** > **Skupiny**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Rozložení po najetí na tlačítko Maximalizovat* | `windows` |
+| `folder-drops` | `yes`, `no`: [Pouštět soubory na kartu složky](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: každá karta si zachová vlastní velikost a skupina převezme velikost zobrazené karty; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Klikněte na ikonu pravým tlačítkem nebo upravte soubor `state\settings.txt`,
 | `tab-keys` | Například `Ctrl+Win` spolu s číslicí od 1 do 9 přejde na příslušnou kartu, případně `none` | `none` |
 | `color` | `program.exe blue`, každý program na samostatném řádku | Žádná |
 | `exclude` | Název programu, jehož okna se nikdy neseskupí. Každý program na samostatném řádku. | Žádný |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Nastavení** > **Motivy lišty karet**; **Nastavení** > **Vzhled** > **Vlastní rozložení** | Žádný |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Viz [Integrace](../../INTEGRATION.md#in-the-settings-file) | Vypnuto kromě přepínače |
 | `screen-spaces`… | Viz [Prostory jednotlivých obrazovek](../../SCREEN-SPACES.md#in-the-settings-file) | Vypnuto |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Viz [Ovládání](../../INPUTS.md#in-the-settings-file) | Vypnuto |

@@ -7,7 +7,7 @@ Two editions, with the same two programs inside. Windows 11, 64 bits, without ad
 | File | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | For | most people | a USB stick, a try, a computer where nothing may be installed |
 | Goes in | `%LocalAppData%\Programs\TabSpace`, or a folder you choose | the folder where you extract it |
-| Shortcuts, start with Windows | asked during the installation | the start with Windows is in the menu of TabSpace |
+| Shortcuts, start with Windows | asked during the installation | the start with Windows is in **Settings** > **General** of TabSpace |
 | Settings | in the folder `state` beside the program | the same |
 | Update | run the next installer | replace the files, keep `state` |
 | Remove | **Settings > Apps > Installed apps** | delete the folder |
@@ -26,7 +26,7 @@ It asks for a folder, then for a starting point:
 ![The page of the installer where the starting point is chosen](images/installer.png)
 
 The next page has each option by itself: shortcuts, start with Windows, `Alt+Tab`, taskbar, and the experimental [Spaces of the screens](SCREEN-SPACES.md), off in both. All of them can be
-changed later in the menu of TabSpace. A [Space for full screens](SCREEN-SPACES.md) is not asked here: it needs a list of applications, which you choose in TabSpace.
+changed later in the **Settings** of TabSpace. A [Space for full screens](SCREEN-SPACES.md) is not asked here: it needs a list of applications, which you choose in TabSpace.
 
 It adds no service, no driver and nothing for the other users of the computer, and needs no restart.
 
@@ -47,7 +47,7 @@ Your settings, groups and workspaces stay, unless you ask to delete them: an ins
 
 ## Both on one computer
 
-Only one TabSpace runs at a time, whatever its edition. Starting the second one opens the window of the first.
+Only one TabSpace runs at a time, whatever its edition. Starting the second one opens, in the first, the list of the windows to gather.
 
 The installer leaves a portable copy where it is, with its settings, and refuses to install over it. To take these settings with you: quit TabSpace, then copy the **folder `state`** of the portable copy
 into the folder of the installed one. Turn **Start with Windows** on in the copy that you keep: Windows holds one entry for both.

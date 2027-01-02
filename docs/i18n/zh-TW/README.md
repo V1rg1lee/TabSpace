@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -69,7 +69,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ### 分割檢視
 
-同時顯示群組中的兩到四個分頁，可左右並排或上下排列，拖曳分隔線即可調整大小。整個群組仍可一起移動。[分割檢視](../../LAYOUTS.md)
+同時顯示群組中的兩到八個分頁，可左右並排、上下排列，或在窗格中再分窗格，拖曳分隔線即可調整大小。整個群組仍可一起移動。[分割檢視](../../LAYOUTS.md)
 
 ![編輯器和終端機在同一個分頁列下左右並排](../../images/real-split.png)
 
@@ -149,7 +149,7 @@ Windows 會同時切換所有螢幕的桌面。開啟這個選項後，**可以�
 | 從按一下分頁到畫面更新的時間中位數 | 45.7 / 45.7 ms | 177 / 175 ms |
 | 分割檢視中拖曳窗格標題列時，窗格間距的第 95 百分位數 | 22 / 22 px | **14 / 14 px** |
 
-解讀時請留意，以上是舊版的測量結果。0.6.1-alpha.1 [只與 0.6.0 比較過](../../BENCHMARKS.md#languages-061-alpha1)，占用 7.0 MB 記憶體，畫面更新時間為 47.5 和 48.3 ms。[WindowTabs](https://github.com/leafOfTree/WindowTabs) 有些功能是 TabSpace 沒有的，而且記憶體用量包含 .NET 執行階段。換一部電腦，結果也會不同。[測試方法與完整結果](../../BENCHMARKS.md)
+解讀時請留意，以上是舊版的測量結果。0.6.1-alpha.5 [只與前一版比較過](../../BENCHMARKS.md#security-and-performance-work-061-alpha5)，且使用不同的螢幕，占用 6.9 MB 記憶體，畫面更新時間為 62.1 ms。[WindowTabs](https://github.com/leafOfTree/WindowTabs) 有些功能是 TabSpace 沒有的，而且記憶體用量包含 .NET 執行階段。換一部電腦，結果也會不同。[測試方法與完整結果](../../BENCHMARKS.md)
 
 ## 延伸閱讀
 

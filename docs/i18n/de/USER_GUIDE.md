@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Benutzerhandbuch
 
 Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen. Für den Einstieg gibt es den [Schnellstart](QUICKSTART.md), bei Problemen die [Anleitung zur Wiederherstellung](RECOVERY.md).
@@ -13,6 +13,7 @@ Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen.
 | `Ctrl+Alt+G` | Fenster zum Gruppieren auswählen (Pfeiltasten, Space, Enter, Escape)  |
 | `Ctrl+A` | Im Auswahlfenster alle gruppierbaren Fenster der Liste auswählen, auch außerhalb des sichtbaren Bereichs. Mit einem Klick oder Space einzelne Fenster abwählen. |
 | Auf eine freie Stelle der Tableiste doppelklicken | Gruppe maximieren oder vorherige Größe wiederherstellen |
+| Zeiger auf der Maximieren-Schaltfläche der Leiste ruhen lassen | Platz für die ganze Gruppe wählen, aus den Layouts von Windows 11 oder denen von TabSpace. Halten Sie vorher `Shift` gedrückt, erscheinen die jeweils anderen |
 | Auf einen Tab klicken, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Tab wechseln |
 | Tab ziehen, `Ctrl+Alt+Shift+→` / `←` | Tab innerhalb der Tableiste verschieben |
 | Tab auf **anderer Tableiste** ablegen | Tab in diese Gruppe verschieben |
@@ -49,7 +50,7 @@ Hier erfahren Sie, wie Sie TabSpace mit Maus und Tastatur bedienen und anpassen.
 
 Beim Ziehen folgt dem Mauszeiger eine kleine Karte. Sie zeigt, was beim Loslassen geschieht. Bis dahin bleibt alles unverändert.
 
-Während Sie eine Gruppe verschieben oder ihre Größe ändern, ist nur das aktive Fenster sichtbar. Die übrigen Fenster liegen außerhalb des sichtbaren Bereichs. Sobald Sie die Maustaste loslassen, kehren sie unter das aktive Fenster zurück.
+Während Sie eine Gruppe verschieben oder ihre Größe ändern, ist nur das aktive Fenster sichtbar. Die übrigen Fenster warten außerhalb der Bildschirme. Mit einem einzigen Schatten um die Gruppe, wie anfangs eingestellt, bleiben sie dauerhaft dort.
 
 ## Begriffe
 
@@ -93,8 +94,8 @@ Mission Control öffnet sich auf dem Bildschirm mit dem Mauszeiger. Nach dem Sch
 ## Befehle und Tastenkombinationen
 
 - Die Befehlspalette findet Befehle, offene Tabs, Gruppen, Räume und gespeicherte Arbeitsprofile. [Alle Befehle](../../COMMANDS.md).
-- Unter **Tastenkombinationen…** im Menü des Symbols können Sie jede Kombination ändern oder einem Arbeitsprofil, einem Raum oder einer Gruppe zuweisen. Konflikte sehen Sie vor dem Speichern.
-- Unter **Ecken, Ränder und Gesten…** legen Sie fest, was die Maus auslöst und welche Apps ausgenommen sind. Anfangs ist alles deaktiviert. [Anleitung](../../INPUTS.md).
+- Unter **Einstellungen** > **Tastenkombinationen** im Menü des Symbols können Sie jede Kombination ändern oder einem Arbeitsprofil, einem Raum oder einer Gruppe zuweisen. Konflikte sehen Sie vor dem Speichern.
+- Unter **Einstellungen** > **Ecken, Ränder und Gesten** legen Sie fest, was die Maus auslöst und welche Apps ausgenommen sind. Anfangs ist alles deaktiviert. [Anleitung](../../INPUTS.md).
 - Während TabSpace läuft, können Sie im Terminal oder in einem Skript zum Beispiel `.\tabspace-cli.exe tabs next` ausführen. [Befehlszeile](../../CLI.md).
 
 ## Räume
@@ -122,6 +123,9 @@ Klicken Sie mit der rechten Maustaste auf das Symbol oder bearbeiten Sie `state\
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Schaltfläche „Schließen“* (**Einstellungen** > **Gruppen**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Andocklayouts beim Zeigen auf „Maximieren“* | `windows` |
+| `folder-drops` | `yes`, `no`: [Dateien auf dem Tab eines Ordners ablegen](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: Jeder Tab behält seine eigene Größe, und die Gruppe nimmt die des angezeigten Tabs an; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Klicken Sie mit der rechten Maustaste auf das Symbol oder bearbeiten Sie `state\
 | `tab-keys` | z. B. `Ctrl+Win` (mit Ziffer von 1 bis 9 zum entsprechenden Tab wechseln) oder `none` | `none` |
 | `color` | `program.exe blue`, eine Zeile pro Programm | keiner |
 | `exclude` | Programmname, eine Zeile pro Programm. Diese Programme werden nie gruppiert. | keiner |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Einstellungen** > **Designs für die Tableiste**; **Einstellungen** > **Darstellung** > **Eigene Anordnungen** | keiner |
 | `switcher`, `alt-tab`, `taskbar-groups` … | siehe [Windows-Integration](../../INTEGRATION.md#in-the-settings-file) | außer Fensterwechsler aus |
 | `screen-spaces` … | siehe [Räume pro Bildschirm](../../SCREEN-SPACES.md#in-the-settings-file) | aus |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet` … | siehe [Eingabe](../../INPUTS.md#in-the-settings-file) | aus |
