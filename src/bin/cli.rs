@@ -13,6 +13,7 @@ use tabspace::model::line::{self, Cell, Code, What};
 use tabspace::model::text;
 use tabspace::model::text::Plural;
 use tabspace::platform::ask;
+use tabspace::platform::system;
 use tabspace::platform::window::{Win, wide};
 use tabspace::recovery::isolation;
 use tabspace::{tr, trn};
@@ -128,6 +129,7 @@ fn new_language(code: &str, forms: &str, name: &str) -> (Code, String) {
 }
 
 fn main() {
+    system::trust_windows_only();
     if let Err(why) = isolation::check() {
         eprintln!("{why}");
         process::exit(isolation::REFUSED);

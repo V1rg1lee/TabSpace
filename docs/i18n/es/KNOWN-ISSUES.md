@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
-# Problemas conocidos de la versión 0.6.1-alpha.4
+<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+# Problemas conocidos de la versión 0.6.1-alpha.5
 
 Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (Windows 11, compilación 26300, dos pantallas de 120 y 96 ppp). Recuerda [cómo recuperar las ventanas](RECOVERY.md) y guarda tu trabajo como de costumbre.
 
@@ -20,9 +20,8 @@ Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (W
 | Abrir una aplicación en un grupo desde `+` | En una prueba, la ventana se abrió fuera del grupo. Se desconoce la causa. |
 | Retraso de 0,2 s en la barra de pestañas | Se observó una vez y no ha vuelto a ocurrir. Se desconoce la causa. |
 | Cambio rápido de tamaño en la vista dividida con cuatro paneles o más | El fondo se ve un instante junto a los separadores (en el 13 % de las imágenes con cuatro paneles, en el 32 % con ocho). Las aplicaciones que tardan en dibujar su contenido muestran zonas vacías. |
-| Archivos soltados en la pestaña de una carpeta (aún sin publicar) | Probado solo con el Explorador de archivos de un ordenador. Si no se encuentra ninguna carpeta, no ocurre nada y los archivos se quedan donde están. |
-| Paneles dentro de paneles, pilas, condiciones de las reglas, gestos de varios movimientos (aún sin publicar) | Probado solo con ventanas de prueba, en una única pantalla. |
-| Aplicación ocupada que se minimiza cerca de una décima de segundo después de hacer clic en su pestaña | De vez en cuando, TabSpace la vuelve a mostrar una vez. Minimízala de nuevo. Corregido en el código fuente, aún sin publicar: desde entonces, 15 pruebas superadas de 15 (`minimize-unannounced`). |
+| Archivos soltados en la pestaña de una carpeta | Probado solo con el Explorador de archivos de un ordenador. Si no se encuentra ninguna carpeta, no ocurre nada y los archivos se quedan donde están. |
+| Paneles dentro de paneles, pilas, condiciones de las reglas, gestos de varios movimientos | Probado solo con ventanas de prueba, en una única pantalla. |
 | Juegos a pantalla completa | Quedan al margen. No se han probado juegos con sistemas antitrampas. |
 | Navegador a pantalla completa con un Espacio propio | No se ha probado con Chrome, Edge ni Firefox. Sí con un vídeo en VS Code. |
 | Narrador y otros lectores de pantalla | La barra de pestañas se lee como un único texto. En Mission Control solo se lee el elemento seleccionado. |

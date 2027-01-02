@@ -2,92 +2,37 @@
 
 use crate::model::app_id::{App, AppId, FOLDERS, expand, is_place, is_program, shorten};
 use crate::model::look::Marks;
+use crate::platform::com::{Apartment, Com, Raw};
+use crate::platform::property::{Key, Store};
 use crate::platform::taskbar;
 use crate::platform::window::{Handle, Win, open_process, process_path, wide};
 use crate::recovery::dressed::OURS;
 use crate::recovery::isolation;
-use std::ffi::c_void;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::{env, fmt, io, ptr, slice};
+use std::{env, fmt, io, ptr};
 use windows_sys::Win32::Storage::Packaging::Appx::GetApplicationUserModelId;
-use windows_sys::Win32::System::Com::{
-    CLSCTX_LOCAL_SERVER, COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, CoTaskMemFree, CoUninitialize,
-};
+use windows_sys::Win32::System::Com::CLSCTX_LOCAL_SERVER;
 use windows_sys::Win32::System::Registry::{
     HKEY, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, RRF_RT_REG_EXPAND_SZ, RRF_RT_REG_SZ, RegGetValueW,
 };
 use windows_sys::Win32::UI::Shell::ApplicationActivationManager;
-use windows_sys::Win32::UI::Shell::PropertiesSystem::SHGetPropertyStoreForWindow;
 use windows_sys::core::GUID;
 
-pub(super) type Raw = *mut c_void;
-
-pub(super) const STORE_IID: GUID = GUID::from_u128(0x886d8eeb_8cf2_4446_8d02_cdba1dbdcf99);
 const ACTIVATION_IID: GUID = GUID::from_u128(0x2e941141_7f97_4756_ba1d_9decde894a3d);
 /// `CreateProcess` refuses a program that asks for administrator rights.
 const NEEDS_ELEVATION: i32 = 740;
 
-/// PROPERTYKEY.
-#[repr(C)]
-pub(super) struct Key {
-    pub set: GUID,
-    pub id: u32,
-}
-
-/// PROPVARIANT, of which only texts and switches are read. `text` holds the value of the others.
-#[repr(C)]
-pub(super) struct Value {
-    pub kind: u16,
-    reserved: [u16; 3],
-    pub text: *mut u16,
-    more: usize,
-}
-
-impl Value {
-    pub const fn empty() -> Self {
-        Self { kind: 0, reserved: [0; 3], text: ptr::null_mut(), more: 0 }
-    }
-}
-
 const MODEL_KEY: Key = Key { set: GUID::from_u128(0x9f4c2855_9f79_4b39_a8d0_e1d42de1d5f3), id: 5 };
-pub(super) const VT_LPWSTR: u16 = 31;
-
-/// Method `i` of a COM object.
-///
-/// # Safety
-/// `object` is alive, and `F` is the exact signature of its method at index `i`.
-pub(super) unsafe fn method<F: Copy>(object: Raw, i: usize) -> F {
-    // SAFETY: a COM object starts with a pointer to its method table; the caller guarantees the rest.
-    unsafe { (*object.cast::<*const *const c_void>()).add(i).cast::<F>().read() }
-}
 
 /// Identifier that the application gave to this window, for the buttons of the taskbar.
 fn model_of_window(w: Win) -> Option<String> {
-    type GetValue = unsafe extern "system" fn(Raw, *const Key, *mut Value) -> i32;
-    type Release = unsafe extern "system" fn(Raw) -> u32;
-    let mut store: Raw = ptr::null_mut();
-    let mut v = Value::empty();
-    // SAFETY: IPropertyStore: Release at index 2, GetValue at index 5. The text belongs to us and is freed once, after
-    // having been read up to its zero.
-    unsafe {
-        if SHGetPropertyStoreForWindow(w.hwnd(), &STORE_IID, &mut store) < 0 || store.is_null() {
-            return None;
-        }
-        let hr = method::<GetValue>(store, 5)(store, &MODEL_KEY, &mut v);
-        method::<Release>(store, 2)(store);
-        if hr < 0 || v.kind != VT_LPWSTR || v.text.is_null() {
-            return None;
-        }
-        let n = (0..1000).take_while(|&i| *v.text.add(i) != 0).count();
-        let text = String::from_utf16_lossy(slice::from_raw_parts(v.text, n));
-        CoTaskMemFree(v.text.cast());
-        if text.starts_with(OURS) {
-            // The one of its group: the application is still itself.
-            return taskbar::original_model(w);
-        }
-        Some(text).filter(|t| !t.is_empty())
+    let text = String::from_utf16_lossy(Store::of(w)?.get(&MODEL_KEY)?.text(1000)?);
+    if text.starts_with(OURS) {
+        // The one of its group: the application is still itself.
+        return taskbar::original_model(w);
     }
+    Some(text).filter(|t| !t.is_empty())
 }
 
 /// Identifier of the package of a process, for applications of the Store.
@@ -216,31 +161,16 @@ pub fn start(how: &Start) -> Result<(), Failure> {
 
 fn activate(id: &str) -> bool {
     type Activate = unsafe extern "system" fn(Raw, *const u16, *const u16, i32, *mut u32) -> i32;
-    type Release = unsafe extern "system" fn(Raw) -> u32;
     /// AO_NOERRORUI: we tell the user ourselves.
     const QUIET: i32 = 2;
-    let (id, mut pid, mut manager) = (wide(id), 0, ptr::null_mut());
-    // SAFETY: COM is opened and closed on this thread. IApplicationActivationManager: Release at index 2,
-    // ActivateApplication at index 3; the identifier lives during the call, and there is no argument.
-    unsafe {
-        let opened = CoInitializeEx(ptr::null(), COINIT_APARTMENTTHREADED as u32) >= 0;
-        let hr = CoCreateInstance(
-            &ApplicationActivationManager,
-            ptr::null_mut(),
-            CLSCTX_LOCAL_SERVER,
-            &ACTIVATION_IID,
-            &mut manager,
-        );
-        let done = hr >= 0 && !manager.is_null() && {
-            let hr = method::<Activate>(manager, 3)(manager, id.as_ptr(), ptr::null(), QUIET, &mut pid);
-            method::<Release>(manager, 2)(manager);
-            hr >= 0
-        };
-        if opened {
-            CoUninitialize();
-        }
-        done
-    }
+    let (id, mut pid) = (wide(id), 0);
+    let _com = Apartment::enter();
+    let Some(manager) = Com::create(&ApplicationActivationManager, CLSCTX_LOCAL_SERVER, &ACTIVATION_IID) else {
+        return false;
+    };
+    // SAFETY: ActivateApplication is at index 3 of IApplicationActivationManager; the identifier lives during the call, and
+    // there is no argument.
+    unsafe { manager.slot::<Activate>(3)(manager.raw(), id.as_ptr(), ptr::null(), QUIET, &mut pid) >= 0 }
 }
 
 #[cfg(test)]

@@ -1,0 +1,368 @@
+Bench outputs of 2 January 2027. "mix": TabSpace of e058dc5; "run": TabSpace of this work. Same bench.
+The second pass of mission-measure with "run" is left out: something was compiled meanwhile.
+
+--- series 1
+== groups-lasting mix
+    120 groups: drawing 44 -> 44, windows 9 -> 9, handles 296 -> 296, threads 11 -> 11
+    private memory 5.50 -> 5.54 -> 5.57 MB, processor 45.8 then 62.8 ms a time
+OK    groups-lasting (33.6 s)
+== groups-lasting run
+    120 groups: drawing 44 -> 44, windows 9 -> 9, handles 297 -> 299, threads 11 -> 11
+    private memory 5.50 -> 5.55 -> 5.71 MB, processor 50.0 then 47.1 ms a time
+OK    groups-lasting (35.8 s)
+== groups-lasting mix
+    120 groups: drawing 44 -> 44, windows 9 -> 9, handles 297 -> 299, threads 11 -> 11
+    private memory 5.54 -> 5.61 -> 5.63 MB, processor 48.2 then 46.4 ms a time
+OK    groups-lasting (32.8 s)
+== groups-lasting run
+    120 groups: drawing 44 -> 44, windows 9 -> 9, handles 297 -> 297, threads 11 -> 11
+    private memory 5.64 -> 5.70 -> 5.74 MB, processor 47.7 then 41.9 ms a time
+OK    groups-lasting (35.7 s)
+== tabs-measure mix
+    without group: 2.3 MB
+    3 windows: grouped in 94 ms; click to window median 15.5 ms, 95 % 18.9 ms, max 19.7 ms (n=24); 7.2 ms of processor; half pinned 31 ms; bar on the left 146 ms; dissolved in 42 ms; 5.5 MB private, 23.0 MB working set; at rest 0.00 ms per second
+    10 windows: grouped in 80 ms; click to window median 18.5 ms, 95 % 22.1 ms, max 24.5 ms (n=24); 7.2 ms of processor; half pinned 31 ms; bar on the left 168 ms; half to a new group 168 ms; and back 32 ms; dissolved in 38 ms; 5.6 MB private, 23.3 MB working set; at rest 0.00 ms per second
+    25 windows: grouped in 161 ms; click to window median 17.7 ms, 95 % 25.3 ms, max 25.7 ms (n=24); 10.4 ms of processor; half pinned 31 ms; bar on the left 191 ms; half to a new group 184 ms; and back 45 ms; dissolved in 35 ms; 6.3 MB private, 24.1 MB working set; at rest 0.00 ms per second
+    50 windows: grouped in 295 ms; click to window median 17.7 ms, 95 % 23.4 ms, max 24.3 ms (n=24); 11.7 ms of processor; half pinned 45 ms; bar on the left 249 ms; half to a new group 233 ms; and back 75 ms; dissolved in 35 ms; 6.6 MB private, 24.5 MB working set; at rest 0.00 ms per second
+OK    tabs-measure (44.4 s)
+== tabs-measure run
+    without group: 2.3 MB
+    3 windows: grouped in 82 ms; click to window median 15.4 ms, 95 % 21.9 ms, max 35.5 ms (n=24); 9.8 ms of processor; half pinned 30 ms; bar on the left 147 ms; dissolved in 39 ms; 5.4 MB private, 23.0 MB working set; at rest 0.00 ms per second
+    10 windows: grouped in 77 ms; click to window median 18.7 ms, 95 % 22.2 ms, max 24.9 ms (n=24); 9.8 ms of processor; half pinned 29 ms; bar on the left 182 ms; half to a new group 187 ms; and back 32 ms; dissolved in 20 ms; 5.6 MB private, 23.3 MB working set; at rest 0.00 ms per second
+    25 windows: grouped in 137 ms; click to window median 17.8 ms, 95 % 24.4 ms, max 26.1 ms (n=24); 9.8 ms of processor; half pinned 33 ms; bar on the left 191 ms; half to a new group 191 ms; and back 49 ms; dissolved in 18 ms; 6.3 MB private, 24.1 MB working set; at rest 0.00 ms per second
+    50 windows: grouped in 232 ms; click to window median 17.1 ms, 95 % 22.6 ms, max 26.4 ms (n=24); 9.8 ms of processor; half pinned 36 ms; bar on the left 239 ms; half to a new group 243 ms; and back 72 ms; dissolved in 41 ms; 6.7 MB private, 24.6 MB working set; at rest 0.00 ms per second
+OK    tabs-measure (43.9 s)
+== tabs-measure mix
+    without group: 2.3 MB
+    3 windows: grouped in 95 ms; click to window median 15.9 ms, 95 % 19.0 ms, max 23.9 ms (n=24); 6.5 ms of processor; half pinned 29 ms; bar on the left 158 ms; dissolved in 43 ms; 5.5 MB private, 23.0 MB working set; at rest 0.00 ms per second
+    10 windows: grouped in 78 ms; click to window median 19.0 ms, 95 % 22.7 ms, max 23.9 ms (n=24); 7.8 ms of processor; half pinned 31 ms; bar on the left 167 ms; half to a new group 184 ms; and back 30 ms; dissolved in 39 ms; 5.6 MB private, 23.3 MB working set; at rest 0.00 ms per second
+    25 windows: grouped in 173 ms; click to window median 18.8 ms, 95 % 23.4 ms, max 29.4 ms (n=24); 15.0 ms of processor; half pinned 31 ms; bar on the left 191 ms; half to a new group 180 ms; and back 44 ms; dissolved in 19 ms; 6.3 MB private, 24.0 MB working set; at rest 0.00 ms per second
+    50 windows: grouped in 281 ms; click to window median 16.8 ms, 95 % 25.1 ms, max 25.4 ms (n=24); 11.1 ms of processor; half pinned 38 ms; bar on the left 293 ms; half to a new group 242 ms; and back 98 ms; dissolved in 40 ms; 6.8 MB private, 24.5 MB working set; at rest 0.00 ms per second
+OK    tabs-measure (44.4 s)
+== tabs-measure run
+    without group: 2.3 MB
+    3 windows: grouped in 84 ms; click to window median 16.3 ms, 95 % 19.0 ms, max 24.3 ms (n=24); 7.2 ms of processor; half pinned 30 ms; bar on the left 140 ms; dissolved in 38 ms; 5.4 MB private, 22.9 MB working set; at rest 0.00 ms per second
+    10 windows: grouped in 75 ms; click to window median 20.2 ms, 95 % 23.7 ms, max 25.1 ms (n=24); 7.8 ms of processor; half pinned 30 ms; bar on the left 166 ms; half to a new group 166 ms; and back 31 ms; dissolved in 44 ms; 5.6 MB private, 23.3 MB working set; at rest 0.00 ms per second
+    25 windows: grouped in 147 ms; click to window median 17.5 ms, 95 % 22.6 ms, max 24.3 ms (n=24); 13.0 ms of processor; half pinned 30 ms; bar on the left 196 ms; half to a new group 183 ms; and back 51 ms; dissolved in 20 ms; 6.2 MB private, 24.0 MB working set; at rest 0.00 ms per second
+    50 windows: grouped in 231 ms; click to window median 18.2 ms, 95 % 23.5 ms, max 25.0 ms (n=24); 13.0 ms of processor; half pinned 31 ms; bar on the left 235 ms; half to a new group 238 ms; and back 76 ms; dissolved in 21 ms; 6.7 MB private, 24.6 MB working set; at rest 0.00 ms per second
+OK    tabs-measure (44.0 s)
+== compare1 mix
+    startup: 120 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 7.0 MB, working set 31.9 MB, processor 0 ms in 15 s
+    click to active window: median 10.3 ms, 95 % 12.1 ms, max 19.4 ms (n=60)
+    click to displayed pixels: median 62.3 ms, 95 % 65.8 ms, max 81.3 ms (n=60)
+    100 switches in 6.6 s: processor 578 ms, or 5.8 ms per switch
+      (internal: stats events=1438 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=2448 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 7.2 ms, 95 % 7.9 ms, max 40.7 ms (n=80)
+    move, delay of the bar behind the window: median 0.9 ms, 95 % 2.2 ms, max 3.4 ms (n=80)
+    the other tabs take the new size only when activated
+OK    compare (50.3 s)
+== compare1 run
+    startup: 105 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 6.9 MB, working set 32.0 MB, processor 0 ms in 15 s
+    click to active window: median 10.5 ms, 95 % 11.7 ms, max 22.5 ms (n=60)
+    click to displayed pixels: median 62.1 ms, 95 % 71.1 ms, max 91.0 ms (n=60)
+    100 switches in 6.7 s: processor 562 ms, or 5.6 ms per switch
+      (internal: stats events=1443 renders=445 hooks=3 spaces_ok=true awaited=0 -> stats events=2454 renders=845 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 7.3 ms, 95 % 7.9 ms, max 42.3 ms (n=80)
+    move, delay of the bar behind the window: median 1.0 ms, 95 % 3.0 ms, max 3.7 ms (n=80)
+    the other tabs take the new size only when activated
+OK    compare (50.3 s)
+== compare1 mix
+    startup: 94 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 7.0 MB, working set 31.9 MB, processor 0 ms in 15 s
+    click to active window: median 10.4 ms, 95 % 11.9 ms, max 18.7 ms (n=60)
+    click to displayed pixels: median 62.2 ms, 95 % 64.7 ms, max 83.0 ms (n=60)
+    100 switches in 6.6 s: processor 578 ms, or 5.8 ms per switch
+      (internal: stats events=1437 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=2447 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 7.2 ms, 95 % 7.8 ms, max 24.3 ms (n=80)
+    move, delay of the bar behind the window: median 1.1 ms, 95 % 2.9 ms, max 3.2 ms (n=80)
+    the other tabs take the new size only when activated
+OK    compare (50.1 s)
+== compare1 run
+    startup: 113 ms until the bars of 1 group(s) of 3 windows
+    idle: private memory 6.9 MB, working set 31.9 MB, processor 0 ms in 15 s
+    click to active window: median 10.4 ms, 95 % 13.4 ms, max 20.5 ms (n=60)
+    click to displayed pixels: median 62.1 ms, 95 % 80.5 ms, max 83.0 ms (n=60)
+    100 switches in 6.6 s: processor 688 ms, or 6.9 ms per switch
+      (internal: stats events=1421 renders=444 hooks=3 spaces_ok=true awaited=0 -> stats events=2431 renders=844 hooks=3 spaces_ok=true awaited=0)
+    move, window: median 7.1 ms, 95 % 7.9 ms, max 42.0 ms (n=80)
+    move, delay of the bar behind the window: median 1.2 ms, 95 % 2.7 ms, max 3.4 ms (n=80)
+    the other tabs take the new size only when activated
+OK    compare (50.2 s)
+== compare4 mix
+    startup: 166 ms until the bars of 4 group(s) of 3 windows
+    idle: private memory 7.6 MB, working set 33.2 MB, processor 0 ms in 15 s
+OK    compare (25.3 s)
+== compare4 run
+    startup: 176 ms until the bars of 4 group(s) of 3 windows
+    idle: private memory 7.7 MB, working set 33.4 MB, processor 0 ms in 15 s
+OK    compare (25.3 s)
+== compare4 mix
+    startup: 183 ms until the bars of 4 group(s) of 3 windows
+    idle: private memory 7.6 MB, working set 33.3 MB, processor 0 ms in 15 s
+OK    compare (25.3 s)
+== compare4 run
+    startup: 165 ms until the bars of 4 group(s) of 3 windows
+    idle: private memory 7.6 MB, working set 33.3 MB, processor 0 ms in 15 s
+OK    compare (25.2 s)
+
+--- series 2
+== latency mix
+    click to active window: median 8.0 ms, 95 % 14.7 ms, max 19.5 ms
+    resize: bar up to date in 8.4 ms on average over 100 steps, largest gap between hidden windows 0 px
+OK    latency (8.7 s)
+== latency run
+    click to active window: median 8.0 ms, 95 % 13.5 ms, max 18.1 ms
+    resize: bar up to date in 8.1 ms on average over 100 steps, largest gap between hidden windows 0 px
+OK    latency (8.6 s)
+== latency mix
+    click to active window: median 7.9 ms, 95 % 14.2 ms, max 24.3 ms
+    resize: bar up to date in 8.0 ms on average over 100 steps, largest gap between hidden windows 0 px
+OK    latency (8.6 s)
+== latency run
+    click to active window: median 7.9 ms, 95 % 12.1 ms, max 16.3 ms
+    resize: bar up to date in 8.4 ms on average over 100 steps, largest gap between hidden windows 0 px
+OK    latency (8.6 s)
+== startup mix
+OK    startup (0.3 s)
+== startup run
+OK    startup (0.3 s)
+== startup mix
+OK    startup (0.3 s)
+== startup run
+OK    startup (0.3 s)
+== workspace-measure mix
+    0 rules: 2.2 MB, 0 ms of processor in 6 s at rest, 0.0 ms for each new window
+    20 rules: 2.3 MB, 0 ms of processor in 6 s at rest, 2.6 ms for each new window
+    saving 20 windows: 96 ms, seen from another program
+    20 windows in 5 groups put back in [336, 330, 354] ms; 188 ms of processor each time; memory 6.2 -> 6.6 MB
+    manager opened 20 times: 6 ms of processor each time; memory 6.8 -> 6.2 MB; then 0 ms in 6 s
+OK    workspace-measure (35.0 s)
+== workspace-measure run
+    0 rules: 2.3 MB, 0 ms of processor in 6 s at rest, 0.0 ms for each new window
+    20 rules: 2.3 MB, 0 ms of processor in 6 s at rest, 2.6 ms for each new window
+    saving 20 windows: 97 ms, seen from another program
+    20 windows in 5 groups put back in [313, 370, 327] ms; 172 ms of processor each time; memory 6.2 -> 6.5 MB
+    manager opened 20 times: 14 ms of processor each time; memory 6.7 -> 6.0 MB; then 0 ms in 6 s
+OK    workspace-measure (34.9 s)
+== workspace-measure mix
+    0 rules: 2.3 MB, 0 ms of processor in 6 s at rest, 0.0 ms for each new window
+    20 rules: 2.3 MB, 0 ms of processor in 6 s at rest, 1.3 ms for each new window
+    saving 20 windows: 97 ms, seen from another program
+    20 windows in 5 groups put back in [339, 317, 350] ms; 193 ms of processor each time; memory 6.3 -> 6.7 MB
+    manager opened 20 times: 9 ms of processor each time; memory 6.9 -> 6.4 MB; then 0 ms in 6 s
+OK    workspace-measure (34.8 s)
+== workspace-measure run
+    0 rules: 2.3 MB, 0 ms of processor in 6 s at rest, 0.0 ms for each new window
+    20 rules: 2.3 MB, 0 ms of processor in 6 s at rest, 1.3 ms for each new window
+    saving 20 windows: 96 ms, seen from another program
+    20 windows in 5 groups put back in [328, 341, 337] ms; 198 ms of processor each time; memory 6.3 -> 6.7 MB
+    manager opened 20 times: 10 ms of processor each time; memory 6.9 -> 6.4 MB; then 0 ms in 6 s
+OK    workspace-measure (34.8 s)
+== movement3 mix
+FAIL  movement (6.9 s) the screen stays black
+== movement3 run
+FAIL  movement (6.9 s) the screen stays black
+== movement3 mix
+FAIL  movement (6.9 s) the screen stays black
+== movement3 run
+FAIL  movement (6.9 s) the screen stays black
+== movement8 mix
+FAIL  movement (7.5 s) the screen stays black
+== movement8 run
+FAIL  movement (7.5 s) the screen stays black
+== movement8 mix
+FAIL  movement (7.6 s) the screen stays black
+== movement8 run
+FAIL  movement (7.7 s) the screen stays black
+== resize mix
+    cursor to right edge (ms): median 20.6, p95 24.4, p99 36.1, max 38.1
+    cursor to right edge (px): median 38.0, p95 58.0, p99 74.0, max 86.0
+    window not drawn yet (px): median 1.0, p95 42.0, p99 46.0, max 47.0; 43 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 0.0, p95 0.0, p99 0.0, max 55.0; 1 % of frames
+    frame time (ms): median 16.6, p95 18.0, p99 23.3, max 25.3; 232 sizes shown in 240 frames
+    active application answers in (ms): median 0.2, p95 2.4, p99 2.7, max 3.1
+    processor: product 14.0 %; aligned: false, 2506 ms after release
+FAIL  resize (10.8 s) windows not aligned: [Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 1144, r: 1380, b: 1744 }), Some(Rect { l: 480, t: 1144, r: 1380, b: 1744 })]
+== resize run
+    cursor to right edge (ms): median 20.7, p95 24.2, p99 27.6, max 35.0
+    cursor to right edge (px): median 38.0, p95 56.0, p99 64.0, max 71.0
+    window not drawn yet (px): median 1.0, p95 42.0, p99 46.0, max 52.0; 43 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 0.0, p95 0.0, p99 0.0, max 38.0; 1 % of frames
+    frame time (ms): median 16.6, p95 17.7, p99 22.2, max 24.6; 233 sizes shown in 239 frames
+    active application answers in (ms): median 0.2, p95 2.5, p99 3.2, max 3.6
+    processor: product 13.2 %; aligned: false, 2503 ms after release
+FAIL  resize (10.8 s) windows not aligned: [Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 1144, r: 1380, b: 1744 }), Some(Rect { l: 480, t: 1144, r: 1380, b: 1744 })]
+== resize mix
+    cursor to right edge (ms): median 20.9, p95 24.4, p99 28.9, max 37.3
+    cursor to right edge (px): median 38.0, p95 56.0, p99 64.0, max 85.0
+    window not drawn yet (px): median 1.0, p95 42.0, p99 45.0, max 45.0; 43 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 0.0, p95 0.0, p99 3.0, max 41.0; 1 % of frames
+    frame time (ms): median 16.6, p95 17.6, p99 22.2, max 24.9; 232 sizes shown in 239 frames
+    active application answers in (ms): median 0.2, p95 2.3, p99 2.7, max 4.1
+    processor: product 13.5 %; aligned: false, 2501 ms after release
+FAIL  resize (10.7 s) windows not aligned: [Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 1144, r: 1380, b: 1744 }), Some(Rect { l: 480, t: 1144, r: 1380, b: 1744 })]
+== resize run
+    cursor to right edge (ms): median 20.7, p95 24.2, p99 27.4, max 36.5
+    cursor to right edge (px): median 39.0, p95 56.0, p99 64.0, max 68.0
+    window not drawn yet (px): median 1.0, p95 42.0, p99 45.0, max 46.0; 43 % of frames
+    black in the window (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 0.0, p95 0.0, p99 0.0, max 23.0; 0 % of frames
+    frame time (ms): median 16.5, p95 17.8, p99 21.5, max 24.6; 233 sizes shown in 239 frames
+    active application answers in (ms): median 0.2, p95 2.3, p99 2.8, max 3.3
+    processor: product 17.4 %; aligned: false, 2500 ms after release
+FAIL  resize (10.8 s) windows not aligned: [Some(Rect { l: 480, t: 230, r: 1380, b: 830 }), Some(Rect { l: 480, t: 1144, r: 1380, b: 1744 }), Some(Rect { l: 480, t: 1144, r: 1380, b: 1744 })]
+== mission-measure mix
+    10 windows, 2 Spaces, 6 images on screen
+      from the key: seen between 53 and 90 ms, opaque between 170 and 186 ms, image in the first card between 0 and 53 ms
+      inside TabSpace, keyboard included: median 37.8 ms, 95 % 42.5 ms, max 55.1 ms (n=11)
+      from a letter to the results: between 18 and 31 ms
+      40 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.0 MB closed, 14.4 MB open
+FAIL  mission-measure (23.8 s) test window not in front
+== mission-measure run
+FAIL  mission-measure (4.6 s) test window not in front
+== mission-measure mix
+FAIL  mission-measure (4.6 s) test window not in front
+== mission-measure run
+FAIL  mission-measure (4.6 s) test window not in front
+
+--- series 3
+== resize mix
+    cursor to right edge (ms): median 21.2, p95 26.1, p99 37.0, max 42.5
+    cursor to right edge (px): median 39.0, p95 62.0, p99 74.0, max 90.0
+    window not drawn yet (px): median 1.0, p95 43.0, p99 58.0, max 91.0; 45 % of frames
+    black in the window (%): median 0.0, p95 0.1, p99 0.1, max 0.1; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 0.0, p95 0.0, p99 0.0, max 45.0; 0 % of frames
+    frame time (ms): median 16.6, p95 19.4, p99 27.0, max 50.6; 231 sizes shown in 238 frames
+    active application answers in (ms): median 0.1, p95 2.4, p99 3.2, max 3.3
+    processor: product 11.2 %; aligned: true, 0 ms after release
+OK    resize (8.3 s)
+== resize run
+    cursor to right edge (ms): median 21.2, p95 26.0, p99 28.0, max 35.9
+    cursor to right edge (px): median 40.0, p95 60.0, p99 69.0, max 80.0
+    window not drawn yet (px): median 1.0, p95 43.0, p99 46.0, max 47.0; 43 % of frames
+    black in the window (%): median 0.0, p95 0.1, p99 0.1, max 0.1; 0 % of frames
+    black in the bar (%): median 0.0, p95 0.0, p99 0.0, max 0.0; 0 % of frames
+    bar edge off the window edge (px): median 0.0, p95 0.0, p99 0.0, max 39.0; 0 % of frames
+    frame time (ms): median 16.6, p95 19.3, p99 21.4, max 23.4; 233 sizes shown in 240 frames
+    active application answers in (ms): median 0.1, p95 3.0, p99 5.1, max 5.6
+    processor: product 13.6 %; aligned: true, 0 ms after release
+OK    resize (8.2 s)
+== mission-measure mix
+FAIL  mission-measure (4.6 s) test window not in front
+== mission-measure run
+FAIL  mission-measure (4.6 s) test window not in front
+
+--- series 4
+== titles-cost mix
+    bar shown: 120 titles, 120 drawings, 4.69 ms of processor for each title
+    bar hidden: 120 titles, 120 drawings, 5.21 ms of processor for each title
+FAIL  titles-cost (11.1 s) 120 drawings that nobody could see
+== titles-cost run
+    bar shown: 120 titles, 120 drawings, 1.56 ms of processor for each title
+    bar hidden: 120 titles, 0 drawings, 0.13 ms of processor for each title
+OK    titles-cost (11.1 s)
+== titles-cost mix
+    bar shown: 120 titles, 120 drawings, 4.69 ms of processor for each title
+    bar hidden: 120 titles, 120 drawings, 3.26 ms of processor for each title
+FAIL  titles-cost (11.1 s) 120 drawings that nobody could see
+== titles-cost run
+    bar shown: 120 titles, 120 drawings, 8.46 ms of processor for each title
+    bar hidden: 120 titles, 0 drawings, 0.39 ms of processor for each title
+OK    titles-cost (11.2 s)
+== titles-cost mix
+    bar shown: 120 titles, 120 drawings, 0.78 ms of processor for each title
+    bar hidden: 120 titles, 120 drawings, 0.78 ms of processor for each title
+FAIL  titles-cost (11.1 s) 120 drawings that nobody could see
+== titles-cost run
+    bar shown: 120 titles, 120 drawings, 1.82 ms of processor for each title
+    bar hidden: 120 titles, 0 drawings, 0.78 ms of processor for each title
+OK    titles-cost (11.2 s)
+
+--- series 5
+== titles-cost mix
+    bar shown: 120 titles, 120 drawings, 6.64 million cycles for each title
+    bar hidden: 120 titles, 120 drawings, 6.62 million cycles for each title
+FAIL  titles-cost (11.1 s) 120 drawings that nobody could see
+== titles-cost run
+    bar shown: 120 titles, 120 drawings, 6.61 million cycles for each title
+    bar hidden: 120 titles, 0 drawings, 0.69 million cycles for each title
+OK    titles-cost (11.1 s)
+== titles-cost mix
+    bar shown: 120 titles, 120 drawings, 6.53 million cycles for each title
+    bar hidden: 120 titles, 120 drawings, 6.74 million cycles for each title
+FAIL  titles-cost (11.1 s) 120 drawings that nobody could see
+== titles-cost run
+    bar shown: 120 titles, 120 drawings, 6.68 million cycles for each title
+    bar hidden: 120 titles, 0 drawings, 0.81 million cycles for each title
+OK    titles-cost (11.2 s)
+== mission-measure mix
+    10 windows, 2 Spaces, 6 images on screen
+      from the key: seen between 54 and 91 ms, opaque between 169 and 200 ms, image in the first card between 0 and 54 ms
+      inside TabSpace, keyboard included: median 36.5 ms, 95 % 45.9 ms, max 55.4 ms (n=11)
+      from a letter to the results: between 0 and 26 ms
+      55 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.0 MB closed, 14.4 MB open
+    25 windows, 3 Spaces, 10 images on screen
+      from the key: seen between 100 and 126 ms, opaque between 168 and 201 ms, image in the first card between 152 and 168 ms
+      inside TabSpace, keyboard included: median 48.8 ms, 95 % 51.4 ms, max 58.5 ms (n=11)
+      from a letter to the results: between 25 and 29 ms
+      71 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.7 MB closed, 15.2 MB open
+    50 windows, 5 Spaces, 10 images on screen
+      from the key: seen between 47 and 114 ms, opaque between 168 and 199 ms, image in the first card between 127 and 159 ms
+      inside TabSpace, keyboard included: median 52.3 ms, 95 % 62.8 ms, max 63.4 ms (n=11)
+      from a letter to the results: between 22 and 28 ms
+      115 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 8.0 MB closed, 16.5 MB open
+OK    mission-measure (58.7 s)
+== mission-measure run
+    10 windows, 2 Spaces, 6 images on screen
+      from the key: seen between 53 and 76 ms, opaque between 171 and 184 ms, image in the first card between 0 and 53 ms
+      inside TabSpace, keyboard included: median 38.2 ms, 95 % 45.5 ms, max 54.8 ms (n=11)
+      from a letter to the results: between 0 and 12 ms
+      54 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.0 MB closed, 14.5 MB open
+    25 windows, 3 Spaces, 10 images on screen
+      from the key: seen between 74 and 91 ms, opaque between 201 and 218 ms, image in the first card between 125 and 142 ms
+      inside TabSpace, keyboard included: median 47.6 ms, 95 % 74.8 ms, max 92.2 ms (n=11)
+      from a letter to the results: between 17 and 35 ms
+      82 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.7 MB closed, 15.2 MB open
+    50 windows, 5 Spaces, 10 images on screen
+      from the key: seen between 94 and 109 ms, opaque between 202 and 217 ms, image in the first card between 168 and 202 ms
+      inside TabSpace, keyboard included: median 59.0 ms, 95 % 66.3 ms, max 97.3 ms (n=11)
+      from a letter to the results: between 0 and 18 ms
+      109 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 7.9 MB closed, 16.4 MB open
+OK    mission-measure (58.7 s)
+== mission-measure mix
+    10 windows, 2 Spaces, 6 images on screen
+      from the key: seen between 56 and 90 ms, opaque between 168 and 201 ms, image in the first card between 0 and 56 ms
+      inside TabSpace, keyboard included: median 38.8 ms, 95 % 45.8 ms, max 54.3 ms (n=11)
+      from a letter to the results: between 23 and 34 ms
+      50 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.0 MB closed, 14.5 MB open
+    25 windows, 3 Spaces, 10 images on screen
+      from the key: seen between 52 and 92 ms, opaque between 168 and 202 ms, image in the first card between 126 and 159 ms
+      inside TabSpace, keyboard included: median 53.0 ms, 95 % 58.4 ms, max 92.8 ms (n=11)
+      from a letter to the results: between 18 and 39 ms
+      71 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 6.8 MB closed, 15.3 MB open
+    50 windows, 5 Spaces, 10 images on screen
+      from the key: seen between 75 and 105 ms, opaque between 172 and 184 ms, image in the first card between 143 and 172 ms
+      inside TabSpace, keyboard included: median 38.9 ms, 95 % 61.2 ms, max 77.7 ms (n=11)
+      from a letter to the results: between 12 and 34 ms
+      95 ms of processor for one opening, 0 ms in 3 s left open
+      private memory: 7.9 MB closed, 16.4 MB open
+OK    mission-measure (58.5 s)

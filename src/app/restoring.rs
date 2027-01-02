@@ -6,6 +6,8 @@
 //!
 //! What the windows were before is kept, to undo the last restoration. That is a restoration too, of what was there.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::app_id::{App as Program, Fit};
 use crate::model::profile::{OnScreen, Screen, Set, fit_frame, matching_screen};
@@ -761,6 +763,7 @@ impl App {
         // At once, layouts and active tabs included: a crash now must not bring back what was there before.
         self.written.clear();
         self.save_session();
+        scribe::SCRIBE.settle();
         self.watch_spaces();
         self.known_to_rules();
         let rooms: Vec<(Win, Rect, OnScreen)> = self

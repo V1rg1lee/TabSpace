@@ -1,4 +1,7 @@
 //! Settings controls share the manager's layout, focus, hit testing and screen reader support.
+
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::text::Direction;
 use manager::{Item, Look, Sheet};

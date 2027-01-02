@@ -1,5 +1,7 @@
 //! Workspace manager: the pages about automatic rules.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::app_id::AppId;
 use crate::model::condition::{self, Condition, Kind, Subject, Test};

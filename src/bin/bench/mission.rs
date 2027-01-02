@@ -942,7 +942,9 @@ pub fn measure() -> Check {
         }
         pause(800);
         // The shortcut must not reach a window of the user.
-        let top = wins.iter().rev().map(|w| w.win).find(|w| !w.cloaked()).ok_or("no window here")?;
+        // With a single shadow, a tab that is not shown waits outside the screens, where no click reaches it.
+        let here = |w: &Win| !w.cloaked() && w.visible_rect().is_some_and(Monitor::shows);
+        let top = wins.iter().rev().map(|w| w.win).find(here).ok_or("no window here")?;
         raise(top);
         let v = top.visible_rect().ok_or("window lost")?;
         click((v.l + v.r) / 2, (v.t + v.b) / 2);

@@ -1,5 +1,7 @@
 //! Page of the Spaces of the screens: what they are, what would belong to them, and which screen the commands are for.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::settings::Aimed;
 use manager::{Extra, Look, Sheet};

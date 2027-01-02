@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
-# Bekannte Probleme in 0.6.1-alpha.4
+<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+# Bekannte Probleme in 0.6.1-alpha.5
 
 Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem Computer** getestet (Windows 11 Build 26300, zwei Bildschirme mit 120 und 96 dpi). Merken Sie sich die [Schritte zur Wiederherstellung](RECOVERY.md) und speichern Sie Ihre Arbeit wie gewohnt.
 
@@ -20,9 +20,8 @@ Diese Alphaversion wird erst von wenigen Personen genutzt und wurde auf **einem 
 | App über `+` in einer Gruppe öffnen | Bei einem Test öffnete sich das Fenster einmal außerhalb der Gruppe. Ursache unbekannt. |
 | Tableiste reagiert 0,2 s verzögert | Einmal beobachtet, seither nicht mehr. Ursache unbekannt. |
 | Schnelle Größenänderung in der geteilten Ansicht mit vier oder mehr Teilfenstern | An den Trennlinien ist kurz der Hintergrund zu sehen (in 13 % der Bilder bei vier Teilfenstern, in 32 % bei acht). Bei Apps mit langsamer Bildschirmausgabe entstehen leere Flächen. |
-| Dateien, die auf dem Tab eines Ordners abgelegt werden (noch nicht veröffentlicht) | Nur mit dem Datei-Explorer eines einzigen Computers ausprobiert. Wird kein Ordner gefunden, geschieht nichts und die Dateien bleiben, wo sie sind. |
-| Verschachtelte Teilfenster, Stapel, Bedingungen der Regeln, Gesten aus mehreren Bewegungen (noch nicht veröffentlicht) | Nur mit Testfenstern auf einem einzigen Bildschirm ausprobiert. |
-| Beschäftigte Anwendung, die etwa eine Zehntelsekunde nach dem Klick auf ihren Tab minimiert wird | Gelegentlich holt TabSpace sie einmal zurück. Minimieren Sie sie erneut. Im Quellcode behoben, noch nicht veröffentlicht: seitdem 15 von 15 Durchläufen bestanden (`minimize-unannounced`). |
+| Dateien, die auf dem Tab eines Ordners abgelegt werden | Nur mit dem Datei-Explorer eines einzigen Computers ausprobiert. Wird kein Ordner gefunden, geschieht nichts und die Dateien bleiben, wo sie sind. |
+| Verschachtelte Teilfenster, Stapel, Bedingungen der Regeln, Gesten aus mehreren Bewegungen | Nur mit Testfenstern auf einem einzigen Bildschirm ausprobiert. |
 | Spiele im Vollbild | Bleiben unberührt. Spiele mit Anti-Cheat-Schutz wurden nicht getestet. |
 | Browser im Vollbild mit eigenem Raum | Nicht mit Chrome, Edge oder Firefox getestet. Mit einem Video in VS Code getestet. |
 | Windows-Sprachausgabe und andere Screenreader | Die Tableiste wird als ein Text vorgelesen, in Mission Control nur das ausgewählte Element. |

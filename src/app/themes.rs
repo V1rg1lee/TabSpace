@@ -1,4 +1,7 @@
 //! Editing changes a private draft. Only an explicit save changes the installed palettes.
+
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::bar_theme::{LIMIT, SavedTheme};
 use manager::{Look, Sheet};

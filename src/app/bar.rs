@@ -353,12 +353,16 @@ impl App {
         m.tint.or_else(|| self.settings.app_tint(&m.exe))
     }
 
-    /// Draws the bar if it looks different from last time, and places it at `at` in the same step.
     pub(super) fn bar_theme(&self, g: usize) -> Theme {
         self.theme.for_bar(self.settings.bar_theme(&self.groups[g].look))
     }
 
+    /// Draws the bar if it looks different from last time, and places it at `at` in the same step.
     fn draw(&mut self, g: usize, at: Option<(i32, i32)>) {
+        // Nobody sees it: `show_bar` draws it again. Some applications change their title many times a second.
+        if !self.groups[g].bar_shown {
+            return;
+        }
         let th = self.bar_theme(g);
         let lifted = matches!(self.drag, Some(Drag::Tab { win, out: true, .. })
             if self.groups[g].tabs.position(win).is_some());

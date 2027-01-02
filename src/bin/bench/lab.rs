@@ -55,7 +55,7 @@ fn put(w: Win, (x, y): (i32, i32), extra: u32) {
     unsafe { SetWindowPos(w.hwnd(), std::ptr::null_mut(), x, y, 0, 0, MOVE | extra) };
 }
 
-unsafe extern "system" fn on_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, _: u32) {
+extern "system" fn on_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, _: u32) {
     JOB.with(|j| {
         let Ok(mut job) = j.try_borrow_mut() else { return };
         let Some(j) = job.as_mut().filter(|j| object == 0 && child == 0 && Win::from_hwnd(h) == j.lead) else { return };

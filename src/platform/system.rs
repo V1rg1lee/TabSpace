@@ -2,11 +2,22 @@
 
 use super::window::wide;
 use std::ptr;
+use windows_sys::Win32::System::LibraryLoader::{LOAD_LIBRARY_SEARCH_SYSTEM32, SetDefaultDllDirectories};
 use windows_sys::Win32::System::Registry::{HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ, RegGetValueW};
 use windows_sys::Win32::UI::WindowsAndMessaging::{MB_ICONWARNING, MB_OK, MB_SETFOREGROUND, MessageBoxW};
 
 /// First build of Windows 11, as in `installer/tabspace.iss`.
 const WINDOWS_11: u32 = 22_000;
+
+/// From now on, a library asked for by its name alone comes from the folder of Windows: never from the folder of the
+/// program, the current one or the `PATH`. Parts of Windows load others this way, long after the start. Those that the
+/// program itself is linked to come before any of our code: `build.rs` looks after them.
+///
+/// A library asked for by its full path, as the extensions of the Explorer are, is found as before.
+pub fn trust_windows_only() {
+    // SAFETY: call without pointer. A refusal changes nothing.
+    unsafe { SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32) };
+}
 
 fn supported(build: Option<u32>) -> bool {
     // A build that cannot be read is no reason to worry the user.

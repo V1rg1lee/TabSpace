@@ -9,6 +9,7 @@
 //! rights, of the screen that locks the computer, nor of the one that asks for a permission.
 
 use crate::model::alt_tab::{Press, Tell, Watch};
+use crate::platform::hook::Hook;
 use crate::platform::keyboard;
 use crate::platform::window::{Win, foreground, process_path};
 use std::cell::RefCell;
@@ -16,19 +17,14 @@ use std::collections::VecDeque;
 use std::path::Path;
 use std::ptr;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
-use std::sync::mpsc::channel;
 use std::sync::{Mutex, PoisonError};
-use std::thread;
 use windows_sys::Win32::System::SystemInformation::GetTickCount64;
-use windows_sys::Win32::System::Threading::{
-    GetCurrentThread, GetCurrentThreadId, SetThreadPriority, THREAD_PRIORITY_ABOVE_NORMAL,
-};
+use windows_sys::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_ABOVE_NORMAL};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, SendInput,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    CallNextHookEx, GetMessageW, HC_ACTION, KBDLLHOOKSTRUCT, LLKHF_ALTDOWN, LLKHF_UP, MSG, PM_NOREMOVE, PeekMessageW,
-    PostMessageW, PostThreadMessageW, SetWindowsHookExW, UnhookWindowsHookEx, WH_KEYBOARD_LL, WM_QUIT,
+    CallNextHookEx, HC_ACTION, KBDLLHOOKSTRUCT, LLKHF_ALTDOWN, LLKHF_UP, PostMessageW, WH_KEYBOARD_LL,
 };
 
 /// A key that no keyboard has and no program uses. Alt pressed and released alone opens the menu of the window in use;
@@ -64,14 +60,7 @@ thread_local! {
 /// Hook in place, removed with its value.
 #[derive(Debug)]
 pub struct AltTab {
-    thread: u32,
-}
-
-impl Drop for AltTab {
-    fn drop(&mut self) {
-        // SAFETY: message without pointer; refused if the thread is already over.
-        unsafe { PostThreadMessageW(self.thread, WM_QUIT, 0, 0) };
-    }
+    _hook: Hook,
 }
 
 fn now() -> u64 {
@@ -119,6 +108,8 @@ fn say(h: &Here, t: Tell) {
     unsafe { PostMessageW(h.to.hwnd(), h.message, 0, 0) };
 }
 
+/// # Safety
+/// Called by Windows only: if `code` is not negative, `l` points to a KBDLLHOOKSTRUCT.
 unsafe extern "system" fn on_key(code: i32, m: usize, l: isize) -> isize {
     if code == HC_ACTION as i32 {
         // SAFETY: for WH_KEYBOARD_LL, `l` points to this structure during the call.
@@ -183,26 +174,15 @@ pub fn spare(on: bool) {
 impl AltTab {
     /// `None` if Windows refuses the hook. `to` receives `message`, then reads [`next_told`].
     pub fn watch(to: Win, message: u32, allows: fn(Win) -> bool) -> Option<Self> {
-        let (tell, told) = channel();
-        thread::spawn(move || {
+        let prepare = move || {
             HERE.set(Some(Here { watch: Watch::default(), to, message, allows }));
-            let mut m = MSG::default();
-            // SAFETY: `m` is valid for writing; the hook belongs to this thread, served by the loop below and removed after it.
-            unsafe {
-                // Every key of the computer goes through here.
-                SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
-                // The queue must exist before another thread writes to it.
-                PeekMessageW(&mut m, ptr::null_mut(), 0, 0, PM_NOREMOVE);
-                let hook = SetWindowsHookExW(WH_KEYBOARD_LL, Some(on_key), ptr::null_mut(), 0);
-                let _ = tell.send((!hook.is_null()).then(|| GetCurrentThreadId()));
-                if !hook.is_null() {
-                    while GetMessageW(&mut m, ptr::null_mut(), 0, 0) > 0 {}
-                    UnhookWindowsHookEx(hook);
-                }
-            }
-        });
-        let thread = told.recv().ok()??;
-        Some(Self { thread })
+            // Every key of the computer goes through here.
+            // SAFETY: calls without pointer on the current thread.
+            unsafe { SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL) };
+        };
+        // SAFETY: `on_key` is a procedure of this kind.
+        let hook = unsafe { Hook::set(WH_KEYBOARD_LL, Some(on_key), prepare) }?;
+        Some(Self { _hook: hook })
     }
 }
 

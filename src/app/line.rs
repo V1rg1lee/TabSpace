@@ -1,5 +1,7 @@
 //! Answers `tabspace-cli`: lists that change nothing, and commands, checked again as if they came from anyone.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::command::{Care, Takes};
 use crate::model::line::{self, Cell, Code, List, Request, What};
@@ -25,6 +27,8 @@ impl App {
             }
             Err(why) => (Code::Usage, why, None),
         };
+        // What was done is on the disk before it is said to be done.
+        scribe::SCRIBE.settle();
         ask::answer(from, code, &text);
         menu
     }

@@ -6,6 +6,8 @@
 //! it afterwards is the last word. The windows that were already open when a rule is switched on are not touched, except
 //! to welcome a new one beside them.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::rules::{self, Action as Wish, Facts, Rule};
 use crate::platform::identity;
@@ -82,8 +84,8 @@ fn path() -> PathBuf {
 }
 
 impl Automatic {
-    pub fn load() -> Self {
-        let text = fs::read_to_string(path()).unwrap_or_default();
+    pub fn load(diary: &Diary) -> Self {
+        let text = persist::read(&path(), "rules", diary).unwrap_or_default();
         let foreign = !text.trim().is_empty() && !rules::is_known(&text);
         Self { rules: rules::parse(&text), foreign, ..Self::default() }
     }

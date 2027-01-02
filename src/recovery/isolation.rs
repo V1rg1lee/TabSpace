@@ -7,6 +7,8 @@
 //! The desktops of the user are protected the same way. A test, and the TabSpace it starts, may rename or remove only
 //! the desktops written in a list when a test created them. Their identifier decides, never their name.
 
+#![forbid(unsafe_code)]
+
 use crate::platform::identity::Start;
 use crate::platform::window::Win;
 use crate::recovery::journal::state_dir;

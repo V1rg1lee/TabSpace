@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
-# Problèmes connus de la version 0.6.1-alpha.4
+<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+# Problèmes connus de la version 0.6.1-alpha.5
 
 Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build 26300, deux écrans à 120 et 96 ppp) et compte peu d’utilisateurs. Gardez à l’esprit la [procédure de récupération](RECOVERY.md) et enregistrez votre travail comme d’habitude.
 
@@ -20,9 +20,8 @@ Cette version alpha a été testée sur **un seul ordinateur** (Windows 11 build
 | Ouverture d’une application dans un groupe avec `+` | Un échec de cause inconnue a été observé en test. La fenêtre s’ouvre en dehors du groupe. |
 | Retard de 0,2 s de la barre | Observé une seule fois et jamais reproduit. Cause inconnue. |
 | Redimensionnement rapide d’une vue fractionnée à quatre volets ou plus | L’arrière-plan apparaît brièvement près des séparateurs (13 % des images avec quatre volets, 32 % avec huit). Les applications dont l’affichage est lent présentent des zones vides. |
-| Fichiers lâchés sur l’onglet d’un dossier (pas encore publié) | Essayé avec l’Explorateur de fichiers d’un seul ordinateur. Si aucun dossier n’est trouvé, rien ne se passe et les fichiers restent où ils sont. |
-| Volets imbriqués, piles, conditions des règles, gestes à plusieurs mouvements (pas encore publié) | Essayé avec des fenêtres de test, sur un seul écran. |
-| Application occupée réduite environ un dixième de seconde après un clic sur son onglet | De temps en temps, TabSpace la ramène une fois. Réduisez-la de nouveau. Corrigé dans le code source, pas encore publié : 15 essais réussis sur 15 depuis (`minimize-unannounced`). |
+| Fichiers lâchés sur l’onglet d’un dossier | Essayé avec l’Explorateur de fichiers d’un seul ordinateur. Si aucun dossier n’est trouvé, rien ne se passe et les fichiers restent où ils sont. |
+| Volets imbriqués, piles, conditions des règles, gestes à plusieurs mouvements | Essayé avec des fenêtres de test, sur un seul écran. |
 | Jeu en plein écran | TabSpace n’intervient pas. Les jeux dotés d’un système antitriche n’ont pas été testés. |
 | Navigateur en plein écran avec son propre Espace | Non essayé avec Chrome, Edge ou Firefox. Essayé avec une vidéo dans VS Code. |
 | Narrateur et autres lecteurs d’écran | La barre est lue d’un seul bloc. Dans Mission Control, seul l’élément sélectionné est lu. |

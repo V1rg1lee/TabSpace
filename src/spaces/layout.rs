@@ -120,7 +120,8 @@ pub fn watch(to: Win, message: u32) {
         // SAFETY: key opened above and owned by this thread; a message to a window that is gone does nothing.
         unsafe {
             while RegNotifyChangeKeyValue(key, 1, what, ptr::null_mut(), 0) == ERROR_SUCCESS {
-                if PostMessageW(to.hwnd(), message, 0, 0) == 0 {
+                // Refused while the queue is full too: the next change will be told.
+                if PostMessageW(to.hwnd(), message, 0, 0) == 0 && !to.exists() {
                     break;
                 }
             }

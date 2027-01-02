@@ -3,6 +3,8 @@
 //! A file chosen by the user is checked, then copied into the state folder: the original can go, and its path is written
 //! nowhere. Nothing is ever downloaded.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::app_id;
 use crate::model::ico;
@@ -124,6 +126,8 @@ fn tidy() {
     if theirs.len() < FILES {
         return;
     }
+    // The groups remembered now may name a picture that the file does not name yet.
+    scribe::SCRIBE.settle();
     let profiles = fs::read_dir(state_dir().join("profiles")).into_iter().flatten().flatten().map(|e| e.path());
     let texts: Vec<String> =
         profiles.chain([persist::session_path()]).filter_map(|p| fs::read_to_string(p).ok()).collect();

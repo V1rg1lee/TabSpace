@@ -2,6 +2,8 @@
 //!
 //! It contains no window title. The file is replaced atomically.
 
+#![forbid(unsafe_code)]
+
 use crate::model::geom::Rect;
 use crate::platform::window::Win;
 use crate::recovery::dressed::Dressed;
@@ -121,7 +123,8 @@ impl Journal {
 
     /// Reads the journal; `None` if it does not exist or contains nothing.
     pub fn load(path: &Path) -> Option<Self> {
-        let j = Self::parse(&fs::read_to_string(path).ok()?);
+        // A damaged letter costs its line only, not the return of every window.
+        let j = Self::parse(&String::from_utf8_lossy(&fs::read(path).ok()?));
         (!j.is_empty()).then_some(j)
     }
 
@@ -216,6 +219,19 @@ mod tests {
         let j = Journal { taskbar: sample().taskbar, ..Journal::default() };
         j.save(&p).expect("write");
         assert_eq!(Journal::load(&p), Some(j));
+        Journal::default().save(&p).expect("removal");
+    }
+
+    #[test]
+    fn a_damaged_letter_costs_its_line_only() {
+        let p = env::temp_dir().join(format!("tabspace-test-d-{}.txt", std::process::id()));
+        let mut bytes = sample().to_text().into_bytes();
+        let at = bytes.windows(2).position(|w| w == b"b ").expect("the record of the taskbar");
+        // No text of Windows nor of Rust has this byte alone.
+        bytes[at + 2] = 0xff;
+        fs::write(&p, bytes).expect("write");
+        let back = Journal::load(&p).expect("a journal");
+        assert_eq!((back.entries, back.desktops), (sample().entries, sample().desktops));
         Journal::default().save(&p).expect("removal");
     }
 

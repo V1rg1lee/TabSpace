@@ -60,8 +60,8 @@ fn ok(code: i32, what: &str) -> Result<(), String> {
 
 fn query(p: &Com, id: &GUID, what: &str) -> Result<Com, String> {
     let mut out = null_mut();
-    // SAFETY: `QueryInterface` is the first method of every interface.
     ok(
+        // SAFETY: `QueryInterface` is the first method of every interface.
         unsafe { method::<unsafe extern "system" fn(Raw, *const GUID, *mut Raw) -> i32>(p.0, 0)(p.0, id, &mut out) },
         what,
     )?;

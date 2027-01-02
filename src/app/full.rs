@@ -278,7 +278,7 @@ fn hook_full(pid: u32) -> HWINEVENTHOOK {
     unsafe { SetWinEventHook(first, last, ptr::null_mut(), Some(on_full_event), pid, 0, flags) }
 }
 
-unsafe extern "system" fn on_full_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, _: u32) {
+extern "system" fn on_full_event(_: HWINEVENTHOOK, ev: u32, h: HWND, object: i32, child: i32, _: u32, _: u32) {
     let told = matches!(ev, EVENT_OBJECT_DESTROY | EVENT_OBJECT_HIDE | EVENT_OBJECT_SHOW | EVENT_OBJECT_LOCATIONCHANGE);
     if told && object == 0 && child == 0 && !h.is_null() {
         dispatch(Event::Full(Win::from_hwnd(h)));

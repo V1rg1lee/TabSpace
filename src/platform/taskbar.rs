@@ -3,20 +3,18 @@
 //! Documented by Windows (`SHGetPropertyStoreForWindow`), and written from outside: nothing enters the application, whose
 //! window neither moves nor changes. Windows keeps them with the window: they go when it closes.
 
-use crate::platform::identity::{Key, Raw, STORE_IID, VT_LPWSTR, Value, method};
+#![forbid(unsafe_code)]
+
+use crate::platform::com::Apartment;
+use crate::platform::property::{Key, Store, Value};
 use crate::platform::window::{Win, process_birth, wide};
 use crate::recovery::dressed::{BACK, Dressed, Held, ICON, MODEL, NAME, NO_PIN, Values};
 use crate::recovery::isolation;
 use std::collections::HashMap;
 use std::sync::{Mutex, PoisonError};
-use std::{ptr, slice};
-use windows_sys::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoTaskMemFree, CoUninitialize};
-use windows_sys::Win32::UI::Shell::PropertiesSystem::SHGetPropertyStoreForWindow;
 use windows_sys::core::GUID;
 
 const SET: GUID = GUID::from_u128(0x9f4c2855_9f79_4b39_a8d0_e1d42de1d5f3);
-const VT_EMPTY: u16 = 0;
-const VT_BOOL: u16 = 11;
 
 const fn key(i: usize) -> Key {
     // RelaunchDisplayNameResource, RelaunchIconResource, PreventPinning, ID.
@@ -55,93 +53,31 @@ fn fault(name: &str) -> bool {
     isolation::is_test() && std::env::var("TABSPACE_FAULT").as_deref() == Ok(name)
 }
 
-/// COM for the present thread, given back with its value. The guardian and `restore` have none.
-struct Com(bool);
+/// `None` if the value cannot be read, or is of a kind that could not be put back.
+fn held(store: &Store, i: usize) -> Option<Held> {
+    let v = store.get(&key(i))?;
+    if v.is_empty() {
+        return Some(Held::Absent);
+    }
+    v.flag().map(Held::Flag).or_else(|| String::from_utf16(v.text(4000)?).ok().map(Held::Text))
+}
 
-impl Com {
-    fn enter() -> Self {
-        // SAFETY: call without pointer. A refusal means that the thread has COM already, in another way.
-        Self(unsafe { CoInitializeEx(ptr::null(), COINIT_APARTMENTTHREADED as u32) } >= 0)
+fn write(store: &Store, i: usize, to: &Held) -> bool {
+    match to {
+        Held::Absent => store.set(&key(i), &Value::nothing()),
+        Held::Flag(on) => store.set(&key(i), &Value::flag(*on)),
+        Held::Text(t) => Value::text(&wide(t)).is_some_and(|v| store.set(&key(i), &v)),
     }
 }
 
-impl Drop for Com {
-    fn drop(&mut self) {
-        if self.0 {
-            // SAFETY: balances the call that succeeded, on the same thread.
-            unsafe { CoUninitialize() };
-        }
-    }
-}
-
-/// IPropertyStore of a window.
-struct Store(Raw);
-
-impl Drop for Store {
-    fn drop(&mut self) {
-        type Release = unsafe extern "system" fn(Raw) -> u32;
-        // SAFETY: object owned by this value; Release is at index 2.
-        unsafe { method::<Release>(self.0, 2)(self.0) };
-    }
-}
-
-impl Store {
-    fn of(w: Win) -> Option<Self> {
-        let mut store: Raw = ptr::null_mut();
-        // SAFETY: `store` is valid for writing; an unknown window is refused.
-        let hr = unsafe { SHGetPropertyStoreForWindow(w.hwnd(), &STORE_IID, &mut store) };
-        (hr >= 0 && !store.is_null()).then_some(Self(store))
-    }
-
-    /// `None` if the value cannot be read, or is of a kind that could not be put back.
-    fn read(&self, i: usize) -> Option<Held> {
-        type GetValue = unsafe extern "system" fn(Raw, *const Key, *mut Value) -> i32;
-        let mut v = Value::empty();
-        // SAFETY: GetValue is at index 5. The text belongs to us and is freed once, after having been read up to its zero.
-        unsafe {
-            if method::<GetValue>(self.0, 5)(self.0, &key(i), &mut v) < 0 {
-                return None;
-            }
-            match v.kind {
-                VT_EMPTY => Some(Held::Absent),
-                VT_BOOL => Some(Held::Flag(v.text as usize & 0xffff != 0)),
-                VT_LPWSTR if !v.text.is_null() => {
-                    let n = (0..4000).take_while(|&i| *v.text.add(i) != 0).count();
-                    let text = String::from_utf16(slice::from_raw_parts(v.text, n));
-                    CoTaskMemFree(v.text.cast());
-                    text.ok().map(Held::Text)
-                }
-                _ => None,
-            }
-        }
-    }
-
-    fn write(&self, i: usize, to: &Held) -> bool {
-        type SetValue = unsafe extern "system" fn(Raw, *const Key, *const Value) -> i32;
-        type Commit = unsafe extern "system" fn(Raw) -> i32;
-        let text = if let Held::Text(t) = to { wide(t) } else { Vec::new() };
-        let mut v = Value::empty();
-        match to {
-            // An empty value removes the property.
-            Held::Absent => {}
-            Held::Flag(on) => {
-                (v.kind, v.text) = (VT_BOOL, if *on { 0xffff_usize as *mut u16 } else { ptr::null_mut() })
-            }
-            Held::Text(_) => (v.kind, v.text) = (VT_LPWSTR, text.as_ptr().cast_mut()),
-        }
-        // SAFETY: SetValue is at index 6 and Commit at index 7. The store copies the value, which lives during the call.
-        unsafe { method::<SetValue>(self.0, 6)(self.0, &key(i), &v) >= 0 && method::<Commit>(self.0, 7)(self.0) >= 0 }
-    }
-
-    fn all(&self) -> Option<Values> {
-        Some([self.read(0)?, self.read(1)?, self.read(2)?, self.read(3)?])
-    }
+fn all(store: &Store) -> Option<Values> {
+    Some([held(store, 0)?, held(store, 1)?, held(store, 2)?, held(store, 3)?])
 }
 
 /// What the window says now, whoever wrote it.
 pub fn said(w: Win) -> Option<Values> {
-    let _com = Com::enter();
-    Store::of(w)?.all()
+    let _com = Apartment::enter();
+    all(&Store::of(w)?)
 }
 
 /// What the window said without TabSpace. `None` if it cannot be known, or could not be put back.
@@ -153,10 +89,10 @@ pub fn read(w: Win) -> Option<Values> {
 
 /// Writes what the record says. False if a part of it was refused: the record then says what to undo.
 pub fn dress(d: &Dressed) -> bool {
-    let _com = Com::enter();
+    let _com = Apartment::enter();
     let Some(store) = Store::of(d.win) else { return false };
     remember(d.win, Some(d.before[MODEL].clone()));
-    (0..4).all(|i| !(fault("taskbar-dress") && i == NO_PIN) && store.write(i, &d.wrote[i]))
+    (0..4).all(|i| !(fault("taskbar-dress") && i == NO_PIN) && write(&store, i, &d.wrote[i]))
 }
 
 /// How a window took its properties back.
@@ -175,14 +111,14 @@ pub fn undress(d: &Dressed) -> After {
         remember(d.win, None);
         return After::Gone;
     }
-    let _com = Com::enter();
-    let Some((store, before)) = Store::of(d.win).and_then(|s| s.all().map(|n| (s, n))) else { return After::Refused };
+    let _com = Apartment::enter();
+    let Some((store, before)) = Store::of(d.win).and_then(|s| all(&s).map(|n| (s, n))) else { return After::Refused };
     if fault("taskbar-undress") {
         return After::Refused;
     }
     let undo = d.undo(&before);
-    let written = BACK.iter().all(|&i| undo[i].as_ref().is_none_or(|to| store.write(i, to)));
-    let right = written && store.all().is_some_and(|n| d.undo(&n).iter().all(Option::is_none));
+    let written = BACK.iter().all(|&i| undo[i].as_ref().is_none_or(|to| write(&store, i, to)));
+    let right = written && all(&store).is_some_and(|n| d.undo(&n).iter().all(Option::is_none));
     if !right {
         return After::Refused;
     }

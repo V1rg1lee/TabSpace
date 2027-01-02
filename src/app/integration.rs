@@ -1,5 +1,7 @@
 //! What TabSpace takes over from Windows, only when asked: Alt+Tab. Its page in the manager, and the way to undo all of it.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::platform::taskbar::{self, After};
 use crate::recovery::dressed::{self, Dressed, Values};

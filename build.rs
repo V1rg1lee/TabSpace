@@ -1,4 +1,4 @@
-//! Puts the logo into `tabspace.exe`.
+//! Puts the logo into `tabspace.exe`, and makes the programs load the libraries of Windows from Windows only.
 //!
 //! The linker accepts a compiled resource file (`.res`), whose format is simple enough to be written here: no resource
 //! compiler to find, no dependency to add.
@@ -21,6 +21,9 @@ fn main() -> io::Result<()> {
     let compiled = compile(&fs::read(LOGO)?).ok_or_else(|| io::Error::other(format!("{LOGO} is not a valid icon")))?;
     fs::write(&res, compiled)?;
     println!("cargo:rustc-link-arg-bin=tabspace={}", res.display());
+    // LOAD_LIBRARY_SEARCH_SYSTEM32. Without it Windows looks first in the folder of the program, which may be the one of the
+    // downloads: a library left there by a site would run with TabSpace.
+    println!("cargo:rustc-link-arg-bins=/DEPENDENTLOADFLAG:0x800");
     Ok(())
 }
 

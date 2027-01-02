@@ -102,7 +102,7 @@ impl Steer {
 }
 
 /// Called by Windows from our message loop.
-unsafe extern "system" fn answered(h: HWND, _: u32, serial: usize, _: LRESULT) {
+extern "system" fn answered(h: HWND, _: u32, serial: usize, _: LRESULT) {
     dispatch(Event::Answered(Win::from_hwnd(h), serial));
 }
 

@@ -93,6 +93,8 @@ struct Backdrop {
 
 impl Backdrop {
     fn behind(lowest: Win, area: Rect) -> Self {
+        /// # Safety
+        /// Called by Windows only, with the parameters of a message for a window of this class.
         unsafe extern "system" fn proc(h: HWND, m: u32, w: usize, l: isize) -> isize {
             // SAFETY: arguments passed through unchanged.
             unsafe { DefWindowProcW(h, m, w, l) }

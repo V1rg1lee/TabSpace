@@ -1,10 +1,14 @@
-# Status on 1 January 2027, version 0.6.1-alpha.4
+# Status on 2 January 2027, version 0.6.1-alpha.5
 
 ## In short
 
 TabSpace can be **tried daily**, keeping the P1 items below in mind. New: [Spaces of the screens](SCREEN-SPACES.md), off by default. Guides: [Virtual machines](VIRTUAL-MACHINES.md),
 [Split view](LAYOUTS.md), [Switcher, Alt+Tab, taskbar](INTEGRATION.md), [Commands](COMMANDS.md), [Command line](CLI.md), [Inputs](INPUTS.md). What is missing before a version for everyone:
 [Ready for an alpha?](READINESS.md#before-a-version-for-everyone).
+
+**0.6.1-alpha.5, 2 January 2027**: [security and performance](#security-memory-and-performance-061-alpha5), and the [advanced features](#advanced-features-061-alpha5): stacks, panes inside panes, conditions of the rules, longer gestures, files released on the tab of a folder.
+The executables of the package (`tabspace.exe`, SHA-256 `cb6eaff780cfa265a32ae7a7b0aec36a659e61a2c3243f2810c2852dce7ab0c2`) passed 81 of 81 scenarios chosen for these changes: 56 in an ordinary folder, and 25 among 3,527 false libraries of Windows, of which TabSpace loaded none. The 419 unit and documentation tests passed.
+**The whole series did not run on these executables.** It ran on a build of the same branch, before the last hardening pass (201 passed, none failed, 17 skipped for want of a second screen). `upgrade`, endurance, real applications and measures: not run again.
 
 **0.6.1-alpha.4, 1 January 2027**: welcome and guided tour, each tab at its own size (off by default), menu of the group, all groups dissolved at once, order of new groups, tips, icons of Windows 10, and a [single shadow around a group](BENCHMARKS.md#shadow-of-a-group), **on by default**.
 The whole series of 207 scenarios ran once, without a failure, on the optimized build of `17d6463` (`tabspace.exe`, SHA-256 `9b026786b698dbe301b515bc32f926686b5841cee823a9ec7ebaa87f683c4b41`) and one computer with one screen:
@@ -84,9 +88,9 @@ The executables of the release come from the same source with the new version nu
 0.6.0 is merged into `main` and tagged `v0.6.0` ([its results](results/0.6.0)): 186 scenarios out of 187 the first time, on the delivered executables. 0.6.0 has no release. 0.5.4 is tagged `v0.5.4` ([its results](results/0.5.4)): its complete series ran on the build before the
 delivered one, which passed 13 scenarios chosen for the last correction.
 
-## Advanced features (not released)
+## Advanced features (0.6.1-alpha.5)
 
-Built on 1 January 2027, in no published version. Everything below was tried with test windows on **one computer with one screen**. The owner used stacks, panes inside panes and rules by hand, without a remark on how they work.
+Built on 1 January 2027. Everything below was tried with test windows on **one computer with one screen**. The owner used stacks, panes inside panes and rules by hand, without a remark on how they work.
 
 | Part | State |
 |---|---|
@@ -99,7 +103,7 @@ Built on 1 January 2027, in no published version. Everything below was tried wit
 | The same between two windows of the **File Explorer** | tried with a temporary scenario, on a quick build: moved, copied, 39 files at once, two tabs in a window. Not in the series: a test may not open the Explorer, see [CLAUDE.md](../CLAUDE.md) |
 | All together: a stack in a nested split view, to another Space and back, found by its name, from a workspace, and TabSpace killed with the stack in hand | verified (`stacks-split`, `together`) |
 | Several screens of different densities, Narrator | **not verified** |
-| Translations of the new texts | French done. Not done in the 19 other languages: they show in English there |
+| Translations of the new texts | done in the 20 other languages. Read again by nobody who speaks them, except French |
 
 **Tests of this work**, optimized build `tabspace.exe`, SHA-256 `8de3555781d02416425d8e161c189d01e73059656635f4bbc41559ecbdfb0055`:
 
@@ -110,7 +114,7 @@ Built on 1 January 2027, in no published version. Everything below was tried wit
 - `together` found a defect of the workspaces, corrected before this build: a crash within five seconds of a restoration brought back the split view from before.
 - VS Code twice and the terminal of Git, with storage of their own: `endurance` passed twice (205 actions, 6 forced stops, no window lost), `space-apps` once. They do not use stacks, nested panes, conditions or
   files released on a tab: **these were not tried with real applications.**
-- The 406 unit and documentation tests passed. Measures: [benchmarks](BENCHMARKS.md#up-to-eight-panes-not-released).
+- The 406 unit and documentation tests passed. Measures: [benchmarks](BENCHMARKS.md#up-to-eight-panes-061-alpha5).
 
 **After the first trial by the owner**, optimized build `tabspace.exe`, SHA-256 `6e252e3aa8047d204bb1d6c6d66601b55d16bd73579ccc300369f382fd2fe177`. Corrected: files released from the Explorer that
 never arrived, the field for the name of a stack, a minimized application that came back, the gestures that were hard to find.
@@ -118,6 +122,35 @@ never arrived, the field for the name of a stack, a minimized application that c
 - **The whole series did not run again on this build.** A sample of 22 scenarios chosen for these changes: 22 passed. The 407 unit and documentation tests passed.
 - `minimize-unannounced` passed 15 times of 15 on this build, `folder-many` 15 of 15. The first failed in 2 runs of 8 before: this makes the correction likely, not certain.
 - Real applications and measures: not run again.
+
+## Security, memory and performance (0.6.1-alpha.5)
+
+2 January 2027. Read: every `unsafe` block, calls between programs, files, threads, the installer and the workflows of GitHub. The drawing and the pages of the interface were read in part only. Ordered by what could happen:
+
+| Level | Found | State |
+|---|---|---|
+| High | A false library of Windows beside the portable program was loaded and ran with it: two at the start, five others later | corrected, `tests/planted.rs` failed before. The first correction only covered the start: 21 of 21 scenarios now pass among 3,527 false libraries, none loaded |
+| Medium | A hook could be ended by the number of its thread, which Windows may have given to another program | corrected, unit tests |
+| Medium | A call back of Windows while a file is carried over a folder tab ended TabSpace | corrected by reading. **Never reproduced**, so no test failed before |
+| Medium | Settings and rules that cannot be read were erased by the next change; a power cut could leave an empty file | corrected, unit tests. A real power cut was not tried |
+| Medium | One damaged byte hid the whole recovery journal | corrected, unit test |
+| Low | Memory of a property read from a window was not freed; changes no longer followed after a full message queue; paths of programs longer than 520 characters not read | corrected by reading |
+| Medium | A refused COM call released an object that did not exist, and ended the process. `platform/com::given` also trusted its caller without being marked `unsafe` | corrected, a unit test. The pointer is private, the contract is in the types |
+| Low | A thing carried over the tab of a folder stayed held by its program if the helper stopped before it took it: a quick passage was enough | corrected, the unit test failed before. A few instructions remain where it may be kept, rather than released twice |
+| Low | A gesture waited for the disk: 5.5 ms most often, 9.4 at most, out of 200 writes | corrected (`app/scribe`): 0.3 ms, 0.5 at most. The recovery journal is still written first |
+| Low | A library asked for by its full path, such as an extension of the shell, is loaded as before | by design |
+
+No critical defect was found. TabSpace does not use the network, and refuses orders from programs of another user.
+
+**Last corrections**, optimized build `tabspace.exe`, SHA-256 `9973f6020fe9d422…`: 21 of 21 targeted scenarios passed, and the 419 unit tests. The whole series did not run again: what follows is of the build before.
+
+**Tests**, optimized build `tabspace.exe`, SHA-256 `92139eae90b7ceae4bd9ff1351930c39aaf5fb064ac2f5c6610ae10beb0c519b`, with one screen:
+
+- The whole series of 218 scenarios ran once on this file: 201 passed, 0 failed, 17 skipped for want of a second screen. These 17 were **not run** on this build.
+- 414 unit, integration and documentation tests passed.
+- VS Code twice and the terminal of Git, with storage of their own: `endurance` passed twice (204 actions, 6 forced stops, no window lost), `space-apps` once. `local-endurance` was skipped for want of a second screen.
+- Firefox and a playing video: **not tried**. A test may not open them, see the rules of the tests.
+- Measures, before and after: [benchmarks](BENCHMARKS.md#security-and-performance-work-061-alpha5).
 
 ## Spaces of the screens (0.6.0)
 
@@ -148,7 +181,7 @@ never arrived, the field for the name of a stack, a minimized application that c
 | Next start, workspaces, Spaces | done, verified (`split-remembered`, `split-workspace`, `split-spaces`) |
 | Mission Control, switcher, commands, `tabspace-cli` | done, verified (`split-seen`) |
 | TabSpace killed in eight situations, and during a change of Space | verified (`split-crash`, `split-space-crash`) |
-| Panes inside panes | done on a branch, verified, see [Advanced features](#advanced-features-not-released) |
+| Panes inside panes | done in 0.6.1-alpha.5, verified, see [Advanced features](#advanced-features-061-alpha5) |
 | Layouts saved by name | not done, [why](LAYOUTS.md#not-done) |
 
 ## Integration with Windows (0.5.3)
@@ -174,7 +207,7 @@ Not possible with this grouping, and said in the [guide](INTEGRATION.md): a clic
 | Page of the shortcuts; shortcuts of a workspace, a Space, a group | done, verified (`shortcut-manager`, `shortcut-targets`, `shortcut-workspace`) |
 | Corners, wheel on an edge, gestures | done, off by default, verified with an injected mouse (`corners`, `edges`, `gestures`, `inputs-manager`). By hand, a real game, a locked computer: **not verified** |
 | Applications left alone | done, verified (`left-alone`) |
-| Gestures of several movements | done on a branch, see [Advanced features](#advanced-features-not-released) |
+| Gestures of several movements | done in 0.6.1-alpha.5, see [Advanced features](#advanced-features-061-alpha5) |
 | Drawn gestures, gestures with the right button | put off, see the [roadmap](../ROADMAP.md) |
 
 ## Tabs (0.5.1)
@@ -189,7 +222,7 @@ Not possible with this grouping, and said in the [guide](INTEGRATION.md): a clic
 | File carried over a tab | done, verified with a test program (`file-drag`). The Explorer: **not verified** |
 | Same things in Mission Control | done, verified (`mission-choose`) |
 | Start with Windows, off until asked for | registry verified (`startup`); a real start of Windows: **not verified** |
-| Stacks of tabs | done on a branch, see [Advanced features](#advanced-features-not-released) |
+| Stacks of tabs | done in 0.6.1-alpha.5, see [Advanced features](#advanced-features-061-alpha5) |
 
 ## Workspaces and rules (0.5.0)
 

@@ -1,5 +1,7 @@
 //! Workspace manager: what its pages say, and what their buttons do.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::condition::Condition;
 use crate::model::gesture::Shape;

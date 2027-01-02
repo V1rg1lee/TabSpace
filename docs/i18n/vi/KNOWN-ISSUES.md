@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
-# Các sự cố đã biết của phiên bản 0.6.1-alpha.4
+<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+# Các sự cố đã biết của phiên bản 0.6.1-alpha.5
 
 Bản alpha này có ít người dùng và mới được thử trên **một máy tính** (Windows 11 bản dựng 26300, hai màn hình ở 120 và 96 dpi). Hãy nhớ [cách thoát](RECOVERY.md) và lưu công việc như thường lệ.
 
@@ -20,9 +20,8 @@ Bản alpha này có ít người dùng và mới được thử trên **một m
 | Mở ứng dụng trong nhóm bằng `+` | Trong một lần kiểm thử, cửa sổ đã mở bên ngoài nhóm. Chưa rõ nguyên nhân |
 | Thanh thẻ hiện chậm 0,2 giây | Chỉ gặp một lần, chưa rõ nguyên nhân |
 | Đổi nhanh kích thước trong chế độ chia từ bốn ô trở lên | Nền thoáng hiện gần các đường phân cách (13% số khung hình với bốn ô, 32% với tám ô). Ứng dụng cập nhật hình ảnh chậm có thể hiện vùng trống |
-| Tệp được thả lên thẻ của một thư mục (chưa phát hành) | Chỉ thử với File Explorer trên một máy tính. Nếu không tìm thấy thư mục, không có gì xảy ra và các tệp vẫn ở nguyên chỗ cũ |
-| Ô bên trong ô, chồng thẻ, điều kiện của quy tắc, cử chỉ nhiều chuyển động (chưa phát hành) | Chỉ thử với các cửa sổ kiểm thử, trên một màn hình |
-| Ứng dụng đang bận được thu nhỏ khoảng một phần mười giây sau khi bấm vào thẻ của nó | Đôi khi TabSpace đưa cửa sổ trở lại một lần. Hãy thu nhỏ lại. Đã sửa trong mã nguồn, chưa phát hành: từ đó đạt 15 trên 15 lần thử (`minimize-unannounced`) |
+| Tệp được thả lên thẻ của một thư mục | Chỉ thử với File Explorer trên một máy tính. Nếu không tìm thấy thư mục, không có gì xảy ra và các tệp vẫn ở nguyên chỗ cũ |
+| Ô bên trong ô, chồng thẻ, điều kiện của quy tắc, cử chỉ nhiều chuyển động | Chỉ thử với các cửa sổ kiểm thử, trên một màn hình |
 | Trò chơi toàn màn hình | TabSpace bỏ qua. Chưa thử với trò chơi có cơ chế chống gian lận |
 | Trình duyệt toàn màn hình có không gian riêng | Chưa thử với Chrome, Edge hay Firefox. Đã thử với video trong VS Code |
 | Trình tường thuật và các trình đọc màn hình khác | Thanh thẻ được đọc thành một đoạn văn bản duy nhất. Trong Mission Control, chỉ mục được chọn mới được đọc |

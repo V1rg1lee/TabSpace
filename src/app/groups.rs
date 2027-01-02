@@ -3,7 +3,7 @@
 use super::*;
 use crate::model::stack::Stack;
 use crate::platform::window::Identity;
-use crate::recovery::journal::Show;
+use crate::recovery::journal::{Entry, Show};
 use registry::Presence;
 
 /// A saved workspace, a session or an explicit drop already has a size.
@@ -128,8 +128,8 @@ pub(super) enum Why {
 }
 
 impl App {
-    /// Prepares a window to join a group. The journal is written before any change.
-    fn adopt(&mut self, w: Win) -> Result<(), Refusal> {
+    /// Looks at a window that may join a group. It changes in nothing, but comes back if it was away with its Space.
+    fn examine(&mut self, w: Win) -> Result<(Member, Entry), Refusal> {
         if self.reg.get(w).is_some() {
             return Err(Refusal::AlreadyGrouped);
         }
@@ -151,25 +151,41 @@ impl App {
         }
         // Away with its Space, it is not where it says.
         let entry = self.claim(w).or_else(|| w.snapshot()).ok_or(Refusal::Gone)?;
-        self.journal.entries.retain(|e| e.win != w);
-        self.journal.entries.push(entry);
+        Ok((member, entry))
+    }
+
+    /// Prepares windows to join a group. The journal is written before any change, once for all of them: it waits for the
+    /// disk, and so does the user.
+    fn adopt(&mut self, new: Vec<(Member, Entry)>) -> Result<(), Refusal> {
+        if new.is_empty() {
+            return Ok(());
+        }
+        let others = |j: &Journal| j.entries.iter().filter(|e| new.iter().all(|n| n.1.win != e.win)).copied().collect();
+        self.journal.entries = others(&self.journal);
+        self.journal.entries.extend(new.iter().map(|n| n.1));
         if let Err(e) = self.journal.save(&journal_path()) {
-            self.journal.entries.pop();
+            self.journal.entries = others(&self.journal);
             self.diary.note(&format!("recovery journal cannot be written: {e}"));
             return Err(Refusal::NoJournal);
         }
-        self.diary.note(&format!("joined: {} ({:?}, {:?})", member.label(), entry.show, entry.rect));
-        self.reg.enter(member);
+        for (member, entry) in new {
+            self.diary.note(&format!("joined: {} ({:?}, {:?})", member.label(), entry.show, entry.rect));
+            self.reg.enter(member);
+        }
         Ok(())
     }
 
+    fn refuse(&self, w: Win, why: Refusal) {
+        self.diary.note(&format!("refused: window {} ({why:?})", w.0));
+        if let Some(text) = why.message() {
+            self.notify(text);
+        }
+    }
+
     pub(super) fn admit(&mut self, w: Win) -> bool {
-        let r = self.adopt(w);
+        let r = self.examine(w).and_then(|new| self.adopt(vec![new]));
         if let Err(why) = r {
-            self.diary.note(&format!("refused: window {} ({why:?})", w.0));
-            if let Some(text) = why.message() {
-                self.notify(text);
-            }
+            self.refuse(w, why);
         }
         r.is_ok()
     }
@@ -184,6 +200,29 @@ impl App {
 
     pub(super) fn known_or_admitted(&mut self, w: Win) -> bool {
         self.reg.get(w).is_some() || self.admit(w)
+    }
+
+    /// Those of these windows that are known, or may join a group and are prepared for it.
+    fn all_known_or_admitted(&mut self, wins: &[Win]) -> Vec<Win> {
+        let (mut taken, mut new): (Vec<Win>, Vec<(Member, Entry)>) = (Vec::new(), Vec::new());
+        for &w in wins {
+            if self.reg.get(w).is_some() {
+                taken.push(w);
+            } else if !taken.contains(&w) {
+                match self.examine(w) {
+                    Ok(one) => {
+                        new.push(one);
+                        taken.push(w);
+                    }
+                    Err(why) => self.refuse(w, why),
+                }
+            }
+        }
+        if let Err(why) = self.adopt(new) {
+            taken.retain(|&w| self.reg.get(w).is_some());
+            self.notify(why.message().unwrap_or_default());
+        }
+        taken
     }
 
     /// Number for a new group, that no other had: the time, and the count of the groups.
@@ -232,7 +271,31 @@ impl App {
         self.save_journal();
     }
 
+    /// Writes the files once at the end of `work`, which changes several windows: each writing waits for the disk.
+    ///
+    /// Only for windows that go away. Until the end, the journal still has them: after a crash, they would be put where
+    /// they already are.
+    pub(super) fn at_once(&mut self, work: impl FnOnce(&mut Self)) {
+        self.late.depth += 1;
+        work(self);
+        self.late.depth -= 1;
+        if self.late.depth > 0 {
+            return;
+        }
+        // First the groups: it may write the journal too.
+        if mem::take(&mut self.late.session) {
+            self.save_session();
+        }
+        if self.late.journal.get() {
+            self.save_journal();
+        }
+    }
+
     pub(super) fn save_journal(&self) {
+        self.late.journal.set(self.late.depth > 0);
+        if self.late.depth > 0 {
+            return;
+        }
         // A failure leaves entries in excess, without danger: they are checked before use.
         if let Err(e) = self.journal.save(&journal_path()) {
             self.diary.note(&format!("recovery journal cannot be updated: {e}"));
@@ -252,7 +315,7 @@ impl App {
 
     /// Creates a group of at least two windows. `frame`, `active` and `look` may come from a remembered group.
     pub(super) fn form(&mut self, wins: &[Win], active: Option<Win>, frame: InitialFrame, look: Look) -> Option<u32> {
-        let taken: Vec<Win> = wins.iter().copied().filter(|&w| self.known_or_admitted(w)).collect();
+        let taken = self.all_known_or_admitted(wins);
         let mut tabs = match Tabs::new(&taken) {
             Some(t) if t.len() > 1 => t,
             _ => {
@@ -467,9 +530,8 @@ impl App {
     /// Puts these windows, tabs of other groups or not, at the end of group `to`.
     pub(super) fn add_all(&mut self, wins: &[Win], to: u32) {
         self.transfer_all(wins, to, usize::MAX);
-        for &w in wins {
+        for w in self.all_known_or_admitted(wins) {
             if self.group_of(w).is_none()
-                && self.known_or_admitted(w)
                 && let Some(g) = self.index(to)
             {
                 self.take_in(g, w, usize::MAX);
@@ -496,8 +558,7 @@ impl App {
         frame: InitialFrame,
         look: Look,
     ) -> Option<u32> {
-        let fit: Vec<Win> =
-            wins.iter().copied().filter(|&w| self.group_of(w).is_some() || self.known_or_admitted(w)).collect();
+        let fit = self.all_known_or_admitted(wins);
         if fit.len() < 2 {
             for w in fit.into_iter().filter(|&w| self.group_of(w).is_none()).collect::<Vec<_>>() {
                 self.release(w);
@@ -622,12 +683,15 @@ impl App {
             a.remove(w.0);
         }
         let frame = self.groups[g].frame;
-        self.unlink(g, w, why != Why::Destroyed);
-        self.release(w);
-        if left_there {
-            self.orphans(gid, frame, &[w]);
-        }
-        self.save_session();
+        // Left outside the screens, a window is never out of the journal, even for a moment.
+        self.at_once(|app| {
+            app.unlink(g, w, why != Why::Destroyed);
+            app.release(w);
+            if left_there {
+                app.orphans(gid, frame, &[w]);
+            }
+            app.save_session();
+        });
     }
 
     /// Takes a window out of the tabs of its group. The window itself is still known, and in no group.
@@ -742,9 +806,8 @@ impl App {
             self.dissolved = vec![self.saved(&self.groups[g])];
         }
         self.waiting.retain(|a| a.gid != Some(gid));
-        for w in self.groups[g].tabs.items().to_vec() {
-            self.leave(w, why);
-        }
+        let all = self.groups[g].tabs.items().to_vec();
+        self.at_once(|app| all.into_iter().for_each(|w| app.leave(w, why)));
     }
 
     /// A fresh start: no group is left, and none comes back at the next start. [`reform`](App::reform) takes all of it back.
@@ -753,14 +816,16 @@ impl App {
         // Those still waiting for their windows are forgotten too: otherwise they would come back later.
         let alone = self.waiting.iter().filter(|a| a.gid.is_none());
         all.extend(alone.map(|a| a.saved().clone()));
-        while !self.groups.is_empty() {
-            let before = self.groups.len();
-            self.dissolve(before - 1, Why::Dissolved);
-            if self.groups.len() >= before {
-                self.diary.note("a group could not be dissolved");
-                break;
+        self.at_once(|app| {
+            while !app.groups.is_empty() {
+                let before = app.groups.len();
+                app.dissolve(before - 1, Why::Dissolved);
+                if app.groups.len() >= before {
+                    app.diary.note("a group could not be dissolved");
+                    break;
+                }
             }
-        }
+        });
         self.waiting.clear();
         self.dissolved = all;
         self.save_session();
@@ -769,18 +834,20 @@ impl App {
     /// Drops the windows that are dead, hidden by their application, or whose number changed hands.
     pub(super) fn sweep(&mut self) {
         let all: Vec<Win> = self.groups.iter().flat_map(|g| g.tabs.items()).copied().collect();
-        for w in all {
-            match self.reg.presence(w) {
-                Presence::Here => {}
-                Presence::Fading => {
-                    if let Some(g) = self.group_of(w) {
-                        self.arm(g, Timer::Verify, SETTLE_MS);
+        self.at_once(|app| {
+            for w in all {
+                match app.reg.presence(w) {
+                    Presence::Here => {}
+                    Presence::Fading => {
+                        if let Some(g) = app.group_of(w) {
+                            app.arm(g, Timer::Verify, SETTLE_MS);
+                        }
                     }
+                    Presence::Hidden => app.leave(w, Why::Hidden),
+                    Presence::Gone => app.leave(w, Why::Destroyed),
                 }
-                Presence::Hidden => self.leave(w, Why::Hidden),
-                Presence::Gone => self.leave(w, Why::Destroyed),
             }
-        }
+        });
     }
 
     /// Detaches a window from the menu: it keeps its size of before the group, a little apart from it.
@@ -865,21 +932,23 @@ impl App {
             .copied()
             .filter(|&o| self.reg.get(o).is_some_and(|m| self.settings.excludes(&m.exe)))
             .collect();
-        for (i, o) in theirs.into_iter().enumerate() {
-            let Some(g) = self.group_of(o) else { continue };
-            let at = self.groups[g].frame.offset(48 * (i as i32 + 1), 48 * (i as i32 + 1));
-            self.leave(o, Why::Excluded);
-            if o.zoomed() {
-                o.unminimize();
+        self.at_once(|app| {
+            for (i, o) in theirs.into_iter().enumerate() {
+                let Some(g) = app.group_of(o) else { continue };
+                let at = app.groups[g].frame.offset(48 * (i as i32 + 1), 48 * (i as i32 + 1));
+                app.leave(o, Why::Excluded);
+                if o.zoomed() {
+                    o.unminimize();
+                }
+                o.place(at, ZOrder::Keep);
             }
-            o.place(at, ZOrder::Keep);
-        }
+        });
     }
 
     pub(super) fn quit(&mut self) {
         self.close_picker();
         self.overview = None;
-        self.save_session_for_good();
+        self.save_session_and_wait();
         self.ending = true;
         for g in self.groups.drain(..) {
             hovering::end_bar(g.bar);

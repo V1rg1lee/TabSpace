@@ -5,6 +5,8 @@
 //! as with a single shadow. Filling the screen, a half of it or a zone, and shown side by side, all the tabs share one
 //! frame, as without the option.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::look::Extent;
 use crate::model::text::Direction;

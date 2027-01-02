@@ -1,0 +1,2 @@
+# A private `unsafe fn` says what it asks of its caller too.
+check-private-items = true

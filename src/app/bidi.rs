@@ -1,5 +1,8 @@
 //! Directional isolates belong to display strings only. Keep the ordinary translation
 //! macros for data shared with search, commands, persistence and programmatic answers.
+
+#![forbid(unsafe_code)]
+
 use crate::model::text::Direction;
 use std::borrow::Cow;
 use std::fmt::Display;

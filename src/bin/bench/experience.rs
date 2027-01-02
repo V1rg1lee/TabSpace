@@ -733,9 +733,14 @@ pub fn measured() -> Check {
         let (before, t) = (usage(&[pid]), Instant::now());
         pause(4000);
         let rest = (usage(&[pid]).0 - before.0) / t.elapsed().as_secs_f64();
-        println!("{line}; {:.1} MB private, {:.1} MB working set; at rest {rest:.2} ms per second", before.1, before.2);
+        let t = Instant::now();
         order(&format!("dissolve {}", wins[0].win.0));
+        let gone = t.elapsed().as_secs_f64() * 1000.0;
         ensure!(until(|| groups().is_empty()), "not dissolved");
+        println!(
+            "{line}; dissolved in {gone:.0} ms; {:.1} MB private, {:.1} MB working set; at rest {rest:.2} ms per second",
+            before.1, before.2
+        );
     }
     drop(app);
     Ok(())

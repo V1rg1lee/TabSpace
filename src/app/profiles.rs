@@ -2,6 +2,8 @@
 //!
 //! Nothing here moves or changes a window.
 
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::app_id::{App as Program, AppId};
 use crate::model::profile::{self, Fault, MAX_BYTES, Origin, Profile, Room, Set};

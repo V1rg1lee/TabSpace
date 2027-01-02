@@ -98,6 +98,8 @@ static HUMAN: AtomicU32 = AtomicU32::new(0);
 
 /// Counts the input of the user during the tests: a disturbed test proves nothing.
 fn watch_user() {
+    /// # Safety
+    /// Called by Windows only, with the parameters of this hook.
     unsafe extern "system" fn mouse(code: i32, w: usize, l: isize) -> isize {
         // SAFETY: for WH_MOUSE_LL, `l` points to an MSLLHOOKSTRUCT during the call.
         unsafe {
@@ -107,6 +109,8 @@ fn watch_user() {
             CallNextHookEx(std::ptr::null_mut(), code, w, l)
         }
     }
+    /// # Safety
+    /// Called by Windows only, with the parameters of this hook.
     unsafe extern "system" fn keyboard(code: i32, w: usize, l: isize) -> isize {
         // SAFETY: for WH_KEYBOARD_LL, `l` points to a KBDLLHOOKSTRUCT during the call. Only the
         // counter changes: keys are neither read nor kept.
@@ -233,8 +237,8 @@ fn only_ours(w: Win, what: &str) {
 fn stack() -> Vec<String> {
     let mut w = Win(0);
     let mut out = Vec::new();
-    // SAFETY: calls without pointer; a null window gives the topmost one.
     while out.len() < 9 && {
+        // SAFETY: calls without pointer; a null window gives the topmost one.
         w = Win::from_hwnd(unsafe {
             if w.0 == 0 { GetTopWindow(std::ptr::null_mut()) } else { GetWindow(w.hwnd(), GW_HWNDNEXT) }
         });
@@ -1550,6 +1554,7 @@ fn opened_for_tests(windows: &str) -> Check {
 }
 
 fn main() {
+    tabspace::platform::system::trust_windows_only();
     // SAFETY: called before any computation of coordinates.
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
     let state = isolate();
@@ -1655,6 +1660,7 @@ fn main() {
         ("drag-heavy", dragging::drag_heavy),
         ("drag-two-groups", dragging::drag_two_groups),
         ("endurance", reliability::endurance),
+        ("groups-lasting", reliability::groups_lasting),
         ("stacking", tabs::stacking),
         ("stacking-silent", tabs::stacking_silent),
         ("tab-move", tabs::move_between),
@@ -1781,6 +1787,7 @@ fn main() {
         ("demo-split", demo::demo_split),
         ("film", film::film),
         ("integration-cost", switching::integration_cost),
+        ("titles-cost", switching::titles_cost),
         ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),
         ("demo-screens", screens::pictures),

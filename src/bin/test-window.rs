@@ -104,6 +104,8 @@ const BEHIND: u32 = 2;
 
 static OPTIONS: OnceLock<Options> = OnceLock::new();
 
+/// # Safety
+/// Called by Windows only, with the parameters of a message for a window of this class.
 unsafe extern "system" fn proc(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     let o = OPTIONS.get().expect("options read before the creation of the window");
     // SAFETY: `h`, `w` and `l` come from Windows; the pointers taken from `l` are those documented for
@@ -313,6 +315,9 @@ unsafe fn capture(h: HWND, on: bool) {
 }
 
 /// Every key goes to the "guest". The right Ctrl key, alone, gives the keyboard back, as in VirtualBox.
+///
+/// # Safety
+/// Called by Windows only, with the parameters of this hook.
 unsafe extern "system" fn swallow(code: i32, w: WPARAM, l: LPARAM) -> LRESULT {
     // SAFETY: documented structure of this hook. Nothing is kept of it.
     unsafe {
@@ -456,6 +461,8 @@ mod lent {
 
     // SAFETY, for all that follows: Windows calls these with the address that it was given, and valid places for answers.
 
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe extern "system" fn query(this: Raw, iid: *const GUID, out: *mut Raw) -> i32 {
         // SAFETY: see above.
         unsafe {
@@ -473,22 +480,29 @@ mod lent {
         }
     }
 
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe fn whole<'a>(this: Raw) -> &'a Lent {
         // SAFETY: see above.
         unsafe { &*this.byte_sub(std::mem::offset_of!(Lent, background)).cast::<Lent>() }
     }
 
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe extern "system" fn query_background(this: Raw, iid: *const GUID, out: *mut Raw) -> i32 {
         // SAFETY: see above.
         unsafe { query(ptr::from_ref(whole(this)).cast_mut().cast(), iid, out) }
     }
 
-    unsafe extern "system" fn count(_: Raw) -> u32 {
+    extern "system" fn count(_: Raw) -> u32 {
         1
     }
 
     /// GetData, GetDataHere, QueryGetData, GetCanonicalFormatEtc, SetData, EnumFormatEtc: three arguments at most, each of
     /// them in a register.
+    ///
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe extern "system" fn pass<const I: usize>(this: Raw, a: usize, b: usize, c: usize) -> i32 {
         type Call = unsafe extern "system" fn(Raw, usize, usize, usize) -> i32;
         // SAFETY: see above.
@@ -498,34 +512,44 @@ mod lent {
         }
     }
 
-    unsafe extern "system" fn refuse(_: Raw) -> i32 {
+    extern "system" fn refuse(_: Raw) -> i32 {
         NO_ADVICE
     }
 
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe extern "system" fn set_mode(this: Raw, on: i32) -> i32 {
         // SAFETY: see above.
         unsafe { whole(this) }.on.set(on);
         0
     }
 
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe extern "system" fn mode(this: Raw, on: *mut i32) -> i32 {
         // SAFETY: see above.
         unsafe { *on = whole(this).on.get() };
         0
     }
 
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe extern "system" fn start(this: Raw, _: Raw) -> i32 {
         // SAFETY: see above.
         unsafe { whole(this) }.busy.set(1);
         0
     }
 
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe extern "system" fn in_operation(this: Raw, busy: *mut i32) -> i32 {
         // SAFETY: see above.
         unsafe { *busy = whole(this).busy.get() };
         0
     }
 
+    /// # Safety
+    /// Called by Windows, with the address that it was given, and places valid for its answers.
     unsafe extern "system" fn end(this: Raw, _: i32, _: Raw, effect: u32) -> i32 {
         // SAFETY: see above.
         unsafe { whole(this) }.busy.set(0);
@@ -574,6 +598,7 @@ fn started(me: String) -> Vec<String> {
 }
 
 fn main() {
+    tabspace::platform::system::trust_windows_only();
     let mut a: Vec<String> = env::args().collect();
     if a.len() == 1 {
         a = started(a.remove(0));

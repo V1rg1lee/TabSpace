@@ -26,7 +26,7 @@ colors, groups that stay on top, applications opened from "+", sorting, files ca
 
 Deferred, with the reason:
 
-- **Stacks of tabs** (several tabs folded into one). Done since, see [Advanced features](#advanced-features-built-not-released).
+- **Stacks of tabs** (several tabs folded into one). Done since, see [Advanced features](#advanced-features-061-alpha5).
 - **Explorer folders as targets of a file released on a tab.** Done since: Windows decides what the drop means, not the bar.
 
 ## 0.5.2: Command System (done)
@@ -85,13 +85,14 @@ No large function is added. The steps come one after the other, and 0.6.1 itself
 4. **0.6.1-alpha.2, more languages** (30 December 2026): eleven more languages, Arabic with an interface mirrored from right to left, and names edited in their place.
 5. **0.6.1-alpha.3, appearance and windows** (31 December 2026): settings in a window, themes, snap layouts and zones, grids in the split view, maximized groups.
 6. **0.6.1-alpha.4, first steps** (1 January 2027): welcome and guided tour, menu of the group, a single shadow around a group, tabs of their own size.
-7. **0.6.1**: after what the alphas teach.
+7. **0.6.1-alpha.5, security and advanced features**: libraries of Windows taken from its folder only, fewer losses after a crash or a power cut, less work; stacks, panes inside panes, conditions in the rules, longer gestures, files released on the tab of a folder.
+8. **0.6.1**: after what the alphas teach.
 
 Left for later: names of keys in the language of the user, translations read by native speakers, more languages.
 
-## Advanced features (built, not released)
+## Advanced features (0.6.1-alpha.5)
 
-On a branch, waiting for the owner. [What was tested](docs/STATUS.md).
+[What was tested](docs/STATUS.md).
 
 - **Stacks**: tabs of a group folded under one head. [Guide](docs/TABS.md#stacks-tabs-folded-into-one).
 - **Panes inside panes**, up to eight. [Guide](docs/LAYOUTS.md#panes-inside-panes).

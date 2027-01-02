@@ -1,4 +1,7 @@
 //! Settings pages and search share the same destinations.
+
+#![forbid(unsafe_code)]
+
 use super::*;
 use crate::model::{
     search,
