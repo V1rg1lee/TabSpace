@@ -22,6 +22,11 @@
 - **Fixed**: TabSpace could end by itself while a file was carried over the tab of a folder.
 - **Fixed**: settings and rules that could not be read were replaced by empty ones at the next change. They are now kept beside, as `.unreadable`.
 - **Fixed**: a power cut just after a change could leave empty settings, and one damaged byte hid the whole recovery journal.
+- **Fixed**: when Windows refused to give one of its objects, TabSpace, or the process that helps it, ended instead of
+  going on without.
+- **Fixed**: a file carried quickly over the tab of a folder could stay held by the program it came from until that
+  program was closed.
+- **Lighter**: a gesture no longer waits for the disk to remember the groups.
 - **Lighter**: the bar of a minimized or hidden group is no longer drawn at each change of a title, and a group that is formed
   or dissolved writes its files once instead of once per window.
 

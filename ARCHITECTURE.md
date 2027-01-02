@@ -114,6 +114,7 @@ calls `spaces` to bring a window back to its original desktop.
 | `app/card` | Card beside the pointer, preview of a tab | dwmapi |
 | `recovery/isolation` | Stops a test that could reach the data of the user | files |
 | `app/persist` | Reading and writing groups and settings | files |
+| `app/scribe` | Writes groups and Spaces in a thread, which ends with the last file | files |
 | `app/guard` | Starts the guardian and replaces it if it dies | |
 | `app/commands` | Command line orders, state dump for the tests | |
 
@@ -526,9 +527,13 @@ run together, and the new program can give orders to a running 0.1.0. The format
 40. **A stack is not a group.** It has no window, no bar and no place of its own; the order of the tabs says where it is, so undoing it moves nothing.
 41. **The number of a thread is used only while its handle is open.** Windows gives the number of a thread that ended to another one, perhaps of another program.
 42. **Nothing stays borrowed during a call that can run messages** (COM, `SendMessage`, a menu): a second borrow ends the program, since a panic may not cross Windows.
-43. **Libraries come from the folder of Windows only** (`/DEPENDENTLOADFLAG:0x800` in `build.rs`). The portable program may stand in a folder of downloads, beside anything. `tests/planted.rs` starts it among false libraries.
+43. **Libraries come from the folder of Windows only** (`/DEPENDENTLOADFLAG:0x800` in `build.rs` for the start, `system::trust_windows_only` for what parts of Windows load later). The portable program may stand in a folder of downloads, beside anything. `tests/planted.rs` starts it among false libraries.
 44. **What the user made is never erased because it could not be read.** The file is renamed `.unreadable` first. Settings, rules, groups and Spaces reach the disk before they replace the old file.
 45. **Several windows that leave together are written once** (`App::at_once`). Only for windows that go away: until the end, the journal still has them.
+46. **A COM pointer is owned only through the `unsafe` functions of `platform/com`.** The field is private: whoever holds a `Com` holds a valid object. It is made after a success only, never by `then_some`, which makes it in all cases and releases it: a refused call would then end the program.
+47. **What one process lends to another is given back if nobody takes it** (`filing::Ticket`). In doubt it is kept: given back twice, an object could go while someone uses it.
+48. **A gesture does not wait for the disk** (`app/scribe`): remembered groups and Spaces are written by a thread, in order, last content only. The recovery journal never goes there: no window changes before it is written. An answer to `tabspace-cli`, the exit and the end of the session wait for the disk.
+49. **`unsafe` is explained, or the build of the checks fails** (`[lints]` of `Cargo.toml`, `clippy.toml`): a `SAFETY` comment for each block, a `# Safety` section for each `unsafe fn`. `model` and the modules that need none forbid it (`#![forbid(unsafe_code)]`).
 
 ## Dependencies
 
