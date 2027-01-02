@@ -119,6 +119,32 @@ never arrived, the field for the name of a stack, a minimized application that c
 - `minimize-unannounced` passed 15 times of 15 on this build, `folder-many` 15 of 15. The first failed in 2 runs of 8 before: this makes the correction likely, not certain.
 - Real applications and measures: not run again.
 
+## Security, memory and performance (not released)
+
+2 January 2027. Read: every `unsafe` block, calls between programs, files, threads, the installer and the workflows of GitHub. The drawing and the pages of the interface were read in part only. Ordered by what could happen:
+
+| Level | Found | State |
+|---|---|---|
+| High | A false library of Windows beside the portable program was loaded and ran with it | corrected, `tests/planted.rs` failed before |
+| Medium | A hook could be ended by the number of its thread, which Windows may have given to another program | corrected, unit tests |
+| Medium | A call back of Windows while a file is carried over a folder tab ended TabSpace | corrected by reading. **Never reproduced**, so no test failed before |
+| Medium | Settings and rules that cannot be read were erased by the next change; a power cut could leave an empty file | corrected, unit tests. A real power cut was not tried |
+| Medium | One damaged byte hid the whole recovery journal | corrected, unit test |
+| Low | Memory of a property read from a window was not freed; changes no longer followed after a full message queue; paths of programs longer than 520 characters not read | corrected by reading |
+| Low | `platform/com::given` trusts its caller without being marked `unsafe`. Every present use is correct | **open** |
+| Low | Libraries that Windows itself loads later, such as extensions of the shell, were not tried with false copies | **open** |
+| Low | Data of a carried file may stay in memory if the helper process dies in the middle | **open** |
+
+No critical defect was found. TabSpace does not use the network, and refuses orders from programs of another user.
+
+**Tests**, optimized build `tabspace.exe`, SHA-256 `92139eae90b7ceae4bd9ff1351930c39aaf5fb064ac2f5c6610ae10beb0c519b`, with one screen:
+
+- The whole series of 218 scenarios ran once on this file: 201 passed, 0 failed, 17 skipped for want of a second screen. These 17 were **not run** on this build.
+- 414 unit, integration and documentation tests passed.
+- VS Code twice and the terminal of Git, with storage of their own: `endurance` passed twice (204 actions, 6 forced stops, no window lost), `space-apps` once. `local-endurance` was skipped for want of a second screen.
+- Firefox and a playing video: **not tried**. A test may not open them, see the rules of the tests.
+- Measures, before and after: [benchmarks](BENCHMARKS.md#security-and-performance-work-not-released).
+
 ## Spaces of the screens (0.6.0)
 
 [Guide](SCREEN-SPACES.md), [compatibility](COMPATIBILITY.md#spaces-of-the-screens-060), [study and decision](research/independent-spaces.md).
