@@ -566,7 +566,7 @@ pub fn process_birth(pid: u32) -> Option<u64> {
 pub(super) fn open_process(pid: u32) -> Option<Handle> {
     // SAFETY: limited read right; the handle is closed by `Handle`.
     let h = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
-    (!h.is_null()).then_some(Handle(h))
+    (!h.is_null()).then(|| Handle(h))
 }
 
 /// Longest path that Windows knows, in characters of 16 bits.
@@ -663,6 +663,8 @@ impl Monitor {
     }
     /// Rectangles of every screen.
     pub fn all() -> Vec<Rect> {
+        /// # Safety
+        /// `r` is valid for reading, and `out` is what the caller gave to EnumDisplayMonitors.
         unsafe extern "system" fn add(_: HMONITOR, _: HDC, r: *mut RECT, out: LPARAM) -> i32 {
             // SAFETY: Windows gives a valid rectangle, and `out` is the vector below, alive during the call.
             unsafe { (*(out as *mut Vec<Rect>)).push(from_win32(*r)) };
@@ -755,6 +757,8 @@ pub fn top_at(x: i32, y: i32, skip: &[Win]) -> Option<Win> {
         skip: &'a [Win],
         found: Option<Win>,
     }
+    /// # Safety
+    /// `search` is what the caller gave to EnumWindows.
     unsafe extern "system" fn each(h: HWND, search: LPARAM) -> i32 {
         // SAFETY: `search` is the structure below, alive during the whole call.
         let s = unsafe { &mut *(search as *mut Search) };
@@ -790,6 +794,8 @@ pub fn applications_elsewhere() -> Vec<Win> {
 }
 
 fn applications_somewhere() -> Vec<Win> {
+    /// # Safety
+    /// `out` is what the caller gave to EnumWindows.
     unsafe extern "system" fn each(h: HWND, out: LPARAM) -> i32 {
         // SAFETY: `out` is the Vec given to EnumWindows below, alive during the whole call.
         let out = unsafe { &mut *(out as *mut Vec<Win>) };
@@ -809,6 +815,8 @@ fn applications_somewhere() -> Vec<Win> {
 
 /// Visible windows that belong to one of these without being one of them: dialogs, palettes of tools.
 pub fn belongings(of: &[Win]) -> Vec<Win> {
+    /// # Safety
+    /// `out` is what the caller gave to EnumWindows.
     unsafe extern "system" fn each(h: HWND, out: LPARAM) -> i32 {
         // SAFETY: `out` is the Vec given to EnumWindows below, alive during the whole call.
         let out = unsafe { &mut *(out as *mut Vec<Win>) };

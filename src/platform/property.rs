@@ -93,15 +93,15 @@ pub struct Store(Com);
 
 impl Store {
     pub fn of(w: Win) -> Option<Self> {
-        // SAFETY: `p` is valid for writing; an unknown window is refused.
-        Com::given(|p| unsafe { SHGetPropertyStoreForWindow(w.hwnd(), &STORE, p) }).map(Self)
+        // SAFETY: `p` is valid for writing; an unknown window is refused. On success the reference is for the caller.
+        unsafe { Com::given(|p| SHGetPropertyStoreForWindow(w.hwnd(), &STORE, p)) }.map(Self)
     }
 
     pub fn get(&self, key: &Key) -> Option<Given> {
         type GetValue = unsafe extern "system" fn(Raw, *const Key, *mut Variant) -> i32;
         let mut v = Given(Variant::of(VT_EMPTY, ptr::null_mut()));
         // SAFETY: GetValue is at index 5 of IPropertyStore; an empty value, valid for writing.
-        let hr = unsafe { self.0.slot::<GetValue>(5)(self.0.0, key, &mut v.0) };
+        let hr = unsafe { self.0.slot::<GetValue>(5)(self.0.raw(), key, &mut v.0) };
         (hr >= 0).then_some(v)
     }
 
@@ -109,7 +109,9 @@ impl Store {
         type SetValue = unsafe extern "system" fn(Raw, *const Key, *const Variant) -> i32;
         type Commit = unsafe extern "system" fn(Raw) -> i32;
         // SAFETY: SetValue is at index 6 and Commit at index 7. The store copies the value, which lives during the call.
-        unsafe { self.0.slot::<SetValue>(6)(self.0.0, key, &to.0) >= 0 && self.0.slot::<Commit>(7)(self.0.0) >= 0 }
+        unsafe {
+            self.0.slot::<SetValue>(6)(self.0.raw(), key, &to.0) >= 0 && self.0.slot::<Commit>(7)(self.0.raw()) >= 0
+        }
     }
 }
 

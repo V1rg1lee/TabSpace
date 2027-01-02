@@ -82,7 +82,7 @@ fn consult(keys: u32, at: POINTL, allowed: u32) -> u32 {
         let (turn, (data, mut courier)) = (TURN.get(), HELD.take()?);
         if courier.is_none() {
             // SAFETY: the object is held, and belongs to this thread.
-            courier = unsafe { Courier::start(data.0) };
+            courier = unsafe { Courier::start(data.raw()) };
         }
         let offer = courier.as_mut().and_then(|c| c.consult(w, keys, at, allowed));
         if TURN.get() == turn {
@@ -123,6 +123,8 @@ struct Target(&'static Methods);
 static METHODS: Methods = Methods { query, add: one, release: one, enter, over, leave, drop: dropped };
 static TARGET: Target = Target(&METHODS);
 
+/// # Safety
+/// Called through COM: `id` is valid for reading, `out` for writing.
 unsafe extern "system" fn query(this: Raw, id: *const GUID, out: *mut Raw) -> i32 {
     // SAFETY: Windows gives a readable identifier and a place to write the answer.
     unsafe {
@@ -136,10 +138,12 @@ unsafe extern "system" fn query(this: Raw, id: *const GUID, out: *mut Raw) -> i3
     }
 }
 
-unsafe extern "system" fn one(_: Raw) -> u32 {
+extern "system" fn one(_: Raw) -> u32 {
     1
 }
 
+/// # Safety
+/// Called through COM: `data` is a valid data object, `effect` is valid for reading and writing.
 unsafe extern "system" fn enter(_: Raw, data: Raw, keys: u32, at: POINTL, effect: *mut u32) -> i32 {
     // SAFETY: Windows gives a valid object, and a valid place for the answer.
     unsafe {
@@ -151,13 +155,15 @@ unsafe extern "system" fn enter(_: Raw, data: Raw, keys: u32, at: POINTL, effect
     0
 }
 
+/// # Safety
+/// Called through COM: `effect` is valid for reading and writing.
 unsafe extern "system" fn over(_: Raw, keys: u32, at: POINTL, effect: *mut u32) -> i32 {
     // SAFETY: Windows gives a valid place for the answer.
     unsafe { *effect &= consult(keys, at, *effect) };
     0
 }
 
-unsafe extern "system" fn leave(_: Raw) -> i32 {
+extern "system" fn leave(_: Raw) -> i32 {
     turn();
     HELD.take();
     set_offer(None);
@@ -165,6 +171,8 @@ unsafe extern "system" fn leave(_: Raw) -> i32 {
     0
 }
 
+/// # Safety
+/// Called through COM: `effect` is valid for reading and writing.
 unsafe extern "system" fn dropped(_: Raw, _data: Raw, keys: u32, at: POINTL, effect: *mut u32) -> i32 {
     // Looked at again: the thing may have moved since the last word.
     FOLDER.set(None);

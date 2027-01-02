@@ -49,14 +49,14 @@ impl Icon {
             let name = ptr::without_provenance(usize::from(LOGO_ID));
             LoadImageW(GetModuleHandleW(ptr::null()), name, IMAGE_ICON, side, side, 0)
         };
-        (!icon.is_null()).then_some(Self(icon))
+        (!icon.is_null()).then(|| Self(icon))
     }
     /// An icon file, which the caller has checked.
     pub fn read(file: &Path, side: i32) -> Option<Self> {
         let name = wide(file.to_str()?);
         // SAFETY: the zero-terminated path lives during the call. The icon is ours.
         let icon = unsafe { LoadImageW(ptr::null_mut(), name.as_ptr(), IMAGE_ICON, side, side, LR_LOADFROMFILE) };
-        (!icon.is_null()).then_some(Self(icon))
+        (!icon.is_null()).then(|| Self(icon))
     }
     /// Icon of the window, else that of its program.
     pub fn of(w: Win) -> Option<Self> {
@@ -74,6 +74,6 @@ impl Icon {
         // SAFETY: zero-terminated path, `info` of the announced size. The returned icon belongs to
         // us.
         unsafe { SHGetFileInfoW(path.as_ptr(), FILE_ATTRIBUTE_NORMAL, &mut info, size, SHGFI_ICON | SHGFI_SMALLICON) };
-        (!info.hIcon.is_null()).then_some(Self(info.hIcon))
+        (!info.hIcon.is_null()).then(|| Self(info.hIcon))
     }
 }

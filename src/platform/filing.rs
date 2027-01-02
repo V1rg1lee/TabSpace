@@ -9,7 +9,7 @@
 //!
 //! A folder that is not known for certain is no folder: the answer is then the one of a bar without this.
 
-use crate::platform::com::{Com, Raw};
+use crate::platform::com::{Apartment, Com, Raw};
 use crate::platform::window::{self, Win, wide};
 use crate::recovery::isolation;
 use std::fmt::Write as _;
@@ -20,7 +20,7 @@ use std::sync::mpsc::{self, TryRecvError};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::{env, io, ptr, thread};
 use windows_sys::Win32::Foundation::{HWND, POINTL};
-use windows_sys::Win32::System::Com::Marshal::{CoMarshalInterface, CoUnmarshalInterface};
+use windows_sys::Win32::System::Com::Marshal::{CoMarshalInterface, CoReleaseMarshalData, CoUnmarshalInterface};
 use windows_sys::Win32::System::Com::{CLSCTX_LOCAL_SERVER, CoTaskMemFree};
 use windows_sys::Win32::System::Ole::OleInitialize;
 use windows_sys::Win32::System::Threading::GetCurrentThreadId;
@@ -42,6 +42,8 @@ unsafe extern "system" {
     fn SetProcessReference(punk: Raw);
 }
 
+/// Said by the helper just before it takes the thing carried.
+const TAKEN: &str = "taken";
 /// Argument that starts the helper.
 pub const ARG: &str = "--file-away";
 /// Windows of the Explorer that show a folder.
@@ -85,6 +87,8 @@ type Asked = (isize, u32, u32);
 #[derive(Debug, Default)]
 struct Said {
     answer: Option<(Asked, Offer)>,
+    /// The helper has the thing carried: see [`Ticket`].
+    taken: bool,
     done: Option<u32>,
     ended: bool,
 }
@@ -116,6 +120,8 @@ impl Said {
             self.answer = Some((asked, Offer { effect: effect as u32, folder: name.to_owned() }));
         } else if let Some(([effect], _)) = line.strip_prefix("done ").and_then(parts::<1>) {
             self.done = Some(effect as u32);
+        } else if line == TAKEN {
+            self.taken = true;
         }
     }
 }
@@ -128,7 +134,8 @@ impl Courier {
     pub unsafe fn start(data: Raw) -> Option<Self> {
         const NO_WINDOW: u32 = 0x0800_0000;
         // SAFETY: guaranteed by the caller.
-        let ticket = unsafe { to_ticket(data) }?;
+        let ticket = unsafe { Ticket::of(data) }?;
+        let text = ticket.text();
         let mut child = Command::new(env::current_exe().ok()?)
             .arg(ARG)
             .stdin(Stdio::piped())
@@ -143,10 +150,13 @@ impl Courier {
         thread::spawn(move || {
             let lock = || to.lock().unwrap_or_else(PoisonError::into_inner);
             io::BufReader::new(output).lines().map_while(Result::ok).for_each(|l| lock().hear(&l));
-            lock().ended = true;
+            // The helper is gone: what it did not take goes back now.
+            let mut said = lock();
+            said.ended = true;
+            ticket.end(said.taken);
         });
         let mut it = Self { child, input: Some(input), asked: None, said, filing: false };
-        it.tell(&ticket).then_some(it)
+        it.tell(&text).then_some(it)
     }
 
     fn said(&self) -> std::sync::MutexGuard<'_, Said> {
@@ -226,45 +236,83 @@ const SEEK_CUR: u32 = 1;
 type Seek = unsafe extern "system" fn(Raw, i64, u32, *mut u64) -> i32;
 type ReadSome = unsafe extern "system" fn(Raw, *mut u8, u32, *mut u32) -> i32;
 
-/// A text with which another process reaches this object.
+/// What another process needs to reach an object of this one.
 ///
-/// # Safety
-/// `data` is a valid COM object, of this thread.
-unsafe fn to_ticket(data: Raw) -> Option<String> {
-    // SAFETY: an empty stream, then methods 3 (Read) and 5 (Seek) of IStream, with places valid for writing.
+/// Windows holds the object until somebody takes it with this. If nobody does, because the helper was stopped first, it
+/// must be given back: otherwise the program that carries would keep the object, and all it holds, until its own end.
+#[derive(Debug)]
+struct Ticket {
+    bytes: Vec<u8>,
+    /// The helper looks after it. Given back twice, an object could go while someone uses it: in doubt, this is true.
+    taken: bool,
+}
+
+fn stream_of(bytes: &[u8]) -> Option<Com> {
+    // SAFETY: the stream copies these bytes. It is new, and ours.
     unsafe {
-        let stream = Com::given(|p| {
-            *p = SHCreateMemStream(ptr::null(), 0);
+        Com::given(|p| {
+            *p = SHCreateMemStream(bytes.as_ptr(), bytes.len() as u32);
             0
-        })?;
-        let mut size = 0;
-        if CoMarshalInterface(stream.0, &DATA, data, LOCAL, ptr::null(), 0) < 0
-            || stream.slot::<Seek>(5)(stream.0, 0, SEEK_CUR, &mut size) < 0
-            || stream.slot::<Seek>(5)(stream.0, 0, SEEK_SET, ptr::null_mut()) < 0
-        {
-            return None;
-        }
-        let (mut bytes, mut read) = (vec![0u8; usize::try_from(size).ok()?], 0);
-        stream.slot::<ReadSome>(3)(stream.0, bytes.as_mut_ptr(), bytes.len() as u32, &mut read);
-        (read as usize == bytes.len()).then(|| {
-            bytes.iter().fold(String::new(), |mut s, b| {
-                let _ = write!(s, "{b:02x}");
-                s
-            })
         })
     }
 }
 
-fn from_ticket(text: &str) -> Option<Com> {
-    let pair = |i| u8::from_str_radix(text.get(i..i + 2)?, 16).ok();
-    let bytes: Vec<u8> = (0..text.len()).step_by(2).map(pair).collect::<Option<_>>()?;
-    // SAFETY: the stream copies these bytes, written by `to_ticket` in our own process.
-    unsafe {
-        let stream = Com::given(|p| {
-            *p = SHCreateMemStream(bytes.as_ptr(), bytes.len() as u32);
-            0
-        })?;
-        Com::given(|p| CoUnmarshalInterface(stream.0, &DATA, p))
+impl Ticket {
+    /// # Safety
+    /// `data` is a valid COM object, of this thread.
+    unsafe fn of(data: Raw) -> Option<Self> {
+        let stream = stream_of(&[])?;
+        let (mut size, mut read) = (0, 0);
+        // SAFETY: an empty stream, then methods 3 (Read) and 5 (Seek) of IStream, with places valid for writing.
+        unsafe {
+            if CoMarshalInterface(stream.raw(), &DATA, data, LOCAL, ptr::null(), 0) < 0 {
+                return None;
+            }
+            stream.slot::<Seek>(5)(stream.raw(), 0, SEEK_CUR, &mut size);
+            stream.slot::<Seek>(5)(stream.raw(), 0, SEEK_SET, ptr::null_mut());
+            let mut bytes = vec![0u8; usize::try_from(size).unwrap_or(0)];
+            stream.slot::<ReadSome>(3)(stream.raw(), bytes.as_mut_ptr(), bytes.len() as u32, &mut read);
+            (size > 0 && u64::from(read) == size).then_some(Self { bytes, taken: false })
+        }
+    }
+
+    /// The helper is gone. `taken` if it said that it was taking the object.
+    fn end(mut self, taken: bool) {
+        self.taken = taken;
+    }
+
+    fn text(&self) -> String {
+        self.bytes.iter().fold(String::new(), |mut s, b| {
+            let _ = write!(s, "{b:02x}");
+            s
+        })
+    }
+
+    fn read(text: &str) -> Option<Self> {
+        let pair = |i| u8::from_str_radix(text.get(i..i + 2)?, 16).ok();
+        let bytes = (0..text.len()).step_by(2).map(pair).collect::<Option<_>>()?;
+        Some(Self { bytes, taken: false })
+    }
+
+    /// The object. Only the helper does this, once.
+    fn take(mut self) -> Option<Com> {
+        self.taken = true;
+        let stream = stream_of(&self.bytes)?;
+        // SAFETY: bytes written by `of` in our own process, and a place valid for writing.
+        unsafe { Com::given(|p| CoUnmarshalInterface(stream.raw(), &DATA, p)) }
+    }
+}
+
+impl Drop for Ticket {
+    fn drop(&mut self) {
+        if self.taken {
+            return;
+        }
+        let _com = Apartment::enter();
+        if let Some(stream) = stream_of(&self.bytes) {
+            // SAFETY: what `of` wrote, from its start, and that nobody took.
+            unsafe { CoReleaseMarshalData(stream.raw()) };
+        }
     }
 }
 
@@ -292,7 +340,7 @@ impl Place {
         let mut p = ptr::null_mut();
         // SAFETY: zero-terminated text, and a place valid for writing.
         let hr = unsafe { SHParseDisplayName(wide(path).as_ptr(), ptr::null_mut(), &mut p, 0, ptr::null_mut()) };
-        (hr >= 0 && !p.is_null()).then_some(Self(p))
+        (hr >= 0 && !p.is_null()).then(|| Self(p))
     }
     fn name(&self) -> Option<String> {
         let mut text = ptr::null_mut();
@@ -313,7 +361,7 @@ impl Place {
         // SAFETY: index 8 of IShellFolder = CreateViewObject(this, owner, in GUID, out object).
         unsafe {
             let folder = Com::given(|p| SHBindToObject(ptr::null_mut(), self.0, ptr::null_mut(), &FOLDER, p))?;
-            Com::given(|p| folder.slot::<View>(8)(folder.0, owner, &DROP_TARGET, p))
+            Com::given(|p| folder.slot::<View>(8)(folder.raw(), owner, &DROP_TARGET, p))
         }
     }
 }
@@ -339,16 +387,16 @@ fn views(w: Win) -> Option<(Vec<(HWND, Com)>, bool)> {
     let mut count = 0;
     // SAFETY: documented tables. IShellWindows: 7 = get_Count, 8 = Item. IShellBrowser: 3 = GetWindow.
     unsafe {
-        if all.slot::<Count>(7)(all.0, &mut count) < 0 {
+        if all.slot::<Count>(7)(all.raw(), &mut count) < 0 {
             return None;
         }
         let (mut found, mut complete) = (Vec::new(), true);
         for i in 0..count {
             let index = Variant { kind: VT_I4, reserved: [0; 3], value: i.into(), more: 0 };
-            let item = Com::given(|p| all.slot::<Item>(8)(all.0, index, p));
+            let item = Com::given(|p| all.slot::<Item>(8)(all.raw(), index, p));
             let browser = item.and_then(|i| i.query(&PROVIDER)?.service(&TOP_BROWSER, &BROWSER));
             let mut own = ptr::null_mut();
-            let Some(browser) = browser.filter(|b| b.slot::<Window>(3)(b.0, &mut own) >= 0) else {
+            let Some(browser) = browser.filter(|b| b.slot::<Window>(3)(b.raw(), &mut own) >= 0) else {
                 complete = false;
                 continue;
             };
@@ -390,10 +438,10 @@ fn folder_of(w: Win) -> Option<Place> {
     // 5 = GetCurFolder, whose list belongs to us.
     let place = unsafe {
         let view = browser.object(15)?.query(&FOLDER_VIEW)?;
-        let folder = Com::given(|p| view.slot::<Folder>(5)(view.0, &PERSIST_FOLDER, p))?;
+        let folder = Com::given(|p| view.slot::<Folder>(5)(view.raw(), &PERSIST_FOLDER, p))?;
         let mut list = ptr::null_mut();
-        let hr = folder.slot::<Current>(5)(folder.0, &mut list);
-        (hr >= 0 && !list.is_null()).then_some(Place(list))?
+        let hr = folder.slot::<Current>(5)(folder.raw(), &mut list);
+        (hr >= 0 && !list.is_null()).then(|| Place(list))?
     };
     // With several tabs, the title is the one of the tab shown: a second opinion, which costs nothing.
     (!several && complete || w.title().contains(&place.name()?)).then_some(place)
@@ -431,23 +479,23 @@ impl Background {
         unsafe {
             let wanted = || {
                 let mut on = 0;
-                it.slot::<Get>(4)(it.0, &mut on) >= 0 && on != 0
+                it.slot::<Get>(4)(it.raw(), &mut on) >= 0 && on != 0
             };
             if !wanted() {
                 return Manner::Waited;
             }
-            it.slot::<Set>(3)(it.0, 0);
+            it.slot::<Set>(3)(it.raw(), 0);
             if wanted() {
                 return Manner::Unsure;
             }
-            if it.slot::<Start>(5)(it.0, ptr::null_mut()) < 0 { Manner::Waited } else { Manner::Free(Self(it)) }
+            if it.slot::<Start>(5)(it.raw(), ptr::null_mut()) < 0 { Manner::Waited } else { Manner::Free(Self(it)) }
         }
     }
 
     fn end(&self, result: i32, effect: u32) {
         type End = unsafe extern "system" fn(Raw, i32, Raw, u32) -> i32;
         // SAFETY: index 7 of IDataObjectAsyncCapability = EndOperation, once after StartOperation.
-        unsafe { self.0.slot::<End>(7)(self.0.0, result, ptr::null_mut(), effect) };
+        unsafe { self.0.slot::<End>(7)(self.0.raw(), result, ptr::null_mut(), effect) };
     }
 }
 
@@ -465,7 +513,7 @@ impl Drop for Under {
     fn drop(&mut self) {
         if !self.spent {
             // SAFETY: index 5 of IDropTarget = DragLeave. Entered when this was made.
-            unsafe { self.target.slot::<Leave>(5)(self.target.0) };
+            unsafe { self.target.slot::<Leave>(5)(self.target.raw()) };
         }
     }
 }
@@ -485,7 +533,7 @@ impl Clerk {
         let mut effect = allowed;
         if let Some(u) = self.under.as_ref().filter(|u| u.win == w) {
             // SAFETY: index 4 of IDropTarget = DragOver(this, keys, point, in and out effect).
-            let hr = unsafe { u.target.slot::<Over>(4)(u.target.0, keys, at, &mut effect) };
+            let hr = unsafe { u.target.slot::<Over>(4)(u.target.raw(), keys, at, &mut effect) };
             return (hr >= 0).then(|| (effect & allowed, u.name.clone()));
         }
         self.under = None;
@@ -496,7 +544,7 @@ impl Clerk {
         let place = folder_of(w)?;
         let (name, target) = (place.name()?, place.target(self.owner)?);
         // SAFETY: index 3 of IDropTarget = DragEnter(this, data, keys, point, in and out effect).
-        let hr = unsafe { target.slot::<Enter>(3)(target.0, self.data.0, keys, at, &mut effect) };
+        let hr = unsafe { target.slot::<Enter>(3)(target.raw(), self.data.raw(), keys, at, &mut effect) };
         if hr < 0 {
             return None;
         }
@@ -519,7 +567,7 @@ impl Clerk {
         if matches!(manner, Manner::Free(_)) {
             let mut effect = allowed;
             // SAFETY: index 4 of IDropTarget = DragOver, as in `over`.
-            let hr = unsafe { u.target.slot::<Over>(4)(u.target.0, keys, at, &mut effect) };
+            let hr = unsafe { u.target.slot::<Over>(4)(u.target.raw(), keys, at, &mut effect) };
             // Of a move, Windows takes the originals away itself: told of it, the program that carried would delete them,
             // before they are copied.
             done(if hr >= 0 && effect & MOVE == 0 { effect & allowed } else { NOTHING });
@@ -528,7 +576,7 @@ impl Clerk {
         u.spent = true;
         let mut effect = allowed;
         // SAFETY: index 6 of IDropTarget = Drop, with the signature of DragEnter. It takes the place of DragLeave.
-        let hr = unsafe { u.target.slot::<Enter>(6)(u.target.0, self.data.0, keys, at, &mut effect) };
+        let hr = unsafe { u.target.slot::<Enter>(6)(u.target.raw(), self.data.raw(), keys, at, &mut effect) };
         let effect = if hr >= 0 { effect & allowed } else { NOTHING };
         match manner {
             Manner::Free(b) => b.end(hr, effect),
@@ -555,15 +603,17 @@ pub fn serve() -> bool {
         let count: *mut i32 = count;
         let held = Com::given(|p| SHCreateThreadRef(count, p));
         if let Some(h) = &held {
-            SHSetThreadRef(h.0);
-            SetProcessReference(h.0);
+            SHSetThreadRef(h.raw());
+            SetProcessReference(h.raw());
         }
         (count, held)
     };
     if io::stdin().read_line(&mut first).is_err() {
         return false;
     }
-    let Some(data) = from_ticket(first.trim()) else { return false };
+    let Some(ticket) = Ticket::read(first.trim()) else { return false };
+    say(TAKEN);
+    let Some(data) = ticket.take() else { return false };
     // SAFETY: a class of Windows, and a window of this thread that is never shown.
     let owner = unsafe {
         let none = ptr::null_mut();
@@ -657,6 +707,7 @@ impl Clerk {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use windows_sys::Win32::UI::Shell::SHCreateDataObject;
 
     #[test]
     fn an_answer_counts_only_for_its_own_question() {
@@ -684,9 +735,55 @@ mod tests {
         assert!(Place::at("Z:\\nowhere\\at all").is_none());
     }
 
+    /// References held on an object.
+    fn holders(c: &Com) -> u32 {
+        type Count = unsafe extern "system" fn(Raw) -> u32;
+        // SAFETY: indices 1 and 2 of every COM interface = AddRef, Release. They balance each other.
+        unsafe {
+            c.slot::<Count>(1)(c.raw());
+            c.slot::<Count>(2)(c.raw())
+        }
+    }
+
+    /// Handles the messages until the object is held this many times: other threads give it back through them.
+    fn comes_back_to(c: &Com, n: u32) -> bool {
+        let mut m = MSG::default();
+        (0..500).any(|_| {
+            // SAFETY: standard message loop; `m` is valid for writing.
+            unsafe {
+                MsgWaitForMultipleObjectsEx(0, ptr::null(), 10, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+                while PeekMessageW(&mut m, ptr::null_mut(), 0, 0, PM_REMOVE) != 0 {
+                    DispatchMessageW(&m);
+                }
+            }
+            holders(c) == n
+        })
+    }
+
+    #[test]
+    fn a_thing_that_the_helper_never_took_is_given_back() {
+        // SAFETY: COM for this thread, then an object without content.
+        let data = unsafe {
+            OleInitialize(ptr::null());
+            Com::given(|p| SHCreateDataObject(ptr::null(), 0, ptr::null(), ptr::null_mut(), &DATA, p))
+        }
+        .expect("an object that carries");
+        let before = holders(&data);
+        // SAFETY: the object above.
+        let ticket = unsafe { Ticket::of(data.raw()) }.expect("a ticket");
+        assert!(holders(&data) > before, "a ticket that nobody took holds the object");
+        drop(ticket);
+        assert!(comes_back_to(&data, before));
+        // The helper started here is this program of tests, which refuses the argument and stops: it takes nothing.
+        // SAFETY: the object above.
+        let courier = unsafe { Courier::start(data.raw()) };
+        assert!(comes_back_to(&data, before), "held {} times instead of {before}", holders(&data));
+        drop(courier);
+    }
+
     #[test]
     fn a_folder_says_what_it_would_do_with_a_file_of_the_same_disk() {
-        use windows_sys::Win32::UI::Shell::{ILFindLastID, SHCreateDataObject};
+        use windows_sys::Win32::UI::Shell::ILFindLastID;
         let dir = env::temp_dir().join(format!("tabspace-filing-{}", std::process::id()));
         let inside = dir.join("inside");
         std::fs::create_dir_all(&inside).expect("a folder for the test");
@@ -701,15 +798,16 @@ mod tests {
         };
         let data = data.expect("an object that carries the file");
         // SAFETY: the object above.
-        let ticket = unsafe { to_ticket(data.0) }.expect("a ticket");
-        let data = from_ticket(&ticket).expect("the object again");
+        let ticket = unsafe { Ticket::of(data.raw()) }.expect("a ticket");
+        let data = Ticket::read(&ticket.text()).and_then(Ticket::take).expect("the object again");
+        ticket.end(true);
         let target = Place::at(&inside.to_string_lossy()).and_then(|p| p.target(ptr::null_mut())).expect("a target");
         let ask = |keys| {
             let (mut effect, at) = (7, POINTL { x: 10, y: 10 });
             // SAFETY: indices 3 and 5 of IDropTarget, with their signatures.
             unsafe {
-                let hr = target.slot::<Enter>(3)(target.0, data.0, keys, at, &mut effect);
-                target.slot::<Leave>(5)(target.0);
+                let hr = target.slot::<Enter>(3)(target.raw(), data.raw(), keys, at, &mut effect);
+                target.slot::<Leave>(5)(target.raw());
                 (hr >= 0, effect)
             }
         };

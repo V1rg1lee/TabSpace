@@ -78,32 +78,31 @@ type TwoObjects = unsafe extern "system" fn(Raw, Raw, Raw) -> i32;
 impl Internal {
     fn open() -> Option<Self> {
         let shell = Com::create(&SHELL_CLSID, CLSCTX_LOCAL_SERVER, &PROVIDER_IID)?;
-        let it = Self {
-            manager: shell.service(&INTERNAL_SERVICE, &INTERNAL_IID)?,
-            views: shell.service(&VIEWS_IID, &VIEWS_IID)?,
-        };
+        // SAFETY: the object was asked for as an IServiceProvider.
+        let (manager, views) =
+            unsafe { (shell.service(&INTERNAL_SERVICE, &INTERNAL_IID)?, shell.service(&VIEWS_IID, &VIEWS_IID)?) };
+        let it = Self { manager, views };
         (1..=256).contains(&it.count()?).then_some(it)
     }
     fn count(&self) -> Option<u32> {
         let mut n = 0u32;
         // SAFETY: index 3 = GetCount(this, out).
-        let hr =
-            unsafe { self.manager.slot::<unsafe extern "system" fn(Raw, *mut u32) -> i32>(3)(self.manager.0, &mut n) };
+        let hr = unsafe {
+            self.manager.slot::<unsafe extern "system" fn(Raw, *mut u32) -> i32>(3)(self.manager.raw(), &mut n)
+        };
         (hr >= 0).then_some(n)
     }
     fn id(desktop: &Com) -> Option<u128> {
         let mut g = GUID::from_u128(0);
         // SAFETY: index 4 = GetId(this, out GUID) of IVirtualDesktop.
-        let hr = unsafe { desktop.slot::<unsafe extern "system" fn(Raw, *mut GUID) -> i32>(4)(desktop.0, &mut g) };
+        let hr = unsafe { desktop.slot::<unsafe extern "system" fn(Raw, *mut GUID) -> i32>(4)(desktop.raw(), &mut g) };
         (hr >= 0).then(|| to_u128(&g))
     }
     fn find(&self, id: u128) -> Option<Com> {
         let g = GUID::from_u128(id);
-        let mut p = ptr::null_mut();
         type Find = unsafe extern "system" fn(Raw, *const GUID, *mut Raw) -> i32;
-        // SAFETY: index 14 = FindDesktop(this, in GUID, out desktop).
-        let hr = unsafe { self.manager.slot::<Find>(14)(self.manager.0, &g, &mut p) };
-        (hr >= 0 && !p.is_null()).then_some(Com(p))
+        // SAFETY: index 14 = FindDesktop(this, in GUID, out desktop), which gives a new reference.
+        unsafe { Com::given(|p| self.manager.slot::<Find>(14)(self.manager.raw(), &g, p)) }
     }
     /// Desktop about to be renamed or removed: the object given by Explorer must carry this very identifier, and a test
     /// must have created it.
@@ -111,11 +110,9 @@ impl Internal {
         self.find(id).filter(|d| Self::id(d) == Some(id) && isolation::may_change_desktop(id))
     }
     fn view(&self, w: Win) -> Option<Com> {
-        let mut p = ptr::null_mut();
         type View = unsafe extern "system" fn(Raw, Raw, *mut Raw) -> i32;
-        // SAFETY: index 6 = GetViewForHwnd(this, hwnd, out view) of IApplicationViewCollection.
-        let hr = unsafe { self.views.slot::<View>(6)(self.views.0, w.hwnd(), &mut p) };
-        (hr >= 0 && !p.is_null()).then_some(Com(p))
+        // SAFETY: index 6 = GetViewForHwnd(this, hwnd, out view) of IApplicationViewCollection, which gives a new reference.
+        unsafe { Com::given(|p| self.views.slot::<View>(6)(self.views.raw(), w.hwnd(), p)) }
     }
 }
 
@@ -131,7 +128,7 @@ fn toggle_desktop() -> bool {
     let Some(shell) = Com::create(&CLSID, CLSCTX_INPROC_SERVER, &IID) else { return false };
     // SAFETY: index 41 = ToggleDesktop(this), after 7 methods of IDispatch, 23 of IShellDispatch, 9 of the second version, 1
     // of the third one, and WindowsSecurity.
-    unsafe { shell.slot::<unsafe extern "system" fn(Raw) -> i32>(41)(shell.0) >= 0 }
+    unsafe { shell.slot::<unsafe extern "system" fn(Raw) -> i32>(41)(shell.raw()) >= 0 }
 }
 
 /// Access to virtual desktops, with or without the internal interfaces.
@@ -159,7 +156,7 @@ impl Spaces {
         if let Some(m) = &self.documented {
             type GetId = unsafe extern "system" fn(Raw, Raw, *mut GUID) -> i32;
             // SAFETY: index 4 = GetWindowDesktopId(this, hwnd, out GUID).
-            unsafe { m.slot::<GetId>(4)(m.0, w.hwnd(), &mut g) };
+            unsafe { m.slot::<GetId>(4)(m.raw(), w.hwnd(), &mut g) };
         }
         to_u128(&g)
     }
@@ -183,7 +180,7 @@ impl Spaces {
             // SAFETY: index 6 = GetCurrentDesktop, 13 = RemoveDesktop(this, desktop, fallback), on the desktop made above.
             unsafe {
                 let here = i.manager.object(6)?;
-                i.manager.slot::<TwoObjects>(13)(i.manager.0, new.0, here.0);
+                i.manager.slot::<TwoObjects>(13)(i.manager.raw(), new.raw(), here.raw());
             }
             return None;
         }
@@ -194,7 +191,7 @@ impl Spaces {
         let Some(i) = self.internal.as_ref().filter(|_| isolation::may_touch(w)) else { return false };
         let (Some(v), Some(d)) = (i.view(w), i.find(desktop)) else { return false };
         // SAFETY: index 4 = MoveViewToDesktop(this, view, desktop).
-        unsafe { i.manager.slot::<TwoObjects>(4)(i.manager.0, v.0, d.0) >= 0 }
+        unsafe { i.manager.slot::<TwoObjects>(4)(i.manager.raw(), v.raw(), d.raw()) >= 0 }
     }
     /// Shows a window on all desktops, or on one again. TabSpace never does it: only its tests.
     pub fn pin(&self, w: Win, on: bool) -> bool {
@@ -202,16 +199,20 @@ impl Spaces {
             return false;
         };
         let shell = Com::create(&SHELL_CLSID, CLSCTX_LOCAL_SERVER, &PROVIDER_IID);
-        let Some(pins) = shell.and_then(|s| s.service(&PINNED_SERVICE, &PINNED_IID)) else { return false };
+        // SAFETY: the object was asked for as an IServiceProvider.
+        let pins = shell.and_then(|s| unsafe { s.service(&PINNED_SERVICE, &PINNED_IID) });
+        let Some(pins) = pins else { return false };
         // SAFETY: index 7 = PinView(this, view), 8 = UnpinView(this, view).
-        unsafe { pins.slot::<unsafe extern "system" fn(Raw, Raw) -> i32>(if on { 7 } else { 8 })(pins.0, v.0) >= 0 }
+        unsafe {
+            pins.slot::<unsafe extern "system" fn(Raw, Raw) -> i32>(if on { 7 } else { 8 })(pins.raw(), v.raw()) >= 0
+        }
     }
     /// Shows a desktop (internal interface).
     pub fn switch(&self, desktop: u128) -> bool {
         let Some(i) = &self.internal else { return false };
         let Some(d) = i.find(desktop) else { return false };
         // SAFETY: index 9 = SwitchDesktop(this, desktop).
-        unsafe { i.manager.slot::<unsafe extern "system" fn(Raw, Raw) -> i32>(9)(i.manager.0, d.0) >= 0 }
+        unsafe { i.manager.slot::<unsafe extern "system" fn(Raw, Raw) -> i32>(9)(i.manager.raw(), d.raw()) >= 0 }
     }
     /// Names a desktop (internal interface). Explorer writes the name in the registry itself.
     pub fn rename(&self, desktop: u128, name: &str) -> bool {
@@ -225,7 +226,7 @@ impl Spaces {
             if WindowsCreateString(text.as_ptr(), text.len() as u32, &mut s) < 0 {
                 return false;
             }
-            let hr = i.manager.slot::<TwoObjects>(16)(i.manager.0, d.0, s);
+            let hr = i.manager.slot::<TwoObjects>(16)(i.manager.raw(), d.raw(), s);
             WindowsDeleteString(s);
             hr >= 0
         }
@@ -238,7 +239,7 @@ impl Spaces {
         }
         let (Some(d), Some(f)) = (i.to_change(desktop), i.find(fallback)) else { return false };
         // SAFETY: index 13 = RemoveDesktop(this, desktop, fallback).
-        unsafe { i.manager.slot::<TwoObjects>(13)(i.manager.0, d.0, f.0) >= 0 }
+        unsafe { i.manager.slot::<TwoObjects>(13)(i.manager.raw(), d.raw(), f.raw()) >= 0 }
     }
 }
 

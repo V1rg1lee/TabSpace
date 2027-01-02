@@ -170,7 +170,7 @@ fn activate(id: &str) -> bool {
     };
     // SAFETY: ActivateApplication is at index 3 of IApplicationActivationManager; the identifier lives during the call, and
     // there is no argument.
-    unsafe { manager.slot::<Activate>(3)(manager.0, id.as_ptr(), ptr::null(), QUIET, &mut pid) >= 0 }
+    unsafe { manager.slot::<Activate>(3)(manager.raw(), id.as_ptr(), ptr::null(), QUIET, &mut pid) >= 0 }
 }
 
 #[cfg(test)]
