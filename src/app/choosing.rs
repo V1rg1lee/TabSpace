@@ -160,26 +160,28 @@ impl App {
     pub(super) fn detach_all(&mut self, wins: &[Win]) {
         if self.overview.is_some() {
             // Mission Control keeps the keyboard, and some of them may be on another Space.
-            return wins.iter().for_each(|&w| self.part(w, Why::Detached));
+            return self.at_once(|app| wins.iter().for_each(|&w| app.part(w, Why::Detached)));
         }
         if let [w] = *wins {
             return self.detach(w);
         }
         let mut last = None;
-        for (i, &w) in wins.iter().enumerate() {
-            // The last one left was let go with its group.
-            let Some(g) = self.group_of(w) else { continue };
-            let (frame, m) = (self.groups[g].frame, self.groups[g].monitor());
-            let size = self.own_size(w, m, frame);
-            self.leave(w, Why::Detached);
-            if w.zoomed() || w.minimized() {
-                w.unminimize();
+        self.at_once(|app| {
+            for (i, &w) in wins.iter().enumerate() {
+                // The last one left was let go with its group.
+                let Some(g) = app.group_of(w) else { continue };
+                let (frame, m) = (app.groups[g].frame, app.groups[g].monitor());
+                let size = app.own_size(w, m, frame);
+                app.leave(w, Why::Detached);
+                if w.zoomed() || w.minimized() {
+                    w.unminimize();
+                }
+                let step = CASCADE * (i as i32 + 1);
+                let (l, t) = (frame.l + step, frame.t + step);
+                w.place(bring_into(Rect::new(l, t, l + size.0, t + size.1), m.work), ZOrder::Keep);
+                last = Some(w);
             }
-            let step = CASCADE * (i as i32 + 1);
-            let (l, t) = (frame.l + step, frame.t + step);
-            w.place(bring_into(Rect::new(l, t, l + size.0, t + size.1), m.work), ZOrder::Keep);
-            last = Some(w);
-        }
+        });
         if let Some(w) = last {
             w.activate();
         }
@@ -193,9 +195,10 @@ impl App {
         for w in order {
             if let Some(g) = self.group_of(w).filter(|&g| self.groups[g].tabs.is_pinned(w) != on) {
                 self.groups[g].tabs.pin(w, on);
-                self.render(g);
             }
         }
+        // Only those that changed are drawn again.
+        (0..self.groups.len()).for_each(|g| self.render(g));
         self.save_session();
     }
 

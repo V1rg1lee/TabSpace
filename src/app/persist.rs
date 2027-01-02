@@ -107,6 +107,10 @@ impl App {
         if self.ending {
             return;
         }
+        if self.late.depth > 0 {
+            self.late.session = true;
+            return;
+        }
         self.mind_taskbar();
         self.mind_tip();
         let mut all: Vec<SavedGroup> = self.groups.iter().map(|g| self.saved(g)).collect();

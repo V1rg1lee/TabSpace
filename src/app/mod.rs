@@ -111,7 +111,7 @@ use registry::{Asked, Member, Registry};
 use rename::Rename;
 use restoring::{Before, Restoring};
 use run::Source;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, VecDeque};
 use std::fmt::Write as _;
 use std::io::Write as _;
@@ -493,6 +493,15 @@ impl Moves {
     }
 }
 
+/// Files to write once several windows have left: see [`App::at_once`].
+#[derive(Debug, Default)]
+struct Late {
+    /// How many of these works are under way, one inside the other.
+    depth: u32,
+    journal: Cell<bool>,
+    session: bool,
+}
+
 #[derive(Debug)]
 struct App {
     control: Win,
@@ -500,6 +509,7 @@ struct App {
     next_id: u32,
     reg: Registry,
     journal: Journal,
+    late: Late,
     /// Windows that refused to share the button of their group in the taskbar. Not asked again.
     undressable: Vec<Identity>,
     /// Languages shown by the page that chooses one.
@@ -1453,6 +1463,7 @@ pub fn run() {
             taskbar: Journal::load(&journal_path()).map(|j| j.taskbar).unwrap_or_default(),
             ..Journal::default()
         },
+        late: Late::default(),
         undressable: Vec::new(),
         languages: Vec::new(),
         diary,
