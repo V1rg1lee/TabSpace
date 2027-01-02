@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 徽标" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 徽标" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>让 Windows 桌面井然有序。</b><br>
-小巧的原生应用，集跨应用标签页、拆分视图、Mission Control 和每屏独立空间于一身。</p>
+<p align="center"><b>给 Windows 应用加上标签页</b><br>
+把不同应用放在同一个标签栏中，分屏查看，一起移动窗口。<br>
+免费开源 · <a href="QUICKSTART.md#系统要求">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">用 Rust 编写</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="下载 TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="在 GitHub 上为 TabSpace 点亮星标" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="同一标签栏下左右并排的编辑器和终端" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#系统要求"><img alt="64 位 Windows 11" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="用 Rust 编写" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="状态：Alpha 版" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>下载安装程序</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> 下载便携版</a><br>
+<strong>状态：Alpha 版 · 文件未签名</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">发行说明 (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> 喜欢 TabSpace？欢迎在 GitHub 上为项目点亮星标，支持后续开发。</p>
 
 <p align="center">
 <a href="#获取-tabspace"><b>获取 TabSpace</b></a> · <a href="QUICKSTART.md"><b>快速入门</b></a> · <a href="USER_GUIDE.md"><b>用户指南</b></a> · <a href="KNOWN-ISSUES.md">已知问题</a> · <a href="#全部指南">全部指南</a>
@@ -42,8 +42,8 @@ https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
 在[版本发布页](https://github.com/V1rg1lee/TabSpace/releases)任选一个文件。两者包含相同的程序。
 
-- **安装程序** `TabSpace-<version>-win-x64-setup.exe`：仅为当前用户安装，提供快捷方式和自选功能，更新时保留设置，卸载时可彻底清理。
-- **便携版** `TabSpace-<version>-win-x64-portable.zip`：将文件解压到自己的文件夹中，然后启动 `tabspace.exe`。
+- **安装程序** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe`：仅为当前用户安装，提供快捷方式和自选功能，更新时保留设置，卸载时可彻底清理。
+- **便携版** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`：将文件解压到自己的文件夹中，然后启动 `tabspace.exe`。
 
 两个文件均未签名，Windows 可能会提示发布者未知。[快速入门](QUICKSTART.md)介绍了每个步骤，包括文件验证。[选择版本、更新和卸载](INSTALL.md)
 
@@ -69,8 +69,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### 拆分视图
 
 同一窗口组可同时显示两至八个标签页，左右并排、上下排列，或在窗格中再分窗格。拖动分隔线可调整大小，整个窗口组仍可一起移动。[拆分视图](../../LAYOUTS.md)
-
-![同一标签栏下左右并排的编辑器和终端](../../images/real-split.png)
 
 ### Mission Control
 
@@ -165,6 +163,8 @@ Windows 会在所有屏幕上同时切换桌面。启用此选项后，**一个�
 | 版本进度 | [路线图](../../../ROADMAP.md) · [更新日志](../../../CHANGELOG.md) |
 
 ## 参与项目
+
+[在 GitHub 上加星也能让更多人发现 TabSpace。](https://github.com/V1rg1lee/TabSpace)
 
 [报告问题或提出建议](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [贡献、构建和测试](../../../CONTRIBUTING.md) · [报告安全问题](../../../SECURITY.md)
 

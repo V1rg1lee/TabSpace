@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo aplikace TabSpace" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="Logo aplikace TabSpace" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Udělejte si pořádek na ploše Windows.</b><br>
-Karty z různých aplikací, rozdělené zobrazení, Mission Control a vlastní Prostory pro každou obrazovku v jednom malém nativním programu.</p>
+<p align="center"><b>Karty pro vaše aplikace ve Windows.</b><br>
+Seskupte různé aplikace na jednom panelu karet, rozdělte zobrazení a přesouvejte okna společně.<br>
+Zdarma a s otevřeným zdrojovým kódem · <a href="QUICKSTART.md#co-potřebujete">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Napsáno v Rustu</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="Stáhnout TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="Dát aplikaci TabSpace hvězdičku na GitHubu" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="Editor a terminál vedle sebe pod společnou lištou" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#co-potřebujete"><img alt="Windows 11, 64 bitů" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Napsáno v Rustu" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="Stav: alfa" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Stáhnout instalátor</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Přenosná verze</a><br>
+<strong>Stav: alfa · Soubory bez digitálního podpisu</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Poznámky k vydání (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Líbí se vám TabSpace? Podpořte vývoj hvězdičkou na GitHubu.</p>
 
 <p align="center">
 <a href="#stažení"><b>Stažení</b></a> · <a href="QUICKSTART.md"><b>Rychlý start</b></a> · <a href="USER_GUIDE.md"><b>Uživatelská příručka</b></a> · <a href="KNOWN-ISSUES.md">Známé problémy</a> · <a href="#další-čtení">Všechny návody</a>
@@ -43,8 +43,8 @@ Potřebujete 64bitový systém Windows 11. Nepotřebujete oprávnění správce 
 
 Na stránce [vydání](https://github.com/V1rg1lee/TabSpace/releases) si vyberte jeden ze dvou souborů. Oba obsahují stejné programy.
 
-- **Instalační program** `TabSpace-<version>-win-x64-setup.exe` nainstaluje TabSpace jen pro vás. Nabízí zástupce, vlastní volby, aktualizace se zachováním nastavení a úplnou odinstalaci.
-- **Přenosnou verzi** `TabSpace-<version>-win-x64-portable.zip` rozbalte do vlastní složky a spusťte `tabspace.exe`.
+- **Instalační program** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` nainstaluje TabSpace jen pro vás. Nabízí zástupce, vlastní volby, aktualizace se zachováním nastavení a úplnou odinstalaci.
+- **Přenosnou verzi** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip` rozbalte do vlastní složky a spusťte `tabspace.exe`.
 
 Ani jeden soubor zatím není podepsaný, takže Windows může upozornit na neznámého vydavatele. Průvodce [Rychlý start](QUICKSTART.md) vás provede všemi kroky včetně ověření souboru. [Výběr verze, aktualizace a odinstalace](INSTALL.md)
 
@@ -70,8 +70,6 @@ Zkratkou `Ctrl+Alt+G` seskupíte okna pod jednu lištu. Další okno přidáte p
 ### Rozdělené zobrazení
 
 Zobrazte dvě až osm karet skupiny najednou, vedle sebe, nad sebou nebo v podoknech uvnitř podoken. Velikost upravíte přetažením oddělovačů. Skupina se dál přesouvá jako celek. [Rozdělené zobrazení](../../LAYOUTS.md)
-
-![Editor a terminál vedle sebe pod společnou lištou](../../images/real-split.png)
 
 ### Mission Control
 
@@ -166,6 +164,8 @@ Jedna skupina tří oken na jednom počítači, 28. prosince 2026. Dvě měřen�
 | Vývoj | [Plán](../../../ROADMAP.md) · [Přehled změn](../../../CHANGELOG.md) |
 
 ## Zapojte se
+
+[Hvězdička na GitHubu také pomůže ostatním objevit TabSpace.](https://github.com/V1rg1lee/TabSpace)
 
 [Nahlásit problém nebo navrhnout vylepšení](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Přispívání, sestavení a testování](../../../CONTRIBUTING.md) · [Nahlásit bezpečnostní problém](../../../SECURITY.md)
 

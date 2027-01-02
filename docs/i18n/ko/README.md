@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Windows 바탕 화면을 깔끔하게 정리하세요.</b><br>
-여러 앱을 한데 묶는 탭, 분할 보기, Mission Control, 모니터별 공간을 가벼운 네이티브 프로그램 하나로 사용하세요.</p>
+<p align="center"><b>Windows 앱을 탭으로 한곳에</b><br>
+서로 다른 앱을 하나의 탭 표시줄에 모으고, 화면을 나눠 보거나 창을 한꺼번에 옮기세요.<br>
+무료 오픈 소스 · <a href="QUICKSTART.md#시스템-요구-사항">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Rust로 작성</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="TabSpace 0.6.1-alpha.5 다운로드" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="GitHub에서 TabSpace에 스타 주기" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="같은 탭 표시줄 아래에 나란히 열린 편집기와 터미널" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#시스템-요구-사항"><img alt="Windows 11 64비트" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Rust로 작성" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="알파 버전" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>설치 파일 다운로드</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> 포터블 버전 다운로드</a><br>
+<strong>알파 버전 · 디지털 서명이 없는 파일</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">릴리스 노트 (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> TabSpace가 마음에 드시나요? GitHub에서 별표를 눌러 개발을 응원해 주세요.</p>
 
 <p align="center">
 <a href="#다운로드"><b>다운로드</b></a> · <a href="QUICKSTART.md"><b>빠른 시작</b></a> · <a href="USER_GUIDE.md"><b>사용자 가이드</b></a> · <a href="KNOWN-ISSUES.md">알려진 문제</a> · <a href="#안내서-모음">안내서 모음</a>
@@ -42,8 +42,8 @@ Windows 11 64비트가 필요합니다. 관리자 권한이나 추가 구성 요
 
 [릴리스 페이지](https://github.com/V1rg1lee/TabSpace/releases)에서 다음 두 파일 중 하나를 받으세요. 둘 다 같은 프로그램이 들어 있습니다.
 
-- **설치 프로그램** `TabSpace-<version>-win-x64-setup.exe`는 현재 사용자 계정에만 설치합니다. 바로 가기와 옵션을 선택할 수 있고 업데이트할 때 설정이 유지되며 깔끔하게 제거할 수 있습니다.
-- **휴대용 버전** `TabSpace-<version>-win-x64-portable.zip`의 압축을 개인 폴더에 풀고 `tabspace.exe`를 실행하세요.
+- **설치 프로그램** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe`는 현재 사용자 계정에만 설치합니다. 바로 가기와 옵션을 선택할 수 있고 업데이트할 때 설정이 유지되며 깔끔하게 제거할 수 있습니다.
+- **휴대용 버전** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`의 압축을 개인 폴더에 풀고 `tabspace.exe`를 실행하세요.
 
 아직 두 파일 모두 디지털 서명이 없어 Windows에서 알 수 없는 게시자라는 경고가 표시될 수 있습니다. [빠른 시작](QUICKSTART.md)에서 파일 확인을 비롯한 각 단계를 안내합니다. [버전 선택, 업데이트 및 제거](INSTALL.md)
 
@@ -69,8 +69,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### 분할 보기
 
 한 그룹의 탭 두 개에서 여덟 개를 나란히, 위아래로 또는 창 영역 안의 창 영역으로 동시에 표시합니다. 구분선을 끌어 크기를 조절해도 그룹 전체를 함께 옮길 수 있습니다. [분할 보기](../../LAYOUTS.md)
-
-![같은 탭 표시줄 아래에 나란히 열린 편집기와 터미널](../../images/real-split.png)
 
 ### Mission Control
 
@@ -165,6 +163,8 @@ TabSpace는 탭 하나를 표시할 때 그룹의 다른 창을 **화면 경계 
 | 향후 계획 및 이력 | [로드맵](../../../ROADMAP.md) · [변경 기록](../../../CHANGELOG.md) |
 
 ## 참여하기
+
+[GitHub에서 별표를 누르면 더 많은 사람이 TabSpace를 발견하는 데 도움이 됩니다.](https://github.com/V1rg1lee/TabSpace)
 
 [문제 신고 또는 아이디어 제안](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [기여, 빌드 및 테스트](../../../CONTRIBUTING.md) · [보안 문제 신고](../../../SECURITY.md)
 

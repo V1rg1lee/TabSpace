@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="شعار TabSpace" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="شعار TabSpace" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>نظّم سطح مكتبك في Windows.</b><br>
-علامات تبويب تجمع تطبيقات مختلفة، وعرض مقسم، وMission Control، ومساحات لكل شاشة، في برنامج صغير مصمم خصيصًا لنظام Windows.</p>
+<p align="center" dir="rtl"><b>علامات تبويب لتطبيقات Windows</b><br>
+اجمع تطبيقات مختلفة في شريط علامات تبويب واحد، وقسّم العرض وحرّك النوافذ معًا.<br>
+مجاني ومفتوح المصدر · <a href="QUICKSTART.md#المتطلبات">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">مكتوب بلغة Rust</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="تنزيل TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="أضف نجمة إلى TabSpace على GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="محرر ونافذة طرفية جنبًا إلى جنب تحت شريط واحد" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#المتطلبات"><img alt="نظام Windows 11 بإصدار 64 بت" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="مكتوب بلغة Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="ترخيص MIT" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="المرحلة التجريبية ألفا" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center" dir="rtl"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>تنزيل برنامج التثبيت</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> تنزيل النسخة المحمولة</a><br>
+<strong>المرحلة التجريبية ألفا · الملفات غير موقّعة رقميًا</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">ملاحظات الإصدار (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center" dir="rtl"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> هل أعجبك TabSpace؟ ادعم تطويره بمنحه نجمة على GitHub.</p>
 
 <p align="center">
 <a href="#الحصول-على-البرنامج"><b>الحصول على البرنامج</b></a> · <a href="QUICKSTART.md"><b>البدء السريع</b></a> · <a href="USER_GUIDE.md"><b>دليل المستخدم</b></a> · <a href="KNOWN-ISSUES.md">المشكلات المعروفة</a> · <a href="#أدلة-ومراجع">كل الأدلة</a>
@@ -43,8 +43,8 @@ https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
 نزّل أحد الملفين من [صفحة الإصدارات](https://github.com/V1rg1lee/TabSpace/releases). يحتوي كلاهما على البرامج نفسها.
 
-- **برنامج التثبيت** `TabSpace-<version>-win-x64-setup.exe` مخصص لحسابك وحده. يضيف اختصارات ويتيح اختيار الإعدادات وتحديث البرنامج مع الاحتفاظ بها وإزالته بسهولة.
-- **النسخة المحمولة** `TabSpace-<version>-win-x64-portable.zip`. استخرج الملفات إلى مجلد خاص بك وشغّل `tabspace.exe`.
+- **برنامج التثبيت** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` مخصص لحسابك وحده. يضيف اختصارات ويتيح اختيار الإعدادات وتحديث البرنامج مع الاحتفاظ بها وإزالته بسهولة.
+- **النسخة المحمولة** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`. استخرج الملفات إلى مجلد خاص بك وشغّل `tabspace.exe`.
 
 لم تُوقّع أي من النسختين بعد، لذا قد يحذّرك Windows من ناشر غير معروف. يشرح [دليل البدء السريع](QUICKSTART.md) كل خطوة، بما فيها التحقق من الملف. [اختيار النسخة والتحديث والإزالة](INSTALL.md)
 
@@ -70,8 +70,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### العرض المقسم
 
 اعرض من علامتي تبويب إلى ثماني علامات من المجموعة نفسها معًا، جنبًا إلى جنب أو فوق بعضها أو في أجزاء داخل أجزاء، واسحب الفواصل بينها لضبط أحجامها. تظل المجموعة تتحرك كوحدة واحدة. [العرض المقسم](../../LAYOUTS.md)
-
-![محرر ونافذة طرفية جنبًا إلى جنب تحت شريط واحد](../../images/real-split.png)
 
 ### Mission Control
 
@@ -168,6 +166,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 | تطور المشروع | [خارطة الطريق](../../../ROADMAP.md) · [سجل التغييرات](../../../CHANGELOG.md) |
 
 ## المشاركة
+
+[تساعد نجمتك على GitHub الآخرين أيضًا في اكتشاف TabSpace.](https://github.com/V1rg1lee/TabSpace)
 
 [الإبلاغ عن مشكلة أو اقتراح فكرة](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [المساهمة والبناء والاختبار](../../../CONTRIBUTING.md) · [الإبلاغ عن مشكلة أمنية](../../../SECURITY.md)
 

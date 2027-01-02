@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Biểu trưng TabSpace" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="Biểu trưng TabSpace" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Sắp xếp màn hình nền Windows gọn gàng hơn.</b><br>
-Gộp các ứng dụng thành thẻ, chia ô, dùng Mission Control và tạo không gian riêng cho từng màn hình trong một chương trình nhỏ gọn chạy trực tiếp trên Windows.</p>
+<p align="center"><b>Thẻ cho các ứng dụng Windows của bạn.</b><br>
+Gom nhiều ứng dụng vào một thanh thẻ, chia đôi khung nhìn và di chuyển các cửa sổ cùng nhau.<br>
+Miễn phí và mã nguồn mở · <a href="QUICKSTART.md#yêu-cầu">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Viết bằng Rust</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="Tải TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="Gắn sao cho TabSpace trên GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="Trình soạn thảo và cửa sổ dòng lệnh nằm cạnh nhau dưới cùng một thanh thẻ" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#yêu-cầu"><img alt="Windows 11 64 bit" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="Viết bằng Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="Giấy phép MIT" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="Bản alpha" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Tải bộ cài đặt</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Tải bản di động</a><br>
+<strong>Bản alpha · Tệp chưa có chữ ký số</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Ghi chú phát hành (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Bạn thích TabSpace? Hãy tặng dự án một sao trên GitHub để ủng hộ việc phát triển.</p>
 
 <p align="center">
 <a href="#tải-tabspace"><b>Tải xuống</b></a> · <a href="QUICKSTART.md"><b>Hướng dẫn nhanh</b></a> · <a href="USER_GUIDE.md"><b>Hướng dẫn sử dụng</b></a> · <a href="KNOWN-ISSUES.md">Sự cố đã biết</a> · <a href="#đọc-thêm">Tất cả hướng dẫn</a>
@@ -43,8 +43,8 @@ Cần Windows 11 64 bit. Không cần quyền quản trị viên hay thành ph�
 
 Tại [trang phát hành](https://github.com/V1rg1lee/TabSpace/releases), tải một trong hai tệp sau. Cả hai chứa cùng bộ chương trình.
 
-- **Trình cài đặt** `TabSpace-<version>-win-x64-setup.exe` chỉ cài cho tài khoản của bạn. Bạn có thể chọn lối tắt và các tùy chọn khác, cập nhật mà vẫn giữ cài đặt và gỡ bỏ hoàn toàn.
-- **Bản di động** `TabSpace-<version>-win-x64-portable.zip`. Giải nén vào thư mục của bạn rồi chạy `tabspace.exe`.
+- **Trình cài đặt** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` chỉ cài cho tài khoản của bạn. Bạn có thể chọn lối tắt và các tùy chọn khác, cập nhật mà vẫn giữ cài đặt và gỡ bỏ hoàn toàn.
+- **Bản di động** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip`. Giải nén vào thư mục của bạn rồi chạy `tabspace.exe`.
 
 Cả hai tệp đều chưa có chữ ký số nên Windows có thể cảnh báo không xác định được nhà phát hành. [Hướng dẫn nhanh](QUICKSTART.md) trình bày từng bước, kể cả cách kiểm tra tệp. [Chọn phiên bản, cập nhật và gỡ cài đặt](INSTALL.md)
 
@@ -70,8 +70,6 @@ Nhấn `Ctrl+Alt+G` để gom các cửa sổ vào một thanh thẻ. Thả cử
 ### Chế độ chia ô
 
 Xem cùng lúc từ hai đến tám thẻ trong một nhóm, đặt cạnh nhau, xếp trên dưới hoặc theo ô bên trong ô. Kéo đường phân cách để đổi kích thước các ô. Bạn vẫn có thể di chuyển cả nhóm cùng lúc. [Chế độ chia ô](../../LAYOUTS.md)
-
-![Trình soạn thảo và cửa sổ dòng lệnh nằm cạnh nhau dưới cùng một thanh thẻ](../../images/real-split.png)
 
 ### Mission Control
 
@@ -166,6 +164,8 @@ Hãy thận trọng khi đọc các số liệu này vì chúng được đo tr�
 | Quá trình phát triển | [Lộ trình](../../../ROADMAP.md) · [Nhật ký thay đổi](../../../CHANGELOG.md) |
 
 ## Tham gia
+
+[Một sao trên GitHub cũng giúp nhiều người biết đến TabSpace hơn.](https://github.com/V1rg1lee/TabSpace)
 
 [Báo lỗi hoặc góp ý](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Đóng góp, biên dịch và kiểm thử](../../../CONTRIBUTING.md) · [Báo sự cố bảo mật](../../../SECURITY.md)
 

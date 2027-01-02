@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="โลโก้ TabSpace" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="โลโก้ TabSpace" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>จัดเดสก์ท็อป Windows ให้เป็นระเบียบ</b><br>
-รวมหน้าต่างต่างแอปเป็นแท็บ ใช้มุมมองแบบแบ่ง Mission Control และพื้นที่แยกตามจอได้ในโปรแกรมเล็ก ๆ ตัวเดียวที่เขียนมาสำหรับ Windows โดยตรง</p>
+<p align="center"><b>แท็บสำหรับแอป Windows ของคุณ</b><br>
+รวมแอปต่าง ๆ ไว้ในแถบแท็บเดียว แบ่งมุมมองและย้ายหน้าต่างไปพร้อมกัน<br>
+ฟรีและเป็นโอเพนซอร์ส · <a href="QUICKSTART.md#สิ่งที่ต้องมี">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">เขียนด้วย Rust</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="ดาวน์โหลด TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="ให้ดาว TabSpace บน GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="โปรแกรมแก้ไขและเทอร์มินัลวางเคียงกันใต้แถบเดียว" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#สิ่งที่ต้องมี"><img alt="Windows 11 แบบ 64 บิต" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="เขียนด้วย Rust" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="สัญญาอนุญาต MIT" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="สถานะ: อัลฟา" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>ดาวน์โหลดตัวติดตั้ง</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> ดาวน์โหลดรุ่นพกพา</a><br>
+<strong>สถานะ: อัลฟา · ไฟล์ไม่มีลายเซ็นดิจิทัล</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">บันทึกประจำรุ่น (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> ชอบ TabSpace ไหม ให้ดาวบน GitHub เพื่อสนับสนุนการพัฒนาได้เลย</p>
 
 <p align="center">
 <a href="#ดาวน์โหลด"><b>ดาวน์โหลด</b></a> · <a href="QUICKSTART.md"><b>เริ่มใช้งานอย่างรวดเร็ว</b></a> · <a href="USER_GUIDE.md"><b>คู่มือผู้ใช้</b></a> · <a href="KNOWN-ISSUES.md">ปัญหาที่ทราบ</a> · <a href="#อ่านต่อ">คู่มือทั้งหมด</a>
@@ -45,8 +45,8 @@ https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
 ที่ [หน้ารุ่นที่เผยแพร่](https://github.com/V1rg1lee/TabSpace/releases) ให้เลือกไฟล์ใดไฟล์หนึ่ง ทั้งสองไฟล์มีโปรแกรมชุดเดียวกัน
 
-- **ตัวติดตั้ง** `TabSpace-<version>-win-x64-setup.exe` ติดตั้งให้คุณคนเดียว สร้างทางลัดและตั้งค่าตามที่เลือก เก็บการตั้งค่าไว้เมื่ออัปเดต และถอนการติดตั้งได้หมดจด
-- **รุ่นพกพา** `TabSpace-<version>-win-x64-portable.zip` แตกไฟล์ไว้ในโฟลเดอร์ของคุณเอง แล้วเปิด `tabspace.exe`
+- **ตัวติดตั้ง** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` ติดตั้งให้คุณคนเดียว สร้างทางลัดและตั้งค่าตามที่เลือก เก็บการตั้งค่าไว้เมื่ออัปเดต และถอนการติดตั้งได้หมดจด
+- **รุ่นพกพา** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip` แตกไฟล์ไว้ในโฟลเดอร์ของคุณเอง แล้วเปิด `tabspace.exe`
 
 ทั้งสองไฟล์ยังไม่มีลายเซ็นดิจิทัล Windows จึงอาจเตือนว่าไม่รู้จักผู้เผยแพร่ [คู่มือเริ่มต้น](QUICKSTART.md) อธิบายทุกขั้นตอนรวมถึงวิธีตรวจสอบไฟล์ [เลือกรุ่น อัปเดต และถอนการติดตั้ง](INSTALL.md)
 
@@ -72,8 +72,6 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### มุมมองแบบแบ่ง
 
 ดูแท็บในกลุ่มพร้อมกันได้สองถึงแปดแท็บ วางข้างกัน ซ้อนบนล่าง หรือเป็นบานหน้าต่างซ้อนในบานหน้าต่าง ลากเส้นแบ่งเพื่อปรับขนาดได้ และยังย้ายทั้งกลุ่มไปพร้อมกันได้ [มุมมองแบบแบ่ง](../../LAYOUTS.md)
-
-![โปรแกรมแก้ไขและเทอร์มินัลวางเคียงกันใต้แถบเดียว](../../images/real-split.png)
 
 ### Mission Control
 
@@ -172,6 +170,8 @@ Windows สลับเดสก์ท็อปพร้อมกันทุก
 | ความคืบหน้า | [แผนพัฒนา](../../../ROADMAP.md) · [บันทึกการเปลี่ยนแปลง](../../../CHANGELOG.md) |
 
 ## ร่วมพัฒนา
+
+[การให้ดาวบน GitHub ยังช่วยให้คนอื่น ๆ รู้จัก TabSpace มากขึ้นด้วย](https://github.com/V1rg1lee/TabSpace)
 
 [แจ้งปัญหาหรือเสนอแนวคิด](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [ร่วมพัฒนา สร้าง และทดสอบ](../../../CONTRIBUTING.md) · [แจ้งปัญหาด้านความปลอดภัย](../../../SECURITY.md)
 

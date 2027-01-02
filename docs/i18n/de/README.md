@@ -1,20 +1,20 @@
-<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-Logo" width="104"></p>
+<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
+<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-Logo" width="64"></p>
 
 <h1 align="center">TabSpace</h1>
 
-<p align="center"><b>Mehr Ordnung auf Ihrem Windows-Desktop.</b><br>
-App-übergreifende Tabs, geteilte Ansicht, Mission Control und eigene Räume für jeden Bildschirm in einem kleinen nativen Programm.</p>
+<p align="center"><b>Tabs für Ihre Windows-Apps.</b><br>
+Fassen Sie verschiedene Apps in einer Tableiste zusammen, teilen Sie die Ansicht und verschieben Sie alle Fenster gemeinsam.<br>
+Kostenlos und quelloffen · <a href="QUICKSTART.md#voraussetzungen">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">In Rust geschrieben</a></p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="TabSpace 0.6.1-alpha.5 herunterladen" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
-<a href="https://github.com/V1rg1lee/TabSpace"><img alt="TabSpace auf GitHub einen Stern geben" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
+<p align="center"><img src="../../../docs/images/real-split.png" alt="Editor und Terminal nebeneinander unter derselben Tableiste" width="520"></p>
 
-<p align="center">
-<a href="QUICKSTART.md#voraussetzungen"><img alt="Windows 11, 64 Bit" src="https://img.shields.io/badge/Windows%2011-x64-4257C9"></a>
-<a href="../../../ARCHITECTURE.md"><img alt="In Rust geschrieben" src="https://img.shields.io/badge/Rust-native-4257C9"></a>
-<a href="../../../LICENSE"><img alt="MIT-Lizenz" src="https://img.shields.io/badge/license-MIT-2F6F7E"></a>
-<a href="KNOWN-ISSUES.md"><img alt="Stand: Alpha" src="https://img.shields.io/badge/state-alpha-B3541E"></a>
-</p>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Installer herunterladen</b></a><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Portable Version</a><br>
+<strong>Stand: Alpha · Dateien ohne digitale Signatur</strong><br>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Versionshinweise (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Gefällt Ihnen TabSpace? Unterstützen Sie die Entwicklung mit einem Stern auf GitHub.</p>
 
 <p align="center">
 <a href="#tabspace-beziehen"><b>TabSpace beziehen</b></a> · <a href="QUICKSTART.md"><b>Schnellstart</b></a> · <a href="USER_GUIDE.md"><b>Benutzerhandbuch</b></a> · <a href="KNOWN-ISSUES.md">Bekannte Probleme</a> · <a href="#weitere-informationen">Alle Anleitungen</a>
@@ -42,8 +42,8 @@ Sie benötigen Windows 11 (64 Bit). Administratorrechte oder zusätzliche Kompon
 
 Auf der [Releaseseite](https://github.com/V1rg1lee/TabSpace/releases) stehen zwei Dateien zur Wahl. Beide enthalten dieselben Programme.
 
-- **Installationsprogramm** `TabSpace-<version>-win-x64-setup.exe` für Ihr Benutzerkonto mit Verknüpfungen, wählbaren Optionen, Updates unter Beibehaltung Ihrer Einstellungen und einer Deinstallationsfunktion.
-- **Portable Ausgabe** `TabSpace-<version>-win-x64-portable.zip` zum Entpacken in einen eigenen Ordner. Starten Sie anschließend `tabspace.exe`.
+- **Installationsprogramm** `TabSpace-0.6.1-alpha.5-win-x64-setup.exe` für Ihr Benutzerkonto mit Verknüpfungen, wählbaren Optionen, Updates unter Beibehaltung Ihrer Einstellungen und einer Deinstallationsfunktion.
+- **Portable Ausgabe** `TabSpace-0.6.1-alpha.5-win-x64-portable.zip` zum Entpacken in einen eigenen Ordner. Starten Sie anschließend `tabspace.exe`.
 
 Beide Dateien sind noch unsigniert. Windows kann daher vor einem unbekannten Herausgeber warnen. Der [Schnellstart](QUICKSTART.md) führt Sie durch alle Schritte einschließlich der Dateiprüfung. [Auswahl, Updates und Deinstallation](INSTALL.md)
 
@@ -69,8 +69,6 @@ Mit `Ctrl+Alt+G` fassen Sie Fenster unter einer Tableiste zusammen. Ziehen Sie e
 ### Geteilte Ansicht
 
 Zeigen Sie zwei bis acht Tabs einer Gruppe gleichzeitig an, neben- oder übereinander oder in verschachtelten Teilfenstern. Ziehen Sie an den Trennlinien, um die Größe anzupassen. Die Gruppe lässt sich weiterhin als Ganzes verschieben. [Geteilte Ansicht](../../LAYOUTS.md)
-
-![Editor und Terminal nebeneinander unter derselben Tableiste](../../images/real-split.png)
 
 ### Mission Control
 
@@ -165,6 +163,8 @@ Diese Werte stammen aus einer früheren Version. 0.6.1-alpha.5 wurde [nur mit de
 | Entwicklung | [Planung](../../../ROADMAP.md) · [Änderungsprotokoll](../../../CHANGELOG.md) |
 
 ## Mitmachen
+
+[Ein Stern auf GitHub hilft auch anderen, TabSpace zu entdecken.](https://github.com/V1rg1lee/TabSpace)
 
 [Problem oder Idee melden](https://github.com/V1rg1lee/TabSpace/issues/new/choose) · [Mitwirken, kompilieren und testen](../../../CONTRIBUTING.md) · [Sicherheitsproblem melden](../../../SECURITY.md)
 
