@@ -1,10 +1,10 @@
 # Changelog
 
-## 0.6.1-alpha.5 (candidate, not released)
+## 0.6.1-alpha.5 (2 January 2027, [pre-release](https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5))
 
 - **Security**: a false library of Windows, such as `dwmapi.dll`, placed beside the portable program was loaded and ran with it.
   Libraries now come from the folder of Windows only. All the versions before this one are concerned. Keep the
-  portable version in a folder of its own, not among downloads.
+  portable version in a folder of its own, not among downloads. [Advisory](https://github.com/V1rg1lee/TabSpace/security/advisories/GHSA-x2qr-qm8r-hh95).
 - **Stacks of tabs**: tabs of a group folded under one head, with a name and a color. Made from chosen tabs, moved as a whole,
   remembered, found by Mission Control and the palette. Fourteen commands.
 - **Panes inside panes**: a split view holds up to eight tabs, in rows and columns inside each other. A tab dropped near a
