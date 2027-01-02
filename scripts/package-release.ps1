@@ -69,7 +69,7 @@ try {
         # What is only true until the version is published.
         $text = [regex]::Replace($text, '(?s)<!-- before the release -->.*?<!-- end -->\r?\n(\r?\n)?', '')
         $text = [regex]::Replace($text, '(\]\()([^)\s]+)(\))', [Text.RegularExpressions.MatchEvaluator]$change)
-        $text = [regex]::Replace($text, '(src=")([^"]+)(")', [Text.RegularExpressions.MatchEvaluator]$change)
+        $text = [regex]::Replace($text, '(src(?:set)?=")([^"]+)(")', [Text.RegularExpressions.MatchEvaluator]$change)
         [IO.File]::WriteAllText($target, $text, $utf8)
     }
     # Nothing else than what was named goes in the archive.

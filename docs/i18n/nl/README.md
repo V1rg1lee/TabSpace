@@ -1,28 +1,38 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-logo" width="64"></p>
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/nl-dark.svg">
+  <img src="../../images/readme/nl-light.svg" width="100%" alt="TabSpace — Tabbladen voor je Windows-apps.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Tabbladen voor je Windows-apps.</b><br>
-Groepeer verschillende apps op één tabbladbalk, splits de weergave en verplaats de vensters samen.<br>
-Gratis en open source · <a href="QUICKSTART.md#wat-je-nodig-hebt">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Geschreven in Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Een editor en een terminal naast elkaar onder dezelfde balk" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Installatieprogramma</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Draagbare versie</a><br>
-<strong>Status: alfa · Niet-ondertekende bestanden</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Versie-informatie (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Bevalt TabSpace je? Steun de ontwikkeling met een ster op GitHub.</p>
+<p align="center"><strong>Groepeer verschillende apps op één tabbladbalk, splits de weergave en verplaats de vensters samen.</strong><br>
+Gratis en open source · Windows 11 x64 · Geen beheerdersrechten, geen account en geen telemetrie.</p>
 
 <p align="center">
-<a href="#downloaden"><b>Downloaden</b></a> · <a href="QUICKSTART.md"><b>Snelstartgids</b></a> · <a href="USER_GUIDE.md"><b>Gebruikershandleiding</b></a> · <a href="KNOWN-ISSUES.md">Bekende problemen</a> · <a href="#verder-lezen">Alle handleidingen</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/nl-exe.svg" alt="Installatieprogramma (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/nl-zip.svg" alt="Draagbare versie (.zip)"></a>
 </p>
+
+<p align="center"><strong>Status: alfa · Niet-ondertekende bestanden</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Versie-informatie (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#wat-je-nodig-hebt"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Geschreven in Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Bevalt TabSpace je? Steun de ontwikkeling met een ⭐ op GitHub.</p>
+
+---
+
+<p align="center"><a href="#wat-je-ermee-kunt">Functies</a> · <a href="#downloaden">Downloaden</a> · <a href="QUICKSTART.md">Snelstartgids</a> · <a href="USER_GUIDE.md">Gebruikershandleiding</a> · <a href="KNOWN-ISSUES.md">Bekende problemen</a> · <a href="#verder-lezen">Alle handleidingen</a></p>
+
+<details>
+<summary>🌐 Lezen in 21 talen</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · Nederlands · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
+
+</details>
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
@@ -69,6 +79,8 @@ Met `Ctrl+Alt+G` breng je vensters samen onder één balk. Sleep een venster naa
 ### Gesplitste weergave
 
 Bekijk twee tot acht tabbladen van één groep tegelijk, naast elkaar, onder elkaar of in deelvensters binnen deelvensters. Versleep de scheidingslijnen om de grootte aan te passen. Je kunt de groep nog steeds als geheel verplaatsen. [Gesplitste weergave](../../LAYOUTS.md)
+
+![Een editor en een terminal naast elkaar onder dezelfde balk](../../images/real-split.png)
 
 ### Mission Control
 

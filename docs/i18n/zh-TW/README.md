@@ -1,28 +1,38 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 標誌" width="64"></p>
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/zh-TW-dark.svg">
+  <img src="../../images/readme/zh-TW-light.svg" width="100%" alt="TabSpace — 讓 Windows 應用程式共用分頁列">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>讓 Windows 應用程式共用分頁列</b><br>
-將不同的應用程式整合到同一個分頁列，分割檢視畫面，一次移動整組視窗。<br>
-免費且開放原始碼 · <a href="QUICKSTART.md#系統需求">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">以 Rust 撰寫</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="編輯器和終端機在同一個分頁列下左右並排" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>下載安裝程式</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> 下載免安裝版</a><br>
-<strong>狀態：Alpha 測試版 · 檔案未經數位簽署</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">版本資訊 (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> 喜歡 TabSpace 嗎？歡迎在 GitHub 上給專案一顆星，支持後續開發。</p>
+<p align="center"><strong>將不同的應用程式整合到同一個分頁列，分割檢視畫面，一次移動整組視窗。</strong><br>
+免費且開放原始碼 · Windows 11 x64 · 不需要系統管理員權限或帳號，也不收集遙測資料。</p>
 
 <p align="center">
-<a href="#取得-tabspace"><b>取得 TabSpace</b></a> · <a href="QUICKSTART.md"><b>快速入門</b></a> · <a href="USER_GUIDE.md"><b>使用手冊</b></a> · <a href="KNOWN-ISSUES.md">已知問題</a> · <a href="#延伸閱讀">所有指南</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/zh-TW-exe.svg" alt="下載安裝程式 (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/zh-TW-zip.svg" alt="下載免安裝版 (.zip)"></a>
 </p>
+
+<p align="center"><strong>狀態：Alpha 測試版 · 檔案未經數位簽署</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">版本資訊 (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#系統需求"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="以 Rust 撰寫"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+喜歡 TabSpace 嗎？歡迎在 GitHub 上給專案一顆⭐，支持後續開發。</p>
+
+---
+
+<p align="center"><a href="#功能介紹">功能</a> · <a href="#取得-tabspace">取得 TabSpace</a> · <a href="QUICKSTART.md">快速入門</a> · <a href="USER_GUIDE.md">使用手冊</a> · <a href="KNOWN-ISSUES.md">已知問題</a> · <a href="#延伸閱讀">所有指南</a></p>
+
+<details>
+<summary>🌐 選擇閱讀語言（共 21 種）</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · 繁體中文 · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
+
+</details>
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
@@ -70,6 +80,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ### 分割檢視
 
 同時顯示群組中的兩到八個分頁，可左右並排、上下排列，或在窗格中再分窗格，拖曳分隔線即可調整大小。整個群組仍可一起移動。[分割檢視](../../LAYOUTS.md)
+
+![編輯器和終端機在同一個分頁列下左右並排](../../images/real-split.png)
 
 ### Mission Control
 

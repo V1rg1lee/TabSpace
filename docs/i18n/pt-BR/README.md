@@ -1,28 +1,38 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Logotipo do TabSpace" width="64"></p>
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/pt-BR-dark.svg">
+  <img src="../../images/readme/pt-BR-light.svg" width="100%" alt="TabSpace — Guias para seus apps do Windows.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Guias para seus aplicativos do Windows.</b><br>
-Reúna aplicativos diferentes em uma barra de guias, divida a tela e mova as janelas em conjunto.<br>
-Gratuito e de código aberto · <a href="QUICKSTART.md#requisitos">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Escrito em Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Editor e terminal lado a lado sob a mesma barra de guias" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Baixar instalador</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Baixar versão portátil</a><br>
-<strong>Estado: alfa · Arquivos sem assinatura digital</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Notas da versão (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Gostou do TabSpace? Apoie o desenvolvimento com uma estrela no GitHub.</p>
+<p align="center"><strong>Reúna aplicativos diferentes em uma barra de guias, divida a tela e mova as janelas em conjunto.</strong><br>
+Gratuito e de código aberto · Windows 11 x64 · Sem privilégios de administrador, conta ou telemetria.</p>
 
 <p align="center">
-<a href="#como-obter"><b>Como obter</b></a> · <a href="QUICKSTART.md"><b>Início rápido</b></a> · <a href="USER_GUIDE.md"><b>Manual do usuário</b></a> · <a href="KNOWN-ISSUES.md">Problemas conhecidos</a> · <a href="#saiba-mais">Todos os manuais</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/pt-BR-exe.svg" alt="Baixar instalador (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/pt-BR-zip.svg" alt="Baixar versão portátil (.zip)"></a>
 </p>
+
+<p align="center"><strong>Estado: alfa · Arquivos sem assinatura digital</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Notas da versão (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#requisitos"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Escrito em Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Gostou do TabSpace? Apoie o desenvolvimento com uma ⭐ no GitHub.</p>
+
+---
+
+<p align="center"><a href="#recursos">Recursos</a> · <a href="#como-obter">Como obter</a> · <a href="QUICKSTART.md">Início rápido</a> · <a href="USER_GUIDE.md">Manual do usuário</a> · <a href="KNOWN-ISSUES.md">Problemas conhecidos</a> · <a href="#saiba-mais">Todos os manuais</a></p>
+
+<details>
+<summary>🌐 Ler em 21 idiomas</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · Português (Brasil) · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
+
+</details>
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
@@ -69,6 +79,8 @@ Use `Ctrl+Alt+G` para reunir janelas em uma barra de guias. Solte uma janela na 
 ### Exibição dividida
 
 Veja de duas a oito guias de um grupo ao mesmo tempo, lado a lado, uma acima da outra ou em painéis dentro de painéis. Arraste os divisores para ajustar o tamanho. O grupo continua se movendo como um todo. [Exibição dividida](../../LAYOUTS.md)
+
+![Editor e terminal lado a lado sob a mesma barra de guias](../../images/real-split.png)
 
 ### Mission Control
 

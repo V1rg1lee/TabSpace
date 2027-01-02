@@ -1,28 +1,38 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="Biểu trưng TabSpace" width="64"></p>
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/vi-dark.svg">
+  <img src="../../images/readme/vi-light.svg" width="100%" alt="TabSpace — Thẻ cho ứng dụng Windows của bạn.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Thẻ cho các ứng dụng Windows của bạn.</b><br>
-Gom nhiều ứng dụng vào một thanh thẻ, chia đôi khung nhìn và di chuyển các cửa sổ cùng nhau.<br>
-Miễn phí và mã nguồn mở · <a href="QUICKSTART.md#yêu-cầu">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">Viết bằng Rust</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Trình soạn thảo và cửa sổ dòng lệnh nằm cạnh nhau dưới cùng một thanh thẻ" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Tải bộ cài đặt</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Tải bản di động</a><br>
-<strong>Bản alpha · Tệp chưa có chữ ký số</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Ghi chú phát hành (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Bạn thích TabSpace? Hãy tặng dự án một sao trên GitHub để ủng hộ việc phát triển.</p>
+<p align="center"><strong>Gom nhiều ứng dụng vào một thanh thẻ, chia đôi khung nhìn và di chuyển các cửa sổ cùng nhau.</strong><br>
+Miễn phí và mã nguồn mở · Windows 11 x64 · Không cần quyền quản trị hay tài khoản. Không thu thập dữ liệu đo từ xa.</p>
 
 <p align="center">
-<a href="#tải-tabspace"><b>Tải xuống</b></a> · <a href="QUICKSTART.md"><b>Hướng dẫn nhanh</b></a> · <a href="USER_GUIDE.md"><b>Hướng dẫn sử dụng</b></a> · <a href="KNOWN-ISSUES.md">Sự cố đã biết</a> · <a href="#đọc-thêm">Tất cả hướng dẫn</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/vi-exe.svg" alt="Tải bộ cài đặt (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/vi-zip.svg" alt="Tải bản di động (.zip)"></a>
 </p>
+
+<p align="center"><strong>Bản alpha · Tệp chưa có chữ ký số</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Ghi chú phát hành (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#yêu-cầu"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Viết bằng Rust"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Bạn thích TabSpace? Hãy tặng dự án một ⭐ trên GitHub để ủng hộ việc phát triển.</p>
+
+---
+
+<p align="center"><a href="#bạn-có-thể-làm-gì">Tính năng</a> · <a href="#tải-tabspace">Tải xuống</a> · <a href="QUICKSTART.md">Hướng dẫn nhanh</a> · <a href="USER_GUIDE.md">Hướng dẫn sử dụng</a> · <a href="KNOWN-ISSUES.md">Sự cố đã biết</a> · <a href="#đọc-thêm">Tất cả hướng dẫn</a></p>
+
+<details>
+<summary>🌐 Đọc bằng 21 ngôn ngữ</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · <a href="../de/README.md">Deutsch</a> · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · Tiếng Việt · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
+
+</details>
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
@@ -70,6 +80,8 @@ Nhấn `Ctrl+Alt+G` để gom các cửa sổ vào một thanh thẻ. Thả cử
 ### Chế độ chia ô
 
 Xem cùng lúc từ hai đến tám thẻ trong một nhóm, đặt cạnh nhau, xếp trên dưới hoặc theo ô bên trong ô. Kéo đường phân cách để đổi kích thước các ô. Bạn vẫn có thể di chuyển cả nhóm cùng lúc. [Chế độ chia ô](../../LAYOUTS.md)
+
+![Trình soạn thảo và cửa sổ dòng lệnh nằm cạnh nhau dưới cùng một thanh thẻ](../../images/real-split.png)
 
 ### Mission Control
 

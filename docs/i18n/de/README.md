@@ -1,28 +1,38 @@
-<!-- Translation of README.md, version cc1e63da1688. The English page prevails. -->
-<p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-Logo" width="64"></p>
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/de-dark.svg">
+  <img src="../../images/readme/de-light.svg" width="100%" alt="TabSpace — Tabs für Ihre Windows-Apps.">
+</picture></p>
 
-<h1 align="center">TabSpace</h1>
-
-<p align="center"><b>Tabs für Ihre Windows-Apps.</b><br>
-Fassen Sie verschiedene Apps in einer Tableiste zusammen, teilen Sie die Ansicht und verschieben Sie alle Fenster gemeinsam.<br>
-Kostenlos und quelloffen · <a href="QUICKSTART.md#voraussetzungen">Windows 11 x64</a> · <a href="../../../LICENSE">MIT</a> · <a href="../../../ARCHITECTURE.md">In Rust geschrieben</a></p>
-
-<p align="center"><img src="../../../docs/images/real-split.png" alt="Editor und Terminal nebeneinander unter derselben Tableiste" width="520"></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="https://img.shields.io/badge/.exe-087F5B?style=for-the-badge" alt=".exe"> <b>Installer herunterladen</b></a><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="https://img.shields.io/badge/.zip-475569?style=for-the-badge" alt=".zip"> Portable Version</a><br>
-<strong>Stand: Alpha · Dateien ohne digitale Signatur</strong><br>
-<a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Versionshinweise (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
-
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a> Gefällt Ihnen TabSpace? Unterstützen Sie die Entwicklung mit einem Stern auf GitHub.</p>
+<p align="center"><strong>Fassen Sie verschiedene Apps in einer Tableiste zusammen, teilen Sie die Ansicht und verschieben Sie alle Fenster gemeinsam.</strong><br>
+Kostenlos und quelloffen · Windows 11 x64 · Keine Administratorrechte, kein Konto, keine Telemetrie.</p>
 
 <p align="center">
-<a href="#tabspace-beziehen"><b>TabSpace beziehen</b></a> · <a href="QUICKSTART.md"><b>Schnellstart</b></a> · <a href="USER_GUIDE.md"><b>Benutzerhandbuch</b></a> · <a href="KNOWN-ISSUES.md">Bekannte Probleme</a> · <a href="#weitere-informationen">Alle Anleitungen</a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-setup.exe"><img src="../../images/readme/de-exe.svg" alt="Installer herunterladen (.exe)"></a>
+<a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/TabSpace-0.6.1-alpha.5-win-x64-portable.zip"><img src="../../images/readme/de-zip.svg" alt="Portable Version (.zip)"></a>
 </p>
+
+<p align="center"><strong>Stand: Alpha · Dateien ohne digitale Signatur</strong> · <a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5">Versionshinweise (v0.6.1-alpha.5)</a> · <a href="https://github.com/V1rg1lee/TabSpace/releases/download/v0.6.1-alpha.5/SHA256SUMS.txt">SHA-256</a></p>
+
+<p align="center">
+<a href="QUICKSTART.md#voraussetzungen"><img src="https://img.shields.io/badge/Windows%2011-x64-4257C9" alt="Windows 11 x64"></a>
+<a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="In Rust geschrieben"></a>
+<a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
+<a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
+Gefällt Ihnen TabSpace? Unterstützen Sie die Entwicklung mit einem ⭐ auf GitHub.</p>
+
+---
+
+<p align="center"><a href="#funktionen">Funktionen</a> · <a href="#tabspace-beziehen">TabSpace beziehen</a> · <a href="QUICKSTART.md">Schnellstart</a> · <a href="USER_GUIDE.md">Benutzerhandbuch</a> · <a href="KNOWN-ISSUES.md">Bekannte Probleme</a> · <a href="#weitere-informationen">Alle Anleitungen</a></p>
+
+<details>
+<summary>🌐 In 21 Sprachen lesen</summary>
 
 <!-- languages: links to the translated README that exist, and nothing else. The translations do not follow this part. -->
 <p align="center"><a href="../../../README.md">English</a> · <a href="../fr/README.md">Français</a> · <a href="../zh-CN/README.md">简体中文</a> · <a href="../ja/README.md">日本語</a> · Deutsch · <a href="../es/README.md">Español</a> · <a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../ko/README.md">한국어</a> · <a href="../nl/README.md">Nederlands</a> · <a href="../zh-TW/README.md">繁體中文</a> · <a href="../ru/README.md">Русский</a> · <a href="../pl/README.md">Polski</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a> · <a href="../vi/README.md">Tiếng Việt</a> · <a href="../id/README.md">Bahasa Indonesia</a> · <a href="../uk/README.md">Українська</a> · <a href="../th/README.md">ไทย</a> · <a href="../hi/README.md">हिन्दी</a> · <a href="../cs/README.md">Čeština</a> · <a href="../ar/README.md">العربية</a></p>
 <!-- end of the languages -->
+
+</details>
 
 https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
 
@@ -69,6 +79,8 @@ Mit `Ctrl+Alt+G` fassen Sie Fenster unter einer Tableiste zusammen. Ziehen Sie e
 ### Geteilte Ansicht
 
 Zeigen Sie zwei bis acht Tabs einer Gruppe gleichzeitig an, neben- oder übereinander oder in verschachtelten Teilfenstern. Ziehen Sie an den Trennlinien, um die Größe anzupassen. Die Gruppe lässt sich weiterhin als Ganzes verschieben. [Geteilte Ansicht](../../LAYOUTS.md)
+
+![Editor und Terminal nebeneinander unter derselben Tableiste](../../images/real-split.png)
 
 ### Mission Control
 
