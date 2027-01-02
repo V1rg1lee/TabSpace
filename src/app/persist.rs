@@ -3,7 +3,7 @@
 use super::*;
 use crate::model::stack::{self, Stack};
 use crate::platform::window::Identity;
-use std::io::{self, ErrorKind};
+use std::io::{self, ErrorKind, Write};
 
 pub(super) fn session_path() -> PathBuf {
     state_dir().join("groups.txt")
@@ -16,20 +16,29 @@ pub(super) fn settings_path() -> PathBuf {
 pub(super) fn replace(path: &Path, text: &str) -> io::Result<()> {
     fs::create_dir_all(path.parent().unwrap_or(Path::new(".")))?;
     let tmp = path.with_extension("tmp");
-    fs::write(&tmp, text)?;
+    let mut file = fs::File::create(&tmp)?;
+    file.write_all(text.as_bytes())?;
+    // Otherwise the new name may reach the disk before the content: the file would come back empty.
+    file.sync_all()?;
+    drop(file);
     fs::rename(&tmp, path)
 }
 
-pub(super) fn load_settings(diary: &Diary) -> Settings {
-    match fs::read_to_string(settings_path()) {
-        Ok(t) => Settings::parse(&t),
-        Err(e) => {
+/// Reads a file that the user made through TabSpace, called `what` in the log. One that cannot be read is moved aside:
+/// the next write would erase what is in it.
+pub(super) fn read(path: &Path, what: &str, diary: &Diary) -> Option<String> {
+    fs::read_to_string(path)
+        .inspect_err(|e| {
             if e.kind() != ErrorKind::NotFound {
-                diary.note(&format!("unreadable settings, using defaults: {e}"));
+                let kept = fs::rename(path, path.with_extension("unreadable")).is_ok();
+                diary.note(&format!("unreadable {what} (copy kept: {kept}): {e}"));
             }
-            Settings::default()
-        }
-    }
+        })
+        .ok()
+}
+
+pub(super) fn load_settings(diary: &Diary) -> Settings {
+    read(&settings_path(), "settings", diary).map_or_else(Settings::default, |t| Settings::parse(&t))
 }
 
 fn slot(w: Win) -> Option<Slot> {
@@ -127,15 +136,7 @@ impl App {
 
     /// At startup: restores the groups with at least two open windows, waits for the others.
     pub(super) fn recall(&mut self) {
-        let text = match fs::read_to_string(session_path()) {
-            Ok(t) => t,
-            Err(e) if e.kind() == ErrorKind::NotFound => return,
-            Err(e) => {
-                // Set aside: the next write would erase the groups of the user.
-                let kept = fs::rename(session_path(), session_path().with_extension("unreadable")).is_ok();
-                return self.diary.note(&format!("unreadable remembered groups (copy kept: {kept}): {e}"));
-            }
-        };
+        let Some(text) = read(&session_path(), "remembered groups", &self.diary) else { return };
         let saved = session::parse(&text);
         let open: Vec<Slot> = win::applications().into_iter().filter_map(slot).collect();
         let elsewhere: Vec<Slot> = win::applications_elsewhere().into_iter().filter_map(slot).collect();
@@ -297,5 +298,26 @@ impl App {
         }
         self.waiting.retain(|a| !a.missing().is_empty() || a.gid.is_none());
         self.save_session();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_file_is_replaced_whole_and_an_unreadable_one_is_kept() {
+        let dir = std::env::temp_dir().join(format!("tabspace-replace-{}", std::process::id()));
+        let path = dir.join("settings.txt");
+        replace(&path, "theme = light\n").expect("the folder is made too");
+        replace(&path, "theme = dark\n").expect("write");
+        assert_eq!(fs::read_to_string(&path).expect("read"), "theme = dark\n");
+        assert_eq!(fs::read_dir(&dir).expect("list").count(), 1, "nothing is left beside it");
+
+        fs::write(&path, [0xff, 0xfe, 0]).expect("write");
+        assert_eq!(read(&path, "settings", &Diary::new(dir.clone())), None);
+        assert!(!path.exists(), "the next write would erase it");
+        assert_eq!(fs::read(path.with_extension("unreadable")).expect("read"), [0xff, 0xfe, 0]);
+        fs::remove_dir_all(&dir).expect("the folder of the test goes");
     }
 }

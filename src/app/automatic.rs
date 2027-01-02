@@ -82,8 +82,8 @@ fn path() -> PathBuf {
 }
 
 impl Automatic {
-    pub fn load() -> Self {
-        let text = fs::read_to_string(path()).unwrap_or_default();
+    pub fn load(diary: &Diary) -> Self {
+        let text = persist::read(&path(), "rules", diary).unwrap_or_default();
         let foreign = !text.trim().is_empty() && !rules::is_known(&text);
         Self { rules: rules::parse(&text), foreign, ..Self::default() }
     }

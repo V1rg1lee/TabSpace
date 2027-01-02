@@ -1441,6 +1441,7 @@ pub fn run() {
         settings.see(Tip::Windows);
     }
     let me = std::process::id();
+    let auto = Automatic::load(&diary);
     let mut app = App {
         control,
         groups: Vec::new(),
@@ -1505,7 +1506,7 @@ pub fn run() {
         pointing: pointing::Pointing::default(),
         manager: None,
         naming: None,
-        auto: Automatic::load(),
+        auto,
         restoring: None,
         undo: Vec::new(),
         draft: None,

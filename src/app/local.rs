@@ -124,17 +124,7 @@ fn member_line((m, space): (Saved, SpaceId)) -> String {
 
 impl Local {
     fn read(diary: &Diary) -> Self {
-        let text = match fs::read_to_string(path()) {
-            Ok(t) => t,
-            Err(e) => {
-                if e.kind() != std::io::ErrorKind::NotFound {
-                    // Set aside: the next write would erase what the user arranged.
-                    let kept = fs::rename(path(), path().with_extension("unreadable")).is_ok();
-                    diary.note(&format!("unreadable Spaces of the screens (copy kept: {kept}): {e}"));
-                }
-                String::new()
-            }
-        };
+        let text = persist::read(&path(), "Spaces of the screens", diary).unwrap_or_default();
         let mut l = Self {
             board: Board::parse(&text),
             screens: Vec::new(),
