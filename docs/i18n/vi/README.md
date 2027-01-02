@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/vi-dark.svg">
   <img src="../../images/readme/vi-light.svg" width="100%" alt="TabSpace — Thẻ cho ứng dụng Windows của bạn.">
@@ -19,7 +19,7 @@ Miễn phí và mã nguồn mở · Windows 11 x64 · Không cần quyền quả
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Viết bằng Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Bạn thích TabSpace? Hãy tặng dự án một sao trên GitHub để ủng hộ việc phát triển.</p>
+Bạn thích TabSpace? Hãy tặng dự án một ⭐ trên GitHub để ủng hộ việc phát triển.</p>
 
 ---
 
@@ -34,8 +34,9 @@ Bạn thích TabSpace? Hãy tặng dự án một sao trên GitHub để ủng h
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Xem toàn bộ bản trình diễn — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Xem toàn bộ bản trình diễn</strong></a> · <em>Phần giới thiệu bằng hoạt hình, có âm thanh.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Phần giới thiệu bằng hoạt hình, có âm thanh.*
 
 Mở mười cửa sổ mà cửa sổ cần dùng lại luôn bị che khuất? TabSpace gom các cửa sổ bạn hay dùng cùng nhau vào một thanh thẻ, **kể cả khi chúng thuộc các ứng dụng khác nhau**. Bạn có thể di chuyển, đổi kích thước và chuyển cả trình soạn thảo, cửa sổ dòng lệnh và tài liệu hướng dẫn sang không gian khác cùng lúc. Tìm từng cửa sổ theo tên hoặc xem tất cả trên một màn hình.
 

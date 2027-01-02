@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/zh-TW-dark.svg">
   <img src="../../images/readme/zh-TW-light.svg" width="100%" alt="TabSpace — 讓 Windows 應用程式共用分頁列">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="以 Rust 撰寫"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-喜歡 TabSpace 嗎？歡迎在 GitHub 上給專案一顆星，支持後續開發。</p>
+喜歡 TabSpace 嗎？歡迎在 GitHub 上給專案一顆⭐，支持後續開發。</p>
 
 ---
 
@@ -34,8 +34,9 @@
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="觀看完整示範 — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>觀看完整示範</strong></a> · <em>有聲動畫介紹。</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*有聲動畫介紹。*
 
 開了十個視窗，想用的那個卻總是被擋住。TabSpace 能把相關的視窗放到同一個分頁列，**即使來自不同的應用程式也可以**。編輯器、終端機和說明文件可以一起移動、調整大小、切換空間。您可以依名稱找到任一視窗，也可以在同一個畫面上一覽全貌。
 

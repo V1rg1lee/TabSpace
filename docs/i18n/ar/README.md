@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/ar-dark.svg">
   <img src="../../images/readme/ar-light.svg" width="100%" alt="TabSpace — علامات تبويب لتطبيقات Windows">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="مكتوب بلغة Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-هل أعجبك TabSpace؟ ادعم تطويره بمنحه نجمة على GitHub.</p>
+هل أعجبك TabSpace؟ ادعم تطويره بمنحه ⭐ على GitHub.</p>
 
 ---
 
@@ -34,8 +34,9 @@
 
 </details>
 
-<p align="center" dir="rtl"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="شاهد العرض الكامل — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>شاهد العرض الكامل</strong></a> · <em>عرض متحرك مصحوب بالصوت.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*عرض متحرك مصحوب بالصوت.*
 
 أمامك عشر نوافذ مفتوحة، والنافذة التي تحتاج إليها دائمًا في الخلف. يجمع TabSpace النوافذ التي تستخدمها معًا تحت شريط واحد **حتى لو كانت من تطبيقات مختلفة**. يمكنك نقل محرر النصوص والنافذة الطرفية وصفحة التوثيق معًا وتغيير أحجامها ونقلها إلى مساحة أخرى دفعة واحدة. ثم يمكنك العثور على أي منها بالاسم أو عرض كل شيء على شاشة واحدة.
 

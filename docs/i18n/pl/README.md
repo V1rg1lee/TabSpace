@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/pl-dark.svg">
   <img src="../../images/readme/pl-light.svg" width="100%" alt="TabSpace — Karty dla aplikacji w systemie Windows.">
@@ -19,7 +19,7 @@ Bezpłatny program z otwartym kodem źródłowym · Windows 11 x64 · Bez uprawn
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Napisano w języku Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Podoba Ci się TabSpace? Wesprzyj rozwój projektu gwiazdką na GitHubie.</p>
+Podoba Ci się TabSpace? Wesprzyj rozwój projektu ⭐ na GitHubie.</p>
 
 ---
 
@@ -34,8 +34,9 @@ Podoba Ci się TabSpace? Wesprzyj rozwój projektu gwiazdką na GitHubie.</p>
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Obejrzyj pełną prezentację — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Obejrzyj pełną prezentację</strong></a> · <em>Animowana prezentacja z dźwiękiem.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Animowana prezentacja z dźwiękiem.*
 
 Masz otwartych dziesięć okien, a na wierzchu ciągle jest nie to, którego szukasz. TabSpace zbiera powiązane okna na jednym pasku kart, **nawet jeśli należą do różnych aplikacji**. Możesz razem przesuwać okna edytora, terminala i dokumentacji, zmieniać ich rozmiar i przenosić je do innej przestrzeni. Każde znajdziesz po nazwie, a wszystkie naraz zobaczysz na jednym ekranie.
 

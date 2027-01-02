@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/fr-dark.svg">
   <img src="../../images/readme/fr-light.svg" width="100%" alt="TabSpace — Des onglets pour vos applications Windows.">
@@ -19,7 +19,7 @@ Gratuit et open source · Windows 11 x64 · Sans droits administrateur, sans com
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Écrit en Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-TabSpace vous plaît ? Soutenez son développement avec une étoile sur GitHub.</p>
+TabSpace vous plaît ? Soutenez son développement avec une ⭐ sur GitHub.</p>
 
 ---
 
@@ -34,8 +34,9 @@ TabSpace vous plaît ? Soutenez son développement avec une étoile sur GitHub.<
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Voir la démo complète — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Voir la démo complète</strong></a> · <em>Présentation animée, avec du son.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Présentation animée, avec du son.*
 
 Dix fenêtres ouvertes, et jamais la bonne au premier plan. TabSpace réunit celles qui vont ensemble sous une même barre, **même si elles appartiennent à des applications différentes**. Votre éditeur, son terminal et sa documentation se déplacent, changent de taille et passent d’un Espace à l’autre ensemble. Retrouvez une fenêtre par son nom ou affichez tout sur un seul écran.
 

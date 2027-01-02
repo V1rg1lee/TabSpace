@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/de-dark.svg">
   <img src="../../images/readme/de-light.svg" width="100%" alt="TabSpace — Tabs für Ihre Windows-Apps.">
@@ -19,7 +19,7 @@ Kostenlos und quelloffen · Windows 11 x64 · Keine Administratorrechte, kein Ko
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="In Rust geschrieben"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Gefällt Ihnen TabSpace? Unterstützen Sie die Entwicklung mit einem Stern auf GitHub.</p>
+Gefällt Ihnen TabSpace? Unterstützen Sie die Entwicklung mit einem ⭐ auf GitHub.</p>
 
 ---
 
@@ -34,8 +34,9 @@ Gefällt Ihnen TabSpace? Unterstützen Sie die Entwicklung mit einem Stern auf G
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Vollständige Demo ansehen — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Vollständige Demo ansehen</strong></a> · <em>Animierte Vorstellung mit Ton.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Animierte Vorstellung mit Ton.*
 
 Zehn Fenster offen und immer das falsche im Vordergrund? TabSpace bündelt verwandte Fenster unter einer Tableiste, **auch wenn sie zu verschiedenen Apps gehören**. Editor, Terminal und Dokumentation lassen sich gemeinsam verschieben, in der Größe ändern oder in einen anderen Raum bringen. Sie finden jedes Fenster über seinen Namen oder sehen auf einem Bildschirm alles im Überblick.
 

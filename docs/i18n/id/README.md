@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/id-dark.svg">
   <img src="../../images/readme/id-light.svg" width="100%" alt="TabSpace — Tab untuk aplikasi Windows Anda.">
@@ -19,7 +19,7 @@ Gratis dan sumber terbuka · Windows 11 x64 · Tanpa hak administrator, akun, at
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Ditulis dalam Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Suka TabSpace? Dukung pengembangannya dengan memberi bintang di GitHub.</p>
+Suka TabSpace? Dukung pengembangannya dengan memberi ⭐ di GitHub.</p>
 
 ---
 
@@ -34,8 +34,9 @@ Suka TabSpace? Dukung pengembangannya dengan memberi bintang di GitHub.</p>
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Tonton demo lengkap — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Tonton demo lengkap</strong></a> · <em>Presentasi animasi dengan suara.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Presentasi animasi dengan suara.*
 
 Sepuluh jendela terbuka, tetapi yang di depan selalu saja jendela yang salah. TabSpace menyatukan jendela yang sering Anda gunakan bersama dalam satu bilah tab, **meski berasal dari aplikasi yang berbeda**. Anda bisa memindahkan editor, terminal, dan dokumentasinya sekaligus, mengubah ukurannya bersama-sama, atau membawanya ke ruang lain. Cari jendela berdasarkan nama atau lihat semuanya di satu layar.
 

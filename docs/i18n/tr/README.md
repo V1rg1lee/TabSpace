@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/tr-dark.svg">
   <img src="../../images/readme/tr-light.svg" width="100%" alt="TabSpace — Windows uygulamaları için sekmeler.">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Rust ile yazıldı"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-TabSpace’i beğendiniz mi? GitHub’da yıldız vererek geliştirilmesine destek olun.</p>
+TabSpace’i beğendiniz mi? GitHub’da ⭐ vererek geliştirilmesine destek olun.</p>
 
 ---
 
@@ -34,8 +34,9 @@ TabSpace’i beğendiniz mi? GitHub’da yıldız vererek geliştirilmesine dest
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Demonun tamamını izle — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Demonun tamamını izle</strong></a> · <em>Sesli, animasyonlu tanıtım.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Sesli, animasyonlu tanıtım.*
 
 On pencere açık ama aradığınız pencere hep arkada kalıyor. TabSpace, birlikte kullandığınız pencereleri **farklı uygulamalara ait olsalar bile** tek bir sekme çubuğunda toplar. Düzenleyiciyi, terminali ve belgeleri birlikte taşıyabilir, boyutlarını değiştirebilir veya başka bir alana götürebilirsiniz. İstediğiniz pencereyi adıyla bulabilir ya da tümünü tek ekranda görebilirsiniz.
 

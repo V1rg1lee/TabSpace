@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/ru-dark.svg">
   <img src="../../images/readme/ru-light.svg" width="100%" alt="TabSpace — Вкладки для ваших приложений Windows.">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Написано на Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Нравится TabSpace? Поддержите разработку звёздочкой на GitHub.</p>
+Нравится TabSpace? Поддержите разработку ⭐ на GitHub.</p>
 
 ---
 
@@ -34,8 +34,9 @@
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Смотреть полную демонстрацию — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Смотреть полную демонстрацию</strong></a> · <em>Анимированная презентация со звуком.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Анимированная презентация со звуком.*
 
 Открыто десять окон, а впереди всё время не то. TabSpace собирает связанные окна на одной панели вкладок, **даже если они из разных приложений**. Редактор, терминал и документацию можно вместе перемещать, переносить в другое пространство и менять их размер. Найдите любое окно по имени или посмотрите сразу все на одном экране.
 

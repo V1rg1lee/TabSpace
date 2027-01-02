@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/zh-CN-dark.svg">
   <img src="../../images/readme/zh-CN-light.svg" width="100%" alt="TabSpace — 给 Windows 应用加上标签页">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="用 Rust 编写"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-喜欢 TabSpace？欢迎在 GitHub 上为项目点亮星标，支持后续开发。</p>
+喜欢 TabSpace？欢迎在 GitHub 上为项目点亮⭐，支持后续开发。</p>
 
 ---
 
@@ -34,8 +34,9 @@
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="观看完整演示 — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>观看完整演示</strong></a> · <em>带声音的动画介绍。</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*带声音的动画介绍。*
 
 开了十个窗口，最上面的却总不是你想要的那个。TabSpace 能把相关窗口放在同一条标签栏下，**即使它们来自不同应用**。编辑器、终端和文档可以一起移动、调整大小和切换空间。你既可以按名称查找其中一个窗口，也可以在一个屏幕上查看全部内容。
 

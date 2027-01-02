@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/es-dark.svg">
   <img src="../../images/readme/es-light.svg" width="100%" alt="TabSpace — Pestañas para tus apps de Windows.">
@@ -19,7 +19,7 @@ Gratis y de código abierto · Windows 11 x64 · Sin permisos de administrador, 
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Escrito en Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-¿Te gusta TabSpace? Apoya su desarrollo con una estrella en GitHub.</p>
+¿Te gusta TabSpace? Apoya su desarrollo con una ⭐ en GitHub.</p>
 
 ---
 
@@ -34,8 +34,9 @@ Gratis y de código abierto · Windows 11 x64 · Sin permisos de administrador, 
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Ver la demo completa — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Ver la demo completa</strong></a> · <em>Presentación animada, con sonido.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Presentación animada, con sonido.*
 
 Diez ventanas abiertas y siempre tienes delante la que no necesitas. TabSpace reúne las ventanas relacionadas en una sola barra de pestañas, **aunque sean de aplicaciones distintas**. Puedes mover el editor, el terminal y la documentación en bloque, cambiar su tamaño o llevarlos juntos a otro Espacio. Encuentra cualquier ventana por su nombre o échales un vistazo a todas en una sola pantalla.
 

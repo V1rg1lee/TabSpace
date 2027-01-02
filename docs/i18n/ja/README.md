@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/ja-dark.svg">
   <img src="../../images/readme/ja-light.svg" width="100%" alt="TabSpace — Windows アプリをタブでひとまとめに。">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Rust 製"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-TabSpace が気に入ったら、GitHub でスターを付けて開発を応援してください。</p>
+TabSpace が気に入ったら、GitHub で ⭐ を付けて開発を応援してください。</p>
 
 ---
 
@@ -34,8 +34,9 @@ TabSpace が気に入ったら、GitHub でスターを付けて開発を応援�
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="デモ動画をすべて見る — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>デモ動画をすべて見る</strong></a> · <em>音付きの紹介アニメーションです。</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*音付きの紹介アニメーションです。*
 
 ウィンドウを 10 個も開いていると、使いたいものがなかなか手前に出てきません。TabSpace なら、**別々のアプリでも**関連するウィンドウを 1 本のタブバーにまとめられます。エディター、ターミナル、資料を一緒に移動したり、サイズを変えたり、別のスペースに移したりできます。名前で探すことも、すべてを 1 画面に表示することもできます。
 

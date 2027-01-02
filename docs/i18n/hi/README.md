@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/hi-dark.svg">
   <img src="../../images/readme/hi-light.svg" width="100%" alt="TabSpace — आपके Windows ऐप्स के लिए टैब">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Rust में लिखा गया"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-TabSpace पसंद आया? GitHub पर स्टार देकर इसके विकास में मदद करें।</p>
+TabSpace पसंद आया? GitHub पर ⭐ देकर इसके विकास में मदद करें।</p>
 
 ---
 
@@ -34,8 +34,9 @@ TabSpace पसंद आया? GitHub पर स्टार देकर इ�
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="पूरा डेमो देखें — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>पूरा डेमो देखें</strong></a> · <em>ध्वनि के साथ एनिमेटेड परिचय।</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*ध्वनि के साथ एनिमेटेड परिचय।*
 
 दस विंडो खुली हैं और सामने हमेशा गलत वाली आती है। TabSpace एक साथ काम आने वाली विंडो को एक ही टैब बार के नीचे रखता है, **चाहे वे अलग-अलग ऐप की हों**: आपका एडिटर, उसका टर्मिनल और
 उसके दस्तावेज़ एक साथ खिसकते हैं, एक साथ आकार बदलते हैं और एक साथ दूसरे स्पेस में जाते हैं। फिर आप किसी भी विंडो को नाम से खोज सकते हैं या सब कुछ एक ही स्क्रीन पर देख सकते हैं।

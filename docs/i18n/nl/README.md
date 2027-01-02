@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/nl-dark.svg">
   <img src="../../images/readme/nl-light.svg" width="100%" alt="TabSpace — Tabbladen voor je Windows-apps.">
@@ -19,7 +19,7 @@ Gratis en open source · Windows 11 x64 · Geen beheerdersrechten, geen account 
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Geschreven in Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Bevalt TabSpace je? Steun de ontwikkeling met een ster op GitHub.</p>
+Bevalt TabSpace je? Steun de ontwikkeling met een ⭐ op GitHub.</p>
 
 ---
 
@@ -34,8 +34,9 @@ Bevalt TabSpace je? Steun de ontwikkeling met een ster op GitHub.</p>
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Bekijk de volledige demo — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Bekijk de volledige demo</strong></a> · <em>Geanimeerde presentatie, met geluid.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Geanimeerde presentatie, met geluid.*
 
 Tien vensters open en altijd het verkeerde vooraan? TabSpace zet vensters die bij elkaar horen onder één tabbladbalk, **ook als ze uit verschillende apps komen**. Verplaats je editor, terminal en documentatie samen, pas de grootte van de hele groep aan of ga ermee naar een andere Ruimte. Zoek een venster op naam of bekijk alles op één scherm.
 

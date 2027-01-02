@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/pt-BR-dark.svg">
   <img src="../../images/readme/pt-BR-light.svg" width="100%" alt="TabSpace — Guias para seus apps do Windows.">
@@ -19,7 +19,7 @@ Gratuito e de código aberto · Windows 11 x64 · Sem privilégios de administra
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Escrito em Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Gostou do TabSpace? Apoie o desenvolvimento com uma estrela no GitHub.</p>
+Gostou do TabSpace? Apoie o desenvolvimento com uma ⭐ no GitHub.</p>
 
 ---
 
@@ -34,8 +34,9 @@ Gostou do TabSpace? Apoie o desenvolvimento com uma estrela no GitHub.</p>
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Ver a demonstração completa — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Ver a demonstração completa</strong></a> · <em>Apresentação animada, com som.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Apresentação animada, com som.*
 
 Dez janelas abertas e a que você precisa nunca está na frente. O TabSpace reúne as janelas relacionadas em uma barra de guias, **mesmo que sejam de aplicativos diferentes**. Você pode mover o editor, o terminal e a documentação juntos, redimensionar o conjunto ou levá-lo para outro Espaço. Depois, basta procurar uma janela pelo nome ou ver tudo em uma só tela.
 

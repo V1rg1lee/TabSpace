@@ -18,7 +18,7 @@ Free and open source · Windows 11 x64 · No admin rights, account or telemetry.
 <a href="ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Written in Rust"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Like TabSpace? Give it a star on GitHub to support development.</p>
+Like TabSpace? Give it a ⭐ on GitHub to support development.</p>
 
 ---
 
@@ -33,8 +33,9 @@ Like TabSpace? Give it a star on GitHub to support development.</p>
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="docs/images/readme/demo.svg" width="100%" alt="Watch the full demo — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Watch the full demo</strong></a> · <em>An animated presentation, with sound.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*An animated presentation, with sound.*
 
 Ten windows open, and always the wrong one in front. TabSpace puts the windows that belong together under one bar, **even from different applications**: your editor, its terminal and
 its documentation move, resize and change Space as one. You then find any of them by its name, or see everything on one screen.

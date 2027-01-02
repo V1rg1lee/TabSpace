@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/ko-dark.svg">
   <img src="../../images/readme/ko-light.svg" width="100%" alt="TabSpace — Windows 앱을 탭으로 한곳에">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Rust로 작성"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-TabSpace가 마음에 드시나요? GitHub에서 별표를 눌러 개발을 응원해 주세요.</p>
+TabSpace가 마음에 드시나요? GitHub에서 ⭐을 눌러 개발을 응원해 주세요.</p>
 
 ---
 
@@ -34,8 +34,9 @@ TabSpace가 마음에 드시나요? GitHub에서 별표를 눌러 개발을 응�
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="전체 데모 보기 — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>전체 데모 보기</strong></a> · <em>소리가 있는 소개 애니메이션입니다.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*소리가 있는 소개 애니메이션입니다.*
 
 창은 열 개나 열려 있는데 정작 필요한 창은 늘 뒤에 숨어 있나요? TabSpace로 **서로 다른 앱의 창도** 하나의 탭 표시줄에 모을 수 있습니다. 편집기와 터미널, 참고 문서를 함께 옮기고 크기를 조절하거나 다른 공간으로 보낼 수 있습니다. 창 이름으로 검색하거나 한 화면에서 전체를 둘러보세요.
 

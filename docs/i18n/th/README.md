@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/th-dark.svg">
   <img src="../../images/readme/th-light.svg" width="100%" alt="TabSpace — แท็บสำหรับแอป Windows ของคุณ">
@@ -19,7 +19,7 @@
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="เขียนด้วย Rust"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-ชอบ TabSpace ไหม ให้ดาวบน GitHub เพื่อสนับสนุนการพัฒนาได้เลย</p>
+ชอบ TabSpace ไหม ให้ ⭐ บน GitHub เพื่อสนับสนุนการพัฒนาได้เลย</p>
 
 ---
 
@@ -34,8 +34,9 @@
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="ดูวิดีโอสาธิตฉบับเต็ม — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>ดูวิดีโอสาธิตฉบับเต็ม</strong></a> · <em>แอนิเมชันแนะนำโปรแกรมพร้อมเสียง</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*แอนิเมชันแนะนำโปรแกรมพร้อมเสียง*
 
 เปิดสิบหน้าต่างทีไร หน้าต่างที่อยู่ข้างหน้ากลับไม่ใช่หน้าต่างที่ต้องการ TabSpace รวมหน้าต่างที่ใช้ด้วยกันไว้ใต้แถบเดียว **แม้จะมาจากคนละแอป** คุณจึงย้าย ปรับขนาด และสลับพื้นที่ให้โปรแกรมแก้ไขโค้ด เทอร์มินัล และเอกสารประกอบไปพร้อมกันได้ จากนั้นจะค้นหาแต่ละหน้าต่างตามชื่อหรือดูทั้งหมดในจอเดียวก็ได้
 

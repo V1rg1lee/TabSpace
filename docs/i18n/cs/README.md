@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 9eb4f4b36dab. The English page prevails. -->
+<!-- Translation of README.md, version 8a869434a338. The English page prevails. -->
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../images/readme/cs-dark.svg">
   <img src="../../images/readme/cs-light.svg" width="100%" alt="TabSpace — Karty pro aplikace ve Windows.">
@@ -19,7 +19,7 @@ Zdarma a s otevřeným zdrojovým kódem · Windows 11 x64 · Bez oprávnění s
 <a href="../../../ARCHITECTURE.md"><img src="https://img.shields.io/badge/Rust-475569?logo=rust" alt="Napsáno v Rustu"></a>
 <a href="../../../LICENSE"><img src="https://img.shields.io/badge/MIT-147D72" alt="MIT"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img src="https://img.shields.io/github/stars/V1rg1lee/TabSpace?style=flat&amp;label=%E2%98%85&amp;logo=github" alt="GitHub ★"></a><br>
-Líbí se vám TabSpace? Podpořte vývoj hvězdičkou na GitHubu.</p>
+Líbí se vám TabSpace? Podpořte vývoj ⭐ na GitHubu.</p>
 
 ---
 
@@ -34,8 +34,9 @@ Líbí se vám TabSpace? Podpořte vývoj hvězdičkou na GitHubu.</p>
 
 </details>
 
-<p align="center"><a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><img src="../../images/readme/demo.svg" width="100%" alt="Přehrát celou ukázku — Mission Control (2:06)"></a><br>
-<a href="https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854"><strong>Přehrát celou ukázku</strong></a> · <em>Animovaná ukázka se zvukem.</em></p>
+https://github.com/user-attachments/assets/448c2510-6e89-4dbe-80a5-44d6bff97854
+
+*Animovaná ukázka se zvukem.*
 
 Deset otevřených oken a v popředí vždycky to nesprávné. TabSpace sdruží okna, která k sobě patří, pod jednu lištu, **i když jsou z různých aplikací**. Editor, terminál a dokumentaci pak můžete společně přesouvat, měnit jejich velikost i přepínat mezi Prostory. Každé okno můžete najít podle názvu nebo si vše prohlédnout na jediné obrazovce.
 
