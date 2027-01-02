@@ -127,7 +127,12 @@ pub fn resize() -> Check {
     let spent = moving.elapsed().as_secs_f64();
     let after = compare::usage(&stage.pids);
     let released = Instant::now();
-    let back = until(|| stage.wins.iter().all(|w| w.visible_rect() == lead.visible_rect()));
+    // With a single shadow, the tabs that are not shown wait outside the screens, at the size of the group.
+    let waits = |r: Rect, lead: Rect| single_shadow() && (r.w(), r.h()) == (lead.w(), lead.h()) && !Monitor::shows(r);
+    let back = until(|| {
+        let Some(at) = lead.visible_rect() else { return false };
+        stage.wins.iter().all(|w| w.visible_rect().is_some_and(|r| r == at || *w != lead && waits(r, at)))
+    });
     let back_ms = released.elapsed().as_millis();
     pause(200);
     stop.store(true, Ordering::Relaxed);
