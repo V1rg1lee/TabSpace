@@ -40,7 +40,10 @@ impl Watch {
                 if now != last && !reported.swap(true, Ordering::Relaxed) {
                     last = now;
                     // SAFETY: message without pointer; no effect if the window no longer exists.
-                    unsafe { PostMessageW(control.hwnd(), MOVED, 0, 0) };
+                    if unsafe { PostMessageW(control.hwnd(), MOVED, 0, 0) } == 0 {
+                        // Refused by a full queue: nobody will read it, so the next change must be told.
+                        reported.store(false, Ordering::Relaxed);
+                    }
                 }
             }
         });
