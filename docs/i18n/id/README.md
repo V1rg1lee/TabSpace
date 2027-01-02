@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version 3103ead83965. The English page prevails. -->
+<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -6,7 +6,7 @@
 <p align="center"><b>Rapikan desktop Windows Anda.</b><br>
 Tab lintas aplikasi, tampilan terbagi, Mission Control, dan ruang tersendiri untuk tiap layar dalam satu program ringan yang berjalan langsung di Windows.</p>
 
-<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.4"><img alt="Unduh TabSpace 0.6.1-alpha.4" src="https://img.shields.io/badge/Download-v0.6.1--alpha.4-brightgreen?style=for-the-badge"></a>
+<p align="center"><a href="https://github.com/V1rg1lee/TabSpace/releases/tag/v0.6.1-alpha.5"><img alt="Unduh TabSpace 0.6.1-alpha.5" src="https://img.shields.io/badge/Download-v0.6.1--alpha.5-brightgreen?style=for-the-badge"></a>
 <a href="https://github.com/V1rg1lee/TabSpace"><img alt="Beri bintang untuk TabSpace di GitHub" src="https://img.shields.io/badge/Star-on%20GitHub-4257C9?style=for-the-badge&amp;logo=github"></a></p>
 
 <p align="center">

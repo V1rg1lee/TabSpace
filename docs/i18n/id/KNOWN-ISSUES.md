@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
-# Masalah yang diketahui di 0.6.1-alpha.4
+<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+# Masalah yang diketahui di 0.6.1-alpha.5
 
 Versi alfa ini baru diuji di **satu komputer** (Windows 11 build 26300, dua layar dengan 120 dan 96 dpi) dan baru digunakan oleh beberapa orang. Ingat [cara keluar](RECOVERY.md) dan simpan pekerjaan Anda seperti biasa.
 
@@ -20,9 +20,8 @@ Versi alfa ini baru diuji di **satu komputer** (Windows 11 build 26300, dua laya
 | Membuka aplikasi dalam grup lewat `+` | Pernah gagal sekali saat pengujian. Jendela terbuka di luar grup. Penyebab belum diketahui |
 | Bilah terlambat muncul 0,2 detik | Terjadi sekali dan belum terulang. Penyebab belum diketahui |
 | Mengubah ukuran tampilan terbagi empat panel atau lebih dengan cepat | Latar belakang terlihat sesaat di dekat garis pemisah (pada 13% bingkai dengan empat panel, 32% dengan delapan). Aplikasi yang lambat memperbarui tampilan memperlihatkan area kosong |
-| Berkas yang dilepaskan pada tab sebuah folder (belum dirilis) | Hanya dicoba dengan File Explorer di satu komputer. Jika folder tidak ditemukan, tidak ada yang terjadi dan berkas tetap di tempatnya |
-| Panel di dalam panel, tumpukan, syarat aturan, gestur dari beberapa gerakan (belum dirilis) | Hanya dicoba dengan jendela uji, pada satu layar |
-| Aplikasi sibuk yang diminimalkan sekitar sepersepuluh detik setelah tabnya diklik | Sesekali TabSpace memunculkannya kembali satu kali. Minimalkan lagi. Sudah diperbaiki dalam kode sumber, belum dirilis: sejak itu 15 dari 15 percobaan berhasil (`minimize-unannounced`) |
+| Berkas yang dilepaskan pada tab sebuah folder | Hanya dicoba dengan File Explorer di satu komputer. Jika folder tidak ditemukan, tidak ada yang terjadi dan berkas tetap di tempatnya |
+| Panel di dalam panel, tumpukan, syarat aturan, gestur dari beberapa gerakan | Hanya dicoba dengan jendela uji, pada satu layar |
 | Game layar penuh | Diabaikan. Game dengan perlindungan antikecurangan belum diuji |
 | Browser layar penuh di ruang tersendiri | Belum diuji dengan Chrome, Edge, atau Firefox. Sudah diuji dengan video di VS Code |
 | Narator dan pembaca layar lainnya | Bilah dibaca sebagai satu teks. Di Mission Control hanya elemen yang dipilih yang dibaca |

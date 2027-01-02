@@ -78,9 +78,9 @@ A `[group]` belongs to the `[space]` above it, an `[app]` to the `[group]` above
 | | `place` | where the program was; absent for an application of the Store |
 | | `launch` | the user agrees to start it |
 | | `pinned`, `color`, `name` | 0.5.1. What the user gave to the tab |
-| | `stack` | Unreleased. One line for each [stack](TABS.md#stacks-tabs-folded-into-one): see below. Older versions ignore it |
+| | `stack` | Since 0.6.1-alpha.5. One line for each [stack](TABS.md#stacks-tabs-folded-into-one): see below. Older versions ignore it |
 | `[rule]` | `name`, `on`, `program`, `id`, `class` | an empty `id` or `class` accepts any |
-| | `when`, `match`, `stack` | Unreleased, see [Conditions](#conditions-of-a-rule) |
+| | `when`, `match`, `stack` | Since 0.6.1-alpha.5, see [Conditions](#conditions-of-a-rule) |
 | | `action` | `group`, `alone`, `ignore` |
 | | `group`, `space`, `create-space` | |
 

@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.6.1-alpha.5 (candidate, not released)
 
+- **Security**: a false library of Windows, such as `dwmapi.dll`, placed beside the portable program was loaded and ran with it.
+  Libraries now come from the folder of Windows only. All the versions before this one are concerned. Keep the
+  portable version in a folder of its own, not among downloads.
 - **Stacks of tabs**: tabs of a group folded under one head, with a name and a color. Made from chosen tabs, moved as a whole,
   remembered, found by Mission Control and the palette. Fourteen commands.
 - **Panes inside panes**: a split view holds up to eight tabs, in rows and columns inside each other. A tab dropped near a
@@ -15,9 +18,6 @@
   questions. Tried with the File Explorer of one computer. Settings > Groups can turn it off.
 - **Fixed**: a busy application minimized right after its tab was clicked could come back once.
 - **Fixed**: a crash in the seconds after a workspace was restored could bring back the split view that was there before.
-- **Security**: a false library of Windows, such as `dwmapi.dll`, placed beside the portable program was loaded and ran with it.
-  Libraries now come from the folder of Windows only. All published versions are concerned. Until the next one, keep the
-  portable version in a folder of its own, not among downloads.
 - **Fixed**: when it turned off Alt+Tab or the wheel on the edges, TabSpace could in rare cases have asked a thread of another program to end.
 - **Fixed**: TabSpace could end by itself while a file was carried over the tab of a folder.
 - **Fixed**: settings and rules that could not be read were replaced by empty ones at the next change. They are now kept beside, as `.unreadable`.

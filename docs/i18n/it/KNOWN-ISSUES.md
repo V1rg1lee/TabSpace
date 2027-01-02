@@ -1,5 +1,5 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version 3b2412ed5cb5. The English page prevails. -->
-# Problemi noti della versione 0.6.1-alpha.4
+<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+# Problemi noti della versione 0.6.1-alpha.5
 
 Questa versione alfa è usata da poche persone ed è stata provata su **un solo computer** (Windows 11 build 26300, due schermi a 120 e 96 dpi). Ricorda [come uscire](RECOVERY.md) e salva il lavoro come di consueto.
 
@@ -20,9 +20,8 @@ Questa versione alfa è usata da poche persone ed è stata provata su **un solo 
 | Apertura di un'app nel gruppo tramite `+` | Una volta durante i test la finestra si è aperta fuori dal gruppo. Causa sconosciuta |
 | Barra in ritardo di 0,2 s | È successo una sola volta. Causa sconosciuta |
 | Ridimensionamento rapido della vista divisa con quattro riquadri o più | Vicino ai separatori si intravede lo sfondo per un istante (nel 13 % dei fotogrammi con quattro riquadri, nel 32 % con otto). Nelle app più lente ad aggiornarsi compaiono zone vuote |
-| File rilasciati sulla scheda di una cartella (non ancora pubblicato) | Provato solo con Esplora file di un computer. Se non viene trovata nessuna cartella, non succede nulla e i file restano dove sono |
-| Riquadri dentro riquadri, pile, condizioni delle regole, gesti di più movimenti (non ancora pubblicato) | Provato solo con finestre di prova, su un solo schermo |
-| Applicazione occupata ridotta a icona circa un decimo di secondo dopo un clic sulla sua scheda | Ogni tanto TabSpace la fa ricomparire una volta. Riducila di nuovo. Corretto nel codice sorgente, non ancora pubblicato: da allora 15 prove riuscite su 15 (`minimize-unannounced`) |
+| File rilasciati sulla scheda di una cartella | Provato solo con Esplora file di un computer. Se non viene trovata nessuna cartella, non succede nulla e i file restano dove sono |
+| Riquadri dentro riquadri, pile, condizioni delle regole, gesti di più movimenti | Provato solo con finestre di prova, su un solo schermo |
 | Giochi a schermo intero | TabSpace li ignora. Nessuna prova con giochi dotati di protezione anti-cheat |
 | Browser a schermo intero con uno spazio proprio | Nessuna prova con Chrome, Edge o Firefox. È stato provato un video in VS Code |
 | Assistente vocale e altre utilità di lettura dello schermo | La barra viene letta come un testo unico. In Mission Control viene letto solo l'elemento selezionato |
