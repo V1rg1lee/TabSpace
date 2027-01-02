@@ -26,7 +26,7 @@ colors, groups that stay on top, applications opened from "+", sorting, files ca
 
 Deferred, with the reason:
 
-- **Stacks of tabs** (several tabs folded into one). Done since, see [Advanced features](#advanced-features-built-not-released).
+- **Stacks of tabs** (several tabs folded into one). Done since, see [Advanced features](#advanced-features-061-alpha5).
 - **Explorer folders as targets of a file released on a tab.** Done since: Windows decides what the drop means, not the bar.
 
 ## 0.5.2: Command System (done)
