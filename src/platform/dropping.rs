@@ -50,6 +50,8 @@ thread_local! {
     /// The folder whose tab is under the pointer.
     static FOLDER: Cell<Option<Win>> = const { Cell::new(None) };
     static OFFER: RefCell<Option<Offer>> = const { RefCell::new(None) };
+    /// Changes each time something comes over our windows, leaves them or is released there.
+    static TURN: Cell<u32> = const { Cell::new(0) };
     /// Something released is being filed: one at a time.
     static FILING: Cell<bool> = const { Cell::new(false) };
 }
@@ -76,18 +78,26 @@ fn consult(keys: u32, at: POINTL, allowed: u32) -> u32 {
     FOLDER.set(None);
     let own = tell(Carried::Over(at.x, at.y));
     let offer = FOLDER.get().filter(|_| !FILING.get()).and_then(|w| {
-        HELD.with_borrow_mut(|held| {
-            let (data, courier) = held.as_mut()?;
-            if courier.is_none() {
-                // SAFETY: the object is held, and belongs to this thread.
-                *courier = unsafe { Courier::start(data.0) };
-            }
-            courier.as_mut()?.consult(w, keys, at, allowed)
-        })
+        // Out of its place meanwhile: to ask the program that carries it, COM lets this thread be called again.
+        let (turn, (data, mut courier)) = (TURN.get(), HELD.take()?);
+        if courier.is_none() {
+            // SAFETY: the object is held, and belongs to this thread.
+            courier = unsafe { Courier::start(data.0) };
+        }
+        let offer = courier.as_mut().and_then(|c| c.consult(w, keys, at, allowed));
+        if TURN.get() == turn {
+            HELD.set(Some((data, courier)));
+        }
+        offer
     });
     let effect = offer.as_ref().map_or(own, |o| o.effect);
     set_offer(offer);
     effect
+}
+
+/// What was carried until now is no longer there.
+fn turn() {
+    TURN.set(TURN.get().wrapping_add(1));
 }
 
 fn tell(c: Carried) -> u32 {
@@ -134,6 +144,7 @@ unsafe extern "system" fn enter(_: Raw, data: Raw, keys: u32, at: POINTL, effect
     // SAFETY: Windows gives a valid object, and a valid place for the answer.
     unsafe {
         let held = Com::share(data).map(|d| (d, None));
+        turn();
         HELD.replace(held);
         *effect &= consult(keys, at, *effect);
     }
@@ -147,6 +158,7 @@ unsafe extern "system" fn over(_: Raw, keys: u32, at: POINTL, effect: *mut u32) 
 }
 
 unsafe extern "system" fn leave(_: Raw) -> i32 {
+    turn();
     HELD.take();
     set_offer(None);
     tell(Carried::Left);
@@ -158,6 +170,7 @@ unsafe extern "system" fn dropped(_: Raw, _data: Raw, keys: u32, at: POINTL, eff
     FOLDER.set(None);
     tell(Carried::Over(at.x, at.y));
     let folder = FOLDER.get().filter(|_| !FILING.get());
+    turn();
     let held = HELD.take();
     let offered = offer().is_some();
     set_offer(None);
