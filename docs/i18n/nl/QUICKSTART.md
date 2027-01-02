@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Snelstartgids
 
 In tien minuten van de download naar je eerste groep. Je hoeft niet te kunnen programmeren.
@@ -68,16 +68,16 @@ Druk op **`Ctrl+Alt+M`** voor Mission Control. Bovenaan staan je Ruimten, daaron
 | `Ctrl+Alt+P` | Opdrachtpalet. Typ wat je wilt doen. |
 | `Ctrl+Alt+S` | Vensterwisselaar. Groepen en vensters, met de laatst gebruikte vooraan. |
 
-Via het pictogram > **Sneltoetsen…** kun je elke sneltoets aanpassen. Kies **Taal…** om de taal te wijzigen.
+Via het pictogram > **Instellingen** > **Sneltoetsen** kun je elke sneltoets aanpassen. Kies **Instellingen** > **Algemeen** > **Taal** om de taal te wijzigen.
 
 ## Standaard uitgeschakeld
 
-In het menu van het pictogram kun je `Alt+Tab` per groep, één taakbalkknop per groep, hoeken, randen, gebaren, automatische regels, Ruimten per scherm, een eigen Ruimte op volledig scherm en starten met Windows inschakelen. [Functies en beperkingen](KNOWN-ISSUES.md#standaard-uitgeschakeld)
+Via het pictogram > **Instellingen** kun je `Alt+Tab` per groep, één taakbalkknop per groep, hoeken, randen, gebaren, automatische regels, Ruimten per scherm, een eigen Ruimte op volledig scherm en starten met Windows inschakelen. [Functies en beperkingen](KNOWN-ISSUES.md#standaard-uitgeschakeld)
 
 ## Verwijderen
 
 - **Geïnstalleerd.** Ga in Windows naar **Instellingen > Apps > Geïnstalleerde apps > TabSpace > Verwijderen**. Je krijgt de vraag of je ook de instellingen wilt verwijderen.
-- **Draagbaar.** Zet **Starten met Windows** in het menu uit als je het had ingeschakeld. Sluit af met `Ctrl+Alt+Shift+Q`. Wil je TabSpace later weer gebruiken, maak dan een kopie van de submap `state` met je instellingen en werkprofielen. Verwijder daarna de programmamap.
+- **Draagbaar.** Zet **Instellingen** > **Algemeen** > **Starten met Windows** uit als je het had ingeschakeld. Sluit af met `Ctrl+Alt+Shift+Q`. Wil je TabSpace later weer gebruiken, maak dan een kopie van de submap `state` met je instellingen en werkprofielen. Verwijder daarna de programmamap.
 
 [Meer informatie](INSTALL.md#verwijderen)
 

@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace 로고" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -68,7 +68,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 ### 분할 보기
 
-한 그룹에서 탭 두 개에서 네 개를 가로나 세로로 나란히 표시합니다. 구분선을 끌어 크기를 조절해도 그룹 전체를 함께 옮길 수 있습니다. [분할 보기](../../LAYOUTS.md)
+한 그룹의 탭 두 개에서 여덟 개를 나란히, 위아래로 또는 창 영역 안의 창 영역으로 동시에 표시합니다. 구분선을 끌어 크기를 조절해도 그룹 전체를 함께 옮길 수 있습니다. [분할 보기](../../LAYOUTS.md)
 
 ![같은 탭 표시줄 아래에 나란히 열린 편집기와 터미널](../../images/real-split.png)
 
@@ -148,7 +148,7 @@ TabSpace는 탭 하나를 표시할 때 그룹의 다른 창을 **화면 경계 
 | 탭 클릭 후 화면에 반영될 때까지 걸린 시간의 중앙값 | 45.7 / 45.7 ms | 177 / 175 ms |
 | 분할 보기에서 창 영역의 제목 표시줄을 끌 때 영역 간 거리의 95백분위수 | 22 / 22 px | **14 / 14 px** |
 
-이 수치는 이전 버전에서 측정했습니다. 0.6.1-alpha.1은 [0.6.0과만 비교했으며](../../BENCHMARKS.md#languages-061-alpha1) 메모리 사용량은 7.0MB, 화면에 반영되기까지 걸린 시간은 47.5ms와 48.3ms였습니다. [WindowTabs](https://github.com/leafOfTree/WindowTabs)에는 TabSpace에 없는 기능이 있고 메모리 사용량에 .NET 런타임도 포함됩니다. 컴퓨터에 따라 결과가 달라집니다. [측정 방법과 전체 결과](../../BENCHMARKS.md)
+이 수치는 이전 버전에서 측정했습니다. 0.6.1-alpha.5는 다른 모니터에서 [바로 이전 버전과만 비교했으며](../../BENCHMARKS.md#security-and-performance-work-061-alpha5) 메모리 사용량은 6.9MB, 화면에 반영되기까지 걸린 시간은 62.1ms였습니다. [WindowTabs](https://github.com/leafOfTree/WindowTabs)에는 TabSpace에 없는 기능이 있고 메모리 사용량에 .NET 런타임도 포함됩니다. 컴퓨터에 따라 결과가 달라집니다. [측정 방법과 전체 결과](../../BENCHMARKS.md)
 
 ## 안내서 모음
 

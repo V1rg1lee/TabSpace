@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # 安裝、更新與移除
 
 兩個版本都包含相同的兩個程式，適用於 64 位元的 Windows 11，無須系統管理員權限。
@@ -8,7 +8,7 @@
 | 檔案 | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | 適用情況 | 大多數使用者 | 隨身碟、試用，或不允許安裝程式的電腦 |
 | 存放位置 | `%LocalAppData%\Programs\TabSpace` 或您選擇的資料夾 | 您解壓縮時選擇的資料夾 |
-| 捷徑、隨 Windows 啟動 | 安裝時詢問 | 可在 TabSpace 功能表中設定是否隨 Windows 啟動 |
+| 捷徑、隨 Windows 啟動 | 安裝時詢問 | 可在 TabSpace 的 **設定** > **一般** 中設定是否隨 Windows 啟動 |
 | 設定 | 程式旁的 `state` 資料夾 | 同左 |
 | 更新 | 執行新版安裝程式 | 取代程式檔案，保留 `state` |
 | 移除 | **設定 > 應用程式 > 已安裝的應用程式** | 刪除資料夾 |
@@ -26,7 +26,7 @@
 
 ![安裝程式中選擇初始設定的頁面](../../images/installer.png)
 
-接下來可逐一設定捷徑、隨 Windows 啟動、`Alt+Tab`、工作列和實驗性的[各螢幕的空間](../../SCREEN-SPACES.md)。最後這項功能在兩種初始設定中都預設為關閉。日後仍可從 TabSpace 功能表變更所有選項。安裝時不會詢問是否使用[全螢幕專屬空間](../../SCREEN-SPACES.md)，因為您需要在 TabSpace 中選擇適用的應用程式。
+接下來可逐一設定捷徑、隨 Windows 啟動、`Alt+Tab`、工作列和實驗性的[各螢幕的空間](../../SCREEN-SPACES.md)。最後這項功能在兩種初始設定中都預設為關閉。日後仍可從 TabSpace 的**設定**變更所有選項。安裝時不會詢問是否使用[全螢幕專屬空間](../../SCREEN-SPACES.md)，因為您需要在 TabSpace 中選擇適用的應用程式。
 
 安裝程式不會新增服務或驅動程式，也不會為這部電腦的其他使用者安裝任何項目。安裝後無須重新啟動電腦。
 
@@ -44,7 +44,7 @@
 
 ## 在同一部電腦上使用兩個版本
 
-無論使用哪個版本，同一時間只能執行一份 TabSpace。啟動第二份時，會開啟第一份的視窗。
+無論使用哪個版本，同一時間只能執行一份 TabSpace。啟動第二份時，第一份會開啟可組成群組的視窗清單。
 
 安裝程式會保留免安裝版及其設定，且不允許覆蓋安裝。若要沿用免安裝版的設定，請先結束 TabSpace，再將免安裝版的 **`state` 資料夾**複製到安裝版的資料夾中。請在打算繼續使用的版本中啟用**隨 Windows 啟動**，因為兩個版本共用一個 Windows 啟動項目。
 

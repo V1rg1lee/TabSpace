@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # Problemas conocidos de la versión 0.6.1-alpha.5
 
 Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (Windows 11, compilación 26300, dos pantallas de 120 y 96 ppp). Recuerda [cómo recuperar las ventanas](RECOVERY.md) y guarda tu trabajo como de costumbre.
@@ -8,10 +8,11 @@ Esta versión alfa tiene pocos usuarios y se ha probado en **un solo equipo** (W
 |  |  |
 |---|---|
 | Programa sin firmar | Ni el instalador ni TabSpace tienen certificado. SmartScreen puede mostrar un aviso al iniciarlos por primera vez y el Control inteligente de aplicaciones puede bloquearlos. |
-| Aplicaciones que se ejecutan como administrador | Windows no permite a TabSpace mover sus ventanas, por lo que quedan excluidas. |
 | Instalador | Verificado con ventanas de prueba en equipos de GitHub (Windows Server 2025, una pantalla). Una sola persona lo ha probado manualmente en Windows 11. |
 | Windows 10, ARM y otras compilaciones de Windows 11 | Sin probar. |
-| Restauración de grupos tras un reinicio real de Windows | Sin probar. |
+| Varias pantallas | Solo a 120 y 96 ppp. Las novedades de 0.6.1-alpha.4 y alpha.5 se probaron en una sola pantalla. |
+| Restauración de grupos tras un reinicio real de Windows | Funcionó una vez: tras el reinicio se abrieron las aplicaciones y su grupo volvió a formarse. No se ha repetido. No se ha probado el inicio de TabSpace con Windows. |
+| Minimizar un grupo | Funciona en el uso diario de un equipo. La última corrección es probable, no segura. |
 | Actualización de Windows | Mover un grupo a otro Espacio depende de funciones no documentadas de Windows. Si cambian, podría dejar de funcionar. Las pestañas seguirían funcionando. |
 | TabSpace y su proceso de protección se detienen a la vez | Las ventanas pueden quedar fuera de la pantalla hasta que ejecutes `restore-windows.cmd` o vuelvas a iniciar TabSpace. |
 | Justo después de abrir el menú Inicio | Si haces clic en una pestaña en la primera décima de segundo, el menú puede recibir el clic. |
@@ -34,6 +35,18 @@ Estas funciones cambian el comportamiento de Windows o se han probado menos. Per
 - TabSpace reconoce las **máquinas virtuales** por el nombre del programa. **No se ha probado con sesiones reales de VirtualBox, VMware, Hyper-V ni con sesiones remotas reales.**
 - **Alt+Tab** gestionado por TabSpace y **un botón por grupo** en la barra de tareas.
 - Esquinas, bordes, gestos, reglas automáticas e inicio con Windows.
+- **Cada pestaña conserva su propio tamaño**.
+
+## Activado al principio, aunque poco probado
+
+- **Diseños de acoplamiento al apuntar a Maximizar**: los diseños de Windows 11 son experimentales. Los de TabSpace se eligen en **Configuración** > **Aspecto**.
+- **Mantener una sola sombra alrededor del grupo**, **Soltar archivos en la pestaña de una carpeta**: **Configuración** > **Grupos**.
+
+## Límites asumidos
+
+- **Aplicaciones que se ejecutan como administrador**: Windows no permite a TabSpace mover sus ventanas, por lo que quedan excluidas.
+- Snap Assist de Windows ofrece también las demás pestañas del grupo.
+- Un perfil de trabajo no puede distinguir dos ventanas del mismo navegador. Lo avisa antes de actuar.
 
 ## Idiomas
 

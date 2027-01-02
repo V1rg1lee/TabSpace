@@ -60,7 +60,7 @@ full screen is not saved.
 
 ## Automatic rules
 
-Without a rule, TabSpace never groups a window by itself. There is none at first.
+There is none at first. Without a rule, TabSpace takes a window by itself only to form again a group that it remembers (`regroup`, in the [settings](USER_GUIDE.md#settings)).
 
 ![Two rules about the same application, and which one wins](images/rules-light.png)
 
@@ -95,7 +95,7 @@ What a rule never does:
 - touch a full screen window, a dialog box, a window that cannot be resized, or an excluded application.
 
 A window is looked at about a third of a second after it first comes to the front. One that opens behind the others waits until you go to it.
-**Pause all the rules until TabSpace restarts** is in the list, and also in the menu of the icon.
+**Pause all the rules until TabSpace restarts** is in the list, and also in the menu of the icon once there are rules.
 
 ## Import and export
 
@@ -107,16 +107,16 @@ dropped, and names lose the characters that nobody sees. See [the format](PROFIL
 
 ## Command line
 
-For scripts of your own, while TabSpace runs. Names may contain spaces.
+For scripts of your own, while TabSpace runs: [`tabspace-cli.exe`](CLI.md), which waits for the answer.
 
 ```powershell
-.\tabspace.exe workspace save My work
-.\tabspace.exe workspace preview My work
-.\tabspace.exe workspace restore My work
-.\tabspace.exe workspace restore launch create My work
-.\tabspace.exe workspace cancel
-.\tabspace.exe workspace undo
-.\tabspace.exe workspace manage
+.\tabspace-cli.exe workspaces list
+.\tabspace-cli.exe workspaces preview "My work"
+.\tabspace-cli.exe workspaces restore "My work"
+.\tabspace-cli.exe workspaces cancel
+.\tabspace-cli.exe workspaces undo
+.\tabspace-cli.exe workspaces save
+.\tabspace-cli.exe workspaces manage
 ```
 
-`launch` starts what is missing, `create` makes the missing Spaces, `regroup` takes windows out of other groups.
+`restore` puts back the windows that are open. It starts no application and creates no Space: `preview` opens the page where you can ask for it. `save` opens the page where you choose what to save.

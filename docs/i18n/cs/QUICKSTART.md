@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Rychlý start
 
 Od stažení k první skupině za deset minut. Nemusíte umět programovat.
@@ -68,16 +68,16 @@ Zkratkou **`Ctrl+Alt+M`** otevřete Mission Control. Nahoře uvidíte Prostory, 
 | `Ctrl+Alt+P` | Paleta příkazů. Napište, co chcete udělat. |
 | `Ctrl+Alt+S` | Přepínač. Skupiny a okna od naposledy použitých. |
 
-Každou zkratku lze změnit přes ikonu > **Klávesové zkratky…**. Jazyk změníte přes ikonu > **Jazyk…**.
+Každou zkratku lze změnit přes ikonu > **Nastavení** > **Klávesové zkratky**. Jazyk změníte přes ikonu > **Nastavení** > **Obecné** > **Jazyk**.
 
 ## Funkce, které si zapnete sami
 
-Přepínání skupin pomocí `Alt+Tab`, jedno tlačítko na hlavním panelu pro každou skupinu, rohy, okraje a gesta, automatická pravidla, vlastní Prostory pro každou obrazovku, Prostor pro režim celé obrazovky a spouštění s Windows. Najdete je v nabídce ikony. [Co která funkce dělá a jaká má omezení](KNOWN-ISSUES.md#ve-výchozím-nastavení-vypnuto)
+Přepínání skupin pomocí `Alt+Tab`, jedno tlačítko na hlavním panelu pro každou skupinu, rohy, okraje a gesta, automatická pravidla, vlastní Prostory pro každou obrazovku, Prostor pro režim celé obrazovky a spouštění s Windows. Najdete je přes ikonu > **Nastavení**. [Co která funkce dělá a jaká má omezení](KNOWN-ISSUES.md#ve-výchozím-nastavení-vypnuto)
 
 ## Odebrání
 
 - U **nainstalované verze** ve Windows otevřete **Nastavení > Aplikace > Nainstalované aplikace > TabSpace > Odinstalovat**. Program se zeptá, jestli chcete odstranit i nastavení.
-- U **přenosné verze** v nabídce vypněte **Spouštět s Windows**, pokud jste tuto volbu zapnuli. Ukončete TabSpace pomocí `Ctrl+Alt+Shift+Q` a odstraňte složku. Obsahuje i vaše nastavení a pracovní sady v podsložce `state`. Pro případ, že se k programu vrátíte, si uschovejte kopii.
+- U **přenosné verze** vypněte **Nastavení** > **Obecné** > **Spouštět s Windows**, pokud jste tuto volbu zapnuli. Ukončete TabSpace pomocí `Ctrl+Alt+Shift+Q` a odstraňte složku. Obsahuje i vaše nastavení a pracovní sady v podsložce `state`. Pro případ, že se k programu vrátíte, si uschovejte kopii.
 
 [Podrobnosti](INSTALL.md#odinstalace)
 

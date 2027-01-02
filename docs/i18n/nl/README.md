@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace-logo" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -68,7 +68,7 @@ Met `Ctrl+Alt+G` breng je vensters samen onder één balk. Sleep een venster naa
 
 ### Gesplitste weergave
 
-Bekijk twee tot vier tabbladen van één groep tegelijk, naast of onder elkaar. Versleep de scheidingslijnen om de grootte aan te passen. Je kunt de groep nog steeds als geheel verplaatsen. [Gesplitste weergave](../../LAYOUTS.md)
+Bekijk twee tot acht tabbladen van één groep tegelijk, naast elkaar, onder elkaar of in deelvensters binnen deelvensters. Versleep de scheidingslijnen om de grootte aan te passen. Je kunt de groep nog steeds als geheel verplaatsen. [Gesplitste weergave](../../LAYOUTS.md)
 
 ![Een editor en een terminal naast elkaar onder dezelfde balk](../../images/real-split.png)
 
@@ -148,7 +148,7 @@ Eén groep met drie vensters op één computer, gemeten op 28 december 2026. Bei
 | Tijd van klik op tabblad tot zichtbare schermwijziging, mediaan | 45,7 / 45,7 ms | 177 / 175 ms |
 | Afstand tussen deelvensters bij verslepen via de titelbalk van één deelvenster, 95e percentiel | 22 / 22 px | **14 / 14 px** |
 
-Lees deze cijfers met enige reserve. Ze komen uit een eerdere versie. Versie 0.6.1-alpha.1 is [alleen vergeleken met 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB privégeheugen, met 47,5 en 48,3 ms tot de schermwijziging). [WindowTabs](https://github.com/leafOfTree/WindowTabs) heeft functies die TabSpace niet heeft en de .NET-runtime telt mee in het geheugengebruik. Op een andere computer kunnen de resultaten verschillen. [Methode en alle resultaten](../../BENCHMARKS.md)
+Lees deze cijfers met enige reserve. Ze komen uit een eerdere versie. Versie 0.6.1-alpha.5 is [alleen vergeleken met de versie ervoor](../../BENCHMARKS.md#security-and-performance-work-061-alpha5), met andere schermen (6,9 MB privégeheugen en 62,1 ms tot de schermwijziging). [WindowTabs](https://github.com/leafOfTree/WindowTabs) heeft functies die TabSpace niet heeft en de .NET-runtime telt mee in het geheugengebruik. Op een andere computer kunnen de resultaten verschillen. [Methode en alle resultaten](../../BENCHMARKS.md)
 
 ## Verder lezen
 

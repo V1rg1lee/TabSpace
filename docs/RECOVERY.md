@@ -50,10 +50,10 @@ A damaged line of the settings or of a language file is ignored and does not pre
 
 | Option, off at first | Turn it off |
 |---|---|
-| Alt+Tab opens the switcher, groups in the taskbar | icon > **Switcher and Windows…** > **Give everything back to Windows** |
-| Each screen has its own Spaces | icon > **Spaces of the screens…** |
-| Corners, edges and gestures | icon > **Corners, edges and gestures…** |
-| Start with Windows | menu of the icon |
+| Alt+Tab opens the switcher, groups in the taskbar | icon > **Settings** > **Switcher and Windows** > **Give everything back to Windows** |
+| Each screen has its own Spaces | icon > **Settings** > **Spaces** |
+| Corners, edges and gestures | icon > **Settings** > **Corners, edges and gestures** |
+| Start with Windows | icon > **Settings** > **General** > **Start with Windows** |
 
 ## Report it
 

@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Obnovení
 
 Aby byla vidět jen jedna karta, TabSpace přesune ostatní okna skupiny těsně za okraj obrazovek. Jsou to dál běžná okna aplikací, které běží i po ukončení TabSpace. Pokud ale okno zůstane za okrajem, neuvidíte ho, dokud se nevrátí. Při ukončení vrátí okna TabSpace, při pádu se o to postará samostatný ochranný proces. Tady najdete postup pro případ, že to nestačí.
@@ -50,10 +50,10 @@ Poškozený řádek v nastavení nebo v jazykovém souboru se přeskočí a spu�
 
 | Volba, ve výchozím nastavení vypnutá | Kde ji vypnout |
 |---|---|
-| Alt+Tab otevře přepínač, skupiny na hlavním panelu | Ikona > **Přepínač a Windows…** > **Vrátit vše systému Windows** |
-| Každá obrazovka má vlastní Prostory | Ikona > **Prostory jednotlivých obrazovek…** |
-| Rohy, okraje a gesta | Ikona > **Rohy, okraje a gesta…** |
-| Spouštět s Windows | Nabídka ikony |
+| Alt+Tab otevře přepínač, skupiny na hlavním panelu | Ikona > **Nastavení** > **Přepínač a Windows** > **Vrátit vše systému Windows** |
+| Každá obrazovka má vlastní Prostory | Ikona > **Nastavení** > **Prostory** |
+| Rohy, okraje a gesta | Ikona > **Nastavení** > **Rohy, okraje a gesta** |
+| Spouštět s Windows | Ikona > **Nastavení** > **Obecné** > **Spouštět s Windows** |
 
 ## Nahlášení problému
 

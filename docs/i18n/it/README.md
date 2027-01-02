@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo di TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -69,7 +69,7 @@ Accanto all'orologio compare un'icona.
 
 ### Vista divisa
 
-Visualizza da due a quattro schede di un gruppo alla volta, su una riga o in colonna. Trascina i separatori per ridimensionare i riquadri. Puoi ancora spostare tutto il gruppo insieme. [Vista divisa](../../LAYOUTS.md)
+Visualizza da due a otto schede di un gruppo alla volta, affiancate, una sopra l'altra o in riquadri dentro riquadri. Trascina i separatori per ridimensionare i riquadri. Puoi ancora spostare tutto il gruppo insieme. [Vista divisa](../../LAYOUTS.md)
 
 ![Un editor e un terminale affiancati sotto la stessa barra](../../images/real-split.png)
 
@@ -149,7 +149,7 @@ Un gruppo di tre finestre su un solo computer, il 28 dicembre 2026. Due prove pe
 | Dal clic sulla scheda all'aggiornamento dello schermo, mediana | 45,7 / 45,7 ms | 177 / 175 ms |
 | Distanza tra i riquadri nella vista divisa durante il trascinamento dalla barra del titolo di uno di essi, 95° percentile | 22 / 22 px | **14 / 14 px** |
 
-Interpreta i dati con cautela. Si riferiscono a una versione precedente. La 0.6.1-alpha.1 è stata [confrontata solo con la 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB, 47,5 e 48,3 ms per l'aggiornamento dello schermo). [WindowTabs](https://github.com/leafOfTree/WindowTabs) offre funzioni assenti in TabSpace e la memoria misurata comprende il runtime .NET. Su un altro computer i risultati saranno diversi. [Metodo e risultati completi](../../BENCHMARKS.md)
+Interpreta i dati con cautela. Si riferiscono a una versione precedente. La 0.6.1-alpha.5 è stata [confrontata solo con la versione precedente](../../BENCHMARKS.md#security-and-performance-work-061-alpha5), con altri schermi (6,9 MB, 62,1 ms per l'aggiornamento dello schermo). [WindowTabs](https://github.com/leafOfTree/WindowTabs) offre funzioni assenti in TabSpace e la memoria misurata comprende il runtime .NET. Su un altro computer i risultati saranno diversi. [Metodo e risultati completi](../../BENCHMARKS.md)
 
 ## Altre letture
 

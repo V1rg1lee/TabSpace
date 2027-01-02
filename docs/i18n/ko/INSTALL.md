@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # 설치, 업데이트 및 제거
 
 두 버전에는 같은 프로그램 두 개가 들어 있습니다. 모두 Windows 11 64비트에서 관리자 권한 없이 사용할 수 있습니다.
@@ -8,7 +8,7 @@
 | 파일 | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | 권장 용도 | 대부분의 사용자 | USB 메모리, 시험 사용, 설치가 허용되지 않는 컴퓨터 |
 | 위치 | `%LocalAppData%\Programs\TabSpace` 또는 직접 선택한 폴더 | 압축을 푼 폴더 |
-| 바로 가기 및 Windows 시작 시 실행 | 설치 중 선택 | TabSpace 메뉴에서 Windows 시작 시 실행 설정 |
+| 바로 가기 및 Windows 시작 시 실행 | 설치 중 선택 | TabSpace의 **설정** > **일반**에서 Windows 시작 시 실행 설정 |
 | 설정 | 프로그램 옆의 `state` 폴더 | 설치 버전과 동일 |
 | 업데이트 | 새 설치 프로그램 실행 | `state` 폴더를 유지하고 파일 교체 |
 | 제거 | **설정 > 앱 > 설치된 앱** | 폴더 삭제 |
@@ -26,7 +26,7 @@
 
 ![설치 프로그램에서 초기 설정을 선택하는 화면](../../images/installer.png)
 
-다음 페이지에서 바로 가기, Windows 시작 시 실행, `Alt+Tab`, 작업 표시줄 및 실험적 기능인 [모니터별 공간](../../SCREEN-SPACES.md)을 각각 설정할 수 있습니다. 모니터별 공간은 두 설정 모두에서 기본적으로 꺼져 있습니다. 모든 옵션은 나중에 TabSpace 메뉴에서 바꿀 수 있습니다. [전체 화면 전용 공간](../../SCREEN-SPACES.md)은 사용할 앱을 직접 골라야 하므로 설치 후 TabSpace에서 설정합니다.
+다음 페이지에서 바로 가기, Windows 시작 시 실행, `Alt+Tab`, 작업 표시줄 및 실험적 기능인 [모니터별 공간](../../SCREEN-SPACES.md)을 각각 설정할 수 있습니다. 모니터별 공간은 두 설정 모두에서 기본적으로 꺼져 있습니다. 모든 옵션은 나중에 TabSpace의 **설정**에서 바꿀 수 있습니다. [전체 화면 전용 공간](../../SCREEN-SPACES.md)은 사용할 앱을 직접 골라야 하므로 설치 후 TabSpace에서 설정합니다.
 
 서비스나 드라이버를 추가하지 않고 다른 사용자의 계정에는 아무것도 설치하지 않습니다. 컴퓨터를 다시 시작할 필요도 없습니다.
 
@@ -44,7 +44,7 @@ TabSpace가 실행 중이면 `Ctrl+Alt+Shift+Q`를 눌렀을 때처럼 먼저 �
 
 ## 한 컴퓨터에서 두 버전 사용하기
 
-버전에 관계없이 한 번에 TabSpace 하나만 실행됩니다. 다른 버전을 실행하면 먼저 실행한 프로그램의 창이 열립니다.
+버전에 관계없이 한 번에 TabSpace 하나만 실행됩니다. 다른 버전을 실행하면 먼저 실행한 프로그램에서 그룹으로 묶을 창 목록이 열립니다.
 
 설치 프로그램은 휴대용 버전과 설정을 그대로 두며 그 위에 덮어쓰지 않습니다. 설정을 옮기려면 TabSpace를 종료하고 휴대용 버전의 **`state` 폴더**를 설치된 버전의 폴더로 복사하세요. Windows는 두 버전에 대해 시작 항목을 하나만 유지하므로 계속 사용할 버전에서 **Windows 시작 시 실행**을 켜세요.
 

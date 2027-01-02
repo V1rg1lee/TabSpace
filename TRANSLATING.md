@@ -29,7 +29,7 @@ From the folder of the program. In a clone of the source without a build, `cargo
    ```powershell
    .\tabspace-cli.exe language check fr.lang
    ```
-4. Try it: put the file in the folder `locales` beside `tabspace.exe` (or in `state\locales`, which an update does not touch), then **icon > Language…**. After a change of the file, press **Look for languages again**.
+4. Try it: put the file in the folder `locales` beside `tabspace.exe` (or in `state\locales`, which an update does not touch), then **icon > Settings > General > Language**. After a change of the file, press **Look for languages again**.
 5. When every text is there and was read again, write `@state = complete`. The check must then say that nothing is wrong.
 
 To give it to the project, there is one more thing: [saying what was read](#following-the-english-texts).
@@ -233,7 +233,7 @@ For whoever writes a function of TabSpace, in English only:
 ## Looking at the result
 
 **A translation needs eyes.** The checks count texts; they do not see one that is cut, that overlaps, or that has no glyph in the font. Before a language is announced as tried, with your
-language chosen, go through: the menu of the icon, the menu of a tab, each page (workspaces, rules, shortcuts, inputs, integration, Spaces of the screens), the palette, the
+language chosen, go through: the menu of the icon, the menu of a tab, each page of the settings (workspaces, rules, shortcuts, inputs, integration, Spaces of the screens), the palette, the
 switcher, Mission Control, and the message of a refused command. Look for a cut button and a sentence that does not fit its place.
 
 In the installer, go through each page and the removal: the options and the messages are the longest texts.

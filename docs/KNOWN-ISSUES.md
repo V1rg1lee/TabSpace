@@ -7,10 +7,11 @@ An alpha: tried on **one computer** (Windows 11 build 26300, two screens at 120 
 | | |
 |---|---|
 | Unsigned program | the installer and TabSpace itself: SmartScreen may warn at the first start, and Smart App Control may refuse them. There is no certificate |
-| Applications run as administrator | Windows does not let TabSpace move them: they are left out |
 | Installer | tried by tests on machines of GitHub (Windows Server 2025, one screen), and by hand on Windows 11 by one person |
 | Windows 10, ARM, other builds of Windows 11 | not tried |
-| Real restart of Windows with groups to form again | not tried |
+| Several screens | 120 and 96 dpi only. What came with 0.6.1-alpha.4 and alpha.5 was tried on one screen |
+| Real restart of Windows with groups to form again | seen to work once: the applications were opened after the restart, and their group came back. Not repeated. The start of TabSpace with Windows was not tried |
+| Minimizing a group | works in daily use on one computer. The last correction is likely, not certain |
 | An update of Windows | moving a group to another Space relies on undocumented parts of Windows. If they change, this stops, and the tabs go on |
 | TabSpace and its guardian ended at the same instant | windows can stay out of the screen until `restore-windows.cmd` or the next start |
 | Right after the Start menu opens | a click on a tab less than a tenth of a second later may go to the menu |
@@ -34,6 +35,18 @@ These features change what Windows does, or are less tried. They are off until y
 - **Virtual machines**: recognized by the name of their program. **No real VirtualBox, VMware, Hyper-V or remote session was tried.**
 - **Alt+Tab** opened by TabSpace, **one button for each group** in the taskbar.
 - Corners, edges, gestures, automatic rules, start with Windows.
+- **Each tab keeps its own size.**
+
+## On at first, though little tried
+
+- **Snap layouts on maximize hover**: those of Windows 11 are experimental. Those of TabSpace can be chosen in **Settings** > **Appearance**.
+- **Keep a single shadow around a group**, **Release files on the tab of a folder**: **Settings** > **Groups**.
+
+## Limits by design
+
+- **Applications run as administrator**: Windows does not let TabSpace move them: they are left out.
+- The Snap assistant of Windows offers the other tabs of the group.
+- A workspace cannot tell two windows of one browser apart. It says so before it acts.
 
 ## Languages
 

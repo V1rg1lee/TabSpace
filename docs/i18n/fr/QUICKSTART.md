@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Démarrage rapide
 
 Dix minutes suffisent pour passer du téléchargement à votre premier groupe. Aucune connaissance en programmation n’est nécessaire.
@@ -68,16 +68,16 @@ Appuyez sur **`Ctrl+Alt+M`** pour ouvrir Mission Control. Les Espaces s’affich
 | `Ctrl+Alt+P` | Palette de commandes. Tapez ce que vous voulez faire. |
 | `Ctrl+Alt+S` | Sélecteur. Les groupes et fenêtres les plus récents s’affichent en premier. |
 
-Pour modifier un raccourci, choisissez l’icône > **Raccourcis clavier…**. Pour changer de langue, choisissez l’icône > **Langue…**.
+Pour modifier un raccourci, choisissez l’icône > **Paramètres** > **Raccourcis clavier**. Pour changer de langue, choisissez l’icône > **Paramètres** > **Général** > **Langue**.
 
 ## Options désactivées par défaut
 
-Le menu de l’icône permet d’activer `Alt+Tab` par groupe, un bouton par groupe dans la barre des tâches, les coins, bords et gestes, les règles automatiques, les Espaces par écran, les Espaces dédiés au plein écran et le démarrage avec Windows. [Fonctionnement et limites](KNOWN-ISSUES.md#fonctions-désactivées-par-défaut)
+L’icône > **Paramètres** permet d’activer `Alt+Tab` par groupe, un bouton par groupe dans la barre des tâches, les coins, bords et gestes, les règles automatiques, les Espaces par écran, les Espaces dédiés au plein écran et le démarrage avec Windows. [Fonctionnement et limites](KNOWN-ISSUES.md#fonctions-désactivées-par-défaut)
 
 ## Désinstaller
 
 - **Version installée**. Dans Windows, choisissez **Paramètres > Applications > Applications installées > TabSpace > Désinstaller**. Vous pourrez choisir de supprimer aussi vos paramètres.
-- **Édition portable**. Si vous avez activé **Démarrer avec Windows**, désactivez cette option dans le menu. Quittez avec `Ctrl+Alt+Shift+Q`, puis supprimez le dossier. Vos paramètres et profils de travail se trouvent dans le sous-dossier `state`. Gardez-en une copie si vous envisagez de réutiliser TabSpace.
+- **Édition portable**. Si vous avez activé **Paramètres** > **Général** > **Démarrer avec Windows**, désactivez cette option. Quittez avec `Ctrl+Alt+Shift+Q`, puis supprimez le dossier. Vos paramètres et profils de travail se trouvent dans le sous-dossier `state`. Gardez-en une copie si vous envisagez de réutiliser TabSpace.
 
 [En savoir plus](INSTALL.md#désinstallation)
 

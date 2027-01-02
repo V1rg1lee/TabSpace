@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # Problemas conhecidos da versão 0.6.1-alpha.5
 
 Esta versão alfa é usada por poucas pessoas e foi testada em **um único computador** (Windows 11, compilação 26300, dois monitores com 120 e 96 dpi). Lembre-se de [como recuperar as janelas](RECOVERY.md) e salve seu trabalho como de costume.
@@ -8,10 +8,11 @@ Esta versão alfa é usada por poucas pessoas e foi testada em **um único compu
 |  |  |
 |---|---|
 | Programa sem assinatura digital | O instalador e o TabSpace não têm certificado. O SmartScreen pode exibir um aviso na primeira execução e o Controle Inteligente de Aplicativos pode bloquear a abertura. |
-| Aplicativos executados como administrador | O Windows não permite que o TabSpace mova essas janelas, por isso elas ficam de fora. |
 | Instalador | Verificado em máquinas do GitHub (Windows Server 2025, um monitor) com janelas de teste. Apenas uma pessoa o testou manualmente no Windows 11. |
 | Windows 10, ARM e outras compilações do Windows 11 | Sem testes. |
-| Recriação dos grupos após uma reinicialização real do Windows | Sem testes. |
+| Vários monitores | Somente a 120 e 96 dpi. As novidades da 0.6.1-alpha.4 e da alpha.5 foram testadas em um só monitor. |
+| Recriação dos grupos após uma reinicialização real do Windows | Funcionou uma vez: os aplicativos foram abertos após a reinicialização e o grupo voltou. O teste não foi repetido. A inicialização do TabSpace com o Windows não foi testada. |
+| Minimizar um grupo | Funciona no uso diário em um computador. A última correção é provável, não certa. |
 | Atualização do Windows | Mover um grupo para outro Espaço depende de funções não documentadas do Windows. Se elas mudarem, o recurso poderá parar de funcionar. As guias continuarão funcionando. |
 | TabSpace e processo de proteção encerrados ao mesmo tempo | As janelas podem ficar fora da tela até você executar `restore-windows.cmd` ou iniciar o TabSpace novamente. |
 | Logo após abrir o menu Iniciar | Se você clicar em uma guia em menos de um décimo de segundo, o clique poderá ir para o menu. |
@@ -34,6 +35,18 @@ Esses recursos mudam o comportamento do Windows ou passaram por menos testes. S�
 - O TabSpace identifica **máquinas virtuais** pelo nome do programa. **Não houve testes com sessões reais do VirtualBox, VMware ou Hyper-V nem com sessões remotas reais.**
 - **Alt+Tab** controlado pelo TabSpace e **um botão por grupo** na barra de tarefas.
 - Cantos, bordas, gestos, regras automáticas e inicialização com o Windows.
+- **Cada guia mantém seu próprio tamanho**.
+
+## Ativado no início, embora pouco testado
+
+- **Layouts de ajuste ao apontar para Maximizar**: os do Windows 11 são experimentais. Os do TabSpace podem ser escolhidos em **Configurações** > **Aparência**.
+- **Manter uma única sombra ao redor do grupo**, **Soltar arquivos na guia de uma pasta**: **Configurações** > **Grupos**.
+
+## Limites intencionais
+
+- **Aplicativos executados como administrador**: o Windows não permite que o TabSpace mova essas janelas, por isso elas ficam de fora.
+- O Snap Assist do Windows oferece também as outras guias do grupo.
+- Um perfil de trabalho não consegue distinguir duas janelas do mesmo navegador. Ele avisa antes de agir.
 
 ## Idiomas
 

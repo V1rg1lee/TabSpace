@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Installation, mise à jour et désinstallation
 
 Les deux éditions contiennent les deux mêmes programmes. Elles fonctionnent sous Windows 11 64 bits sans droits d’administrateur.
@@ -8,7 +8,7 @@ Les deux éditions contiennent les deux mêmes programmes. Elles fonctionnent so
 | Fichier | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Pour qui ? | La plupart des utilisateurs | Pour une clé USB, un essai ou un ordinateur où toute installation est interdite |
 | Emplacement | `%LocalAppData%\Programs\TabSpace` ou le dossier de votre choix | Dossier d’extraction |
-| Raccourcis et démarrage avec Windows | Choix proposés pendant l’installation | Démarrage avec Windows dans le menu de TabSpace |
+| Raccourcis et démarrage avec Windows | Choix proposés pendant l’installation | Démarrage avec Windows dans **Paramètres** > **Général** de TabSpace |
 | Paramètres | Dans le dossier `state` à côté du programme | Même emplacement |
 | Mise à jour | Exécutez le nouveau programme d’installation | Remplacez les fichiers en conservant `state` |
 | Désinstallation | **Paramètres > Applications > Applications installées** | Supprimez le dossier |
@@ -26,7 +26,7 @@ Choisissez un dossier, puis une configuration de départ.
 
 ![Choix de la configuration de départ dans le programme d’installation](../../images/installer.png)
 
-La page suivante permet de régler chaque option séparément. Vous y trouverez les raccourcis, le démarrage avec Windows, `Alt+Tab`, la barre des tâches et les [Espaces par écran](../../SCREEN-SPACES.md), une fonction expérimentale désactivée dans les deux configurations. Vous pourrez tout modifier dans le menu de TabSpace. Les [Espaces dédiés au plein écran](../../SCREEN-SPACES.md) se règlent directement dans TabSpace, car vous devez sélectionner les applications concernées.
+La page suivante permet de régler chaque option séparément. Vous y trouverez les raccourcis, le démarrage avec Windows, `Alt+Tab`, la barre des tâches et les [Espaces par écran](../../SCREEN-SPACES.md), une fonction expérimentale désactivée dans les deux configurations. Vous pourrez tout modifier dans les **Paramètres** de TabSpace. Les [Espaces dédiés au plein écran](../../SCREEN-SPACES.md) se règlent directement dans TabSpace, car vous devez sélectionner les applications concernées.
 
 L’installation n’ajoute ni service ni pilote, ne change rien pour les autres utilisateurs de l’ordinateur et ne nécessite aucun redémarrage.
 
@@ -44,7 +44,7 @@ Sauf demande de suppression, vos paramètres, groupes et profils de travail sont
 
 ## Les deux éditions sur un même ordinateur
 
-Une seule copie de TabSpace peut fonctionner à la fois, quelle que soit l’édition. Si vous lancez la seconde, la fenêtre de la première s’ouvre.
+Une seule copie de TabSpace peut fonctionner à la fois, quelle que soit l’édition. Si vous lancez la seconde, la première ouvre la liste des fenêtres à regrouper.
 
 Le programme d’installation laisse la copie portable et ses paramètres à leur emplacement et refuse de l’écraser. Pour reprendre ces paramètres, quittez TabSpace, puis copiez le **dossier `state`** de l’édition portable dans le dossier de l’édition installée. Activez **Démarrer avec Windows** dans la copie que vous gardez. Windows utilise une seule entrée pour les deux éditions.
 

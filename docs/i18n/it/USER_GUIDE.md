@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Manuale utente
 
 Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi la [Guida introduttiva](QUICKSTART.md). Se qualcosa va storto vedi [Recupero](RECOVERY.md).
@@ -13,6 +13,7 @@ Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi l
 | `Ctrl+Alt+G` | Scegli le finestre da raggruppare con le frecce, Space, Enter ed Escape  |
 | `Ctrl+A` | Seleziona tutte le finestre raggruppabili nell’elenco, anche quelle visibili solo scorrendo. Fai clic o premi Space per deselezionarne una. |
 | Fai doppio clic su un punto vuoto della barra delle schede | Ingrandisce il gruppo o ne ripristina le dimensioni precedenti |
+| Lascia il puntatore sul pulsante di ingrandimento della barra | Scelta di un posto per tutto il gruppo tra i layout di Windows 11 o quelli di TabSpace. Tenendo prima premuto `Shift` compaiono gli altri |
 | Fai clic su una scheda o premi `Ctrl+Alt+→` / `Ctrl+Alt+←` | Cambi scheda |
 | Trascina una scheda o premi `Ctrl+Alt+Shift+→` / `←` | La sposti lungo la barra |
 | Rilascia una scheda su **un'altra barra** | La sposti in quel gruppo |
@@ -49,7 +50,7 @@ Cosa puoi fare con il mouse, la tastiera e le impostazioni. Per iniziare leggi l
 
 Durante il trascinamento un piccolo riquadro segue il puntatore e indica cosa succederà quando rilascerai il pulsante del mouse. Fino a quel momento non cambia nulla.
 
-Quando sposti o ridimensioni un gruppo vedi solo la finestra attiva. Le altre aspettano fuori dagli schermi e tornano sotto quella attiva quando rilasci il pulsante del mouse.
+Quando sposti o ridimensioni un gruppo vedi solo la finestra attiva. Le altre aspettano fuori dagli schermi. Con una sola ombra attorno al gruppo, come all'inizio, restano sempre lì.
 
 ## Terminologia
 
@@ -93,8 +94,8 @@ Mission Control si apre sullo schermo del puntatore. Una volta chiuso, non resta
 ## Comandi e scelte rapide
 
 - La tavolozza dei comandi trova comandi, schede aperte, gruppi, spazi e aree di lavoro salvate. [Tutti i comandi](../../COMMANDS.md).
-- Scegli **Scelte rapide da tastiera…** nel menu dell'icona per modificare una combinazione o assegnarla a un'area di lavoro, a uno spazio o a un gruppo. I conflitti vengono segnalati prima del salvataggio.
-- In **Angoli, bordi e gesti…** scegli quali comandi eseguire con il mouse e quali app ignorare. All'inizio tutti i comandi del mouse sono disattivati. [Guida](../../INPUTS.md).
+- Scegli **Impostazioni** > **Scelte rapide da tastiera** nel menu dell'icona per modificare una combinazione o assegnarla a un'area di lavoro, a uno spazio o a un gruppo. I conflitti vengono segnalati prima del salvataggio.
+- In **Impostazioni** > **Angoli, bordi e gesti** scegli quali comandi eseguire con il mouse e quali app ignorare. All'inizio tutti i comandi del mouse sono disattivati. [Guida](../../INPUTS.md).
 - Quando TabSpace è in esecuzione puoi usare `.\tabspace-cli.exe tabs next` da un terminale o da uno script. [Riga di comando](../../CLI.md).
 
 ## Spazi
@@ -122,6 +123,9 @@ Fai clic con il pulsante destro sull'icona o modifica il file `state\settings.tx
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Pulsante di chiusura* (**Impostazioni** > **Gruppi**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Layout al passaggio del puntatore su Ingrandisci* | `windows` |
+| `folder-drops` | `yes`, `no`: [Rilascia i file sulla scheda di una cartella](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: ogni scheda mantiene la propria dimensione e il gruppo prende quella della scheda mostrata; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Fai clic con il pulsante destro sull'icona o modifica il file `state\settings.tx
 | `tab-keys` | Ad esempio `Ctrl+Win` insieme a una cifra da 1 a 9 per andare alla scheda corrispondente, oppure `none` | `none` |
 | `color` | `program.exe blue`, una riga per programma | Nessuno |
 | `exclude` | Nome di un programma per riga. Le sue finestre non vengono mai raggruppate | Nessuno |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Impostazioni** > **Temi della barra delle schede**; **Impostazioni** > **Aspetto** > **Disposizioni personalizzate** | Nessuno |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Vedi [Integrazione](../../INTEGRATION.md#in-the-settings-file) | Solo il selettore è attivo |
 | `screen-spaces`… | Vedi [Spazi degli schermi](../../SCREEN-SPACES.md#in-the-settings-file) | Disattivato |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Vedi [Comandi di input](../../INPUTS.md#in-the-settings-file) | Disattivati |

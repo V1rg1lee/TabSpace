@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -69,7 +69,7 @@ Skrót `Ctrl+Alt+G` zbiera okna na jednym pasku kart. Przeciągnij okno na pasek
 
 ### Widok podzielony
 
-Wyświetl od dwóch do czterech kart grupy naraz, w wierszu lub kolumnie. Przeciągaj separatory, aby zmienić rozmiary okienek. Grupę nadal można przesuwać w całości. [Widok podzielony](../../LAYOUTS.md)
+Wyświetl od dwóch do ośmiu kart grupy naraz, obok siebie, jedna nad drugą lub w okienkach wewnątrz okienek. Przeciągaj separatory, aby zmienić rozmiary okienek. Grupę nadal można przesuwać w całości. [Widok podzielony](../../LAYOUTS.md)
 
 ![Edytor i terminal obok siebie pod wspólnym paskiem kart](../../images/real-split.png)
 
@@ -149,7 +149,7 @@ Jedna grupa trzech okien na jednym komputerze, 28 grudnia 2026 r. Każdy program
 | Mediana czasu od kliknięcia karty do zmiany obrazu na ekranie | 45,7 / 45,7 ms | 177 / 175 ms |
 | Odstęp między okienkami przy przeciąganiu za pasek tytułu jednego z nich w widoku podzielonym, 95. percentyl | 22 / 22 px | **14 / 14 px** |
 
-Zachowaj ostrożność przy porównywaniu wyników. Dotyczą wcześniejszej wersji. Wersję 0.6.1-alpha.1 [porównano tylko z 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB, 47,5 i 48,3 ms do zmiany obrazu). [WindowTabs](https://github.com/leafOfTree/WindowTabs) ma funkcje niedostępne w TabSpace, a w zużyciu pamięci uwzględniono środowisko uruchomieniowe .NET. Na innym komputerze wyniki będą inne. [Metoda i pełne wyniki](../../BENCHMARKS.md)
+Zachowaj ostrożność przy porównywaniu wyników. Dotyczą wcześniejszej wersji. Wersję 0.6.1-alpha.5 [porównano tylko z poprzednią](../../BENCHMARKS.md#security-and-performance-work-061-alpha5), na innych ekranach (6,9 MB, 62,1 ms do zmiany obrazu). [WindowTabs](https://github.com/leafOfTree/WindowTabs) ma funkcje niedostępne w TabSpace, a w zużyciu pamięci uwzględniono środowisko uruchomieniowe .NET. Na innym komputerze wyniki będą inne. [Metoda i pełne wyniki](../../BENCHMARKS.md)
 
 ## Co dalej
 

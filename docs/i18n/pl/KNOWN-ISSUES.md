@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # Znane problemy w wersji 0.6.1-alpha.5
 
 To wersja alfa, z której korzysta niewiele osób. Sprawdzono ją na **jednym komputerze** (Windows 11, kompilacja 26300, dwa ekrany z ustawieniami 120 i 96 dpi). Zapamiętaj, [jak zakończyć program](RECOVERY.md), i jak zwykle zapisuj swoją pracę.
@@ -8,10 +8,11 @@ To wersja alfa, z której korzysta niewiele osób. Sprawdzono ją na **jednym ko
 |  |  |
 |---|---|
 | Program bez podpisu cyfrowego | Ani instalator, ani TabSpace nie mają certyfikatu. Przy pierwszym uruchomieniu SmartScreen może wyświetlić ostrzeżenie, a inteligentna kontrola aplikacji może zablokować uruchomienie |
-| Aplikacje uruchomione jako administrator | System Windows nie pozwala TabSpace przenosić ich okien, więc są pomijane |
 | Instalator | Testy automatyczne na komputerach GitHub (Windows Server 2025, jeden ekran) oraz ręczna próba jednej osoby w systemie Windows 11 |
 | Windows 10, ARM i inne kompilacje systemu Windows 11 | Nie sprawdzono |
-| Rzeczywiste ponowne uruchomienie systemu Windows z odtworzeniem grup | Nie sprawdzono |
+| Kilka ekranów | Tylko 120 i 96 dpi. Nowości z 0.6.1-alpha.4 i alpha.5 wypróbowano na jednym ekranie |
+| Rzeczywiste ponowne uruchomienie systemu Windows z odtworzeniem grup | Raz zadziałało: po ponownym uruchomieniu otwarto aplikacje i ich grupa wróciła. Próby nie powtórzono. Nie sprawdzono uruchamiania TabSpace wraz z systemem Windows |
+| Minimalizowanie grupy | Działa w codziennym użyciu na jednym komputerze. Ostatnia poprawka jest prawdopodobna, ale nie pewna |
 | Aktualizacja systemu Windows | Przenoszenie grup do innych przestrzeni korzysta z nieudokumentowanych interfejsów systemu Windows. Jeśli się zmienią, przenoszenie przestanie działać. Karty będą nadal działać |
 | Jednoczesne zatrzymanie TabSpace i procesu nadzorującego | Okna mogą pozostać poza ekranem do czasu uruchomienia `restore-windows.cmd` lub ponownego uruchomienia programu |
 | Tuż po otwarciu menu Start | Jeśli klikniesz kartę przed upływem jednej dziesiątej sekundy, kliknięcie może trafić do menu |
@@ -34,6 +35,18 @@ Te funkcje zmieniają działanie systemu Windows lub były rzadziej testowane. D
 - **Maszyny wirtualne** są rozpoznawane po nazwie programu. **Nie testowano prawdziwych maszyn VirtualBox, VMware, Hyper-V ani rzeczywistych sesji zdalnych.**
 - Obsługa **Alt+Tab** przez TabSpace i **jeden przycisk na grupę** na pasku zadań.
 - Narożniki, krawędzie, gesty, reguły automatyczne i uruchamianie wraz z systemem Windows.
+- **Każda karta zachowuje własny rozmiar**.
+
+## Na początku włączone, choć mało wypróbowane
+
+- **Układy po wskazaniu przycisku Maksymalizuj**: układy systemu Windows 11 są eksperymentalne. Układy TabSpace można wybrać w **Ustawienia** > **Wygląd**.
+- **Zachowaj jeden cień wokół grupy**, **Upuszczanie plików na karcie folderu**: **Ustawienia** > **Grupy**.
+
+## Świadome ograniczenia
+
+- **Aplikacje uruchomione jako administrator**: System Windows nie pozwala TabSpace przenosić ich okien, więc są pomijane.
+- Snap Assist w systemie Windows proponuje też inne karty grupy.
+- Profil pracy nie odróżnia dwóch okien tej samej przeglądarki. Informuje o tym przed wykonaniem działania.
 
 ## Języki
 

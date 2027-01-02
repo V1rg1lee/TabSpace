@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Guide d’utilisation
 
 Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. Pour commencer, consultez le [guide de démarrage](QUICKSTART.md). En cas de problème, consultez le [guide de récupération](RECOVERY.md).
@@ -13,6 +13,7 @@ Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. 
 | `Ctrl+Alt+G` | Choisir les fenêtres à regrouper (flèches, Space, Enter, Escape)  |
 | `Ctrl+A` | Dans le sélecteur, sélectionner toutes les fenêtres admissibles de la liste, même hors de la zone visible. Un clic ou la touche Space permet d’en désélectionner une. |
 | Double-cliquer sur une partie vide de la barre d’onglets | Agrandir le groupe ou rétablir sa taille précédente |
+| Laisser le pointeur sur le bouton d’agrandissement de la barre | Choisir une place pour tout le groupe, parmi les dispositions de Windows 11 ou celles de TabSpace. `Shift` maintenu avant affiche les autres |
 | Clic sur un onglet, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Changer d’onglet |
 | Faire glisser un onglet, `Ctrl+Alt+Shift+→` / `←` | Le déplacer dans la barre |
 | Déposer un onglet sur **une autre barre** | Le transférer dans ce groupe |
@@ -49,7 +50,7 @@ Retrouvez ici les actions à la souris et au clavier ainsi que les paramètres. 
 
 Pendant le déplacement, une infobulle suit le pointeur et indique ce qui se passera au dépôt. Rien ne change avant que vous relâchiez le bouton.
 
-Quand vous déplacez ou redimensionnez un groupe, seule la fenêtre active reste à l’écran. Les autres attendent hors écran et reviennent sous la fenêtre active quand vous relâchez le bouton de la souris.
+Quand vous déplacez ou redimensionnez un groupe, seule la fenêtre active reste à l’écran. Les autres attendent hors des écrans. Avec une ombre unique autour du groupe, comme au départ, elles y attendent en permanence.
 
 ## Vocabulaire
 
@@ -93,8 +94,8 @@ Mission Control s’ouvre sur l’écran du pointeur et cesse toute activité à
 ## Commandes et raccourcis
 
 - La palette recherche les commandes, les onglets ouverts, les groupes, les Espaces et les profils de travail enregistrés. [Toutes les commandes](../../COMMANDS.md).
-- Dans le menu de l’icône, **Raccourcis clavier…** permet de modifier les raccourcis ou d’en attribuer à un profil de travail, un Espace ou un groupe. Les conflits sont signalés avant l’enregistrement.
-- **Coins, bords et gestes…** permet de choisir les commandes à déclencher avec la souris et les applications exemptées. Tout est désactivé par défaut. [Guide](../../INPUTS.md).
+- Dans le menu de l’icône, **Paramètres** > **Raccourcis clavier** permet de modifier les raccourcis ou d’en attribuer à un profil de travail, un Espace ou un groupe. Les conflits sont signalés avant l’enregistrement.
+- **Paramètres** > **Coins, bords et gestes** permet de choisir les commandes à déclencher avec la souris et les applications exemptées. Tout est désactivé par défaut. [Guide](../../INPUTS.md).
 - Dans un terminal ou un script, pendant que TabSpace fonctionne, utilisez `.\tabspace-cli.exe tabs next`. [Ligne de commande](../../CLI.md).
 
 ## Espaces
@@ -122,6 +123,9 @@ Faites un clic droit sur l’icône ou modifiez le fichier `state\settings.txt`,
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Bouton Fermer* (**Paramètres** > **Groupes**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Dispositions au survol du bouton Agrandir* | `windows` |
+| `folder-drops` | `yes`, `no`: [Déposer des fichiers sur l’onglet d’un dossier](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes` : chaque onglet garde sa propre taille, et le groupe prend celle de l’onglet affiché ; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Faites un clic droit sur l’icône ou modifiez le fichier `state\settings.txt`,
 | `tab-keys` | Par exemple `Ctrl+Win` avec un chiffre de 1 à 9 pour accéder à l’onglet correspondant, ou `none` | `none` |
 | `color` | `program.exe blue`, une ligne par programme | Aucune |
 | `exclude` | Nom d’un programme à ne jamais regrouper, une ligne par programme | Aucun |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Paramètres** > **Thèmes de la barre d’onglets** ; **Paramètres** > **Apparence** > **Dispositions personnalisées** | Aucun |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Voir [Intégration](../../INTEGRATION.md#in-the-settings-file) | Désactivés sauf le sélecteur |
 | `screen-spaces`… | Voir [Espaces par écran](../../SCREEN-SPACES.md#in-the-settings-file) | Désactivés |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Voir [Commandes à la souris](../../INPUTS.md#in-the-settings-file) | Désactivés |

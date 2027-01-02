@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="TabSpace logosu" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -69,7 +69,7 @@ Saatin yanında bir simge belirir.
 
 ### Bölünmüş görünüm
 
-Bir grupta iki ila dört sekmeyi yan yana veya alt alta gösterin. Boyutları ayarlamak için ayırıcıları sürükleyin. Grubu yine bir bütün olarak taşıyabilirsiniz. [Bölünmüş görünüm](../../LAYOUTS.md)
+Bir grupta iki ila sekiz sekmeyi aynı anda yan yana, alt alta veya iç içe bölmelerde gösterin. Boyutları ayarlamak için ayırıcıları sürükleyin. Grubu yine bir bütün olarak taşıyabilirsiniz. [Bölünmüş görünüm](../../LAYOUTS.md)
 
 ![Düzenleyici ve terminal aynı sekme çubuğunun altında yan yana](../../images/real-split.png)
 
@@ -149,7 +149,7 @@ Bu durumlar tek bir bilgisayarda, test için oluşturulan pencerelerle sınandı
 | Sekmeye tıkladıktan sonra görüntünün değişme süresi (medyan) | 45,7 / 45,7 ms | 177 / 175 ms |
 | Bölünmüş görünümde bir bölmenin başlık çubuğundan sürüklerken bölmeler arasındaki uzaklık, 95. yüzdelik dilim | 22 / 22 px | **14 / 14 px** |
 
-Sonuçları değerlendirirken bunların önceki bir sürüme ait olduğunu unutmayın. 0.6.1-alpha.1 [yalnızca 0.6.0 ile karşılaştırıldı](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB, görüntü değişimine kadar 47,5 ve 48,3 ms). [WindowTabs](https://github.com/leafOfTree/WindowTabs) uygulamasında TabSpace'te olmayan özellikler vardır. Bellek kullanımına .NET çalışma zamanı da dahildir. Başka bir bilgisayarda farklı sonuçlar alırsınız. [Yöntem ve tüm sonuçlar](../../BENCHMARKS.md)
+Sonuçları değerlendirirken bunların önceki bir sürüme ait olduğunu unutmayın. 0.6.1-alpha.5 [yalnızca önceki sürümle](../../BENCHMARKS.md#security-and-performance-work-061-alpha5) ve başka ekranlarla karşılaştırıldı (6,9 MB, görüntü değişimine kadar 62,1 ms). [WindowTabs](https://github.com/leafOfTree/WindowTabs) uygulamasında TabSpace'te olmayan özellikler vardır. Bellek kullanımına .NET çalışma zamanı da dahildir. Başka bir bilgisayarda farklı sonuçlar alırsınız. [Yöntem ve tüm sonuçlar](../../BENCHMARKS.md)
 
 ## Diğer kaynaklar
 

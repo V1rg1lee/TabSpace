@@ -1,7 +1,7 @@
 # Spaces of the screens
 
 With this option, each screen goes from one set of windows to another **alone**: the left one stays on your mail while the right one goes from the code to the browser.
-It is **off by default**. Turn it on in the menu of the icon > **Spaces of the screens…**, or with the command *Give each screen its own Spaces*.
+It is **off by default**. Turn it on in **Settings > Spaces**, or with the command *Give each screen its own Spaces*.
 
 ![The Spaces of two screens in Mission Control](images/screen-spaces-dark.png)
 

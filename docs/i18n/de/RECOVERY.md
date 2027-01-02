@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Wiederherstellung
 
 Um einen Tab anzuzeigen, verschiebt TabSpace die anderen Fenster der Gruppe knapp aus dem sichtbaren Bereich. Sie bleiben gewöhnliche Fenster ihrer Apps. Diese laufen auch weiter, wenn TabSpace stoppt. Ein Fenster außerhalb des Bildschirms wird aber erst wieder sichtbar, wenn es zurückgeholt wird. Beim Beenden holt TabSpace die Fenster zurück. Bei einem Absturz übernimmt das ein separater Überwachungsprozess. Falls das nicht ausreicht, helfen die folgenden Schritte.
@@ -50,10 +50,10 @@ Fehlerhafte Zeilen in den Einstellungen oder in einer Sprachdatei werden ignorie
 
 | Standardmäßig deaktivierte Option | Hier ausschalten |
 |---|---|
-| Alt+Tab öffnet den Fensterwechsler, Gruppen in der Taskleiste | Symbol > **Fensterwechsler und Windows…** > **Windows-Standard wiederherstellen** |
-| Eigene Räume für jeden Bildschirm | Symbol > **Räume pro Bildschirm…** |
-| Ecken, Ränder und Gesten | Symbol > **Ecken, Ränder und Gesten…** |
-| Mit Windows starten | Menü des Symbols |
+| Alt+Tab öffnet den Fensterwechsler, Gruppen in der Taskleiste | Symbol > **Einstellungen** > **Fensterwechsler und Windows** > **Windows-Standard wiederherstellen** |
+| Eigene Räume für jeden Bildschirm | Symbol > **Einstellungen** > **Räume** |
+| Ecken, Ränder und Gesten | Symbol > **Einstellungen** > **Ecken, Ränder und Gesten** |
+| Mit Windows starten | Symbol > **Einstellungen** > **Allgemein** > **Mit Windows starten** |
 
 ## Problem melden
 

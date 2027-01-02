@@ -1,4 +1,4 @@
-<!-- Translation of README.md, version b46d0ed1b771. The English page prevails. -->
+<!-- Translation of README.md, version 68fb233dab28. The English page prevails. -->
 <p align="center"><img src="../../../assets/tabspace.svg" alt="Logo TabSpace" width="104"></p>
 
 <h1 align="center">TabSpace</h1>
@@ -69,7 +69,7 @@ Tekan `Ctrl+Alt+G` untuk menyatukan jendela dalam satu bilah. Letakkan jendela d
 
 ### Tampilan terbagi
 
-Lihat dua hingga empat tab dari satu grup sekaligus, berjajar mendatar atau tersusun dari atas ke bawah. Seret garis pemisah untuk mengubah ukuran panel. Seluruh grup tetap dapat dipindahkan sekaligus. [Tampilan terbagi](../../LAYOUTS.md)
+Lihat dua hingga delapan tab dari satu grup sekaligus, berdampingan, bertumpuk atas-bawah, atau dalam panel di dalam panel. Seret garis pemisah untuk mengubah ukuran panel. Seluruh grup tetap dapat dipindahkan sekaligus. [Tampilan terbagi](../../LAYOUTS.md)
 
 ![Editor dan terminal berdampingan di bawah satu bilah tab](../../images/real-split.png)
 
@@ -149,7 +149,7 @@ Satu grup berisi tiga jendela di satu komputer, 28 Desember 2026. Tiap program d
 | Dari klik tab hingga tampilan layar berubah, median | 45,7 / 45,7 ms | 177 / 175 ms |
 | Jarak antarpanel saat tampilan terbagi digeser lewat bilah judul salah satu panel, persentil ke-95 | 22 / 22 px | **14 / 14 px** |
 
-Baca angka ini dengan hati-hati. Pengukuran dilakukan pada versi lama. Versi 0.6.1-alpha.1 [hanya dibandingkan dengan 0.6.0](../../BENCHMARKS.md#languages-061-alpha1) (7,0 MB, waktu hingga tampilan berubah 47,5 dan 48,3 ms). [WindowTabs](https://github.com/leafOfTree/WindowTabs) memiliki fitur yang tidak tersedia di TabSpace. Penggunaan memorinya mencakup runtime .NET. Hasilnya akan berbeda di komputer lain. [Metode dan hasil lengkap](../../BENCHMARKS.md)
+Baca angka ini dengan hati-hati. Pengukuran dilakukan pada versi lama. Versi 0.6.1-alpha.5 [hanya dibandingkan dengan versi sebelumnya](../../BENCHMARKS.md#security-and-performance-work-061-alpha5), dengan layar lain (6,9 MB, waktu hingga tampilan berubah 62,1 ms). [WindowTabs](https://github.com/leafOfTree/WindowTabs) memiliki fitur yang tidak tersedia di TabSpace. Penggunaan memorinya mencakup runtime .NET. Hasilnya akan berbeda di komputer lain. [Metode dan hasil lengkap](../../BENCHMARKS.md)
 
 ## Bacaan lanjutan
 

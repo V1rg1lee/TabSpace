@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Hướng dẫn sử dụng
 
 Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Để bắt đầu, xem [Hướng dẫn nhanh](QUICKSTART.md). Nếu gặp sự cố, xem [Khôi phục](RECOVERY.md).
@@ -13,6 +13,7 @@ Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Đ�
 | `Ctrl+Alt+G` | Chọn các cửa sổ để nhóm lại bằng phím mũi tên, Space, Enter và Escape  |
 | `Ctrl+A` | Chọn tất cả cửa sổ có thể nhóm trong danh sách, kể cả những cửa sổ phải cuộn mới thấy. Bấm hoặc nhấn Space để bỏ chọn từng cửa sổ. |
 | Bấm đúp vào chỗ trống trên thanh thẻ | Phóng to nhóm hoặc khôi phục kích thước trước đó |
+| Giữ con trỏ trên nút phóng to của thanh | Chọn vị trí cho cả nhóm trong các bố cục của Windows 11 hoặc của TabSpace. Giữ `Shift` từ trước để hiện các bố cục còn lại |
 | Bấm vào thẻ hoặc nhấn `Ctrl+Alt+→` / `Ctrl+Alt+←` | Chuyển thẻ |
 | Kéo thẻ hoặc nhấn `Ctrl+Alt+Shift+→` / `←` | Di chuyển thẻ dọc theo thanh thẻ |
 | Thả thẻ lên **thanh thẻ khác** | Chuyển thẻ vào nhóm đó |
@@ -49,7 +50,7 @@ Các thao tác bằng chuột, bàn phím và các tùy chọn cài đặt. Đ�
 
 Khi bạn kéo, một khung nhỏ đi theo con trỏ cho biết điều gì sẽ xảy ra khi thả chuột. Trước khi bạn thả, mọi thứ vẫn giữ nguyên.
 
-Khi di chuyển hoặc đổi kích thước nhóm, bạn chỉ thấy cửa sổ hiện hoạt. Các cửa sổ khác tạm nằm ngoài màn hình và trở lại bên dưới cửa sổ hiện hoạt khi bạn thả chuột.
+Khi di chuyển hoặc đổi kích thước nhóm, bạn chỉ thấy cửa sổ hiện hoạt. Các cửa sổ khác chờ ngoài màn hình. Khi nhóm dùng một bóng duy nhất, như thiết lập ban đầu, chúng luôn chờ ở đó.
 
 ## Thuật ngữ
 
@@ -93,8 +94,8 @@ Mission Control mở trên màn hình có con trỏ và ngừng chạy hoàn to�
 ## Lệnh và phím tắt
 
 - Bảng lệnh tìm lệnh, thẻ đang mở, nhóm, không gian và vùng làm việc đã lưu. [Tất cả lệnh](../../COMMANDS.md).
-- Chọn **Phím tắt…** trong menu của biểu tượng để đổi tổ hợp phím hoặc gán phím tắt cho vùng làm việc, không gian hay nhóm. TabSpace báo xung đột trước khi lưu.
-- Trong **Góc, cạnh và cử chỉ…**, chọn lệnh có thể thực hiện bằng chuột và ứng dụng cần bỏ qua. Ban đầu mọi thao tác này đều tắt. [Hướng dẫn](../../INPUTS.md).
+- Chọn **Cài đặt** > **Phím tắt** trong menu của biểu tượng để đổi tổ hợp phím hoặc gán phím tắt cho vùng làm việc, không gian hay nhóm. TabSpace báo xung đột trước khi lưu.
+- Trong **Cài đặt** > **Góc, cạnh và cử chỉ**, chọn lệnh có thể thực hiện bằng chuột và ứng dụng cần bỏ qua. Ban đầu mọi thao tác này đều tắt. [Hướng dẫn](../../INPUTS.md).
 - Khi TabSpace đang chạy, bạn có thể dùng `.\tabspace-cli.exe tabs next` trong cửa sổ dòng lệnh hoặc tập lệnh. [Dòng lệnh](../../CLI.md).
 
 ## Không gian
@@ -122,6 +123,9 @@ Bấm chuột phải vào biểu tượng hoặc chỉnh sửa tệp `state\sett
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Nút đóng* (**Cài đặt** > **Nhóm**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Bố cục khi trỏ vào nút Phóng to* | `windows` |
+| `folder-drops` | `yes`, `no`: [Thả tệp lên thẻ của một thư mục](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: mỗi thẻ giữ kích thước riêng, và nhóm lấy kích thước của thẻ đang hiện; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Bấm chuột phải vào biểu tượng hoặc chỉnh sửa tệp `state\sett
 | `tab-keys` | Ví dụ `Ctrl+Win` kèm chữ số từ 1 đến 9 để đến thẻ tương ứng, hoặc `none` | `none` |
 | `color` | `program.exe blue`, mỗi chương trình một dòng | Không có |
 | `exclude` | Tên chương trình, mỗi dòng một tên. Không bao giờ nhóm cửa sổ của các chương trình này | Không có |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Cài đặt** > **Chủ đề thanh thẻ**; **Cài đặt** > **Giao diện** > **Bố cục tùy chỉnh** | Không có |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Xem [Tích hợp](../../INTEGRATION.md#in-the-settings-file) | Chỉ bật bộ chuyển đổi |
 | `screen-spaces`… | Xem [Không gian theo màn hình](../../SCREEN-SPACES.md#in-the-settings-file) | Tắt |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Xem [Thao tác điều khiển](../../INPUTS.md#in-the-settings-file) | Tắt |

@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Odzyskiwanie
 
 Aby pokazać jedną kartę, TabSpace przenosi pozostałe okna grupy tuż poza granice ekranów. Są to zwykłe okna aplikacji, które działają dalej nawet po zatrzymaniu TabSpace. Okno poza ekranem pozostanie jednak niewidoczne, dopóki nie wróci na miejsce. Przy zamykaniu programu okna przywraca TabSpace, a w razie awarii robi to drugi proces, zwany procesem nadzorującym. Poniżej opisano, co zrobić, gdy to nie wystarczy.
@@ -50,10 +50,10 @@ Uszkodzony wiersz w pliku ustawień lub pliku językowym zostanie pominięty i n
 
 | Opcja (domyślnie wyłączona) | Gdzie ją wyłączyć |
 |---|---|
-| Alt+Tab otwiera przełącznik, grupy na pasku zadań | Menu ikony > **Przełącznik i Windows…** > **Oddaj sterowanie systemowi Windows** |
-| Każdy ekran ma własne przestrzenie | Menu ikony > **Przestrzenie ekranów…** |
-| Narożniki, krawędzie i gesty | Menu ikony > **Narożniki, krawędzie i gesty…** |
-| Uruchamiaj wraz z systemem Windows | Menu ikony |
+| Alt+Tab otwiera przełącznik, grupy na pasku zadań | Menu ikony > **Ustawienia** > **Przełącznik i Windows** > **Oddaj sterowanie systemowi Windows** |
+| Każdy ekran ma własne przestrzenie | Menu ikony > **Ustawienia** > **Przestrzenie** |
+| Narożniki, krawędzie i gesty | Menu ikony > **Ustawienia** > **Narożniki, krawędzie i gesty** |
+| Uruchamiaj wraz z systemem Windows | Menu ikony > **Ustawienia** > **Ogólne** > **Uruchamiaj wraz z systemem Windows** |
 
 ## Zgłoś problem
 

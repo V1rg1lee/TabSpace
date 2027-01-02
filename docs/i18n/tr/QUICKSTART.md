@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Hızlı başlangıç
 
 Programı indirip ilk grubunuzu oluşturmanız on dakika sürer. Programlama bilmenize gerek yoktur.
@@ -68,16 +68,16 @@ Mission Control için **`Ctrl+Alt+M`** tuşlarına basın. Üstte alanlarınız�
 | `Ctrl+Alt+P` | Komut paleti. Ne yapmak istediğinizi yazın |
 | `Ctrl+Alt+S` | Geçiş menüsü. Gruplar ve pencereler son kullanılandan başlayarak listelenir |
 
-Simgenin menüsündeki **Klavye kısayolları…** seçeneğiyle tüm kısayolları değiştirebilirsiniz. Dili değiştirmek için aynı menüden **Dil…** seçeneğini kullanın.
+Simgenin menüsündeki **Ayarlar** > **Klavye kısayolları** seçeneğiyle tüm kısayolları değiştirebilirsiniz. Dili değiştirmek için aynı menüden **Ayarlar** > **Genel** > **Dil** seçeneğini kullanın.
 
 ## Başlangıçta kapalı özellikler
 
-Simgenin menüsünden şu özellikleri açabilirsiniz: `Alt+Tab` ile gruplar arasında geçiş, görev çubuğunda her grup için bir düğme, köşeler, kenarlar ve hareketler, otomatik kurallar, her ekran için ayrı alanlar, tam ekran uygulamalar için ayrı bir alan ve Windows ile başlatma. [Özelliklerin işlevleri ve sınırları](KNOWN-ISSUES.md#başlangıçta-kapalı-özellikler)
+Simge > **Ayarlar** bölümünden şu özellikleri açabilirsiniz: `Alt+Tab` ile gruplar arasında geçiş, görev çubuğunda her grup için bir düğme, köşeler, kenarlar ve hareketler, otomatik kurallar, her ekran için ayrı alanlar, tam ekran uygulamalar için ayrı bir alan ve Windows ile başlatma. [Özelliklerin işlevleri ve sınırları](KNOWN-ISSUES.md#başlangıçta-kapalı-özellikler)
 
 ## Kaldırma
 
 - **Yüklü sürüm**. Windows'ta **Ayarlar > Uygulamalar > Yüklü uygulamalar > TabSpace > Kaldır** yolunu izleyin. Ayarlarınızın da silinip silinmeyeceği sorulur.
-- **Taşınabilir sürüm**. Menüde **Windows ile başlat** seçeneğini açtıysanız kapatın. `Ctrl+Alt+Shift+Q` ile çıkıp klasörü silin. Ayarlarınız ve çalışma profilleriniz `state` alt klasöründedir. Tekrar kullanmayı düşünüyorsanız bir kopyasını saklayın.
+- **Taşınabilir sürüm**. **Ayarlar** > **Genel** > **Windows ile başlat** seçeneğini açtıysanız kapatın. `Ctrl+Alt+Shift+Q` ile çıkıp klasörü silin. Ayarlarınız ve çalışma profilleriniz `state` alt klasöründedir. Tekrar kullanmayı düşünüyorsanız bir kopyasını saklayın.
 
 [Ayrıntılar](INSTALL.md#kaldırma)
 

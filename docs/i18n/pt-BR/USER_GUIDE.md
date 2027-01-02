@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Manual do usuário
 
 Veja como usar o mouse, o teclado e as configurações. Para começar, consulte [Início rápido](QUICKSTART.md). Se algo der errado, veja [Recuperação](RECOVERY.md).
@@ -13,6 +13,7 @@ Veja como usar o mouse, o teclado e as configurações. Para começar, consulte 
 | `Ctrl+Alt+G` | Escolher as janelas para agrupar (setas, Space, Enter, Escape)  |
 | `Ctrl+A` | Seleciona todas as janelas da lista que podem ser agrupadas, inclusive as que estão fora da área visível. Clique ou pressione Space para desmarcar uma janela. |
 | Clique duas vezes em uma área vazia da barra de guias | Maximiza o grupo ou restaura o tamanho anterior |
+| Deixar o ponteiro sobre o botão de maximizar da barra | Escolher um lugar para o grupo inteiro entre os layouts do Windows 11 ou os do TabSpace. Com `Shift` pressionado antes, aparecem os outros |
 | Clicar em uma guia, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Mudar de guia |
 | Arrastar uma guia, `Ctrl+Alt+Shift+→` / `←` | Movê-la dentro da barra |
 | Soltar uma guia em **outra barra** | Mover a guia para esse grupo |
@@ -49,7 +50,7 @@ Veja como usar o mouse, o teclado e as configurações. Para começar, consulte 
 
 Durante o arraste, um pequeno cartão acompanha o ponteiro e informa o que vai acontecer quando você soltar o botão. Até lá, nada muda.
 
-Ao mover ou redimensionar um grupo, só a janela ativa fica na tela. As outras aguardam fora da tela e voltam para baixo da janela ativa quando você solta o botão do mouse.
+Ao mover ou redimensionar um grupo, só a janela ativa fica na tela. As outras aguardam fora da tela. Com uma única sombra ao redor do grupo, como no início, elas aguardam lá o tempo todo.
 
 ## Conceitos
 
@@ -93,8 +94,8 @@ O Mission Control abre no monitor do ponteiro. Depois de fechado, o Mission Cont
 ## Comandos e atalhos
 
 - A paleta de comandos localiza comandos, guias abertas, grupos, Espaços e perfis de trabalho salvos. [Todos os comandos](../../COMMANDS.md).
-- Em **Atalhos de teclado…** no menu do ícone, altere qualquer atalho ou atribua um a um perfil de trabalho, Espaço ou grupo. Os conflitos aparecem antes de salvar.
-- Em **Cantos, bordas e gestos…**, escolha as ações do mouse e os aplicativos que ficam de fora. Todas as ações vêm desativadas. [Instruções](../../INPUTS.md).
+- Em **Configurações** > **Atalhos de teclado** no menu do ícone, altere qualquer atalho ou atribua um a um perfil de trabalho, Espaço ou grupo. Os conflitos aparecem antes de salvar.
+- Em **Configurações** > **Cantos, bordas e gestos**, escolha as ações do mouse e os aplicativos que ficam de fora. Todas as ações vêm desativadas. [Instruções](../../INPUTS.md).
 - Com o TabSpace em execução, use `.\tabspace-cli.exe tabs next` em um terminal ou script. [Linha de comando](../../CLI.md).
 
 ## Espaços
@@ -122,6 +123,9 @@ Clique com o botão direito do mouse no ícone ou edite `state\settings.txt`. O 
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Botão Fechar* (**Configurações** > **Grupos**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Layouts de ajuste ao apontar para Maximizar* | `windows` |
+| `folder-drops` | `yes`, `no`: [Soltar arquivos na guia de uma pasta](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: cada guia mantém seu próprio tamanho, e o grupo assume o da guia mostrada; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Clique com o botão direito do mouse no ícone ou edite `state\settings.txt`. O 
 | `tab-keys` | Por exemplo, `Ctrl+Win` com um número de 1 a 9 leva à guia correspondente. Também aceita `none`. | `none` |
 | `color` | `program.exe blue`, uma linha por programa | Nenhum |
 | `exclude` | Nome de um programa que nunca será agrupado, um por linha | Nenhum |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Configurações** > **Temas da barra de guias**; **Configurações** > **Aparência** > **Layouts personalizados** | Nenhum |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Veja [Integração](../../INTEGRATION.md#in-the-settings-file) | Tudo desativado, exceto o alternador de janelas |
 | `screen-spaces`… | Veja [Espaços por monitor](../../SCREEN-SPACES.md#in-the-settings-file) | Desativado |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Veja [Entrada](../../INPUTS.md#in-the-settings-file) | Desativado |

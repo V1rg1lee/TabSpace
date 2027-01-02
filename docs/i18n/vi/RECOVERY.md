@@ -1,4 +1,4 @@
-<!-- Translation of docs/RECOVERY.md, version 7225dcc380e2. The English page prevails. -->
+<!-- Translation of docs/RECOVERY.md, version 56d4efacdf8b. The English page prevails. -->
 # Khôi phục
 
 Để hiện một thẻ, TabSpace di chuyển các cửa sổ khác trong nhóm ra ngay ngoài vùng hiển thị của các màn hình. Chúng vẫn là cửa sổ bình thường của các ứng dụng. Các ứng dụng vẫn chạy nếu TabSpace dừng. Tuy nhiên, bạn sẽ không thấy cửa sổ nằm ngoài màn hình cho đến khi đưa nó trở lại. TabSpace tự làm việc này khi thoát. Nếu TabSpace gặp sự cố, một tiến trình thứ hai gọi là tiến trình giám sát sẽ làm thay. Nếu bạn vẫn không thấy cửa sổ, hãy làm theo hướng dẫn dưới đây.
@@ -50,10 +50,10 @@ TabSpace bỏ qua các dòng bị lỗi trong tệp cài đặt hoặc tệp ng�
 
 | Tùy chọn mặc định tắt | Cách tắt |
 |---|---|
-| Alt+Tab mở bộ chuyển đổi, nhóm trên thanh tác vụ | Biểu tượng > **Bộ chuyển đổi và Windows…** > **Trả lại quyền điều khiển cho Windows** |
-| Mỗi màn hình có không gian riêng | Biểu tượng > **Không gian theo màn hình…** |
-| Góc, cạnh và cử chỉ | Biểu tượng > **Góc, cạnh và cử chỉ…** |
-| Khởi động cùng Windows | Menu của biểu tượng |
+| Alt+Tab mở bộ chuyển đổi, nhóm trên thanh tác vụ | Biểu tượng > **Cài đặt** > **Bộ chuyển đổi và Windows** > **Trả lại quyền điều khiển cho Windows** |
+| Mỗi màn hình có không gian riêng | Biểu tượng > **Cài đặt** > **Không gian** |
+| Góc, cạnh và cử chỉ | Biểu tượng > **Cài đặt** > **Góc, cạnh và cử chỉ** |
+| Khởi động cùng Windows | Biểu tượng > **Cài đặt** > **Chung** > **Khởi động cùng Windows** |
 
 ## Báo sự cố
 

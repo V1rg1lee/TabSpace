@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Szybki start
 
 Od pobrania programu do utworzenia pierwszej grupy wystarczy dziesięć minut. Nie musisz znać się na programowaniu.
@@ -68,16 +68,16 @@ Naciśnij **`Ctrl+Alt+M`**, aby otworzyć Mission Control. U góry widać przest
 | `Ctrl+Alt+P` | Paleta poleceń. Wpisz, co chcesz zrobić |
 | `Ctrl+Alt+S` | Przełącznik. Grupy i okna, począwszy od ostatnio używanych |
 
-Każdy skrót możesz zmienić. W menu ikony wybierz **Skróty klawiaturowe…**. Aby zmienić język, wybierz **Język…**.
+Każdy skrót możesz zmienić. W menu ikony wybierz **Ustawienia** > **Skróty klawiaturowe**. Aby zmienić język, wybierz **Ustawienia** > **Ogólne** > **Język**.
 
 ## Funkcje domyślnie wyłączone
 
-W menu ikony możesz włączyć przełączanie grup skrótem `Alt+Tab`, jeden przycisk na pasku zadań dla każdej grupy, narożniki, krawędzie i gesty, reguły automatyczne, niezależne przestrzenie ekranów, przestrzeń dla aplikacji pełnoekranowych oraz uruchamianie wraz z systemem Windows. [Działanie i ograniczenia poszczególnych funkcji](KNOWN-ISSUES.md#domyślnie-wyłączone)
+W menu ikony > **Ustawienia** możesz włączyć przełączanie grup skrótem `Alt+Tab`, jeden przycisk na pasku zadań dla każdej grupy, narożniki, krawędzie i gesty, reguły automatyczne, niezależne przestrzenie ekranów, przestrzeń dla aplikacji pełnoekranowych oraz uruchamianie wraz z systemem Windows. [Działanie i ograniczenia poszczególnych funkcji](KNOWN-ISSUES.md#domyślnie-wyłączone)
 
 ## Usuwanie
 
 - **Wersja zainstalowana**. W systemie Windows wybierz **Ustawienia > Aplikacje > Zainstalowane aplikacje > TabSpace > Odinstaluj**. Program zapyta, czy usunąć także ustawienia.
-- **Wersja przenośna**. Jeśli opcja **Uruchamiaj wraz z systemem Windows** jest włączona, wyłącz ją w menu. Zakończ program skrótem `Ctrl+Alt+Shift+Q`, a następnie usuń folder. W podfolderze `state` znajdują się ustawienia i profile pracy. Zachowaj kopię, jeśli mogą się przydać.
+- **Wersja przenośna**. Jeśli opcja **Ustawienia** > **Ogólne** > **Uruchamiaj wraz z systemem Windows** jest włączona, wyłącz ją. Zakończ program skrótem `Ctrl+Alt+Shift+Q`, a następnie usuń folder. W podfolderze `state` znajdują się ustawienia i profile pracy. Zachowaj kopię, jeśli mogą się przydać.
 
 [Więcej informacji](INSTALL.md#usuwanie)
 

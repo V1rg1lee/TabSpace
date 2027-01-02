@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # ユーザーガイド
 
 マウスやキーボードでできる操作と各種設定を紹介します。初めての方は[クイックスタート](QUICKSTART.md)、困ったときは[復旧手順](RECOVERY.md)をご覧ください。
@@ -13,6 +13,7 @@
 | `Ctrl+Alt+G` | まとめるウィンドウを選択（方向キー、Space、Enter、Escape）  |
 | `Ctrl+A` | 一覧でグループ化できるウィンドウをすべて選択します。スクロールしないと見えない項目も含まれます。クリックまたは Space キーで個別に選択を解除できます。 |
 | タブ バーの空いている部分をダブルクリック | グループを最大化するか、元のサイズに戻す |
+| バーの最大化ボタンにポインターを合わせる | Windows 11 または TabSpace のレイアウトから、グループ全体の配置を選ぶ。先に `Shift` を押しておくと、もう一方のレイアウトを表示 |
 | タブをクリック、`Ctrl+Alt+→` / `Ctrl+Alt+←` | タブを切り替え |
 | タブをドラッグ、`Ctrl+Alt+Shift+→` / `←` | タブバー内で移動 |
 | タブを**別のタブバー**にドロップ | そのグループに移動 |
@@ -49,7 +50,7 @@
 
 ドラッグ中はポインターに小さなカードが付いて動き、ボタンを離すとどうなるかを示します。それまでは何も変わりません。
 
-グループの移動中やサイズ変更中は、アクティブなウィンドウだけを表示します。他のウィンドウは一時的に画面の外に移り、マウスのボタンを離すと元のウィンドウの下に戻ります。
+グループの移動中やサイズ変更中は、アクティブなウィンドウだけを表示します。他のウィンドウは画面の外で待機します。初期設定のようにグループの影を 1 つにしている場合は、常に画面の外で待機します。
 
 ## 用語
 
@@ -93,8 +94,8 @@ Mission Control はポインターのある画面で開きます。閉じると�
 ## コマンドとショートカット
 
 - コマンドパレットでは、コマンド、開いているタブ、グループ、スペース、保存済みの作業プロファイルを検索できます。[コマンド一覧](../../COMMANDS.md)。
-- アイコンのメニューの **キーボード ショートカット…** で、各ショートカットを変更したり、作業プロファイル、スペース、グループに割り当てたりできます。競合は保存前に表示されます。
-- **ホットコーナー、画面の端、ジェスチャ…** で、マウスで実行する操作と対象外のアプリを指定します。初期設定ではすべてオフです。[ガイド](../../INPUTS.md)。
+- アイコンのメニューの **設定** > **キーボード ショートカット** で、各ショートカットを変更したり、作業プロファイル、スペース、グループに割り当てたりできます。競合は保存前に表示されます。
+- **設定** > **ホットコーナー、画面の端、ジェスチャ** で、マウスで実行する操作と対象外のアプリを指定します。初期設定ではすべてオフです。[ガイド](../../INPUTS.md)。
 - TabSpace の実行中はターミナルやスクリプトから `.\tabspace-cli.exe tabs next` を実行できます。[コマンドライン](../../CLI.md)。
 
 ## スペース
@@ -122,6 +123,9 @@ TabSpace がデスクトップを作成、改名、切り替えるのはユー�
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *閉じるボタン* (**設定** > **グループ**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *最大化ボタンにポインターを合わせたときのスナップ レイアウト* | `windows` |
+| `folder-drops` | `yes`, `no`: [フォルダーのタブにファイルをドロップ](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: タブごとにサイズを保ち、グループは表示中のタブのサイズになる、`no` | `no` |
 | `regroup` | `applications`、`same-windows`、`no` | `applications` |
 | `hotkeys` | `yes`、`no` | `yes` |
@@ -138,6 +142,7 @@ TabSpace がデスクトップを作成、改名、切り替えるのはユー�
 | `tab-keys` | `Ctrl+Win` など。1～9 の数字キーと一緒に押すとその番号のタブに移動。使わない場合は `none` | `none` |
 | `color` | `program.exe blue` のように 1 行に 1 プログラム | なし |
 | `exclude` | グループ化しないプログラムの名前を 1 行に 1 つ | なし |
+| `bar-theme`, `saved-theme`, `snap-layout` | **設定** > **タブバーのテーマ**; **設定** > **外観** > **カスタム レイアウト** | なし |
 | `switcher`、`alt-tab`、`taskbar-groups` など | [Windows との連携](../../INTEGRATION.md#in-the-settings-file)を参照 | 切り替えパネル以外はオフ |
 | `screen-spaces` など | [画面ごとのスペース](../../SCREEN-SPACES.md#in-the-settings-file)を参照 | オフ |
 | `bind`、`corners`、`edges`、`gesture-keys`、`quiet` など | [入力設定](../../INPUTS.md#in-the-settings-file)を参照 | オフ |

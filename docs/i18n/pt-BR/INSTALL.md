@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Instalação, atualização e desinstalação
 
 As duas edições incluem os mesmos dois programas e funcionam no Windows 11 de 64 bits sem permissões de administrador.
@@ -8,7 +8,7 @@ As duas edições incluem os mesmos dois programas e funcionam no Windows 11 de 
 | Arquivo | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Indicação | Para a maioria das pessoas | Para usar em um pendrive, experimentar ou usar em um computador que não permite instalações |
 | Local | `%LocalAppData%\Programs\TabSpace` ou uma pasta à sua escolha | A pasta onde você extrair o arquivo |
-| Atalhos e inicialização com o Windows | Você escolhe durante a instalação | A opção de iniciar com o Windows fica no menu do TabSpace |
+| Atalhos e inicialização com o Windows | Você escolhe durante a instalação | A opção de iniciar com o Windows fica em **Configurações** > **Geral** do TabSpace |
 | Configurações | Na pasta `state` ao lado do programa | Igual à edição instalada |
 | Atualizar | Executar o novo instalador | Substituir os arquivos e manter `state` |
 | Remover | **Configurações > Aplicativos > Aplicativos instalados** | Excluir a pasta |
@@ -26,7 +26,7 @@ Escolha uma pasta e depois uma configuração inicial.
 
 ![Página do instalador em que se escolhe a configuração inicial](../../images/installer.png)
 
-Na página seguinte, escolha separadamente os atalhos, a inicialização com o Windows, `Alt+Tab`, a barra de tarefas e o recurso experimental [Espaços por monitor](../../SCREEN-SPACES.md), desativado nas duas configurações. Você pode alterar todas as opções depois no menu do TabSpace. O [Espaço próprio para tela cheia](../../SCREEN-SPACES.md) é configurado no próprio TabSpace, pois você precisa escolher os aplicativos que vão usá-lo.
+Na página seguinte, escolha separadamente os atalhos, a inicialização com o Windows, `Alt+Tab`, a barra de tarefas e o recurso experimental [Espaços por monitor](../../SCREEN-SPACES.md), desativado nas duas configurações. Você pode alterar todas as opções depois nas **Configurações** do TabSpace. O [Espaço próprio para tela cheia](../../SCREEN-SPACES.md) é configurado no próprio TabSpace, pois você precisa escolher os aplicativos que vão usá-lo.
 
 O instalador não adiciona serviços nem drivers, não instala nada para os outros usuários do computador e não exige reinicialização.
 
@@ -44,7 +44,7 @@ Suas configurações, grupos e perfis de trabalho são mantidos, a menos que voc
 
 ## As duas edições no mesmo computador
 
-Só uma cópia do TabSpace pode ser executada por vez, seja qual for a edição. Iniciar a segunda abre a janela da primeira.
+Só uma cópia do TabSpace pode ser executada por vez, seja qual for a edição. Iniciar a segunda abre, na primeira, a lista das janelas que podem ser agrupadas.
 
 O instalador preserva a cópia portátil e as configurações dela no local de origem e não permite instalar por cima. Para transferir as configurações, saia do TabSpace e copie a **pasta `state`** da edição portátil para a pasta da edição instalada. Ative **Iniciar com o Windows** na cópia que pretende usar. O Windows mantém uma única entrada de inicialização para as duas.
 

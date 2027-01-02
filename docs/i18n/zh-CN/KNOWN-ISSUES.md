@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # 0.6.1-alpha.5 已知问题
 
 这是 Alpha 版，仅在**一台计算机**上测试过（Windows 11 内部版本 26300，两块屏幕分别为 120 和 96 dpi），用户还很少。请记住[如何恢复窗口](RECOVERY.md)，并像往常一样保存工作。
@@ -8,10 +8,11 @@
 |  |  |
 |---|---|
 | 程序未签名 | 安装程序和 TabSpace 均无证书。首次运行时 SmartScreen 可能会发出警告，智能应用控制可能会阻止运行 |
-| 以管理员身份运行的应用 | Windows 不允许 TabSpace 移动这些窗口，因此会将其排除 |
 | 安装程序 | 已在 GitHub 的计算机上使用测试窗口验证（Windows Server 2025，单屏），并由一人在 Windows 11 上手动测试 |
 | Windows 10、ARM、其他 Windows 11 内部版本 | 尚未测试 |
-| 实际重启 Windows 后重新组成窗口组 | 尚未测试 |
+| 多个屏幕 | 仅试过 120 和 96 dpi。0.6.1-alpha.4 和 alpha.5 的新内容只在一个屏幕上试过 |
+| 实际重启 Windows 后重新组成窗口组 | 曾成功一次：重启后打开应用，窗口组随之恢复。尚未重复测试。未测试 TabSpace 随 Windows 启动 |
+| 最小化窗口组 | 在一台计算机的日常使用中正常。最近一次修正很可能有效，但不能确定 |
 | Windows 更新 | 将窗口组移到其他空间依赖 Windows 未公开的接口。接口变化可能导致该功能失效，标签页仍可使用 |
 | TabSpace 和守护进程同时结束 | 窗口可能留在屏幕外，直到运行 `restore-windows.cmd` 或再次启动 TabSpace |
 | 开始菜单刚打开时 | 在不到 0.1 秒内单击标签页，点击可能被开始菜单接收 |
@@ -34,6 +35,18 @@
 - **虚拟机**：按程序名识别。**未使用真实的 VirtualBox、VMware、Hyper-V 虚拟机或远程会话进行测试。**
 - 由 TabSpace 处理 **Alt+Tab**，以及在任务栏上**每个窗口组共用一个按钮**。
 - 触发角、屏幕边缘、手势、自动规则、随 Windows 启动。
+- **每个标签页保留自己的大小**。
+
+## 默认开启但测试较少的功能
+
+- **悬停在最大化按钮上时显示的贴靠布局**：Windows 11 的布局为实验性功能。TabSpace 的布局可在此处选择：**设置** > **外观**。
+- **窗口组周围只保留一个阴影**、**将文件放到文件夹的标签页上**：**设置** > **窗口组**。
+
+## 设计上的限制
+
+- **以管理员身份运行的应用**：Windows 不允许 TabSpace 移动这些窗口，因此会将其排除。
+- Windows 的 Snap Assist 也会列出窗口组中的其他标签页。
+- 工作方案无法区分同一浏览器的两个窗口。执行前会提示。
 
 ## 语言
 

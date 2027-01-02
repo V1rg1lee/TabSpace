@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Guía del usuario
 
 Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para empezar, consulta [Inicio rápido](QUICKSTART.md). Si algo sale mal, ve a [Recuperación](RECOVERY.md).
@@ -13,6 +13,7 @@ Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para emp
 | `Ctrl+Alt+G` | Elegir las ventanas que quieres agrupar (flechas, Space, Enter, Escape)  |
 | `Ctrl+A` | Selecciona todas las ventanas de la lista que se puedan agrupar, incluidas las que no están a la vista. Haz clic o pulsa Space para desmarcar una. |
 | Haz doble clic en una zona vacía de la barra de pestañas | Maximiza el grupo o restaura su tamaño anterior |
+| Dejar el puntero sobre el botón de maximizar de la barra | Elegir un lugar para todo el grupo entre los diseños de Windows 11 o los de TabSpace. Si antes mantienes pulsada `Shift`, aparecen los otros |
 | Clic en una pestaña, `Ctrl+Alt+→` / `Ctrl+Alt+←` | Cambiar de pestaña |
 | Arrastrar una pestaña, `Ctrl+Alt+Shift+→` / `←` | Moverla dentro de la barra |
 | Soltar una pestaña en **otra barra** | Moverla a ese grupo |
@@ -49,7 +50,7 @@ Todo lo que puedes hacer con el ratón, el teclado y la configuración. Para emp
 
 Al arrastrar, una pequeña tarjeta sigue al puntero e indica qué pasará al soltar. Hasta entonces no cambia nada.
 
-Al mover un grupo o cambiar su tamaño, solo se ve la ventana activa. Las demás esperan fuera del área visible y vuelven a situarse debajo de la activa al soltar el botón del ratón.
+Al mover un grupo o cambiar su tamaño, solo se ve la ventana activa. Las demás esperan fuera de las pantallas. Con una sola sombra alrededor del grupo, como al principio, esperan allí todo el tiempo.
 
 ## Conceptos
 
@@ -93,8 +94,8 @@ Mission Control se abre en la pantalla donde está el puntero. Al cerrarlo, deja
 ## Comandos y atajos de teclado
 
 - La paleta de comandos busca comandos, pestañas abiertas, grupos, Espacios y perfiles de trabajo guardados. [Todos los comandos](../../COMMANDS.md).
-- En **Atajos de teclado…**, en el menú del icono, puedes cambiar cualquier atajo o asignar uno a un perfil de trabajo, un Espacio o un grupo. Verás los conflictos antes de guardar.
-- En **Esquinas, bordes y gestos…** eliges las acciones del ratón y las aplicaciones que quedan al margen. Todo está desactivado al principio. [Guía](../../INPUTS.md).
+- En **Configuración** > **Atajos de teclado**, en el menú del icono, puedes cambiar cualquier atajo o asignar uno a un perfil de trabajo, un Espacio o un grupo. Verás los conflictos antes de guardar.
+- En **Configuración** > **Esquinas, bordes y gestos** eliges las acciones del ratón y las aplicaciones que quedan al margen. Todo está desactivado al principio. [Guía](../../INPUTS.md).
 - Mientras TabSpace esté en ejecución, puedes usar `.\tabspace-cli.exe tabs next` desde un terminal o un script. [Línea de comandos](../../CLI.md).
 
 ## Espacios
@@ -122,6 +123,9 @@ Haz clic con el botón derecho en el icono o edita `state\settings.txt`. TabSpac
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Botón Cerrar* (**Configuración** > **Grupos**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Diseños de acoplamiento al apuntar a Maximizar* | `windows` |
+| `folder-drops` | `yes`, `no`: [Soltar archivos en la pestaña de una carpeta](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: cada pestaña conserva su propio tamaño y el grupo toma el de la que se muestra; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Haz clic con el botón derecho en el icono o edita `state\settings.txt`. TabSpac
 | `tab-keys` | Por ejemplo, `Ctrl+Win` junto con un número del 1 al 9 lleva a la pestaña correspondiente. También admite `none`. | `none` |
 | `color` | `program.exe blue`, una línea por programa | Ninguno |
 | `exclude` | Nombre del programa que nunca se agrupará, uno por línea | Ninguno |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Configuración** > **Temas de la barra de pestañas**; **Configuración** > **Aspecto** > **Distribuciones personalizadas** | Ninguno |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Ver [Integración](../../INTEGRATION.md#in-the-settings-file) | Todo desactivado salvo el selector de ventanas |
 | `screen-spaces`… | Ver [Espacios por pantalla](../../SCREEN-SPACES.md#in-the-settings-file) | Desactivado |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Ver [Entrada](../../INPUTS.md#in-the-settings-file) | Desactivado |

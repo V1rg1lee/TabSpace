@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # Panduan pengguna
 
 Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memulai, lihat [Panduan cepat](QUICKSTART.md). Jika terjadi masalah, lihat [Pemulihan](RECOVERY.md).
@@ -13,6 +13,7 @@ Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memu
 | `Ctrl+Alt+G` | Pilih jendela yang ingin dikelompokkan dengan tombol panah, Space, Enter, dan Escape  |
 | `Ctrl+A` | Pilih semua jendela dalam daftar yang dapat dikelompokkan, termasuk yang baru terlihat setelah menggulir. Klik atau tekan Space untuk membatalkan pilihan satu jendela. |
 | Klik dua kali area kosong pada bilah tab | Maksimalkan grup atau pulihkan ukuran sebelumnya |
+| Arahkan penunjuk ke tombol maksimalkan di bilah | Pilih tempat untuk seluruh grup dari tata letak Windows 11 atau TabSpace. Tahan `Shift` lebih dulu untuk menampilkan yang lain |
 | Klik tab atau tekan `Ctrl+Alt+→` / `Ctrl+Alt+←` | Beralih tab |
 | Seret tab atau tekan `Ctrl+Alt+Shift+→` / `←` | Geser tab di sepanjang bilah |
 | Letakkan tab di **bilah lain** | Pindahkan tab ke grup tersebut |
@@ -49,7 +50,7 @@ Semua yang dapat Anda lakukan dengan mouse, keyboard, dan pengaturan. Untuk memu
 
 Saat Anda menyeret, kartu kecil mengikuti penunjuk dan menjelaskan apa yang akan terjadi ketika Anda melepaskan tombol mouse. Sebelum itu, tidak ada yang berubah.
 
-Saat grup dipindahkan atau diubah ukurannya, hanya jendela aktif yang terlihat. Jendela lain menunggu di luar layar dan kembali ke bawah jendela aktif saat tombol mouse dilepaskan.
+Saat grup dipindahkan atau diubah ukurannya, hanya jendela aktif yang terlihat. Jendela lain menunggu di luar layar. Dengan satu bayangan di sekitar grup, seperti pengaturan awal, jendela itu selalu menunggu di sana.
 
 ## Istilah
 
@@ -93,8 +94,8 @@ Mission Control terbuka di layar tempat penunjuk berada dan berhenti sepenuhnya 
 ## Perintah dan pintasan
 
 - Palet perintah mencari perintah, tab yang terbuka, grup, ruang, dan ruang kerja yang disimpan. [Semua perintah](../../COMMANDS.md).
-- Pilih **Pintasan keyboard…** di menu ikon untuk mengubah kombinasi tombol atau menetapkan pintasan untuk ruang kerja, ruang, atau grup. Konflik diberitahukan sebelum Anda menyimpan.
-- Di **Sudut, tepi, dan gestur…**, pilih perintah yang dapat dijalankan dengan mouse dan aplikasi yang harus diabaikan. Awalnya semua tindakan ini nonaktif. [Panduan](../../INPUTS.md).
+- Pilih **Pengaturan** > **Pintasan keyboard** di menu ikon untuk mengubah kombinasi tombol atau menetapkan pintasan untuk ruang kerja, ruang, atau grup. Konflik diberitahukan sebelum Anda menyimpan.
+- Di **Pengaturan** > **Sudut, tepi, dan gestur**, pilih perintah yang dapat dijalankan dengan mouse dan aplikasi yang harus diabaikan. Awalnya semua tindakan ini nonaktif. [Panduan](../../INPUTS.md).
 - Saat TabSpace berjalan, Anda dapat menggunakan `.\tabspace-cli.exe tabs next` dari terminal atau skrip. [Baris perintah](../../CLI.md).
 
 ## Ruang
@@ -122,6 +123,9 @@ Klik kanan ikon atau edit `state\settings.txt`. TabSpace membaca berkas ini saat
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Tombol tutup* (**Pengaturan** > **Grup**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Tata letak saat menunjuk tombol Maksimalkan* | `windows` |
+| `folder-drops` | `yes`, `no`: [Lepaskan berkas pada tab sebuah folder](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: setiap tab mempertahankan ukurannya sendiri, dan grup mengikuti ukuran tab yang ditampilkan; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ Klik kanan ikon atau edit `state\settings.txt`. TabSpace membaca berkas ini saat
 | `tab-keys` | Misalnya `Ctrl+Win` bersama angka 1 hingga 9 untuk membuka tab dengan nomor itu, atau `none` | `none` |
 | `color` | `program.exe blue`, satu baris per program | Tidak ada |
 | `exclude` | Nama program, satu per baris. Jendelanya tidak pernah dikelompokkan | Tidak ada |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Pengaturan** > **Tema bilah tab**; **Pengaturan** > **Tampilan** > **Tata letak kustom** | Tidak ada |
 | `switcher`, `alt-tab`, `taskbar-groups`… | Lihat [Integrasi](../../INTEGRATION.md#in-the-settings-file) | Hanya pengalih yang aktif |
 | `screen-spaces`… | Lihat [Ruang per layar](../../SCREEN-SPACES.md#in-the-settings-file) | Nonaktif |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | Lihat [Kontrol input](../../INPUTS.md#in-the-settings-file) | Nonaktif |

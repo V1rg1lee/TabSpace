@@ -12,6 +12,7 @@ Everything the mouse, the keyboard and the settings can do. To begin: [Quick sta
 | `Ctrl+Alt+G` | choose the windows to gather (arrows, Space, Enter, Escape)  |
 | `Ctrl+A` | In the picker, select every eligible window in the list, including rows outside the viewport. Click or press Space to deselect one. |
 | Double-click an empty part of the tab bar | Maximize the group or restore its previous size |
+| Rest on the maximize button of the bar | Choose a place for the whole group, among the layouts of Windows 11 or those of TabSpace. `Shift` held before shows the other ones |
 | Click a tab, `Ctrl+Alt+→` / `Ctrl+Alt+←` | change tab |
 | Drag a tab, `Ctrl+Alt+Shift+→` / `←` | move it within the bar |
 | Drop a tab on **another bar** | move it to that group |
@@ -48,8 +49,8 @@ Everything the mouse, the keyboard and the settings can do. To begin: [Quick sta
 
 A small card follows the pointer during a drag and says what the release will do. Until then, nothing has changed.
 
-While a group is moved or resized, only the active window is on screen. The others wait outside the screens and
-come back under it when the mouse is released.
+While a group is moved or resized, only the active window is on screen. The others wait outside the screens. With
+a single shadow around the group, as at first, they wait there all the time.
 
 ## Words
 
@@ -95,8 +96,8 @@ instead of a picture, and opens like the others. To open it with three fingers: 
 ## Commands and shortcuts
 
 - The palette finds commands, open tabs, groups, Spaces and saved workspaces. [All the commands](COMMANDS.md).
-- **Keyboard shortcuts…** in the menu of the icon: change any of them, or give one to a workspace, a Space or a group. Conflicts are told before saving.
-- **Corners, edges and gestures…**: what the mouse can start, all off at first, and the applications to leave alone. [Guide](INPUTS.md).
+- Icon > **Settings** > **Keyboard shortcuts**: change any of them, or give one to a workspace, a Space or a group. Conflicts are told before saving.
+- Icon > **Settings** > **Corners, edges and gestures**: what the mouse can start, all off at first, and the applications to leave alone. [Guide](INPUTS.md).
 - From a terminal or a script, while TabSpace runs: `.\tabspace-cli.exe tabs next`. [Command line](CLI.md).
 
 ## Spaces
@@ -128,6 +129,9 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *Close button* (**Settings** > **Groups**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *Snap layouts on maximize hover* | `windows` |
+| `folder-drops` | `yes`, `no`: [Release files on the tab of a folder](TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: each tab keeps its own size, and the group takes the one of the tab shown; `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -144,6 +148,7 @@ Right-click the icon, or edit `state\settings.txt`, read at startup:
 | `tab-keys` | such as `Ctrl+Win`: with a digit from 1 to 9, goes to that tab; or `none` | `none` |
 | `color` | `program.exe blue`, one line per program | none |
 | `exclude` | name of a program, one line per program: never grouped | none |
+| `bar-theme`, `saved-theme`, `snap-layout` | **Settings** > **Tab bar themes**, and **Settings** > **Appearance** > **Custom layouts** | none |
 | `switcher`, `alt-tab`, `taskbar-groups`… | see [Integration](INTEGRATION.md#in-the-settings-file) | off, but the switcher |
 | `screen-spaces`… | see [Spaces of the screens](SCREEN-SPACES.md#in-the-settings-file) | off |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet`… | see [Inputs](INPUTS.md#in-the-settings-file) | off |

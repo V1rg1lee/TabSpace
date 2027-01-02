@@ -1,4 +1,4 @@
-<!-- Translation of docs/USER_GUIDE.md, version fc333fe4454b. The English page prevails. -->
+<!-- Translation of docs/USER_GUIDE.md, version 64f2028cc31e. The English page prevails. -->
 # 사용자 가이드
 
 마우스와 키보드로 할 수 있는 작업과 각종 설정을 설명합니다. 처음이라면 [빠른 시작](QUICKSTART.md)을, 문제가 생겼다면 [복구](RECOVERY.md)를 읽어 보세요.
@@ -13,6 +13,7 @@
 | `Ctrl+Alt+G` | 그룹으로 묶을 창 선택(방향키, Space, Enter, Escape)  |
 | `Ctrl+A` | 목록에서 그룹으로 묶을 수 있는 창을 모두 선택합니다. 스크롤해야 보이는 창도 포함됩니다. 클릭하거나 Space 키를 눌러 개별 창의 선택을 취소할 수 있습니다. |
 | 탭 표시줄의 빈 곳을 두 번 클릭 | 그룹을 최대화하거나 이전 크기로 복원 |
+| 탭 표시줄의 최대화 단추에 포인터 올려놓기 | Windows 11 또는 TabSpace의 레이아웃에서 그룹 전체의 위치 선택. 먼저 `Shift`를 누르고 있으면 다른 쪽 레이아웃 표시 |
 | 탭 클릭, `Ctrl+Alt+→` / `Ctrl+Alt+←` | 탭 전환 |
 | 탭 끌기, `Ctrl+Alt+Shift+→` / `←` | 표시줄 안에서 탭 이동 |
 | 탭을 **다른 표시줄**에 놓기 | 해당 그룹으로 이동 |
@@ -49,7 +50,7 @@
 
 끌고 있는 동안 포인터를 따라다니는 작은 카드가 마우스 단추를 놓으면 어떤 일이 일어날지 알려 줍니다. 놓기 전까지는 아무것도 바뀌지 않습니다.
 
-그룹을 이동하거나 크기를 조절할 때는 활성 창만 화면에 표시됩니다. 나머지 창은 화면 밖에서 대기하다가 마우스 단추를 놓으면 활성 창 뒤로 돌아옵니다.
+그룹을 이동하거나 크기를 조절할 때는 활성 창만 화면에 표시됩니다. 나머지 창은 화면 밖에서 대기합니다. 처음 설정처럼 그룹 둘레에 그림자를 하나만 쓰면 나머지 창은 항상 화면 밖에서 대기합니다.
 
 ## 기본 개념
 
@@ -93,8 +94,8 @@ Mission Control은 포인터가 있는 모니터에서 열립니다. 닫은 뒤�
 ## 명령 및 바로 가기 키
 
 - 명령 팔레트로 명령, 열린 탭, 그룹, 공간 및 저장된 작업 프로필을 검색할 수 있습니다. [모든 명령](../../COMMANDS.md)
-- 아이콘 메뉴의 **바로 가기 키…**에서 키 조합을 바꾸거나 작업 프로필, 공간, 그룹에 바로 가기 키를 지정하세요. 충돌이 있으면 저장하기 전에 알려 줍니다.
-- **핫 코너, 가장자리 및 제스처…**에서는 마우스로 실행할 작업과 예외로 둘 앱을 선택합니다. 처음에는 모든 작업이 꺼져 있습니다. [안내](../../INPUTS.md)
+- 아이콘 메뉴의 **설정** > **바로 가기 키**에서 키 조합을 바꾸거나 작업 프로필, 공간, 그룹에 바로 가기 키를 지정하세요. 충돌이 있으면 저장하기 전에 알려 줍니다.
+- **설정** > **핫 코너, 가장자리 및 제스처**에서는 마우스로 실행할 작업과 예외로 둘 앱을 선택합니다. 처음에는 모든 작업이 꺼져 있습니다. [안내](../../INPUTS.md)
 - TabSpace가 실행 중일 때 터미널이나 스크립트에서 `.\tabspace-cli.exe tabs next`를 실행할 수 있습니다. [명령줄](../../CLI.md)
 
 ## 공간
@@ -122,6 +123,9 @@ TabSpace는 요청할 때만 데스크톱을 만들거나 이름을 바꾸거나
 | `new-group-size` | `original`, `maximized` | `original` |
 | `new-group-order` | `application`, `chosen` | `application` |
 | `one-shadow` | `yes`, `no` | `yes` |
+| `group-close-button` | `yes`, `no`: *닫기 단추* (**설정** > **그룹**) | `yes` |
+| `snap-picker` | `windows`, `tabspace`: *최대화 단추에 포인터를 올릴 때 표시할 맞춤 레이아웃* | `windows` |
+| `folder-drops` | `yes`, `no`: [폴더의 탭에 파일 놓기](../../TABS.md#carry-a-file-to-a-tab) | `yes` |
 | `own-sizes` | `yes`: 탭마다 고유한 크기를 유지하고 그룹은 표시된 탭의 크기를 따름, `no` | `no` |
 | `regroup` | `applications`, `same-windows`, `no` | `applications` |
 | `hotkeys` | `yes`, `no` | `yes` |
@@ -138,6 +142,7 @@ TabSpace는 요청할 때만 데스크톱을 만들거나 이름을 바꾸거나
 | `tab-keys` | 예를 들어 `Ctrl+Win`과 1에서 9 사이의 숫자 키를 함께 누르면 해당 탭으로 이동. 또는 `none` | `none` |
 | `color` | `program.exe blue` 형식으로 프로그램마다 한 줄 | 없음 |
 | `exclude` | 그룹에서 항상 제외할 프로그램 이름을 한 줄에 하나씩 입력 | 없음 |
+| `bar-theme`, `saved-theme`, `snap-layout` | **설정** > **탭 표시줄 테마**; **설정** > **모양** > **사용자 지정 레이아웃** | 없음 |
 | `switcher`, `alt-tab`, `taskbar-groups` 등 | [Windows 연동](../../INTEGRATION.md#in-the-settings-file) 참조 | 창 전환기만 켜짐 |
 | `screen-spaces` 등 | [모니터별 공간](../../SCREEN-SPACES.md#in-the-settings-file) 참조 | 끔 |
 | `bind`, `corners`, `edges`, `gesture-keys`, `quiet` 등 | [입력 설정](../../INPUTS.md#in-the-settings-file) 참조 | 끔 |

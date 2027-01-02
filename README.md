@@ -70,7 +70,7 @@ several to move them together. Applications run as administrator are left out. [
 
 ### Split view
 
-Two to four tabs of a group visible at once, in a row or a column, with separators to drag. The group still moves as one. [Split view](docs/LAYOUTS.md)
+Two to eight tabs of a group visible at once, side by side, one above the other, or panes inside panes, with separators to drag. The group still moves as one. [Split view](docs/LAYOUTS.md)
 
 ![An editor and a terminal side by side under the same bar](docs/images/real-split.png)
 
@@ -153,8 +153,8 @@ One group of three windows, on one computer, on 28 December 2026. Two runs each,
 | Click on a tab to the pixels on the screen, median | 45.7 / 45.7 ms | 177 / 175 ms |
 | Split view, moved by the title bar of a pane: distance between them, 95 % | 22 / 22 px | **14 / 14 px** |
 
-Read them with care. They come from an earlier version, not from 0.6.1-alpha.1, which was measured [against 0.6.0 only](docs/BENCHMARKS.md#languages-061-alpha1) (7.0 MB, 47.5 and
-48.3 ms to the pixels). [WindowTabs](https://github.com/leafOfTree/WindowTabs) has functions that TabSpace does not, and its .NET runtime counts in its memory. Another computer will give other figures.
+Read them with care. They come from an earlier version. 0.6.1-alpha.5 was measured [against the version before it only](docs/BENCHMARKS.md#security-and-performance-work-061-alpha5), with other
+screens (6.9 MB, 62.1 ms to the pixels). [WindowTabs](https://github.com/leafOfTree/WindowTabs) has functions that TabSpace does not, and its .NET runtime counts in its memory. Another computer will give other figures.
 [Method and every result](docs/BENCHMARKS.md)
 
 ## Read next

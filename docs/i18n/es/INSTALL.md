@@ -1,4 +1,4 @@
-<!-- Translation of docs/INSTALL.md, version 15495432f4d9. The English page prevails. -->
+<!-- Translation of docs/INSTALL.md, version 8cb987653b42. The English page prevails. -->
 # Instalación, actualización y desinstalación
 
 Las dos ediciones contienen los mismos dos programas. Ambas funcionan en Windows 11 de 64 bits sin permisos de administrador.
@@ -8,7 +8,7 @@ Las dos ediciones contienen los mismos dos programas. Ambas funcionan en Windows
 | Archivo | `TabSpace-<version>-win-x64-setup.exe` | `TabSpace-<version>-win-x64-portable.zip` |
 | Uso recomendado | Para la mayoría de los usuarios | Una memoria USB, una prueba o un equipo en el que no se permite instalar nada |
 | Ubicación | `%LocalAppData%\Programs\TabSpace` o una carpeta que elijas | La carpeta donde extraigas el archivo |
-| Accesos directos e inicio con Windows | Se eligen durante la instalación | El inicio con Windows se configura en el menú de TabSpace |
+| Accesos directos e inicio con Windows | Se eligen durante la instalación | El inicio con Windows se configura en **Configuración** > **General** de TabSpace |
 | Configuración | En la carpeta `state` junto al programa | Igual que con el instalador |
 | Actualizar | Ejecutar el instalador nuevo | Sustituir los archivos y conservar `state` |
 | Desinstalar | **Configuración > Aplicaciones > Aplicaciones instaladas** | Eliminar la carpeta |
@@ -26,7 +26,7 @@ Primero elige una carpeta y después una configuración inicial.
 
 ![Página del instalador para elegir la configuración inicial](../../images/installer.png)
 
-En la página siguiente puedes configurar por separado los accesos directos, el inicio con Windows, `Alt+Tab`, la barra de tareas y la función experimental [Espacios por pantalla](../../SCREEN-SPACES.md), desactivada en ambas configuraciones. Puedes cambiar todas las opciones más adelante en el menú de TabSpace. El [Espacio propio para pantalla completa](../../SCREEN-SPACES.md) se configura directamente en TabSpace porque requiere elegir las aplicaciones a las que se aplica.
+En la página siguiente puedes configurar por separado los accesos directos, el inicio con Windows, `Alt+Tab`, la barra de tareas y la función experimental [Espacios por pantalla](../../SCREEN-SPACES.md), desactivada en ambas configuraciones. Puedes cambiar todas las opciones más adelante en la **Configuración** de TabSpace. El [Espacio propio para pantalla completa](../../SCREEN-SPACES.md) se configura directamente en TabSpace porque requiere elegir las aplicaciones a las que se aplica.
 
 No se añaden servicios ni controladores, no se instala nada para los demás usuarios del equipo y no hace falta reiniciar.
 
@@ -44,7 +44,7 @@ La configuración, los grupos y los perfiles de trabajo se conservan salvo que p
 
 ## Las dos ediciones en un equipo
 
-Solo puede ejecutarse una copia de TabSpace a la vez, sea cual sea la edición. Al iniciar la segunda, se abre la ventana de la primera.
+Solo puede ejecutarse una copia de TabSpace a la vez, sea cual sea la edición. Al iniciar la segunda, la primera abre la lista de ventanas que se pueden agrupar.
 
 El instalador deja la copia portátil y su configuración donde están y no permite sobrescribirlas. Para conservar esa configuración, sal de TabSpace y copia la **carpeta `state`** de la edición portátil en la carpeta de la instalada. Activa **Iniciar con Windows** en la copia que vayas a usar. Windows solo guarda una entrada de inicio para ambas.
 

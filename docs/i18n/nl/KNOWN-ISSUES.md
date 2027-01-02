@@ -1,4 +1,4 @@
-<!-- Translation of docs/KNOWN-ISSUES.md, version c43620aad780. The English page prevails. -->
+<!-- Translation of docs/KNOWN-ISSUES.md, version fe40c7fc5755. The English page prevails. -->
 # Bekende problemen in 0.6.1-alpha.5
 
 Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **één computer** (Windows 11 build 26300, twee schermen met 120 en 96 dpi). Onthoud [hoe je je vensters terughaalt](RECOVERY.md) en sla je werk zoals gewoonlijk op.
@@ -8,10 +8,11 @@ Dit is een alfaversie met nog weinig gebruikers. Deze versie is getest op **éé
 |  |  |
 |---|---|
 | Niet-ondertekend programma | Het installatieprogramma en TabSpace zelf hebben geen certificaat. SmartScreen kan bij de eerste start waarschuwen en Smart App Control kan beide programma’s blokkeren. |
-| Apps die als administrator worden uitgevoerd | Windows laat TabSpace deze vensters niet verplaatsen. Ze worden overgeslagen. |
 | Installatieprogramma | Gecontroleerd met testvensters op computers van GitHub (Windows Server 2025, één scherm). Door één persoon handmatig getest op Windows 11. |
 | Windows 10, ARM en andere builds van Windows 11 | Niet getest. |
-| Groepen opnieuw vormen na een echte herstart van Windows | Niet getest. |
+| Meerdere schermen | Alleen 120 en 96 dpi. Wat nieuw is in 0.6.1-alpha.4 en alpha.5 is op één scherm geprobeerd. |
+| Groepen opnieuw vormen na een echte herstart van Windows | Eén keer zien werken: na de herstart werden de apps geopend en kwam hun groep terug. Niet herhaald. Het starten van TabSpace met Windows is niet getest. |
+| Een groep minimaliseren | Werkt in het dagelijks gebruik op één computer. De laatste correctie is waarschijnlijk, niet zeker. |
 | Een update van Windows | Voor het verplaatsen van groepen naar een andere Ruimte gebruikt TabSpace ongedocumenteerde onderdelen van Windows. Na een wijziging kan het verplaatsen van groepen mislukken. Tabbladen blijven werken. |
 | TabSpace en het bewakingsproces stoppen op precies hetzelfde moment | Vensters kunnen buiten beeld blijven totdat je `restore-windows.cmd` uitvoert of TabSpace opnieuw start. |
 | Meteen na het openen van het startmenu | Klik je binnen een tiende seconde op een tabblad, dan kan die klik bij het menu terechtkomen. |
@@ -34,6 +35,18 @@ Deze functies veranderen hoe Windows werkt of zijn minder uitgebreid getest. Je 
 - **Virtuele machines** worden herkend aan de programmanaam. **Er is niet getest met echte sessies van VirtualBox, VMware of Hyper-V of met een externe sessie.**
 - **Alt+Tab** via TabSpace en **één knop per groep** op de taakbalk.
 - Hoeken, randen, gebaren, automatische regels en starten met Windows.
+- **Elk tabblad behoudt zijn eigen grootte**.
+
+## In het begin aan, maar weinig geprobeerd
+
+- **Indelingen bij aanwijzen van Maximaliseren**: die van Windows 11 zijn experimenteel. Die van TabSpace kies je in **Instellingen** > **Uiterlijk**.
+- **Eén schaduw rond een groep houden**, **Bestanden loslaten op het tabblad van een map**: **Instellingen** > **Groepen**.
+
+## Bewuste beperkingen
+
+- **Apps die als administrator worden uitgevoerd**: Windows laat TabSpace deze vensters niet verplaatsen. Ze worden overgeslagen.
+- Snap Assist van Windows toont ook de andere tabbladen van de groep.
+- Een werkprofiel kan twee vensters van dezelfde browser niet uit elkaar houden. Dat wordt vooraf gemeld.
 
 ## Talen
 

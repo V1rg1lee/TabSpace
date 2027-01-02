@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Inicio rápido
 
 En unos diez minutos puedes pasar de la descarga a tu primer grupo. No necesitas saber programar.
@@ -68,16 +68,16 @@ Pulsa **`Ctrl+Alt+M`** para abrir Mission Control. Arriba verás tus Espacios y 
 | `Ctrl+Alt+P` | Paleta de comandos. Escribe lo que quieres hacer. |
 | `Ctrl+Alt+S` | Selector de ventanas. Muestra primero los grupos y ventanas que usaste más recientemente. |
 
-Puedes cambiar cualquier atajo en el menú del icono > **Atajos de teclado…** y el idioma en el menú del icono > **Idioma…**.
+Puedes cambiar cualquier atajo en el menú del icono > **Configuración** > **Atajos de teclado** y el idioma en el menú del icono > **Configuración** > **General** > **Idioma**.
 
 ## Funciones desactivadas de forma predeterminada
 
-En el menú del icono puedes activar `Alt+Tab` por grupos, un botón por grupo en la barra de tareas, esquinas, bordes y gestos, reglas automáticas, Espacios propios en cada pantalla, un Espacio propio para pantalla completa y el inicio con Windows. [Funciones y limitaciones](KNOWN-ISSUES.md#funciones-desactivadas-de-forma-predeterminada)
+En el menú del icono > **Configuración** puedes activar `Alt+Tab` por grupos, un botón por grupo en la barra de tareas, esquinas, bordes y gestos, reglas automáticas, Espacios propios en cada pantalla, un Espacio propio para pantalla completa y el inicio con Windows. [Funciones y limitaciones](KNOWN-ISSUES.md#funciones-desactivadas-de-forma-predeterminada)
 
 ## Desinstalar
 
 - **Edición instalada.** En Windows, ve a **Configuración > Aplicaciones > Aplicaciones instaladas > TabSpace > Desinstalar**. Se te preguntará si quieres eliminar también la configuración.
-- **Edición portátil.** Si activaste **Iniciar con Windows**, desactívalo en el menú. Sal con `Ctrl+Alt+Shift+Q` y elimina la carpeta. La configuración y los perfiles de trabajo están dentro, en `state`. Guarda una copia si crees que volverás a usar TabSpace.
+- **Edición portátil.** Si activaste **Configuración** > **General** > **Iniciar con Windows**, desactívalo. Sal con `Ctrl+Alt+Shift+Q` y elimina la carpeta. La configuración y los perfiles de trabajo están dentro, en `state`. Guarda una copia si crees que volverás a usar TabSpace.
 
 [Más información](INSTALL.md#desinstalar)
 

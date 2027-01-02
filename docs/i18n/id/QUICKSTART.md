@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Panduan cepat
 
 Hanya perlu sepuluh menit untuk mengunduh TabSpace dan membuat grup pertama. Anda tidak perlu memahami pemrograman.
@@ -68,16 +68,16 @@ Tekan **`Ctrl+Alt+M`** untuk membuka Mission Control. Ruang berada di atas, grup
 | `Ctrl+Alt+P` | Palet perintah. Ketik tindakan yang ingin dilakukan |
 | `Ctrl+Alt+S` | Pengalih. Daftar grup dan jendela, dimulai dari yang terakhir digunakan |
 
-Untuk mengubah pintasan, pilih ikon > **Pintasan keyboard…**. Untuk mengganti bahasa, pilih ikon > **Bahasa…**.
+Untuk mengubah pintasan, pilih ikon > **Pengaturan** > **Pintasan keyboard**. Untuk mengganti bahasa, pilih ikon > **Pengaturan** > **Umum** > **Bahasa**.
 
 ## Fitur yang awalnya nonaktif
 
-Di menu ikon, Anda dapat mengaktifkan `Alt+Tab` per grup, satu tombol per grup di bilah tugas, sudut, tepi, dan gestur, aturan otomatis, ruang per layar, ruang untuk aplikasi layar penuh, serta mulai bersama Windows. [Fungsi dan batasan tiap fitur](KNOWN-ISSUES.md#awalnya-nonaktif)
+Di ikon > **Pengaturan**, Anda dapat mengaktifkan `Alt+Tab` per grup, satu tombol per grup di bilah tugas, sudut, tepi, dan gestur, aturan otomatis, ruang per layar, ruang untuk aplikasi layar penuh, serta mulai bersama Windows. [Fungsi dan batasan tiap fitur](KNOWN-ISSUES.md#awalnya-nonaktif)
 
 ## Hapus instalasi
 
 - **Versi terinstal**. Buka **Pengaturan > Aplikasi > Aplikasi yang diinstal > TabSpace > Hapus instalan** di Windows. Anda akan ditanya apakah pengaturan juga akan dihapus.
-- **Versi portabel**. Jika **Mulai bersama Windows** aktif, nonaktifkan lewat menu. Tekan `Ctrl+Alt+Shift+Q` untuk keluar, lalu hapus foldernya. Pengaturan dan ruang kerja ada di subfolder `state`. Simpan salinannya jika mungkin diperlukan lagi.
+- **Versi portabel**. Jika **Pengaturan** > **Umum** > **Mulai bersama Windows** aktif, nonaktifkan. Tekan `Ctrl+Alt+Shift+Q` untuk keluar, lalu hapus foldernya. Pengaturan dan ruang kerja ada di subfolder `state`. Simpan salinannya jika mungkin diperlukan lagi.
 
 [Selengkapnya](INSTALL.md#penghapusan)
 

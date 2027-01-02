@@ -1,4 +1,4 @@
-<!-- Translation of docs/QUICKSTART.md, version 1c0558bd3890. The English page prevails. -->
+<!-- Translation of docs/QUICKSTART.md, version 34787ed9a89c. The English page prevails. -->
 # Schnellstart
 
 Vom Download bis zur ersten Gruppe dauert es etwa zehn Minuten. Programmierkenntnisse brauchen Sie keine.
@@ -68,16 +68,16 @@ Drücken Sie **`Ctrl+Alt+M`** für Mission Control. Oben sehen Sie Ihre Räume, 
 | `Ctrl+Alt+P` | Befehlspalette – geben Sie ein, was Sie tun möchten |
 | `Ctrl+Alt+S` | Fensterwechsler – zeigt die zuletzt verwendeten Gruppen und Fenster zuerst |
 
-Alle Tastenkombinationen ändern Sie über das Symbol unter **Tastenkombinationen…**, die Sprache unter **Sprache…**.
+Alle Tastenkombinationen ändern Sie über das Symbol unter **Einstellungen** > **Tastenkombinationen**, die Sprache unter **Einstellungen** > **Allgemein** > **Sprache**.
 
 ## Standardmäßig deaktiviert
 
-Im Menü des Symbols können Sie diese Funktionen aktivieren. Dazu gehören `Alt+Tab` für Gruppen, eine Schaltfläche pro Gruppe in der Taskleiste, Ecken, Ränder und Gesten, automatische Regeln, eigene Räume für jeden Bildschirm, eigene Räume für Vollbild-Apps und der Start mit Windows. [Funktionen und Grenzen](KNOWN-ISSUES.md#standardmäßig-deaktivierte-funktionen)
+Über das Symbol können Sie diese Funktionen unter **Einstellungen** aktivieren. Dazu gehören `Alt+Tab` für Gruppen, eine Schaltfläche pro Gruppe in der Taskleiste, Ecken, Ränder und Gesten, automatische Regeln, eigene Räume für jeden Bildschirm, eigene Räume für Vollbild-Apps und der Start mit Windows. [Funktionen und Grenzen](KNOWN-ISSUES.md#standardmäßig-deaktivierte-funktionen)
 
 ## Deinstallation
 
 - **Installierte Ausgabe** über **Einstellungen > Apps > Installierte Apps > TabSpace > Deinstallieren** entfernen. Sie werden gefragt, ob auch Ihre Einstellungen gelöscht werden sollen.
-- **Portable Ausgabe** – deaktivieren Sie im Menü gegebenenfalls **Mit Windows starten**, beenden Sie TabSpace mit `Ctrl+Alt+Shift+Q` und löschen Sie den Ordner. Er enthält Ihre Einstellungen und Arbeitsprofile im Unterordner `state`. Bewahren Sie bei Bedarf eine Kopie auf.
+- **Portable Ausgabe** – deaktivieren Sie gegebenenfalls **Einstellungen** > **Allgemein** > **Mit Windows starten**, beenden Sie TabSpace mit `Ctrl+Alt+Shift+Q` und löschen Sie den Ordner. Er enthält Ihre Einstellungen und Arbeitsprofile im Unterordner `state`. Bewahren Sie bei Bedarf eine Kopie auf.
 
 [Weitere Informationen](INSTALL.md#deinstallation)
 
