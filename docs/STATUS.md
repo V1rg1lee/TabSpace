@@ -125,17 +125,20 @@ never arrived, the field for the name of a stack, a minimized application that c
 
 | Level | Found | State |
 |---|---|---|
-| High | A false library of Windows beside the portable program was loaded and ran with it | corrected, `tests/planted.rs` failed before |
+| High | A false library of Windows beside the portable program was loaded and ran with it: two at the start, five others later | corrected, `tests/planted.rs` failed before. The first correction only covered the start: 21 of 21 scenarios now pass among 3,527 false libraries, none loaded |
 | Medium | A hook could be ended by the number of its thread, which Windows may have given to another program | corrected, unit tests |
 | Medium | A call back of Windows while a file is carried over a folder tab ended TabSpace | corrected by reading. **Never reproduced**, so no test failed before |
 | Medium | Settings and rules that cannot be read were erased by the next change; a power cut could leave an empty file | corrected, unit tests. A real power cut was not tried |
 | Medium | One damaged byte hid the whole recovery journal | corrected, unit test |
 | Low | Memory of a property read from a window was not freed; changes no longer followed after a full message queue; paths of programs longer than 520 characters not read | corrected by reading |
-| Low | `platform/com::given` trusts its caller without being marked `unsafe`. Every present use is correct | **open** |
-| Low | Libraries that Windows itself loads later, such as extensions of the shell, were not tried with false copies | **open** |
-| Low | Data of a carried file may stay in memory if the helper process dies in the middle | **open** |
+| Medium | A refused COM call released an object that did not exist, and ended the process. `platform/com::given` also trusted its caller without being marked `unsafe` | corrected, a unit test. The pointer is private, the contract is in the types |
+| Low | A thing carried over the tab of a folder stayed held by its program if the helper stopped before it took it: a quick passage was enough | corrected, the unit test failed before. A few instructions remain where it may be kept, rather than released twice |
+| Low | A gesture waited for the disk: 5.5 ms most often, 9.4 at most, out of 200 writes | corrected (`app/scribe`): 0.3 ms, 0.5 at most. The recovery journal is still written first |
+| Low | A library asked for by its full path, such as an extension of the shell, is loaded as before | by design |
 
 No critical defect was found. TabSpace does not use the network, and refuses orders from programs of another user.
+
+**Last corrections**, optimized build `tabspace.exe`, SHA-256 `9973f6020fe9d422…`: 21 of 21 targeted scenarios passed, and the 419 unit tests. The whole series did not run again: what follows is of the build before.
 
 **Tests**, optimized build `tabspace.exe`, SHA-256 `92139eae90b7ceae4bd9ff1351930c39aaf5fb064ac2f5c6610ae10beb0c519b`, with one screen:
 
