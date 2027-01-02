@@ -1781,6 +1781,7 @@ fn main() {
         ("demo-split", demo::demo_split),
         ("film", film::film),
         ("integration-cost", switching::integration_cost),
+        ("titles-cost", switching::titles_cost),
         ("demo-switcher", switching::pictures),
         ("demo-spaces", spaces::pictures),
         ("demo-screens", screens::pictures),

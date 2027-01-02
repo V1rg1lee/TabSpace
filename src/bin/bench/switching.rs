@@ -593,6 +593,55 @@ pub fn integration_cost() -> Check {
     Ok(())
 }
 
+/// An application that changes its title without end, as a terminal at work does: what it costs, and that nothing is drawn
+/// while nobody sees the bar. Once it is back, the bar says the last title.
+pub fn titles_cost() -> Check {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{SendMessageW, WM_SETTEXT};
+    const TURNS: u32 = 120;
+    let s = trio()?;
+    let rename = |title: &str| {
+        // By its own procedure: changed from outside with `SetWindowTextW`, a title is not announced by Windows.
+        // SAFETY: a window of our own test programs, and a text that lives during the call.
+        unsafe { SendMessageW(s.a.win.hwnd(), WM_SETTEXT, 0, win::wide(title).as_ptr() as isize) };
+    };
+    let drawn = || {
+        let all = dump();
+        let word = all.split_whitespace().find_map(|w| w.strip_prefix("renders=")?.parse::<u64>().ok());
+        word.ok_or_else(|| format!("no count of drawings: {all}"))
+    };
+    let pid = reliability::control().owner_ids().0;
+    let mut seen = Vec::new();
+    for hidden in [false, true] {
+        if hidden {
+            s.a.win.minimize();
+            ensure!(until(|| one().is_ok_and(|g| !g.shown) && s.c.win.minimized()), "not minimized: {:?}", one());
+            pause(1500);
+        }
+        let (from, began) = (drawn()?, usage(&[pid]).0);
+        for i in 0..TURNS {
+            rename(&format!("At work {i}"));
+            pause(30);
+        }
+        pause(300);
+        let used = usage(&[pid]).0 - began;
+        let times = drawn()? - from;
+        let bar = if hidden { "hidden" } else { "shown" };
+        println!(
+            "    bar {bar}: {TURNS} titles, {times} drawings, {:.2} ms of processor for each title",
+            used / f64::from(TURNS)
+        );
+        seen.push(times);
+    }
+    ensure!(seen[0] > 0, "the titles were not followed");
+    ensure!(seen[1] == 0, "{} drawings that nobody could see", seen[1]);
+    rename("The last one");
+    s.a.win.unminimize();
+    ensure!(until(|| one().is_ok_and(|g| g.shown)), "the group is not back: {:?}", one());
+    let said = || one().ok().and_then(|g| g.bar).map(Win::title).unwrap_or_default();
+    ensure!(until(|| said().contains("The last one")), "the bar says {:?}", said());
+    Ok(())
+}
+
 /// Where Windows keeps Alt+Tab: an application left alone, a full screen, a TabSpace that does not answer.
 pub fn alt_tab_left() -> Check {
     let (s, d, _e) = five()?;

@@ -359,6 +359,10 @@ impl App {
     }
 
     fn draw(&mut self, g: usize, at: Option<(i32, i32)>) {
+        // Nobody sees it: `show_bar` draws it again. Some applications change their title many times a second.
+        if !self.groups[g].bar_shown {
+            return;
+        }
         let th = self.bar_theme(g);
         let lifted = matches!(self.drag, Some(Drag::Tab { win, out: true, .. })
             if self.groups[g].tabs.position(win).is_some());
