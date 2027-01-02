@@ -1554,6 +1554,7 @@ fn opened_for_tests(windows: &str) -> Check {
 }
 
 fn main() {
+    tabspace::platform::system::trust_windows_only();
     // SAFETY: called before any computation of coordinates.
     unsafe { SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) };
     let state = isolate();

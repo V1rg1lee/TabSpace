@@ -598,6 +598,7 @@ fn started(me: String) -> Vec<String> {
 }
 
 fn main() {
+    tabspace::platform::system::trust_windows_only();
     let mut a: Vec<String> = env::args().collect();
     if a.len() == 1 {
         a = started(a.remove(0));
