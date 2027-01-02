@@ -1,11 +1,37 @@
 //! An object of COM, held by its pointer.
 
 use std::ffi::c_void;
+use std::marker::PhantomData;
 use std::ptr;
-use windows_sys::Win32::System::Com::CoCreateInstance;
+use windows_sys::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoCreateInstance, CoInitializeEx, CoUninitialize};
 use windows_sys::core::GUID;
 
 pub type Raw = *mut c_void;
+
+/// COM for the present thread, given back with its value.
+#[derive(Debug)]
+pub struct Apartment {
+    ours: bool,
+    /// The thread that entered is the one that leaves.
+    _here: PhantomData<*const ()>,
+}
+
+impl Apartment {
+    pub fn enter() -> Self {
+        // SAFETY: call without pointer. A refusal means that the thread has COM already, in another way.
+        let ours = unsafe { CoInitializeEx(ptr::null(), COINIT_APARTMENTTHREADED as u32) } >= 0;
+        Self { ours, _here: PhantomData }
+    }
+}
+
+impl Drop for Apartment {
+    fn drop(&mut self) {
+        if self.ours {
+            // SAFETY: balances the call that succeeded, on the same thread.
+            unsafe { CoUninitialize() };
+        }
+    }
+}
 
 /// Owned COM pointer, released on destruction.
 #[derive(Debug)]

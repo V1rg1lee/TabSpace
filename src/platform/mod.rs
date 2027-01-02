@@ -13,6 +13,7 @@ pub mod hook;
 pub mod icon;
 pub mod identity;
 pub mod keyboard;
+pub mod property;
 pub mod screens;
 pub mod startup;
 pub mod system;
